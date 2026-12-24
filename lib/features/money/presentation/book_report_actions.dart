@@ -21,7 +21,6 @@ import '../domain/report_kind.dart';
 import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_kind_labels.dart';
-import 'report_layout_actions.dart';
 
 /// The words of the book reports in [l10n].
 @visibleForTesting
@@ -92,8 +91,12 @@ class BookReportPrint {
       'issued': dateFormat.format(ref.read(clockProvider).now()),
       ...data,
     };
-    final rendered = renderLetterDoc(context, ref, docId: kindId, data: full);
-    final title = reportKindLabel(l10n, kind);
+    final letter = prepareLetter(
+      context,
+      ref,
+      letter: PrintedLetter(kind: kindId, title: reportKindLabel(l10n, kind)),
+      data: full,
+    );
     final stem =
         '${kindId.replaceAll('_', '-')}-${ymd(books.year.from)}-${ymd(books.year.to)}';
     await runReportActions(
@@ -101,18 +104,7 @@ class BookReportPrint {
       ref,
       keyPrefix: 'book-report-$kindId',
       logMessage: 'book report pdf failed',
-      render: () => rendered,
-      buildPdf: () async {
-        final pdf = await letterDocPdf(
-          context,
-          ref,
-          report: rendered,
-          letter: PrintedLetter(kind: kindId, title: title),
-          layoutXml: letterLayoutXml(ref, docId: kindId),
-          data: full,
-        );
-        return (bytes: pdf.bytes, fileName: '$stem.pdf');
-      },
+      document: SheetDocument.letter(ref, letter, fileName: '$stem.pdf'),
     );
   });
 }

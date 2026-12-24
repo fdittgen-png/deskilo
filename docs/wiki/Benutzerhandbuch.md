@@ -3862,12 +3862,13 @@ Wird ein Schritt abgelehnt, weil sich der Auftrag inzwischen geändert hat, wird
 
 Öffnen Sie **Lager** im Menü, direkt unter **Einkäufe und Lieferanten**. Alles zu Artikeln und Beständen erreichen Sie dort, und nur dort wird es eingerichtet. Ihre Seiten des Alltags stehen direkt unter ihrem Namen; **Berichte** enthält den Lagerwert und den Verfallsbericht, **Einrichtung** die Lagerorte, die Packeinheiten, die Artikelgruppen und die Lagereinstellungen.
 
-- **Lager** zeigt, was nach Artikel, Variante, Charge und Lagerort vorrätig ist, mit der genauen Menge.
-- **Bewegungen** ist das Protokoll jeder Bewegung; öffnen Sie eine, um zu sehen, was sich bewegt hat, wie gespeichert und wie eingegeben.
+- **Lager** zeigt, was nach Artikel, Variante, Charge und Lagerort vorrätig ist, mit der genauen Menge. Die Seite hat zwei Reiter, **Bestand** und **Bewegungen**. **Bewegungen** ist das Protokoll jeder Bewegung; öffnen Sie eine, um zu sehen, was sich bewegt hat, wie gespeichert und wie eingegeben.
 - **Umlagerungen** zeigt die Ware, die zwischen zwei Standorten unterwegs ist; hier lagern Sie Ware um, empfangen, was angekommen ist, und entnehmen Ware.
 - **Artikel** ist das Artikelregister: die Lagereinstellungen jedes Artikels, seine Varianten und seine Lieferantenartikel.
 - **Lagerorte** enthält die Standorte, Zonen, Regale und Fächer mit ihren Adressen.
 - **Lagereinstellungen** hält jeden Lagerparameter auf einer Seite: die Lagerfunktionen mit ihren Schaltern und die Lagerregeln. Eine Lagereinstellung, die Sie anderswo finden, verweist hierher. Jede Regel ändert, wer ihr eigenes Recht hat (die meisten **Workspace-Einstellungen bearbeiten**, die Zähl- und Ablaufregeln **Waren ein- und auslagern**); eine Regel, die Sie nicht ändern dürfen, zeigt ihren Wert und nennt das Recht, das sie ändert.
+
+**Wenn noch nichts auf Lager ist.** Ohne Ort oder ohne Artikel bietet die Seite **Lager** an: **Ersten Ort hinzufügen** und **Ersten Artikel hinzufügen**. Gibt es beides, sagt sie *Es ist noch nichts auf Lager.* und bietet zwei Wege für den Anfang. **Eingeben, was in Ihren Regalen liegt** öffnet eine neue Bestandszählung: Wählen Sie Artikel und Ort, geben Sie ein, wie viel dort liegt, und erfassen Sie es. Sobald die Zählung angewendet ist, ist die Ware auf Lager. Ein Artikel, der nach Chargen geführt wird oder Varianten hat, kommt stattdessen mit einer Lieferung herein. **Neue Bestellung** bestellt Ware bei einem Lieferanten. Jede Schaltfläche erscheint nur, wo ihre Funktion eingeschaltet ist (*Bestandszählungen*, *Bei Lieferanten bestellen*) und Ihre Rolle es erlaubt. Der leere Reiter **Bewegungen** sagt *Hier steht künftig jede Lieferung, jede Umlagerung, jeder Verkauf und jede Korrektur Ihrer Ware.*
 
 **Ware umlagern.** Unter **Umlagerungen** nimmt **Ware umlagern** einen Artikel von einem Platz und legt ihn auf einen anderen. Zwei Plätze desselben Standorts bewegen die Ware sofort; Plätze verschiedener Standorte verladen sie auf den Weg, und sie bleibt dort, sichtbar unter **Umlagerungen**, bis der andere Standort sie empfängt. **Empfangen** bei einer Ladung nimmt alles oder einen Teil davon auf einen Platz des Zielstandorts; was Sie auslassen, bleibt unterwegs. Eine Menge gilt genau so, wie Sie sie eingeben, und eine Anfrage über mehr als vorrätig ist, wird ganz abgelehnt: nichts bewegt sich.
 
@@ -3919,11 +3920,12 @@ Die **Meldebestände** (unter den beiden Listen) machen einen Artikel knapp. Jed
 
 Sie möchten eine Liste, die für jeden Artikel und jede Variante sagt, was es ist, was es kostet und einbringt, wohin es gehört und wie viel es gibt.
 
-Öffnen Sie **Lager → Artikel**. Jeder Artikel zeigt seinen Namen, darunter seinen Preis, den Bestand und seinen festen Lagerort, und ein Abzeichen, wenn dem Artikel etwas fehlt: *Niedriger Bestand*, *Kein Preis* oder *Kein Lagerort*. Auf einem Telefon ist jeder Artikel eine Karte; auf einem quer gehaltenen Tablet oder einem Computer stehen die Artikel in einer Tabelle mit den Spalten **Name**, **Preis**, **Bestand**, **Fester Lagerort**, **Gruppe** und **Status**, sortiert per Klick auf **Name**, **Preis** oder **Bestand**. Öffnen Sie einen Artikel, um alles über ihn zu sehen und zu ändern ([Die Seite eines Artikels](#die-seite-eines-artikels)), oder handeln Sie direkt in der Liste ([Einen Artikel aus der Liste bearbeiten](#einen-artikel-aus-der-liste-bearbeiten)).
+Öffnen Sie **Lager → Artikel**. Jeder Artikel zeigt seinen Namen, seinen Preis, den Bestand und seinen festen Lagerort, und ein Abzeichen, wenn dem Artikel etwas fehlt: *Niedriger Bestand* oder *Kein Preis*. Auf einem Telefon ist jeder Artikel eine Karte; auf einem quer gehaltenen Tablet oder einem Computer stehen die Artikel in einer Tabelle mit den Spalten **Name**, **Preis inkl. MwSt.**, **MwSt.**, **Bestand**, **Fester Lagerort**, **Gruppe** und **Status**, sortiert per Klick auf **Name**, **Preis inkl. MwSt.** oder **Bestand**. Ein Betrieb, der keine MwSt. berechnet, sieht **Preis** und keine Spalte **MwSt.** Ein Klick auf einen Artikel öffnet ihn, um alles über ihn zu sehen und zu ändern ([Die Seite eines Artikels](#die-seite-eines-artikels)); Sie können auch direkt in der Liste handeln ([Einen Artikel aus der Liste bearbeiten](#einen-artikel-aus-der-liste-bearbeiten)).
 
-- **Filtern** Sie nach einem Lagerort, um zu sehen, was dort und darunter eingelagert ist, oder wählen Sie den Chip *Ohne festen Lagerort*, um zu sehen, was noch einen braucht.
+- **Filtern** Sie nach einem Lagerort, um zu sehen, was dort und darunter eingelagert ist, oder wählen Sie den Chip *Ohne festen Lagerort*, um zu sehen, was keinen hat. Der Chip erscheint nur, solange Sie mehr als einen Ort haben, ebenso das graue *Kein fester Lagerort* bei einem Artikel: Es ist keine Warnung.
 - **Suchen** Sie nach Name, Barcode oder Adresse. Einen Barcode in die Suche eingeben oder scannen und bestätigen öffnet diesen Artikel.
 - Lange Listen werden seitenweise geladen: Wählen Sie *Mehr anzeigen*.
+- Solange es keinen Artikel gibt, sagt die Seite *Noch keine Artikel. Fügen Sie hinzu, was Sie verkaufen oder auf Lager halten.* und bietet **Artikel hinzufügen** an.
 - Die zuletzt bekannten Kosten erscheinen auf der Seite des Artikels nur, wenn Ihre Rolle Finanzen sehen oder Einkäufe verwalten darf; sonst steht dort *Kosten nicht angezeigt*. Kosten, die noch keine Lieferung geliefert hat, bleiben *Kosten unbekannt*, nie null.
 
 <!-- anchor: user.money.stock.actions -->
@@ -3934,13 +3936,13 @@ Sie möchten eine Liste, die für jeden Artikel und jede Variante sagt, was es i
 Sie möchten eine Sache an einem Artikel ändern – seinen Preis, seinen Lagerort, seine Gruppe –, ohne seine Seite zu öffnen.
 
 - **Auf einem Telefon** endet jede Karte mit einer Reihe von Chips, jeder ein Symbol mit einem Wort: **Bearbeiten** (Name, Preis und MwSt.), **Lagerort**, **Gruppe**, **Tags**, **Einstellungen**, **Varianten** und **Lieferanten**. Wischen Sie die Reihe seitwärts, wenn sie nicht passt. Ein Chip öffnet denselben Editor wie die Seite des Artikels; tippen Sie die Karte selbst an, um die Seite zu öffnen.
-- **Auf einem quer gehaltenen Tablet oder einem Computer** wählen Sie eine Zeile mit einem Klick aus: Sie wird hervorgehoben und mit einem Häkchen markiert. Die Leiste über der Tabelle nennt dann den Artikel und bietet **Name, Preis und MwSt. bearbeiten**, **Lagerort**, **Gruppe**, **Tags**, **Lagereinstellungen**, **Varianten**, **Lieferantenartikel** und **Öffnen**. Die Pfeiltasten verschieben die Auswahl; die Eingabetaste oder ein Doppelklick öffnet den Artikel neben der Liste; **Auswahl aufheben** gibt ihn frei.
-- Ist nichts ausgewählt, sagt die Leiste *Wählen Sie einen Artikel aus, um ihn zu bearbeiten* und bietet **Artikel hinzufügen**. Suche, Lagerort und *Ohne festen Lagerort* stehen links in ihr.
+- **Auf einem quer gehaltenen Tablet oder einem Computer** haken Sie das Kästchen am Anfang einer Zeile an. Die Leiste über der Tabelle nennt dann den Artikel und bietet **Artikel bearbeiten**, **Lagerort**, **Gruppe**, **Tags**, **Lagereinstellungen**, **Varianten**, **Lieferantenartikel** und **Öffnen**. Das Kästchen wählt den Artikel nur für die Leiste; ein Klick auf jede andere Stelle der Zeile öffnet den Artikel neben der Liste. Die Pfeiltasten gehen durch die Zeilen, die Leertaste hakt eine an und die Eingabetaste öffnet sie; **Auswahl aufheben** nimmt das Häkchen weg. Dieselben Aktionen stehen im Menü jeder Zeile: Klicken Sie auf ihre drei Punkte oder mit der rechten Maustaste auf die Zeile.
+- Ist nichts angehakt, sagt die Leiste *Haken Sie einen Artikel an, um ihn zu bearbeiten* und bietet **Artikel hinzufügen**. Suche, Lagerort und *Ohne festen Lagerort* stehen links in ihr.
 
 **Gut zu wissen**
 
-- Angeboten wird nur, was Ihre Rolle erlaubt: Auf einem Telefon fehlen die übrigen Chips, wer den Bestand nur sehen darf, hat also keine; auf einem Computer sind sie ausgegraut. **Name, Preis und MwSt. bearbeiten** verlangt das Recht, Leistungen zu verwalten, alles andere das Recht, das Lager zu verwalten.
-- Nach dem Speichern liest die Liste den Artikel neu: Die Zeile bleibt ausgewählt und zeigt die neuen Werte.
+- Angeboten wird nur, was Ihre Rolle erlaubt: Auf einem Telefon und im Menü einer Zeile fehlen die übrigen Aktionen, wer den Bestand nur sehen darf, hat also keine; in der Leiste auf einem Computer sind sie ausgegraut. **Artikel bearbeiten** verlangt das Recht, Leistungen zu verwalten, oder das Recht, das Lager zu verwalten, alles andere das Recht, das Lager zu verwalten.
+- Nach dem Speichern liest die Liste den Artikel neu: Die Zeile bleibt angehakt und zeigt die neuen Werte.
 - **Gruppe** und **Tags** erscheinen, wo der Betrieb Artikelgruppen und Tags nutzt.
 
 **Siehe auch:** [Das Artikelregister](#das-artikelregister) · [Die Seite eines Artikels](#die-seite-eines-artikels)
@@ -3952,9 +3954,9 @@ Sie möchten eine Sache an einem Artikel ändern – seinen Preis, seinen Lagero
 
 Sie möchten alles über einen Artikel an einem Ort sehen und jeden Teil dort ändern, wo Sie ihn lesen.
 
-Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel** an: Er öffnet sich als eigene Seite. Auf einem quer gehaltenen Tablet oder einem Computer doppelklicken Sie seine Zeile, drücken auf ihr die Eingabetaste oder wählen **Öffnen**: Er öffnet sich neben der Liste, die ihre Suche, Filter und Auswahl behält. Jeder Teil der Seite hat seine eigene Aktion, benannt nach dem, was sie ändert:
+Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel** an: Er öffnet sich als eigene Seite. Auf einem quer gehaltenen Tablet oder einem Computer klicken Sie auf seine Zeile oder drücken auf ihr die Eingabetaste: Er öffnet sich neben der Liste, die ihre Suche, Filter und das Häkchen behält. Die Adresse nennt den geöffneten Artikel: Ein Link oder erneutes Laden öffnet denselben, und Zurück schließt ihn. Jeder Teil der Seite hat seine eigene Aktion, benannt nach dem, was sie ändert:
 
-- **Übersicht**: Preis, MwSt., Einheit, Barcode und zuletzt bekannte Kosten. **Name, Preis und MwSt. bearbeiten** öffnet das Formular **Artikel bearbeiten**.
+- **Übersicht**: Preis, MwSt., Einheit, Barcode und zuletzt bekannte Kosten. **Artikel bearbeiten** öffnet das Formular mit demselben Namen.
 - **Bestand**: der Bestand und der feste Lagerort des Artikels oder jeder Variante, und **Wo er liegt**: die ersten Orte, an denen er liegt (**Alle Orte ansehen** zeigt alle). **Festen Lagerort ändern** sagt, wohin der Artikel gehört: Gang, Fach oder Behälter. Es ist ein Hinweis für Einlagerung, Zählung und Kommissionierung: Bestand kann anderswo liegen, und eine Änderung bewegt nichts. **Einheiten, Codes und Verfolgung bearbeiten** öffnet die Lagereinstellungen des Artikels.
 - **Gruppe und Tags**, wo das Unternehmen sie nutzt: die Gruppe des Artikels. **Gruppe ändern** verschiebt ihn und zeigt, woher jede Einstellung kommt; **Tags bearbeiten** bindet seine Tags oder nimmt sie außer Dienst.
 - **Varianten**: die Varianten im Verkauf mit ihren eigenen Preisen. **Varianten bearbeiten** fügt welche hinzu oder ändert sie.
@@ -3970,7 +3972,7 @@ Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel*
 
 **Gut zu wissen**
 
-- **Name, Preis und MwSt. bearbeiten** braucht das Recht, Leistungen zu verwalten; jede andere Aktion das Recht, das Lager zu verwalten. Wer das Lager nur sehen darf, liest Übersicht, Bestand und Varianten ohne Aktion.
+- **Artikel bearbeiten** braucht das Recht, Leistungen zu verwalten, oder das Recht, das Lager zu verwalten; jede andere Aktion das Recht, das Lager zu verwalten. Wer das Lager nur sehen darf, liest Übersicht, Bestand und Varianten ohne Aktion.
 - **Verkaufseinheit** und **Einkaufseinheit** im Editor des Artikels sind die Einheiten, in denen eine Zeile beginnt. Leer folgen sie live der Gruppe des Artikels: das Feld zeigt *Gruppe: <Einheit>*. Eine gewählte Einheit gehört dem Artikel, und **Die der Gruppe übernehmen** gibt sie zurück. Die Bestandseinheit ist festgelegt, sobald sich der Bestand in ihr bewegt hat.
 - Die Abzeichen oben auf der Seite nennen, was dem Artikel noch fehlt.
 - Nach dem Speichern zeigt die Seite den neuen Wert sofort, die Liste ebenso.
@@ -5616,6 +5618,21 @@ Anonym machen und Löschen lassen sich nicht zurücknehmen.
 4. Lesen, was aus jeder Akte wurde: erledigt, unverändert mit dem Grund, oder fehlgeschlagen. Jede Akte wird in diesem Moment noch einmal geprüft: eine, die sich seither geändert hat, gesperrt oder nicht mehr fällig ist, bleibt, wie sie ist.
 
 Kommt keine Antwort an, sagt die Seite, dass sie das Ergebnis nicht kennt. Noch einmal fragen: es ist dieselbe Aussonderung, und nichts geschieht zweimal.
+
+**Eine Akte bewahren: die Aufbewahrungssperre**
+
+Eine Aufbewahrungssperre bewahrt Akten vor der Aussonderung, bis jemand sie aufhebt. Sie gilt für eine Akte oder für alle Kundenakten des Betriebs. Die Seite führt die bestehenden Sperren unter den Akten auf, die für den ganzen Betrieb zuerst: wer sie gesetzt hat, wann und warum, und bei einer Akte Kundin oder Kunde, Art, Tag und Zustand. Wer die Kundenakten verwaltet, sieht die Sperren, setzt sie und hebt sie auf; sonst wird niemandem eine gezeigt.
+
+- **Setzen:** Tippe bei einer Akte auf **Sperre setzen** oder unter der Liste auf **Alle Akten sperren** und schreibe den Grund. Eine Sperre für alle Akten hält die Aussonderung bei allen an, solange sie besteht, was auch fällig ist.
+- **Nachsehen:** Tippe bei einer gesperrten Akte auf **Warum sie bewahrt wird**.
+- **Aufheben:** Tippe auf **Sperre aufheben** und schreibe den Grund. Das Aufheben selbst sondert nichts aus; eine fällige Akte, die keine andere Sperre bewahrt, lässt sich danach wählen. War jemand anderes schneller, sagt die Seite das.
+
+**Einer Akte zur Prüfung eine Richtlinie zuweisen**
+
+1. Tippe bei der Akte auf **Richtlinie zuweisen**. Gezeigt werden die geltenden Richtlinien für Akten ihrer Art, jede mit ihren Monaten und dem, was am Ende geschieht.
+2. Wähle eine und bestätige. Das Zuweisen sondert nichts aus; von da an sagt die Richtlinie, wann die Akte fällig ist.
+
+Hat jemand die Akte inzwischen geändert, sagt die Seite das und zeigt sie neu. Passt keine Richtlinie, legt eine an, wer die Einstellungen des Betriebs ändern darf, unter **Aufbewahrungsrichtlinien**.
 
 **Gut zu wissen**
 

@@ -8,12 +8,18 @@ import 'package:crypto/crypto.dart';
 /// The folder a build lies in when the site keeps several side by side.
 final _buildFolder = RegExp(r'^b/[0-9a-f]{40}/');
 
+/// The program and the parts it loads later, without what is there for a
+/// debugger. A screen can be such a part, the recorder with its workbench is
+/// one: without them the copy opens and then stops.
+final _program = RegExp(r'^main\.dart\.js(_\d+\.part\.js)?$');
+
 /// Whether the offline copy needs the file at [path]. In a site whose build
 /// lies in a [folder] of its own, the assets at the root are copies for the
 /// pages beside the app, and the app never asks for them.
 bool _needed(String path, String folder) {
   if (path.startsWith('icons/') || const {
-    'index.html', 'flutter_bootstrap.js', 'flutter.js',
+    // boot_status.js takes the box "Opening DesKilo" off the page.
+    'index.html', 'boot_status.js', 'flutter_bootstrap.js', 'flutter.js',
     'manifest.json', 'favicon.png', 'version.json',
   }.contains(path)) {
     return true;
@@ -21,7 +27,7 @@ bool _needed(String path, String folder) {
   if (!path.startsWith(folder)) return false;
   final own = path.substring(folder.length);
   return own.startsWith('assets/') || own.startsWith('canvaskit/') ||
-      own == 'main.dart.js' || own == 'version.json';
+      _program.hasMatch(own) || own == 'version.json';
 }
 
 /// Writes the manifest of the build in the folder [args] names.

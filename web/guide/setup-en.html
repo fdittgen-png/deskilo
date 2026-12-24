@@ -1054,7 +1054,7 @@
 <tr>
 <td>1</td>
 <td>Switch on <strong>Stock: items, places, deliveries, moves</strong> (under <strong>Services</strong>).</td>
-<td>A <strong>Stock</strong> group appears in the menu: Stock, Movements, Transfers and Items at once, Places and Stock settings under <strong>Setup</strong>.</td>
+<td>A <strong>Stock</strong> group appears in the menu: Stock (with its tab Movements), Transfers and Items at once, Places and Stock settings under <strong>Setup</strong>.</td>
 </tr>
 <tr>
 <td>2</td>
@@ -3030,6 +3030,9 @@
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-reports-hub.en.b8fa17aa9.jpg" alt="The documents the app produces"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: The documents the app produces">⤢</button></figure></div></article><article class="section" id="setup.reports.designer" data-roles="owner billing"><header><h3>The designer, in owner terms <a class="permalink" href="#setup.reports.designer" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-billing">Billing administrator</span></div></header><div class="body"><p>You want a letter that looks like yours without learning a language of markup.</p>
 
 <p>A document is a page made of <strong>bands</strong>. The <em>header</em> carries your letterhead and the recipient. The <em>body</em> carries the lines. The <em>continuation</em> strip starts on page two, and the <em>footer</em> repeats on every page with your payment terms and legal mentions. You edit them in <strong>Design</strong> and check them in <strong>Preview</strong>; <strong>Markup</strong> shows the same bands as text for the day you need it.</p>
+<p>The designer opens on what prints today. A document nobody has designed shows the standard design, with a line above it that says so. Your first change is added to that design and makes it your own; until then nothing is stored. A language without a design of its own shows the one of the default language in the same way, a proforma the one of the invoice. Where the standard letter prints a document, your first change replaces the letter. <strong>Reset to default</strong> takes your own design away again: the document goes back to the standard, a language to the default language. It asks first when there is something of your own to lose, and Undo brings it back.</p>
+<p>Two people can work on the designs at the same time. Save changes only what you changed: what somebody else saved while your page was open stays. When both changed the same document in the same language, the one who saves last wins. When the stored designs cannot be read, nothing is saved, and your work stays open on the page.</p>
+<p>Before it stores anything, Save prints every design you changed as a trial: with your newest document of that kind where there is one, with a sample that has every field filled, and with no data. When one cannot print, nothing is saved. The message names the document, the language, the place and the cause, and the designer opens that document. A design you did not change is not checked and never stops you. Pictures are not part of the trial.</p>
 <table>
 <thead>
 <tr>
@@ -3072,6 +3075,7 @@
 </tbody>
 </table>
 <p>Two facts keep you from surprises. The letter standard prints a recipient in the window on the right for a French space and on the left for a German one, unless you override it. And a design that fails to render never blocks a document: the built-in layout takes over. The app says so when it was your own design, and the trace on the <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/developer">Developer</a> screen gives the reason with its place in the design.</p>
+<p><strong>Who may design.</strong> The owner, and everyone who holds the right <strong>Design the documents</strong> on the page <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/roles">Roles</a>. The right includes the pictures: whoever holds it adds images to the library and replaces them. <strong>Manage the document library</strong> is a different right: it is about the links of the document library and does not open the designer.</p>
 <blockquote class="warn"><p><strong>Careful</strong> The wording in a design is not legal advice. Appearance and translation alone do not establish legal compliance or satisfy an electronic-invoicing obligation. What an invoice must say is decided under <a href="en.html#user.money.legal.identity">Your legal identity</a>, and confirmed by your accountant.</p>
 </blockquote>
 <p class="see-also"><strong>See also:</strong> <a href="en.html#user.money.reports.editor">The report editor</a> · <a href="en.html#user.money.reports.presets">Ready-made templates</a> · <a href="en.html#user.money.reports.languages">One design per language</a></p>
@@ -3237,6 +3241,8 @@
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>The design exchange is a feature (<strong>Export and import report designs</strong>), under the report features of <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/features">Features</a>. Switch it on first.</li>
+<li>A positioned layout has a file of its own: <strong>Export XML</strong> and <strong>Import XML</strong>. Without a layout of its own, a document gives its standard letter to start from. The file comes back exactly as it was written, with its loops and conditions. A layout that cannot be read is refused, and the app names the place of the fault.</li>
+<li>A design file and a layout file name their language. When that is not the language on the screen, the app asks once, opens that language and imports the file there. A language the editor does not offer is refused. The design file also carries the strip at the top of page 2.</li>
 <li>The tool needs the source code of the app; it is for the person who runs your installation, not for daily use.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="en.html#user.money.reports.editor">The report editor</a> · <a href="en.html#user.money.reports.invoice-template">The invoice PDF template</a></p>

@@ -24,10 +24,6 @@
   "@reportLayoutImport": {
     "description": "Button: import a layout XML (#875)"
   },
-  "reportLayoutPreview": "Vista de página",
-  "@reportLayoutPreview": {
-    "description": "Button: open the page-true preview of the layout (#875)"
-  },
   "reportLayoutRemove": "Quitar la maqueta (bandas)",
   "@reportLayoutRemove": {
     "description": "Button: remove the layout so the bands print again (#875)"
@@ -39,5 +35,246 @@
   "reportLayoutFileTypeLabel": "XML",
   "@reportLayoutFileTypeLabel": {
     "description": "File-picker type label for layout files (#875)"
+  },
+  "reportLayoutErrorMalformed": "La maqueta no se puede leer: su XML no es correcto cerca de «{place}».",
+  "@reportLayoutErrorMalformed": {
+    "description": "Refusal of a layout import: the XML of the layout stops being XML; {place} is the line",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorNotALayout": "El archivo no contiene una maqueta. Empieza por «{place}».",
+  "@reportLayoutErrorNotALayout": {
+    "description": "Refusal of a layout import: the file holds another element than a layout; {place} is its name",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorVersion": "La maqueta no se puede leer: la versión «{place}» no se conoce aquí. Actualice DesKilo e impórtela de nuevo.",
+  "@reportLayoutErrorVersion": {
+    "description": "Refusal of a layout import: the layout is of a version this app does not read; {place} is the version",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorElement": "La maqueta no se puede leer: «{place}» no es un elemento de una maqueta.",
+  "@reportLayoutErrorElement": {
+    "description": "Refusal of a layout import: {place} is the path of an element no layout has",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorAttribute": "La maqueta no se puede leer: en «{place}» un atributo es desconocido, falta o tiene un valor incorrecto.",
+  "@reportLayoutErrorAttribute": {
+    "description": "Refusal of a layout import: {place} is the path of an attribute that is unknown, missing or wrong",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorUnit": "La maqueta no se puede leer: «{place}» no es una longitud. Use mm, cm, px, pt o %.",
+  "@reportLayoutErrorUnit": {
+    "description": "Refusal of a layout import: {place} is the attribute with a length that cannot be read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLiquid": "La maqueta no se puede leer: el marcador o la condición «{place}» no es correcto.",
+  "@reportLayoutErrorLiquid": {
+    "description": "Refusal of a layout import: {place} is the placeholder or condition Liquid cannot read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportBandErrorLiquid": "El marcador o la condición «{place}» no es correcto.",
+  "@reportBandErrorLiquid": {
+    "description": "Why a band of a design cannot be filled, after the name of the band: {place} is the placeholder or condition at fault",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorTooTall": "La maqueta no se puede imprimir: «{place}» es más alto que una página.",
+  "@reportLayoutErrorTooTall": {
+    "description": "Refusal of a layout import: {place} is the element that is taller than a page",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLooseText": "La maqueta no se puede leer: este texto está fuera de todo elemento y no se imprimiría: «{place}».",
+  "@reportLayoutErrorLooseText": {
+    "description": "Refusal of a layout import: {place} is the path and the text that stands outside every element",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorDoubled": "La maqueta no se puede leer: «{place}» solo puede aparecer una vez.",
+  "@reportLayoutErrorDoubled": {
+    "description": "Refusal of a layout import: {place} is the path of the zone that stands there twice",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignErrorTakesNoLayout": "Este documento se imprime siempre a partir de sus bandas. No se le puede aplicar una maqueta.",
+  "@reportDesignErrorTakesNoLayout": {
+    "description": "Refusal of a file that brings a layout for a document printed from its bands only"
+  },
+  "reportDesignNoticeStandard": "Este es el diseño estándar. Su primer cambio lo convierte en el suyo.",
+  "@reportDesignNoticeStandard": {
+    "description": "Report editor, above a document nobody has designed yet"
+  },
+  "reportDesignNoticeLanguage": "Este idioma imprime el diseño del idioma predeterminado. Su primer cambio crea un diseño para este idioma.",
+  "@reportDesignNoticeLanguage": {
+    "description": "Report editor, above a document in a language that has no design of its own"
+  },
+  "reportDesignNoticeLetter": "La carta estándar imprime este documento. Su primer cambio la sustituye por su propio diseño.",
+  "@reportDesignNoticeLetter": {
+    "description": "Report editor, above a document that the shipped letter layout prints"
+  },
+  "reportDesignNoticeInvoice": "La proforma imprime el diseño de la factura. Su primer cambio le da un diseño propio.",
+  "@reportDesignNoticeInvoice": {
+    "description": "Report editor, above a proforma without a design of its own"
+  },
+  "reportDesignNoticeLayout": "La maqueta de este documento lo imprime. Estas bandas estándar solo se imprimen si la maqueta no se puede usar.",
+  "@reportDesignNoticeLayout": {
+    "description": "Report editor, above the bands of a document whose own layout prints it"
+  },
+  "reportDesignNoticeEmptied": "Todas las bandas están vacías. El documento se imprime como si no tuviera un diseño propio.",
+  "@reportDesignNoticeEmptied": {
+    "description": "Report editor, when every band of the open document was emptied"
+  },
+  "reportLayoutInherited": "Este idioma no tiene maqueta propia: se imprime la maqueta del idioma predeterminado.",
+  "@reportLayoutInherited": {
+    "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"
+  },
+  "reportLayoutReplaceBody": "La maqueta de este documento se reemplaza. Deshacer la recupera.",
+  "@reportLayoutReplaceBody": {
+    "description": "Question before an imported layout replaces the one that stands there"
+  },
+  "reportLayoutRemoveTitle": "¿Quitar la maqueta?",
+  "@reportLayoutRemoveTitle": {
+    "description": "Title of the question before a layout is removed"
+  },
+  "reportLayoutRemoveBody": "Este documento se imprimirá entonces sin esta maqueta. Deshacer la recupera.",
+  "@reportLayoutRemoveBody": {
+    "description": "Question before a layout is removed: what happens then"
+  },
+  "reportLayoutRemoveConfirm": "Quitar",
+  "@reportLayoutRemoveConfirm": {
+    "description": "Button of the question before a layout is removed"
+  },
+  "reportFileLanguageTitle": "¿Importar en otro idioma?",
+  "@reportFileLanguageTitle": {
+    "description": "Title of the question before a design or layout file is imported into the language it names, which is not the one on the screen"
+  },
+  "reportDesignFileLanguageBody": "Este archivo es el diseño para el idioma «{language}». ¿Importarlo en ese idioma?",
+  "@reportDesignFileLanguageBody": {
+    "description": "Question before a design file is imported into another language than the one on the screen: {language} is the one the file names",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutFileLanguageBody": "Este archivo es la maqueta para el idioma «{language}». ¿Importarla en ese idioma?",
+  "@reportLayoutFileLanguageBody": {
+    "description": "Question before a layout file is imported into another language than the one on the screen: {language} is the one the file names",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignFileLanguageReplaces": "El diseño que hay allí se reemplaza. Deshacer lo recupera.",
+  "@reportDesignFileLanguageReplaces": {
+    "description": "Second paragraph of the question before a design file is imported into another language, when that language has a design"
+  },
+  "reportLayoutFileLanguageReplaces": "La maqueta que hay allí se reemplaza. Deshacer la recupera.",
+  "@reportLayoutFileLanguageReplaces": {
+    "description": "Second paragraph of the question before a layout file is imported into another language, when that language has a layout"
+  },
+  "reportFileLanguageConfirm": "Importar en ese idioma",
+  "@reportFileLanguageConfirm": {
+    "description": "Button of the question before a file is imported into the language it names"
+  },
+  "reportFileLanguageNotOffered": "Este archivo es para el idioma «{language}». El editor de informes no ofrece ese idioma.",
+  "@reportFileLanguageNotOffered": {
+    "description": "Refusal of a design or layout file: {language} is the language it names, which the report editor does not have",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignNotSaved": "No se ha guardado. Sus cambios siguen abiertos aquí. Inténtelo de nuevo.",
+  "@reportDesignNotSaved": {
+    "description": "Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page"
+  },
+  "reportDesignCannotPrint": "No se ha guardado. {document} ({language}) no se puede imprimir. {cause}",
+  "@reportDesignCannotPrint": {
+    "description": "Refusal of Save in the report editor: {document} is the document, {language} the language of its design, {cause} the sentence that names the place and the reason",
+    "placeholders": {
+      "document": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseIn": "{place}: {cause}",
+  "@reportDesignCauseIn": {
+    "description": "Where a band of a design is at fault: {place} is the band, {cause} the reason as a sentence",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignPlaceHeader": "Encabezado",
+  "@reportDesignPlaceHeader": {
+    "description": "The header band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceBody": "Cuerpo",
+  "@reportDesignPlaceBody": {
+    "description": "The body band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceFooter": "Pie",
+  "@reportDesignPlaceFooter": {
+    "description": "The footer band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceStrip": "Franja de la página 2",
+  "@reportDesignPlaceStrip": {
+    "description": "The strip at the top of every page after the first, as the place of a fault in a design"
+  },
+  "reportDesignCauseUnknown": "Con este diseño no se puede componer la página.",
+  "@reportDesignCauseUnknown": {
+    "description": "Reason why a design cannot be printed when no place in it is known"
   }
 }

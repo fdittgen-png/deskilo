@@ -182,7 +182,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/invoicing/wizard': {_P.issueInvoices},
   '/invoicing/standalone/new': {_P.issueInvoices},
   '/money/repartition-wizard': {_P.issueInvoices, _P.manageBilling},
-  '/report-editor': {_P.designDocuments, _P.manageDocuments},
+  // As set_invoice_pdf_template asks: nobody works in a designer they cannot save in.
+  '/report-editor': {_P.designDocuments},
   '/billing': {_P.manageBilling},
   // #4690, as set_space_rental_fees_v1; and who prices the rooms practitioners hire (rate_card_access.dart)
   // and who keeps the lease or the rented floors

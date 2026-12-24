@@ -1,0 +1,160 @@
+{
+  "recordHoldsTitle": "Holds in place",
+  "@recordHoldsTitle": {
+    "description": "Holds in place"
+  },
+  "recordHoldsIntro": "A hold keeps a client record from being disposed of until somebody releases it. Whoever administers the client records sees the holds.",
+  "@recordHoldsIntro": {
+    "description": "A hold keeps a client record from being disposed of until somebody releases it. Whoever administers the client records sees the holds."
+  },
+  "recordHoldsNone": "No hold is in place.",
+  "@recordHoldsNone": {
+    "description": "No hold is in place."
+  },
+  "recordHoldsMore": "Show more holds",
+  "@recordHoldsMore": {
+    "description": "Show more holds"
+  },
+  "recordHoldsOldServer": "Holds and the naming of a policy are not offered here: the server of the business has to be updated first.",
+  "@recordHoldsOldServer": {
+    "description": "Holds and the naming of a policy are not offered here: the server of the business has to be updated first."
+  },
+  "recordHoldOnBusiness": "All client records of the business",
+  "@recordHoldOnBusiness": {
+    "description": "All client records of the business"
+  },
+  "recordHoldOnOther": "Something this app does not know yet",
+  "@recordHoldOnOther": {
+    "description": "Something this app does not know yet"
+  },
+  "recordHoldPlacedBy": "Placed by {name} on {day}",
+  "@recordHoldPlacedBy": {
+    "description": "Placed by {name} on {day}",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recordHoldPlacedByNobody": "Placed on {day} by somebody whose name is no longer known",
+  "@recordHoldPlacedByNobody": {
+    "description": "Placed on {day} by somebody whose name is no longer known",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recordHoldWhy": "Why it is kept",
+  "@recordHoldWhy": {
+    "description": "Why it is kept"
+  },
+  "recordHoldWhyTitle": "What keeps this record",
+  "@recordHoldWhyTitle": {
+    "description": "What keeps this record"
+  },
+  "recordHoldWhyGone": "No hold keeps this record any more.",
+  "@recordHoldWhyGone": {
+    "description": "No hold keeps this record any more."
+  },
+  "recordHoldPlace": "Place a hold",
+  "@recordHoldPlace": {
+    "description": "Place a hold"
+  },
+  "recordHoldPlaceBusiness": "Place a hold on all records",
+  "@recordHoldPlaceBusiness": {
+    "description": "Place a hold on all records"
+  },
+  "recordHoldPlaceSays": "This record is not disposed of while the hold stands.",
+  "@recordHoldPlaceSays": {
+    "description": "This record is not disposed of while the hold stands."
+  },
+  "recordHoldPlaceBusinessSays": "While this hold stands, nothing of any client is disposed of, whatever is due.",
+  "@recordHoldPlaceBusinessSays": {
+    "description": "While this hold stands, nothing of any client is disposed of, whatever is due."
+  },
+  "recordHoldRelease": "Release the hold",
+  "@recordHoldRelease": {
+    "description": "Release the hold"
+  },
+  "recordHoldReleaseSays": "The release disposes of nothing. A record that is due and that no hold keeps can then be chosen for disposal.",
+  "@recordHoldReleaseSays": {
+    "description": "The release disposes of nothing. A record that is due and that no hold keeps can then be chosen for disposal."
+  },
+  "recordHoldNotReached": "The answer did not come. Send it again: it counts only once.",
+  "@recordHoldNotReached": {
+    "description": "The answer did not come. Send it again: it counts only once."
+  },
+  "recordHoldInPlace": "This hold was already in place. Nothing was added.",
+  "@recordHoldInPlace": {
+    "description": "This hold was already in place. Nothing was added."
+  },
+  "recordHoldReleased": "This hold was released already.",
+  "@recordHoldReleased": {
+    "description": "This hold was released already."
+  },
+  "recordHoldRecordGone": "There is nothing left to hold: the record was disposed of in the meantime.",
+  "@recordHoldRecordGone": {
+    "description": "There is nothing left to hold: the record was disposed of in the meantime."
+  },
+  "recordPolicyName": "Name a policy",
+  "@recordPolicyName": {
+    "description": "Name a policy"
+  },
+  "recordPolicySays": "Naming a policy disposes of nothing. From then on the policy says when the record is due.",
+  "@recordPolicySays": {
+    "description": "Naming a policy disposes of nothing. From then on the policy says when the record is due."
+  },
+  "recordPolicyMonths": "{months, plural, one{Keeps a record for {months} month} other{Keeps a record for {months} months}}",
+  "@recordPolicyMonths": {
+    "description": "How long a policy keeps a record",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "recordPolicyEndAnonymise": "At the end it is made anonymous",
+  "@recordPolicyEndAnonymise": {
+    "description": "At the end it is made anonymous"
+  },
+  "recordPolicyEndErase": "At the end it is erased",
+  "@recordPolicyEndErase": {
+    "description": "At the end it is erased"
+  },
+  "recordPolicyEndArchive": "At the end it is archived",
+  "@recordPolicyEndArchive": {
+    "description": "At the end it is archived"
+  },
+  "recordPolicyNeeded": "Choose a policy.",
+  "@recordPolicyNeeded": {
+    "description": "Choose a policy."
+  },
+  "recordPolicyNone": "No policy in force keeps records of this kind.",
+  "@recordPolicyNone": {
+    "description": "No policy in force keeps records of this kind."
+  },
+  "recordPolicyNoneWho": "Whoever may change the settings of the business sets the retention policies.",
+  "@recordPolicyNoneWho": {
+    "description": "Whoever may change the settings of the business sets the retention policies."
+  },
+  "recordPolicyNoneOpen": "Open the retention policies",
+  "@recordPolicyNoneOpen": {
+    "description": "Open the retention policies"
+  },
+  "recordPolicyChanged": "Somebody changed this record in the meantime, so no policy was named. The page now shows it as it is.",
+  "@recordPolicyChanged": {
+    "description": "Somebody changed this record in the meantime, so no policy was named. The page now shows it as it is."
+  },
+  "recordPolicyErasing": "This record goes with the erased membership of its client: no policy is named for it.",
+  "@recordPolicyErasing": {
+    "description": "This record goes with the erased membership of its client: no policy is named for it."
+  },
+  "recordPolicyRefused": "This policy no longer keeps records of this kind. Choose another one.",
+  "@recordPolicyRefused": {
+    "description": "This policy no longer keeps records of this kind. Choose another one."
+  }
+}

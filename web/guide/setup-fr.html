@@ -1054,7 +1054,7 @@
 <tr>
 <td>1</td>
 <td>Activez <strong>Stock : articles, emplacements, livraisons, mouvements</strong> (sous <strong>Services</strong>).</td>
-<td>Un groupe <strong>Stock</strong> apparaît dans le menu : Stock, Mouvements, Transferts et Articles tout de suite, Emplacements et Réglages du stock sous <strong>Paramétrage</strong>.</td>
+<td>Un groupe <strong>Stock</strong> apparaît dans le menu : Stock (avec son onglet Mouvements), Transferts et Articles tout de suite, Emplacements et Réglages du stock sous <strong>Paramétrage</strong>.</td>
 </tr>
 <tr>
 <td>2</td>
@@ -3030,6 +3030,9 @@
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-reports-hub.fr.b8fa17aa9.jpg" alt="Les documents que produit l'app"></div><button class="zoom" type="button" aria-label="Agrandir la capture: Les documents que produit l'app">⤢</button></figure></div></article><article class="section" id="setup.reports.designer" data-roles="owner billing"><header><h3>Le concepteur, expliqué au propriétaire <a class="permalink" href="#setup.reports.designer" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propriétaire</span><span class="role role-billing">Administrateur·rice facturation</span></div></header><div class="body"><p>Vous voulez un courrier qui vous ressemble sans apprendre un langage de balisage.</p>
 
 <p>Un document est une page faite de <strong>bandes</strong>. L'<em>en-tête</em> porte votre papier à en-tête et le destinataire. Le <em>corps</em> porte les lignes. Le bandeau de <em>suite</em> commence à la page deux, et le <em>pied de page</em> se répète sur chaque page avec vos conditions de paiement et vos mentions légales. Vous les modifiez dans <strong>Conception</strong> et les vérifiez dans <strong>Aperçu</strong> ; <strong>Balisage</strong> montre les mêmes bandes sous forme de texte, pour le jour où vous en avez besoin.</p>
+<p>L'éditeur s'ouvre sur ce qui s'imprime aujourd'hui. Un document que personne n'a conçu montre le modèle standard, avec une ligne au-dessus qui le dit. Votre première modification s'ajoute à ce modèle et en fait le vôtre ; d'ici là, rien n'est enregistré. Une langue sans modèle propre montre de la même façon celui de la langue par défaut, une proforma celui de la facture. Quand la lettre standard imprime un document, votre première modification remplace la lettre. <strong>Réinitialiser au modèle par défaut</strong> retire votre propre modèle : le document revient au standard, une langue revient à la langue par défaut. La question est posée seulement si vous avez un modèle propre à perdre, et Annuler le ramène.</p>
+<p>Deux personnes peuvent travailler sur les modèles en même temps. Enregistrer ne change que ce que vous avez modifié : ce que quelqu'un d'autre a enregistré pendant que votre page était ouverte reste. Si les deux ont modifié le même document dans la même langue, le dernier enregistrement l'emporte. Si les modèles enregistrés ne peuvent pas être lus, rien n'est enregistré et votre travail reste ouvert sur la page.</p>
+<p>Avant d'enregistrer, le designer imprime à l'essai chaque modèle que vous avez modifié : avec votre document le plus récent de ce type s'il y en a un, avec un exemple où chaque champ est rempli, et sans données. Si l'un d'eux ne peut pas être imprimé, rien n'est enregistré. Le message nomme le document, la langue, l'endroit et la cause, et ce document s'ouvre. Un modèle que vous n'avez pas modifié n'est pas vérifié et ne vous bloque jamais. Les images ne font pas partie de l'essai.</p>
 <table>
 <thead>
 <tr>
@@ -3072,6 +3075,7 @@
 </tbody>
 </table>
 <p>Deux faits vous évitent les surprises. La norme de courrier imprime le destinataire dans la fenêtre à droite pour un espace français et à gauche pour un espace allemand, sauf si vous la modifiez. Et une conception qui ne s'affiche pas ne bloque jamais un document : la mise en page intégrée prend le relais. Si c'était votre propre mise en page, l'application vous le dit ; le journal de l'écran <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/developer">Développeur</a> donne la raison et l'endroit dans la mise en page.</p>
+<p><strong>Qui peut concevoir.</strong> Le propriétaire, et toute personne qui a le droit <strong>Concevoir les documents</strong> sur la page <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/roles">Rôles</a>. Ce droit comprend les images : qui l'a ajoute des images à la bibliothèque et les remplace. <strong>Gérer la bibliothèque de documents</strong> est un autre droit : il concerne les liens de la bibliothèque de documents et n'ouvre pas l'éditeur de rapports.</p>
 <blockquote class="warn"><p><strong>Attention</strong> Les termes d'une conception ne sont pas un conseil juridique. L'apparence et la traduction ne suffisent pas à établir la conformité légale ni à satisfaire une obligation de facturation électronique. Ce qu'une facture doit mentionner se décide sous <a href="fr.html">Votre identité légale</a>, et se confirme avec votre expert-comptable.</p>
 </blockquote>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="fr.html">L'éditeur de rapports</a> · <a href="fr.html">Modèles prêts à l'emploi</a> · <a href="fr.html#user.money.reports.languages">Une conception par langue</a></p>
@@ -3237,6 +3241,8 @@
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>L'échange de conceptions est une fonction (<strong>Exporter et importer les maquettes</strong>), parmi les fonctions de rapports de <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/features">Fonctionnalités</a>. Activez-la d'abord.</li>
+<li>Une maquette positionnée a son propre fichier : <strong>Exporter le XML</strong> et <strong>Importer un XML</strong>. Sans maquette propre, un document donne sa lettre standard comme point de départ. Le fichier revient exactement comme il a été écrit, avec ses boucles et ses conditions. Une maquette illisible est refusée, et l'app nomme l'endroit de l'erreur.</li>
+<li>Un fichier de maquette, en JSON comme en XML, nomme sa langue. Quand ce n'est pas la langue à l'écran, l'application pose une seule question, ouvre cette langue et y importe le fichier. Une langue que l'éditeur ne propose pas est refusée. Le fichier JSON contient aussi le bandeau en haut de la page 2.</li>
 <li>L'outil a besoin du code source de l'app ; il est destiné à la personne qui fait tourner votre installation, pas à un usage quotidien.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="fr.html">L'éditeur de rapports</a> · <a href="fr.html">Le modèle PDF de facture</a></p>

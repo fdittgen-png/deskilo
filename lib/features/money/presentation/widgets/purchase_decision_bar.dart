@@ -15,6 +15,7 @@ import '../../../../core/ui/open_modal.dart';
 import '../../application/purchase_bill_match.dart';
 import '../../application/saved_bill.dart';
 import '../../domain/purchase.dart';
+import '../../domain/purchase_status.dart';
 import '../../providers/purchase_approval_provider.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../../providers/purchase_providers.dart';
@@ -176,11 +177,29 @@ class PurchaseDecisionBar extends ConsumerWidget {
       Navigator.of(context).pop();
     }
     if (ok && !closeOnDecision) {
+      final held = approve && await _waitsForItsGoods(ref);
+      if (!context.mounted) return;
       final l10n = context.l10n;
       AppSnack.success(
         context,
-        approve ? l10n.purchasesApprovedDone : l10n.purchasesRejectedDone,
+        !approve
+            ? l10n.purchasesRejectedDone
+            : held
+            ? l10n.purchasesApprovedHeld
+            : l10n.purchasesApprovedDone,
       );
+    }
+  }
+
+  /// Whether the bill approved a moment ago may not be paid yet, because it differs from the goods accepted. An answer
+  /// that did not come says no: the page shows the state once it is read.
+  Future<bool> _waitsForItsGoods(WidgetRef ref) async {
+    try {
+      final now = await ref.read(purchaseDetailProvider((workspaceId: workspaceId, purchaseId: detail.summary.id)).future);
+      return billStateOf(now.summary, now.obligations).kind == BillStateKind.onHold;
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the approved bill was not read again', error: e, stackTrace: st);
+      return false;
     }
   }
 

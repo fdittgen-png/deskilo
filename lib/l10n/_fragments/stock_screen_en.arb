@@ -57,7 +57,15 @@
   "@stockEmptyFiltered": {
     "description": "#4161 empty result under filters"
   },
-  "stockMovementsEmpty": "No movements yet.",
+  "stockEmptyCount": "Enter what is on your shelves",
+  "@stockEmptyCount": {
+    "description": "Empty stock page: opens a new count, the way goods come in that lie on the shelf without a purchase"
+  },
+  "stockEmptyOrder": "New purchase order",
+  "@stockEmptyOrder": {
+    "description": "Empty stock page: opens a new order to a supplier"
+  },
+  "stockMovementsEmpty": "Every delivery, transfer, sale and correction of your goods will stand here.",
   "@stockMovementsEmpty": {
     "description": "#4161 no movements"
   },
@@ -101,7 +109,7 @@
   "@stockPlaceLoss": {
     "description": "#4812 a place of the server or the road, as the stock lists name it"
   },
-  "stockPlaceInTransit": "In transit",
+  "stockPlaceInTransit": "On the way",
   "@stockPlaceInTransit": {
     "description": "#4812 a place of the server or the road, as the stock lists name it"
   }

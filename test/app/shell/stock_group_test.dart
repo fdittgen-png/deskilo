@@ -3,21 +3,28 @@
 // #4299 -- the Stock group of the navigation, opened as a person does, on a
 // phone and on a desk: Items, Places and Stock settings (and the balances and
 // the movement log) are reached from the one group below Purchases, and each
-// lands on its own page. The balances, the movement log and the items are
-// there with the group's daily pages; the places and the stock settings wait
-// under Setup.
+// lands on its own page. One entry, "Stock", opens the balances and the
+// movement log, which are two tabs of one page; it and the items are there
+// with the group's daily pages; the places and the stock settings wait under
+// Setup. The movement log keeps its own address and its own search result.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/app/route_classes.dart' show placeOf;
+import 'package:deskilo/app/router.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
+import 'package:deskilo/features/search/presentation/search_palette.dart';
+import 'package:deskilo/features/stock/application/stock_view.dart';
 import 'package:deskilo/features/stock/presentation/stock_items_screen.dart';
 import 'package:deskilo/features/stock/presentation/stock_places_screen.dart';
+import 'package:deskilo/features/stock/presentation/stock_screen.dart';
 import 'package:deskilo/features/stock/presentation/stock_settings_screen.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -89,6 +96,21 @@ Future<void> _openEntry(WidgetTester tester, String key, Type screen, {required 
   expect(find.byType(screen), findsOneWidget, reason: key);
 }
 
+/// The tab the stock page shows, as its own control says it.
+StockTab _shownTab(WidgetTester tester) =>
+    tester.widget<SegmentedButton<StockTab>>(find.byKey(const ValueKey('stock-tabs'))).selected.single;
+
+/// Opens the search with its keys and types [words].
+Future<void> _search(WidgetTester tester, String words) async {
+  await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+  await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
+  await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+  await tester.pumpAndSettle();
+  await tester.enterText(find.byKey(const ValueKey('search-field')), words);
+  await tester.pump(searchDebounce);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   const manager = {
     WorkspacePermission.viewStock,
@@ -108,7 +130,6 @@ void main() {
 
       for (final (key, level) in [
         ('drawer-stock', 'stock'),
-        ('drawer-stock-movements', 'stock'),
         ('drawer-stock-items', 'stock'),
         ('drawer-stock-places', 'stock-setup'),
         ('drawer-stock-settings', 'stock-setup'),
@@ -116,9 +137,27 @@ void main() {
         expect(find.byKey(ValueKey(key)), findsOneWidget, reason: key);
         expect(menuPlaceOf(tester, key), level, reason: key);
       }
+      expect(find.byKey(const ValueKey('drawer-stock-movements')), findsNothing, reason: 'the movements are a tab of Stock');
       final purchases = tester.getTopLeft(_group('purchases')).dy;
       final stock = tester.getTopLeft(_group('stock')).dy;
       expect(stock, greaterThan(purchases), reason: 'Stock is below Purchases');
+    });
+
+    testWidgets('on a $name who may only look reaches both tabs from the one entry', (tester) async {
+      await _open(tester, size, held: const {WorkspacePermission.viewStock});
+      await _openEntry(tester, 'drawer-stock', StockScreen, phone: phone);
+      expect(_shownTab(tester), StockTab.onHand);
+
+      await tester.tap(find.descendant(of: find.byKey(const ValueKey('stock-tabs')), matching: find.text('Movements')));
+      await tester.pumpAndSettle();
+      expect(_shownTab(tester), StockTab.movements);
+    });
+
+    testWidgets('on a $name the address of the movements opens their tab', (tester) async {
+      await _open(tester, size, held: const {WorkspacePermission.viewStock});
+      ProviderScope.containerOf(tester.element(find.byType(DeskiloApp))).read(routerProvider).go('/stock/movements');
+      await tester.pumpAndSettle();
+      expect(_shownTab(tester), StockTab.movements);
     });
 
     for (final (key, screen) in [
@@ -132,6 +171,26 @@ void main() {
       });
     }
   }
+
+  test('both tabs and a movement stand on the entry Stock', () {
+    for (final path in ['/stock', '/stock/movements', '/stock/movements/m-1']) {
+      expect(placeOf(path), 'drawer-stock', reason: path);
+    }
+  });
+
+  testWidgets('the search still finds the movements by their name', (tester) async {
+    await _open(tester, const Size(1440, 900), held: const {WorkspacePermission.viewStock});
+    await _search(tester, 'Movements');
+    await tester.tap(find.byKey(const ValueKey('search-result-page:drawer-stock-movements')));
+    await tester.pumpAndSettle();
+    expect(_shownTab(tester), StockTab.movements);
+  });
+
+  testWidgets('the search offers no movements to who may not read the stock', (tester) async {
+    await _open(tester, const Size(1440, 900), held: const {WorkspacePermission.managePurchases});
+    await _search(tester, 'Movements');
+    expect(find.byKey(const ValueKey('search-result-page:drawer-stock-movements')), findsNothing);
+  });
 
   testWidgets('a person who may only look finds the pages but not the settings', (tester) async {
     await _open(tester, const Size(390, 844), held: const {WorkspacePermission.viewStock});

@@ -62,6 +62,14 @@ void main() {
           InvoicePdfTemplate.placeholders);
     });
 
+    test('its help names every band that is read back, the strip of page 2 too', () {
+      final json = jsonDecode(_file()) as Map<String, dynamic>;
+      final summary = (json['howToEdit'] as Map<String, dynamic>)['summary'] as String;
+      for (final band in (json['design'] as Map<String, dynamic>).keys) {
+        expect(summary, contains('"$band"'));
+      }
+    });
+
     test('it reads as source: indented, newline-terminated', () {
       final content = _file();
       expect(content.endsWith('\n'), isTrue);
@@ -75,7 +83,7 @@ void main() {
       final parsed = parseReportDesignFile(first, expectedKind: _invoice);
       final second = buildReportDesignFile(
         kind: _invoice,
-        language: parsed.language,
+        language: parsed.language!,
         workspaceName: 'My Space',
         bands: parsed.bands,
         exportedAt: DateTime.utc(2026, 9, 4, 12),

@@ -45,7 +45,8 @@ class SupabaseReportTemplateRepository implements ReportTemplateRepository {
   Future<List<String>> listReportImages(String workspaceId) async {
     // #488 — the report-image library lives beside the level backgrounds
     // in the private floor-plans bucket; the 0036 RLS (first path
-    // segment = workspace) covers it member-read / owner-write.
+    // segment = workspace) covers it member-read / owner-write, and who may
+    // design the documents writes in this folder too (1351).
     final entries = await _client.storage
         .from(ServerBucket.floorPlans)
         .list(path: '$workspaceId/report');
@@ -74,13 +75,16 @@ class SupabaseReportTemplateRepository implements ReportTemplateRepository {
     required List<int> bytes,
     required String contentType,
   }) async {
-    await _client.storage
-        .from(ServerBucket.floorPlans)
-        .uploadBinary(
-          '$workspaceId/report/$name',
-          Uint8List.fromList(bytes),
-          fileOptions: FileOptions(contentType: contentType, upsert: true),
-        );
+    await writeReportImage(
+      name,
+      () => _client.storage
+          .from(ServerBucket.floorPlans)
+          .uploadBinary(
+            '$workspaceId/report/$name',
+            Uint8List.fromList(bytes),
+            fileOptions: FileOptions(contentType: contentType, upsert: true),
+          ),
+    );
   }
 
   @override

@@ -87,10 +87,6 @@
   "@stockItemAttentionNoPrice": {
     "description": "#4480 Stock items: the badge on an item's row and page for something the item needs"
   },
-  "stockItemAttentionNoPlace": "No place",
-  "@stockItemAttentionNoPlace": {
-    "description": "#4480 Stock items: the badge on an item's row and page for something the item needs"
-  },
   "stockItemFilterAll": "All items",
   "@stockItemFilterAll": {
     "description": "#4480 Stock items: a filter chip above the list"
@@ -99,7 +95,7 @@
   "@stockItemFilterNoHome": {
     "description": "#4480 Stock items: a filter chip above the list"
   },
-  "stockItemsSelectHint": "Select an item to act on it",
+  "stockItemsSelectHint": "Tick an item to act on it",
   "@stockItemsSelectHint": {
     "description": "#4483 the desk's toolbar above the items grid while no row is selected: how to act on an item"
   }

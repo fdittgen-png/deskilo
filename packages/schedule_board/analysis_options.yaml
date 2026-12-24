@@ -1,0 +1,22 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+formatter:
+  page_width: 120
+
+linter:
+  rules:
+    - avoid_print
+    - unawaited_futures
+    - only_throw_errors
+    - avoid_catches_without_on_clauses
+    - empty_catches
+    - prefer_const_constructors
+    - require_trailing_commas

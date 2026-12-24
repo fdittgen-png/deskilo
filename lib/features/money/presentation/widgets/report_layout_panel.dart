@@ -13,6 +13,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
 
+/// The card that says which engine draws the open document and holds the actions of its layout.
 class ReportLayoutPanel extends StatelessWidget {
   const ReportLayoutPanel({
     super.key,
@@ -20,16 +21,21 @@ class ReportLayoutPanel extends StatelessWidget {
     required this.onExport,
     required this.onImport,
     required this.onRemove,
-    this.onPreview,
     this.busy = false,
+    this.inherited = false,
   });
 
   /// Whether this kind is currently drawn by a positioned layout.
   final bool hasLayout;
-  final VoidCallback onExport;
+
+  /// Whether that layout is the one of the default language, because the language that is edited has none of its own. There
+  /// is nothing to remove here then, and the panel says whose layout it is.
+  final bool inherited;
+
+  /// Null for a document that has neither a layout nor a standard letter: there is no file to give, so no button.
+  final VoidCallback? onExport;
   final VoidCallback onImport;
   final VoidCallback onRemove;
-  final VoidCallback? onPreview;
   final bool busy;
 
   @override
@@ -74,31 +80,33 @@ class ReportLayoutPanel extends StatelessWidget {
                 style: theme.textTheme.bodySmall,
               ),
             ),
+            if (inherited) ...[
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                key: const ValueKey('report-layout-inherited'),
+                l10n.reportLayoutInherited,
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
             const SizedBox(height: AppSpacing.sm),
             Wrap(
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.xs,
               children: [
-                OutlinedButton.icon(
-                  key: const ValueKey('report-layout-export'),
-                  onPressed: busy ? null : onExport,
-                  icon: const Icon(Icons.upload_file_outlined),
-                  label: Text(l10n.reportLayoutExport),
-                ),
+                if (onExport != null)
+                  OutlinedButton.icon(
+                    key: const ValueKey('report-layout-export'),
+                    onPressed: busy ? null : onExport,
+                    icon: const Icon(Icons.upload_file_outlined),
+                    label: Text(l10n.reportLayoutExport),
+                  ),
                 OutlinedButton.icon(
                   key: const ValueKey('report-layout-import'),
                   onPressed: busy ? null : onImport,
                   icon: const Icon(Icons.download_outlined),
                   label: Text(l10n.reportLayoutImport),
                 ),
-                if (hasLayout && onPreview != null)
-                  OutlinedButton.icon(
-                    key: const ValueKey('report-layout-preview'),
-                    onPressed: busy ? null : onPreview,
-                    icon: const Icon(Icons.preview_outlined),
-                    label: Text(l10n.reportLayoutPreview),
-                  ),
-                if (hasLayout)
+                if (hasLayout && !inherited)
                   TextButton.icon(
                     key: const ValueKey('report-layout-remove'),
                     onPressed: busy ? null : onRemove,

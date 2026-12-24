@@ -6,6 +6,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/i18n/app_format.dart' show AppFormat;
+import '../../../core/i18n/stock_quantity_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/workspace_event.dart';
 
@@ -17,7 +18,7 @@ String _quantity(AppLocalizations l10n, Object? text, String unit) {
   final step = BigInt.from(10).pow(6 - AppFormat.shownDecimals);
   final magnitude = (parsed.micro.abs() + step ~/ BigInt.two) ~/ step * step;
   final shown = ExactQuantity.fromMicro(parsed.micro.isNegative ? -magnitude : magnitude);
-  return l10n.stockQuantityWithUnit(shown.text, unit);
+  return stockQuantityText(l10n, shown, shown.text, unit);
 }
 
 /// The line of a `stock_low` [event]; [names] carries `item:`, `unit:` and `place:` keys.

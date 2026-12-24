@@ -18,7 +18,8 @@ class MoneyAttentionBody extends ConsumerWidget {
     final words = context.l10n;
     final count = enabled ? ref.watch(workspaceAttentionProvider).money : 0;
     return Column(children: [
-      if (enabled) ListTile(key: const ValueKey('money-alerts'),
+      // A Material of its own: while the page comes in, the transition lays a coloured box behind it.
+      if (enabled) Material(type: MaterialType.transparency, child: ListTile(key: const ValueKey('money-alerts'),
         leading: count > 0 ? Badge.count(count: count, maxCount: 99,
           child: const Icon(Icons.notifications_outlined)) : const Icon(Icons.notifications_outlined),
         title: Text(words.uxFinanceAlerts), trailing: const Icon(Icons.chevron_right),
@@ -28,7 +29,7 @@ class MoneyAttentionBody extends ConsumerWidget {
             action: () => ref.read(notificationFilterProvider.notifier).showFinance())) { return; }
           if (!context.mounted) return;
           context.go(Routes.events);
-        }),
+        })),
       Expanded(child: child),
     ]);
   }

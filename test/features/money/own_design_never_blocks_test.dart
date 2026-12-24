@@ -67,7 +67,7 @@ void main() {
     expect(text, allOf(contains('INV-2026-0042'), contains('Desk')));
     expect(designFallbacks.take(), isTrue);
     final traced = TraceLogger.instance.entries.map((entry) => entry.message);
-    expect(traced, contains(allOf(contains('INV-2026-0042'), contains('is taller than a page'), contains('tooTall'))));
+    expect(traced, contains(allOf(contains('INV-2026-0042'), contains('body/row[1]'), contains('tooTall'))));
   });
 
   testWidgets('a proforma that has no number yet is traced by its month, without the customer\'s name', (tester) async {
