@@ -2988,7 +2988,7 @@ You have the supplier's paper in front of you and want to record what it charges
 **Good to know**
 
 - **What the app proposes.** The VAT rate, the deductible share and the purpose come from the order, the item, this supplier's last bill or the category. What you choose yourself stays, even when you change something else afterwards. For a supplier abroad only the order or an earlier bill proposes a rate; otherwise choose it yourself.
-- **What is deducted.** The sentence under a line names its rate, its VAT and how much of that VAT is deductible. A bill whose line has no VAT rate deducts nothing until its VAT is stated.
+- **What is deducted.** The sentence under a line names its rate, its VAT and how much of that VAT is deductible. A bill whose line has no VAT rate deducts nothing until its VAT is stated: see [Bills missing from the VAT return](#bills-missing-from-the-vat-return).
 - **More about this line** also holds the **Tax included**, for a paper that differs by a cent, the **Description**, the **Item bought** with its quantity and unit, and **Where the cost belongs**. The last two are there when the business uses them.
 - **The order.** The amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Lines you typed before stay beside those of the order: remove what would be charged twice. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity**.
 - **The due date** is worked out from the invoice date and the payment term of the supplier, or else the usual term of the business. A day you enter yourself stays.
@@ -7777,6 +7777,7 @@ You want the VAT of a period computed from your invoices and payments, ready to 
 
 **Good to know**
 
+- **Bills can be missing from a return.** The return names each one, and filing asks you first: see [Bills missing from the VAT return](#bills-missing-from-the-vat-return).
 - It exists only under the VAT-registered regime. The note at the top says when the period's VAT falls due.
 - The server computes the figures, from the invoices, the payments recorded one by one and each invoice's tax point. Each rate is split by category: standard, reverse charge, exempt and zero-rated stay apart. Settlements are left out; their payment counts for the invoices they regroup.
 - A return goes **Draft** → **Prepared** → **Filed**. Preparing again replaces the figures; once filed, nothing changes it. If an invoice or a payment of the period changed since you prepared it, the app refuses to mark it filed until you prepare it again.
@@ -7789,6 +7790,34 @@ You want the VAT of a period computed from your invoices and payments, ready to 
 - It is a filing aid, not tax advice. Verify it against your accounting before filing.
 
 **See also:** [When VAT falls due](#when-vat-falls-due) · [Accounting exports](#accounting-exports)
+
+<!-- anchor: user.money.vat.left-out -->
+### Bills missing from the VAT return
+
+**Audience:** Administrator · Owner
+
+You want every approved supplier bill to count in the VAT return. DesKilo leaves a bill out while its VAT is not certain, names it, and lets you state what is missing.
+
+**Steps**
+
+1. Open [VAT declaration](https://fdittgen-png.github.io/deskilo/#/vat-declarations) and tap **Open the return**. Above the boxes stands, for example: "1 bill is not in this return: VAT €444.00". Below it is each bill with its supplier, its number and the reason.
+2. Tap **State the VAT to deduct** beside the bill.
+3. Check the VAT rate, the VAT and the **Deductible share (%)** of each line, and switch on **Service bought** where the line is one. If the bill has no date, enter the **Date on the document**.
+4. Tap **Save**. The bill leaves the list.
+5. If the return was already prepared, tap **Prepare** again, so that its figures include the bill.
+
+**Good to know**
+
+- **Why a bill is left out.** It has VAT, but one of these is missing or wrong: "No VAT rate is stated.", "The deductible share is not stated." or "The VAT does not match its rate." These you repair here. If the exchange rate is missing, or deducting VAT is switched off for the business, stating the VAT does not help, and no button is offered.
+- **A bill without a date is counted**, on the day it was approved. It is named by itself, so that you can enter the date on the paper.
+- **Where else you find it.** **State the VAT to deduct** also stands on the bill's page and in **Purchases**. In the table on a large screen the bill has a mark beside its supplier, and the button is in its row. The list of missing bills also appears under [Does the period add up?](#does-the-period-add-up) once you have checked the period.
+- **Who may do it.** Whoever has the right **Approve expenses**. Everybody else reads what is missing and who can state it. If you submitted the bill yourself, another person who may approve states its VAT; the app names who can.
+- **What is paid and owed stays as it is.** Only the VAT is stated. The amount of the bill does not change.
+- **Before filing, the app asks.** While a bill is missing, or the list could not be read, **Mark as filed**, the filing file and **Submit through MTD** ask first. **Cancel** files nothing. **File all the same** goes on without the missing bills.
+- **A bill of a period already filed** stays on the list of later returns until its VAT is stated. The next return you prepare then carries it as a correction.
+- A business that charges no VAT deducts none: its bills ask for nothing.
+
+**See also:** [Preparing the VAT return](#preparing-the-vat-return) · [Fill in a supplier bill](#fill-in-a-supplier-bill)
 
 <!-- anchor: user.money.einvoice.overview -->
 ### The e-invoicing platform
