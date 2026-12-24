@@ -3,7 +3,7 @@
 -- later read, and such a draft has no total. What is typed wrong is refused as before. An unfinished draft goes to nobody:
 -- sending, confirming and every conversion refuse it with DKQ06 and the names. Rolled back.
 begin;
-select plan(54);
+select plan(68);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00054440' || lpad(n::text, 4, '0'))::uuid;
@@ -47,7 +47,13 @@ update public.profiles set display_name = 'Ana Martin', company = 'Martin SAS', 
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, active, valid_from)
 values (pg_temp.u(301), pg_temp.u(101), 'Normal 20 %', 20, 'S', true, true, '2000-01-01');
 insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable) values
-  (pg_temp.u(401), pg_temp.u(101), 'Mugs', 1000, true, 'piece', 'none', true);
+  (pg_temp.u(401), pg_temp.u(101), 'Mugs', 1000, true, 'piece', 'none', true),
+  (pg_temp.u(402), pg_temp.u(101), 'Shirts', 1000, true, 'piece', 'none', true),
+  (pg_temp.u(403), pg_temp.u(101), 'Caps', 800, true, 'piece', 'none', true);
+-- the shirts cost by their size, the caps cost the same in every colour
+insert into public.item_variants (id, workspace_id, item_id, canonical, price_cents) values
+  (pg_temp.u(501), pg_temp.u(101), pg_temp.u(402), 'size:xl', 1200), (pg_temp.u(502), pg_temp.u(101), pg_temp.u(402), 'size:m', null),
+  (pg_temp.u(503), pg_temp.u(101), pg_temp.u(403), 'color:red', null);
 delete from public.validation_policies where workspace_id = pg_temp.u(101);
 
 -- the business's day, which a signed-in member may not ask for directly
@@ -125,6 +131,41 @@ select is(pg_temp.missing(current_setting('t.nounit')), 'line_1_unit_price,line_
 select is(pg_temp.missing(pg_temp.quote(jsonb_build_array(pg_temp.l(jsonb_build_object(
     'supply', 'goods', 'item_id', pg_temp.u(401), 'unit_price', '', 'price_source', 'list'))))), 'nothing',
   'with its unit the item takes its configured price, as before');
+
+-- ── an item that has variants, and none chosen yet ──
+create function pg_temp.item(p_item int, p_other jsonb default '{}') returns jsonb language sql as $$
+  select jsonb_build_array(pg_temp.l(jsonb_build_object('supply', 'goods', 'item_id', pg_temp.u(p_item), 'unit_price', '',
+                                                        'price_source', 'list') || p_other))
+$$;
+do $$ begin perform set_config('t.v', pg_temp.quote(pg_temp.item(402, '{"unit_price": "10", "price_source": "manual"}')), false);
+  perform set_config('t.vq', coalesce(case when current_setting('t.v') like '{%' then current_setting('t.v')::jsonb ->> 'quote_id' end,
+    pg_temp.u(999)::text), false); end $$;
+select is(pg_temp.missing(current_setting('t.v')), 'line_1_variant', 'a quote is saved before the variant is chosen, and names it');
+select is(pg_temp.read('customer_quote_v1', 't.vq') #> '{revisions,0,missing}', '["line_1_variant"]'::jsonb, 'read again, it still does');
+select is(pg_temp.call('send_customer_quote_v1(%s, %s, 1, 1)::text', 't.vq'), 'ERR DKQ06 line_1_variant', 'it is not sent so');
+select is(pg_temp.call('create_order_from_quote_v1(%s, %s)::text', 't.vq'), 'ERR DKQ06 line_1_variant', 'and becomes no order');
+select is(pg_temp.call('prepare_quote_conversion_v1(%s, %s, pg_temp.today(), pg_temp.today() + 30)::text', 't.vq'), 'ERR DKQ06 line_1_variant',
+  'nor an invoice');
+select is(pg_temp.missing(pg_temp.quote(pg_temp.item(402))), 'line_1_unit_price,line_1_variant',
+  'variants that cost differently: no price is put in before one is chosen');
+select is(pg_temp.missing(pg_temp.quote(pg_temp.item(403))), 'line_1_variant', 'one price for all: the line has it before the variant is chosen');
+do $$ begin perform set_config('t.v2', pg_temp.quote(pg_temp.item(402, jsonb_build_object('variant_id', pg_temp.u(501))),
+  current_setting('t.vq'), 1), false); end $$;
+select is(pg_temp.missing(current_setting('t.v2')) || ' ' || (pg_temp.read('customer_quote_v1', 't.vq') #>> '{revisions,0,lines,0,unit_price}'),
+  'nothing 12', 'with its variant chosen the line takes the variant''s price');
+select is(pg_temp.call('send_customer_quote_v1(%s, %s, 1, 2)::text', 't.vq') like '{%', true, 'and the quote is sent');
+select is(pg_temp.quote(pg_temp.item(402, jsonb_build_object('variant_id', pg_temp.u(503)))), 'ERR DKQ06 line_1_variant',
+  'a variant of another item is typed wrong and refused');
+do $$ begin perform set_config('t.v', pg_temp.ord(pg_temp.item(402)), false);
+  perform set_config('t.vo', coalesce(case when current_setting('t.v') like '{%' then current_setting('t.v')::jsonb ->> 'order_id' end,
+    pg_temp.u(999)::text), false); end $$;
+select is(pg_temp.missing(current_setting('t.v')), 'line_1_unit_price,line_1_variant', 'an order waits for its variant as well');
+select is(pg_temp.call('confirm_customer_order_v1(%s, %s, 1, 1)::text', 't.vo'), 'ERR DKQ06 line_1_unit_price,line_1_variant', 'and is not confirmed so');
+select is(pg_temp.call('prepare_order_invoice_v1(%s, %s, pg_temp.today(), pg_temp.today() + 30)::text', 't.vo'),
+  'ERR DKQ06 line_1_unit_price,line_1_variant', 'nor invoiced');
+select is(pg_temp.run_as(1, format('select public.save_standalone_invoice_draft_v1(%L, null, null, %L, null, null, '''', '''', %L::jsonb)::text',
+    pg_temp.u(101), pg_temp.u(203), pg_temp.item(402, '{"unit_price": "10"}'))), 'ERR DKI01 line_1_variant',
+  'an invoice draft still asks for the variant at once');
 
 -- ── what is typed wrong is refused as before ──
 select is(pg_temp.quote(jsonb_build_array(pg_temp.l('{"unit_price": "12a"}'))), 'ERR DKQ06 line_1_unit_price', 'a letter in a price');

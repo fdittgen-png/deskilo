@@ -35,7 +35,7 @@ begin
     return jsonb_build_object('invoice_id', v_done.invoice_id, 'number', v_inv.number, 'replayed', true);
   end if;
   if v_o.status = 'draft' then
-    perform public.document_lines_complete((select r.lines from public.customer_order_revisions r
+    perform public.document_lines_complete(p_workspace_id, (select r.lines from public.customer_order_revisions r
                                              where r.order_id = v_o.id and r.status = 'draft'));
   end if;
   if v_o.status <> 'confirmed' then

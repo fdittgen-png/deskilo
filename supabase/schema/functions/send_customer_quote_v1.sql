@@ -34,7 +34,7 @@ begin
   if v_rev.valid_until < public.workspace_today(p_workspace_id) then
     raise exception 'the offer is already past its validity' using errcode = 'DKQ04';
   end if;
-  perform public.document_lines_complete(v_rev.lines);
+  perform public.document_lines_complete(p_workspace_id, v_rev.lines);
   perform public.document_prices_current(p_workspace_id, v_q.subject_member_id, v_rev.lines, v_rev.issued_on, null, null, null);
   v_dry := public.customer_quote_dry_run(p_workspace_id, v_actor, v_q.subject_member_id,
                                          v_rev.lines, v_rev.issued_on);

@@ -1,13 +1,14 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (two functions are new; the others take the same parameters and answer the same keys and one more, missing. An app of the last
+-- (three functions are new; the others take the same parameters and answer the same keys and one more, missing. An app of the last
 --  release that sends complete lines gets what it gets today, and reads what an unfinished line lacks as empty)
 --
 -- A draft of a quote or an order may be unfinished.
 --
 --   * What is left out (the text, the quantity, the price, the unit, the item of a goods line, every line) is stored as absent.
---     What is typed wrong is refused as before, with DKQ06 and the field's name. Nothing is filled in by a guess.
+--     What is typed wrong is refused as before, with DKQ06 and the field's name. Nothing is filled in by a guess. An item with
+--     variants and none chosen is left out too; where they have prices of their own there is no price until one is chosen.
 --   * document_lines_missing names what the stored lines lack, by the names a refusal uses. It is never stored: both saves and
 --     every read of a quote and an order answer it as missing.
 --   * document_lines_complete refuses an unfinished document. Sending and confirming ask it, since the save no longer does,
@@ -27,34 +28,48 @@ revoke execute on function pg_temp.anchor_replace(text, text, text) from public,
 
 -- ── what a draft lacks ──────────────────────────────────────────────────────────────────────────────────────────────
 
+-- the goods lines whose item has variants to choose from and none is chosen, each as line_1_variant; an invoice asks it too
+create function public.document_lines_variants_open(p_workspace_id uuid, p_lines jsonb)
+returns text[] language sql stable set search_path = public as $$
+  select coalesce(array_agg('line_' || t.i || '_variant' order by t.i), '{}'::text[])
+    from jsonb_array_elements(case when jsonb_typeof(p_lines) = 'array' then p_lines else '[]'::jsonb end) with ordinality t(e, i)
+   where jsonb_typeof(t.e) = 'object' and t.e ->> 'supply' = 'goods' and nullif(t.e ->> 'variant_id', '') is null
+     -- compared as text: the lines of an invoice may still hold an item id that is none
+     and exists (select 1 from public.item_variants x
+                  where x.workspace_id = p_workspace_id and x.item_id::text = lower(t.e ->> 'item_id') and x.active);
+$$;
+revoke execute on function public.document_lines_variants_open(uuid, jsonb) from public, anon, authenticated;
+
 -- the parts the stored lines lack, each by its line's place and its name (line_1_unit_price), or lines when there is none
-create function public.document_lines_missing(p_lines jsonb)
-returns text[] language sql immutable set search_path = public as $$
+create function public.document_lines_missing(p_workspace_id uuid, p_lines jsonb)
+returns text[] language sql stable set search_path = public as $$
   select case when jsonb_typeof(p_lines) is distinct from 'array' or jsonb_array_length(p_lines) = 0 then array['lines']
     else (select coalesce(array_agg('line_' || t.i || '_' || part.name order by t.i, part.pos), '{}'::text[])
             from jsonb_array_elements(p_lines) with ordinality t(e, i)
+           cross join (select public.document_lines_variants_open(p_workspace_id, p_lines) as names) open
            cross join lateral (values
              (1, 'description', t.e ->> 'description' is null),
              (2, 'quantity', t.e ->> 'quantity' is null),
              (3, 'unit_price', t.e ->> 'unit_price' is null),
              (4, 'item', t.e ->> 'supply' = 'goods' and t.e ->> 'item_id' is null),
-             (5, 'unit', t.e #>> '{unit,code}' is null)) part(pos, name, absent)
+             (5, 'variant', 'line_' || t.i || '_variant' = any (open.names)),
+             (6, 'unit', t.e #>> '{unit,code}' is null)) part(pos, name, absent)
            where part.absent) end;
 $$;
-revoke execute on function public.document_lines_missing(jsonb) from public, anon, authenticated;
+revoke execute on function public.document_lines_missing(uuid, jsonb) from public, anon, authenticated;
 
 -- refuses the lines of a document that is not finished, naming every part it lacks
-create function public.document_lines_complete(p_lines jsonb)
-returns void language plpgsql immutable set search_path = public as $$
+create function public.document_lines_complete(p_workspace_id uuid, p_lines jsonb)
+returns void language plpgsql stable set search_path = public as $$
 declare
-  v_missing constant text[] := public.document_lines_missing(p_lines);
+  v_missing constant text[] := public.document_lines_missing(p_workspace_id, p_lines);
 begin
   if cardinality(v_missing) > 0 then
     raise exception 'the document is not complete' using errcode = 'DKQ06', detail = array_to_string(v_missing, ',');
   end if;
 end;
 $$;
-revoke execute on function public.document_lines_complete(jsonb) from public, anon, authenticated;
+revoke execute on function public.document_lines_complete(uuid, jsonb) from public, anon, authenticated;
 
 -- one line as it is stored: its parts checked and written in one way, a part left out kept as absent
 -- restates 1271: 19 of 96 lines change
@@ -233,6 +248,53 @@ begin
 end
 $function$;
 
+-- ── an item with variants and none chosen ───────────────────────────────────────────────────────────────────────────
+
+-- a variant chosen is checked here as before; whether one is still to be chosen is asked in one place alone
+-- restates 1023: 2 places change
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.catalogue_service_lines_missing(uuid,jsonb,jsonb)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$    -- #4544: a goods line of an item of this business that has active variants names one of them$o$,
+    $n$    -- a variant a goods line names is one of its item's; one left open is named by document_lines_variants_open$n$);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$      if nullif(e ->> 'variant_id', '') is null then
+        if exists (select 1 from public.item_variants x
+                    where x.item_id = (e ->> 'item_id')::uuid and x.workspace_id = p_workspace_id and x.active) then
+          v_out := v_out || ('line_' || v_idx || '_variant');
+        end if;
+      elsif (e$o$,
+    $n$      if (e$n$);
+  if v_def is null then
+    raise exception '1344: an anchor in catalogue_service_lines_missing is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- an invoice still refuses an item whose variant is not chosen
+-- restates 1315: 2 places change
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.save_standalone_invoice_draft_v1(uuid,uuid,integer,uuid,date,date,text,text,jsonb)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, '[]'::jsonb);$o$,
+    $n$v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, '[]'::jsonb)
+             || public.document_lines_variants_open(p_workspace_id, v_lines);$n$);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, v_draft.lines);$o$,
+    $n$v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, v_draft.lines)
+             || public.document_lines_variants_open(p_workspace_id, v_lines);$n$);
+  if v_def is null then
+    raise exception '1344: an anchor in save_standalone_invoice_draft_v1 is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
 -- ── the saves and the reads name what is missing; what goes to a customer is complete ───────────────────────────────
 
 -- restates 1293: one place changes
@@ -243,7 +305,7 @@ begin
   v_def := pg_temp.anchor_replace(v_def,
     $o$'version', v_rev.draft_version);$o$,
     $n$'version', v_rev.draft_version,
-                            'missing', to_jsonb(public.document_lines_missing(v_rev.lines)));$n$);
+                            'missing', to_jsonb(public.document_lines_missing(p_workspace_id, v_rev.lines)));$n$);
   if v_def is null then
     raise exception '1344: an anchor in save_customer_quote_draft_v1 is not found exactly once' using errcode = 'P0001';
   end if;
@@ -259,11 +321,11 @@ begin
   v_def := pg_temp.anchor_replace(v_def,
     $o$'currency', public.customer_order_revision_currency(v_rev), 'replayed', true);$o$,
     $n$'currency', public.customer_order_revision_currency(v_rev), 'replayed', true,
-                                  'missing', to_jsonb(public.document_lines_missing(v_rev.lines)));$n$);
+                                  'missing', to_jsonb(public.document_lines_missing(p_workspace_id, v_rev.lines)));$n$);
   v_def := pg_temp.anchor_replace(v_def,
     $o$'currency', v_rev.header ->> 'currency');$o$,
     $n$'currency', v_rev.header ->> 'currency',
-                            'missing', to_jsonb(public.document_lines_missing(v_rev.lines)));$n$);
+                            'missing', to_jsonb(public.document_lines_missing(p_workspace_id, v_rev.lines)));$n$);
   if v_def is null then
     raise exception '1344: an anchor in save_customer_order_draft_v1 is not found exactly once' using errcode = 'P0001';
   end if;
@@ -279,7 +341,7 @@ begin
   v_def := pg_temp.anchor_replace(v_def,
     $o$        'totals', case when r.status = 'sent'$o$,
     $n$        -- what a draft still misses, by the names a refusal uses
-        'missing', case when r.status = 'draft' then to_jsonb(public.document_lines_missing(r.lines)) else '[]'::jsonb end,
+        'missing', case when r.status = 'draft' then to_jsonb(public.document_lines_missing(r.workspace_id, r.lines)) else '[]'::jsonb end,
         'totals', case when r.status = 'sent'$n$);
   if v_def is null then
     raise exception '1344: an anchor in customer_quote_json is not found exactly once' using errcode = 'P0001';
@@ -296,7 +358,7 @@ begin
   v_def := pg_temp.anchor_replace(v_def,
     $o$        'totals', case when r.status = 'confirmed'$o$,
     $n$        -- what a draft still misses, by the names a refusal uses
-        'missing', case when r.status = 'draft' then to_jsonb(public.document_lines_missing(r.lines)) else '[]'::jsonb end,
+        'missing', case when r.status = 'draft' then to_jsonb(public.document_lines_missing(r.workspace_id, r.lines)) else '[]'::jsonb end,
         'totals', case when r.status = 'confirmed'$n$);
   if v_def is null then
     raise exception '1344: an anchor in customer_order_json is not found exactly once' using errcode = 'P0001';
@@ -312,8 +374,12 @@ declare
 begin
   v_def := pg_temp.anchor_replace(v_def,
     $o$    if v_item is null then$o$,
-    $n$    -- an item is priced by its unit: while the unit is left out it has no configured price, and none is guessed
-    if v_item is null or (v_source <> 'manual' and v_line ->> 'supply' = 'goods' and v_line -> 'unit' is null) then$n$);
+    $n$    -- an item is priced by its unit, and by its variant where variants have prices of their own: while either is left
+    -- out it has no configured price, and none is guessed
+    if v_item is null or (v_source <> 'manual' and v_line ->> 'supply' = 'goods'
+         and (v_line -> 'unit' is null
+              or (v_line ->> 'variant_id' is null and exists (select 1 from public.item_variants x
+                    where x.item_id = v_item and x.workspace_id = p_workspace_id and x.active and x.price_cents is not null)))) then$n$);
   if v_def is null then
     raise exception '1344: an anchor in document_lines_priced is not found exactly once' using errcode = 'P0001';
   end if;
@@ -357,7 +423,7 @@ begin
   if v_rev.valid_until < public.workspace_today(p_workspace_id) then
     raise exception 'the offer is already past its validity' using errcode = 'DKQ04';
   end if;
-  perform public.document_lines_complete(v_rev.lines);
+  perform public.document_lines_complete(p_workspace_id, v_rev.lines);
   perform public.document_prices_current(p_workspace_id, v_q.subject_member_id, v_rev.lines, v_rev.issued_on, null, null, null);
   v_dry := public.customer_quote_dry_run(p_workspace_id, v_actor, v_q.subject_member_id,
                                          v_rev.lines, v_rev.issued_on);
@@ -400,7 +466,7 @@ declare
 begin
   v_def := pg_temp.anchor_replace(v_def,
     $o$  if v_o.order_type = 'return' then$o$,
-    $n$  perform public.document_lines_complete(v_rev.lines);
+    $n$  perform public.document_lines_complete(p_workspace_id, v_rev.lines);
   if v_o.order_type = 'return' then$n$);
   if v_def is null then
     raise exception '1344: an anchor in confirm_customer_order_v1 is not found exactly once' using errcode = 'P0001';
@@ -417,7 +483,7 @@ begin
   v_def := pg_temp.anchor_replace(v_def,
     $o$  if v_q.status <> 'accepted' then$o$,
     $n$  if v_q.status = 'draft' then
-    perform public.document_lines_complete((select r.lines from public.customer_quote_revisions r
+    perform public.document_lines_complete(p_workspace_id, (select r.lines from public.customer_quote_revisions r
                                              where r.quote_id = v_q.id and r.status = 'draft'));
   end if;
   if v_q.status <> 'accepted' then$n$);
@@ -450,7 +516,7 @@ begin
     raise exception 'this quote was already converted' using errcode = 'DKQ03';
   end if;
   if v_q.status = 'draft' then
-    perform public.document_lines_complete((select r.lines from public.customer_quote_revisions r
+    perform public.document_lines_complete(p_workspace_id, (select r.lines from public.customer_quote_revisions r
                                              where r.quote_id = v_q.id and r.status = 'draft'));
   end if;
   if v_q.status <> 'accepted' then
@@ -510,7 +576,7 @@ begin
   v_def := pg_temp.anchor_replace(v_def,
     $o$  if v_q.status <> 'accepted' then$o$,
     $n$  if v_q.status = 'draft' then
-    perform public.document_lines_complete((select r.lines from public.customer_quote_revisions r
+    perform public.document_lines_complete(p_workspace_id, (select r.lines from public.customer_quote_revisions r
                                              where r.quote_id = v_q.id and r.status = 'draft'));
   end if;
   if v_q.status <> 'accepted' then$n$);
@@ -547,7 +613,7 @@ begin
     raise exception 'this order was already invoiced' using errcode = 'DKQ03';
   end if;
   if v_o.status = 'draft' then
-    perform public.document_lines_complete((select r.lines from public.customer_order_revisions r
+    perform public.document_lines_complete(p_workspace_id, (select r.lines from public.customer_order_revisions r
                                              where r.order_id = v_o.id and r.status = 'draft'));
   end if;
   if v_o.status <> 'confirmed' then
@@ -603,7 +669,7 @@ begin
   v_def := pg_temp.anchor_replace(v_def,
     $o$  if v_o.status <> 'confirmed' then$o$,
     $n$  if v_o.status = 'draft' then
-    perform public.document_lines_complete((select r.lines from public.customer_order_revisions r
+    perform public.document_lines_complete(p_workspace_id, (select r.lines from public.customer_order_revisions r
                                              where r.order_id = v_o.id and r.status = 'draft'));
   end if;
   if v_o.status <> 'confirmed' then$n$);

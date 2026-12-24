@@ -51,7 +51,7 @@ AS $function$
           then public.document_lines_accepted(o.workspace_id, r.lines, o.returns_order_id::text, o.id,
                                               public.customer_order_revision_currency(r)) else '[]'::jsonb end,
         -- what a draft still misses, by the names a refusal uses
-        'missing', case when r.status = 'draft' then to_jsonb(public.document_lines_missing(r.lines)) else '[]'::jsonb end,
+        'missing', case when r.status = 'draft' then to_jsonb(public.document_lines_missing(r.workspace_id, r.lines)) else '[]'::jsonb end,
         'totals', case when r.status = 'confirmed' then r.frozen -> 'totals' else null end,
         'content_digest', r.content_digest, 'confirmed_at', r.confirmed_at, 'superseded', r.superseded_at is not null)
         order by r.revision)

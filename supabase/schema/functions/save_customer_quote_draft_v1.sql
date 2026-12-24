@@ -106,6 +106,6 @@ begin
      where id = v_rev.id returning * into v_rev;
   end if;
   return jsonb_build_object('quote_id', v_q.id, 'revision', v_rev.revision, 'version', v_rev.draft_version,
-                            'missing', to_jsonb(public.document_lines_missing(v_rev.lines)));
+                            'missing', to_jsonb(public.document_lines_missing(p_workspace_id, v_rev.lines)));
 end
 $function$
