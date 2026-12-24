@@ -86677,11 +86677,23 @@ abstract class AppLocalizations {
   /// **'Nothing is in stock yet.'**
   String get stockEmpty;
 
+  /// Empty stock page: opens a new count, the way goods come in that lie on the shelf without a purchase
+  ///
+  /// In en, this message translates to:
+  /// **'Enter what is on your shelves'**
+  String get stockEmptyCount;
+
   /// #4161 empty result under filters
   ///
   /// In en, this message translates to:
   /// **'Nothing matches these filters.'**
   String get stockEmptyFiltered;
+
+  /// Empty stock page: opens a new order to a supplier
+  ///
+  /// In en, this message translates to:
+  /// **'New purchase order'**
+  String get stockEmptyOrder;
 
   /// #4161 the quantity and unit as entered
   ///
@@ -86892,12 +86904,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Low stock'**
   String get stockItemAttentionLow;
-
-  /// #4480 Stock items: the badge on an item's row and page for something the item needs
-  ///
-  /// In en, this message translates to:
-  /// **'No place'**
-  String get stockItemAttentionNoPlace;
 
   /// #4480 Stock items: the badge on an item's row and page for something the item needs
   ///
@@ -87172,7 +87178,7 @@ abstract class AppLocalizations {
   /// the stock pages and group (#4299)
   ///
   /// In en, this message translates to:
-  /// **'No items yet. An item is a service you keep in stock: choose Add an item.'**
+  /// **'No items yet. Add what you sell or keep in stock.'**
   String get stockItemsEmpty;
 
   /// the stock pages and group (#4299)
@@ -87184,7 +87190,7 @@ abstract class AppLocalizations {
   /// #4483 the desk's toolbar above the items grid while no row is selected: how to act on an item
   ///
   /// In en, this message translates to:
-  /// **'Select an item to act on it'**
+  /// **'Tick an item to act on it'**
   String get stockItemsSelectHint;
 
   /// the stock pages and group (#4299)
@@ -87556,7 +87562,7 @@ abstract class AppLocalizations {
   /// #4161 no movements
   ///
   /// In en, this message translates to:
-  /// **'No movements yet.'**
+  /// **'Every delivery, transfer, sale and correction of your goods will stand here.'**
   String get stockMovementsEmpty;
 
   /// #4161 an on-hand row with no lot
@@ -87598,7 +87604,7 @@ abstract class AppLocalizations {
   /// #4812 a place of the server or the road, as the stock lists name it
   ///
   /// In en, this message translates to:
-  /// **'In transit'**
+  /// **'On the way'**
   String get stockPlaceInTransit;
 
   /// #4169 the stock editors: a label or message
@@ -87624,6 +87630,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bin'**
   String get stockPlaceKindBin;
+
+  /// The kind of a storage place that this version of the app does not know, in the list of places
+  ///
+  /// In en, this message translates to:
+  /// **'Another kind of place'**
+  String get stockPlaceKindOther;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -88642,7 +88654,7 @@ abstract class AppLocalizations {
   /// #4293 the registry of the stock: a label or a message
   ///
   /// In en, this message translates to:
-  /// **'no home place'**
+  /// **'No home place'**
   String get stockRegistryNoHome;
 
   /// #4293 the registry of the stock: a label or a message

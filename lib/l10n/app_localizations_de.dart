@@ -56705,7 +56705,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEmpty => 'Es ist noch nichts auf Lager.';
 
   @override
+  String get stockEmptyCount => 'Eingeben, was in Ihren Regalen liegt';
+
+  @override
   String get stockEmptyFiltered => 'Zu diesen Filtern gibt es nichts.';
+
+  @override
+  String get stockEmptyOrder => 'Neue Bestellung';
 
   @override
   String get stockEnteredLabel => 'Erfasst';
@@ -56827,9 +56833,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemAttentionLow => 'Niedriger Bestand';
-
-  @override
-  String get stockItemAttentionNoPlace => 'Kein Lagerort';
 
   @override
   String get stockItemAttentionNoPrice => 'Kein Preis';
@@ -56982,7 +56985,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemsEmpty =>
-      'Noch keine Artikel. Ein Artikel ist eine Leistung, die Sie im Lager führen: Wählen Sie Artikel hinzufügen.';
+      'Noch keine Artikel. Fügen Sie hinzu, was Sie verkaufen oder auf Lager halten.';
 
   @override
   String get stockItemsIntro =>
@@ -56990,7 +56993,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemsSelectHint =>
-      'Wählen Sie einen Artikel aus, um ihn zu bearbeiten';
+      'Haken Sie einen Artikel an, um ihn zu bearbeiten';
 
   @override
   String get stockItemsTitle => 'Artikel';
@@ -57213,7 +57216,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockMovementTitle => 'Bewegung';
 
   @override
-  String get stockMovementsEmpty => 'Noch keine Bewegungen.';
+  String get stockMovementsEmpty =>
+      'Hier steht künftig jede Lieferung, jede Umlagerung, jeder Verkauf und jede Korrektur Ihrer Ware.';
 
   @override
   String get stockNoLot => 'Ohne Charge';
@@ -57248,6 +57252,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockPlaceKindBin => 'Fach';
+
+  @override
+  String get stockPlaceKindOther => 'Andere Art von Lagerort';
 
   @override
   String get stockPlaceKindShelf => 'Regal';
@@ -57931,7 +57938,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockRegistryMore => 'Mehr anzeigen';
 
   @override
-  String get stockRegistryNoHome => 'kein fester Lagerort';
+  String get stockRegistryNoHome => 'Kein fester Lagerort';
 
   @override
   String stockRegistryOnHand(String quantity) {

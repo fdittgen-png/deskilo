@@ -73422,9 +73422,17 @@
   "@stockEmpty": {
     "description": "#4161 empty stock, no filter"
   },
+  "stockEmptyCount": "Enter what is on your shelves",
+  "@stockEmptyCount": {
+    "description": "Empty stock page: opens a new count, the way goods come in that lie on the shelf without a purchase"
+  },
   "stockEmptyFiltered": "Nothing matches these filters.",
   "@stockEmptyFiltered": {
     "description": "#4161 empty result under filters"
+  },
+  "stockEmptyOrder": "New purchase order",
+  "@stockEmptyOrder": {
+    "description": "Empty stock page: opens a new order to a supplier"
   },
   "stockEnteredLabel": "Entered",
   "@stockEnteredLabel": {
@@ -73598,10 +73606,6 @@
   },
   "stockItemAttentionLow": "Low stock",
   "@stockItemAttentionLow": {
-    "description": "#4480 Stock items: the badge on an item's row and page for something the item needs"
-  },
-  "stockItemAttentionNoPlace": "No place",
-  "@stockItemAttentionNoPlace": {
     "description": "#4480 Stock items: the badge on an item's row and page for something the item needs"
   },
   "stockItemAttentionNoPrice": "No price",
@@ -73818,7 +73822,7 @@
   "@stockItemSeeWhere": {
     "description": "#4480 the page of one stock item: a line or a message"
   },
-  "stockItemsEmpty": "No items yet. An item is a service you keep in stock: choose Add an item.",
+  "stockItemsEmpty": "No items yet. Add what you sell or keep in stock.",
   "@stockItemsEmpty": {
     "description": "the stock pages and group (#4299)"
   },
@@ -73826,7 +73830,7 @@
   "@stockItemsIntro": {
     "description": "the stock pages and group (#4299)"
   },
-  "stockItemsSelectHint": "Select an item to act on it",
+  "stockItemsSelectHint": "Tick an item to act on it",
   "@stockItemsSelectHint": {
     "description": "#4483 the desk's toolbar above the items grid while no row is selected: how to act on an item"
   },
@@ -74135,7 +74139,7 @@
   "@stockMovementTitle": {
     "description": "#4161 the page of one movement"
   },
-  "stockMovementsEmpty": "No movements yet.",
+  "stockMovementsEmpty": "Every delivery, transfer, sale and correction of your goods will stand here.",
   "@stockMovementsEmpty": {
     "description": "#4161 no movements"
   },
@@ -74163,7 +74167,7 @@
   "@stockPlaceEditTitle": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockPlaceInTransit": "In transit",
+  "stockPlaceInTransit": "On the way",
   "@stockPlaceInTransit": {
     "description": "#4812 a place of the server or the road, as the stock lists name it"
   },
@@ -74182,6 +74186,10 @@
   "stockPlaceKindBin": "Bin",
   "@stockPlaceKindBin": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockPlaceKindOther": "Another kind of place",
+  "@stockPlaceKindOther": {
+    "description": "The kind of a storage place that this version of the app does not know, in the list of places"
   },
   "stockPlaceKindShelf": "Shelf",
   "@stockPlaceKindShelf": {
@@ -74974,7 +74982,7 @@
   "@stockRegistryMore": {
     "description": "#4293 the registry of the stock: a label or a message"
   },
-  "stockRegistryNoHome": "no home place",
+  "stockRegistryNoHome": "No home place",
   "@stockRegistryNoHome": {
     "description": "#4293 the registry of the stock: a label or a message"
   },

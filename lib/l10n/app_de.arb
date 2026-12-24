@@ -30662,7 +30662,9 @@
     "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Es ist noch nichts auf Lager.",
+  "stockEmptyCount": "Eingeben, was in Ihren Regalen liegt",
   "stockEmptyFiltered": "Zu diesen Filtern gibt es nichts.",
+  "stockEmptyOrder": "Neue Bestellung",
   "stockEnteredLabel": "Erfasst",
   "stockExpiryAny": "Alle",
   "@stockExpiryAny": {
@@ -30764,7 +30766,6 @@
   "stockItemAddOpenServices": "Leistungen öffnen",
   "stockItemAddTitle": "Artikel hinzufügen",
   "stockItemAttentionLow": "Niedriger Bestand",
-  "stockItemAttentionNoPlace": "Kein Lagerort",
   "stockItemAttentionNoPrice": "Kein Preis",
   "stockItemEditDetails": "Artikel bearbeiten",
   "stockItemEditGroup": "Gruppe ändern",
@@ -30810,7 +30811,7 @@
   "stockItemSectionSuppliers": "Lieferantenartikel",
   "stockItemSectionVariants": "Varianten",
   "stockItemSeeWhere": "Alle Orte ansehen",
-  "stockItemsEmpty": "Noch keine Artikel. Ein Artikel ist eine Leistung, die Sie im Lager führen: Wählen Sie Artikel hinzufügen.",
+  "stockItemsEmpty": "Noch keine Artikel. Fügen Sie hinzu, was Sie verkaufen oder auf Lager halten.",
   "@stockItemsEmpty": {
     "description": "the stock pages and group (#4299)"
   },
@@ -30818,7 +30819,7 @@
   "@stockItemsIntro": {
     "description": "the stock pages and group (#4299)"
   },
-  "stockItemsSelectHint": "Wählen Sie einen Artikel aus, um ihn zu bearbeiten",
+  "stockItemsSelectHint": "Haken Sie einen Artikel an, um ihn zu bearbeiten",
   "stockItemsTitle": "Artikel",
   "@stockItemsTitle": {
     "description": "the stock pages and group (#4299)"
@@ -31047,7 +31048,7 @@
   },
   "stockMovementNotFound": "Diese Bewegung gibt es nicht, oder Sie dürfen sie nicht sehen.",
   "stockMovementTitle": "Bewegung",
-  "stockMovementsEmpty": "Noch keine Bewegungen.",
+  "stockMovementsEmpty": "Hier steht künftig jede Lieferung, jede Umlagerung, jeder Verkauf und jede Korrektur Ihrer Ware.",
   "stockNoLot": "Ohne Charge",
   "stockOrderNothingInStock": "Von dieser Bestellung ist nichts im Lager.",
   "stockPlaceActive": "In Gebrauch",
@@ -31077,6 +31078,7 @@
   "@stockPlaceKindBin": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceKindOther": "Andere Art von Lagerort",
   "stockPlaceKindShelf": "Regal",
   "@stockPlaceKindShelf": {
     "description": "#4169 the stock editors: a label or message"
@@ -31623,7 +31625,7 @@
   "stockRegistryHomePlace": "Fester Lagerort",
   "stockRegistryHomeTitle": "Fester Lagerort von {item}",
   "stockRegistryMore": "Mehr anzeigen",
-  "stockRegistryNoHome": "kein fester Lagerort",
+  "stockRegistryNoHome": "Kein fester Lagerort",
   "stockRegistryOnHand": "{quantity} vorrätig",
   "stockRegistryPlaceFilter": "Lagerort",
   "stockRegistrySearch": "Artikel nach Name, Barcode oder Adresse suchen",

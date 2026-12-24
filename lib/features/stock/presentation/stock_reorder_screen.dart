@@ -10,7 +10,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
-import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/adaptive/window_class.dart';
@@ -23,6 +22,7 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_config.dart' show StockPlaceConfig, stockAddress;
 import '../domain/stock_reorder.dart';
 import '../providers/stock_providers.dart';
+import 'stock_place_text.dart';
 import 'stock_read_failed.dart';
 import 'stock_reorder_figures.dart';
 import 'stock_reorder_order_list.dart';
@@ -183,7 +183,7 @@ class _LowList extends ConsumerWidget {
                 [
                   l10n.stockReorderLowRow(
                     r.siteCode,
-                    l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(r.reorderPoint), r.unit),
+                    stockQuantityShown(context, r.reorderPoint, r.unit),
                   ),
                   ...stockFiguresLines(context, onHand: r.onHand, unit: r.unit, outlook: r.outlook),
                 ].join('\n'),
@@ -252,8 +252,8 @@ class _PointsList extends ConsumerWidget {
   final void Function(StockReorderPoint point)? onEdit;
 
   String _rule(BuildContext context, AppLocalizations l10n, StockReorderPoint p, String unit) {
-    if (p.targetQuantity != null) return l10n.stockReorderRuleTarget(l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(p.targetQuantity!), unit));
-    if (p.reorderQuantity != null) return l10n.stockReorderRuleQuantity(l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(p.reorderQuantity!), unit));
+    if (p.targetQuantity != null) return l10n.stockReorderRuleTarget(stockQuantityShown(context, p.targetQuantity!, unit));
+    if (p.reorderQuantity != null) return l10n.stockReorderRuleQuantity(stockQuantityShown(context, p.reorderQuantity!, unit));
     return l10n.stockReorderRuleNone;
   }
 
@@ -286,7 +286,7 @@ class _PointsList extends ConsumerWidget {
                     [
                       l10n.stockReorderPointRow(
                         site == null ? p.siteId : stockAddress(site, separator),
-                        l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(p.reorderPoint), unit),
+                        stockQuantityShown(context, p.reorderPoint, unit),
                         _rule(context, l10n, p, unit),
                       ),
                       if (!p.active) l10n.stockReorderPointInactive,

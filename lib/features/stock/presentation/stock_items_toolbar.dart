@@ -28,7 +28,7 @@ const double _searchWidth = 280;
 /// The widest the selected item's name stands in the toolbar before it ends in an ellipsis.
 const double _selectedNameWidth = 280;
 
-/// The search, the place and "all" or "without a home place".
+/// The search, the place and, where there is more than one place, "all" or "without a home place".
 class StockItemsFilters extends StatelessWidget {
   const StockItemsFilters({
     super.key,
@@ -37,6 +37,7 @@ class StockItemsFilters extends StatelessWidget {
     required this.separator,
     required this.place,
     required this.noHome,
+    required this.offersNoHome,
     required this.onQuery,
     required this.onSubmitted,
     required this.onPlace,
@@ -51,6 +52,9 @@ class StockItemsFilters extends StatelessWidget {
   final String separator;
   final String? place;
   final bool noHome;
+
+  /// Whether "Without a home place" is offered: with one place no item needs a home.
+  final bool offersNoHome;
   final ValueChanged<String> onQuery;
   final ValueChanged<String> onSubmitted;
   final ValueChanged<String?> onPlace;
@@ -89,7 +93,7 @@ class StockItemsFilters extends StatelessWidget {
           onChanged: noHome ? null : onPlace,
         ),
       ),
-      FilterChips<bool>(
+      if (offersNoHome) FilterChips<bool>(
         key: const ValueKey('stock-registry-home-filter'),
         options: [
           (
@@ -190,7 +194,7 @@ class StockItemsToolbar extends StatelessWidget {
             runSpacing: AppSpacing.xs,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Icon(Icons.ads_click, color: scheme.onSurfaceVariant),
+              Icon(Icons.check_box_outlined, color: scheme.onSurfaceVariant),
               Text(
                 l10n.stockItemsSelectHint,
                 key: const ValueKey('stock-items-select-hint'),

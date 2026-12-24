@@ -11,7 +11,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -23,27 +22,28 @@ import '../domain/stock_item_attention.dart';
 import '../domain/stock_registry.dart';
 import 'stock_item_actions.dart';
 import 'stock_item_view.dart';
+import 'stock_place_text.dart';
 
-/// The home place of [row] as a person reads it, or that it has none.
-String stockItemHome(
+/// The home place of [row] as a person reads it, or that it has none; null for none where the business keeps its goods in
+/// one place only (not [several]), where there is nothing to choose.
+String? stockItemHome(
   BuildContext context,
   StockRegistryRow row,
-  String separator,
-) => switch (row.homeAddressPath) {
+  String separator, {
+  required bool several,
+}) => switch (row.homeAddressPath) {
   final path? => path.split(stockAddressJoint).join(separator),
-  null => context.l10n.stockRegistryNoHome,
+  null => several ? context.l10n.stockRegistryNoHome : null,
 };
 
 /// What is on hand of [row], with its unit.
-String stockItemOnHand(BuildContext context, StockRegistryRow row) => context
-    .l10n
-    .stockQuantityWithUnit(appFormatOf(context).shownQuantity(row.onHand), row.unit);
+String stockItemOnHand(BuildContext context, StockRegistryRow row) => stockQuantityShown(context, row.onHand, row.unit);
 
-/// The facts line of [row]: its price (when it has one), what is on hand and its home place.
-String _facts(BuildContext context, StockRegistryRow row, String separator) => [
-  if (row.priceCents case final price?) appFormatOf(context).money(price),
+/// The facts line of [row]: its [price] in words (when it has one), what is on hand and its [home] place.
+String _facts(BuildContext context, StockRegistryRow row, {required String? price, required String? home}) => [
+  ?price,
   context.l10n.stockRegistryOnHand(stockItemOnHand(context, row)),
-  stockItemHome(context, row, separator),
+  ?home,
 ].join(' · ');
 
 /// One item of the list on a phone: [row], what it needs ([attention], most pressing first) and the [actions] the
@@ -53,7 +53,8 @@ class StockItemCard extends StatelessWidget {
     super.key,
     required this.row,
     required this.attention,
-    required this.separator,
+    required this.price,
+    required this.home,
     required this.actions,
     required this.onOpen,
   });
@@ -61,8 +62,11 @@ class StockItemCard extends StatelessWidget {
   final StockRegistryRow row;
   final List<StockAttention> attention;
 
-  /// The business's address separator, for the home place.
-  final String separator;
+  /// The price with its VAT in words; null when the item has none.
+  final String? price;
+
+  /// The home place, or that there is none; null where nothing is said about it ([stockItemHome]).
+  final String? home;
 
   /// The row's actions; those the member may not use are not shown.
   final List<StockItemAction> actions;
@@ -121,7 +125,7 @@ class StockItemCard extends StatelessWidget {
                       ],
                     ),
                     Text(
-                      _facts(context, row, separator),
+                      _facts(context, row, price: price, home: home),
                       key: ValueKey('stock-item-facts-${row.key}'),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: scheme.onSurfaceVariant,

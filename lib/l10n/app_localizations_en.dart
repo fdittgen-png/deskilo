@@ -56124,7 +56124,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEmpty => 'Nothing is in stock yet.';
 
   @override
+  String get stockEmptyCount => 'Enter what is on your shelves';
+
+  @override
   String get stockEmptyFiltered => 'Nothing matches these filters.';
+
+  @override
+  String get stockEmptyOrder => 'New purchase order';
 
   @override
   String get stockEnteredLabel => 'Entered';
@@ -56245,9 +56251,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockItemAttentionLow => 'Low stock';
-
-  @override
-  String get stockItemAttentionNoPlace => 'No place';
 
   @override
   String get stockItemAttentionNoPrice => 'No price';
@@ -56397,14 +56400,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockItemsEmpty =>
-      'No items yet. An item is a service you keep in stock: choose Add an item.';
+      'No items yet. Add what you sell or keep in stock.';
 
   @override
   String get stockItemsIntro =>
       'The items the business keeps and sells: each one\'s settings, variants and supplier articles.';
 
   @override
-  String get stockItemsSelectHint => 'Select an item to act on it';
+  String get stockItemsSelectHint => 'Tick an item to act on it';
 
   @override
   String get stockItemsTitle => 'Items';
@@ -56625,7 +56628,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockMovementTitle => 'Movement';
 
   @override
-  String get stockMovementsEmpty => 'No movements yet.';
+  String get stockMovementsEmpty =>
+      'Every delivery, transfer, sale and correction of your goods will stand here.';
 
   @override
   String get stockNoLot => 'No lot';
@@ -56646,7 +56650,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockPlaceEditTitle => 'Place';
 
   @override
-  String get stockPlaceInTransit => 'In transit';
+  String get stockPlaceInTransit => 'On the way';
 
   @override
   String get stockPlaceKind => 'Kind of place';
@@ -56659,6 +56663,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockPlaceKindBin => 'Bin';
+
+  @override
+  String get stockPlaceKindOther => 'Another kind of place';
 
   @override
   String get stockPlaceKindShelf => 'Shelf';
@@ -57328,7 +57335,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockRegistryMore => 'Show more';
 
   @override
-  String get stockRegistryNoHome => 'no home place';
+  String get stockRegistryNoHome => 'No home place';
 
   @override
   String stockRegistryOnHand(String quantity) {
