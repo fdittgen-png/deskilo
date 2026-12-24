@@ -129,18 +129,26 @@ class DemoClassWeek {
     };
   }
 
+  /// From a week ago to [weeks] weeks from now: the classes the Demo holds.
+  ({DateTime from, DateTime to}) _span(int weeks) {
+    final now = clock();
+    return (
+      from: now.subtract(const Duration(days: DateTime.daysPerWeek)),
+      to: now.add(Duration(days: weeks * DateTime.daysPerWeek)),
+    );
+  }
+
   /// The classes people book, from last week to as far ahead as the business plans, each said to be called off or not; a
   /// course is booked whole and is not among them.
   Future<List<({BookableSession session, bool off})>> classes() async {
-    final now = clock();
     final rooms = await roomsNow?.call() ?? demoSessionRooms[workspaceId] ?? const <SessionRoom>[];
     final courses = {for (final e in await timetable.entries(workspaceId)) if (e.course != null) e.id};
-    final weeks = await timetable.weeksAhead(workspaceId);
+    final (:from, :to) = _span(await timetable.weeksAhead(workspaceId));
     return [
       for (final s in await _withCancelled.sessions(
         workspaceId,
-        from: now.subtract(const Duration(days: DateTime.daysPerWeek)),
-        to: now.add(Duration(days: weeks * DateTime.daysPerWeek)),
+        from: from,
+        to: to,
       ))
         if (!courses.contains(s.entryId))
           (
@@ -159,6 +167,7 @@ class DemoClassWeek {
   /// that walk.
   List<({BookableSession session, bool off})> starting() {
     final today = _today, closed = _closed, changes = demoSessionDateChanges(today);
+    final (:from, :to) = _span(timetable.productWeeksAhead);
     return [
       for (final e in demoSessionTimetable(today, now: clock())[workspaceId] ?? const <TimetableEntry>[])
         if (e.course == null)
@@ -166,10 +175,13 @@ class DemoClassWeek {
             e.draft,
             location: zone,
             from: DateTime(today.year, today.month, today.day - DateTime.daysPerWeek),
-            until: DateTime(today.year, today.month, today.day + timetable.productWeeksAhead * DateTime.daysPerWeek),
+            until: DateTime(today.year, today.month, today.day + timetable.productWeeksAhead * DateTime.daysPerWeek + 1),
           ))
             if (changes[e.id]?[o.recurrenceDate] case final change
-                when change is! DateMoved && !closed.contains(o.recurrenceDate))
+                when change is! DateMoved &&
+                    !closed.contains(o.recurrenceDate) &&
+                    !o.startsAt.isBefore(from) &&
+                    o.startsAt.isBefore(to))
               (
                 session: BookableSession(
                   id: demoSessionIdOf(e.id, o.recurrenceDate), serviceId: e.serviceId,
