@@ -165,7 +165,7 @@ void main() {
     expect(find.text(_en.ordersIntro), findsOneWidget);
     expect(find.textContaining('ORD-2026-0001'), findsOneWidget);
     expect(find.textContaining('Atelier Lumi'), findsWidgets);
-    expect(find.widgetWithText(StatusChip, _en.orderStatusConfirmed), findsOneWidget);
+    expect(find.widgetWithText(StatusChip, _en.orderStandNotInvoicedAlone), findsOneWidget);
     expect(find.widgetWithText(StatusChip, _en.orderStatusOpen), findsOneWidget);
     // 12 aprons at 24.00 net, 20 % VAT: EUR 345.60, worked out when it was confirmed
     expect(find.textContaining('345'), findsWidgets);

@@ -2,6 +2,7 @@
 // The booking decision names its resource, person and exact window before
 // ratings; mode changes are visible, and confirmation stays reachable.
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet_parts.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/place_feedback_bar.dart';
@@ -12,7 +13,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_credit_repository.dart';
+import '../../helpers/fake_reservation_repository.dart';
 import '../../helpers/screens/reserve_hub.dart';
+
+/// Counts how often bookings are asked for.
+class _CountedReads extends FakeReservationRepository {
+  int reads = 0;
+
+  @override
+  Future<List<Reservation>> fetchWindow(String workspaceId, {required DateTime from, required DateTime to}) {
+    reads++;
+    return super.fetchWindow(workspaceId, from: from, to: to);
+  }
+}
+
+/// Taps the free seat of the plan, which opens the booking sheet for it.
+Future<void> _openSheet(WidgetTester tester) async {
+  await tester.tapAt(seatCenter(tester));
+  await tester.pumpAndSettle();
+}
 
 void main() {
   // #3066 — the invariant: the Reserve button stays inside the screen, with
@@ -21,8 +40,7 @@ void main() {
     testWidgets('the confirm button is visible at ${size.width.toInt()}x'
         '${size.height.toInt()}', (tester) async {
       await pumpHub(tester, size: size);
-      await tester.tapAt(seatCenter(tester));
-      await tester.pumpAndSettle();
+      await _openSheet(tester);
       final confirm = find.byKey(const ValueKey('booking-confirm'));
       expect(confirm, findsOneWidget);
       expect(tester.getRect(confirm).bottom, lessThanOrEqualTo(size.height));
@@ -77,8 +95,7 @@ void main() {
           ));
       },
     );
-    await tester.tapAt(seatCenter(tester));
-    await tester.pumpAndSettle();
+    await _openSheet(tester);
     final member = find.byKey(const ValueKey('booking-for-member'));
     await tester.ensureVisible(member);
     await tester.tap(member);
@@ -117,10 +134,18 @@ void main() {
     expect(find.byKey(const ValueKey('booking-charge-context')), findsOneWidget);
   });
 
+  testWidgets('the sheet asks for no booking: those of its day are on the plan already', (tester) async {
+    final repo = _CountedReads();
+    await pumpHub(tester, repo: repo, money: month(included: 46, used: 12));
+    final read = repo.reads;
+    await _openSheet(tester);
+    expect(find.text('Within the plan: 13 of 46 half-days used'), findsOneWidget);
+    expect(repo.reads, read);
+  });
+
   testWidgets('From moved to 18:00 keeps the hour that was chosen', (tester) async {
     await pumpHub(tester, size: const Size(390, 1600), granularity: BookingGranularity.flexible);
-    await tester.tapAt(seatCenter(tester));
-    await tester.pumpAndSettle();
+    await _openSheet(tester);
     BookingTimeTile tile(String which) => tester.widget(find.byKey(ValueKey('booking-$which-tile')));
     Future<void> pick(String which, int hour) async {
       tile(which).onPicked(TimeOfDay(hour: hour, minute: 0));
@@ -137,8 +162,7 @@ void main() {
     'real seat entry names its context before feedback and keeps confirm visible',
     (tester) async {
       await pumpHub(tester, size: const Size(360, 640), money: month(included: 46, used: 12));
-      await tester.tapAt(seatCenter(tester));
-      await tester.pumpAndSettle();
+      await _openSheet(tester);
       final resource = find.byKey(const ValueKey('booking-review-resource'));
       final text = tester.widget<Text>(resource).data!;
       expect(text, contains('Ground floor'));

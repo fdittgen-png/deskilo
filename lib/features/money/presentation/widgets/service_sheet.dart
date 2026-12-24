@@ -21,9 +21,11 @@ import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/save_service.dart';
 import '../../domain/service_item.dart';
 import '../../providers/bank_statement_providers.dart'
@@ -32,10 +34,9 @@ import '../../providers/bank_statement_providers.dart'
 import '../../providers/credit_providers.dart' show spaceChargesVatProvider, spaceCurrencyProvider;
 import '../../providers/goods_form_provider.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/service_sale_unit_provider.dart';
+import '../../providers/service_sale_unit_provider.dart' show serviceSaleUnitSaverProvider;
 import '../vat_price_label.dart';
-import 'line_unit_picker.dart' show LineUnitPicker;
-import 'service_category_picker.dart';
+import 'service_choice_fields.dart';
 import 'service_offer_terms_fields.dart';
 import 'service_promotion_fields.dart';
 import 'service_session_fields.dart';
@@ -46,24 +47,24 @@ abstract final class ServiceEditor {
   /// Edits [service], or creates one when it is null, in the current
   /// workspace; its category is picked among the business's own (#4529).
   /// Answers the id of what was saved; null when the sheet was left or refused.
-  /// A service whose stock is kept is changed in the form for goods; [asService] opens this editor all the same, for
-  /// what only it asks.
+  /// A service whose stock is kept is changed in the form for goods; [besideGoods] opens the sheet for the rest of it
+  /// ([openBesideGoods]).
   static Future<String?> open(
     BuildContext context,
     WidgetRef ref, {
     required String workspaceId,
     ServiceItem? service,
-    bool asService = false,
+    bool besideGoods = false,
   }) async {
-    final goods = service != null && service.stockable && !asService ? ref.read(goodsFormOpenerProvider) : null;
-    if (goods != null) {
+    final goodsForm = service != null && service.stockable && !besideGoods ? ref.read(goodsFormOpenerProvider) : null;
+    if (goodsForm != null) {
       String? saved;
-      final changed = await goods(
+      final changed = await goodsForm(
         context,
         ref,
         workspaceId: workspaceId,
         serviceId: service!.id,
-        onServiceSettings: () async => saved = await open(context, ref, workspaceId: workspaceId, service: service, asService: true),
+        onServiceSettings: () async => saved = await openBesideGoods(context, ref, workspaceId: workspaceId, serviceId: service.id) ?? saved,
       );
       return changed ? service.id : saved;
     }
@@ -80,6 +81,7 @@ abstract final class ServiceEditor {
         service: service,
         workspaceId: workspaceId,
         saleUnit: saleUnit,
+        goods: besideGoods,
       ),
     );
     final picked = saleUnit.value;
@@ -93,9 +95,12 @@ abstract final class ServiceEditor {
       message: 'service save failed',
       requestId: requestId,
       errorText: l10n.servicesSaveFailed,
-      action: () async => saved = await ref
-          .read(saveServiceProvider)
-          .save(workspaceId, draft, serviceId: service?.id, requestId: requestId),
+      action: () async {
+        final saver = ref.read(saveServiceProvider);
+        saved = besideGoods
+            ? await saver.changeBesideGoods(service!, draft)
+            : await saver.save(workspaceId, draft, serviceId: service?.id, requestId: requestId);
+      },
     )) {
       return null;
     }
@@ -114,6 +119,28 @@ abstract final class ServiceEditor {
     await savedTo(ref, const ['services']);
     return saved?.id;
   }
+
+  /// What the form for goods does not hold of the service [serviceId]: its category, its promotion, the public page and
+  /// whether it is active. The service is read at that moment, so nothing saved since is put back.
+  static Future<String?> openBesideGoods(
+    BuildContext context,
+    WidgetRef ref, {
+    required String workspaceId,
+    required String serviceId,
+  }) async {
+    final service = await guardRead<ServiceItem?>(
+      domain: 'money',
+      message: 'the service of an item could not be read',
+      read: () async => (await ref.refresh(allServicesProvider.future)).where((s) => s.id == serviceId).firstOrNull,
+      fallback: (_) => null,
+    );
+    if (!context.mounted) return null;
+    if (service == null) {
+      AppSnack.error(context, context.l10n.stockReadFailed);
+      return null;
+    }
+    return open(context, ref, workspaceId: workspaceId, service: service, besideGoods: true);
+  }
 }
 
 /// The duration typed into the field: null when blank, else the minutes;
@@ -126,9 +153,11 @@ abstract final class ServiceEditor {
   return (minutes: n, isMinutes: n != null);
 }
 
+/// The fields of a service; for [goods] only those the form for goods does not hold.
 class _ServiceSheet extends ConsumerStatefulWidget {
-  const _ServiceSheet({this.service, required this.workspaceId, required this.saleUnit});
+  const _ServiceSheet({this.service, required this.workspaceId, required this.saleUnit, this.goods = false});
 
+  final bool goods;
   final ValueNotifier<String?> saleUnit;
   final ServiceItem? service;
   final String workspaceId;
@@ -199,7 +228,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
   bool get _sessionsOn => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions);
 
   /// What the sheet says of the session columns; null while the sessions are off (the row keeps its own).
-  ServiceSessionFacts? get _session => _sessionsOn ? _sessionDraft.facts : null;
+  ServiceSessionFacts? get _session => _sessionsOn && !widget.goods ? _sessionDraft.facts : null;
 
   @override
   void dispose() {
@@ -221,7 +250,10 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     final terms = _termsDraft.terms(appFormatOf(context));
     final draft = ServiceDraft(
       name: _name.text,
-      priceCents: _price.text.trim().isEmpty
+      // for goods the price is not asked here: the promotion is held against the stored one
+      priceCents: widget.goods
+          ? widget.service!.priceCents
+          : _price.text.trim().isEmpty
           ? null
           : appFormatOf(context).parseMinor(_price.text),
       active: _active,
@@ -264,10 +296,63 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     _ => const LinearProgressIndicator(),
   };
 
+  /// What the service says about itself: its name, its price, its description and how long it takes.
+  List<Widget> _ownWords(AppLocalizations l10n) => [
+    AppTextField(
+      key: const ValueKey('services-name'),
+      controller: _name,
+      label: l10n.servicesName,
+      error: _problems.contains(ServiceProblem.name)
+          ? l10n.fieldProblemRequired
+          : null,
+      autofocus: widget.service == null,
+      maxLength: ServiceLimits.nameMaxLength,
+    ),
+    AppAmountField(
+      key: const ValueKey('services-price'),
+      controller: _price,
+      label: l10n.servicesPrice,
+      error: _problems.contains(ServiceProblem.price)
+          ? l10n.fieldProblemNotANumber
+          : null,
+      // The business's own currency, named as the package form names it; nothing stands there while it is unread.
+      currency: ref.watch(spaceCurrencyProvider) ?? '',
+      allowNegative: false,
+      // #537 — kill the net-or-gross ambiguity at the input.
+      helper: priceVatHint(l10n, chargesVat: ref.watch(spaceChargesVatProvider)),
+    ),
+    const FormGap(),
+    AppTextField(
+      key: const ValueKey('services-description'),
+      controller: _description,
+      label: l10n.servicesDescription,
+      maxLines: 3,
+      maxLength: ServiceLimits.descriptionMaxLength,
+    ),
+    AppTextField(
+      key: const ValueKey('services-duration'),
+      controller: _duration,
+      label: l10n.servicesDuration,
+      helper: l10n.servicesDurationHint,
+      error: _problems.contains(ServiceProblem.duration)
+          ? l10n.servicesDurationRange(
+              '${ServiceLimits.minMinutes}',
+              '${ServiceLimits.maxMinutes}',
+            )
+          : _problems.contains(ServiceProblem.offeredWithoutDuration)
+          ? l10n.servicesOfferedNeedsDuration
+          : null,
+      keyboardType: TextInputType.number,
+    ),
+    const FormGap(),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final goods = widget.goods;
     final rates = ref.watch(vatRatesProvider);
+    final features = ref.watch(enabledFeaturesSyncProvider);
     return Padding(
       padding: EdgeInsets.only(
         left: AppSpacing.xl,
@@ -282,89 +367,48 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
           children: [
             Row(
               children: [
-                Text(
-                  widget.service == null
-                      ? (l10n.servicesNew)
-                      : (l10n.servicesEdit),
-                  style: Theme.of(context).textTheme.titleMedium,
+                Flexible(
+                  child: Text(
+                    goods
+                        ? widget.service!.name
+                        : widget.service == null
+                        ? l10n.servicesNew
+                        : l10n.servicesEdit,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                 ),
                 HelpDot(l10n.servicesTitle, anchor: HelpAnchor.serviceOverview),
               ],
             ),
+            if (goods) Text(l10n.stockItemFormServiceSettings, style: Theme.of(context).textTheme.bodySmall),
             const FormGap(),
-            AppTextField(
-              key: const ValueKey('services-name'),
-              controller: _name,
-              label: l10n.servicesName,
-              error: _problems.contains(ServiceProblem.name)
-                  ? l10n.fieldProblemRequired
-                  : null,
-              autofocus: widget.service == null,
-              maxLength: ServiceLimits.nameMaxLength,
-            ),
-            AppAmountField(
-              key: const ValueKey('services-price'),
-              controller: _price,
-              label: l10n.servicesPrice,
-              error: _problems.contains(ServiceProblem.price)
-                  ? l10n.fieldProblemNotANumber
-                  : null,
-              // The business's own currency, named as the package form names it; nothing stands there while it is unread.
-              currency: ref.watch(spaceCurrencyProvider) ?? '',
-              allowNegative: false,
-              // #537 — kill the net-or-gross ambiguity at the input.
-              helper: priceVatHint(l10n, chargesVat: ref.watch(spaceChargesVatProvider)),
-            ),
-            const FormGap(),
-            AppTextField(
-              key: const ValueKey('services-description'),
-              controller: _description,
-              label: l10n.servicesDescription,
-              maxLines: 3,
-              maxLength: ServiceLimits.descriptionMaxLength,
-            ),
-            AppTextField(
-              key: const ValueKey('services-duration'),
-              controller: _duration,
-              label: l10n.servicesDuration,
-              helper: l10n.servicesDurationHint,
-              error: _problems.contains(ServiceProblem.duration)
-                  ? l10n.servicesDurationRange(
-                      '${ServiceLimits.minMinutes}',
-                      '${ServiceLimits.maxMinutes}',
-                    )
-                  : _problems.contains(ServiceProblem.offeredWithoutDuration)
-                  ? l10n.servicesOfferedNeedsDuration
-                  : null,
-              keyboardType: TextInputType.number,
-            ),
-            const FormGap(),
-            _CategoryField(
+            if (!goods) ..._ownWords(l10n),
+            ServiceCategoryField(
               key: const ValueKey('services-category-field'),
               workspaceId: widget.workspaceId,
               held: widget.service,
               category: _category,
             ),
-            if (widget.service != null)
-              _SaleUnitField(
+            if (widget.service != null && !goods)
+              ServiceSaleUnitField(
                 key: const ValueKey('services-sale-unit-field'),
                 workspaceId: widget.workspaceId,
                 serviceId: widget.service!.id,
                 picked: widget.saleUnit,
               ),
-            if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions))
+            if (!goods && features.contains(WorkspaceFeature.sessions))
               ServiceSessionFields(
                 key: const ValueKey('services-session-fields'),
                 draft: _sessionDraft,
                 capacityProblem: _problems.contains(ServiceProblem.usualCapacity),
                 // #3641 -- the business kind's way of offering a session comes first
                 first: ServiceOffer.of(ref.watch(kindFirstSessionOfferProvider(widget.workspaceId))),
-                appointmentTimes: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments),
-                joinModes: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionRequests),
+                appointmentTimes: features.contains(WorkspaceFeature.sessionAppointments),
+                joinModes: features.contains(WorkspaceFeature.sessionRequests),
                 timesProblem: _problems.contains(ServiceProblem.appointmentTimes),
                 depositUnavailableIn: _depositUnavailableIn(context),
               ),
-            if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.promotions))
+            if (features.contains(WorkspaceFeature.promotions))
               ServicePromotionFields(
                 key: const ValueKey('services-promotion-fields'),
                 draft: _promotionDraft,
@@ -384,16 +428,18 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
                 draft: _termsDraft,
                 feesProblem: _problems.contains(ServiceProblem.offerTerms),
               ),
-            // The price stays what the member pays; the rate only decides
-            // how much of it is tax.
-            _vat(rates),
-            // #2354 — the place of supply: a desk is taxed where it stands.
-            const FormGap(),
-            SupplyClassField(
-              key: const ValueKey('services-supply-class-field'),
-              value: _supplyClass,
-              onChanged: (supply) => setState(() => _supplyClass = supply),
-            ),
+            if (!goods) ...[
+              // The price stays what the member pays; the rate only decides
+              // how much of it is tax.
+              _vat(rates),
+              // #2354 — the place of supply: a desk is taxed where it stands.
+              const FormGap(),
+              SupplyClassField(
+                key: const ValueKey('services-supply-class-field'),
+                value: _supplyClass,
+                onChanged: (supply) => setState(() => _supplyClass = supply),
+              ),
+            ],
             if (widget.service != null)
               AppSwitchRow(
                 key: const ValueKey('services-active'),
@@ -404,62 +450,11 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
             const FormGap(),
             FilledButton(
               key: const ValueKey('services-save'),
-              // Saved only with the VAT rates read.
-              onPressed: rates.hasValue ? _submit : null,
+              // Saved only with the VAT rates read, where they are asked.
+              onPressed: goods || rates.hasValue ? _submit : null,
               child: Text(l10n.commonSave),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// #4529 -- the category, picked among the business's own: the active ones, none, and the one the service already holds when it has
-/// been retired since (it stays, marked, and is not offered to another service).
-class _CategoryField extends StatelessWidget {
-  const _CategoryField({super.key, required this.workspaceId, required this.held, required this.category});
-
-  final String workspaceId;
-  final ServiceItem? held;
-  final ValueNotifier<({String id, String label})> category;
-
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: category,
-    builder: (context, current, _) => ServiceCategoryPicker(
-      dropdownKey: const ValueKey('services-category'),
-      workspaceId: workspaceId,
-      value: current.id,
-      held: held?.categoryId,
-      noneLabel: context.l10n.servicesCategoryNone,
-      onChanged: (c) => category.value = (id: c?.id ?? '', label: c?.label ?? ''),
-    ),
-  );
-}
-
-/// #4546 -- the unit the service is sold in, its own value; shown for a service already kept, where the composition root wires it.
-class _SaleUnitField extends ConsumerWidget {
-  const _SaleUnitField({super.key, required this.workspaceId, required this.serviceId, required this.picked});
-
-  final String workspaceId;
-  final String serviceId;
-  final ValueNotifier<String?> picked;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    if (ref.watch(serviceSaleUnitSaverProvider) == null) return const SizedBox.shrink();
-    final held = ref.watch(serviceSaleUnitProvider((workspaceId: workspaceId, serviceId: serviceId))).value ?? ''; // empty-ok: only the start of a picker; an unread unit shows none
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.md),
-      child: ValueListenableBuilder<String?>(
-        valueListenable: picked,
-        builder: (context, value, _) => LineUnitPicker(
-          key: const ValueKey('services-sale-unit'),
-          workspaceId: workspaceId,
-          value: value ?? held,
-          label: context.l10n.servicesSaleUnit,
-          onChanged: (code) => picked.value = code,
         ),
       ),
     );

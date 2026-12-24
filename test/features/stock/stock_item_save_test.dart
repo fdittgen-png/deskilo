@@ -2,6 +2,7 @@
 //
 // Saving a change of an item: only what changed is sent, a refusal after a part went through leaves the rest to the
 // next press, and an answer that got lost makes nothing twice.
+import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/features/stock/application/stock_item_save.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
@@ -17,6 +18,9 @@ class _Server implements StockServiceCreator, StockConfigCommands, StockRegistry
   final answered = <String>{};
   StockItemConfig? saved;
 
+  /// The settings as they are stored now.
+  StockItemConfig held = _config;
+
   void _call(String what, [String request = '']) {
     log.add('$what $request'.trim());
     if (fails.remove(what.split(' ').first) case final e?) throw e;
@@ -27,10 +31,11 @@ class _Server implements StockServiceCreator, StockConfigCommands, StockRegistry
       _call('service ${c.name} ${c.priceCents} ${c.vatRateId} ${c.description}');
 
   @override
-  Future<StockItemConfig?> item(String workspaceId, String itemId) async => _config;
+  Future<StockItemConfig?> item(String workspaceId, String itemId) async => held;
 
   @override
   Future<StockSaved> saveItem(String workspaceId, StockItemConfig config, String requestId) async {
+    if (config.revision != held.revision) throw const StockConfigStale();
     _call('settings', requestId);
     saved = config;
     return (id: config.itemId, revision: 5, replayed: false);
@@ -97,6 +102,38 @@ void main() {
     s.log.clear();
     await save.save(values);
     expect([for (final l in s.log) l.split(' ').first], ['settings', 'home']);
+  });
+
+  test('changed by somebody else meanwhile: nothing is written over unseen, and the next press goes through', () async {
+    final s = _Server()
+      ..held = StockItemConfig(
+        itemId: 'i-1', revision: 5, stockable: true, purchasable: false, sellable: true, inventoryUnit: 'kg', tracking: 'lot', shelfLifeDays: 9,
+        units: _config.units, codes: _config.codes,
+      );
+    final save = _save(s);
+    await expectLater(save.save(_values(barcode: 'A-2')), throwsA(isA<StockConfigStale>()));
+    expect((save.moved!.settings.before.unit, save.moved!.settings.now.unit), ('piece', 'kg'));
+    expect(s.saved, isNull);
+    await save.save(const StockItemValues(name: 'Beer', priceCents: 500, vatRateId: '', unit: 'kg', barcode: 'A-2'));
+    expect((s.saved!.inventoryUnit, s.saved!.revision), ('kg', 5));
+  });
+
+  test('the Demo keeps the code of a variant when the barcode of its item changes', () async {
+    final commands = DemoStockConfigCommands('ws-1');
+    final mugs = (await commands.item('ws-1', 'demo-item-mugs'))!;
+    await commands.saveItem(
+      'ws-1',
+      StockItemConfig(
+        itemId: mugs.itemId, revision: mugs.revision, stockable: true, purchasable: true, sellable: true, inventoryUnit: 'piece', tracking: 'none',
+        shelfLifeDays: null, units: mugs.units, codes: [...mugs.codes, const StockCodeDraft(code: 'MUG-RED', kind: 'own', variantId: 'v-red')],
+      ),
+      'r-1',
+    );
+    const stored = StockItemValues(name: 'Mugs', priceCents: 900, vatRateId: '', unit: 'piece', barcode: 'MUG-001');
+    final save = StockItemSave(services: _Server(), commands: commands, registry: _Server(), workspaceId: 'ws-1', itemId: mugs.itemId, stored: stored);
+    await save.save(const StockItemValues(name: 'Mugs', priceCents: 900, vatRateId: '', unit: 'piece', barcode: 'MUG-002'));
+    final codes = (await commands.item('ws-1', mugs.itemId))!.codes;
+    expect({for (final c in codes) (c.code, c.variantId)}, {('MUG-002', null), ('MUG-CARTON', null), ('MUG-RED', 'v-red')});
   });
 
   test('a lost answer: the same words go again under the same request', () async {

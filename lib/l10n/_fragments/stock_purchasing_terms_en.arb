@@ -15,9 +15,14 @@
   "@stockMappingDescription": {
     "description": "#4521 supplier item purchasing terms: stockMappingDescription"
   },
-  "stockMappingPrice": "Net price per purchase unit",
+  "stockMappingPrice": "Price before VAT per {unit}",
   "@stockMappingPrice": {
-    "description": "#4521 supplier item purchasing terms: stockMappingPrice"
+    "description": "the price of a supplier article, before VAT, for one of the unit it is bought in",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "stockMappingPriceCurrency": "Currency of the price",
   "@stockMappingPriceCurrency": {

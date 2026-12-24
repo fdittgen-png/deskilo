@@ -37,6 +37,11 @@
       }
     }
   },
+  "stockItemFormMoved": "Somebody else changed this item in the meantime. Stored now: {stored}. Check the fields and save again.",
+  "@stockItemFormMoved": {
+    "description": "The stock settings of an item changed on the server while its form was open; {stored} is the list of what is stored now, e.g. Unit: piece, Barcode: 123.",
+    "placeholders": { "stored": { "type": "String" } }
+  },
   "stockItemFormPartly": "Saved: {saved}. Not saved: {open}. {reason}",
   "@stockItemFormPartly": {
     "description": "A save of an item that stopped after some of its parts; the reason follows",

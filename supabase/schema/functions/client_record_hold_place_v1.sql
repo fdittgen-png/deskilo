@@ -17,9 +17,14 @@ begin
   if v_done is not null then
     return v_done || jsonb_build_object('replayed', true);
   end if;
-  if p_record_id is not null
-     and not exists (select 1 from public.client_records r where r.id = p_record_id and r.workspace_id = p_workspace_id) then
-    raise exception 'not a client record of the business' using errcode = 'DKX07', detail = 'hold_record';
+  if p_record_id is null then
+    perform pg_advisory_xact_lock(hashtextextended('client_record_holds:' || p_workspace_id::text, 0));
+  else
+    perform 1 from public.client_records r
+      where r.id = p_record_id and r.workspace_id = p_workspace_id and r.state <> 'anonymised' for key share;
+    if not found then
+      raise exception 'not a client record of the business' using errcode = 'DKX07', detail = 'hold_record';
+    end if;
   end if;
   if char_length(btrim(coalesce(p_reason, ''))) not between 1 and 500 then
     raise exception 'a hold names its reason' using errcode = 'DKX07', detail = 'hold_reason';

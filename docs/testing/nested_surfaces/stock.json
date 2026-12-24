@@ -12,7 +12,6 @@
     "lib/features/stock/presentation/stock_cycle_plan_sheet.dart::showAppFormSheet>inline": 1,
     "lib/features/stock/presentation/stock_home_sheet.dart::showAppFormSheet>inline": 1,
     "lib/features/stock/presentation/stock_item_add.dart::showAppDialog>inline": 1,
-    "lib/features/stock/presentation/stock_mapping_editor.dart::showAppFormSheet>inline": 1,
     "lib/features/stock/presentation/stock_move_sheets.dart::showAppFormSheet>inline": 1,
     "lib/features/stock/presentation/stock_place_editor.dart::showAppFormSheet>inline": 1,
     "lib/features/stock/presentation/stock_reorder_point_sheet.dart::showAppFormSheet>inline": 1,

@@ -58,120 +58,120 @@ bool _notRead(BuildContext context) {
 abstract final class StockItemForms {
   /// Opens it for a new item; true when it was made.
   static Future<bool> openNew(BuildContext context, WidgetRef ref, String workspaceId) async {
-  final services = ref.read(stockServiceCreatorProvider);
-  if (services == null) return false;
-  return guardRead(
-    domain: 'stock',
-    message: 'the form of a new item could not read what it needs',
-    read: () async {
-      final lists = await _lists(context, services, workspaceId);
-      final chargesVat = await services.chargesVat(workspaceId);
-      final units = await pickableUnitsOf(ref, workspaceId);
-      final lastRate = await guardRead<String?>(
-        domain: 'stock',
-        message: 'the rate of the last item was not read',
-        read: () => services.lastItemRate(workspaceId),
-        fallback: (_) => null,
-      );
-      if (!context.mounted) return false;
-      final made = await StockItemForm.show(
-        context,
-        _saves(ref, services, workspaceId),
-        StockItemFormSetup(
-          vat: lists.vat,
-          places: lists.places,
-          units: units,
-          separator: ref.read(stockAddressSeparatorProvider),
-          currency: ref.read(currentWorkspaceProvider).value?.currencyCode ?? '',
-          unit: ref.read(stockWeighedGoodsProvider) ? 'kg' : 'piece',
-          chargesVat: chargesVat,
-          lastRate: lastRate,
-        ),
-      );
-      if (made && context.mounted) await savedTo(ref, const ['services']);
-      return made;
-    },
-    fallback: (_) => _notRead(context),
-  );
-}
+    final services = ref.read(stockServiceCreatorProvider);
+    if (services == null) return false;
+    return guardRead(
+      domain: 'stock',
+      message: 'the form of a new item could not read what it needs',
+      read: () async {
+        final lists = await _lists(context, services, workspaceId);
+        final chargesVat = await services.chargesVat(workspaceId);
+        final units = await pickableUnitsOf(ref, workspaceId);
+        final lastRate = await guardRead<String?>(
+          domain: 'stock',
+          message: 'the rate of the last item was not read',
+          read: () => services.lastItemRate(workspaceId),
+          fallback: (_) => null,
+        );
+        if (!context.mounted) return false;
+        final made = await StockItemForm.show(
+          context,
+          _saves(ref, services, workspaceId),
+          StockItemFormSetup(
+            vat: lists.vat,
+            places: lists.places,
+            units: units,
+            separator: ref.read(stockAddressSeparatorProvider),
+            currency: ref.read(currentWorkspaceProvider).value?.currencyCode ?? '',
+            unit: ref.read(stockWeighedGoodsProvider) ? 'kg' : 'piece',
+            chargesVat: chargesVat,
+            lastRate: lastRate,
+          ),
+        );
+        if (made && context.mounted) await savedTo(ref, const ['services']);
+        return made;
+      },
+      fallback: (_) => _notRead(context),
+    );
+  }
 
-/// Opens it for the item [itemId]; true when something of it was saved. A person who may change only a part
-/// sees all of it and is told who may change the rest. [onServiceSettings] opens what else its service holds.
-static Future<bool> openItem(
-  BuildContext context,
-  WidgetRef ref, {
-  required String workspaceId,
-  required String itemId,
-  Future<void> Function()? onServiceSettings,
-}) async {
-  final services = ref.read(stockServiceCreatorProvider);
-  if (services == null) return false;
-  final held = ref.read(myPermissionsProvider);
-  final mayStock = held.contains(WorkspacePermission.manageStock);
-  return guardRead(
-    domain: 'stock',
-    message: 'the form of an item could not read what it needs',
-    read: () async {
-      final commands = ref.read(stockConfigCommandsProvider);
-      final groups = itemGroupsIfOn(ref);
-      final facts = await services.facts(itemId);
-      final stock = await _stockSide(commands, workspaceId, itemId, needed: mayStock);
-      if (!context.mounted) return false;
-      if (facts == null || (mayStock && stock == null)) return _notRead(context);
-      final group = await guardRead<GroupUnitDefaults>(
-        domain: 'stock',
-        message: 'the group units of an item were not read for its form',
-        read: () => StockReads(commands, groups: groups).groupUnits(workspaceId, itemId),
-        fallback: (_) => GroupUnitDefaults.none, // empty-ok: the sale unit then reads as the unit itself
-      );
-      if (!context.mounted) return false;
-      final lists = await _lists(context, services, workspaceId, keepRate: facts.vatRateId);
-      final chargesVat = await services.chargesVat(workspaceId);
-      final config = stock?.config;
-      final units = <String, WorkspaceUnit>{};
-      for (final keep in {config?.inventoryUnit, config?.ownSale?.unit, group.saleUnit}) {
-        for (final u in await pickableUnitsOf(ref, workspaceId, keep: keep)) {
-          units.putIfAbsent(u.code, () => u);
+  /// Opens it for the item [itemId]; true when something of it was saved. A person who may change only a part
+  /// sees all of it and is told who may change the rest. [onServiceSettings] opens what else its service holds.
+  static Future<bool> openItem(
+    BuildContext context,
+    WidgetRef ref, {
+    required String workspaceId,
+    required String itemId,
+    Future<void> Function()? onServiceSettings,
+  }) async {
+    final services = ref.read(stockServiceCreatorProvider);
+    if (services == null) return false;
+    final held = ref.read(myPermissionsProvider);
+    final mayStock = held.contains(WorkspacePermission.manageStock);
+    return guardRead(
+      domain: 'stock',
+      message: 'the form of an item could not read what it needs',
+      read: () async {
+        final commands = ref.read(stockConfigCommandsProvider);
+        final groups = itemGroupsIfOn(ref);
+        final facts = await services.facts(itemId);
+        final stock = await _stockSide(commands, workspaceId, itemId, needed: mayStock);
+        if (!context.mounted) return false;
+        if (facts == null || (mayStock && stock == null)) return _notRead(context);
+        final group = await guardRead<GroupUnitDefaults>(
+          domain: 'stock',
+          message: 'the group units of an item were not read for its form',
+          read: () => StockReads(commands, groups: groups).groupUnits(workspaceId, itemId),
+          fallback: (_) => GroupUnitDefaults.none, // empty-ok: the sale unit then reads as the unit itself
+        );
+        if (!context.mounted) return false;
+        final lists = await _lists(context, services, workspaceId, keepRate: facts.vatRateId);
+        final chargesVat = await services.chargesVat(workspaceId);
+        final config = stock?.config;
+        final units = <String, WorkspaceUnit>{};
+        for (final keep in {config?.inventoryUnit, config?.ownSale?.unit, group.saleUnit}) {
+          for (final u in await pickableUnitsOf(ref, workspaceId, keep: keep)) {
+            units.putIfAbsent(u.code, () => u);
+          }
         }
-      }
-      if (!context.mounted) return false;
-      final StockItemFormStart start = (
-        values: StockItemValues(
-          name: facts.name,
-          priceCents: facts.priceCents,
-          vatRateId: facts.vatRateId,
-          description: facts.description,
-          unit: config?.inventoryUnit ?? '',
-          barcode: config == null ? '' : itemBarcode(config)?.code ?? '',
-          home: stock?.home,
-          saleUnit: config?.ownSale?.unit ?? '',
-        ),
-        config: config,
-      );
-      final saved = await StockItemForm.show(
-        context,
-        _saves(ref, services, workspaceId, itemId: itemId, start: start),
-        StockItemFormSetup(
-          vat: lists.vat,
-          places: lists.places,
-          units: units.values.toList(),
-          separator: ref.read(stockAddressSeparatorProvider),
-          currency: ref.read(currentWorkspaceProvider).value?.currencyCode ?? '',
-          unit: start.values.unit,
-          chargesVat: chargesVat,
-          groupSaleUnit: group.saleUnit,
-          mayServices: held.contains(WorkspacePermission.manageServices),
-          mayStock: mayStock,
-        ),
-        start: start,
-        onServiceSettings: onServiceSettings,
-      );
-      if (saved && context.mounted) await savedTo(ref, const ['services']);
-      return saved;
-    },
-    fallback: (_) => _notRead(context),
-  );
-}
+        if (!context.mounted) return false;
+        final StockItemFormStart start = (
+          values: StockItemValues(
+            name: facts.name,
+            priceCents: facts.priceCents,
+            vatRateId: facts.vatRateId,
+            description: facts.description,
+            unit: config?.inventoryUnit ?? '',
+            barcode: config == null ? '' : itemBarcode(config)?.code ?? '',
+            home: stock?.home,
+            saleUnit: config?.ownSale?.unit ?? '',
+          ),
+          config: config,
+        );
+        final saved = await StockItemForm.show(
+          context,
+          _saves(ref, services, workspaceId, itemId: itemId, start: start),
+          StockItemFormSetup(
+            vat: lists.vat,
+            places: lists.places,
+            units: units.values.toList(),
+            separator: ref.read(stockAddressSeparatorProvider),
+            currency: ref.read(currentWorkspaceProvider).value?.currencyCode ?? '',
+            unit: start.values.unit,
+            chargesVat: chargesVat,
+            groupSaleUnit: group.saleUnit,
+            mayServices: held.contains(WorkspacePermission.manageServices),
+            mayStock: mayStock,
+          ),
+          start: start,
+          onServiceSettings: onServiceSettings,
+        );
+        if (saved && context.mounted) await savedTo(ref, const ['services']);
+        return saved;
+      },
+      fallback: (_) => _notRead(context),
+    );
+  }
 }
 
 /// The stock settings and the home place of an item. Where the person may not change them ([needed] is false) a read

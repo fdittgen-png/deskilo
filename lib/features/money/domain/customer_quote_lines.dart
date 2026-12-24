@@ -43,7 +43,7 @@ List<StandaloneLine> revisionLinesOf(JsonReader r, List<InvoiceLine>? frozen) {
   final addresses = _lineAddressesOf(r);
   final lines = frozen == null
       ? r.objects('lines', StandaloneLine.fromJson)
-      : [for (final l in frozen) frozenQuoteLine(l, numbers: numbers)];
+      : [for (final (i, l) in frozen.indexed) frozenQuoteLine(l, numbers: numbers, stock: _stockOf(r, i))];
   return [
     for (final l in lines)
       l.withPrice(prices[l.lineId]).withDeliveryAddress(addresses[l.lineId] ?? l.deliveryAddress),
@@ -72,7 +72,11 @@ Map<String, String> _lineNumbersOf(JsonReader r) => switch (r.raw('line_numbers'
 /// member (see [requireFrozenLine]); a text line reads as its label alone.
 /// [numbers] gives the line its number by its identity (#4996); a line not named there carries none.
 @visibleForTesting
-StandaloneLine frozenQuoteLine(InvoiceLine line, {Map<String, String> numbers = const {}}) {
+StandaloneLine frozenQuoteLine(
+  InvoiceLine line, {
+  Map<String, String> numbers = const {},
+  ({String? itemId, String? variantId}) stock = (itemId: null, variantId: null),
+}) {
   final facts = line.commercial;
   if (facts is! CommercialLineV1) {
     return StandaloneLine(
@@ -95,9 +99,9 @@ StandaloneLine frozenQuoteLine(InvoiceLine line, {Map<String, String> numbers = 
     baseQuantity: facts.unitPrice.baseQuantity.text,
     supply: facts.supply.wire,
     // #4433 -- a goods line keeps the item it sells beside the frozen facts
-    itemId: facts.itemId.isEmpty ? null : facts.itemId,
+    itemId: facts.itemId.isEmpty ? stock.itemId : facts.itemId,
     // #4544 -- and the variant it sells
-    variantId: facts.variantId.isEmpty ? null : facts.variantId,
+    variantId: facts.variantId.isEmpty ? stock.variantId : facts.variantId,
     lineNo: numbers[facts.lineId],
   );
 }
@@ -128,4 +132,11 @@ class QuoteLineAmounts {
   final int taxCents;
   final int grossCents;
   final double vatPercent;
+}
+
+/// The item the frozen line [index] of [r] sells, which the server keeps in the line's stock part beside its commercial
+/// facts; neither for a line that takes nothing out of the stock.
+({String? itemId, String? variantId}) _stockOf(JsonReader r, int index) {
+  final stock = JsonReader.of(r.list('lines')[index], context: 'frozen line').objectOrNull('stock');
+  return (itemId: stock?.stringOrNull('item_id'), variantId: stock?.stringOrNull('variant_id'));
 }

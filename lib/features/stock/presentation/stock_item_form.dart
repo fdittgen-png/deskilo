@@ -4,6 +4,8 @@
 // place; the description and the sale unit under "More". It asks nothing a service is asked (how long, where it is
 // supplied). What a person may not change is shown and not editable, with who may; what could not be read says so,
 // with "Try again". The saves are StockItemSave's.
+import 'dart:async' show unawaited;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -20,103 +22,40 @@ import '../application/stock_item_save.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_service_creator.dart';
 import '../domain/stock_sites.dart';
-import '../domain/workspace_units.dart';
 import 'measure_unit_text.dart';
 import 'stock_config_text.dart';
+import 'stock_item_form_setup.dart';
 
-/// One list the form chooses from: what was read, or why it could not be.
-class StockFormRead<T> {
-  StockFormRead(this._read);
-
-  final Future<List<T>> Function() _read;
-
-  /// Null until it was read.
-  List<T>? value;
-  Object? error;
-
-  /// Reads the list, or reads it again; a failure is kept for the form to say.
-  Future<void> read() => guardRead<void>(
-    domain: 'stock',
-    message: 'a list of the item form could not be read',
-    read: () async {
-      value = await _read();
-      error = null;
-    },
-    fallback: (e) => error = e,
-  );
-}
-
-/// What the form is opened with: the lists it chooses from, the business's words and what the person may change.
-class StockItemFormSetup {
-  const StockItemFormSetup({
-    required this.vat,
-    required this.places,
-    required this.units,
-    required this.separator,
-    required this.currency,
-    required this.unit,
-    this.chargesVat = true,
-    this.lastRate,
-    this.groupSaleUnit,
-    this.mayServices = true,
-    this.mayStock = true,
-  });
-
-  /// The rates, the business's standard one first.
-  final StockFormRead<StockVatChoice> vat;
-  final StockFormRead<StockPlaceConfig> places;
-  final List<WorkspaceUnit> units;
-
-  /// What stands between the codes of a place's address.
-  final String separator;
-  final String currency;
-
-  /// The unit a new item starts with.
-  final String unit;
-  final bool chargesVat;
-
-  /// The rate of the item made last, which a new one starts with.
-  final String? lastRate;
-
-  /// The sale unit the item's group gives it.
-  final String? groupSaleUnit;
-  final bool mayServices;
-  final bool mayStock;
-}
-
-/// The item a change starts from: its values as they are stored and its stock settings; [config] is null where the
-/// person cannot read them.
-typedef StockItemFormStart = ({StockItemValues values, StockItemConfig? config});
+export 'stock_item_form_setup.dart';
 
 /// The form for goods.
 abstract final class StockItemForm {
   /// Opens it for a new item, or for the item [start] is; true when something was saved, also when the form was
-/// left after a refusal of the rest. [onServiceSettings] opens what else the item's service holds.
-static Future<bool> show(
-  BuildContext context,
-  StockItemSave save,
-  StockItemFormSetup setup, {
-  StockItemFormStart? start,
-  Future<void> Function()? onServiceSettings,
-}) async {
-  final l10n = context.l10n;
-  final format = appFormatOf(context);
-  final draft = _ItemFormDraft(save, setup, start, format);
-  await showAppFormSheet(
-    context,
-    AppFormSheet(
-      title: start == null ? l10n.stockItemNewTitle : l10n.stockItemEditDetails,
-      submitLabel: l10n.stockEditSave,
-      submitKey: const ValueKey('stock-new-item-save'),
-      onDispose: draft.fields.dispose,
-      validate: () => draft.validate(l10n),
-      onSubmit: () => draft.submit(l10n),
-      builder: (context, refresh) => draft.build(context, refresh, onServiceSettings),
-    ),
-  );
-  if (draft.wantsServiceSettings) await onServiceSettings?.call();
-  return save.saved.isNotEmpty;
-}
+/// left after a refusal of the rest. [onServiceSettings] opens what else its service holds, over the form.
+  static Future<bool> show(
+    BuildContext context,
+    StockItemSave save,
+    StockItemFormSetup setup, {
+    StockItemFormStart? start,
+    Future<void> Function()? onServiceSettings,
+  }) async {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    final draft = _ItemFormDraft(save, setup, start, format);
+    await showAppFormSheet(
+      context,
+      AppFormSheet(
+        title: start == null ? l10n.stockItemNewTitle : l10n.stockItemEditDetails,
+        submitLabel: l10n.stockEditSave,
+        submitKey: const ValueKey('stock-new-item-save'),
+        onDispose: draft.fields.dispose,
+        validate: () => draft.validate(l10n),
+        onSubmit: () => draft.submit(l10n),
+        builder: (context, refresh) => draft.build(context, refresh, onServiceSettings),
+      ),
+    );
+    return save.saved.isNotEmpty;
+  }
 }
 
 // the fields of the form, as its controllers and its errors name them
@@ -131,6 +70,7 @@ class _ItemFormDraft {
     : unit = start?.values.unit ?? (setup.units.any((u) => u.code == setup.unit) ? setup.unit : setup.units.first.code),
       home = start?.values.home,
       saleUnit = start?.values.saleUnit ?? '',
+      settings = start?.config,
       _rate = start?.values.vatRateId,
       fields = FormControllers({
         _name: start?.values.name ?? '',
@@ -157,10 +97,12 @@ class _ItemFormDraft {
   /// The sale unit chosen; empty while it follows its group's or the unit.
   String saleUnit;
 
+  /// The stock settings of the item as last read; null for a new item, and where the person cannot read them.
+  StockItemConfig? settings;
+
   /// The rate chosen or stored; null while nothing was chosen, empty for the business's standard one.
   String? _rate;
   bool more = false;
-  bool wantsServiceSettings = false;
 
   List<StockVatChoice> get rates => setup.vat.value ?? const []; // empty-ok: the form says itself that the rates were not read
 
@@ -182,8 +124,10 @@ class _ItemFormDraft {
 
   /// The price in minor units; an empty field is a price of nothing, null is no price.
   int? get price {
-    final text = fields.text(_price).trim();
-    return text.isEmpty ? 0 : format.parseMinor(text);
+    final text = fields.text(_price);
+    if (text.trim().isEmpty) return 0;
+    // read in the currency the field was filled in, so that what is stored comes back as the same number
+    return format.readAmount(text, currency: setup.currency, allowNegative: false).minor;
   }
 
   /// The mistakes the form can see, each under its field.
@@ -213,11 +157,39 @@ class _ItemFormDraft {
       message: 'an item was not saved',
       action: () => save.save(values),
       problem: (e) {
-        if (save.saved.isEmpty) return stockProblemText(l10n, e);
-        return l10n.stockItemFormPartly(_parts(l10n, save.saved), _parts(l10n, save.open(values)), stockProblemText(l10n, e, notDone: '')).trim();
+        final partly = save.saved.isNotEmpty;
+        final moved = save.moved;
+        final reason = moved != null ? _takeOver(l10n, moved) : stockProblemText(l10n, e, notDone: partly ? '' : null);
+        final open = save.open(values);
+        if (!partly || open.isEmpty) return reason;
+        return l10n.stockItemFormPartly(_parts(l10n, save.saved), _parts(l10n, open), reason).trim();
       },
     );
   }
+
+  /// Somebody else changed the item's settings: a field nobody touched here takes what is stored now, one that was
+  /// changed here stays, and the answer says what is stored now, so that nothing is written over unseen.
+  String _takeOver(AppLocalizations l10n, StockItemMoved moved) {
+    final (:before, :now) = moved.settings;
+    if (unit == before.unit) unit = now.unit;
+    if (saleUnit == before.saleUnit) saleUnit = now.saleUnit;
+    if (fields.text(_barcode).trim() == before.barcode) fields[_barcode].text = now.barcode;
+    settings = moved.config;
+    String named(String code) => _unitChoices(l10n, code).firstWhere((u) => u.$1 == code).$2;
+    return l10n.stockItemFormMoved(
+      [
+        l10n.labelWithValue(l10n.stockItemNewUnit, named(now.unit)),
+        l10n.labelWithValue(l10n.stockItemNewBarcode, now.barcode.isEmpty ? '–' : now.barcode),
+        l10n.labelWithValue(l10n.stockEditSaleUnit, named(now.saleUnit.isEmpty ? setup.groupSaleUnit ?? now.unit : now.saleUnit)),
+      ].join(', '),
+    );
+  }
+
+  /// The units to choose from; [held] is one of them even when it came to the item after the form was opened.
+  List<(String, String)> _unitChoices(AppLocalizations l10n, String held) => [
+    for (final u in setup.units) (u.code, measureUnitName(l10n, u)),
+    if (!setup.units.any((u) => u.code == held)) (held, held),
+  ];
 
   /// The names of [parts], as one list.
   String _parts(AppLocalizations l10n, List<StockItemPart> parts) => [
@@ -340,13 +312,13 @@ class _ItemFormDraft {
 
   /// What the stock is counted in; fixed once the stock has moved.
   Widget _unit(AppLocalizations l10n, VoidCallback refresh) {
-    final moved = start?.config?.hasMovements ?? false;
+    final moved = settings?.hasMovements ?? false;
     return AppDropdownField<String>(
       key: const ValueKey('stock-new-item-unit'),
       label: l10n.stockItemNewUnit,
       value: unit,
       helper: moved ? l10n.stockEditInventoryUnitFixed : null,
-      items: [for (final u in setup.units) (u.code, measureUnitName(l10n, u))],
+      items: _unitChoices(l10n, unit),
       onChanged: moved || !setup.mayStock
           ? null
           : (v) {
@@ -409,7 +381,7 @@ class _ItemFormDraft {
           key: const ValueKey('stock-item-form-sale-unit'),
           label: l10n.stockEditSaleUnit,
           value: saleUnit.isEmpty ? follows : saleUnit,
-          items: [for (final u in setup.units) (u.code, measureUnitName(l10n, u))],
+          items: _unitChoices(l10n, saleUnit.isEmpty ? follows : saleUnit),
           onChanged: !setup.mayStock
               ? null
               : (v) {
@@ -423,10 +395,7 @@ class _ItemFormDraft {
           alignment: AlignmentDirectional.centerStart,
           child: TextButton(
             key: const ValueKey('stock-item-form-service-settings'),
-            onPressed: () {
-              wantsServiceSettings = true;
-              Navigator.of(context).pop(false);
-            },
+            onPressed: () => unawaited(onServiceSettings()),
             child: Text(l10n.stockItemFormServiceSettings),
           ),
         ),
