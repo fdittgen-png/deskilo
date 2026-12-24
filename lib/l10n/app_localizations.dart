@@ -45497,7 +45497,7 @@ abstract class AppLocalizations {
   /// Shown as the line under a title in onboarding screen (workspace), and 1 other place. Placeholders: {levels} (int), {desks} (int), {seats} (int).
   ///
   /// In en, this message translates to:
-  /// **'{levels, plural, one{1 level} other{{levels} levels}} · {desks, plural, one{1 desk} other{{desks} desks}} · {seats, plural, one{1 seat} other{{seats} seats}}'**
+  /// **'{levels, plural, one{1 floor} other{{levels} floors}}, {desks, plural, one{1 desk} other{{desks} desks}}, {seats, plural, one{1 seat} other{{seats} seats}}'**
   String libraryCounts(int levels, int desks, int seats);
 
   /// Template apply preview: this workspace changed the group since it last applied the same template (#1280)
@@ -54686,6 +54686,12 @@ abstract class AppLocalizations {
   /// **'Join a workspace'**
   String get onboardingJoinTab;
 
+  /// Spoken while the plans of the creation wizard load
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the plans…'**
+  String get onboardingPlansLoading;
+
   /// #1636 onboarding_creation
   ///
   /// In en, this message translates to:
@@ -54734,16 +54740,22 @@ abstract class AppLocalizations {
   /// **'Safe for trying things out: every screen and document says it is a test. No real billing.'**
   String get onboardingShapeTestHint;
 
+  /// Button under the first nine plans of the creation wizard; opens the rest in place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show all plans (1)} other{Show all plans ({count})}}'**
+  String onboardingShowAllPlans(int count);
+
   /// Shown as a title in onboarding screen (workspace), and 1 other place.
   ///
   /// In en, this message translates to:
-  /// **'Empty space'**
+  /// **'Empty plan'**
   String get onboardingStartEmpty;
 
   /// Shown as the line under a title in template empty space (workspace).
   ///
   /// In en, this message translates to:
-  /// **'Draw your own plan from a blank canvas.'**
+  /// **'You draw your rooms and desks yourself, or add them later.'**
   String get onboardingStartEmptyDesc;
 
   /// Shown as a button or chip label in onboarding screen (workspace), and 2 other places.
@@ -54799,12 +54811,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sets up: {groups}'**
   String onboardingTemplateSetsUp(String groups);
-
-  /// #1660 library
-  ///
-  /// In en, this message translates to:
-  /// **'The templates could not be loaded, so this space would start empty. Go back to try again.'**
-  String get onboardingTemplatesFailedEmpty;
 
   /// App-bar title of the first-run onboarding screen
   ///
@@ -97594,6 +97600,18 @@ abstract class AppLocalizations {
   /// **'This request was already used for something else. Nothing was applied.'**
   String get templateApplyConflict;
 
+  /// What the built-in plan of a French coworking association brings
+  ///
+  /// In en, this message translates to:
+  /// **'For a coworking association in France: half-days Monday to Friday, public holidays, fees at 50% and 100%, two carnets for those who pay no fee, the roles of the board and two floors ready to book.'**
+  String get templateAssociationFrDescription;
+
+  /// The name of the built-in plan of a French coworking association
+  ///
+  /// In en, this message translates to:
+  /// **'Coworking association (France)'**
+  String get templateAssociationFrName;
+
   /// #1658 template_exact_apply
   ///
   /// In en, this message translates to:
@@ -97641,6 +97659,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No template matches. Change the words, a tag or a requirement.'**
   String get templateNoMatch;
+
+  /// Spoken for the drawn plan of a template: its name and what it holds, as in 'A tiny space: 2 floors, 4 desks, 8 seats'
+  ///
+  /// In en, this message translates to:
+  /// **'Plan of {name}: {contents}'**
+  String templatePlanPictureLabel(String name, String contents);
 
   /// #1660 template_why_match
   ///
@@ -97713,6 +97737,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No template shown} one{1 template shown} other{{count} templates shown}}'**
   String templateResultCount(int count);
+
+  /// What the smallest built-in plan is for, one line on its card
+  ///
+  /// In en, this message translates to:
+  /// **'Enough to book, scan and look around from the first minute.'**
+  String get templateTinyDescription;
+
+  /// The name of the smallest built-in plan
+  ///
+  /// In en, this message translates to:
+  /// **'A tiny space'**
+  String get templateTinyName;
 
   /// #1657 template_validators
   ///

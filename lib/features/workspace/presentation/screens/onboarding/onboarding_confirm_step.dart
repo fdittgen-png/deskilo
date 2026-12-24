@@ -10,9 +10,9 @@ import '../../../../../core/l10n/context_l10n.dart';
 import '../../../application/creation_intent.dart';
 import '../../../domain/template_outline.dart';
 import '../../../domain/workspace_template.dart';
+import '../../template_words.dart';
 import '../../widgets/local_setup_views.dart';
 import '../../widgets/onboarding_creation.dart';
-import '../../widgets/template_picker.dart';
 import '../../widgets/template_region_notice.dart';
 
 class OnboardingConfirmStep extends StatelessWidget {
@@ -31,9 +31,8 @@ class OnboardingConfirmStep extends StatelessWidget {
   final WorkspaceTemplate? template;
 
   /// [pendingChanged]: null when no earlier creation is pending; else whether this one differs from it (#1636).
-  /// [templatesResolved]: false when no list arrived and nobody chose (#1660). [offerWithoutTemplate]: the
-  /// template was refused, so creating without it is offered.
-  final ({bool busy, bool? pendingChanged, bool templatesResolved, bool offerWithoutTemplate}) view;
+  /// [offerWithoutTemplate]: the template was refused, so creating without it is offered.
+  final ({bool busy, bool? pendingChanged, bool offerWithoutTemplate}) view;
 
   final ({
     VoidCallback retryAsSent,
@@ -76,17 +75,15 @@ class OnboardingConfirmStep extends StatelessWidget {
           ),
         if (template != null) TemplateLocalNeedsView(templateId: template.id),
         CreationSummary(shape: intent.shape),
-        // #1660 — no list arrived and nobody chose: say so.
-        if (!view.templatesResolved) const TemplatesFailedNotice(),
         ListTile(
           key: const ValueKey('onboarding-confirm-template'),
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.grid_view_outlined),
-          title: Text(template?.name ?? (l10n.onboardingStartEmpty)),
+          title: Text(template == null ? l10n.onboardingStartEmpty : templateName(l10n, template)),
           subtitle: template == null
               ? null
               : Text([
-                  l10n.libraryCounts(template.counts.levels, template.counts.desks, template.counts.seats),
+                  templateCounts(l10n, template),
                   if (template.carriesConfiguration) l10n.libraryCarriesSettings,
                 ].join(' · ')),
         ),

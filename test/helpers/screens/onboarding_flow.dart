@@ -25,3 +25,18 @@ Future<FakeWorkspaceRepository> pumpWithoutWorkspace(
   await tester.pumpAndSettle();
   return repo;
 }
+
+/// From the name step to the confirmation, step by step, with the built-in plan chosen on the way.
+Future<void> confirmWithTinyPlan(WidgetTester tester) async {
+  await tester.pump();
+  for (var step = 0; step < 2; step++) {
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+  }
+  final tiny = find.byKey(const ValueKey('template-tiny'));
+  await tester.ensureVisible(tiny);
+  await tester.tap(tiny);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Next'));
+  await tester.pumpAndSettle();
+}

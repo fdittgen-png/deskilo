@@ -247,15 +247,21 @@ abstract class FakeWorkspaceState {
           'name': 'Ground',
           'offices': <Object?>[
             <String, Object?>{
-              'name': 'Room 1',
+              'name': 'Room 1', 'x': 0, 'y': 0, 'w': 40, 'h': 24,
               'desks': <Object?>[
                 <String, Object?>{
-                  'name': 'Desk 1',
-                  'seats': <Object?>[<String, Object?>{}, <String, Object?>{}],
+                  'name': 'Desk 1', 'x': 2, 'y': 2, 'w': 14, 'h': 8,
+                  'seats': <Object?>[
+                    <String, Object?>{'x': 4, 'y': 4, 'orientation': 'n'},
+                    <String, Object?>{'x': 12, 'y': 4, 'orientation': 'n'},
+                  ],
                 },
                 <String, Object?>{
-                  'name': 'Desk 2',
-                  'seats': <Object?>[<String, Object?>{}, <String, Object?>{}],
+                  'name': 'Desk 2', 'x': 22, 'y': 2, 'w': 14, 'h': 8,
+                  'seats': <Object?>[
+                    <String, Object?>{'x': 24, 'y': 4, 'orientation': 'n'},
+                    <String, Object?>{'x': 32, 'y': 4, 'orientation': 'n'},
+                  ],
                 },
               ],
             },
@@ -265,15 +271,21 @@ abstract class FakeWorkspaceState {
           'name': 'First',
           'offices': <Object?>[
             <String, Object?>{
-              'name': 'Room 2',
+              'name': 'Room 2', 'x': 0, 'y': 0, 'w': 40, 'h': 24,
               'desks': <Object?>[
                 <String, Object?>{
-                  'name': 'Desk 3',
-                  'seats': <Object?>[<String, Object?>{}, <String, Object?>{}],
+                  'name': 'Desk 3', 'x': 2, 'y': 2, 'w': 14, 'h': 8,
+                  'seats': <Object?>[
+                    <String, Object?>{'x': 4, 'y': 4, 'orientation': 'n'},
+                    <String, Object?>{'x': 12, 'y': 4, 'orientation': 'n'},
+                  ],
                 },
                 <String, Object?>{
-                  'name': 'Desk 4',
-                  'seats': <Object?>[<String, Object?>{}, <String, Object?>{}],
+                  'name': 'Desk 4', 'x': 22, 'y': 2, 'w': 14, 'h': 8,
+                  'seats': <Object?>[
+                    <String, Object?>{'x': 24, 'y': 4, 'orientation': 'n'},
+                    <String, Object?>{'x': 32, 'y': 4, 'orientation': 'n'},
+                  ],
                 },
               ],
             },

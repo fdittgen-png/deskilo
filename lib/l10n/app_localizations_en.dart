@@ -29478,8 +29478,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       levels,
       locale: localeName,
-      other: '$levels levels',
-      one: '1 level',
+      other: '$levels floors',
+      one: '1 floor',
     );
     String _temp1 = intl.Intl.pluralLogic(
       desks,
@@ -29493,7 +29493,7 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$seats seats',
       one: '1 seat',
     );
-    return '$_temp0 · $_temp1 · $_temp2';
+    return '$_temp0, $_temp1, $_temp2';
   }
 
   @override
@@ -35167,6 +35167,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingJoinTab => 'Join a workspace';
 
   @override
+  String get onboardingPlansLoading => 'Loading the plans…';
+
+  @override
   String get onboardingRetryAsSent => 'Retry as sent';
 
   @override
@@ -35193,11 +35196,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Safe for trying things out: every screen and document says it is a test. No real billing.';
 
   @override
-  String get onboardingStartEmpty => 'Empty space';
+  String onboardingShowAllPlans(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show all plans ($count)',
+      one: 'Show all plans (1)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingStartEmpty => 'Empty plan';
 
   @override
   String get onboardingStartEmptyDesc =>
-      'Draw your own plan from a blank canvas.';
+      'You draw your rooms and desks yourself, or add them later.';
 
   @override
   String get onboardingStartFrom => 'Start from';
@@ -35239,10 +35253,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String onboardingTemplateSetsUp(String groups) {
     return 'Sets up: $groups';
   }
-
-  @override
-  String get onboardingTemplatesFailedEmpty =>
-      'The templates could not be loaded, so this space would start empty. Go back to try again.';
 
   @override
   String get onboardingTitle => 'Welcome to DesKilo';
@@ -62898,6 +62908,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'This request was already used for something else. Nothing was applied.';
 
   @override
+  String get templateAssociationFrDescription =>
+      'For a coworking association in France: half-days Monday to Friday, public holidays, fees at 50% and 100%, two carnets for those who pay no fee, the roles of the board and two floors ready to book.';
+
+  @override
+  String get templateAssociationFrName => 'Coworking association (France)';
+
+  @override
   String get templateChangedSinceReview =>
       'This template changed since you reviewed it. Nothing was applied; open it again to review the new version.';
 
@@ -62926,6 +62943,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get templateNoMatch =>
       'No template matches. Change the words, a tag or a requirement.';
+
+  @override
+  String templatePlanPictureLabel(String name, String contents) {
+    return 'Plan of $name: $contents';
+  }
 
   @override
   String templatePrefer(String capability) {
@@ -62983,6 +63005,13 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get templateTinyDescription =>
+      'Enough to book, scan and look around from the first minute.';
+
+  @override
+  String get templateTinyName => 'A tiny space';
 
   @override
   String templateValidatorsToChoose(String types) {

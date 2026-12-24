@@ -12,7 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
-import '../../helpers/screens/onboarding_flow.dart' show pumpWithoutWorkspace;
+import '../../helpers/screens/onboarding_flow.dart' show confirmWithTinyPlan, pumpWithoutWorkspace;
 
 
 /// #1652 — the review, then the explicit Join.
@@ -99,14 +99,14 @@ void main() {
       'as a second call that can fail on its own', (tester) async {
     final repo = await pumpWithoutWorkspace(tester);
     await tester.enterText(find.byType(TextFormField).first, 'Kraftwerk');
-    await useSuggested(tester);
+    await confirmWithTinyPlan(tester);
     await tester.ensureVisible(find.text('Create workspace'));
     await tester.tap(find.text('Create workspace'));
     await tester.pumpAndSettle();
 
     expect(repo.createRequests.single.requestId, isNotNull);
     expect(repo.createRequests.single.templateId, 'tpl-tiny',
-        reason: 'the builtin the form preselects rides the creation');
+        reason: 'the plan the person chose rides the creation');
     expect(repo.appliedTemplates, isEmpty,
         reason: 'no separate apply call after the workspace exists');
   });
@@ -303,7 +303,7 @@ void main() {
       expect(
           find.descendant(
               of: find.byKey(const ValueKey('onboarding-confirm-template')),
-              matching: find.text('A tiny space')),
+              matching: find.text('Empty plan')),
           findsOneWidget);
 
       await tester.tap(find.text('Create workspace'));
@@ -317,7 +317,7 @@ void main() {
         ..createFailure =
             Exception('not supported: this server has no entity forms');
       await tester.enterText(find.byType(TextFormField).first, 'Kraftwerk');
-      await useSuggested(tester);
+      await confirmWithTinyPlan(tester);
       await tester.tap(find.text('Create workspace'));
       await tester.pumpAndSettle();
       expect(repo.workspaces, isEmpty);
@@ -349,7 +349,7 @@ void main() {
         groups: [TemplateGroup.space, TemplateGroup.hoursBooking],
       );
       await tester.enterText(find.byType(TextFormField).first, 'Kraftwerk');
-      await useSuggested(tester);
+      await confirmWithTinyPlan(tester);
 
       expect(find.text('Sets up: Space & plan, Hours & booking'),
           findsOneWidget);
@@ -366,7 +366,7 @@ void main() {
         groups: [],
       );
       await tester.enterText(find.byType(TextFormField).first, 'Kraftwerk');
-      await useSuggested(tester);
+      await confirmWithTinyPlan(tester);
 
       expect(find.byKey(const ValueKey('onboarding-template-refused')),
           findsOneWidget);
@@ -391,7 +391,7 @@ void main() {
       expect(repo.createRequests.last.templateId, isNull);
     });
 
-    testWidgets('choosing the empty space shows no outline', (tester) async {
+    testWidgets('going back to the empty plan shows no outline', (tester) async {
       final repo = await pumpWithoutWorkspace(tester);
       await tester.enterText(find.byType(TextFormField).first, 'Kraftwerk');
       await tester.pump();
@@ -399,12 +399,11 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
-      final empty = find.byKey(const ValueKey('template-empty'));
-      await tester.scrollUntilVisible(empty, 200,
-          scrollable: find.descendant(
-              of: find.byKey(const ValueKey('template-gallery')),
-              matching: find.byType(Scrollable)));
-      await tester.tap(empty);
+      for (final plan in ['template-tiny', 'template-empty']) {
+        await tester.ensureVisible(find.byKey(ValueKey(plan)));
+        await tester.tap(find.byKey(ValueKey(plan)));
+        await tester.pump();
+      }
       await tester.pumpAndSettle();
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();

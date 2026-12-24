@@ -16,6 +16,7 @@ import '../../domain/template_inspection.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_template.dart';
 import '../feature_names.dart';
+import '../template_words.dart';
 import 'template_compare_screen.dart';
 
 /// The section a concrete path belongs to: `workspace.feature_flags`,
@@ -68,7 +69,7 @@ class _TemplateDetailScreenState extends ConsumerState<TemplateDetailScreen> {
       templateInspectionProvider(widget.template.id),
     );
     return Scaffold(
-      appBar: pageBar(context, title: widget.template.name),
+      appBar: pageBar(context, title: templateName(l10n, widget.template)),
       body: inspection.when(
         loading: () => const LoadingView(),
         error: (e, _) => Padding(

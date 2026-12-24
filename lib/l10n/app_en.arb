@@ -39159,7 +39159,7 @@
       }
     }
   },
-  "libraryCounts": "{levels, plural, one{1 level} other{{levels} levels}} · {desks, plural, one{1 desk} other{{desks} desks}} · {seats, plural, one{1 seat} other{{seats} seats}}",
+  "libraryCounts": "{levels, plural, one{1 floor} other{{levels} floors}}, {desks, plural, one{1 desk} other{{desks} desks}}, {seats, plural, one{1 seat} other{{seats} seats}}",
   "@libraryCounts": {
     "description": "Shown as the line under a title in onboarding screen (workspace), and 1 other place. Placeholders: {levels} (int), {desks} (int), {seats} (int).",
     "placeholders": {
@@ -46744,6 +46744,10 @@
   "@onboardingJoinTab": {
     "description": "Segmented-button label switching onboarding to join mode"
   },
+  "onboardingPlansLoading": "Loading the plans…",
+  "@onboardingPlansLoading": {
+    "description": "Spoken while the plans of the creation wizard load"
+  },
   "onboardingRetryAsSent": "Retry as sent",
   "@onboardingRetryAsSent": {
     "description": "#1636 onboarding_creation"
@@ -46776,11 +46780,20 @@
   "@onboardingShapeTestHint": {
     "description": "#1636 onboarding_creation"
   },
-  "onboardingStartEmpty": "Empty space",
+  "onboardingShowAllPlans": "{count, plural, one{Show all plans (1)} other{Show all plans ({count})}}",
+  "@onboardingShowAllPlans": {
+    "description": "Button under the first nine plans of the creation wizard; opens the rest in place",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingStartEmpty": "Empty plan",
   "@onboardingStartEmpty": {
     "description": "Shown as a title in onboarding screen (workspace), and 1 other place."
   },
-  "onboardingStartEmptyDesc": "Draw your own plan from a blank canvas.",
+  "onboardingStartEmptyDesc": "You draw your rooms and desks yourself, or add them later.",
   "@onboardingStartEmptyDesc": {
     "description": "Shown as the line under a title in template empty space (workspace)."
   },
@@ -46834,10 +46847,6 @@
         "type": "String"
       }
     }
-  },
-  "onboardingTemplatesFailedEmpty": "The templates could not be loaded, so this space would start empty. Go back to try again.",
-  "@onboardingTemplatesFailedEmpty": {
-    "description": "#1660 library"
   },
   "onboardingTitle": "Welcome to DesKilo",
   "@onboardingTitle": {
@@ -82464,6 +82473,14 @@
   "@templateApplyConflict": {
     "description": "#1658 template_exact_apply"
   },
+  "templateAssociationFrDescription": "For a coworking association in France: half-days Monday to Friday, public holidays, fees at 50% and 100%, two carnets for those who pay no fee, the roles of the board and two floors ready to book.",
+  "@templateAssociationFrDescription": {
+    "description": "What the built-in plan of a French coworking association brings"
+  },
+  "templateAssociationFrName": "Coworking association (France)",
+  "@templateAssociationFrName": {
+    "description": "The name of the built-in plan of a French coworking association"
+  },
   "templateChangedSinceReview": "This template changed since you reviewed it. Nothing was applied; open it again to review the new version.",
   "@templateChangedSinceReview": {
     "description": "#1658 template_exact_apply"
@@ -82505,6 +82522,18 @@
   "templateNoMatch": "No template matches. Change the words, a tag or a requirement.",
   "@templateNoMatch": {
     "description": "#1660 template_why_match"
+  },
+  "templatePlanPictureLabel": "Plan of {name}: {contents}",
+  "@templatePlanPictureLabel": {
+    "description": "Spoken for the drawn plan of a template: its name and what it holds, as in 'A tiny space: 2 floors, 4 desks, 8 seats'",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "contents": {
+        "type": "String"
+      }
+    }
   },
   "templatePrefer": "Prefer: {capability}",
   "@templatePrefer": {
@@ -82586,6 +82615,14 @@
         "type": "int"
       }
     }
+  },
+  "templateTinyDescription": "Enough to book, scan and look around from the first minute.",
+  "@templateTinyDescription": {
+    "description": "What the smallest built-in plan is for, one line on its card"
+  },
+  "templateTinyName": "A tiny space",
+  "@templateTinyName": {
+    "description": "The name of the smallest built-in plan"
   },
   "templateValidatorsToChoose": "Choose who validates {types} in the validation settings; those rules were left as they were.",
   "@templateValidatorsToChoose": {

@@ -6,7 +6,7 @@
   "libraryStartFrom": "Partire dalla biblioteca",
   "libraryYours": "I suoi modelli",
   "libraryEmpty": "Ancora niente qui. Salvi questo spazio come modello, o aspetti che qualcuno ne condivida uno con Lei.",
-  "libraryCounts": "{levels, plural, one{1 livello} other{{levels} livelli}} · {desks, plural, one{1 scrivania} other{{desks} scrivanie}} · {seats, plural, one{1 posto} other{{seats} posti}}",
+  "libraryCounts": "{levels, plural, one{1 piano} other{{levels} piani}}, {desks, plural, one{1 scrivania} other{{desks} scrivanie}}, {seats, plural, one{1 posto} other{{seats} posti}}",
   "@libraryCounts": {
     "placeholders": {
       "levels": {
@@ -96,8 +96,8 @@
   "onboardingCreateWithoutTemplate": "Crea senza modello",
   "onboardingTemplateSetsUp": "Configura: {groups}",
   "onboardingStartFrom": "Partire da",
-  "onboardingStartEmpty": "Spazio vuoto",
-  "onboardingStartEmptyDesc": "Disegni la sua pianta su una tela vuota.",
+  "onboardingStartEmpty": "Pianta vuota",
+  "onboardingStartEmptyDesc": "Lei disegna le sue sale e le sue scrivanie, oppure le aggiunge più tardi.",
   "libraryProcessOn": "{feature} attiva",
   "@libraryProcessOn": {
     "description": "Template apply preview (#1330): a feature the group switches on, under its process",
@@ -120,6 +120,12 @@
   "@libraryProcessTechnical": {
     "description": "Template apply preview (#1330): the heading for reserved capabilities no process lists"
   },
-  "onboardingTemplatesFailedEmpty": "Non è stato possibile caricare i modelli, quindi questo spazio partirebbe vuoto. Torni indietro per riprovare.",
+  "templateTinyName": "Un piccolo spazio di coworking",
+  "templateTinyDescription": "Quanto basta per prenotare, scansionare ed esplorare fin dal primo minuto.",
+  "templateAssociationFrName": "Associazione di coworking (Francia)",
+  "templateAssociationFrDescription": "Per un'associazione di coworking in Francia: mezze giornate dal lunedì al venerdì, giorni festivi, quote al 50% e al 100%, due carnet per chi non paga la quota, i ruoli del consiglio e due piani pronti da prenotare.",
+  "templatePlanPictureLabel": "Pianta di {name}: {contents}",
+  "onboardingShowAllPlans": "{count, plural, one{Mostrare tutte le piante (1)} other{Mostrare tutte le piante ({count})}}",
+  "onboardingPlansLoading": "Caricamento delle piante…",
   "templateResultCount": "{count, plural, =0{Nessun modello mostrato} one{1 modello mostrato} other{{count} modelli mostrati}}"
 }

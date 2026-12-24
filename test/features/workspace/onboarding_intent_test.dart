@@ -136,25 +136,14 @@ void main() {
     expect(repo.workspaces.single.environment, 'dev');
   });
 
-  testWidgets('#1660 templates that failed to load: the confirm step says '
-      'the space would start empty because of it', (tester) async {
-    await pump(tester, workspace: _NoTemplates());
+  testWidgets('plans that failed to load: the business is created with the empty plan', (tester) async {
+    final repo = _NoTemplates();
+    await pump(tester, workspace: repo);
     await tester.enterText(find.byType(TextFormField).first, 'Kraftwerk');
     await goTo(tester, 'Confirm');
-    expect(
-      find.byKey(const ValueKey('onboarding-confirm-templates-failed')),
-      findsOneWidget,
-    );
-  });
-
-  testWidgets('templates that loaded: no such warning', (tester) async {
-    await pump(tester);
-    await tester.enterText(find.byType(TextFormField).first, 'Kraftwerk');
-    await goTo(tester, 'Confirm');
-    expect(
-      find.byKey(const ValueKey('onboarding-confirm-templates-failed')),
-      findsNothing,
-    );
+    expect(find.text('Empty plan'), findsOneWidget);
+    await pressCreate(tester);
+    expect(repo.createRequests.single.templateId, isNull);
   });
 
   testWidgets('a real workspace is chosen, not defaulted, and says it bills',

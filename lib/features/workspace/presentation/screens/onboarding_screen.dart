@@ -73,8 +73,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   CreationIntent? _sent;
   bool _uncertain = false, _intentChanged = false;
 
+  /// The plan the business starts from, null for the empty one: nobody gets desks they did not ask for.
   String? _templateId;
-  bool _templateResolved = false;
 
   /// A retry retains the request id, so creation stays idempotent; a
   /// resumed draft brings its own.
@@ -115,7 +115,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     // #1652 — the person came to join: Join is selected, not Create.
     _joinMode = widget.hostLabel == null && (widget.joinFirst ||
         ref.read(entryIntentsProvider)?.purpose == EntryPurpose.join);
-    if (widget.hostLabel != null) { _templateResolved = true; _skipped.add(2); } // the host's templates are not this server's
+    if (widget.hostLabel != null) _skipped.add(onboardingStartStep); // the host's templates are not this server's
     unawaited(_resume());
     _takeArrivedInvitation();
     unawaited(_offerKeptInvitation());
@@ -172,7 +172,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     _timezone.text = intent.timezone;
     _shape = intent.shape;
     _templateId = intent.templateId;
-    _templateResolved = true;
     _intentChanged = false;
   }
 
@@ -440,31 +439,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     });
   }
 
-  Widget _startFromStepBody() => Consumer(builder: (context, ref, _) {
-        _resolveDefaultTemplate(ref);
-        return TemplatePicker(
+  /// The plans to start from.
+  Widget _startFromStepBody() => TemplatePicker(
           key: const ValueKey('onboarding-template-picker'),
           selectedId: _templateId,
           onChanged: (id) => setState(() {
             _templateId = id;
-            _templateResolved = true;
             _failedWithTemplate = false;
           }),
         );
-      });
-
-  void _resolveDefaultTemplate(WidgetRef ref) {
-    final list = ref.watch(workspaceTemplatesProvider).value;
-    if (!_templateResolved && list != null) {
-      _templateResolved = true;
-      _templateId =
-          list.where((t) => t.key == smallestTemplateKey).map((t) => t.id).firstOrNull;
-    }
-  }
 
   Widget _confirmStepBody(AppLocalizations l10n) =>
       Consumer(builder: (context, ref, _) {
-        _resolveDefaultTemplate(ref);
         final templates = ref.watch(workspaceTemplatesProvider).value ?? const [];
         final template =
             templates.where((t) => t.id == _templateId).firstOrNull;
@@ -475,7 +461,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           view: (
             busy: _busy,
             pendingChanged: _uncertain && sent != null ? _intentChanged || !_intent.sameMaterial(sent) : null,
-            templatesResolved: _templateResolved,
             offerWithoutTemplate: _failedWithTemplate || _templateRefused,
           ),
           actions: (
@@ -490,7 +475,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   void _createWithoutTemplate() {
     setState(() {
       _templateId = null;
-      _templateResolved = true;
       _failedWithTemplate = false;
     });
     unawaited(_create());

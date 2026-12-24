@@ -24,7 +24,7 @@
   "@libraryEmpty": {
     "description": "Shown as a title in template gallery (workspace)."
   },
-  "libraryCounts": "{levels, plural, one{1 level} other{{levels} levels}} · {desks, plural, one{1 desk} other{{desks} desks}} · {seats, plural, one{1 seat} other{{seats} seats}}",
+  "libraryCounts": "{levels, plural, one{1 floor} other{{levels} floors}}, {desks, plural, one{1 desk} other{{desks} desks}}, {seats, plural, one{1 seat} other{{seats} seats}}",
   "@libraryCounts": {
     "description": "Shown as the line under a title in onboarding screen (workspace), and 1 other place. Placeholders: {levels} (int), {desks} (int), {seats} (int).",
     "placeholders": {
@@ -327,11 +327,11 @@
   "@onboardingStartFrom": {
     "description": "Shown as a button or chip label in onboarding screen (workspace), and 2 other places."
   },
-  "onboardingStartEmpty": "Empty space",
+  "onboardingStartEmpty": "Empty plan",
   "@onboardingStartEmpty": {
     "description": "Shown as a title in onboarding screen (workspace), and 1 other place."
   },
-  "onboardingStartEmptyDesc": "Draw your own plan from a blank canvas.",
+  "onboardingStartEmptyDesc": "You draw your rooms and desks yourself, or add them later.",
   "@onboardingStartEmptyDesc": {
     "description": "Shown as the line under a title in template empty space (workspace)."
   },
@@ -357,9 +357,46 @@
   "@libraryProcessTechnical": {
     "description": "Template apply preview (#1330): the heading for reserved capabilities no process lists"
   },
-  "onboardingTemplatesFailedEmpty": "The templates could not be loaded, so this space would start empty. Go back to try again.",
-  "@onboardingTemplatesFailedEmpty": {
-    "description": "#1660 library"
+  "templateTinyName": "A tiny space",
+  "@templateTinyName": {
+    "description": "The name of the smallest built-in plan"
+  },
+  "templateTinyDescription": "Enough to book, scan and look around from the first minute.",
+  "@templateTinyDescription": {
+    "description": "What the smallest built-in plan is for, one line on its card"
+  },
+  "templateAssociationFrName": "Coworking association (France)",
+  "@templateAssociationFrName": {
+    "description": "The name of the built-in plan of a French coworking association"
+  },
+  "templateAssociationFrDescription": "For a coworking association in France: half-days Monday to Friday, public holidays, fees at 50% and 100%, two carnets for those who pay no fee, the roles of the board and two floors ready to book.",
+  "@templateAssociationFrDescription": {
+    "description": "What the built-in plan of a French coworking association brings"
+  },
+  "templatePlanPictureLabel": "Plan of {name}: {contents}",
+  "@templatePlanPictureLabel": {
+    "description": "Spoken for the drawn plan of a template: its name and what it holds, as in 'A tiny space: 2 floors, 4 desks, 8 seats'",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "contents": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingShowAllPlans": "{count, plural, one{Show all plans (1)} other{Show all plans ({count})}}",
+  "@onboardingShowAllPlans": {
+    "description": "Button under the first nine plans of the creation wizard; opens the rest in place",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingPlansLoading": "Loading the plans…",
+  "@onboardingPlansLoading": {
+    "description": "Spoken while the plans of the creation wizard load"
   },
   "templateResultCount": "{count, plural, =0{No template shown} one{1 template shown} other{{count} templates shown}}",
   "@templateResultCount": {

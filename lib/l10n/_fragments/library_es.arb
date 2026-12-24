@@ -6,7 +6,7 @@
   "libraryStartFrom": "Partir de la biblioteca",
   "libraryYours": "Sus plantillas",
   "libraryEmpty": "Nada aquí todavía. Guarde este espacio como plantilla o espere a que alguien comparta una con usted.",
-  "libraryCounts": "{levels, plural, one{1 nivel} other{{levels} niveles}} · {desks, plural, one{1 mesa} other{{desks} mesas}} · {seats, plural, one{1 plaza} other{{seats} plazas}}",
+  "libraryCounts": "{levels, plural, one{1 planta} other{{levels} plantas}}, {desks, plural, one{1 mesa} other{{desks} mesas}}, {seats, plural, one{1 plaza} other{{seats} plazas}}",
   "@libraryCounts": {
     "placeholders": {
       "levels": {
@@ -96,8 +96,8 @@
   "onboardingCreateWithoutTemplate": "Crear sin plantilla",
   "onboardingTemplateSetsUp": "Configura: {groups}",
   "onboardingStartFrom": "Partir de",
-  "onboardingStartEmpty": "Espacio vacío",
-  "onboardingStartEmptyDesc": "Dibuje su propio plano desde un lienzo en blanco.",
+  "onboardingStartEmpty": "Plano vacío",
+  "onboardingStartEmptyDesc": "Usted dibuja sus salas y mesas, o las añade más tarde.",
   "libraryProcessOn": "{feature} activada",
   "@libraryProcessOn": {
     "description": "Template apply preview (#1330): a feature the group switches on, under its process",
@@ -120,6 +120,12 @@
   "@libraryProcessTechnical": {
     "description": "Template apply preview (#1330): the heading for reserved capabilities no process lists"
   },
-  "onboardingTemplatesFailedEmpty": "No se pudieron cargar las plantillas, así que este espacio empezaría vacío. Vuelva atrás para intentarlo de nuevo.",
+  "templateTinyName": "Un pequeño espacio de coworking",
+  "templateTinyDescription": "Lo necesario para reservar, escanear y explorar desde el primer minuto.",
+  "templateAssociationFrName": "Asociación de coworking (Francia)",
+  "templateAssociationFrDescription": "Para una asociación de coworking en Francia: medias jornadas de lunes a viernes, días festivos, cuotas del 50 % y del 100 %, dos bonos para quienes no pagan cuota, las funciones de la junta y dos plantas listas para reservar.",
+  "templatePlanPictureLabel": "Plano de {name}: {contents}",
+  "onboardingShowAllPlans": "{count, plural, one{Mostrar todos los planos (1)} other{Mostrar todos los planos ({count})}}",
+  "onboardingPlansLoading": "Cargando los planos…",
   "templateResultCount": "{count, plural, =0{Ninguna plantilla mostrada} one{1 plantilla mostrada} other{{count} plantillas mostradas}}"
 }
