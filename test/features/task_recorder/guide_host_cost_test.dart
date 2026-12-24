@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'fixtures/device_time.dart';
 import 'fixtures/guide_player_app.dart';
 
 /// Counts the searches: a search for a control asks every widget for its key,
@@ -35,21 +36,9 @@ class _Probe extends StatelessWidget {
 class _Cost {
   int searches = 0;
   int builds = 0;
-  int frames = 0;
 
   /// Begins to count anew.
-  void reset() => searches = builds = frames = 0;
-}
-
-/// Lets [time] pass as a device does: a frame only where one was asked for.
-Future<void> _live(WidgetTester tester, Duration time, _Cost cost) async {
-  const step = Duration(milliseconds: 50);
-  for (var passed = Duration.zero; passed < time; passed += step) {
-    await tester.binding.delayed(step);
-    if (!tester.binding.hasScheduledFrame) continue;
-    cost.frames++;
-    await tester.pump();
-  }
+  void reset() => searches = builds = 0;
 }
 
 /// Runs [body] while a guide points at the button of [form], after its ring
@@ -64,21 +53,22 @@ Future<void> _measured(
     tester,
     form: Stack(children: [form, _Probe(() => cost.searches++)]),
   );
-  final before = debugOnRebuildDirtyWidget;
-  debugOnRebuildDirtyWidget = (e, _) {
-    if (e.widget is GuideHostLayer) cost.builds++;
-  };
-  try {
-    container
-        .read(guideSessionProvider.notifier)
-        .start(guideOf([performStep('g1', RecorderActions.uiTap, buttonKey)]));
-    await tester.pump();
-    await _live(tester, const Duration(seconds: 12), cost);
-    cost.reset();
-    await body(cost, container);
-  } finally {
-    debugOnRebuildDirtyWidget = before;
-  }
+  await watchingBuilds(
+    (built) {
+      if (built is GuideHostLayer) cost.builds++;
+    },
+    () async {
+      container
+          .read(guideSessionProvider.notifier)
+          .start(
+            guideOf([performStep('g1', RecorderActions.uiTap, buttonKey)]),
+          );
+      await tester.pump();
+      await liveFor(tester, const Duration(seconds: 12));
+      cost.reset();
+      await body(cost, container);
+    },
+  );
   await endPlayer(tester, container);
 }
 
@@ -90,7 +80,7 @@ void main() {
       cost.reset();
       for (var i = 0; i < 10; i++) {
         await tester.tapAt(beside);
-        await _live(tester, const Duration(seconds: 2), cost);
+        await liveFor(tester, const Duration(seconds: 2));
       }
       expect(stepStatus(container, 'g1'), 'pending');
       // One look after each tap: it might have changed the page.
@@ -109,9 +99,9 @@ void main() {
       tester,
     ) async {
       await _measured(tester, form, (cost, _) async {
-        await _live(tester, const Duration(seconds: 10), cost);
+        final frames = await liveFor(tester, const Duration(seconds: 10));
         expect(
-          (builds: cost.builds, searches: cost.searches, frames: cost.frames),
+          (builds: cost.builds, searches: cost.searches, frames: frames),
           (builds: 0, searches: 0, frames: 0),
         );
       });
