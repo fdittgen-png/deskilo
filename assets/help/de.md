@@ -502,14 +502,24 @@ Sie öffnen den Raum und möchten zuerst sehen, was auf Sie wartet, dann die Zah
 
 1. Öffnen Sie [Überblick](app:/workspace-overview).
 2. Lesen Sie **Zu erledigen**: was auf Sie wartet, und eine Zeile, die die Anfragen zählt, über die im Raum noch niemand entschieden hat. „Nichts wartet auf Sie“ heißt, dass nichts ansteht.
-3. Lesen Sie **Kennzahlen**, gruppiert nach **Kapazität**, **Verkauf**, **Einkauf**, **Geld** und **Personen**. Tippen Sie auf eine Kachel, um zu öffnen, woher ihre Zahl kommt.
-4. Tippen Sie auf **Anpassen**, um die gewünschten Kacheln in Ihrer Reihenfolge anzuheften.
-5. Tippen Sie auf **Alle Kennzahlen** für die vollständige Analyseseite.
+3. Lesen Sie **Kennzahlen**: Die vier Zahlen, die über Ihre Art von Geschäft am meisten sagen, stehen zuerst. Tippen Sie auf eine Kachel, um zu öffnen, woher ihre Zahl kommt.
+4. Tippen Sie auf **Weitere Zahlen** für die übrigen, gruppiert nach **Kapazität**, **Verkauf**, **Einkauf**, **Geld** und **Personen**.
+5. Tippen Sie auf **Anpassen**, um die gewünschten Kacheln in Ihrer Reihenfolge anzuheften.
+6. Tippen Sie auf **Alle Kennzahlen** für die vollständige Analyseseite.
 
 **Gut zu wissen**
 
 - In einem Geschäft ohne Orte beginnt die Seite mit **Ihr Geschäft**: **Einem Kunden eine Rechnung stellen**, **Angebote**, **Kunden**, **Rechnungen** und **Me**, jeweils nur, wenn die Funktion eingeschaltet ist und Ihre Rolle sie nutzen darf.
 - Sie sehen nur die Zahlen, die Ihre Rolle lesen darf. Eine Zahl, die nicht gelesen werden konnte, sagt es und bietet **Erneut versuchen** an; eine, die der Raum nicht kennen kann, zeigt **Nicht verfügbar**. Keine davon ist je null.
+- Welche vier zuerst stehen, hängt von der gewählten Art des Geschäfts ab:
+  - Studio: **Gebuchte Plätze der nächsten Tage**, **Bald endende Karten**, **Fakturiert**, **Noch zu bezahlen**.
+  - Praxis und Salon: **Kommende Termine**, **Noch zu bezahlen**, **Fakturiert**, **Zu zahlen**.
+  - Laden: **Verkäufe heute**, **Waren zum Nachbestellen**, **Zu zahlen**, **Noch zu bezahlen**.
+  - Freiberufler:in und Dienstleistungsunternehmen: **Fakturiert**, **Noch zu bezahlen**, **Offene Angebote**, **Zu zahlen**.
+  - Coworking-Space und ein Geschäft ohne gewählte Art: **Platzauslastung**, **Aktive Mitgliedschaften**, **Fakturiert**, **Noch zu bezahlen**.
+- Eine Zahl, deren Funktion ausgeschaltet ist, die Ihre Rolle nicht lesen darf oder die keine Antwort hat, gehört nicht zu den vier: Die nächste für Ihre Art von Geschäft rückt nach. Die ohne Antwort steht unter **Weitere Zahlen** und sagt, warum.
+- Die Kacheln, die Sie anheften, stehen vor den vier, und jede steht dort nur einmal.
+- Wie eine Zahl gezählt wird, steht auf der Analyseseite unter **So wird gezählt**.
 - **Aktive Mitgliedschaften** zählt die aktiven Personen mit einem Plan über 0 oder einer laufenden Mitgliedschaft des Studios, jede einmal; die Zahl der aktiven Personen steht darunter. **Überfällige Forderungen** lässt Rechnungen ohne nachgewiesene Fälligkeit oder in der Warteschleife weg und zählt sie getrennt. Beides sind Zahlen von heute: Es wird kein Verlauf aufbewahrt.
 - **Eingänge auf der Bank** und **Ausgänge von der Bank** addieren die Konten einer Währung. Bei mehreren Konten bleiben Überträge zwischen Ihren eigenen Konten außen vor, und die Kachel sagt es. Zwei Währungen stehen in zwei Zeilen und werden nie addiert. **Unvollständig** heißt, dass für einige Tage ein Kontoauszug fehlt.
 - **Gebuchte Plätze, nächste 7 Tage** zählt die belegten Plätze der Kurse ab heute, ohne abgesagte Kurse und Termine. **Bald endende Karten** zählt die laufenden Karten, von denen wenige Kurse oder wenige Tage übrig sind; die Kachel sagt, wie viele. Jede öffnet ihre Liste und ist nur da, wenn Ihre Rolle diese Liste öffnen darf und die Funktion eingeschaltet ist.
@@ -3639,6 +3649,8 @@ Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ände
 
 **Wenn Ware fehlt.** Verlangt ein Auftrag mehr, als Sie haben, zeigt seine Seite unter den Zeilen die Karte **Fehlt noch**, auch bei einem Entwurf: Sie sehen es, bevor Sie bestätigen. Für jede Zeile, der etwas fehlt, sagt sie, was noch zu liefern ist und wie viel davon im Lager liegt oder unterwegs ist, zum Beispiel **8 von 12 fehlen noch: 4 im Lager**. Was anderen Aufträgen zugesagt ist, wird zuerst abgezogen. Wer einkaufen darf, sieht außerdem zu jedem am Artikel hinterlegten Lieferanten, wie viel zu kaufen ist, was es kostet und an welchem Tag es käme, verglichen mit dem gewünschten Tag; bei den weiteren steht, was sie mehr oder weniger kosten als der erste und wie viele Tage früher oder später sie liefern. Wählen Sie je Zeile einen und drücken Sie **Bestellentwurf erstellen**: Für jeden gewählten Lieferanten entsteht ein Entwurf, nichts wird bestellt oder gesendet, und die Karte sagt danach, was schon in einem Bestellentwurf steht. Wer nicht einkaufen darf, liest nur die Mengen, keinen Lieferanten und keinen Preis. Nichts wird reserviert, und der Auftrag lässt sich trotzdem bestätigen. Die Karte sieht, wer den Bestand sehen oder einkaufen darf, solange **Lager: Artikel, Orte, Lieferungen, Bewegungen** eingeschaltet ist; für den Entwurf braucht es auch **Bei Lieferanten bestellen** und **Meldebestände**.
 
+**Was ein Angebot oder ein Auftrag einbringen würde.** Wer Kosten sehen darf, findet auf der Seite eines Angebots und eines Auftrags mit Ware die geschlossene Zeile **Geschätzter Deckungsbeitrag**. Geschlossen zeigt sie keine Zahl, und sie ist bei jedem Öffnen der Seite wieder geschlossen, weil ein Kunde neben Ihnen stehen kann. Geöffnet sagt sie zum Beispiel **252,00 €, 46,7 % vom Nettoverkauf** und darunter den Nettoverkauf, was aus Ihrem Lager kommt und zu welchen Kosten, was schon geliefert ist und was beim bevorzugten Lieferanten noch einzukaufen ist. Fracht, Arbeit und Steuer sind nicht enthalten. Fehlen Kosten, steht dort **Nicht vollständig** mit dem Namen der Ware; dann gibt es weder eine Summe noch einen Prozentsatz. Erfassen Sie die Kosten beim Wareneingang oder einen Preis am Artikel des Lieferanten, und die Zeile ist vollständig. Sie wird nie gedruckt oder gesendet, und wer keine Kosten sehen darf, findet sie nicht.
+
 **Liefern, dann berechnen.** Das Formular der Lieferung beginnt mit dem Tag und dem Ort, von dem die Waren abgehen, zum Beispiel **Heute · ab MAIN**: eine Lieferung geschieht heute, ab dem Ort, von dem Ihr Betrieb verkauft (eine Einstellung des Betriebs). Sobald alles geliefert ist, stehen die Waren unter **Geliefert** statt unter **Zu liefern**. Sie dürfen auch zuerst berechnen: **Rechnung prüfen** sagt dann unter der vereinbarten Summe, was noch nicht abgegangen ist, zum Beispiel **126 von 126 noch zu liefern**. Das hält Sie nicht auf.
 
 **Alles mit einem Druck.** Liegen alle Waren eines angenommenen Angebots oder eines bestätigten Auftrags an dem Ort, von dem Sie verkaufen, heißt die gefüllte Schaltfläche **Alles liefern und berechnen**, die einzelnen Schritte stehen daneben oder unter **Mehr**. Ihr Blatt sagt, was entsteht, zum Beispiel **Auftrag, Lieferung von 3 Positionen heute ab MAIN, Rechnung 3.736,80 € inkl. USt.**; drücken Sie dort die Schaltfläche, oder wählen Sie **Etwas ist anders**, um zu den einzelnen Schritten zurückzukehren. Auftrag, Lieferung und Rechnung behalten je ihre eigene Nummer und ihren Platz im Verlauf, und das Senden der Rechnung bleibt ein eigener Schritt. Geht ein Schritt nicht durch, bleiben die davor bestehen: Das Blatt sagt, was fehlt und warum, und seine Schaltfläche macht den Rest, nie etwas doppelt. Ergäbe die Rechnung einen anderen Betrag als gesagt, wird nichts berechnet, und ihre Prüfung öffnet sich. Die Schaltfläche fehlt, wenn zu wenig auf Lager ist, wenn Ware für einen späteren Tag gewünscht ist oder an mehrere Adressen geht, wenn der Auftrag eine Anzahlung hat, bei einem Rückgabeauftrag, wenn eine Warenposition keinen Artikel nennt oder in einer anderen Einheit steht, als Ihr Lager zählt, und wenn Sie den Bestand nicht sehen dürfen.
@@ -4876,7 +4888,7 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings).
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=business), Abschnitt **Betrieb**.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?**, wählen Sie eine Art und kreuzen Sie darunter weitere Arten an, wenn das Unternehmen mehreres ist (optional).
 3. Lesen Sie die Listen **Kommt dazu** und **Fällt weg**, nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten, und tippen Sie auf **Das nehmen**.
 
@@ -4899,14 +4911,14 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
-Sie möchten, dass der Space weiß, wo er seinen Sitz hat. **Workspace** öffnet sich bei **Allgemeine Angaben**.
+Sie möchten, dass der Space weiß, wo er seinen Sitz hat. **Workspace** zeigt die Liste seiner Abschnitte: Am Computer bleibt die Liste neben dem Abschnitt stehen, den Sie lesen; auf dem Telefon kommt zuerst die Liste, und ein Abschnitt öffnet sich an ihrer Stelle.
 
 ![](assets/help/images/user-workspace-settings--country.de.b8fa17aa9.jpg)
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings).
-2. Wählen Sie unter **Allgemeine Angaben** das **Land**.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=general), Abschnitt **Allgemeine Angaben**.
+2. Wählen Sie das **Land**.
 3. Tippen Sie unten auf **Speichern**.
 
 **Gut zu wissen**
@@ -4927,7 +4939,7 @@ Sie möchten, dass Preise und Tage so gezählt werden, wie Ihr Space zählt.
 
 **Schritte**
 
-1. Wählen Sie in [Workspace](app:/workspace-settings) unter **Allgemeine Angaben** die **Währung**.
+1. Wählen Sie in [Workspace](app:/workspace-settings?section=general) unter **Allgemeine Angaben** die **Währung**.
 2. Suchen Sie die **Zeitzone** und wählen Sie sie aus.
 3. Tippen Sie auf **Speichern**.
 
@@ -4948,7 +4960,7 @@ Sie möchten, dass Einladungen und Dokumente die Sprache Ihrer Gemeinschaft spre
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) unter **Allgemeine Angaben** die **Sprache des Arbeitsbereichs**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=general) unter **Allgemeine Angaben** die **Sprache des Arbeitsbereichs**.
 2. Wählen Sie eine Sprache oder **App-Sprache des Absenders**.
 3. Tippen Sie auf **Speichern**.
 
@@ -4969,7 +4981,7 @@ Sie möchten, dass Ihre Rechnungen und Briefe auf dem Papier gedruckt werden, da
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) unter **Allgemeine Angaben** das **Papier der Dokumente**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=general) unter **Allgemeine Angaben** das **Papier der Dokumente**.
 2. Behalten Sie das in Ihrem Land übliche Papier, oder wählen Sie ein anderes, das es erlaubt.
 3. Tippen Sie auf **Speichern**.
 
@@ -4992,7 +5004,7 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) die **Stammdaten**, oder wählen Sie im Menü unter **Workspace einrichten** die **Stammdaten**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=appearance) die **Stammdaten**, oder wählen Sie im Menü unter **Workspace einrichten** die **Stammdaten**.
 2. Tippen Sie in **Suchen**, um nur die Karten zu behalten, deren Name passt.
 3. Tippen Sie auf eine Karte und bearbeiten Sie ihre Einträge auf dem Bildschirm, den sie öffnet.
 
@@ -5769,7 +5781,7 @@ Ihr Unternehmen hat Standorte im Ausland, in einem anderen Land oder einer ander
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) die **Organisation**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=business) unter **Betrieb** die **Organisation**.
 2. Gehört das Unternehmen noch zu keiner Organisation, tippen Sie auf **Dieses Unternehmen zum Hauptsitz einer Organisation machen** und geben Sie ihr einen Namen.
 3. Tippen Sie auf **Eines meiner Unternehmen hinzufügen**, um ein anderes Unternehmen, dessen Inhaber Sie sind, zu einem Haus der Organisation zu machen.
 4. Tippen Sie neben einem Haus auf **Aus der Organisation nehmen**, um es wieder zu einem eigenständigen Unternehmen zu machen.
@@ -5822,7 +5834,7 @@ Sie möchten Ihre Postadresse auf dem Papier, das der Space verschickt.
 
 **Schritte**
 
-1. Füllen Sie in [Workspace](app:/workspace-settings) unter **Allgemeine Angaben** **Adresse des Workspace** aus.
+1. Füllen Sie in [Workspace](app:/workspace-settings?section=general) unter **Allgemeine Angaben** **Adresse des Workspace** aus.
 2. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
@@ -5842,7 +5854,7 @@ Sie möchten, dass Mitglieder die WhatsApp-Gruppe Ihrer Gemeinschaft finden.
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) **Gemeinschaft und Einladungen**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=community) **Gemeinschaft und Einladungen**.
 2. Fügen Sie den Einladungslink der Gruppe bei **Link zur WhatsApp-Gruppe** ein.
 3. Tippen Sie auf **Speichern**.
 
@@ -5863,7 +5875,7 @@ Sie möchten, dass Einladungen nach Ihnen klingen, in jeder Sprache, die Sie nut
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) **Gemeinschaft und Einladungen**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=community) **Gemeinschaft und Einladungen**.
 2. Wählen Sie unter **Sprache der Nachricht**, in welcher Sprache Sie den Text bearbeiten.
 3. Schreiben Sie den Text. Tippen Sie auf ein Etikett wie {firstName} oder {inviteLink}, um es dort einzufügen, wo der Cursor steht.
 4. Tippen Sie auf **Speichern**.
@@ -5886,7 +5898,7 @@ Sie möchten, dass alle, die beitreten, mit demselben Abonnement und derselben R
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) **Neue Mitglieder**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=membership) **Neue Mitglieder**.
 2. Stellen Sie den Prozentsatz **Abonnement** mit den Schaltflächen Minus und Plus ein.
 3. Wählen Sie **Gesperrt, sobald aufgebraucht**, **Nutzungsabhängig zahlen** oder **Muss ein Paket kaufen**.
 4. Tippen Sie auf **Speichern**.
@@ -5931,7 +5943,7 @@ Sie möchten, dass die App Ihre Wörter verwendet: einen anderen Namen für eine
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) **Darstellung und Bezeichnungen** und tippen Sie auf **Wortwahl**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=appearance) **Darstellung und Bezeichnungen** und tippen Sie auf **Wortwahl**.
 2. Finden Sie ein Wort mit **Wort suchen** oder tippen Sie auf **Nur geänderte**, um zu sehen, was Sie umbenannt haben.
 3. Tippen Sie auf den Stift daneben und geben Sie Ihr Wort ein, je Sprache.
 
@@ -5954,7 +5966,7 @@ Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leit
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) **Darstellung und Bezeichnungen** und tippen Sie auf **Farben**. Die Zeile ist da, solange **Farben des Arbeitsbereichs** in den Funktionen eingeschaltet ist.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=appearance) **Darstellung und Bezeichnungen** und tippen Sie auf **Farben**. Die Zeile ist da, solange **Farben des Arbeitsbereichs** in den Funktionen eingeschaltet ist.
 2. Tippen Sie auf eine der Farben oder geben Sie einen Code wie #0F766E bei **Farbe** ein.
 3. Prüfen Sie **So sieht es aus**, in **Hell** und **Dunkel**.
 4. Tippen Sie auf **Speichern**. **Produktfarben** entfernt Ihre.
@@ -6019,7 +6031,7 @@ Sie haben den Plan über ein Foto gezeichnet und möchten, dass der Raum durch d
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) **Darstellung und Bezeichnungen**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=appearance) **Darstellung und Bezeichnungen**.
 2. Ziehen Sie den Regler **Tisch-Transparenz**. Der Wert erscheint als *Deckkraft*.
 3. Tippen Sie auf **Speichern**.
 
@@ -6042,7 +6054,7 @@ Wählen Sie **Ausstattung** und **Barrierefreiheit** nur für Angaben, die Sie b
 
 **Schritte**
 
-1. Öffnen Sie [Öffentliche Workspace-Seite](app:/settings/public-page) oder tippen Sie oben in **Workspace** darauf.
+1. Öffnen Sie [Öffentliche Workspace-Seite](app:/settings/public-page) oder tippen Sie in **Workspace** unter **Betrieb** darauf.
 2. Schalten Sie **Im öffentlichen Verzeichnis sichtbar** ein.
 3. Wählen Sie die Art des Gastgebers und füllen Sie **Beschreibung**, **Öffentliche Adresse**, **Öffentliche E-Mail**, **Öffentliche Telefonnummer** und **Website** aus.
 4. Tippen Sie auf **Speichern und externe Ansicht öffnen**.
@@ -6292,7 +6304,7 @@ Sie möchten eine Datei mit Etagenplan und Einstellungen, als Sicherung, zur Wie
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) und gehen Sie zu **Vorlagen und Daten**.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=tools) und gehen Sie zu **Vorlagen und Daten**.
 2. Tippen Sie auf **Workspace exportieren (XML)**.
 
 **Gut zu wissen**
@@ -6311,7 +6323,7 @@ Sie möchten eine exportierte Datei auf einen Space anwenden.
 
 **Schritte**
 
-1. Tippen Sie in [Workspace](app:/workspace-settings) unter **Vorlagen und Daten** auf **Workspace importieren (XML)**.
+1. Tippen Sie in [Workspace](app:/workspace-settings?section=tools) unter **Vorlagen und Daten** auf **Workspace importieren (XML)**.
 2. Wählen Sie die Datei und lesen Sie die Vorschau: Etagen, Büros, Tische, Plätze und Konfiguration.
 3. Tippen Sie auf **Ersetzen und importieren**.
 
@@ -6857,7 +6869,7 @@ Sie möchten wählen, wann die beiden automatischen Rechnungen hinausgehen: das 
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) und die Gruppe **Zahlungen & Abrechnung**.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=payments) und die Gruppe **Zahlungen & Abrechnung**.
 2. Tippen Sie auf **Rechnungsplan**.
 3. Schalten Sie unter **Abo, im Voraus** **Automatisch erstellen** ein oder aus und wählen Sie **Tage vor Monatsbeginn**. Die Zeile darunter nennt das sich ergebende Datum.
 4. Schalten Sie unter **Der gerade beendete Monat** **Automatisch erstellen** ein oder aus. Schalten Sie **Auch wenn nichts zu zahlen ist** ein, um ein Dokument mit dem Betrag null zu senden.
@@ -7110,7 +7122,7 @@ Sie möchten, dass Ihre Rechnungen Sie richtig benennen: wer Sie sind, wie Sie e
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) und tippen Sie auf **Rechtliche Identität & E-Rechnung**, oder gehen Sie direkt zu [Rechtliche Identität & E-Rechnung](app:/legal-identity).
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=payments) und tippen Sie auf **Rechtliche Identität & E-Rechnung**, oder gehen Sie direkt zu [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 2. Arbeiten Sie von oben nach unten: zuerst das Steuerregime, dann die Kennungen, die Adresse und die **Rechnungsangaben**.
 3. Tippen Sie auf **Speichern**: Die Schaltfläche bleibt unter der Seite sichtbar und wird angeboten, sobald sich etwas geändert hat. In einem breiten Fenster steht der Name jedes Abschnitts neben seinen Feldern.
 
@@ -8092,6 +8104,28 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 **Siehe auch:** [Eine Rechnung ausstellen](help:user.invoicing.new-invoice)
 
+### Ein Projekt planen
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie möchten wissen, wann ein Projekt enden kann und welche Aufgabe das bestimmt. Der Zeitplan zeichnet die Aufgaben, was worauf wartet, und die Meilensteine.
+
+**Schritte**
+
+1. Öffnen Sie ein Projekt und tippen Sie auf **Zeitplan**.
+2. Tippen Sie auf **Neue Aufgabe**. Sagen Sie, **Was zu tun ist** und wie viele **Arbeitstage** es dauert; 0 macht daraus einen Meilenstein. Unter **Beginnt nach** wählen Sie die Aufgaben, auf die sie wartet.
+3. Lesen Sie über dem Diagramm, wann das Projekt endet. Eine Aufgabe mit **Bestimmt das Enddatum** verschiebt das Ende mit jedem Tag, den sie länger dauert; die anderen zeigen ihre **Tage Spielraum**.
+4. Ziehen Sie eine Aufgabe auf einen anderen Tag, ziehen Sie an ihrem Ende oder ziehen Sie sie auf eine andere Aufgabe, damit sie nach dieser beginnt. Alles, was auf sie wartet, folgt, solange Sie sie halten. **Rückgängig** nimmt die Änderung zurück.
+
+**Gut zu wissen**
+
+- Gearbeitet wird an den Tagen, an denen Ihr Unternehmen geöffnet ist. **Nicht vor** verhindert, dass eine Aufgabe zu früh beginnt.
+- Ein Meilenstein kann den Tag tragen, den Sie zugesagt haben: **Zugesagt für**. Rückt er nach hinten, zeigt das Diagramm diesen Tag weiter. Das **Ende** des Projekts ist im Diagramm sein **Termin**.
+- Ist eine Aufgabe erledigt, geben Sie **Wirklich begonnen am** und **Wirklich beendet am** ein: Was auf sie wartet, wird von diesen Tagen an geplant.
+- Den Zeitplan gibt es, sobald **Projektzeitplan** unter [Funktionen](app:/features) eingeschaltet ist. **Als Kalenderdatei speichern** gibt seine Tage an Outlook, Apple Kalender oder Google Kalender weiter.
+
+**Siehe auch:** [Ein Kundenprojekt führen](help:user.invoicing.projects) · [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views)
+
 ### Eine Rechnung verfolgen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
@@ -8567,6 +8601,8 @@ Sie sehen sich an, wie der Workspace abschneidet.
 - Sie sehen nur Analysen, die Sie lesen dürfen.
 - Eingenommen sind Zahlungen, die Rechnungen zugeordnet sind. Es ist kein Gewinn: Es sind keine Kosten in der Zahl.
 - Der laufende Zeitraum ist unvollständig; seine Zahlen ändern sich noch.
+- Unter einer Zahl steht höchstens eine Zeile: die, die ihre Bedeutung ändert, etwa dass der Zeitraum noch läuft oder dass etwas nicht mitgezählt ist.
+- **So wird gezählt** am Ende der Seite öffnet alles Übrige: zuerst, einmal, was die Zahlen gemeinsam haben, dann die eigenen Hinweise jeder Zahl unter ihrem Namen. Das PDF druckt die Hinweise bei jeder Zahl.
 
 **Siehe auch:** [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub)
 
@@ -9411,7 +9447,7 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) oder gehen Sie den ersten Schritt des Einrichtungsleitfadens.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=business) oder gehen Sie den ersten Schritt des Einrichtungsleitfadens.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?** und wählen Sie eine Art. Ist das Unternehmen mehreres, kreuzen Sie unter **Es ist auch … (optional)** weitere Arten an.
 3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Tippen Sie dann auf **Das nehmen**.
 
@@ -9706,7 +9742,7 @@ Sie möchten, dass der Space weiß, wo er zu Hause ist. Diese vier Angaben besti
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) und gehen Sie zu **Allgemeine Angaben**.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=general) und gehen Sie zu **Allgemeine Angaben**.
 2. Wählen Sie das **Land**; **Währung** und **Zeitzone** folgen, und Sie können sie korrigieren. Für das Atelier du Marché: Frankreich, EUR, Europe/Paris.
 3. Wählen Sie die **Sprache des Arbeitsbereichs** und tippen Sie auf **Speichern**.
 
@@ -9810,7 +9846,7 @@ Sie möchten den Beweis, dass der Space bereit ist, bevor Sie jemanden einladen.
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings): Die Karte **Einrichtung dieses Workspace** listet jeden Bereich mit seinem Zustand und dem nächsten Schritt auf.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=business): Die Karte **Einrichtung dieses Workspace** listet jeden Bereich mit seinem Zustand und dem nächsten Schritt auf.
 2. Öffnen Sie [Reservieren](app:/reserve). Inhaber und Administratoren mit der Berechtigung zur Konfiguration sehen die Karte *Erste Schritte in* Ihrem Space. Fehlt etwas, steht dort *Bevor hier jemand buchen kann*, mit **Einrichtung abschließen**.
 3. Buchen Sie zum Test selbst einen Platz und stornieren Sie ihn wieder.
 
@@ -10171,7 +10207,7 @@ Sie sind dabei, eine Funktion zu ändern, und möchten die Wirkung sehen, bevor 
 
 Eine Funktion ist zurückgehalten, wenn Sie sie gewählt haben, aber etwas, das sie braucht, aus ist. Ihr eigener Schalter bleibt an, weshalb man es leicht übersieht: Der Bildschirm sagt, die Funktion sei an, und die App bietet sie nicht an. Die Karte sagt, wie viele Funktionen zurückgehalten sind („… sind an, warten aber auf eine ausgeschaltete Voraussetzung“) und auf welche Voraussetzung sie warten; beheben Sie es direkt in [Funktionen](app:/features). [Was auf Sie wartet](help:user.collaborate.attention) zeigt dasselbe als eine Zeile pro ausgeschalteter Voraussetzung.
 
-Auf anderes, worauf eine Funktion warten kann, geht dieser Bildschirm nicht ein. Eine Funktion kann an und voll erlaubt sein, während ihre Angaben fehlen: Ihre rechtliche Identität, ein Standort, ein Zahlungsanbieter. Diese erscheinen in **Einrichtung dieses Workspace**, oben in den Workspace-Einstellungen: die rechtliche Identität, bei eingeschalteten **Rechnungen**, als **Rechtliche Identität und Adresse des Space**, der Rest unter **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**.
+Auf anderes, worauf eine Funktion warten kann, geht dieser Bildschirm nicht ein. Eine Funktion kann an und voll erlaubt sein, während ihre Angaben fehlen: Ihre rechtliche Identität, ein Standort, ein Zahlungsanbieter. Diese erscheinen in **Einrichtung dieses Workspace**, in den Workspace-Einstellungen unter **Betrieb**: die rechtliche Identität, bei eingeschalteten **Rechnungen**, als **Rechtliche Identität und Adresse des Space**, der Rest unter **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**.
 
 **Gut zu wissen**
 
@@ -10528,7 +10564,7 @@ Sie möchten eine Einladung, die nach Ihrem Space klingt, in der Sprache der Per
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) und gehen Sie zu **Gemeinschaft und Einladungen**.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=community) und gehen Sie zu **Gemeinschaft und Einladungen**.
 2. Wählen Sie unter **Sprache der Nachricht** die Sprache, für die Sie schreiben. Die Zeile öffnet sich mit der Sprache Ihres Arbeitsbereichs.
 3. Schreiben Sie den Text. Tippen Sie auf einen Platzhalter, um ihn an der Cursorposition einzufügen. Die Grenze liegt bei 2000 Zeichen.
 4. Wiederholen Sie das für jede Sprache, die Ihre Mitglieder nutzen, und tippen Sie dann auf **Speichern**.
@@ -10668,7 +10704,7 @@ Sie möchten sicher sein, dass jede Anfrage, für die Sie eine Regel anlegen, be
 
 1. Öffnen Sie [Freigaberegeln](app:/validation) und lesen Sie jede angepasste Karte: „Alle Admins — beliebige 2“ bedeutet zwei Personen.
 2. Öffnen Sie [Mitglieder & Tarife](app:/members). Zählen Sie die aktiven Inhaber und Administratoren. Pausierte und ausgetretene Personen zählen nicht.
-3. Öffnen Sie **Einrichtung dieses Workspace** unter [Workspace](app:/workspace-settings). Der Bereich **Rollen und wer Anfragen bestätigt** sagt „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“, wenn zu wenige gezählt werden. Der Bereich wird dann erforderlich, gleich welche Art von Anfrage, und [Was auf Sie wartet](help:user.collaborate.attention) meldet ihn.
+3. Öffnen Sie **Einrichtung dieses Workspace** unter [Workspace](app:/workspace-settings?section=business). Der Bereich **Rollen und wer Anfragen bestätigt** sagt „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“, wenn zu wenige gezählt werden. Der Bereich wird dann erforderlich, gleich welche Art von Anfrage, und [Was auf Sie wartet](help:user.collaborate.attention) meldet ihn.
 4. Öffnen Sie [Ereignisse](app:/events). **Zu entscheiden** zeigt, was wartet, und eine Zeile zeigt „1/2 Validierungen“.
 
 **Gut zu wissen**
@@ -11509,14 +11545,14 @@ Sie möchten wissen, auf welche Ihrer Fehler die App hinweist und wo sie es tut,
 |---|---|---|
 | Eine Funktion, die eine andere braucht | Eine Funktion kann ohne die, die sie braucht, nicht arbeiten. Wer eine Funktion einschaltet, schaltet ihre übergeordnete ein und erfährt, was dazugekommen ist. Wer eine übergeordnete ausschaltet, hält die untergeordneten zurück und behält deren eigene Wahl. | **Funktionen**: der Schaltablauf mit Vorschau, **Benötigt** und **Wartet auf die Funktion darüber** |
 | Ein zurückgehaltener Prozess | Eine Funktion, die an ist, aber auf etwas wartet, das aus ist. | **Funktionen**, Ansicht **Prozesse**: der Zustand **Braucht Aufmerksamkeit** und sein Filter-Chip |
-| Die Bereitschaftsliste | Eine Zeile pro Bereich des Space, mit Zustand, Verantwortlichem und Ort der Einstellung. Bereiche: **Öffnungstage, Zeitzone und Währung**, **Buchbare Plätze im Grundriss**, **Mitgliedschaftsmodelle und Tarife**, **Die ersten Mitglieder einladen**, **Wie Mitglieder bezahlen**, **Rollen und wer Anfragen bestätigt**, **Export und Wiederherstellung**, **Was Mitglieder dürfen**, **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, **Eine erste Buchung** und, wenn es zutrifft, **Rechtliche Identität und Adresse des Space** (nur bei eingeschalteten **Rechnungen**), **Server und Datenbankversion** sowie **Assistentenzugang (optional)** (Letzterer nur bei eingeschalteter MCP-Schnittstelle). | **Einrichtung dieses Workspace**, oben in [Workspace](app:/workspace-settings) |
+| Die Bereitschaftsliste | Eine Zeile pro Bereich des Space, mit Zustand, Verantwortlichem und Ort der Einstellung. Bereiche: **Öffnungstage, Zeitzone und Währung**, **Buchbare Plätze im Grundriss**, **Mitgliedschaftsmodelle und Tarife**, **Die ersten Mitglieder einladen**, **Wie Mitglieder bezahlen**, **Rollen und wer Anfragen bestätigt**, **Export und Wiederherstellung**, **Was Mitglieder dürfen**, **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, **Eine erste Buchung** und, wenn es zutrifft, **Rechtliche Identität und Adresse des Space** (nur bei eingeschalteten **Rechnungen**), **Server und Datenbankversion** sowie **Assistentenzugang (optional)** (Letzterer nur bei eingeschalteter MCP-Schnittstelle). | **Einrichtung dieses Workspace**, oben in [Workspace](app:/workspace-settings?section=business) |
 | Die Zeile, die eine erste Buchung verhindert | Die Bereiche, die die Liste als **Nötig für eine erste Buchung** markiert: eine Zeitzone, eine Währung, einen Öffnungstag, einen Platz, Mitglieder mit **Buchen und Reservierungen nutzen** (ein neuer Space gewährt ihnen nichts) und, wenn eine Validierungsregel gleich welcher Art mehr Validierer verlangt, als es gibt, diese Validierer. Der Rest ist optional und lässt sich mit **Später** beiseitelegen. | **Bevor hier jemand buchen kann**, auf der Karte „Erste Schritte“ in [Reservieren](app:/reserve) |
 | Die Zeile, die eine erste Rechnung verhindert | Bei eingeschalteten **Rechnungen** die rechtliche Identität und die Adresse des Space. Ohne sie kann keine Rechnung ausgestellt werden, deshalb lässt sich der Bereich nicht beiseitelegen. | **Einrichtung dieses Workspace**: der Bereich **Rechtliche Identität und Adresse des Space**, markiert mit **Vor der Rechnungsstellung nötig**; solange er der nächste Schritt ist, lautet die Überschrift der Karte „Vor der Rechnungsstellung: …“ |
 | Was Ihre Funktionen lokal noch brauchen | Bankverbindung, ein Anbieter für Online-Zahlungen, ein E-Rechnungs-Konto, ein Standort. Die rechtliche Identität steht nicht hier: Bei eingeschalteten **Rechnungen** ist sie ein eigener Bereich (oben). | Dieselbe Karte, Bereich **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, mit **Einrichten** und **Empfohlen** |
 | Der Rechnungsschutz | Eine Rechnung wird abgelehnt, bis sie vollständig ist: die Anschrift des Workspace, seine Umsatzsteuer-Identifikationsnummer, ein Land, für das die App Rechnungen ausstellt, eine Rechtsgrundlage für eine Befreiung, Name, Anschrift und Umsatzsteuer-Identifikationsnummer des Mitglieds bei Reverse-Charge, ein gültiger Steuersatz, eine Erklärung für jede mit 0 % abgerechnete Zeile. Grenzüberschreitende, Reverse-Charge-, Ausfuhr- und steuerfreie Rechnungen werden abgelehnt: Stellen Sie sie außerhalb der App aus. | **Vor der Ausstellung bitte ergänzen**, mit den fehlenden Punkten |
 | Der Schutz bei Online-Zahlungen | Ist **Online-Zahlungen** aus, lehnt der Server eine neue Online-Zahlung ab. Eine bereits offene wird noch abgeschlossen. | Die Zahlungsbildschirme (die Funktionszeile trägt dazu keinen Hinweis) |
 | Der Validierungsschutz | **Erforderliche Validierungen** über der Zahl der verfügbaren Personen, bei jeder Art von Anfrage. | **Nicht genügend berechtigte Validierer.** im Regeleditor; „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“ in der Bereitschaftsliste, wo **Rollen und wer Anfragen bestätigt** dann erforderlich wird |
-| Die Sperre von Währung und Land | Sobald der Space ein Dokument ausgestellt oder Geld erfasst hat, lehnt der Server jede Änderung von **Währung** oder **Land** ab, ob aus dem Einstellungsformular, einem Import oder anderswo. Die Zeitzone ist nicht gesperrt. | „Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.“ beim Speichern in [Workspace](app:/workspace-settings) |
+| Die Sperre von Währung und Land | Sobald der Space ein Dokument ausgestellt oder Geld erfasst hat, lehnt der Server jede Änderung von **Währung** oder **Land** ab, ob aus dem Einstellungsformular, einem Import oder anderswo. Die Zeitzone ist nicht gesperrt. | „Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.“ beim Speichern in [Workspace](app:/workspace-settings?section=general) |
 | Der Posteingang des Inhabers | Was noch zu konfigurieren ist: eine Zeile „Einzurichten: …“ für jeden erforderlichen Bereich der Bereitschaftsliste, der nicht bereit ist, und eine Zeile „… eingeschaltete Funktionen warten auf „…““ für jede ausgeschaltete Funktion, die andere zurückhält. | [Was auf Sie wartet](help:user.collaborate.attention); ein Tippen öffnet den Bildschirm, auf dem es eingerichtet wird, oder **Funktionen** |
 | Der Schutz der Nummernkreise | Ein Neubeginn, der häufiger ist als das in der Nummer gedruckte Datum, wird abgelehnt. | [Nummernkreise](app:/settings/number-sequences), beim Speichern |
 | Die Reifeprüfung | Eine Funktion, die als **Alpha** oder **Beta** eingestuft ist. | Eine Rückfrage, bevor Sie sie einschalten, und ein Abzeichen auf jedem Schalter |
@@ -11569,7 +11605,7 @@ Sie wollen einen Beleg, kein Gefühl, bevor Sie öffnen. Einunddreißig Prüfpun
 
 | # | Prüfpunkt | Wo | So sieht es richtig aus |
 |---|---|---|---|
-| 1 | Land, Währung, Zeitzone | [Workspace](app:/workspace-settings), **Allgemeine Angaben** | Atelier du Marché: Frankreich, EUR, Europe/Paris, festgelegt vor dem ersten Dokument oder der ersten Zahlung, danach sind Währung und Land gesperrt |
+| 1 | Land, Währung, Zeitzone | [Workspace](app:/workspace-settings?section=general), **Allgemeine Angaben** | Atelier du Marché: Frankreich, EUR, Europe/Paris, festgelegt vor dem ersten Dokument oder der ersten Zahlung, danach sind Währung und Land gesperrt |
 | 2 | Sprache des Workspace | Derselbe Bildschirm | Die Sprache, in der Ihre Einladungen geschrieben sind |
 | 3 | Öffnungstage und -zeiten | [Verfügbarkeit](app:/availability) | Die Tage, an denen Sie öffnen, sind angekreuzt; die Zeiten passen zum Tag |
 | 4 | Schließtage | Verfügbarkeit, Schließtage | Feiertage und Schließungen der nächsten Monate sind eingetragen, vor dem ersten Monatsende |
@@ -11909,7 +11945,7 @@ Die Entscheidungen, denen Sie begegnen werden, haben Namen. Hier steht, was jede
 | Neubeginn der Nummerierung | Wie oft die Rechnungsnummer wieder von vorn beginnt. Das darf nicht häufiger sein als das auf der Rechnung gedruckte Datum. |
 | Umgebungspaar | Eine Testseite und eine echte Seite eines Space. |
 | Vorlage | Eine gespeicherte Einrichtung (Plan, Regeln, Tarife, Rollen), die Sie auf einen neuen Space anwenden können. Sie übernimmt nie Identität oder Zahlungsangaben. |
-| Bereitschaft | Die Checkliste oben in den Workspace-Einstellungen, die sagt, was fehlt, bevor Menschen buchen können und bevor die erste Rechnung ausgestellt wird. |
+| Bereitschaft | Die Checkliste in den Workspace-Einstellungen unter **Betrieb**, die sagt, was fehlt, bevor Menschen buchen können und bevor die erste Rechnung ausgestellt wird. |
 | Zurückgehalten | Eine Funktion, die an ist, aber auf eine andere wartet, die aus ist. |
 | Kiosk | Ein gemeinsamer Bildschirm an der Tür, an dem Mitglieder ein- und auschecken. |
 | Ausweis | Eine Karte oder ein Tag, den ein Mitglied zum Einchecken an einem Kiosk vorzeigt. |
@@ -11950,7 +11986,7 @@ Die gesamte Einrichtung auf einer Seite. *Umkehrbar* sagt Ihnen, ob Sie Ihre Mei
 
 | Schritt | Wo in der App | Wie lange | Umkehrbar? |
 |---|---|---|---|
-| 1. Land, Währung, Zeitzone, Sprache | [Workspace-Einstellungen](app:/workspace-settings) | 5 Minuten | Ja, bis zum ersten Dokument oder zur ersten Zahlung; danach sind Währung und Land gesperrt |
+| 1. Land, Währung, Zeitzone, Sprache | [Workspace-Einstellungen](app:/workspace-settings?section=general) | 5 Minuten | Ja, bis zum ersten Dokument oder zur ersten Zahlung; danach sind Währung und Land gesperrt |
 | 2. Grundriss | [Space-Editor](app:/editor) | 30 Minuten | Ja, bis zur ersten Reservierung; danach Objekt für Objekt bearbeiten |
 | 3. Öffnungsregeln | Verfügbarkeit | 10 Minuten | Ja |
 | 4. Funktionen | [Funktionen](app:/features) | 10 Minuten | Ja. Ausschalten stoppt die neue Nutzung und löscht nichts |

@@ -196,6 +196,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     return needs.isEmpty ? null : supplyOf?.call(o.id, needs, promised: o.status != OrderStatus.draft);
   }
 
+  /// The goods lines of the order [orderId] with what is left to deliver of each, as [supply] asks for them.
+  List<DemoGoodsNeed> goodsNeeds(String workspaceId, String orderId) => switch (_of(workspaceId).byId(orderId)) {
+    final o? => _needsOf(o),
+    null => const [],
+  };
+
   /// The goods lines of [o] with what is left to deliver of each: of the draft while it was never confirmed, else of
   /// the revision in force; none of a return and of an order that was cancelled or closed.
   List<DemoGoodsNeed> _needsOf(DemoOrderRow o) {

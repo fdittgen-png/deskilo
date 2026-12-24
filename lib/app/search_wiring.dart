@@ -4,9 +4,9 @@
 // features meet: the pages of the business's navigation (the entries the
 // sidebar and the drawer show, so a page the person may not open is never
 // offered), what the person may create, and one record source per kind (members,
-// invoices by number, customers, suppliers; quotes, orders, items and
-// projects, search_record_sources.dart; #4936 places and today's
-// bookings, search_place_sources.dart; #4834 the guide,
+// invoices by number, suppliers; customers, search_customer_source.dart; quotes,
+// orders, items and projects, search_record_sources.dart; #4936 places and
+// today's bookings, search_place_sources.dart; #4834 the guide,
 // search_guide_source.dart) on the repositories that exist, and the values
 // and functions this person may change (search_settings_source.dart).
 // Each is asked whether the person may use it every time the search window
@@ -30,8 +30,10 @@ import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/report_pages.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'create_actions.dart';
+import 'search_customer_source.dart';
 import 'search_guide_source.dart';
 import 'search_place_sources.dart';
+import 'search_reads.dart';
 import 'search_record_sources.dart';
 import 'search_settings_source.dart';
 import 'shell/desk_frame.dart';
@@ -215,8 +217,7 @@ List<SearchSource> _sources(BuildContext context, WidgetRef ref) {
         (perms.contains(_P.manageMembers) || (member?.isAdmin ?? false)))
       _MemberSource(ref, l10n.searchKindMember),
     if (money && readsInvoices) _InvoiceSource(ref, l10n.invoicingColInvoice),
-    if (money && perms.contains(_P.issueInvoices))
-      _CustomerSource(ref, l10n.invoicingColCustomer),
+    ...customerSearchSources(context, ref),
     if (wsId != null &&
         features.contains(_F.supplyExpenses) &&
         features.contains(_F.purchases) &&
@@ -240,8 +241,8 @@ class _MemberSource implements SearchSource {
 
   @override
   Future<List<SearchResult>> search(String query) async {
-    final names = await _ref.read(memberNamesProvider.future);
-    final members = await _ref.read(workspaceMembersProvider.future);
+    final names = await searchRead(_ref, memberNamesProvider.future);
+    final members = await searchRead(_ref, workspaceMembersProvider.future);
     return [
       for (final m in members)
         if (names[m.id] case final name? when searchMatches(query, [name]))
@@ -268,7 +269,7 @@ class _InvoiceSource implements SearchSource {
 
   @override
   Future<List<SearchResult>> search(String query) async => [
-    for (final i in await _ref.read(shownInvoicesReadProvider))
+    for (final i in await searchRead(_ref, shownInvoicesReadProvider))
       if (searchMatches(query, [i.number, i.clientName]))
         SearchResult(
           id: 'invoice:${i.id}',
@@ -279,36 +280,6 @@ class _InvoiceSource implements SearchSource {
           route: '/invoices/${i.id}',
         ),
   ];
-}
-
-/// A customer is a member invoiced: opened at their own address (#3614),
-/// beside the invoice list on a large window.
-class _CustomerSource implements SearchSource {
-  _CustomerSource(this._ref, this._what);
-
-  final WidgetRef _ref;
-  final String _what;
-
-  @override
-  String get id => 'customers';
-
-  @override
-  Future<List<SearchResult>> search(String query) async {
-    final seen = <String>{};
-    return [
-      for (final i in await _ref.read(shownInvoicesReadProvider))
-        if (seen.add(i.memberId) && searchMatches(query, [i.clientName]))
-          SearchResult(
-            id: 'customer:${i.memberId}',
-            kind: SearchKind.record,
-            source: id,
-            title: i.clientName,
-            where: _what,
-            // #3614 — the customer's own address.
-            route: '/invoices/customer/${Uri.encodeComponent(i.memberId)}',
-          ),
-    ];
-  }
 }
 
 /// Opened at the supplier's own address (#3615), beside the suppliers
@@ -325,7 +296,7 @@ class _SupplierSource implements SearchSource {
 
   @override
   Future<List<SearchResult>> search(String query) async => [
-    for (final s in await _ref.read(suppliersProvider(_workspaceId).future))
+    for (final s in await searchRead(_ref, suppliersProvider(_workspaceId).future))
       if (s.isActive && searchMatches(query, [s.name, s.number, s.city]))
         SearchResult(
           id: 'supplier:${s.id}',

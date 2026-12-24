@@ -524,14 +524,24 @@ You open the space and want to see first what needs you, then the figures you ma
 
 1. Open [Overview](https://fdittgen-png.github.io/deskilo/#/workspace-overview).
 2. Read **Needs attention**: what waits for you, and a line counting the requests nobody in the space has decided yet. "Nothing needs you" means there is nothing.
-3. Read **Key indicators**, grouped as **Capacity**, **Sales**, **Purchases**, **Cash** and **People**. Tap a tile to open where its figure comes from.
-4. Tap **Customize** to pin the tiles you want, in your order.
-5. Tap **All indicators** for the full analytics page.
+3. Read **Key indicators**: the four figures that tell most about your kind of business stand first. Tap a tile to open where its figure comes from.
+4. Tap **More figures** for the others, grouped as **Capacity**, **Sales**, **Purchases**, **Cash** and **People**.
+5. Tap **Customize** to pin the tiles you want, in your order.
+6. Tap **All indicators** for the full analytics page.
 
 **Good to know**
 
 - In a business without places, the page begins with **Your business**: **Invoice a customer**, **Quotes**, **Customers**, **Invoices** and **Me**, each only when its feature is on and your role may use it.
 - You see only the figures your role may read. A figure that could not be read says so and offers **Try again**; one the business cannot know shows **Not available**. Neither is ever zero.
+- The first four depend on the kind of business you chose:
+  - Studio: **Places booked in the coming days**, **Passes ending soon**, **Invoiced**, **Still to be paid**.
+  - Practice and salon: **Appointments ahead**, **Still to be paid**, **Invoiced**, **To pay**.
+  - Shop: **Sales today**, **Goods to order again**, **To pay**, **Still to be paid**.
+  - Freelancer and service business: **Invoiced**, **Still to be paid**, **Open quotes**, **To pay**.
+  - Coworking space, and a business that chose no kind: **Seat utilisation**, **Active memberships**, **Invoiced**, **Still to be paid**.
+- A figure whose feature is off, that your role may not read or that has no answer is not among the four: the next one of your kind of business moves up. The one without an answer stands under **More figures** and says why.
+- The tiles you pin stand before the four, and each stands there only once.
+- How a figure is counted stands on the analytics page, under **How this is counted**.
 - **Active memberships** counts the active people with a plan above 0 or a running membership of the studio, each once; the number of active people stands under it. **Overdue receivables** leaves out invoices with no proven due date or on hold and counts them apart. Both are today's figures: no history is kept.
 - **Into the bank** and **Out of the bank** add the accounts of one currency. With several accounts, transfers between your own accounts are left out, and the tile says so. Two currencies stand on two lines and are never added. **Partial** means that some days have no statement.
 - **Places booked, next 7 days** counts the places taken of the classes from today on, without cancelled classes and appointments. **Passes ending soon** counts the running passes with few classes or few days left; the tile says how many. Each opens its list, and each is there only when your role may open that list and the feature is on.
@@ -3801,6 +3811,8 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **When goods are missing.** When an order asks for more than you have, its page shows the card **Still needed** under the lines, on a draft too, so you see it before you confirm. For each line that lacks something it says what is left to deliver and how much of it is in stock or on its way, for example **8 of 12 still needed: 4 in stock**. What other orders were promised is taken off first. Whoever may buy also sees, for each supplier recorded at the item, how much has to be bought, for how much, and the day it would arrive against the day wanted; for the others it says what they cost more or less than the first, and how many days earlier or later they come. Choose one for each line and press **Create purchase draft**: one draft is made for each supplier you chose, nothing is ordered or sent, and from then on the card says what stands in a purchase draft already. Who may not buy reads the quantities only, no supplier and no price. Nothing is reserved, and the order can be confirmed all the same. The card is for whoever may see the stock or buy, while **Stock: items, places, deliveries, moves** is on; making the draft also needs **Order from suppliers** and **Reorder points**.
 
+**What a quote or an order would earn.** Whoever may see costs finds a closed line **Estimated contribution** on the page of a quote and of an order that sells goods. Closed it shows no figure, and it is closed again each time you open the page, because a customer may stand beside you. Opened, it says for example **€252.00, 46.7 % of the net sale**, and under it the net sale, what comes from your stock and at what cost, what already left, and what is still to buy from the preferred supplier. Freight, labour and tax are not in it. Where a cost is missing it says **Not complete** and names the goods; then it gives neither a sum nor a percentage. Record the cost at the goods receipt or a price at the supplier's article, and the line is complete. It is never printed or sent, and whoever may not see costs does not find it.
+
 **Deliver, then invoice.** The delivery sheet starts with the day and the place the goods leave from, for example **Today · from MAIN**: a delivery is made today, from the place your business sells from (a workspace setting). Once everything has left, the goods stand under **Delivered** instead of **To deliver**. You may invoice first: **Check the invoice** then says under the agreed total what has not left yet, for example **126 of 126 still to deliver**. It does not stop you.
 
 **Everything in one press.** When all goods of an accepted quote or a confirmed order lie at the place you sell from, the filled button is **Deliver all and invoice**, with the single steps beside it or under **More**. Its sheet says what will be made, for example **Order, delivery of 3 lines today from MAIN, invoice €3,736.80 incl. VAT**; press the button there, or choose **Something is different** to go back to the single steps. Order, delivery and invoice each keep their own number and their place in the history, and sending the invoice stays a step of its own. When a step does not go through, the ones before it stand: the sheet says what is missing and why, and its button makes the rest, never anything twice. When the invoice would come to another amount than the one said, nothing is invoiced and its check opens. The button is not offered when too little is in stock, when goods are wanted on a later day or go to several addresses, when the order has a payment in advance, on a return order, when a goods line names no item or is in another unit than your stock counts in, or when you may not see the stock.
@@ -5114,7 +5126,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), section **Business**.
 2. Tap **What kind of business is it?**, choose a kind and, if the business is several things, tick further kinds below (optional).
 3. Read the lists **Comes on** and **Goes off**, untick what you do not want, then tap **Use this**.
 
@@ -5138,14 +5150,14 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Audience:** Owner · Administrator with the permission
 
-You want the space to know where it is established. **Workspace** opens on **General details**.
+You want the space to know where it is established. **Workspace** lists its sections: on a computer the list stays beside the section you read, on a phone the list comes first and a section opens in its place.
 
 <p><img src="images/user-workspace-settings--country.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
-2. Under **General details**, pick the **Country**.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), section **General details**.
+2. Pick the **Country**.
 3. Tap **Save** at the bottom.
 
 **Good to know**
@@ -5167,7 +5179,7 @@ You want prices and days to be counted the way your space counts them.
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), under **General details**, pick the **Currency**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), under **General details**, pick the **Currency**.
 2. Search for the **Time zone** and choose it.
 3. Tap **Save**.
 
@@ -5189,7 +5201,7 @@ You want invitations and documents to speak the language of your community.
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), under **General details**, open **Workspace language**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), under **General details**, open **Workspace language**.
 2. Pick a language, or **Sender's app language**.
 3. Tap **Save**.
 
@@ -5211,7 +5223,7 @@ You want your invoices and letters printed on the paper your country uses.
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), under **General details**, open **Paper of the documents**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), under **General details**, open **Paper of the documents**.
 2. Keep the paper usual in your country, or pick another one it allows.
 3. Tap **Save**.
 
@@ -5235,7 +5247,7 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **Master data**, or choose **Master data** under **Workspace setup** in the menu.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), open **Master data**, or choose **Master data** under **Workspace setup** in the menu.
 2. Type in **Search** to keep only the cards whose name matches.
 3. Tap a card and edit its records on the screen it opens.
 
@@ -6050,7 +6062,7 @@ Your business has sites abroad, in another country or another currency. Each of 
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **Organisation**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), under **Business**, open **Organisation**.
 2. If the business is in no organisation yet, tap **Make this business the head of an organisation** and give it a name.
 3. Tap **Add one of my businesses** to make another business you own a house of the organisation.
 4. Tap **Take out of the organisation** beside a house to make it a business on its own again.
@@ -6105,7 +6117,7 @@ You want your postal address on the paper the space sends out.
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), under **General details**, fill in **Workspace address**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), under **General details**, fill in **Workspace address**.
 2. Tap **Save**.
 
 **Good to know**
@@ -6126,7 +6138,7 @@ You want members to find your community's WhatsApp group.
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **Community & invitations**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community), open **Community & invitations**.
 2. Paste the group's invite link into **WhatsApp group link**.
 3. Tap **Save**.
 
@@ -6148,7 +6160,7 @@ You want invitations to sound like you, in every language you use.
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **Community & invitations**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community), open **Community & invitations**.
 2. Under **Message language**, choose which language's text you are editing.
 3. Write the text. Tap a tag such as {firstName} or {inviteLink} to insert it where the cursor is.
 4. Tap **Save**.
@@ -6172,7 +6184,7 @@ You want everyone who joins to begin with the same subscription and the same rul
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **New members**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=membership), open **New members**.
 2. Set the **Subscription** percentage with the minus and plus buttons.
 3. Choose **Blocked once used up**, **Pay as you go** or **Must buy a package**.
 4. Tap **Save**.
@@ -6219,7 +6231,7 @@ You want the app to use your words: another name for a seat, for a status on the
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **Appearance & wording** and tap **Wording**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), open **Appearance & wording** and tap **Wording**.
 2. Find a word with **Search a word**, or tap **Changed only** to see what you renamed.
 3. Tap the pencil beside it and type your word, per language.
 
@@ -6243,7 +6255,7 @@ You want the app to wear your colour. Pick one and the app derives its light and
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **Appearance & wording** and tap **Colours**. The row is there while **Workspace colours** is on in the features.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), open **Appearance & wording** and tap **Colours**. The row is there while **Workspace colours** is on in the features.
 2. Tap one of the colours, or type a code such as #0F766E into **Colour**.
 3. Check **What it looks like**, in **Light** and **Dark**.
 4. Tap **Save**. **Product colours** removes yours.
@@ -6311,7 +6323,7 @@ You drew the plan over a photograph and want the room to show through the furnit
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **Appearance & wording**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), open **Appearance & wording**.
 2. Drag the **Desk transparency** slider. The value shows as **Opacity**.
 3. Tap **Save**.
 
@@ -6335,7 +6347,7 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 
 **Steps**
 
-1. Open [Public workspace page](https://fdittgen-png.github.io/deskilo/#/settings/public-page), or tap it at the top of **Workspace**.
+1. Open [Public workspace page](https://fdittgen-png.github.io/deskilo/#/settings/public-page), or tap it in **Workspace**, under **Business**.
 2. Switch on **Visible in the public directory**.
 3. Choose the kind of host, and complete **Description**, **Public address**, **Public email**, **Public phone** and **Website**.
 4. Tap **Save and preview the external view**.
@@ -6598,7 +6610,7 @@ You want a file with the floor plan and settings, to keep as a backup, to reuse 
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) and go to **Templates & data**.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools) and go to **Templates & data**.
 2. Tap **Export workspace (XML)**.
 
 **Good to know**
@@ -6618,7 +6630,7 @@ You want to apply an exported file to a space.
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), under **Templates & data**, tap **Import workspace (XML)**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools), under **Templates & data**, tap **Import workspace (XML)**.
 2. Choose the file and read the preview: levels, offices, desks, seats and configuration.
 3. Tap **Replace and import**.
 
@@ -7197,7 +7209,7 @@ You want to choose when the two automatic invoices go out: the subscription befo
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) and the **Payments & billing** group.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) and the **Payments & billing** group.
 2. Tap **Invoice schedule**.
 3. Under **Subscription, in advance**, switch **Issue automatically** on or off and pick **Days before the month starts**. The line below tells you the resulting date.
 4. Under **The month just finished**, switch **Issue automatically** on or off. Switch on **Also when there is nothing to pay** to send a document reading zero.
@@ -7472,7 +7484,7 @@ You want your invoices to name you correctly: who you are, how you are registere
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) and tap **Legal identity & e-invoicing**, or go straight to [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) and tap **Legal identity & e-invoicing**, or go straight to [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Work from the top: the VAT regime first, then the identifiers, the address and the **Invoice mentions**.
 3. Tap **Save**: it stays in view under the page, and is offered once something changed. On a wide window each section's name stands beside its fields.
 
@@ -8511,6 +8523,29 @@ You make a project for a customer, record the work done on it, and see what it s
 
 **See also:** [Issue an invoice](#issue-an-invoice)
 
+<!-- anchor: user.invoicing.project-schedule -->
+### Plan a project
+
+**Audience:** Owner · Billing administrator
+
+You want to know when a project can end, and which task decides it. The schedule draws the tasks, what waits for what, and the milestones.
+
+**Steps**
+
+1. Open a project and tap **Schedule**.
+2. Tap **New task**. Say **What is to be done** and how many **Working days** it takes; 0 makes it a milestone. Under **Starts after**, choose the tasks it waits for.
+3. Read above the chart when the project ends. A task marked **Decides the end date** moves the end with every day it takes longer; the others show their **Days to spare**.
+4. Drag a task to another day, pull its end, or drag it onto another task to start after that one. Everything that waits for it follows while you hold it. **Undo** takes the change back.
+
+**Good to know**
+
+- Work is planned on the days your business is open. **Not before** keeps a task from starting too early.
+- A milestone can carry the day you **Promised for**; when it moves later, the chart keeps showing that day. The **End** of the project is its **Deadline** in the chart.
+- When a task is done, enter **Really began on** and **Really ended on**: what waits for it is planned from these days.
+- The schedule is there once **Project schedule** is on, under [Features](https://fdittgen-png.github.io/deskilo/#/features). **Save as calendar file** hands its days to Outlook, Apple Calendar or Google Calendar.
+
+**See also:** [Run a customer project](#run-a-customer-project) · [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar)
+
 <!-- anchor: user.invoicing.open -->
 ### Follow one invoice
 
@@ -9041,6 +9076,8 @@ You look at how the workspace performs.
 - You only see analyses you are allowed to read.
 - Collected is payments matched to invoices. It is not a profit: no costs are in the figure.
 - The current period is partial; its figures still change.
+- Under a figure stands at most one line: the one that changes its meaning, for example that the period is not over or that something is left out.
+- **How this is counted**, at the end of the page, opens everything else: what the figures share first, once, then each figure's own notes under its name. The PDF prints the notes with each figure.
 
 **See also:** [The Invoicing screen](#the-invoicing-screen)
 

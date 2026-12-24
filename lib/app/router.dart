@@ -198,11 +198,8 @@ GoRouter router(Ref ref) {
   }
   router.routerDelegate.addListener(arrived);
   ref.onDispose(() => router.routerDelegate.removeListener(arrived));
-  // Somebody goes somewhere, also before the first page is drawn (a link into the Demo): not the app's own sending.
-  void asked() {
-    if (!keeper.reasking) keeper.sentThere = false;
-  }
-  router.routeInformationProvider.addListener(asked);
-  ref.onDispose(() => router.routeInformationProvider.removeListener(asked));
+  // Never listen to the router's addresses here: the browser gives its own (Back, a link) to the first router that is
+  // listened to, and while the Demo is open that has to be the Demo's. The reader of addresses tells the keeper.
+  keeper.opens(router.routeInformationProvider.value);
   return router;
 }

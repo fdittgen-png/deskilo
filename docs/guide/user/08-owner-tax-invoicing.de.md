@@ -51,7 +51,7 @@ Sie möchten, dass Ihre Rechnungen Sie richtig benennen: wer Sie sind, wie Sie e
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) und tippen Sie auf **Rechtliche Identität & E-Rechnung**, oder gehen Sie direkt zu [Rechtliche Identität & E-Rechnung](app:/legal-identity).
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=payments) und tippen Sie auf **Rechtliche Identität & E-Rechnung**, oder gehen Sie direkt zu [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 2. Arbeiten Sie von oben nach unten: zuerst das Steuerregime, dann die Kennungen, die Adresse und die **Rechnungsangaben**.
 3. Tippen Sie auf **Speichern**: Die Schaltfläche bleibt unter der Seite sichtbar und wird angeboten, sobald sich etwas geändert hat. In einem breiten Fenster steht der Name jedes Abschnitts neben seinen Feldern.
 
@@ -1090,6 +1090,29 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 **Siehe auch:** [Eine Rechnung ausstellen](help:user.invoicing.new-invoice)
 
+<!-- anchor: user.invoicing.project-schedule -->
+### Ein Projekt planen
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie möchten wissen, wann ein Projekt enden kann und welche Aufgabe das bestimmt. Der Zeitplan zeichnet die Aufgaben, was worauf wartet, und die Meilensteine.
+
+**Schritte**
+
+1. Öffnen Sie ein Projekt und tippen Sie auf **Zeitplan**.
+2. Tippen Sie auf **Neue Aufgabe**. Sagen Sie, **Was zu tun ist** und wie viele **Arbeitstage** es dauert; 0 macht daraus einen Meilenstein. Unter **Beginnt nach** wählen Sie die Aufgaben, auf die sie wartet.
+3. Lesen Sie über dem Diagramm, wann das Projekt endet. Eine Aufgabe mit **Bestimmt das Enddatum** verschiebt das Ende mit jedem Tag, den sie länger dauert; die anderen zeigen ihre **Tage Spielraum**.
+4. Ziehen Sie eine Aufgabe auf einen anderen Tag, ziehen Sie an ihrem Ende oder ziehen Sie sie auf eine andere Aufgabe, damit sie nach dieser beginnt. Alles, was auf sie wartet, folgt, solange Sie sie halten. **Rückgängig** nimmt die Änderung zurück.
+
+**Gut zu wissen**
+
+- Gearbeitet wird an den Tagen, an denen Ihr Unternehmen geöffnet ist. **Nicht vor** verhindert, dass eine Aufgabe zu früh beginnt.
+- Ein Meilenstein kann den Tag tragen, den Sie zugesagt haben: **Zugesagt für**. Rückt er nach hinten, zeigt das Diagramm diesen Tag weiter. Das **Ende** des Projekts ist im Diagramm sein **Termin**.
+- Ist eine Aufgabe erledigt, geben Sie **Wirklich begonnen am** und **Wirklich beendet am** ein: Was auf sie wartet, wird von diesen Tagen an geplant.
+- Den Zeitplan gibt es, sobald **Projektzeitplan** unter [Funktionen](app:/features) eingeschaltet ist. **Als Kalenderdatei speichern** gibt seine Tage an Outlook, Apple Kalender oder Google Kalender weiter.
+
+**Siehe auch:** [Ein Kundenprojekt führen](help:user.invoicing.projects) · [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views)
+
 <!-- anchor: user.invoicing.open -->
 ### Eine Rechnung verfolgen
 
@@ -1620,6 +1643,8 @@ Sie sehen sich an, wie der Workspace abschneidet.
 - Sie sehen nur Analysen, die Sie lesen dürfen.
 - Eingenommen sind Zahlungen, die Rechnungen zugeordnet sind. Es ist kein Gewinn: Es sind keine Kosten in der Zahl.
 - Der laufende Zeitraum ist unvollständig; seine Zahlen ändern sich noch.
+- Unter einer Zahl steht höchstens eine Zeile: die, die ihre Bedeutung ändert, etwa dass der Zeitraum noch läuft oder dass etwas nicht mitgezählt ist.
+- **So wird gezählt** am Ende der Seite öffnet alles Übrige: zuerst, einmal, was die Zahlen gemeinsam haben, dann die eigenen Hinweise jeder Zahl unter ihrem Namen. Das PDF druckt die Hinweise bei jeder Zahl.
 
 **Siehe auch:** [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub)
 

@@ -80,6 +80,7 @@ String? featureWords(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
 String? _featureWordsFromP(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
   WorkspaceFeature.parking => l10n.searchWordsFunctionParking,
   WorkspaceFeature.paymentReminders => l10n.searchWordsFunctionPaymentReminders,
+  WorkspaceFeature.projectSchedule => l10n.searchWordsFunctionProjectSchedule,
   WorkspaceFeature.promotions => l10n.searchWordsFunctionPromotions,
   WorkspaceFeature.publicHolidays => l10n.searchWordsFunctionPublicHolidays,
   WorkspaceFeature.purchaseOrders => l10n.searchWordsFunctionPurchaseOrders,

@@ -198,6 +198,7 @@
         "premisesLease": false,
         "priceNegotiations": false,
         "privacyRecords": false,
+        "projectSchedule": false,
         "promotions": false,
         "publicHolidays": false,
         "publicListings": false,

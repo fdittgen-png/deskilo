@@ -524,14 +524,24 @@ Vous ouvrez l'espace et voulez voir d'abord ce qui vous attend, puis les chiffre
 
 1. Ouvrez [Vue d'ensemble](https://fdittgen-png.github.io/deskilo/#/workspace-overview).
 2. Lisez **À traiter** : ce qui vous attend, et une ligne qui compte les demandes que personne n'a encore décidées dans l'espace. « Rien ne vous attend » signifie qu'il n'y a rien.
-3. Lisez **Indicateurs clés**, groupés en **Capacité**, **Ventes**, **Achats**, **Trésorerie** et **Personnes**. Touchez une tuile pour ouvrir l'endroit d'où vient son chiffre.
-4. Touchez **Personnaliser** pour épingler les tuiles que vous voulez, dans votre ordre.
-5. Touchez **Tous les indicateurs** pour la page d'analyse complète.
+3. Lisez **Indicateurs clés** : les quatre chiffres qui en disent le plus sur votre type d'activité viennent en premier. Touchez une tuile pour ouvrir l'endroit d'où vient son chiffre.
+4. Touchez **Autres chiffres** pour les autres, groupés en **Capacité**, **Ventes**, **Achats**, **Trésorerie** et **Personnes**.
+5. Touchez **Personnaliser** pour épingler les tuiles que vous voulez, dans votre ordre.
+6. Touchez **Tous les indicateurs** pour la page d'analyse complète.
 
 **Bon à savoir**
 
 - Dans une activité sans lieux, la page commence par **Votre activité** : **Facturer un client**, **Devis**, **Clients**, **Factures** et **Me**, chacun seulement quand sa fonction est activée et que votre rôle peut l’utiliser.
 - Vous ne voyez que les chiffres que votre rôle peut lire. Un chiffre qui n'a pas pu être lu le dit et propose **Réessayer** ; un chiffre que l'espace ne peut pas connaître affiche **Non disponible**. Aucun des deux n'est jamais zéro.
+- Les quatre premiers dépendent du type d'activité choisi :
+  - Studio : **Places réservées ces prochains jours**, **Cartes bientôt terminées**, **Facturé**, **Reste à encaisser**.
+  - Cabinet et salon : **Rendez-vous à venir**, **Reste à encaisser**, **Facturé**, **À payer**.
+  - Commerce : **Ventes du jour**, **Articles à recommander**, **À payer**, **Reste à encaisser**.
+  - Indépendant·e et entreprise de services : **Facturé**, **Reste à encaisser**, **Devis en attente**, **À payer**.
+  - Espace de coworking, et activité sans type choisi : **Occupation des places**, **Adhésions actives**, **Facturé**, **Reste à encaisser**.
+- Un chiffre dont la fonction est désactivée, que votre rôle ne peut pas lire ou qui n'a pas de réponse ne fait pas partie des quatre : le suivant pour votre type d'activité prend sa place. Celui qui n'a pas de réponse se trouve sous **Autres chiffres** et dit pourquoi.
+- Les tuiles que vous épinglez viennent avant les quatre, et chacune n'y figure qu'une fois.
+- La façon dont un chiffre est compté se lit sur la page d'analyse, sous **Comment c'est compté**.
 - **Adhésions actives** compte les personnes actives qui ont une formule supérieure à 0 ou un abonnement du studio en cours, chacune une fois ; le nombre de personnes actives figure en dessous. **Créances échues** laisse de côté les factures sans échéance prouvée ou en attente, et les compte à part. Ce sont des chiffres du jour : aucun historique n'est conservé.
 - **Entrées en banque** et **Sorties de banque** additionnent les comptes d'une même devise. Avec plusieurs comptes, les virements entre vos propres comptes sont exclus, et la tuile le dit. Deux devises figurent sur deux lignes et ne sont jamais additionnées. **Partiel** signifie que certains jours n'ont pas de relevé.
 - **Places réservées, 7 prochains jours** compte les places prises des cours à partir d'aujourd'hui, sans les cours annulés ni les rendez-vous. **Cartes bientôt terminées** compte les cartes en cours auxquelles il reste peu de cours ou peu de jours ; la tuile dit combien. Chacun ouvre sa liste et n'est là que si votre rôle peut ouvrir cette liste et si la fonction est activée.
@@ -3801,6 +3811,8 @@ Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouv
 
 **Quand il manque de la marchandise.** Quand une commande demande plus que ce que vous avez, sa page affiche la carte **Encore nécessaire** sous les lignes, aussi sur un brouillon : vous le voyez avant de confirmer. Pour chaque ligne à laquelle il manque quelque chose, elle dit ce qu'il reste à livrer et combien en est en stock ou en route, par exemple **Il manque encore 8 sur 12 : 4 en stock**. Ce qui est promis à d'autres commandes est déduit d'abord. Qui peut acheter voit aussi, pour chaque fournisseur enregistré sur l'article, la quantité à acheter, son prix et le jour où elle arriverait par rapport au jour souhaité ; pour les autres, la carte dit ce qu'ils coûtent de plus ou de moins que le premier et combien de jours plus tôt ou plus tard ils livrent. Choisissez-en un par ligne et appuyez sur **Créer un brouillon de commande** : un brouillon est créé par fournisseur choisi, rien n'est commandé ni envoyé, et la carte dit ensuite ce qui figure déjà dans un brouillon. Qui ne peut pas acheter ne lit que les quantités, sans fournisseur ni prix. Rien n'est réservé, et la commande peut être confirmée malgré tout. La carte est destinée à qui peut voir le stock ou acheter, quand **Stock : articles, emplacements, livraisons, mouvements** est activé ; créer le brouillon demande aussi **Commander auprès des fournisseurs** et **Seuils de réapprovisionnement**.
 
+**Ce qu'un devis ou une commande rapporterait.** Qui peut voir les coûts trouve une ligne fermée **Marge estimée** sur la page d'un devis et d'une commande qui vend de la marchandise. Fermée, elle ne montre aucun chiffre, et elle est de nouveau fermée à chaque ouverture de la page, car un client peut se trouver à côté de vous. Ouverte, elle dit par exemple **252,00 €, 46,7 % de la vente nette**, puis la vente nette, ce qui vient de votre stock et à quel coût, ce qui est déjà livré et ce qu'il reste à acheter au fournisseur préféré. Le transport, la main-d'œuvre et les taxes n'y sont pas. Quand un coût manque, elle dit **Incomplet** et nomme la marchandise ; elle ne donne alors ni somme ni pourcentage. Enregistrez le coût à la réception ou un prix sur l'article du fournisseur, et la ligne est complète. Elle n'est jamais imprimée ni envoyée, et qui ne peut pas voir les coûts ne la trouve pas.
+
 **Livrer, puis facturer.** Le formulaire de livraison commence par le jour et le lieu d'où partent les biens, par exemple **Aujourd’hui · depuis MAIN** : une livraison se fait aujourd'hui, depuis le lieu d'où votre entreprise vend (un paramètre de l'espace). Quand tout est parti, les biens figurent sous **Livré** au lieu de **À livrer**. Vous pouvez facturer d'abord : **Vérifier la facture** indique alors sous le total convenu ce qui n'est pas encore parti, par exemple **126 sur 126 encore à livrer**. Cela ne vous arrête pas.
 
 **Tout en une fois.** Quand toutes les marchandises d'un devis accepté ou d'une commande confirmée se trouvent au lieu d'où vous vendez, le bouton plein est **Tout livrer et facturer**, avec les étapes séparées à côté ou sous **Plus**. Sa fiche dit ce qui sera fait, par exemple **Commande, livraison de 3 lignes aujourd'hui depuis MAIN, facture 3 736,80 € TTC** ; appuyez sur son bouton, ou choisissez **Quelque chose est différent** pour revenir aux étapes séparées. La commande, la livraison et la facture gardent chacune leur numéro et leur place dans l'historique, et l'envoi de la facture reste une étape à part. Si une étape n'aboutit pas, les précédentes restent acquises : la fiche dit ce qui manque et pourquoi, et son bouton fait le reste, jamais rien deux fois. Si la facture s'élevait à un autre montant que celui annoncé, rien n'est facturé et sa vérification s'ouvre. Le bouton n'est pas proposé quand le stock est insuffisant, quand des articles sont souhaités pour un jour ultérieur ou vont à plusieurs adresses, quand la commande a un acompte, pour une commande de retour, quand une ligne de marchandises ne nomme aucun article ou est dans une autre unité que celle de votre stock, ou quand vous n'avez pas le droit de voir le stock.
@@ -5114,7 +5126,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 **Étapes**
 
-1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), rubrique **Activité**.
 2. Touchez **Quel genre d’activité est-ce ?**, choisissez un genre et, si l’activité est plusieurs choses, cochez d’autres genres en dessous (facultatif).
 3. Lisez les listes **S’active** et **Se désactive**, décochez ce que vous ne voulez pas, puis touchez **Utiliser cela**.
 
@@ -5138,14 +5150,14 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation
 
-Vous voulez que l'espace sache où il est établi. **Espace** s'ouvre sur **Informations générales**.
+Vous voulez que l'espace sache où il est établi. **Espace** présente la liste de ses rubriques : sur un ordinateur, la liste reste à côté de la rubrique que vous lisez ; sur un téléphone, la liste vient d'abord et une rubrique s'ouvre à sa place.
 
 <p><img src="images/user-workspace-settings--country.fr.b8fa17aa9.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
-2. Sous **Informations générales**, choisissez le **Pays**.
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), rubrique **Informations générales**.
+2. Choisissez le **Pays**.
 3. Touchez **Enregistrer** en bas.
 
 **Bon à savoir**
@@ -5167,7 +5179,7 @@ Vous voulez que les prix et les jours soient comptés comme votre espace les com
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sous **Informations générales**, choisissez la **Devise**.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sous **Informations générales**, choisissez la **Devise**.
 2. Recherchez le **Fuseau horaire** et choisissez-le.
 3. Touchez **Enregistrer**.
 
@@ -5189,7 +5201,7 @@ Vous voulez que les invitations et les documents parlent la langue de votre comm
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sous **Informations générales**, ouvrez **Langue de l'espace**.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sous **Informations générales**, ouvrez **Langue de l'espace**.
 2. Choisissez une langue, ou **Langue de l'app de l'expéditeur**.
 3. Touchez **Enregistrer**.
 
@@ -5211,7 +5223,7 @@ Vous voulez que vos factures et vos lettres s'impriment sur le papier qu'utilise
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sous **Informations générales**, ouvrez **Papier des documents**.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sous **Informations générales**, ouvrez **Papier des documents**.
 2. Gardez le papier usuel de votre pays, ou choisissez-en un autre qu'il permet.
 3. Touchez **Enregistrer**.
 
@@ -5235,7 +5247,7 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), ouvrez **Données de base**, ou choisissez **Données de base** sous **Configurer l’espace** dans le menu.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), ouvrez **Données de base**, ou choisissez **Données de base** sous **Configurer l’espace** dans le menu.
 2. Tapez dans **Rechercher** pour ne garder que les cartes dont le nom correspond.
 3. Touchez une carte et modifiez ses enregistrements dans l’écran qu’elle ouvre.
 
@@ -6050,7 +6062,7 @@ Votre entreprise a des sites à l'étranger, dans un autre pays ou une autre dev
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), ouvrez **Organisation**.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), sous **Activité**, ouvrez **Organisation**.
 2. Si l'entreprise n'est encore dans aucune organisation, touchez **Faire de cette entreprise la tête d’une organisation** et donnez-lui un nom.
 3. Touchez **Ajouter une de mes entreprises** pour faire d'une autre entreprise dont vous êtes propriétaire une maison de l'organisation.
 4. Touchez **Retirer de l’organisation** à côté d'une maison pour en refaire une entreprise indépendante.
@@ -6105,7 +6117,7 @@ Vous voulez votre adresse postale sur le papier que l'espace envoie.
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sous **Informations générales**, remplissez **Adresse de l'espace**.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sous **Informations générales**, remplissez **Adresse de l'espace**.
 2. Touchez **Enregistrer**.
 
 **Bon à savoir**
@@ -6126,7 +6138,7 @@ Vous voulez que les membres trouvent le groupe WhatsApp de votre communauté.
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), ouvrez **Communauté et invitations**.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community), ouvrez **Communauté et invitations**.
 2. Collez le lien d'invitation du groupe dans **Lien du groupe WhatsApp**.
 3. Touchez **Enregistrer**.
 
@@ -6148,7 +6160,7 @@ Vous voulez que les invitations vous ressemblent, dans chaque langue que vous ut
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), ouvrez **Communauté et invitations**.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community), ouvrez **Communauté et invitations**.
 2. Sous **Langue du message**, choisissez la langue du texte que vous modifiez.
 3. Écrivez le texte. Touchez une balise comme {firstName} ou {inviteLink} pour l'insérer à l'endroit du curseur.
 4. Touchez **Enregistrer**.
@@ -6172,7 +6184,7 @@ Vous voulez que chaque personne qui rejoint l'espace commence avec le même abon
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), ouvrez **Nouveaux membres**.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=membership), ouvrez **Nouveaux membres**.
 2. Réglez le pourcentage d'**Abonnement** avec les boutons moins et plus.
 3. Choisissez **Bloqué une fois épuisé**, **Paiement à l'usage** ou **Doit acheter un forfait**.
 4. Touchez **Enregistrer**.
@@ -6219,7 +6231,7 @@ Vous voulez que l'application emploie vos mots : un autre nom pour une place, po
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), ouvrez **Apparence et libellés** et touchez **Vocabulaire**.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), ouvrez **Apparence et libellés** et touchez **Vocabulaire**.
 2. Trouvez un mot avec **Rechercher un mot**, ou touchez **Modifiés seulement** pour voir ce que vous avez renommé.
 3. Touchez le crayon à côté du mot et saisissez le vôtre, pour chaque langue.
 
@@ -6243,7 +6255,7 @@ Vous voulez que l'application porte votre couleur. Choisissez-en une et l'applic
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), ouvrez **Apparence et libellés** et touchez **Couleurs**. La ligne est là tant que **Couleurs de l’espace** est activée dans les fonctionnalités.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), ouvrez **Apparence et libellés** et touchez **Couleurs**. La ligne est là tant que **Couleurs de l’espace** est activée dans les fonctionnalités.
 2. Touchez l'une des couleurs, ou saisissez un code comme #0F766E dans **Couleur**.
 3. Vérifiez **Ce que cela donne**, en **Clair** et en **Sombre**.
 4. Touchez **Enregistrer**. **Couleurs du produit** supprime les vôtres.
@@ -6311,7 +6323,7 @@ Vous avez dessiné le plan sur une photo et voulez que la pièce apparaisse à t
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), ouvrez **Apparence et libellés**.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), ouvrez **Apparence et libellés**.
 2. Faites glisser le curseur **Transparence des tables**. La valeur s'affiche comme **Opacité**.
 3. Touchez **Enregistrer**.
 
@@ -6335,7 +6347,7 @@ Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que 
 
 **Étapes**
 
-1. Ouvrez la [Page publique de l'espace](https://fdittgen-png.github.io/deskilo/#/settings/public-page), ou touchez-la en haut de **Espace**.
+1. Ouvrez la [Page publique de l'espace](https://fdittgen-png.github.io/deskilo/#/settings/public-page), ou touchez-la dans **Espace**, sous **Activité**.
 2. Activez **Visible dans l’annuaire public**.
 3. Choisissez le type d'hôte, et complétez **Description**, **Adresse publique**, **E-mail public**, **Téléphone public** et **Site internet**.
 4. Touchez **Enregistrer et voir la vue externe**.
@@ -6598,7 +6610,7 @@ Vous voulez un fichier contenant le plan et les réglages, pour le garder en sau
 
 **Étapes**
 
-1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) et allez à **Modèles et données**.
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools) et allez à **Modèles et données**.
 2. Touchez **Exporter l'espace (XML)**.
 
 **Bon à savoir**
@@ -6618,7 +6630,7 @@ Vous voulez appliquer un fichier exporté à un espace.
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sous **Modèles et données**, touchez **Importer l'espace (XML)**.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools), sous **Modèles et données**, touchez **Importer l'espace (XML)**.
 2. Choisissez le fichier et lisez l'aperçu : étages, bureaux, tables, places et configuration.
 3. Touchez **Remplacer et importer**.
 
@@ -7197,7 +7209,7 @@ Vous voulez choisir quand partent les deux factures automatiques : l'abonnement 
 
 **Étapes**
 
-1. Ouvrez [Espace de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings) et le groupe **Paiements et facturation**.
+1. Ouvrez [Espace de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) et le groupe **Paiements et facturation**.
 2. Touchez **Calendrier de facturation**.
 3. Sous **Abonnement, à l’avance**, activez ou désactivez **Émettre automatiquement** et choisissez **Jours avant le début du mois**. La ligne en dessous indique la date obtenue.
 4. Sous **Le mois qui vient de finir**, activez ou désactivez **Émettre automatiquement**. Activez **Même s’il n’y a rien à payer** pour envoyer un document à zéro.
@@ -7472,7 +7484,7 @@ Vous voulez que vos factures vous désignent correctement : qui vous êtes, comm
 
 **Étapes**
 
-1. Ouvrez [Espace de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings) et touchez **Identité légale et facturation électronique**, ou allez directement à [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+1. Ouvrez [Espace de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) et touchez **Identité légale et facturation électronique**, ou allez directement à [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Avancez de haut en bas : le régime de TVA d'abord, puis les identifiants, l'adresse et les **Mentions de facturation**.
 3. Touchez **Enregistrer** : le bouton reste visible sous la page et n'est proposé qu'une fois quelque chose modifié. Dans une fenêtre large, le nom de chaque section se tient à côté de ses champs.
 
@@ -8511,6 +8523,29 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 **Voir aussi:** [Émettre une facture](#émettre-une-facture)
 
+<!-- anchor: user.invoicing.project-schedule -->
+### Planifier un projet
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous voulez savoir quand un projet peut se terminer, et quelle tâche en décide. Le planning dessine les tâches, ce qui dépend de quoi, et les jalons.
+
+**Étapes**
+
+1. Ouvrez un projet et touchez **Planning**.
+2. Touchez **Nouvelle tâche**. Dites **Ce qu'il y a à faire** et combien de **Jours ouvrés** il faut ; 0 en fait un jalon. Sous **Commence après**, choisissez les tâches qu'elle attend.
+3. Lisez au-dessus du diagramme quand le projet se termine. Une tâche marquée **Détermine la date de fin** déplace la fin avec chaque jour qu'elle dure en plus ; les autres montrent leurs **Jours de marge**.
+4. Faites glisser une tâche vers un autre jour, tirez sur sa fin, ou faites-la glisser sur une autre tâche pour qu'elle commence après elle. Tout ce qui l'attend suit tant que vous la tenez. **Annuler** défait la modification.
+
+**Bon à savoir**
+
+- Le travail est prévu les jours où votre entreprise est ouverte. **Pas avant** empêche une tâche de commencer trop tôt.
+- Un jalon peut porter le jour que vous avez **Promis pour le** ; s'il recule, le diagramme continue de montrer ce jour. La **Fin** du projet est son **Échéance** dans le diagramme.
+- Quand une tâche est faite, saisissez **Réellement commencé le** et **Réellement terminé le** : ce qui l'attend est planifié à partir de ces jours.
+- Le planning existe dès que **Planning de projet** est activé, sous [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features). **Enregistrer comme fichier d'agenda** transmet ses jours à Outlook, Calendrier Apple ou Google Agenda.
+
+**Voir aussi:** [Mener un projet client](#mener-un-projet-client) · [Jour, semaine, mois et liste dans le Calendrier](#jour-semaine-mois-et-liste-dans-le-calendrier)
+
 <!-- anchor: user.invoicing.open -->
 ### Suivre une facture
 
@@ -9041,6 +9076,8 @@ Vous regardez comment l'espace se porte.
 - Vous ne voyez que les analyses que vous avez le droit de lire.
 - « Encaissé » désigne les paiements rapprochés des factures. Ce n'est pas un bénéfice : aucun coût n'entre dans le chiffre.
 - La période en cours est partielle ; ses chiffres changent encore.
+- Sous un chiffre se trouve au plus une ligne : celle qui en change le sens, par exemple que la période n'est pas terminée ou que quelque chose n'est pas compté.
+- **Comment c'est compté**, à la fin de la page, ouvre tout le reste : d'abord, une seule fois, ce que les chiffres ont en commun, puis les remarques propres à chaque chiffre sous son nom. Le PDF imprime les remarques avec chaque chiffre.
 
 **Voir aussi:** [L'écran Facturation](#lécran-facturation)
 

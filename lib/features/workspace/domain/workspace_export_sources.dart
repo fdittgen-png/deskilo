@@ -389,8 +389,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('billing_party_link_codes'),
   ExportSource.everyColumn('party_links'), ExportSource.everyColumn('party_link_decisions'), // #4690 teachers', suppliers'
   // #4166 — the customer quotes, what was sent, what was decided, what was invoiced.
-  ExportSource.everyColumn('customer_quotes'),
-  ExportSource.everyColumn('customer_quote_revisions'),
+  ExportSource.everyColumn('customer_quotes'), ExportSource.everyColumn('customer_quote_revisions'),
   ExportSource.everyColumn('customer_quote_decisions'), ExportSource.everyColumn('customer_quote_conversions'),
   // #4623 — the sales orders, revisions (a confirmed one as frozen), the invoice each became; the customers' contacts
   ExportSource.everyColumn('customer_orders'), ExportSource.everyColumn('customer_order_revisions'),
@@ -399,6 +398,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('customer_addresses'), // the addresses kept beside the billed one
   ExportSource.everyColumn('sales_policy_overrides'), // what a group or a customer says of partial deliveries
   ExportSource.everyColumn('freelance_projects'), ExportSource.everyColumn('project_entries'), // #5004 projects, entries
+  ExportSource.everyColumn('project_tasks'), ExportSource.everyColumn('project_task_links'), // their schedules
   // of the client records only the holds, for their administrator, and who exported or disposed of a record, for whoever holds
   // auditClientRecords; a record, its notes, consents and assignments are handed over by client_record_export_v1
   ExportSource.everyColumn('client_record_holds'), ExportSource.everyColumn('client_record_exports'),

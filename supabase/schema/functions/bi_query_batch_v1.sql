@@ -45,7 +45,13 @@ declare
     "cash.bank_outflows": "kpi_bank_movements",
     "cash.bank_unallocated": "kpi_bank_movements",
     "sessions.places_booked_ahead": "kpi_class_places",
-    "sessions.passes_ending": "kpi_passes_ending"
+    "sessions.passes_ending": "kpi_passes_ending",
+    "sales.open_receivables": "kpi_open_receivables",
+    "sales.counter_today": "kpi_counter_today",
+    "sales.open_quotes": "kpi_open_quotes",
+    "purchases.open_payables": "kpi_open_payables",
+    "sessions.appointments_ahead": "kpi_appointments_ahead",
+    "stock.below_minimum": "kpi_stock_below_minimum"
   }';
   r jsonb;
   v_out jsonb := '[]'::jsonb;
@@ -147,6 +153,18 @@ begin
           v_res := public.kpi_class_places(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
         when 'kpi_passes_ending' then
           v_res := public.kpi_passes_ending(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_open_receivables' then
+          v_res := public.kpi_open_receivables(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_counter_today' then
+          v_res := public.kpi_counter_today(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_open_quotes' then
+          v_res := public.kpi_open_quotes(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_open_payables' then
+          v_res := public.kpi_open_payables(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_appointments_ahead' then
+          v_res := public.kpi_appointments_ahead(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_stock_below_minimum' then
+          v_res := public.kpi_stock_below_minimum(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
       end case;
       v_out := v_out || jsonb_build_array(v_meta || jsonb_build_object('ok', true, 'result', v_res));
     exception when others then

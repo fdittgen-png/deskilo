@@ -6086,6 +6086,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biGroupNone => 'No grouping';
 
   @override
+  String get biHowCounted => 'How this is counted';
+
+  @override
   String get biIncompatible =>
       'The server now defines this figure differently from what this version of the app knows: update the app to see it.';
 
@@ -20014,6 +20017,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featurePrivacyRecordsTitle => 'Privacy records';
+
+  @override
+  String get featureProjectScheduleDesc =>
+      'Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.';
+
+  @override
+  String get featureProjectScheduleTitle => 'Project schedule';
 
   @override
   String get featurePromotionsDesc =>
@@ -36032,6 +36042,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewAllIndicators => 'All indicators';
 
   @override
+  String overviewAppointmentsAhead(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Appointments, next $days days',
+      one: 'Appointments today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overviewAppointmentsDefinition =>
+      'The appointments that take place today and on the days after it. A cancelled one is not counted.';
+
+  @override
+  String get overviewAppointmentsTitle => 'Appointments ahead';
+
+  @override
   String overviewAttentionAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -36084,6 +36112,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewCopyTo => 'Save as a report';
 
   @override
+  String get overviewCounterToday => 'Sales today';
+
+  @override
+  String get overviewCounterTodayDefinition =>
+      'The sales finished at the till today. A correction is not a sale.';
+
+  @override
   String get overviewCurrentState =>
       'Today\'s figure: no history of it is kept for a past period.';
 
@@ -36130,6 +36165,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'The active people with a plan above 0 or a running membership of the studio, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.';
 
   @override
+  String get overviewMoreFigures => 'More figures';
+
+  @override
   String overviewMoveEarlier(String title) {
     return 'Move $title earlier';
   }
@@ -36151,6 +36189,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get overviewNoPinned =>
       'No tile is pinned: pin the figures you want to see here first.';
+
+  @override
+  String get overviewOpenPayablesDefinition =>
+      'What the business still owes on its purchases, to suppliers and to its own people.';
+
+  @override
+  String get overviewOpenQuotes => 'Open quotes';
+
+  @override
+  String get overviewOpenQuotesDefinition =>
+      'The quotes sent, still valid and not yet answered.';
+
+  @override
+  String get overviewOpenReceivables => 'Still to be paid';
+
+  @override
+  String get overviewOpenReceivablesDefinition =>
+      'What customers owe today on every open invoice, due or not. What you pay back is not part of it.';
 
   @override
   String overviewOverdueBasis(int count, String unknown, String held) {
@@ -36266,6 +36322,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overviewReadFailed => 'Could not be read';
+
+  @override
+  String get overviewStockBelowMinimum => 'Goods to order again';
+
+  @override
+  String get overviewStockBelowMinimumDefinition =>
+      'The goods at or under the level at which you order them again.';
 
   @override
   String get overviewThisMonth => 'This month';
@@ -39814,6 +39877,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profilesTitle => 'Profiles';
+
+  @override
+  String get projectScheduleChangeTask => 'Change task';
+
+  @override
+  String get projectScheduleDaysProblem =>
+      'Enter a whole number from 0 to 2000.';
+
+  @override
+  String get projectScheduleDoneProblem =>
+      'Give both days, the end not before the beginning.';
+
+  @override
+  String get projectScheduleFieldAfter => 'Starts after';
+
+  @override
+  String get projectScheduleFieldDays => 'Working days';
+
+  @override
+  String get projectScheduleFieldDaysHelp => '0 makes it a milestone.';
+
+  @override
+  String get projectScheduleFieldDoneFrom => 'Really began on';
+
+  @override
+  String get projectScheduleFieldDoneTo => 'Really ended on';
+
+  @override
+  String get projectScheduleFieldNotBefore => 'Not before';
+
+  @override
+  String get projectScheduleFieldPhase => 'Phase';
+
+  @override
+  String get projectScheduleFieldPromised => 'Promised for';
+
+  @override
+  String get projectScheduleFieldTitle => 'What is to be done';
+
+  @override
+  String get projectScheduleNewTask => 'New task';
+
+  @override
+  String get projectScheduleNone =>
+      'No task yet. With the first ones you see when the project can end.';
+
+  @override
+  String get projectScheduleRemove => 'Remove task';
+
+  @override
+  String get projectScheduleTitle => 'Schedule';
 
   @override
   String projectsAddKind(String kind) {
@@ -47418,6 +47532,102 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String salesContributionDelivered(
+    String quantity,
+    String each,
+    String total,
+  ) {
+    return 'Delivered: $quantity at $each = $total';
+  }
+
+  @override
+  String salesContributionGaps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Not complete: $count lines lack a cost or a price.',
+      one: 'Not complete: $count line lacks a cost or a price.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String salesContributionLineCurrencyFor(String quantity) {
+    return '$quantity: cost in another currency';
+  }
+
+  @override
+  String get salesContributionLineNoCost => 'No cost recorded';
+
+  @override
+  String salesContributionLineNoCostFor(String quantity) {
+    return '$quantity: no cost recorded';
+  }
+
+  @override
+  String get salesContributionLineOpen => 'Not finished yet';
+
+  @override
+  String get salesContributionLineUnit => 'A unit cannot be converted';
+
+  @override
+  String salesContributionMissing(String item, String quantity) {
+    return 'Not complete: no cost is recorded for $quantity of $item.';
+  }
+
+  @override
+  String salesContributionMissingItem(String item) {
+    return 'Not complete: no cost is recorded for $item.';
+  }
+
+  @override
+  String salesContributionNet(String amount) {
+    return 'Net sale $amount';
+  }
+
+  @override
+  String get salesContributionNote =>
+      'Without freight, labour and tax. Only people who may see costs read this.';
+
+  @override
+  String salesContributionOther(String quantity, String each, String total) {
+    return '$quantity at $each = $total';
+  }
+
+  @override
+  String salesContributionOtherCurrency(String item, String quantity) {
+    return 'Not complete: the cost of $quantity of $item is in another currency.';
+  }
+
+  @override
+  String salesContributionStock(String quantity, String each, String total) {
+    return 'On hand: $quantity at $each = $total';
+  }
+
+  @override
+  String salesContributionSum(String amount, String percent) {
+    return '$amount, $percent of the net sale';
+  }
+
+  @override
+  String salesContributionSupplier(String quantity, String each, String total) {
+    return 'To buy: $quantity at $each = $total';
+  }
+
+  @override
+  String get salesContributionTitle => 'Estimated contribution';
+
+  @override
+  String salesContributionUnfinished(String item) {
+    return 'Not complete: the line $item is not finished yet.';
+  }
+
+  @override
+  String salesContributionUnread(String item) {
+    return 'Not complete: a unit of $item cannot be converted.';
+  }
+
+  @override
   String get salesGoOnEditing => 'Go on editing';
 
   @override
@@ -47923,6 +48133,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionPaymentReminders => 'unpaid, overdue, chase';
+
+  @override
+  String get searchWordsFunctionProjectSchedule =>
+      'gantt, timeline, deadline, to-do list';
 
   @override
   String get searchWordsFunctionPromotions => 'sale, special offer';

@@ -51,7 +51,7 @@ Quiere que sus facturas le nombren correctamente: quién es, cómo está registr
 
 **Pasos**
 
-1. Abra [Espacio de coworking](app:/workspace-settings) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](app:/legal-identity).
+1. Abra [Espacio de coworking](app:/workspace-settings?section=payments) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](app:/legal-identity).
 2. Trabaje de arriba abajo: primero el régimen de IVA, después los identificadores, la dirección y las **Menciones de facturación**.
 3. Pulse **Guardar**: el botón sigue visible bajo la página y se ofrece en cuanto algo cambia. En una ventana ancha, el nombre de cada sección está junto a sus campos.
 
@@ -1090,6 +1090,29 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Véase también:** [Emitir una factura](help:user.invoicing.new-invoice)
 
+<!-- anchor: user.invoicing.project-schedule -->
+### Planificar un proyecto
+
+**Público:** Propietario · Administrador/a de facturación
+
+Usted quiere saber cuándo puede terminar un proyecto y qué tarea lo decide. La planificación dibuja las tareas, qué depende de qué y los hitos.
+
+**Pasos**
+
+1. Abra un proyecto y toque **Planificación**.
+2. Toque **Nueva tarea**. Diga **Qué hay que hacer** y cuántos **Días laborables** lleva; 0 la convierte en un hito. En **Empieza después de**, elija las tareas a las que espera.
+3. Lea encima del diagrama cuándo termina el proyecto. Una tarea marcada con **Determina la fecha final** mueve el final con cada día que dura de más; las demás muestran sus **Días de margen**.
+4. Arrastre una tarea a otro día, tire de su final o arrástrela sobre otra tarea para que empiece después de ella. Todo lo que la espera la sigue mientras usted la sostiene. **Deshacer** revierte el cambio.
+
+**Conviene saber**
+
+- El trabajo se planifica en los días en que su empresa está abierta. **No antes del** evita que una tarea empiece demasiado pronto.
+- Un hito puede llevar el día que usted prometió: **Prometido para el**. Si se retrasa, el diagrama sigue mostrando ese día. El **Fin** del proyecto es su **Fecha límite** en el diagrama.
+- Cuando una tarea está hecha, introduzca **Empezó realmente el** y **Terminó realmente el**: lo que la espera se planifica desde esos días.
+- La planificación existe en cuanto **Planificación de proyectos** está activada, en [Funciones](app:/features). **Guardar como archivo de calendario** entrega sus días a Outlook, Calendario de Apple o Google Calendar.
+
+**Véase también:** [Llevar un proyecto de cliente](help:user.invoicing.projects) · [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views)
+
 <!-- anchor: user.invoicing.open -->
 ### Seguir una factura
 
@@ -1620,6 +1643,8 @@ Observa cómo rinde el espacio.
 - Solo ve los análisis que tiene permiso para leer.
 - Cobrado son los pagos conciliados con facturas. No es un beneficio: en la cifra no entra ningún coste.
 - El periodo actual es parcial; sus cifras todavía cambian.
+- Debajo de una cifra hay como máximo una línea: la que cambia su significado, por ejemplo que el periodo no ha terminado o que algo no se cuenta.
+- **Cómo se cuenta**, al final de la página, abre todo lo demás: primero, una sola vez, lo que las cifras tienen en común, y después las notas propias de cada cifra bajo su nombre. El PDF imprime las notas junto a cada cifra.
 
 **Véase también:** [La pantalla de Facturación](help:user.invoicing.hub)
 

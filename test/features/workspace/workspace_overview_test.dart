@@ -24,6 +24,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/overview_more.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/unavailable_kpi_repository.dart';
 
@@ -135,6 +136,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await openMoreFigures(tester);
     expect(
       tester
           .widget<Text>(find.byKey(const ValueKey('overview-attention-space')))
@@ -158,6 +160,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await openMoreFigures(tester);
     expect(
       find.byKey(const ValueKey('overview-attention-space')),
       findsNothing,
@@ -172,6 +175,7 @@ void main() {
       overrides: _overrides(features: const {}, rights: const {}),
     );
     await tester.pumpAndSettle();
+    await openMoreFigures(tester);
     expect(
       find.byKey(const ValueKey('overview-attention-empty')),
       findsOneWidget,
@@ -200,6 +204,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await openMoreFigures(tester);
     expect(find.byKey(const ValueKey('overview-group-purchases')), findsOne);
     expect(find.byKey(const ValueKey('overview-group-cash')), findsOne);
     expect(find.byKey(const ValueKey('overview-group-capacity')), findsNothing);
@@ -290,6 +295,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await openMoreFigures(tester);
       expect(find.byKey(const ValueKey('setup-resume-banner')), findsOneWidget);
     });
 
@@ -304,6 +310,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await openMoreFigures(tester);
       expect(find.byKey(const ValueKey('setup-resume-banner')), findsNothing);
     });
   });

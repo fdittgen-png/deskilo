@@ -40,6 +40,7 @@ import '../features/workspace/providers/setting_places_provider.dart';
 import '../features/workspace/providers/setting_services_provider.dart';
 import '../features/workspace/providers/settings_providers.dart';
 import '../features/workspace/providers/workspace_providers.dart';
+import 'search_reads.dart';
 
 /// Where a task opens once the search has closed: the context of the app's navigator and the app's own ref, both of
 /// which outlive the search window.
@@ -75,6 +76,9 @@ List<T> _nameFirst<T>(
   return [...named, ...described];
 }
 
+/// The places and the services of the business, as far as they are read: a setting that names one is shown by its name.
+typedef _Named = ({List<SettingPlace>? places, List<SettingService>? services});
+
 /// The values this person may change.
 class _SettingSource implements SearchTaskSource {
   const _SettingSource(this._context, this._ref, this._workspaceId, this._place);
@@ -106,19 +110,31 @@ class _SettingSource implements SearchTaskSource {
             await _ref.read(isPlatformOwnerProvider.future)
         ? await _ref.read(settingsSetProvider(null).future)
         : null;
-    if (found.any((d) => d.key == settingKeyInvoiceSalePlace)) {
-      await _ref.read(settingPlacesProvider(_workspaceId).future);
-    }
-    if (found.any((d) => d.key == settingKeyRoomHireService)) {
-      await _ref.read(settingServicesProvider(_workspaceId).future);
-    }
+    final _Named named = (
+      places: found.any((d) => d.key == settingKeyInvoiceSalePlace)
+          ? await searchReadOr<List<SettingPlace>?>(
+              _ref,
+              settingPlacesProvider(_workspaceId).future,
+              without: null,
+              trace: 'the places a setting names gave no answer',
+            )
+          : null,
+      services: found.any((d) => d.key == settingKeyRoomHireService)
+          ? await searchReadOr<List<SettingService>?>(
+              _ref,
+              settingServicesProvider(_workspaceId).future,
+              without: null,
+              trace: 'the services a setting names gave no answer',
+            )
+          : null,
+    );
     if (!_context.mounted) return const [];
     return [
       for (final d in found)
         if (d.allows(SettingScope.workspace))
-          _result(own, d)
+          _result(own, d, named)
         else if (platform != null && !platform.holdsDefaultsOnly)
-          _result(platform, d),
+          _result(platform, d, named),
     ];
   }
 
@@ -131,29 +147,28 @@ class _SettingSource implements SearchTaskSource {
       !counterSettingsNotFor(_ref.read(currentWorkspaceProvider).value?.countryCode).contains(d.key);
 
   /// [d] as the search shows it: its name, then its value in [set] and its group.
-  SearchResult _result(SettingsSet set, SettingDefinition d) => SearchResult(
+  SearchResult _result(SettingsSet set, SettingDefinition d, _Named named) => SearchResult(
     id: _idOf(d.key),
     kind: SearchKind.setting,
     source: id,
     title: settingLabel(_context.l10n, d.key),
-    where: switch (_valueOf(_context, set, d)) {
+    where: switch (_valueOf(set, d, named)) {
       '' => settingGroupLabel(_context.l10n, d.group),
       final value => _context.l10n.searchSettingWhere(value, settingGroupLabel(_context.l10n, d.group)),
     },
   );
 
-  /// The value of [d] in [set] as a person reads it; a place or a service by its name, once those are read.
-  String _valueOf(BuildContext context, SettingsSet set, SettingDefinition d) {
+  /// The value of [d] in [set] as a person reads it: a place or a service by its name in [named], and nothing as long as
+  /// that list is not read, because what is stored for it tells a person nothing.
+  String _valueOf(SettingsSet set, SettingDefinition d, _Named named) {
     final value = set.effective[d.key] ?? d.defaultValue;
-    if (d.key == settingKeyInvoiceSalePlace) {
-      final places = _ref.read(settingPlacesProvider(_workspaceId)).value;
-      if (places != null) return placeSettingText(context.l10n, '$value', places);
-    }
-    if (d.key == settingKeyRoomHireService) {
-      final services = _ref.read(settingServicesProvider(_workspaceId)).value;
-      if (services != null) return serviceSettingText(context.l10n, '$value', services);
-    }
-    return settingValueText(context, d, value);
+    final l10n = _context.l10n;
+    return switch ((d.key, named)) {
+      (settingKeyInvoiceSalePlace, (:final places?, services: _)) => placeSettingText(l10n, '$value', places),
+      (settingKeyRoomHireService, (places: _, :final services?)) => serviceSettingText(l10n, '$value', services),
+      (settingKeyInvoiceSalePlace || settingKeyRoomHireService, _) => '',
+      _ => settingValueText(_context, d, value),
+    };
   }
 
   @override
@@ -161,10 +176,14 @@ class _SettingSource implements SearchTaskSource {
     final own = _ref.watch(settingsSetProvider(_workspaceId)).value;
     final d = own?.definitions.values.where((d) => _idOf(d.key) == found.id).firstOrNull;
     if (own == null || d == null) return null;
-    if (d.allows(SettingScope.workspace)) return _mayChange(own, d) ? _result(own, d) : null;
+    final _Named named = (
+      places: d.key == settingKeyInvoiceSalePlace ? _ref.watch(settingPlacesProvider(_workspaceId)).value : null,
+      services: d.key == settingKeyRoomHireService ? _ref.watch(settingServicesProvider(_workspaceId)).value : null,
+    );
+    if (d.allows(SettingScope.workspace)) return _mayChange(own, d) ? _result(own, d, named) : null;
     final operator = _ref.watch(isPlatformOwnerProvider).value ?? false;
     final platform = operator ? _ref.watch(settingsSetProvider(null)).value : null;
-    return platform == null || platform.holdsDefaultsOnly ? null : _result(platform, d);
+    return platform == null || platform.holdsDefaultsOnly ? null : _result(platform, d, named);
   }
 
   @override

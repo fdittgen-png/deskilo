@@ -524,14 +524,24 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
 
 1. Apra [Panoramica](https://fdittgen-png.github.io/deskilo/#/workspace-overview).
 2. Legga **Da fare**: ciò che La aspetta, e una riga che conta le richieste che nessuno ha ancora deciso nello spazio. «Niente la aspetta» significa che non c'è nulla.
-3. Legga **Indicatori chiave**, raggruppati in **Capacità**, **Vendite**, **Acquisti**, **Cassa** e **Persone**. Tocchi un riquadro per aprire il punto da cui viene la sua cifra.
-4. Tocchi **Personalizzi** per fissare i riquadri che vuole, nel Suo ordine.
-5. Tocchi **Tutti gli indicatori** per la pagina di analisi completa.
+3. Legga **Indicatori chiave**: le quattro cifre che dicono di più sul Suo tipo di attività vengono per prime. Tocchi un riquadro per aprire il punto da cui viene la sua cifra.
+4. Tocchi **Altre cifre** per le altre, raggruppate in **Capacità**, **Vendite**, **Acquisti**, **Cassa** e **Persone**.
+5. Tocchi **Personalizzi** per fissare i riquadri che vuole, nel Suo ordine.
+6. Tocchi **Tutti gli indicatori** per la pagina di analisi completa.
 
 **Da sapere**
 
 - In un’attività senza luoghi la pagina inizia con **La sua attività**: **Fatturare a un cliente**, **Preventivi**, **Clienti**, **Fatture** e **Me**, ciascuno solo quando la sua funzione è attiva e il suo ruolo può usarla.
 - Vede solo le cifre che il Suo ruolo può leggere. Una cifra che non è stato possibile leggere lo dice e offre **Riprova**; una che lo spazio non può conoscere mostra **Non disponibile**. Nessuna delle due è mai zero.
+- Le prime quattro dipendono dal tipo di attività scelto:
+  - Studio: **Posti prenotati nei prossimi giorni**, **Carnet in scadenza**, **Fatturato**, **Ancora da incassare**.
+  - Ambulatorio e salone: **Prossimi appuntamenti**, **Ancora da incassare**, **Fatturato**, **Da pagare**.
+  - Negozio: **Vendite di oggi**, **Articoli da riordinare**, **Da pagare**, **Ancora da incassare**.
+  - Libero professionista e impresa di servizi: **Fatturato**, **Ancora da incassare**, **Preventivi aperti**, **Da pagare**.
+  - Spazio di coworking, e attività senza un tipo scelto: **Occupazione dei posti**, **Iscrizioni attive**, **Fatturato**, **Ancora da incassare**.
+- Una cifra la cui funzione è disattivata, che il Suo ruolo non può leggere o che non ha risposta non è tra le quattro: la successiva per il Suo tipo di attività prende il suo posto. Quella senza risposta sta sotto **Altre cifre** e dice perché.
+- I riquadri che fissa vengono prima delle quattro, e ciascuno vi compare una sola volta.
+- Come si conta una cifra si legge nella pagina di analisi, sotto **Come si conta**.
 - **Iscrizioni attive** conta le persone attive con un piano superiore a 0 o un abbonamento dello studio in corso, ciascuna una volta; il numero di persone attive è indicato sotto. **Crediti scaduti** esclude le fatture senza scadenza provata o in sospeso e le conta a parte. Sono cifre di oggi: non se ne conserva lo storico.
 - **Entrate in banca** e **Uscite dalla banca** sommano i conti della stessa valuta. Con più conti, i giroconti tra i Suoi conti restano esclusi, e il riquadro lo dice. Due valute stanno su due righe e non si sommano mai. **Parziale** significa che per alcuni giorni manca l'estratto conto.
 - **Posti prenotati, prossimi 7 giorni** conta i posti occupati delle lezioni da oggi, senza le lezioni annullate e gli appuntamenti. **Carnet in scadenza** conta i carnet in corso a cui restano poche lezioni o pochi giorni; il riquadro dice quanti. Ciascuno apre il proprio elenco ed è presente solo se il Suo ruolo può aprire quell'elenco e la funzione è attiva.
@@ -3801,6 +3811,8 @@ Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'alt
 
 **Quando manca merce.** Quando un ordine chiede più merce di quanta ne ha, la sua pagina mostra sotto le righe la scheda **Ancora necessario**, anche su una bozza: lo vede prima di confermare. Per ogni riga a cui manca qualcosa dice quanto resta da consegnare e quanto è a magazzino o in arrivo, per esempio **Mancano ancora 8 su 12: 4 a magazzino**. Quanto è promesso ad altri ordini viene tolto per primo. Chi può acquistare vede inoltre, per ogni fornitore registrato sull'articolo, quanto c'è da acquistare, a quale prezzo e il giorno in cui arriverebbe rispetto al giorno desiderato; per gli altri dice quanto costano in più o in meno del primo e quanti giorni prima o dopo arrivano. Ne scelga uno per riga e prema **Crea bozza d'ordine**: viene creata una bozza per ogni fornitore scelto, non si ordina né si invia nulla, e da allora la scheda dice che cosa è già in una bozza. Chi non può acquistare legge solo le quantità, senza fornitore né prezzo. Nulla viene riservato, e l'ordine si può confermare comunque. La scheda è per chi può vedere il magazzino o acquistare, finché **Magazzino: articoli, posizioni, consegne, movimenti** è attivo; per creare la bozza servono anche **Ordinare ai fornitori** e **Punti di riordino**.
 
+**Quanto renderebbe un preventivo o un ordine.** Chi può vedere i costi trova una riga chiusa **Margine stimato** nella pagina di un preventivo e di un ordine che vende merce. Chiusa non mostra alcuna cifra, ed è di nuovo chiusa ogni volta che apre la pagina, perché un cliente può trovarsi accanto a Lei. Aperta dice per esempio **252,00 €, 46,7 % della vendita netta**, e sotto la vendita netta, che cosa viene dal Suo magazzino e a quale costo, che cosa è già consegnato e che cosa resta da acquistare dal fornitore preferito. Trasporto, manodopera e imposte non sono compresi. Quando manca un costo dice **Incompleto** e nomina la merce; allora non dà né una somma né una percentuale. Registri il costo al ricevimento o un prezzo sull'articolo del fornitore, e la riga è completa. Non viene mai stampata né inviata, e chi non può vedere i costi non la trova.
+
 **Consegnare, poi fatturare.** Il modulo della consegna comincia con il giorno e il luogo da cui partono i beni, per esempio **Oggi · da MAIN**: una consegna si fa oggi, dal luogo da cui vende la Sua attività (un'impostazione dello spazio). Quando tutto è partito, i beni stanno sotto **Consegnato** invece che sotto **Da consegnare**. Può fatturare prima: **Controllare la fattura** dice allora sotto il totale concordato che cosa non è ancora partito, per esempio **126 di 126 ancora da consegnare**. Non La ferma.
 
 **Tutto in una volta.** Quando tutta la merce di un preventivo accettato o di un ordine confermato si trova nel luogo da cui Lei vende, il pulsante pieno è **Consegnare tutto e fatturare**, con i singoli passi accanto o in **Altro**. La sua scheda dice che cosa verrà fatto, per esempio **Ordine, consegna di 3 righe oggi da MAIN, fattura 3.736,80 € IVA incl.**; prema lì il pulsante, oppure scelga **Qualcosa è diverso** per tornare ai singoli passi. Ordine, consegna e fattura mantengono ciascuno il proprio numero e il proprio posto nella cronologia, e l'invio della fattura resta un passo a sé. Se un passo non riesce, quelli precedenti restano validi: la scheda dice che cosa manca e perché, e il suo pulsante fa il resto, mai qualcosa due volte. Se la fattura desse un importo diverso da quello detto, non viene fatturato nulla e si apre il suo controllo. Il pulsante non è offerto quando la giacenza è insufficiente, quando della merce è richiesta per un giorno successivo o va a più indirizzi, quando l'ordine ha un acconto, per un ordine di reso, quando una riga di merce non nomina un articolo o è in un'unità diversa da quella del Suo magazzino, o quando Lei non può vedere le giacenze.
@@ -5114,7 +5126,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
+1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), sezione **Attività**.
 2. Tocchi **Che tipo di attività è?**, scelga un tipo e, se l’attività è più cose, spunti altri tipi sotto (facoltativo).
 3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**.
 
@@ -5138,14 +5150,14 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
-Vuole che lo spazio sappia dove ha sede. **Spazio di lavoro** si apre su **Informazioni generali**.
+Vuole che lo spazio sappia dove ha sede. **Spazio di lavoro** mostra l'elenco delle sue sezioni: su un computer l'elenco resta accanto alla sezione che sta leggendo; su un telefono viene prima l'elenco e una sezione si apre al suo posto.
 
 <p><img src="images/user-workspace-settings--country.it.b8fa17aa9.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
-2. Sotto **Informazioni generali**, scelga il **Paese**.
+1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sezione **Informazioni generali**.
+2. Scelga il **Paese**.
 3. Tocchi **Salva** in basso.
 
 **Da sapere**
@@ -5167,7 +5179,7 @@ Vuole che i prezzi e i giorni siano contati come li conta il suo spazio.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sotto **Informazioni generali**, scelga la **Valuta**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sotto **Informazioni generali**, scelga la **Valuta**.
 2. Cerchi il **Fuso orario** e lo scelga.
 3. Tocchi **Salva**.
 
@@ -5189,7 +5201,7 @@ Vuole che gli inviti e i documenti parlino la lingua della sua comunità.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sotto **Informazioni generali**, apra **Lingua dello spazio**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sotto **Informazioni generali**, apra **Lingua dello spazio**.
 2. Scelga una lingua, oppure **Lingua dell'app del mittente**.
 3. Tocchi **Salva**.
 
@@ -5211,7 +5223,7 @@ Vuole che le sue fatture e lettere siano stampate sulla carta che usa il suo pae
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sotto **Informazioni generali**, apra **Carta dei documenti**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sotto **Informazioni generali**, apra **Carta dei documenti**.
 2. Mantenga la carta abituale del suo paese, oppure ne scelga un'altra che questo consente.
 3. Tocchi **Salva**.
 
@@ -5235,7 +5247,7 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Dati anagrafici**, oppure scelga **Dati anagrafici** sotto **Configurare lo spazio** nel menu.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), apra **Dati anagrafici**, oppure scelga **Dati anagrafici** sotto **Configurare lo spazio** nel menu.
 2. Scriva in **Cerca** per tenere solo le schede il cui nome corrisponde.
 3. Tocchi una scheda e modifichi i suoi record nella schermata che apre.
 
@@ -6050,7 +6062,7 @@ La Sua attività ha sedi all'estero, in un altro paese o in un'altra valuta. Ogn
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Organizzazione**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), sotto **Attività**, apra **Organizzazione**.
 2. Se l'attività non fa ancora parte di alcuna organizzazione, tocchi **Rendere questa attività la sede di un’organizzazione** e le dia un nome.
 3. Tocchi **Aggiungere una delle mie attività** per rendere un'altra attività di cui è titolare una casa dell'organizzazione.
 4. Tocchi **Togliere dall’organizzazione** accanto a una casa per renderla di nuovo un'attività indipendente.
@@ -6105,7 +6117,7 @@ Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sotto **Informazioni generali**, compili **Indirizzo dello spazio**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sotto **Informazioni generali**, compili **Indirizzo dello spazio**.
 2. Tocchi **Salva**.
 
 **Da sapere**
@@ -6126,7 +6138,7 @@ Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Comunità e inviti**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community), apra **Comunità e inviti**.
 2. Incolli il link d'invito del gruppo in **Link del gruppo WhatsApp**.
 3. Tocchi **Salva**.
 
@@ -6148,7 +6160,7 @@ Vuole che gli inviti suonino come Lei, in ogni lingua che usa.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Comunità e inviti**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community), apra **Comunità e inviti**.
 2. Sotto **Lingua del messaggio**, scelga di quale lingua sta modificando il testo.
 3. Scriva il testo. Tocchi un tag come {firstName} o {inviteLink} per inserirlo dove si trova il cursore.
 4. Tocchi **Salva**.
@@ -6172,7 +6184,7 @@ Vuole che chiunque si unisca inizi con lo stesso abbonamento e con la stessa reg
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Nuovi membri**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=membership), apra **Nuovi membri**.
 2. Imposti la percentuale di **Abbonamento** con i pulsanti meno e più.
 3. Scelga **Bloccato una volta esaurito**, **Paga a consumo** o **Deve acquistare un pacchetto**.
 4. Tocchi **Salva**.
@@ -6219,7 +6231,7 @@ Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sul
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Aspetto e diciture** e tocchi **Terminologia**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), apra **Aspetto e diciture** e tocchi **Terminologia**.
 2. Trovi una parola con **Cerca una parola**, oppure tocchi **Solo modificati** per vedere ciò che ha rinominato.
 3. Tocchi la matita accanto e digiti la sua parola, per ogni lingua.
 
@@ -6243,7 +6255,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Aspetto e diciture** e tocchi **Colori**. La riga è presente finché **Colori dello spazio** è attivo nelle funzionalità.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), apra **Aspetto e diciture** e tocchi **Colori**. La riga è presente finché **Colori dello spazio** è attivo nelle funzionalità.
 2. Tocchi uno dei colori, oppure digiti un codice come #0F766E in **Colore**.
 3. Controlli **Come appare**, in **Chiaro** e in **Scuro**.
 4. Tocchi **Salva**. **Colori del prodotto** rimuove i suoi.
@@ -6311,7 +6323,7 @@ Ha disegnato la piantina sopra una fotografia e vuole che la stanza si veda attr
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Aspetto e diciture**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), apra **Aspetto e diciture**.
 2. Trascini il cursore **Trasparenza dei tavoli**. Il valore è mostrato come *Opacità*.
 3. Tocchi **Salva**.
 
@@ -6335,7 +6347,7 @@ Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi conf
 
 **Passaggi**
 
-1. Apra [Pagina pubblica dello spazio](https://fdittgen-png.github.io/deskilo/#/settings/public-page), oppure la tocchi in alto in **Spazio di lavoro**.
+1. Apra [Pagina pubblica dello spazio](https://fdittgen-png.github.io/deskilo/#/settings/public-page), oppure la tocchi in **Spazio di lavoro**, sotto **Attività**.
 2. Attivi **Visibile nella directory pubblica**.
 3. Scelga il tipo di ospite e compili **Descrizione**, **Indirizzo pubblico**, **Email pubblica**, **Telefono pubblico** e **Sito web**.
 4. Tocchi **Salva e mostra la vista esterna**.
@@ -6598,7 +6610,7 @@ Vuole un file con la piantina e le impostazioni, da conservare come copia di sic
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings) e vada a **Modelli e dati**.
+1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools) e vada a **Modelli e dati**.
 2. Tocchi **Esporta lo spazio (XML)**.
 
 **Da sapere**
@@ -6618,7 +6630,7 @@ Vuole applicare a uno spazio un file esportato.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sotto **Modelli e dati**, tocchi **Importa lo spazio (XML)**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools), sotto **Modelli e dati**, tocchi **Importa lo spazio (XML)**.
 2. Scelga il file e legga l'anteprima: piani, uffici, scrivanie, posti e configurazione.
 3. Tocchi **Sostituisci e importa**.
 
@@ -7197,7 +7209,7 @@ Vuole scegliere quando partono le due fatture automatiche: l'abbonamento prima d
 
 **Passaggi**
 
-1. Apra [Spazio di coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings) e il gruppo **Pagamenti e fatturazione**.
+1. Apra [Spazio di coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) e il gruppo **Pagamenti e fatturazione**.
 2. Tocchi **Calendario di fatturazione**.
 3. Sotto **Abbonamento, in anticipo**, attivi o disattivi **Emetti automaticamente** e scelga i **Giorni prima dell’inizio del mese**. La riga sotto indica la data risultante.
 4. Sotto **Il mese appena concluso**, attivi o disattivi **Emetti automaticamente**. Attivi **Anche quando non c’è nulla da pagare** per inviare un documento a zero.
@@ -7472,7 +7484,7 @@ Vuole che le Sue fatture La indichino correttamente: chi è, come è registrato 
 
 **Passaggi**
 
-1. Apra [Spazio di coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings) e tocchi **Identità legale e fatturazione elettronica**, oppure vada direttamente a [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+1. Apra [Spazio di coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) e tocchi **Identità legale e fatturazione elettronica**, oppure vada direttamente a [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Proceda dall'alto: prima il regime IVA, poi gli identificativi, l'indirizzo e le **Menzioni di fatturazione**.
 3. Tocchi **Salva**: il pulsante resta visibile sotto la pagina ed è offerto appena qualcosa cambia. In una finestra ampia, il nome di ogni sezione sta accanto ai suoi campi.
 
@@ -8511,6 +8523,29 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 **Vedi anche:** [Emettere una fattura](#emettere-una-fattura)
 
+<!-- anchor: user.invoicing.project-schedule -->
+### Pianificare un progetto
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Vuole sapere quando un progetto può finire e quale attività lo decide. La pianificazione disegna le attività, che cosa dipende da che cosa, e le tappe.
+
+**Passaggi**
+
+1. Apra un progetto e tocchi **Pianificazione**.
+2. Tocchi **Nuova attività**. Dica **Che cosa c'è da fare** e quanti **Giorni lavorativi** richiede; 0 ne fa una tappa. In **Inizia dopo** scelga le attività che attende.
+3. Legga sopra il diagramma quando finisce il progetto. Un'attività segnata **Determina la data di fine** sposta la fine con ogni giorno in più; le altre mostrano i loro **Giorni di margine**.
+4. Trascini un'attività su un altro giorno, ne tiri la fine, oppure la trascini su un'altra attività perché inizi dopo di essa. Tutto ciò che l'attende la segue mentre la tiene. **Annulla** toglie la modifica.
+
+**Da sapere**
+
+- Il lavoro è pianificato nei giorni in cui la Sua attività è aperta. **Non prima del** evita che un'attività inizi troppo presto.
+- Una tappa può portare il giorno che ha promesso: **Promesso per il**. Se slitta, il diagramma continua a mostrare quel giorno. La **Fine** del progetto è la sua **Scadenza** nel diagramma.
+- Quando un'attività è fatta, inserisca **Iniziata davvero il** e **Finita davvero il**: ciò che l'attende è pianificato da questi giorni.
+- La pianificazione c'è non appena **Pianificazione dei progetti** è attiva, in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features). **Salva come file di calendario** passa i suoi giorni a Outlook, Calendario Apple o Google Calendar.
+
+**Vedi anche:** [Seguire un progetto cliente](#seguire-un-progetto-cliente) · [Giorno, settimana, mese ed elenco nel Calendario](#giorno-settimana-mese-ed-elenco-nel-calendario)
+
 <!-- anchor: user.invoicing.open -->
 ### Seguire una fattura
 
@@ -9041,6 +9076,8 @@ Guarda come funziona lo spazio.
 - Vede solo le analisi che ha il permesso di leggere.
 - Incassato sono i pagamenti abbinati alle fatture. Non è un utile: nelle cifre non ci sono costi.
 - Il periodo in corso è parziale; le sue cifre cambiano ancora.
+- Sotto una cifra c'è al massimo una riga: quella che ne cambia il significato, per esempio che il periodo non è finito o che qualcosa non è contato.
+- **Come si conta**, in fondo alla pagina, apre tutto il resto: prima, una sola volta, ciò che le cifre hanno in comune, poi le note proprie di ogni cifra sotto il suo nome. Il PDF stampa le note con ogni cifra.
 
 **Vedi anche:** [La schermata Fatturazione](#la-schermata-fatturazione)
 

@@ -20,7 +20,8 @@ begin
     raise exception 'not allowed to read the finance figures of this workspace'
       using errcode = '42501';
   end if;
-  if not public.feature_effective(p_workspace_id, 'workspaceStatus') then
+  if not (public.feature_effective(p_workspace_id, 'workspaceStatus')
+          or public.feature_effective(p_workspace_id, 'invoicing')) then
     raise exception 'the workspace status is not enabled for this workspace'
       using errcode = '42501';
   end if;

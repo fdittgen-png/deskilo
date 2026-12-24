@@ -524,14 +524,24 @@ Abre el espacio y quiere ver primero lo que le espera, y después las cifras que
 
 1. Abra [Resumen](https://fdittgen-png.github.io/deskilo/#/workspace-overview).
 2. Lea **Pendiente**: lo que le espera, y una línea que cuenta las solicitudes que nadie ha decidido todavía en el espacio. «Nada le espera» significa que no hay nada.
-3. Lea **Indicadores clave**, agrupados en **Capacidad**, **Ventas**, **Compras**, **Tesorería** y **Personas**. Toque un mosaico para abrir el lugar de donde viene su cifra.
-4. Toque **Personalizar** para fijar los mosaicos que quiera, en su orden.
-5. Toque **Todos los indicadores** para la página de análisis completa.
+3. Lea **Indicadores clave**: las cuatro cifras que más dicen de su tipo de negocio van primero. Toque un mosaico para abrir el lugar de donde viene su cifra.
+4. Toque **Más cifras** para ver las demás, agrupadas en **Capacidad**, **Ventas**, **Compras**, **Tesorería** y **Personas**.
+5. Toque **Personalizar** para fijar los mosaicos que quiera, en su orden.
+6. Toque **Todos los indicadores** para la página de análisis completa.
 
 **Conviene saber**
 
 - En un negocio sin lugares, la página empieza por **Su negocio**: **Facturar a un cliente**, **Presupuestos**, **Clientes**, **Facturas** y **Me**, cada uno solo cuando su función está activada y su rol puede usarla.
 - Solo ve las cifras que su rol puede leer. Una cifra que no se pudo leer lo dice y ofrece **Reintentar**; una que el espacio no puede conocer muestra **No disponible**. Ninguna de las dos es nunca cero.
+- Las cuatro primeras dependen del tipo de negocio elegido:
+  - Estudio: **Plazas reservadas en los próximos días**, **Bonos que terminan pronto**, **Facturado**, **Pendiente de cobro**.
+  - Consulta y salón: **Próximas citas**, **Pendiente de cobro**, **Facturado**, **Por pagar**.
+  - Tienda: **Ventas de hoy**, **Artículos por reponer**, **Por pagar**, **Pendiente de cobro**.
+  - Profesional independiente y empresa de servicios: **Facturado**, **Pendiente de cobro**, **Presupuestos abiertos**, **Por pagar**.
+  - Espacio de coworking, y negocio sin tipo elegido: **Ocupación de puestos**, **Membresías activas**, **Facturado**, **Pendiente de cobro**.
+- Una cifra cuya función está desactivada, que su rol no puede leer o que no tiene respuesta no está entre las cuatro: la siguiente de su tipo de negocio ocupa su lugar. La que no tiene respuesta está en **Más cifras** y dice por qué.
+- Los mosaicos que usted fija van antes de las cuatro, y cada uno aparece ahí una sola vez.
+- Cómo se cuenta una cifra se lee en la página de análisis, en **Cómo se cuenta**.
 - **Membresías activas** cuenta las personas activas con un plan superior a 0 o una membresía del estudio en curso, cada una una vez; el número de personas activas figura debajo. **Cobros vencidos** deja fuera las facturas sin vencimiento probado o en espera y las cuenta aparte. Ambas son cifras de hoy: no se guarda historial.
 - **Entradas en el banco** y **Salidas del banco** suman las cuentas de una misma moneda. Con varias cuentas, los traspasos entre sus propias cuentas quedan fuera, y el mosaico lo dice. Dos monedas figuran en dos líneas y nunca se suman. **Parcial** significa que algunos días no tienen extracto.
 - **Plazas reservadas, próximos 7 días** cuenta las plazas ocupadas de las clases desde hoy, sin las clases canceladas ni las citas. **Bonos que terminan pronto** cuenta los bonos en curso a los que les quedan pocas clases o pocos días; el mosaico dice cuántos. Cada una abre su lista y solo está si su rol puede abrir esa lista y la función está activada.
@@ -3801,6 +3811,8 @@ Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra 
 
 **Cuando falta mercancía.** Cuando un pedido pide más de lo que tiene, su página muestra la tarjeta **Aún necesario** bajo las líneas, también en un borrador: lo ve antes de confirmar. Para cada línea a la que le falta algo dice cuánto queda por entregar y cuánto de eso está en existencias o en camino, por ejemplo **Faltan todavía 8 de 12: 4 en existencias**. Lo prometido a otros pedidos se descuenta primero. Quien puede comprar ve además, para cada proveedor registrado en el artículo, cuánto hay que comprar, por cuánto y el día en que llegaría frente al día deseado; en los demás dice cuánto cuestan de más o de menos que el primero y cuántos días antes o después llegan. Elija uno por línea y pulse **Crear borrador de pedido**: se crea un borrador por cada proveedor elegido, no se pide ni se envía nada, y desde entonces la tarjeta dice lo que ya está en un borrador. Quien no puede comprar lee solo las cantidades, sin proveedor ni precio. No se reserva nada, y el pedido se puede confirmar igualmente. La tarjeta es para quien puede ver las existencias o comprar, mientras **Existencias: artículos, ubicaciones, entregas, movimientos** está activado; para crear el borrador hacen falta además **Pedir a los proveedores** y **Puntos de reposición**.
 
+**Lo que dejaría un presupuesto o un pedido.** Quien puede ver los costes encuentra una línea cerrada **Margen estimado** en la página de un presupuesto y de un pedido que vende mercancía. Cerrada no muestra ninguna cifra, y vuelve a estar cerrada cada vez que abre la página, porque un cliente puede estar a su lado. Abierta dice por ejemplo **252,00 €, 46,7 % de la venta neta**, y debajo la venta neta, lo que sale de sus existencias y a qué coste, lo que ya se entregó y lo que queda por comprar al proveedor preferido. El transporte, la mano de obra y los impuestos no están incluidos. Cuando falta un coste dice **Incompleto** y nombra la mercancía; entonces no da ni suma ni porcentaje. Registre el coste en la recepción o un precio en el artículo del proveedor, y la línea queda completa. Nunca se imprime ni se envía, y quien no puede ver los costes no la encuentra.
+
 **Entregar y luego facturar.** El formulario de entrega empieza con el día y el lugar de donde salen los bienes, por ejemplo **Hoy · desde MAIN**: una entrega se hace hoy, desde el lugar desde el que vende su negocio (un ajuste del espacio). Cuando todo ha salido, los bienes figuran bajo **Entregado** en lugar de **Por entregar**. Puede facturar primero: **Comprobar la factura** dice entonces bajo el total acordado lo que aún no ha salido, por ejemplo **126 de 126 aún por entregar**. No se lo impide.
 
 **Todo de una vez.** Cuando todos los artículos de un presupuesto aceptado o de un pedido confirmado están en el lugar desde el que usted vende, el botón relleno es **Entregar todo y facturar**, con los pasos sueltos al lado o en **Más**. Su hoja dice lo que se hará, por ejemplo **Pedido, entrega de 3 líneas hoy desde MAIN, factura 3.736,80 € IVA incl.**; pulse allí el botón, o elija **Algo es distinto** para volver a los pasos sueltos. El pedido, la entrega y la factura conservan cada uno su número y su lugar en el historial, y enviar la factura sigue siendo un paso aparte. Si un paso no sale adelante, los anteriores se mantienen: la hoja dice qué falta y por qué, y su botón hace el resto, nunca nada dos veces. Si la factura diera otro importe que el indicado, no se factura nada y se abre su revisión. El botón no se ofrece cuando hay poca existencia, cuando hay artículos solicitados para un día posterior o van a varias direcciones, cuando el pedido tiene un anticipo, en un pedido de devolución, cuando una línea de artículos no nombra ninguno o está en otra unidad que la de su almacén, ni cuando usted no puede ver las existencias.
@@ -5114,7 +5126,7 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 **Pasos**
 
-1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
+1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), sección **Negocio**.
 2. Toque **¿Qué tipo de negocio es?**, elija un tipo y, si el negocio es varias cosas, marque otros tipos debajo (opcional).
 3. Lea las listas **Se activa** y **Se desactiva**, desmarque lo que no quiera y pulse **Usar esto**.
 
@@ -5138,14 +5150,14 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 **Público:** Propietario · Administrador/a con el permiso
 
-Usted quiere que el espacio sepa dónde está establecido. **Espacio** se abre en **Datos generales**.
+Usted quiere que el espacio sepa dónde está establecido. **Espacio** muestra la lista de sus secciones: en un ordenador, la lista queda junto a la sección que está leyendo; en un teléfono, primero viene la lista y una sección se abre en su lugar.
 
 <p><img src="images/user-workspace-settings--country.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
-2. En **Datos generales**, elija el **País**.
+1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sección **Datos generales**.
+2. Elija el **País**.
 3. Toque **Guardar** al pie.
 
 **Conviene saber**
@@ -5167,7 +5179,7 @@ Usted quiere que los precios y los días se cuenten como los cuenta su espacio.
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), bajo **Datos generales**, elija la **Moneda**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), bajo **Datos generales**, elija la **Moneda**.
 2. Busque la **Zona horaria** y elíjala.
 3. Toque **Guardar**.
 
@@ -5189,7 +5201,7 @@ Usted quiere que las invitaciones y los documentos hablen el idioma de su comuni
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), bajo **Datos generales**, abra **Idioma del espacio**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), bajo **Datos generales**, abra **Idioma del espacio**.
 2. Elija un idioma, o **Idioma de la app del remitente**.
 3. Toque **Guardar**.
 
@@ -5211,7 +5223,7 @@ Usted quiere que sus facturas y cartas se impriman en el papel que usa su país.
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), bajo **Datos generales**, abra **Papel de los documentos**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), bajo **Datos generales**, abra **Papel de los documentos**.
 2. Mantenga el papel habitual de su país, o elija otro que este permita.
 3. Toque **Guardar**.
 
@@ -5235,7 +5247,7 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Datos maestros**, o elija **Datos maestros** en **Configurar el espacio** del menú.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), abra **Datos maestros**, o elija **Datos maestros** en **Configurar el espacio** del menú.
 2. Escriba en **Buscar** para dejar solo las tarjetas cuyo nombre coincide.
 3. Pulse una tarjeta y edite sus registros en la pantalla que abre.
 
@@ -6050,7 +6062,7 @@ Su negocio tiene sedes en el extranjero, en otro país o en otra moneda. Cada un
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Organización**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), en **Negocio**, abra **Organización**.
 2. Si el negocio aún no está en ninguna organización, toque **Hacer de este negocio la sede de una organización** y dele un nombre.
 3. Toque **Añadir uno de mis negocios** para hacer de otro negocio del que es propietario una casa de la organización.
 4. Toque **Sacar de la organización** junto a una casa para que vuelva a ser un negocio independiente.
@@ -6105,7 +6117,7 @@ Usted quiere su dirección postal en el papel que envía el espacio.
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), bajo **Datos generales**, rellene **Dirección del espacio**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), bajo **Datos generales**, rellene **Dirección del espacio**.
 2. Toque **Guardar**.
 
 **Conviene saber**
@@ -6126,7 +6138,7 @@ Usted quiere que los miembros encuentren el grupo de WhatsApp de su comunidad.
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Comunidad e invitaciones**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community), abra **Comunidad e invitaciones**.
 2. Pegue el enlace de invitación del grupo en **Enlace del grupo de WhatsApp**.
 3. Toque **Guardar**.
 
@@ -6148,7 +6160,7 @@ Usted quiere que las invitaciones suenen como usted, en cada idioma que use.
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Comunidad e invitaciones**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community), abra **Comunidad e invitaciones**.
 2. En **Idioma del mensaje**, elija el idioma del texto que está editando.
 3. Escriba el texto. Toque una etiqueta como {firstName} o {inviteLink} para insertarla donde está el cursor.
 4. Toque **Guardar**.
@@ -6172,7 +6184,7 @@ Usted quiere que todos los que se unan empiecen con la misma suscripción y la m
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Nuevos miembros**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=membership), abra **Nuevos miembros**.
 2. Fije el porcentaje de **Suscripción** con los botones de menos y más.
 3. Elija **Bloqueado al agotarse**, **Pago por uso** o **Debe comprar un paquete**.
 4. Toque **Guardar**.
@@ -6219,7 +6231,7 @@ Usted quiere que la app use sus palabras: otro nombre para un asiento, para un e
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Apariencia y textos** y toque **Vocabulario**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), abra **Apariencia y textos** y toque **Vocabulario**.
 2. Encuentre una palabra con **Buscar una palabra**, o toque **Solo modificados** para ver lo que ha renombrado.
 3. Toque el lápiz que hay a su lado y escriba su palabra, para cada idioma.
 
@@ -6243,7 +6255,7 @@ Usted quiere que la app vista su color. Elija uno y la app deriva de él sus tem
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Apariencia y textos** y toque **Colores**. La fila está ahí mientras **Colores del espacio** esté activada en las funciones.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), abra **Apariencia y textos** y toque **Colores**. La fila está ahí mientras **Colores del espacio** esté activada en las funciones.
 2. Toque uno de los colores, o escriba un código como #0F766E en **Color**.
 3. Compruebe **Cómo se ve**, en **Claro** y **Oscuro**.
 4. Toque **Guardar**. **Colores del producto** quita los suyos.
@@ -6311,7 +6323,7 @@ Usted dibujó el plano sobre una fotografía y quiere que la sala se transparent
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Apariencia y textos**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), abra **Apariencia y textos**.
 2. Arrastre el control deslizante de **Transparencia de mesas**. El valor se muestra como *Opacidad*.
 3. Toque **Guardar**.
 
@@ -6335,7 +6347,7 @@ Seleccione **Equipamiento** y **Accesibilidad** solo para datos que pueda confir
 
 **Pasos**
 
-1. Abra [Página pública del espacio](https://fdittgen-png.github.io/deskilo/#/settings/public-page), o tóquela en la parte superior de **Espacio**.
+1. Abra [Página pública del espacio](https://fdittgen-png.github.io/deskilo/#/settings/public-page), o tóquela en **Espacio**, en **Negocio**.
 2. Active **Visible en el directorio público**.
 3. Elija el tipo de anfitrión y complete **Descripción**, **Dirección pública**, **Correo público**, **Teléfono público** y **Sitio web**.
 4. Toque **Guardar y ver la vista externa**.
@@ -6598,7 +6610,7 @@ Usted quiere un archivo con el plano y los ajustes, para guardarlo como copia de
 
 **Pasos**
 
-1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings) y vaya a **Plantillas y datos**.
+1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools) y vaya a **Plantillas y datos**.
 2. Toque **Exportar el espacio (XML)**.
 
 **Conviene saber**
@@ -6618,7 +6630,7 @@ Usted quiere aplicar a un espacio un archivo exportado.
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), bajo **Plantillas y datos**, toque **Importar el espacio (XML)**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools), bajo **Plantillas y datos**, toque **Importar el espacio (XML)**.
 2. Elija el archivo y lea la vista previa: plantas, oficinas, mesas, asientos y configuración.
 3. Toque **Sustituir e importar**.
 
@@ -7197,7 +7209,7 @@ Quiere elegir cuándo salen las dos facturas automáticas: la suscripción antes
 
 **Pasos**
 
-1. Abra [Espacio de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings) y el grupo **Pagos y facturación**.
+1. Abra [Espacio de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) y el grupo **Pagos y facturación**.
 2. Pulse **Calendario de facturación**.
 3. Bajo **Suscripción, por adelantado**, active o desactive **Emitir automáticamente** y elija **Días antes de que empiece el mes**. La línea de debajo le indica la fecha resultante.
 4. Bajo **El mes recién terminado**, active o desactive **Emitir automáticamente**. Active **También cuando no hay nada que pagar** para enviar un documento a cero.
@@ -7472,7 +7484,7 @@ Quiere que sus facturas le nombren correctamente: quién es, cómo está registr
 
 **Pasos**
 
-1. Abra [Espacio de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+1. Abra [Espacio de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Trabaje de arriba abajo: primero el régimen de IVA, después los identificadores, la dirección y las **Menciones de facturación**.
 3. Pulse **Guardar**: el botón sigue visible bajo la página y se ofrece en cuanto algo cambia. En una ventana ancha, el nombre de cada sección está junto a sus campos.
 
@@ -8511,6 +8523,29 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Véase también:** [Emitir una factura](#emitir-una-factura)
 
+<!-- anchor: user.invoicing.project-schedule -->
+### Planificar un proyecto
+
+**Público:** Propietario · Administrador/a de facturación
+
+Usted quiere saber cuándo puede terminar un proyecto y qué tarea lo decide. La planificación dibuja las tareas, qué depende de qué y los hitos.
+
+**Pasos**
+
+1. Abra un proyecto y toque **Planificación**.
+2. Toque **Nueva tarea**. Diga **Qué hay que hacer** y cuántos **Días laborables** lleva; 0 la convierte en un hito. En **Empieza después de**, elija las tareas a las que espera.
+3. Lea encima del diagrama cuándo termina el proyecto. Una tarea marcada con **Determina la fecha final** mueve el final con cada día que dura de más; las demás muestran sus **Días de margen**.
+4. Arrastre una tarea a otro día, tire de su final o arrástrela sobre otra tarea para que empiece después de ella. Todo lo que la espera la sigue mientras usted la sostiene. **Deshacer** revierte el cambio.
+
+**Conviene saber**
+
+- El trabajo se planifica en los días en que su empresa está abierta. **No antes del** evita que una tarea empiece demasiado pronto.
+- Un hito puede llevar el día que usted prometió: **Prometido para el**. Si se retrasa, el diagrama sigue mostrando ese día. El **Fin** del proyecto es su **Fecha límite** en el diagrama.
+- Cuando una tarea está hecha, introduzca **Empezó realmente el** y **Terminó realmente el**: lo que la espera se planifica desde esos días.
+- La planificación existe en cuanto **Planificación de proyectos** está activada, en [Funciones](https://fdittgen-png.github.io/deskilo/#/features). **Guardar como archivo de calendario** entrega sus días a Outlook, Calendario de Apple o Google Calendar.
+
+**Véase también:** [Llevar un proyecto de cliente](#llevar-un-proyecto-de-cliente) · [Día, semana, mes y lista en el Calendario](#día-semana-mes-y-lista-en-el-calendario)
+
 <!-- anchor: user.invoicing.open -->
 ### Seguir una factura
 
@@ -9041,6 +9076,8 @@ Observa cómo rinde el espacio.
 - Solo ve los análisis que tiene permiso para leer.
 - Cobrado son los pagos conciliados con facturas. No es un beneficio: en la cifra no entra ningún coste.
 - El periodo actual es parcial; sus cifras todavía cambian.
+- Debajo de una cifra hay como máximo una línea: la que cambia su significado, por ejemplo que el periodo no ha terminado o que algo no se cuenta.
+- **Cómo se cuenta**, al final de la página, abre todo lo demás: primero, una sola vez, lo que las cifras tienen en común, y después las notas propias de cada cifra bajo su nombre. El PDF imprime las notas junto a cada cifra.
 
 **Véase también:** [La pantalla de Facturación](#la-pantalla-de-facturación)
 

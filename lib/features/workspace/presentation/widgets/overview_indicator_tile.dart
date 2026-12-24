@@ -34,7 +34,7 @@ class OverviewIndicatorTile extends ConsumerWidget {
   /// The list the figure is counted from, where the tile opens it itself; else the analysis of this one indicator, asked
   /// as the tile asked it (this month).
   String get _target => switch (module.drill) {
-    BiDrill(fromTile: true, :final route) => route,
+    BiDrill(fromTile: true, :final address) => address,
     _ => Uri(
       path: Routes.bi,
       queryParameters: const BiQueryContext().copyWith(cards: [module.id]).toQuery(),

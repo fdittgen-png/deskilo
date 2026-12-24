@@ -37,8 +37,8 @@ project module needs a chart with milestones, links and the critical path, which
 
 - A calendar that is not a board needs a reason in review.
 - A finding of accessibility or of touch is repaired once.
-- The packages are released with the app and carry its licence, AGPL-3.0-or-later. A publication on pub.dev can choose
-  another one as long as all of the code is the owner's.
+- The packages carry the licence of the app, AGPL-3.0-or-later with the terms in `LICENSE-EXCEPTIONS.md`, and keep it
+  when they are published. A published folder then holds a copy of `LICENSE` and `LICENSE-EXCEPTIONS.md`.
 
 ## Not used
 

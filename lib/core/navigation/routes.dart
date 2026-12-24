@@ -280,6 +280,7 @@ abstract final class Routes {
   /// The editor of the order [id], opened at the first part the draft still lacks.
   static String moneyOrderEditMissing(String id) => '/money/orders/$id/edit?show=missing';
   static String moneyProject(String id) => '/money/projects/$id';
+  static String projectSchedule(String id) => '/money/projects/$id/schedule';
   static String moneyQuote(String id) => '/money/quotes/$id';
   static String moneyQuoteEdit(String id) => '/money/quotes/$id/edit';
 

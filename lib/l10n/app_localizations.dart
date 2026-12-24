@@ -9111,6 +9111,12 @@ abstract class AppLocalizations {
   /// **'No grouping'**
   String get biGroupNone;
 
+  /// The button at the end of the analysis page that opens, once for all figures, how they are counted
+  ///
+  /// In en, this message translates to:
+  /// **'How this is counted'**
+  String get biHowCounted;
+
   /// #2578 a batched figure answered for another version, unit, date basis or coverage of its metric
   ///
   /// In en, this message translates to:
@@ -31200,6 +31206,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy records'**
   String get featurePrivacyRecordsTitle;
+
+  /// calendar: description of the feature that plans a project's tasks and shows its critical path
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.'**
+  String get featureProjectScheduleDesc;
+
+  /// calendar: name of the feature that plans a project's tasks and shows its critical path
+  ///
+  /// In en, this message translates to:
+  /// **'Project schedule'**
+  String get featureProjectScheduleTitle;
 
   /// #4681 promotional prices: featurePromotionsDesc
   ///
@@ -55903,6 +55921,24 @@ abstract class AppLocalizations {
   /// **'All indicators'**
   String get overviewAllIndicators;
 
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Appointments today} other{Appointments, next {days} days}}'**
+  String overviewAppointmentsAhead(int days);
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'The appointments that take place today and on the days after it. A cancelled one is not counted.'**
+  String get overviewAppointmentsDefinition;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments ahead'**
+  String get overviewAppointmentsTitle;
+
   /// Overview, under the first lines of what needs the person: the button that opens the whole list, with its number of lines
   ///
   /// In en, this message translates to:
@@ -55950,6 +55986,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save as a report'**
   String get overviewCopyTo;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Sales today'**
+  String get overviewCounterToday;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'The sales finished at the till today. A correction is not a sale.'**
+  String get overviewCounterTodayDefinition;
 
   /// #2583 the overview's own figures
   ///
@@ -56035,6 +56083,12 @@ abstract class AppLocalizations {
   /// **'The active people with a plan above 0 or a running membership of the studio, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.'**
   String get overviewMembershipsDefinition;
 
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'More figures'**
+  String get overviewMoreFigures;
+
   /// #2583 C2 overview layout
   ///
   /// In en, this message translates to:
@@ -56070,6 +56124,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No tile is pinned: pin the figures you want to see here first.'**
   String get overviewNoPinned;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'What the business still owes on its purchases, to suppliers and to its own people.'**
+  String get overviewOpenPayablesDefinition;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Open quotes'**
+  String get overviewOpenQuotes;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'The quotes sent, still valid and not yet answered.'**
+  String get overviewOpenQuotesDefinition;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Still to be paid'**
+  String get overviewOpenReceivables;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'What customers owe today on every open invoice, due or not. What you pay back is not part of it.'**
+  String get overviewOpenReceivablesDefinition;
 
   /// #2583 the overview's own figures
   ///
@@ -56184,6 +56268,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not be read'**
   String get overviewReadFailed;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Goods to order again'**
+  String get overviewStockBelowMinimum;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'The goods at or under the level at which you order them again.'**
+  String get overviewStockBelowMinimumDefinition;
 
   /// #2583 the workspace overview
   ///
@@ -61672,6 +61768,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profiles'**
   String get profilesTitle;
+
+  /// calendar: title of the form of a task of a project schedule
+  ///
+  /// In en, this message translates to:
+  /// **'Change task'**
+  String get projectScheduleChangeTask;
+
+  /// calendar: problem under the field of the working days of a task
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 0 to 2000.'**
+  String get projectScheduleDaysProblem;
+
+  /// calendar: problem under the days a finished task really took
+  ///
+  /// In en, this message translates to:
+  /// **'Give both days, the end not before the beginning.'**
+  String get projectScheduleDoneProblem;
+
+  /// calendar: field: the task that has to end before this one starts
+  ///
+  /// In en, this message translates to:
+  /// **'Starts after'**
+  String get projectScheduleFieldAfter;
+
+  /// calendar: field: how many working days a task takes
+  ///
+  /// In en, this message translates to:
+  /// **'Working days'**
+  String get projectScheduleFieldDays;
+
+  /// calendar: help under the field of the working days of a task
+  ///
+  /// In en, this message translates to:
+  /// **'0 makes it a milestone.'**
+  String get projectScheduleFieldDaysHelp;
+
+  /// calendar: field: the day a finished task really began
+  ///
+  /// In en, this message translates to:
+  /// **'Really began on'**
+  String get projectScheduleFieldDoneFrom;
+
+  /// calendar: field: the day a finished task really ended
+  ///
+  /// In en, this message translates to:
+  /// **'Really ended on'**
+  String get projectScheduleFieldDoneTo;
+
+  /// calendar: field: the first day a task may start on
+  ///
+  /// In en, this message translates to:
+  /// **'Not before'**
+  String get projectScheduleFieldNotBefore;
+
+  /// calendar: field: the heading a task of a project stands under
+  ///
+  /// In en, this message translates to:
+  /// **'Phase'**
+  String get projectScheduleFieldPhase;
+
+  /// calendar: field: the day a milestone was promised to the customer for
+  ///
+  /// In en, this message translates to:
+  /// **'Promised for'**
+  String get projectScheduleFieldPromised;
+
+  /// calendar: field: the name of a task of a project schedule
+  ///
+  /// In en, this message translates to:
+  /// **'What is to be done'**
+  String get projectScheduleFieldTitle;
+
+  /// calendar: button and title: adds a task to a project schedule
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get projectScheduleNewTask;
+
+  /// calendar: said on the page of a project schedule without a task
+  ///
+  /// In en, this message translates to:
+  /// **'No task yet. With the first ones you see when the project can end.'**
+  String get projectScheduleNone;
+
+  /// calendar: button in the form of a task: takes it out of the schedule. It can be undone
+  ///
+  /// In en, this message translates to:
+  /// **'Remove task'**
+  String get projectScheduleRemove;
+
+  /// calendar: title and button of the page with the tasks of a project on their days
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get projectScheduleTitle;
 
   /// Chip that adds an entry of a kind (time, sale, purchase, partner) to the open project.
   ///
@@ -73323,6 +73515,120 @@ abstract class AppLocalizations {
   /// **'{amount} incl. VAT'**
   String salesAtOnceWithVat(String amount);
 
+  /// Goods that already left, how many at what cost of one, and the product; everything arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered: {quantity} at {each} = {total}'**
+  String salesContributionDelivered(String quantity, String each, String total);
+
+  /// In place of the estimate: how many lines lack a cost or a price
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Not complete: {count} line lacks a cost or a price.} other{Not complete: {count} lines lack a cost or a price.}}'**
+  String salesContributionGaps(int count);
+
+  /// Under the name of a line: the part whose cost is in another currency; quantity arrives formatted, with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity}: cost in another currency'**
+  String salesContributionLineCurrencyFor(String quantity);
+
+  /// Under the name of a line without a recorded cost
+  ///
+  /// In en, this message translates to:
+  /// **'No cost recorded'**
+  String get salesContributionLineNoCost;
+
+  /// Under the name of a line: the part without a recorded cost; quantity arrives formatted, with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity}: no cost recorded'**
+  String salesContributionLineNoCostFor(String quantity);
+
+  /// Under the name of a line of a draft that is not finished
+  ///
+  /// In en, this message translates to:
+  /// **'Not finished yet'**
+  String get salesContributionLineOpen;
+
+  /// Under the name of a line whose unit cannot be converted
+  ///
+  /// In en, this message translates to:
+  /// **'A unit cannot be converted'**
+  String get salesContributionLineUnit;
+
+  /// In place of the estimate: goods without a recorded cost; quantity arrives formatted, with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: no cost is recorded for {quantity} of {item}.'**
+  String salesContributionMissing(String item, String quantity);
+
+  /// In place of the estimate: a line without a recorded cost, such as a service
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: no cost is recorded for {item}.'**
+  String salesContributionMissingItem(String item);
+
+  /// The net sale the estimate starts from; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Net sale {amount}'**
+  String salesContributionNet(String amount);
+
+  /// Small text under the title
+  ///
+  /// In en, this message translates to:
+  /// **'Without freight, labour and tax. Only people who may see costs read this.'**
+  String get salesContributionNote;
+
+  /// Goods whose origin the app does not know yet, how many at what cost of one, and the product; everything arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} at {each} = {total}'**
+  String salesContributionOther(String quantity, String each, String total);
+
+  /// In place of the estimate: goods whose cost is in another currency; quantity arrives formatted, with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: the cost of {quantity} of {item} is in another currency.'**
+  String salesContributionOtherCurrency(String item, String quantity);
+
+  /// Goods taken from the stock, how many at what cost of one, and the product; everything arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'On hand: {quantity} at {each} = {total}'**
+  String salesContributionStock(String quantity, String each, String total);
+
+  /// The estimate; both arrive formatted, percent with its sign
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}, {percent} of the net sale'**
+  String salesContributionSum(String amount, String percent);
+
+  /// Goods still to buy from the supplier, how many at what cost of one, and the product; everything arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'To buy: {quantity} at {each} = {total}'**
+  String salesContributionSupplier(String quantity, String each, String total);
+
+  /// Title of the closed line on a quote and an order that says what it is estimated to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated contribution'**
+  String get salesContributionTitle;
+
+  /// In place of the estimate: a line of a draft that lacks its quantity, price, unit or item
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: the line {item} is not finished yet.'**
+  String salesContributionUnfinished(String item);
+
+  /// In place of the estimate: a unit that cannot be converted
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: a unit of {item} cannot be converted.'**
+  String salesContributionUnread(String item);
+
   /// button: opens the editor on the draft of an amended quote or order
   ///
   /// In en, this message translates to:
@@ -74090,6 +74396,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'unpaid, overdue, chase'**
   String get searchWordsFunctionPaymentReminders;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Project schedule"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'gantt, timeline, deadline, to-do list'**
+  String get searchWordsFunctionProjectSchedule;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Promotional prices"; words a person would type, not a translation
   ///

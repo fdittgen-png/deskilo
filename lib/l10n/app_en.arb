@@ -7998,6 +7998,10 @@
   "@biGroupNone": {
     "description": "#1923 B Web-BI toolbar and module section"
   },
+  "biHowCounted": "How this is counted",
+  "@biHowCounted": {
+    "description": "The button at the end of the analysis page that opens, once for all figures, how they are counted"
+  },
   "biIncompatible": "The server now defines this figure differently from what this version of the app knows: update the app to see it.",
   "@biIncompatible": {
     "description": "#2578 a batched figure answered for another version, unit, date basis or coverage of its metric"
@@ -26788,6 +26792,14 @@
   "featurePrivacyRecordsTitle": "Privacy records",
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
+  },
+  "featureProjectScheduleDesc": "Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.",
+  "@featureProjectScheduleDesc": {
+    "description": "calendar: description of the feature that plans a project's tasks and shows its critical path"
+  },
+  "featureProjectScheduleTitle": "Project schedule",
+  "@featureProjectScheduleTitle": {
+    "description": "calendar: name of the feature that plans a project's tasks and shows its critical path"
   },
   "featurePromotionsDesc": "An item may carry a promotional price with a start and an end date. While the business's own date is within them, the till, a quote or an invoice line and the price tag take the promotional price; a receipt or an invoice keeps the price it charged.",
   "@featurePromotionsDesc": {
@@ -47964,6 +47976,23 @@
   "@overviewAllIndicators": {
     "description": "#2583 the workspace overview"
   },
+  "overviewAppointmentsAhead": "{days, plural, one{Appointments today} other{Appointments, next {days} days}}",
+  "@overviewAppointmentsAhead": {
+    "description": "A figure the Overview puts first for a kind of business",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewAppointmentsDefinition": "The appointments that take place today and on the days after it. A cancelled one is not counted.",
+  "@overviewAppointmentsDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewAppointmentsTitle": "Appointments ahead",
+  "@overviewAppointmentsTitle": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
   "overviewAttentionAll": "{count, plural, one{All ({count})} other{All ({count})}}",
   "@overviewAttentionAll": {
     "description": "Overview, under the first lines of what needs the person: the button that opens the whole list, with its number of lines",
@@ -48024,6 +48053,14 @@
   "@overviewCopyTo": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewCounterToday": "Sales today",
+  "@overviewCounterToday": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewCounterTodayDefinition": "The sales finished at the till today. A correction is not a sale.",
+  "@overviewCounterTodayDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
   "overviewCurrentState": "Today's figure: no history of it is kept for a past period.",
   "@overviewCurrentState": {
     "description": "#2583 the overview's own figures"
@@ -48080,6 +48117,10 @@
   "@overviewMembershipsDefinition": {
     "description": "#2583 the overview's own figures"
   },
+  "overviewMoreFigures": "More figures",
+  "@overviewMoreFigures": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
   "overviewMoveEarlier": "Move {title} earlier",
   "@overviewMoveEarlier": {
     "description": "#2583 C2 overview layout",
@@ -48113,6 +48154,26 @@
   "overviewNoPinned": "No tile is pinned: pin the figures you want to see here first.",
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
+  },
+  "overviewOpenPayablesDefinition": "What the business still owes on its purchases, to suppliers and to its own people.",
+  "@overviewOpenPayablesDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewOpenQuotes": "Open quotes",
+  "@overviewOpenQuotes": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewOpenQuotesDefinition": "The quotes sent, still valid and not yet answered.",
+  "@overviewOpenQuotesDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewOpenReceivables": "Still to be paid",
+  "@overviewOpenReceivables": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewOpenReceivablesDefinition": "What customers owe today on every open invoice, due or not. What you pay back is not part of it.",
+  "@overviewOpenReceivablesDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
   },
   "overviewOverdueBasis": "{count, plural, one{1 invoice overdue; {unknown} without a proven due date and {held} on hold, apart} other{{count} invoices overdue; {unknown} without a proven due date and {held} on hold, apart}}",
   "@overviewOverdueBasis": {
@@ -48229,6 +48290,14 @@
   "overviewReadFailed": "Could not be read",
   "@overviewReadFailed": {
     "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "overviewStockBelowMinimum": "Goods to order again",
+  "@overviewStockBelowMinimum": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewStockBelowMinimumDefinition": "The goods at or under the level at which you order them again.",
+  "@overviewStockBelowMinimumDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
   },
   "overviewThisMonth": "This month",
   "@overviewThisMonth": {
@@ -52849,6 +52918,70 @@
   "profilesTitle": "Profiles",
   "@profilesTitle": {
     "description": "Profile switcher screen (#89): one profile per workspace membership"
+  },
+  "projectScheduleChangeTask": "Change task",
+  "@projectScheduleChangeTask": {
+    "description": "calendar: title of the form of a task of a project schedule"
+  },
+  "projectScheduleDaysProblem": "Enter a whole number from 0 to 2000.",
+  "@projectScheduleDaysProblem": {
+    "description": "calendar: problem under the field of the working days of a task"
+  },
+  "projectScheduleDoneProblem": "Give both days, the end not before the beginning.",
+  "@projectScheduleDoneProblem": {
+    "description": "calendar: problem under the days a finished task really took"
+  },
+  "projectScheduleFieldAfter": "Starts after",
+  "@projectScheduleFieldAfter": {
+    "description": "calendar: field: the task that has to end before this one starts"
+  },
+  "projectScheduleFieldDays": "Working days",
+  "@projectScheduleFieldDays": {
+    "description": "calendar: field: how many working days a task takes"
+  },
+  "projectScheduleFieldDaysHelp": "0 makes it a milestone.",
+  "@projectScheduleFieldDaysHelp": {
+    "description": "calendar: help under the field of the working days of a task"
+  },
+  "projectScheduleFieldDoneFrom": "Really began on",
+  "@projectScheduleFieldDoneFrom": {
+    "description": "calendar: field: the day a finished task really began"
+  },
+  "projectScheduleFieldDoneTo": "Really ended on",
+  "@projectScheduleFieldDoneTo": {
+    "description": "calendar: field: the day a finished task really ended"
+  },
+  "projectScheduleFieldNotBefore": "Not before",
+  "@projectScheduleFieldNotBefore": {
+    "description": "calendar: field: the first day a task may start on"
+  },
+  "projectScheduleFieldPhase": "Phase",
+  "@projectScheduleFieldPhase": {
+    "description": "calendar: field: the heading a task of a project stands under"
+  },
+  "projectScheduleFieldPromised": "Promised for",
+  "@projectScheduleFieldPromised": {
+    "description": "calendar: field: the day a milestone was promised to the customer for"
+  },
+  "projectScheduleFieldTitle": "What is to be done",
+  "@projectScheduleFieldTitle": {
+    "description": "calendar: field: the name of a task of a project schedule"
+  },
+  "projectScheduleNewTask": "New task",
+  "@projectScheduleNewTask": {
+    "description": "calendar: button and title: adds a task to a project schedule"
+  },
+  "projectScheduleNone": "No task yet. With the first ones you see when the project can end.",
+  "@projectScheduleNone": {
+    "description": "calendar: said on the page of a project schedule without a task"
+  },
+  "projectScheduleRemove": "Remove task",
+  "@projectScheduleRemove": {
+    "description": "calendar: button in the form of a task: takes it out of the schedule. It can be undone"
+  },
+  "projectScheduleTitle": "Schedule",
+  "@projectScheduleTitle": {
+    "description": "calendar: title and button of the page with the tasks of a project on their days"
   },
   "projectsAddKind": "+ {kind}",
   "@projectsAddKind": {
@@ -62504,6 +62637,185 @@
       }
     }
   },
+  "salesContributionDelivered": "Delivered: {quantity} at {each} = {total}",
+  "@salesContributionDelivered": {
+    "description": "Goods that already left, how many at what cost of one, and the product; everything arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "each": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionGaps": "{count, plural, one{Not complete: {count} line lacks a cost or a price.} other{Not complete: {count} lines lack a cost or a price.}}",
+  "@salesContributionGaps": {
+    "description": "In place of the estimate: how many lines lack a cost or a price",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "salesContributionLineCurrencyFor": "{quantity}: cost in another currency",
+  "@salesContributionLineCurrencyFor": {
+    "description": "Under the name of a line: the part whose cost is in another currency; quantity arrives formatted, with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionLineNoCost": "No cost recorded",
+  "@salesContributionLineNoCost": {
+    "description": "Under the name of a line without a recorded cost"
+  },
+  "salesContributionLineNoCostFor": "{quantity}: no cost recorded",
+  "@salesContributionLineNoCostFor": {
+    "description": "Under the name of a line: the part without a recorded cost; quantity arrives formatted, with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionLineOpen": "Not finished yet",
+  "@salesContributionLineOpen": {
+    "description": "Under the name of a line of a draft that is not finished"
+  },
+  "salesContributionLineUnit": "A unit cannot be converted",
+  "@salesContributionLineUnit": {
+    "description": "Under the name of a line whose unit cannot be converted"
+  },
+  "salesContributionMissing": "Not complete: no cost is recorded for {quantity} of {item}.",
+  "@salesContributionMissing": {
+    "description": "In place of the estimate: goods without a recorded cost; quantity arrives formatted, with its unit",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionMissingItem": "Not complete: no cost is recorded for {item}.",
+  "@salesContributionMissingItem": {
+    "description": "In place of the estimate: a line without a recorded cost, such as a service",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionNet": "Net sale {amount}",
+  "@salesContributionNet": {
+    "description": "The net sale the estimate starts from; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionNote": "Without freight, labour and tax. Only people who may see costs read this.",
+  "@salesContributionNote": {
+    "description": "Small text under the title"
+  },
+  "salesContributionOther": "{quantity} at {each} = {total}",
+  "@salesContributionOther": {
+    "description": "Goods whose origin the app does not know yet, how many at what cost of one, and the product; everything arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "each": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionOtherCurrency": "Not complete: the cost of {quantity} of {item} is in another currency.",
+  "@salesContributionOtherCurrency": {
+    "description": "In place of the estimate: goods whose cost is in another currency; quantity arrives formatted, with its unit",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionStock": "On hand: {quantity} at {each} = {total}",
+  "@salesContributionStock": {
+    "description": "Goods taken from the stock, how many at what cost of one, and the product; everything arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "each": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionSum": "{amount}, {percent} of the net sale",
+  "@salesContributionSum": {
+    "description": "The estimate; both arrive formatted, percent with its sign",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionSupplier": "To buy: {quantity} at {each} = {total}",
+  "@salesContributionSupplier": {
+    "description": "Goods still to buy from the supplier, how many at what cost of one, and the product; everything arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "each": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionTitle": "Estimated contribution",
+  "@salesContributionTitle": {
+    "description": "Title of the closed line on a quote and an order that says what it is estimated to earn"
+  },
+  "salesContributionUnfinished": "Not complete: the line {item} is not finished yet.",
+  "@salesContributionUnfinished": {
+    "description": "In place of the estimate: a line of a draft that lacks its quantity, price, unit or item",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionUnread": "Not complete: a unit of {item} cannot be converted.",
+  "@salesContributionUnread": {
+    "description": "In place of the estimate: a unit that cannot be converted",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
   "salesGoOnEditing": "Go on editing",
   "@salesGoOnEditing": {
     "description": "button: opens the editor on the draft of an amended quote or order"
@@ -63165,6 +63477,10 @@
   "searchWordsFunctionPaymentReminders": "unpaid, overdue, chase",
   "@searchWordsFunctionPaymentReminders": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Automatic payment reminders\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionProjectSchedule": "gantt, timeline, deadline, to-do list",
+  "@searchWordsFunctionProjectSchedule": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Project schedule\"; words a person would type, not a translation"
   },
   "searchWordsFunctionPromotions": "sale, special offer",
   "@searchWordsFunctionPromotions": {
