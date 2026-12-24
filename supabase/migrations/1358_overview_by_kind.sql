@@ -432,3 +432,6 @@ end;
 $function$;
 revoke execute on function public.bi_query_batch_v1(uuid, jsonb) from public, anon;
 grant execute on function public.bi_query_batch_v1(uuid, jsonb) to authenticated;
+
+notify pgrst, 'reload schema';
+select public.set_deskilo_schema_version(1358);

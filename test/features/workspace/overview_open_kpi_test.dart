@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/overview_more.dart';
 
 Future<ProviderContainer> _overview(WidgetTester tester) async {
   tester.view.physicalSize = const Size(1440, 2400);
@@ -38,6 +39,7 @@ Future<ProviderContainer> _overview(WidgetTester tester) async {
   );
   container.read(routerProvider).go('/workspace-overview');
   await tester.pumpAndSettle();
+  await openMoreFigures(tester);
   return container;
 }
 

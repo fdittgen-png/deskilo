@@ -5,7 +5,7 @@
 -- here, with one row just inside and one just outside its border, and a row of another business beside them; each
 -- stands behind the right of its list and behind its function, alone and through the batch.
 begin;
-select plan(43);
+select plan(54);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000898' || lpad(n::text, 5, '0'))::uuid $$;
@@ -120,7 +120,42 @@ select is(pg_temp.batch(1), 'purchases.open_payables 9500; sales.counter_today 1
 select is(pg_temp.batch(2), '42501', 'who reads the analytics alone is refused the batch');
 select is(pg_temp.fig(2, fn) ->> 'refused', '42501', fn || ': the analytics alone do not open it') from figures order by id;
 select is(pg_temp.fig(3, fn) ->> 'refused', '42501', fn || ': another business does not open it') from figures order by id;
-do $$ begin perform pg_temp.as_user(1, '{"client_id": "assistant"}'); end $$;
+-- One figure as the assistant of the person 1, who may read it: the code it was refused with.
+create function pg_temp.assistant(p_fn text) returns text language plpgsql as $$
+declare v jsonb; v_m text := to_char(pg_temp.today(), 'YYYY-MM');
+begin
+  perform pg_temp.as_user(1, '{"client_id": "assistant"}');
+  execute format('select public.%I($1, $2, $2)', p_fn) into v using pg_temp.u(101), v_m;
+  return 'answered';
+exception when others then return sqlstate;
+end $$;
+select is(pg_temp.assistant(fn), '42501', id || ': an assistant is refused') from figures order by id;
+select is(pg_temp.assistant(fn), '42501', fn || ': as it is refused the figures beside them') from unnest(array['kpi_overdue_receivables', 'kpi_class_places']) fn;
+create function pg_temp.assistant_batch() returns text language plpgsql as $$
+declare v_m text := to_char(pg_temp.today(), 'YYYY-MM');
+begin
+  perform pg_temp.as_user(1, '{"client_id": "assistant"}');
+  perform public.bi_query_batch_v1(pg_temp.u(101), jsonb_build_array(jsonb_build_object('request_key', 'a', 'metric_id', 'sales.open_quotes',
+    'function', 'kpi_open_quotes', 'metric_version', 1, 'from_month', v_m, 'to_month', v_m)));
+  return 'answered';
+exception when others then return sqlstate;
+end $$;
+select is(pg_temp.assistant_batch(), '42501', 'the batch refuses an assistant too');
+-- The receipts of today as the page of the receipts reads them: the table itself, under the rights of the person.
+create function pg_temp.receipts_page() returns text language plpgsql as $$
+declare v text; v_ws uuid := pg_temp.u(101); v_from timestamptz := pg_temp.at_day(0, '00:00'); v_to timestamptz := pg_temp.at_day(1, '00:00');
+begin
+  perform pg_temp.as_user(1);
+  set local role authenticated;
+  select sum(r.total_minor)::text into v from public.counter_receipts r
+   where r.workspace_id = v_ws and r.state = 'finalized' and r.kind = 'sale' and r.finalized_at >= v_from and r.finalized_at < v_to;
+  reset role;
+  return v;
+end $$;
+select is(pg_temp.fig(1, 'kpi_counter_today') ->> 'value', pg_temp.receipts_page(), 'the page of the receipts adds up to the same sales');
+select is((pg_temp.fig(1, 'kpi_open_quotes') ->> 'value')::bigint,
+  (select count(*) from jsonb_array_elements(public.customer_quotes_v1(pg_temp.u(101))) q where q ->> 'status' = 'sent' and not (q ->> 'expired')::boolean),
+  'the page of the quotes shows as many that are sent and not expired');
 select is(public.kpi_registry() #> array[id, 'permissions'], case id when 'sessions.appointments_ahead' then '["viewAnalytics", "viewRoster"]'
   when 'stock.below_minimum' then '["viewAnalytics", "viewStock"]' else '["viewAnalytics", "viewFinances"]' end::jsonb, id || ': the right that opens its list') from figures order by id;
 select isnt(pg_temp.fig(1, 'kpi_finance_summary') -> 'refused', '"42501"'::jsonb, 'the month''s invoices are answered with the status page off while the business invoices');

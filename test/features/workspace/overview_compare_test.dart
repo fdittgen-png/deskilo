@@ -32,6 +32,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/overview_more.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/unavailable_kpi_repository.dart';
 
@@ -118,6 +119,7 @@ List<Override> _overrides(
   ),
   enabledFeaturesSyncProvider.overrideWithValue({
     WorkspaceFeature.workspaceStatus,
+    WorkspaceFeature.invoicing,
     WorkspaceFeature.purchaseAnalytics,
   }),
   myPermissionsProvider.overrideWithValue(rights),
@@ -150,6 +152,7 @@ Future<void> _pump(
         : _overrides(finance, rights: rights),
   );
   await tester.pumpAndSettle();
+  await openMoreFigures(tester);
 }
 
 Finder _tile(String id) => find.byKey(ValueKey('overview-tile-$id'));
