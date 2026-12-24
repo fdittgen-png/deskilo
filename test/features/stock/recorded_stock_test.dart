@@ -35,7 +35,7 @@ import '../../helpers/recording_switch.dart';
 const _supplier = 'Grossiste Vrai';
 
 /// The id under which the demo's supplier article names its supplier.
-const _articleSupplier = 'demo-supplier-1';
+const _articleSupplier = 'demo-supplier-lumi';
 
 /// Holds the reads of a page back while there is one; completed with an error, they fail with it.
 class _Gate {
@@ -235,7 +235,7 @@ void main() {
     await _tap(tester, const ValueKey('stock-mapping-demo-map-1'));
     expect(find.textContaining(_supplier), findsNothing);
     await _tap(tester, const ValueKey('stock-mapping-save'));
-    final saved = (await o.config.mappings('ws')).single;
+    final saved = (await o.config.mappings('ws')).singleWhere((m) => m.id == 'demo-map-1');
     expect(saved.revision, 2);
     expect(saved.supplierId, _articleSupplier);
   });
@@ -248,7 +248,7 @@ void main() {
 
     await _turn(tester, o, on: true);
     await _tap(tester, const ValueKey('stock-mapping-save'));
-    final saved = (await o.config.mappings('ws')).single;
+    final saved = (await o.config.mappings('ws')).singleWhere((m) => m.id == 'demo-map-1');
     expect((saved.revision, saved.supplierId, saved.articleRef), (2, _articleSupplier, 'A-9'));
   });
 

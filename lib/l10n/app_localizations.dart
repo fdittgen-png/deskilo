@@ -86373,6 +86373,24 @@ abstract class AppLocalizations {
   /// **'Article reference'**
   String get stockMappingArticle;
 
+  /// the title of the form of one supplier article: the item and who sells it
+  ///
+  /// In en, this message translates to:
+  /// **'{item} at {supplier}'**
+  String stockMappingAt(String item, String supplier);
+
+  /// said when somebody else changed a supplier article before it was stopped, used again or saved
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else has changed this article in the meantime. Nothing was overwritten. The list shows it as it is now.'**
+  String get stockMappingChangedMeanwhile;
+
+  /// the days a supplier takes for an article, in the list
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{same day} one{{days} day} other{{days} days}}'**
+  String stockMappingDays(int days);
+
   /// #4521 supplier item purchasing terms: stockMappingDescription
   ///
   /// In en, this message translates to:
@@ -86397,6 +86415,18 @@ abstract class AppLocalizations {
   /// **'Order multiple'**
   String get stockMappingMultiple;
 
+  /// the title of the form of a new supplier article before its supplier is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'New supplier article for {item}'**
+  String stockMappingNewFor(String item);
+
+  /// the heading over the supplier articles that were stopped
+  ///
+  /// In en, this message translates to:
+  /// **'No longer used'**
+  String get stockMappingNoLongerUsed;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -86409,17 +86439,47 @@ abstract class AppLocalizations {
   /// **'No supplier article is mapped yet.'**
   String get stockMappingNone;
 
-  /// #4521 supplier item purchasing terms: stockMappingPrice
+  /// said where every supplier article of an item was stopped
   ///
   /// In en, this message translates to:
-  /// **'Net price per purchase unit'**
-  String get stockMappingPrice;
+  /// **'No supplier article is in use.'**
+  String get stockMappingNoneInUse;
+
+  /// the small button under the price of a supplier article that opens the choice of another currency
+  ///
+  /// In en, this message translates to:
+  /// **'Other currency'**
+  String get stockMappingOtherCurrency;
+
+  /// the price of a supplier article, before VAT, for one of the unit it is bought in
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT per {unit}'**
+  String stockMappingPrice(String unit);
 
   /// #4521 supplier item purchasing terms: stockMappingPriceCurrency
   ///
   /// In en, this message translates to:
   /// **'Currency of the price'**
   String get stockMappingPriceCurrency;
+
+  /// the price of a supplier article in the list, before VAT, for one of the unit it is bought in: €215.00 per piece
+  ///
+  /// In en, this message translates to:
+  /// **'{price} per {unit}'**
+  String stockMappingPriceOf(String price, String unit);
+
+  /// the button under a supplier article that is not to be bought any more
+  ///
+  /// In en, this message translates to:
+  /// **'Stop using this article'**
+  String get stockMappingStop;
+
+  /// said after a supplier article was stopped, beside Undo
+  ///
+  /// In en, this message translates to:
+  /// **'{article} is no longer used. Its price is not proposed any more.'**
+  String stockMappingStopped(String article);
 
   /// #4169 the stock editors: a label or message
   ///
@@ -86451,17 +86511,29 @@ abstract class AppLocalizations {
   /// **'This article has a unit of its own. Choose \"From the item\'s group\" to follow the group again.'**
   String get stockMappingUnitOwnHelp;
 
+  /// the button under a stopped supplier article that puts it back in use
+  ///
+  /// In en, this message translates to:
+  /// **'Use this article again'**
+  String get stockMappingUseAgain;
+
+  /// what did not happen when a supplier article could not be stopped or used again
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed.'**
+  String get stockMappingUseUnchanged;
+
+  /// said after a stopped supplier article was put back in use
+  ///
+  /// In en, this message translates to:
+  /// **'{article} is used again.'**
+  String stockMappingUsedAgain(String article);
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Variant'**
   String get stockMappingVariant;
-
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
-  /// **'Supplier articles'**
-  String get stockMappingsEdit;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -87368,6 +87440,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This item already has a reorder point at this site.'**
   String get stockReasonPointTwice;
+
+  /// the server refused a supplier article because another one of the item is the preferred one
+  ///
+  /// In en, this message translates to:
+  /// **'Another supplier article of this item is the preferred one. Stop using that one first.'**
+  String get stockReasonPreferredTwice;
 
   /// #4169 the stock editors: a text under a field the server refused
   ///
