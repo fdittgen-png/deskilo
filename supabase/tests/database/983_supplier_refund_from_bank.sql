@@ -3,7 +3,7 @@
 -- refused; D the same request again, the undo and the closed period; E the books and the return; F what the page offers.
 -- NOT RUN here: a bill and money that use one credit at once (scripts/supplier_refund_race.sh).
 begin;
-select plan(44);
+select plan(56);
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-0000005442a'||s)::uuid,'00000000-0000-0000-0000-000000000000','authenticated','authenticated',s||'@refund.test','',now(),now(),now()
   from generate_series(1, 3) s;
@@ -185,6 +185,37 @@ select is((select string_agg(r.reason, ',') from public.purchase_supplier_refund
           'wrong line,wrong line', 'the taking-back is a row of its own with its reason');
 select is(pg_temp.entries('N2'), '2026-04-02 R2 bank 3000 suppliers -3000; 2026-04-02 R2 bank -3000 suppliers 3000', 'refund and undo balance in the books');
 select is(pg_temp.said(pg_temp.match('two', 'N2')), 'open/2000', 'a credit taken back is matched again');
+-- ── F: what the page offers ──
+-- a list of a movement as the page reads it: the fields [f] of its rows
+create function pg_temp.offers(line text, list text, variadic f text[]) returns text language sql as $$
+  select string_agg((select string_agg(r ->> x, '/' order by n) from unnest(f) with ordinality u(x, n)), ', ' order by m)
+    from jsonb_array_elements(public.bank_statement_lines_v1('00000000-0000-4000-8000-0000005442e1')) l, jsonb_array_elements(l -> list) with ordinality z(r, m)
+   where l ->> 'id' = pg_temp.k(line)::text;
+$$;
+do $s$ begin
+  perform pg_temp.credit('P1', 1500), pg_temp.credit('P2', 1200), pg_temp.credit('B2', 1200, 0, 'EUR', 'f2', 'BERN');
+  perform pg_temp.line('from plume', 1200, 'atelier plume'), pg_temp.line('equal', 1500, 'Somebody'), pg_temp.line('no one', 77, 'Somebody'),
+    pg_temp.line('held', -79343, 'Atelier Plume'), pg_temp.line('waits', -4400, 'ATELIER PLUME'), pg_temp.line('drafted', -4500, 'Atelier Plume'),
+    pg_temp.line('other payee', -4400, 'Bern AG'), pg_temp.line('other amount', -4401, 'Atelier Plume');
+  update public.purchase_obligations set state = 'held', hold_reason = 'variance', hold_expected_cents = 69584 where purchase_id = pg_temp.k('PAID');
+  perform pg_temp.doc('WAITS', 'bill', 4400, 0, null, 'EUR', 'f1', 'pending'), pg_temp.doc('SKETCH', 'bill', 4500, 0, null, 'EUR', 'f1', 'draft');
+end $s$;
+select is(split_part(pg_temp.offers('from plume', 'refund_candidates', 'supplier', 'reference', 'amount_cents', 'payer'), ', ', 1),
+          'Atelier Plume/P2/1200/true', 'the payer''s credit of the same amount comes first');
+select matches(pg_temp.offers('from plume', 'refund_candidates', 'reference', 'payer'), '^P2/true, (P1/true, N3/true|N3/true, P1/true), B2/false$', 'then the payer''s others, then another supplier''s of that amount');
+select is(pg_temp.offers('equal', 'refund_candidates', 'reference', 'payer'), 'P1/false', 'a credit of the amount is offered for an unknown payer');
+select is(pg_temp.offers('no one', 'refund_candidates', 'reference'), null, 'an unknown payer and amount get no offer');
+select is(pg_temp.offers('whole', 'refund_candidates', 'reference'), null, 'a movement matched whole gets none');
+select is(pg_temp.offers('whole', 'supplier_refunds', 'supplier', 'reference', 'amount_cents'), 'Atelier Plume/N1/9759', 'it says what it is');
+select unalike(pg_temp.offers('larger', 'refund_candidates', 'supplier'), '%Bern AG%', 'a movement with a rest is offered further credits of its supplier only');
+select is(pg_temp.offers('held', 'waiting_bills', 'supplier', 'reference', 'amount_cents', 'state', 'hold_reason'), 'Atelier Plume/PAID/79343/held/variance',
+          'money out names the held bill of its payee and amount, with the reason');
+select is(pg_temp.offers('waits', 'waiting_bills', 'reference', 'state'), 'WAITS/pending', 'and the bill that waits for approval');
+select is(pg_temp.offers('drafted', 'waiting_bills', 'reference', 'state'), 'SKETCH/draft', 'and the bill that is a draft');
+select is(pg_temp.offers('other payee', 'waiting_bills', 'reference'), null, 'not for another payee');
+select is(pg_temp.offers('other amount', 'waiting_bills', 'reference'), null, 'not for another amount');
+
+-- ── the closed period ──
 insert into public.book_periods (workspace_id, period_from, period_to, reason) values (pg_temp.w(), '2026-04-01', '2026-04-30', 'owner');
 select is(left(pg_temp.err($$select pg_temp.undo('two')$$), 5), 'DKB06', 'an undo inside a closed period is refused');
 select is(left(pg_temp.err($$select pg_temp.match('spare', 'B1')$$), 5), 'DKB08', 'and so is a refund dated in it');
@@ -192,6 +223,5 @@ select is(left(pg_temp.err($$select pg_temp.match('spare', 'B1')$$), 5), 'DKB08'
 do $s$ begin perform pg_temp.doc('DRAFT', 'credit_note', 100, 0, 'PAID', 'EUR', 'f1', 'draft'); end $s$;
 select is(public.purchase_detail_v1(pg_temp.w(), pg_temp.k('DRAFT')) ->> 'original_document_id',
           pg_temp.k('PAID')::text, 'a draft of a credit note names its bill');
--- F
 select * from finish();
 rollback;
