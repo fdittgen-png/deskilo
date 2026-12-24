@@ -17,7 +17,7 @@
 --   counts once. In 702 one person cancelled in time: nothing is left of it. A class called off, one never published,
 --   an appointment and a class of another business lie in the same week and are not counted.
 begin;
-select plan(79);
+select plan(81);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000993' || lpad(n::text, 5, '0'))::uuid $$;
@@ -299,6 +299,12 @@ select is(pg_temp.batch(2, true, '{"cut": "customer"}'), 'attendance DKO14, fill
 select is(pg_temp.batch(2, true, jsonb_build_object('filter_by', 'practitioner', 'filter_value', pg_temp.u(501))), '42501', 'and so does a filter by one');
 select is(pg_temp.batch(4, true, jsonb_build_object('filter_by', 'practitioner', 'filter_value', pg_temp.u(501))), 'attendance 21/22, fill_rate 23/34, late_cancellations 1/3, no_shows 1/3, waiting_length 0/3', 'who may read them has one teacher''s week');
 select is(pg_temp.fig(1, '2020-01-01', '2026-11-09') ->> 'refused', 'DKO14', 'a period of years is refused');
+
+-- ── in a saved report ───────────────────────────────────────────────────────────────────────────────────
+select is((select string_agg(d, ', ') from unnest(array['service', 'room', 'weekday', 'hour', 'practitioner', 'level', 'resource']) d
+            where not public.bi_report_filters_valid(jsonb_build_array(jsonb_build_object('dimension', d, 'operator', 'eq', 'value', 'x')))),
+  null, 'a report may be saved with each of the five filters, and with those it had');
+select ok(not public.bi_report_filters_valid('[{"dimension": "customer", "operator": "eq", "value": "x"}]'), 'but not with a customer');
 
 -- ── the past follows its records, and the function can be off ───────────────────────────────────────────
 update public.session_bookings set state = 'attended' where session_id = pg_temp.u(701) and state = 'no_show';

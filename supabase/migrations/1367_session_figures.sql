@@ -387,5 +387,12 @@ begin
 end;
 $patch$;
 
+-- ── a saved report may name what the five are cut and filtered by ────────────────────────────────────────
+-- Read again with the reader's own rights whenever the report is opened: the name of a cut opens nothing.
+create or replace function public.bi_report_dimensions()
+returns text[] language sql immutable set search_path = public as $fn$
+  select array['level', 'resource', 'service', 'room', 'weekday', 'hour', 'practitioner']::text[];
+$fn$;
+
 notify pgrst, 'reload schema';
 select public.set_deskilo_schema_version(1367);
