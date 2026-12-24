@@ -44,6 +44,7 @@ class LayoutPrint {
     this.signatureLabel = '',
     this.signature = '',
     this.additionalBody = const [],
+    this.newDocument,
     this.lastPage,
     this.paper,
     this.datedAt,
@@ -55,6 +56,10 @@ class LayoutPrint {
   final String signatureLabel;
   final String signature;
   final List<pw.Widget> additionalBody;
+
+  /// Makes the file the pages go into, with its author, its colour profile
+  /// and its attachment; null makes a plain one.
+  final pw.Document Function()? newDocument;
   final pw.Page? lastPage;
 
   /// The paper of the document; null prints the design on its own page.
@@ -101,6 +106,7 @@ Future<Uint8List?> tryLayoutPdf({
       signatureLabel: print.signatureLabel,
       signature: print.signature,
       additionalBody: print.additionalBody,
+      newDocument: print.newDocument,
       lastPage: print.lastPage,
       baseFont: await font('assets/fonts/Roboto-Regular.ttf'),
       boldFont: await font('assets/fonts/Roboto-Bold.ttf'),

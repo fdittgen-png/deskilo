@@ -6,9 +6,10 @@
 // shows a notice; everything here returns a document or a fact about
 // one.
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:deskilo_document_model/paper.dart';
-import 'package:deskilo_document_pdf/layout_pdf.dart' show NamedDrawing;
+import 'package:deskilo_document_pdf/named_drawing.dart' show NamedDrawing;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
@@ -316,38 +317,13 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     proforma: proforma,
     font: _asset,
   );
-  if (layoutXml != null) {
-    final bytes = await tryLayoutPdf(
-      layoutXml: layoutXml,
-      data: withOwnerTexts(reportData, template.texts),
-      what: invoice.number.isEmpty ? stem : invoice.number,
-      print: LayoutPrint(
-        documentTitle: strings.titleLine(invoice.number),
-        pageLabel: strings.page,
-        watermark: invoiceWatermark(
-          strings,
-          proforma: proforma,
-          voided: invoice.isVoided,
-          copy: options.copy,
-        ),
-        signatureLabel: strings.signature,
-        signature: proforma ? '' : invoice.signature,
-        lastPage: qrPage,
-        additionalBody: [if (code != null) NamedDrawing(paymentCodeName, code)],
-        paper: paper,
-        // #3853 — an issued invoice is dated by its issue, a proforma by now
-        datedAt: proforma ? null : invoice.issuedAt,
-      ),
-      font: _asset,
-      image: options.reportImage,
-    );
-    if (bytes != null) return (bytes: bytes, fileName: '$stem.pdf');
-  }
-  final report = renderReportBands(bands: bands, data: withOwnerTexts(reportData, template.texts));
-  final reportImages = await reportImagesOf(report, options.reportImage);
   final association = InvoiceLegal.fromJson(workspace?.invoiceLegal ?? const {}).isAssociation;
   final words = reportStringsOf(l10n, formatLocale: formatLocale);
-  final bytes = await buildInvoicePdf(InvoicePdfRequest(
+  final baseFont = await _asset('assets/fonts/Roboto-Regular.ttf');
+  final boldFont = await _asset('assets/fonts/Roboto-Bold.ttf');
+  // What the paper says of the invoice, before any design: the layout and the
+  // bands both print into the file and between the legal parts made from it.
+  InvoicePdfRequest printedWith(InvoiceReport? report, [Map<String, Uint8List> reportImages = const {}]) => InvoicePdfRequest(
     qrBillPage: qrPage,
     paymentCode: code,
     addressWindow: invoiceAddressWindowOf(options, features),
@@ -373,9 +349,40 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     facturXml: options.facturXml,
     colorProfile: options.colorProfile,
     report: report,
-    baseFont: await _asset('assets/fonts/Roboto-Regular.ttf'),
-    boldFont: await _asset('assets/fonts/Roboto-Bold.ttf'),
-  ));
+    baseFont: baseFont,
+    boldFont: boldFont,
+  );
+  if (layoutXml != null) {
+    final request = printedWith(null);
+    final bytes = await tryLayoutPdf(
+      layoutXml: layoutXml,
+      data: withOwnerTexts(reportData, template.texts),
+      what: invoice.number.isEmpty ? stem : invoice.number,
+      print: LayoutPrint(
+        documentTitle: strings.titleLine(invoice.number),
+        pageLabel: strings.page,
+        watermark: invoiceWatermark(
+          strings,
+          proforma: proforma,
+          voided: invoice.isVoided,
+          copy: options.copy,
+        ),
+        signatureLabel: strings.signature,
+        signature: proforma ? '' : invoice.signature,
+        lastPage: qrPage,
+        newDocument: () => invoicePdfDocument(request),
+        additionalBody: [if (code != null) NamedDrawing(paymentCodeName, code)],
+        paper: paper,
+        // #3853 — an issued invoice is dated by its issue, a proforma by now
+        datedAt: proforma ? null : invoice.issuedAt,
+      ),
+      font: _asset,
+      image: options.reportImage,
+    );
+    if (bytes != null) return (bytes: bytes, fileName: '$stem.pdf');
+  }
+  final report = renderReportBands(bands: bands, data: withOwnerTexts(reportData, template.texts));
+  final bytes = await buildInvoicePdf(printedWith(report, await reportImagesOf(report, options.reportImage)));
   return (bytes: bytes, fileName: '$stem.pdf');
 }
 

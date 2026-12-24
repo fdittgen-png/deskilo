@@ -352,7 +352,7 @@ typedef InvoiceAnnex = ({
 /// Factur-X, the embedded XML), then the invoice's own sheets, the QR-bill
 /// page and the appended annexes.
 Future<Uint8List> buildInvoicePdf(InvoicePdfRequest request) async {
-  final doc = _pdfDocument(request);
+  final doc = invoicePdfDocument(request);
   final theme = pw.ThemeData.withFont(
     base: request.baseFont,
     bold: request.boldFont,
@@ -390,9 +390,10 @@ Future<Uint8List> buildInvoicePdf(InvoicePdfRequest request) async {
   return pinnedPdf(await doc.save(), request.invoice.issuedAt);
 }
 
-/// The document with its metadata; a Factur-X also carries the colour
-/// profile and the XML (PDF/A-3).
-pw.Document _pdfDocument(InvoicePdfRequest request) {
+/// The empty file of an invoice with its metadata; a Factur-X also carries
+/// the colour profile and the XML (PDF/A-3). Every design prints into it, so
+/// none can lose the electronic invoice.
+pw.Document invoicePdfDocument(InvoicePdfRequest request) {
   final invoice = request.invoice;
   final strings = request.strings;
   final periodLabel = request.periodLabel;

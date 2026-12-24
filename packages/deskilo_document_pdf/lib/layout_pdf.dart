@@ -13,6 +13,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import 'address_window.dart';
 import 'layout_recipient_placement.dart';
+import 'named_drawing.dart';
 import 'paper_format.dart';
 import 'pdf_text.dart';
 import 'report_page_footer.dart';
@@ -21,19 +22,6 @@ import 'report_style.dart';
 /// Draws the verbatim markup of a [LayoutMarkup] element.
 typedef LayoutMarkupBuilder =
     List<pw.Widget> Function(String source, Map<String, Uint8List> images);
-
-/// A drawing the host adds to a document: an `<image>` of its [name] draws it
-/// there; a design that names none gets it under its body.
-class NamedDrawing extends pw.StatelessWidget {
-  NamedDrawing(this.name, this.child);
-
-  /// The name a design places it by, as it places a library picture.
-  final String name;
-  final pw.Widget child;
-
-  @override
-  pw.Widget build(pw.Context context) => child;
-}
 
 /// Renders [document] to pages of its paper (#3852).
 ///
@@ -54,6 +42,8 @@ Future<Uint8List> buildLayoutPdf({
   String signatureLabel = '',
   String signature = '',
   List<pw.Widget> additionalBody = const [],
+  // the file the pages go into, with its own metadata and attachments; null makes a plain one with the title
+  pw.Document Function()? newDocument,
   // #2360 — a page after the document's own (the Swiss QR-bill).
   pw.Page? lastPage,
   // The host renders its own `<markup>` bridge; without one a
@@ -70,7 +60,7 @@ Future<Uint8List> buildLayoutPdf({
   final marginTop = document.topMargin.resolve(pageH);
   final marginBottom = document.bottomMargin.resolve(pageH);
   final contentW = pageW - 2 * margin, contentH = pageH - marginTop - marginBottom;
-  final (:placed, :under) = _drawingsOf(document, additionalBody);
+  final (:placed, :under) = drawingsOf(document, additionalBody);
   final ctx = _Box(contentW, contentH, images, placed, markup, diagnostics);
 
   final theme = pw.ThemeData.withFont(base: baseFont, bold: boldFont);
@@ -83,7 +73,7 @@ Future<Uint8List> buildLayoutPdf({
       ? 0.0
       : math.max(0.0, bodyTop - marginTop - (headerH ?? 0));
 
-  final doc = pw.Document(title: documentTitle);
+  final doc = newDocument?.call() ?? pw.Document(title: documentTitle);
   final markSize = math.min(120.0, 820 / math.max(watermark.length, 1));
 
   doc.addPage(document.paper.roll
@@ -136,19 +126,6 @@ Future<Uint8List> buildLayoutPdf({
   );
   if (lastPage != null) doc.addPage(lastPage);
   return doc.save();
-}
-
-/// The drawings among [additions] that [document] places by name, and what is left to stand under its body.
-({Map<String, NamedDrawing> placed, List<pw.Widget> under}) _drawingsOf(
-  LayoutDocument document,
-  List<pw.Widget> additions,
-) {
-  final names = layoutImageNames(document);
-  bool named(pw.Widget w) => w is NamedDrawing && names.contains(w.name);
-  return (
-    placed: {for (final w in additions.whereType<NamedDrawing>().where(named)) w.name: w},
-    under: [...additions.where((w) => !named(w))],
-  );
 }
 
 /// #4481 -- a roll's page has no height of its own: lengths resolve against its paper's nominal one.
