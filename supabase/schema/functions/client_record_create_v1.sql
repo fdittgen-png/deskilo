@@ -17,7 +17,12 @@ begin
   if p_category is null or p_category not in ('operational', 'sensitive') then
     raise exception 'a record is operational or sensitive' using errcode = 'DKO01', detail = 'category';
   end if;
-  if public.client_record_access(p_workspace_id, p_member_id, p_category, null) is null then
+  perform 1 from public.members c where c.workspace_id = p_workspace_id and c.id = p_member_id for share;
+  -- in a statement after the lock, which sees the erasure it waited for; who left without erasing is no such client
+  if exists (select 1 from public.members c join public.client_record_disposals d on d.workspace_id = c.workspace_id and d.member_id = c.id
+              where c.workspace_id = p_workspace_id and c.id = p_member_id and c.status = 'exited'
+                and d.record_id is null and d.cause = 'membership_erasure')
+     or public.client_record_access(p_workspace_id, p_member_id, p_category, null) is null then
     perform public.client_record_closed();
   end if;
   v_done := public.request_begin(p_workspace_id, p_request_id, 'client_record_create', v_digest);

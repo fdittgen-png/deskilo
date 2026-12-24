@@ -332,5 +332,9 @@
   "clientRecordExportNotDelivered": "The file was not saved or handed over. Export again to get it: it stays one export.",
   "@clientRecordExportNotDelivered": {
     "description": "the export was made but its file was neither saved nor handed over"
+  },
+  "erasureStoreClientRecords": "The space keeps what it must keep by its own duty",
+  "@erasureStoreClientRecords": {
+    "description": "an erasure preview, under what is kept: one fixed sentence, said to everyone, whether or not the space keeps a client record of the person"
   }
 }

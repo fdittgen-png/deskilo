@@ -13656,6 +13656,7 @@ const Set<String> uiLabelKeys = {
   'erasureStoreAccounts',
   'erasureStoreAnswers',
   'erasureStoreBackups',
+  'erasureStoreClientRecords',
   'erasureStoreDeviceCaches',
   'erasureStoreHeldAnswers',
   'erasureStoreMembership',

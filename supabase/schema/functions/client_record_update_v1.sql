@@ -7,7 +7,13 @@ CREATE OR REPLACE FUNCTION public.client_record_update_v1(p_workspace_id uuid, p
  SET search_path TO 'public'
 AS $function$
 declare
-  v_me uuid := public.command_actor(p_workspace_id, 'writeClientRecords', 'clientRecords',
+  -- whether a policy is named and nothing else asked: the one change an archived record takes
+  v_policy_only boolean := case when jsonb_typeof(p_changes) = 'object'
+                                then p_changes - 'retention_policy_id' = '{}'::jsonb
+                                     and nullif(p_changes ->> 'retention_policy_id', '') is not null else false end;
+  v_me uuid := public.command_actor(p_workspace_id,
+                                    case when v_policy_only and public.has_permission(p_workspace_id, 'administerClientRecords')
+                                         then 'administerClientRecords' else 'writeClientRecords' end, 'clientRecords',
                                     'this page is closed to you', 'this page is closed to you');
   v_digest text := md5(jsonb_build_array(p_record_id, p_expected_revision, p_changes)::text);
   v_done jsonb;
@@ -28,6 +34,15 @@ begin
   if p_changes is null or jsonb_typeof(p_changes) <> 'object' then
     raise exception 'the changes are an object' using errcode = 'DKO01', detail = 'changes';
   end if;
+  if v_r.state = 'active' and v_r.erase_asked_at is null then
+    -- an administrator without the right to write passed the door for an archived record only
+    perform public.command_actor(p_workspace_id, 'writeClientRecords', 'clientRecords',
+                                 'this page is closed to you', 'this page is closed to you');
+  -- a record a hold keeps after its client's membership was erased goes by the erasure and by no policy. The erasure
+  -- locks the record for update, so whoever waited for it above reads the mark: the client's row needs no lock here
+  elsif v_r.erase_asked_at is not null or not (v_policy_only and public.has_permission(p_workspace_id, 'administerClientRecords')) then
+    raise exception 'an archived record is no longer changed' using errcode = 'DKO01', detail = 'record_archived';
+  end if;
   if v_r.revision <> coalesce(p_expected_revision, -1) then
     raise exception 'the record changed since it was read' using errcode = 'DKO05', detail = 'record_changed';
   end if;
@@ -46,7 +61,7 @@ begin
   end if;
   update public.client_records
      set purpose = v_purpose, state = v_state, retention_policy_id = v_policy.id,
-         retention_policy_version = case when v_policy.id is distinct from v_r.retention_policy_id then v_policy.version
+         retention_policy_version = case when p_changes ? 'retention_policy_id' then v_policy.version
                                          else v_r.retention_policy_version end,
          revision = v_r.revision + 1
    where id = v_r.id;

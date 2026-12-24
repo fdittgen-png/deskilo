@@ -25488,6 +25488,12 @@ abstract class AppLocalizations {
   /// **'The operator\'s backups — expire on their rotation'**
   String get erasureStoreBackups;
 
+  /// an erasure preview, under what is kept: one fixed sentence, said to everyone, whether or not the space keeps a client record of the person
+  ///
+  /// In en, this message translates to:
+  /// **'The space keeps what it must keep by its own duty'**
+  String get erasureStoreClientRecords;
+
   /// #1915 rights requests: erasureStoreDeviceCaches
   ///
   /// In en, this message translates to:

@@ -131,6 +131,7 @@ void main() {
         {'store': 'invoices', 'count': 3, 'basis': 'x', 'period': 'y'},
         {'store': 'ledger_entries', 'count': 5, 'basis': 'x', 'period': 'y'},
         {'store': 'membership_row', 'count': 1, 'basis': 'x', 'period': 'y'},
+        {'store': 'client_records', 'basis': 'x', 'period': 'y'},
       ],
       'pending_external': [
         {'store': 'other_installations'},
@@ -156,6 +157,11 @@ void main() {
     );
     expect(find.textContaining('pseudonymous, not anonymous'), findsOneWidget);
     expect(find.textContaining('separate controller'), findsOneWidget);
+    expect(
+      find.text('• The space keeps what it must keep by its own duty'),
+      findsOneWidget,
+      reason: 'said to everyone, without a number, whatever the space holds',
+    );
   });
 
   testWidgets('the records the space keeps say until when and under which '
