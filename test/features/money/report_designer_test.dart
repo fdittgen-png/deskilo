@@ -27,7 +27,7 @@ final _png = base64Decode(
 
 Future<void> reset(WidgetTester tester) async {
   await tester.ensureVisible(find.byKey(const ValueKey('invoice-template-reset')));
-  await tester.pumpAndSettle();
+  await tester.pump();
   await tester.tap(find.byKey(const ValueKey('invoice-template-reset')));
   await tester.pumpAndSettle();
 }

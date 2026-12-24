@@ -8,8 +8,8 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/report_kind.dart';
 import '../../domain/report_letter_layouts.dart' show isPersonFacingKind;
+import '../../providers/money_workspace_seam.dart' show currentWorkspaceProvider, enabledFeaturesSyncProvider;
 import '../printed_design.dart';
-import '../report_layout_actions.dart' show workspaceDesignOf;
 import 'report_draft_actions.dart';
 
 /// Whose design the page shows while a document has no bands of its own.
@@ -41,8 +41,14 @@ mixin ReportDesignSources on ReportDraftActions {
     if (editorHasOwnBands(draft)) return null;
     if (editorHasOwnLayout(draft)) return ReportDesignSource.layout;
     if (editorEmptied) return ReportDesignSource.emptied;
-    final design = workspaceDesignOf(ref, editorDoc,
-        language: editorLang, l10n: editorWords, draft: editorAssemble(editorReminderLevels));
+    final design = printedDesignOf(
+      editorAssemble(editorReminderLevels),
+      editorDoc,
+      language: editorLang,
+      features: ref.read(enabledFeaturesSyncProvider),
+      countryCode: ref.read(currentWorkspaceProvider).value?.countryCode ?? '',
+      l10n: editorWords,
+    );
     // The till's shipped layouts are no letters: for them the standard is said.
     if (design is LayoutDesign && !design.own && isPersonFacingKind(editorDoc)) return ReportDesignSource.letter;
     if (design.own && editorKind.slot is ReportProformaSlot && !editorOverridden('')) return ReportDesignSource.invoice;

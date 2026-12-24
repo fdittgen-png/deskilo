@@ -238,7 +238,7 @@ void main() {
     await pickPreset(tester, 'simple');
     await tester.ensureVisible(
         find.byKey(const ValueKey('invoice-template-quick-preview')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(
         find.byKey(const ValueKey('invoice-template-quick-preview')));
     await tester.pumpAndSettle();
