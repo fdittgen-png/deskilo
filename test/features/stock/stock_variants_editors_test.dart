@@ -151,6 +151,9 @@ void main() {
         await _choose(tester, 'stock-mapping-supplier', 'Textiles Nord');
         await tester.enterText(find.byKey(const ValueKey('stock-mapping-article')), 'TX-200');
         await tester.enterText(find.byKey(const ValueKey('stock-mapping-description')), 'Cotton shirt, box of 10');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-mapping-other-currency')));
+        await tester.tap(find.byKey(const ValueKey('stock-mapping-other-currency')));
+        await _settle(tester);
         await tester.enterText(find.byKey(const ValueKey('stock-mapping-currency')), 'CHF');
         await _settle(tester);
         await tester.enterText(find.byKey(const ValueKey('stock-mapping-price')), '18.50');

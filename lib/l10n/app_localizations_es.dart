@@ -55920,7 +55920,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aún no hay ningún artículo del proveedor asociado.';
 
   @override
-  String get stockMappingPrice => 'Precio neto por unidad de compra';
+  String get stockMappingOtherCurrency => 'Otra moneda';
+
+  @override
+  String stockMappingPrice(String unit) {
+    return 'Precio sin IVA por $unit';
+  }
 
   @override
   String get stockMappingPriceCurrency => 'Moneda del precio';

@@ -55506,7 +55506,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockMappingNone => 'No supplier article is mapped yet.';
 
   @override
-  String get stockMappingPrice => 'Net price per purchase unit';
+  String get stockMappingOtherCurrency => 'Other currency';
+
+  @override
+  String stockMappingPrice(String unit) {
+    return 'Price before VAT per $unit';
+  }
 
   @override
   String get stockMappingPriceCurrency => 'Currency of the price';

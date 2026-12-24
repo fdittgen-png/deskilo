@@ -1,0 +1,6 @@
+{
+  "stockMappingOtherCurrency": "Altra valuta",
+  "@stockMappingOtherCurrency": {
+    "description": "the small button under the price of a supplier article that opens the choice of another currency"
+  }
+}

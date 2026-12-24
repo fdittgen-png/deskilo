@@ -86013,11 +86013,17 @@ abstract class AppLocalizations {
   /// **'No supplier article is mapped yet.'**
   String get stockMappingNone;
 
-  /// #4521 supplier item purchasing terms: stockMappingPrice
+  /// the small button under the price of a supplier article that opens the choice of another currency
   ///
   /// In en, this message translates to:
-  /// **'Net price per purchase unit'**
-  String get stockMappingPrice;
+  /// **'Other currency'**
+  String get stockMappingOtherCurrency;
+
+  /// the price of a supplier article, before VAT, for one of the unit it is bought in
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT per {unit}'**
+  String stockMappingPrice(String unit);
 
   /// #4521 supplier item purchasing terms: stockMappingPriceCurrency
   ///

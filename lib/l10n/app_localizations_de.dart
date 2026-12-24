@@ -56083,7 +56083,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockMappingNone => 'Noch kein Lieferantenartikel zugeordnet.';
 
   @override
-  String get stockMappingPrice => 'Nettopreis je Einkaufseinheit';
+  String get stockMappingOtherCurrency => 'Andere Währung';
+
+  @override
+  String stockMappingPrice(String unit) {
+    return 'Preis ohne MwSt. je $unit';
+  }
 
   @override
   String get stockMappingPriceCurrency => 'Währung des Preises';

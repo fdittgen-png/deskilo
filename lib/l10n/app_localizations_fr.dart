@@ -56169,7 +56169,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucun article fournisseur n’est encore associé.';
 
   @override
-  String get stockMappingPrice => 'Prix net par unité d\'achat';
+  String get stockMappingOtherCurrency => 'Autre devise';
+
+  @override
+  String stockMappingPrice(String unit) {
+    return 'Prix hors TVA par $unit';
+  }
 
   @override
   String get stockMappingPriceCurrency => 'Devise du prix';
