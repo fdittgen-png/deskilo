@@ -4,21 +4,17 @@
 // line still to deliver; a quantity above what is left is said under its field and nothing is sent; a delivery within
 // it is sent once and the section reads again; a line delivered in full says so; the server's refusal is worded. At 390
 // and 1440.
+import 'package:deskilo/app/goods_leave_from.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
-import 'package:deskilo/core/settings/settings.dart' show SettingsSet;
 import 'package:deskilo/features/money/domain/customer_address.dart' show CustomerAddressDraft;
 import 'package:deskilo/features/money/domain/document_handover.dart' show HandoverAddress;
 import 'package:deskilo/features/money/domain/goods_delivery_refusal.dart';
 import 'package:deskilo/features/money/presentation/goods_delivery_section.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
-import 'package:deskilo/features/workspace/domain/setting_place.dart';
-import 'package:deskilo/features/workspace/providers/setting_places_provider.dart';
-import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
     show ExactQuantity;
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -100,9 +96,11 @@ Future<void> _pump(
   ),
   size: size,
   overrides: [
-    ...standardTestOverrides(),
+    // the test says the place itself
+    for (final o in standardTestOverrides())
+      if (!identical(o, goodsLeaveFromApp)) o,
     goodsDeliveryPortProvider.overrideWithValue(port),
-    goodsLeaveFromProvider.overrideWith((ref, _) => place),
+    goodsLeaveFromProvider.overrideWithValue(place),
   ],
 );
 
@@ -113,31 +111,7 @@ Future<void> _frames(WidgetTester tester) async {
   }
 }
 
-/// The place the goods leave from when the business sells from [setting] and has [places].
-Future<String?> _leaveFrom(String setting, List<SettingPlace> places) async {
-  final container = ProviderContainer(
-    overrides: [
-      settingPlacesProvider.overrideWith((ref, _) async => places),
-      currentSettingsProvider.overrideWith((ref) async => SettingsSet(const {}, {settingKeyInvoiceSalePlace: setting})),
-    ],
-  );
-  addTearDown(container.dispose);
-  container.listen(goodsLeaveFromProvider('ws-1'), (_, _) {});
-  await container.read(settingPlacesProvider('ws-1').future);
-  await container.read(currentSettingsProvider.future);
-  return container.read(goodsLeaveFromProvider('ws-1'));
-}
-
 void main() {
-  test('goods leave from the one place the business sells from; which of two is not guessed', () async {
-    const shop = SettingPlace(id: 'p-1', code: 'MAIN', path: 'Site B › Shop');
-    const other = SettingPlace(id: 'p-2', code: 'MAIN', path: 'Site A › Store');
-    expect(await _leaveFrom('MAIN', const [shop]), 'Site B › Shop');
-    expect(await _leaveFrom('', const [shop]), 'Site B › Shop', reason: 'without a word it is MAIN, as the server reads it');
-    expect(await _leaveFrom('MAIN', const [shop, other]), isNull);
-    expect(await _leaveFrom('BACK', const [shop, other]), isNull);
-  });
-
   for (final size in const [Size(390, 844), Size(1440, 900)]) {
     group('at ${size.width.toInt()}', () {
       for (final (place, said) in const [('Site B › Shop', 'Today · from Site B › Shop'), (null, 'Today')]) {

@@ -141,6 +141,9 @@ String _filled(WidgetTester tester) => tester
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
+/// The words of the text [key].
+String _textOf(WidgetTester tester, String key) => tester.widget<Text>(_key(key)).data!;
+
 void main() {
   const quotePage = CustomerQuoteScreen(quoteId: 'quote-1');
   const orderPage = CustomerOrderScreen(orderId: 'order-1');
@@ -162,7 +165,7 @@ void main() {
     });
     expect(find.text(_en.salesAmendedQuote('2', '1')), findsOneWidget);
     expect(find.text(_en.draftTotalOpen), findsOneWidget, reason: 'the goods of the draft still lack their item');
-    expect(tester.widget<Text>(_key('quote-total')).data, contains('240.00'));
+    expect(_textOf(tester, 'quote-total'), contains('240.00'));
     expect(_filled(tester), 'Go on editing');
     expect(find.descendant(of: find.byType(AppBar), matching: find.text('Send revision 2')), findsOneWidget);
   });
@@ -173,7 +176,7 @@ void main() {
         await _quote(d, const [_mugs]);
         await d.quotes.amend(d.workspaceId, 'quote-1');
       });
-      expect(tester.widget<Text>(_key('quote-total')).data, said);
+      expect(_textOf(tester, 'quote-total'), said);
     });
 
     testWidgets('the same on an order: $vatPercent %', (tester) async {
@@ -181,7 +184,7 @@ void main() {
         d.orders.seedConfirmed(d.workspaceId, subjectId: 'c-1', lines: const [_mugs], orderedOn: _now);
         await d.orders.amend(d.workspaceId, 'order-1');
       });
-      expect(tester.widget<Text>(_key('order-total')).data, said);
+      expect(_textOf(tester, 'order-total'), said);
     });
   }
 
@@ -224,7 +227,7 @@ void main() {
     await _settle(tester);
     await tester.tap(_key('quote-convert-check'));
     await _settle(tester);
-    expect(tester.widget<Text>(_key('quote-convert-accepted')).data, endsWith('\n20 of 20 still to deliver'));
+    expect(_textOf(tester, 'quote-convert-accepted'), endsWith('\n20 of 20 still to deliver'));
   });
 
   testWidgets('accepted services are invoiced first', (tester) async {
@@ -252,7 +255,7 @@ void main() {
       await _open(tester, orderPage, seed: (d) => confirmed(d, const [_mugs]));
       expect(_filled(tester), 'Deliver · 20 of 20 left');
       expect(find.descendant(of: find.byType(AppBar), matching: find.text(_en.orderInvoice)), findsOneWidget);
-      expect(tester.widget<Text>(_key('order-standing')).data, '0 of 20 delivered · not invoiced');
+      expect(_textOf(tester, 'order-standing'), '0 of 20 delivered · not invoiced');
       await tester.tap(_key('order-deliver'));
       await _settle(tester);
       expect(find.byType(TextField), findsWidgets, reason: 'the delivery sheet is open');
@@ -265,7 +268,7 @@ void main() {
       await _settle(tester);
       await tester.tap(_key('order-invoice-check'));
       await _settle(tester);
-      return tester.widget<Text>(_key('order-invoice-accepted')).data!;
+      return _textOf(tester, 'order-invoice-accepted');
     }
 
     testWidgets('its invoice, before the goods left: the check says how much is still to deliver, and asks nothing', (tester) async {
@@ -300,7 +303,7 @@ void main() {
     testWidgets('of services alone is invoiced first and says nothing of delivery', (tester) async {
       await _open(tester, orderPage, seed: (d) => confirmed(d, const [_advice]));
       expect(_filled(tester), _en.orderInvoice);
-      expect(tester.widget<Text>(_key('order-standing')).data, 'Not invoiced');
+      expect(_textOf(tester, 'order-standing'), 'Not invoiced');
     });
 
     testWidgets('being amended names both revisions and goes on being edited; its total stays', (tester) async {
@@ -309,7 +312,7 @@ void main() {
         await d.orders.amend(d.workspaceId, 'order-1');
       });
       expect(find.text(_en.salesAmendedOrder('2', '1')), findsOneWidget);
-      expect(tester.widget<Text>(_key('order-total')).data, contains('240.00'));
+      expect(_textOf(tester, 'order-total'), contains('240.00'));
       expect(_filled(tester), 'Go on editing');
       expect(find.descendant(of: find.byType(AppBar), matching: find.text('Confirm revision 2')), findsOneWidget);
     });

@@ -49,7 +49,7 @@ Future<void> showGoodsDeliverySheet(
       validate: () => _deliveryFieldErrors(l10n, open, form.outcome),
       onSubmit: () => form.submit(ref, l10n, document),
       builder: (context, refresh) => [
-        _WhenAndWhere(workspaceId: document.workspaceId),
+        const _WhenAndWhere(),
         const FormGap(),
         ...form.allFields(context, l10n, refresh),
       ],
@@ -60,15 +60,13 @@ Future<void> showGoodsDeliverySheet(
 
 /// The first line of the sheet: the delivery is made today, and the place its goods leave from once that is known.
 class _WhenAndWhere extends ConsumerWidget {
-  const _WhenAndWhere({required this.workspaceId});
-
-  final String workspaceId;
+  const _WhenAndWhere();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return Text(
-      switch (ref.watch(goodsLeaveFromProvider(workspaceId))) {
+      switch (ref.watch(goodsLeaveFromProvider)) {
         final place? => l10n.goodsDeliverTodayFrom(place),
         null => l10n.goodsDeliverToday,
       },

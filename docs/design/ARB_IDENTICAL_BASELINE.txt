@@ -144,6 +144,7 @@ de reportEditorMarkup
 de reservationCalendarFileStatus
 de roleEditorNameFor
 de roomRentFieldStatus
+de salesRevisionTotalPlain
 de servicesName
 de settingsSectionGovernance
 de setupLevelNamePaymentsOnline
