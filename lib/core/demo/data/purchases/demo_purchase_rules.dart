@@ -233,7 +233,8 @@ void demoRefuseDraftKind(PurchaseDraft draft, {required bool mayCapture}) {
 }
 
 /// Refuses the save of [draft] over the document [heldAt] in [held] (-1: none) as `save_purchase_draft_v1` refuses an
-/// edit, in its order and with its bare raises (P0001, no detail): an unknown purchase, a member receipt [submitter]
+/// edit, in its order: an unknown purchase (DKG11, its field named), a document no longer a draft (DKD01) and a stale
+/// revision (DK409) by codes of their own, the others by bare raises (P0001, no detail): a member receipt [submitter]
 /// did not save when [actor] is someone else, a supplier bill or credit note when the actor [mayCapture] none, a change
 /// of kind, a document no longer a draft, a stale revision. Returns normally when the save may go on to its category.
 void demoRefuseDraftEdit(
@@ -245,7 +246,7 @@ void demoRefuseDraftEdit(
   required bool mayCapture,
 }) {
   PostgrestException refused(String message) => demoRefused(PgCode.raiseException, message);
-  if (heldAt < 0) throw refused('unknown purchase');
+  if (heldAt < 0) throw demoFieldRefused('purchase', 'unknown', 'unknown purchase');
   final d = held[heldAt];
   // a receipt handed over without a saver names no one, so nobody is refused it
   if (d.summary.kind == PurchaseKind.memberReceipt && submitter != null && submitter != actor) {
@@ -256,15 +257,15 @@ void demoRefuseDraftEdit(
     throw refused('not allowed to capture supplier bills');
   }
   if (d.summary.kind != draft.kind) throw refused('the kind of a purchase does not change');
-  if (d.summary.state != PurchaseState.draft) throw refused('only a draft can be edited');
-  if (d.revision != draft.expectedRevision) throw refused('stale revision');
+  if (d.summary.state != PurchaseState.draft) throw demoRefused(DkCode.dkd01, 'only a draft can be edited');
+  if (d.revision != draft.expectedRevision) throw demoRefused(DkCode.dk409, 'stale revision');
 }
 
 /// Refuses a new [draft] (one naming no document) sent with a revision other than 0, as `save_purchase_draft_v1`
-/// does with its bare raise (P0001): a draft not yet saved holds no revision, so any other one was read elsewhere.
+/// does (DK409): a draft not yet saved holds no revision, so any other one was read elsewhere.
 /// Checked before its category, as on the server.
 void demoRefuseNewDraft(PurchaseDraft draft) {
-  if (draft.expectedRevision != 0) throw demoRefused(PgCode.raiseException, 'stale revision');
+  if (draft.expectedRevision != 0) throw demoRefused(DkCode.dk409, 'stale revision');
 }
 
 /// The category a purchase is filed under, by the server's one rule at every door (`expense_category_resolve`): named

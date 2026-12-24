@@ -3,6 +3,8 @@
 // #4512 -- the expense categories kept in memory (the Demo's, and the tests'): the five a business starts with (scheduled retired), under the rules the
 // server applies: a name is required for one that is not built in, an active name is kept once (case-folded), a code never moves,
 // nothing is deleted.
+import 'dart:convert';
+
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
@@ -19,13 +21,24 @@ class InMemoryExpenseCategories implements ExpenseCategoryRepository {
 
   PostgrestException _refused(String detail) => PostgrestException(message: 'expense category: $detail', code: DkCode.dkx01, details: detail);
 
+  /// Refuses a percent of [vat] outside 0 to 100 as the server does, its field named.
+  void _refuseVat(CategoryVat vat) {
+    final problems = categoryVatProblems(vat);
+    if (!problems.rate && !problems.deductible) return;
+    throw PostgrestException(
+      message: 'the usual VAT of a category lies between 0 and 100 percent',
+      code: DkCode.dkg11,
+      details: jsonEncode({'field': problems.rate ? 'vat_rate_percent' : 'deductible_percent', 'reason': 'out_of_range'}),
+    );
+  }
+
   @override
   Future<List<ExpenseCategory>> categories(String workspaceId) async => [
     for (final c in [..._of(workspaceId)]..sort((a, b) => a.sortOrder != b.sortOrder ? a.sortOrder.compareTo(b.sortOrder) : a.code.compareTo(b.code))) c,
   ];
 
   @override
-  Future<ExpenseCategory> save(String workspaceId, {String? id, required String label, int? sortOrder, required String requestId}) async {
+  Future<ExpenseCategory> save(String workspaceId, {String? id, required String label, int? sortOrder, CategoryVat? vat, required String requestId}) async {
     final all = _of(workspaceId);
     final at = id == null ? -1 : all.indexWhere((c) => c.id == id);
     if (id != null && at < 0) throw _refused('expense_category_unknown');
@@ -36,7 +49,8 @@ class InMemoryExpenseCategories implements ExpenseCategoryRepository {
     if (name.isNotEmpty && all.any((c) => !c.retired && c.id != id && c.label.trim().toLowerCase() == name.toLowerCase())) {
       throw _refused('label_taken');
     }
-    if (at >= 0) return all[at] = all[at].copyWith(label: name, sortOrder: sortOrder);
+    if (vat != null) _refuseVat(vat);
+    if (at >= 0) return all[at] = all[at].copyWith(label: name, sortOrder: sortOrder, vat: vat);
     final made = ExpenseCategory(
       id: '$workspaceId-cat-${_next++}',
       code: 'c_${(_next + 1000).toRadixString(16)}',
@@ -44,6 +58,8 @@ class InMemoryExpenseCategories implements ExpenseCategoryRepository {
       sortOrder: sortOrder ?? 1000,
       builtIn: false,
       retired: false,
+      vatRatePercent: vat?.ratePercent,
+      deductiblePercent: vat?.deductiblePercent,
     );
     all.add(made);
     return made;

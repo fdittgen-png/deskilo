@@ -10,6 +10,19 @@ Matcher _refused(String detail) =>
     throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkx01).having((e) => e.details, 'details', detail));
 
 void main() {
+  test('the usual VAT is kept, left alone when it is not sent, and refused out of range by its field', () async {
+    final repo = InMemoryExpenseCategories();
+    final made = await repo.save('w', label: 'Fuel', vat: (ratePercent: 20, deductiblePercent: 80), requestId: 'r1');
+    final renamed = await repo.save('w', id: made.id, label: 'Diesel', requestId: 'r2');
+    expect((renamed.vatRatePercent, renamed.deductiblePercent), (20.0, 80.0));
+    await expectLater(
+      repo.save('w', id: made.id, label: 'Diesel', vat: (ratePercent: 20, deductiblePercent: 101), requestId: 'r3'),
+      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', 'DKG11').having((e) => e.details, 'details', contains('deductible_percent'))),
+    );
+    final off = await repo.save('w', id: made.id, label: 'Diesel', vat: (ratePercent: null, deductiblePercent: 0), requestId: 'r4');
+    expect((off.vatRatePercent, off.deductiblePercent), (null, 0.0));
+  });
+
   test('a business starts with coffee, supplies, equipment and other, and the retired scheduled', () async {
     final all = await InMemoryExpenseCategories().categories('ws');
     expect([for (final c in all) c.code], ['coffee', 'supplies', 'equipment', 'other', 'scheduled']);

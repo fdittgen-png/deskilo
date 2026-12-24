@@ -48,6 +48,50 @@ MatchBillLine _line(double quantity, int net, {String? item = 'demo-item-beans',
     MatchBillLine(serviceId: item, description: text, quantity: orderQuantityOf(quantity), unit: unit, netCents: net);
 
 void main() {
+  group('a bill that takes the lines of its order', () {
+    BillLineUse use(PurchaseOrderLine _) => (purpose: PurchasePurpose.stock, isService: false, deductiblePct: 100);
+
+    test('three delivered lines come over with item, unit, price and VAT, and match the order', () {
+      final of = _threeLines(received: const [8, 2, 1.5]);
+      final lines = billLinesOf(of, useOf: use);
+      expect(lines, hasLength(3));
+      expect(
+        (lines.first.item, lines.first.grossCents, lines.first.taxCents, lines.first.taxRatePercent, lines.first.recoverableTaxCents),
+        (const PurchaseItem(serviceId: 'beans', quantity: 8, unit: 'kg'), 24000, 4000, 20.0, 4000),
+      );
+      expect((lines[1].chargedQuantity, lines[1].chargedUnit, lines[1].description), (2.0, 'h', 'Set-up'));
+      expect(lines.last.taxCents, 0, reason: 'an order line without VAT is "No VAT"');
+      final compared = compareBill(of: of, billCurrency: 'EUR', proposed: [for (final l in lines) MatchBillLine.ofDraft(l)]);
+      expect(compared.lines, hasLength(3));
+      expect(compared.matches, isTrue);
+    });
+
+    test('6 of 8 delivered at 25.00 starts at 150.00 net, and what did not arrive is left out', () {
+      final lines = billLinesOf(_threeLines(received: const [6, 0, 0]), useOf: use);
+      expect(lines.single.grossCents - lines.single.taxCents!, 15000);
+      expect(lines.single.chargedQuantity, 6);
+    });
+
+    test('what an earlier bill charged is taken off; nothing accepted yet charges all that was ordered', () {
+      final earlier = MatchBill(
+        id: 'b1',
+        approved: true,
+        lines: [MatchBillLine(serviceId: 'beans', quantity: orderQuantityOf(5), unit: 'kg', netCents: 12500)],
+      );
+      expect(billLinesOf(_threeLines(received: const [6, 0, 0], bills: [earlier]), useOf: use).single.chargedQuantity, 1);
+      final all = billLinesOf(_threeLines(received: const [0, 0, 0]), useOf: use);
+      expect([for (final l in all) l.chargedQuantity], [8, 2, 1.5]);
+    });
+
+    test('the lines come to what the bill as a whole starts at', () {
+      final unnamed = MatchBill(id: 'b1', approved: true, lines: [MatchBillLine(quantity: orderQuantityOf(1), netCents: 20500)]);
+      final of = _threeLines(received: const [8, 2, 1.5], bills: [unnamed]);
+      final lines = billLinesOf(of, useOf: use);
+      expect(lines, hasLength(2), reason: 'the earlier bill took the first line whole');
+      expect(lines.fold(0, (s, l) => s + l.grossCents), billStartOf(of)!.grossCents);
+    });
+  });
+
   group('order 10 at EUR 5 net, receive 6', () {
     test('a bill for 8 shows 2 unmatched and EUR 10 net exposure', () async {
       final f = await _tenAtFive();
@@ -349,4 +393,36 @@ class _CountingOrders extends FakePurchaseOrderRepository {
     reads++;
     return _of.fetchOrderBills(workspaceId, orderId);
   }
+}
+
+/// An order of 8 kg of beans at 25.00, 2 hours at 50.00 and 1.5 of a line without VAT at 10.00, with what was accepted of each.
+OrderBills _threeLines({required List<num> received, List<MatchBill> bills = const []}) {
+  PurchaseOrderLine line(int n, String text, double quantity, int price, {String? item, String unit = '', double? vat}) => PurchaseOrderLine(
+    lineNo: n,
+    description: text,
+    quantity: quantity,
+    unitPriceCents: price,
+    serviceId: item,
+    unit: unit,
+    vatRatePercent: vat,
+    receivedQuantity: orderQuantityOf(received[n - 1]),
+  );
+  return OrderBills(
+    order: PurchaseOrder(
+      id: 'o-1',
+      reference: 'PO-1',
+      supplierId: 'sup-1',
+      supplierName: 'Atelier Plume',
+      state: PurchaseOrderState.sent,
+      currency: 'EUR',
+      revision: 1,
+      lines: [
+        line(1, 'Beans', 8, 2500, item: 'beans', unit: 'kg', vat: 20),
+        line(2, 'Set-up', 2, 5000, unit: 'h', vat: 20),
+        line(3, 'Stamps', 1.5, 1000),
+      ],
+    ),
+    receipts: const [],
+    bills: bills,
+  );
 }

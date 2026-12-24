@@ -5,7 +5,7 @@
 // The server derives the actor, the state and the totals; none is sent.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'purchase.dart';
-import 'vat_input.dart';
+import 'purchase_bill_amounts.dart';
 
 /// #2573 — a place a purchase line can name: a site of the space, or one of
 /// its levels or offices (a resource names its site on the server).
@@ -14,12 +14,16 @@ class PurchasePlace {
     required this.kind,
     required this.id,
     required this.name,
+    this.siteId,
   });
 
   /// `site`, `level` or `office`.
   final String kind;
   final String id;
   final String name;
+
+  /// The site a level or an office was filed under with it; null where the place names its own.
+  final String? siteId;
 
   /// The kind as a named value; null: one this build does not know.
   PurchasePlaceKind? get placeKind =>
@@ -30,7 +34,7 @@ class PurchasePlace {
   /// The keys the line sends for this place.
   Map<String, Object?> toJson() => isSite
       ? {'cost_site_id': id}
-      : {'resource_kind': kind, 'resource_id': id};
+      : {'resource_kind': kind, 'resource_id': id, 'cost_site_id': ?siteId};
 
   @override
   bool operator ==(Object other) =>
@@ -52,12 +56,35 @@ class PurchaseLineDraft {
     this.recognitionKind = 'unresolved',
     this.place,
     this.item,
+    this.quantity = 1,
+    this.unit = '',
+    this.isService = false,
   });
+
+  /// The line [l] as a draft holds it, with everything it says: saved again it is the same line.
+  factory PurchaseLineDraft.ofLine(PurchaseLine l) => PurchaseLineDraft(
+    grossCents: l.grossCents,
+    description: l.description,
+    taxCents: l.taxCents,
+    taxRatePercent: l.taxRatePercent,
+    recoverableTaxCents: l.recoverableTaxCents,
+    recognitionKind: l.recognitionKind,
+    place: switch ((l.resourceKind, l.resourceId, l.costSiteId)) {
+      (final kind?, final id?, final site) => PurchasePlace(kind: kind, id: id, name: l.placeName, siteId: site),
+      (_, _, final site?) => PurchasePlace(kind: PurchasePlaceKind.site.name, id: site, name: l.placeName),
+      _ => null,
+    },
+    item: l.serviceId == null ? null : PurchaseItem(serviceId: l.serviceId!, quantity: l.quantity, unit: l.unit),
+    quantity: l.quantity,
+    unit: l.unit,
+    isService: l.isService,
+  );
 
   /// A line of [grossCents] taxed at [percent], of which [deductiblePct]
   /// percent of the tax may be deducted, split as the server rounds it
   /// (`vat_split_net`, `vat_input_split`). A [percent] of 0 states a line
-  /// without tax (zero-rated or exempt), which is not an unknown tax.
+  /// without tax ("No VAT": zero-rated or exempt), which is not an unknown
+  /// tax.
   factory PurchaseLineDraft.atRate({
     required int grossCents,
     required double percent,
@@ -66,28 +93,61 @@ class PurchaseLineDraft {
     String recognitionKind = 'unresolved',
     PurchasePlace? place,
   }) {
-    if (percent <= 0) {
-      return PurchaseLineDraft(
-        grossCents: grossCents,
-        description: description,
-        taxCents: 0,
-        taxRatePercent: 0,
-        recoverableTaxCents: 0,
-        recognitionKind: recognitionKind,
-        place: place,
-      );
-    }
-    final split = vatInputSplit(grossCents, percent, deductiblePct);
+    final amounts = billLineAmounts(
+      grossCents: grossCents,
+      percent: percent,
+      deductiblePct: deductiblePct,
+    );
     return PurchaseLineDraft(
       grossCents: grossCents,
       description: description,
-      taxCents: grossCents - split.netCents,
-      taxRatePercent: percent,
-      recoverableTaxCents: split.deductibleCents,
+      taxCents: amounts.taxCents,
+      taxRatePercent: percent <= 0 ? 0 : percent,
+      recoverableTaxCents: amounts.deductibleCents,
       recognitionKind: recognitionKind,
       place: place,
     );
   }
+
+  /// This line with the tax the paper prints, [printed], where its supplier rounds in a way of its own (`billTaxFits`), of which
+  /// [deductiblePct] percent may be deducted. A line without VAT stays one.
+  PurchaseLineDraft withPrintedTax(int printed, {required double deductiblePct}) {
+    final amounts = billLineAmounts(
+      grossCents: grossCents,
+      percent: taxRatePercent ?? 0,
+      deductiblePct: deductiblePct,
+      taxCents: printed,
+    );
+    if (amounts.taxCents == 0) return this;
+    return PurchaseLineDraft(
+      grossCents: grossCents,
+      description: description,
+      taxCents: amounts.taxCents,
+      taxRatePercent: taxRatePercent,
+      recoverableTaxCents: amounts.deductibleCents,
+      recognitionKind: recognitionKind,
+      place: place,
+      item: item,
+      quantity: quantity,
+      unit: unit,
+      isService: isService,
+    );
+  }
+
+  /// This line charging [quantity] of what it names, in [unit]: of the catalogue [item], or of its own words where that is null.
+  PurchaseLineDraft charging({PurchaseItem? item, double quantity = 1, String unit = '', bool isService = false}) => PurchaseLineDraft(
+    grossCents: grossCents,
+    description: description,
+    taxCents: taxCents,
+    taxRatePercent: taxRatePercent,
+    recoverableTaxCents: recoverableTaxCents,
+    recognitionKind: recognitionKind,
+    place: place,
+    item: item,
+    quantity: quantity,
+    unit: unit,
+    isService: isService,
+  );
 
   final int grossCents;
   final String description;
@@ -106,6 +166,20 @@ class PurchaseLineDraft {
   /// unit; null buys no item.
   final PurchaseItem? item;
 
+  /// How many of what the description names, and in what unit, on a line that
+  /// buys no item; a line with an [item] says both there.
+  final double quantity;
+  final String unit;
+
+  /// Whether the line is a bought service, whose tax can be due with the money.
+  final bool isService;
+
+  /// How many the line charges, of its item or of its own words.
+  double get chargedQuantity => item?.quantity ?? quantity;
+
+  /// The unit it charges them in.
+  String get chargedUnit => item?.unit ?? unit;
+
   Map<String, Object?> toJson() => {
     'description': description,
     'gross_cents': grossCents,
@@ -118,6 +192,8 @@ class PurchaseLineDraft {
     'recoverable_tax_cents': ?recoverableTaxCents,
     ...?place?.toJson(),
     ...?item?.toJson(),
+    if (item == null && (quantity != 1 || unit.isNotEmpty)) ...{'quantity': quantity, 'unit': unit},
+    if (isService) 'is_service': true,
   };
 
   /// The line as the server stores it at [lineNo] (the demonstration).
@@ -130,13 +206,14 @@ class PurchaseLineDraft {
     taxRatePercent: taxRatePercent,
     recoverableTaxCents: recoverableTaxCents,
     recognitionKind: recognitionKind,
-    costSiteId: place?.isSite == true ? place!.id : null,
+    costSiteId: place?.isSite == true ? place!.id : place?.siteId,
     resourceKind: place?.isSite == false ? place!.kind : null,
     resourceId: place?.isSite == false ? place!.id : null,
     placeName: place?.name ?? '',
     serviceId: item?.serviceId,
-    quantity: item?.quantity ?? 1,
-    unit: item?.unit ?? '',
+    quantity: chargedQuantity,
+    unit: chargedUnit,
+    isService: isService,
   );
 }
 
@@ -188,7 +265,8 @@ abstract interface class PurchaseDraft {
 
 String? _day(DateTime? d) => d == null ? null : isoDay(d);
 
-/// What the bill dialog collects: ONE line, its tax optional.
+/// A supplier's bill as the form keeps it. [PurchaseBillDraft.withLines] holds the lines of the paper;
+/// the unnamed constructor makes the one line, its tax optional, of the callers that know no more.
 class PurchaseBillDraft implements PurchaseDraft {
   const PurchaseBillDraft({
     required this.grossCents,
@@ -207,7 +285,50 @@ class PurchaseBillDraft implements PurchaseDraft {
     this.item,
     this.sourceBankLineId,
     this.categoryId,
-  });
+  }) : _lines = null;
+
+  /// A bill of [lines], each with its own rate, deductible share, purpose and place.
+  PurchaseBillDraft.withLines({
+    required List<PurchaseLineDraft> lines,
+    this.purchaseId,
+    this.expectedRevision = 0,
+    this.supplierId,
+    this.reference = '',
+    this.originalDate,
+    this.dueOn,
+    this.currency,
+    this.exchangeRate,
+    this.sourceBankLineId,
+    this.categoryId,
+  }) : _lines = List.unmodifiable(lines),
+       grossCents = lines.fold(0, (sum, l) => sum + l.grossCents),
+       description = '',
+       taxCents = null,
+       recognitionKind = PurchasePurpose.unresolved.wire,
+       place = null,
+       item = null;
+
+  /// The draft bill [d] as it was saved, ready to be changed and saved over its revision. [businessCurrency] is what a bill
+  /// without a currency of its own is in; [exchangeRate] the rate recorded with one that has. What the form does not hold (the bank
+  /// line, the order, the evidence, who paid) is not sent, and the server keeps it.
+  factory PurchaseBillDraft.ofDetail(PurchaseDetail d, {required String businessCurrency, ExchangeRateEntry? exchangeRate}) {
+    final currency = d.summary.currency.toUpperCase();
+    return PurchaseBillDraft.withLines(
+      lines: [for (final l in d.lines) PurchaseLineDraft.ofLine(l)],
+      purchaseId: d.summary.id,
+      expectedRevision: d.revision,
+      supplierId: d.summary.supplierId,
+      reference: d.summary.reference,
+      originalDate: d.summary.originalDate,
+      dueOn: d.dueOn,
+      currency: currency.isEmpty || currency == businessCurrency.toUpperCase() ? null : currency,
+      exchangeRate: exchangeRate,
+      categoryId: d.summary.categoryId,
+    );
+  }
+
+  /// The lines of the paper; null where the one line is made of the fields below.
+  final List<PurchaseLineDraft>? _lines;
 
   @override
   final String? purchaseId;
@@ -256,7 +377,7 @@ class PurchaseBillDraft implements PurchaseDraft {
   String get category => '';
 
   @override
-  List<PurchaseLineDraft> get lines => [
+  List<PurchaseLineDraft> get lines => _lines ?? [
     PurchaseLineDraft(
       grossCents: grossCents,
       description: description,

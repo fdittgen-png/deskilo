@@ -146,7 +146,8 @@ class PurchaseSummary {
       receivedOn: DateTime.tryParse(r.stringOr('received_on')),
       originalDate: DateTime.tryParse(r.stringOr('original_date')),
       legacy: r.stringOr('legacy_qualification', 'none') != 'none',
-      supplierId: r.stringOrNull('supplier_id'),
+      // the detail names the supplier as a record of its own
+      supplierId: r.stringOrNull('supplier_id') ?? r.objectOrNull('supplier')?.stringOrNull('id'),
       categoryId: r.stringOrNull('category_id'),
     );
   }
