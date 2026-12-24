@@ -26661,10 +26661,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Einleitung (über dem Empfängerblock)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Stellen Sie zuerst eine Rechnung aus — die Vorschau rendert die neueste.';
-
-  @override
   String get invoiceTemplatePresets => 'Vorlagen';
 
   @override
@@ -44455,6 +44451,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Datei ist keine DesKilo-Berichtsvorlage.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'Dieses Dokument wird immer aus seinen Bändern gedruckt. Ein Layout ist dafür nicht verwendbar.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'Diese Vorlage gehört zu einem Bericht, den dieser Space nicht hat.';
 
@@ -44470,6 +44470,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportDesignExport => 'Diese Vorlage exportieren';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'Diese Datei ist die Vorlage für $language. Dort importieren?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'Die Vorlage, die dort steht, wird ersetzt. Rückgängig holt sie zurück.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -44478,6 +44487,30 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportDesignImported =>
       'Vorlage importiert. Zum Behalten speichern.';
+
+  @override
+  String get reportDesignNoticeEmptied =>
+      'Alle Bänder sind leer. Das Dokument wird gedruckt, als hätte es keine eigene Gestaltung.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'Die Proforma druckt die Gestaltung der Rechnung. Ihre erste Änderung gibt ihr eine eigene Gestaltung.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'Diese Sprache druckt die Gestaltung der Standardsprache. Ihre erste Änderung macht eine Gestaltung für diese Sprache.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'Das Layout dieses Dokuments druckt es. Diese Standardbänder werden nur gedruckt, wenn das Layout nicht verwendbar ist.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'Der Standardbrief druckt dieses Dokument. Ihre erste Änderung ersetzt ihn durch Ihre eigene Gestaltung.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'Das ist die Standardgestaltung. Ihre erste Änderung macht sie zu Ihrer eigenen.';
 
   @override
   String get reportDesignerDesign => 'Entwurf';
@@ -45110,6 +45143,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Adresse des Raums oder des Dokument-Standorts';
 
   @override
+  String get reportFileLanguageConfirm => 'Dort importieren';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'Diese Datei ist für $language. Diese Sprache bietet der Berichtseditor nicht an.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => 'In eine andere Sprache importieren?';
+
+  @override
   String get reportGuideInsertField => 'Feld einfügen…';
 
   @override
@@ -45175,6 +45219,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportImageUpload => 'Bild hochladen';
 
   @override
+  String reportImageUploadForbidden(String right) {
+    return 'Das Bild wurde nicht gespeichert. Dafür braucht es das Recht „$right“; ein Inhaber des Space kann es in der Rollenverwaltung erteilen.';
+  }
+
+  @override
   String reportImagesBringFailed(String names) {
     return 'Diese Bilder wurden nicht geändert und liegen wie zuvor gespeichert: $names';
   }
@@ -45217,7 +45266,66 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportLayoutBands => 'Bänder';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'Das Layout ist nicht lesbar: Bei „$place“ ist ein Attribut unbekannt, fehlt oder hat einen falschen Wert.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'Das Layout ist nicht lesbar: „$place“ darf darin nur einmal stehen.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'Das Layout ist nicht lesbar: „$place“ ist kein Element eines Layouts.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'Das Layout ist nicht lesbar: Der Platzhalter oder die Bedingung „$place“ stimmt nicht.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'Das Layout ist nicht lesbar: Dieser Text steht außerhalb jedes Elements und würde nicht gedruckt: „$place“.';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'Das Layout ist nicht lesbar: Sein XML stimmt nicht bei „$place“.';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'Die Datei enthält kein Layout. Sie beginnt mit „$place“.';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'Das Layout kann nicht gedruckt werden: „$place“ ist höher als eine Seite.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'Das Layout ist nicht lesbar: „$place“ ist keine Länge. Verwenden Sie mm, cm, px, pt oder %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'Das Layout ist nicht lesbar: Die Version „$place“ ist hier nicht bekannt. Aktualisieren Sie DesKilo und importieren Sie die Datei noch einmal.';
+  }
+
+  @override
   String get reportLayoutExport => 'XML exportieren';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'Diese Datei ist das Layout für $language. Dort importieren?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'Das Layout, das dort steht, wird ersetzt. Rückgängig holt es zurück.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';
@@ -45230,10 +45338,25 @@ class AppLocalizationsDe extends AppLocalizations {
       'Layout importiert. Zum Behalten speichern.';
 
   @override
-  String get reportLayoutPreview => 'Seitenvorschau';
+  String get reportLayoutInherited =>
+      'Diese Sprache hat kein eigenes Layout: Gedruckt wird das Layout der Standardsprache.';
 
   @override
   String get reportLayoutRemove => 'Layout entfernen (Bänder)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'Dieses Dokument wird dann ohne dieses Layout gedruckt. Rückgängig holt es zurück.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Entfernen';
+
+  @override
+  String get reportLayoutRemoveTitle => 'Layout entfernen?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'Das Layout dieses Dokuments wird ersetzt. Rückgängig holt es zurück.';
 
   @override
   String get reportLayoutSubtitle =>

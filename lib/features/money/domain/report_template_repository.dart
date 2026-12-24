@@ -29,7 +29,9 @@ abstract interface class ReportTemplateRepository {
   /// without downloading them. A name with no size is left out.
   Future<Map<String, int>> reportImageWeights(String workspaceId);
 
-  /// Owner-only (bucket RLS): add or replace a library image.
+  /// Adds or replaces a library image: for the owner and for who may design the
+  /// documents (the bucket's own rules). Anybody else is refused with a
+  /// `ReportImageFailure` of the kind `forbidden`.
   Future<void> uploadReportImage(
     String workspaceId, {
     required String name,

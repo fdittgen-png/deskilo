@@ -94,11 +94,11 @@ class ReportDesignDropZone extends StatelessWidget {
   );
 }
 
-/// Asks for a design file and returns its bands, or null when the pick
-/// was cancelled or the file was refused (the reason is shown). A file
+/// Asks for a design file and returns what it says: its bands and the
+/// language they are for. Null when the pick was cancelled or the file was refused (the reason is shown). A file
 /// already in hand ([dropped], #3818) skips the picker and meets the
 /// same checks.
-Future<ReportBands?> importReportDesign(
+Future<ReportDesignFile?> importReportDesign(
   BuildContext context,
   WidgetRef ref, {
   required ReportKind kind,
@@ -115,12 +115,11 @@ Future<ReportBands?> importReportDesign(
       await contentOrSay(context, readPickedText(file, maxBytes: maxBytes));
   if (content == null || !context.mounted) return null;
   try {
-    final design = parseReportDesignFile(
+    return parseReportDesignFile(
       content,
       expectedKind: kind,
       reminderLevels: reminderLevels,
     );
-    return design.bands;
   } on ReportDesignException catch (e, st) {
     TraceLogger.instance.error(
         'money', 'report design import rejected: ${e.detail}',
@@ -148,6 +147,8 @@ String reportDesignErrorText(
         l10n.reportDesignErrorWrongKind,
       ReportDesignError.invalidDesign =>
         l10n.reportDesignErrorInvalidDesign,
+      ReportDesignError.takesNoLayout =>
+        l10n.reportDesignErrorTakesNoLayout,
     };
 
 /// The pair of actions, so the designer carries three lines rather than

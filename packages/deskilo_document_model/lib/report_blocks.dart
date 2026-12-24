@@ -151,6 +151,7 @@ class RenderedReport {
     this.continuation = const [],
     this.numberFirstPage = false,
     this.paper = Paper.a4,
+    this.behind,
   });
 
   final List<ReportBlock> header;
@@ -169,6 +170,14 @@ class RenderedReport {
   /// #3852 — the paper the report is printed on.
   final Paper paper;
 
+  /// Makes the same document from the design that stands behind this one, for
+  /// a page that has no room for this one; null when nothing stands behind it.
+  final RenderedReport Function()? behind;
+
+  /// This report with [behind] for the document that stands behind it.
+  RenderedReport backedBy(RenderedReport Function() behind) =>
+      _with(numberFirstPage: numberFirstPage, paper: paper, behind: behind);
+
   /// This report with page 1 numbered or not, as the host resolved it.
   RenderedReport withNumberFirstPage(bool numbered) =>
       numbered == numberFirstPage
@@ -180,7 +189,12 @@ class RenderedReport {
       ? this
       : _with(numberFirstPage: numberFirstPage, paper: on);
 
-  RenderedReport _with({required bool numberFirstPage, required Paper paper}) =>
+  /// A copy with these page settings; [behind] is kept unless it is given.
+  RenderedReport _with({
+    required bool numberFirstPage,
+    required Paper paper,
+    RenderedReport Function()? behind,
+  }) =>
       RenderedReport(
         header: header,
         body: body,
@@ -188,6 +202,7 @@ class RenderedReport {
         continuation: continuation,
         numberFirstPage: numberFirstPage,
         paper: paper,
+        behind: behind ?? this.behind,
       );
 }
 

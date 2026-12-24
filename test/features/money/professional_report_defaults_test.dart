@@ -76,6 +76,7 @@ void main() {
           template: InvoicePdfTemplate.empty,
           kindId: 'invoice',
           letterStandard: true,
+          l10n: englishL10n,
           countryCode: country,
         );
         expect(xml, contains('<recipient window="$side"/>'));
@@ -85,6 +86,7 @@ void main() {
           template: const InvoicePdfTemplate(addressWindow: AddressWindow.left),
           kindId: 'invoice',
           letterStandard: true,
+          l10n: englishL10n,
         ),
         contains('<recipient window="din"/>'),
       );
@@ -94,6 +96,7 @@ void main() {
           template: custom,
           kindId: 'invoice',
           letterStandard: true,
+          l10n: englishL10n,
           countryCode: 'DE',
         ),
         'owner layout',
@@ -114,6 +117,7 @@ void main() {
           template: InvoicePdfTemplate.empty,
           kindId: 'invoice',
           letterStandard: true,
+          l10n: englishL10n,
           countryCode: country,
         )!;
         final bytes = await buildLayoutPdf(

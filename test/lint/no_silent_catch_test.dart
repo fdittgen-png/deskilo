@@ -161,7 +161,7 @@ const _exemptCeiling = <String, int>{
   'features/help': 2,
   'features/mcp': 6,
   'features/me': 9,
-  'features/money': 26, // #4645 the books' writes answer through one helper
+  'features/money': 25, // #4645 the books' writes answer through one helper
   'features/reservations': 8,
   'features/workspace': 32,
   'packages/deskilo_task_recording': 1,
