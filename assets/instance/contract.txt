@@ -7158,7 +7158,7 @@ routine public.session_room_hire_late_open(p_reservation_id uuid, p_me uuid) -> 
 routine public.session_room_hire_line_unit(p_unit text) -> jsonb | function | invoker | immutable | exec:service_role | body:f7cbfd338339
 routine public.session_room_hire_on(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:75e28557c067
 routine public.session_room_hire_quote_v1(p_workspace_id uuid, p_room_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_practitioner_id uuid, p_reservation_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0fcfafcca35c
-routine public.session_room_hire_reads(p_workspace_id uuid, p_practitioner_id uuid, p_at timestamp with time zone) -> boolean | function | definer | stable | exec:service_role | body:a1d6226c99ab
+routine public.session_room_hire_reads(p_workspace_id uuid, p_practitioner_id uuid, p_at timestamp with time zone) -> boolean | function | definer | stable | exec:service_role | body:a5f9cb86bdde
 routine public.session_room_hire_service(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:52d323fee611
 routine public.session_room_hire_service_check() -> trigger | function | definer | volatile | exec:service_role | body:4116bb9e7002
 routine public.session_room_hire_terms(p_workspace_id uuid, p_room_id uuid, p_purpose text, p_practitioner_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone) -> jsonb | function | definer | stable | exec:service_role | body:4f85c4121cb5

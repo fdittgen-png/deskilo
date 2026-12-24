@@ -248,7 +248,7 @@ $fn$;
 revoke execute on function public.session_teacher_moved(uuid, uuid) from public, anon, authenticated;
 
 -- A teacher reads what a room costs them: of a reservation made at [p_at] by the same rule.
-create function public.session_room_hire_reads(p_workspace_id uuid, p_practitioner_id uuid, p_at timestamptz)
+create function public.session_room_hire_reads(p_workspace_id uuid, p_practitioner_id uuid, p_at timestamptz default '-infinity')
 returns boolean language sql stable security definer set search_path = public as $fn$
   select not public.mcp_is_delegated()
      and (public.has_permission(p_workspace_id, 'viewFinances')
