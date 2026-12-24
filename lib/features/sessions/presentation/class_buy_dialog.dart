@@ -13,7 +13,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/backend/write_may_be_saved.dart';
 import '../../../core/codes/dk_code.dart';
-import '../../../core/data/app_failure_from.dart' show staysUnknown;
 import '../../../core/i18n/app_format.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -104,7 +103,7 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
     if (!mounted) return;
     setState(() {
       busy = false;
-      if (buys) unanswered = failure != null && (writeMayBeSaved(failure) || staysUnknown(failure, earlier: unanswered));
+      if (buys) unanswered = failure != null && writeMayBeSaved(failure, earlier: unanswered);
       if (failure == null) return;
       problem = buys && unanswered ? context.l10n.sessionBookingLost : refusal(failure);
       if (buys && !unanswered) request = newRequestId();

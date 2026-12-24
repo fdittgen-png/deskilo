@@ -5,6 +5,7 @@
 // refusal, which made nothing, is followed by a new request.
 import 'dart:async';
 
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/sessions/presentation/class_buy_dialog.dart';
@@ -104,7 +105,7 @@ void main() {
   });
 
   testWidgets('after a refusal the next purchase is a new request, and another pass can be chosen', (tester) async {
-    final shop = _Shop([const PostgrestException(message: 'full', code: 'P0001')]);
+    final shop = _Shop([const PostgrestException(message: 'full', code: PgCode.raiseException)]);
     await _open(tester, shop);
     await _buy(tester);
     expect(_key('class-buy-problem'), findsOneWidget);

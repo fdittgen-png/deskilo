@@ -6,6 +6,7 @@
 // to read again, and nothing is written to a page before the server answered.
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
@@ -13,6 +14,7 @@ import 'realtime_wiring.dart';
 
 /// How long a form stays open for the reads behind it. After that the form
 /// closes, and the page shows that it is still reading.
+@visibleForTesting
 const savedReadsWait = Duration(seconds: 2);
 
 /// Repeats every read the registry names for [tables], which this app has just
@@ -33,7 +35,10 @@ class SavedTables {
   final ProviderContainer _container;
 
   /// As [savedTo], and it ends after [savedReadsWait] at the latest.
-  Future<void> readAgain() => _readAgain(_container, tables).timeout(savedReadsWait, onTimeout: () {});
+  Future<void> readAgain() => refresh().timeout(savedReadsWait, onTimeout: () {});
+
+  /// As [savedTo], for whoever does not wait for a form to close.
+  Future<void> refresh() => _readAgain(_container, tables);
 }
 
 Future<void> _readAgain(ProviderContainer container, Iterable<String> tables) {
