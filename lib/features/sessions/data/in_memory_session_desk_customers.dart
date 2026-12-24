@@ -7,13 +7,16 @@ import '../domain/session_clients.dart';
 import '../domain/session_desk_customers.dart';
 import '../domain/session_roster.dart';
 
+/// A practitioner's own people, by member id with their names, and whether they teach a session.
+typedef OwnClients = ({Map<String, String> people, bool Function(String sessionId) teaches});
+
 /// Answers the desk's customers it was given, in the server's order (by name).
 class InMemoryDeskCustomers implements DeskCustomersPort {
   /// [answer] is what the reader is given: the desk's scope with every figure, or a practitioner's own clients.
   /// [bookings] are each customer's bookings by member id, the latest first.
   /// [made] are the clients made at the desk since, and [rosters] the classes whose places count: a visit from the
   /// check-in on, never from the booking.
-  InMemoryDeskCustomers(this.answer, {this.bookings = const {}, this.made, this.rosters, this.sold});
+  InMemoryDeskCustomers(this.answer, {this.bookings = const {}, this.made, this.rosters, this.sold, this.own});
 
   final DeskCustomers answer;
   final Map<String, List<DeskCustomerBooking>> bookings;
@@ -24,21 +27,60 @@ class InMemoryDeskCustomers implements DeskCustomersPort {
   /// What a customer was sold or granted since, by member id.
   final List<DeskHolding> Function(String memberId)? sold;
 
-  /// The classes [memberId] has a place in, the latest first.
-  List<(SessionRoster, RosterPlace)> _placesOf(String memberId) => [
+  /// The reader's own people in a business, null for a reader of every customer. It refuses who may read none.
+  final Future<OwnClients?> Function(String workspaceId)? own;
+
+  /// The classes [memberId] has a place in, the latest first; only those [where] accepts.
+  List<(SessionRoster, RosterPlace)> _placesOf(String memberId, {bool Function(String sessionId)? where}) => [
     for (final s in rosters?.call() ?? const <SessionRoster>[])
-      for (final p in s.places)
+      if (where == null || where(s.sessionId)) for (final p in s.places)
         if (p.memberId == memberId) (s, p),
   ]..sort((a, b) => b.$1.startsAt.compareTo(a.$1.startsAt));
 
-  /// The start of the last class [memberId] was checked in to; [known] when none is later.
-  DateTime? _lastVisit(String memberId, DateTime? known) {
-    final came = _placesOf(memberId).where((e) => e.$2.state == RosterPlaceState.attended).firstOrNull?.$1.startsAt;
+  /// The start of the last class [memberId] was checked in to, of those [where] accepts; [known] when none is later.
+  DateTime? _lastVisit(String memberId, DateTime? known, {bool Function(String sessionId)? where}) {
+    final came = _placesOf(memberId, where: where).where((e) => e.$2.state == RosterPlaceState.attended).firstOrNull?.$1.startsAt;
     return came == null || (known != null && known.isAfter(came)) ? known : came;
   }
 
   @override
-  Future<DeskCustomers> read(String workspaceId) async => DeskCustomers(
+  Future<DeskCustomers> read(String workspaceId) async => switch (await own?.call(workspaceId)) {
+    final mine? => _ownOf(mine),
+    null => _every(),
+  };
+
+  /// The people of [mine] with the last visit to the reader, and no figure: an absent one, never a zero.
+  DeskCustomers _ownOf(OwnClients mine) {
+    final known = {for (final c in answer.customers) c.memberId: c};
+    return DeskCustomers(
+      scope: DeskCustomerScope.own,
+      customers: [
+        for (final MapEntry(key: id, value: name) in mine.people.entries)
+          DeskCustomer(
+            memberId: id,
+            name: known[id]?.name ?? name,
+            hasAccount: known[id]?.hasAccount ?? false,
+            lastVisit: _lastVisit(id, known[id]?.lastVisit, where: mine.teaches),
+          ),
+      ]..sort((a, b) => compareNames(a.name, b.name)),
+    );
+  }
+
+  /// The people with a place on the rosters who are neither among the customers given nor made at the desk.
+  Map<String, String> _onlyBooked() {
+    final known = {
+      for (final c in answer.customers) c.memberId,
+      for (final c in made?.call() ?? const <SessionClient>[]) c.memberId,
+    };
+    return {
+      for (final s in rosters?.call() ?? const <SessionRoster>[])
+        for (final p in s.places)
+          if (!known.contains(p.memberId)) p.memberId: p.person,
+    };
+  }
+
+  /// Every customer with every figure.
+  DeskCustomers _every() => DeskCustomers(
     scope: answer.scope,
     complete: answer.complete,
     customers: [
@@ -65,13 +107,24 @@ class InMemoryDeskCustomers implements DeskCustomersPort {
           lateCancellations: 0,
           noShows: 0,
         ),
+      for (final MapEntry(key: id, value: name) in _onlyBooked().entries)
+        DeskCustomer(
+          memberId: id,
+          name: name,
+          lastVisit: _lastVisit(id, null),
+          holdings: sold?.call(id) ?? const [],
+          lateCancellations: 0,
+          noShows: _placesOf(id).where((e) => e.$2.state == RosterPlaceState.noShow).length,
+        ),
     ]..sort((a, b) => compareNames(a.name, b.name)),
   );
 
   @override
   Future<List<DeskCustomerBooking>> bookingsOf(String workspaceId, String memberId) async =>
-      bookings[memberId] ??
-      [
+      // the rows are for whoever reads every customer
+      await own?.call(workspaceId) != null
+      ? const []
+      : bookings[memberId] ?? [
         for (final (s, p) in _placesOf(memberId))
           DeskCustomerBooking(id: p.bookingId, startsAt: s.startsAt, service: s.service, state: p.state),
       ];
