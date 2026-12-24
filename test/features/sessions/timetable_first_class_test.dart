@@ -10,6 +10,7 @@ import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/domain/first_class.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
+import 'package:deskilo/features/sessions/presentation/session_timetable_day_field.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -205,6 +206,17 @@ void main() {
       // a narrower page shows a day at a time, and this is not its day
       if (size.width > 1000) expect(find.textContaining('No room yet'), findsWidgets, reason: 'the board says it has none');
       expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final (width, height) in const [(390.0, 844.0), (768.0, 1024.0), (1440.0, 1000.0)]) {
+    testWidgets('all seven days stand in the form at once (${width.toInt()})', (tester) async {
+      await _open(tester, size: Size(width, height));
+      final form = tester.getRect(find.byType(TimetableDayField));
+      for (var day = DateTime.monday; day <= DateTime.sunday; day++) {
+        final chip = tester.getRect(_key('session-timetable-day-$day'));
+        expect(chip.left >= form.left - 1 && chip.right <= form.right + 1, isTrue, reason: 'day $day: $chip in $form');
+      }
     });
   }
 
