@@ -524,14 +524,24 @@ Abre el espacio y quiere ver primero lo que le espera, y después las cifras que
 
 1. Abra [Resumen](https://fdittgen-png.github.io/deskilo/#/workspace-overview).
 2. Lea **Pendiente**: lo que le espera, y una línea que cuenta las solicitudes que nadie ha decidido todavía en el espacio. «Nada le espera» significa que no hay nada.
-3. Lea **Indicadores clave**, agrupados en **Capacidad**, **Ventas**, **Compras**, **Tesorería** y **Personas**. Toque un mosaico para abrir el lugar de donde viene su cifra.
-4. Toque **Personalizar** para fijar los mosaicos que quiera, en su orden.
-5. Toque **Todos los indicadores** para la página de análisis completa.
+3. Lea **Indicadores clave**: las cuatro cifras que más dicen de su tipo de negocio van primero. Toque un mosaico para abrir el lugar de donde viene su cifra.
+4. Toque **Más cifras** para ver las demás, agrupadas en **Capacidad**, **Ventas**, **Compras**, **Tesorería** y **Personas**.
+5. Toque **Personalizar** para fijar los mosaicos que quiera, en su orden.
+6. Toque **Todos los indicadores** para la página de análisis completa.
 
 **Conviene saber**
 
 - En un negocio sin lugares, la página empieza por **Su negocio**: **Facturar a un cliente**, **Presupuestos**, **Clientes**, **Facturas** y **Me**, cada uno solo cuando su función está activada y su rol puede usarla.
 - Solo ve las cifras que su rol puede leer. Una cifra que no se pudo leer lo dice y ofrece **Reintentar**; una que el espacio no puede conocer muestra **No disponible**. Ninguna de las dos es nunca cero.
+- Las cuatro primeras dependen del tipo de negocio elegido:
+  - Estudio: **Plazas reservadas en los próximos días**, **Bonos que terminan pronto**, **Facturado**, **Pendiente de cobro**.
+  - Consulta y salón: **Próximas citas**, **Pendiente de cobro**, **Facturado**, **Por pagar**.
+  - Tienda: **Ventas de hoy**, **Artículos por reponer**, **Por pagar**, **Pendiente de cobro**.
+  - Profesional independiente y empresa de servicios: **Facturado**, **Pendiente de cobro**, **Presupuestos abiertos**, **Por pagar**.
+  - Espacio de coworking, y negocio sin tipo elegido: **Ocupación de puestos**, **Membresías activas**, **Facturado**, **Pendiente de cobro**.
+- Una cifra cuya función está desactivada, que su rol no puede leer o que no tiene respuesta no está entre las cuatro: la siguiente de su tipo de negocio ocupa su lugar. La que no tiene respuesta está en **Más cifras** y dice por qué.
+- Los mosaicos que usted fija van antes de las cuatro, y cada uno aparece ahí una sola vez.
+- Cómo se cuenta una cifra se lee en la página de análisis, en **Cómo se cuenta**.
 - **Membresías activas** cuenta las personas activas con un plan superior a 0 o una membresía del estudio en curso, cada una una vez; el número de personas activas figura debajo. **Cobros vencidos** deja fuera las facturas sin vencimiento probado o en espera y las cuenta aparte. Ambas son cifras de hoy: no se guarda historial.
 - **Entradas en el banco** y **Salidas del banco** suman las cuentas de una misma moneda. Con varias cuentas, los traspasos entre sus propias cuentas quedan fuera, y el mosaico lo dice. Dos monedas figuran en dos líneas y nunca se suman. **Parcial** significa que algunos días no tienen extracto.
 - **Plazas reservadas, próximos 7 días** cuenta las plazas ocupadas de las clases desde hoy, sin las clases canceladas ni las citas. **Bonos que terminan pronto** cuenta los bonos en curso a los que les quedan pocas clases o pocos días; el mosaico dice cuántos. Cada una abre su lista y solo está si su rol puede abrir esa lista y la función está activada.
@@ -3800,6 +3810,8 @@ Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra 
 **Del presupuesto aceptado a la factura pagada.** La página de un presupuesto y la de un pedido ofrecen el paso siguiente en su botón relleno y, al lado, otro paso que usted puede dar. Un presupuesto enviado ofrece **Registrar la respuesta**. Un presupuesto aceptado con bienes ofrece **Crear el pedido** mientras los pedidos de venta estén activados, con **Facturar este presupuesto** al lado; uno solo de servicios ofrece primero **Facturar este presupuesto**. Un pedido confirmado con bienes pendientes ofrece, por ejemplo, **Entregar · quedan 12 de 20**, con **Facturar este pedido** al lado; cuando no queda nada, o si es solo de servicios, ofrece **Facturar este pedido**. Un pedido facturado y entregado ofrece **Abrir la factura**. Quien no puede emitir facturas no encuentra botón para estos pasos: la página nombra el siguiente y dice quién puede darlo.
 
 **Cuando falta mercancía.** Cuando un pedido pide más de lo que tiene, su página muestra la tarjeta **Aún necesario** bajo las líneas, también en un borrador: lo ve antes de confirmar. Para cada línea a la que le falta algo dice cuánto queda por entregar y cuánto de eso está en existencias o en camino, por ejemplo **Faltan todavía 8 de 12: 4 en existencias**. Lo prometido a otros pedidos se descuenta primero. Quien puede comprar ve además, para cada proveedor registrado en el artículo, cuánto hay que comprar, por cuánto y el día en que llegaría frente al día deseado; en los demás dice cuánto cuestan de más o de menos que el primero y cuántos días antes o después llegan. Elija uno por línea y pulse **Crear borrador de pedido**: se crea un borrador por cada proveedor elegido, no se pide ni se envía nada, y desde entonces la tarjeta dice lo que ya está en un borrador. Quien no puede comprar lee solo las cantidades, sin proveedor ni precio. No se reserva nada, y el pedido se puede confirmar igualmente. La tarjeta es para quien puede ver las existencias o comprar, mientras **Existencias: artículos, ubicaciones, entregas, movimientos** está activado; para crear el borrador hacen falta además **Pedir a los proveedores** y **Puntos de reposición**.
+
+**Lo que dejaría un presupuesto o un pedido.** Quien puede ver los costes encuentra una línea cerrada **Margen estimado** en la página de un presupuesto y de un pedido que vende mercancía. Cerrada no muestra ninguna cifra, y vuelve a estar cerrada cada vez que abre la página, porque un cliente puede estar a su lado. Abierta dice por ejemplo **252,00 €, 46,7 % de la venta neta**, y debajo la venta neta, lo que sale de sus existencias y a qué coste, lo que ya se entregó y lo que queda por comprar al proveedor preferido. El transporte, la mano de obra y los impuestos no están incluidos. Cuando falta un coste dice **Incompleto** y nombra la mercancía; entonces no da ni suma ni porcentaje. Registre el coste en la recepción o un precio en el artículo del proveedor, y la línea queda completa. Nunca se imprime ni se envía, y quien no puede ver los costes no la encuentra.
 
 **Entregar y luego facturar.** El formulario de entrega empieza con el día y el lugar de donde salen los bienes, por ejemplo **Hoy · desde MAIN**: una entrega se hace hoy, desde el lugar desde el que vende su negocio (un ajuste del espacio). Cuando todo ha salido, los bienes figuran bajo **Entregado** en lugar de **Por entregar**. Puede facturar primero: **Comprobar la factura** dice entonces bajo el total acordado lo que aún no ha salido, por ejemplo **126 de 126 aún por entregar**. No se lo impide.
 
@@ -9064,6 +9076,8 @@ Observa cómo rinde el espacio.
 - Solo ve los análisis que tiene permiso para leer.
 - Cobrado son los pagos conciliados con facturas. No es un beneficio: en la cifra no entra ningún coste.
 - El periodo actual es parcial; sus cifras todavía cambian.
+- Debajo de una cifra hay como máximo una línea: la que cambia su significado, por ejemplo que el periodo no ha terminado o que algo no se cuenta.
+- **Cómo se cuenta**, al final de la página, abre todo lo demás: primero, una sola vez, lo que las cifras tienen en común, y después las notas propias de cada cifra bajo su nombre. El PDF imprime las notas junto a cada cifra.
 
 **Véase también:** [La pantalla de Facturación](#la-pantalla-de-facturación)
 

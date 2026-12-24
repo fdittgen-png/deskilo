@@ -2,8 +2,8 @@
 
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 
-import '../../../features/money/domain/purchase.dart';
 import '../data/purchase_repository.dart';
+import 'purchasing/demo_purchasing_domain.dart';
 
 /// A bill sent by another Demo member, available for the approval journey.
 void seedDemoPurchaseApproval(

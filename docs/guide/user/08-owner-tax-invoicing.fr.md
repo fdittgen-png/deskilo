@@ -1643,6 +1643,8 @@ Vous regardez comment l'espace se porte.
 - Vous ne voyez que les analyses que vous avez le droit de lire.
 - « Encaissé » désigne les paiements rapprochés des factures. Ce n'est pas un bénéfice : aucun coût n'entre dans le chiffre.
 - La période en cours est partielle ; ses chiffres changent encore.
+- Sous un chiffre se trouve au plus une ligne : celle qui en change le sens, par exemple que la période n'est pas terminée ou que quelque chose n'est pas compté.
+- **Comment c'est compté**, à la fin de la page, ouvre tout le reste : d'abord, une seule fois, ce que les chiffres ont en commun, puis les remarques propres à chaque chiffre sous son nom. Le PDF imprime les remarques avec chaque chiffre.
 
 **Voir aussi:** [L'écran Facturation](help:user.invoicing.hub)
 

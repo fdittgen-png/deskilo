@@ -524,14 +524,24 @@ Vous ouvrez l'espace et voulez voir d'abord ce qui vous attend, puis les chiffre
 
 1. Ouvrez [Vue d'ensemble](https://fdittgen-png.github.io/deskilo/#/workspace-overview).
 2. Lisez **À traiter** : ce qui vous attend, et une ligne qui compte les demandes que personne n'a encore décidées dans l'espace. « Rien ne vous attend » signifie qu'il n'y a rien.
-3. Lisez **Indicateurs clés**, groupés en **Capacité**, **Ventes**, **Achats**, **Trésorerie** et **Personnes**. Touchez une tuile pour ouvrir l'endroit d'où vient son chiffre.
-4. Touchez **Personnaliser** pour épingler les tuiles que vous voulez, dans votre ordre.
-5. Touchez **Tous les indicateurs** pour la page d'analyse complète.
+3. Lisez **Indicateurs clés** : les quatre chiffres qui en disent le plus sur votre type d'activité viennent en premier. Touchez une tuile pour ouvrir l'endroit d'où vient son chiffre.
+4. Touchez **Autres chiffres** pour les autres, groupés en **Capacité**, **Ventes**, **Achats**, **Trésorerie** et **Personnes**.
+5. Touchez **Personnaliser** pour épingler les tuiles que vous voulez, dans votre ordre.
+6. Touchez **Tous les indicateurs** pour la page d'analyse complète.
 
 **Bon à savoir**
 
 - Dans une activité sans lieux, la page commence par **Votre activité** : **Facturer un client**, **Devis**, **Clients**, **Factures** et **Me**, chacun seulement quand sa fonction est activée et que votre rôle peut l’utiliser.
 - Vous ne voyez que les chiffres que votre rôle peut lire. Un chiffre qui n'a pas pu être lu le dit et propose **Réessayer** ; un chiffre que l'espace ne peut pas connaître affiche **Non disponible**. Aucun des deux n'est jamais zéro.
+- Les quatre premiers dépendent du type d'activité choisi :
+  - Studio : **Places réservées ces prochains jours**, **Cartes bientôt terminées**, **Facturé**, **Reste à encaisser**.
+  - Cabinet et salon : **Rendez-vous à venir**, **Reste à encaisser**, **Facturé**, **À payer**.
+  - Commerce : **Ventes du jour**, **Articles à recommander**, **À payer**, **Reste à encaisser**.
+  - Indépendant·e et entreprise de services : **Facturé**, **Reste à encaisser**, **Devis en attente**, **À payer**.
+  - Espace de coworking, et activité sans type choisi : **Occupation des places**, **Adhésions actives**, **Facturé**, **Reste à encaisser**.
+- Un chiffre dont la fonction est désactivée, que votre rôle ne peut pas lire ou qui n'a pas de réponse ne fait pas partie des quatre : le suivant pour votre type d'activité prend sa place. Celui qui n'a pas de réponse se trouve sous **Autres chiffres** et dit pourquoi.
+- Les tuiles que vous épinglez viennent avant les quatre, et chacune n'y figure qu'une fois.
+- La façon dont un chiffre est compté se lit sur la page d'analyse, sous **Comment c'est compté**.
 - **Adhésions actives** compte les personnes actives qui ont une formule supérieure à 0 ou un abonnement du studio en cours, chacune une fois ; le nombre de personnes actives figure en dessous. **Créances échues** laisse de côté les factures sans échéance prouvée ou en attente, et les compte à part. Ce sont des chiffres du jour : aucun historique n'est conservé.
 - **Entrées en banque** et **Sorties de banque** additionnent les comptes d'une même devise. Avec plusieurs comptes, les virements entre vos propres comptes sont exclus, et la tuile le dit. Deux devises figurent sur deux lignes et ne sont jamais additionnées. **Partiel** signifie que certains jours n'ont pas de relevé.
 - **Places réservées, 7 prochains jours** compte les places prises des cours à partir d'aujourd'hui, sans les cours annulés ni les rendez-vous. **Cartes bientôt terminées** compte les cartes en cours auxquelles il reste peu de cours ou peu de jours ; la tuile dit combien. Chacun ouvre sa liste et n'est là que si votre rôle peut ouvrir cette liste et si la fonction est activée.
@@ -3800,6 +3810,8 @@ Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouv
 **Du devis accepté à la facture payée.** La page d'un devis et d'une commande propose l'étape suivante sur son bouton plein, et à côté une autre étape possible. Un devis envoyé propose **Enregistrer la réponse**. Un devis accepté avec des biens propose **Créer la commande** tant que les commandes clients sont activées, avec **Facturer ce devis** à côté ; un devis de services seuls propose d'abord **Facturer ce devis**. Une commande confirmée dont il reste des biens à livrer propose par exemple **Livrer · reste 12 sur 20**, avec **Facturer cette commande** à côté ; quand il ne reste rien, ou pour des services seuls, elle propose **Facturer cette commande**. Une commande facturée et livrée propose **Ouvrir la facture**. Qui ne peut pas émettre de factures ne trouve pas de bouton pour ces étapes : la page nomme la suivante et dit qui peut la faire.
 
 **Quand il manque de la marchandise.** Quand une commande demande plus que ce que vous avez, sa page affiche la carte **Encore nécessaire** sous les lignes, aussi sur un brouillon : vous le voyez avant de confirmer. Pour chaque ligne à laquelle il manque quelque chose, elle dit ce qu'il reste à livrer et combien en est en stock ou en route, par exemple **Il manque encore 8 sur 12 : 4 en stock**. Ce qui est promis à d'autres commandes est déduit d'abord. Qui peut acheter voit aussi, pour chaque fournisseur enregistré sur l'article, la quantité à acheter, son prix et le jour où elle arriverait par rapport au jour souhaité ; pour les autres, la carte dit ce qu'ils coûtent de plus ou de moins que le premier et combien de jours plus tôt ou plus tard ils livrent. Choisissez-en un par ligne et appuyez sur **Créer un brouillon de commande** : un brouillon est créé par fournisseur choisi, rien n'est commandé ni envoyé, et la carte dit ensuite ce qui figure déjà dans un brouillon. Qui ne peut pas acheter ne lit que les quantités, sans fournisseur ni prix. Rien n'est réservé, et la commande peut être confirmée malgré tout. La carte est destinée à qui peut voir le stock ou acheter, quand **Stock : articles, emplacements, livraisons, mouvements** est activé ; créer le brouillon demande aussi **Commander auprès des fournisseurs** et **Seuils de réapprovisionnement**.
+
+**Ce qu'un devis ou une commande rapporterait.** Qui peut voir les coûts trouve une ligne fermée **Marge estimée** sur la page d'un devis et d'une commande qui vend de la marchandise. Fermée, elle ne montre aucun chiffre, et elle est de nouveau fermée à chaque ouverture de la page, car un client peut se trouver à côté de vous. Ouverte, elle dit par exemple **252,00 €, 46,7 % de la vente nette**, puis la vente nette, ce qui vient de votre stock et à quel coût, ce qui est déjà livré et ce qu'il reste à acheter au fournisseur préféré. Le transport, la main-d'œuvre et les taxes n'y sont pas. Quand un coût manque, elle dit **Incomplet** et nomme la marchandise ; elle ne donne alors ni somme ni pourcentage. Enregistrez le coût à la réception ou un prix sur l'article du fournisseur, et la ligne est complète. Elle n'est jamais imprimée ni envoyée, et qui ne peut pas voir les coûts ne la trouve pas.
 
 **Livrer, puis facturer.** Le formulaire de livraison commence par le jour et le lieu d'où partent les biens, par exemple **Aujourd’hui · depuis MAIN** : une livraison se fait aujourd'hui, depuis le lieu d'où votre entreprise vend (un paramètre de l'espace). Quand tout est parti, les biens figurent sous **Livré** au lieu de **À livrer**. Vous pouvez facturer d'abord : **Vérifier la facture** indique alors sous le total convenu ce qui n'est pas encore parti, par exemple **126 sur 126 encore à livrer**. Cela ne vous arrête pas.
 
@@ -9064,6 +9076,8 @@ Vous regardez comment l'espace se porte.
 - Vous ne voyez que les analyses que vous avez le droit de lire.
 - « Encaissé » désigne les paiements rapprochés des factures. Ce n'est pas un bénéfice : aucun coût n'entre dans le chiffre.
 - La période en cours est partielle ; ses chiffres changent encore.
+- Sous un chiffre se trouve au plus une ligne : celle qui en change le sens, par exemple que la période n'est pas terminée ou que quelque chose n'est pas compté.
+- **Comment c'est compté**, à la fin de la page, ouvre tout le reste : d'abord, une seule fois, ce que les chiffres ont en commun, puis les remarques propres à chaque chiffre sous son nom. Le PDF imprime les remarques avec chaque chiffre.
 
 **Voir aussi:** [L'écran Facturation](#lécran-facturation)
 

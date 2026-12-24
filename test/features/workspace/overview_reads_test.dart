@@ -34,6 +34,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/overview_more.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/unavailable_kpi_repository.dart';
 
@@ -59,6 +60,12 @@ const _functions = {
   'operations.pending_actions_current': 'kpi_pending_actions_current',
   'sessions.places_booked_ahead': 'kpi_class_places',
   'sessions.passes_ending': 'kpi_passes_ending',
+  'sales.open_receivables': 'kpi_open_receivables',
+  'sales.counter_today': 'kpi_counter_today',
+  'sales.open_quotes': 'kpi_open_quotes',
+  'purchases.open_payables': 'kpi_open_payables',
+  'sessions.appointments_ahead': 'kpi_appointments_ahead',
+  'stock.below_minimum': 'kpi_stock_below_minimum',
   'customers.payment_behaviour': 'kpi_customer_quality',
   'customers.dunning_load': 'kpi_customer_quality',
   'customers.credit_and_writeoff': 'kpi_customer_quality',
@@ -410,6 +417,7 @@ Future<_Server> _visit(WidgetTester tester, {required int months, bool refuseSer
     ],
   );
   await tester.pumpAndSettle();
+  await openMoreFigures(tester);
   expect(tester.takeException(), isNull);
   return server;
 }
@@ -505,7 +513,13 @@ void main() {
 
   testWidgets('a figure is shown before its series is asked for', (tester) async {
     final server = await _visit(tester, months: 13);
-    for (final f in _functions.values.toSet().difference({'kpi_seat_capacity'})) {
+    // what is only of today has no series
+    final ofToday = {for (final k in firstFigureKpis) _functions[k.id]};
+    for (final f in ofToday) {
+      expect(server.order.indexOf((f!, 'figure')), isNonNegative, reason: f);
+      expect(server.order.indexOf((f, 'series')), -1, reason: f);
+    }
+    for (final f in _functions.values.toSet().difference({'kpi_seat_capacity', ...ofToday})) {
       final figure = server.order.indexOf((f, 'figure'));
       final series = server.order.indexOf((f, 'series'));
       expect(figure, isNonNegative, reason: f);

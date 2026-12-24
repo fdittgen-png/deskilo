@@ -15,6 +15,7 @@
 // is about to restore. All of it belongs to the personal shell.
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show RouteInformation;
 import 'package:meta/meta.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -199,6 +200,19 @@ class ResumeKeeper {
   /// The start page the person had last. Standing there is no request: signing out on it keeps nothing to come back to
   /// (entry_resumption.dart).
   String? startPage;
+
+  /// The address the router read last; before the first, the one the app itself opens on.
+  RouteInformation? _address;
+
+  /// The app opens on [address], which nobody asked for.
+  void opens(RouteInformation address) => _address = address;
+
+  /// The router reads [address] (open_pages.dart). A new one says that somebody goes somewhere: a press, a link, the
+  /// browser's Back. The same one is read again when the window changes, and [reasking] brings one of the app's own.
+  void reads(RouteInformation address) {
+    if (!reasking && !identical(address, _address)) sentThere = false;
+    _address = address;
+  }
 
   /// The router arrived at [location].
   void arrive(Uri location) {

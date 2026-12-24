@@ -286,8 +286,8 @@ void main() {
       expect(k.netUnknownLines, 2);
       final m = salesMeasure(k, 'sales.revenue_by_kind');
       expect(
-        biModuleViews['sales.revenue_by_kind']!.notes(m, l10n, 'en'),
-        contains(l10n.biSalesNetUnknown(2)),
+        biModuleViews['sales.revenue_by_kind']!.note(m, l10n, 'en'),
+        l10n.biSalesNetUnknown(2),
       );
     });
 

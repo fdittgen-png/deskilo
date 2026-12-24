@@ -3,7 +3,6 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../../../features/money/domain/purchase.dart';
 import '../../time/calendar_days.dart';
 import '../data/einvoice_inbox_repository.dart';
 import '../data/purchase_repository.dart';
@@ -12,6 +11,7 @@ import 'demo_london_seed.dart';
 import 'demo_new_york_seed.dart';
 import 'demo_purchase_seed.dart';
 import 'demo_trade_city_seed.dart';
+import 'purchasing/demo_purchasing_domain.dart';
 
 DemoPurchasing cityPurchasing(
   DateTime now, {

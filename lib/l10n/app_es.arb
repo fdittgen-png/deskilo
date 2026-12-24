@@ -3352,6 +3352,7 @@
   "biGrainQuarter": "Trimestre",
   "biGroupBy": "Agrupar por",
   "biGroupNone": "Sin agrupar",
+  "biHowCounted": "Cómo se cuenta",
   "biIncompatible": "El servidor define ahora esta cifra de otra forma que la que conoce esta versión de la aplicación: actualice la aplicación para verla.",
   "biInvalidAddress": "Esta dirección pide un análisis que no existe; no se ha leído nada.",
   "biItemMethodAverage": "coste medio",
@@ -19806,6 +19807,9 @@
     "description": "#2583 C2 overview layout"
   },
   "overviewAllIndicators": "Todos los indicadores",
+  "overviewAppointmentsAhead": "{days, plural, one{Citas de hoy} other{Citas, próximos {days} días}}",
+  "overviewAppointmentsDefinition": "Las citas que tienen lugar hoy y los días siguientes. Una cancelada no cuenta.",
+  "overviewAppointmentsTitle": "Próximas citas",
   "overviewAttentionAll": "{count, plural, one{Todo ({count})} other{Todo ({count})}}",
   "overviewClassPlacesAhead": "Plazas reservadas, {days, plural, one{próximo {days} día} other{próximos {days} días}}",
   "overviewClassPlacesDefinition": "Las clases previstas {days, plural, one{del próximo {days} día} other{de los próximos {days} días}}, hoy incluido: cuántas de sus plazas están ocupadas. Las clases canceladas y las citas no cuentan.",
@@ -19828,6 +19832,8 @@
   "@overviewCopyTo": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewCounterToday": "Ventas de hoy",
+  "overviewCounterTodayDefinition": "Las ventas terminadas hoy en la caja. Una corrección no es una venta.",
   "overviewCurrentState": "Cifra de hoy: no se guarda historial para un periodo pasado.",
   "overviewCustomize": "Personalizar",
   "@overviewCustomize": {
@@ -19863,6 +19869,7 @@
     "description": "#2583 C2 overview layout"
   },
   "overviewMembershipsDefinition": "Las personas activas con un plan superior a 0 o una membresía del estudio en curso, cada una contada una vez. Quien está en pausa o se ha ido no cuenta, ni tampoco una membresía que no ha empezado o que ha terminado. El número de personas de al lado incluye a todas las que están activas.",
+  "overviewMoreFigures": "Más cifras",
   "overviewMoveEarlier": "Adelantar {title}",
   "@overviewMoveEarlier": {
     "description": "#2583 C2 overview layout",
@@ -19888,6 +19895,11 @@
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewOpenPayablesDefinition": "Lo que la empresa aún debe por sus compras, a proveedores y a su propia gente.",
+  "overviewOpenQuotes": "Presupuestos abiertos",
+  "overviewOpenQuotesDefinition": "Los presupuestos enviados que siguen siendo válidos y aún no tienen respuesta.",
+  "overviewOpenReceivables": "Pendiente de cobro",
+  "overviewOpenReceivablesDefinition": "Lo que los clientes deben hoy por todas las facturas abiertas, vencidas o no. Lo que usted devuelve no se incluye.",
   "overviewOverdueBasis": "{count, plural, one{1 factura vencida; {unknown} sin vencimiento probado y {held} en suspenso, aparte} other{{count} facturas vencidas; {unknown} sin vencimiento probado y {held} en suspenso, aparte}}",
   "overviewOverdueDefinition": "Lo que los miembros aún deben de facturas emitidas pasado su vencimiento probado, tras abonos, pagos parciales y pérdidas, según las reglas de recordatorio. Una factura sin vencimiento probado, o en suspenso, se cuenta aparte y no entra en el importe.",
   "overviewOverdueTitle": "Cobros vencidos",
@@ -19910,6 +19922,8 @@
   "overviewPlacesRooms": "Salas de reuniones",
   "overviewPlacesSeats": "Puestos",
   "overviewReadFailed": "No se pudo leer",
+  "overviewStockBelowMinimum": "Artículos por reponer",
+  "overviewStockBelowMinimumDefinition": "Los artículos que están en el nivel de pedido o por debajo de él.",
   "overviewThisMonth": "Este mes",
   "overviewTilePosition": "{title}, mosaico {position} de {count}",
   "@overviewTilePosition": {
@@ -26296,6 +26310,25 @@
   "salesAtOnceOfQuote": "Pedido, entrega de {lines, plural, one{{lines} línea} other{{lines} líneas}} hoy desde {place}, factura {total}",
   "salesAtOnceOrderMissing": "El pedido no se ha creado. {why}",
   "salesAtOnceWithVat": "{amount} IVA incl.",
+  "salesContributionDelivered": "Entregado: {quantity} a {each} = {total}",
+  "salesContributionGaps": "{count, plural, one{Incompleto: falta un coste o un precio en {count} línea.} other{Incompleto: falta un coste o un precio en {count} líneas.}}",
+  "salesContributionLineCurrencyFor": "{quantity}: coste en otra moneda",
+  "salesContributionLineNoCost": "Ningún coste registrado",
+  "salesContributionLineNoCostFor": "{quantity}: ningún coste registrado",
+  "salesContributionLineOpen": "Aún sin terminar",
+  "salesContributionLineUnit": "Una unidad no se puede convertir",
+  "salesContributionMissing": "Incompleto: no hay ningún coste registrado para {quantity} de {item}.",
+  "salesContributionMissingItem": "Incompleto: no hay ningún coste registrado para {item}.",
+  "salesContributionNet": "Venta neta {amount}",
+  "salesContributionNote": "Sin transporte, mano de obra ni impuestos. Solo lo lee quien puede ver los costes.",
+  "salesContributionOther": "{quantity} a {each} = {total}",
+  "salesContributionOtherCurrency": "Incompleto: el coste de {quantity} de {item} está en otra moneda.",
+  "salesContributionStock": "En existencias: {quantity} a {each} = {total}",
+  "salesContributionSum": "{amount}, {percent} de la venta neta",
+  "salesContributionSupplier": "Por comprar: {quantity} a {each} = {total}",
+  "salesContributionTitle": "Margen estimado",
+  "salesContributionUnfinished": "Incompleto: la línea {item} aún no está terminada.",
+  "salesContributionUnread": "Incompleto: una unidad de {item} no se puede convertir.",
   "salesGoOnEditing": "Seguir editando",
   "salesLinesStillToDeliver": "{left} de {ordered} líneas aún por entregar",
   "salesNextStepByOthers": "Siguiente paso: «{step}». Puede hacerlo quien esté autorizado a emitir facturas.",
