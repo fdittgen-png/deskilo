@@ -50,7 +50,9 @@ final _halfDayCountProvider = Provider.autoDispose<HalfDayCount?>((ref) {
 });
 
 /// What the bookings of the ask use, month by month in time order; null when there is nothing to say: a place that uses
-/// no half-days, an owner without a plan (they book freely), or anything the count needs that is not read.
+/// no half-days, an owner without a plan (they book freely), or anything the count needs that is not read. A booking is
+/// counted beside those of its own day, so a single day is read alone: the plan it is booked from holds it already. Only
+/// dates on several days read their month.
 final bookingUseProvider = Provider.autoDispose.family<List<BookingUse>?, BookingUseAsk>((ref, ask) {
   final count = ref.watch(_halfDayCountProvider);
   final seats = ref.watch(periodPlaceSeatsProvider).value;
@@ -70,7 +72,9 @@ final bookingUseProvider = Provider.autoDispose.family<List<BookingUse>?, Bookin
   var spent = 0;
   for (final MapEntry(key: period, value: windows) in byMonth.entries) {
     final month = ref.watch(memberStatementProvider(ask.memberId, period)).value;
-    final reservations = ref.watch(reservationsForMonthProvider(period)).value;
+    final days = {for (final window in windows) dayKeyOf(count.calendar.dateOf(window.start))};
+    final read = days.length == 1 ? reservationsForDayProvider(days.single) : reservationsForMonthProvider(period);
+    final reservations = ref.watch(read).value;
     if (month == null || reservations == null) return null;
     if (!month.hasPlan && member.actsAsOwner) return null;
     final held = <CountedBooking>[

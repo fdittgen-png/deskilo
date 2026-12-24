@@ -2,6 +2,7 @@
 // The booking decision names its resource, person and exact window before
 // ratings; mode changes are visible, and confirmation stays reachable.
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet_parts.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/place_feedback_bar.dart';
@@ -12,7 +13,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_credit_repository.dart';
+import '../../helpers/fake_reservation_repository.dart';
 import '../../helpers/screens/reserve_hub.dart';
+
+/// Counts how often bookings are asked for.
+class _CountedReads extends FakeReservationRepository {
+  int reads = 0;
+
+  @override
+  Future<List<Reservation>> fetchWindow(String workspaceId, {required DateTime from, required DateTime to}) {
+    reads++;
+    return super.fetchWindow(workspaceId, from: from, to: to);
+  }
+}
 
 void main() {
   // #3066 — the invariant: the Reserve button stays inside the screen, with
@@ -115,6 +128,16 @@ void main() {
     await openForInes(tester, carnet: 0, oneCatalogue: true);
     expect(find.text('Ines — 1 half-day beyond the plan'), findsOneWidget);
     expect(find.byKey(const ValueKey('booking-charge-context')), findsOneWidget);
+  });
+
+  testWidgets('the sheet asks for no booking: those of its day are on the plan already', (tester) async {
+    final repo = _CountedReads();
+    await pumpHub(tester, repo: repo, money: month(included: 46, used: 12));
+    final read = repo.reads;
+    await tester.tapAt(seatCenter(tester));
+    await tester.pumpAndSettle();
+    expect(find.text('Within the plan: 13 of 46 half-days used'), findsOneWidget);
+    expect(repo.reads, read);
   });
 
   testWidgets('From moved to 18:00 keeps the hour that was chosen', (tester) async {
