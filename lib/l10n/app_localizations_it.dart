@@ -48370,6 +48370,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'scaduto, non pagato, insoluto';
 
   @override
+  String get searchWordsFunctionProjectSchedule =>
+      'gantt, cronoprogramma, scadenza, calendario';
+
+  @override
   String get searchWordsFunctionPromotions => 'saldi, offerta speciale, sconto';
 
   @override

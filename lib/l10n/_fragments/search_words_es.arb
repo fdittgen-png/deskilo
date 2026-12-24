@@ -65,6 +65,7 @@
   "searchWordsFunctionEmployees": "trabajador, nómina, salario, contrato de trabajo",
   "searchWordsFunctionSubscriptionInvoices": "recurrente, cada mes, mensual",
   "searchWordsFunctionPromotions": "rebajas, oferta, descuento",
+  "searchWordsFunctionProjectSchedule": "gantt, cronograma, plazo, calendario",
   "searchWordsFunctionParking": "coche, garaje, estacionar",
   "searchWordsFunctionMultiSite": "sucursal, filial, segunda tienda",
   "searchWordsFunctionDocuments": "archivos, contratos, carpeta",

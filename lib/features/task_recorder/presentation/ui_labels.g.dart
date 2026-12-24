@@ -11414,6 +11414,7 @@ Map<String, _Getter> _part18() => {
   'searchFunctionOff': (l) => l.searchFunctionOff,
   'searchRecent': (l) => l.searchRecent,
   'searchWordsFunctionMemberDataExport': (l) => l.searchWordsFunctionMemberDataExport,
+  'searchWordsFunctionProjectSchedule': (l) => l.searchWordsFunctionProjectSchedule,
   'searchWordsFunctionSpaceRental': (l) => l.searchWordsFunctionSpaceRental,
   'searchWordsSettingBookingCheckInLeewayMinutes': (l) => l.searchWordsSettingBookingCheckInLeewayMinutes,
   'searchWordsSettingLocaleDefaultCurrency': (l) => l.searchWordsSettingLocaleDefaultCurrency,

@@ -74133,6 +74133,12 @@ abstract class AppLocalizations {
   /// **'unpaid, overdue, chase'**
   String get searchWordsFunctionPaymentReminders;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Project schedule"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'gantt, timeline, deadline, to-do list'**
+  String get searchWordsFunctionProjectSchedule;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Promotional prices"; words a person would type, not a translation
   ///
   /// In en, this message translates to:

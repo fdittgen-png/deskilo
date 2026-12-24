@@ -65,6 +65,7 @@
   "searchWordsFunctionEmployees": "personale, stipendio, salario, contratto di lavoro",
   "searchWordsFunctionSubscriptionInvoices": "ricorrente, ogni mese, mensile",
   "searchWordsFunctionPromotions": "saldi, offerta speciale, sconto",
+  "searchWordsFunctionProjectSchedule": "gantt, cronoprogramma, scadenza, calendario",
   "searchWordsFunctionParking": "auto, macchina, garage",
   "searchWordsFunctionMultiSite": "filiale, succursale, secondo negozio",
   "searchWordsFunctionDocuments": "file, contratti, cartella",

@@ -47950,6 +47950,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsFunctionPaymentReminders => 'unpaid, overdue, chase';
 
   @override
+  String get searchWordsFunctionProjectSchedule =>
+      'gantt, timeline, deadline, to-do list';
+
+  @override
   String get searchWordsFunctionPromotions => 'sale, special offer';
 
   @override

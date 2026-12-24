@@ -65,6 +65,7 @@
   "searchWordsFunctionEmployees": "mitarbeiter, personal, gehalt, arbeitsvertrag",
   "searchWordsFunctionSubscriptionInvoices": "monatlich, wiederkehrend, jeden monat",
   "searchWordsFunctionPromotions": "sonderangebot, rabatt, schlussverkauf",
+  "searchWordsFunctionProjectSchedule": "gantt, balkenplan, termine, abgabe",
   "searchWordsFunctionParking": "auto, stellplatz, garage",
   "searchWordsFunctionMultiSite": "filiale, zweigstelle, zweites geschäft",
   "searchWordsFunctionDocuments": "dateien, verträge, ordner",

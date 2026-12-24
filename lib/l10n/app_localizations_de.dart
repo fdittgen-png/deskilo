@@ -48442,6 +48442,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'überfällig, unbezahlt, mahnung';
 
   @override
+  String get searchWordsFunctionProjectSchedule =>
+      'gantt, balkenplan, termine, abgabe';
+
+  @override
   String get searchWordsFunctionPromotions =>
       'sonderangebot, rabatt, schlussverkauf';
 

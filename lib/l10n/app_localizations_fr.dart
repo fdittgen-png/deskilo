@@ -48500,6 +48500,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'impayé, en retard, relancer';
 
   @override
+  String get searchWordsFunctionProjectSchedule =>
+      'gantt, échéance, calendrier, rétroplanning';
+
+  @override
   String get searchWordsFunctionPromotions =>
       'soldes, offre spéciale, réduction';
 

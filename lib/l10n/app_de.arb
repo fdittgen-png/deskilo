@@ -26518,6 +26518,7 @@
   "searchWordsFunctionOnlinePayments": "kreditkarte, stripe, mollie",
   "searchWordsFunctionParking": "auto, stellplatz, garage",
   "searchWordsFunctionPaymentReminders": "überfällig, unbezahlt, mahnung",
+  "searchWordsFunctionProjectSchedule": "gantt, balkenplan, termine, abgabe",
   "searchWordsFunctionPromotions": "sonderangebot, rabatt, schlussverkauf",
   "searchWordsFunctionPublicHolidays": "geschlossen, ruhetag, weihnachten",
   "searchWordsFunctionPurchaseOrders": "einkaufen, einkauf, nachbestellen",

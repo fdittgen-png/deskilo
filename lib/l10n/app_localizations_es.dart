@@ -48283,6 +48283,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchWordsFunctionPaymentReminders => 'vencido, impagado, moroso';
 
   @override
+  String get searchWordsFunctionProjectSchedule =>
+      'gantt, cronograma, plazo, calendario';
+
+  @override
   String get searchWordsFunctionPromotions => 'rebajas, oferta, descuento';
 
   @override
