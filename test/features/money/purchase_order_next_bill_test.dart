@@ -3,6 +3,8 @@
 // What comes after a delivery: the page of an order that arrived and has no bill leads to the supplier's bill of its lines.
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_order_receipt_actions.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -52,6 +54,98 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  /// The page's part below the lines of an order that arrived whole and has [bills]; [rights] are the rights of the person.
+  Future<void> show(
+    WidgetTester tester,
+    Future<OrderBills?> Function(PurchaseOrder order) bills, {
+    bool canWrite = true,
+    Set<WorkspacePermission> rights = const {},
+  }) async {
+    final order = billOrder('o-1', [2500], received: '2', state: PurchaseOrderState.received);
+    await pumpBill(
+      tester,
+      SingleChildScrollView(child: PurchaseOrderReceiptActions(order: order, workspaceId: 'ws', canWrite: canWrite)),
+      purchases: BillPurchases(),
+      orders: BillOrders([order], bills: (_) => bills(order)),
+      size: const Size(390, 844),
+      scale: 2,
+      overrides: [myPermissionsProvider.overrideWithValue(rights)],
+    );
+    expect(tester.takeException(), isNull);
+  }
+
+  /// The bills [bills] of an order, as the page reads them.
+  Future<OrderBills?> Function(PurchaseOrder order) holding(List<MatchBill> bills) =>
+      (order) async => OrderBills(order: order, receipts: const [], bills: bills);
+
+  /// The line that names the document [id], and the texts on it.
+  Finder named(String id) => billField('purchase-order-bill-open-$id');
+  List<String?> texts(WidgetTester tester, String id) => [
+    for (final t in tester.widgetList<Text>(find.descendant(of: named(id), matching: find.byType(Text)))) t.data,
+  ];
+
+  const first = MatchBill(id: 'b-1', reference: 'R-77', stateWire: 'approved', approved: true, grossCents: 6000, currency: 'EUR', lines: []);
+  const second = MatchBill(id: 'b-2', stateWire: 'pending', pending: true, grossCents: 1250, currency: 'EUR', lines: []);
+  const credit = MatchBill(id: 'c-1', reference: 'CN-3', stateWire: 'approved', approved: true, credit: true, grossCents: 500, currency: 'EUR', lines: []);
+  const withdrawn = MatchBill(id: 'w-1', reference: 'R-70', stateWire: 'cancelled', withdrawn: true, grossCents: 900, currency: 'EUR', lines: []);
+
+  testWidgets('an order without a bill names none and offers to record it', (tester) async {
+    await show(tester, holding(const []));
+    expect(find.byType(ListTile), findsNothing);
+    expect(billField(bill), findsOneWidget);
+  });
+
+  testWidgets('the bill of an order stands where the button stood: its number, its state and its amount', (tester) async {
+    await show(tester, holding(const [first]));
+    expect(texts(tester, 'b-1'), ['Supplier bill R-77', 'Approved · €60.00']);
+    expect(tester.getSize(named('b-1')).height, greaterThanOrEqualTo(48));
+    expect(billField(bill), findsNothing);
+  });
+
+  testWidgets('two bills have a line each, one without a number by what it is', (tester) async {
+    await show(tester, holding(const [first, second]));
+    expect(named('b-1'), findsOneWidget);
+    expect(texts(tester, 'b-2'), ['Supplier bill', 'Awaiting approval · €12.50']);
+  });
+
+  testWidgets('a credit note is told as one and leaves the bill to be recorded', (tester) async {
+    await show(tester, holding(const [credit]));
+    expect(texts(tester, 'c-1').first, 'Credit note CN-3');
+    expect(billField(bill), findsOneWidget);
+  });
+
+  testWidgets('a withdrawn bill is not named', (tester) async {
+    await show(tester, holding(const [withdrawn]));
+    expect(named('w-1'), findsNothing);
+    expect(billField(bill), findsOneWidget);
+  });
+
+  testWidgets('whoever only reads the finances sees the bill and no button to record one', (tester) async {
+    const reads = {WorkspacePermission.viewFinances};
+    await show(tester, holding(const [first]), canWrite: false, rights: reads);
+    expect(named('b-1'), findsOneWidget);
+    await show(tester, holding(const []), canWrite: false, rights: reads);
+    expect(billField(bill), findsNothing);
+  });
+
+  testWidgets('who may not read bills is told of none, and nothing is asked for them', (tester) async {
+    var asked = 0;
+    await show(tester, canWrite: false, rights: const {WorkspacePermission.viewMyMoney}, (order) {
+      asked++;
+      return holding(const [first])(order);
+    });
+    expect((named('b-1').evaluate().length, asked), (0, 0));
+  });
+
+  testWidgets('bills that could not be read are said, with the way to read them again', (tester) async {
+    var fails = true;
+    await show(tester, (order) => fails ? throw StateError('no answer') : holding(const [first])(order));
+    expect(billField(bill), findsNothing, reason: 'it would claim that there is none');
+    fails = false;
+    await tapBill(tester, 'purchase-order-bill-retry');
+    expect(named('b-1'), findsOneWidget);
+  });
 
   testWidgets('while goods are still expected the delivery and the bill stand side by side, neither before the other', (tester) async {
     final order = billOrder('o-1', [2500], received: '1', state: PurchaseOrderState.partlyReceived);
