@@ -7519,9 +7519,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingCustomerLegalId => 'Company registration number';
 
   @override
-  String get billingCustomerLinkAction => 'Link to its business';
-
-  @override
   String get billingCustomerLinkCodeField => 'The link code it gave you';
 
   @override
@@ -7530,18 +7527,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String billingCustomerLinkEndAsk(String name) {
-    return 'End the link between $name and its business? The customer is no longer marked as a verified business. Invoices and account access stay as they are.';
+    return 'End the link between $name and its business? The customer is no longer marked as a linked business. Invoices and account access stay as they are.';
   }
 
   @override
   String get billingCustomerLinkIntro =>
-      'When the customer is a business that uses this app, ask it for a link code: it confirms or refuses. A link grants nothing to either side.';
+      'When the customer is a business that uses this app, ask it for a link code: it confirms or refuses. Each side then sees the details the other prints on its invoices, nothing else.';
 
   @override
   String get billingCustomerLinkNone => 'Not linked to a business.';
-
-  @override
-  String get billingCustomerLinkSection => 'Business link';
 
   @override
   String get billingCustomerLinkSend => 'Ask the business';
@@ -7549,14 +7543,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get billingCustomerLinkTarget =>
       'This code opens no request: it may be mistyped, used, expired or revoked, or your own business\'s. Ask the business for a new code. Nothing was saved.';
-
-  @override
-  String get billingCustomerLinkVerified => 'Verified business';
-
-  @override
-  String billingCustomerLinkedTo(String business) {
-    return 'Linked to $business';
-  }
 
   @override
   String get billingCustomerManage => 'Manage';
@@ -9621,7 +9607,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessLinkCodesSubtitle =>
-      'Make a code for a supplier who bills you: with it, the supplier asks to link its customer record to this business. A code works once, lasts two weeks and can be revoked. You confirm or refuse each request, and a link grants nothing here.';
+      'Make a code for a supplier who bills you: with it, the supplier asks to link its customer record to this business. A code works once, lasts two weeks and can be revoked. You confirm or refuse each request, and a link shows the supplier the details you print on your invoices, nothing else.';
 
   @override
   String get businessLinkCodesTitle => 'Link codes for suppliers';
@@ -9665,10 +9651,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessLinksAskedIntro =>
-      'A business that bills you asks to confirm that its customer is this business. Confirming grants it nothing here.';
+      'A business that bills you asks to confirm that its customer is this business. Confirming shows it the details you print on your invoices, nothing else.';
 
   @override
-  String get businessLinksAskedTitle => 'Customer links asked of this business';
+  String get businessLinksAskedTitle => 'Linked businesses';
 
   @override
   String get businessMailSenderSubtitle =>
@@ -12812,6 +12798,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customerContactsNone => 'No contact yet.';
+
+  @override
+  String get customerFiguresNew => 'New';
+
+  @override
+  String get customerFiguresOrders => 'Open orders';
+
+  @override
+  String get customerFiguresTitle => 'Business with this customer';
 
   @override
   String get customerGroupAdd => 'New group';
@@ -29945,6 +29940,239 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkedAccountsUnlink => 'Unlink';
 
   @override
+  String get linkedBusinessAgain => 'Confirm again';
+
+  @override
+  String linkedBusinessAskCustomer(String business) {
+    return '$business wants to add you as its supplier. It buys from you: add it to your customers?';
+  }
+
+  @override
+  String linkedBusinessAskSupplier(String business) {
+    return '$business wants to add you as its customer. You buy from it: add it to your suppliers?';
+  }
+
+  @override
+  String linkedBusinessAskedBack(String business) {
+    return '$business still has to agree to this direction: its admin finds the request there.';
+  }
+
+  @override
+  String get linkedBusinessAskedCustomers => 'Asked of you as a customer';
+
+  @override
+  String linkedBusinessConfirmed(String business) {
+    return 'The link with $business is confirmed.';
+  }
+
+  @override
+  String get linkedBusinessElsewhere =>
+      'It was not added: the one you chose is already linked.';
+
+  @override
+  String linkedBusinessEnded(String business) {
+    return 'It was not added: $business has taken back its agreement to this direction. Ask it for a new link code.';
+  }
+
+  @override
+  String get linkedBusinessLinkedCustomer => 'Your customer is linked with it.';
+
+  @override
+  String get linkedBusinessLinkedSupplier => 'Your supplier is linked with it.';
+
+  @override
+  String linkedBusinessMadeCustomer(String business) {
+    return '$business is now one of your customers.';
+  }
+
+  @override
+  String linkedBusinessMadeSupplier(String business) {
+    return '$business is now one of your suppliers.';
+  }
+
+  @override
+  String get linkedBusinessMatchNote =>
+      'Same tax number. Nobody has checked it: compare the two names.';
+
+  @override
+  String linkedBusinessMineCustomer(String name) {
+    return 'Your customer: $name';
+  }
+
+  @override
+  String linkedBusinessMineSupplier(String name) {
+    return 'Your supplier: $name';
+  }
+
+  @override
+  String get linkedBusinessNoHit => 'Nothing has this name.';
+
+  @override
+  String get linkedBusinessNoRightCustomer =>
+      'It was not added: you may not manage customers.';
+
+  @override
+  String get linkedBusinessNoRightSupplier =>
+      'It was not added: you may not manage suppliers.';
+
+  @override
+  String get linkedBusinessNone => 'Do not add it';
+
+  @override
+  String get linkedBusinessNothing => 'Nothing was added.';
+
+  @override
+  String get linkedBusinessOnlyCustomer =>
+      'You may not manage customers: only the link is confirmed.';
+
+  @override
+  String get linkedBusinessOnlySupplier =>
+      'You may not manage suppliers: only the link is confirmed.';
+
+  @override
+  String get linkedBusinessOtherCustomer => 'Another of your customers';
+
+  @override
+  String get linkedBusinessOtherSupplier => 'Another of your suppliers';
+
+  @override
+  String get linkedBusinessPick => 'Choose one from the list first.';
+
+  @override
+  String get linkedBusinessRefused =>
+      'It was not added: its details do not make a valid record, for instance because the name is missing.';
+
+  @override
+  String get linkedBusinessSearch => 'Search by name';
+
+  @override
+  String linkedBusinessSince(String business, String date) {
+    return 'Linked with $business since $date';
+  }
+
+  @override
+  String get linkedBusinessTaken => 'Already linked';
+
+  @override
+  String get linkedBusinessTaxTaken =>
+      'It was not added: another of your suppliers has its tax number. Choose that supplier.';
+
+  @override
+  String linkedBusinessTheirName(String name) {
+    return 'They call themselves: $name';
+  }
+
+  @override
+  String get linkedBusinessTitle => 'Linked business';
+
+  @override
+  String get linkedBusinessUnknown =>
+      'It was not added: the one you chose was not found.';
+
+  @override
+  String linkedBusinessWith(String business) {
+    return 'Linked with $business';
+  }
+
+  @override
+  String get linkedDetailsChanged =>
+      'This supplier was changed in the meantime. Compare the details again.';
+
+  @override
+  String get linkedDetailsDiffer => 'Their own details are different';
+
+  @override
+  String get linkedDetailsNoVat => 'Does not charge VAT';
+
+  @override
+  String get linkedDetailsNotSaved => 'The details were not saved.';
+
+  @override
+  String linkedDetailsRegion(String region) {
+    return 'The region “$region” is removed: their details name none.';
+  }
+
+  @override
+  String linkedDetailsSaved(String fields) {
+    return 'Saved: $fields';
+  }
+
+  @override
+  String get linkedDetailsTaxTaken =>
+      'Another of your suppliers already has this tax number.';
+
+  @override
+  String get linkedDetailsTheirs => 'Theirs';
+
+  @override
+  String get linkedDetailsUnread => 'Their own details could not be read.';
+
+  @override
+  String get linkedDetailsUse => 'Use theirs';
+
+  @override
+  String get linkedDetailsVat => 'Charges VAT';
+
+  @override
+  String get linkedDetailsYours => 'Yours';
+
+  @override
+  String get linkedRentalsNoCharge => 'no charge yet';
+
+  @override
+  String linkedRentalsSpan(String from, String until) {
+    return 'From $from until $until';
+  }
+
+  @override
+  String get linkedRentalsTitle => 'What you rent from linked businesses';
+
+  @override
+  String linkedWriteAbout(String document) {
+    return '$document:';
+  }
+
+  @override
+  String get linkedWriteDoor => 'Write';
+
+  @override
+  String get linkedWriteEmpty => 'Please write a message first.';
+
+  @override
+  String get linkedWriteEnded =>
+      'The link with this business has ended. Nothing was sent.';
+
+  @override
+  String get linkedWriteFailed => 'The message was not sent.';
+
+  @override
+  String get linkedWriteField => 'Your message';
+
+  @override
+  String get linkedWriteLeft =>
+      'The person who agreed to the link has left this business. Nothing was sent.';
+
+  @override
+  String get linkedWriteLimit =>
+      'You have sent many messages in a short time. Nothing was sent. Please try again later.';
+
+  @override
+  String get linkedWriteMaybeSent =>
+      'No answer came. Your message may have arrived. Please look in your messages before you send it again.';
+
+  @override
+  String get linkedWriteSend => 'Send';
+
+  @override
+  String linkedWriteTo(String business) {
+    return 'Write to $business';
+  }
+
+  @override
+  String get linkedWriteUnreachable =>
+      'This person cannot be written to. Nothing was sent.';
+
+  @override
   String listCoversSeats(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -34504,6 +34732,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newConversationTitle => 'New conversation';
 
   @override
+  String get newFromCodeAsk => 'Ask for the link';
+
+  @override
+  String get newFromCodeBad => 'This code does not work. Nothing was added.';
+
+  @override
+  String get newFromCodeField => 'Are they on DesKilo? Enter their code';
+
+  @override
+  String get newFromCodeHelp =>
+      'Their name comes with the code. The other details follow when they confirm the link.';
+
+  @override
+  String newFromCodeKnown(String name) {
+    return '$name is already here.';
+  }
+
+  @override
+  String get newFromCodeLabel => 'DesKilo code';
+
+  @override
+  String get newFromCodeNoAnswer =>
+      'No answer came. The link may have been asked for. Please press again: nothing is added twice.';
+
+  @override
+  String newFromCodeWaits(String name) {
+    return '$name is added. The link waits for their answer.';
+  }
+
+  @override
   String get newGroupCreate => 'Create group';
 
   @override
@@ -35817,6 +36075,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ordersNewSales => 'New sales order';
 
   @override
+  String ordersOfCustomer(String name) {
+    return 'Orders of $name';
+  }
+
+  @override
   String get ordersRemainingEmpty => 'Nothing is left to deliver.';
 
   @override
@@ -36431,7 +36694,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyLinkIntroSupplier =>
-      'A supplier that runs its own business on DesKilo: type the link code that business gave you, and its administrator confirms. The link says who the supplier is; it reads nothing and grants nothing.';
+      'A supplier that runs its own business on DesKilo: type the link code that business gave you, and its administrator confirms. Each side then sees the details the other prints on its invoices, nothing else.';
 
   @override
   String get partyLinkIntroTeacher =>
@@ -36441,9 +36704,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String partyLinkShareHours(String business) {
     return 'Share the classes held and their hours with $business';
   }
-
-  @override
-  String get partyLinkTitle => 'Their own business';
 
   @override
   String get partyLinksAskedTitle => 'Teachers and suppliers';
@@ -43234,6 +43494,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'A choice that has been made cannot be removed or renamed: retire it instead, and it stays on the answers that hold it.';
 
   @override
+  String get refusalClassMalformed =>
+      'The class could not be read. Reload the app and save again.';
+
+  @override
+  String get refusalClassOwnNameMissing =>
+      'Your account has no name yet. Enter it in your profile, then save again.';
+
+  @override
+  String get refusalClassTeacherUnknown =>
+      'This person no longer gives classes here. Choose somebody else.';
+
+  @override
+  String get refusalClassWeekdays => 'Choose each day of the week once.';
+
+  @override
   String get refusalCounterCashEntry =>
       'This cash entry is not accepted: the reason is not on the list, the amount is above the limit for you, or the counts do not add up.';
 
@@ -49113,6 +49388,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'What this cancellation returns could not be read. Please try again.';
 
   @override
+  String get sessionClassName => 'Name of the class';
+
+  @override
+  String get sessionClassNew => 'New class';
+
+  @override
   String get sessionClientChange => 'Change';
 
   @override
@@ -49918,6 +50199,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionNameRequired => 'Give it a name.';
+
+  @override
+  String get sessionNoRoomYet => 'No room yet';
 
   @override
   String get sessionNoteEdit => 'Edit the note';
@@ -51217,6 +51501,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Until then, clients read that the teacher is not named.';
 
   @override
+  String sessionTeacherYou(String name) {
+    return 'You ($name)';
+  }
+
+  @override
+  String get sessionTeacherYouAlone => 'You';
+
+  @override
   String get sessionTimetableAdd => 'Add a class to the week';
 
   @override
@@ -51251,6 +51543,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionTimetableCapacityRange(String max) {
     return 'Places from 1 to $max.';
   }
+
+  @override
+  String get sessionTimetableChooseDay => 'Choose at least one day.';
 
   @override
   String get sessionTimetableChoosePractitioner => 'Choose a practitioner.';
@@ -51355,6 +51650,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sessionTimetableStartTime => 'Start time';
 
   @override
   String sessionTimetableStarts(String time) {

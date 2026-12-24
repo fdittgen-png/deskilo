@@ -454,6 +454,10 @@
   "@sessionTimetableWeekday": {
     "description": "#3631 the timetable: sessionTimetableWeekday"
   },
+  "sessionTimetableStartTime": "Start time",
+  "@sessionTimetableStartTime": {
+    "description": "the timetable's form: the label of the field with the time a class starts at"
+  },
   "sessionTimetableStarts": "Starts at {time}",
   "@sessionTimetableStarts": {
     "description": "#3631 the timetable: sessionTimetableStarts",

@@ -251,6 +251,9 @@ abstract final class Routes {
   /// The customers with the record of [customerId] open.
   static String moneyCustomer(String customerId) => _about(moneyCustomers, customerQuery, customerId);
 
+  /// The sales orders of [customerId] alone.
+  static String moneyOrdersOf(String customerId) => _about(moneyOrders, customerQuery, customerId);
+
   /// A new quote, for [customerId] when somebody is named.
   static String moneyQuoteNewFor(String? customerId) => _about(moneyQuoteNew, customerQuery, customerId);
 

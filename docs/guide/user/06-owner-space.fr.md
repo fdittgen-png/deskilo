@@ -722,7 +722,7 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 - Seules les prestations proposées en séance peuvent être choisies : s'il n'y en a aucune, la fiche le dit.
 - La page publique ne montre un intervenant qu'une fois qu'il y a consenti lui-même ; changer le nom ou les lignes redemande son accord.
 - Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés.
-- Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Son entreprise** (pour le code, voir [Lier un client facturé à son entreprise](help:user.money.customers.link)).
+- Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Entreprise liée** (pour le code, voir [Travailler avec une entreprise liée](help:user.money.customers.link)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Horaires et exceptions
@@ -753,8 +753,8 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 **Étapes**
 
 1. Ouvrez **Données de base** et touchez **Emploi du temps**.
-2. Touchez **Ajouter un cours à la semaine**, choisissez le **Cours**, les **Enseignants et organisateurs** (ou l'**Intervenant**, quand une seule personne mène chaque cours), la **Salle** et le **Jour**, puis l'heure.
-3. Vérifiez **Durée en minutes** et **Places** (repris du cours) et le **Premier jour**, puis enregistrez : la page dit combien de séances ont été créées.
+2. Touchez **Ajouter un cours à la semaine**, choisissez le **Cours** ou **Nouveau cours** (voir [Votre premier cours](help:user.sessions.timetable.first)), les **Enseignants et organisateurs** (ou l'**Intervenant**, quand une seule personne mène chaque cours), la **Salle** ou **Pas encore de salle**, et le **Jour**. Réglez l'**Heure de début**.
+3. Vérifiez **Durée en minutes** et **Nombre de places** (repris du cours) et le **Premier jour**, puis enregistrez : la page dit combien de séances ont été créées.
 
 **Bon à savoir**
 
@@ -763,11 +763,28 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 - Aucune séance n'est créée un jour de fermeture ni un jour férié ; un cours du samedi ou du dimanche est créé comme les autres.
 - Touchez la ligne du haut qui dit combien de semaines à l'avance, puis **Semaines à l'avance**, pour changer combien de semaines à l'avance les séances sont créées ; chaque heure, les suivantes s'ajoutent.
 - Un intervenant ou une salle déjà occupés à cette heure sont refusés, et le message nomme le jour.
-- **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
+- Sous **Plus**, **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
 - Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle. **Retirés** liste ces cours, pour les rétablir.
 - Quand vous planifiez un cours que vous donnez et que vous n'avez pas encore accepté d'être nommé, le formulaire du cours le demande une fois : **Montrer mon nom aux clients**. Vous seul pouvez accepter.
 
 **Voir aussi:** [Planifier les cours dans le Calendrier](help:user.sessions.planner) · [Intervenants](help:user.sessions.practitioners) · [Salles des séances](help:user.sessions.rooms)
+
+<!-- anchor: user.sessions.timetable.first -->
+#### Votre premier cours
+
+Un studio qui n'a encore ni cours, ni enseignant, ni salle met son premier cours à l'emploi du temps avec un seul formulaire.
+
+1. Dans **Emploi du temps**, touchez **Ajouter un cours à la semaine**. **Nouveau cours**, **Vous** et **Pas encore de salle** sont déjà choisis.
+2. Remplissez le **Nom du cours** et son **Prix**. Sous le prix figure ce que paie un client.
+3. Touchez chaque **Jour** où le cours a lieu et réglez l'**Heure de début**.
+4. Vérifiez **Durée en minutes** (60) et **Nombre de places** (12, ou autant que la salle en contient si elle en contient moins), puis touchez **Enregistrer**.
+
+- Plusieurs jours sont enregistrés en une fois, tous à la même heure. Chaque jour figure ensuite seul à l'emploi du temps : ouvrez-le pour ne modifier que ce jour.
+- Le cours fait alors partie de vos **Services**, et la personne qui le donne de vos **Intervenants**. **Vous** relie votre propre compte ; les clients ne lisent votre nom qu'une fois que vous l'acceptez.
+- Avec **Pas encore de salle**, le cours peut être réservé : l'emploi du temps et le Calendrier le disent, et les clients ne lisent aucun lieu. Ouvrez-le plus tard et choisissez la **Salle**.
+- Si un jour ne peut pas être enregistré, parce que l'enseignant ou la salle est pris, rien n'est enregistré et le formulaire garde ce que vous avez saisi.
+
+**Voir aussi:** [Proposée en séance](help:user.money.services.session) · [Intervenants](help:user.sessions.practitioners) · [Salles des séances](help:user.sessions.rooms)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### Un cycle dans l'emploi du temps

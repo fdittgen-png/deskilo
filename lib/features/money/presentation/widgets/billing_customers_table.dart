@@ -38,20 +38,16 @@ String billingCountryName(AppLocalizations l10n, BillingParty customer) =>
       final code => localizedCountryName(l10n, code),
     };
 
-/// Where a customer's link to its business stands, on its tint: a confirmed
-/// one reads "Verified business".
-StatusChip billingLinkChip(
+/// Where a customer's link to its business stands, on its tint, in the column "Linked business".
+StatusChip _linkChip(
   AppLocalizations l10n,
   BillingPartyLinkState state, {
   Key? key,
 }) {
-  final verified = state == BillingPartyLinkState.confirmed;
   return StatusChip(
     key: key,
-    label: verified
-        ? l10n.billingCustomerLinkVerified
-        : billingPartyLinkStateText(l10n, state),
-    tone: verified ? StatusTone.ok : StatusTone.info,
+    label: billingPartyLinkStateText(l10n, state),
+    tone: state == BillingPartyLinkState.confirmed ? StatusTone.ok : StatusTone.info,
   );
 }
 
@@ -126,7 +122,7 @@ class BillingCustomersTable extends StatelessWidget {
       d.countryCode,
       billingCapacityWord(l10n, p),
       ?p.group?.name,
-      if (_verifiedKey(p) != null) l10n.billingCustomerLinkVerified,
+      if (_verifiedKey(p) != null) l10n.linkedBusinessTitle,
       ..._marks(l10n, p).map((m) => m.label),
     ].where((s) => s.isNotEmpty).join(' · ');
     return ListTile(
@@ -220,13 +216,13 @@ class BillingCustomersTable extends StatelessWidget {
     ),
     RecordColumn(
       id: 'link',
-      label: l10n.billingCustomerLinkSection,
+      label: l10n.linkedBusinessTitle,
       flex: 3,
       staysBeside: false,
       cell: (_, p) => switch (links[p.subjectId]) {
         final state? => Align(
           alignment: AlignmentDirectional.centerStart,
-          child: billingLinkChip(l10n, state, key: _verifiedKey(p)),
+          child: _linkChip(l10n, state, key: _verifiedKey(p)),
         ),
         null => const SizedBox.shrink(),
       },

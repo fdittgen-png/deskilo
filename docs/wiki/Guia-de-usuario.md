@@ -392,7 +392,7 @@ Un solo calendario reúne las fechas de todas las empresas con las que está vin
 1. En Yo, abra el menú y elija **Calendario** (también en **Avanzado** en Yo › Yo).
 2. Elija **Día**, **3 días**, **Semana** o **Mes**, como **Calendario** o como **Lista**, y avance con las flechas o **Hoy**.
 3. Cada fecha nombra su empresa, con el color de esta. Una reunión que usted aún no ha respondido lleva **Aún sin confirmar**, una anulada **Cancelado**.
-4. Afine con **Empresa** (o **Todas las empresas**) y con **Reservas y presencia**, **Avisos y mensajes** o **Finanzas**.
+4. Afine con **Empresa** (o **Todas las empresas**) y con **Reservas y presencia**, **Alertas y mensajes** o **Finanzas**.
 5. Toque una fecha para leer su empresa, su hora y, para un documento recibido, su número y su importe, y ábrala desde allí: en su empresa, o en **Mis finanzas** cuando se la envió otra empresa.
 
 Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase que organiza**. En una empresa cuyos proyectos puede leer, aparecen también sus fechas: el trabajo con hora, a esa hora; el demás trabajo y el primer y el último día de un proyecto, al principio del día, como **Todo el día**, **Primer día** o **Último día**. Cada una indica el título y la empresa, nunca un importe ni un cliente. **Proyectos** limita el calendario a ellas, y al abrir una se llega al proyecto en su empresa. La dirección de su calendario transmite esos días como fechas sin hora, y los omite mientras solo muestra cuándo está ocupado.
@@ -1121,7 +1121,7 @@ Lo que espera una confirmación:
 
 Usted quiere todo lo que tiene fecha en un solo lugar: sus reservas, clases, avisos, mensajes y pagos pendientes. El Calendario muestra cada cosa en su día y a su hora, y cada entrada abre su origen.
 
-<p><img src="images/user-reserve-calendar.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -1146,7 +1146,7 @@ Usted quiere todo lo que tiene fecha en un solo lugar: sus reservas, clases, avi
 
 Usted quiere ver un día, una semana o un mes de un vistazo, o leerlos como lista.
 
-<p><img src="images/user-reserve-calendar-views.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-views.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -1195,7 +1195,7 @@ Sus planes han cambiado. Tome la reserva en el Calendario y póngala donde debe 
 
 Se le ha pedido que confirme algo. El número en **Avisos** del Calendario dice cuántas decisiones le esperan.
 
-<p><img src="images/user-reserve-calendar-decisions.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-decisions.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -1217,7 +1217,7 @@ Se le ha pedido que confirme algo. El número en **Avisos** del Calendario dice 
 
 Usted solo busca reservas, o una sola sala. **Filtros** muestra lo que necesita y deja fuera el resto.
 
-<p><img src="images/user-reserve-calendar-filters.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-filters.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -1240,7 +1240,7 @@ Usted solo busca reservas, o una sola sala. **Filtros** muestra lo que necesita 
 
 Usted quiere una reserva, o todo lo que hay en la pantalla, en el calendario de su teléfono o de su ordenador. La app escribe un archivo de calendario estándar que Google, Outlook, Apple y otros importan.
 
-<p><img src="images/user-reserve-calendar-file.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-file.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -1352,7 +1352,7 @@ Usted quiere ver lo que ha ocurrido en el espacio y lo que espera una respuesta.
 
 **Pasos**
 
-1. Toque **Eventos** en la barra superior (el icono de bandeja con un número), o abra [Eventos](https://fdittgen-png.github.io/deskilo/#/events) desde el menú. La página se abre en **Avisos**.
+1. Toque **Eventos** en la barra superior (el icono de bandeja con un número), o abra [Eventos](https://fdittgen-png.github.io/deskilo/#/events) desde el menú. La página se abre en **Alertas**.
 2. Lea **Por decidir** arriba del todo: las solicitudes que le necesitan. Lo que espera a otra persona está plegado bajo **A la espera de otras personas**; tóquelo para ver a quién.
 3. Lea el flujo de debajo. Cada fila dice lo que ha ocurrido; un reloj de arena significa pendiente, una marca verde significa confirmado. Las filas de dinero muestran quién las validó y cuándo.
 4. Toque **Filtrar** y acote el flujo con los chips: **Todos**, **Mensajes**, **Reserva**, **Registros**, **Dinero**, **Miembros**, y después **No leídos** o **Leído**.
@@ -1626,7 +1626,7 @@ Usted quiere todas sus conversaciones en una sola lista, sea cual sea el espacio
 - Solo las personas de una conversación pueden abrirla; los propietarios y administradores de un espacio no pueden leerla. Los mensajes no están cifrados de extremo a extremo: quien gestiona el servidor donde vive una conversación puede acceder a ella técnicamente. Vea [Sus datos, sus derechos](#tus-datos-tus-derechos).
 - Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca azul cuando se lee.
 - Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
-- Desde el espacio, **Abrir mi mensajería** (en Avisos) conduce hasta aquí.
+- Desde el espacio, **Abrir mi mensajería** (en Alertas) conduce hasta aquí.
 
 **Véase también:** [Escribir a un miembro](#escribir-a-un-miembro) · [Iniciar una conversación o un grupo](#iniciar-una-conversación-o-un-grupo)
 
@@ -3024,7 +3024,7 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 - Otra persona decide una factura que usted registró o envió: su página muestra **A la espera de:** y los nombres de quienes pueden.
 - Si nadie más puede decidir, decide usted: el botón dice **Aprobar (usted es la única persona que puede)**. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. La decisión queda en la página de la factura, en **Decidido por la única persona que podía**, y en los eventos. En cuanto una segunda persona puede decidir, su próxima factura la espera.
 - En un lado de prueba que nunca fue real, el propietario aprueba y paga en solitario su propia factura, aunque otra persona pudiera hacerlo. La página dice quién decidiría en el lado real: véase [Para qué sirve un espacio de prueba](#para-qué-sirve-un-espacio-de-prueba).
-- **Permitírselo hasta un importe**, en una factura en espera, abre el ajuste **Una sola persona puede aprobar una factura de menos de**. Por debajo, usted decide sobre sus propias facturas, notas de crédito y reembolsos, si tiene el derecho. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere otra persona, salvo que usted sea la única.
+- **Permitírselo hasta un importe**, en una factura en espera, abre el ajuste **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Por debajo, usted decide sobre sus propias facturas, notas de crédito y reembolsos, si tiene el derecho. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere otra persona, salvo que usted sea la única.
 - Una palabra dice en qué estado está la factura, en su página y en la lista: vea [En qué estado está una factura de proveedor](#en-qué-estado-está-una-factura-de-proveedor).
 - Una factura que cobra más que la mercancía aceptada queda **En espera** una vez aprobada. Cuando el proveedor la corrija, toque **Registrar el abono** en su página: véase [Registrar el abono de un proveedor](#registrar-el-abono-de-un-proveedor).
 - Registrar una factura requiere **Registrar facturas de proveedor**. Decidirla requiere **Aprobar gastos**.
@@ -3213,8 +3213,8 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 - Registre solo el dinero realmente pagado. El pago lo declara usted; el banco no lo confirma.
 - Un pago erróneo nunca se borra. Toque **Revertir** e indique el motivo. Un pago ya aplicado a una factura no puede revertirse.
 - Una compensación mantiene las ventas y el IVA de la factura; solo se explica su pago.
-- Un abono se aplica a una factura aprobada del mismo proveedor, también a una en espera o pagada, y nunca devuelve más de lo que la factura cobró. Lo que supere el importe pendiente se lo debe el proveedor: vea [En qué estado está una factura de proveedor](#en-qué-estado-está-una-factura-de-proveedor). Lo aplica una persona distinta de quien lo registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior al del ajuste **Una sola persona puede aprobar una factura de menos de**. Ese importe está en la moneda del espacio; un reembolso o un abono en otra moneda no se mide con él.
-- En los ajustes del espacio, **Una segunda persona registra los pagos desde** significa que un pago de al menos ese importe no puede registrarlo la persona que aprobó la factura que paga. 0 desactiva la regla. Si quien aprobó es la única persona que puede registrar pagos, lo registra, y eso queda en los eventos.
+- Un abono se aplica a una factura aprobada del mismo proveedor, también a una en espera o pagada, y nunca devuelve más de lo que la factura cobró. Lo que supere el importe pendiente se lo debe el proveedor: vea [En qué estado está una factura de proveedor](#en-qué-estado-está-una-factura-de-proveedor). Lo aplica una persona distinta de quien lo registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior a **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Ese importe está en la moneda del espacio; un reembolso o un abono en otra moneda no se mide con él.
+- En los ajustes del espacio, **Pagos que registra una segunda persona desde (unidades monetarias)** significa que un pago de al menos ese importe no puede registrarlo la persona que aprobó la factura que paga. 0 desactiva la regla. Si quien aprobó es la única persona que puede registrar pagos, lo registra, y eso queda en los eventos.
 - Registrar un pago requiere **Registrar pagos a miembros**; una compensación requiere **Emitir facturas y conciliar pagos**.
 
 **Véase también:** [La página Tesorería](#la-página-tesorería)
@@ -3580,7 +3580,7 @@ Elija **Ver pagos pendientes del proveedor** para consultar sus facturas y los i
 
 Un proveedor que también es uno de sus miembros o clientes facturados (un profesor que le vende esterillas, una empresa a la que factura y que repara sus lámparas) puede vincularse a ellos como la misma persona: en la ficha del proveedor, elija **Vincular a un miembro o cliente** y después el miembro o el cliente; quien lleva el nombre del proveedor aparece primero. La ficha indica entonces **También miembro** o **También cliente facturado**, y la ficha del miembro o del cliente **También proveedor**. El vínculo no mueve dinero: lo que debe al proveedor y lo que la persona le debe siguen siendo dos importes separados. Vincular y desvincular requieren los permisos de compras y clientes facturados; si alguien cambió el vínculo mientras tanto, se le avisa y se muestra como está ahora.
 
-Un proveedor o un profesor con su propia empresa en la aplicación también puede vincularse a esa empresa, con su consentimiento: pida a la empresa un código de vínculo (su administrador lo crea en **Espacio**, **Códigos de vínculo para proveedores**) y, en la ficha del proveedor o en la del profesor, escríbalo en **Su propia empresa** y elija **Solicitar a la empresa**. Un administrador de esa empresa confirma o rechaza en **Vínculos de cliente solicitados a esta empresa**, en **Profesores y proveedores**; una vez confirmado, la ficha indica **Vinculado a** y el nombre de la empresa. El vínculo dice quién es el proveedor o el profesor y no concede nada a ninguna de las partes; cualquiera lo termina con **Terminar el vínculo**. Preguntar requiere el permiso de gestionar compras para un proveedor, y el de gestionar servicios para un profesor.
+Un proveedor o un profesor con su propia empresa en DesKilo también puede vincularse a esa empresa, con su consentimiento. Su ficha la muestra entonces en **Empresa vinculada**: vea [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada).
 
 Una vez confirmado el vínculo de un profesor con su empresa, también puede permitir que esa empresa lea las clases que el profesor impartió para usted, para facturarle: en el vínculo del profesor, active **Compartir las clases impartidas y sus horas con …**. Lee, mes a mes, cada clase impartida (terminada y no cancelada) con su día, horario y servicio, y las horas en total; nada más de su empresa: ni sala, ni participantes, ni precio. Desactívelo para retirarlo. En la empresa del profesor, las clases aparecen en su ficha de cliente facturado, en **Clases impartidas para este cliente**, en cuanto ese cliente esté vinculado a su empresa.
 
@@ -3601,6 +3601,8 @@ Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras
 
 Un cliente también puede ser uno de sus proveedores. Si usted puede gestionar compras y clientes facturados, su ficha pregunta **¿Este cliente es también uno de sus proveedores?**: elija **Vincular a un proveedor** y después el proveedor; un proveedor con el nombre del cliente aparece primero. La ficha indica entonces **También proveedor** y lo que usted debe a ese proveedor, una línea por moneda; nunca se descuenta de lo que el cliente le debe. Elija la línea para abrir el proveedor y vuelva atrás para regresar al cliente. Solo quien puede abrir los proveedores ve algo de esto.
 
+Un cliente que también usa DesKilo puede vincularse a su empresa: vea [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada).
+
 <!-- anchor: user.money.customers.access -->
 ### Acceso por cuenta de un cliente facturado
 
@@ -3615,25 +3617,29 @@ La lista muestra cada invitación como invitada, en lectura, caducada o terminad
 **Véase también:** [Clientes facturados](#clientes-facturados)
 
 <!-- anchor: user.money.customers.link -->
-### Vincular un cliente facturado con su empresa
+### Trabajar con una empresa vinculada
 
 **Público:** Administrador/a · Propietario
 
-Cuando un cliente al que factura es una empresa que también usa la aplicación, puede pedirle que confirme que su ficha de cliente es esa empresa. Un vínculo dice a ambas partes quién es quién y no concede nada a ninguna: lo que el cliente lee de sus facturas sigue viniendo del **Acceso por cuenta**.
+Cuando un cliente, un proveedor o un profesor suyo es una empresa que también usa DesKilo, puede vincular ambas. Un vínculo dice quién es quién y no da a ninguna parte derechos en la empresa de la otra: lo que un cliente lee de sus facturas sigue viniendo del **Acceso por cuenta**.
 
 **Pasos**
 
-1. Pida al cliente un código de vínculo. Un administrador de esa empresa abre **Espacio** y después **Códigos de vínculo para proveedores**, elige **Crear un código** y lo copia con **Copiar el código**. El código solo se muestra entonces; sirve una vez, durante dos semanas.
-2. Abra **Ventas y cobros** y después **Clientes facturados**, abra el cliente y elija **Gestionar** en **Vínculo de empresa**. Necesita el derecho de gestionar los clientes facturados.
-3. Escriba o pegue el código y elija **Solicitar a la empresa**. Cuando la empresa confirma, el cliente muestra **Empresa verificada**.
-4. En la empresa solicitada, el propietario recibe un aviso en su bandeja de entrada. Un administrador abre **Espacio** y después **Vínculos de cliente solicitados a esta empresa**, lee quién solicita y para qué cliente, y elige **Confirmar** o **Rechazar**.
+1. Pida a la otra empresa un código de vínculo. Su administrador abre **Espacio de coworking**, después **Códigos de vínculo para proveedores**, elige **Crear un código** y lo copia con **Copiar el código**. El código solo se muestra entonces; sirve una vez, durante dos semanas.
+2. En un cliente o proveedor que ya tiene, elija **Gestionar** en **Empresa vinculada**, introduzca el código y elija **Solicitar a la empresa**. Para un profesor, haga lo mismo en su ficha.
+3. Si aún no lo tiene, empiece un cliente o proveedor nuevo, introduzca el código en **¿Está en DesKilo? Introduzca su código** y elija **Solicitar el vínculo**. La ficha se crea solo con el nombre; los demás datos llegan con la confirmación.
+4. La otra empresa recibe el aviso en su bandeja de entrada. Su administrador abre **Espacio de coworking**, después **Empresas vinculadas**, y elige **Confirmar** o **Rechazar**. Al confirmar se le pregunta si le añade a usted a sus proveedores o clientes: una ficha nueva, una que ya tiene o **No añadirla**. Una sola respuesta vincula entonces ambos sentidos.
+5. Usted recibe la respuesta. La ficha dice después con qué empresa está vinculada y desde cuándo.
 
 **Conviene saber**
 
-- Un código mal escrito, usado, caducado o revocado, y un código de su propia empresa, se rechazan con las mismas palabras: un código nunca dice si existió. Los espacios, los guiones y las mayúsculas o minúsculas no importan.
-- La empresa que creó un código ve sus códigos en la misma pantalla, con el día en que cada uno deja de servir, y revoca el que ya no quiere que se use con **Revocar**.
-- Elegir de nuevo **Solicitar a la empresa** tras una respuesta perdida solicita una sola vez. Tras un rechazo puede volver a solicitar: es una nueva solicitud.
-- Cualquiera de las partes termina un vínculo con **Terminar el vínculo**. No se borra nada: la solicitud y su respuesta quedan registradas.
+- **Sus datos.** Si la ficha dice algo distinto de lo que la empresa declara sobre sí misma, muestra **Sus propios datos son diferentes**, con ambos datos uno al lado del otro. **Usar los de la empresa** los guarda en su ficha; nada cambia por sí solo. Una factura ya emitida conserva lo que decía. Los datos bancarios nunca llegan por un vínculo: tómelos de la factura. Una ficha nueva creada al confirmar un vínculo tiene sus datos enseguida si lo pidió el administrador de la otra empresa; si no, tiene solo el nombre hasta que ese administrador esté de acuerdo.
+- **Escribir.** **Escribir** en la ficha envía un mensaje a la persona que aceptó el vínculo. También está en el menú de una factura, un pedido o una factura de proveedor; el mensaje empieza entonces con el número del documento.
+- **Negocios con este cliente.** La ficha de un cliente muestra **Debe** (lo pendiente, antes de los pagos aún sin asignar), **Pedidos abiertos** (borradores y confirmados) y **Nuevo**, que empieza un presupuesto, un pedido o una factura para ese cliente.
+- **Lo que alquila.** Si una empresa le tiene como cliente vinculado, **Empresas vinculadas** muestra en **Lo que alquila a empresas vinculadas** cada lugar, el horario y lo cobrado. Para leerlo necesita el permiso de gestionar compras.
+- Solicitar requiere el permiso de gestionar clientes facturados para un cliente, compras para un proveedor y servicios para un profesor.
+- Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
+- Cualquiera de las partes termina el vínculo con **Terminar el vínculo**. Entonces dejan de estar disponibles sus datos, los mensajes desde la ficha y la lista de lo alquilado. Sus fichas y documentos se conservan.
 
 **Véase también:** [Clientes facturados](#clientes-facturados) · [Acceso por cuenta de un cliente facturado](#acceso-por-cuenta-de-un-cliente-facturado)
 
@@ -3784,9 +3790,9 @@ Si el cliente quiere los artículos para un día concreto, indique **Deseado par
 
 Cuando el cliente haya respondido, elija **Registrar la respuesta** en un presupuesto enviado: usted registra su respuesta como emisor (aceptado o rechazado, la fecha, cómo le llegó); es su registro, no la firma del cliente, y una oferta pasada de fecha ya no puede aceptarse. En un presupuesto aceptado elija **Facturar este presupuesto**, fije las fechas y **Comprobar la factura**: la factura se previsualiza a partir de la revisión aceptada y se compara con lo aceptado. Si difiere (cambió la fecha, los datos del cliente o los hechos fiscales), confirma que la ha revisado; lo que aún no puede emitirse se nombra. Después **Emitir la factura**: un presupuesto da una sola factura, pase lo que pase después con ella.
 
-El tiempo que un presupuesto nuevo permanece válido cuando no indica fecha de fin, y la validez máxima que acepta, son sus propios ajustes: **Un presupuesto nuevo es válido durante** (30 días al principio) y **Un presupuesto puede ser válido como máximo** (365 días al principio), en los ajustes del espacio. Una validez mayor se rechaza al guardar el presupuesto.
+El tiempo que un presupuesto nuevo permanece válido cuando no indica fecha de fin, y la validez máxima que acepta, son sus propios ajustes: **Validez predeterminada de un presupuesto** (30 días al principio) y **Validez máxima de un presupuesto** (365 días al principio), en los ajustes del espacio. Una validez mayor se rechaza al guardar el presupuesto.
 
-**Números de línea.** Cada línea de un presupuesto o de un pedido de cliente tiene un número de cuatro cifras como máximo, y las líneas van en el orden de sus números. Un documento nuevo numera sus líneas 0010, 0020, 0030; una línea añadida al final toma el último número más 10. Las flechas junto al número de una línea la suben o la bajan: toma un número entre sus nuevas vecinas (la mitad del primero arriba del todo) y las demás líneas conservan el suyo. Solo cuando no queda ningún número libre ahí, las líneas siguientes avanzan uno, hasta el siguiente hueco, y una nota nombra las líneas cambiadas. Puede escribir un número usted mismo, tal como lo quiera (007 sigue siendo 007): solo cifras, de 1 a 9999, y ninguno que ya tenga otra línea (007 y 0007 son el mismo número). **Renumerar las líneas** devuelve cada línea a 0010, 0020, …. Un pedido hecho a partir de un presupuesto conserva sus números, y el presupuesto y la confirmación del pedido impresos los muestran. El hueco de 10 es su ajuste **Las líneas de presupuestos y pedidos se numeran en pasos de**, en los ajustes del espacio.
+**Números de línea.** Cada línea de un presupuesto o de un pedido de cliente tiene un número de cuatro cifras como máximo, y las líneas van en el orden de sus números. Un documento nuevo numera sus líneas 0010, 0020, 0030; una línea añadida al final toma el último número más 10. Las flechas junto al número de una línea la suben o la bajan: toma un número entre sus nuevas vecinas (la mitad del primero arriba del todo) y las demás líneas conservan el suyo. Solo cuando no queda ningún número libre ahí, las líneas siguientes avanzan uno, hasta el siguiente hueco, y una nota nombra las líneas cambiadas. Puede escribir un número usted mismo, tal como lo quiera (007 sigue siendo 007): solo cifras, de 1 a 9999, y ninguno que ya tenga otra línea (007 y 0007 son el mismo número). **Renumerar las líneas** devuelve cada línea a 0010, 0020, …. Un pedido hecho a partir de un presupuesto conserva sus números, y el presupuesto y la confirmación del pedido impresos los muestran. El hueco de 10 es su ajuste **Paso de los números de línea de presupuestos y pedidos**, en los ajustes del espacio.
 
 En un presupuesto enviado, **Compartir el PDF** abre la oferta como documento: un presupuesto, con su propia referencia y su plazo de validez, el cliente, las líneas y lo que suman tal como se fijaron al enviarlo (el neto, el IVA por tipo y el total). Nunca es una factura y no lleva número de factura. Puede verlo, guardarlo o compartirlo.
 
@@ -3827,7 +3833,7 @@ Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra 
 
 **Pagado por adelantado.** Cuando llega dinero antes de la factura, abra el pedido confirmado y elija **Registrar un pago**: el cliente es el del pedido, la forma de pago la acordada en él y el importe lo que queda de su total; cambie lo que sea distinto. Los pagos de un pedido nunca superan su total. Como todo pago que registra para otra persona, espera su confirmación, y hasta entonces el pedido dice que el importe la espera. Un cliente sin cuenta no puede confirmarlo, lo hacen sus validadores: alguien que no sea usted, o usted como propietario si la regla de validación de los pagos dice **La propiedad puede validar lo propio**. Después el pedido dice cuánto se recibió por adelantado, y el dinero es un saldo a favor en la cuenta del cliente. No es una factura y no se calcula IVA sobre él: según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura. Una vez facturado, el pedido propone **Asignar … a esta factura**, que abre el pago con las facturas abiertas del cliente; nada se asigna solo. Si cancela el pedido, el saldo sigue en la cuenta del cliente. Una vez facturado el pedido, un pago se registra en su factura, como en cualquier otra: ábrala y pulse **Pago recibido**; la misma forma de pago y lo que queda pendiente ya están rellenados, véase [Seguir una factura](#seguir-una-factura).
 
-**Un descuento en el pedido.** En **Descuento del pedido**, en el editor, indique un porcentaje de 0 a 100 para todo el pedido. Cada línea que vende algo de su catálogo cuesta entonces su precio de lista menos ese porcentaje, y muestra **Descuento del pedido** con el precio de lista y el porcentaje al lado. Sustituye lo acordado con el cliente y una promoción, también cuando son más bajos: junto a la línea sigue leyendo cuál **sería el precio negociado**. Los precios introducidos a mano se mantienen, igual que las líneas que no venden nada del catálogo, por ejemplo unos gastos de envío, y los artículos sin precio de lista. El descuento se resta siempre del precio de lista, así que cuenta una sola vez por muchas veces que guarde. Vacíe el campo y guarde, y las líneas vuelven a sus precios configurados. Una modificación conserva el descuento y los precios confirmados; si cambia ahí el descuento, sus líneas se calculan de nuevo. El mayor descuento permitido es el ajuste **Descuento máximo de un pedido**. Un presupuesto no tiene este descuento.
+**Un descuento en el pedido.** En **Descuento del pedido**, en el editor, indique un porcentaje de 0 a 100 para todo el pedido. Cada línea que vende algo de su catálogo cuesta entonces su precio de lista menos ese porcentaje, y muestra **Descuento del pedido** con el precio de lista y el porcentaje al lado. Sustituye lo acordado con el cliente y una promoción, también cuando son más bajos: junto a la línea sigue leyendo cuál **sería el precio negociado**. Los precios introducidos a mano se mantienen, igual que las líneas que no venden nada del catálogo, por ejemplo unos gastos de envío, y los artículos sin precio de lista. El descuento se resta siempre del precio de lista, así que cuenta una sola vez por muchas veces que guarde. Vacíe el campo y guarde, y las líneas vuelven a sus precios configurados. Una modificación conserva el descuento y los precios confirmados; si cambia ahí el descuento, sus líneas se calculan de nuevo. El mayor descuento permitido es el ajuste **Descuento máximo de un pedido (%)**. Un presupuesto no tiene este descuento.
 
 **Con quién hablar.** La ficha de un cliente lista, en **Contactos**, las personas que conoce en ese cliente (se muestra mientras los pedidos de clientes están activados). Quien gestiona los clientes añade una con **Nuevo contacto**: un nombre, un cargo, un correo, un teléfono y una nota, y puede hacer de una el **Contacto preferido**. **Retirar** mantiene un contacto en los pedidos que lo nombran pero ya no lo sugiere para nada nuevo, y **Recuperar** lo deshace; **Borrar** quita los datos de la persona del cliente, y un pedido que la nombraba conserva su propia copia. En el editor de pedidos, **Contacto** sugiere los contactos del cliente, el preferido primero, y luego, cuando el cliente está vinculado a otra empresa, las personas de la tarjeta publicada de esa empresa. Elija **Otra persona** para escribir a alguien, y **Guardar como contacto** para conservarlo como contacto del cliente. El pedido conserva una copia de la persona; una vez confirmado, esa copia queda fija, de modo que un contacto cambiado o borrado más tarde la deja como estaba. La página del pedido indica **Contacto:**, y compartir su confirmación propone primero el correo del contacto y, si no, el del cliente.
 
@@ -4221,7 +4227,7 @@ En Alemania, una venta en caja es definitiva en cuanto una TSE (dispositivo téc
 
 Cada venta de una caja alemana tiene entonces una transacción TSE desde su primera línea: el primer artículo puesto en la cesta la inicia, cada cambio de la cesta actualiza la misma transacción, y el pago la termina y firma la venta. Una vez pedido el pago, la cesta espera la respuesta de la TSE: para cambiarla, el pago de la venta se anula primero, y una venta firmada se finaliza tal como se firmó. Una venta abandonada antes de su pago (cesta vaciada, o dejada para el siguiente cliente) tiene su transacción anulada en la TSE, y una venta aún abierta al cerrar la sesión de caja se anula entonces; lo que no pudo llegar a la TSE se anula allí en cuanto vuelve a responder. Si la caja aún no ha alcanzado la TSE, la consulta una vez más antes de rechazar la venta, nunca en bucle. El ticket imprime la transacción TSE, su inicio y su fin, el contador de firmas, la firma, el número de serie de la TSE y el de la caja, y el código QR de la TSE. Cuando la TSE no responde, la venta sigue siendo definitiva, el fallo queda registrado y el ticket imprime **Fallo de la TSE: este ticket no está firmado por la TSE**. Una corrección de una venta alemana (una devolución o la anulación de sus líneas) se firma del mismo modo, como su propia transacción con los importes que abona, negativos, y su ticket los imprime; si la TSE no responde, es definitiva con su fallo. El dinero devuelto por una corrección y el efectivo que entra en el cajón o sale de él se firman también, cada uno como su propia transacción; si la TSE no responde, se registran con el fallo. En la Demo, la caja de la casa de Leipzig es alemana: una taza firmada por la TSE y devuelta, la devolución firmada también, y una segunda vendida mientras la TSE no respondía.
 
-**Puesta en servicio.** Una caja solo vende una vez puesta en servicio donde está. La disponibilidad de la caja (el botón de lista de control de la caja) indica, bajo **Puesta en servicio**, lo que pide el país: en Francia con la obligación de caja el **Certificado o atestación de la versión de la app** y el **Identificador de instalación de la caja**; en Alemania la **Certificación de la TSE** de la TSS conectada, el **Registro de la caja como cliente en el proveedor de la TSE** de cada caja y una TSE conectada en real (una TSS de prueba no pone nada en servicio). El propietario registra cada una con **Registrar una prueba**: su referencia, la versión de la app que cubre cuando cubre una, y opcionalmente hasta cuándo es válida. Una prueba registrada para otra versión, otro centro u otra TSS, o vencida, deja de contar. Sin ella el propietario puede **Conceder una exención** con su **Fundamento** y el día en que **Vence el**, ambos obligatorios; la disponibilidad dice entonces **Exenta hasta el** ese día, y después la caja vuelve a no estar puesta en servicio. La puesta en servicio se comprueba de nuevo al abrir una caja y antes de numerar cada venta. Un cajero ve el estado y sus fechas; las pruebas, el fundamento de la exención y el motivo de una avería se muestran al propietario y a quien gestiona los centros. En Alemania una caja cuya TSE no responde sigue vendiendo, y cada ticket imprime el fallo de la TSE y cuándo empezó la avería; cuando la avería supera lo que permite **La caja sigue sin su TSE durante** (un ajuste del mostrador, 48 horas por defecto: un valor del producto, no un umbral legal, que debe confirmar un asesor fiscal), las nuevas ventas se rechazan hasta que la TSE responda o el propietario pulse **Reabrir las ventas** con un **Motivo**, lo que reabre las ventas por un periodo más. Por defecto la puesta en servicio solo avisa: una caja sin puesta en servicio sigue abriendo y vendiendo bajo un aviso de lo que falta, cada sesión y ticket lo registra, y el plazo de avería también solo avisa. El propietario cambia **Puesta en servicio de las cajas** a **Exigir** con **Cambiar el modo de puesta en servicio**, aceptado solo cuando las pruebas o una exención están registradas; entonces se aplican los rechazos de arriba.
+**Puesta en servicio.** Una caja solo vende una vez puesta en servicio donde está. La disponibilidad de la caja (el botón de lista de control de la caja) indica, bajo **Puesta en servicio**, lo que pide el país: en Francia con la obligación de caja el **Certificado o atestación de la versión de la app** y el **Identificador de instalación de la caja**; en Alemania la **Certificación de la TSE** de la TSS conectada, el **Registro de la caja como cliente en el proveedor de la TSE** de cada caja y una TSE conectada en real (una TSS de prueba no pone nada en servicio). El propietario registra cada una con **Registrar una prueba**: su referencia, la versión de la app que cubre cuando cubre una, y opcionalmente hasta cuándo es válida. Una prueba registrada para otra versión, otro centro u otra TSS, o vencida, deja de contar. Sin ella el propietario puede **Conceder una exención** con su **Fundamento** y el día en que **Vence el**, ambos obligatorios; la disponibilidad dice entonces **Exenta hasta el** ese día, y después la caja vuelve a no estar puesta en servicio. La puesta en servicio se comprueba de nuevo al abrir una caja y antes de numerar cada venta. Un cajero ve el estado y sus fechas; las pruebas, el fundamento de la exención y el motivo de una avería se muestran al propietario y a quien gestiona los centros. En Alemania una caja cuya TSE no responde sigue vendiendo, y cada ticket imprime el fallo de la TSE y cuándo empezó la avería; cuando la avería supera el **Plazo de avería de la TSE (horas)** (un ajuste del mostrador, 48 por defecto: un valor del producto, no un umbral legal, que debe confirmar un asesor fiscal), las nuevas ventas se rechazan hasta que la TSE responda o el propietario pulse **Reabrir las ventas** con un **Motivo**, lo que reabre las ventas por un periodo más. Por defecto la puesta en servicio solo avisa: una caja sin puesta en servicio sigue abriendo y vendiendo bajo un aviso de lo que falta, cada sesión y ticket lo registra, y el plazo de avería también solo avisa. El propietario cambia **Puesta en servicio de las cajas** a **Exigir** con **Cambiar el modo de puesta en servicio**, aceptado solo cuando las pruebas o una exención están registradas; entonces se aplican los rechazos de arriba.
 
 <!-- anchor: user.money.till-drawer.dsfinvk -->
 #### Exportación fiscal y hoja de comunicación (Alemania)
@@ -4315,7 +4321,7 @@ Active **Vender sin conexión, solo en efectivo** (requiere la función de sesio
 
 La caja vuelve a buscar la conexión sola, y **Buscar la conexión ahora** lo hace al instante. Cuando vuelve la conexión, las ventas se envían en orden, cada una con el número con que se hizo, de modo que una venta ya recibida nunca se cuenta dos veces. Entonces la caja dice cuántas se registraron y, de cada venta que el servidor rechazó, por qué (por ejemplo, el precio cambió más de lo permitido o el artículo ya no se vende); el efectivo de una venta rechazada permanece en el recuento del cajón. Si la sesión se cerró entretanto, la caja dice: «La sesión se cerró: estas ventas permanecen en el dispositivo para un responsable.» Las ventas permanecen en el dispositivo hasta que un responsable las haya tratado.
 
-Tres ajustes del negocio acotan lo que se acepta: **La caja puede vender sin conexión durante**, **Ventas sin conexión por sesión de caja, como máximo** y **El precio de una venta sin conexión puede variar en**. Si los datos sin conexión del dispositivo no se pueden leer, no se vende nada sin conexión y la caja dice por qué. Los datos escritos por una versión más reciente de la aplicación esperan a que se actualice: no se descarta nada. Si el almacenamiento del dispositivo no respondió, **Volver a leer** lo intenta de nuevo. Los datos legibles que no cuadran los repara un responsable con **Reparar los datos sin conexión**: cada venta que se puede distinguir se conserva una vez y se envía, y dos ventas distintas con un mismo número se retienen. Los datos que no se pueden leer en absoluto los descarta un responsable con **Descartar los datos sin conexión**, tras una advertencia: sus ventas no se envían. Antes de una reparación o un descarte, los datos se guardan aparte en el dispositivo tal como estaban, con quién decidió; si no hay espacio para esa copia, no se descarta nada. Solo quien puede configurar las cajas repara o descarta; a un cajero se le indica que decide un responsable.
+Tres ajustes del negocio acotan lo que se acepta: **Tiempo máximo sin conexión (minutos)**, **Máximo de ventas sin conexión por sesión de caja** y **Diferencia de precio admitida sin conexión (%)**. Si los datos sin conexión del dispositivo no se pueden leer, no se vende nada sin conexión y la caja dice por qué. Los datos escritos por una versión más reciente de la aplicación esperan a que se actualice: no se descarta nada. Si el almacenamiento del dispositivo no respondió, **Volver a leer** lo intenta de nuevo. Los datos legibles que no cuadran los repara un responsable con **Reparar los datos sin conexión**: cada venta que se puede distinguir se conserva una vez y se envía, y dos ventas distintas con un mismo número se retienen. Los datos que no se pueden leer en absoluto los descarta un responsable con **Descartar los datos sin conexión**, tras una advertencia: sus ventas no se envían. Antes de una reparación o un descarte, los datos se guardan aparte en el dispositivo tal como estaban, con quién decidió; si no hay espacio para esa copia, no se descarta nada. Solo quien puede configurar las cajas repara o descarta; a un cajero se le indica que decide un responsable.
 
 <!-- anchor: user.money.till.receipts -->
 ### Tickets y respuestas de tarjeta en la caja
@@ -5122,7 +5128,7 @@ Usted quiere activar o desactivar una sola función.
 
 Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y quiere que la aplicación se adapte. La guía de configuración lo pregunta en su primer paso; aquí puede cambiarlo más tarde.
 
-<p><img src="images/user-workspace-settings--business-kind.es.b800f8256.jpg" width="280"></p>
+<!-- image: user-workspace-settings--business-kind -->
 
 **Pasos**
 
@@ -5152,7 +5158,7 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 Usted quiere que el espacio sepa dónde está establecido. **Espacio** muestra la lista de sus secciones: en un ordenador, la lista queda junto a la sección que está leyendo; en un teléfono, primero viene la lista y una sección se abre en su lugar.
 
-<p><img src="images/user-workspace-settings--country.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--country.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -5175,7 +5181,7 @@ Usted quiere que el espacio sepa dónde está establecido. **Espacio** muestra l
 
 Usted quiere que los precios y los días se cuenten como los cuenta su espacio.
 
-<p><img src="images/user-workspace-settings--currency-timezone.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--currency-timezone.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -5197,7 +5203,7 @@ Usted quiere que los precios y los días se cuenten como los cuenta su espacio.
 
 Usted quiere que las invitaciones y los documentos hablen el idioma de su comunidad.
 
-<p><img src="images/user-workspace-settings--language.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--language.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -5219,7 +5225,7 @@ Usted quiere que las invitaciones y los documentos hablen el idioma de su comuni
 
 Usted quiere que sus facturas y cartas se impriman en el papel que usa su país.
 
-<p><img src="images/user-workspace-settings--paper.es.b800f8256.jpg" width="280"></p>
+<!-- image: user-workspace-settings--paper -->
 
 **Pasos**
 
@@ -5327,7 +5333,7 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 - Solo se pueden elegir servicios ofrecidos como sesión: si no hay ninguno, la ficha lo dice.
 - La página pública muestra a un profesional solo cuando él mismo lo ha aceptado; cambiar el nombre o las líneas lo vuelve a pedir.
 - Un profesional nunca se borra: retírelo y recupérelo desde la lista de retirados.
-- Un profesor con su propia empresa en la aplicación puede vincularse a ella, con su consentimiento: abra el profesor y use **Su propia empresa** (para el código, vea [Vincular un cliente facturado a su empresa](#vincular-un-cliente-facturado-con-su-empresa)).
+- Un profesor con su propia empresa en la aplicación puede vincularse a ella, con su consentimiento: abra el profesor y use **Empresa vinculada** (para el código, vea [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Horario y excepciones
@@ -5358,7 +5364,7 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 **Pasos**
 
 1. Abra **Datos maestros** y toque **Horario**.
-2. Toque **Añadir una clase a la semana**, elija la **Clase**, los **Docentes y organizadores** (o el **Profesional**, cuando una sola persona dirige cada clase), la **Sala** y el **Día**, y la hora.
+2. Toque **Añadir una clase a la semana**, elija la **Clase** o **Clase nueva** (vea [Su primera clase](#su-primera-clase)), los **Docentes y organizadores** (o el **Profesional**, cuando una sola persona dirige cada clase), la **Sala** o **Aún sin sala**, y el **Día**. Ponga la **Hora de inicio**.
 3. Revise **Duración en minutos** y **Plazas** (tomadas de la clase) y el **Primer día**, y guarde: la página dice cuántas sesiones se crearon.
 
 **Conviene saber**
@@ -5368,11 +5374,28 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 - No se crea ninguna sesión en un día de cierre ni en un festivo; una clase de sábado o domingo se crea como cualquier otra.
 - Toque la línea de arriba que dice con cuántas semanas de antelación, y luego **Semanas de antelación**, para cambiar con cuántas semanas de antelación se crean las sesiones; cada hora se añaden las siguientes.
 - Un profesional o una sala ya ocupados a esa hora se rechazan, y el mensaje dice el día.
-- **Cuando cambia la hora ese día** decide una hora que el cambio de hora salta o repite: **Hora de antes del cambio** o **Hora de después del cambio**.
+- En **Más**, **Cuando cambia la hora ese día** decide una hora que el cambio de hora salta o repite: **Hora de antes del cambio** o **Hora de después del cambio**.
 - Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está. **Retirados** enumera esas clases, para recuperarlas.
 - Cuando planifica una clase que da usted y aún no ha aceptado mostrarse, el formulario de la clase lo pregunta una vez: **Mostrar mi nombre a los clientes**. Solo usted puede aceptarlo.
 
 **Véase también:** [Planificar las clases en el Calendario](#planificar-las-clases-en-el-calendario) · [Profesionales](#profesionales) · [Salas de sesiones](#salas-de-sesiones)
+
+<!-- anchor: user.sessions.timetable.first -->
+#### Su primera clase
+
+Un estudio que aún no tiene clases, docentes ni salas pone su primera clase en el horario con un solo formulario.
+
+1. En **Horario**, toque **Añadir una clase a la semana**. **Clase nueva**, **Usted** y **Aún sin sala** ya están elegidos.
+2. Rellene el **Nombre de la clase** y su **Precio**. Debajo del precio figura lo que paga un cliente.
+3. Toque cada **Día** en que se da la clase y ponga la **Hora de inicio**.
+4. Revise **Duración en minutos** (60) y **Plazas** (12, o las que caben en la sala si son menos), y toque **Guardar**.
+
+- Varios días se guardan de una vez, todos a la misma hora. Después cada día está por separado en el horario: ábralo para cambiar solo ese día.
+- La clase pasa a ser uno de sus **Servicios**, y quien la da, uno de sus **Profesionales**. **Usted** enlaza su propia cuenta; los clientes leen su nombre solo cuando usted lo acepta.
+- Con **Aún sin sala** la clase se puede reservar: el horario y el Calendario lo dicen, y los clientes no leen ningún lugar. Ábrala más tarde y elija la **Sala**.
+- Si un día no se puede guardar, porque el docente o la sala ya están ocupados, no se guarda nada y el formulario conserva lo que escribió.
+
+**Véase también:** [Ofrecido como sesión](#ofrecido-como-sesión) · [Profesionales](#profesionales) · [Salas de sesiones](#salas-de-sesiones)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### Un curso en el horario
@@ -5745,9 +5768,9 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 **Conviene saber**
 
 - Necesita los derechos **Ver las listas de asistencia de las clases** para leer una lista y **Registrar la asistencia a las clases** para registrar llegadas. Los administradores los tienen por defecto; los demás los reciben mediante la gestión de roles.
-- El equipo registra llegadas desde 30 minutos antes del inicio por defecto (ajuste **Clases: apertura del registro antes del inicio**); una persona se registra desde la app desde 15 minutos antes hasta el final (**Clases: apertura del registro propio antes del inicio**, 0 lo desactiva), nunca sobre una plaza que el equipo marcó como ausente. Quien se registra demasiado pronto lee cuándo se abre: **El registro se abre a las 12:00.**
+- El equipo registra llegadas desde 30 minutos antes del inicio por defecto (ajuste **Clases: apertura del registro (minutos antes)**); una persona se registra desde la app desde 15 minutos antes hasta el final (**Clases: registro propio (minutos antes)**, 0 lo desactiva), nunca sobre una plaza que el equipo marcó como ausente. Quien se registra demasiado pronto lee cuándo se abre: **El registro se abre a las 12:00.**
 - Junto a la hora de llegada, la lista dice cómo se registró cuando no fue el equipo: **Registrado desde la app** para una persona que se registró ella misma, **Registrado en la entrada** para una tarjeta en la tableta de la entrada.
-- La asistencia se cierra 30 minutos después del final por defecto (ajuste **Clases: la asistencia sigue abierta tras el final durante**): después ya no se registra ni se marca a nadie, y quien no ha venido cuenta entonces como ausente según la regla de ausencias del negocio.
+- La asistencia se cierra 30 minutos después del final por defecto (ajuste **Clases: cierre de la asistencia (minutos después)**): después ya no se registra ni se marca a nadie, y quien no ha venido cuenta entonces como ausente según la regla de ausencias del negocio.
 - Tras el cierre, una persona marcada como ausente que sí vino aún puede contar: toque **Comunicar un registro tardío** en su fila. Es una solicitud que deciden los validadores (regla de validación **Registro tardío en una clase**); la fila sigue en **No vino** hasta que se acepte. Aceptada, la persona cuenta como registrada y lo que gastó su plaza vuelve una vez; rechazada, nada cambia. Una plaza se revisa una sola vez, y no hay plazo para pedirlo.
 - En una sesión de **Las mías** aún por venir, toque **Pedir un sustituto** si no puede impartirla. Añada una nota si lo desea y toque **Enviar la solicitud**: las personas que planifican las sesiones la reciben una sola vez y deciden sobre ella (regla de validación **Sustituto para una sesión**). Usted sigue siendo quien imparte la sesión hasta que la planificación lo cambie; mientras una solicitud está abierta, una segunda para la misma sesión se rechaza.
 - Encima de las personas de una sesión figura su **Nota de la sesión**: una nota logística breve (la sala ha cambiado, las esterillas que hay que traer), de 500 caracteres como máximo. Toque **Escribir una nota** o **Modificar la nota** y luego **Guardar la nota**; la nota indica quién la escribió por última vez y cuándo, y una nota vacía la elimina. Quien imparte la sesión y quienes reservan para cualquier profesional la leen y la escriben; otro profesional no ve nada de ella. La salud de un cliente o los detalles de su caso nunca van aquí: pertenecen a la ficha del cliente.
@@ -5942,7 +5965,7 @@ Una empresa puede llevar sus registros de privacidad: sus **Políticas de conser
 
 Sus artículos, presupuestos y facturas se miden en unidades, y algunas se convierten en otras: 1 km son 1000 m. Cada negocio empieza con las habituales (pieza, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); usted añade las suyas, por ejemplo una bobina de cable de 50 m.
 
-<p><img src="images/user-workspace-settings--units.es.b800f8256.jpg" width="280"></p>
+<!-- image: user-workspace-settings--units -->
 
 **Pasos**
 
@@ -5987,7 +6010,7 @@ Un terminal de caja es la pequeña pantalla del mostrador que cobra. Lo conecta 
 - **Encontrado de nuevo por sí mismo.** Un terminal conectado a través de este dispositivo se vuelve a conectar por sí mismo cuando regresa: después de desconectar y volver a conectar su cable, después del reposo del ordenador, en otro puerto o cuando DesKilo se inicia de nuevo. Mientras tanto, **Terminales en este dispositivo** indica que se está buscando, con los intentos hechos; cuando la búsqueda termina, indica que el terminal no se ha encontrado, y **Olvidar** deja de buscarlo. **Detener** en un terminal también lo termina. Un terminal que acaba de instalar desde este dispositivo se conecta al arrancar, sin volver a pulsar **Conectar a través de este dispositivo**. Cada puerto indica qué es (el puerto de instalación del terminal, su USB propio o un puerto de tipo desconocido) y por qué no se puede usar: otra aplicación lo ocupa, el ordenador lo rechaza o el controlador del chip USB del terminal no está instalado. En la misma ventana **Esperas**, **Volver a encontrar un terminal** fija el primer intento (tras 2 segundos), la pausa más larga entre intentos (60 segundos), cuándo dejar de buscar (tras 60 minutos) y cuánto espera un puerto a que un terminal se identifique (12 segundos). Se guardan solo en este dispositivo.
 - Un terminal con pantalla táctil configurado para seguir a la aplicación (su uso **auto**) también muestra un código QR que cambia, y se conecta solo como un terminal sin pantalla táctil: toque **Conectar**, no hay nada que escribir.
 - Un código que un terminal equivocado presenta demasiadas veces se agota (5 veces por defecto). Ambos números están en la configuración de la empresa: **Código de conexión de un dispositivo: minutos** y **Código de conexión de un dispositivo: intentos**.
-- Un terminal solo vende para un cajero que lo autorizó desde su propia sesión. **Un cajero sigue conectado a un terminal de caja durante** (30 minutos por defecto) fija cuánto dura una autorización, nunca más que la sesión del cajero; cerrar la sesión la termina.
+- Un terminal solo vende para un cajero que lo autorizó desde su propia sesión. **Cajero de un dispositivo: minutos** (30 por defecto) fija cuánto dura una autorización, nunca más que la sesión del cajero; cerrar la sesión la termina.
 - **Vender en un terminal de caja.** En **Cajas y cajones**, **Terminales de caja** lista los terminales conectados para quien puede vender. Un terminal que **Pide un cajero** ofrece **Vender en este terminal a mi nombre**: desde entonces vende a su nombre hasta la hora indicada (**Usted vende en él hasta las** …). **Terminar** lo detiene; el terminal conserva su cesta y vuelve a pedir un cajero. En **Dispositivos**, cada terminal dice quién vende en él y hasta cuándo, y el propietario puede **Terminar**.
 - Un terminal muestra como máximo 6 páginas del diseño de su caja y 24 teclas por página. Cuando el diseño publicado es más grande, la ficha del terminal en **Dispositivos** lo indica, y el terminal conserva el diseño que tenía.
 - **Vista previa en el terminal** muestra lo que un terminal muestra del diseño publicado de su caja, antes de conectar un terminal (una vez elegida la caja) y en la ficha de cada terminal: cada página en las proporciones del terminal, las teclas que ejecuta y las que pone en gris con el motivo: un artículo que ya no se vende, una tecla de categoría cuya página no muestra, o una tecla que aún no ejecuta (solo en la caja de la aplicación).
@@ -6113,17 +6136,17 @@ Dirige dos negocios o más y quiere ver de un vistazo cómo está cada uno hoy. 
 
 Usted quiere su dirección postal en el papel que envía el espacio.
 
-<p><img src="images/user-workspace-settings--address.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--address.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), bajo **Datos generales**, toque **Dirección del espacio**: se abre [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
-2. Rellene la calle, el código postal y la localidad, y toque **Guardar**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), bajo **Datos generales**, rellene **Dirección del espacio**.
+2. Toque **Guardar**.
 
 **Conviene saber**
 
-- La dirección se introduce una sola vez: las cartas, las facturas y las facturas electrónicas la toman de ahí.
-- Solo un propietario puede cambiarla. Las demás personas que abren esta página la leen.
+- Es texto libre, impreso tal cual en cartas y facturas.
+- La dirección estructurada que necesita una factura electrónica es una entrada aparte, bajo la identidad legal.
 
 **Véase también:** [País](#país)
 
@@ -6134,7 +6157,7 @@ Usted quiere su dirección postal en el papel que envía el espacio.
 
 Usted quiere que los miembros encuentren el grupo de WhatsApp de su comunidad.
 
-<p><img src="images/user-workspace-settings-community--whatsapp-group.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-community--whatsapp-group.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6156,7 +6179,7 @@ Usted quiere que los miembros encuentren el grupo de WhatsApp de su comunidad.
 
 Usted quiere que las invitaciones suenen como usted, en cada idioma que use.
 
-<p><img src="images/user-workspace-settings-community--invitation-message.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-community--invitation-message.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6180,7 +6203,7 @@ Usted quiere que las invitaciones suenen como usted, en cada idioma que use.
 
 Usted quiere que todos los que se unan empiecen con la misma suscripción y la misma regla para cuando se agoten sus días.
 
-<p><img src="images/user-workspace-settings-members--defaults.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-members--defaults.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6207,7 +6230,7 @@ Un estudio planifica en pasos de cinco minutos, una oficina reserva por medias j
 
 **Pasos**
 
-1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), toque **Negocio** → **Valores de los ajustes** y vaya a **Reservas**.
+1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), toque **Valores de los ajustes** y vaya a **Calendario**.
 2. Elija las **Horas mostradas** y los **Días de una semana**, y con qué se abre el Calendario: **Primera vista en el ordenador** y **Primera vista en el teléfono**.
 3. Ponga **Paso al mover** y **Duración de una entrada nueva** en los minutos con los que trabaja su empresa.
 4. En **Qué representa un color**, elija si un color significa la clase, la persona o la sala.
@@ -6227,7 +6250,7 @@ Un estudio planifica en pasos de cinco minutos, una oficina reserva por medias j
 
 Usted quiere que la app use sus palabras: otro nombre para un asiento, para un estado en el plano, para una pestaña.
 
-<p><img src="images/user-workspace-settings-wording.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-wording.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6251,7 +6274,7 @@ Usted quiere que la app use sus palabras: otro nombre para un asiento, para un e
 
 Usted quiere que la app vista su color. Elija uno y la app deriva de él sus temas claro y oscuro.
 
-<p><img src="images/user-workspace-settings-colours--colours.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--colours.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6275,7 +6298,7 @@ Usted quiere que la app vista su color. Elija uno y la app deriva de él sus tem
 
 Usted quiere que su espacio se distinga fácilmente de los demás a los que pertenece una persona.
 
-<p><img src="images/user-workspace-settings-colours--pattern.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--pattern.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6296,7 +6319,7 @@ Usted quiere que su espacio se distinga fácilmente de los demás a los que pert
 
 Usted quiere una pequeña marca que represente al espacio: letras sobre un color, o su propio logotipo.
 
-<p><img src="images/user-workspace-settings-colours--branding.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--branding.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6319,7 +6342,7 @@ Usted quiere una pequeña marca que represente al espacio: letras sobre un color
 
 Usted dibujó el plano sobre una fotografía y quiere que la sala se transparente a través del mobiliario.
 
-<p><img src="images/user-workspace-settings-appearance--desk-transparency.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-appearance--desk-transparency.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6343,7 +6366,7 @@ Usted quiere que las personas ajenas a su espacio lo encuentren y vean lo que of
 
 Seleccione **Equipamiento** y **Accesibilidad** solo para datos que pueda confirmar. Una opción sin marcar no publica información sobre ese dato; no significa que el negocio sea inaccesible. El **Horario de apertura** sigue los días, las horas y la zona horaria configurados para un negocio con plazas reservables. Use **Editar disponibilidad** para cambiarlos. Hasta que se configuren, la página muestra **No publicado**. Un negocio sin plazas reservables puede escribir una nota sobre sus horarios habituales en su propia zona horaria. Son horarios regulares, no una promesa de disponibilidad en tiempo real ni una lista de cierres. Guardar otro campo conserva estos datos; desmarcar una opción la elimina de la lista publicada.
 
-<p><img src="images/user-workspace-settings-public-page.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-public-page.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6606,7 +6629,7 @@ Usted quiere algunos documentos para todos y otros solo para la junta.
 
 Usted quiere un archivo con el plano y los ajustes, para guardarlo como copia de seguridad, reutilizarlo o llevarlo a otro espacio.
 
-<p><img src="images/user-workspace-settings-tools--tools.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-tools--tools.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
@@ -7209,7 +7232,7 @@ Quiere elegir cuándo salen las dos facturas automáticas: la suscripción antes
 
 **Pasos**
 
-1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) y el grupo **Pagos y facturación**.
+1. Abra [Espacio de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) y el grupo **Pagos y facturación**.
 2. Pulse **Calendario de facturación**.
 3. Bajo **Suscripción, por adelantado**, active o desactive **Emitir automáticamente** y elija **Días antes de que empiece el mes**. La línea de debajo le indica la fecha resultante.
 4. Bajo **El mes recién terminado**, active o desactive **Emitir automáticamente**. Active **También cuando no hay nada que pagar** para enviar un documento a cero.
@@ -7484,7 +7507,7 @@ Quiere que sus facturas le nombren correctamente: quién es, cómo está registr
 
 **Pasos**
 
-1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+1. Abra [Espacio de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Trabaje de arriba abajo: primero el régimen de IVA, después los identificadores, la dirección y las **Menciones de facturación**.
 3. Pulse **Guardar**: el botón sigue visible bajo la página y se ofrece en cuanto algo cambia. En una ventana ancha, el nombre de cada sección está junto a sus campos.
 
@@ -8671,14 +8694,14 @@ Un pago ya está en la cuenta del cliente, por ejemplo desde el extracto bancari
 
 La empresa debe dinero a un cliente por una nota de crédito, y usted registra que se le devolvió.
 
-<p><img src="images/user-invoicing-refunds--refund.en.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg" width="280"></p>
 
 *La empresa debe este reembolso*
 
 <details>
 <summary>Captura completa (en inglés)</summary>
 
-<p><img src="images/user-invoicing-refunds.en.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds.en.b37e2c0fb.jpg" width="280"></p>
 
 </details>
 
@@ -9314,7 +9337,7 @@ Usted gestiona una instalación y llega una nueva versión de la aplicación. El
 
 1. Actualice primero el servidor: aplique sus nuevas migraciones y después sus funciones. Para los miembros no cambia nada: una aplicación ya instalada sigue funcionando, porque el servidor solo añade.
 2. Publique la aplicación. Antes de cualquier subida, el tren de publicación lee la instalación a la que entrega y se detiene, nombrando las migraciones que faltan, cuando la instalación va por detrás, rechaza la nueva aplicación o no se puede leer. Una vez publicada la aplicación, la versión del servidor indica en ella *Actualizado*, y una aplicación antigua indica *El servidor es más reciente que esta app: actualice la app cuando pueda*.
-3. Registre el día en que la nueva aplicación está disponible en cada canal: [Perfiles](https://fdittgen-png.github.io/deskilo/#/profiles) → **Todos los espacios (operador de la plataforma)** → **Disponibilidad de las aplicaciones** → **Añadir un justificante**, un justificante por canal, con su prueba. Los canales que cuentan son los prometidos en **Ajustes de la plataforma (valores por defecto)** → **Técnico**.
+3. Registre el día en que la nueva aplicación está disponible en cada canal: [Perfiles](https://fdittgen-png.github.io/deskilo/#/profiles) → **Todos los espacios (operador de la plataforma)** → **Disponibilidad de las aplicaciones** → **Añadir un justificante**, un justificante por canal, con su prueba. Los canales que cuentan son los prometidos en **Ajustes de la plataforma (valores por defecto)** → **Versiones de la aplicación**.
 4. Lea la elevación más temprana en **Disponibilidad de las aplicaciones**: el día en que la aplicación quedó disponible en el último canal prometido, más el **Plazo de soporte de las aplicaciones antiguas**. Mientras un canal prometido no tenga justificante, el número indica *Aún no toca* con los canales que faltan.
 5. A partir de ese día, eleve la aplicación más antigua que acepta la instalación, en una migración propia que llame primero a `public.app_floor_raise_check(<número>)`. Antes de ese día, o mientras un canal prometido no tenga justificante, la migración se rechaza (DKY01) y no se aplica nada de ella. Una aplicación por debajo del nuevo mínimo muestra **Esta aplicación necesita una actualización** con cómo actualizarla en su plataforma; no se pierde nada de lo que el miembro introdujo.
 
@@ -9348,7 +9371,7 @@ Usted gestiona la instalación y registra desde cuándo cada aplicación está d
 - Solo el propietario de la plataforma lee y registra los justificantes.
 - La elevación más temprana es el día en que una aplicación de ese número o de uno más reciente quedó disponible en el último canal prometido, más el plazo de soporte.
 - Un justificante nunca se modifica ni se elimina. De los justificantes de un mismo número y canal cuenta el día más tardío, así que una corrección nunca adelanta la elevación.
-- Los canales prometidos son los ajustes de **Técnico** en **Ajustes de la plataforma (valores por defecto)**. Sin ninguno prometido, no se calcula ningún día y una migración que eleva el mínimo siempre se rechaza.
+- Los canales prometidos son los ajustes de **Versiones de la aplicación** en **Ajustes de la plataforma (valores por defecto)**. Sin ninguno prometido, no se calcula ningún día y una migración que eleva el mínimo siempre se rechaza.
 
 **Véase también:** [Publicar una nueva versión: primero el servidor](#publicar-una-nueva-versión-primero-el-servidor)
 

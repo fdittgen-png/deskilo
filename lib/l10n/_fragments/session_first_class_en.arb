@@ -1,0 +1,47 @@
+{
+  "sessionNoRoomYet": "No room yet",
+  "@sessionNoRoomYet": {
+    "description": "What the board, the calendar and the form say of a class on site that has no room"
+  },
+  "sessionClassNew": "New class",
+  "@sessionClassNew": {
+    "description": "The choice that opens the fields of a class to be made with its first weekly time"
+  },
+  "sessionClassName": "Name of the class",
+  "@sessionClassName": {
+    "description": "The name of the class that is made"
+  },
+  "sessionTeacherYou": "You ({name})",
+  "@sessionTeacherYou": {
+    "description": "Who gives the class: the person filling in the form, by name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTeacherYouAlone": "You",
+  "@sessionTeacherYouAlone": {
+    "description": "Who gives the class: the person filling in the form, while no name may be shown"
+  },
+  "sessionTimetableChooseDay": "Choose at least one day.",
+  "@sessionTimetableChooseDay": {
+    "description": "A new class with no day of the week chosen"
+  },
+  "refusalClassMalformed": "The class could not be read. Reload the app and save again.",
+  "@refusalClassMalformed": {
+    "description": "The server could not read the class"
+  },
+  "refusalClassWeekdays": "Choose each day of the week once.",
+  "@refusalClassWeekdays": {
+    "description": "The server refused the days of a class"
+  },
+  "refusalClassTeacherUnknown": "This person no longer gives classes here. Choose somebody else.",
+  "@refusalClassTeacherUnknown": {
+    "description": "The server does not know who should give the class"
+  },
+  "refusalClassOwnNameMissing": "Your account has no name yet. Enter it in your profile, then save again.",
+  "@refusalClassOwnNameMissing": {
+    "description": "The account of the person who would give the class has no name"
+  }
+}

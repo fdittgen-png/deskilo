@@ -3580,7 +3580,7 @@ Choose **View supplier payables** to see that supplier's bills and their remaini
 
 A supplier who is also one of your members or billing customers (a teacher who sells you mats, a company you invoice that repairs your lamps) can be linked to them as the same person: on the supplier's record, choose **Link to a member or customer** and pick them; one of the supplier's name is offered first. The record then reads **Also a member** or **Also a billing customer**, and the member's or the customer's record reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the person owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now.
 
-A supplier or a teacher that runs its own business on the app can also be linked to that business, with its consent: ask the business for a link code (its administrator makes one under **Workspace**, **Link codes for suppliers**), then, on the supplier's record or in the teacher's sheet, type it under **Their own business** and choose **Ask the business**. An administrator of that business confirms or refuses under **Customer links asked of this business**, in **Teachers and suppliers**; once it confirms, the record reads **Linked to** and the business's name. The link says who the supplier or teacher is and grants nothing to either side; either side ends it with **End the link**. Asking needs the right to manage purchases for a supplier, and the right to manage services for a teacher.
+A supplier or a teacher that runs its own business on DesKilo can also be linked to that business, with its consent. The record or the teacher's sheet then shows it under **Linked business**: see [Work with a linked business](#work-with-a-linked-business).
 
 Once a teacher's link to their business is confirmed, you may also let that business read the classes the teacher held for you, to invoice you: on the teacher's link, switch on **Share the classes held and their hours with …**. It reads, a month at a time, each class held (ended and not cancelled) with its day, times and service, and the hours in all; nothing else of your business: no room, no participant, no price. Switch it off to withdraw it. In the teacher's business, the classes show on your record as its billing customer, under **Classes held for this customer**, once that customer is linked to your business.
 
@@ -3601,6 +3601,8 @@ A customer added by mistake is never deleted: open it and choose **Archive**. Af
 
 A customer can also be one of your suppliers. If you may manage purchases and billing customers, its record asks **Is this customer also one of your suppliers?**: choose **Link to a supplier** and pick it; a supplier of the customer's name is offered first. The record then reads **Also a supplier**, with what you owe that supplier, a line per currency; it is never taken off what the customer owes you. Choose the line to open the supplier, and go back to return to the customer. Only someone who may open suppliers sees any of this.
 
+A customer that uses DesKilo itself can be linked to its business: see [Work with a linked business](#work-with-a-linked-business).
+
 <!-- anchor: user.money.customers.access -->
 ### Account access for a billing customer
 
@@ -3615,25 +3617,29 @@ The list shows each invitation as invited, reading, expired or ended. **End acce
 **See also:** [Billing customers](#billing-customers)
 
 <!-- anchor: user.money.customers.link -->
-### Link a billing customer to its business
+### Work with a linked business
 
 **Audience:** Administrator · Owner
 
-When a customer you invoice is a business that also uses the app, you can ask it to confirm that your customer record is that business. A link tells both sides who is who and grants nothing to either: what the customer reads of your invoices still comes from **Account access**.
+When a customer, a supplier or a teacher of yours is a business that also uses DesKilo, you can link the two. A link says who is who and gives neither side any right in the other's business: what a customer reads of your invoices still comes from **Account access**.
 
 **Steps**
 
-1. Ask the customer for a link code. An administrator of that business opens **Workspace**, then **Link codes for suppliers**, chooses **Make a code** and copies it with **Copy the code**. The code is shown only then; it works once, for two weeks.
-2. Open **Sales & collections**, then **Billing customers**, open the customer and choose **Manage** under **Business link**. You need the right to manage billing customers.
-3. Type or paste the code and choose **Ask the business**. Once the business confirms, the customer shows **Verified business**.
-4. In the business asked, the owner is told in the inbox. An administrator opens **Workspace**, then **Customer links asked of this business**, reads who asks and for which customer, and chooses **Confirm** or **Refuse**.
+1. Ask the other business for a link code. Its administrator opens **Workspace**, then **Link codes for suppliers**, chooses **Make a code** and copies it with **Copy the code**. The code is shown only then; it works once, for two weeks.
+2. On a customer or supplier you already have, choose **Manage** under **Linked business**, enter the code and choose **Ask the business**. For a teacher, do the same in the teacher's sheet.
+3. For one you do not have yet, start a new customer or supplier and enter the code under **Are they on DesKilo? Enter their code**, then choose **Ask for the link**. The record is made with their name alone; the other details follow when they confirm.
+4. The other business is told in its inbox. Its administrator opens **Workspace**, then **Linked businesses**, and chooses **Confirm** or **Refuse**. Confirming asks whether to add you to its own suppliers or customers: a new record, one it already has, or **Do not add it**. One answer then links both directions.
+5. You are told the answer. The record then says with which business it is linked and since when.
 
 **Good to know**
 
-- A code that is mistyped, used, expired or revoked, and a code of your own business, are refused with the same words: a code never tells whether it existed. Spaces, dashes and the case of the letters do not matter.
-- The business that made a code lists its codes on the same screen, with the day each stops working, and revokes one it no longer wants used with **Revoke**.
-- Pressing **Ask the business** again after a lost answer asks once. After a refusal you can ask again: that is a new request.
-- Either side ends a link with **End the link**. Nothing is erased: the request and its answer stay on record.
+- **Their details.** Where the record says something else than the business states about itself, it shows **Their own details are different**, with both side by side. **Use theirs** saves them in your record; nothing changes by itself. An invoice already issued keeps what it said. Bank details never come through a link: take them from the invoice. A new record you make when you confirm a link has their details at once if their administrator asked for the link; otherwise it has their name alone until their administrator agrees.
+- **Write.** **Write** on the record sends a message to the person who agreed to the link. The menu of an invoice, an order or a supplier's bill has it too, and the message then starts with the number of the document.
+- **Business with this customer.** A customer's record shows **Owes** (still due, before payments not yet matched), **Open orders** (drafts and confirmed ones) and **New**, which starts a quote, an order or an invoice for this customer.
+- **What you rent.** If a business holds you as its linked customer, **Linked businesses** shows under **What you rent from linked businesses** each place, the time and what was charged. Reading it needs the right to manage purchases.
+- Asking needs the right to manage billing customers for a customer, purchases for a supplier, and services for a teacher.
+- A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
+- Either side ends the link with **End the link**. Their details, writing from the record and the list of what is rented then stop. Your records and documents stay.
 
 **See also:** [Billing customers](#billing-customers) · [Account access for a billing customer](#account-access-for-a-billing-customer)
 
@@ -5327,7 +5333,7 @@ You keep who gives your sessions, the services each one gives, and when they wor
 - Only services offered as a session can be chosen: with none, the sheet says so.
 - The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
 - A practitioner is never deleted: retire them, and bring them back from the retired list.
-- A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Their own business** (see [Link a billing customer to its business](#link-a-billing-customer-to-its-business) for the code).
+- A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Linked business** (see [Work with a linked business](#work-with-a-linked-business) for the code).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Hours and exceptions
@@ -5358,7 +5364,7 @@ You put your classes on the week once; their sessions are made for the coming we
 **Steps**
 
 1. Open **Master data** and tap **Timetable**.
-2. Tap **Add a class to the week**, choose the **Class**, the **Teachers and organisers** (the **Practitioner**, where one person leads each class), the **Room** and the **Day**, and set the time.
+2. Tap **Add a class to the week**, choose the **Class** or **New class** (see [Your first class](#your-first-class)), the **Teachers and organisers** (the **Practitioner**, where one person leads each class), the **Room** or **No room yet**, and the **Day**. Set the **Start time**.
 3. Check **Duration in minutes** and **Places** (they start from the class's own) and the **First day**, then save: the page says how many sessions were made.
 
 **Good to know**
@@ -5368,11 +5374,28 @@ You put your classes on the week once; their sessions are made for the coming we
 - A session is never made on a closure day or a public holiday; a Saturday or Sunday class is made like any other.
 - Tap the line at the top that says how many weeks ahead sessions are made, then **Weeks ahead**, to change how many weeks ahead the sessions are made; every hour the next ones are added.
 - A practitioner or a room already busy at that time is refused, and the message names the day.
-- **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
+- Under **More**, **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is. **Retired** lists such classes, to bring them back.
 - When you plan a class you give yourself and have not agreed to be named, the class form asks once: **Show my name to clients**. Only you can agree.
 
 **See also:** [Plan classes in the Calendar](#plan-classes-in-the-calendar) · [Practitioners](#practitioners) · [Session rooms](#session-rooms)
+
+<!-- anchor: user.sessions.timetable.first -->
+#### Your first class
+
+A studio with no classes, teachers or rooms yet puts its first class on the timetable in one form.
+
+1. In **Timetable**, tap **Add a class to the week**. **New class**, **You** and **No room yet** are already chosen.
+2. Fill in the **Name of the class** and its **Price**. Under the price stands what a customer pays.
+3. Tap each **Day** the class is given on, and set the **Start time**.
+4. Check **Duration in minutes** (60) and **Places** (12, or as many as the room holds when it holds fewer), then tap **Save**.
+
+- Several days are saved at once, each with the same time. Each day then stands on the timetable by itself: open it to change that day alone.
+- The class is then one of your **Services**, and whoever gives it one of your **Practitioners**. **You** links your own account; customers read your name only once you agree to it.
+- A class with **No room yet** can be booked: the timetable and the Calendar say so, and customers read no place. Open it later and choose the **Room**.
+- When a day cannot be saved, because the teacher or the room is taken, nothing is saved and the form keeps what you typed.
+
+**See also:** [Offered as a session](#offered-as-a-session) · [Practitioners](#practitioners) · [Session rooms](#session-rooms)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### A course on the timetable

@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 451,
-            "columns": 7247,
+            "tables": 455,
+            "columns": 7315,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1240
+            "foreignKeys": 1247
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "98c52403217afd451808ecd812922a38f1d66a786abd8990c4211930981a82c7",
+        "checksum": "d52db649f311a173ecb457ec75c3065110e346fc35f87a2d155bacb10dc626fe",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1352,
+        "schemaMarker": 1362,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -33748,6 +33748,685 @@
                         "table": "workspaces",
                         "schema": "public",
                         "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "employee_bank_revisions",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "revision",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "account_holder",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "iban",
+                    "type": "text",
+                    "default": "<redacted>",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "bic",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "validation",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "validation_detail",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "changed_by",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "changed_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "employee_bank_revisions_member",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX employee_bank_revisions_member ON public.employee_bank_revisions USING btree (workspace_id, member_id)"
+                },
+                {
+                    "name": "employee_bank_revisions_member_id_revision_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX employee_bank_revisions_member_id_revision_key ON public.employee_bank_revisions USING btree (member_id, revision)"
+                },
+                {
+                    "name": "employee_bank_revisions_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX employee_bank_revisions_pkey ON public.employee_bank_revisions USING btree (id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "employee_bank_revisions_account_holder_check",
+                    "type": "check",
+                    "columns": [
+                        "account_holder"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(account_holder) <= 200))"
+                },
+                {
+                    "name": "employee_bank_revisions_bic_check",
+                    "type": "check",
+                    "columns": [
+                        "bic"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(bic) <= 20))"
+                },
+                {
+                    "name": "employee_bank_revisions_iban_check",
+                    "type": "check",
+                    "columns": [
+                        "iban"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(iban) <= 40))"
+                },
+                {
+                    "name": "employee_bank_revisions_member_id_revision_key",
+                    "type": "unique",
+                    "columns": [
+                        "member_id",
+                        "revision"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (member_id, revision)"
+                },
+                {
+                    "name": "employee_bank_revisions_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "employee_bank_revisions_revision_check",
+                    "type": "check",
+                    "columns": [
+                        "revision"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((revision >= 1))"
+                },
+                {
+                    "name": "employee_bank_revisions_validation_check",
+                    "type": "check",
+                    "columns": [
+                        "validation"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((validation = ANY (ARRAY['valid'::text, 'invalid'::text, 'cleared'::text])))"
+                },
+                {
+                    "name": "employee_bank_revisions_validation_detail_check",
+                    "type": "check",
+                    "columns": [
+                        "validation_detail"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(validation_detail) <= 200))"
+                },
+                {
+                    "name": "employee_bank_revisions_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "employee_bank_revisions_workspace_id_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "employment_terms",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "revision",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "term_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "state",
+                    "type": "text",
+                    "default": "'stated'::text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "valid_from",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "valid_until",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "monthly_amount_minor",
+                    "type": "bigint",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "currency_code",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "pay_basis",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "due_day",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "employee_number",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "cause",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 14
+                },
+                {
+                    "name": "changed_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "changed_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 16
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 17
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 18
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 21
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 22
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "employment_terms_member",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX employment_terms_member ON public.employment_terms USING btree (workspace_id, member_id, term_id, revision DESC)"
+                },
+                {
+                    "name": "employment_terms_member_id_revision_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX employment_terms_member_id_revision_key ON public.employment_terms USING btree (member_id, revision)"
+                },
+                {
+                    "name": "employment_terms_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX employment_terms_pkey ON public.employment_terms USING btree (id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "employment_terms_amount",
+                    "type": "check",
+                    "columns": [
+                        "monthly_amount_minor",
+                        "currency_code"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((monthly_amount_minor IS NULL) = (currency_code IS NULL)))"
+                },
+                {
+                    "name": "employment_terms_cause_check",
+                    "type": "check",
+                    "columns": [
+                        "cause"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((cause = ANY (ARRAY['command'::text, 'switch'::text, 'carried_over'::text])))"
+                },
+                {
+                    "name": "employment_terms_currency_code_check",
+                    "type": "check",
+                    "columns": [
+                        "currency_code"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((currency_code ~ '^[A-Z]{3}$'::text))"
+                },
+                {
+                    "name": "employment_terms_dates",
+                    "type": "check",
+                    "columns": [
+                        "valid_until",
+                        "valid_from"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((valid_until > valid_from))"
+                },
+                {
+                    "name": "employment_terms_due_day_check",
+                    "type": "check",
+                    "columns": [
+                        "due_day"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((due_day >= 1) AND (due_day <= 31)))"
+                },
+                {
+                    "name": "employment_terms_employee_number_check",
+                    "type": "check",
+                    "columns": [
+                        "employee_number"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(employee_number) <= 60))"
+                },
+                {
+                    "name": "employment_terms_member_id_revision_key",
+                    "type": "unique",
+                    "columns": [
+                        "member_id",
+                        "revision"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (member_id, revision)"
+                },
+                {
+                    "name": "employment_terms_monthly_amount_minor_check",
+                    "type": "check",
+                    "columns": [
+                        "monthly_amount_minor"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((monthly_amount_minor >= 0))"
+                },
+                {
+                    "name": "employment_terms_pay_basis_check",
+                    "type": "check",
+                    "columns": [
+                        "pay_basis"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(pay_basis) <= 200))"
+                },
+                {
+                    "name": "employment_terms_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "employment_terms_revision_check",
+                    "type": "check",
+                    "columns": [
+                        "revision"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((revision >= 1))"
+                },
+                {
+                    "name": "employment_terms_state_check",
+                    "type": "check",
+                    "columns": [
+                        "state"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((state = ANY (ARRAY['stated'::text, 'withdrawn'::text])))"
+                },
+                {
+                    "name": "employment_terms_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "employment_terms_workspace_id_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
                             "id"
                         ]
                     },
@@ -70165,6 +70844,490 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "project_task_links",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "project",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "from_task",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "to_task",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "default": "'finish_start'::text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "lag",
+                    "type": "integer",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "project_task_links_by_target",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX project_task_links_by_target ON public.project_task_links USING btree (to_task)"
+                },
+                {
+                    "name": "project_task_links_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX project_task_links_pkey ON public.project_task_links USING btree (from_task, to_task)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "project_task_links_check",
+                    "type": "check",
+                    "columns": [
+                        "from_task",
+                        "to_task"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((from_task <> to_task))"
+                },
+                {
+                    "name": "project_task_links_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((kind = ANY (ARRAY['finish_start'::text, 'start_start'::text, 'finish_finish'::text, 'start_finish'::text])))"
+                },
+                {
+                    "name": "project_task_links_lag_check",
+                    "type": "check",
+                    "columns": [
+                        "lag"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((lag >= '-2000'::integer) AND (lag <= 2000)))"
+                },
+                {
+                    "name": "project_task_links_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "from_task",
+                        "to_task"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (from_task, to_task)"
+                },
+                {
+                    "name": "project_task_links_workspace_id_project_from_task_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "project",
+                        "from_task"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, project, from_task) REFERENCES project_tasks(workspace_id, project, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "project_tasks",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "project",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "project_task_links_workspace_id_project_to_task_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "project",
+                        "to_task"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, project, to_task) REFERENCES project_tasks(workspace_id, project, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "project_tasks",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "project",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "project_tasks",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "project",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "title",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "phase",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "days",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "not_before",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "promised",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "done_from",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "done_to",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "revision",
+                    "type": "integer",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "project_tasks_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX project_tasks_pkey ON public.project_tasks USING btree (id)"
+                },
+                {
+                    "name": "project_tasks_workspace_id_project_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX project_tasks_workspace_id_project_id_key ON public.project_tasks USING btree (workspace_id, project, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "project_tasks_check",
+                    "type": "check",
+                    "columns": [
+                        "promised",
+                        "days"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((promised IS NULL) OR (days = 0)))"
+                },
+                {
+                    "name": "project_tasks_check1",
+                    "type": "check",
+                    "columns": [
+                        "done_from",
+                        "done_to"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((done_from IS NULL) = (done_to IS NULL)) AND (done_to >= done_from)))"
+                },
+                {
+                    "name": "project_tasks_days_check",
+                    "type": "check",
+                    "columns": [
+                        "days"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((days >= 0) AND (days <= 2000)))"
+                },
+                {
+                    "name": "project_tasks_phase_check",
+                    "type": "check",
+                    "columns": [
+                        "phase"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((length(phase) <= 60))"
+                },
+                {
+                    "name": "project_tasks_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "project_tasks_title_check",
+                    "type": "check",
+                    "columns": [
+                        "title"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((length(TRIM(BOTH FROM title)) >= 1) AND (length(TRIM(BOTH FROM title)) <= 120)))"
+                },
+                {
+                    "name": "project_tasks_workspace_id_project_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "project"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, project) REFERENCES freelance_projects(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "freelance_projects",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "project_tasks_workspace_id_project_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "project",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, project, id)"
                 },
                 {
                     "name": "system_columns_order",

@@ -18,6 +18,7 @@ import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart';
+import '../../domain/business_link.dart';
 import '../../domain/invoice_line_text.dart';
 import '../../providers/bank_statement_providers.dart'
     show WorkspaceFeature, enabledFeaturesSyncProvider;
@@ -28,6 +29,7 @@ import '../invoice_proforma.dart';
 import '../invoice_status.dart';
 import '../report_strings_l10n.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
+import '../widgets/linked_business_write.dart';
 import 'credit_notes_off_seam.dart';
 import 'invoice_credit_note_sheet.dart';
 import 'invoice_original_line.dart';
@@ -471,6 +473,7 @@ class InvoiceMoreMenu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final entries = _entries(context, ref);
+    final about = context.l10n.invoicePageTitle(invoice.number);
     // #4795 -- the page's other actions are the kit's worded More, its sections headed by the lines without an action
     return PageMoreMenu(
       key: const ValueKey('invoice-page-more'),
@@ -480,6 +483,11 @@ class InvoiceMoreMenu extends ConsumerWidget {
             PageMoreEntry(key: ValueKey(e.$1), label: e.$2 ?? '', onSelected: run)
           else
             PageMoreEntry.heading(key: ValueKey(e.$1), label: e.$2 ?? ''),
+        ...linkedWriteEntries(context, ref, (
+          workspaceId: invoice.workspaceId,
+          kind: NewLinkedRecordKind.customer,
+          recordId: invoice.memberId,
+        ), about),
       ],
     );
   }

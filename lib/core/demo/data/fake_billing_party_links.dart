@@ -161,6 +161,25 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
     ),
   );
 
+  /// A link that still waits for the answer of its business, named by plain values as [seedConfirmed] names one.
+  void seedRequested({
+    required String linkId,
+    required String seller,
+    required String subjectId,
+    required String targetWorkspaceId,
+    required DateTime requestedAt,
+  }) => seed(
+    seller,
+    customerNames[subjectId] ?? subjectId,
+    BillingPartyLink(
+      id: linkId,
+      subjectId: subjectId,
+      targetWorkspaceId: targetWorkspaceId,
+      state: BillingPartyLinkState.requested,
+      requestedAt: requestedAt,
+    ),
+  );
+
   /// The display names of the seller's customers, for [request].
   final Map<String, String> customerNames = {};
 
@@ -205,7 +224,9 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
             requestedAt: l.link.requestedAt,
             decidedAt: l.link.decidedAt,
             revokedAt: l.link.revokedAt,
-            match: l.link.isLive ? await matchOf?.call(workspaceId, l.seller) : null,
+            match: l.link.isLive && FakeBusinessLinkRepository.agrees(_order.askerOf(l.link.id))
+                ? await matchOf?.call(workspaceId, l.seller)
+                : null,
           ),
     ];
   }

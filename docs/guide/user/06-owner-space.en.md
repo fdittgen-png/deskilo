@@ -722,7 +722,7 @@ You keep who gives your sessions, the services each one gives, and when they wor
 - Only services offered as a session can be chosen: with none, the sheet says so.
 - The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
 - A practitioner is never deleted: retire them, and bring them back from the retired list.
-- A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Their own business** (see [Link a billing customer to its business](help:user.money.customers.link) for the code).
+- A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Linked business** (see [Work with a linked business](help:user.money.customers.link) for the code).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Hours and exceptions
@@ -753,7 +753,7 @@ You put your classes on the week once; their sessions are made for the coming we
 **Steps**
 
 1. Open **Master data** and tap **Timetable**.
-2. Tap **Add a class to the week**, choose the **Class**, the **Teachers and organisers** (the **Practitioner**, where one person leads each class), the **Room** and the **Day**, and set the time.
+2. Tap **Add a class to the week**, choose the **Class** or **New class** (see [Your first class](help:user.sessions.timetable.first)), the **Teachers and organisers** (the **Practitioner**, where one person leads each class), the **Room** or **No room yet**, and the **Day**. Set the **Start time**.
 3. Check **Duration in minutes** and **Places** (they start from the class's own) and the **First day**, then save: the page says how many sessions were made.
 
 **Good to know**
@@ -763,11 +763,28 @@ You put your classes on the week once; their sessions are made for the coming we
 - A session is never made on a closure day or a public holiday; a Saturday or Sunday class is made like any other.
 - Tap the line at the top that says how many weeks ahead sessions are made, then **Weeks ahead**, to change how many weeks ahead the sessions are made; every hour the next ones are added.
 - A practitioner or a room already busy at that time is refused, and the message names the day.
-- **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
+- Under **More**, **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is. **Retired** lists such classes, to bring them back.
 - When you plan a class you give yourself and have not agreed to be named, the class form asks once: **Show my name to clients**. Only you can agree.
 
 **See also:** [Plan classes in the Calendar](help:user.sessions.planner) · [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
+
+<!-- anchor: user.sessions.timetable.first -->
+#### Your first class
+
+A studio with no classes, teachers or rooms yet puts its first class on the timetable in one form.
+
+1. In **Timetable**, tap **Add a class to the week**. **New class**, **You** and **No room yet** are already chosen.
+2. Fill in the **Name of the class** and its **Price**. Under the price stands what a customer pays.
+3. Tap each **Day** the class is given on, and set the **Start time**.
+4. Check **Duration in minutes** (60) and **Places** (12, or as many as the room holds when it holds fewer), then tap **Save**.
+
+- Several days are saved at once, each with the same time. Each day then stands on the timetable by itself: open it to change that day alone.
+- The class is then one of your **Services**, and whoever gives it one of your **Practitioners**. **You** links your own account; customers read your name only once you agree to it.
+- A class with **No room yet** can be booked: the timetable and the Calendar say so, and customers read no place. Open it later and choose the **Room**.
+- When a day cannot be saved, because the teacher or the room is taken, nothing is saved and the form keeps what you typed.
+
+**See also:** [Offered as a session](help:user.money.services.session) · [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### A course on the timetable

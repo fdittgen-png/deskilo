@@ -36,6 +36,9 @@ abstract final class PgCode {
   /// `unique_violation`.
   static const uniqueViolation = '23505';
 
+  /// `foreign_key_violation`: the row names one that is not there, or not of the same business.
+  static const foreignKeyViolation = '23503';
+
   /// `check_violation`: a CHECK constraint refused the row (a name left empty, a bound passed).
   static const checkViolation = '23514';
 

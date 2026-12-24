@@ -56,12 +56,24 @@ mixin ConversationLinkFollowing<T extends ConsumerStatefulWidget>
     }
 
     if (link == null) return answer(LinkVerdict.refused, null);
+    // the inbox kept on the device may be older than the conversation: it is read once more before the link is refused
+    var readAgain = false;
     _linkWatch = ref.listenManual(messengerInboxProvider, (_, inbox) {
       final (verdict, entry) = switch (inbox) {
         AsyncData(:final value) => authorizeLink(value, link),
         AsyncError() => (LinkVerdict.unreachable, null), // #4414 kept: a verdict
         _ => (LinkVerdict.pending, null),
       };
+      if (verdict == LinkVerdict.refused) {
+        if (inbox.isLoading) return;
+        if (!readAgain) {
+          readAgain = true;
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) readInboxAgain(ref);
+          });
+          return;
+        }
+      }
       if (verdict != LinkVerdict.pending) answer(verdict, entry);
     }, fireImmediately: true);
   }

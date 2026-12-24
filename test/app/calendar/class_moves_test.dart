@@ -149,6 +149,7 @@ Verdict _verdict(
       start: carried.startsAt,
       end: carried.endsAt,
       resourceId: classRowOf(
+        online: false,
         rows == null ? null : PlanColumnSource.of(rows),
         roomId: carried.roomId,
         practitionerId: carried.practitionerId,
@@ -295,7 +296,9 @@ void main() {
     });
 
     test('one date is not made an online one', () {
-      _blocks(_verdict(_ground(), row: onlineRow, rows: 'rooms'), BoardIssue.other, _l10n.sessionTimetableChooseRoom);
+      for (final row in const [onlineRow, noRoomRow]) {
+        _blocks(_verdict(_ground(), row: row, rows: 'rooms'), BoardIssue.other, _l10n.sessionTimetableChooseRoom);
+      }
       expect(
         _verdict(_ground(), session: _session('mine', room: null), hour: 11, rows: 'rooms'),
         isA<Fits>(),
@@ -335,10 +338,11 @@ void main() {
       now: _at(13, 10),
       timetable: timetable,
       editable: editable,
+      onlineServices: const {'stream'},
     );
     final classes = [
       (session: _session('draft', booked: 3), position: 0),
-      (session: _session('online', room: null, hour: 12), position: null),
+      (session: _session('online', service: 'stream', room: null, hour: 12), position: null),
       (session: _session('off', hour: 14, state: PlannedSessionState.cancelled), position: null),
       (session: _session('past', day: 12), position: null),
     ];
@@ -384,6 +388,21 @@ void main() {
       expect(entries(null).resources(classes), isEmpty);
     });
 
+    test('a class on site without a room says so and stands in a row of its own, before the online one', () {
+      final waiting = [...classes, (session: _session('waiting', room: null, hour: 16), position: null)];
+      BoardItem<ClassEntry> shown(String? rows) =>
+          entries(rows).of(ahead: waiting, holds: const [], booked: const []).last;
+      expect(shown(null).detail, contains(_l10n.sessionNoRoomYet));
+      expect(shown(null).detail, isNot(contains(_l10n.sessionPlannerOnline)));
+      expect(shown('rooms').placement.resourceId, noRoomRow);
+      expect(entries('rooms').resources(waiting).skip(3).map((row) => row.title), [
+        _l10n.sessionNoRoomYet,
+        _l10n.sessionPlannerOnline,
+      ]);
+      expect(const ClassFilter(roomId: noRoomRow).keeps(shown('rooms').data), isTrue);
+      expect(const ClassFilter(roomId: onlineRow).keeps(shown('rooms').data), isFalse);
+    });
+
     test('the work of a project stands in the row of its project', () {
       final item = CalendarItem(
         kind: CalendarKind.project,
@@ -408,8 +427,9 @@ void main() {
           if (filter.keeps(item.data)) item.id.split('-').first,
       ];
       expect(kept(const ClassFilter()), ['draft', 'online', 'off', 'past', 'hold', 'hold', 'booked']);
-      expect(kept(const ClassFilter(serviceId: 'yoga')), ['draft', 'online', 'off', 'past']);
+      expect(kept(const ClassFilter(serviceId: 'yoga')), ['draft', 'off', 'past']);
       expect(kept(const ClassFilter(roomId: onlineRow)), ['online']);
+      expect(kept(const ClassFilter(roomId: noRoomRow)), isEmpty);
       expect(kept(const ClassFilter(roomId: 'hall')), ['hold', 'hold']);
       expect(kept(const ClassFilter(practitionerId: 'ana')), ['draft', 'online', 'off', 'past', 'hold']);
       expect(const ClassFilter(roomId: 'hall').keepsRow('rooms', 'studio'), isFalse);

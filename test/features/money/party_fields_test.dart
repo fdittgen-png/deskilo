@@ -111,6 +111,7 @@ void main() {
         '${locale.languageCode}', (tester) async {
       final l10n = await AppLocalizations.delegate.load(locale);
       final shared = [
+        l10n.newFromCodeLabel,
         l10n.billingCustomerVatId,
         l10n.billingCustomerCompany,
         l10n.billingCustomerStreet,

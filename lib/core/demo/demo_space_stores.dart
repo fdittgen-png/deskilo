@@ -57,6 +57,7 @@ import 'seed/demo_purchase_order_seed.dart';
 import 'seed/demo_purchase_seed.dart';
 import 'seed/demo_room_seed.dart';
 import 'seed/demo_session_seed.dart' show demoStudioDaliaSupplier, demoStudioEmilSupplier;
+import 'seed/demo_shop_seed.dart' show seedShopBillingCustomers;
 import 'seed/demo_studio_fees.dart' show seedStudioFeeBill;
 import 'seed/demo_trade_city_seed.dart';
 import 'seed/demo_valuation_seed.dart';
@@ -104,8 +105,9 @@ class DemoSpaceStores {
   /// organisation seeds three; every other space starts with none).
   late final FakeBillingCustomerRepository billingCustomers = switch (key) {
     DemoSpaceKey.home => seedDemoBillingCustomers(demoFirstSpaceId),
-    // #4168 — the freelancer's three customers, none with an account here.
+    // #4168 — the freelancer's customers, none with an account here.
     DemoSpaceKey.freelancer => seedFreelancerBillingCustomers(),
+    DemoSpaceKey.shop => seedShopBillingCustomers(),
     _ => FakeBillingCustomerRepository(),
   };
 

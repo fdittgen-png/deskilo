@@ -1000,7 +1000,7 @@ Elija **Ver pagos pendientes del proveedor** para consultar sus facturas y los i
 
 Un proveedor que también es uno de sus miembros o clientes facturados (un profesor que le vende esterillas, una empresa a la que factura y que repara sus lámparas) puede vincularse a ellos como la misma persona: en la ficha del proveedor, elija **Vincular a un miembro o cliente** y después el miembro o el cliente; quien lleva el nombre del proveedor aparece primero. La ficha indica entonces **También miembro** o **También cliente facturado**, y la ficha del miembro o del cliente **También proveedor**. El vínculo no mueve dinero: lo que debe al proveedor y lo que la persona le debe siguen siendo dos importes separados. Vincular y desvincular requieren los permisos de compras y clientes facturados; si alguien cambió el vínculo mientras tanto, se le avisa y se muestra como está ahora.
 
-Un proveedor o un profesor con su propia empresa en la aplicación también puede vincularse a esa empresa, con su consentimiento: pida a la empresa un código de vínculo (su administrador lo crea en **Espacio**, **Códigos de vínculo para proveedores**) y, en la ficha del proveedor o en la del profesor, escríbalo en **Su propia empresa** y elija **Solicitar a la empresa**. Un administrador de esa empresa confirma o rechaza en **Vínculos de cliente solicitados a esta empresa**, en **Profesores y proveedores**; una vez confirmado, la ficha indica **Vinculado a** y el nombre de la empresa. El vínculo dice quién es el proveedor o el profesor y no concede nada a ninguna de las partes; cualquiera lo termina con **Terminar el vínculo**. Preguntar requiere el permiso de gestionar compras para un proveedor, y el de gestionar servicios para un profesor.
+Un proveedor o un profesor con su propia empresa en DesKilo también puede vincularse a esa empresa, con su consentimiento. Su ficha la muestra entonces en **Empresa vinculada**: vea [Trabajar con una empresa vinculada](help:user.money.customers.link).
 
 Una vez confirmado el vínculo de un profesor con su empresa, también puede permitir que esa empresa lea las clases que el profesor impartió para usted, para facturarle: en el vínculo del profesor, active **Compartir las clases impartidas y sus horas con …**. Lee, mes a mes, cada clase impartida (terminada y no cancelada) con su día, horario y servicio, y las horas en total; nada más de su empresa: ni sala, ni participantes, ni precio. Desactívelo para retirarlo. En la empresa del profesor, las clases aparecen en su ficha de cliente facturado, en **Clases impartidas para este cliente**, en cuanto ese cliente esté vinculado a su empresa.
 
@@ -1021,6 +1021,8 @@ Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras
 
 Un cliente también puede ser uno de sus proveedores. Si usted puede gestionar compras y clientes facturados, su ficha pregunta **¿Este cliente es también uno de sus proveedores?**: elija **Vincular a un proveedor** y después el proveedor; un proveedor con el nombre del cliente aparece primero. La ficha indica entonces **También proveedor** y lo que usted debe a ese proveedor, una línea por moneda; nunca se descuenta de lo que el cliente le debe. Elija la línea para abrir el proveedor y vuelva atrás para regresar al cliente. Solo quien puede abrir los proveedores ve algo de esto.
 
+Un cliente que también usa DesKilo puede vincularse a su empresa: vea [Trabajar con una empresa vinculada](help:user.money.customers.link).
+
 <!-- anchor: user.money.customers.access -->
 ### Acceso por cuenta de un cliente facturado
 
@@ -1035,25 +1037,29 @@ La lista muestra cada invitación como invitada, en lectura, caducada o terminad
 **Véase también:** [Clientes facturados](help:user.money.customers.billing)
 
 <!-- anchor: user.money.customers.link -->
-### Vincular un cliente facturado con su empresa
+### Trabajar con una empresa vinculada
 
 **Público:** Administrador/a · Propietario
 
-Cuando un cliente al que factura es una empresa que también usa la aplicación, puede pedirle que confirme que su ficha de cliente es esa empresa. Un vínculo dice a ambas partes quién es quién y no concede nada a ninguna: lo que el cliente lee de sus facturas sigue viniendo del **Acceso por cuenta**.
+Cuando un cliente, un proveedor o un profesor suyo es una empresa que también usa DesKilo, puede vincular ambas. Un vínculo dice quién es quién y no da a ninguna parte derechos en la empresa de la otra: lo que un cliente lee de sus facturas sigue viniendo del **Acceso por cuenta**.
 
 **Pasos**
 
-1. Pida al cliente un código de vínculo. Un administrador de esa empresa abre **Espacio** y después **Códigos de vínculo para proveedores**, elige **Crear un código** y lo copia con **Copiar el código**. El código solo se muestra entonces; sirve una vez, durante dos semanas.
-2. Abra **Ventas y cobros** y después **Clientes facturados**, abra el cliente y elija **Gestionar** en **Vínculo de empresa**. Necesita el derecho de gestionar los clientes facturados.
-3. Escriba o pegue el código y elija **Solicitar a la empresa**. Cuando la empresa confirma, el cliente muestra **Empresa verificada**.
-4. En la empresa solicitada, el propietario recibe un aviso en su bandeja de entrada. Un administrador abre **Espacio** y después **Vínculos de cliente solicitados a esta empresa**, lee quién solicita y para qué cliente, y elige **Confirmar** o **Rechazar**.
+1. Pida a la otra empresa un código de vínculo. Su administrador abre **Espacio**, después **Códigos de vínculo para proveedores**, elige **Crear un código** y lo copia con **Copiar el código**. El código solo se muestra entonces; sirve una vez, durante dos semanas.
+2. En un cliente o proveedor que ya tiene, elija **Gestionar** en **Empresa vinculada**, introduzca el código y elija **Solicitar a la empresa**. Para un profesor, haga lo mismo en su ficha.
+3. Si aún no lo tiene, empiece un cliente o proveedor nuevo, introduzca el código en **¿Está en DesKilo? Introduzca su código** y elija **Solicitar el vínculo**. La ficha se crea solo con el nombre; los demás datos llegan con la confirmación.
+4. La otra empresa recibe el aviso en su bandeja de entrada. Su administrador abre **Espacio**, después **Empresas vinculadas**, y elige **Confirmar** o **Rechazar**. Al confirmar se le pregunta si le añade a usted a sus proveedores o clientes: una ficha nueva, una que ya tiene o **No añadirla**. Una sola respuesta vincula entonces ambos sentidos.
+5. Usted recibe la respuesta. La ficha dice después con qué empresa está vinculada y desde cuándo.
 
 **Conviene saber**
 
-- Un código mal escrito, usado, caducado o revocado, y un código de su propia empresa, se rechazan con las mismas palabras: un código nunca dice si existió. Los espacios, los guiones y las mayúsculas o minúsculas no importan.
-- La empresa que creó un código ve sus códigos en la misma pantalla, con el día en que cada uno deja de servir, y revoca el que ya no quiere que se use con **Revocar**.
-- Elegir de nuevo **Solicitar a la empresa** tras una respuesta perdida solicita una sola vez. Tras un rechazo puede volver a solicitar: es una nueva solicitud.
-- Cualquiera de las partes termina un vínculo con **Terminar el vínculo**. No se borra nada: la solicitud y su respuesta quedan registradas.
+- **Sus datos.** Si la ficha dice algo distinto de lo que la empresa declara sobre sí misma, muestra **Sus propios datos son diferentes**, con ambos datos uno al lado del otro. **Usar los de la empresa** los guarda en su ficha; nada cambia por sí solo. Una factura ya emitida conserva lo que decía. Los datos bancarios nunca llegan por un vínculo: tómelos de la factura. Una ficha nueva creada al confirmar un vínculo tiene sus datos enseguida si lo pidió el administrador de la otra empresa; si no, tiene solo el nombre hasta que ese administrador esté de acuerdo.
+- **Escribir.** **Escribir** en la ficha envía un mensaje a la persona que aceptó el vínculo. También está en el menú de una factura, un pedido o una factura de proveedor; el mensaje empieza entonces con el número del documento.
+- **Negocios con este cliente.** La ficha de un cliente muestra **Debe** (lo pendiente, antes de los pagos aún sin asignar), **Pedidos abiertos** (borradores y confirmados) y **Nuevo**, que empieza un presupuesto, un pedido o una factura para ese cliente.
+- **Lo que alquila.** Si una empresa le tiene como cliente vinculado, **Empresas vinculadas** muestra en **Lo que alquila a empresas vinculadas** cada lugar, el horario y lo cobrado. Para leerlo necesita el permiso de gestionar compras.
+- Solicitar requiere el permiso de gestionar clientes facturados para un cliente, compras para un proveedor y servicios para un profesor.
+- Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
+- Cualquiera de las partes termina el vínculo con **Terminar el vínculo**. Entonces dejan de estar disponibles sus datos, los mensajes desde la ficha y la lista de lo alquilado. Sus fichas y documentos se conservan.
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access)
 
