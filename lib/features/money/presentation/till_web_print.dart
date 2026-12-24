@@ -38,12 +38,14 @@ Paper tillRollOf(TillPrinterSettings settings) =>
 
 /// Opens the print dialog on the till's document [kindId] (`till_receipt` or `till_day_report`) saying [receipt], on
 /// the roll [settings] names. A design of the business's own that is refused is reported and the roll's default printed;
-/// throws when that could not be made either, so the caller says it was not printed.
+/// throws when that could not be made either, so the caller says it was not printed. [watermark] is the mark of a test
+/// installation (`developmentMark`), '' from a real business.
 Future<void> printTillDocument(
   WidgetRef ref, {
   required String kindId,
   required ReceiptPrint receipt,
   required TillPrinterSettings settings,
+  required String watermark,
 }) async {
   final roll = tillRollOf(settings);
   final template = await _designOf(ref);
@@ -52,7 +54,7 @@ Future<void> printTillDocument(
     layoutXml: layoutXml,
     data: tillReportData(receipt),
     what: kindId,
-    print: LayoutPrint(documentTitle: receipt.title, pageLabel: ''),
+    print: LayoutPrint(documentTitle: receipt.title, pageLabel: '', watermark: watermark),
     font: (asset) async => pw.Font.ttf(await rootBundle.load(asset)),
   );
   var bytes = await printed(xml);
@@ -66,13 +68,14 @@ Future<void> printTillDocument(
 }
 
 /// #4367 -- the day report on an A4 sheet, to be filed with the books: the A4 layout of the same report kind (a business's
-/// own design of the day report is its roll's). Throws when the document could not be made.
-Future<Uint8List> dayReportA4Pdf(ReceiptPrint receipt) async {
+/// own design of the day report is its roll's), with the [watermark] of a test installation. Throws when the document
+/// could not be made.
+Future<Uint8List> dayReportA4Pdf(ReceiptPrint receipt, {required String watermark}) async {
   final bytes = await tryLayoutPdf(
     layoutXml: defaultTillLayoutXml('till_day_report', paper: Paper.a4),
     data: tillReportData(receipt),
     what: 'till_day_report',
-    print: LayoutPrint(documentTitle: receipt.title, pageLabel: ''),
+    print: LayoutPrint(documentTitle: receipt.title, pageLabel: '', watermark: watermark),
     font: (asset) async => pw.Font.ttf(await rootBundle.load(asset)),
   );
   if (bytes == null) throw StateError('the A4 day report could not be made');

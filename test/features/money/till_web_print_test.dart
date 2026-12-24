@@ -12,6 +12,7 @@ import 'dart:typed_data';
 import 'package:deskilo/core/demo/data/demo_receipt_printer.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/demo_receipt_printer_overrides.dart';
+import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/files/pdf_print.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/till_day.dart';
@@ -24,16 +25,19 @@ import 'package:deskilo/features/money/presentation/till_session.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/till_printer_providers.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderScope;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pdf_text.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/real_async.dart';
 
 final _en = AppLocalizationsEn();
 const _mmPt = 72 / 25.4;
@@ -173,6 +177,40 @@ List<Override> _designed(String layout) => [
   ),
 ];
 
+/// The business is a test installation: every paper it prints says so.
+final List<Override> _rehearsal = [
+  currentWorkspaceProvider.overrideWith(
+    (ref) async => const Workspace(
+      // a business is a test installation until its environment says otherwise
+      id: 'ws', name: 'Épicerie', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris',
+      inviteCode: '', defaultLocale: 'en',
+    ),
+  ),
+];
+
+/// Reads the business, as the app's frame has done before any page of the till opens.
+Future<void> _businessRead(WidgetTester tester) =>
+    ProviderScope.containerOf(tester.element(find.byType(Scaffold))).read(currentWorkspaceProvider.future);
+
+/// How often the PDF [bytes] carries the mark of a test installation.
+int _marks(Uint8List bytes) =>
+    _en.developmentWatermark.allMatches(pdfPageLines(bytes).join('\n')).length;
+
+/// Opens the receipt view of the sale [receiptId] in [host].
+Future<void> _openReceipt(WidgetTester tester, ValueNotifier<Widget> host, String receiptId) async {
+  host.value = Builder(
+    builder: (context) => TextButton(
+      key: const ValueKey('open'),
+      onPressed: () => showCounterReceiptSheet(context, workspaceId: 'ws', receiptId: receiptId),
+      child: const Text('open'),
+    ),
+  );
+  await _settle(tester);
+  await tester.tap(find.byKey(const ValueKey('open')));
+  await _settle(tester);
+  await tester.ensureVisible(find.byKey(const ValueKey('counter-receipt-print')));
+}
+
 void main() {
   group('a design of the till that is the business\'s own', () {
     setUp(designFallbacks.take);
@@ -221,6 +259,50 @@ void main() {
       expect(find.text(_en.tillDayReportNotPrinted), findsOneWidget);
       expect(designFallbacks.take(), isFalse, reason: 'no other design was used');
     });
+  });
+
+  testWidgets('from a test installation the receipt, its copy and the day report say so on the paper; no other does', (
+    tester,
+  ) async {
+    for (final (more, marks) in [(_rehearsal, 2), (const <Override>[], 0)]) {
+      final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20);
+      final dialog = _Dialog();
+      final host = await _pump(tester, const Size(1024, 768), _web(till, dialog, DemoReceiptPrinter(), more: more));
+      await _businessRead(tester);
+      final session = await _sale(tester, till, host);
+      await _print(tester, const ValueKey('till-print'), dialog, 1);
+      host.value = const DayReportPrintButton(report: _day, currency: 'EUR');
+      await _settle(tester);
+      await _print(tester, const ValueKey('day-report-print'), dialog, 2);
+      await _openReceipt(tester, host, session.state.value.sold!.receiptId);
+      await _print(tester, const ValueKey('counter-receipt-print'), dialog, 3);
+      expect([for (final page in dialog.pages) _marks(page.bytes)], [marks, marks, marks]);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('from a test installation the day report on A4 says so', (tester) async {
+    final saved = <Uint8List>[];
+    final host = await _pump(tester, const Size(1024, 768), _web(
+      DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20), _Dialog(), DemoReceiptPrinter(),
+      more: [
+        ..._rehearsal,
+        fileDeliveryModeProvider.overrideWithValue(FileDeliveryMode.direct),
+        typedFileSaverProvider.overrideWithValue(({required Uint8List bytes, required String fileName}) async {
+          saved.add(bytes);
+          return SavedFile(fileName);
+        }),
+      ],
+    ));
+    await _businessRead(tester);
+    host.value = const DayReportA4Button(report: _day, currency: 'EUR');
+    await _settle(tester);
+    await tester.runAsync(() async {
+      await tester.tap(find.byKey(const ValueKey('day-report-a4')));
+      await untilReal(() => saved.isNotEmpty, what: 'the A4 day report');
+    });
+    await _settle(tester);
+    expect(_marks(saved.single), greaterThanOrEqualTo(1));
   });
 
   for (final size in const [Size(1024, 768), Size(1440, 900)]) {

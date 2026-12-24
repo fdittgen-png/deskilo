@@ -28,6 +28,7 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/counter_receipt_document.dart';
 import '../providers/till_printer_providers.dart';
 import '../providers/till_providers.dart';
+import 'invoice_documents.dart' show developmentMark;
 import 'till_web_print.dart';
 
 /// The frozen rate as a person reads it in the language (`20 %`, `5,5 %`); a rate that is not a number is shown as written.
@@ -191,9 +192,11 @@ class _PrintCopyButton extends ConsumerStatefulWidget {
 class _PrintCopyButtonState extends ConsumerState<_PrintCopyButton> {
   bool _busy = false;
 
+  /// Has the server count the copy, then hands it to the print dialog; says so when it was not printed.
   Future<void> _print() async {
     final l10n = context.l10n;
     final format = appFormatOf(context);
+    final mark = developmentMark(context, ref);
     setState(() => _busy = true);
     try {
       final settings = await ref.read(tillPrinterSettingsProvider.future);
@@ -204,7 +207,7 @@ class _PrintCopyButtonState extends ConsumerState<_PrintCopyButton> {
             customer: counterReceiptMemberName(ref, workspaceId, widget.document.customerId),
             seller: counterReceiptMemberName(ref, workspaceId, widget.document.sellerId),
           ));
-      await printTillDocument(ref, kindId: 'till_receipt', receipt: receipt, settings: settings);
+      await printTillDocument(ref, kindId: 'till_receipt', receipt: receipt, settings: settings, watermark: mark);
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'a receipt copy was not printed', error: e, stackTrace: st);
       if (mounted) AppSnack.error(context, l10n.tillNotPrinted);
