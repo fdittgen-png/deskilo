@@ -54735,6 +54735,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get standaloneInvoiceLineGross => 'The price includes tax';
 
   @override
+  String get standaloneInvoiceLineGrossMark => 'incl. VAT';
+
+  @override
   String get standaloneInvoiceLineNewUnit => 'New unit…';
 
   @override

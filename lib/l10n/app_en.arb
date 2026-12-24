@@ -71667,6 +71667,10 @@
   "@standaloneInvoiceLineGross": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLineGross"
   },
+  "standaloneInvoiceLineGrossMark": "incl. VAT",
+  "@standaloneInvoiceLineGrossMark": {
+    "description": "Under the unit price of a document line whose price has the VAT in it; as short as can be, the column is narrow"
+  },
   "standaloneInvoiceLineNewUnit": "New unit…",
   "@standaloneInvoiceLineNewUnit": {
     "description": "#4516 the unit of a goods line: standaloneInvoiceLineNewUnit"

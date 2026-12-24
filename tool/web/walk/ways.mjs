@@ -252,6 +252,12 @@ export async function addCustomer(person, t, customer) {
   });
 }
 
+/** Says in the details of the last line that its price is before VAT; a line that was not opened yet has them closed. */
+export async function priceBeforeVat(app, t) {
+  await app.tap(t('lineMore'), { nth: -1 });
+  await app.set(t('standaloneInvoiceLineGross'), false, { nth: -1 });
+}
+
 /**
  * Offers [lines] to [customer], records that they accepted and issues the invoice of the quote, which is [total] cents.
  * A line is {text, quantity, price}: so many pieces, with the price before VAT, at the usual rate. It is the way to an
@@ -271,7 +277,7 @@ export async function invoiceByQuote(person, t, { customer, lines, total }) {
       await app.fill(t('standaloneInvoiceLineQuantity'), line.quantity, { nth: -1 });
       await app.choose(t('standaloneInvoiceLineUnit'), t('standaloneUnitPiece'), { nth: -1 });
       await app.fill(t('standaloneInvoiceLinePrice'), line.price, { nth: -1 });
-      await app.set(t('standaloneInvoiceLineGross'), false, { nth: -1 });
+      await priceBeforeVat(app, t);
     });
   }
   await person.step('sends the quote and records that the customer accepted', async (app) => {
