@@ -1,18 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ordered, failure-isolated writes and finalization of a recording; #4746: how a step is placed (its page, the
-// limits) and what the controller tells its listeners.
-part of 'recorder_controller.dart';
+//
+// Ordered, failure-isolated writes and finalization of a recording; how a step
+// is placed (its page, the limits) and what the controller tells its listeners.
+part of '../recorder_controller.dart';
 
+/// The part of the controller that places steps and hands them to the store.
 extension _RecorderPersistence on RecorderController {
+  /// Puts one write behind those before it; a queue that is full, or a write
+  /// that fails, ends the recording.
   void _enqueue(Future<void> Function(RecordingWriter) write) {
     final writer = _writer;
     if (writer == null || _writeFailed) return;
     if (_queued >= limits.maxQueuedWrites) {
       _writeFailed = true;
-      TraceLogger.instance.warn(
-        'recorder',
-        'write queue full; recording stopped',
-      );
+      log.warn('write queue full; recording stopped');
       _end(RecordingEndReason.storageFailed);
       return;
     }
@@ -27,8 +28,7 @@ extension _RecorderPersistence on RecorderController {
       try {
         await write(writer);
       } on Object catch (e, st) {
-        TraceLogger.instance.warn(
-          'recorder',
+        log.warn(
           'write failed (${e.runtimeType}); recording stopped',
           stackTrace: st,
         );
@@ -48,6 +48,7 @@ extension _RecorderPersistence on RecorderController {
     });
   }
 
+  /// Ends the live recording for [reason] and writes its end.
   void _end(RecordingEndReason reason) {
     if (!_live) return;
     final last = _segments.removeLast();
@@ -63,25 +64,25 @@ extension _RecorderPersistence on RecorderController {
     _emit();
   }
 
+  /// Waits until every write that was queued is done.
   Future<void> _drain() async {
     try {
       await _chain;
     } on Object catch (e, st) {
-      TraceLogger.instance.warn(
-        'recorder',
+      log.warn(
         'drain failed (${e.runtimeType})',
         stackTrace: st,
       );
     }
   }
 
+  /// Runs [body]; a fault in it ends the recording and reaches nobody.
   void _guard(void Function() body) {
     try {
       body();
     } on Object catch (e, st) {
       // The recorder failing is never the task failing.
-      TraceLogger.instance.warn(
-        'recorder',
+      log.warn(
         'observation failed (${e.runtimeType}); recording stopped',
         stackTrace: st,
       );
@@ -89,8 +90,7 @@ extension _RecorderPersistence on RecorderController {
       try {
         _end(RecordingEndReason.storageFailed);
       } on Object catch (e, st) {
-        TraceLogger.instance.warn(
-          'recorder',
+        log.warn(
           'could not end the recording (${e.runtimeType})',
           stackTrace: st,
         );
@@ -99,21 +99,26 @@ extension _RecorderPersistence on RecorderController {
     }
   }
 
+  /// The page a step stands on: the one it names, the one it opened, the one
+  /// the person is on, else the one its surface belongs to.
   String? _referencePage({
     String? action,
     String? surface,
     String? target,
     String? page,
   }) {
-    if (page != null) return pageCatalogue.pageOf(page);
-    if (action == RecorderActions.uiOpenScreen) {
-      return pageCatalogue.pageOf(target);
+    if (page != null) return pages.pageOf(page);
+    if (registry.action(action)?.generic == GenericAction.openScreen) {
+      return pages.pageOf(target);
     }
-    return _page ?? pageCatalogue.pageOfSurface(surface);
+    return _page ?? pages.pageOfSurface(surface);
   }
 
+  /// Milliseconds since the start of the recording.
   int _elapsed() => max(0, _clock() - _startMs);
 
+  /// Adds [step] when it has a page and the limits allow it; false when it
+  /// ended the recording instead.
   bool _append(RecordedStep step) {
     final attemptPage = step.kind == StepKind.observation
         ? _steps.where((s) => s.isAttempt && s.op == step.op).firstOrNull?.page
@@ -149,10 +154,12 @@ extension _RecorderPersistence on RecorderController {
     return true;
   }
 
+  /// Tells the listeners the status now.
   void _emit() {
     if (!_changes.isClosed) _changes.add(status);
   }
 
+  /// The prerequisites of [given] that the host knows, with a value it knows.
   List<Prerequisite> _validPrerequisites(List<Prerequisite> given) => [
     for (final p in given.take(limits.maxPrerequisites))
       if (registry.prerequisite(p.id) case final spec?)
@@ -160,17 +167,16 @@ extension _RecorderPersistence on RecorderController {
             spec.values.contains(p.value))
           p,
   ];
-}
 
-/// A write or discard whose failure is traced, never thrown into the task being recorded.
-Future<void> _quietlyDone(Future<void> Function() body) async {
-  try {
-    await body();
-  } on Object catch (e, st) {
-    TraceLogger.instance.warn(
-      'recorder',
-      'discard failed (${e.runtimeType})',
-      stackTrace: st,
-    );
+  /// A write or discard whose failure is traced, never thrown into the task being recorded.
+  Future<void> _quietlyDone(Future<void> Function() body) async {
+    try {
+      await body();
+    } on Object catch (e, st) {
+      log.warn(
+        'discard failed (${e.runtimeType})',
+        stackTrace: st,
+      );
+    }
   }
 }

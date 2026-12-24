@@ -81,9 +81,3 @@ const Map<String, SafeField> safeFields = {
     'other',
   }),
 };
-
-/// Minimizes [raw] against this build's vocabulary before it is stored.
-SafePayload minimizeForRecorder(
-  Set<String> declared,
-  Map<String, Object?> raw,
-) => SafePayload.minimize(declared, raw, fields: safeFields);

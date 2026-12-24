@@ -34,7 +34,7 @@ import '../../../core/observe/task_observer.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../../l10n/app_localizations.dart';
-import '../application/recorder_controller.dart';
+import '../application/app_recorder.dart';
 import '../domain/action_registry.dart';
 import 'guided_command.dart';
 import 'toggle_capture.dart';
