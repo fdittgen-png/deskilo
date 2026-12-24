@@ -37,7 +37,8 @@ PermissionModule _moduleOf(WorkspacePermission permission) =>
       WorkspacePermission.readClientRecords ||
       WorkspacePermission.writeClientRecords ||
       WorkspacePermission.recordClientConsent ||
-      WorkspacePermission.administerClientRecords => PermissionModule.people,
+      WorkspacePermission.administerClientRecords ||
+      WorkspacePermission.auditClientRecords => PermissionModule.people,
       WorkspacePermission.manageReservations ||
       WorkspacePermission.manageSites ||
       WorkspacePermission.operateKiosk ||

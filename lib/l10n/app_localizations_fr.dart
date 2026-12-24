@@ -16630,6 +16630,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Sauvegardes de l\'exploitant — expirent selon leur rotation';
 
   @override
+  String get erasureStoreClientRecords =>
+      'L’espace conserve ce qu’il doit conserver par obligation propre';
+
+  @override
   String get erasureStoreDeviceCaches =>
       'Copies sur vos appareils — effacées à la déconnexion de chacun';
 
@@ -36997,6 +37001,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Approuver l\'ajustement proposé par un inventaire.';
 
   @override
+  String get permAllowsAuditClientRecords =>
+      'Voir qui a lu le dossier d\'un client, quand, à quel titre et quelles versions. N\'ouvre aucun dossier ni aucune note.';
+
+  @override
   String get permAllowsBookOwnAppointments =>
       'Réserver un rendez-vous pour un client avec soi-même comme praticien, et retrouver ses clients par leur nom. Aucun solde ni dossier client n\'est affiché.';
 
@@ -37188,6 +37196,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get permApproveStockAdjustments =>
       'Approuver les ajustements de stock';
+
+  @override
+  String get permAuditClientRecords => 'Voir qui a lu les dossiers clients';
 
   @override
   String get permBookOwnAppointments =>

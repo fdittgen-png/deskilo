@@ -178,6 +178,8 @@ void main() {
 
     expect(r.capturesValues, isFalse);
     expect(r.steps.every((s) => s.values.isEmpty), isTrue);
+    // Which switch was used is no value: a guide has to ask for it.
+    expect(_byTarget(r).keys, contains('me-servers'));
     final text = encodeRecordingText(r);
     for (final s in [_typed, _secret, 'values']) {
       expect(text.contains(s), isFalse, reason: s);

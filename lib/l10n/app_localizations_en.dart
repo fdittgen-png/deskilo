@@ -16435,6 +16435,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The operator\'s backups — expire on their rotation';
 
   @override
+  String get erasureStoreClientRecords =>
+      'The space keeps what it must keep by its own duty';
+
+  @override
   String get erasureStoreDeviceCaches =>
       'Copies on your devices — cleared when you sign out of each';
 
@@ -36587,6 +36591,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Approve the adjustment a stock count proposes.';
 
   @override
+  String get permAllowsAuditClientRecords =>
+      'See who read a client\'s record, when, on what ground and which revisions. It opens no record and no note.';
+
+  @override
   String get permAllowsBookOwnAppointments =>
       'Book an appointment for a client with oneself as the practitioner, and find one\'s clients by name. No balance and no client record is shown.';
 
@@ -36775,6 +36783,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permApproveStockAdjustments => 'Approve stock adjustments';
+
+  @override
+  String get permAuditClientRecords => 'See who read client records';
 
   @override
   String get permBookOwnAppointments => 'Book appointments for my clients';
