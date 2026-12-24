@@ -50,6 +50,10 @@ insert into public.services (id, workspace_id, name, price_cents, active, invent
   (pg_temp.u(401), pg_temp.u(101), 'Mugs', 1000, true, 'piece', 'none', true);
 delete from public.validation_policies where workspace_id = pg_temp.u(101);
 
+-- the business's day, which a signed-in member may not ask for directly
+create function pg_temp.today() returns date language sql stable security definer as $$
+  select public.workspace_today(pg_temp.u(101))
+$$;
 -- a whole line, with what a test says otherwise laid over it
 create function pg_temp.l(p_other jsonb default '{}') returns jsonb language sql as $$
   select jsonb_build_object('description', 'Linen apron', 'quantity', '2', 'unit_price', '24', 'basis', 'net',
@@ -101,7 +105,7 @@ select is((select q.status || ' ' || r.status || ' ' || coalesce(r.frozen::text,
              join public.customer_quote_revisions r on r.quote_id = q.id where q.id::text = current_setting('t.q')), 'draft draft -',
   'the refused quote stays a draft, with nothing frozen');
 select is(pg_temp.call('create_order_from_quote_v1(%s, %s)::text', 't.q'), 'ERR DKQ06 line_1_unit_price', 'no order is made from it');
-select is(pg_temp.call('prepare_quote_conversion_v1(%s, %s, current_date, current_date + 30)::text', 't.q'),
+select is(pg_temp.call('prepare_quote_conversion_v1(%s, %s, pg_temp.today(), pg_temp.today() + 30)::text', 't.q'),
   'ERR DKQ06 line_1_unit_price', 'no invoice is prepared from it');
 select is(pg_temp.call('convert_customer_quote_v1(%s, %s, 1, gen_random_uuid())::text', 't.q'),
   'ERR DKQ06 line_1_unit_price', 'and none is issued');
@@ -167,7 +171,7 @@ select is(pg_temp.read('customer_order_v1', 't.o') #> '{revisions,0,missing}', '
 select is(pg_temp.read('customer_order_v1', 't.o') #> '{revisions,0,totals}', 'null'::jsonb, 'and has no total');
 select is(pg_temp.call('confirm_customer_order_v1(%s, %s, 1, 1)::text', 't.o'), 'ERR DKQ06 line_1_unit_price,line_2_quantity',
   'an unfinished order is not confirmed');
-select is(pg_temp.call('prepare_order_invoice_v1(%s, %s, current_date, current_date + 30)::text', 't.o'),
+select is(pg_temp.call('prepare_order_invoice_v1(%s, %s, pg_temp.today(), pg_temp.today() + 30)::text', 't.o'),
   'ERR DKQ06 line_1_unit_price,line_2_quantity', 'no invoice is prepared from it');
 select is(pg_temp.call('invoice_customer_order_v1(%s, %s, 1, gen_random_uuid())::text', 't.o'),
   'ERR DKQ06 line_1_unit_price,line_2_quantity', 'and none is issued');
@@ -196,7 +200,7 @@ do $$ declare v text; begin
   perform pg_temp.call('send_customer_quote_v1(%s, %s, 1, 1)::text', 't.q2');
   update public.customer_quotes set status = 'accepted' where id::text = current_setting('t.q2');
   insert into public.customer_quote_decisions (quote_id, workspace_id, revision_id, decision, decided_on, source, evidence, recorded_by_member_id)
-    select q.id, q.workspace_id, r.id, 'accepted', current_date, 'email', 'their mail', pg_temp.u(201)
+    select q.id, q.workspace_id, r.id, 'accepted', public.workspace_today(q.workspace_id), 'email', 'their mail', pg_temp.u(201)
       from public.customer_quotes q join public.customer_quote_revisions r on r.quote_id = q.id where q.id::text = current_setting('t.q2');
   v := pg_temp.call('create_order_from_quote_v1(%s, %s)::text', 't.q2');
   perform set_config('t.o2', coalesce(case when v like '{%' then v::jsonb ->> 'order_id' end, pg_temp.u(999)::text), false); end $$;

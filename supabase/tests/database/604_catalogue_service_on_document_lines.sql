@@ -80,7 +80,7 @@ select is(pg_temp.qsave(jsonb_build_array(pg_temp.line(pg_temp.u(499)))), 'ERR D
 select is(pg_temp.qsave(jsonb_build_array(pg_temp.line(pg_temp.u(403)))), 'ERR DKQ06 line_1_service', 'so is a service of another business');
 select is(pg_temp.qsave(jsonb_build_array(pg_temp.line(pg_temp.u(404)))), 'ERR DKQ06 line_1_service', 'and one kept in stock, which is goods');
 select is(pg_temp.qsave(jsonb_build_array(pg_temp.line(pg_temp.u(402)))), 'ERR DKQ06 line_1_service', 'and a retired service, for a new line');
-select is(pg_temp.qsave(jsonb_build_array(pg_temp.line(pg_temp.u(401), null, 'goods'))), 'ERR DKQ06 line_1_item,line_1_service', 'a goods line names no service');
+select is(pg_temp.qsave(jsonb_build_array(pg_temp.line(pg_temp.u(401), null, 'goods'))), 'ERR DKQ06 line_1_service', 'a goods line names no service');
 
 -- a service retired after the line was written stays on that line
 select set_config('q.b', pg_temp.qsave(jsonb_build_array(pg_temp.line(pg_temp.u(402), pg_temp.u(502)))), false);

@@ -164,9 +164,9 @@ do $on$ begin
   perform pg_temp.flag('priceNegotiations', true); perform pg_temp.flag('promotions', true); perform pg_temp.flag('salesOrders', false);
 end $on$;
 select is(pg_temp.price('c.item', 401), '8.5|10|-|negotiated_price', 'without sales orders whoever writes the quotes may ask');
-do $none$ begin perform pg_temp.flag('customerQuotes', false); end $none$;
-select is(pg_temp.price('c.item', 401), 'ERR DKQ10', 'with neither document there is nothing to price');
-do $back$ begin perform pg_temp.flag('customerQuotes', true); perform pg_temp.flag('salesOrders', true); end $back$;
+do $none$ begin perform pg_temp.flag('customerQuotes', false); perform pg_temp.flag('standaloneInvoicing', false); end $none$;
+select is(pg_temp.price('c.item', 401), 'ERR DKQ10', 'with neither document and no invoices there is nothing to price');
+do $back$ begin perform pg_temp.flag('standaloneInvoicing', true); perform pg_temp.flag('customerQuotes', true); perform pg_temp.flag('salesOrders', true); end $back$;
 select matches(pg_temp.as_user(2, format('select public.order_line_price_v1(%L, %L, %L, null, ''piece'', 1, null, ''EUR'')::text',
   pg_temp.u(101), current_setting('c.item'), pg_temp.u(401))), '^ERR ', 'someone of another business does not price in this one');
 select is(pg_temp.as_user(2, format('select public.order_line_price_v1(%L, %L, %L, null, ''piece'', 1, null, ''EUR'')::text',

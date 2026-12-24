@@ -12,6 +12,9 @@
 --     every read of a quote and an order answer it as missing.
 --   * document_lines_complete refuses an unfinished document. Sending and confirming ask it, since the save no longer does,
 --     and so does every conversion of a draft.
+--
+-- And order_line_price_v1 answers a business that writes invoices only, so the price agreed with a customer stands on an
+-- invoice line too.
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text language plpgsql as $f$
@@ -54,7 +57,7 @@ $$;
 revoke execute on function public.document_lines_complete(jsonb) from public, anon, authenticated;
 
 -- one line as it is stored: its parts checked and written in one way, a part left out kept as absent
--- restates 1271
+-- restates 1271: 19 of 96 lines change
 CREATE OR REPLACE FUNCTION public.customer_quote_line_clean(p_line jsonb, p_index integer)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -193,6 +196,43 @@ begin
 end
 $function$;
 
+-- ── where the price of an invoice line comes from ───────────────────────────────────────────────────────────────────
+
+-- the price of one line for one customer: agreed, in promotion or from the list, for whoever writes the document
+-- restates 1271
+CREATE OR REPLACE FUNCTION public.order_line_price_v1(p_workspace_id uuid, p_member_id uuid, p_item_id uuid, p_variant_id uuid, p_unit text, p_quantity numeric, p_on_date date, p_currency text, p_discount_percent numeric DEFAULT NULL::numeric)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  -- either document's writer may ask; without sales orders the quotes' own switch decides
+  if public.feature_effective(p_workspace_id, 'salesOrders') then
+    perform public.customer_order_actor(p_workspace_id);
+  elsif public.feature_effective(p_workspace_id, 'customerQuotes') is not true
+        and public.feature_effective(p_workspace_id, 'standaloneInvoicing') then
+    -- a business that writes invoices only: whoever may issue them, by the rule the invoice's own save uses
+    if auth.uid() is null then raise exception 'only the issuer of the business prices an invoice line' using errcode = 'DKN01'; end if;
+    if public.mcp_is_delegated() then
+      raise exception 'invoice lines are priced in the app, not by an assistant' using errcode = 'DKQ07';
+    end if;
+    perform public.issuing_member(p_workspace_id);
+  else
+    perform public.customer_quote_actor(p_workspace_id);
+  end if;
+  if p_member_id is not null and not exists (
+       select 1 from public.members m where m.id = p_member_id and m.workspace_id = p_workspace_id) then
+    raise exception 'the customer is not of this business' using errcode = 'DKQ06', detail = 'member_id';
+  end if;
+  if p_discount_percent < 0 or p_discount_percent > 100 or p_discount_percent <> round(p_discount_percent, 2) then
+    raise exception 'a discount is a percentage with at most two decimals' using errcode = 'DKQ06', detail = 'discount_percent';
+  end if;
+  return public.order_line_price(p_workspace_id, p_member_id, p_item_id, p_variant_id, p_unit,
+    coalesce(p_on_date, public.workspace_today(p_workspace_id)), p_currency, p_discount_percent);
+end
+$function$;
+
 -- ── the saves and the reads name what is missing; what goes to a customer is complete ───────────────────────────────
 
 -- restates 1293: one place changes
@@ -281,21 +321,77 @@ begin
 end
 $patch$;
 
--- restates 1266: one place changes
-do $patch$
+-- sends a draft revision: it is complete, priced as today and frozen
+-- restates 0828
+CREATE OR REPLACE FUNCTION public.send_customer_quote_v1(p_workspace_id uuid, p_quote_id uuid, p_revision integer, p_expected_version integer)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 declare
-  v_def text := pg_get_functiondef('public.send_customer_quote_v1(uuid,uuid,integer,integer)'::regprocedure);
+  v_actor public.members;
+  v_q public.customer_quotes;
+  v_rev public.customer_quote_revisions;
+  v_dry jsonb;
+  v_frozen jsonb;
 begin
-  v_def := pg_temp.anchor_replace(v_def,
-    $o$  perform public.document_prices_current($o$,
-    $n$  perform public.document_lines_complete(v_rev.lines);
-  perform public.document_prices_current($n$);
-  if v_def is null then
-    raise exception '1344: an anchor in send_customer_quote_v1 is not found exactly once' using errcode = 'P0001';
+  v_actor := public.customer_quote_actor(p_workspace_id);
+  select * into v_q from public.customer_quotes
+   where id = p_quote_id and workspace_id = p_workspace_id for update;
+  if v_q.id is null then raise exception 'unknown quote' using errcode = 'DKQ01'; end if;
+  select * into v_rev from public.customer_quote_revisions r
+   where r.quote_id = v_q.id and r.revision = p_revision for update;
+  if v_rev.id is null then raise exception 'unknown revision' using errcode = 'DKQ01'; end if;
+  if v_rev.status = 'sent' then
+    -- sending again answers the same frozen revision, with no second reference
+    return jsonb_build_object('quote_id', v_q.id, 'reference', v_q.reference,
+                              'revision', v_rev.revision, 'replayed', true);
   end if;
-  execute v_def;
+  if v_q.status not in ('draft', 'sent') then
+    raise exception 'this quote can no longer be sent' using errcode = 'DKQ03';
+  end if;
+  if v_rev.draft_version is distinct from p_expected_version then
+    raise exception 'the draft changed since it was read' using errcode = 'DKQ02';
+  end if;
+  if v_rev.valid_until < public.workspace_today(p_workspace_id) then
+    raise exception 'the offer is already past its validity' using errcode = 'DKQ04';
+  end if;
+  perform public.document_lines_complete(v_rev.lines);
+  perform public.document_prices_current(p_workspace_id, v_q.subject_member_id, v_rev.lines, v_rev.issued_on, null, null, null);
+  v_dry := public.customer_quote_dry_run(p_workspace_id, v_actor, v_q.subject_member_id,
+                                         v_rev.lines, v_rev.issued_on);
+  if jsonb_array_length(v_dry -> 'missing') > 0 then
+    raise exception 'the quote is not complete' using errcode = 'DKQ06',
+      detail = array_to_string(array(select jsonb_array_elements_text(v_dry -> 'missing')), ',');
+  end if;
+  if v_q.reference is null then
+    update public.customer_quotes
+       set reference = public.next_document_number(p_workspace_id, 'quote')
+     where id = v_q.id returning * into v_q;
+  end if;
+  v_frozen := jsonb_build_object(
+    'reference', v_q.reference, 'revision', v_rev.revision, 'subject_id', v_q.subject_member_id,
+    'issued_on', v_rev.issued_on, 'valid_until', v_rev.valid_until,
+    'buyer_reference', v_rev.buyer_reference, 'purchase_order', v_rev.purchase_order, 'notes', v_rev.notes,
+    'lines_input', v_rev.lines,
+    'header', v_rev.header,
+    'lines', v_dry #> '{result,lines}',
+    'totals', jsonb_build_object('total_cents', v_dry #> '{result,total_cents}',
+                                 'currency', v_dry #> '{result,currency}',
+                                 'vat_totals', v_dry #> '{result,vat_totals}'));
+  update public.customer_quote_revisions r
+     set superseded_at = now()
+   where r.quote_id = v_q.id and r.status = 'sent' and r.superseded_at is null;
+  update public.customer_quote_revisions set
+    status = 'sent', frozen = v_frozen, sent_at = now(), sent_by_member_id = v_actor.id,
+    content_digest = encode(sha256(convert_to(v_frozen::text, 'UTF8')), 'hex')
+   where id = v_rev.id returning * into v_rev;
+  update public.customer_quotes set status = 'sent' where id = v_q.id;
+  return jsonb_build_object('quote_id', v_q.id, 'reference', v_q.reference,
+                            'revision', v_rev.revision, 'digest', v_rev.content_digest, 'replayed', false);
 end
-$patch$;
+$function$;
 
 -- restates 1291: one place changes
 do $patch$
@@ -332,24 +428,79 @@ begin
 end
 $patch$;
 
--- restates 1120: one place changes
-do $patch$
+-- the invoice draft of an accepted quote; an unfinished draft is refused by the names of what it lacks
+-- restates 0828
+CREATE OR REPLACE FUNCTION public.prepare_quote_conversion_v1(p_workspace_id uuid, p_quote_id uuid, p_service_date date, p_due_on date)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 declare
-  v_def text := pg_get_functiondef('public.prepare_quote_conversion_v1(uuid,uuid,date,date)'::regprocedure);
+  v_q public.customer_quotes;
+  v_rev public.customer_quote_revisions;
+  v_draft public.standalone_invoice_drafts;
+  v_preview jsonb;
 begin
-  v_def := pg_temp.anchor_replace(v_def,
-    $o$  if v_q.status <> 'accepted' then$o$,
-    $n$  if v_q.status = 'draft' then
+  perform public.customer_quote_actor(p_workspace_id);
+  select * into v_q from public.customer_quotes
+   where id = p_quote_id and workspace_id = p_workspace_id for update;
+  if v_q.id is null then raise exception 'unknown quote' using errcode = 'DKQ01'; end if;
+  if exists (select 1 from public.customer_quote_conversions c where c.quote_id = v_q.id) then
+    raise exception 'this quote was already converted' using errcode = 'DKQ03';
+  end if;
+  if v_q.status = 'draft' then
     perform public.document_lines_complete((select r.lines from public.customer_quote_revisions r
                                              where r.quote_id = v_q.id and r.status = 'draft'));
   end if;
-  if v_q.status <> 'accepted' then$n$);
-  if v_def is null then
-    raise exception '1344: an anchor in prepare_quote_conversion_v1 is not found exactly once' using errcode = 'P0001';
+  if v_q.status <> 'accepted' then
+    raise exception 'only an accepted quote is converted' using errcode = 'DKQ03';
   end if;
-  execute v_def;
+  -- #4623: a quote with an order that stands is invoiced from its order
+  if exists (select 1 from public.customer_orders o
+              where o.origin_quote_id = v_q.id and o.status <> 'cancelled') then
+    raise exception 'this quote has an order: invoice the order' using errcode = 'DKQ03';
+  end if;
+  select r.* into v_rev from public.customer_quote_decisions d
+    join public.customer_quote_revisions r on r.id = d.revision_id where d.quote_id = v_q.id;
+  select * into v_draft from public.standalone_invoice_drafts d
+   where d.origin_quote_id = v_q.id and d.workspace_id = p_workspace_id for update;
+  if v_draft.id is not null and v_draft.status = 'issued' then
+    raise exception 'the invoice of this quote was already issued' using errcode = 'DKQ03';
+  end if;
+  if v_draft.id is not null
+     and (v_draft.subject_member_id is distinct from v_q.subject_member_id
+          or v_draft.lines is distinct from v_rev.lines) then
+    raise exception 'the invoice draft no longer matches the accepted quote' using errcode = 'DKQ02';
+  end if;
+  if v_draft.id is null then
+    insert into public.standalone_invoice_drafts
+      (workspace_id, subject_member_id, service_date, due_on, buyer_reference, purchase_order, lines, origin_quote_id, payment_term_profile_id)
+    values (p_workspace_id, v_q.subject_member_id, p_service_date, p_due_on,
+            v_rev.buyer_reference, v_rev.purchase_order, v_rev.lines, v_q.id, v_rev.payment_term_profile_id)
+    returning * into v_draft;
+  else
+    perform set_config('deskilo.quote_conversion', v_draft.id::text, true);
+    update public.standalone_invoice_drafts
+       set service_date = p_service_date, due_on = p_due_on, revision = revision + 1,
+           payment_term_profile_id = v_rev.payment_term_profile_id
+     where id = v_draft.id returning * into v_draft;
+    perform set_config('deskilo.quote_conversion', '', true);
+  end if;
+  -- the preview runs the real issuer in a block it rolls back: the guard lets it by
+  perform set_config('deskilo.quote_conversion', v_draft.id::text, true);
+  v_preview := public.preview_standalone_invoice_v1(p_workspace_id, v_draft.id, v_draft.revision);
+  perform set_config('deskilo.quote_conversion', '', true);
+  return jsonb_build_object(
+    'draft_id', v_draft.id, 'draft_revision', v_draft.revision, 'quote_revision', v_rev.revision,
+    'preview', v_preview,
+    -- the authoritative difference between what was accepted and what would be issued now
+    'accepted_total_cents', v_rev.frozen #>> '{totals,total_cents}',
+    'context_changed', (v_preview #>> '{preview,total_cents}') is distinct from (v_rev.frozen #>> '{totals,total_cents}')
+                       or (v_preview #> '{preview,vat_totals}') is distinct from (v_rev.frozen #> '{totals,vat_totals}'),
+    'review_digest', encode(sha256(convert_to(coalesce((v_preview -> 'preview')::text, ''), 'UTF8')), 'hex'));
 end
-$patch$;
+$function$;
 
 -- restates 1120: one place changes
 do $patch$
@@ -370,24 +521,79 @@ begin
 end
 $patch$;
 
--- restates 1289: one place changes
-do $patch$
+-- the invoice draft of a confirmed order; an unfinished draft order is refused by the names of what it lacks
+-- restates 1122
+CREATE OR REPLACE FUNCTION public.prepare_order_invoice_v1(p_workspace_id uuid, p_order_id uuid, p_service_date date, p_due_on date)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 declare
-  v_def text := pg_get_functiondef('public.prepare_order_invoice_v1(uuid,uuid,date,date)'::regprocedure);
+  v_o public.customer_orders;
+  v_rev public.customer_order_revisions;
+  v_draft public.standalone_invoice_drafts;
+  v_preview jsonb;
 begin
-  v_def := pg_temp.anchor_replace(v_def,
-    $o$  if v_o.status <> 'confirmed' then$o$,
-    $n$  if v_o.status = 'draft' then
+  perform public.customer_order_actor(p_workspace_id);
+  select * into v_o from public.customer_orders
+   where id = p_order_id and workspace_id = p_workspace_id for update;
+  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ01'; end if;
+  -- a return order is a document only: it is never invoiced
+  if v_o.order_type = 'return' then
+    raise exception 'a return order is not invoiced' using errcode = 'DKQ11';
+  end if;
+  if exists (select 1 from public.customer_order_invoicings i where i.order_id = v_o.id) then
+    raise exception 'this order was already invoiced' using errcode = 'DKQ03';
+  end if;
+  if v_o.status = 'draft' then
     perform public.document_lines_complete((select r.lines from public.customer_order_revisions r
                                              where r.order_id = v_o.id and r.status = 'draft'));
   end if;
-  if v_o.status <> 'confirmed' then$n$);
-  if v_def is null then
-    raise exception '1344: an anchor in prepare_order_invoice_v1 is not found exactly once' using errcode = 'P0001';
+  if v_o.status <> 'confirmed' then
+    raise exception 'only a confirmed order is invoiced' using errcode = 'DKQ03';
   end if;
-  execute v_def;
+  v_rev := public.customer_order_in_force(v_o.id);
+  select * into v_draft from public.standalone_invoice_drafts d
+   where d.origin_order_id = v_o.id and d.workspace_id = p_workspace_id for update;
+  if v_draft.id is not null
+     and (v_draft.subject_member_id is distinct from v_o.subject_member_id or v_draft.lines is distinct from v_rev.lines) then
+    -- an amendment confirmed since the last preview: the draft follows the revision in force
+    perform set_config('deskilo.order_invoicing', v_draft.id::text, true);
+    update public.standalone_invoice_drafts
+       set lines = v_rev.lines, purchase_order = v_rev.buyer_reference
+     where id = v_draft.id returning * into v_draft;
+    perform set_config('deskilo.order_invoicing', '', true);
+  end if;
+  if v_draft.id is null then
+    insert into public.standalone_invoice_drafts
+      (workspace_id, subject_member_id, service_date, due_on, purchase_order, lines, origin_order_id,
+       payment_term_profile_id, payment_method)
+    values (p_workspace_id, v_o.subject_member_id, p_service_date, p_due_on, v_rev.buyer_reference, v_rev.lines, v_o.id,
+            v_rev.payment_term_profile_id, v_rev.header ->> 'payment_method')
+    returning * into v_draft;
+  else
+    perform set_config('deskilo.order_invoicing', v_draft.id::text, true);
+    update public.standalone_invoice_drafts
+       set service_date = p_service_date, due_on = p_due_on, revision = revision + 1,
+           payment_term_profile_id = v_rev.payment_term_profile_id, payment_method = v_rev.header ->> 'payment_method'
+     where id = v_draft.id returning * into v_draft;
+    perform set_config('deskilo.order_invoicing', '', true);
+  end if;
+  -- the preview runs the real issuer in a block it rolls back: the guard lets it by
+  perform set_config('deskilo.order_invoicing', v_draft.id::text, true);
+  v_preview := public.preview_standalone_invoice_v1(p_workspace_id, v_draft.id, v_draft.revision);
+  perform set_config('deskilo.order_invoicing', '', true);
+  return jsonb_build_object(
+    'draft_id', v_draft.id, 'draft_revision', v_draft.revision, 'order_revision', v_rev.revision,
+    'preview', v_preview,
+    -- the authoritative difference between what the order froze and what would be issued now
+    'accepted_total_cents', v_rev.frozen #>> '{totals,total_cents}',
+    'context_changed', (v_preview #>> '{preview,total_cents}') is distinct from (v_rev.frozen #>> '{totals,total_cents}')
+                       or (v_preview #> '{preview,vat_totals}') is distinct from (v_rev.frozen #> '{totals,vat_totals}'),
+    'review_digest', encode(sha256(convert_to(coalesce((v_preview -> 'preview')::text, ''), 'UTF8')), 'hex'));
 end
-$patch$;
+$function$;
 
 -- restates 1242: one place changes
 do $patch$
@@ -407,5 +613,13 @@ begin
   execute v_def;
 end
 $patch$;
+
+-- ── who may call them: as before ────────────────────────────────────────────────────────────────────────────────────
+revoke execute on function public.customer_quote_line_clean(jsonb, integer) from public, anon;
+revoke execute on function public.customer_quote_lines_clean(jsonb) from public, anon;
+revoke execute on function public.order_line_price_v1(uuid, uuid, uuid, uuid, text, numeric, date, text, numeric) from public, anon;
+revoke execute on function public.send_customer_quote_v1(uuid, uuid, integer, integer) from public, anon;
+revoke execute on function public.prepare_quote_conversion_v1(uuid, uuid, date, date) from public, anon;
+revoke execute on function public.prepare_order_invoice_v1(uuid, uuid, date, date) from public, anon;
 
 select public.set_deskilo_schema_version(1344);
