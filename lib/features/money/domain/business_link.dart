@@ -1,8 +1,24 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Two linked businesses: what a decision makes in the opposite direction, what a linked business states about itself,
-// and what a linked customer rents. An answer this app does not know is a failed read, never an empty one.
+// what a linked customer rents, and a new customer or supplier made from a code. An answer this app does not know is a failed read, never an empty one.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+
+/// Where a link stands.
+enum BillingPartyLinkState {
+  requested,
+  confirmed,
+  refused,
+  revoked;
+
+  /// The wire word; an unknown word reads as [requested], which grants nothing.
+  static BillingPartyLinkState fromWire(Object? word) => switch (word) {
+    'confirmed' => confirmed,
+    'refused' => refused,
+    'revoked' => revoked,
+    _ => requested,
+  };
+}
 
 /// What a confirmation asks of the opposite direction: nothing, a new record, or one of the business's own records.
 class MirrorChoice {
@@ -131,6 +147,59 @@ LinkMatch? linkMatchOf(JsonReader r) {
   return match == null ? null : (id: match.string('id'), name: match.string('name'), business: match.string('business'));
 }
 
+/// What the code of another business makes here.
+enum NewLinkedRecordKind {
+  /// A billing customer.
+  customer('customer'),
+
+  /// A supplier.
+  supplier('supplier');
+
+  const NewLinkedRecordKind(this.wire);
+
+  /// The server's word.
+  final String wire;
+}
+
+/// The customer or supplier a code stands for, and the link asked for it. Before the other business confirms, its name
+/// is all that is known.
+class NewLinkedRecord {
+  const NewLinkedRecord({
+    required this.recordId,
+    required this.linkId,
+    required this.state,
+    required this.name,
+    required this.replayed,
+  });
+
+  /// The answer of link_new_record_by_code_v1; throws [JsonShapeException] on a word or a shape it does not know.
+  factory NewLinkedRecord.fromJson(JsonReader r) => NewLinkedRecord(
+    recordId: r.string('record_id'),
+    linkId: r.string('link_id'),
+    state: _known(r, 'state', BillingPartyLinkState.values, (s) => s.name),
+    name: r.string('name'),
+    replayed: _flag(r, 'replayed'),
+  );
+
+  /// The customer's subject, or the supplier's id.
+  final String recordId;
+  final String linkId;
+  final BillingPartyLinkState state;
+
+  /// The name of the record in this business.
+  final String name;
+
+  /// Whether the record was there before: the same request again, or a business that is already linked or asked.
+  final bool replayed;
+}
+
+/// The yes or no under [key]; anything else is a shape this app cannot read.
+bool _flag(JsonReader r, String key) {
+  final value = r.raw(key);
+  if (value is! bool) throw JsonShapeException(r.context, key, 'bool', '${value.runtimeType}');
+  return value;
+}
+
 /// What a linked business prints about itself on its invoices: no bank details, person or e-mail address.
 class BusinessCard {
   const BusinessCard({
@@ -146,21 +215,17 @@ class BusinessCard {
   });
 
   /// The answer of business_card_v1: every key is there, or the read has failed.
-  factory BusinessCard.fromJson(JsonReader r) {
-    final chargesVat = r.raw('charges_vat');
-    if (chargesVat is! bool) throw JsonShapeException(r.context, 'charges_vat', 'bool', '${chargesVat.runtimeType}');
-    return BusinessCard(
-      legalName: r.string('legal_name'),
-      street: r.string('street'),
-      postalCode: r.string('postal_code'),
-      city: r.string('city'),
-      countryCode: r.string('country_code'),
-      vatId: r.string('vat_id'),
-      legalId: r.string('legal_id'),
-      currency: r.string('currency'),
-      chargesVat: chargesVat,
-    );
-  }
+  factory BusinessCard.fromJson(JsonReader r) => BusinessCard(
+    legalName: r.string('legal_name'),
+    street: r.string('street'),
+    postalCode: r.string('postal_code'),
+    city: r.string('city'),
+    countryCode: r.string('country_code'),
+    vatId: r.string('vat_id'),
+    legalId: r.string('legal_id'),
+    currency: r.string('currency'),
+    chargesVat: _flag(r, 'charges_vat'),
+  );
 
   final String legalName;
   final String street;
@@ -224,7 +289,7 @@ class LinkedRentals {
   final List<LinkedRental> rentals;
 }
 
-/// What a confirmed link gives, whichever of the two tables holds it.
+/// What a link between two businesses gives, whichever of the two tables holds it.
 abstract class BusinessLinkRepository {
   /// The details of the business the record of [linkId] is linked with.
   Future<BusinessCard> card(String linkId);
@@ -234,4 +299,8 @@ abstract class BusinessLinkRepository {
 
   /// What [workspaceId] rents as a linked customer, by link.
   Future<List<LinkedRentals>> rentalsOf(String workspaceId);
+
+  /// Makes a customer or a supplier of [workspaceId] with the name of the business that gave [code], and asks for its
+  /// link; the same [requestId] again answers the same record.
+  Future<NewLinkedRecord> newRecord(String workspaceId, NewLinkedRecordKind kind, String code, String requestId);
 }

@@ -29,6 +29,7 @@ FakeBusinessLinkRepository _wire(DemoFixture fixture) {
     customers: _customerRecords(fixture),
     suppliers: _supplierRecords(fixture),
     cardOf: (id) => _cardOf(fixture, id),
+    businessOfCode: customerLinks.businessOfCode,
     mayRead: (id, {required customer}) async {
       for (final right in customer ? _customerReaders : const ['managePurchases']) {
         if (await demoHoldsRight(fixture, id, right)) return true;

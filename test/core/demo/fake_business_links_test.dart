@@ -56,6 +56,7 @@ void main() {
       customers: records({}),
       suppliers: records(supplierNames),
       cardOf: _cardOf,
+      businessOfCode: customers.businessOfCode,
       mayRead: (_, {required customer}) => true,
       mayPurchase: (_) => mayManage,
       send: (id, body) async => 'conversation-$id',

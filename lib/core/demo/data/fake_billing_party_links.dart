@@ -82,18 +82,45 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
   /// The calls made, for tests.
   final List<String> calls = [];
 
-  /// #4690 -- a code used for a link of a teacher or a supplier (1108): the business it names, the code then used;
-  /// null for a code that names no business [askingWorkspaceId] can ask (unknown, used, expired, revoked or its own).
+  /// The business a typed code names, the code left as it is; null for a code that names no business
+  /// [askingWorkspaceId] can ask (unknown, used, expired, revoked or its own).
+  String? businessOfCode(String typed, String askingWorkspaceId) {
+    final made = _codes[billingPartyLinkCodeOf(typed) ?? ''];
+    final open = made != null && made.code.stateAt(_clock()) == BillingPartyLinkCodeState.open;
+    return open && made.workspaceId != askingWorkspaceId ? made.workspaceId : null;
+  }
+
+  /// A code used for a link of a teacher or a supplier (1108): the business it names, the code then used; null for a
+  /// code that does not work, as [businessOfCode] says.
   String? useCode(String typed, String askingWorkspaceId) {
-    final code = billingPartyLinkCodeOf(typed) ?? '';
-    final made = _codes[code];
-    if (made == null ||
-        made.workspaceId == askingWorkspaceId ||
-        made.code.stateAt(_clock()) != BillingPartyLinkCodeState.open) {
-      return null;
-    }
+    final business = businessOfCode(typed, askingWorkspaceId);
+    if (business != null) _markUsed(billingPartyLinkCodeOf(typed)!);
+    return business;
+  }
+
+  /// Notes that [code] was used now.
+  void _markUsed(String code) {
+    final made = _codes[code]!;
     _codes[code] = (workspaceId: made.workspaceId, code: _with(made.code, usedAt: _clock()));
-    return made.workspaceId;
+  }
+
+  @override
+  String? recordOfRequest(String mine, String requestId) {
+    final id = _byRequest['$mine/$requestId'];
+    return id == null ? null : _find(id).link.subjectId;
+  }
+
+  @override
+  Future<({String id, BillingPartyLinkState state})> askFor(
+    String mine,
+    String recordId,
+    String name,
+    String code,
+    String requestId,
+  ) async {
+    customerNames.putIfAbsent(recordId, () => name);
+    final link = await request(mine, recordId, code, requestId);
+    return (id: link.id, state: link.state);
   }
 
   void _check() {
@@ -207,13 +234,8 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
     if (!customerNames.containsKey(subjectId)) {
       _refuse(BillingPartyLinkRefusalKind.unknown);
     }
-    final made = _codes[typed];
-    if (made == null ||
-        made.workspaceId == workspaceId ||
-        made.code.stateAt(_clock()) != BillingPartyLinkCodeState.open) {
-      _refuse(BillingPartyLinkRefusalKind.unknownBusiness);
-    }
-    final targetWorkspaceId = made.workspaceId;
+    final targetWorkspaceId =
+        businessOfCode(typed, workspaceId) ?? _refuse(BillingPartyLinkRefusalKind.unknownBusiness);
     for (final l in _links) {
       if (l.link.subjectId == subjectId &&
           l.link.targetWorkspaceId == targetWorkspaceId &&
@@ -231,7 +253,7 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
     _links.add((seller: workspaceId, customer: customerNames[subjectId]!, link: link));
     _byRequest['$workspaceId/$requestId'] = link.id;
     _codeOfLink[link.id] = typed;
-    _codes[typed] = (workspaceId: made.workspaceId, code: _with(made.code, usedAt: _clock()));
+    _markUsed(typed);
     _order.ask(link.id, await askerIn(workspaceId));
     onRequested?.call(targetWorkspaceId, link.id);
     return link;

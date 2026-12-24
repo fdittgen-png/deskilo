@@ -239,6 +239,25 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
         ),
   ];
 
+  @override
+  String? recordOfRequest(String mine, String requestId) {
+    final id = _byRequest['$mine/$requestId'];
+    return rows.where((l) => l.id == id).firstOrNull?.recordId;
+  }
+
+  @override
+  Future<({String id, BillingPartyLinkState state})> askFor(
+    String mine,
+    String recordId,
+    String name,
+    String code,
+    String requestId,
+  ) async {
+    if (_nameOf(recordId) == null) subjectNames[recordId] = name;
+    final link = await request(mine, PartyLinkKind.supplier, recordId, code, requestId);
+    return (id: link.id, state: link.state);
+  }
+
   /// How many opposite links were written, for their ids.
   int _opposites = 0;
 
