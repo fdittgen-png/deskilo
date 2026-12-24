@@ -34,7 +34,7 @@ void main() {
     expect(yoga.keeps(service: 's1', level: 'Advanced'), isFalse);
     expect(yoga.keeps(service: 's1'), isFalse, reason: 'a class with no level is not a beginner class');
     expect(yoga.withLevel(null).keeps(service: 's1'), isTrue);
-    expect(ClassFilter.none.withPractitioner('p1').keeps(practitioner: 'p2'), isFalse);
+    expect(ClassFilter.none.withPractitioner('p1').keeps(practitioners: ['p2']), isFalse);
   });
 
   test('the choices are each key once, in the order of their words; a row naming none offers nothing', () {

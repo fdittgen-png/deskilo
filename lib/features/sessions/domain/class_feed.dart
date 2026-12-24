@@ -3,6 +3,7 @@
 // #4993 -- the class directory's answer (class_feed_v1), typed: the classes a business publishes or a person may book,
 // the business's own switch and the teachers' opt-ins. The server decides who sees what; nothing here judges it.
 import 'session_booking.dart';
+import 'session_leaders.dart';
 
 /// Who may see a published class. [unknown] answers an audience this app does not know.
 enum ClassAudience {
@@ -45,6 +46,7 @@ final class ClassListing {
     this.level,
     this.practitioner,
     this.timeZone,
+    this.leaders = const [],
   });
 
   final String id;
@@ -76,6 +78,19 @@ final class ClassListing {
   final String? level;
   final String? practitioner;
   final String? timeZone;
+
+  /// Who leads the class, as far as the server names them to this reader: a public answer may leave out the lead. Empty
+  /// from a server before the leaders, which names the [teacher] alone.
+  final List<SessionLeader> leaders;
+
+  /// The names shown with the class, in their order; empty when nobody is named.
+  List<String> get leaderNames =>
+      leaders.isEmpty ? [?teacher] : [for (final l in leaders) if (l.name.isNotEmpty) l.name];
+
+  /// The teachers named, whom the class is found under; an organiser is not one.
+  List<({String id, String name})> get teachers => leaders.isEmpty
+      ? [if ((practitioner, teacher) case (final id?, final name?)) (id: id, name: name)]
+      : [for (final l in leaders) if (l.teaches && l.name.isNotEmpty) (id: l.practitionerId, name: l.name)];
 
   /// The audience shown as chosen: all accounts falls back to members while the class may not be public.
   ClassAudience get shownAudience =>

@@ -46050,6 +46050,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionClientSearchHint => 'Escriba al menos dos letras.';
 
   @override
+  String get sessionDatePlacesAsTimetable => 'Usar las plazas del horario';
+
+  @override
+  String sessionDatePlacesBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hay $count plazas reservadas.',
+      one: 'Hay 1 plaza reservada.',
+      zero: 'Aún no hay plazas reservadas.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionDatePlacesFull =>
+      'Todas las plazas están reservadas: nadie más puede reservar, y quien lo pida espera una plaza.';
+
+  @override
   String get sessionEngagementAdd => 'Añadir un vínculo';
 
   @override
@@ -46724,6 +46743,72 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionJoinModeSession => 'Forma de participar en esta sesión';
 
   @override
+  String sessionLeadersAsOrganiser(String name) {
+    return '$name como organizador';
+  }
+
+  @override
+  String get sessionLeadersAsTimetable =>
+      'Usar los docentes y organizadores del horario';
+
+  @override
+  String sessionLeadersLast(String before, String last) {
+    return '$before y $last';
+  }
+
+  @override
+  String sessionLeadersLastBeforeI(String before, String last) {
+    return '$before e $last';
+  }
+
+  @override
+  String get sessionLeadersLead => 'Dirige la clase';
+
+  @override
+  String sessionLeadersMoveDown(String name) {
+    return 'Bajar a $name';
+  }
+
+  @override
+  String sessionLeadersMoveUp(String name) {
+    return 'Subir a $name';
+  }
+
+  @override
+  String sessionLeadersNameOrganiser(String name) {
+    return '$name, organizador';
+  }
+
+  @override
+  String sessionLeadersNameTeacher(String name) {
+    return '$name, docente';
+  }
+
+  @override
+  String sessionLeadersNext(String before, String next) {
+    return '$before, $next';
+  }
+
+  @override
+  String get sessionLeadersOrganiser => 'Organizador';
+
+  @override
+  String sessionLeadersTakeOut(String name) {
+    return 'Quitar a $name';
+  }
+
+  @override
+  String get sessionLeadersTeacher => 'Docente';
+
+  @override
+  String get sessionLeadersTitle => 'Docentes y organizadores';
+
+  @override
+  String sessionLeadersWith(String names) {
+    return 'con $names';
+  }
+
+  @override
   String get sessionMyRoomsGone =>
       'Esta reserva ya no está: se canceló o se movió a otra semana.';
 
@@ -46874,6 +46959,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String sessionPlannerChangeLeaders(String service, String date) {
+    return '$service del $date: otros docentes u organizadores';
+  }
+
+  @override
   String sessionPlannerChangeMoved(
     String service,
     String date,
@@ -46886,6 +46976,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String sessionPlannerChangeNew(String service, String day, String time) {
     return 'Nuevo: $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangePlaces(String service, String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plazas',
+      one: 'una plaza',
+    );
+    return '$service el $date: $_temp0';
   }
 
   @override
