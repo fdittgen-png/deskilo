@@ -22,6 +22,7 @@ import 'order_dates.dart';
 import 'order_delivery.dart';
 import 'order_line_origin.dart';
 import 'order_results.dart';
+import 'order_supply.dart';
 import 'quote_conversion.dart';
 import 'standalone_invoice.dart';
 
@@ -429,7 +430,8 @@ class OrderRefusal implements TypedRefusal {
 }
 
 /// The server's reads and writes of sales orders.
-abstract interface class CustomerOrderRepository implements OrderShipDatesWriter, OrderPaymentRecorder, OrderRestCloser {
+abstract interface class CustomerOrderRepository
+    implements OrderShipDatesWriter, OrderPaymentRecorder, OrderRestCloser, OrderSupplyReader {
   /// The orders of the business, newest first, only those in [status] and of
   /// the kind [type] when they are given, and only the late ones with [late], with the count of every state over
   /// all the orders of that kind (of every kind without [type]).

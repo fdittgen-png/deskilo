@@ -7,10 +7,12 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/codes/pg_code.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/customer_order.dart';
+import '../domain/order_supply.dart';
 import 'supabase_standalone_invoice_commands.dart' show setDocumentPaymentTermsRpc;
 
 class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
@@ -61,6 +63,24 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
       ),
     ),
   );
+
+  @override
+  Future<OrderSupply?> supply(String workspaceId, String orderId) async {
+    try {
+      return OrderSupply.read(
+        await _asRefusal(
+          () => _client.rpc<Object?>(
+            'order_supply_v1',
+            params: {'p_workspace_id': workspaceId, 'p_order_id': orderId},
+          ),
+        ),
+      );
+    } on PostgrestException catch (e) {
+      // an older server: the order's page is as it was before the question existed
+      if (e.code != PgCode.pgrstFunctionNotFound) rethrow;
+      return null;
+    }
+  }
 
   @override
   Future<List<OrderBacklogLine>> backlog(String workspaceId) async {
