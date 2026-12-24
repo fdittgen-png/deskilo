@@ -167,6 +167,22 @@ read on import.
       _refused('<report-layout><body/><body/></report-layout>', LayoutError.doubledZone, 'report-layout/body');
     });
 
+    test('text and conditions beside the layout, which the import would lose', () {
+      final file = _export('<report-layout><body/></report-layout>');
+      for (final (written, place) in [
+        (file.replaceFirst('<report-layout><', '{% if number %}\n<report-layout><'), '{% if number %}'),
+        (file.replaceFirst('</report-layout>', '</report-layout>Thank you'), 'Thank you'),
+      ]) {
+        expect(written, isNot(file));
+        expect(
+          () => _import(written),
+          throwsA(isA<LayoutException>()
+              .having((e) => e.error, 'error', LayoutError.looseText)
+              .having((e) => e.place, 'place', 'deskilo-report-layout: $place')),
+        );
+      }
+    });
+
     test('a placeholder or a condition that cannot be read', () {
       _refused('<report-layout><body><text>{{ number }}</text>{% if total < %}<rule/>{% endif %}</body></report-layout>',
           LayoutError.liquid, '{% if total < %}');

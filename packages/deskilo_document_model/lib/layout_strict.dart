@@ -18,8 +18,8 @@ const Set<String> _containers = {
   LayoutXml.row,
 };
 
-/// Refuses what [root] says and the reader does not hear: an attribute no element of that name has, text straight in the
-/// root or in a zone, and a second zone or recipient. [root] has been read already, so every element is one of the
+/// Refuses what [root] says and the reader does not hear: an attribute no element of that name has, text straight in an
+/// element that holds others, and a second zone or recipient. [root] has been read already, so every element is one of the
 /// vocabulary.
 void refuseWhatIsPassedOver(XmlElement root) {
   final seen = <String>{};
@@ -42,8 +42,8 @@ void _refuseIn(XmlElement element, String path) {
       throw LayoutException(LayoutError.badAttribute, '$path/@$written');
     }
   }
-  if (name == LayoutXml.root || LayoutXml.zones.contains(name)) _refuseLooseText(element, path);
   if (!_containers.contains(name)) return;
+  _refuseLooseText(element, path);
   for (final child in element.childElements) {
     _refuseIn(child, '$path/${child.name.local}');
   }

@@ -94,7 +94,8 @@ Future<int> _render(_Args args, {required bool check}) async {
   pw.Font font(String file) => pw.Font.ttf(
       ByteData.sublistView(File('$fonts/$file').readAsBytesSync()));
 
-  // What printing passes over in silence, a check says: an unknown attribute, loose text, a second zone.
+  // What printing passes over in silence, a check says: an unknown attribute, loose text, a second zone, an open block.
+  if (check) refuseTextBesideLayout(written);
   final document = renderLayoutDocument(xml, data, strict: check);
   final bytes = await buildLayoutPdf(
     document: document,

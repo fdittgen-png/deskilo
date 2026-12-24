@@ -1,0 +1,153 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// A design is text a person wrote or got from somebody: it may not ask the template engine for endless work, and a check of
+// it says which block is not closed.
+import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
+import 'package:deskilo/features/money/domain/invoice_report.dart';
+import 'package:deskilo/features/money/domain/report_layout/layout_render.dart';
+import 'package:deskilo_document_model/layout_model.dart';
+import 'package:deskilo_document_model/layout_units.dart';
+import 'package:deskilo_document_model/layout_xml.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// A layout with [inner] in its body.
+String _layout(String inner) => '<report-layout><body>$inner</body></report-layout>';
+
+/// Expects that filling a layout with [inner] is refused at [place], when it prints and when it is checked.
+void _refused(String inner, String place) {
+  for (final strict in [false, true]) {
+    expect(
+      () => renderLayoutDocument(_layout(inner), const {}, strict: strict),
+      throwsA(isA<LayoutException>()
+          .having((e) => e.error, 'error', LayoutError.liquid)
+          .having((e) => e.place, 'place', place)),
+      reason: '$inner, strict: $strict',
+    );
+  }
+}
+
+/// Expects that a check refuses a layout with [inner] at [place], while printing goes on accepting it.
+void _refusedByTheCheck(String inner, String place, {LayoutError error = LayoutError.liquid}) {
+  expect(() => renderLayoutDocument(_layout(inner), const {}), returnsNormally, reason: 'printing: $inner');
+  expect(
+    () => renderLayoutDocument(_layout(inner), const {}, strict: true),
+    throwsA(isA<LayoutException>().having((e) => e.error, 'error', error).having((e) => e.place, 'place', place)),
+    reason: inner,
+  );
+}
+
+/// How many texts the body of a layout with [inner] has.
+int _texts(String inner) =>
+    renderLayoutDocument(_layout(inner), const {}, strict: true).body.children.whereType<LayoutText>().length;
+
+void main() {
+  group('a design cannot ask for endless work', () {
+    test('a loop over more numbers than a page can hold', () {
+      _refused('{% for i in (1..20000) %}<text>a</text>{% endfor %}', '{% for i in (1..20000) %}');
+    });
+
+    test('a loop that no memory could hold is refused at once', () {
+      _refused('{% for i in (1..9999999999) %}{% endfor %}', '{% for i in (1..9999999999) %}');
+      final ends = '9' * 400;
+      _refused('{% for i in ($ends..$ends) %}{% endfor %}', '{% for i in (${ends.substring(0, 67)}…');
+      expect(
+        renderReportBands(bands: const ReportBands(body: '{% for i in (1..9999999999) %}{% endfor %}'), data: const {}),
+        isNull,
+      );
+    });
+
+    test('loops inside each other count together', () {
+      _refused(
+        '{% for i in (1..1000) %}{% for j in (1..1000) %}{% endfor %}{% endfor %}',
+        '{% for j in (1..1000) %}',
+      );
+    });
+
+    test('a loop whose ends are not written as numbers', () {
+      _refused('{% assign n = 5 %}{% for i in (1..n) %}{% endfor %}', '{% for i in (1..n) %}');
+    });
+
+    test('the tag that repeats its content', () {
+      _refused('{% repeat 20000 %}a{% endrepeat %}', '{% repeat 20000 %}');
+      _refused('{% assign n = 5 %}{% repeat n %}a{% endrepeat %}', '{% repeat n %}');
+    });
+
+    test('a loop behind a text that looks like the end of a tag, and in the lines of a liquid tag', () {
+      _refused(
+        '{% assign a = "%}" %}{% for i in (1..20000) %}{% endfor %}',
+        '{% for i in (1..20000) %}',
+      );
+      _refused('{% # it\'s %}{% for i in (1..20000) %}{% endfor %}', '{% for i in (1..20000) %}');
+      _refused('{% liquid\nfor i in (1..20000)\nendfor %}', '{% for i in (1..20000) %}');
+    });
+
+    test('a few numbers still print', () {
+      expect(_texts('{% for i in (1..3) %}<text>{{ i }}</text>{% endfor %}'), 3);
+    });
+
+    test('dots outside a loop are no loop', () {
+      expect(_texts('<text>Seite (1..n) …</text>{{ none | default: "<text>(a..b)</text>" }}'), 2);
+      expect(_texts('{% raw %}<text>{% for i in (1..n) %}</text>{% endraw %}'), 1);
+      expect(_texts('{% comment %}(1..n) {% if %}{% endcomment %}<text>a</text>'), 1);
+    });
+
+    test('a source that is too long is refused before the engine reads it', () {
+      final long = _layout('{% nonsense %}${'<text>a</text>' * 80000}');
+      expect(long.length, greaterThan(layoutMaxSourceLength));
+      expect(
+        () => renderLayoutDocument(long, const {}),
+        throwsA(isA<LayoutException>()
+            .having((e) => e.error, 'error', LayoutError.liquid)
+            .having((e) => e.cause, 'an error of the engine', isNull)),
+      );
+    });
+
+    test('in a band it is a design that failed: the built-in one takes its place, and the designer says why', () {
+      const bands = ReportBands(body: '{% for i in (1..20000) %}a{% endfor %}');
+      expect(renderReportBands(bands: bands, data: const {}), isNull);
+      expect(reportBandsError(bands: bands, data: const {}), contains('(1..20000)'));
+      const few = ReportBands(body: '{% for i in (1..3) %}a\n{% endfor %}');
+      expect(renderReportBands(bands: few, data: const {})!.body, hasLength(greaterThanOrEqualTo(3)));
+    });
+  });
+
+  group('a check says what printing passes over', () {
+    test('a block that is not closed', () {
+      for (final open in [
+        '{% if a %}',
+        '{% unless a %}',
+        '{% for l in lines %}',
+        '{% case a %}',
+        '{% capture a %}',
+        '{% comment %}',
+        '{% raw %}',
+        '{% tablerow l in lines %}',
+      ]) {
+        _refusedByTheCheck('<text>a</text>$open', open);
+      }
+    });
+
+    test('a block that is closed without having been opened, or in the wrong place', () {
+      expect(
+        () => renderLayoutDocument(_layout('<text>a</text>{% endif %}'), const {}, strict: true),
+        throwsA(isA<LayoutException>().having((e) => e.place, 'place', '{% endif %}')),
+      );
+      expect(
+        () => renderLayoutDocument(_layout('{% if a %}{% for l in lines %}{% endif %}'), const {}, strict: true),
+        throwsA(isA<LayoutException>().having((e) => e.place, 'place', '{% for l in lines %}')),
+      );
+    });
+
+    test('text that stands straight in an element that holds others', () {
+      for (final (inner, place) in [
+        ('<box>Thank you</box>', 'box'),
+        ('<columns>Thank you<column/></columns>', 'columns'),
+        ('<columns><column>Thank you</column></columns>', 'columns/column'),
+        ('<table>Thank you<row><cell>a</cell></row></table>', 'table'),
+        ('<table><row>Thank you<cell>a</cell></row></table>', 'table/row'),
+      ]) {
+        _refusedByTheCheck(inner, 'report-layout/body/$place: Thank you', error: LayoutError.looseText);
+      }
+    });
+  });
+}

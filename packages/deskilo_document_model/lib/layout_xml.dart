@@ -50,8 +50,8 @@ void _checkBounds(XmlElement root) {
 /// Parses a `<report-layout>` document. [source] must already be past
 /// the Liquid pass: the reader knows nothing about `{{ }}`.
 ///
-/// With [strict] it also refuses what it would pass over in silence: an unknown attribute, loose text in the root or in a
-/// zone, a second zone of the same name. A design is checked that way before it is stored; printing stays tolerant, so
+/// With [strict] it also refuses what it would pass over in silence: an unknown attribute, loose text in an element
+/// that holds others, a second zone of the same name. A design is checked that way before it is stored; printing stays tolerant, so
 /// the designs that are stored go on printing.
 LayoutDocument parseLayoutXml(String source, {bool strict = false}) {
   if (source.length > layoutMaxSourceLength) {

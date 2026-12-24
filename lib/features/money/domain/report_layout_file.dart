@@ -185,6 +185,34 @@ String buildReportLayoutFile({
   return '${envelope.substring(0, end)}$layout\n${envelope.substring(end)}\n';
 }
 
+/// The file [content] with an empty element in place of its layout at [span], so that where the layout stands is still
+/// checked.
+XmlDocument _envelopeOf(String content, ({int start, int end})? span) => XmlDocument.parse(
+    span == null ? content : content.replaceRange(span.start, span.end, '<${LayoutXml.root}/>'));
+
+/// Refuses text that stands in the file [content] beside its layout, for a check that reads the layout alone. A layout
+/// without a file around it has none.
+void refuseTextBesideLayout(String content) {
+  final XmlDocument doc;
+  try {
+    doc = _envelopeOf(content, _layoutSpan(content));
+  } on XmlException catch (e, st) {
+    // trace-exempt: re-thrown as the refusal the check prints, with the parser's own error and stack in it.
+    throw LayoutException(LayoutError.malformed, e.message, cause: e, stackTrace: st);
+  }
+  _refuseTextBeside(doc.rootElement);
+}
+
+/// Refuses text or a condition that stands straight in the envelope [root]: only the layout is stored, so an import would
+/// lose it without a word.
+void _refuseTextBeside(XmlElement root) {
+  for (final node in root.children) {
+    if (node is! XmlText && node is! XmlCDATA) continue;
+    final text = layoutExcerpt(node.value ?? '');
+    if (text.isNotEmpty) throw LayoutException(LayoutError.looseText, '${root.name.local}: $text');
+  }
+}
+
 /// Reads a file back. What is wrong with the file itself is a [ReportDesignException], so the import speaks one language
 /// for both formats; what is wrong with the layout inside is a [LayoutException] with its place.
 ///
@@ -198,12 +226,9 @@ ReportLayoutFile parseReportLayoutFile(
   int reminderLevels = 0,
 }) {
   final span = _layoutSpan(content);
-  // an empty layout holds the place, so that where it stands is still checked
-  final envelope =
-      span == null ? content : content.replaceRange(span.start, span.end, '<${LayoutXml.root}/>');
   final XmlDocument doc;
   try {
-    doc = XmlDocument.parse(envelope);
+    doc = _envelopeOf(content, span);
   } on XmlException catch (e, st) {
     // trace-exempt: re-thrown as ReportDesignException with the
     // original stack attached — a malformed export is usually a tool's
@@ -237,6 +262,7 @@ ReportLayoutFile parseReportLayoutFile(
     throw ReportDesignException(
         ReportDesignError.invalidDesign, 'no <report-layout> inside');
   }
+  _refuseTextBeside(root);
   final layoutXml = content.substring(span.start, span.end);
   final textsElement = root.childElements
       .where((e) => e.name.local == _ReportLayoutSchema.texts)

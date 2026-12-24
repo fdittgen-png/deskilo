@@ -20,11 +20,11 @@ import 'package:deskilo_document_model/layout_units.dart';
 import 'package:deskilo_document_model/layout_xml.dart';
 import 'package:deskilo_document_model/markup_guard.dart';
 import 'package:deskilo_document_pdf/deskilo_document_pdf.dart' as doc;
-import 'package:liquify/liquify.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../invoice_pdf_template.dart';
 import '../invoice_report.dart';
+import 'bounded_template.dart';
 
 export 'package:deskilo_document_pdf/deskilo_document_pdf.dart'
     show layoutImageNames;
@@ -37,7 +37,8 @@ export 'package:deskilo_document_pdf/deskilo_document_pdf.dart'
 /// XML. Placeholders are seeded first (#875), so an absent one is empty
 /// rather than nil and a guarded element vanishes cleanly.
 ///
-/// [strict] is for checking a design, never for printing one: see [parseLayoutXml].
+/// [strict] is for checking a design, never for printing one: see [parseLayoutXml] and [boundedTemplate], which refuses a
+/// design that asks for endless work either way.
 LayoutDocument renderLayoutDocument(
   String xml,
   Map<String, Object?> data, {
@@ -47,9 +48,11 @@ LayoutDocument renderLayoutDocument(
     ...InvoicePdfTemplate.placeholderDefaults,
     ...data,
   }, (value) => _escaped(guardMarkup(value)), wording: _escaped)! as Map<String, Object?>;
+  // before the try: a design that asks for endless work is refused with its own place, and no tag of it is tried by itself
+  final fill = boundedTemplate(xml, strict: strict);
   final String rendered;
   try {
-    rendered = Template.parse(xml, data: seeded).render();
+    rendered = fill(seeded);
   } catch (e, st) {
     throw LayoutException(LayoutError.liquid, '$e', place: _brokenTag(xml, seeded), cause: e, stackTrace: st);
   }
@@ -64,7 +67,7 @@ final RegExp _tags = RegExp(r'\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}|\{[{%][^\n]*');
 String _brokenTag(String xml, Map<String, Object?> data) {
   for (final tag in _tags.allMatches(xml)) {
     try {
-      Template.parse(tag[0]!, data: data).render();
+      boundedTemplate(tag[0]!)(data);
     } on Object {
       // trace-exempt: the failure is the answer; the engine's own error travels with the refusal.
       return layoutExcerpt(tag[0]!);
