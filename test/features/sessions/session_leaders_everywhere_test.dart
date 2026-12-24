@@ -242,9 +242,9 @@ void main() {
       expect(planned.leaderNamesIn(const {'p-ana': 'Ana'}), ['Ana']);
     });
 
-    test('a person\'s own class names everybody, the lead even where the list leaves them out, or the lead alone', () {
+    test('a person\'s own class names everybody the server names, or the lead alone', () {
       expect(_mine(leaders: _json).leaderNames, ['Ana', 'Tom', 'Zoé']);
-      expect(_mine(leaders: [_json[1]]).leaderNames, ['Ana', 'Tom'], reason: 'the lead did not agree to be shown');
+      expect(_mine(leaders: [_json[1]]).leaderNames, ['Tom'], reason: 'the lead did not agree to be shown');
       expect(_mine(leaders: const <Object>[]).leaderNames, ['Ana']);
       expect(_mine().leaderNames, ['Ana'], reason: 'an older server');
     });
@@ -271,7 +271,7 @@ void main() {
 
     test('while the app is filmed no true name is left', () {
       const keys = (byId: {'p-ana': 'm-ana', 'p-tom': 'm-tom'}, byName: {'ana': 'm-ana', 'tom': 'm-tom'});
-      final filmed = recordingMySession(_mine(leaders: [_json[1]]), keys);
+      final filmed = recordingMySession(_mine(leaders: _json.take(2).toList()), keys);
       expect(filmed.leaderNames, hasLength(2));
       expect(filmed.leaderNames.first, filmed.practitionerName, reason: 'the lead has one invented name');
       expect(filmed.leaderNames.toSet().intersection({'Ana', 'Tom'}), isEmpty);
