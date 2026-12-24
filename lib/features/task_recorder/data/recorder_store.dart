@@ -53,38 +53,13 @@ import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/stored_recording.dart';
 import '../domain/task_recording_codec.dart';
+import 'recorder_log.dart';
 
 export '../domain/stored_recording.dart';
-
-/// Byte-level persistence the store appends to.
-abstract interface class RecorderLogBackend {
-  /// Appends [text] to [key], creating it. Throws on failure.
-  Future<void> append(String key, String text);
-
-  /// Replaces a complete value atomically, preserving the old value on failure.
-  Future<void> replace(String key, String text);
-
-  /// The whole log, or null when there is none.
-  Future<String?> read(String key);
-
-  Future<List<String>> keys(String prefix);
-
-  Future<void> delete(String key);
-}
-
-/// A storage that keeps one log in several places, so that parts can outlive
-/// the log they belong to.
-abstract interface class RecorderLogLeftovers {
-  /// Deletes the parts whose log no longer exists. Nobody can read them, and
-  /// their recording was deleted.
-  Future<void> removeLeftovers();
-}
+export 'recorder_log.dart';
 
 /// The log line format version.
 const int _recorderLogVersion = 1;
-
-/// Store keys only ever contain these characters.
-final RegExp recorderKeyPattern = RegExp(r'^tr1\.[0-9a-f]{32}\.[0-9a-f]{32}$');
 
 /// Thrown by a writer whose recording outgrew the store's bound.
 class _RecorderStoreFull implements Exception {
@@ -110,7 +85,7 @@ class RecorderStore implements RecordingSink {
   final RecordingLimits limits;
   final int checkpointEvery;
 
-  String get _prefix => 'tr1.$_namespace.';
+  String get _prefix => recorderKeyPrefix(_namespace);
 
   String _key(String id) {
     final key = '$_prefix$id';

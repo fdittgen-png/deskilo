@@ -33,12 +33,13 @@ import '../../guide/app_guides.dart';
 import '../../providers/guide_drafts.dart';
 import '../../providers/recorder_providers.dart';
 import '../guide_host/guide_step_text.dart' show guideStepText;
+import '../recorder_page.dart';
 import '../recording_export.dart';
 import '../start_guide.dart';
 import '../widgets/guide_step_card.dart';
 
 /// The editor of a guide.
-class GuideDraftScreen extends ConsumerStatefulWidget {
+class GuideDraftScreen extends ConsumerStatefulWidget implements RecorderPage {
   const GuideDraftScreen({
     super.key,
     required this.guide,
