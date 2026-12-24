@@ -2,6 +2,7 @@
 //
 // The form of the first class: an empty studio puts a class, its teacher and its days on the timetable in one save.
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
@@ -23,10 +24,41 @@ import '../../helpers/board_finders.dart';
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
+/// A person at the form, whose every entry counts: a choice tapped, a text typed, a step at the clock.
+class _Person {
+  _Person(this.tester);
+
+  final WidgetTester tester;
+  final entries = <String>[];
+
+  Future<void> tap(String what, Finder finder) async {
+    entries.add(what);
+    await _tap(tester, finder);
+  }
+
+  Future<void> type(String what, String text) async {
+    entries.add(what);
+    await tester.enterText(_key(what), text);
+    await tester.pump();
+  }
+
+  /// A place on the clock's face: [turn] of the circle from the top, [out] of the way from the middle.
+  Future<void> onClock(String what, double turn, {double out = 0.8}) async {
+    entries.add(what);
+    final face = find.byWidgetPredicate((w) => '${w.runtimeType}' == '_Dial');
+    final radius = tester.getSize(face).shortestSide / 2;
+    await tester.tapAt(tester.getCenter(face) + Offset.fromDirection(2 * math.pi * turn - math.pi / 2, radius * out));
+    await tester.pumpAndSettle();
+  }
+}
+
 Finder _key(String key) => find.byKey(ValueKey(key));
 
 /// Taps [finder], brought to the middle of what scrolls.
 Future<void> _tap(WidgetTester tester, Finder finder) async {
+  // a field being typed in scrolls itself back into view
+  FocusManager.instance.primaryFocus?.unfocus();
+  await tester.pumpAndSettle();
   await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
   await tester.pumpAndSettle();
   await press(tester, finder);
@@ -129,6 +161,10 @@ Future<void> _fill(WidgetTester tester, {List<int> days = const [2], String pric
   }
 }
 
+/// What the field of the places says.
+String _places(WidgetTester tester) =>
+    tester.widget<EditableText>(find.descendant(of: _key('session-timetable-capacity'), matching: find.byType(EditableText))).controller.text;
+
 Future<void> _save(WidgetTester tester) async {
   await _tap(tester, _key('session-timetable-save'));
 }
@@ -137,21 +173,24 @@ void main() {
   for (final size in const [Size(390, 844), Size(768, 1024), Size(1440, 1000)]) {
     testWidgets('an empty studio saves its first class from one form (${size.width.toInt()})', (tester) async {
       final timetable = await _open(tester, size: size);
-      // three of the seven entries a person has: the name, the price and the day; the clock takes the rest
-      await _fill(tester);
-      final starts = _key('session-timetable-starts');
-      await _tap(tester, starts);
-      final typed = find.byIcon(Icons.keyboard_outlined);
-      if (typed.evaluate().isNotEmpty) await tester.tap(typed);
-      await tester.pumpAndSettle();
-      final clock = find.descendant(of: find.byType(TimePickerDialog), matching: find.byType(TextField));
+      final person = _Person(tester);
+      await person.type('session-timetable-class-name', 'Vinyasa flow');
+      await person.type('session-timetable-class-price', '18.00');
+      await person.tap('Tuesday', _key('session-timetable-day-2'));
+      await person.tap('starts', _key('session-timetable-starts'));
       final twelve = find.text('PM').evaluate().isNotEmpty;
-      await tester.enterText(clock.first, twelve ? '6' : '18');
-      await tester.enterText(clock.last, '30');
-      if (twelve) await tester.tap(find.text('PM'));
-      await tester.tap(find.text('OK'));
-      await tester.pumpAndSettle();
+      if (twelve) {
+        await person.onClock('six', 6 / 12);
+        await person.tap('PM', find.text('PM'));
+      } else {
+        // the inner circle has the hours of the afternoon
+        await person.onClock('eighteen', 6 / 12, out: 0.55);
+      }
+      await person.onClock('half past', 30 / 60);
+      await person.tap('OK', find.text('OK'));
+      // the save itself is not an entry
       await _save(tester);
+      expect(person.entries.length, lessThanOrEqualTo(7), reason: person.entries.join(', '));
 
       final sent = timetable.requests.single.draft;
       expect(sent.made!.toPayload(), containsPair('name', 'Vinyasa flow'));
@@ -168,6 +207,37 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('a studio with one room for eight saves its first class without a refusal', (tester) async {
+    final timetable = await _open(tester, rooms: {'Studio': 8});
+    expect(_places(tester), '8');
+    await _fill(tester);
+    await _save(tester);
+    expect(timetable.requests.single.draft.made!.places, 8);
+    expect((await timetable.entries('ws-1')).single.capacity, 8);
+  });
+
+  testWidgets('the places follow the room until a number is typed', (tester) async {
+    await _open(tester, rooms: {'Studio': 8, 'Hall': 20});
+    expect(_places(tester), '12');
+    await _tap(tester, _key('session-timetable-room-Studio'));
+    expect(_places(tester), '8');
+    await _tap(tester, _key('session-timetable-room-Hall'));
+    expect(_places(tester), '12');
+    // twelve typed is the person's own number, though the form proposed the same
+    await tester.enterText(_key('session-timetable-capacity'), '1');
+    await tester.enterText(_key('session-timetable-capacity'), '12');
+    await _tap(tester, _key('session-timetable-room-Studio'));
+    expect(_places(tester), '12');
+  });
+
+  testWidgets('the places proposed for a room give way to those of a class that exists', (tester) async {
+    await _open(tester, classes: ['Yoga', 'Pilates'], rooms: {'Studio': 8});
+    await _tap(tester, find.text('New class'));
+    expect(_places(tester), '8');
+    await _tap(tester, find.text('Yoga'));
+    expect(_places(tester), '12', reason: 'what the class usually takes');
+  });
 
   testWidgets('one teacher and one room are chosen; of two each, none is', (tester) async {
     final timetable = await _open(tester, teachers: ['Mila'], rooms: {'Studio': 20});
@@ -195,7 +265,9 @@ void main() {
       expect(find.text(words), findsOneWidget);
       await _fill(tester, price: locale.languageCode == 'de' ? '18,00' : '18.00');
       await _save(tester);
-      expect(timetable.requests.single.draft.made!.priceMinor, 1800);
+      final sent = timetable.requests.single.draft;
+      expect(sent.made!.priceMinor, 1800);
+      expect(sent.weekdays, {2});
       expect(tester.takeException(), isNull);
     });
   }

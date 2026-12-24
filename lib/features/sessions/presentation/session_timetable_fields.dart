@@ -87,20 +87,11 @@ class _WhoAndWhere extends ConsumerWidget {
     }
 
     propose('entryDuration', wasNew ? NewClassDefaults.durationMinutes : before?.durationMinutes, s.durationMinutes);
-    propose('entryCapacity', wasNew ? NewClassDefaults.places : before?.session.usualCapacity, s.session.usualCapacity);
+    propose('entryCapacity', wasNew ? f.draft.placesProposed : before?.session.usualCapacity, s.session.usualCapacity);
     f.draft
       ..serviceId = s.id
       ..roomNeeded = s.session.delivery != ServiceDelivery.online;
     f.draft.leaders = f.draft.leaders.forService(s.id, practitioners);
-  }
-
-  /// "New class" chosen: its fields open, and the duration and the places not typed yet say what a new class starts from.
-  void _makeNew() {
-    if (f.fields.text('entryDuration').isEmpty) f.fields['entryDuration'].text = '${NewClassDefaults.durationMinutes}';
-    if (f.fields.text('entryCapacity').isEmpty) f.fields['entryCapacity'].text = '${NewClassDefaults.places}';
-    f.draft
-      ..serviceId = newClassId
-      ..roomNeeded = true;
   }
 
   /// Once for a new entry: where the business has one class, one teacher or one room it is chosen, and where it has none,
@@ -119,7 +110,7 @@ class _WhoAndWhere extends ConsumerWidget {
       final teachers = practitioners.where((p) => !p.retired).toList();
       final places = rooms.where((r) => !r.retired).toList();
       if (services.isEmpty) {
-        _makeNew();
+        f.draft.chooseNewClass(f.fields);
       } else if (services.length == 1) {
         _pick(services.single, services, teachers);
       }
@@ -127,6 +118,7 @@ class _WhoAndWhere extends ConsumerWidget {
         f.draft.practitionerId = teachers.firstOrNull?.id ?? callerAsTeacher;
       }
       if (f.draft.roomChoice.isEmpty && places.length < 2) f.draft.roomChoice = places.firstOrNull?.id ?? noRoomRow;
+      f.draft.proposePlaces(f.fields, rooms);
       f.refresh();
     });
   }
@@ -179,7 +171,7 @@ class _WhoAndWhere extends ConsumerWidget {
       );
 
   /// The classes to choose from, and "New class" where the form can make one.
-  Widget _service(BuildContext context, List<ServiceItem> services, List<SessionPractitioner> asRead) {
+  Widget _service(BuildContext context, List<ServiceItem> services, List<SessionPractitioner> asRead, List<SessionRoom> rooms) {
     final l10n = context.l10n, draft = f.draft;
     return _ChipGroup(
       key: const ValueKey('session-timetable-service-group'),
@@ -191,7 +183,7 @@ class _WhoAndWhere extends ConsumerWidget {
       },
       selected: draft.serviceId,
       onSelected: (id) => id == newClassId
-          ? _makeNew()
+          ? (f.draft..chooseNewClass(f.fields)).proposePlaces(f.fields, rooms)
           : _pick(
               services.firstWhere((s) => s.id == id),
               services,
@@ -216,7 +208,7 @@ class _WhoAndWhere extends ConsumerWidget {
         noRoomRow: l10n.sessionNoRoomYet,
       },
       selected: draft.roomChoice,
-      onSelected: (id) => draft.roomChoice = id,
+      onSelected: (id) => (draft..roomChoice = id).proposePlaces(f.fields, rooms),
       refresh: f.refresh,
     );
   }
@@ -256,7 +248,7 @@ class _WhoAndWhere extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _service(context, services, asRead),
+        _service(context, services, asRead, rooms),
         if (draft.makesClass) ...[
           const FormGap(),
           NewClassFields(key: const ValueKey('session-timetable-new-class'), draft: draft.newClass!, fields: f.fields),
@@ -384,6 +376,7 @@ class _WhenAndHow extends StatelessWidget {
             controller: fields['entryCapacity'],
             fieldKey: 'entryCapacity',
             label: l10n.sessionTimetableCapacity,
+            onChanged: (text) => draft.placesTyped = text.isNotEmpty,
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           ),

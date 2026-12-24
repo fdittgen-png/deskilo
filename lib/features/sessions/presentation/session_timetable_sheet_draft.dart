@@ -2,6 +2,8 @@
 //
 // The timetable entry as its sheet holds it while it is open (session_timetable_fields.dart shows it), and the problems it
 // names before saving, by field.
+import 'dart:math' show min;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/time/work_hours.dart';
@@ -11,7 +13,7 @@ import '../../money/domain/service_item.dart';
 import '../../workspace/providers/workspace_providers.dart' show readyWorkspaceContextProvider;
 import '../domain/first_class.dart';
 import '../domain/session_leaders.dart';
-import '../domain/session_resources.dart' show SessionPractitioner;
+import '../domain/session_resources.dart' show SessionPractitioner, SessionRoom;
 import '../domain/session_timetable.dart';
 import 'class_rows.dart' show noRoomRow;
 import 'session_leader_refusal_words.dart';
@@ -108,6 +110,28 @@ class TimetableSheetDraft {
 
   /// #4804 -- the chosen room's capacity, read with the rooms; null while unknown.
   int? roomCapacity;
+
+  /// A number of places was typed: it stays, whatever room is chosen after it.
+  bool placesTyped = false;
+
+  /// The places last proposed for a new class.
+  int placesProposed = NewClassDefaults.places;
+
+  /// "New class" chosen: its fields open, and a duration not typed yet says what a new class starts from.
+  void chooseNewClass(FormControllers fields) {
+    if (fields.text('entryDuration').isEmpty) fields['entryDuration'].text = '${NewClassDefaults.durationMinutes}';
+    serviceId = newClassId;
+    roomNeeded = true;
+  }
+
+  /// Until a number is typed a new class has the places it starts from, or as many as the room chosen among [rooms] holds
+  /// when it holds fewer.
+  void proposePlaces(FormControllers fields, List<SessionRoom> rooms) {
+    if (!makesClass || placesTyped) return;
+    final holds = rooms.where((r) => r.id == roomId).firstOrNull?.capacity;
+    placesProposed = holds == null ? NewClassDefaults.places : min(NewClassDefaults.places, holds);
+    fields['entryCapacity'].text = '$placesProposed';
+  }
 
   /// The days of the week it is given on: one for an entry that exists and for a course, any number for a new class.
   Set<int> weekdays;
