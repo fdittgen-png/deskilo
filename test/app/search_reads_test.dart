@@ -2,6 +2,8 @@
 //
 // A source of the search keeps a list until it has answered: the next word typed shares the reading that is on its way,
 // a list that goes on to a second one gets there, and one a source can do without leaves the others standing.
+import 'dart:async';
+
 import 'package:deskilo/app/search_reads.dart';
 import 'package:deskilo/core/trace/trace_logger.dart';
 import 'package:flutter/widgets.dart';
@@ -11,10 +13,13 @@ import 'package:flutter_test/flutter_test.dart';
 /// Each time the server was asked for the customers.
 final _asked = <String>[];
 
-/// A list that takes a moment, as one from the server does.
+/// Done once a test lets the customers arrive.
+var _arrival = Completer<void>();
+
+/// A list that is on its way until [_arrival], as one from the server is.
 final _customers = FutureProvider.autoDispose<List<String>>((ref) async {
   _asked.add('customers');
-  await Future<void>.delayed(const Duration(milliseconds: 50));
+  await _arrival.future;
   return const ['Atelier Lumi'];
 }, name: 'customers');
 
@@ -38,6 +43,7 @@ final _broken = FutureProvider.autoDispose<List<String>>(
 /// Starts a page that listens to nothing and gives what its sources read with.
 Future<WidgetRef> _page(WidgetTester tester) async {
   _asked.clear();
+  _arrival = Completer<void>();
   late WidgetRef ref;
   await tester.pumpWidget(
     ProviderScope(
@@ -52,14 +58,18 @@ Future<WidgetRef> _page(WidgetTester tester) async {
   return ref;
 }
 
-/// Lets a list answer.
-Future<void> _wait(WidgetTester tester) => tester.pump(const Duration(milliseconds: 100));
+/// A frame passes, in which a list nobody keeps is let go; then the customers arrive.
+Future<void> _wait(WidgetTester tester) async {
+  await tester.pump();
+  if (!_arrival.isCompleted) _arrival.complete();
+  await tester.pump();
+}
 
 void main() {
   testWidgets('two words typed while a list is on its way ask the server once', (tester) async {
     final ref = await _page(tester);
     final first = searchRead(ref, _customers.future);
-    await tester.pump(const Duration(milliseconds: 10));
+    await tester.pump();
     final second = searchRead(ref, _customers.future);
     await _wait(tester);
     expect(await first, const ['Atelier Lumi']);

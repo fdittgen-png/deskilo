@@ -112,7 +112,7 @@ const _shop = StockPlaceConfig(
   virtual: false,
 );
 
-/// A stock that has [_shop] and answers a moment after it was asked, as the server does, or not at all.
+/// A stock that has [_shop]. It answers a frame after it was asked, as the server answers later than asked, or not at all.
 class _Stock extends Fake implements StockConfigCommands {
   _Stock({this.answers = true});
 
@@ -120,7 +120,7 @@ class _Stock extends Fake implements StockConfigCommands {
 
   @override
   Future<List<StockPlaceConfig>> places(String workspaceId) async {
-    await Future<void>.delayed(const Duration(milliseconds: 20));
+    await WidgetsBinding.instance.endOfFrame;
     if (!answers) throw Exception('no connection');
     return const [_shop];
   }
