@@ -21,12 +21,12 @@ import '../../domain/client_record_reads.dart';
 import '../../providers/client_record_providers.dart';
 
 /// A read of the client records that failed: a page closed to the person in those words and nothing more, anything else
-/// with its [retry].
-Widget clientRecordReadFailed(AppLocalizations l10n, Object error, VoidCallback retry) => Padding(
+/// with its way to try again, [onRetry].
+Widget clientRecordReadFailed(AppLocalizations l10n, Object error, {required VoidCallback onRetry}) => Padding(
   padding: AppSpacing.lgAll,
   child: ClientRecordCommands.isClosed(error)
       ? Text(l10n.clientRecordsClosed, key: const ValueKey('client-records-closed'))
-      : ReadFailureBanner(error: error, onRetry: retry),
+      : ReadFailureBanner(error: error, onRetry: onRetry),
 );
 
 /// What was opened, in words.
@@ -91,14 +91,13 @@ class ClientRecordReadsList extends ConsumerWidget {
     final l10n = context.l10n;
     final provider = clientRecordReadsProvider(workspaceId, by, id);
     final read = ref.watch(provider).shownRead(keep: ref.watch(keepsShownPeopleProvider));
-    void again() => ref.invalidate(provider);
     final error = read.error;
     final shown = read.value;
-    if (shown == null) return error == null ? const LoadingView() : clientRecordReadFailed(l10n, error, again);
+    if (shown == null) return error == null ? const LoadingView() : clientRecordReadFailed(l10n, error, onRetry: () => ref.invalidate(provider));
     // the right was taken away between two pages: what was read before goes with it
     final moreError = shown.moreError;
     if (moreError != null && ClientRecordCommands.isClosed(moreError)) {
-      return clientRecordReadFailed(l10n, moreError, again);
+      return clientRecordReadFailed(l10n, moreError, onRetry: () => ref.invalidate(provider));
     }
     return ListView(
       key: const ValueKey('client-record-reads'),
@@ -106,13 +105,13 @@ class ClientRecordReadsList extends ConsumerWidget {
       padding: AppSpacing.lgAll,
       children: [
         Text(title, style: Theme.of(context).textTheme.titleMedium),
-        if (error != null) clientRecordReadFailed(l10n, error, again),
+        if (error != null) clientRecordReadFailed(l10n, error, onRetry: () => ref.invalidate(provider)),
         if (shown.items.isEmpty) Text(l10n.clientRecordReadsNone, key: const ValueKey('client-record-reads-none')),
         for (final r in shown.items) _ReadTile(workspaceId: workspaceId, read: r, by: by),
         if (moreError != null)
           KeyedSubtree(
             key: const ValueKey('client-record-reads-more-failed'),
-            child: clientRecordReadFailed(l10n, moreError, () => ref.read(provider.notifier).more()),
+            child: clientRecordReadFailed(l10n, moreError, onRetry: () => ref.read(provider.notifier).more()),
           )
         else if (shown.next != null)
           TextButton(

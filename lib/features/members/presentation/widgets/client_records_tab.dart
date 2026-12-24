@@ -99,7 +99,7 @@ class _Records extends ConsumerWidget {
           ),
       ]),
       AsyncValue(:final error?) =>
-        clientRecordReadFailed(l10n, error, () => ref.invalidate(clientRecordsOfProvider(workspaceId, memberId))),
+        clientRecordReadFailed(l10n, error, onRetry: () => ref.invalidate(clientRecordsOfProvider(workspaceId, memberId))),
       _ => const LoadingView(),
     };
   }
@@ -170,7 +170,7 @@ class ClientRecordNotes extends ConsumerWidget {
             ),
         ],
       ),
-      AsyncValue(:final error?) => clientRecordReadFailed(l10n, error, () => ref.invalidate(clientRecordProvider(workspaceId, recordId))),
+      AsyncValue(:final error?) => clientRecordReadFailed(l10n, error, onRetry: () => ref.invalidate(clientRecordProvider(workspaceId, recordId))),
       _ => const LoadingView(),
     };
   }
@@ -219,7 +219,7 @@ class _Consents extends ConsumerWidget {
         ],
       ),
       AsyncValue(:final error?) =>
-        clientRecordReadFailed(l10n, error, () => ref.invalidate(clientConsentsOfProvider(workspaceId, memberId))),
+        clientRecordReadFailed(l10n, error, onRetry: () => ref.invalidate(clientConsentsOfProvider(workspaceId, memberId))),
       _ => const LoadingView(),
     };
   }
