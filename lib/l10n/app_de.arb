@@ -30357,6 +30357,7 @@
   "stockItemFilterAll": "Alle Artikel",
   "stockItemFilterNoHome": "Ohne festen Lagerort",
   "stockItemFormBeforeVat": "{net} ohne MwSt. · MwSt. {rate}",
+  "stockItemFormMoved": "Jemand anderes hat diesen Artikel inzwischen geändert. Gespeichert ist jetzt: {stored}. Prüfen Sie die Felder und speichern Sie noch einmal.",
   "stockItemFormPartly": "Gespeichert: {saved}. Nicht gespeichert: {open}. {reason}",
   "stockItemFormPriceVat": "Preis inkl. MwSt.",
   "stockItemFormServiceSettings": "Kategorie, Aktion und öffentliche Seite",

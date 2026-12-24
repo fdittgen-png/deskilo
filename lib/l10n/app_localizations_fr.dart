@@ -56027,6 +56027,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String stockItemFormMoved(String stored) {
+    return 'Quelqu’un d’autre a modifié cet article entre-temps. Enregistré maintenant : $stored. Vérifiez les champs et enregistrez à nouveau.';
+  }
+
+  @override
   String stockItemFormPartly(String saved, String open, String reason) {
     return 'Enregistré : $saved. Non enregistré : $open. $reason';
   }

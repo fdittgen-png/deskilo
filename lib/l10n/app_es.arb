@@ -30357,6 +30357,7 @@
   "stockItemFilterAll": "Todos los artículos",
   "stockItemFilterNoHome": "Sin ubicación habitual",
   "stockItemFormBeforeVat": "{net} sin IVA · IVA {rate}",
+  "stockItemFormMoved": "Otra persona cambió este artículo mientras tanto. Guardado ahora: {stored}. Compruebe los campos y guarde de nuevo.",
   "stockItemFormPartly": "Guardado: {saved}. Sin guardar: {open}. {reason}",
   "stockItemFormPriceVat": "Precio con IVA",
   "stockItemFormServiceSettings": "Categoría, promoción y página pública",

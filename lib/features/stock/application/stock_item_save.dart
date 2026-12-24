@@ -5,6 +5,7 @@
 // changed. When one is refused after another went through, what is saved is remembered and only the rest is sent next.
 import '../../../core/backend/write_may_be_saved.dart';
 import '../../../core/ids/request_id.dart';
+import '../../../core/trace/guarded.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
 import '../domain/stock_drafts.dart';
@@ -82,6 +83,16 @@ class StockItemValues {
   }
 }
 
+/// Somebody else changed the stock settings of the item since the form read them, so nothing of them was saved. The
+/// next save starts from [config], what is stored now.
+class StockItemMoved implements Exception {
+  const StockItemMoved(this.settings, this.config);
+
+  /// The item as the form had read it, and with the unit, the barcode and the sale unit stored now.
+  final ({StockItemValues before, StockItemValues now}) settings;
+  final StockItemConfig config;
+}
+
 /// The code the form shows as the item's barcode: the first one of the item itself in the unit it is counted in.
 StockCodeDraft? itemBarcode(StockItemConfig config) =>
     config.codes.where((c) => c.unit == null && c.variantId == null).firstOrNull;
@@ -131,6 +142,9 @@ class StockItemSave {
     for (final part in values.changedFrom(_stored!)) {
       try {
         await _send(part, values);
+      } on StockConfigStale {
+        _requests.remove(part);
+        throw await _moved() ?? const StockConfigStale();
       } on StockConfigFailure {
         // a refusal is an answer: the next try is a new request
         _requests.remove(part);
@@ -140,6 +154,35 @@ class StockItemSave {
       if (!saved.contains(part)) saved.add(part);
     }
   }
+
+  /// What somebody else made of the settings, read again and from now on what the item is changed from; null when they
+  /// cannot be read, and then the next save is refused as this one was.
+  Future<StockItemMoved?> _moved() async {
+    final config = await guardRead<StockItemConfig?>(
+      domain: 'stock',
+      message: 'the changed settings of an item could not be read again',
+      read: () => commands.item(workspaceId, itemId!),
+      fallback: (_) => null,
+    );
+    if (config == null) return null;
+    final before = _stored!;
+    final now = _withSettings(before, config);
+    _config = config;
+    _stored = now;
+    return StockItemMoved((before: before, now: now), config);
+  }
+
+  /// [values] with the unit, the barcode and the sale unit [config] has.
+  static StockItemValues _withSettings(StockItemValues values, StockItemConfig config) => StockItemValues(
+    name: values.name,
+    priceCents: values.priceCents,
+    vatRateId: values.vatRateId,
+    unit: config.inventoryUnit,
+    barcode: itemBarcode(config)?.code ?? '',
+    home: values.home,
+    description: values.description,
+    saleUnit: config.ownSale?.unit ?? '',
+  );
 
   /// Makes the item. After an answer that got lost the first words are sent again under their own request, so nothing
   /// is made twice; what was typed since then is a change of the item, sent after it.

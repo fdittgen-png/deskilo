@@ -30357,6 +30357,7 @@
   "stockItemFilterAll": "Tous les articles",
   "stockItemFilterNoHome": "Sans emplacement de rangement",
   "stockItemFormBeforeVat": "{net} HT · TVA {rate}",
+  "stockItemFormMoved": "Quelqu’un d’autre a modifié cet article entre-temps. Enregistré maintenant : {stored}. Vérifiez les champs et enregistrez à nouveau.",
   "stockItemFormPartly": "Enregistré : {saved}. Non enregistré : {open}. {reason}",
   "stockItemFormPriceVat": "Prix TTC",
   "stockItemFormServiceSettings": "Catégorie, promotion et page publique",

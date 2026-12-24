@@ -172,6 +172,30 @@ class SaveService {
     );
   }
 
+  /// Changes of [service], whose stock is kept, what the form for goods does not hold: its category, the public page with
+  /// its terms, its promotion and whether it is active. All the rest stays as [service] has it.
+  Future<ServiceItem> changeBesideGoods(ServiceItem service, ServiceDraft draft) {
+    if (serviceProblems(draft).isNotEmpty) {
+      throw ArgumentError('the service draft has problems');
+    }
+    final held = ServiceDetails.of(service);
+    return _terms.updateService(
+      service.id,
+      ServiceChange(
+        active: draft.active,
+        promotion: draft.promotion,
+        details: ServiceDetails(
+          description: held.description,
+          durationMinutes: held.durationMinutes,
+          category: draft.details.category,
+          categoryId: draft.details.categoryId,
+          isPublic: draft.details.isPublic,
+          offerTerms: draft.details.offerTerms,
+        ),
+      ),
+    );
+  }
+
   /// A new service, then (#3630) how it is offered as a session: the create keeps its replayed request id, and the session
   /// facts are one update of the service it answered.
   Future<ServiceItem> _create(String workspaceId, ServiceDraft draft,

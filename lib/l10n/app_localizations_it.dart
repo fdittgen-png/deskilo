@@ -55857,6 +55857,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String stockItemFormMoved(String stored) {
+    return 'Nel frattempo qualcun altro ha modificato questo articolo. Ora è salvato: $stored. Controlli i campi e salvi di nuovo.';
+  }
+
+  @override
   String stockItemFormPartly(String saved, String open, String reason) {
     return 'Salvato: $saved. Non salvato: $open. $reason';
   }

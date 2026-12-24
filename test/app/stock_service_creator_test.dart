@@ -13,6 +13,7 @@ import 'package:deskilo/features/stock/domain/stock_drafts.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
 import 'package:deskilo/features/stock/domain/stock_service_creator.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show SupplyClass;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -89,6 +90,22 @@ void main() {
     expect(_made(money).description, 'Cold');
     expect(commands.units, hasLength(1));
     expect(save.open(_values), isEmpty);
+  });
+
+  test('a new name, price, rate and description change these and nothing else of the service', () async {
+    final before = ServiceItem(
+      id: 'i-1', workspaceId: 'ws-1', name: 'Wine', priceCents: 1250, active: true, vatRateId: 'vat-std', stockable: true,
+      supplyClass: SupplyClass.general, description: 'Red', durationMinutes: 45, category: 'Bar', categoryId: 'cat-1', isPublic: true,
+      sortOrder: 3, session: const ServiceSessionFacts(level: 'all'), promotion: ItemPromotion(priceCents: 990, from: DateTime(2026, 12)),
+      offerTerms: const ServiceOfferTerms(partySize: 2),
+    );
+    final money = DemoMoney()..services.add(before);
+    final services = await _services(money);
+    await services.change('i-1', const StockServiceChange(name: 'Red wine', priceCents: 1300, vatRateId: 'vat-red', description: 'Dry'));
+    expect(
+      money.services.singleWhere((s) => s.id == 'i-1'),
+      before.copyWith(name: 'Red wine', priceCents: 1300, vatRateId: 'vat-red', description: 'Dry'),
+    );
   });
 
   test('refused after the item was made: the next press sends the rest and makes no second item', () async {

@@ -4,6 +4,7 @@
   "stockItemFormServiceSettings": "Catégorie, promotion et page publique",
   "stockItemFormServicesBy": "Le nom, le prix, le taux de TVA et la description sont modifiés par une personne qui a le droit « {permission} ».",
   "stockItemFormStockBy": "L’unité, le code-barres, l’emplacement et l’unité de vente sont modifiés par une personne qui a le droit « {permission} ».",
+  "stockItemFormMoved": "Quelqu’un d’autre a modifié cet article entre-temps. Enregistré maintenant : {stored}. Vérifiez les champs et enregistrez à nouveau.",
   "stockItemFormPartly": "Enregistré : {saved}. Non enregistré : {open}. {reason}",
   "stockItemPartItem": "le nouvel article",
   "stockItemPartService": "nom, prix, taux de TVA et description",

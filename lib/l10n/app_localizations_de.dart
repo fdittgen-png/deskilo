@@ -55940,6 +55940,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String stockItemFormMoved(String stored) {
+    return 'Jemand anderes hat diesen Artikel inzwischen geändert. Gespeichert ist jetzt: $stored. Prüfen Sie die Felder und speichern Sie noch einmal.';
+  }
+
+  @override
   String stockItemFormPartly(String saved, String open, String reason) {
     return 'Gespeichert: $saved. Nicht gespeichert: $open. $reason';
   }

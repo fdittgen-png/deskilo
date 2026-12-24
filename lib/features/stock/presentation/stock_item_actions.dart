@@ -194,12 +194,11 @@ class StockItemActions {
       ref,
       workspaceId: workspaceId,
       itemId: service.id,
-      onServiceSettings: () => ServiceEditor.open(
+      onServiceSettings: () => ServiceEditor.openBesideGoods(
         context,
         ref,
         workspaceId: workspaceId,
-        service: service,
-        asService: true,
+        serviceId: service.id,
       ),
     );
     if (context.mounted) _reloadStockRegistry(ref);

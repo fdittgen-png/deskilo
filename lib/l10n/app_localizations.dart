@@ -85743,6 +85743,12 @@ abstract class AppLocalizations {
   /// **'{net} before VAT · VAT {rate}'**
   String stockItemFormBeforeVat(String net, String rate);
 
+  /// The stock settings of an item changed on the server while its form was open; {stored} is the list of what is stored now, e.g. Unit: piece, Barcode: 123.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else changed this item in the meantime. Stored now: {stored}. Check the fields and save again.'**
+  String stockItemFormMoved(String stored);
+
   /// A save of an item that stopped after some of its parts; the reason follows
   ///
   /// In en, this message translates to:
