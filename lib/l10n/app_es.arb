@@ -23482,6 +23482,30 @@
   "reportDesignFileTypeLabel": "JSON",
   "reportDesignImport": "Importar un diseño",
   "reportDesignImported": "Diseño importado. Guarde para conservarlo.",
+  "reportDesignNoticeEmptied": "Todas las bandas están vacías. El documento se imprime como si no tuviera un diseño propio.",
+  "@reportDesignNoticeEmptied": {
+    "description": "Report editor, when every band of the open document was emptied"
+  },
+  "reportDesignNoticeInvoice": "La proforma imprime el diseño de la factura. Su primer cambio le da un diseño propio.",
+  "@reportDesignNoticeInvoice": {
+    "description": "Report editor, above a proforma without a design of its own"
+  },
+  "reportDesignNoticeLanguage": "Este idioma imprime el diseño del idioma predeterminado. Su primer cambio crea un diseño para este idioma.",
+  "@reportDesignNoticeLanguage": {
+    "description": "Report editor, above a document in a language that has no design of its own"
+  },
+  "reportDesignNoticeLayout": "La maqueta de este documento lo imprime. Estas bandas estándar solo se imprimen si la maqueta no se puede usar.",
+  "@reportDesignNoticeLayout": {
+    "description": "Report editor, above the bands of a document whose own layout prints it"
+  },
+  "reportDesignNoticeLetter": "La carta estándar imprime este documento. Su primer cambio la sustituye por su propio diseño.",
+  "@reportDesignNoticeLetter": {
+    "description": "Report editor, above a document that the shipped letter layout prints"
+  },
+  "reportDesignNoticeStandard": "Este es el diseño estándar. Su primer cambio lo convierte en el suyo.",
+  "@reportDesignNoticeStandard": {
+    "description": "Report editor, above a document nobody has designed yet"
+  },
   "reportDesignerDesign": "Diseño",
   "@reportDesignerDesign": {
     "description": "Report page designer: the editable-fields mode (#548)"

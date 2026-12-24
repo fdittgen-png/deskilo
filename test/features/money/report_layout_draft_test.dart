@@ -315,7 +315,7 @@ void main() {
       expect((await save(tester)).continuation, '');
     });
 
-    testWidgets('"Reset" takes the strip of the standard', (tester) async {
+    testWidgets('"Reset" takes the own strip away, and the standard prints with its own', (tester) async {
       const old = ReportBands(header: '# Mine', continuation: 'My strip');
       final standard = defaultBandsForDoc('statement', englishL10n).continuation;
       expect(standard, isNotEmpty);
@@ -324,7 +324,7 @@ void main() {
       await tap(tester, const ValueKey('invoice-template-reset'));
       await tap(tester, _confirm);
       final saved = await save(tester);
-      expect(saved.statement.continuation, standard);
+      expect(saved.statement.hasBands, isFalse);
       expect(saved.continuation, 'My strip', reason: 'another document');
     });
 

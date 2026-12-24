@@ -43401,6 +43401,30 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vorlage importiert. Zum Behalten speichern.';
 
   @override
+  String get reportDesignNoticeEmptied =>
+      'Alle Bänder sind leer. Das Dokument wird gedruckt, als hätte es keine eigene Gestaltung.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'Die Proforma druckt die Gestaltung der Rechnung. Ihre erste Änderung gibt ihr eine eigene Gestaltung.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'Diese Sprache druckt die Gestaltung der Standardsprache. Ihre erste Änderung macht eine Gestaltung für diese Sprache.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'Das Layout dieses Dokuments druckt es. Diese Standardbänder werden nur gedruckt, wenn das Layout nicht verwendbar ist.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'Der Standardbrief druckt dieses Dokument. Ihre erste Änderung ersetzt ihn durch Ihre eigene Gestaltung.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'Das ist die Standardgestaltung. Ihre erste Änderung macht sie zu Ihrer eigenen.';
+
+  @override
   String get reportDesignerDesign => 'Entwurf';
 
   @override

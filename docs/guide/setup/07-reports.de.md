@@ -49,6 +49,8 @@ Sie möchten einen Brief, der nach Ihnen aussieht, ohne eine Auszeichnungssprach
 
 Ein Dokument ist eine Seite aus mehreren Streifen, in der App **Bänder** genannt. Der *Kopf* trägt Ihren Briefkopf und den Empfänger. Der *Rumpf* trägt die Zeilen. Der *Fortsetzungsstreifen* beginnt auf Seite zwei, und der *Fuß* wiederholt sich auf jeder Seite mit Ihren Zahlungsbedingungen und rechtlichen Angaben. Sie bearbeiten sie unter **Entwurf** und prüfen sie in der **Vorschau**; **Markup** zeigt dieselben Bänder als Text für den Tag, an dem Sie das brauchen.
 
+Der Designer öffnet mit dem, was heute gedruckt wird. Ein Dokument, das niemand gestaltet hat, zeigt die Standardgestaltung, und eine Zeile darüber sagt es. Ihre erste Änderung kommt zu dieser Gestaltung hinzu und macht sie zu Ihrer eigenen; bis dahin wird nichts gespeichert. Eine Sprache ohne eigene Gestaltung zeigt ebenso die der Standardsprache, eine Proforma die der Rechnung. Wo der Standardbrief ein Dokument druckt, ersetzt Ihre erste Änderung den Brief. **Auf Standard zurücksetzen** nimmt Ihre eigene Gestaltung wieder weg: Das Dokument kehrt zum Standard zurück, eine Sprache zur Standardsprache. Gefragt wird nur, wenn Sie etwas Eigenes verlieren würden, und Rückgängig holt es zurück.
+
 | Baustein | Was er Ihnen bringt | Wählen Sie ihn, wenn |
 |---|---|---|
 | Vorlagen (**Professionell**, **Klassisch**, **Einfach**, **Ausführlich**, **Formeller Brief**) | Ein fertiges Layout als Ausgangspunkt. Die Vorlagen unterscheiden sich für Rechnungen, Proforma-Rechnungen, Kontoauszüge, Vereinbarungen und Mahnungen; Dokumente mit fester Struktur haben ein einziges mitgeliefertes Layout | Immer: Beginnen Sie mit **Professionell** und ändern Sie wenig |

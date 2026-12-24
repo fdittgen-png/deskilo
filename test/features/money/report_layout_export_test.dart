@@ -100,7 +100,7 @@ void main() {
 
   testWidgets('a document with neither a layout nor a letter offers the import alone', (tester) async {
     await pump(tester);
-    await tap(tester, const ValueKey('invoice-template-doc-badges'));
+    await tap(tester, const ValueKey('invoice-template-doc-coa'));
     await tester.dragUntilVisible(find.byKey(const ValueKey('report-layout-import')), find.byType(Scrollable).first,
         const Offset(0, -300));
     expect(find.byKey(_export), findsNothing);

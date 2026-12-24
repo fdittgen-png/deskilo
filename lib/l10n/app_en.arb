@@ -56589,6 +56589,30 @@
   "@reportDesignImported": {
     "description": "#864 - the import landed but is not saved yet"
   },
+  "reportDesignNoticeEmptied": "Every band is empty. The document prints as if it had no design of its own.",
+  "@reportDesignNoticeEmptied": {
+    "description": "Report editor, when every band of the open document was emptied"
+  },
+  "reportDesignNoticeInvoice": "The proforma prints the design of the invoice. Your first change makes a design of its own.",
+  "@reportDesignNoticeInvoice": {
+    "description": "Report editor, above a proforma without a design of its own"
+  },
+  "reportDesignNoticeLanguage": "This language prints the design of the default language. Your first change makes a design for this language.",
+  "@reportDesignNoticeLanguage": {
+    "description": "Report editor, above a document in a language that has no design of its own"
+  },
+  "reportDesignNoticeLayout": "The layout of this document prints it. These standard bands print only when the layout cannot be used.",
+  "@reportDesignNoticeLayout": {
+    "description": "Report editor, above the bands of a document whose own layout prints it"
+  },
+  "reportDesignNoticeLetter": "The standard letter prints this document. Your first change replaces it by your own design.",
+  "@reportDesignNoticeLetter": {
+    "description": "Report editor, above a document that the shipped letter layout prints"
+  },
+  "reportDesignNoticeStandard": "This is the standard design. Your first change makes it your own.",
+  "@reportDesignNoticeStandard": {
+    "description": "Report editor, above a document nobody has designed yet"
+  },
   "reportDesignerDesign": "Design",
   "@reportDesignerDesign": {
     "description": "Report page designer: the editable-fields mode (#548)"

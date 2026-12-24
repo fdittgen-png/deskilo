@@ -12,7 +12,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/share/file_sharer.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../domain/invoice_report.dart';
 import '../../domain/report_kind.dart';
@@ -40,9 +39,6 @@ mixin ReportDraftDocuments on ReportDraftActions {
 
   /// The texts of the business in the language that is edited, unsaved ones included.
   Map<String, String> get editorCurrentTexts;
-
-  /// The words of the language that is edited; the default language has the reader's.
-  AppLocalizations get _words => editorLang.isEmpty ? context.l10n : l10nForLanguage(editorLang);
 
   /// Shows the open document at once, without a file: with live data where there is some, else with a sample.
   Future<void> editorQuickPreview() async {
@@ -119,7 +115,7 @@ mixin ReportDraftDocuments on ReportDraftActions {
   /// The open draft as the document it prints. A design that cannot be filled answers null, once the person was told
   /// why: in the designer the reason is worth more than the design that would print instead.
   _DraftDocument? _prepare() {
-    final words = _words;
+    final words = editorWords;
     final live = liveReportData(context, ref, editorDoc);
     final data = withOwnerTexts(live ?? sampleReportData(words), editorCurrentTexts);
     final design = workspaceDesignOf(ref, editorDoc,

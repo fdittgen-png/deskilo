@@ -49,6 +49,8 @@ Vuole una lettera che somigli alla Sua senza imparare un linguaggio di marcatura
 
 Un documento è una pagina composta da **bande**. L'*intestazione* porta la Sua carta intestata e il destinatario. Il *corpo* porta le righe. La striscia di *continuazione* parte dalla seconda pagina, e il *piè di pagina* si ripete su ogni pagina con i Suoi termini di pagamento e le menzioni legali. Le modifica in **Progetto** e le verifica in **Anteprima**; **Markup** mostra le stesse bande come testo per il giorno in cui servirà.
 
+Il designer si apre su ciò che oggi viene stampato. Un documento che nessuno ha progettato mostra il modello standard, e una riga in alto lo dice. La Sua prima modifica si aggiunge a quel modello e lo rende Suo; fino ad allora non viene salvato nulla. Una lingua senza un modello proprio mostra allo stesso modo quello della lingua predefinita, una proforma quello della fattura. Dove la lettera standard stampa un documento, la Sua prima modifica sostituisce la lettera. **Ripristina il modello predefinito** toglie di nuovo il Suo modello: il documento torna allo standard, una lingua torna alla lingua predefinita. La domanda compare solo se c'è un modello Suo da perdere, e Annulla lo riporta.
+
 | Elemento | Che cosa Le dà | Lo scelga quando |
 |---|---|---|
 | Modelli predefiniti (**Professionale**, **Classico**, **Semplice**, **Dettagliato**, **Lettera formale**) | Un progetto finito da cui partire. I modelli differiscono per fatture, proforma, estratti conto, accordi e solleciti; i documenti strutturali hanno un solo layout fornito | Sempre: parta da **Professionale** e cambi poco |

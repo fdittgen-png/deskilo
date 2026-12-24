@@ -42961,6 +42961,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportDesignImported => 'Design imported. Save to keep it.';
 
   @override
+  String get reportDesignNoticeEmptied =>
+      'Every band is empty. The document prints as if it had no design of its own.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'The proforma prints the design of the invoice. Your first change makes a design of its own.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'This language prints the design of the default language. Your first change makes a design for this language.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'The layout of this document prints it. These standard bands print only when the layout cannot be used.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'The standard letter prints this document. Your first change replaces it by your own design.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'This is the standard design. Your first change makes it your own.';
+
+  @override
   String get reportDesignerDesign => 'Design';
 
   @override

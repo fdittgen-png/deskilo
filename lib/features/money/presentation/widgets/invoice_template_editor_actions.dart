@@ -72,9 +72,9 @@ mixin ReportTemplateEditorActions on ReportDraftActions, ReportDraftDocuments {
     );
   }
 
-  /// #822 — presets and reset REPLACE a layout: ask when there is one.
+  /// Presets and the reset replace the bands of a document: asks first when it has some of its own.
   Future<bool> editorConfirmReplace() async =>
-      !editorCurrentBands.hasBands || await confirmReportReplace(context);
+      !editorHasOwnBands(editorDraft) || await confirmReportReplace(context);
 
   Future<void> editorInsertImage() async {
     final name = await showReportImagePicker(context, ref);

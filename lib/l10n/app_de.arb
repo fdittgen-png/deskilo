@@ -23482,6 +23482,30 @@
   "reportDesignFileTypeLabel": "JSON",
   "reportDesignImport": "Vorlage importieren",
   "reportDesignImported": "Vorlage importiert. Zum Behalten speichern.",
+  "reportDesignNoticeEmptied": "Alle Bänder sind leer. Das Dokument wird gedruckt, als hätte es keine eigene Gestaltung.",
+  "@reportDesignNoticeEmptied": {
+    "description": "Report editor, when every band of the open document was emptied"
+  },
+  "reportDesignNoticeInvoice": "Die Proforma druckt die Gestaltung der Rechnung. Ihre erste Änderung gibt ihr eine eigene Gestaltung.",
+  "@reportDesignNoticeInvoice": {
+    "description": "Report editor, above a proforma without a design of its own"
+  },
+  "reportDesignNoticeLanguage": "Diese Sprache druckt die Gestaltung der Standardsprache. Ihre erste Änderung macht eine Gestaltung für diese Sprache.",
+  "@reportDesignNoticeLanguage": {
+    "description": "Report editor, above a document in a language that has no design of its own"
+  },
+  "reportDesignNoticeLayout": "Das Layout dieses Dokuments druckt es. Diese Standardbänder werden nur gedruckt, wenn das Layout nicht verwendbar ist.",
+  "@reportDesignNoticeLayout": {
+    "description": "Report editor, above the bands of a document whose own layout prints it"
+  },
+  "reportDesignNoticeLetter": "Der Standardbrief druckt dieses Dokument. Ihre erste Änderung ersetzt ihn durch Ihre eigene Gestaltung.",
+  "@reportDesignNoticeLetter": {
+    "description": "Report editor, above a document that the shipped letter layout prints"
+  },
+  "reportDesignNoticeStandard": "Das ist die Standardgestaltung. Ihre erste Änderung macht sie zu Ihrer eigenen.",
+  "@reportDesignNoticeStandard": {
+    "description": "Report editor, above a document nobody has designed yet"
+  },
   "reportDesignerDesign": "Entwurf",
   "@reportDesignerDesign": {
     "description": "Report page designer: the editable-fields mode (#548)"

@@ -72,7 +72,7 @@ PrintedDesign printedDesignOf(
   };
 
   // The kinds whose design may print this document, its own before the other.
-  final lenders = [kindId, if (kindOf(kindId)?.slot is ReportProformaSlot) 'invoice'];
+  final lenders = kindOf(kindId)?.designedBy ?? [kindId];
   final designed = lenders.map(ownBandsOf).where((bands) => bands.hasBands).firstOrNull;
   final shipped = defaultBandsForDoc(kindId, l10n);
   final onBands = BandDesign(designed ?? shipped, own: designed != null, shipped: shipped);

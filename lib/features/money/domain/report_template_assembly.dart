@@ -24,11 +24,16 @@ String reportDraftKey(String lang, String doc) =>
 /// stored one away. They come with [layoutDrafts], layouts by the same key,
 /// '' removing the layout of that language; [textDrafts] the owner's
 /// texts by language, '' being the default language.
+///
+/// A draft whose bands say what would print without them is stored as no
+/// bands at all, so that the document goes on following the design that
+/// stands in its place: [standardOf] gives the shipped one.
 InvoicePdfTemplate assembleReportTemplate({
   required InvoicePdfTemplate stored,
   required Map<String, ReportBands> drafts,
   Map<String, String> layoutDrafts = const {},
   Map<String, Map<String, String>> textDrafts = const {},
+  required StandardBandsOf standardOf,
   required int reminderLevels,
 }) {
   final kinds = reportKinds(reminderLevels: reminderLevels);
@@ -58,8 +63,58 @@ InvoicePdfTemplate assembleReportTemplate({
     if (texts != null) overlay = overlay.copyWith(texts: texts);
     template = template.withTranslation(lang, overlay);
   }
+  // The default language first, and each kind after the one that lends it its design: a design is compared with what is
+  // stored in its place in the end, not with what stood there before.
+  for (final lang in ['', ...reportTemplateLanguages]) {
+    for (final kind in kinds) {
+      final draft = drafts[reportDraftKey(lang, kind.id)];
+      if (draft == null || !draft.hasBands) continue;
+      if (sameBands(draft, bandsInPlaceOf(template, kind, lang, standardOf: standardOf))) {
+        template = _withBandsIn(template, kind, lang, ReportBands.empty);
+      }
+    }
+  }
   return template;
 }
+
+/// The bands the app ships for the document [doc], in the words of the
+/// template language [lang].
+typedef StandardBandsOf = ReportBands Function(String lang, String doc);
+
+/// The bands that stand in the place of own ones of [kind] in [lang]: what
+/// [template] has for it without them. That is the design of the default
+/// language, for a proforma the invoice's, and else the standard.
+ReportBands bandsInPlaceOf(
+  InvoicePdfTemplate template,
+  ReportKind kind,
+  String lang, {
+  required StandardBandsOf standardOf,
+}) {
+  final seen = _withBandsIn(template, kind, lang, ReportBands.empty).forLocale(lang);
+  for (final id in kind.designedBy) {
+    final bands = bandsOf(seen, reportKindById(id, reminderLevels: kMaxReminderLevels)!);
+    if (bands.hasBands) return bands;
+  }
+  return standardOf(lang, kind.id);
+}
+
+/// [template] with the [bands] of [kind] in the language [lang].
+InvoicePdfTemplate _withBandsIn(InvoicePdfTemplate template, ReportKind kind, String lang, ReportBands bands) {
+  if (lang.isEmpty) return withBands(template, kind, bands);
+  final overlay = template.translations[lang];
+  return overlay == null ? template : template.withTranslation(lang, withBands(overlay, kind, bands));
+}
+
+/// Whether [a] and [b] say the same in all four parts, blank lines around
+/// them and spaces around a line aside: neither is printed.
+bool sameBands(ReportBands a, ReportBands b) =>
+    _asPrinted(a.header) == _asPrinted(b.header) &&
+    _asPrinted(a.body) == _asPrinted(b.body) &&
+    _asPrinted(a.footer) == _asPrinted(b.footer) &&
+    _asPrinted(a.continuation) == _asPrinted(b.continuation);
+
+/// The markup of one [band] without the spaces that its reader drops.
+String _asPrinted(String band) => band.trim().split('\n').map((line) => line.trim()).join('\n');
 
 /// [bands] as a document is printed with them: none when only the strip
 /// of page 2 is left, because a strip alone would print empty pages

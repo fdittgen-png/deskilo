@@ -17,12 +17,11 @@ import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../providers/money_providers.dart';
-import '../invoice_documents.dart';
-import '../report_defaults.dart';
 import '../report_design_actions.dart' show ReportDesignDropZone;
 import '../report_layout_design_actions.dart' show ReportLayoutDropZone;
 import '../screens/report_editor_screen.dart';
 import 'invoice_template_editor_actions.dart';
+import 'report_design_notice.dart';
 import 'report_draft_actions.dart';
 import 'report_draft_documents.dart';
 import 'report_editor_dialogs.dart';
@@ -89,7 +88,7 @@ class ReportTemplateEditor extends ConsumerStatefulWidget {
 }
 
 class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
-    with ReportDraftActions, ReportDraftDocuments, ReportTemplateEditorActions, ReportFileEditorActions {
+    with ReportDraftActions, ReportDesignSources, ReportDraftDocuments, ReportTemplateEditorActions, ReportFileEditorActions {
   @override
   late final TextEditingController editorHeader;
   @override
@@ -142,9 +141,9 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
   @override
   void initState() {
     super.initState();
-    editorHeader = TextEditingController(text: widget.initial.header);
-    editorBody = TextEditingController(text: widget.initial.body);
-    editorFooter = TextEditingController(text: widget.initial.footer);
+    editorHeader = TextEditingController();
+    editorBody = TextEditingController();
+    editorFooter = TextEditingController();
     for (final c in [editorHeader, editorBody, editorFooter]) {
       c.addListener(editorRecord);
     }
@@ -195,6 +194,7 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
         return standIn;
       }
     }
+    editorOpen();
     final content = _content(context);
     if (!widget.asPage) {
       return SafeArea(
@@ -251,7 +251,7 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
         ReportTemplateLanguageChips(
           selected: editorLang,
           overridden: editorOverridden,
-          canClear: editorCurrentBands.hasBands,
+          canClear: editorHasOwnBands(editorDraft),
           onSelect: editorSwitchLang,
           onClear: () => editorApply(ReportBands.empty),
         ),
@@ -266,6 +266,7 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
         const SizedBox(height: AppSpacing.sm),
         // #488 — markup or WYSIWYG, same underlying bands.
         _modeButton(l10n),
+        if (editorDesignSource case final source?) ReportDesignNotice(source: source),
         // #3818 — a design file dropped on the editor is imported like
         // the picked one, replace confirmation included.
         ReportDesignDropZone(
@@ -327,8 +328,7 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
         onPdf: (download) => editorPdf(download: download),
         onReset: () async {
           if (!await editorConfirmReplace() || !mounted) return;
-          editorApply(defaultBandsForDoc(
-              editorDoc, editorLang.isEmpty ? l10n : l10nForLanguage(editorLang)));
+          editorApply(ReportBands.empty);
         },
         onSave: editorSave,
         // #864 — the design exchange, when the workspace has it.

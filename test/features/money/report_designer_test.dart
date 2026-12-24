@@ -18,7 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 import '../../helpers/screens/invoices.dart' show pumpInvoices, seededMoney;
-import '../../helpers/screens/report_designer.dart' show openEditor;
+import '../../helpers/screens/report_designer.dart' show openEditor, pickPreset;
 
 final _png = base64Decode(
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQ'
@@ -26,6 +26,8 @@ final _png = base64Decode(
 
 
 Future<void> reset(WidgetTester tester) async {
+  await tester.ensureVisible(find.byKey(const ValueKey('invoice-template-reset')));
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(const ValueKey('invoice-template-reset')));
   await tester.pumpAndSettle();
 }
@@ -119,24 +121,27 @@ void main() {
   });
 
   testWidgets('the editor opens as a PAGE in Visual mode with undo / redo '
-      'in the toolbar; reset is a step undo takes back', (tester) async {
+      'in the toolbar; a preset is a step undo takes back', (tester) async {
     await pumpInvoices(tester, money: await seededMoney());
     await openEditor(tester);
     expect(find.byKey(const ValueKey('report-designer-page')), findsOneWidget);
     IconButton undo() => tester
         .widget<IconButton>(find.byKey(const ValueKey('report-designer-undo')));
     expect(undo().onPressed, isNull);
-
-    await reset(tester);
-    expect(undo().onPressed, isNotNull);
     expect(await markupOf(tester, 'header'), contains('{{ number }}'));
+    final standard = await markupOf(tester, 'body');
+
+    await pickPreset(tester, 'simple');
+    expect(undo().onPressed, isNotNull);
+    final simple = await markupOf(tester, 'body');
+    expect(simple, isNot(standard));
 
     await tester.tap(find.byKey(const ValueKey('report-designer-undo')));
     await tester.pumpAndSettle();
-    expect(await markupOf(tester, 'header'), isEmpty);
+    expect(await markupOf(tester, 'body'), standard);
     await tester.tap(find.byKey(const ValueKey('report-designer-redo')));
     await tester.pumpAndSettle();
-    expect(await markupOf(tester, 'header'), contains('{{ number }}'));
+    expect(await markupOf(tester, 'body'), simple);
     // The page counts its pages.
     expect(find.byKey(const ValueKey('report-designer-pages')), findsOneWidget);
   });
@@ -185,14 +190,17 @@ void main() {
     );
   });
 
-  testWidgets('Reset and Templates ask before replacing a layout that '
-      'exists — and not before an empty one', (tester) async {
+  testWidgets('Reset and Templates ask before replacing a design of its own '
+      '— and not before the standard one', (tester) async {
     await pumpInvoices(tester, money: await seededMoney());
     await openEditor(tester);
     await reset(tester);
     expect(find.byKey(const ValueKey('report-designer-replace-confirm')),
         findsNothing);
-    // A second reset over a filled layout asks.
+    await pickPreset(tester, 'verbose');
+    expect(find.byKey(const ValueKey('report-designer-replace-confirm')),
+        findsNothing);
+    // A reset over a design of its own asks.
     await tester.ensureVisible(
         find.byKey(const ValueKey('invoice-template-reset')));
     await tester.pump();
@@ -359,7 +367,7 @@ void main() {
       'leaves', (tester) async {
     await pumpInvoices(tester, money: await seededMoney());
     await openEditor(tester);
-    await reset(tester);
+    await pickPreset(tester, 'simple');
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('report-designer-discard')), findsOneWidget);
@@ -381,7 +389,7 @@ void main() {
         findsNothing);
     await tester.tap(find.byKey(const ValueKey('invoice-template-lang-fr')));
     await tester.pumpAndSettle();
-    await reset(tester);
+    await pickPreset(tester, 'simple');
     expect(find.byKey(const ValueKey('invoice-template-lang-own-fr')),
         findsOneWidget);
     await tester.ensureVisible(

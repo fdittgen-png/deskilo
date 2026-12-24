@@ -49,6 +49,8 @@ Quiere una carta que se parezca a la suya sin aprender un lenguaje de marcado.
 
 Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete y el destinatario. El *cuerpo* lleva las líneas. La franja de *continuación* empieza en la segunda página, y el *pie* se repite en cada página con sus condiciones de pago y sus menciones legales. Las edita en **Diseño** y las comprueba en **Vista previa**; **Marcado** muestra las mismas bandas como texto para el día en que lo necesite.
 
+El diseñador se abre con lo que se imprime hoy. Un documento que nadie ha diseñado muestra el diseño estándar, y una línea encima lo dice. Su primer cambio se añade a ese diseño y lo convierte en el suyo; hasta entonces no se guarda nada. Un idioma sin diseño propio muestra del mismo modo el del idioma predeterminado, y una proforma el de la factura. Cuando la carta estándar imprime un documento, su primer cambio sustituye la carta. **Restablecer al modelo por defecto** retira su propio diseño: el documento vuelve al estándar y un idioma, al idioma predeterminado. Solo pregunta si hay un diseño propio que perder, y Deshacer lo recupera.
+
 | Pieza | Qué le da | Elíjala cuando |
 |---|---|---|
 | Ajustes preestablecidos (**Profesional**, **Clásico**, **Sencillo**, **Detallado**, **Carta formal**) | Un diseño terminado para empezar. Los ajustes difieren para facturas, proformas, extractos, acuerdos y recordatorios; los documentos estructurales tienen un único diseño incluido | Siempre: empiece por **Profesional** y cambie poco |

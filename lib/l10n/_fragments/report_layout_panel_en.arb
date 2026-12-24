@@ -130,6 +130,30 @@
   "@reportDesignErrorTakesNoLayout": {
     "description": "Refusal of a file that brings a layout for a document printed from its bands only"
   },
+  "reportDesignNoticeStandard": "This is the standard design. Your first change makes it your own.",
+  "@reportDesignNoticeStandard": {
+    "description": "Report editor, above a document nobody has designed yet"
+  },
+  "reportDesignNoticeLanguage": "This language prints the design of the default language. Your first change makes a design for this language.",
+  "@reportDesignNoticeLanguage": {
+    "description": "Report editor, above a document in a language that has no design of its own"
+  },
+  "reportDesignNoticeLetter": "The standard letter prints this document. Your first change replaces it by your own design.",
+  "@reportDesignNoticeLetter": {
+    "description": "Report editor, above a document that the shipped letter layout prints"
+  },
+  "reportDesignNoticeInvoice": "The proforma prints the design of the invoice. Your first change makes a design of its own.",
+  "@reportDesignNoticeInvoice": {
+    "description": "Report editor, above a proforma without a design of its own"
+  },
+  "reportDesignNoticeLayout": "The layout of this document prints it. These standard bands print only when the layout cannot be used.",
+  "@reportDesignNoticeLayout": {
+    "description": "Report editor, above the bands of a document whose own layout prints it"
+  },
+  "reportDesignNoticeEmptied": "Every band is empty. The document prints as if it had no design of its own.",
+  "@reportDesignNoticeEmptied": {
+    "description": "Report editor, when every band of the open document was emptied"
+  },
   "reportLayoutInherited": "This language has no layout of its own: the layout of the default language is printed.",
   "@reportLayoutInherited": {
     "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"

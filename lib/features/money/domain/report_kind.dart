@@ -136,6 +136,10 @@ class ReportKind {
   /// it, else null, its design's own.
   Paper? printedOn(Paper? business) => business != null && papers.contains(business) ? business : null;
 
+  /// The ids of the reports whose design may print this one, its own before the other: a proforma without a design of its
+  /// own takes the invoice's.
+  List<String> get designedBy => [id, if (slot is ReportProformaSlot) 'invoice'];
+
   bool get isReminder => slot is ReportReminderSlot;
 
   /// [id] decoded.

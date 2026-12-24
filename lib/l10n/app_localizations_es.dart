@@ -43248,6 +43248,30 @@ class AppLocalizationsEs extends AppLocalizations {
       'Diseño importado. Guarde para conservarlo.';
 
   @override
+  String get reportDesignNoticeEmptied =>
+      'Todas las bandas están vacías. El documento se imprime como si no tuviera un diseño propio.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'La proforma imprime el diseño de la factura. Su primer cambio le da un diseño propio.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'Este idioma imprime el diseño del idioma predeterminado. Su primer cambio crea un diseño para este idioma.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'La maqueta de este documento lo imprime. Estas bandas estándar solo se imprimen si la maqueta no se puede usar.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'La carta estándar imprime este documento. Su primer cambio la sustituye por su propio diseño.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'Este es el diseño estándar. Su primer cambio lo convierte en el suyo.';
+
+  @override
   String get reportDesignerDesign => 'Diseño';
 
   @override

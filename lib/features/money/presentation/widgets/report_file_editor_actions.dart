@@ -145,7 +145,7 @@ mixin ReportFileEditorActions on ReportTemplateEditorActions {
     if (file == null || !mounted) return;
     // asked only now: a file that is refused replaces nothing
     final open = await _openLanguageOfFile(file.language,
-        isTaken: (draft) => bandsThatPrint(draft.bands).hasBands,
+        isTaken: editorHasOwnBands,
         replaceBody: l10n.reportDesignerReplaceBody,
         question: l10n.reportDesignFileLanguageBody,
         replaced: l10n.reportDesignFileLanguageReplaces);

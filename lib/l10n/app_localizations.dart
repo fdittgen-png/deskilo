@@ -66695,6 +66695,42 @@ abstract class AppLocalizations {
   /// **'Design imported. Save to keep it.'**
   String get reportDesignImported;
 
+  /// Report editor, when every band of the open document was emptied
+  ///
+  /// In en, this message translates to:
+  /// **'Every band is empty. The document prints as if it had no design of its own.'**
+  String get reportDesignNoticeEmptied;
+
+  /// Report editor, above a proforma without a design of its own
+  ///
+  /// In en, this message translates to:
+  /// **'The proforma prints the design of the invoice. Your first change makes a design of its own.'**
+  String get reportDesignNoticeInvoice;
+
+  /// Report editor, above a document in a language that has no design of its own
+  ///
+  /// In en, this message translates to:
+  /// **'This language prints the design of the default language. Your first change makes a design for this language.'**
+  String get reportDesignNoticeLanguage;
+
+  /// Report editor, above the bands of a document whose own layout prints it
+  ///
+  /// In en, this message translates to:
+  /// **'The layout of this document prints it. These standard bands print only when the layout cannot be used.'**
+  String get reportDesignNoticeLayout;
+
+  /// Report editor, above a document that the shipped letter layout prints
+  ///
+  /// In en, this message translates to:
+  /// **'The standard letter prints this document. Your first change replaces it by your own design.'**
+  String get reportDesignNoticeLetter;
+
+  /// Report editor, above a document nobody has designed yet
+  ///
+  /// In en, this message translates to:
+  /// **'This is the standard design. Your first change makes it your own.'**
+  String get reportDesignNoticeStandard;
+
   /// Report page designer: the editable-fields mode (#548)
   ///
   /// In en, this message translates to:

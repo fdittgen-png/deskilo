@@ -43441,6 +43441,30 @@ class AppLocalizationsFr extends AppLocalizations {
       'Maquette importée. Enregistrez pour la conserver.';
 
   @override
+  String get reportDesignNoticeEmptied =>
+      'Toutes les bandes sont vides. Le document s’imprime comme s’il n’avait pas de modèle propre.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'La proforma imprime le modèle de la facture. Votre première modification lui donne son propre modèle.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'Cette langue imprime le modèle de la langue par défaut. Votre première modification crée un modèle pour cette langue.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'La maquette de ce document l’imprime. Ces bandes standard ne s’impriment que si la maquette est inutilisable.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'La lettre standard imprime ce document. Votre première modification la remplace par votre propre modèle.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'Ceci est le modèle standard. Votre première modification en fait le vôtre.';
+
+  @override
   String get reportDesignerDesign => 'Conception';
 
   @override

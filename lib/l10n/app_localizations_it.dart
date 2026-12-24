@@ -43328,6 +43328,30 @@ class AppLocalizationsIt extends AppLocalizations {
       'Modello importato. Salvi per conservarlo.';
 
   @override
+  String get reportDesignNoticeEmptied =>
+      'Tutte le bande sono vuote. Il documento viene stampato come se non avesse un modello proprio.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'La proforma stampa il modello della fattura. La Sua prima modifica le dà un modello proprio.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'Questa lingua stampa il modello della lingua predefinita. La Sua prima modifica crea un modello per questa lingua.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'Il layout di questo documento lo stampa. Queste bande standard vengono stampate solo se il layout non è utilizzabile.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'La lettera standard stampa questo documento. La Sua prima modifica la sostituisce con il Suo modello.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'Questo è il modello standard. La Sua prima modifica lo rende Suo.';
+
+  @override
   String get reportDesignerDesign => 'Progetto';
 
   @override
