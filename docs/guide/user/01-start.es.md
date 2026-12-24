@@ -329,14 +329,14 @@ Un solo calendario reúne las fechas de todas las empresas con las que está vin
 **Pasos**
 
 1. En Yo, abra el menú y elija **Calendario** (también en **Avanzado** en Yo › Yo).
-2. Elija la semana, el mes o la agenda, y avance con las flechas o **Hoy**.
-3. Toque un día para leer sus fechas. Cada una nombra su empresa, con el color de esta.
+2. Elija **Día**, **3 días**, **Semana** o **Mes**, como **Calendario** o como **Lista**, y avance con las flechas o **Hoy**.
+3. Cada fecha nombra su empresa, con el color de esta. Una reunión que usted aún no ha respondido lleva **Aún sin confirmar**, una anulada **Cancelado**.
 4. Afine con **Empresa** (o **Todas las empresas**) y con **Reservas y presencia**, **Alertas y mensajes** o **Finanzas**.
-5. Toque una fecha. En una empresa de la que es miembro, esta se abre. Una factura o un recordatorio de otra empresa se abre en **Mis finanzas**, tal como lo recibió.
+5. Toque una fecha para leer su empresa, su hora y, para un documento recibido, su número y su importe, y ábrala desde allí: en su empresa, o en **Mis finanzas** cuando se la envió otra empresa.
 
 Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase que organiza**. En una empresa cuyos proyectos puede leer, aparecen también sus fechas: el trabajo con hora, a esa hora; el demás trabajo y el primer y el último día de un proyecto, al principio del día, como **Todo el día**, **Primer día** o **Último día**. Cada una indica el título y la empresa, nunca un importe ni un cliente. **Proyectos** limita el calendario a ellas, y al abrir una se llega al proyecto en su empresa. La dirección de su calendario transmite esos días como fechas sin hora, y los omite mientras solo muestra cuándo está ocupado.
 
-En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y los grupos están a la izquierda, la semana, el mes o la agenda ocupan el centro, y el día elegido se detalla a la derecha. Haga clic en una fecha para verla allí con su empresa, su hora y, para un documento recibido, su número y su importe, y ábrala desde allí. Las teclas T (hoy), ← y → (el periodo anterior y el siguiente), W (semana) y M (mes) funcionan en esta página.
+**Mover una reunión.** Arrastre una reunión que usted organiza a su nueva hora, o tire de su final; se pregunta de nuevo a cada invitado. En el teléfono, manténgala pulsada hasta que se levante y muévala después. Cualquier otra fecha se mueve en su empresa. Con el teclado, T va a hoy, D, W y M eligen el día, la semana y el mes, y A la lista; las flechas van de fecha en fecha e Intro abre una.
 
 **Su calendario en otro lugar.** El botón de descarga de arriba guarda las fechas en pantalla como un archivo de calendario (.ics) que Outlook, Calendario de Apple o Google Calendar importan, cada fecha completa. Para mantener otro calendario al día, toque **Suscribirse desde otro calendario** y **Crear mi dirección**: muestra **Solo horas ocupadas** (cuándo está ocupado, con la palabra «Ocupado», y nada más), salvo que elija **Cada fecha completa**. La dirección se muestra una sola vez: **Copiar la dirección** y añádala como suscripción en su otro calendario. Sigue lo que cambia aquí. **Nueva dirección** la sustituye (la actual deja de funcionar) y **Eliminar la dirección** la termina. Pasar una dirección en uso a todos los detalles, crear una dirección nueva o eliminarla pide confirmación antes, diciendo qué cambia.
 

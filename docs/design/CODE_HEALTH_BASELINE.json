@@ -15,8 +15,6 @@
 
       "lib/features/workspace/domain/workspace_feature.dart": 549,
 
-
-
       "packages/deskilo_tax_reference/lib/src/tax_value.dart": 545
     },
     "setState": {
@@ -90,7 +88,6 @@
 
       "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 6,
 
-
       "lib/features/workspace/presentation/widgets/holiday_import_sheet.dart": 10,
 
       "lib/features/workspace/presentation/widgets/invitation_join_panel.dart": 9,
@@ -139,7 +136,6 @@
 
       "calendar -> reservations": 6,
 
-
       "calendar -> workspace": 16,
 
       "editor -> plan": 43,
@@ -149,7 +145,6 @@
       "events -> money": 3,
 
       "events -> plan": 2,
-
 
       "events -> workspace": 22,
 
@@ -164,7 +159,6 @@
       "kiosk -> workspace": 7,
 
       "me -> money": 2,
-
 
       "members -> money": 8,
 
@@ -208,7 +202,6 @@
 
       "reservations -> profile": 1,
 
-
       "reservations -> workspace": 72,
 
       "task_recorder -> workspace": 5,
@@ -224,7 +217,6 @@
       "workspace -> profile": 13,
 
       "workspace -> reservations": 9
-
     },
     "genericError": {
       "lib/core/trace/guarded.dart": 1,
@@ -262,7 +254,6 @@
       "lib/features/money/presentation/accounting_export_fec.dart": 1,
 
       "lib/features/money/presentation/accounting_export_saft_audit.dart": 1,
-
 
       "lib/features/money/presentation/invoice_einvoice_actions.dart": 3,
 
@@ -428,7 +419,7 @@
     "colorLiteral": {
       "lib/features/calendar/presentation/screens/calendar_screen.dart": 6,
 
-      "lib/features/me/presentation/kit/me_tokens.dart": 44,
+      "lib/features/me/presentation/kit/me_tokens.dart": 28,
 
       "lib/features/money/presentation/widgets/report_page_designer.dart": 1,
 

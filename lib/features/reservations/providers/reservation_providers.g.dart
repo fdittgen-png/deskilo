@@ -532,7 +532,7 @@ final class CalendarFilesProvider
   }
 }
 
-String _$calendarFilesHash() => r'083bd828b2c0ed92cef2fb39213fa7c6e04218be';
+String _$calendarFilesHash() => r'f26851a9693b8ff8cbb60ad4c4492e198eda6b87';
 
 /// #2578 — the place names a list of bookings shows (seat, office, level by
 /// id), read from the plan once for the active workspace.
