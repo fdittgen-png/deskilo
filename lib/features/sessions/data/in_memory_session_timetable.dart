@@ -5,6 +5,8 @@
 // the table are checked; the sessions it would make are counted with the same walk the form previews. #3636 -- and the
 // dates of an entry moved, restaffed or cancelled (session_exception_save), each raising the entry's revision; a date
 // somebody booked is kept as it was by a change (1074's affected), and named (1131).
+import 'dart:convert' show jsonEncode;
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
@@ -12,6 +14,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/settings/setting_defaults.g.dart';
+import '../domain/first_class.dart';
 import '../domain/session_change_set.dart';
 import '../domain/session_date_statement.dart';
 import '../domain/session_leader_refusal.dart';
@@ -55,6 +58,13 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
 
   /// How many places of a booked date are taken; null counts one.
   int Function(String entryId, DateTime date)? placesBooked;
+
+  /// Makes the class and the practitioner that a first class still lacks, and answers who and what they are; null knows how to
+  /// make neither.
+  Future<({String serviceId, String practitionerId})> Function(String workspaceId, FirstClass draft)? makesClass;
+
+  /// What each request for a first class said, and what it was answered.
+  final Map<String, ({String said, TimetableSaved saved})> _firstClasses = {};
 
   final DateTime Function() today;
   final tz.Location Function() location;
@@ -152,6 +162,46 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
   /// How many places of [date] are taken.
   int _placesTaken(String entryId, DateTime date) =>
       (booked[entryId] ?? const <DateTime>{}).contains(date) ? placesBooked?.call(entryId, date) ?? 1 : 0;
+
+  @override
+  Future<TimetableSaved> saveFirstClass(String workspaceId, FirstClass draft, {required String requestId}) async {
+    final said = jsonEncode(draft.toPayload());
+    if (_firstClasses[requestId] case final known?) {
+      if (known.said == said) return known.saved;
+      throw const PostgrestException(message: 'the request was another one', code: DkCode.dkg07);
+    }
+    var (serviceId, practitionerId) = (draft.entry.serviceId, draft.entry.practitionerId);
+    if (draft.made != null || practitionerId == callerAsTeacher) {
+      final make = makesClass;
+      if (make == null) {
+        throw const PostgrestException(message: 'session_first_class_v1', code: PgCode.pgrstFunctionNotFound);
+      }
+      final made = await make(workspaceId, draft);
+      (serviceId, practitionerId) = (made.serviceId, made.practitionerId);
+    }
+    final before = [...?_entries[workspaceId]];
+    final saved = <TimetableSaved>[];
+    try {
+      for (final weekday in draft.weekdays.toList()..sort()) {
+        saved.add(await saveEntry(
+          workspaceId,
+          draft.entry.onDay(weekday, serviceId: serviceId, practitionerId: practitionerId),
+        ));
+      }
+    } on Object {
+      // a day that is refused leaves nothing of the days before it
+      _entries[workspaceId] = before;
+      rethrow;
+    }
+    final answer = TimetableSaved(
+      entryId: saved.first.entryId,
+      revision: saved.first.revision,
+      made: saved.fold(0, (sum, one) => sum + one.made),
+      skipped: [for (final one in saved) ...one.skipped],
+    );
+    _firstClasses[requestId] = (said: said, saved: answer);
+    return answer;
+  }
 
   @override
   Future<TimetableSaved> saveEntry(

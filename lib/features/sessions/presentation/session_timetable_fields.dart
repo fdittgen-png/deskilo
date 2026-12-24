@@ -19,12 +19,18 @@ import '../../../core/ui/kit/field_pair.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
+import '../../profile/providers/profile_providers.dart' show myProfileProvider;
+import '../../workspace/providers/workspace_providers.dart' show myMemberProvider;
+import '../domain/first_class.dart';
 import '../domain/session_leaders.dart';
 import '../domain/session_timetable.dart';
 import '../providers/session_providers.dart';
+import 'class_rows.dart' show noRoomRow;
 import 'session_leaders_field.dart';
 import 'session_teacher_name_ask.dart';
 import 'session_timetable_course_fields.dart';
+import 'session_timetable_day_field.dart';
+import 'session_timetable_new_class.dart';
 import 'session_timetable_sheet_draft.dart';
 
 export 'session_timetable_sheet_draft.dart';
@@ -73,17 +79,65 @@ class _WhoAndWhere extends ConsumerWidget {
   /// not give the new class is unchosen; the organisers stay.
   void _pick(ServiceItem s, List<ServiceItem> services, List<SessionPractitioner> practitioners) {
     final before = services.where((x) => x.id == f.draft.serviceId).firstOrNull;
+    final wasNew = f.draft.makesClass;
     void propose(String key, int? previous, int? next) {
       final text = f.fields.text(key);
       if (next != null && (text.isEmpty || text == '$previous')) f.fields[key].text = '$next';
     }
 
-    propose('entryDuration', before?.durationMinutes, s.durationMinutes);
-    propose('entryCapacity', before?.session.usualCapacity, s.session.usualCapacity);
+    propose('entryDuration', wasNew ? NewClassDefaults.durationMinutes : before?.durationMinutes, s.durationMinutes);
+    propose('entryCapacity', wasNew ? NewClassDefaults.places : before?.session.usualCapacity, s.session.usualCapacity);
     f.draft
       ..serviceId = s.id
       ..roomNeeded = s.session.delivery != ServiceDelivery.online;
     f.draft.leaders = f.draft.leaders.forService(s.id, practitioners);
+  }
+
+  /// "New class" chosen: its fields open, and the duration and the places not typed yet say what a new class starts from.
+  void _makeNew() {
+    if (f.fields.text('entryDuration').isEmpty) f.fields['entryDuration'].text = '${NewClassDefaults.durationMinutes}';
+    if (f.fields.text('entryCapacity').isEmpty) f.fields['entryCapacity'].text = '${NewClassDefaults.places}';
+    f.draft
+      ..serviceId = newClassId
+      ..roomNeeded = true;
+  }
+
+  /// Once for a new entry: where the business has one class, one teacher or one room it is chosen, and where it has none,
+  /// the new class, the person themselves and "No room yet" are. After the frame, since it writes into the fields.
+  void _preselect(
+    BuildContext context,
+    List<ServiceItem> services,
+    List<SessionPractitioner> practitioners,
+    List<SessionRoom> rooms,
+  ) {
+    final makes = f.draft.newClass != null;
+    if (f.draft.heldId != null || f.draft.preselected || !makes && services.isEmpty) return;
+    f.draft.preselected = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!context.mounted) return;
+      final teachers = practitioners.where((p) => !p.retired).toList();
+      final places = rooms.where((r) => !r.retired).toList();
+      if (services.isEmpty) {
+        _makeNew();
+      } else if (services.length == 1) {
+        _pick(services.single, services, teachers);
+      }
+      if (f.draft.leaders.isEmpty && (teachers.length == 1 || makes && teachers.isEmpty)) {
+        f.draft.practitionerId = teachers.firstOrNull?.id ?? callerAsTeacher;
+      }
+      if (f.draft.roomChoice.isEmpty && places.length < 2) f.draft.roomChoice = places.firstOrNull?.id ?? noRoomRow;
+      f.refresh();
+    });
+  }
+
+  /// The person filling in the form as a teacher to choose, where no practitioner is linked to them; without their name
+  /// while none may be shown. The server finds one they wrote down under their own name.
+  String? _me(BuildContext context, WidgetRef ref, List<SessionPractitioner> practitioners) {
+    final member = ref.watch(myMemberProvider).value;
+    final name = ref.watch(myProfileProvider).value?.displayName.trim() ?? '';
+    if (practitioners.any((p) => !p.retired && p.memberId != null && p.memberId == member?.id)) return null;
+    final l10n = context.l10n;
+    return name.isEmpty || !ref.watch(keepsShownPeopleProvider) ? l10n.sessionTeacherYouAlone : l10n.sessionTeacherYou(name);
   }
 
   /// A held entry's leaders are read first: the sheet never offers, or saves, less than the entry has.
@@ -118,20 +172,29 @@ class _WhoAndWhere extends ConsumerWidget {
             value: ref.watch(sessionRoomsProvider(f.workspaceId)),
             onRetry: () => ref.invalidate(sessionRoomsProvider(f.workspaceId)),
             data: (roomList) =>
-                _choices(context, serviceList, practitionerList, roomList),
+                _choices(context, ref, serviceList, practitionerList, roomList),
           ),
         ),
       );
 
   Widget _choices(
     BuildContext context,
+    WidgetRef ref,
     List<ServiceItem> all,
-    List<SessionPractitioner> practitioners,
+    List<SessionPractitioner> asRead,
     List<SessionRoom> rooms,
   ) {
     final l10n = context.l10n;
     final draft = f.draft;
     final services = _classes(all, draft.serviceId);
+    _preselect(context, services, asRead, rooms);
+    draft.asRead = asRead;
+    if (services.isEmpty && draft.newClass == null) {
+      return Text(l10n.sessionTimetableNoClasses, key: const ValueKey('session-timetable-no-classes'));
+    }
+    final practitioners = draft.heldId != null || draft.newClass == null
+        ? asRead
+        : teachersOffered(asRead, serviceId: draft.serviceId, me: _me(context, ref, asRead));
     // #4804 -- the room's capacity, which the places may not pass
     draft.roomCapacity = rooms.where((r) => r.id == draft.roomId).firstOrNull?.capacity;
     draft.practitioners = practitioners;
@@ -146,12 +209,6 @@ class _WhoAndWhere extends ConsumerWidget {
     final outside = chosen != null && chosen.hours.isNotEmpty &&
         !weeklyHoursHold(chosen.hours, weekday: draft.weekday, startMinute: draft.startMinute,
             durationMinutes: int.tryParse(f.fields.text('entryDuration')) ?? 0);
-    if (services.isEmpty) {
-      return Text(
-        l10n.sessionTimetableNoClasses,
-        key: const ValueKey('session-timetable-no-classes'),
-      );
-    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -159,11 +216,26 @@ class _WhoAndWhere extends ConsumerWidget {
           key: const ValueKey('session-timetable-service-group'),
           title: lexiconText(context, key: 'sessionTimetableService', fallback: l10n.sessionTimetableService),
           fieldKey: 'service',
-          choices: {for (final s in services) s.id: s.name},
+          choices: {
+            for (final s in services) s.id: s.name,
+            if (draft.heldId == null && draft.newClass != null) newClassId: l10n.sessionClassNew,
+          },
           selected: draft.serviceId,
-          onSelected: (id) => _pick(services.firstWhere((s) => s.id == id), services, practitioners),
+          onSelected: (id) => id == newClassId
+              ? _makeNew()
+              : _pick(
+                  services.firstWhere((s) => s.id == id),
+                  services,
+                  draft.heldId != null || draft.newClass == null
+                      ? asRead
+                      : teachersOffered(asRead, serviceId: id, me: ''),
+                ),
           refresh: f.refresh,
         ),
+        if (draft.makesClass) ...[
+          const FormGap(),
+          NewClassFields(key: const ValueKey('session-timetable-new-class'), draft: draft.newClass!, fields: f.fields),
+        ],
         if (draft.course.given) TimetableCourseFields(draft: draft.course, fields: f.fields),
         const FormGap(),
         if (draft.severalLead)
@@ -204,9 +276,10 @@ class _WhoAndWhere extends ConsumerWidget {
             choices: {
               for (final r in rooms)
                 if (!r.retired || r.id == draft.roomId) r.id: r.name,
+              noRoomRow: l10n.sessionNoRoomYet,
             },
-            selected: draft.roomId ?? '',
-            onSelected: (id) => draft.roomId = id,
+            selected: draft.roomChoice,
+            onSelected: (id) => draft.roomChoice = id,
             refresh: f.refresh,
           ),
         ],
@@ -282,26 +355,7 @@ class _WhenAndHow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const FormGap(),
-        Text(
-          l10n.sessionTimetableWeekday,
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
-        AppChoiceChips<int>(
-          key: const ValueKey('session-timetable-days'),
-          choices: [
-            for (final d in days)
-              AppChoice(
-                value: d.weekday,
-                label: d.name,
-                key: ValueKey('session-timetable-day-${d.weekday}'),
-              ),
-          ],
-          selected: draft.weekday,
-          onSelected: (d) {
-            draft.weekday = d;
-            refresh();
-          },
-        ),
+        TimetableDayField(draft: draft, days: days, refresh: refresh),
         const FormGap(),
         _StartTimeField(draft: draft, refresh: refresh),
         const FormGap(),

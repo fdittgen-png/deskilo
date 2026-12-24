@@ -345,11 +345,11 @@ void main() {
   });
 
   group('the form', () {
-    testWidgets('with no class offered, it says where to offer one', (tester) async {
+    testWidgets('with no class offered, the fields of a new one are open', (tester) async {
       await _pump(tester, classes: const []);
       expect(_key('session-timetable-none'), findsOneWidget);
       await pressBoardTool(tester, 'new');
-      expect(_key('session-timetable-no-classes'), findsOneWidget);
+      expect(_key('session-timetable-new-class'), findsOneWidget);
     });
 
     testWidgets('the clock is asked behind More only, and nobody without hours is outside them', (tester) async {
