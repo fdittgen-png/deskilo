@@ -3,7 +3,7 @@
 // #3610 — what search offers this person, assembled where the app's
 // features meet: the pages of the business's navigation (the entries the
 // sidebar and the drawer show, so a page the person may not open is never
-// offered), three actions, and one record source per kind (members,
+// offered), what the person may create, and one record source per kind (members,
 // invoices by number, customers, suppliers; quotes, orders, items and
 // projects, search_record_sources.dart; #4936 places and today's
 // bookings, search_place_sources.dart; #4834 the guide,
@@ -177,7 +177,7 @@ List<SearchOffer> _pages(BuildContext context, WidgetRef ref, GoRouter router) {
   return fixed;
 }
 
-/// New invoice, New purchase, Invite a member (createActions): each where its sheet opens.
+/// What the person may create (createActions), from a new invoice to an invitation: each where its form opens.
 List<SearchOffer> _actions(
   BuildContext context,
   WidgetRef ref, {
@@ -193,6 +193,7 @@ List<SearchOffer> _actions(
           final at = later();
           if (at != null && at.mounted) a.run(at);
         },
+        words: a.words,
       ),
   ];
 }

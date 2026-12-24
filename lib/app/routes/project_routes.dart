@@ -29,7 +29,7 @@ List<RouteBase> projectRoutes(RouteEnv env) {
     GoRoute(
       path: Routes.moneyProjects,
       redirect: guard,
-      builder: (context, state) => const ProjectsScreen(),
+      builder: (context, state) => ProjectsScreen(addFirst: Routes.asksNew(state.uri)),
       routes: [
         GoRoute(
           path: ':$_idParam',

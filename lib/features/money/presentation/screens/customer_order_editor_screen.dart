@@ -55,16 +55,20 @@ import '../standalone/line_pricing.dart';
 import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import '../standalone/standalone_line_form.dart' show StandaloneLineForm;
+import '../standalone/start_customer.dart';
 import 'money_view_data.dart';
 
 class CustomerOrderEditorScreen extends ConsumerStatefulWidget {
-  const CustomerOrderEditorScreen({super.key, required this.orderId, this.showMissing = false});
+  const CustomerOrderEditorScreen({super.key, required this.orderId, this.showMissing = false, this.customerId});
 
   /// The order being edited, or `new`.
   final String orderId;
 
   /// Whether the editor opens at the first part the draft still lacks.
   final bool showMissing;
+
+  /// Whom a new order starts for; null for nobody. An order already made is never changed by it.
+  final String? customerId;
 
   @override
   ConsumerState<CustomerOrderEditorScreen> createState() => _EditorState();
@@ -107,6 +111,12 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     _pricing?.close();
     _form.dispose();
     super.dispose();
+  }
+
+  /// Makes the new order out to [customerId] as a choice by hand does.
+  void _startFor(String workspaceId, String customerId) {
+    _form.doc.subject = customerId;
+    _edited(workspaceId);
   }
 
   void _say(String? words, {bool busy = false}) => _form
@@ -259,6 +269,14 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
       form: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (id != null && _isNew)
+            StartCustomer(
+              workspaceId: id,
+              customerId: widget.customerId,
+              isFree: () => _form.doc.subject == null && !_form.oneTime.on,
+              // recorder-key-exempt: draws nothing
+              onChoose: (customer) => _startFor(id, customer),
+            ),
           Expanded(child: body),
           if (id != null) ListenableBuilder(listenable: _form, builder: (context, _) => _actions(context, id)),
         ],

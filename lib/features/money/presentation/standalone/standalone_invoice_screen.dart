@@ -14,8 +14,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/features/enabled_feature_keys.dart';
-import '../../../../core/help/help_anchors.dart';
-import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
@@ -23,7 +21,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
-import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../application/issue_attempt.dart';
 import '../../application/issue_standalone_invoice.dart';
@@ -51,18 +48,25 @@ import 'previewed_document_card.dart';
 import 'rental_invoiced_banner.dart';
 import 'rental_offer.dart';
 import 'rental_take_over.dart';
+import 'standalone_invoice_bar.dart';
 import 'standalone_line_form.dart';
 import 'standalone_missing_text.dart';
+import 'start_customer.dart';
 
 class StandaloneInvoiceScreen extends ConsumerStatefulWidget {
-  const StandaloneInvoiceScreen({super.key, this.engagementId, this.projectDraft, this.rentals});
+  const StandaloneInvoiceScreen({super.key, this.engagementId, this.projectDraft, this.rentals, this.customerId});
 
-  /// The invoice the address [uri] asks for. Another address is another invoice, also when this page is already open.
+  /// The invoice the address [uri] asks for. Another address is another invoice, also when this page is already open;
+  /// a customer alone only starts a new one, and leaves the one begun as it is.
   StandaloneInvoiceScreen.at(Uri uri)
     : engagementId = uri.queryParameters[engagementQuery],
       rentals = RentalInvoiceRequest.of(uri.queryParametersAll),
       projectDraft = null,
-      super(key: ValueKey(uri.query));
+      customerId = uri.queryParameters[customerQuery],
+      super(key: ValueKey(uri.queryParameters.keys.every((k) => k == customerQuery) ? '' : uri.query));
+
+  /// Whom a new invoice starts for; null for nobody. The rentals and the engagement name their own customer.
+  final String? customerId;
   final Map<String, Object?>? projectDraft;
 
   /// #4636 -- the direct engagement this invoice bills: its customer and its line are written in, and the issued line is
@@ -201,6 +205,12 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     _attempt.edited();
   }
 
+  /// Makes the new invoice out to [customer] as a choice by hand does.
+  void _startFor(String customer) {
+    _doc.subject = customer;
+    _edited();
+  }
+
   /// Shows a price that arrived. It makes a checked invoice stale as an edit does, but never touches a request under
   /// way: one that is being issued, or whose answer did not come, keeps its identity.
   void _priceArrived() {
@@ -325,7 +335,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     );
     if (!on) {
       return Scaffold(
-        appBar: _bar(context),
+        appBar: standaloneInvoiceBar(context),
         body: Center(
           child: Padding(
             padding: AppSpacing.xlAll,
@@ -337,7 +347,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     final workspaceId = ref.watch(invoicingBusinessProvider.select((b) => b.id));
     final locked = _attempt.busy || _attempt.isUnknown;
     return Scaffold(
-      appBar: _bar(context),
+      appBar: standaloneInvoiceBar(context),
       body: ListView(
         padding: AppSpacing.lgAll,
         children: [
@@ -345,8 +355,16 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
             const LoadingView()
           else if (_rentals.failure case final error?)
             RentalsUnread(error: error, onRetry: () => unawaited(_rentals.open()))
-          else
+          else ...[
+            StartCustomer(
+              workspaceId: workspaceId,
+              customerId: widget.rentals == null && widget.engagementId == null ? widget.customerId : null,
+              isFree: () => _doc.subject == null && !locked,
+              // recorder-key-exempt: draws nothing
+              onChoose: _startFor,
+            ),
             _composer(context, workspaceId, locked),
+          ],
           ..._status(context, workspaceId),
           const FormGap(),
           _actions(context, workspaceId, locked),
@@ -354,21 +372,6 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       ),
     );
   }
-
-  /// The title, and the way out: back to the invoices, the draft left behind.
-  AppBar _bar(BuildContext context) => AppBar(
-    title: PageTitle(context.l10n.invoiceCreate),
-    actions: [
-      HelpDot(
-        context.l10n.standaloneInvoiceMore,
-        anchor: MoneyHelpAnchor.moneyStandaloneInvoice,
-      ),
-    ],
-    leading: CloseButton(
-      key: const ValueKey('standalone-close'),
-      onPressed: () => context.go(invoicesPath),
-    ),
-  );
 
   Widget _composer(BuildContext context, String workspaceId, bool locked) {
     final l = context.l10n;
