@@ -43,12 +43,15 @@ DemoBusinessRow demoStudioSpace() => demoBusinessRow((
 /// himself.
 void seedStudioPeople(FakeWorkspaceRepository space, DateTime today) {
   final customers = demoStudioCustomers(today);
-  seedDemoBusinessPeople(space, demoStudioSpaceId, DemoPersona.owner.person, [
-    for (final c in customers) (c.id, c.name),
-    (demoStudioDaliaMemberId, 'Dalia Okafor'),
-    (demoStudioEmilMemberId, 'Emil Brandt'),
-  ]);
-  for (final c in customers) {
-    dateDemoCustomer(space, c.id, joined: c.joined, left: c.left != null);
-  }
+  seedDemoBusinessPeople(
+    space,
+    demoStudioSpaceId,
+    DemoPersona.owner.person,
+    [
+      for (final c in customers) (c.id, c.name),
+      (demoStudioDaliaMemberId, 'Dalia Okafor'),
+      (demoStudioEmilMemberId, 'Emil Brandt'),
+    ],
+    dates: {for (final c in customers) c.id: (joined: c.joined, left: c.left != null)},
+  );
 }

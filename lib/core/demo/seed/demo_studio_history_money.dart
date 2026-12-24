@@ -49,7 +49,8 @@ void seedStudioHistoryMoney(DemoMoney money, DemoStudioHistory history) {
         memberId: sale.customerId,
         number: i.number,
         issuedAt: issued,
-        period: _monthOf(i.issuedOn),
+        // only a membership is the bill of a month; what is sold once belongs to none, and leaves the month to be billed
+        period: sale.kind == DemoStudioSaleKind.membership ? _monthOf(i.issuedOn) : null,
         title: title,
         lines: [InvoiceLine(label: title, amountCents: i.totalMinor)],
         totalCents: i.totalMinor,
@@ -78,6 +79,8 @@ void seedStudioHistoryMoney(DemoMoney money, DemoStudioHistory history) {
         period: _monthOf(day),
         createdAt: paid,
         occurredOn: day,
+        // paid on its own invoice, as the desk takes it: no line of the customer's next monthly bill
+        allocationMode: 'explicit',
       ),
     );
     money.usePayment(paymentId, i.totalMinor);

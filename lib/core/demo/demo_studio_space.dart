@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3631 -- Studio Brighton as the repositories hold it: a studio without places to book. Its floor plan is empty and
-// nothing is booked; its money holds its two classes and the invoices and payments of the years behind it; its timetable is the Demo's in-memory one (demo_session_seed.dart),
-// and its closure day is the one that timetable skips. #3642 fills the rest over the same parts.
+// nothing is booked; its money holds its two classes and the invoices and payments of the years behind it; its timetable
+// is the Demo's in-memory one (demo_session_seed.dart), and its closure day is the one that timetable skips. #3642 fills
+// the rest over the same parts.
 import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
 import 'data/decision_effects.dart';

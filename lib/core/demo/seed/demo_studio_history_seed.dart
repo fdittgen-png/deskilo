@@ -6,8 +6,8 @@
 // calendar days and times are minutes of its clock; nobody here knows an instant.
 //
 // The span runs from 1 January three years back to the day before the Demo's day. That day and what follows belong to the
-// timetable. One week written by hand (demoStudioWrittenWeek) stands beside it, counted by the same functions, so that
-// anybody can check with a pencil what those functions say.
+// timetable. The functions that count it here count a week written by hand beside the tests too
+// (test/helpers/demo_studio_written_week.dart), so that anybody can check with a pencil what they say.
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../data/demo_money.dart' show demoBrightonClasses, demoStudioPilatesMatId, demoStudioYogaFlowId;
@@ -17,7 +17,7 @@ import 'demo_session_seed.dart' show demoSessionProducts, demoSessionTimetable;
 import 'demo_studio_course.dart' show demoStudioCourseEntryId;
 
 /// The currency of everything the studio sells.
-const demoStudioCurrency = 'GBP';
+const _currency = 'GBP';
 
 /// A moment on the studio's clock: a day and the minutes since its midnight.
 typedef DemoStudioMoment = ({DateTime day, int minute});
@@ -308,13 +308,14 @@ class DemoStudioHistory {
       '${b.held.id} ${b.customerId} ${b.booked} ${b.placed} ${b.outcome.name} ${b.cancelled} ${b.paidBy?.id}',
     for (final w in waits) '${w.held.id} ${w.customerId} ${w.since} ${w.placed}',
     for (final i in invoices)
-      '${i.number} ${i.sale.id} ${i.sale.customerId} ${i.sale.kind.name} ${i.issuedOn} ${i.sale.validUntil} ${i.totalMinor} '
-          '${i.paidOn}',
+      '${i.number} ${i.sale.id} ${i.sale.customerId} ${i.sale.kind.name} ${i.issuedOn} ${i.sale.validUntil} '
+          '${i.totalMinor} ${i.paidOn}',
   ];
 }
 
 /// The number of the [nth] invoice of [year] in the studio's series for its classes and passes, which starts again every
 /// January. The rooms it hires out and its course are numbered in a series of their own.
+@visibleForTesting
 String demoStudioInvoiceNumber(int year, int nth) => 'SBC-$year-${'$nth'.padLeft(4, '0')}';
 
 // ---- the studio's calendar
@@ -322,7 +323,8 @@ String demoStudioInvoiceNumber(int year, int nth) => 'SBC-$year-${'$nth'.padLeft
 const _minutesPerDay = Duration.minutesPerDay;
 
 /// The calendar day [day] as a count of days, in which adding a day is adding one whatever the clocks do.
-int _number(DateTime day) => DateTime.utc(day.year, day.month, day.day).millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
+int _number(DateTime day) =>
+    DateTime.utc(day.year, day.month, day.day).millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
 
 /// The calendar day a count of days stands for.
 DateTime _dayOf(int number) {
@@ -351,7 +353,7 @@ Set<DateTime> _closedDays(int year) {
   final newYear = DateTime(year);
   return {
     // a New Year's Day at a weekend is kept on the Monday after it
-    newYear.weekday > DateTime.friday ? _firstFrom(newYear, DateTime.monday) : newYear,
+    if (newYear.weekday > DateTime.friday) _firstFrom(newYear, DateTime.monday) else newYear,
     DateTime(easter.year, easter.month, easter.day - 2),
     DateTime(easter.year, easter.month, easter.day + 1),
     _firstFrom(DateTime(year, 5), DateTime.monday),
@@ -368,6 +370,7 @@ Set<DateTime> _closedDays(int year) {
 
 /// The prices of the studio over the years behind [today], the oldest first: they rose on the first of January of the last
 /// two years, to what the studio asks today.
+@visibleForTesting
 List<DemoStudioPrices> demoStudioPriceList(DateTime today) {
   final products = demoSessionProducts[demoStudioSpaceId]!;
   int priceOf(String id) => products.singleWhere((p) => p.id == id).priceMinor;
@@ -406,42 +409,56 @@ const _membershipQuota = 2;
 
 /// How a customer lives in the history: when they come and go, in thousandths of the span; how likely they are to want the
 /// class of each weekday, Monday to Friday, in thousandths; and how they pay once their trial is used.
-typedef _Habit = ({
-  String key,
-  String name,
-  int joins,
-  int? leaves,
-  List<int> wants,
-  bool singles,
-  bool membership,
-});
+class _Habit {
+  const _Habit(
+    this.key,
+    this.name,
+    this.joins,
+    this.wants, {
+    this.leaves,
+    this.singles = false,
+    this.membership = false,
+  });
+  final String key;
+  final String name;
+  final int joins;
+  final List<int> wants;
+  final int? leaves;
 
+  /// Whether they buy one class at a time, not a pass.
+  final bool singles;
+
+  /// Whether they took a membership while the studio sold one.
+  final bool membership;
+}
+
+/// What a share in thousandths is a share of.
 const _all = 1000;
 
 /// Everybody who was a customer in the years behind the studio, in the order they joined.
-const List<_Habit> _habits = [
-  (key: 'hughes', name: 'Ellie Hughes', joins: 0, leaves: null, wants: [900, 0, 850, 700, 0], singles: false, membership: false),
-  (key: 'whitfield', name: 'Maren Whitfield', joins: 0, leaves: null, wants: [700, 400, 600, 0, 700], singles: false, membership: false),
-  (key: 'osei', name: 'Tobias Osei', joins: 15, leaves: 420, wants: [500, 600, 0, 300, 0], singles: false, membership: false),
-  (key: 'nakamura', name: 'Hana Nakamura', joins: 60, leaves: null, wants: [0, 750, 500, 750, 0], singles: false, membership: true),
-  (key: 'bennett', name: 'Rosalind Bennett', joins: 110, leaves: null, wants: [800, 0, 700, 0, 400], singles: false, membership: true),
-  (key: 'delgado', name: 'Luca Delgado', joins: 150, leaves: 610, wants: [600, 0, 600, 0, 500], singles: false, membership: false),
-  (key: 'kowalska', name: 'Zofia Kowalska', joins: 200, leaves: null, wants: [0, 800, 0, 850, 300], singles: false, membership: false),
-  (key: 'ferris', name: 'Leonard Ferris', joins: 245, leaves: null, wants: [250, 0, 0, 0, 350], singles: true, membership: false),
-  (key: 'marsh', name: 'Abigail Marsh', joins: 290, leaves: 800, wants: [700, 500, 700, 0, 0], singles: false, membership: false),
-  (key: 'ibrahim', name: 'Yusuf Ibrahim', joins: 340, leaves: null, wants: [800, 0, 750, 450, 750], singles: false, membership: false),
-  (key: 'pritchard', name: 'Bronwen Pritchard', joins: 390, leaves: null, wants: [0, 850, 0, 800, 0], singles: false, membership: false),
-  (key: 'lindsay', name: 'Callum Lindsay', joins: 440, leaves: 900, wants: [0, 250, 300, 0, 0], singles: true, membership: false),
-  (key: 'shah', name: 'Priya Shah', joins: 480, leaves: null, wants: [650, 0, 750, 500, 600], singles: false, membership: false),
-  (key: 'okonkwo', name: 'Ngozi Okonkwo', joins: 520, leaves: null, wants: [750, 700, 0, 650, 0], singles: false, membership: false),
-  (key: 'sutton', name: 'Beth Sutton', joins: 560, leaves: null, wants: [800, 500, 700, 0, 650], singles: false, membership: false),
-  (key: 'rahman', name: 'Imran Rahman', joins: 610, leaves: null, wants: [0, 750, 600, 700, 0], singles: false, membership: false),
-  (key: 'winslow', name: 'Harriet Winslow', joins: 660, leaves: null, wants: [850, 0, 0, 750, 700], singles: false, membership: false),
-  (key: 'thackeray', name: 'Dominic Thackeray', joins: 700, leaves: null, wants: [700, 650, 700, 450, 0], singles: false, membership: false),
-  (key: 'ellison', name: 'Nora Ellison', joins: 740, leaves: null, wants: [0, 800, 0, 850, 650], singles: false, membership: false),
-  (key: 'abbott', name: 'Patrick Abbott', joins: 790, leaves: null, wants: [750, 400, 800, 0, 650], singles: false, membership: false),
-  (key: 'mercer', name: 'Sian Mercer', joins: 840, leaves: null, wants: [700, 700, 650, 700, 0], singles: false, membership: false),
-  (key: 'holloway', name: 'Owen Holloway', joins: 890, leaves: null, wants: [600, 0, 700, 550, 750], singles: false, membership: false),
+const _habits = [
+  _Habit('hughes', 'Ellie Hughes', 0, [900, 0, 850, 700, 0]),
+  _Habit('whitfield', 'Maren Whitfield', 0, [700, 400, 600, 0, 700]),
+  _Habit('osei', 'Tobias Osei', 15, [500, 600, 0, 300, 0], leaves: 420),
+  _Habit('nakamura', 'Hana Nakamura', 60, [0, 750, 500, 750, 0], membership: true),
+  _Habit('bennett', 'Rosalind Bennett', 110, [800, 0, 700, 0, 400], membership: true),
+  _Habit('delgado', 'Luca Delgado', 150, [600, 0, 600, 0, 500], leaves: 610),
+  _Habit('kowalska', 'Zofia Kowalska', 200, [0, 800, 0, 850, 300]),
+  _Habit('ferris', 'Leonard Ferris', 245, [250, 0, 0, 0, 350], singles: true),
+  _Habit('marsh', 'Abigail Marsh', 290, [700, 500, 700, 0, 0], leaves: 800),
+  _Habit('ibrahim', 'Yusuf Ibrahim', 340, [800, 0, 750, 450, 750]),
+  _Habit('pritchard', 'Bronwen Pritchard', 390, [0, 850, 0, 800, 0]),
+  _Habit('lindsay', 'Callum Lindsay', 440, [0, 250, 300, 0, 0], leaves: 900, singles: true),
+  _Habit('shah', 'Priya Shah', 480, [650, 0, 750, 500, 600]),
+  _Habit('okonkwo', 'Ngozi Okonkwo', 520, [750, 700, 0, 650, 0]),
+  _Habit('sutton', 'Beth Sutton', 560, [800, 500, 700, 0, 650]),
+  _Habit('rahman', 'Imran Rahman', 610, [0, 750, 600, 700, 0]),
+  _Habit('winslow', 'Harriet Winslow', 660, [850, 0, 0, 750, 700]),
+  _Habit('thackeray', 'Dominic Thackeray', 700, [700, 650, 700, 450, 0]),
+  _Habit('ellison', 'Nora Ellison', 740, [0, 800, 0, 850, 650]),
+  _Habit('abbott', 'Patrick Abbott', 790, [750, 400, 800, 0, 650]),
+  _Habit('mercer', 'Sian Mercer', 840, [700, 700, 650, 700, 0]),
+  _Habit('holloway', 'Owen Holloway', 890, [600, 0, 700, 550, 750]),
 ];
 
 /// Who did not come to the last class they had booked, left, and never paid for it.
@@ -541,7 +558,10 @@ class _HistoryBuilder {
   late final _usedInWeek = List.filled(customers.length, 0);
 
   late final _joined = [for (final c in customers) _number(c.joined)];
-  late final _left = [for (final c in customers) c.left == null ? end : _number(c.left!)];
+  late final _left = [
+    for (final c in customers)
+      if (c.left case final left?) _number(left) else end,
+  ];
 
   /// Puts the parts together.
   DemoStudioHistory build() {
@@ -577,7 +597,7 @@ class _HistoryBuilder {
       bookings: _bookings,
       waits: _waits,
       sales: sales,
-      invoices: _invoicesOf(sales, _paid),
+      invoices: demoStudioInvoicesOf(sales, _paid),
     );
   }
 
@@ -585,7 +605,14 @@ class _HistoryBuilder {
   DemoStudioPrices _pricesOn(DateTime day) => prices.lastWhere((p) => !p.from.isAfter(day));
 
   /// Sells [kind] to the customer [who] on [day], valid for [days] days, that one included.
-  DemoStudioSale _sell(int who, DemoStudioSaleKind kind, DateTime day, {required int days, String? service, int? sessions}) {
+  DemoStudioSale _sell(
+    int who,
+    DemoStudioSaleKind kind,
+    DateTime day, {
+    required int days,
+    String? service,
+    int? sessions,
+  }) {
     final sale = DemoStudioSale(
       id: 'demo-studio-sale-${kind.name}-${_compact(day)}-${_habits[who].key}',
       customerId: customers[who].id,
@@ -605,8 +632,8 @@ class _HistoryBuilder {
   void _sellMemberships() {
     for (final (who, h) in _habits.indexed) {
       if (!h.membership) continue;
-      for (var month = DateTime(today.year - 2, 3); month.year < today.year; month = DateTime(month.year, month.month + 1)) {
-        final next = DateTime(month.year, month.month + 1);
+      for (var month = DateTime(today.year - 2, 3), next = month; month.year < today.year; month = next) {
+        next = DateTime(month.year, month.month + 1);
         if (customers[who].joined.isAfter(month) || _left[who] < _number(next)) continue;
         final sale = _sell(who, DemoStudioSaleKind.membership, month, days: _number(next) - _number(month));
         _paid[sale] = month;
@@ -641,7 +668,7 @@ class _HistoryBuilder {
       final month = _memberships[(who, held.day.year, held.day.month)];
       if (month != null && _usedInWeek[who] >= _membershipQuota) continue;
       final longest = (number - _joined[who]) * _minutesPerDay + held.startMinute - _opens;
-      final soonest = 13 * 60;
+      const soonest = 13 * 60;
       final latest = longest < 6 * _minutesPerDay ? longest : 6 * _minutesPerDay;
       final asks = free(latest <= soonest ? latest : soonest + _lot.below(latest - soonest));
       final fate = _lot.below(_all);
@@ -695,7 +722,12 @@ class _HistoryBuilder {
     }
     giveBackUntil(0);
     for (final a in waited) {
-      _waits.add((held: held, customerId: customers[a.who].id, since: _before(held, number, a.asks), placed: a.placed != null));
+      _waits.add((
+        held: held,
+        customerId: customers[a.who].id,
+        since: _before(held, number, a.asks),
+        placed: a.placed != null,
+      ));
     }
     for (final a in asking) {
       if (a.placed != null) _settle(held, number, a);
@@ -725,27 +757,11 @@ class _HistoryBuilder {
       // what they had bought by the day they booked gave a use and had it back; otherwise nothing was bought for it
       if (paidBy != null && paidBy.day.isAfter(_before(held, number, a.asks).day)) paidBy = null;
     } else if (paidBy == null) {
-      if (!_started[who]) {
-        // a first class is paid at the desk on the day, so its customer came
-        outcome = DemoStudioOutcome.came;
-        paidBy = _sellPass(who, DemoStudioSaleKind.trial, held.day);
-      } else if (_habits[who].singles) {
-        paidBy = _sell(who, DemoStudioSaleKind.single, held.day, days: 1, service: held.serviceId);
-        final paid = outcome == DemoStudioOutcome.came ? number : number + demoStudioPaysWithin;
-        if (paid < end) _paid[paidBy] = _dayOf(paid);
-      } else {
-        outcome = DemoStudioOutcome.came; // they bought the pass at the desk before the class
-        paidBy = _sellPass(who, DemoStudioSaleKind.pass, held.day);
-      }
+      paidBy = _buyFor(held, number, who, came: outcome == DemoStudioOutcome.came);
+      // a trial and a pass are bought at the desk before the class, so their customer came
+      if (paidBy.sessions != null) outcome = DemoStudioOutcome.came;
     }
-    if (outcome != DemoStudioOutcome.cancelledInTime) {
-      _started[who] = true;
-      if (paidBy!.kind == DemoStudioSaleKind.membership) {
-        _usedInWeek[who]++;
-      } else {
-        _usedOf[paidBy] = (_usedOf[paidBy] ?? 0) + 1;
-      }
-    }
+    if (outcome != DemoStudioOutcome.cancelledInTime) _use(who, paidBy!);
     _bookings.add(
       DemoStudioBooking(
         held: held,
@@ -757,6 +773,27 @@ class _HistoryBuilder {
         paidBy: paidBy,
       ),
     );
+  }
+
+  /// What [who] buys for [held], on the day [number], with nothing left that pays for it: a trial for a first class, then
+  /// one class or a pass, whichever is their habit. One class is paid at the desk by whoever [came], later by the others.
+  DemoStudioSale _buyFor(DemoStudioHeldClass held, int number, int who, {required bool came}) {
+    if (!_started[who]) return _sellPass(who, DemoStudioSaleKind.trial, held.day);
+    if (!_habits[who].singles) return _sellPass(who, DemoStudioSaleKind.pass, held.day);
+    final sale = _sell(who, DemoStudioSaleKind.single, held.day, days: 1, service: held.serviceId);
+    final paid = came ? number : number + demoStudioPaysWithin;
+    if (paid < end) _paid[sale] = _dayOf(paid);
+    return sale;
+  }
+
+  /// Counts one class of [who] against [sale].
+  void _use(int who, DemoStudioSale sale) {
+    _started[who] = true;
+    if (sale.kind == DemoStudioSaleKind.membership) {
+      _usedInWeek[who]++;
+    } else {
+      _usedOf[sale] = (_usedOf[sale] ?? 0) + 1;
+    }
   }
 
   /// The pass of [who] that still pays for a class on [day].
@@ -814,7 +851,8 @@ List<DemoStudioSale> _inOrder(List<DemoStudioSale> sales) {
 
 /// The invoices of [sales], which are in the order of their days: one each, numbered year by year, with the day it was
 /// [paid] on.
-List<DemoStudioInvoice> _invoicesOf(List<DemoStudioSale> sales, Map<DemoStudioSale, DateTime> paid) {
+@visibleForTesting
+List<DemoStudioInvoice> demoStudioInvoicesOf(List<DemoStudioSale> sales, Map<DemoStudioSale, DateTime> paid) {
   final counted = <int, int>{};
   return [
     for (final s in sales)
@@ -823,135 +861,8 @@ List<DemoStudioInvoice> _invoicesOf(List<DemoStudioSale> sales, Map<DemoStudioSa
         number: demoStudioInvoiceNumber(s.day.year, counted.update(s.day.year, (n) => n + 1, ifAbsent: () => 1)),
         issuedOn: s.day,
         totalMinor: s.priceMinor,
-        currency: demoStudioCurrency,
+        currency: _currency,
         paidOn: paid[s],
       ),
   ];
-}
-
-// ---- the written week
-
-/// The Monday of the written week. No bank holiday is near it.
-final DateTime _writtenMonday = DateTime(2026, 3, 2);
-
-/// Everything sold in the written week, one line for each sale: to whom, what, for how much, on which weekday, and the
-/// weekdays of the classes it paid for. Everybody joined that Monday, so nothing sold earlier is needed to read it.
-///
-/// Yoga Flow is on Monday (1), Wednesday (3) and Friday (5), Pilates Mat on Tuesday (2) and Thursday (4).
-const List<(String who, DemoStudioSaleKind what, int pence, int sold, List<int> classes)> _writtenSales = [
-  // three passes of ten, 360.00: 14 of their 30 classes used
-  ('hughes', DemoStudioSaleKind.pass, 12000, 1, [1, 2, 3, 4, 5]),
-  ('whitfield', DemoStudioSaleKind.pass, 12000, 1, [1, 2, 3, 4, 5]),
-  ('nakamura', DemoStudioSaleKind.pass, 12000, 1, [1, 2, 3, 4]),
-  // two trials, 30.00: 2 places
-  ('shah', DemoStudioSaleKind.trial, 1500, 1, [1]),
-  ('rahman', DemoStudioSaleKind.trial, 1500, 3, [3]),
-  // twelve single classes of Yoga Flow, 144.00: 12 places
-  ('delgado', DemoStudioSaleKind.single, 1200, 1, [1]),
-  ('kowalska', DemoStudioSaleKind.single, 1200, 1, [1]),
-  ('ferris', DemoStudioSaleKind.single, 1200, 1, [1]),
-  ('marsh', DemoStudioSaleKind.single, 1200, 1, [1]),
-  ('kowalska', DemoStudioSaleKind.single, 1200, 3, [3]),
-  ('ferris', DemoStudioSaleKind.single, 1200, 3, [3]),
-  ('osei', DemoStudioSaleKind.single, 1200, 3, [3]),
-  ('delgado', DemoStudioSaleKind.single, 1200, 5, [5]),
-  ('marsh', DemoStudioSaleKind.single, 1200, 5, [5]),
-  ('osei', DemoStudioSaleKind.single, 1200, 5, [5]),
-  ('abbott', DemoStudioSaleKind.single, 1200, 5, [5]),
-  ('winslow', DemoStudioSaleKind.single, 1200, 5, [5]),
-  // nine single classes of Pilates Mat, 126.00: 9 places
-  ('ibrahim', DemoStudioSaleKind.single, 1400, 2, [2]),
-  ('pritchard', DemoStudioSaleKind.single, 1400, 2, [2]),
-  ('okonkwo', DemoStudioSaleKind.single, 1400, 2, [2]),
-  ('sutton', DemoStudioSaleKind.single, 1400, 2, [2]),
-  ('winslow', DemoStudioSaleKind.single, 1400, 2, [2]),
-  ('ibrahim', DemoStudioSaleKind.single, 1400, 4, [4]),
-  ('okonkwo', DemoStudioSaleKind.single, 1400, 4, [4]),
-  ('ellison', DemoStudioSaleKind.single, 1400, 4, [4]),
-  ('thackeray', DemoStudioSaleKind.single, 1400, 4, [4]),
-  // 360.00 + 30.00 + 144.00 + 126.00 = 660.00, and one membership of 59.00: 2 places. 14 + 2 + 12 + 9 + 2 = 39
-  ('bennett', DemoStudioSaleKind.membership, 5900, 1, [1, 3]),
-];
-
-/// The three places of the written week nobody used: two people did not come and one cancelled late, whose place stayed
-/// empty. 39 - 3 = 36 came.
-const Map<(String who, int weekday), DemoStudioOutcome> _writtenAbsences = {
-  ('osei', 3): DemoStudioOutcome.missed,
-  ('whitfield', 5): DemoStudioOutcome.missed,
-  ('thackeray', 4): DemoStudioOutcome.cancelledLate,
-};
-
-/// The single classes of the written week that are still to be paid, 26.00: those their customers did not come to.
-const _writtenOpen = {('osei', 3), ('thackeray', 4)};
-
-/// One week of the studio written by hand, apart from the years made here, seen on the Monday after it.
-@visibleForTesting
-DemoStudioHistory demoStudioWrittenWeek() {
-  DateTime day(int weekday) => DateTime(_writtenMonday.year, _writtenMonday.month, _writtenMonday.day + weekday - 1);
-  final classes = {
-    for (final e in demoSessionTimetable(_writtenMonday)[demoStudioSpaceId]!)
-      if (e.id != demoStudioCourseEntryId)
-        e.weekday: DemoStudioHeldClass(
-          id: 'demo-studio-written-${e.weekday}',
-          entryId: e.id,
-          serviceId: e.serviceId,
-          day: day(e.weekday),
-          startMinute: e.startMinute,
-          minutes: e.durationMinutes,
-          places: e.capacity,
-        ),
-  };
-  final sales = <DemoStudioSale>[];
-  final bookings = <DemoStudioBooking>[];
-  final paid = <DemoStudioSale, DateTime>{};
-  for (final (who, what, pence, sold, weekdays) in _writtenSales) {
-    final counted = what == DemoStudioSaleKind.pass || what == DemoStudioSaleKind.trial;
-    final product = counted ? demoStudioProductOf(what) : null;
-    final sale = DemoStudioSale(
-      id: 'demo-studio-written-${what.name}-$who-$sold',
-      customerId: _idOf(who),
-      kind: what,
-      day: day(sold),
-      validUntil: switch (what) {
-        DemoStudioSaleKind.single => day(sold),
-        DemoStudioSaleKind.membership => DateTime(_writtenMonday.year, _writtenMonday.month + 1, 0),
-        _ => day(sold + product!.days - 1),
-      },
-      priceMinor: pence,
-      serviceId: what == DemoStudioSaleKind.single ? classes[sold]!.serviceId : null,
-      sessions: product?.sessions,
-    );
-    sales.add(sale);
-    if (!_writtenOpen.contains((who, sold)) || what != DemoStudioSaleKind.single) paid[sale] = sale.day;
-    for (final weekday in weekdays) {
-      final held = classes[weekday]!;
-      final outcome = _writtenAbsences[(who, weekday)] ?? DemoStudioOutcome.came;
-      // everybody booked on the Monday morning they joined; the one who cancelled did so two hours before the class
-      final booked = (day: _writtenMonday, minute: 9 * 60);
-      bookings.add(
-        DemoStudioBooking(
-          held: held,
-          customerId: sale.customerId,
-          booked: booked,
-          placed: booked,
-          outcome: outcome,
-          cancelled: outcome.isCancelled ? (day: held.day, minute: held.startMinute - 2 * 60) : null,
-          paidBy: sale,
-        ),
-      );
-    }
-  }
-  final ordered = _inOrder(sales);
-  return DemoStudioHistory(
-    today: day(DateTime.daysPerWeek + 1),
-    customers: [
-      for (final h in _habits)
-        if (_writtenSales.any((s) => s.$1 == h.key)) (id: _idOf(h.key), name: h.name, joined: _writtenMonday, left: null),
-    ],
-    classes: classes.values.toList(),
-    bookings: bookings,
-    waits: const [],
-    sales: ordered,
-    invoices: _invoicesOf(ordered, paid),
-  );
 }

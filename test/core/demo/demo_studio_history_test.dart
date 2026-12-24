@@ -9,29 +9,29 @@ import 'package:deskilo/core/demo/data/fixture_clock.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart' show demoStudioSpaceId;
+import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_session_facts.dart' show demoSessionCancelHours;
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoSessionProducts, demoSessionTimetable;
 import 'package:deskilo/core/demo/seed/demo_studio_course.dart' show demoStudioCourseEntryId;
-import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_history_seed.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
-import 'package:deskilo/features/money/application/receivables_answers.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoicing_reads.dart';
 import 'package:deskilo/features/money/providers/customer_statement_providers.dart';
-import 'package:deskilo/features/money/providers/invoice_book_providers.dart';
-import 'package:deskilo/features/money/providers/member_account_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/recorded_payments_providers.dart';
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/bi_providers.dart';
+import 'package:deskilo/features/workspace/providers/customer_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/demo_studio_written_week.dart';
 
 /// The bank holidays of England that fall on a weekday, as published, for every year a span below touches.
 final _bankHolidays = {
@@ -480,28 +480,47 @@ void main() {
               fromMonth: yearMonth(from.year, from.month),
               toMonth: yearMonth(until.year, until.month),
             );
-        expect(summary.invoicedMinor, count.invoicedMinor);
         expect(summary.collectedMinor, count.receivedMinor);
+        // this figure is of the bills of a month, on the server too: of what the studio sold, its memberships
+        expect(summary.invoicedMinor, count.membershipsMinor);
+        // how the customers pay, by the day their invoices were due: every invoice of the history, the rooms and the course
+        final paying = await studio
+            .read(customerKpiRepositoryProvider)
+            .quality(
+              demoStudioSpaceId,
+              fromMonth: yearMonth(from.year, from.month),
+              toMonth: yearMonth(until.year, until.month),
+            );
+        final monthEnd = DateTime(until.year, until.month + 1, 0);
+        final due = facts.invoices.where((i) {
+          final on = DateTime(i.issuedOn.year, i.issuedOn.month, i.issuedOn.day + demoStudioPaysWithin);
+          return !on.isBefore(from) && !on.isAfter(monthEnd);
+        });
+        final others = [
+          for (final i in await studio.read(invoicesProvider.future))
+            if (!i.number.startsWith('SBC-') && !i.issuedAt.isBefore(from) && i.issuedAt.isBefore(_next(monthEnd)))
+              i.totalCents,
+        ];
+        expect(
+          paying.cohorts.values.fold<int>(0, (sum, c) => sum + c.minor!),
+          due.fold(others.fold(0, (sum, cents) => sum + cents), (sum, i) => sum + i.totalMinor),
+        );
       });
     }
 
     test('the page of its analysis shows last month as the facts have it', () async {
       final studio = await _studioOf(fixture);
       final count = facts.count(from: DateTime(2026, 4), until: DateTime(2026, 4, 30));
-      for (final (id, minor) in [
-        ('finance.invoiced', count.invoicedMinor),
-        ('finance.collected', count.receivedMinor),
-      ]) {
-        final keep = studio.listen(
-          biModuleResultProvider(demoStudioSpaceId, id, const BiQueryContext(period: BiPeriodRef.relative(-1))),
-          (_, _) {},
-        );
-        addTearDown(keep.close);
-        final r = await studio.read(
-          biModuleResultProvider(demoStudioSpaceId, id, const BiQueryContext(period: BiPeriodRef.relative(-1))).future,
-        );
-        expect(r.total.current.numerator, minor, reason: id);
-      }
+      final collected = biModuleResultProvider(
+        demoStudioSpaceId,
+        'finance.collected',
+        const BiQueryContext(period: BiPeriodRef.relative(-1)),
+      );
+      final keep = studio.listen(collected, (_, _) {});
+      addTearDown(keep.close);
+      final shown = await studio.read(collected.future);
+      expect(count.receivedMinor, greaterThan(0));
+      expect(shown.total.current.numerator, count.receivedMinor);
     });
 
     test('each customer finds their own sums on their page', () async {
@@ -531,6 +550,24 @@ void main() {
         final statement = await studio.read(customerStatementReaderProvider).read(demoStudioSpaceId, c.id, now);
         expect(statement.currencies.fold(0, (sum, s) => sum + s.stillDueCents), open + others, reason: c.name);
         expect(statement.currencies.fold(0, (sum, s) => sum + s.unappliedCents), 0, reason: c.name);
+      }
+    });
+
+    test('what its customers bought once leaves their month to be billed', () async {
+      final studio = await _studioOf(fixture);
+      for (final i in await listed(studio)) {
+        final sale = facts.invoices.singleWhere((f) => f.number == i.number).sale;
+        expect(i.period != null, sale.kind == DemoStudioSaleKind.membership, reason: i.number);
+      }
+      for (final period in ['2026-04', '2026-05']) {
+        final proposed = await studio
+            .read(invoiceQueriesProvider)
+            .previewMonth(
+              workspaceId: demoStudioSpaceId,
+              period: period,
+              memberIds: [for (final c in facts.customers) c.id],
+            );
+        expect(proposed.bills, isEmpty, reason: 'nothing they bought or paid is billed a second time in $period');
       }
     });
 
