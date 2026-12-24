@@ -1,20 +1,20 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- A teacher reads the operational record of a customer they teach: they led the appointment when it was booked, or were put
--- there by somebody else. session_teacher_placements holds who put the teacher of an appointment there, and when; the
+-- there by somebody else; a move to another teacher is no booking with them. session_teacher_placements holds who put the teacher of an appointment there, and when; the
 -- server's functions alone read it. An appointment has one leader (978: appointment_one_leader), so there is no co-teacher here.
 -- Rolled back.
 begin;
-select plan(45);
+select plan(64);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00546620' || lpad(n::text, 4, '0'))::uuid;
 $$;
--- the day of the appointments: three days from now, on the business's calendar
+-- the day of the appointments: three days from now, on the business's calendar; an hour past 24 is on the next day
 create function pg_temp.d() returns date language sql stable as $$
   select (now() at time zone 'Europe/Paris')::date + 3
 $$;
 create function pg_temp.at(p_hour int) returns timestamptz language sql stable as $$
-  select (pg_temp.d() + make_time(p_hour, 0, 0)) at time zone 'Europe/Paris'
+  select (pg_temp.d() + make_interval(hours => p_hour)) at time zone 'Europe/Paris'
 $$;
 -- [p_sql] as person n (nobody signed in for null): its value, or the refusal's state and reason
 create function pg_temp.run_as(n int, p_sql text) returns text language plpgsql as $f$
@@ -44,54 +44,77 @@ begin
 end $f$;
 -- person [p_by] books customer c with a practitioner at an hour of the day; the state of the booking. Request and hour are
 -- the customer's own, so that every appointment is found by its customer.
-create function pg_temp.book(c int, p_practitioner int, p_hour int, p_by int default null) returns text language sql as $f$
+create function pg_temp.book(c int, p_practitioner int, p_hour int, p_by int default null, p_req int default null) returns text language sql as $f$
   select x::jsonb ->> 'state' from (select pg_temp.run_as(coalesce(p_by, c), format(
-    'select public.book_appointment_once(%L, %L, %L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(900 + c), pg_temp.u(301),
+    'select public.book_appointment_once(%L, %L, %L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(coalesce(p_req, 900 + c)), pg_temp.u(301),
     pg_temp.u(p_practitioner), pg_temp.at(p_hour), pg_temp.u(200 + c))) x) y
 $f$;
 -- the appointment customer c has now
 create function pg_temp.session_of(c int) returns uuid language sql stable as $f$
   select b.session_id from public.session_bookings b where b.member_id = pg_temp.u(200 + c) and b.state <> 'cancelled'
 $f$;
--- person n hands the appointment of customer c to a practitioner: who gives it then, or the refusal
+-- An hour passes: all that was asked, booked and placed so far is an hour older. One transaction has one time, and what is
+-- asked here is what came first.
+create function pg_temp.an_hour_passes() returns void language plpgsql as $f$
+declare v_t text;
+begin
+  foreach v_t in array array['sessions', 'session_bookings', 'session_requests'] loop
+    execute format('alter table public.%I disable trigger user', v_t);
+    execute format('update public.%I set created_datetime = created_datetime - interval ''1 hour'' where workspace_id = %L', v_t, pg_temp.u(101));
+    execute format('alter table public.%I enable trigger user', v_t);
+  end loop;
+  update public.session_teacher_placements set placed_at = placed_at - interval '1 hour' where workspace_id = pg_temp.u(101);
+end $f$;
+-- An hour later, person n hands the appointment of customer c to a practitioner: who gives it then, or the refusal
 create function pg_temp.hand(n int, p_req int, c int, p_practitioner uuid) returns text language plpgsql as $f$
 declare v text;
 begin
+  perform pg_temp.an_hour_passes();
   v := pg_temp.run_as(n, format('select public.appointment_reassign_v1(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(p_req),
                                 pg_temp.session_of(c), p_practitioner));
   if v like 'ERR%' then return v; end if;
   return (select p.display_name from public.sessions s join public.session_practitioners p on p.id = s.practitioner_id
            where s.id = pg_temp.session_of(c));
 end $f$;
--- An hour passes: all that was booked and placed so far is an hour older. One transaction has one time, and what is asked
--- here is what came first.
-create function pg_temp.an_hour_passes() returns void language plpgsql as $f$
+-- An hour later, person n moves the appointment of customer c to a practitioner and an hour: who gives it then, or the refusal
+create function pg_temp.move(n int, p_req int, c int, p_practitioner int, p_hour int) returns text language plpgsql as $f$
+declare v text;
+begin
+  perform pg_temp.an_hour_passes();
+  v := pg_temp.run_as(n, format('select public.reschedule_appointment_once(%L, %L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(p_req),
+    (select b.id from public.session_bookings b where b.member_id = pg_temp.u(200 + c) and b.state = 'booked'), pg_temp.u(p_practitioner),
+    pg_temp.at(p_hour)));
+  if v like 'ERR%' then return v; end if;
+  return (select p.display_name from public.session_practitioners p where p.id = (v::jsonb ->> 'practitioner_id')::uuid);
+end $f$;
+-- the customer of an appointment comes and checks in with their own account
+create function pg_temp.attends(c int) returns void language plpgsql as $f$
 begin
   alter table public.session_bookings disable trigger user;
-  update public.session_bookings set created_datetime = created_datetime - interval '1 hour' where workspace_id = pg_temp.u(101);
+  update public.session_bookings set state = 'attended', checked_in_at = now(), checked_in_by = pg_temp.u(200 + c), checked_in_via = 'me'
+   where member_id = pg_temp.u(200 + c) and state = 'booked';
   alter table public.session_bookings enable trigger user;
-  if to_regclass('public.session_teacher_placements') is not null then
-    execute format('update public.session_teacher_placements set placed_at = placed_at - interval ''1 hour'' where workspace_id = %L', pg_temp.u(101));
-  end if;
 end $f$;
 -- who stands as the teacher of customer c's appointment, and who put them there
 create function pg_temp.placed(c int) returns text language plpgsql as $f$
 declare v text;
 begin
-  execute format('select string_agg(p.display_name || '' by '' || coalesce(right(t.placed_by::text, 2)::int::text, ''the system''), '', '')
+  execute format('select string_agg(p.display_name || '' by '' || coalesce(right(t.placed_by::text, 2)::int::text, ''nobody known'')
+      || case when t.taken_over then '', taken over'' else '''' end, ''; '')
     from public.session_teacher_placements t join public.session_practitioners p on p.id = t.practitioner_id
    where t.session_id = %L', pg_temp.session_of(c)) into v;
   return coalesce(v, 'nobody');
-exception when undefined_table then
-  return 'no table';
+exception when undefined_column then
+  return 'not said';
 end $f$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
 -- 1 the owner; 2 Rita and 9 Nils, managers who may read records and administer none; 3 Sam, a manager at the desk;
--- 8 Ana, a teacher; 4 Clara, 5 Bea, 6 Dan, 7 Eva, 10 Fay, 11 Gil, 12 Hal, customers
+-- 8 Ana, a teacher; 4 Clara, 5 Bea, 6 Dan, 7 Eva, 10 Fay, 11 Gil, 12 Hal, 13 Ivy, 14 Jon, 15 Kim, 16 Leo, 17 Max, 18 Noa,
+-- 19 Ola and 20 Pam, customers
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'reads5466-' || n || '@example.test',
-       '', now(), now(), now() from generate_series(1, 12) n;
+       '', now(), now(), now() from generate_series(1, 20) n;
 insert into public.profiles (id, display_name) values (pg_temp.u(9), 'Nils')
 on conflict (id) do update set display_name = excluded.display_name;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
@@ -100,7 +123,7 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
    '{"member": ["makeReservations", "readClientRecords"], "admin": ["manageServices", "readClientRecords"]}');
 update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.u(101);
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
-select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n in (2, 3, 9), 'active', '2026-01-01' from generate_series(1, 12) n;
+select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n in (2, 3, 9), 'active', '2026-01-01' from generate_series(1, 20) n;
 insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery,
                              session_step_minutes) values
   (pg_temp.u(301), pg_temp.u(101), 'Consultation', 0, 60, 'appointment', 1, 'online', 60);
@@ -109,7 +132,8 @@ insert into public.session_practitioners (id, workspace_id, display_name, member
 insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) values
   (pg_temp.u(101), pg_temp.u(501), pg_temp.u(301)), (pg_temp.u(101), pg_temp.u(502), pg_temp.u(301));
 insert into public.session_practitioner_hours (workspace_id, practitioner_id, weekday, starts, ends, available)
-select pg_temp.u(101), pg_temp.u(p), extract(isodow from pg_temp.d())::int, '08:00', '20:00', true from unnest(array[501, 502]) p;
+select pg_temp.u(101), pg_temp.u(p), extract(isodow from pg_temp.d() + i)::int, '08:00', '20:00', true
+  from unnest(array[501, 502]) p, generate_series(0, 1) i;
 
 select is(concat_ws(' ', pg_temp.book(4, 502, 9), pg_temp.book(5, 501, 10), pg_temp.book(6, 501, 11), pg_temp.book(7, 501, 12),
                     pg_temp.book(10, 501, 13), pg_temp.book(11, 502, 14), pg_temp.book(12, 502, 15, 2)),
@@ -121,14 +145,6 @@ select is(pg_temp.way(2, 4), 'appointment_upcoming', 'Rita led Clara''s appointm
 select is(pg_temp.placed(4), 'Rita by 4', 'the booking put her there');
 select is(pg_temp.way(8, 4), null, 'Ana does not teach Clara and does not read');
 select is(pg_temp.way(2, 12), null, 'the booking counts as before: one Rita made herself opens nothing');
--- the customer of an appointment comes and checks in with their own account
-create function pg_temp.attends(c int) returns void language plpgsql as $f$
-begin
-  alter table public.session_bookings disable trigger user;
-  update public.session_bookings set state = 'attended', checked_in_at = now(), checked_in_by = pg_temp.u(200 + c), checked_in_via = 'me'
-   where member_id = pg_temp.u(200 + c) and state = 'booked';
-  alter table public.session_bookings enable trigger user;
-end $f$;
 do $$ begin perform pg_temp.attends(12); end $$;
 select is(pg_temp.way(2, 12), 'appointment_upcoming', 'Hal attended with his own check-in: she led it when it was booked and reads');
 
@@ -174,11 +190,48 @@ select is(pg_temp.placed(4) || ' ' || coalesce(pg_temp.way(2, 4), 'null'), 'Rita
           'she stands there as before and reads');
 
 -- ── moved to another time ──
-select is((pg_temp.run_as(11, format('select public.reschedule_appointment_once(%L, %L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(931),
-            (select id from public.session_bookings where member_id = pg_temp.u(211)), pg_temp.u(502), pg_temp.at(16)))::jsonb ->> 'state'),
-          'booked', 'Gil moves his appointment to 16:00');
+select is(pg_temp.move(11, 931, 11, 502, 16), 'Rita', 'Gil moves his appointment to 16:00');
 select is(pg_temp.way(2, 11), 'appointment_upcoming', 'Rita led it when it was booked and leads it at its new time: she reads');
 select is(pg_temp.placed(11), 'Rita by 11', 'and stands there by his booking');
+
+select is(concat_ws(' ', pg_temp.book(13, 501, 33), pg_temp.book(14, 501, 34), pg_temp.book(15, 501, 35), pg_temp.book(16, 502, 36),
+                    pg_temp.book(17, 501, 38), pg_temp.book(18, 501, 40), pg_temp.book(19, 501, 42), pg_temp.book(20, 501, 43)),
+          'booked booked booked booked booked booked booked booked', 'eight more customers book themselves, Leo with Rita, the others with Ana');
+select is(pg_temp.move(2, 951, 13, 502, 33), 'Rita', 'Rita moves Ivy''s appointment with Ana to herself');
+do $$ begin perform pg_temp.attends(13); end $$;
+select is(pg_temp.way(2, 13), null, 'Ivy comes and checks in herself: Rita taught her and was not booked, she does not read');
+select is(pg_temp.placed(13), 'Rita by 2, taken over', 'the move says so');
+select is(pg_temp.move(3, 952, 14, 502, 34) || ' ' || coalesce(pg_temp.way(2, 14), 'null'), 'Rita appointment_upcoming',
+          'Sam moves Jon''s to Rita: she was put there by somebody else and reads');
+select is(pg_temp.move(15, 953, 15, 502, 35) || ' ' || coalesce(pg_temp.way(2, 15), 'null'), 'Rita appointment_upcoming',
+          'Kim moves her own to Rita: she reads');
+select is(pg_temp.move(2, 954, 16, 502, 37) || ' ' || coalesce(pg_temp.way(2, 16), 'null'), 'Rita null',
+          'Rita moves Leo''s and keeps it: the new booking is her own and opens nothing yet');
+do $$ begin perform pg_temp.attends(16); end $$;
+select is(pg_temp.way(2, 16) || ' ' || pg_temp.placed(16), 'appointment_upcoming Rita by 2',
+          'Leo comes and checks in himself: she led it when he booked it and reads');
+select is(pg_temp.hand(2, 955, 17, pg_temp.u(502)) || ' ' || pg_temp.move(2, 956, 17, 502, 39), 'Rita Rita',
+          'Rita takes over Max''s appointment, then moves it');
+do $$ begin perform pg_temp.attends(17); end $$;
+select is(coalesce(pg_temp.way(2, 17), 'null') || ' ' || pg_temp.placed(17), 'null Rita by 2, taken over', 'she stands there as before the move and does not read');
+select is(pg_temp.move(2, 957, 18, 502, 40) || ' ' || pg_temp.move(2, 958, 18, 502, 41), 'Rita Rita', 'Rita moves Noa''s to herself, and once more');
+do $$ begin perform pg_temp.attends(18); end $$;
+select is(coalesce(pg_temp.way(2, 18), 'null') || ' ' || pg_temp.placed(18), 'null Rita by 2, taken over', 'the second move changes nothing in it');
+
+-- ── cancelled with one teacher, booked with another ──
+do $$ begin perform pg_temp.an_hour_passes(); end $$;
+select isnt(left(pg_temp.run_as(2, format('select public.cancel_session_booking(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(959),
+    (select id from public.session_bookings where member_id = pg_temp.u(219)))), 3), 'ERR', 'Rita cancels Ola''s appointment with Ana');
+select is(pg_temp.book(19, 502, 42, 2, 960) || ' ' || coalesce(pg_temp.way(2, 19), 'null'), 'booked null',
+          'she books Ola anew with herself: a booking of her own opens nothing');
+do $$ begin perform pg_temp.attends(19); end $$;
+select is(pg_temp.way(2, 19), 'appointment_upcoming', 'the customer came and somebody else checked them in: she taught them and reads');
+
+-- ── a teacher nobody is known to have put there ──
+do $$ begin perform pg_temp.an_hour_passes(); end $$;
+update public.sessions set practitioner_id = pg_temp.u(502) where id = pg_temp.session_of(20);
+select is(coalesce(pg_temp.way(2, 20), 'null') || ' ' || pg_temp.placed(20), 'null Rita by nobody known',
+          'Rita stands on Pam''s appointment after it was booked, and nobody is known to have put her there: she does not read');
 
 -- ── a manager who gives their first class ──
 select is(pg_temp.way(9, 7), null, 'Nils is no practitioner and reads nothing');
@@ -221,15 +274,66 @@ delete from public.sessions where id = pg_temp.u(701);
 select is((select count(*)::int from public.session_teacher_placements where session_id = pg_temp.u(701)), 0, 'which goes with it');
 
 -- ── the appointments there were before the table ──
--- the statement of 1362 that fills the table, on appointments whose leaders were last changed by Sam, Rita and nobody signed in
+-- Sam names Nils for the appointment he took over: a request that places nobody
+select is(pg_temp.hand(3, 961, 7, pg_temp.nils()), 'Nils', 'Sam names Nils for Eva''s appointment, which he has already');
 create temp table stamps as select id, modified_datetime, modified_by_user from public.session_leaders where workspace_id = pg_temp.u(101);
-delete from public.session_teacher_placements where workspace_id = pg_temp.u(101);
+-- who stands where, by whom, taken over or not, and whether later than the session was made
+create function pg_temp.standing() returns setof text language sql as $f$
+  select concat_ws(' ', right(b.member_id::text, 2), b.state, p.display_name, 'by', coalesce(right(t.placed_by::text, 2), 'nobody known'),
+                   case when t.taken_over then 'taken over' end, case when t.placed_at > b.created_datetime then 'later' end)
+    from public.session_teacher_placements t join public.session_practitioners p on p.id = t.practitioner_id
+    join public.session_bookings b on b.session_id = t.session_id where t.workspace_id = pg_temp.u(101)
+$f$;
+create temp table written as select * from pg_temp.standing() x(line);
+delete from public.session_teacher_placements;
+-- the statements of 1362 that fill the table
+with named as (
+  -- each request that named the teacher of an appointment: its booking or its move, then every reassignment
+  select r.operation, (r.outcome ->> 'session_id')::uuid as session_id, (r.outcome ->> 'practitioner_id')::uuid as practitioner_id,
+         r.created_by_user, r.created_datetime,
+         lag(r.outcome ->> 'practitioner_id') over (partition by r.outcome ->> 'session_id' order by r.created_datetime) as before
+    from public.session_requests r
+   where r.operation in ('book', 'reassign') and r.outcome ? 'session_id' and r.outcome ? 'practitioner_id'
+), placed as (
+  -- a request that named the teacher who stood there already placed nobody
+  select distinct on (n.session_id) n.* from named n
+   where n.practitioner_id::text is distinct from n.before order by n.session_id, n.created_datetime desc
+)
 insert into public.session_teacher_placements (workspace_id, session_id, practitioner_id, placed_by, placed_at)
-select l.workspace_id, l.session_id, l.practitioner_id, l.modified_by_user, l.modified_datetime
-  from public.session_leaders l join public.sessions s on s.id = l.session_id
- where s.origin = 'appointment' and l.role = 'teacher' and l.workspace_id = pg_temp.u(101);
-select is(concat_ws(', ', pg_temp.placed(5), pg_temp.placed(7), pg_temp.placed(10)), 'Rita by 3, Nils by 9, Nils by 3',
-          'each stands there by whoever changed it last');
+select l.workspace_id, l.session_id, l.practitioner_id,
+       case when p.session_id is null then s.created_by_user
+            when p.practitioner_id <> l.practitioner_id then null
+            when p.operation = 'book' then s.created_by_user else p.created_by_user end,
+       case when p.session_id is null then s.created_datetime
+            when p.practitioner_id <> l.practitioner_id then l.modified_datetime
+            when p.operation = 'book' then s.created_datetime else p.created_datetime end
+  from public.session_leaders l
+  join public.sessions s on s.id = l.session_id
+  left join placed p on p.session_id = l.session_id
+ where s.origin = 'appointment' and l.role = 'teacher';
+do $do$
+declare r record;
+begin
+  -- the moves in their order: what one says of a teacher is asked by the next
+  for r in
+    select (q.outcome ->> 'moved_from')::uuid as booking_id, s.id as session_id
+      from public.session_requests q
+      join public.sessions s on s.id = (q.outcome ->> 'session_id')::uuid and s.origin = 'appointment'
+      join public.session_teacher_placements t on t.session_id = s.id and t.placed_at = s.created_datetime
+     where q.operation = 'book' and q.outcome ? 'moved_from'
+     order by q.created_datetime
+  loop
+    perform public.session_teacher_moved(r.booking_id, r.session_id);
+  end loop;
+end;
+$do$;
+select results_eq('select * from pg_temp.standing() order by 1', 'select line from written order by 1',
+          'the requests say of every appointment what was written when it happened');
+select is(concat_ws('; ', pg_temp.placed(4), pg_temp.placed(5), pg_temp.placed(7), pg_temp.placed(17), pg_temp.placed(20)),
+          'Rita by 4; Rita by 3; Nils by 9; Rita by 2, taken over; Rita by nobody known',
+          'an engagement, or a request naming who stands there already, is no placing');
+select is(concat_ws(' ', pg_temp.way(2, 4), pg_temp.way(2, 5), pg_temp.way(2, 20), pg_temp.way(9, 7)), 'appointment_upcoming appointment_upcoming',
+          'who was booked or put there by a colleague keeps reading');
 select is((select count(*)::int from public.session_leaders l join stamps t using (id)
             where (l.modified_datetime, l.modified_by_user) is distinct from (t.modified_datetime, t.modified_by_user)), 0,
           'and the leaders keep their stamps');
