@@ -171,16 +171,30 @@ class RecorderStore implements RecordingSink {
     );
   }
 
-  /// Deletes recordings older than the retention period. Returns how
-  /// many went.
+  /// Deletes recordings older than the retention period, once after the
+  /// start of the app. Returns how many went. Only one that was read, with
+  /// a date that is past, goes: a file that could not be read just now may
+  /// be a good recording of today, so it stays until its owner deletes it.
+  /// One that cannot be deleted does not keep the others.
   Future<int> purgeExpired() async {
     final cutoff = _clock.now().subtract(limits.retention);
     var purged = 0;
     for (final stored in await list()) {
       final created = stored.createdAt;
-      if (created == null || created.isBefore(cutoff)) {
+      if (stored.status == StoredStatus.unreadable ||
+          created == null ||
+          !created.isBefore(cutoff)) {
+        continue;
+      }
+      try {
         await _backend.delete(_key(stored.id));
         purged++;
+      } on Object catch (e, st) {
+        TraceLogger.instance.warn(
+          'recorder',
+          'an expired recording was not deleted (${e.runtimeType})',
+          stackTrace: st,
+        );
       }
     }
     return purged;

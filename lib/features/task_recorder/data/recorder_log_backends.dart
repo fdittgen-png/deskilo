@@ -82,52 +82,117 @@ class FileRecorderLogBackend implements RecorderLogBackend {
   }
 }
 
-/// One shared_preferences string per recording (the browser's local
-/// storage). Only what the page itself can keep: it is lost with the
-/// site data, and it is never sent.
+/// The browser's local storage. Only what the page itself can keep: it is
+/// lost with the site data, and it is never sent.
+///
+/// A log is its first line under the key of the recording and every further
+/// append under a key of its own, `<recording>/<number>`, so a long
+/// recording costs no more for its next step than a short one. A log written
+/// before that is one value under the recording's key: it reads the same and
+/// goes on with numbered steps.
 class PrefsRecorderLogBackend implements RecorderLogBackend {
   PrefsRecorderLogBackend({Future<SharedPreferences>? prefs})
     : _prefs = prefs ?? SharedPreferences.getInstance();
 
   final Future<SharedPreferences> _prefs;
 
+  /// The number of the last further append of each log written since the page
+  /// was opened, so the storage is not searched for every step.
+  final Map<String, int> _last = {};
+
   static const _prefix = 'task_recorder.';
 
-  @override
-  Future<void> append(String key, String text) async {
-    final prefs = await _prefs;
-    final ok = await prefs.setString(
-      '$_prefix$key',
-      '${prefs.getString('$_prefix$key') ?? ''}$text',
-    );
-    if (!ok) throw const FileSystemException('local storage refused a write');
+  /// The storage key of the further append [number] of [key].
+  static String _partKey(String key, int number) => '$_prefix$key/$number';
+
+  /// The numbers under which further appends of [key] are kept, in order.
+  static List<int> _parts(SharedPreferences prefs, String key) {
+    final start = '$_prefix$key/';
+    return [
+      for (final k in prefs.getKeys())
+        if (k.startsWith(start)) ?int.tryParse(k.substring(start.length)),
+    ]..sort();
   }
 
-  @override
-  Future<void> replace(String key, String text) async {
-    final prefs = await _prefs;
+  /// Writes one value, or throws. setString changes its memory cache before
+  /// persistence completes, so after a failure the cache is read again.
+  static Future<void> _set(
+    SharedPreferences prefs,
+    String key,
+    String text,
+  ) async {
     try {
-      if (!await prefs.setString('$_prefix$key', text)) {
+      if (!await prefs.setString(key, text)) {
         throw const FileSystemException('local storage refused a write');
       }
     } on Object {
-      // setString changes its memory cache before persistence completes.
       await prefs.reload();
       rethrow;
     }
   }
 
   @override
-  Future<String?> read(String key) async =>
-      (await _prefs).getString('$_prefix$key');
+  Future<void> append(String key, String text) async {
+    final prefs = await _prefs;
+    if (!prefs.containsKey('$_prefix$key')) {
+      return _set(prefs, '$_prefix$key', text);
+    }
+    final next = (_last[key] ?? _parts(prefs, key).lastOrNull ?? 0) + 1;
+    await _set(prefs, _partKey(key, next), text);
+    _last[key] = next;
+  }
+
+  @override
+  Future<void> replace(String key, String text) async {
+    final prefs = await _prefs;
+    await _set(prefs, '$_prefix$key', text);
+    await _removeParts(prefs, key);
+  }
+
+  /// The log up to the first missing step: what stands after a gap would
+  /// otherwise read as if it had followed.
+  @override
+  Future<String?> read(String key) async {
+    final prefs = await _prefs;
+    final first = prefs.getString('$_prefix$key');
+    if (first == null) return null;
+    final log = StringBuffer(first);
+    for (var i = 1; ; i++) {
+      final part = prefs.getString(_partKey(key, i));
+      if (part == null) return log.toString();
+      log.write(part);
+    }
+  }
 
   @override
   Future<List<String>> keys(String prefix) async => [
     for (final k in (await _prefs).getKeys())
-      if (k.startsWith('$_prefix$prefix')) k.substring(_prefix.length),
+      if (k.startsWith('$_prefix$prefix') && !k.contains('/'))
+        k.substring(_prefix.length),
   ]..sort();
 
+  /// Deletes the whole log. The first line goes last: a deletion that stops
+  /// half way leaves a recording that is still listed.
   @override
-  Future<void> delete(String key) async =>
-      (await _prefs).remove('$_prefix$key');
+  Future<void> delete(String key) async {
+    final prefs = await _prefs;
+    await _removeParts(prefs, key);
+    await _remove(prefs, '$_prefix$key');
+  }
+
+  /// Deletes the further appends of [key], the last one first.
+  Future<void> _removeParts(SharedPreferences prefs, String key) async {
+    for (final number in _parts(prefs, key).reversed) {
+      await _remove(prefs, _partKey(key, number));
+    }
+    _last.remove(key);
+  }
+
+  /// Deletes one value, or throws: a person who deletes something is told
+  /// when it is still there.
+  static Future<void> _remove(SharedPreferences prefs, String key) async {
+    if (!await prefs.remove(key)) {
+      throw const FileSystemException('local storage refused a deletion');
+    }
+  }
 }

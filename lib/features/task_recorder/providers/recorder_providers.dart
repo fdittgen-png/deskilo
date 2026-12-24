@@ -16,11 +16,12 @@ import 'package:deskilo_task_recording/recording_sink.dart';
 import 'package:deskilo_task_recording/task_recording.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kIsWeb;
-import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show FutureProvider, Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/backend/backend_settings.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/recorder_controller.dart';
@@ -135,12 +136,30 @@ Stream<RecorderStatus> recorderStatus(Ref ref) async* {
   yield* controller.changes;
 }
 
-/// This account's recordings on this device, newest first.
+/// Takes this account's expired recordings away, once after each start of the
+/// app and again when another account signs in, and answers how many went. The
+/// root of the app listens to it: a page that lists the recordings never
+/// deletes. A storage that fails now is asked at the next start.
+final expiredRecordingsGoneProvider = FutureProvider<int>((ref) async {
+  final store = ref.watch(recorderStoreProvider);
+  if (store == null) return 0;
+  try {
+    return await store.purgeExpired();
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn(
+      'recorder',
+      'expired recordings stay for now (${e.runtimeType})',
+      stackTrace: st,
+    );
+    return 0;
+  }
+});
+
+/// This account's recordings on this device, newest first. It only reads.
 @riverpod
 Future<List<StoredRecording>> myRecordings(Ref ref) async {
   final store = ref.watch(recorderStoreProvider);
   if (store == null) return const <StoredRecording>[];
-  await store.purgeExpired();
   return store.list();
 }
 
