@@ -22,10 +22,13 @@ sealed class ClassEntry {
 
 /// A class, and the position in the draft of the change that made it so; null for one as published.
 final class GivenClass extends ClassEntry {
-  const GivenClass(this.session, {this.position});
+  const GivenClass(this.session, {this.position, this.online = false});
 
   final PlannedSession session;
   final int? position;
+
+  /// Whether its service is given online, so that no room is missing where it has none.
+  final bool online;
 }
 
 /// A room reserved for somebody.
@@ -63,6 +66,7 @@ class ClassEntries {
     required this.now,
     required this.timetable,
     required this.editable,
+    required this.onlineServices,
   });
 
   final AppLocalizations l10n;
@@ -80,12 +84,18 @@ class ClassEntries {
   /// Whether any may be: the timetable and the draft are read.
   final bool editable;
 
+  /// The services given online: a class of one of them has no room, any other without one still waits for it.
+  final Set<String> onlineServices;
+
+  bool _online(PlannedSession session) => onlineServices.contains(session.serviceId);
+
   PlanColumnSource? get _source => rows == null ? null : PlanColumnSource.of(rows);
   bool get _byRoom => _source == PlanColumnSource.rooms;
   bool get _byPractitioner => _source == PlanColumnSource.practitioners;
 
-  String _roomName(String? id) =>
-      id == null ? l10n.sessionPlannerOnline : rooms.where((room) => room.id == id).firstOrNull?.name ?? '';
+  String _roomName(PlannedSession session) => session.roomId == null
+      ? withoutRoomText(l10n, online: _online(session))
+      : rooms.where((room) => room.id == session.roomId).firstOrNull?.name ?? '';
 
   List<BoardItem<ClassEntry>> of({
     required List<ClassAhead> ahead,
@@ -102,7 +112,7 @@ class ClassEntries {
 
   BoardItem<ClassEntry> _given(ClassAhead ahead) {
     final (:session, :position) = ahead;
-    final off = session.state.isOff, room = _roomName(session.roomId);
+    final off = session.state.isOff, room = _roomName(session);
     return BoardItem(
       id: session.id,
       title: session.serviceName,
@@ -120,9 +130,9 @@ class ClassEntries {
       placement: Placement(
         start: session.startsAt,
         end: session.endsAt,
-        resourceId: classRowOf(_source, roomId: session.roomId, practitionerId: session.practitionerId),
+        resourceId: _rowOf(session, _source),
       ),
-      data: GivenClass(session, position: position),
+      data: GivenClass(session, position: position, online: _online(session)),
       status: off
           ? ItemStatus.cancelled
           : position == null
@@ -134,12 +144,21 @@ class ClassEntries {
         serviceId: session.serviceId,
         practitionerId: session.practitionerId,
         roomId: session.roomId,
+        online: _online(session),
       ),
       acts: editable && !off && isDateOfTimetable(ahead, timetable) && session.startsAt.isAfter(now)
           ? const {ItemAct.move, ItemAct.reassign, ItemAct.remove}
           : const {},
     );
   }
+
+  /// The row [session] stands in while the rows are [source].
+  String? _rowOf(PlannedSession session, PlanColumnSource? source) => classRowOf(
+    source,
+    roomId: session.roomId,
+    online: _online(session),
+    practitionerId: session.practitionerId,
+  );
 
   BoardItem<ClassEntry> _held(RoomHold hold) => BoardItem(
     id: 'hold-${hold.key}',
@@ -171,7 +190,7 @@ class ClassEntries {
       practitioners: practitioners,
       named: [
         for (final (:session, position: _) in ahead)
-          classRowOf(source, roomId: session.roomId, practitionerId: session.practitionerId),
+          _rowOf(session, source),
       ],
     ),
     null => const [],

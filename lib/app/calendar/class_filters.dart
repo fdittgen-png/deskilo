@@ -17,7 +17,7 @@ class ClassFilter {
   final String? serviceId;
   final String? practitionerId;
 
-  /// A room, or [onlineRow].
+  /// A room, [onlineRow] or [noRoomRow].
   final String? roomId;
 
   ClassFilter withService(String? id) => ClassFilter(serviceId: id, practitionerId: practitionerId, roomId: roomId);
@@ -25,11 +25,11 @@ class ClassFilter {
   ClassFilter withRoom(String? id) => ClassFilter(serviceId: serviceId, practitionerId: practitionerId, roomId: id);
 
   bool keeps(ClassEntry entry) => switch (entry) {
-    GivenClass(:final session) =>
+    GivenClass(:final session, :final online) =>
       _is(serviceId, session.serviceId) &&
           // whoever leads it, not only its teacher
           (practitionerId == null || session.leaderIds.contains(practitionerId)) &&
-          _is(roomId, session.roomId ?? onlineRow),
+          _is(roomId, roomRowOf(session.roomId, online: online)),
     // a room taken is no class: it stays while no class is asked for
     HeldRoom(:final hold) =>
       serviceId == null && _is(practitionerId, hold.details?.practitionerId) && _is(roomId, hold.roomId),
@@ -77,7 +77,7 @@ List<BoardFilterChoice<ClassFilter>> classChoices(
     {
       for (final room in rooms)
         if (!room.retired) room.id: room.name,
-      onlineRow: l10n.sessionPlannerOnline,
+      for (final row in const [noRoomRow, onlineRow]) row: withoutRoomText(l10n, online: row == onlineRow),
     },
     chosen: filter.roomId,
     choose: filter.withRoom,

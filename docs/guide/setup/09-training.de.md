@@ -196,7 +196,7 @@ Die Entscheidungen, denen Sie begegnen werden, haben Namen. Hier steht, was jede
 | Neubeginn der Nummerierung | Wie oft die Rechnungsnummer wieder von vorn beginnt. Das darf nicht häufiger sein als das auf der Rechnung gedruckte Datum. |
 | Umgebungspaar | Eine Testseite und eine echte Seite eines Space. |
 | Vorlage | Eine gespeicherte Einrichtung (Plan, Regeln, Tarife, Rollen), die Sie auf einen neuen Space anwenden können. Sie übernimmt nie Identität oder Zahlungsangaben. |
-| Bereitschaft | Die Checkliste oben in den Workspace-Einstellungen, die sagt, was fehlt, bevor Menschen buchen können und bevor die erste Rechnung ausgestellt wird. |
+| Bereitschaft | Die Checkliste in den Workspace-Einstellungen unter **Betrieb**, die sagt, was fehlt, bevor Menschen buchen können und bevor die erste Rechnung ausgestellt wird. |
 | Zurückgehalten | Eine Funktion, die an ist, aber auf eine andere wartet, die aus ist. |
 | Kiosk | Ein gemeinsamer Bildschirm an der Tür, an dem Mitglieder ein- und auschecken. |
 | Ausweis | Eine Karte oder ein Tag, den ein Mitglied zum Einchecken an einem Kiosk vorzeigt. |
@@ -239,7 +239,7 @@ Die gesamte Einrichtung auf einer Seite. *Umkehrbar* sagt Ihnen, ob Sie Ihre Mei
 
 | Schritt | Wo in der App | Wie lange | Umkehrbar? |
 |---|---|---|---|
-| 1. Land, Währung, Zeitzone, Sprache | [Workspace-Einstellungen](app:/workspace-settings) | 5 Minuten | Ja, bis zum ersten Dokument oder zur ersten Zahlung; danach sind Währung und Land gesperrt |
+| 1. Land, Währung, Zeitzone, Sprache | [Workspace-Einstellungen](app:/workspace-settings?section=general) | 5 Minuten | Ja, bis zum ersten Dokument oder zur ersten Zahlung; danach sind Währung und Land gesperrt |
 | 2. Grundriss | [Space-Editor](app:/editor) | 30 Minuten | Ja, bis zur ersten Reservierung; danach Objekt für Objekt bearbeiten |
 | 3. Öffnungsregeln | Verfügbarkeit | 10 Minuten | Ja |
 | 4. Funktionen | [Funktionen](app:/features) | 10 Minuten | Ja. Ausschalten stoppt die neue Nutzung und löscht nichts |

@@ -20,9 +20,6 @@ FakePartyLinkRepository demoPartyLinks(DemoFixture fixture, FakeSupplierReposito
 
 final _sessions = Expando<FakePartyLinkRepository>('party links');
 
-/// How many days before the Demo's day the Atelier asked Kessler Conseil, and how many days later it confirmed.
-const _askedDaysAgo = 40, _answeredAfterDays = 1;
-
 /// The practice's teacher Bruno Kessler and his workshop: Tuesdays from 14:00, two hours, over the last two months.
 const _kesslerTeacherId = 'demo-practitioner-kessler', _workshop = 'Workshop', _workshopHour = 14, _workshopHours = 2;
 
@@ -32,7 +29,7 @@ FakePartyLinkRepository _seed(DemoFixture fixture, FakeSupplierRepository suppli
       [for (final p in demoSessionPractitioners.values.expand((all) => all)) if (p.id == id) p.displayName]
           .firstOrNull ??
       [for (final s in suppliers.suppliers) if (s.id == id) s.name].firstOrNull;
-  final asked = fixture.seededAt.subtract(const Duration(days: _askedDaysAgo));
+  final asked = fixture.seededAt.subtract(const Duration(days: demoPairAskedDaysAgo));
   final today = fixture.seededAt;
   return FakePartyLinkRepository(
       businesses: demoBusinessNames(fixture),
@@ -65,7 +62,7 @@ FakePartyLinkRepository _seed(DemoFixture fixture, FakeSupplierRepository suppli
       kind: 'teacher',
       subjectId: _kesslerTeacherId,
       targetWorkspaceId: demoFreelancerSpaceId,
-      on: (asked: asked, decided: asked.add(const Duration(days: _answeredAfterDays))),
+      on: (asked: asked, decided: asked.add(const Duration(days: demoPairAnsweredAfterDays))),
       hoursShared: true,
     )
     ..seedConfirmed(
@@ -73,6 +70,6 @@ FakePartyLinkRepository _seed(DemoFixture fixture, FakeSupplierRepository suppli
       kind: 'supplier',
       subjectId: 'demo-supplier-mats',
       targetWorkspaceId: demoFreelancerSpaceId,
-      on: (asked: asked, decided: asked.add(const Duration(days: _answeredAfterDays))),
+      on: (asked: asked, decided: asked.add(const Duration(days: demoPairAnsweredAfterDays))),
     );
 }

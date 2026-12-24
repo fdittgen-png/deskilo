@@ -26,6 +26,7 @@ import 'session_course_refusal_words.dart';
 import 'session_fee_refusal_words.dart';
 import 'session_leader_refusal_words.dart';
 import 'session_room_refusal_words.dart';
+import 'session_timetable_refused_fields.dart';
 
 void registerSessionRefusals() {
   FeatureRefusals.register(_sessionWords);
@@ -262,6 +263,7 @@ String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _alreadyCopied => l10n.refusalSessionAlreadyCopied,
   _bookedUnknown => l10n.refusalSessionBookedUnknown,
   _ => _engagementWords(l10n, details) ??
+      firstClassRefusalWords(l10n, details) ??
       courseRuleWords(l10n, details) ??
       _dateWords(l10n, details) ??
       l10n.refusalSessionRule,

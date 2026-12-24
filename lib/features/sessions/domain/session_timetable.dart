@@ -12,6 +12,7 @@ import 'package:meta/meta.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../core/time/wall_instant.dart';
+import 'first_class.dart';
 import 'session_leaders.dart';
 import 'timetable_course.dart';
 
@@ -480,6 +481,9 @@ abstract interface class SessionTimetableRepository {
     String? id,
     int? expectedRevision,
   });
+
+  /// A class with its weekly entries in one write, or nothing of it; the same [requestId] again answers what was made.
+  Future<TimetableSaved> saveFirstClass(String workspaceId, FirstClass draft, {required String requestId});
 
   /// Who leads [entryId], and with [on] that date of it with its places; null from a server that knows the lead only.
   Future<EntryLeaders?> leadersOf(String workspaceId, String entryId, {DateTime? on});

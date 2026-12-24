@@ -192,7 +192,7 @@ class ClassEditing {
       minute: placement.allDay ? null : wall.minute,
       // a tap says when a class begins; how long it takes, the class knows itself
       minutes: placement.allDay || minutes == usualMinutes ? null : minutes,
-      roomId: rows == PlanColumnSource.rooms.wire && placement.resourceId != onlineRow ? placement.resourceId : null,
+      roomId: rows == PlanColumnSource.rooms.wire && isRoomRow(placement.resourceId) ? placement.resourceId : null,
       practitionerId: rows == PlanColumnSource.practitioners.wire ? placement.resourceId : null,
       until: null,
     );

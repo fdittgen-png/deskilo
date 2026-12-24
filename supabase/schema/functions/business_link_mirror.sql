@@ -59,18 +59,22 @@ begin
               where o.record_id = v_record and o.target_id <> p_other and o.state in ('requested', 'confirmed')) then
     return jsonb_build_object('state', 'not_made', 'reason', 'linked_elsewhere');
   end if;
+  -- only an admin confirms a link: the person who asked agrees for the asking business when they are one now
+  v_confirm := public.business_link_asker_agrees(p_asked_by, p_other);
   if v_new then
     v_card := public.business_card_of(p_other);
-    if p_kind = 'supplier' and exists (
+    -- a business that has not agreed yet is a name, as in link_new_record_by_code_v1
+    if not v_confirm then
+      v_card := jsonb_build_object('legal_name', v_card ->> 'legal_name', 'street', '', 'postal_code', '', 'city', '',
+                                   'country_code', '', 'vat_id', '', 'legal_id', '');
+    end if;
+    if p_kind = 'supplier' and v_confirm and exists (
          select 1 from public.suppliers s
           where s.workspace_id = p_mine and s.tax_id_kind = 'vat' and s.tax_identifier <> ''
             and s.tax_identifier = public.supplier_tax_identifier(v_card ->> 'vat_id') ->> 'value') then
       return jsonb_build_object('state', 'not_made', 'reason', 'tax_id_taken');
     end if;
   end if;
-  -- only an admin confirms a link: the person who asked agrees for the asking business when they are one now
-  v_confirm := exists (select 1 from public.members m
-                        where m.id = p_asked_by and m.workspace_id = p_other and m.status = 'active' and (m.is_admin or m.is_owner));
   -- the record and its link together, or neither
   begin
     if v_new and p_kind = 'supplier' then

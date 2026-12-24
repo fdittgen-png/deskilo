@@ -19,11 +19,13 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/billing_customer_commands.dart';
 import '../../domain/billing_customer.dart';
+import '../../domain/business_link.dart' show NewLinkedRecord;
 import '../../domain/sales_policy.dart';
 import '../customer_group_words.dart';
 import '../orders/partial_delivery_field.dart';
 import '../payment_method_labels.dart';
 import 'billing_party_fields.dart';
+import 'new_from_code.dart';
 
 /// Opens the editor. [existing] edits a customer (at the revision it was read);
 /// null creates one. [may] says what the sheet offers: `change` to save it; without that it
@@ -37,7 +39,7 @@ import 'billing_party_fields.dart';
 Future<bool> showBillingCustomerSheet(
   BuildContext context, {
   required BillingCustomerCommands commands,
-  required ({String id, String country}) business,
+  required ({String id, String country, AskByCode? byCode}) business,
   BillingParty? existing,
   required ({
     bool change,
@@ -47,7 +49,7 @@ Future<bool> showBillingCustomerSheet(
     bool partialDelivery,
     OfferedCustomerGroups groups,
   }) may,
-  ({ValueChanged<WidgetRef> onStale, ValueChanged<String> onSaved})? heard,
+  ({ValueChanged<WidgetRef> onStale, ValueChanged<String> onSaved, ValueChanged<NewLinkedRecord> onLinked})? heard,
 }) async {
   final l10n = context.l10n;
   final workspaceId = business.id;
@@ -64,6 +66,11 @@ Future<bool> showBillingCustomerSheet(
     readGroups: () => commands.groups.offered(workspaceId),
     onStale: heard?.onStale,
     onSaved: heard?.onSaved,
+    onLinked: heard?.onLinked,
+    code: switch (business.byCode) {
+      final ask? when existing == null => NewFromCode(ask),
+      _ => null,
+    },
     readOnly: readOnly,
   );
   final submitLabel = readOnly ? MaterialLocalizations.of(context).closeButtonLabel : l10n.commonSave;
@@ -75,9 +82,11 @@ Future<bool> showBillingCustomerSheet(
           : l10n.billingCustomerEditTitle,
       submitLabel: submitLabel,
       submitKey: ValueKey(readOnly ? 'billing-customer-read' : 'billing-customer-save'),
-      onDispose: form.party.dispose,
+      submitLabelNow: () => form.byCode ? l10n.newFromCodeAsk : null,
+      refusedFields: () => form.byCode ? form.code!.problems : const {},
+      onDispose: form.dispose,
       // the party's own problems, worded as the one identity form words them
-      validate: readOnly ? null : () => form.party.problems(l10n),
+      validate: readOnly ? null : () => form.byCode ? const {} : form.party.problems(l10n),
       onSubmit: readOnly ? () async => null : () => form.submit(ref, l10n, commands, workspaceId),
       builder: (context, refresh) => form.widgets(context, l10n, refresh),
     ),
@@ -87,13 +96,28 @@ Future<bool> showBillingCustomerSheet(
 
 /// The state of one open editor: its fields, the capacity and the usual payment method being chosen.
 class _BillingCustomerForm {
-  _BillingCustomerForm(this.existing, {required String homeCountry, required this.asksRegister, required this.canSetCapacity, required this.canSetPaymentMethod, required this.offersPartialDelivery, required this.workspaceId, required this.offered, required this.readGroups, this.onStale, this.onSaved, this.readOnly = false})
+  _BillingCustomerForm(this.existing, {required String homeCountry, required this.asksRegister, required this.canSetCapacity, required this.canSetPaymentMethod, required this.offersPartialDelivery, required this.workspaceId, required this.offered, required this.readGroups, this.onStale, this.onSaved, this.onLinked, this.code, this.readOnly = false})
     : party = BillingPartyFields(existing?.draft, homeCountry),
       capacity = existing?.capacity,
       paymentMethod = existing?.paymentMethod,
       groupId = existing?.group?.id;
 
   final BillingParty? existing;
+
+  /// The code of a business on DesKilo that takes the place of the other fields; null while a customer is edited.
+  final NewFromCode? code;
+
+  /// Told the customer that was made from a code.
+  final ValueChanged<NewLinkedRecord>? onLinked;
+
+  /// Whether a code is typed.
+  bool get byCode => code?.typed ?? false;
+
+  /// Lets go of what the fields hold.
+  void dispose() {
+    party.dispose();
+    code?.dispose();
+  }
 
   /// Whether the fields are only shown: they hold an invented person, which must not be saved over the real one.
   final bool readOnly;
@@ -159,6 +183,13 @@ class _BillingCustomerForm {
     BillingCustomerCommands commands,
     String workspaceId,
   ) async {
+    if (byCode) {
+      final record = await code!.ask(l10n);
+      if (record == null) return code!.problems.values.first;
+      onSaved?.call(record.recordId);
+      onLinked?.call(record);
+      return null;
+    }
     final stated = canSetCapacity && _capacityChanged ? capacity : null;
     final saved = existing;
     final outcome = saved == null
@@ -203,6 +234,13 @@ class _BillingCustomerForm {
       Text(l10n.recordingPrivacyWriteRefused, key: const ValueKey('billing-customer-read-only')),
       const FormGap(),
     ],
+    ...?code?.widgets(l10n, refresh),
+    // a business that is on DesKilo states the rest itself; what was typed stays for when the code is taken out
+    if (!byCode) ..._fields(context, l10n, refresh),
+  ];
+
+  /// Everything a customer typed by hand has.
+  List<Widget> _fields(BuildContext context, AppLocalizations l10n, VoidCallback refresh) => [
     ...party.widgets(
       l10n,
       refresh,

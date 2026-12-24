@@ -19,7 +19,6 @@
   "billingCustomerStreet": "Rue et numéro",
   "billingCustomerCity": "Ville",
   "billingCustomerIdentity": "Identité",
-  "billingCustomerLinkSection": "Lien entreprise",
   "billingCustomerManage": "Gérer",
   "billingCustomerVatId": "Numéro de TVA",
   "billingCustomerLegalId": "Numéro d'immatriculation",

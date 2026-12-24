@@ -7,9 +7,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../domain/business_link.dart' show NewLinkedRecordKind;
 import '../../providers/supplier_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
 import '../screens/money_view_data.dart';
+import 'new_from_code.dart';
 import 'supplier_dialogs.dart';
 import 'supplier_save_step.dart' show SuppliersCompared, supplierOwnLabel;
 
@@ -43,11 +45,12 @@ class NewSupplierFlow {
     final compared = await suppliersToCompare(_ref, workspaceId);
     if (!context.mounted) return null;
     final lookupOn = MoneyViewData.gates(_ref).supplierLookupOn;
+    final byCode = NewByCode(_ref, workspaceId: workspaceId, kind: NewLinkedRecordKind.supplier);
     final result = await showSupplierDialog(
       context,
       null,
       reference: reference,
-      business: (country: MoneyViewData.homeCountry(_ref), lookupWorkspaceId: lookupOn ? workspaceId : null),
+      business: (country: MoneyViewData.homeCountry(_ref), lookupWorkspaceId: lookupOn ? workspaceId : null, byCode: byCode.ask),
       compared: compared,
       onSave: (draft) => command.save(workspaceId, draft),
     );
@@ -57,11 +60,19 @@ class NewSupplierFlow {
         return null;
       case SupplierDialogOpenExisting(:final supplier):
         return supplier.id;
+      case SupplierDialogLinked(:final record):
+        byCode.tell(context, record);
+        return _read(record.recordId);
       case SupplierDialogSaved(:final id):
-        _ref.invalidate(suppliersProvider(workspaceId));
-        await _ref.read(suppliersProvider(workspaceId).future);
-        return id;
+        return _read(id);
     }
+  }
+
+  /// Reads the suppliers again, now with the one made, and gives its [id].
+  Future<String> _read(String id) async {
+    _ref.invalidate(suppliersProvider(workspaceId));
+    await _ref.read(suppliersProvider(workspaceId).future);
+    return id;
   }
 }
 

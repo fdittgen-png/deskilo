@@ -19,7 +19,6 @@
   "billingCustomerStreet": "Calle y número",
   "billingCustomerCity": "Ciudad",
   "billingCustomerIdentity": "Identidad",
-  "billingCustomerLinkSection": "Vínculo de empresa",
   "billingCustomerManage": "Gestionar",
   "billingCustomerVatId": "Número de IVA",
   "billingCustomerLegalId": "Número de registro mercantil",

@@ -137,7 +137,12 @@ class _SessionTimetableBoardState extends ConsumerState<SessionTimetableBoard> {
               rooms: timetable.rooms,
               practitioners: timetable.practitioners,
               named: [
-                for (final entry in given) classRowOf(rows, roomId: entry.roomId, practitionerId: entry.practitionerId),
+                for (final entry in given) classRowOf(
+                    rows,
+                    roomId: entry.roomId,
+                    online: timetable.onlineServices.contains(entry.serviceId),
+                    practitionerId: entry.practitionerId,
+                  ),
               ],
             ),
       resourceHours: rows == PlanColumnSource.practitioners && timetable != null
@@ -184,7 +189,8 @@ class _SessionTimetableBoardState extends ConsumerState<SessionTimetableBoard> {
   );
 
   BoardItem<TimetableEntry> _item(Timetable timetable, TimetableEntry entry, DateTime today) {
-    final l10n = context.l10n, rows = _rows, online = entry.roomId == null, day = _dayOf(entry.weekday);
+    final l10n = context.l10n, rows = _rows, day = _dayOf(entry.weekday);
+    final online = timetable.onlineServices.contains(entry.serviceId);
     return BoardItem(
       id: entry.id,
       title: timetable.service(entry.serviceId),
@@ -192,7 +198,7 @@ class _SessionTimetableBoardState extends ConsumerState<SessionTimetableBoard> {
         entry.course?.title ?? '',
         _leaders(timetable, entry, rows),
         if (rows != PlanColumnSource.rooms)
-          if (online) l10n.sessionPlannerOnline else timetable.room(entry.roomId)?.name ?? '',
+          if (entry.roomId == null) withoutRoomText(l10n, online: online) else timetable.room(entry.roomId)?.name ?? '',
         l10n.sessionTimetablePlaces(entry.capacity),
         if (entry.validFrom.isAfter(today)) l10n.classFrom(_date(entry.validFrom)),
         if (entry.lastDay(closed: _closed) case final until?) l10n.scheduleUntil(_date(until)),
@@ -200,7 +206,7 @@ class _SessionTimetableBoardState extends ConsumerState<SessionTimetableBoard> {
       placement: Placement(
         start: _clock.instantOf(day, entry.startMinute),
         end: _clock.instantOf(day, entry.startMinute + entry.durationMinutes),
-        resourceId: classRowOf(rows, roomId: entry.roomId, practitionerId: entry.practitionerId),
+        resourceId: classRowOf(rows, roomId: entry.roomId, online: online, practitionerId: entry.practitionerId),
       ),
       data: entry,
       tone: classTone(
@@ -208,13 +214,14 @@ class _SessionTimetableBoardState extends ConsumerState<SessionTimetableBoard> {
         serviceId: entry.serviceId,
         practitionerId: entry.practitionerId,
         roomId: entry.roomId,
+        online: online,
       ),
       acts: {
         ItemAct.move,
         ItemAct.resize,
         ItemAct.remove,
         // a class given online has no room to be carried to
-        if (!online || rows != PlanColumnSource.rooms) ItemAct.reassign,
+        if (entry.roomId != null || !online || rows != PlanColumnSource.rooms) ItemAct.reassign,
       },
     );
   }
@@ -228,7 +235,7 @@ class _SessionTimetableBoardState extends ConsumerState<SessionTimetableBoard> {
         startMinute: wall.minute,
         durationMinutes: after.length.inMinutes,
         practitionerId: row != null && rows == PlanColumnSource.practitioners ? row : draft.practitionerId,
-        roomId: rows == PlanColumnSource.rooms && row != onlineRow ? row : draft.roomId,
+        roomId: rows == PlanColumnSource.rooms && isRoomRow(row) ? row : draft.roomId,
       ),
     );
   }
@@ -237,7 +244,7 @@ class _SessionTimetableBoardState extends ConsumerState<SessionTimetableBoard> {
     final entry = change.item?.data, after = change.after, timetable = _drawn;
     if (entry == null || after == null || timetable == null) return const Fits();
     final l10n = context.l10n, carried = change.changesResource;
-    if (carried && after.resourceId == onlineRow) return Blocks(BoardIssue.other, l10n.sessionTimetableChooseRoom);
+    if (carried && _rows == PlanColumnSource.rooms && !isRoomRow(after.resourceId)) return Blocks(BoardIssue.other, l10n.sessionTimetableChooseRoom);
     final draft = _at(entry.draft, after), teacher = timetable.teacher(draft.practitionerId);
     final service = timetable.service(draft.serviceId);
     if (entryInTheWay(draft, timetable.entries, id: entry.id, today: _today, closed: _closed) case final other?) {
@@ -305,7 +312,7 @@ class _SessionTimetableBoardState extends ConsumerState<SessionTimetableBoard> {
         weekday: wall.day.weekday,
         startMinute: wall.minute,
         minutes: minutes == widget.board.options.newItemMinutes ? null : minutes,
-        roomId: rows == PlanColumnSource.rooms && row != onlineRow ? row : null,
+        roomId: rows == PlanColumnSource.rooms && isRoomRow(row) ? row : null,
         practitionerId: rows == PlanColumnSource.practitioners ? row : null,
       ),
     );

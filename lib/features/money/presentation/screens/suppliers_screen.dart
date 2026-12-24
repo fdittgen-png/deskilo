@@ -54,7 +54,7 @@ class _SuppliersScreenState extends ConsumerState<SuppliersScreen> {
         : (supplierId) => openRecord(context, suppliersPath, supplierId);
     if (workspace != null &&
         WindowClass.of(context).index >= WindowClass.expanded.index) {
-      final view = SuppliersView(workspaceId: workspace.id, lookupOn: lookupOn);
+      final view = SuppliersView(workspaceId: workspace.id, lookupOn: lookupOn, onOpenPayables: openRow);
       return ShortcutScope(
         handlers: {
           AppShortcutId.newRecord: () => view.edit(context, ref, null),

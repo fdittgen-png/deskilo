@@ -21,7 +21,26 @@ class NewInvoiceOpener {
 
   /// Starts a new invoice from [context]: asks which kind where the business can use both. One for goods or services
   /// starts for [customerId] when somebody is named.
-  Future<void> open(BuildContext context, {String? customerId}) async {
+  Future<void> open(BuildContext context, {String? customerId}) => _open(
+    context,
+    goods: () async => context.go(Routes.invoicingStandaloneNewFor(customerId)),
+    month: () => showInvoiceIssueSheet(context, _ref),
+  );
+
+  /// Starts a new invoice of [customerId] from their record; Back returns to it. A customer the business only invoices
+  /// has no month to bill: with [customerOnly] the invoice for goods or services opens at once.
+  Future<void> openFor(BuildContext context, String customerId, {required bool customerOnly}) async {
+    Future<void> goods() => context.push(Routes.invoicingStandaloneNewFor(customerId));
+    if (customerOnly) return goods();
+    await _open(context, goods: goods, month: () => showInvoiceIssueSheet(context, _ref, memberId: customerId));
+  }
+
+  /// Asks which kind where the business can use both, and opens it: [goods] or [month].
+  Future<void> _open(
+    BuildContext context, {
+    required Future<void> Function() goods,
+    required Future<void> Function() month,
+  }) async {
     final kinds = await _ref.read(newInvoiceKindsProvider).read();
     if (!context.mounted) return;
     final chosen = kinds.length == 1
@@ -30,9 +49,9 @@ class NewInvoiceOpener {
     if (!context.mounted) return;
     switch (chosen) {
       case NewInvoiceKind.goodsOrServices:
-        context.go(Routes.invoicingStandaloneNewFor(customerId));
+        await goods();
       case NewInvoiceKind.memberMonth:
-        await showInvoiceIssueSheet(context, _ref);
+        await month();
       case null:
         break;
     }

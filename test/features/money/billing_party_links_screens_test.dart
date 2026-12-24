@@ -10,7 +10,7 @@
 //   * the seller asks from the customer's row with the code the business gave
 //     it: a text that is no code is refused before anything is sent, in the
 //     same words as a code of no business; a live link shows where it stands
-//     and can be ended; a confirmed one marks the row "Verified business";
+//     and can be ended; a confirmed one marks the row as linked;
 //   * the way to the codes and the requests is shown to an admin only.
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_billing_party_links.dart';
@@ -18,6 +18,7 @@ import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_links_screen.dart';
+import 'package:deskilo/features/money/presentation/widgets/link_code_dialog.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/business_link_tiles.dart';
@@ -104,6 +105,12 @@ void main() {
         expect(tester.takeException(), isNull, reason: 'nothing overflows');
 
         await tapRowAction(tester, 'customer-link', 'confirm', 'link-1');
+        // the question first: this business makes no supplier of it
+        await tester.tap(find.byKey(const ValueKey('business-link-none')));
+        await tester.tap(find.byKey(const ValueKey('business-link-confirm')));
+        await _frames(tester);
+        await tester.tap(find.byKey(const ValueKey('business-link-close')));
+        await _frames(tester);
         expect(links.calls, contains('decide'));
         expect(find.textContaining(_en.businessLinkStateConfirmed), findsOneWidget);
         expect(await rowOffers(tester, 'customer-link', 'confirm', 'link-1'), isFalse);
@@ -189,6 +196,7 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('customer-link-code-make')));
         await _frames(tester);
         expect(links.calls, contains('makeCode'));
+        expect(find.byType(LinkCodeDialog), findsOneWidget);
         final shown = tester
             .widget<SelectableText>(find.byKey(const ValueKey('customer-link-code-value')))
             .data!;
@@ -196,6 +204,12 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('customer-link-code-copy')));
         await tester.pump();
         expect(copied, shown, reason: 'the code shown is the code copied');
+        expect(find.text(_en.businessLinkCodeCopied), findsOneWidget);
+        expect(
+          find.bySemanticsLabel(shown.replaceAll('-', '').split('').join(' ')),
+          findsOneWidget,
+          reason: 'a screen reader says one sign at a time',
+        );
         await tester.tap(find.byKey(const ValueKey('customer-link-code-close')));
         await _frames(tester);
         expect(find.byKey(const ValueKey('customer-link-code-value')), findsNothing,
@@ -262,7 +276,7 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('billing-link-ask')));
         await tester.pumpAndSettle();
         expect(links.calls, contains('request'));
-        expect(find.text(_en.businessLinkStateRequested), findsWidgets);
+        expect(find.textContaining(_en.businessLinkStateRequested), findsWidgets);
         expect(find.byKey(const ValueKey('billing-link-ask')), findsNothing);
         expect(tester.takeException(), isNull, reason: 'nothing overflows');
 
@@ -280,7 +294,7 @@ void main() {
         expect(find.text(_en.billingCustomerLinkNone), findsWidgets);
       });
 
-      testWidgets('a confirmed link marks the row "Verified business"',
+      testWidgets('a confirmed link marks the row as linked',
           (tester) async {
         _size(tester, width);
         final customers = FakeBillingCustomerRepository();
@@ -319,7 +333,11 @@ void main() {
           find.byKey(const ValueKey('billing-customer-verified-c-lindner')),
           findsOneWidget,
         );
-        expect(find.textContaining(_en.billingCustomerLinkVerified), findsOneWidget);
+        // a phone's card names the link; the table has a column of that name with the state in it
+        expect(
+          find.textContaining(width == 390 ? _en.linkedBusinessTitle : _en.businessLinkStateConfirmed),
+          findsOneWidget,
+        );
 
         // #4640 -- the link itself names the business that confirmed it
         await tester.tap(find.byKey(const ValueKey('billing-customer-row-c-lindner')));
@@ -330,7 +348,7 @@ void main() {
         await _frames(tester);
         expect(
           tester.widget<Text>(find.byKey(const ValueKey('billing-link-live-title'))).data,
-          _en.billingCustomerLinkedTo('Lindner Beratung GmbH'),
+          _en.linkedBusinessWith('Lindner Beratung GmbH'),
         );
       });
     });

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart' show WidgetRef;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/backend/connected_installation_providers.dart';
@@ -199,6 +200,9 @@ class MessengerInbox extends _$MessengerInbox {
     ]));
   }
 }
+
+/// Reads the inbox once more for a page that looks for a conversation the kept one does not list yet.
+void readInboxAgain(WidgetRef ref) => ref.invalidate(messengerInboxProvider);
 
 /// While watched, re-reads [messengerInboxProvider] every inbox poll, so an
 /// unread badge stays current before the inbox itself is open (the open

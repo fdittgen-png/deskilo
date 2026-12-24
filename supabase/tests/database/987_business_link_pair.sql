@@ -1,13 +1,13 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- One code and one decision link two businesses in both directions: the decision names a record of the deciding business
 -- or a new one, and the opposite link is confirmed with it. The same decision again makes nothing more; what could not be
--- made is said, and the decision stands. A confirmed link gives the details a business prints on its invoices, a message
+-- made is said, and the decision stands. Asked by somebody who is no admin, the new record has the name alone. A confirmed link gives the details a business prints on its invoices, a message
 -- to the person who agreed to it, and to the customer what it rents: place, times and charge. An ended link gives none of
 -- them, and a third business reads nothing. The business that asked is told the answer once. A code also makes a new
 -- customer or supplier with its link asked, in one step: only the name is known then, and a refusal leaves nothing.
 -- Rolled back.
 begin;
-select plan(108);
+select plan(117);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -411,6 +411,37 @@ select is(pg_temp.held() || pg_temp.unused(current_setting('t.c3')), '2|1|1|1tru
 select pg_temp.as_user(5, format('select public.revoke_party_link_v1(%L)::text', pg_temp.j(current_setting('t.n1')) ->> 'link_id'));
 select isnt(pg_temp.j(pg_temp.fresh(5, 103, 'supplier', current_setting('t.c4'), 826)) ->> 'record_id', pg_temp.j(current_setting('t.n1')) ->> 'record_id',
   'after the end of that link a code makes a new supplier');
+
+-- ── the details follow the agreement of the asking business ──
+create or replace function pg_temp.supplier_text(p_id text) returns text language sql as $f$
+  select concat_ws('|', s.name, s.tax_id_entered || s.tax_identifier || s.street || s.postal_code || s.city || s.country_code)
+    from public.suppliers s where s.id::text = p_id
+$f$;
+update public.workspaces set role_permissions = '{"admin": ["manageBillingCustomers"], "member": ["manageBillingCustomers", "managePurchases"]}'
+ where id = pg_temp.u(101);
+select pg_temp.end_supplier_links();
+select pg_temp.as_user(2, format('select public.revoke_billing_party_link_v1(%L)::text', id)) from public.billing_party_links
+ where workspace_id = pg_temp.u(102) and state in ('requested', 'confirmed');
+select set_config('t.l11', pg_temp.ask_customer(4, 304, pg_temp.code(2, 102, 931), 831), false);
+select ok(pg_temp.match(current_setting('t.l11')) is null, 'asked by somebody who is no admin there: no record is proposed');
+select set_config('t.a11', pg_temp.decide_customer(2, current_setting('t.l11'), true, 'new'), false);
+select is(pg_temp.j(current_setting('t.a11')) #>> '{mirror,state}', 'asked',
+  'a new supplier is made and its link asked, whatever tax numbers the other suppliers have');
+select is(pg_temp.supplier_text(pg_temp.j(current_setting('t.a11')) #>> '{mirror,record_id}'), 'Coworkonti|', 'it carries the name alone');
+select is((select state from public.party_links where id::text = pg_temp.j(current_setting('t.a11')) #>> '{mirror,link_id}'), 'requested',
+  'its link waits for an admin of the asking business');
+select is(pg_temp.card(2, pg_temp.j(current_setting('t.a11')) #>> '{mirror,link_id}'), 'ERR DKU04', 'and shows no details yet');
+select pg_temp.decide_party(1, pg_temp.j(current_setting('t.a11')) #>> '{mirror,link_id}', true, 'none');
+select is(pg_temp.j(pg_temp.card(2, pg_temp.j(current_setting('t.a11')) #>> '{mirror,link_id}')) ->> 'vat_id', 'DE123456789',
+  'once that admin agrees, the details are there to take');
+select set_config('t.l12', pg_temp.ask_party(4, 'supplier', 402, pg_temp.code(2, 102, 932), 832), false);
+select is((select e -> 'match' from jsonb_array_elements(pg_temp.j(pg_temp.as_user(2, format('select public.party_links_asked_v1(%L)::text',
+  pg_temp.u(102))))) e where e ->> 'link_id' = current_setting('t.l12')), null, 'nor is a customer proposed');
+select set_config('t.a12', pg_temp.decide_party(2, current_setting('t.l12'), true, 'new'), false);
+select is(pg_temp.j(current_setting('t.a12')) #>> '{mirror,state}', 'asked', 'the supplier''s link makes a customer the same way');
+select is((select concat_ws('|', b.company, b.street || b.postal_code || b.city || b.country_code || b.vat_id || b.legal_id)
+             from public.billing_parties b where b.member_id::text = pg_temp.j(current_setting('t.a12')) #>> '{mirror,record_id}'), 'Coworkonti|',
+  'with the name alone');
 
 select * from finish();
 rollback;

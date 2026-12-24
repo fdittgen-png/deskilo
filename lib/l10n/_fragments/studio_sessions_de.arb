@@ -136,6 +136,7 @@
   "sessionTimetablePractitioner": "Fachkraft",
   "sessionTimetableRoom": "Raum",
   "sessionTimetableWeekday": "Tag",
+  "sessionTimetableStartTime": "Beginn",
   "sessionTimetableStarts": "Beginnt um {time}",
   "sessionTimetableDuration": "Dauer in Minuten",
   "sessionTimetableCapacity": "Plätze",
