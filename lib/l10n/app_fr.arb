@@ -11044,6 +11044,8 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featureProjectScheduleDesc": "Planifiez les tâches d'un projet et ce qui dépend de quoi. Le diagramme montre les jalons, la fin et le chemin qui la détermine.",
+  "featureProjectScheduleTitle": "Planning de projet",
   "featurePromotionsDesc": "Un article peut porter un prix promotionnel avec une date de début et de fin. Tant que la date de l’entreprise est entre les deux, la caisse, une ligne de devis ou de facture et l’étiquette de prix prennent le prix promotionnel ; un ticket ou une facture garde le prix facturé.",
   "@featurePromotionsDesc": {
     "description": "#4681 promotional prices: featurePromotionsDesc"
@@ -21622,6 +21624,22 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Profils",
+  "projectScheduleChangeTask": "Modifier la tâche",
+  "projectScheduleDaysProblem": "Saisissez un nombre entier de 0 à 2000.",
+  "projectScheduleDoneProblem": "Indiquez les deux jours, la fin n'étant pas avant le début.",
+  "projectScheduleFieldAfter": "Commence après",
+  "projectScheduleFieldDays": "Jours ouvrés",
+  "projectScheduleFieldDaysHelp": "0 en fait un jalon.",
+  "projectScheduleFieldDoneFrom": "Réellement commencé le",
+  "projectScheduleFieldDoneTo": "Réellement terminé le",
+  "projectScheduleFieldNotBefore": "Pas avant",
+  "projectScheduleFieldPhase": "Phase",
+  "projectScheduleFieldPromised": "Promis pour le",
+  "projectScheduleFieldTitle": "Ce qu'il y a à faire",
+  "projectScheduleNewTask": "Nouvelle tâche",
+  "projectScheduleNone": "Aucune tâche pour l'instant. Dès les premières, vous voyez quand le projet peut se terminer.",
+  "projectScheduleRemove": "Retirer la tâche",
+  "projectScheduleTitle": "Planning",
   "projectsAddKind": "+ {kind}",
   "projectsAmount": "Utilisez un montant positif avec au plus deux décimales",
   "projectsCategoryNotListed": "{category} · pas une catégorie",
@@ -26500,6 +26518,7 @@
   "searchWordsFunctionOnlinePayments": "carte bancaire, stripe, mollie",
   "searchWordsFunctionParking": "voiture, garage, stationnement",
   "searchWordsFunctionPaymentReminders": "impayé, en retard, relancer",
+  "searchWordsFunctionProjectSchedule": "gantt, échéance, calendrier, rétroplanning",
   "searchWordsFunctionPromotions": "soldes, offre spéciale, réduction",
   "searchWordsFunctionPublicHolidays": "fermé, congés, pont, noël",
   "searchWordsFunctionPurchaseOrders": "acheter, achat",

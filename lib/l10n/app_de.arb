@@ -11044,6 +11044,8 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featureProjectScheduleDesc": "Planen Sie die Aufgaben eines Projekts und was worauf wartet. Das Diagramm zeigt die Meilensteine, das Ende und den Weg, der es bestimmt.",
+  "featureProjectScheduleTitle": "Projektzeitplan",
   "featurePromotionsDesc": "Ein Artikel kann einen Aktionspreis mit Beginn und Ende tragen. Solange das Datum des Unternehmens dazwischen liegt, nehmen die Kasse, eine Angebots- oder Rechnungszeile und das Preisschild den Aktionspreis; ein Beleg oder eine Rechnung behält den berechneten Preis.",
   "@featurePromotionsDesc": {
     "description": "#4681 promotional prices: featurePromotionsDesc"
@@ -21622,6 +21624,22 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Profile",
+  "projectScheduleChangeTask": "Aufgabe ändern",
+  "projectScheduleDaysProblem": "Geben Sie eine ganze Zahl von 0 bis 2000 ein.",
+  "projectScheduleDoneProblem": "Geben Sie beide Tage an, das Ende nicht vor dem Beginn.",
+  "projectScheduleFieldAfter": "Beginnt nach",
+  "projectScheduleFieldDays": "Arbeitstage",
+  "projectScheduleFieldDaysHelp": "0 macht daraus einen Meilenstein.",
+  "projectScheduleFieldDoneFrom": "Wirklich begonnen am",
+  "projectScheduleFieldDoneTo": "Wirklich beendet am",
+  "projectScheduleFieldNotBefore": "Nicht vor",
+  "projectScheduleFieldPhase": "Phase",
+  "projectScheduleFieldPromised": "Zugesagt für",
+  "projectScheduleFieldTitle": "Was zu tun ist",
+  "projectScheduleNewTask": "Neue Aufgabe",
+  "projectScheduleNone": "Noch keine Aufgabe. Mit den ersten sehen Sie, wann das Projekt enden kann.",
+  "projectScheduleRemove": "Aufgabe entfernen",
+  "projectScheduleTitle": "Zeitplan",
   "projectsAddKind": "+ {kind}",
   "projectsAmount": "Verwenden Sie einen positiven Betrag mit höchstens zwei Nachkommastellen",
   "projectsCategoryNotListed": "{category} · keine Kategorie",
@@ -26500,6 +26518,7 @@
   "searchWordsFunctionOnlinePayments": "kreditkarte, stripe, mollie",
   "searchWordsFunctionParking": "auto, stellplatz, garage",
   "searchWordsFunctionPaymentReminders": "überfällig, unbezahlt, mahnung",
+  "searchWordsFunctionProjectSchedule": "gantt, balkenplan, termine, abgabe",
   "searchWordsFunctionPromotions": "sonderangebot, rabatt, schlussverkauf",
   "searchWordsFunctionPublicHolidays": "geschlossen, ruhetag, weihnachten",
   "searchWordsFunctionPurchaseOrders": "einkaufen, einkauf, nachbestellen",

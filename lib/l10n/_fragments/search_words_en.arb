@@ -263,6 +263,10 @@
   "@searchWordsFunctionPromotions": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Promotional prices\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionProjectSchedule": "gantt, timeline, deadline, to-do list",
+  "@searchWordsFunctionProjectSchedule": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Project schedule\"; words a person would type, not a translation"
+  },
   "searchWordsFunctionParking": "car",
   "@searchWordsFunctionParking": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Parking\"; words a person would type, not a translation"

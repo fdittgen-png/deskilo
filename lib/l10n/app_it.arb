@@ -11044,6 +11044,8 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featureProjectScheduleDesc": "Pianifichi le attività di un progetto e che cosa dipende da che cosa. Il diagramma mostra le tappe, la fine e il percorso che la determina.",
+  "featureProjectScheduleTitle": "Pianificazione dei progetti",
   "featurePromotionsDesc": "Un articolo può avere un prezzo promozionale con una data di inizio e di fine. Finché la data dell’attività è compresa tra le due, la cassa, una riga di preventivo o di fattura e l’etichetta del prezzo applicano il prezzo promozionale; uno scontrino o una fattura mantiene il prezzo addebitato.",
   "@featurePromotionsDesc": {
     "description": "#4681 promotional prices: featurePromotionsDesc"
@@ -21622,6 +21624,22 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Profili",
+  "projectScheduleChangeTask": "Modifica attività",
+  "projectScheduleDaysProblem": "Inserisca un numero intero da 0 a 2000.",
+  "projectScheduleDoneProblem": "Indichi entrambi i giorni, la fine non prima dell'inizio.",
+  "projectScheduleFieldAfter": "Inizia dopo",
+  "projectScheduleFieldDays": "Giorni lavorativi",
+  "projectScheduleFieldDaysHelp": "0 ne fa una tappa.",
+  "projectScheduleFieldDoneFrom": "Iniziata davvero il",
+  "projectScheduleFieldDoneTo": "Finita davvero il",
+  "projectScheduleFieldNotBefore": "Non prima del",
+  "projectScheduleFieldPhase": "Fase",
+  "projectScheduleFieldPromised": "Promesso per il",
+  "projectScheduleFieldTitle": "Che cosa c'è da fare",
+  "projectScheduleNewTask": "Nuova attività",
+  "projectScheduleNone": "Ancora nessuna attività. Con le prime vedrà quando il progetto può finire.",
+  "projectScheduleRemove": "Rimuovi attività",
+  "projectScheduleTitle": "Pianificazione",
   "projectsAddKind": "+ {kind}",
   "projectsAmount": "Usa un importo positivo con al massimo due decimali",
   "projectsCategoryNotListed": "{category} · non è una categoria",
@@ -26500,6 +26518,7 @@
   "searchWordsFunctionOnlinePayments": "carta di credito, stripe, mollie",
   "searchWordsFunctionParking": "auto, macchina, garage",
   "searchWordsFunctionPaymentReminders": "scaduto, non pagato, insoluto",
+  "searchWordsFunctionProjectSchedule": "gantt, cronoprogramma, scadenza, calendario",
   "searchWordsFunctionPromotions": "saldi, offerta speciale, sconto",
   "searchWordsFunctionPublicHolidays": "festa, ponte, natale, chiuso",
   "searchWordsFunctionPurchaseOrders": "comprare, acquisto, riordinare",
