@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
@@ -12,11 +13,14 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../application/purchase_bill_match.dart';
+import '../../application/saved_bill.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_approval_provider.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../../providers/purchase_providers.dart';
 import '../own_decision_words.dart';
+import 'purchase_bill_date_missing.dart';
+import 'purchase_dialogs.dart';
 
 /// What can be done to a supplier bill from its detail: send a captured
 /// draft for approval, or, as far as the server says the reader may, approve or
@@ -53,18 +57,58 @@ class PurchaseDecisionBar extends ConsumerWidget {
       ..invalidate(payablesProvider(workspaceId));
   }
 
+  /// Opens the form with everything the draft holds; the page is read again once it was saved.
+  Future<void> _edit(BuildContext context, WidgetRef ref) async {
+    SavedBill? saved;
+    final ok = await runGuarded(
+      context,
+      domain: 'money',
+      message: 'the draft bill was not opened',
+      errorText: context.l10n.purchaseBillReadFailed,
+      action: () async => saved = await readSavedBill(ref, workspaceId, detail),
+    );
+    final draft = saved;
+    if (!ok || draft == null || !context.mounted) return;
+    final saves = SavedTables(ref, const ['purchase_documents']);
+    if (await showPurchaseBillDialog(context, workspaceId, saved: draft) != true || !context.mounted) return;
+    _refresh(ref);
+    await saves.readAgain();
+  }
+
+  /// Says that the bill has no date yet and leads to where it is given.
+  Future<void> _askDate(BuildContext context, WidgetRef ref) async {
+    final edit = await showAppDialog<bool>(
+      context: context,
+      builder: (_) => const PurchaseBillDateMissing(),
+    );
+    if (edit == true && context.mounted) await _edit(context, ref);
+  }
+
+  /// Sends the draft for approval; one without a date is refused with the way to give it.
   Future<void> _submit(BuildContext context, WidgetRef ref) async {
+    var undated = false;
     final ok = await runGuarded(
       context,
       domain: 'money',
       message: 'bill submit failed',
       errorText: context.l10n.purchasesSubmitRefused,
       action: () async {
-        await ref
-            .read(purchaseCommandProvider)
-            .submit(workspaceId, detail, newRequestId());
+        try {
+          await ref
+              .read(purchaseCommandProvider)
+              .submit(workspaceId, detail, newRequestId());
+        } on Object catch (e, st) {
+          if (!refusesUndatedBill(e)) rethrow;
+          TraceLogger.instance.warn('money', 'a bill without a date was not sent', error: e, stackTrace: st);
+          undated = true;
+        }
       },
     );
+    if (undated) {
+      if (context.mounted) await _askDate(context, ref);
+      return;
+    }
+    if (!context.mounted) return;
     _refresh(ref);
     if (ok && context.mounted) {
       AppSnack.success(context, context.l10n.purchasesSubmitted);
@@ -211,12 +255,18 @@ class PurchaseDecisionBar extends ConsumerWidget {
       child: Wrap(
         spacing: AppSpacing.sm,
         children: [
-          if (canCapture && s.state == PurchaseState.draft)
+          if (canCapture && s.state == PurchaseState.draft) ...[
             FilledButton(
               key: const ValueKey('purchase-submit'),
               onPressed: () => _submit(context, ref),
               child: Text(l10n.purchasesSubmitAction),
             ),
+            OutlinedButton(
+              key: const ValueKey('purchase-edit'),
+              onPressed: () => _edit(context, ref),
+              child: Text(l10n.taskWizardEdit),
+            ),
+          ],
           if (canDecide && s.state == PurchaseState.pending) ...[
             FilledButton(
               key: const ValueKey('purchase-approve'),

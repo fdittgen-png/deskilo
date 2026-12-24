@@ -2945,16 +2945,17 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 
 **Passaggi**
 
-1. In **Acquisti**, tocchi **Aggiungi fattura fornitore**, oppure usi **Aggiungi acquisto / spesa**.
-2. Scelga il **Fornitore** e inserisca il **Numero di fattura**, le righe e il **Totale**. Una fattura salvata incompleta resta una bozza: «Una bozza: la invii all'approvazione quando è completa.»
-3. Tocchi **Invia all'approvazione**.
-4. Un'altra persona apre [Fatture fornitori da approvare](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) e tocca **Approva**, oppure **Rifiuta** indicando il motivo. Lavora da solo? La apra Lei.
-5. Una volta approvata, la fattura è dovuta al fornitore finché non viene pagata.
+1. Dopo una consegna, apra l'ordine e tocchi **Registrare la fattura del fornitore**: il modulo si apre con le righe dell'ordine. Senza ordine, tocchi **Aggiungi fattura fornitore** in **Acquisti**, oppure usi **Aggiungi acquisto / spesa**.
+2. Compili il modulo: veda [Compilare una fattura fornitore](#compilare-una-fattura-fornitore).
+3. Tocchi **Salva bozza**. La pagina della fattura dice: «Una bozza: la invii all'approvazione quando è completa.»
+4. Tocchi **Invia all'approvazione**.
+5. Un'altra persona apre [Fatture fornitori da approvare](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) e tocca **Approva**, oppure **Rifiuta** indicando il motivo. Lavora da solo? La apra Lei.
+6. Una volta approvata, la fattura è dovuta al fornitore finché non viene pagata.
 
 **Da sapere**
 
-- Una fattura ha bisogno del suo fornitore e di un importo prima di poter essere inviata.
-- Scelga l'**Ordine di acquisto** della fattura e i suoi importi partono da ciò che la merce accettata lascia da fatturare, tolte le fatture precedenti; finché nulla è accettato, dal totale dell'ordine. Li corregga secondo il documento. In **Confronto con l'ordine**, una riga che fattura più dell'accettato offre **Usa la quantità accettata** mentre registra la fattura.
+- Una fattura ha bisogno del suo fornitore, della sua data e di un importo prima di poter essere inviata. Fino ad allora può correggerla: veda [Modificare una fattura in bozza](#modificare-una-fattura-in-bozza).
+- Il pulsante nella pagina dell'ordine c'è appena della merce è stata accettata e finché nessuna fattura nomina l'ordine.
 - Un'altra persona decide una fattura che Lei ha registrato o inviato: la sua pagina mostra **In attesa di:** e i nomi di chi può.
 - Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
 - Su un lato di prova che non è mai stato reale, il proprietario approva e paga da solo la propria fattura, anche se un'altra persona potrebbe farlo. La pagina dice chi deciderebbe sul lato reale: veda [A che cosa serve uno spazio di prova](#a-che-cosa-serve-uno-spazio-di-prova).
@@ -2963,6 +2964,59 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](#ciò-che-lo-spazio-deve-da-pagare) · [Saldi dei fornitori](#saldi-dei-fornitori)
+
+<!-- anchor: user.money.purchases.bill-form -->
+### Compilare una fattura fornitore
+
+**Destinatari:** Amministratore · Proprietario
+
+Ha davanti il documento del fornitore e vuole registrare ciò che addebita e l'IVA che l'azienda può detrarre.
+
+**Passaggi**
+
+1. Scelga il **Fornitore**.
+2. Inserisca il **Numero di fattura** e la **Data della fattura** riportati sul documento.
+3. Se la fattura addebita un ordine, lo scelga in **Ordine di acquisto**. Le sue righe vengono compilate per Lei.
+4. Inserisca il **Totale imposte incluse** della riga.
+5. Scelga l'aliquota in **IVA su questa spesa**, oppure **Senza IVA**.
+6. In **A cosa serve?**, dica per che cosa l'ha comprato: per esempio **Uso quotidiano**, **Servizio acquistato**, **Merci per la rivendita** o **Attrezzatura durevole**.
+7. Se una parte dell'IVA non si può detrarre, tocchi **Altro su questa riga** e abbassi la **Quota detraibile (%)**.
+8. Tocchi **Aggiungi una riga** per ogni altra cosa riportata sul documento.
+9. Confronti **IVA** e **Totale**, sotto le righe, con il documento.
+10. Scelga la **Categoria**, controlli la **Scadenza** e tocchi **Salva bozza**.
+
+**Da sapere**
+
+- **Ciò che l'app propone.** L'aliquota IVA, la quota detraibile e l'uso vengono dall'ordine, dall'articolo, dall'ultima fattura di questo fornitore o dalla categoria. Ciò che sceglie Lei resta, anche se poi cambia altro. Per un fornitore all'estero solo l'ordine o una fattura precedente propone un'aliquota; altrimenti la scelga Lei.
+- **Ciò che si detrae.** La frase sotto una riga indica la sua aliquota, la sua IVA e quanta di questa IVA è detraibile. Una fattura con una riga senza aliquota IVA non detrae nulla finché la sua IVA non è indicata: veda [Fatture che mancano nella dichiarazione IVA](#fatture-che-mancano-nella-dichiarazione-iva).
+- **Altro su questa riga** contiene anche **Imposta inclusa**, per un documento che differisce di un centesimo, la **Descrizione**, l'**Articolo acquistato** con quantità e unità, e **Dove si imputa il costo**. Gli ultimi due ci sono quando l'azienda li usa.
+- **L'ordine.** Gli importi partono da ciò che la merce accettata lascia da fatturare, tolte le fatture precedenti; finché nulla è accettato, dal totale dell'ordine. Li corregga secondo il documento. Le righe che aveva già inserito restano accanto a quelle dell'ordine: rimuova ciò che sarebbe addebitato due volte. In **Confronto con l'ordine**, una riga che fattura più dell'accettato offre **Usa la quantità accettata**.
+- **La scadenza** si calcola dalla data della fattura e dal termine di pagamento del fornitore, altrimenti dal termine abituale dell'azienda. Un giorno inserito da Lei resta.
+- Un'azienda senza IVA non vede né aliquota, né quota, né totale IVA.
+
+**Vedi anche:** [La categoria di una fattura fornitore](#la-categoria-di-una-fattura-fornitore) · [Categorie di spesa](#categorie-di-spesa) · [Registrare una consegna](#registrare-una-consegna)
+
+<!-- anchor: user.money.purchases.bill-draft -->
+### Modificare una fattura in bozza
+
+**Destinatari:** Amministratore · Proprietario
+
+Ha salvato una fattura fornitore e vuole correggerla prima di inviarla all'approvazione.
+
+**Passaggi**
+
+1. Apra la bozza in **Acquisti** e tocchi **Modifica**. Il modulo mostra tutto ciò che ha salvato.
+2. Corregga ciò che è sbagliato e tocchi **Salva bozza**.
+3. Tocchi **Invia all'approvazione** quando la fattura è completa.
+
+**Da sapere**
+
+- **Un'altra persona ha modificato la bozza nel frattempo.** Non viene salvato nulla, e il modulo lo dice. I Suoi dati sono ancora lì: annoti ciò che Le serve, tocchi **Ricaricare e scartare i miei dati** e lo inserisca di nuovo.
+- **Qualcuno ha inviato la bozza nel frattempo.** Non è più una bozza: il modulo si chiude e dice che i Suoi dati non sono stati salvati.
+- **Una fattura senza data non viene inviata.** L'app dice che manca la data. Tocchi **Modifica**, inserisca la **Data della fattura** riportata sul documento, salvi e invii di nuovo la fattura.
+- Si può modificare solo una bozza, e richiede **Registrare le fatture dei fornitori**.
+
+**Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](#una-fattura-fornitore-dalla-registrazione-allapprovazione) · [Compilare una fattura fornitore](#compilare-una-fattura-fornitore)
 
 <!-- anchor: user.money.purchases.delivery -->
 ### Registrare una consegna
@@ -3257,20 +3311,26 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 
 **Destinatari:** Amministratore · Proprietario
 
-Le categorie sotto cui si registra una spesa o un giustificativo sono l’elenco proprio dell’attività, con parole proprie. Un’attività inizia con quattro: Caffè e cucina, Materiale, Attrezzatura e Altro.
+Le categorie sotto cui si registra una spesa, un giustificativo o una fattura fornitore sono l’elenco proprio dell’attività, con parole proprie. Un’attività inizia con quattro: Caffè e cucina, Materiale, Attrezzatura e Altro.
 
 **Passaggi**
 
-1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di spesa**.
-2. Toccare **Nuova categoria**, indicare il **Nome** e salvare. Toccare una categoria per rinominarla, oppure usare **Sposta su** e **Sposta giù** per ordinarle come le propone il modulo di spesa.
-3. Toccare **Ritirare** su una categoria non più usata: non viene più proposta per una spesa nuova. **Categorie ritirate** le elenca, con **Ripristinare**.
+1. Apra **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di spesa**.
+2. Tocchi **Nuova categoria**, indichi il **Nome** e salvi. Tocchi una categoria per rinominarla, oppure usi **Sposta su** e **Sposta giù** per ordinarle come le propone il modulo di spesa.
+3. Se l’attività addebita l’IVA, può inserire anche l’**Aliquota IVA abituale (%)** e la **Quota detraibile abituale (%)** delle fatture archiviate qui. Entrambe sono facoltative.
+4. Tocchi **Ritirare** su una categoria non più usata: non viene più proposta per una spesa nuova. **Categorie ritirate** le elenca, con **Ripristinare**.
 
 **Da sapere**
 
 - Una spesa conserva la categoria sotto cui è stata registrata: rinominare o ritirare una categoria non cambia mai ciò che è già registrato.
-- Una categoria predefinita si legge con le parole dell’app finché non le si dà un nome proprio; salvare un nome vuoto restituisce le parole dell’app.
+- Una categoria predefinita si legge con le parole dell’app finché Lei non le dà un nome proprio; salvare un nome vuoto restituisce le parole dell’app.
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
-- Il modulo di spesa e quello del giustificativo propongono solo le categorie di questo elenco.
+- Il modulo di spesa, quello del giustificativo e quello di una fattura fornitore propongono solo le categorie di questo elenco.
+- **L’aliquota IVA abituale** viene compilata su una fattura fornitore di questa categoria quando né l’ordine, né l’articolo, né l’ultima fattura di questo fornitore indicano un’aliquota. Se è vuota, vale l’aliquota ordinaria dell’attività. Per un fornitore all’estero non viene proposta.
+- **La quota detraibile abituale** viene compilata quando l’ultima fattura di questo fornitore non ne indica una. Se è vuota, tutta l’IVA è detraibile.
+- Sulla fattura può scegliere diversamente, e la Sua scelta resta. Una nuova aliquota o una nuova quota abituale non cambia alcuna fattura già salvata.
+
+**Vedi anche:** [Compilare una fattura fornitore](#compilare-una-fattura-fornitore)
 
 <!-- anchor: user.money.service.categories -->
 ### Categorie di servizi
@@ -7717,6 +7777,7 @@ Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da
 
 **Da sapere**
 
+- **In una dichiarazione possono mancare fatture.** La dichiarazione le nomina una per una, e prima della presentazione l'app Le chiede conferma: veda [Fatture che mancano nella dichiarazione IVA](#fatture-che-mancano-nella-dichiarazione-iva).
 - Esiste solo con il regime di soggetto IVA. La nota in alto indica quando l'IVA del periodo diventa esigibile.
 - Il server calcola gli importi dalle fatture, dagli incassi registrati uno per uno e dall'esigibilità di ogni fattura. Ogni aliquota è suddivisa per categoria: aliquota ordinaria, inversione contabile, esente e aliquota zero restano separate. Le fatture di raggruppamento sono escluse; il loro pagamento conta per le fatture che raggruppano.
 - Una dichiarazione passa da **Bozza** a **Preparata** e poi a **Presentata**. Prepararla di nuovo sostituisce gli importi; una volta presentata, nulla la modifica. Se una fattura o un incasso del periodo è cambiato dopo la preparazione, l'app si rifiuta di segnarla come presentata finché non la prepara di nuovo.
@@ -7729,6 +7790,34 @@ Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da
 - È un ausilio alla presentazione, non una consulenza fiscale. La verifichi sulla Sua contabilità prima di presentarla.
 
 **Vedi anche:** [Quando l'IVA diventa esigibile](#quando-liva-diventa-esigibile) · [Esportazioni contabili](#esportazioni-contabili)
+
+<!-- anchor: user.money.vat.left-out -->
+### Fatture che mancano nella dichiarazione IVA
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole che ogni fattura fornitore approvata conti nella dichiarazione IVA. DesKilo lascia fuori una fattura finché la sua IVA non è certa, gliela indica e Le permette di indicare ciò che manca.
+
+**Passaggi**
+
+1. Apra [Dichiarazione IVA](https://fdittgen-png.github.io/deskilo/#/vat-declarations) e tocchi **Apri la dichiarazione**. Sopra i riquadri si legge, per esempio: «1 fattura non è in questa dichiarazione: IVA 444,00 €». Sotto c'è ogni fattura con il fornitore, il numero e il motivo.
+2. Tocchi **Indicare l'IVA detraibile** accanto alla fattura.
+3. Controlli per ogni riga l'aliquota IVA, l'IVA e la **Quota detraibile (%)**, e attivi **Servizio acquistato** se la riga lo è. Se la fattura non ha una data, inserisca la **Data sul documento**.
+4. Tocchi **Salva**. La fattura esce dall'elenco.
+5. Se la dichiarazione era già preparata, tocchi di nuovo **Prepara**, perché i suoi importi comprendano la fattura.
+
+**Da sapere**
+
+- **Perché una fattura resta fuori.** Ha dell'IVA, ma qualcosa manca o non torna: «Non è indicata l'aliquota IVA.», «Non è indicata la quota detraibile.» o «L'IVA non corrisponde alla sua aliquota.» Questo si corregge qui. Se manca il tasso di cambio, o se la detrazione dell'IVA è disattivata per l'attività, indicare l'IVA non serve e non viene offerto alcun pulsante.
+- **Una fattura senza data conta**, nel giorno della sua approvazione. È indicata a parte, perché Lei possa inserire la data che sta sulla carta.
+- **Dove si trova ancora.** **Indicare l'IVA detraibile** è anche nella pagina della fattura e in **Acquisti**. Nella tabella di uno schermo grande la fattura ha un segno accanto al fornitore e il pulsante è nella sua riga. L'elenco delle fatture mancanti compare anche in [Il periodo quadra?](#il-periodo-quadra) una volta controllato il periodo.
+- **Chi può farlo.** Chi ha il permesso **Approvare le spese**. Gli altri leggono che cosa manca e chi può indicarlo. Se la fattura l'ha inviata Lei, un'altra persona con questo permesso ne indica l'IVA; l'app dice chi può.
+- **Ciò che è pagato e dovuto non cambia.** Si indica solo l'IVA. L'importo della fattura resta lo stesso.
+- **Prima della presentazione l'app chiede conferma.** Finché manca una fattura, o se l'elenco non è stato letto, **Segna come presentata**, il file di presentazione e **Inviare tramite MTD** chiedono prima. **Annulla** non presenta nulla. **Presentare comunque** prosegue senza le fatture mancanti.
+- **Una fattura di un periodo già presentato** resta nell'elenco delle dichiarazioni successive finché non se ne indica l'IVA. La prossima dichiarazione che prepara la riporta allora come correzione.
+- Un'attività che non applica l'IVA non la detrae: le sue fatture non chiedono nulla.
+
+**Vedi anche:** [Preparare la dichiarazione IVA](#preparare-la-dichiarazione-iva) · [Compilare una fattura fornitore](#compilare-una-fattura-fornitore)
 
 <!-- anchor: user.money.einvoice.overview -->
 ### La piattaforma di fatturazione elettronica

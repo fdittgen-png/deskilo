@@ -14,7 +14,7 @@ class SupabaseExpenseCategoryRepository implements ExpenseCategoryRepository {
   @override
   Future<List<ExpenseCategory>> categories(String workspaceId) async {
     final rows = await fetchAllPages(table: 'expense_categories', build: () => _client.from('expense_categories')
-        .select('id, code, label, sort_order, built_in, retired_at')
+        .select('id, code, label, sort_order, built_in, retired_at, vat_rate_percent, deductible_percent')
         .eq('workspace_id', workspaceId)
         .order('sort_order', ascending: true)
         .order('code', ascending: true));
@@ -22,11 +22,16 @@ class SupabaseExpenseCategoryRepository implements ExpenseCategoryRepository {
   }
 
   @override
-  Future<ExpenseCategory> save(String workspaceId, {String? id, required String label, int? sortOrder, required String requestId}) async {
+  Future<ExpenseCategory> save(String workspaceId, {String? id, required String label, int? sortOrder, CategoryVat? vat, required String requestId}) async {
     final raw = await _client.rpc<Object?>('expense_category_save_v1', params: {
       'p_workspace_id': workspaceId,
       'p_request_id': requestId,
-      'p_category': <String, Object?>{'id': ?id, 'label': label, 'sort_order': ?sortOrder},
+      'p_category': <String, Object?>{
+        'id': ?id,
+        'label': label,
+        'sort_order': ?sortOrder,
+        if (vat != null) ...{'vat_rate_percent': vat.ratePercent, 'deductible_percent': vat.deductiblePercent},
+      },
     });
     return ExpenseCategory.fromJson(raw);
   }

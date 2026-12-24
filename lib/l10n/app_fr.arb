@@ -9243,6 +9243,7 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureStoreAbsences": "Vos absences et demandes d’absence",
   "erasureStoreAccounts": "Factures et grand livre — pièces comptables, conservées pendant la durée légale ; les documents émis ne sont pas réécrits",
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
@@ -9411,6 +9412,7 @@
   },
   "eventLineForSubject": "{line} pour {name}",
   "eventLineRepeated": "{line} ×{count}",
+  "eventMemberAbsenceLine": "Absence de {person}",
   "eventMemberRolesLeft": "{actor} est parti : {roles}. Ils restent sans cette personne.",
   "eventOpenSource": "Ouvrir le document d'achat",
   "eventOutcomeApplied": "Fait",
@@ -9611,6 +9613,7 @@
   "@eventTypeMatrixChange": {
     "description": "#982 validation domains: eventTypeMatrixChange"
   },
+  "eventTypeMemberAbsence": "Absence d’un membre",
   "eventTypeMemberJoin": "Nouveau membre",
   "eventTypeMemberRolesLeft": "Rôles laissés sans leur personne",
   "eventTypeMemberStatusChange": "Changement d'adhésion",
@@ -9700,11 +9703,23 @@
   "@expenseCategoryAdd": {
     "description": "#4512 expense categories: expenseCategoryAdd"
   },
+  "expenseCategoryBadVatRate": "Saisissez un taux entre 0 et 100.",
+  "@expenseCategoryBadVatRate": {
+    "description": "expense categories: a usual VAT rate outside 0 to 100"
+  },
   "expenseCategoryBuiltInMark": "Intégrée",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
   },
   "expenseCategoryCoffee": "Café et cuisine",
+  "expenseCategoryDeductible": "Part déductible habituelle (%), facultative",
+  "@expenseCategoryDeductible": {
+    "description": "expense categories: the usual deductible share of an expense category"
+  },
+  "expenseCategoryDeductibleHint": "La part de cette TVA que l'entreprise déduit. Vide : la totalité.",
+  "@expenseCategoryDeductibleHint": {
+    "description": "expense categories: what the usual deductible share of a category does"
+  },
   "expenseCategoryEditTitle": "Modifier la catégorie",
   "@expenseCategoryEditTitle": {
     "description": "#4512 expense categories: expenseCategoryEditTitle"
@@ -9764,6 +9779,14 @@
     "description": "#4512 expense categories: the built-in category scheduled occurrences are filed under"
   },
   "expenseCategorySupplies": "Fournitures",
+  "expenseCategoryVatRate": "Taux de TVA habituel (%), facultatif",
+  "@expenseCategoryVatRate": {
+    "description": "expense categories: the usual VAT rate of an expense category"
+  },
+  "expenseCategoryVatRateHint": "Rempli sur une facture fournisseur classée ici. Vide : le taux normal de l'entreprise.",
+  "@expenseCategoryVatRateHint": {
+    "description": "expense categories: what the usual VAT rate of a category does"
+  },
   "expenseInvalidAmount": "Saisissez un montant supérieur à zéro.",
   "expenseInvalidDeductible": "Saisissez une part entre 0 et 100.",
   "@expenseInvalidDeductible": {
@@ -10582,6 +10605,8 @@
   "@featureMeetingRoomsTitle": {
     "description": "#2631 meeting rooms: featureMeetingRoomsTitle"
   },
+  "featureMemberAbsencesDesc": "Une personne demande du temps libre ou signale une absence urgente. Les personnes désignées par la règle de validation décident. Les cours et les rendez-vous montrent qui est absent, et personne d’autre n’apprend pourquoi.",
+  "featureMemberAbsencesTitle": "Absences du personnel",
   "featureMemberAccountMenuDesc": "Un membre qui n'administre rien rencontre Mon compte au lieu de Réglages — le même écran, qui ne lui montre déjà que son compte, son adhésion et ses préférences, sous le nom qui le dit. Toute personne dont le rôle accorde une administration garde Réglages et tout ce qu'il ouvre. Ceci renomme une entrée ; cela n'accorde et ne retire rien.",
   "@featureMemberAccountMenuDesc": {
     "description": "#1598 member account menu: featureMemberAccountMenuDesc"
@@ -21193,16 +21218,65 @@
   "purchaseBankFrom": "Saisie depuis la ligne bancaire du {day} : {amount}",
   "purchaseBankPaidBy": "Payée par la ligne bancaire du {day} : {amount}",
   "purchaseBillCategoryProposed": "Proposée d'après la dernière facture de ce fournisseur",
+  "purchaseBillChanged": "Quelqu'un a modifié ce brouillon entre-temps. Rien n'a été enregistré, et vos saisies sont toujours là.",
+  "purchaseBillDateMissing": "Cette facture n'a pas encore de date. Il lui faut la date inscrite sur le papier avant de pouvoir être envoyée.",
+  "purchaseBillEditTitle": "Modifier la facture du fournisseur",
   "purchaseBillForOrder": "Bon de commande {reference}",
+  "purchaseBillLinesKept": "Les lignes que vous avez saisies restent à côté de celles de la commande. Supprimez ce qui serait compté deux fois.",
+  "@purchaseBillLinesKept": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillLoadAgain": "Recharger et abandonner mes saisies",
+  "purchaseBillMore": "Plus de détails sur cette ligne",
+  "@purchaseBillMore": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseBillNoCategory": "Sans catégorie",
+  "purchaseBillNoDraft": "Cette facture a été envoyée entre-temps et n'est plus un brouillon. Vos saisies n'ont pas été enregistrées.",
   "purchaseBillNoOrder": "Aucune commande",
   "purchaseBillOptional": "{label} (facultatif)",
   "purchaseBillOrder": "Bon de commande",
   "purchaseBillOrderHint": "La commande que cette facture règle : ses montants sont repris et restent modifiables",
+  "purchaseBillReadFailed": "Le brouillon n'a pas pu être lu. Rien n'a été modifié ; réessayez.",
   "purchaseBillSectionAccounting": "Comptabilité",
   "purchaseBillSectionAmount": "Montant et taxe",
   "purchaseBillSectionDescription": "Description et article",
   "purchaseBillSectionSupplier": "Fournisseur et document",
+  "purchaseBillTaxHelper": "Seulement si le document diffère d’un centime. Vide : calculée d’après le taux.",
+  "@purchaseBillTaxHelper": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxRange": "À ce taux, la TVA est comprise entre {low} et {high}.",
+  "@purchaseBillTaxRange": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatLine": "TVA {rate} · {tax} · déductible {deductible}",
+  "@purchaseBillVatLine": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "tax": {
+        "type": "String"
+      },
+      "deductible": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatUndecided": "Choisissez un taux de TVA, ou l’absence de TVA.",
+  "@purchaseBillVatUndecided": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseCategoryAll": "Toutes les catégories",
   "purchaseCategoryNone": "Aucun achat dans cette catégorie.",
   "purchaseCategoryNotChanged": "La catégorie n'a pas été modifiée. Réessayez.",
@@ -21412,7 +21486,17 @@
   "purchaseSettlementPartly": "Réglé en partie",
   "purchaseSettlementSettled": "Réglé",
   "purchaseSettlementUnpaid": "Non réglé",
+  "purchaseTaxAlreadySent": "Ceci a déjà été envoyé avec d'autres montants. Fermez la page et rouvrez-la pour voir ce qui a été enregistré.",
+  "purchaseTaxDate": "Date figurant sur le document",
+  "purchaseTaxDateNeeded": "Saisissez la date du document, au plus tard aujourd'hui.",
+  "purchaseTaxFieldRefused": "La TVA n'a pas été enregistrée. Vérifiez la date, ainsi que le taux, la TVA et la part de chaque ligne.",
+  "purchaseTaxGrossStays": "Le montant du document ne change pas. Seule sa TVA est indiquée.",
+  "purchaseTaxMissing": "TVA déductible non indiquée. Une personne qui approuve les dépenses peut l'indiquer.",
+  "purchaseTaxMissingOpen": "TVA déductible non indiquée. Elle pourra l'être une fois le document approuvé.",
+  "purchaseTaxNoRight": "Vous ne pouvez pas indiquer la TVA de ce document. Une personne qui approuve les dépenses le peut.",
+  "purchaseTaxNotApproved": "Le document n'est plus approuvé. Sa TVA n'a pas été enregistrée.",
   "purchaseTaxNotQualified": "TVA non qualifiée",
+  "purchaseTaxState": "Indiquer la TVA déductible",
   "purchaseUnverified": "Non vérifié (classé avant les achats)",
   "purchasesAddBill": "Ajouter une facture fournisseur",
   "@purchasesAddBill": {
@@ -21739,6 +21823,10 @@
   "purchasesPurposeReview": "À vérifier",
   "@purchasesPurposeReview": {
     "description": "#2576 equipment register: what a purchase line is for"
+  },
+  "purchasesPurposeService": "Prestation achetée",
+  "@purchasesPurposeService": {
+    "description": "The form of a supplier's bill"
   },
   "purchasesPurposeStock": "Marchandises à revendre",
   "@purchasesPurposeStock": {
@@ -22401,6 +22489,19 @@
   "refStatusPaid": "Payée",
   "refStatusRefunded": "Remboursée",
   "refTypeCreditNote": "Avoir",
+  "refusalAbsenceAsked": "D’autres jours sont déjà demandés. Attendez d’abord la réponse.",
+  "refusalAbsenceAway": "Cette personne est absente à ce moment. Choisissez une autre heure ou une autre personne.",
+  "refusalAbsenceBegun": "Cette absence a commencé. Terminez-la en signalant le retour.",
+  "refusalAbsenceClassAssigned": "Un cours a été confié à cette personne entre-temps. Regardez les cours concernés, puis décidez à nouveau.",
+  "refusalAbsenceEarlier": "Choisissez un jour plus tard.",
+  "refusalAbsenceNoHours": "Il n’y a pas d’heures de travail ce jour-là, donc pas de demi-journée. Demandez la journée entière.",
+  "refusalAbsenceNotBegun": "Cette absence n’a pas commencé. Retirez-la plutôt.",
+  "refusalAbsenceNotSaved": "L’absence n’a pas été enregistrée.",
+  "refusalAbsenceOver": "Cette absence est déjà terminée.",
+  "refusalAbsencePast": "Cette période est déjà passée.",
+  "refusalAbsenceSettled": "Cette absence ne peut plus être modifiée ainsi.",
+  "refusalAbsenceShape": "Choisissez un motif et les jours, du premier au dernier.",
+  "refusalAbsenceUnknown": "Cette absence n’existe pas.",
   "refusalAccountingClosed": "Cette connexion n'accepte plus cela : elle a été révoquée, ou elle a déjà envoyé des pièces. Révoquez-la et connectez-vous de nouveau. Rien n'a été enregistré.",
   "refusalAccountingExportProfile": "Ce profil d’export ne peut pas être utilisé : choisissez-en un que l’entreprise conserve, ou demandez au propriétaire de le rétablir.",
   "@refusalAccountingExportProfile": {
@@ -35171,6 +35272,7 @@
   "@vatExigibilityTitle": {
     "description": "#896 vat exigibility: vatExigibilityTitle"
   },
+  "vatFileAnyway": "Déclarer quand même",
   "vatFilingFactsNotRecorded": "Cette déclaration a été déposée avant que ses informations soient enregistrées : confirmez-les pour ce fichier.",
   "@vatFilingFactsNotRecorded": {
     "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
@@ -35277,6 +35379,10 @@
   },
   "vatIntro": "Dans DesKilo les prix sont TTC. Ajouter des taux ne change rien à ce que les membres paient : la taxe est extraite du prix déjà facturé et affichée sur la facture.",
   "vatKeptRate": "Un taux encore utilisé par une facture ou un service est conservé, désactivé.",
+  "vatLeftOutCount": "{count, plural, one{{count} facture n'est pas dans cette déclaration : TVA {tax}} other{{count} factures ne sont pas dans cette déclaration : TVA {tax}}}",
+  "vatLeftOutReason": "{reason, select, input_vat_off{La déduction de la TVA est désactivée pour cette entreprise.} no_rate{Aucun taux de TVA n'est indiqué.} no_share{La part déductible n'est pas indiquée.} tax_not_rate{La TVA ne correspond pas à son taux.} no_exchange_rate{Le taux de change manque.} no_date{Le document n'a pas de date.} other{La TVA n'est pas indiquée.}}",
+  "vatLeftOutUndated": "{count, plural, one{{count} facture sans date est comptée au jour de son approbation} other{{count} factures sans date sont comptées au jour de leur approbation}}",
+  "vatLeftOutUnread": "Impossible de lire si des factures manquent dans cette déclaration.",
   "vatNeedsDefault": "Marquez exactement un taux comme taux par défaut.",
   "vatNewPercent": "Nouveau taux %",
   "@vatNewPercent": {

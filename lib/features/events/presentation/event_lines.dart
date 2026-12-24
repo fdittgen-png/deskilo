@@ -21,6 +21,7 @@ import 'event_session_request_line.dart';
 import 'event_session_room_line.dart';
 import 'event_sole_decision_line.dart';
 import 'event_stock_low_line.dart';
+import 'event_timetable_request_line.dart';
 
 // #1306 — the sentences a pending decision is shown with, shared by the
 // events face and the calendar, which carries the decisions when the
@@ -283,6 +284,7 @@ bool _appendsSubject(WorkspaceEvent event) {
       event.type == EventType.supplierPartyLink ||
       event.type == EventType.soleDecision ||
       event.type == EventType.memberRolesLeft ||
+      event.type == EventType.memberAbsence ||
       event.type == EventType.partyLinkRequested) {
     return false;
   }
@@ -301,12 +303,8 @@ String _otherLine(
 ) => switch (event.type) {
   // #4825 -- who asked for which whole place, never the bare type.
   EventType.spaceReservation when target.isNotEmpty => l10n.eventSpaceReservationRequested(actor, target),
-  // #3635 -- validators decide on who asked, for which class; its time is the entry's when, its person follows.
-  EventType.sessionLateCheckIn => l10n.eventSessionLateCheckInLine(actor, lateCheckInServiceOf(event)),
-  // #5255 -- planners decide on which practitioner asks, for which class; its time is the entry's when.
-  EventType.sessionSubstitute => l10n.eventSessionSubstituteLine(actor, lateCheckInServiceOf(event)),
-  // validators decide on which practitioner asks, for which room; its time is the entry's when
-  EventType.sessionRoomReservation => l10n.eventSessionRoomReservationLine(actor, reservedRoomOf(event)),
+  EventType.sessionLateCheckIn || EventType.sessionSubstitute || EventType.sessionRoomReservation || EventType.memberAbsence =>
+    timetableRequestLine(l10n, event, actor, names),
   EventType.paymentAttemptUnreadable =>
     _paymentAttemptUnreadableLine(l10n, event, names, currency),
   EventType.einvoiceOutcomeUnknown => _einvoiceOutcomeUnknownLine(l10n, event),

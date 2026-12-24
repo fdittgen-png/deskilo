@@ -299,6 +299,7 @@ const Map<WorkspaceFeature, FeatureAssessment> featureAssessments = {
   WorkspaceFeature.availabilitySearch: _ownerBeta, // #2833
   WorkspaceFeature.serviceFulfilment: _ownerBeta,
   WorkspaceFeature.sessionFreelanceFees: _ownerBeta,
+  WorkspaceFeature.memberAbsences: _ownerBeta,
 };
 
 /// Keys that were registered once and are gone. They stay here so a

@@ -626,6 +626,7 @@ Sie möchten die Umsatzsteuer eines Zeitraums aus Ihren Rechnungen und Zahlungse
 
 **Gut zu wissen**
 
+- **In einer Voranmeldung können Rechnungen fehlen.** Sie nennt jede einzelne, und vor der Abgabe fragt die App nach: siehe [Rechnungen, die in der Voranmeldung fehlen](help:user.money.vat.left-out).
 - Es gibt sie nur beim Regime „umsatzsteuerpflichtig“. Der Hinweis oben sagt, wann die Umsatzsteuer des Zeitraums entsteht.
 - Der Server berechnet die Beträge aus den Rechnungen, den einzeln erfassten Zahlungseingängen und dem Steuerzeitpunkt jeder Rechnung. Jeder Steuersatz wird nach Kategorie aufgeteilt: Regelsatz, Reverse Charge, steuerfrei und Nullsatz bleiben getrennt. Sammelrechnungen bleiben außen vor; ihre Zahlung zählt für die zusammengefassten Rechnungen.
 - Eine Voranmeldung geht von **Entwurf** über **Vorbereitet** zu **Abgegeben**. Erneutes Vorbereiten ersetzt die Beträge; abgegeben ändert sie nichts mehr. Hat sich seit der Vorbereitung eine Rechnung oder Zahlung des Zeitraums geändert, verweigert die App das Markieren als abgegeben, bis Sie sie erneut vorbereiten.
@@ -638,6 +639,34 @@ Sie möchten die Umsatzsteuer eines Zeitraums aus Ihren Rechnungen und Zahlungse
 - Sie ist eine Hilfe zur Abgabe, keine Steuerberatung. Prüfen Sie sie vor der Abgabe anhand Ihrer Buchhaltung.
 
 **Siehe auch:** [Wann die Umsatzsteuer entsteht](help:user.money.vat.due) · [Buchhaltungsexporte](help:user.invoicing.accounting-export)
+
+<!-- anchor: user.money.vat.left-out -->
+### Rechnungen, die in der Voranmeldung fehlen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie möchten, dass jede genehmigte Lieferantenrechnung in der Umsatzsteuer-Voranmeldung zählt. DesKilo lässt eine Rechnung weg, solange ihre Vorsteuer nicht feststeht, nennt sie Ihnen und lässt Sie das Fehlende angeben.
+
+**Schritte**
+
+1. Öffnen Sie die [Umsatzsteuer-Voranmeldung](app:/vat-declarations) und tippen Sie auf **Erklärung öffnen**. Über den Feldern steht zum Beispiel: „1 Rechnung fehlt in dieser Meldung: Vorsteuer 444,00 €“. Darunter steht jede Rechnung mit Lieferant, Nummer und Grund.
+2. Tippen Sie neben der Rechnung auf **Vorsteuer angeben**.
+3. Prüfen Sie für jede Zeile den Steuersatz, die Steuer und das Feld **Abziehbarer Anteil (%)**, und schalten Sie **Eingekaufte Dienstleistung** ein, wo es eine ist. Hat die Rechnung kein Datum, geben Sie das **Datum auf dem Beleg** ein.
+4. Tippen Sie auf **Speichern**. Die Rechnung verschwindet aus der Liste.
+5. War die Voranmeldung schon vorbereitet, tippen Sie noch einmal auf **Vorbereiten**, damit ihre Zahlen die Rechnung enthalten.
+
+**Gut zu wissen**
+
+- **Warum eine Rechnung fehlt.** Sie weist Steuer aus, aber etwas fehlt oder passt nicht: „Es ist kein Steuersatz angegeben.“, „Der abziehbare Anteil ist nicht angegeben.“ oder „Die Steuer passt nicht zum Steuersatz.“ Das beheben Sie hier. Fehlt der Wechselkurs oder ist der Vorsteuerabzug für den Betrieb ausgeschaltet, hilft die Angabe der Vorsteuer nicht, und es gibt keine Schaltfläche.
+- **Eine Rechnung ohne Datum zählt**, und zwar am Tag ihrer Genehmigung. Sie wird für sich genannt, damit Sie das Datum vom Papier eintragen können.
+- **Wo Sie es noch finden.** **Vorsteuer angeben** steht auch auf der Seite der Rechnung und unter **Einkäufe**. In der Tabelle auf einem großen Bildschirm hat die Rechnung ein Zeichen neben dem Lieferanten, und die Schaltfläche steht in ihrer Zeile. Die Liste der fehlenden Rechnungen erscheint auch unter [Geht der Zeitraum auf?](help:user.money.accounting.period-check), sobald Sie den Zeitraum geprüft haben.
+- **Wer es darf.** Wer das Recht **Ausgaben genehmigen** hat. Alle anderen lesen, was fehlt und wer es angeben kann. Haben Sie die Rechnung selbst eingereicht, gibt eine andere Person mit diesem Recht die Vorsteuer an; die App nennt, wer es kann.
+- **Was bezahlt und geschuldet ist, bleibt gleich.** Nur die Vorsteuer wird angegeben. Der Betrag der Rechnung ändert sich nicht.
+- **Vor der Abgabe fragt die App nach.** Solange eine Rechnung fehlt oder die Liste nicht gelesen werden konnte, fragen **Als abgegeben markieren**, die Datei für das Finanzamt und **Über MTD einreichen** zuerst. **Abbrechen** gibt nichts ab. **Trotzdem abgeben** macht ohne die fehlenden Rechnungen weiter.
+- **Eine Rechnung aus einem schon abgegebenen Zeitraum** bleibt in der Liste späterer Voranmeldungen, bis ihre Vorsteuer angegeben ist. Die nächste Voranmeldung, die Sie vorbereiten, führt sie dann als Berichtigung.
+- Ein Betrieb, der keine Umsatzsteuer berechnet, zieht keine Vorsteuer ab: Seine Rechnungen verlangen nichts.
+
+**Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration) · [Eine Lieferantenrechnung ausfüllen](help:user.money.purchases.bill-form)
 
 <!-- anchor: user.money.einvoice.overview -->
 ### Die E-Rechnungs-Plattform

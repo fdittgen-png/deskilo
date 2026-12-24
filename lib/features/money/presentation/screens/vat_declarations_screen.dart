@@ -51,6 +51,7 @@ import '../widgets/hmrc_submit_sheet.dart';
 import '../widgets/vat_declaration_card.dart';
 import '../widgets/vat_declaration_period_field.dart';
 import '../widgets/vat_filing_coverage_notice.dart';
+import '../widgets/vat_left_out_section.dart';
 import '../widgets/vat_mark_filed_dialog.dart';
 import '../widgets/vat_regime_gate.dart';
 import '../widgets/vat_tax_point_notice.dart';
@@ -211,8 +212,12 @@ class _VatDeclarationsScreenState
         VatDeclarationStage.draft => l10n.purchasesStateDraft,
       };
 
+  /// Whether [declaration] may be filed: at once, or after the person agreed to the bills it leaves out.
+  Future<bool> _mayFile(VatDeclaration d) => VatFilingQuestion(ref).mayFile(context, ref.read(currentWorkspaceProvider).value?.id ?? '', d.periodStart, d.periodEnd);
+
   Future<void> _markFiled(VatDeclaration declaration) async {
     final l10n = context.l10n;
+    if (!await _mayFile(declaration) || !mounted) return;
     // #2357 — filed with the authority's receipt reference, or not at all.
     final receipt = await showAppDialog<String>(
       context: context,
@@ -379,14 +384,14 @@ class _VatDeclarationsScreenState
         key: ValueKey('vat-decl-filing-${declaration.id}'),
         icon: const Icon(Icons.upload_file_outlined, size: 18),
         label: Text(label),
-        onPressed: () => ref.read(vatFilerSourcesProvider).read().then((filer) => context.mounted ? exportVatFilingFile(context, ref.read(saveVatFilingFileProvider), declaration, filer: filer) : null),
+        onPressed: () async => !await _mayFile(declaration) ? null : ref.read(vatFilerSourcesProvider).read().then((filer) => context.mounted ? exportVatFilingFile(context, ref.read(saveVatFilingFileProvider), declaration, filer: filer) : null),
       ),
     // #2470 — the same nine boxes, submitted to HMRC (web build; the sheet
     // says so elsewhere).
     if ((vatFilingOf(ref.watch(saveVatFilingFileProvider).country)?.directSubmission ?? false) &&
         ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.mtdSubmission) && _files &&
         VatDeclarationRow(declaration).canMarkFiled)
-      hmrcSubmitButton(context, declaration,
+      hmrcSubmitButton(context, declaration, mayFile: () => _mayFile(declaration),
           issuerSiteId: ref.watch(sitesProvider).value?.firstOrNull?.id),
     if (_files && VatDeclarationRow(declaration).canMarkFiled)
       OutlinedButton.icon(

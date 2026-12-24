@@ -18,6 +18,7 @@ String erasureStoreLabel(AppLocalizations l10n, String store) =>
     switch (ErasureStoreKind.fromWire(store)) {
       ErasureStoreKind.messagesSent => l10n.erasureStoreMessages,
       ErasureStoreKind.customAnswers => l10n.erasureStoreAnswers,
+      ErasureStoreKind.absences => l10n.erasureStoreAbsences,
       ErasureStoreKind.profile => l10n.erasureStoreProfile,
       ErasureStoreKind.openReservations => l10n.erasureStoreOpenBookings,
       ErasureStoreKind.invoices || ErasureStoreKind.ledgerEntries => l10n.erasureStoreAccounts,

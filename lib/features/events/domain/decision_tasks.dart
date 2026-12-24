@@ -64,6 +64,7 @@ const Set<String> validationRuleKeys = {
   'commitment_variance',
   'session_late_check_in',
   'session_substitute',
+  'member_absence',
   'session_room_reservation',
   'badge_security_alert',
   'privacy_incident',
