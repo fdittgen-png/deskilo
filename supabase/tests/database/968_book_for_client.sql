@@ -4,7 +4,7 @@
 -- are listed before their first booking, a visit counts at the check-in, a check-in too early says when it opens, and
 -- the desk reads the name of a teacher who did not agree to be shown. Rolled back.
 begin;
-select plan(40);
+select plan(45);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009592' || lpad(n::text, 4, '0'))::uuid;
@@ -205,6 +205,27 @@ select ok(pg_temp.read(4, 'session_desk_customers_v1')::jsonb -> 'customers' @> 
   'a client made at the desk is listed before any booking');
 select is(pg_temp.teachers(4), 'Ana,Ben*,Cleo', 'the desk reads every teacher and who did not agree to be shown');
 select is(pg_temp.teachers(5), 'Ana,Cleo', 'a member reads only those who agreed');
+
+-- ── who leads a class (1336): Ana leads the last one, Ben teaches it too, Cleo organises it ──
+insert into public.session_leaders (workspace_id, session_id, practitioner_id, role, position)
+select pg_temp.u(101), pg_temp.u(705), pg_temp.u(l.who), l.role, l.place
+  from (values (502, 'teacher', 1), (503, 'organiser', 2)) l(who, role, place);
+-- the class s among what person n may book a client into
+create function pg_temp.offered(n int, s int) returns jsonb language sql as $f$
+  select d from jsonb_array_elements(pg_temp.read(n, 'session_book_for_client_options_v2')::jsonb #> '{classes,0,dates}') d
+   where d ->> 'session_id' = pg_temp.u(s)::text;
+$f$;
+select is(pg_temp.offered(4, 705) -> 'leaders', public.session_leaders_json(pg_temp.u(705)),
+          'the desk reads every leader of a class it books into');
+select is((select string_agg((l ->> 'name') || ' ' || (l ->> 'role'), ', ' order by o)
+             from jsonb_array_elements(pg_temp.offered(4, 705) -> 'leaders') with ordinality t(l, o)),
+          'Ana teacher, Ben teacher, Cleo organiser', 'the lead first, then the others in their order, with their roles');
+select is(pg_temp.offered(4, 705) ->> 'practitioner', 'Ana', 'and the lead alone beside them, as before');
+select is(jsonb_array_length(pg_temp.offered(4, 704) -> 'leaders'), 1, 'a class with one leader names that one');
+-- the booking page reads the leaders beside the classes and their names from session_teachers_v1
+select is(pg_temp.run_as(5, format('select string_agg(t.name, '','' order by l.position) from public.session_leaders l
+            join public.session_teachers_v1(%L) t on t.practitioner_id = l.practitioner_id where l.session_id = %L',
+            pg_temp.u(101), pg_temp.u(705))), 'Ana,Cleo', 'on the booking page a member is named only the leaders who agreed');
 
 select * from finish();
 rollback;
