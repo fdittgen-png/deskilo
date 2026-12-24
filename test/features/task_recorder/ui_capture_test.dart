@@ -11,6 +11,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/observe/task_observer.dart';
 import 'package:deskilo/core/trace/guarded.dart';
 import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
@@ -265,8 +266,8 @@ void main() {
     unawaited(GoRouter.of(context).push('/roles'));
     await tester.pumpAndSettle();
     expect(c.exists(recorderControllerProvider), isFalse);
-    expect(guardedCommandWatcher, isNull);
-    expect(UiCapture.current, isNull);
+    expect(taskObserver.followers, isNull);
+    expect(taskObserver.started('any', 'command'), isNull);
     await tester.pumpWidget(const SizedBox());
     c.dispose();
   });
