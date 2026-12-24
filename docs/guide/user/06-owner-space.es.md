@@ -1602,7 +1602,7 @@ Un estudio planifica en pasos de cinco minutos, una oficina reserva por medias j
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings), toque **Valores de los ajustes** y vaya a **Calendario**.
+1. Abra [Espacio](app:/workspace-settings), toque **Negocio** → **Valores de los ajustes** y vaya a **Reservas**.
 2. Elija las **Horas mostradas** y los **Días de una semana**, y con qué se abre el Calendario: **Primera vista en el ordenador** y **Primera vista en el teléfono**.
 3. Ponga **Paso al mover** y **Duración de una entrada nueva** en los minutos con los que trabaja su empresa.
 4. En **Qué representa un color**, elija si un color significa la clase, la persona o la sala.

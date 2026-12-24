@@ -1602,7 +1602,7 @@ Ein Studio plant in Schritten von fünf Minuten, ein Büro bucht halbe Tage. Sag
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings), tippen Sie auf **Einstellungswerte** und gehen Sie zu **Kalender**.
+1. Öffnen Sie [Workspace](app:/workspace-settings), tippen Sie auf **Betrieb** → **Einstellungswerte** und gehen Sie zu **Buchungen**.
 2. Wählen Sie **Gezeigte Stunden** und **Tage einer Woche** und womit sich der Kalender öffnet: **Erste Ansicht am Computer** und **Erste Ansicht am Telefon**.
 3. Stellen Sie **Schritt beim Verschieben** und **Dauer eines neuen Eintrags** auf die Minuten, in denen Ihr Unternehmen arbeitet.
 4. Unter **Wofür eine Farbe steht** wählen Sie, ob eine Farbe den Kurs, die Person oder den Raum bedeutet.

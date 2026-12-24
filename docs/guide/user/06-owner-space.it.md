@@ -1602,7 +1602,7 @@ Uno studio pianifica a passi di cinque minuti, un ufficio prenota mezze giornate
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings), tocchi **Valori delle impostazioni** e vada a **Calendario**.
+1. Apra [Spazio di lavoro](app:/workspace-settings), tocchi **Attività** → **Valori delle impostazioni** e vada a **Prenotazioni**.
 2. Scelga le **Ore mostrate** e i **Giorni di una settimana**, e con che cosa si apre il Calendario: **Prima vista al computer** e **Prima vista sul telefono**.
 3. Imposti **Passo di spostamento** e **Durata di una nuova voce** sui minuti con cui lavora la Sua attività.
 4. In **Cosa rappresenta un colore** scelga se un colore indica la lezione, la persona o la sala.

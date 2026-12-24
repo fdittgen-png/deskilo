@@ -1602,7 +1602,7 @@ Un studio planifie par pas de cinq minutes, un bureau réserve à la demi-journ�
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings), touchez **Valeurs des réglages** et allez à **Calendrier**.
+1. Ouvrez [Espace](app:/workspace-settings), touchez **Activité** → **Valeurs des réglages** et allez à **Réservations**.
 2. Choisissez les **Heures affichées** et les **Jours d’une semaine**, puis ce qui s'ouvre d'abord : **Première vue sur ordinateur** et **Première vue sur téléphone**.
 3. Réglez **Pas de déplacement** et **Durée d’un nouvel élément** sur les minutes de votre entreprise.
 4. Sous **Ce que représente une couleur**, choisissez si une couleur désigne le cours, la personne ou la salle.

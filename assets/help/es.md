@@ -5906,7 +5906,7 @@ Un estudio planifica en pasos de cinco minutos, una oficina reserva por medias j
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings), toque **Valores de los ajustes** y vaya a **Calendario**.
+1. Abra [Espacio](app:/workspace-settings), toque **Negocio** → **Valores de los ajustes** y vaya a **Reservas**.
 2. Elija las **Horas mostradas** y los **Días de una semana**, y con qué se abre el Calendario: **Primera vista en el ordenador** y **Primera vista en el teléfono**.
 3. Ponga **Paso al mover** y **Duración de una entrada nueva** en los minutos con los que trabaja su empresa.
 4. En **Qué representa un color**, elija si un color significa la clase, la persona o la sala.
@@ -8790,7 +8790,7 @@ Usted gestiona una instalación y llega una nueva versión de la aplicación. El
 
 1. Actualice primero el servidor: aplique sus nuevas migraciones y después sus funciones. Para los miembros no cambia nada: una aplicación ya instalada sigue funcionando, porque el servidor solo añade.
 2. Publique la aplicación. Antes de cualquier subida, el tren de publicación lee la instalación a la que entrega y se detiene, nombrando las migraciones que faltan, cuando la instalación va por detrás, rechaza la nueva aplicación o no se puede leer. Una vez publicada la aplicación, la versión del servidor indica en ella *Actualizado*, y una aplicación antigua indica *El servidor es más reciente que esta app: actualice la app cuando pueda*.
-3. Registre el día en que la nueva aplicación está disponible en cada canal: [Perfiles](app:/profiles) → **Todos los espacios (operador de la plataforma)** → **Disponibilidad de las aplicaciones** → **Añadir un justificante**, un justificante por canal, con su prueba. Los canales que cuentan son los prometidos en **Ajustes de la plataforma (valores por defecto)** → **Versiones de la aplicación**.
+3. Registre el día en que la nueva aplicación está disponible en cada canal: [Perfiles](app:/profiles) → **Todos los espacios (operador de la plataforma)** → **Disponibilidad de las aplicaciones** → **Añadir un justificante**, un justificante por canal, con su prueba. Los canales que cuentan son los prometidos en **Ajustes de la plataforma (valores por defecto)** → **Técnico**.
 4. Lea la elevación más temprana en **Disponibilidad de las aplicaciones**: el día en que la aplicación quedó disponible en el último canal prometido, más el **Plazo de soporte de las aplicaciones antiguas**. Mientras un canal prometido no tenga justificante, el número indica *Aún no toca* con los canales que faltan.
 5. A partir de ese día, eleve la aplicación más antigua que acepta la instalación, en una migración propia que llame primero a `public.app_floor_raise_check(<número>)`. Antes de ese día, o mientras un canal prometido no tenga justificante, la migración se rechaza (DKY01) y no se aplica nada de ella. Una aplicación por debajo del nuevo mínimo muestra **Esta aplicación necesita una actualización** con cómo actualizarla en su plataforma; no se pierde nada de lo que el miembro introdujo.
 
@@ -8823,7 +8823,7 @@ Usted gestiona la instalación y registra desde cuándo cada aplicación está d
 - Solo el propietario de la plataforma lee y registra los justificantes.
 - La elevación más temprana es el día en que una aplicación de ese número o de uno más reciente quedó disponible en el último canal prometido, más el plazo de soporte.
 - Un justificante nunca se modifica ni se elimina. De los justificantes de un mismo número y canal cuenta el día más tardío, así que una corrección nunca adelanta la elevación.
-- Los canales prometidos son los ajustes de **Versiones de la aplicación** en **Ajustes de la plataforma (valores por defecto)**. Sin ninguno prometido, no se calcula ningún día y una migración que eleva el mínimo siempre se rechaza.
+- Los canales prometidos son los ajustes de **Técnico** en **Ajustes de la plataforma (valores por defecto)**. Sin ninguno prometido, no se calcula ningún día y una migración que eleva el mínimo siempre se rechaza.
 
 **Véase también:** [Publicar una nueva versión: primero el servidor](help:user.advanced.releases)
 

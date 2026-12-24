@@ -6193,7 +6193,7 @@ A studio plans in steps of five minutes, an office books by the half day. Say on
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), tap **Settings values** and go to **Calendar**.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), tap **Business** → **Settings values** and go to **Bookings**.
 2. Choose the **Hours shown** and the **Days of a week**, and what the Calendar opens with: **First view on a computer** and **First view on a phone**.
 3. Set **Step when moving** and **Length of a new entry** to the minutes your business works in.
 4. Under **What a colour stands for**, choose whether a colour means the class, the person or the room.
@@ -9275,7 +9275,7 @@ You run an installation and a new version of the app is coming. The server is al
 
 1. Update the server first: apply its new migrations, then its functions. Nothing changes for members: an app already installed keeps working, because the server only adds.
 2. Publish the app. Before any upload, the release train reads the installation it ships to and stops, naming the missing migrations, when the installation is behind, refuses the new app or cannot be read. Once the app is out, the server's version reads *Up to date* in it, and an older app reads *The server is newer than this app — update the app when you can*.
-3. Record the day the new app is available on each channel: [Profiles](https://fdittgen-png.github.io/deskilo/#/profiles) → **Every workspace (platform owner)** → **App availability** → **Add a receipt**, one receipt per channel, with its evidence. The channels counted are the ones promised under **Platform settings (defaults)** → **App versions**.
+3. Record the day the new app is available on each channel: [Profiles](https://fdittgen-png.github.io/deskilo/#/profiles) → **Every workspace (platform owner)** → **App availability** → **Add a receipt**, one receipt per channel, with its evidence. The channels counted are the ones promised under **Platform settings (defaults)** → **Technical**.
 4. Read the earliest raise in **App availability**: the day the app became available on the last promised channel, plus the **Support window for older apps**. Until every promised channel has a receipt, the number shows *Not yet due* with the channels still missing.
 5. From that day, raise the oldest app the installation accepts, in a migration of its own that first calls `public.app_floor_raise_check(<number>)`. Before that day, or while a promised channel has no receipt, the migration is refused (DKY01) and nothing of it is applied. An app below the new floor shows **This app needs an update** with how to update on its platform; nothing the member entered is lost.
 
@@ -9309,7 +9309,7 @@ You run the installation and record since when each app is available on each cha
 - Only the platform owner reads and records the receipts.
 - The earliest raise is the day an app of that number or a newer one became available on the last promised channel, plus the support window.
 - A receipt is never changed or deleted. Of the receipts of one number and channel the latest day counts, so a correction never brings the raise forward.
-- The promised channels are the **App versions** settings under **Platform settings (defaults)**. With none promised, no day is computed and a floor-raising migration is always refused.
+- The promised channels are the **Technical** settings under **Platform settings (defaults)**. With none promised, no day is computed and a floor-raising migration is always refused.
 
 **See also:** [Release a new version: the server first](#release-a-new-version-the-server-first)
 

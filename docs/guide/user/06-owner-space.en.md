@@ -1602,7 +1602,7 @@ A studio plans in steps of five minutes, an office books by the half day. Say on
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings), tap **Settings values** and go to **Calendar**.
+1. Open [Workspace](app:/workspace-settings), tap **Business** → **Settings values** and go to **Bookings**.
 2. Choose the **Hours shown** and the **Days of a week**, and what the Calendar opens with: **First view on a computer** and **First view on a phone**.
 3. Set **Step when moving** and **Length of a new entry** to the minutes your business works in.
 4. Under **What a colour stands for**, choose whether a colour means the class, the person or the room.
