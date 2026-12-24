@@ -17,6 +17,8 @@ import 'package:deskilo/features/money/domain/configuration_report_bands.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/pdf_text.dart';
+
 const _sample = 'tool/report/samples/invoice-fr.xml';
 
 /// `tool/report.dart` compiled ONCE per file (#2601): every `dart run`
@@ -200,6 +202,22 @@ void main() {
     expect(await render(['--images', images.path]), matches(image));
     expect(await render(const []), isNot(matches(image)),
         reason: 'without the picture the plan is left out, nothing breaks');
+  }, timeout: const Timeout(Duration(minutes: 3)));
+
+  test('render numbers the first page for the kind that asks for it', () async {
+    final out = Directory.systemTemp.createTempSync('report-cli');
+    final layout = File('${out.path}/plain.xml')
+      ..writeAsStringSync('<report-layout margin="20mm"><body><text>x</text></body></report-layout>');
+    Future<String> render(List<String> extra) async {
+      final pdf = '${out.path}/plain.pdf';
+      final result = await _run(['render', layout.path, '--out', pdf, ...extra]);
+      expect(result.exitCode, 0, reason: '${result.stderr}');
+      return pdfPageLines(File(pdf).readAsBytesSync()).single;
+    }
+
+    expect(await render(['--kind', 'general_ledger']), contains('Page 1/1'));
+    expect(await render(const []), isNot(contains('Page 1/1')));
+    expect((await _run(['render', layout.path, '--kind', 'nothing'])).exitCode, 64);
   }, timeout: const Timeout(Duration(minutes: 3)));
 
   test('describe names the configuration rows and their plan picture',

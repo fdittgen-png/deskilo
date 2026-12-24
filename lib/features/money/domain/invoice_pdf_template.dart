@@ -331,8 +331,14 @@ class InvoicePdfTemplate {
       },
       addressWindow: overlay.addressWindow ?? addressWindow,
       // A language may carry its own positioned layout per kind; where
-      // it does, that layout wins exactly as its bands would.
-      layouts: {...layouts, ...overlay.layouts},
+      // it does, that layout wins exactly as its bands would. A layout
+      // comes before bands, so the base's stands back for a kind that
+      // this language has bands for, or they would never print.
+      layouts: {
+        for (final entry in layouts.entries)
+          if (!overlay._kindsWithBands.contains(entry.key)) entry.key: entry.value,
+        ...overlay.layouts,
+      },
       texts: {
         ...texts,
         for (final entry in overlay.texts.entries)
@@ -340,6 +346,17 @@ class InvoicePdfTemplate {
       },
     );
   }
+
+  /// The ids of the report kinds this template has bands for.
+  Set<String> get _kindsWithBands => {
+    if (hasBands) 'invoice',
+    if (proforma.hasBands) keyProforma,
+    if (statement.hasBands) keyStatement,
+    for (final entry in extraDocs.entries)
+      if (entry.value.hasBands) entry.key,
+    for (var level = 1; level <= reminders.length; level++)
+      if (reminderBands(level) != null) 'r$level',
+  };
 
   /// The stored bands of reminder [level] (1-based), or null when the
   /// owner never customized that level.

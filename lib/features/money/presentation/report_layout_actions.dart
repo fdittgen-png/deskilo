@@ -43,6 +43,7 @@ class LayoutPrint {
     this.watermark = '',
     this.signatureLabel = '',
     this.signature = '',
+    this.numberFirstPage = false,
     this.leadingBody = const [],
     this.additionalBody = const [],
     this.newDocument,
@@ -56,6 +57,10 @@ class LayoutPrint {
   final String watermark;
   final String signatureLabel;
   final String signature;
+
+  /// Whether page 1 says its number too, as its kind asks for
+  /// ([ReportKind.numbersFirstPage]).
+  final bool numberFirstPage;
 
   /// What stands before the design's body and after it, whatever the design
   /// says; after it, a [NamedDrawing] the design places stands there instead.
@@ -110,6 +115,7 @@ Future<Uint8List?> tryLayoutPdf({
       watermark: print.watermark,
       signatureLabel: print.signatureLabel,
       signature: print.signature,
+      numberFirstPage: print.numberFirstPage,
       leadingBody: print.leadingBody,
       additionalBody: print.additionalBody,
       newDocument: print.newDocument,

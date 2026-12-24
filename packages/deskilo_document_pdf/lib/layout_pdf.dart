@@ -43,6 +43,8 @@ Future<Uint8List> buildLayoutPdf({
   String watermark = '',
   String signatureLabel = '',
   String signature = '',
+  // a report read as a whole numbers its first page too, a letter only the ones after it
+  bool numberFirstPage = false,
   // what stands before the body and after it in every design; a [NamedDrawing] stands where the design places it
   List<pw.Widget> leadingBody = const [],
   List<pw.Widget> additionalBody = const [],
@@ -87,7 +89,10 @@ Future<Uint8List> buildLayoutPdf({
           pageFormat: format,
           theme: theme,
           margin: pw.EdgeInsets.fromLTRB(margin, marginTop, margin, marginBottom),
-          build: (context) => _rollColumn(document, ctx, place, contentH, leadingBody, under),
+          build: (context) => _rollColumn(document, ctx, place, contentH, leadingBody, [
+            ...under,
+            ..._signatureOf(signatureLabel, signature),
+          ], watermark),
         )
       : pw.MultiPage(
       pageTheme: pw.PageTheme(
@@ -100,7 +105,7 @@ Future<Uint8List> buildLayoutPdf({
       maxPages: endlessPages,
       header: _headerOf(document, ctx, headerH, reserve, contentH, flow),
       footer: (context) => reportPageFooter(context,
-        pageLabel: pageLabel,
+        pageLabel: pageLabel, numberFirstPage: numberFirstPage,
         content: [ctx.zone(document.footer, height: footerH, bottomAligned: true)],
       ),
       build: (context) => flow.fit(context, head: [_continuationOf(document, ctx, contentH)], foot: [
@@ -110,26 +115,7 @@ Future<Uint8List> buildLayoutPdf({
         ...leadingBody,
         ...ctx.children(document.body.children, height: contentH),
         ...under,
-        if (signature.isNotEmpty) ...[
-          pw.SizedBox(height: 24),
-          pw.Container(
-            padding: const pw.EdgeInsets.only(top: 6),
-            decoration: const pw.BoxDecoration(
-              border: pw.Border(top: pw.BorderSide(color: reportHairline)),
-            ),
-            child: pw.Column(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                PdfText(signatureLabel,
-                    style: const pw.TextStyle(
-                        fontSize: 7, color: reportMuted)),
-                PdfText(signature,
-                    style: const pw.TextStyle(
-                        fontSize: 7, color: reportMuted)),
-              ],
-            ),
-          ),
-        ],
+        ..._signatureOf(signatureLabel, signature),
       ]),
     ),
   );
@@ -141,20 +127,55 @@ Future<Uint8List> buildLayoutPdf({
 PdfPageFormat _measureOf(PdfPageFormat format, Paper paper) =>
     format.height.isFinite ? format : PdfPageFormat(format.width, paper.heightMm * PdfPageFormat.mm);
 
-/// #4481 -- a till roll is one page as long as what it carries: its header, the body and its footer in one column.
+/// The digital [signature] under its [label], below a line; nothing for a document without one.
+List<pw.Widget> _signatureOf(String label, String signature) => signature.isEmpty
+    ? const []
+    : [
+        pw.SizedBox(height: 24),
+        pw.Container(
+          padding: const pw.EdgeInsets.only(top: 6),
+          decoration: const pw.BoxDecoration(
+            border: pw.Border(top: pw.BorderSide(color: reportHairline)),
+          ),
+          child: pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              for (final line in [label, signature])
+                PdfText(line, style: const pw.TextStyle(fontSize: 7, color: reportMuted)),
+            ],
+          ),
+        ),
+      ];
+
+/// #4481 -- a till roll is one page as long as what it carries: its header, the body and its footer in one column, and
+/// the [watermark] as a line above and below them. Across a strip of any length no diagonal word could be read.
 pw.Widget _rollColumn(LayoutDocument document, _Box ctx, RecipientPlacement place, double contentH,
-        List<pw.Widget> leadingBody, List<pw.Widget> additionalBody) =>
+        List<pw.Widget> leadingBody, List<pw.Widget> additionalBody, String watermark) =>
     pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.stretch,
       children: [
+        ..._rollMark(watermark),
         ctx.zone(document.header),
         ...place.recipientInFlow(),
         ...leadingBody,
         ...ctx.children(document.body.children, height: contentH),
         ...additionalBody,
         ctx.zone(document.footer, bottomAligned: true),
+        ..._rollMark(watermark),
       ],
     );
+
+/// The [watermark] as one bold line of a roll; nothing for a document without one.
+List<pw.Widget> _rollMark(String watermark) => watermark.isEmpty
+    ? const []
+    : [
+        pw.Padding(
+          padding: const pw.EdgeInsets.symmetric(vertical: 4),
+          child: PdfText(watermark,
+              textAlign: pw.TextAlign.center,
+              style: pw.TextStyle(fontSize: reportHeadingSize, fontWeight: pw.FontWeight.bold, color: reportInk)),
+        ),
+      ];
 
 /// The letterhead on the first page (scaled into [headerH] when the window sets it, the body kept below [reserve]), the
 /// continuation header on the others.

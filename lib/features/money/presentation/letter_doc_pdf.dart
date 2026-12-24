@@ -83,7 +83,8 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
   String watermark = '',
 }) async {
   final (:report, :title, :layoutXml, :data, :images) = source;
-  final paper = reportKindById(kind)?.printedOn(businessPaperOf(ref));
+  final printed = reportKindById(kind);
+  final paper = printed?.printedOn(businessPaperOf(ref));
   Future<pw.Font> font(String asset) async =>
       pw.Font.ttf(await rootBundle.load(asset));
   if (layoutXml != null) {
@@ -97,6 +98,7 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
         // #917 — a report from a rehearsal space says so, like its
         // invoices do.
         watermark: watermark,
+        numberFirstPage: printed?.numbersFirstPage ?? false,
         paper: paper,
         additionalBody: [
           for (final notice in mandatoryNotices)
