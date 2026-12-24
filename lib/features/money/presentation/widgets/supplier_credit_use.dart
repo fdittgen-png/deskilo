@@ -115,6 +115,7 @@ class _UseCreditDialogState extends ConsumerState<_UseCreditDialog> {
     _attempted = cents;
     final navigator = Navigator.of(context);
     final id = _requestId;
+    PurchaseObligation? settled;
     final ok = await runGuarded(
       context,
       domain: 'money',
@@ -122,12 +123,15 @@ class _UseCreditDialogState extends ConsumerState<_UseCreditDialog> {
       requestId: id,
       errorText: context.l10n.supplierCreditUseRefused,
       action: () async {
-        await ref
+        settled = await ref
             .read(purchaseCommandProvider)
             .useCredit(widget.workspaceId, widget.claim, widget.credit, amountCents: cents, requestId: id);
       },
     );
-    if (ok && mounted) navigator.pop(cents);
+    if (!ok || !mounted) return;
+    // nothing was sent: the amount no longer fits, and nothing is said to be settled
+    if (settled == null) return setState(() => _invalid = true);
+    navigator.pop(cents);
   }
 
   @override
@@ -152,8 +156,8 @@ class _UseCreditDialogState extends ConsumerState<_UseCreditDialog> {
             label: l10n.supplierCreditUseAmount,
             currency: widget.claim.currency,
             allowNegative: false,
-            error: _invalid && cents == null ? l10n.purchasesPayInvalid(money.formatMinor(_most)) : null,
-            onChanged: (_) => setState(() {}),
+            error: _invalid ? l10n.purchasesPayInvalid(money.formatMinor(_most)) : null,
+            onChanged: (_) => setState(() => _invalid = false),
           ),
           if (cents != null)
             Text(
