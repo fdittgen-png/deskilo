@@ -2,6 +2,7 @@
 //
 // Booking a client into a class, with recovery after a lost answer: one request id per intent (this client, this class),
 // kept until the server has answered. Sent again, the server answers the first booking instead of booking twice.
+import '../../../core/backend/connection_outcome.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -37,7 +38,7 @@ final class ClientBookingLost extends ClientBookingOutcome {
 /// Sends the desk's bookings for clients.
 class ClientBookingCommands {
   ClientBookingCommands(this._port, {this._newId = newRequestId, bool Function(Object)? isLost})
-    : _isLost = isLost ?? isTransientNetworkFailure;
+    : _isLost = isLost ?? leftOutcomeUnknown;
 
   final ClientBookingPort _port;
   final String Function() _newId;

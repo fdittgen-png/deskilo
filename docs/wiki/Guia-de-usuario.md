@@ -5184,6 +5184,7 @@ Varias personas pueden dirigir una clase juntas: docentes, que la dan, y organiz
 4. Guarde.
 
 - Quien reserva lee los nombres en este orden, los de quienes aceptaron ser nombrados.
+- En el **Planificador semanal**, una clase muestra quién la dirige y cuántas personas más lo hacen, por ejemplo **+2**. Señálela para leer todos los nombres.
 - Un organizador encuentra la clase entre las suyas, lee su lista de asistencia y registra las llegadas. La nota de la clase y las fichas de los clientes quedan para los docentes.
 - Una fecha puede tener sus propias personas y plazas: toque la clase en el **Planificador semanal**, cambie **Docentes y organizadores** o **Plazas**, toque **Añadir al borrador** y luego **Publicar**. **Usar los docentes y organizadores del horario** y **Usar las plazas del horario** devuelven a la fecha lo que dice el horario.
 - Para cerrar una fecha a las reservas, ponga en **Plazas** el número de las ya reservadas. Nadie más puede reservar, y quien lo pida espera una plaza.
@@ -5226,7 +5227,7 @@ Reserva una plaza en las clases de las próximas semanas (8, salvo que el negoci
 
 **Pasos**
 
-1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Si un profesional no aceptó mostrarse, se lee **Profesional no indicado**. Los días de las próximas dos semanas tienen un botón cada uno, y **Más tarde** muestra las clases posteriores. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo. Una clase con precio lo muestra con su IVA, o **Cubierta por su bono** cuando algo que usted tiene la paga; una clase gratuita no dice nada de dinero.
+1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, quién la dirige y las plazas— y en un teléfono cada clase es una tarjeta. Una clase que dirigen varias personas nombra a todas las que aceptaron mostrarse, primero la responsable; si ninguna aceptó, se lee **Profesional no indicado**. Los días de las próximas dos semanas tienen un botón cada uno, y **Más tarde** muestra las clases posteriores. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo. Una clase con precio lo muestra con su IVA, o **Cubierta por su bono** cuando algo que usted tiene la paga; una clase gratuita no dice nada de dinero.
 2. Toque **Reservar** para una plaza, o **Lista de espera** cuando la clase está completa.
 3. Para devolver una plaza, toque **Cancelar la reserva**; en la lista de espera, **Salir de la lista**.
 

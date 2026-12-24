@@ -7,6 +7,7 @@
 // publication back instead of a second one. What the server refused comes back with the change it names.
 import 'dart:convert';
 
+import '../../../core/backend/connection_outcome.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/ids/request_id.dart';
@@ -22,7 +23,7 @@ typedef PublishOutcome = ({PlanPublished? published, PublishRefusal? refusal, bo
 
 class SessionPlanCommands {
   SessionPlanCommands(this._port, {this._newId = newRequestId, bool Function(Object)? isLost})
-    : _isLost = isLost ?? isTransientNetworkFailure;
+    : _isLost = isLost ?? leftOutcomeUnknown;
 
   final SessionChangeSetPort _port;
   final String Function() _newId;

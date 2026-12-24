@@ -3,6 +3,7 @@
 // The desk's reassignment of an appointment, sent with recovery after a lost answer: one request id per intent (the
 // appointment, the practitioner and the room), kept until the server has answered, so a resend gets the first answer
 // and never reassigns twice. An answer or a refusal ends the intent: the same choice sent again later is a new request.
+import '../../../core/backend/connection_outcome.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -14,7 +15,7 @@ typedef ReassignDraft = ({String sessionId, String practitionerId, String? roomI
 /// Sends reassignments through [_port], one request id per intent until it is answered.
 class AppointmentReassignCommands {
   AppointmentReassignCommands(this._port, {this._newId = newRequestId, bool Function(Object)? isLost})
-    : _isLost = isLost ?? isTransientNetworkFailure;
+    : _isLost = isLost ?? leftOutcomeUnknown;
 
   final AppointmentReassignPort _port;
   final String Function() _newId;

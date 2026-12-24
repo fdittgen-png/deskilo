@@ -341,7 +341,7 @@ final class MyPendingEventsProvider
   }
 }
 
-String _$myPendingEventsHash() => r'4728ab13734b746404c444e327955c97bc289ed7';
+String _$myPendingEventsHash() => r'c8e4cb5880724d22a0469f85a7fa1165affe7ff3';
 
 /// For whom each waiting request of the feed waits, and which ones only whoever asked can decide. The server is asked
 /// only while something waits.

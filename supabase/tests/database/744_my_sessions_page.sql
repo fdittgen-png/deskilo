@@ -1,9 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #3634 (1144, 1147): my_sessions_page_v1 -- the person's own session bookings, read like their place bookings: a confirmed
 -- class and a waiting one each as they stand, the check-in only where the host opens it, nobody else's row, nothing of a
--- business whose sessions are off, and no read without a signed-in person. Rolled back.
+-- business whose sessions are off, and no read without a signed-in person. Each row names who leads the class (1337): the
+-- lead always, the others to a member only when they agreed to be shown, as the class card names them. Rolled back.
 begin;
-select plan(12);
+select plan(20);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003634' || lpad(n::text, 4, '0'))::uuid;
@@ -75,6 +76,34 @@ select is((select string_agg(distinct e ->> 'member_id', ',')
           '1147: the owner, booked in the class Bruno waits for, reads only their own membership -- never Bruno''s');
 select ok(not has_function_privilege('anon', 'public.my_sessions_page_v1(timestamptz, timestamptz, uuid, text, timestamptz, uuid)', 'execute'),
           'an anonymous caller may not ask');
+
+-- ── who leads the class: Dalia leads it, Emil agreed to be shown, Ada did not ──
+insert into public.session_practitioners (id, workspace_id, display_name, public_consent) values
+  (pg_temp.u(503), pg_temp.u(101), 'Emil', true),
+  (pg_temp.u(504), pg_temp.u(101), 'Ada', false);
+insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) values
+  (pg_temp.u(101), pg_temp.u(503), pg_temp.u(301));
+insert into public.session_leaders (workspace_id, session_id, practitioner_id, role, position)
+select pg_temp.u(101), pg_temp.u(s), pg_temp.u(l.who), l.role, l.place
+  from generate_series(601, 602) s, (values (503, 'teacher', 1), (504, 'organiser', 2)) l(who, role, place);
+-- the names and roles person n reads for the class s, in their order
+create function pg_temp.led(n int, s int) returns text language sql as $f$
+  select coalesce((select string_agg((l ->> 'name') || ' ' || (l ->> 'role'), ', ' order by o)
+                     from jsonb_array_elements(e -> 'leaders') with ordinality t(l, o)),
+                  case when e ? 'leaders' then 'nobody' else 'no key' end)
+    from jsonb_array_elements(pg_temp.page(n) -> 'items') e where e ->> 'session_id' = pg_temp.u(s)::text;
+$f$;
+select is(pg_temp.led(2, 601), 'Emil teacher', 'a member reads, beside the lead, only who agreed to be shown');
+select is((pg_temp.page(2) -> 'items' -> 0 ->> 'practitioner_name'), 'Dalia', 'and the lead as before, under practitioner_name');
+select is(pg_temp.led(2, 602), 'Emil teacher', 'a waiting place names them alike');
+select is((pg_temp.page(2) -> 'items' -> 0 -> 'leaders'), public.session_leaders_json(pg_temp.u(601), true),
+          'the leaders a member reads are those of the class card');
+select is(pg_temp.led(1, 602), 'Dalia teacher, Emil teacher, Ada organiser', 'whoever runs the services reads every leader, the lead first');
+update public.session_practitioners set public_consent = true where id = pg_temp.u(504);
+select is(pg_temp.led(2, 601), 'Emil teacher, Ada organiser', 'somebody who agrees is named from then on');
+update public.session_practitioners set public_consent = false where workspace_id = pg_temp.u(101);
+select is(pg_temp.led(2, 601), 'nobody', 'and nobody who takes it back');
+select is((pg_temp.page(2) -> 'items' -> 0 ->> 'practitioner_name'), 'Dalia', 'the lead still is');
 
 select * from finish();
 rollback;

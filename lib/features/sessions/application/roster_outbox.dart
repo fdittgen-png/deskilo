@@ -9,6 +9,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import '../../../core/backend/connection_outcome.dart';
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/server_error.dart';
@@ -19,7 +20,7 @@ import '../domain/session_roster_refusal.dart';
 
 class RosterOutbox {
   RosterOutbox(this._store, this._port, {bool Function(Object)? isLost})
-    : _isLost = isLost ?? isTransientNetworkFailure;
+    : _isLost = isLost ?? leftOutcomeUnknown;
 
   final RosterOutboxStore _store;
   final SessionRosterPort _port;

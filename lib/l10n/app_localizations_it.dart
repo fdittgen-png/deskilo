@@ -47100,6 +47100,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionLeadersLead => 'Guida il corso';
 
   @override
+  String sessionLeadersMore(int more) {
+    return '+$more';
+  }
+
+  @override
   String sessionLeadersMoveDown(String name) {
     return 'Sposta in giù $name';
   }

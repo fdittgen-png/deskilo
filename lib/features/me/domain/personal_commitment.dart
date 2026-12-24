@@ -36,7 +36,7 @@ class PersonalCommitment {
     required this.source,
     this.place,
     this.cancelDeadline,
-    this.givenBy = '',
+    this.leaderNames = const [],
   });
 
   final String id;
@@ -65,8 +65,11 @@ class PersonalCommitment {
   /// #3634 -- until when it may be cancelled without losing what paid it, as its host says; null when it names none.
   final DateTime? cancelDeadline;
 
-  /// #3634 -- who gives it (a session's practitioner); empty when nobody is named.
-  final String givenBy;
+  /// The names of who leads it (a session's leaders), the lead first; empty when nobody is named.
+  final List<String> leaderNames;
+
+  /// #3634 -- who gives it, the lead of a session; empty when nobody is named.
+  String get givenBy => leaderNames.firstOrNull ?? '';
 
   /// #3637 -- a booking of a session, a class or an appointment: checked in and detailed as a session is.
   bool get ofSession => kind == CommitmentKind.session || kind == CommitmentKind.appointment;

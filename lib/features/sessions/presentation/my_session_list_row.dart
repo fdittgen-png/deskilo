@@ -25,6 +25,7 @@ import '../domain/my_sessions_list.dart';
 import '../domain/session_booking.dart' show SessionBookingState;
 import '../providers/my_sessions_providers.dart';
 import 'roster_refusal_text.dart';
+import 'session_leader_words.dart';
 
 /// Where the person stands in the class of [item].
 String _stateWords(AppLocalizations l10n, AppFormat format, HostEntry<MySessionItem> entry) {
@@ -84,7 +85,7 @@ class _MySessionListRowState extends ConsumerState<MySessionListRow> {
     _item.serviceName,
     _when,
     _item.roomName,
-    _item.practitionerName,
+    leaderNamesJoined(context.l10n, _item.leaderNames),
     _item.workspaceName,
   ].where((part) => part.isNotEmpty).join(', ');
 
@@ -183,7 +184,7 @@ class _MySessionListRowState extends ConsumerState<MySessionListRow> {
               ),
             ]),
             Text(
-              [item.practitionerName, item.roomName, item.workspaceName].where((p) => p.isNotEmpty).join(' · '),
+              [leaderNamesJoined(l10n, item.leaderNames), item.roomName, item.workspaceName].where((p) => p.isNotEmpty).join(' · '),
               style: theme.textTheme.bodySmall,
             ),
             if (!widget.inCourse && item.state == SessionBookingState.booked && deadline != null && deadline.isAfter(now))

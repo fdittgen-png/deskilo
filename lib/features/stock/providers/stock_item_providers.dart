@@ -73,6 +73,7 @@ final stockItemMappingsProvider = FutureProvider.autoDispose
           inheritedUnit: read.inheritedUnit,
         ),
       ),
+      name: 'stockItemMappingsProvider',
     );
 
 /// The suppliers a person chooses from, as a page shows them.
