@@ -2360,6 +2360,10 @@
   "@biBasisReservationTime": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biBasisSessionTime": "Zeit des Kurses",
+  "@biBasisSessionTime": {
+    "description": "What places a class in a period of the analysis: the time the class itself starts, on an export"
+  },
   "biBookingBasis": "Reservierte Kapazität misst Buchungen, nicht die tatsächliche Anwesenheit.",
   "biCards": "Angezeigte Analysen",
   "biCardsDragHandle": "Zum Umsortieren ziehen",
@@ -2638,6 +2642,10 @@
   "biEditorBasisReservationTime": "nach gebuchter Zeit",
   "@biEditorBasisReservationTime": {
     "description": "#2580 BI report editor"
+  },
+  "biEditorBasisSessionTime": "nach Zeit des Kurses",
+  "@biEditorBasisSessionTime": {
+    "description": "The same in the report editor, after the name of a figure"
   },
   "biEditorChangeFigure": "Ändern",
   "@biEditorChangeFigure": {

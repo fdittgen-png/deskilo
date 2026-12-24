@@ -4956,6 +4956,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biBasisReservationTime => 'booked time';
 
   @override
+  String get biBasisSessionTime => 'time of the class';
+
+  @override
   String get biBookingBasis =>
       'Reserved capacity measures bookings, not actual attendance.';
 
@@ -5471,6 +5474,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biEditorBasisReservationTime => 'by time booked';
+
+  @override
+  String get biEditorBasisSessionTime => 'by time of the class';
 
   @override
   String get biEditorChangeFigure => 'Change';
