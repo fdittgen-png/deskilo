@@ -43,7 +43,6 @@ import '../features/money/providers/expense_category_providers.dart';
 import '../features/money/providers/item_rates_provider.dart';
 import '../features/money/providers/item_variants_provider.dart';
 import '../features/money/providers/lease_site_names_provider.dart';
-import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/pickable_units_provider.dart';
 import '../features/money/providers/purchase_order_providers.dart' show purchaseUnitStepProvider;
 import '../features/money/providers/service_sale_unit_provider.dart';
@@ -225,27 +224,6 @@ final List<Override> featureSheetsFromApp = [
       );
       return true;
     };
-  }),
-  // #4479 — the price of one unit of an item sold on a quote or an invoice: its own, else the item's price times its factor.
-  itemUnitPriceProvider.overrideWith((ref, key) async {
-    // everything is watched before the first await, as the units of the item are
-    final commands = ref.watch(stockConfigCommandsProvider);
-    final servicesRead = ref.watch(servicesProvider.future)..ignore();
-    final generalRead = ref.watch(stock_units.unitConversionListProvider(key.workspaceId).future)..ignore();
-    final groupRead = _groupUnits(ref, key.workspaceId, key.itemId)..ignore();
-    final config = await commands.item(key.workspaceId, key.itemId);
-    final item = (await servicesRead).where((s) => s.id == key.itemId).firstOrNull;
-    if (config == null || item == null) return null;
-    final general = await generalRead;
-    final group = await groupRead;
-    return group.priceOf(key.unit, config.units) ??
-        unitPriceCents(
-          itemPriceCents: item.priceCents,
-          unit: key.unit,
-          inventoryUnit: config.inventoryUnit,
-          itemUnits: group.unitsWith([...config.units, ...config.ownUnitDrafts]),
-          general: general,
-        );
   }),
   // The projects a project order may name: the project book's (money never imports the projects).
   orderProjectChoicesProvider.overrideWith((ref, workspaceId) async {

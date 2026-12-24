@@ -7970,6 +7970,9 @@
     "description": "Workspace document library (#500)"
   },
   "dotPair": "{first} · {second}",
+  "draftSavedMissing": "Borrador guardado. Aún falta algo en la línea {line}: {what}.",
+  "draftShowMissing": "Ir al campo",
+  "draftTotalOpen": "Total cuando cada línea tenga un precio",
   "dsfinvkAttach": "Adjuntar la exportación del proveedor de la TSE",
   "@dsfinvkAttach": {
     "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
@@ -16589,6 +16592,12 @@
   "lineAddressAsDocument": "La misma que todo el documento",
   "lineAddressField": "Dirección de entrega de esta línea",
   "lineAddressLine": "{line} va a {address}",
+  "lineAskItem": "Elija un artículo",
+  "lineAskPrice": "Introduzca un precio",
+  "lineAskQuantity": "Introduzca una cantidad",
+  "lineAskText": "Introduzca un texto",
+  "lineAskUnit": "Elija una unidad",
+  "lineAskVariant": "Elija una variante",
   "lineFromQuote": "Del presupuesto {quote}, línea {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -19190,6 +19199,7 @@
   "orderNoCustomers": "Añada primero un cliente facturado: un pedido se toma de uno de ellos.",
   "orderNoInvoiceYet": "Un pedido confirmado no es una factura: no se debe ni se contabiliza nada hasta facturarlo.",
   "orderNotAllowedAction": "No puede hacer esto con los pedidos de esta empresa.",
+  "orderNotConfirmedMissing": "No confirmado. Aún falta algo en la línea {line}: {what}.",
   "orderOneTimeCustomer": "Cliente ocasional",
   "orderOneTimeCustomerHelper": "Introduzca el cliente en el pedido. Queda fuera de la lista de clientes hasta que lo conserve.",
   "orderOneTimeFact": "el cliente ocasional, que necesita un nombre o una empresa",
@@ -22407,6 +22417,7 @@
   "quoteNoCustomers": "Añada primero un cliente facturado: un presupuesto se hace para uno.",
   "quoteNotAllowedAction": "No puede hacer esto con los presupuestos de este negocio.",
   "quoteNotChanged": "El presupuesto no se ha modificado.",
+  "quoteNotSentMissing": "No enviado. Aún falta algo en la línea {line}: {what}.",
   "quoteOpenOrder": "Abrir el pedido",
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"

@@ -1,0 +1,71 @@
+{
+  "@@locale": "en",
+  "lineAskText": "Enter a text",
+  "@lineAskText": {
+    "description": "under an empty line text"
+  },
+  "lineAskItem": "Choose an item",
+  "@lineAskItem": {
+    "description": "under an empty item"
+  },
+  "lineAskVariant": "Choose a variant",
+  "@lineAskVariant": {
+    "description": "under an empty variant"
+  },
+  "lineAskQuantity": "Enter a quantity",
+  "@lineAskQuantity": {
+    "description": "under an empty quantity"
+  },
+  "lineAskPrice": "Enter a price",
+  "@lineAskPrice": {
+    "description": "under an empty price"
+  },
+  "lineAskUnit": "Choose a unit",
+  "@lineAskUnit": {
+    "description": "under an empty unit"
+  },
+  "draftSavedMissing": "Draft saved. Still missing in line {line}: {what}.",
+  "@draftSavedMissing": {
+    "description": "a quote or order draft was saved unfinished",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteNotSentMissing": "Not sent. Still missing in line {line}: {what}.",
+  "@quoteNotSentMissing": {
+    "description": "an unfinished quote was not sent",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "orderNotConfirmedMissing": "Not confirmed. Still missing in line {line}: {what}.",
+  "@orderNotConfirmedMissing": {
+    "description": "an unfinished order was not confirmed",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "draftShowMissing": "Go to the field",
+  "@draftShowMissing": {
+    "description": "button that leads to the first empty field"
+  },
+  "draftTotalOpen": "Total once every line has a price",
+  "@draftTotalOpen": {
+    "description": "in place of the total of an unfinished draft"
+  }
+}

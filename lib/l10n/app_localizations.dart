@@ -22440,6 +22440,24 @@ abstract class AppLocalizations {
   /// **'{first} · {second}'**
   String dotPair(String first, String second);
 
+  /// a quote or order draft was saved unfinished
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved. Still missing in line {line}: {what}.'**
+  String draftSavedMissing(String line, String what);
+
+  /// button that leads to the first empty field
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the field'**
+  String get draftShowMissing;
+
+  /// in place of the total of an unfinished draft
+  ///
+  /// In en, this message translates to:
+  /// **'Total once every line has a price'**
+  String get draftTotalOpen;
+
   /// #4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file
   ///
   /// In en, this message translates to:
@@ -44462,6 +44480,42 @@ abstract class AppLocalizations {
   /// **'{line} goes to {address}'**
   String lineAddressLine(String line, String address);
 
+  /// under an empty item
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an item'**
+  String get lineAskItem;
+
+  /// under an empty price
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price'**
+  String get lineAskPrice;
+
+  /// under an empty quantity
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity'**
+  String get lineAskQuantity;
+
+  /// under an empty line text
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a text'**
+  String get lineAskText;
+
+  /// under an empty unit
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a unit'**
+  String get lineAskUnit;
+
+  /// under an empty variant
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a variant'**
+  String get lineAskVariant;
+
   /// #5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now
   ///
   /// In en, this message translates to:
@@ -53185,6 +53239,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You may not do this with orders in this business.'**
   String get orderNotAllowedAction;
+
+  /// an unfinished order was not confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed. Still missing in line {line}: {what}.'**
+  String orderNotConfirmedMissing(String line, String what);
 
   /// the switch of the order editor that replaces the customer picker by the customer's name and address, and the line on an order's page whose customer was made by the order
   ///
@@ -63034,6 +63094,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The quote was not changed.'**
   String get quoteNotChanged;
+
+  /// an unfinished quote was not sent
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Still missing in line {line}: {what}.'**
+  String quoteNotSentMissing(String line, String what);
 
   /// sales orders: an order made from an accepted quote (#4623 SO2)
   ///

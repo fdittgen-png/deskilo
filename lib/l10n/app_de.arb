@@ -7970,6 +7970,9 @@
     "description": "Workspace document library (#500)"
   },
   "dotPair": "{first} · {second}",
+  "draftSavedMissing": "Entwurf gespeichert. In Position {line} fehlt noch etwas: {what}.",
+  "draftShowMissing": "Zum Feld",
+  "draftTotalOpen": "Summe, sobald jede Position einen Preis hat",
   "dsfinvkAttach": "Export des TSE-Anbieters beifügen",
   "@dsfinvkAttach": {
     "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
@@ -16589,6 +16592,12 @@
   "lineAddressAsDocument": "Wie das ganze Dokument",
   "lineAddressField": "Lieferadresse dieser Zeile",
   "lineAddressLine": "{line} geht an {address}",
+  "lineAskItem": "Wählen Sie einen Artikel",
+  "lineAskPrice": "Geben Sie einen Preis ein",
+  "lineAskQuantity": "Geben Sie eine Menge ein",
+  "lineAskText": "Geben Sie einen Text ein",
+  "lineAskUnit": "Wählen Sie eine Einheit",
+  "lineAskVariant": "Wählen Sie eine Variante",
   "lineFromQuote": "Aus Angebot {quote}, Position {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -19190,6 +19199,7 @@
   "orderNoCustomers": "Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.",
   "orderNoInvoiceYet": "Ein bestätigter Auftrag ist keine Rechnung: Nichts ist geschuldet oder gebucht, bevor er in Rechnung gestellt wird.",
   "orderNotAllowedAction": "Sie dürfen das mit Aufträgen in diesem Unternehmen nicht tun.",
+  "orderNotConfirmedMissing": "Nicht bestätigt. In Position {line} fehlt noch etwas: {what}.",
   "orderOneTimeCustomer": "Einmalkunde",
   "orderOneTimeCustomerHelper": "Geben Sie den Kunden im Auftrag ein. Er erscheint nicht in der Kundenliste, bis Sie ihn behalten.",
   "orderOneTimeFact": "den Einmalkunden, der einen Namen oder eine Firma braucht",
@@ -22407,6 +22417,7 @@
   "quoteNoCustomers": "Legen Sie zuerst einen Rechnungskunden an: ein Angebot gilt einem solchen.",
   "quoteNotAllowedAction": "Sie dürfen das mit Angeboten in diesem Unternehmen nicht tun.",
   "quoteNotChanged": "Das Angebot wurde nicht geändert.",
+  "quoteNotSentMissing": "Nicht gesendet. In Position {line} fehlt noch etwas: {what}.",
   "quoteOpenOrder": "Auftrag öffnen",
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"

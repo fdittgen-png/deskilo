@@ -119,6 +119,7 @@ Future<_Prices> _openInvoice(
   Size size = const Size(900, 2400),
   ({bool exempt, String wording})? noVat,
   StandaloneLine? draft,
+  Set<String> features = const {'standaloneInvoicing', 'stockManagement', 'customerQuotes'},
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -141,7 +142,7 @@ Future<_Prices> _openInvoice(
             },
     ),
     overrides: replacingOverrides(standardTestOverrides(), [
-      enabledFeatureKeysProvider.overrideWithValue(const {'standaloneInvoicing', 'stockManagement', 'customerQuotes'}),
+      enabledFeatureKeysProvider.overrideWithValue(features),
       linePriceReaderProvider.overrideWithValue(prices),
       invoiceGoodsItemsProvider.overrideWith(
         (ref, ws) async => const [
@@ -262,6 +263,25 @@ void main() {
       await _settle(tester);
       expect(_priceShown(tester), '4.00');
       expect(find.text(_en.linePriceList), findsOneWidget);
+    });
+
+    testWidgets('the agreed price stands with quotes and orders off too', (tester) async {
+      final world = await _openInvoice(tester, features: const {'standaloneInvoicing', 'stockManagement'});
+      _customer(tester, 'm-agreed');
+      await _pickGoods(tester, 'Garrigue 33 cl');
+      expect(_priceShown(tester), '3.80');
+      expect(find.text(_en.linePriceBesideList(_en.linePriceNegotiated, '€4.00')), findsOneWidget);
+      expect(world.asked.last.memberId, 'm-agreed');
+
+      // unread, no list price takes its place, and a typed price stays
+      world.down = true;
+      await _pickGoods(tester, 'Magnesium');
+      expect(_priceShown(tester), isEmpty);
+      expect(find.text(_en.linePriceUnread), findsOneWidget);
+      await tester.enterText(find.byKey(const ValueKey('standalone-line-0-price')), '3.10');
+      _customer(tester, 'm-other');
+      await _settle(tester);
+      expect(_priceShown(tester), '3.10');
     });
 
     testWidgets('another item brings its own rate, and a rate chosen by hand stays', (tester) async {

@@ -7970,6 +7970,9 @@
     "description": "Workspace document library (#500)"
   },
   "dotPair": "{first} · {second}",
+  "draftSavedMissing": "Bozza salvata. Nella riga {line} manca ancora qualcosa: {what}.",
+  "draftShowMissing": "Vai al campo",
+  "draftTotalOpen": "Totale appena ogni riga ha un prezzo",
   "dsfinvkAttach": "Allegare l'esportazione del fornitore della TSE",
   "@dsfinvkAttach": {
     "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
@@ -16589,6 +16592,12 @@
   "lineAddressAsDocument": "Come tutto il documento",
   "lineAddressField": "Indirizzo di consegna di questa riga",
   "lineAddressLine": "{line} va all’indirizzo {address}",
+  "lineAskItem": "Scelga un articolo",
+  "lineAskPrice": "Inserisca un prezzo",
+  "lineAskQuantity": "Inserisca una quantità",
+  "lineAskText": "Inserisca un testo",
+  "lineAskUnit": "Scelga un’unità",
+  "lineAskVariant": "Scelga una variante",
   "lineFromQuote": "Dal preventivo {quote}, riga {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -19190,6 +19199,7 @@
   "orderNoCustomers": "Aggiunga prima un cliente fatturato: un ordine si prende da uno di loro.",
   "orderNoInvoiceYet": "Un ordine confermato non è una fattura: nulla è dovuto né registrato finché non viene fatturato.",
   "orderNotAllowedAction": "Non può farlo con gli ordini di questa attività.",
+  "orderNotConfirmedMissing": "Non confermato. Nella riga {line} manca ancora qualcosa: {what}.",
   "orderOneTimeCustomer": "Cliente occasionale",
   "orderOneTimeCustomerHelper": "Inserisci il cliente nell'ordine. Resta fuori dall'elenco clienti finché non lo tieni.",
   "orderOneTimeFact": "il cliente occasionale, che ha bisogno di un nome o di un'azienda",
@@ -22407,6 +22417,7 @@
   "quoteNoCustomers": "Aggiungere prima un cliente fatturato: un preventivo è rivolto a uno.",
   "quoteNotAllowedAction": "Non è consentito farlo con i preventivi di questa attività.",
   "quoteNotChanged": "Il preventivo non è stato modificato.",
+  "quoteNotSentMissing": "Non inviato. Nella riga {line} manca ancora qualcosa: {what}.",
   "quoteOpenOrder": "Aprire l'ordine",
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"

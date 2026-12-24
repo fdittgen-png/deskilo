@@ -271,11 +271,9 @@ void main() {
     setup.orders.failNext = const OrderRefusal(OrderRefusalKind.incomplete, missing: ['line_1_quantity']);
     await tester.tap(_inBar('order-confirm'));
     await _settle(tester);
-    // #5002 -- worded, never the identifier
-    expect(
-      find.text(_en.orderIncomplete(_en.standaloneInvoiceMissingLine('1', _en.standaloneFieldQuantity))),
-      findsOneWidget,
-    );
+    // the line and what to do there, never the identifier
+    expect(find.text(_en.orderNotConfirmedMissing('1', _en.lineAskQuantity)), findsOneWidget);
+    expect(find.byKey(const ValueKey('order-show-missing')), findsOneWidget);
     expect((await setup.orders.orderById(setup.workspaceId, 'order-2')).status, OrderStatus.draft);
   });
 

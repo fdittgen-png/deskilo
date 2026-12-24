@@ -25,7 +25,7 @@ import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/standalone/document_customer_field.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart' show businessChargesVatProvider;
-import 'package:deskilo/features/money/providers/invoice_line_price_provider.dart';
+import 'package:deskilo/features/money/providers/line_price_provider.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show invoiceQueriesProvider, invoicesProvider, vatRatesProvider;
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
@@ -41,6 +41,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/real_async.dart';
+import '../../helpers/replacing_overrides.dart';
 
 /// The Demo keeps timers running, so the screen never idles: a few frames are
 /// all a tap or a typed value needs.
@@ -136,7 +137,7 @@ void main() {
       // the feature off where the screen opens: the head, its switch turned off as the owner does (#4369: Leipzig turns
       // it on with the German TSE's chain, so it is no longer the space without it)
       if (!featureOn) await fixture.workspaces.setFeatureFlags(demoFirstSpaceId, {'standaloneInvoicing': false});
-      container = ProviderContainer(overrides: [...demoOverrides(fixture), dayBoundarySchedulerProvider.overrideWithValue(const PinnedDayBoundaries()), ...extra])
+      container = ProviderContainer(overrides: replacingOverrides(demoOverrides(fixture), [dayBoundarySchedulerProvider.overrideWithValue(const PinnedDayBoundaries()), ...extra]))
         ..listen(currentWorkspaceProvider, (_, _) {});
       await container.read(currentWorkspaceProvider.future);
       await container.read(currentWorkspaceProvider.future);
@@ -281,7 +282,7 @@ void main() {
       tester,
       const Size(1440, 2400),
       extra: [
-        invoiceLinePriceReaderProvider.overrideWithValue(prices),
+        linePriceReaderProvider.overrideWithValue(prices),
         standaloneIssuanceProvider.overrideWith(
           (ref) => _HeldIssuance(
             StandaloneIssuance(ref.watch(standaloneInvoiceCommandsProvider), ref.watch(invoiceQueriesProvider)),

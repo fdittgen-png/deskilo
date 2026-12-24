@@ -16,6 +16,7 @@ import '../../domain/line_unit.dart';
 import '../../providers/item_rates_provider.dart';
 import '../../providers/line_unit_offer.dart';
 import '../widgets/line_unit_picker.dart';
+import 'line_asks.dart';
 import 'line_pricing.dart';
 import 'line_unit_text.dart';
 import 'standalone_line_form.dart';
@@ -104,6 +105,7 @@ class GoodsUnitField extends ConsumerWidget {
       itemId: item,
       label: l.standaloneInvoiceLineUnit,
       value: form.goodsUnit!.code,
+      errorText: form.ask(l, StandaloneLineFact.unit),
       required: true,
       enabled: enabled && item != null,
       onChanged: (code) {

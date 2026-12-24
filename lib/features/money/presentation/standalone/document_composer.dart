@@ -358,7 +358,7 @@ class DocumentComposer extends ConsumerWidget {
                 onChanged();
               },
             )
-          else StandaloneLineEditor(
+          else KeyedSubtree(key: line.asking.place, child: StandaloneLineEditor(
             key: ValueKey('$p-line-editor-$i'),
             index: i,
             form: line,
@@ -379,7 +379,7 @@ class DocumentComposer extends ConsumerWidget {
                     onChanged();
                   }
                 : null,
-          ),
+          )),
         ],
         const FormGap.small(),
         OutlinedButton.icon(
