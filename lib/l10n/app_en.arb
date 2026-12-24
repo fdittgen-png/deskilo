@@ -21513,6 +21513,10 @@
   "@emblemTooHeavy": {
     "description": "#1289 emblem: still too heavy after re-encoding"
   },
+  "employeesAdd": "Add a person",
+  "@employeesAdd": {
+    "description": "opens the employment of somebody who has none yet"
+  },
   "employeesColDue": "Due day",
   "@employeesColDue": {
     "description": "column"
@@ -21533,18 +21537,15 @@
   "@employeesMissing": {
     "description": "the account is missing, in the table"
   },
-  "employeesNone": "Nobody has terms of employment yet. Open a member to add them.",
+  "employeesNone": "Nobody has terms of employment yet.",
   "@employeesNone": {
     "description": "the empty table"
   },
-  "employeesTotal": "{amount} a month in {currency}",
+  "employeesTotal": "{amount} a month in all",
   "@employeesTotal": {
-    "description": "the total of one currency",
+    "description": "the monthly amounts of everybody employed today in one currency, added",
     "placeholders": {
       "amount": {
-        "type": "String"
-      },
-      "currency": {
         "type": "String"
       }
     }

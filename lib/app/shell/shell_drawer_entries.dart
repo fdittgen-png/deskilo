@@ -116,6 +116,11 @@ class DrawerEntries {
   // given it through a role finds the way there.
   bool may(WorkspacePermission p) => permissions.contains(p);
 
+  /// The employees have a page, and the reader holds one of the two rights over pay.
+  bool get _readsPay =>
+      features.contains(WorkspaceFeature.employees) &&
+      (may(WorkspacePermission.viewPay) || may(WorkspacePermission.managePay));
+
   /// #3550 — a place entry: the places are on, [p] is held and, when named,
   /// [also] is on too.
   bool mayOnPlaces(WorkspacePermission p, [WorkspaceFeature? also]) =>
@@ -317,6 +322,10 @@ class DrawerEntries {
           () => go('/members'),
           route: '/members',
         ),
+      // the employees, for whoever reads or manages the pay
+      if (_readsPay)
+        DrawerEntry('drawer-employees', Icons.work_outline, l10n.featureEmployeesTitle,
+            () => go(Routes.membersEmployees), route: Routes.membersEmployees),
       // #4485 — every kind of master data, for whoever may open one of them.
       if (masterDataKindsFor(features.contains, permissions).isNotEmpty)
         DrawerEntry('drawer-master-data', Icons.dataset_outlined, l10n.deploymentKindMasterData,

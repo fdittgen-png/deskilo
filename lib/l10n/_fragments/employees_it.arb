@@ -69,9 +69,9 @@
   "employmentRefusedRequest": "Questo è già stato inviato con altri dati. Chiudi il modulo, guarda lo stato attuale e ricomincia.",
   "employmentRefusedSwitch": "Questo impiego ha date o un importo. Modificalo nella pagina dell’impiego.",
   "employmentRefusedUnknown": "Non è stato salvato.",
-  "employeesTotal": "{amount} al mese in {currency}",
+  "employeesTotal": "{amount} al mese in totale",
   "employeesWithoutAmount": "Fuori dal totale, importo non indicato: {names}",
-  "employeesNone": "Nessuno ha ancora condizioni di impiego. Apri un membro per aggiungerle.",
+  "employeesNone": "Nessuno ha ancora condizioni di impiego.",
   "employeesColPerson": "Persona",
   "employeesColSince": "Dal",
   "employeesColDue": "Scadenza",
@@ -84,5 +84,6 @@
   "employmentIbanMissing": "Indica l’IBAN",
   "employmentAbsenceSeen": "{name} lo vede in Io. Il motivo lo leggono {name} e chi decide.",
   "employmentAbsenceBackLead": "L’assenza termina ora.",
-  "employmentAbsenceNone": "Nessuna assenza in corso o in attesa."
+  "employmentAbsenceNone": "Nessuna assenza in corso o in attesa.",
+  "employeesAdd": "Aggiungi una persona"
 }

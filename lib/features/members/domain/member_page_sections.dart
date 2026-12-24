@@ -81,6 +81,12 @@ class MemberPageFacts {
 
   /// The business keeps absences and the viewer holds manageMembers.
   final bool managesAbsences;
+
+  /// Whether the member's absences stand on the page: one's own are in Me, and the server takes them for active members.
+  bool get offersAbsences => managesAbsences && !isSelf && !memberIsKiosk && memberActive;
+
+  /// Whether the employment stands on the page.
+  bool get offersEmployment => seesEmployment && !memberIsKiosk;
 }
 
 /// The gated sections [f]'s viewer sees.
@@ -103,7 +109,6 @@ Set<MemberPageSection> memberPageSections(MemberPageFacts f) => {
     MemberPageSection.roles,
   if (f.paymentTermsOn && (f.isSelf || f.canAdmin))
     MemberPageSection.paymentTerms,
-  if (f.seesEmployment && !f.memberIsKiosk) MemberPageSection.employment,
-  // one's own absences stand in Me; the server takes them for active members alone
-  if (f.managesAbsences && !f.isSelf && !f.memberIsKiosk && f.memberActive) MemberPageSection.absences,
+  if (f.offersEmployment) MemberPageSection.employment,
+  if (f.offersAbsences) MemberPageSection.absences,
 };

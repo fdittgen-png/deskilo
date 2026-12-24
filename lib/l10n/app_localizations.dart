@@ -24858,6 +24858,12 @@ abstract class AppLocalizations {
   /// **'That image is too heavy for a mark shown at 28 pixels.'**
   String get emblemTooHeavy;
 
+  /// opens the employment of somebody who has none yet
+  ///
+  /// In en, this message translates to:
+  /// **'Add a person'**
+  String get employeesAdd;
+
   /// column
   ///
   /// In en, this message translates to:
@@ -24891,14 +24897,14 @@ abstract class AppLocalizations {
   /// the empty table
   ///
   /// In en, this message translates to:
-  /// **'Nobody has terms of employment yet. Open a member to add them.'**
+  /// **'Nobody has terms of employment yet.'**
   String get employeesNone;
 
-  /// the total of one currency
+  /// the monthly amounts of everybody employed today in one currency, added
   ///
   /// In en, this message translates to:
-  /// **'{amount} a month in {currency}'**
-  String employeesTotal(String amount, String currency);
+  /// **'{amount} a month in all'**
+  String employeesTotal(String amount);
 
   /// who has no amount
   ///

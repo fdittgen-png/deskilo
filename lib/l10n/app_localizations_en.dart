@@ -16160,6 +16160,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'That image is too heavy for a mark shown at 28 pixels.';
 
   @override
+  String get employeesAdd => 'Add a person';
+
+  @override
   String get employeesColDue => 'Due day';
 
   @override
@@ -16175,12 +16178,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get employeesMissing => 'Missing';
 
   @override
-  String get employeesNone =>
-      'Nobody has terms of employment yet. Open a member to add them.';
+  String get employeesNone => 'Nobody has terms of employment yet.';
 
   @override
-  String employeesTotal(String amount, String currency) {
-    return '$amount a month in $currency';
+  String employeesTotal(String amount) {
+    return '$amount a month in all';
   }
 
   @override

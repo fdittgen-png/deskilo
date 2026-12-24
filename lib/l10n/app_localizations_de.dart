@@ -16332,6 +16332,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Bild ist zu schwer für ein Zeichen, das mit 28 Pixeln angezeigt wird.';
 
   @override
+  String get employeesAdd => 'Person hinzufügen';
+
+  @override
   String get employeesColDue => 'Fälligkeitstag';
 
   @override
@@ -16347,12 +16350,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get employeesMissing => 'Fehlt';
 
   @override
-  String get employeesNone =>
-      'Noch niemand hat Bedingungen einer Beschäftigung. Öffne ein Mitglied, um sie hinzuzufügen.';
+  String get employeesNone => 'Noch niemand hat Anstellungsbedingungen.';
 
   @override
-  String employeesTotal(String amount, String currency) {
-    return '$amount im Monat in $currency';
+  String employeesTotal(String amount) {
+    return 'Zusammen $amount im Monat';
   }
 
   @override

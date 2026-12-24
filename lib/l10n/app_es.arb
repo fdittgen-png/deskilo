@@ -8932,13 +8932,14 @@
   "@emblemTooHeavy": {
     "description": "#1289 emblem: still too heavy after re-encoding"
   },
+  "employeesAdd": "Añadir una persona",
   "employeesColDue": "Vencimiento",
   "employeesColPerson": "Persona",
   "employeesColSince": "Desde",
   "employeesGiven": "Indicada",
   "employeesMissing": "Falta",
-  "employeesNone": "Nadie tiene aún condiciones de empleo. Abre un miembro para añadirlas.",
-  "employeesTotal": "{amount} al mes en {currency}",
+  "employeesNone": "Nadie tiene aún condiciones de empleo.",
+  "employeesTotal": "{amount} al mes en total",
   "employeesWithoutAmount": "Fuera del total, importe no indicado: {names}",
   "employmentAbsenceAskFor": "Pedir una ausencia para {name}",
   "employmentAbsenceBackFor": "{name} ha vuelto",

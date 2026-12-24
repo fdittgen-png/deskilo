@@ -107,7 +107,7 @@ Map<String, Object> menuTargetTree({required bool desk}) => {
     'reports-templates',
   ],
   'people': {
-    'people': ['members'],
+    'people': ['members', 'employees'],
     'people-setup': ['roles', 'nfc-config'],
   },
   // #3636 -- the week planner is a daily page of the studio; its setup holds the resources and the products.

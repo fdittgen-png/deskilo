@@ -171,6 +171,9 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   // privacy page and ask for managing the members instead.
   '/members/plans': {_P.manageMembers},
   '/members/plans/:id': {_P.manageMembers},
+  // the employees are read by whoever reads the pay, with or without the members' own page
+  Routes.membersEmployees: {_P.viewPay, _P.managePay},
+  '${Routes.membersEmployees}/:id': {_P.viewPay, _P.managePay},
   '/members/managed': {_P.manageMembers},
   '/members/privacy': {_P.managePrivacy, _P.viewPersonalData},
   '/members/privacy/:id': {_P.managePrivacy, _P.viewPersonalData},

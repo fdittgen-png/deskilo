@@ -69,9 +69,9 @@
   "employmentRefusedRequest": "Das wurde bereits mit anderen Eingaben gesendet. Schließe das Formular, sieh dir den aktuellen Stand an und beginne neu.",
   "employmentRefusedSwitch": "Diese Beschäftigung hat Tage oder einen Betrag. Ändere sie auf der Seite der Beschäftigung.",
   "employmentRefusedUnknown": "Das wurde nicht gespeichert.",
-  "employeesTotal": "{amount} im Monat in {currency}",
+  "employeesTotal": "Zusammen {amount} im Monat",
   "employeesWithoutAmount": "Nicht in der Summe, Betrag nicht angegeben: {names}",
-  "employeesNone": "Noch niemand hat Bedingungen einer Beschäftigung. Öffne ein Mitglied, um sie hinzuzufügen.",
+  "employeesNone": "Noch niemand hat Anstellungsbedingungen.",
   "employeesColPerson": "Person",
   "employeesColSince": "Seit",
   "employeesColDue": "Fälligkeitstag",
@@ -84,5 +84,6 @@
   "employmentIbanMissing": "Gib die IBAN an",
   "employmentAbsenceSeen": "{name} sieht das unter Ich. Den Grund lesen {name} und wer entscheidet.",
   "employmentAbsenceBackLead": "Die Abwesenheit endet jetzt.",
-  "employmentAbsenceNone": "Keine Abwesenheit besteht oder wartet."
+  "employmentAbsenceNone": "Keine Abwesenheit besteht oder wartet.",
+  "employeesAdd": "Person hinzufügen"
 }

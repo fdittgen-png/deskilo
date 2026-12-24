@@ -39,6 +39,7 @@ const _keysBefore = <String>{
   'drawer-bi',
   'drawer-reports-templates',
   'drawer-members',
+  'drawer-employees',
   'drawer-roles',
   'drawer-nfc-config',
   'drawer-invoices',
