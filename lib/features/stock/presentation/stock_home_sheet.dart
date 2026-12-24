@@ -28,6 +28,9 @@ Future<bool> showStockHomeSheet(
       if (p.isAddressable && p.active) p,
   ]..sort((a, b) => a.addressPath.compareTo(b.addressPath));
   var home = row.homeLocationId;
+  // A home place closed since is no choice for another item, but it is what this one has: without it the field would
+  // hold a value that is not among its choices.
+  final closedHome = home != null && !choices.any((p) => p.id == home) ? (home, row.homeAddressPath ?? row.homeCode ?? home) : null;
   final requestId = newRequestId();
   return showAppFormSheet(
     context,
@@ -61,6 +64,7 @@ Future<bool> showStockHomeSheet(
           value: home,
           items: [
             (null, l10n.stockRegistryHomeNone),
+            if (closedHome case (final id, final address)) (id, address.split(stockAddressJoint).join(separator)),
             for (final p in choices) (p.id, p.addressPath.split(stockAddressJoint).join(separator)),
           ],
           onChanged: (v) {
