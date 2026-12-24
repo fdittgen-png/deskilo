@@ -139,9 +139,9 @@ select is(pg_temp.run_as(1, format('select public.member_employment_status(%L, f
   'with the feature off the switch works the same');
 select is(pg_temp.run_as(1, format('select public.member_employment_status(%L, true)::text', pg_temp.u(246))), 'true',
   'both ways');
-select is(pg_temp.run_as(3, format('select public.member_employment_status(%L, false)::text', pg_temp.u(206))), 'ERR DKN01 employment unavailable',
+select is(pg_temp.run_as(3, format('select public.member_employment_status(%L, false)::text', pg_temp.u(206))), 'ERR P0001 employment unavailable',
   'an administrator still does not see the switch');
-select is(pg_temp.run_as(6, format('select public.member_employment_status(%L, false)::text', pg_temp.u(206))), 'ERR DKN01 owner required',
+select is(pg_temp.run_as(6, format('select public.member_employment_status(%L, false)::text', pg_temp.u(206))), 'ERR P0001 owner required',
   'and the person does not set it');
 insert into books select 19, pg_temp.books();
 select is(pg_temp.cmd(5, format('select public.employment_term_save_v1(%L, %L, %L, %L, %L, %L, %L, %L, %L, ''monthly'', 28, ''A-7'')::text', pg_temp.u(101), pg_temp.u(901), pg_temp.u(206), 3, (select term_id from public.employment_terms where member_id = pg_temp.u(206) and revision = 3), pg_temp.d(-40), null, 250000::bigint, null::text)), '4',

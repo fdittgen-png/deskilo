@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (two rights and one feature that is off; two new tables; three commands and a reader; four functions patched or restated, one trigger.
+-- (two rights and one feature that is off; two new tables; three commands and a reader; five functions patched or restated, one trigger.
 --  An app of the last release sets and reads the employment switch as before; it is refused only where the switch would undo
 --  terms with a date or an amount, which that app cannot show)
 --
@@ -543,51 +543,57 @@ select m.workspace_id, m.id, 1, gen_random_uuid(), 'carried_over'
  where e.employed and m.status <> 'customer';
 -- END UPGRADE
 
--- Whether somebody is employed today, to themselves and to the owner's side, who also switches it. On adds a term with an
--- unknown start, off takes that one back; terms with a date or an amount are changed on the employment page only.
--- member_employment keeps the last position of the switch, which the person's own export carries.
--- restates 0305
-create or replace function public.member_employment_status(p_member uuid, p_employed boolean default null)
-returns boolean language plpgsql security definer set search_path = public as $fn$
+-- Switches somebody on or off, for member_employment_status, which has asked who is calling. On adds a term with an unknown
+-- start, off takes that one back; terms with a date or an amount are changed on the employment page only.
+create function public.employment_switch(p_workspace_id uuid, p_member uuid, p_employed boolean)
+returns void language plpgsql security definer set search_path = public as $fn$
 declare
-  v_member public.members;
   t public.employment_terms;
 begin
-  perform public.mcp_require_native();
-  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
-  select * into v_member from public.members where id = p_member;
-  if v_member.id is null or not (coalesce(v_member.user_id = auth.uid(), false) or public.is_owner_of(v_member.workspace_id)) then
-    raise exception 'employment unavailable' using errcode = 'DKN01';
+  perform 1 from public.members m where m.workspace_id = p_workspace_id and m.id = p_member for update;
+  if not public.is_owner_of(p_workspace_id) then
+    raise exception 'owner required' using errcode = 'DKN01';
   end if;
-  if p_employed is not null then
-    perform 1 from public.members m where m.id = p_member for update;
-    if not public.is_owner_of(v_member.workspace_id) then raise exception 'owner required' using errcode = 'DKN01'; end if;
-    if p_employed <> public.employment_on(p_member, public.workspace_today(v_member.workspace_id)) then
-      select * into t from public.employment_current(p_member) c order by c.valid_from nulls first limit 1;
-      -- on: only where no term is stated; off: only the bare term the switch itself makes
-      if (p_employed and t.id is not null)
-         or (not p_employed and (t.valid_from is not null or t.valid_until is not null or t.monthly_amount_minor is not null
-                                 or t.pay_basis <> '' or t.due_day is not null or t.employee_number <> '')) then
-        raise exception 'use the employment page' using errcode = 'DKO01', detail = 'employment_page';
-      end if;
-      t.workspace_id := v_member.workspace_id;
-      t.member_id := p_member;
-      t.term_id := coalesce(t.term_id, gen_random_uuid());
-      t.state := case when p_employed then 'stated' else 'withdrawn' end;
-      t.pay_basis := '';
-      t.employee_number := '';
-      t.cause := 'switch';
-      t.changed_by := (select m.id from public.members m where m.workspace_id = v_member.workspace_id and m.user_id = auth.uid());
-      perform public.employment_write(t);
-    end if;
-    insert into public.member_employment (member_id, employed) values (p_member, p_employed)
-    on conflict (member_id) do update set employed = excluded.employed;
+  if p_employed = public.employment_on(p_member, public.workspace_today(p_workspace_id)) then
+    return;
   end if;
-  return public.employment_on(p_member, public.workspace_today(v_member.workspace_id));
+  select * into t from public.employment_current(p_member) c order by c.valid_from nulls first limit 1;
+  -- on: only where no term is stated; off: only the bare term the switch itself makes
+  if (p_employed and t.id is not null)
+     or (not p_employed and (t.valid_from is not null or t.valid_until is not null or t.monthly_amount_minor is not null
+                             or t.pay_basis <> '' or t.due_day is not null or t.employee_number <> '')) then
+    raise exception 'use the employment page' using errcode = 'DKO01', detail = 'employment_page';
+  end if;
+  t.workspace_id := p_workspace_id;
+  t.member_id := p_member;
+  t.term_id := coalesce(t.term_id, gen_random_uuid());
+  t.state := case when p_employed then 'stated' else 'withdrawn' end;
+  t.pay_basis := '';
+  t.employee_number := '';
+  t.cause := 'switch';
+  t.changed_by := (select m.id from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid());
+  perform public.employment_write(t);
 end;
 $fn$;
-revoke execute on function public.member_employment_status(uuid, boolean) from public, anon;
-grant execute on function public.member_employment_status(uuid, boolean) to authenticated;
+revoke execute on function public.employment_switch(uuid, uuid, boolean) from public, anon, authenticated;
+
+-- member_employment_status keeps its rights, its words and its answers; it asks the terms now. member_employment keeps the
+-- last position of the switch, which the person's own export carries. Patched line by line: its text is old.
+do $switch$
+declare
+  v_def text := pg_get_functiondef('public.member_employment_status(uuid,boolean)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $o$  insert into public.member_employment(member_id,employed) values(p_member,p_employed)$o$,
+    $n$  perform public.employment_switch(v_member.workspace_id, p_member, p_employed);
+  insert into public.member_employment(member_id,employed) values(p_member,p_employed)$n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$ return coalesce((select employed from public.member_employment where member_id=p_member),false);$o$,
+    $n$ return public.employment_on(p_member, public.workspace_today(v_member.workspace_id));$n$);
+  if v_def is null then
+    raise exception 'member_employment_status is not as expected' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$switch$;
 
 -- ── 7. who asks whether somebody is employed, and the erasure of a membership ───────────────────────────────────────
 
