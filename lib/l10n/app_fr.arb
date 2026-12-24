@@ -26397,6 +26397,14 @@
   "searchActionInvite": "Inviter un membre",
   "searchActionNewPurchase": "Nouvel achat",
   "searchFieldName": "Rechercher ({shortcut})",
+  "searchFunctionOff": "désactivée",
+  "@searchFunctionOff": {
+    "description": "a found function: it is switched off"
+  },
+  "searchFunctionOn": "activée",
+  "@searchFunctionOn": {
+    "description": "a found function: it is switched on"
+  },
   "searchHint": "Une page, une action, un membre, une facture…",
   "searchKindAction": "Action",
   "searchKindBookingToday": "Réservation du jour",
@@ -26406,7 +26414,113 @@
   "searchNothing": "Rien trouvé pour « {query} ».",
   "searchRecent": "Récents",
   "searchRecordUnreadable": "Cette fiche ne peut pas être ouverte : elle n'existe pas ou vous ne pouvez pas la lire.",
+  "searchRecordWhere": "{kind} · {who}",
+  "@searchRecordWhere": {
+    "description": "a found record: what it is, then the customer or the supplier it is for (Quote · Atelier Lumi)",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingSaved": "Enregistré : {what}",
+  "@searchSettingSaved": {
+    "description": "a value changed from the search was saved: its name and new value",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingWhere": "{value} · {group}",
+  "@searchSettingWhere": {
+    "description": "a found setting: its value, then its group",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
   "searchTextClear": "Effacer le texte",
+  "searchWordsFunctionAccountingBook": "grand livre, expert-comptable",
+  "searchWordsFunctionAccountingExportProfiles": "expert-comptable, comptabilité, fec",
+  "searchWordsFunctionBadgeSignIn": "carte, clé, accès",
+  "searchWordsFunctionBankImport": "compte bancaire, virement",
+  "searchWordsFunctionBillingCustomers": "carnet, répertoire, fichier client",
+  "searchWordsFunctionCalendarFileExport": "ical, outlook, google agenda",
+  "searchWordsFunctionCounterReceipts": "boutique, magasin, vendre, caisse enregistreuse",
+  "searchWordsFunctionCounterTillSessions": "fermer la caisse, compter la caisse, fin de journée",
+  "searchWordsFunctionCustomRoles": "droits, autorisations",
+  "searchWordsFunctionCustomerQuotes": "estimation, proposition",
+  "searchWordsFunctionDocuments": "fichiers, contrats, dossier",
+  "searchWordsFunctionDunning": "impayé, relancer",
+  "searchWordsFunctionEmployees": "employé, personnel, salaire, contrat de travail",
+  "searchWordsFunctionInvoiceCreditNotes": "remboursement, rembourser, annuler une facture",
+  "searchWordsFunctionMemberDataExport": "supprimer mes données, supprimer mon compte",
+  "searchWordsFunctionMultiSite": "succursale, agence, deuxième boutique",
+  "searchWordsFunctionNfcBadges": "clé, accès, puce",
+  "searchWordsFunctionOnlinePayments": "carte bancaire, stripe, mollie",
+  "searchWordsFunctionParking": "voiture, garage, stationnement",
+  "searchWordsFunctionPaymentReminders": "impayé, en retard, relancer",
+  "searchWordsFunctionPromotions": "soldes, offre spéciale, réduction",
+  "searchWordsFunctionPublicHolidays": "fermé, congés, pont, noël",
+  "searchWordsFunctionPurchaseOrders": "acheter, achat",
+  "searchWordsFunctionRoleManagement": "droits, autorisations, qui peut",
+  "searchWordsFunctionSalesOrders": "bon de commande, confirmation, précommande",
+  "searchWordsFunctionSessionAppointments": "consultation, soin, massage",
+  "searchWordsFunctionSessionPasses": "carnet, dix cours, forfait, crédits",
+  "searchWordsFunctionSessionRoomHire": "louer une salle, louer un studio, sous-louer",
+  "searchWordsFunctionSessions": "leçon, planning, yoga, atelier",
+  "searchWordsFunctionSpaceRental": "louer une salle, louer, bail",
+  "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits",
+  "searchWordsFunctionStockReorder": "rupture, réassort",
+  "searchWordsFunctionSubscriptionInvoices": "récurrent, tous les mois, mensuel",
+  "searchWordsFunctionSupplyExpenses": "reçu, note de frais, rembourser",
+  "searchWordsFunctionWorkingHours": "ouverture, fermeture, fermé",
+  "searchWordsFunctionWorkspaceBranding": "logo, apparence, charte graphique",
+  "searchWordsSettingBookingCheckInLeewayMinutes": "arriver en avance, arrivée, trop tôt",
+  "searchWordsSettingCalendarHours": "horaires, ouverture, début de journée",
+  "searchWordsSettingCalendarWeekdays": "week-end, samedi, dimanche",
+  "searchWordsSettingClientRecordsAccessWindowMonths": "notes, santé, fiche, patient",
+  "searchWordsSettingCounterBlindCount": "fermer la caisse, faire la caisse, fin de journée",
+  "searchWordsSettingCounterCustomerlessSales": "client de passage, anonyme, vente au comptant",
+  "searchWordsSettingCounterFiscalYearStartMonth": "année fiscale, année comptable, exercice comptable",
+  "searchWordsSettingCounterMaxDiscountPercent": "réduction, rabais, caisse enregistreuse",
+  "searchWordsSettingCounterPaidOutLimitMinor": "petite caisse, sortie de caisse, espèces",
+  "searchWordsSettingDunningFirstAfterDays": "impayé, en retard, retard de paiement, relancer",
+  "searchWordsSettingLocaleDefaultCurrency": "euro, franc suisse, livre sterling, dollar, monnaie",
+  "searchWordsSettingMenuMemberFirstActivity": "accueil, page de départ, première page",
+  "searchWordsSettingMenuStaffFirstActivity": "accueil, page de départ, première page",
+  "searchWordsSettingPurchaseItemCostMethod": "coût moyen, prix de revient, bénéfice",
+  "searchWordsSettingPurchasePaymentCheckerFromUnits": "double signature, valider un paiement, payer un fournisseur, virement",
+  "searchWordsSettingPurchaseSingleApprovalBelowUnits": "validation, signature, signer",
+  "searchWordsSettingQuotesDefaultValidityDays": "offre de prix, proposition, date limite",
+  "searchWordsSettingQuotesMaxValidityDays": "offre de prix, proposition, date limite",
+  "searchWordsSettingSalesDefaultDeliveryMode": "retrait en magasin, venir chercher, expédition",
+  "searchWordsSettingSalesDeliveryCharges": "frais de port, frais de livraison, expédition",
+  "searchWordsSettingSalesMaxOrderDiscountPercent": "réduction, rabais, ristourne",
+  "searchWordsSettingSalesPartialDelivery": "livraison partielle, reliquat, reste plus tard",
+  "searchWordsSettingSecurityBadgeLockoutFailures": "mauvais code, code faux, bloqué",
+  "searchWordsSettingSecurityBadgePinMinLength": "mot de passe, code secret",
+  "searchWordsSettingSecurityInvitationExpiryDays": "inviter, lien, nouveau membre",
+  "searchWordsSettingSessionsAppointmentDepositPercent": "arrhes, avance, prépaiement",
+  "searchWordsSettingSessionsBookingOpensDays": "inscription, réserver, en avance",
+  "searchWordsSettingSessionsCancelDeadlineHours": "se désinscrire, désistement",
+  "searchWordsSettingSessionsFeePeriod": "coach, salaire, rémunération, paie",
+  "searchWordsSettingSessionsLateCancelCost": "pénalité, frais, désistement, dernière minute",
+  "searchWordsSettingSessionsNoShowCost": "absent, absence, pénalité, frais",
+  "searchWordsSettingSessionsReminderLeadMinutes": "alerte, prévenir",
+  "searchWordsSettingSessionsSelfCheckInMinutes": "présence, arrivée, émarger",
+  "searchWordsSettingSessionsWaitingList": "plus de place, cours plein, désistement",
+  "searchWordsSettingStockAllowNegative": "épuisé, rupture de stock, survente",
+  "searchWordsSettingStockPriceRounding": "arrondir, centimes",
+  "searchWordsSettingStockWeighedGoods": "balance, peser, vrac",
   "seatDayAhead": "À venir",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -28809,6 +28923,23 @@
   "settingServiceGone": "Le service choisi n’est plus proposé. Choisissez-en un autre.",
   "settingServiceNone": "Aucun service choisi",
   "settingServicePick": "Choisir un service",
+  "settingSwitchOnAndChange": "Activer et modifier",
+  "@settingSwitchOnAndChange": {
+    "description": "button: switches the function on and goes on to the value"
+  },
+  "settingSwitchedOff": "La modification de valeurs isolées est désactivée",
+  "@settingSwitchedOff": {
+    "description": "one setting opened while the function that changes single values is off"
+  },
+  "settingSwitchedOffWho": "Le propriétaire de l’entreprise peut l’activer, ou une personne ayant le droit « {right} ».",
+  "@settingSwitchedOffWho": {
+    "description": "who can switch the changing of single values on; right = the name of the right",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingUnitAttempts": "essais",
   "@settingUnitAttempts": {
     "description": "#2485 settings: Unit."
@@ -28883,6 +29014,22 @@
   "settingUnitYears": "années",
   "@settingUnitYears": {
     "description": "#2571 retention settings"
+  },
+  "settingUseStandard": "Utiliser la valeur standard",
+  "@settingUseStandard": {
+    "description": "button in the sheet of one setting: puts the standard value into the field"
+  },
+  "settingValueWithUnit": "{value} {unit}",
+  "@settingValueWithUnit": {
+    "description": "a setting's value with its unit",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "settingVersionLine": "{value} {unit} · à partir du {from}",
   "@settingVersionLine": {

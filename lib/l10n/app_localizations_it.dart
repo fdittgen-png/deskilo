@@ -47950,6 +47950,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get searchFunctionOff => 'non attiva';
+
+  @override
+  String get searchFunctionOn => 'attiva';
+
+  @override
   String get searchHint => 'Una pagina, un\'azione, un membro, una fattura…';
 
   @override
@@ -47980,7 +47986,299 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa scheda non si può aprire: non esiste o non può leggerla.';
 
   @override
+  String searchRecordWhere(String kind, String who) {
+    return '$kind · $who';
+  }
+
+  @override
+  String searchSettingSaved(String what) {
+    return 'Salvato: $what';
+  }
+
+  @override
+  String searchSettingWhere(String value, String group) {
+    return '$value · $group';
+  }
+
+  @override
   String get searchTextClear => 'Cancella il testo';
+
+  @override
+  String get searchWordsFunctionAccountingBook =>
+      'commercialista, libro mastro';
+
+  @override
+  String get searchWordsFunctionAccountingExportProfiles => 'contabilità, fec';
+
+  @override
+  String get searchWordsFunctionBadgeSignIn => 'tessera, chiave, entrare';
+
+  @override
+  String get searchWordsFunctionBankImport =>
+      'riconciliazione, conto bancario, bonifico';
+
+  @override
+  String get searchWordsFunctionBillingCustomers =>
+      'rubrica, anagrafica, indirizzario';
+
+  @override
+  String get searchWordsFunctionCalendarFileExport =>
+      'ical, outlook, google calendar';
+
+  @override
+  String get searchWordsFunctionCounterReceipts =>
+      'negozio, vendere, registratore di cassa';
+
+  @override
+  String get searchWordsFunctionCounterTillSessions =>
+      'chiudere la cassa, contare la cassa, fine giornata';
+
+  @override
+  String get searchWordsFunctionCustomRoles => 'diritti, chi può';
+
+  @override
+  String get searchWordsFunctionCustomerQuotes => 'stima, proposta';
+
+  @override
+  String get searchWordsFunctionDocuments => 'file, contratti, cartella';
+
+  @override
+  String get searchWordsFunctionDunning => 'scaduto, non pagato, insoluto';
+
+  @override
+  String get searchWordsFunctionEmployees =>
+      'personale, stipendio, salario, contratto di lavoro';
+
+  @override
+  String get searchWordsFunctionInvoiceCreditNotes =>
+      'rimborso, rimborsare, annullare una fattura, storno';
+
+  @override
+  String get searchWordsFunctionMemberDataExport =>
+      'eliminare i miei dati, eliminare account';
+
+  @override
+  String get searchWordsFunctionMultiSite =>
+      'filiale, succursale, secondo negozio';
+
+  @override
+  String get searchWordsFunctionNfcBadges => 'chiave, accesso';
+
+  @override
+  String get searchWordsFunctionOnlinePayments =>
+      'carta di credito, stripe, mollie';
+
+  @override
+  String get searchWordsFunctionParking => 'auto, macchina, garage';
+
+  @override
+  String get searchWordsFunctionPaymentReminders =>
+      'scaduto, non pagato, insoluto';
+
+  @override
+  String get searchWordsFunctionPromotions => 'saldi, offerta speciale, sconto';
+
+  @override
+  String get searchWordsFunctionPublicHolidays =>
+      'festa, ponte, natale, chiuso';
+
+  @override
+  String get searchWordsFunctionPurchaseOrders =>
+      'comprare, acquisto, riordinare';
+
+  @override
+  String get searchWordsFunctionRoleManagement => 'diritti, permessi, chi può';
+
+  @override
+  String get searchWordsFunctionSalesOrders => 'ordinazione, prenotare merce';
+
+  @override
+  String get searchWordsFunctionSessionAppointments =>
+      'consulenza, trattamento, visita';
+
+  @override
+  String get searchWordsFunctionSessionPasses =>
+      'tessera, dieci lezioni, crediti, pacchetto';
+
+  @override
+  String get searchWordsFunctionSessionRoomHire =>
+      'affittare una sala, affitto, studio';
+
+  @override
+  String get searchWordsFunctionSessions => 'orario, yoga, palestra';
+
+  @override
+  String get searchWordsFunctionSpaceRental =>
+      'affittare una sala, affittare, noleggiare';
+
+  @override
+  String get searchWordsFunctionStockManagement =>
+      'inventario, giacenza, prodotti';
+
+  @override
+  String get searchWordsFunctionStockReorder =>
+      'scorta minima, esaurito, rifornire';
+
+  @override
+  String get searchWordsFunctionSubscriptionInvoices =>
+      'ricorrente, ogni mese, mensile';
+
+  @override
+  String get searchWordsFunctionSupplyExpenses =>
+      'scontrino, ricevuta, rimborso';
+
+  @override
+  String get searchWordsFunctionWorkingHours =>
+      'orari di apertura, aperto, chiuso';
+
+  @override
+  String get searchWordsFunctionWorkspaceBranding => 'logo, aspetto, grafica';
+
+  @override
+  String get searchWordsSettingBookingCheckInLeewayMinutes =>
+      'arrivare prima, in anticipo, arrivo';
+
+  @override
+  String get searchWordsSettingCalendarHours =>
+      'orari di apertura, orario, inizio giornata';
+
+  @override
+  String get searchWordsSettingCalendarWeekdays =>
+      'fine settimana, weekend, sabato, domenica';
+
+  @override
+  String get searchWordsSettingClientRecordsAccessWindowMonths =>
+      'note, salute, cartella, paziente';
+
+  @override
+  String get searchWordsSettingCounterBlindCount =>
+      'chiudere la cassa, fondo cassa, fine giornata';
+
+  @override
+  String get searchWordsSettingCounterCustomerlessSales =>
+      'cliente di passaggio, anonimo, vendita al banco';
+
+  @override
+  String get searchWordsSettingCounterFiscalYearStartMonth =>
+      'anno fiscale, anno contabile';
+
+  @override
+  String get searchWordsSettingCounterMaxDiscountPercent =>
+      'riduzione, ribasso, registratore di cassa';
+
+  @override
+  String get searchWordsSettingCounterPaidOutLimitMinor =>
+      'piccola cassa, uscita di cassa, contanti';
+
+  @override
+  String get searchWordsSettingDunningFirstAfterDays =>
+      'scaduto, non pagato, insoluto, in ritardo';
+
+  @override
+  String get searchWordsSettingLocaleDefaultCurrency =>
+      'euro, franco svizzero, sterlina, dollaro';
+
+  @override
+  String get searchWordsSettingMenuMemberFirstActivity =>
+      'pagina iniziale, home, prima pagina';
+
+  @override
+  String get searchWordsSettingMenuStaffFirstActivity =>
+      'pagina iniziale, home, prima pagina';
+
+  @override
+  String get searchWordsSettingPurchaseItemCostMethod =>
+      'costo medio, guadagno, utile';
+
+  @override
+  String get searchWordsSettingPurchasePaymentCheckerFromUnits =>
+      'doppia firma, approvare un pagamento, pagare un fornitore, bonifico';
+
+  @override
+  String get searchWordsSettingPurchaseSingleApprovalBelowUnits =>
+      'firma, firmare';
+
+  @override
+  String get searchWordsSettingQuotesDefaultValidityDays =>
+      'offerta, valido fino, scadenza';
+
+  @override
+  String get searchWordsSettingQuotesMaxValidityDays => 'valido fino, scadenza';
+
+  @override
+  String get searchWordsSettingSalesDefaultDeliveryMode =>
+      'ritiro in negozio, ritirare, spedizione';
+
+  @override
+  String get searchWordsSettingSalesDeliveryCharges =>
+      'spese di spedizione, trasporto, corriere';
+
+  @override
+  String get searchWordsSettingSalesMaxOrderDiscountPercent =>
+      'riduzione, ribasso, abbuono';
+
+  @override
+  String get searchWordsSettingSalesPartialDelivery =>
+      'consegna parziale, resto dopo, arretrato';
+
+  @override
+  String get searchWordsSettingSecurityBadgeLockoutFailures =>
+      'pin sbagliato, codice errato, bloccato';
+
+  @override
+  String get searchWordsSettingSecurityBadgePinMinLength =>
+      'password, codice segreto';
+
+  @override
+  String get searchWordsSettingSecurityInvitationExpiryDays =>
+      'invitare, link, nuovo membro';
+
+  @override
+  String get searchWordsSettingSessionsAppointmentDepositPercent =>
+      'caparra, anticipo, pagamento anticipato';
+
+  @override
+  String get searchWordsSettingSessionsBookingOpensDays =>
+      'iscriversi, iscrizione, in anticipo';
+
+  @override
+  String get searchWordsSettingSessionsCancelDeadlineHours =>
+      'disdire, disdetta';
+
+  @override
+  String get searchWordsSettingSessionsFeePeriod =>
+      'istruttore, stipendio, paga';
+
+  @override
+  String get searchWordsSettingSessionsLateCancelCost =>
+      'penale, disdetta, ultimo minuto';
+
+  @override
+  String get searchWordsSettingSessionsNoShowCost => 'assente, assenza, penale';
+
+  @override
+  String get searchWordsSettingSessionsReminderLeadMinutes =>
+      'avviso, allerta, avvisare';
+
+  @override
+  String get searchWordsSettingSessionsSelfCheckInMinutes =>
+      'presenza, arrivo, check-in';
+
+  @override
+  String get searchWordsSettingSessionsWaitingList =>
+      'tutto esaurito, coda, posti finiti';
+
+  @override
+  String get searchWordsSettingStockAllowNegative =>
+      'esaurito, non disponibile, sottozero';
+
+  @override
+  String get searchWordsSettingStockPriceRounding =>
+      'arrotondare, centesimi, cifra tonda';
+
+  @override
+  String get searchWordsSettingStockWeighedGoods =>
+      'bilancia, pesare, chili, sfuso';
 
   @override
   String get seatDayAhead => 'Più tardi';
@@ -52931,6 +53229,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingServicePick => 'Scegliere un servizio';
 
   @override
+  String get settingSwitchOnAndChange => 'Attivare e modificare';
+
+  @override
+  String get settingSwitchedOff =>
+      'La modifica dei singoli valori è disattivata';
+
+  @override
+  String settingSwitchedOffWho(String right) {
+    return 'Può attivarla il titolare dell’attività o una persona con il diritto «$right».';
+  }
+
+  @override
   String get settingUnitAttempts => 'tentativi';
 
   @override
@@ -53010,6 +53320,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingUnitYears => 'anni';
+
+  @override
+  String get settingUseStandard => 'Usare il valore standard';
+
+  @override
+  String settingValueWithUnit(String value, String unit) {
+    return '$value $unit';
+  }
 
   @override
   String settingVersionLine(String value, String unit, String from) {
