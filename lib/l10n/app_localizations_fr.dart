@@ -10805,6 +10805,56 @@ class AppLocalizationsFr extends AppLocalizations {
       'Quelqu’un l’a modifié depuis que vous l’avez ouvert. Rouvrez-le pour voir sa modification.';
 
   @override
+  String get clientRecordExportKept =>
+      'Le motif est conservé avec l’export, et le client peut le lire dans l’export de ses propres données.';
+
+  @override
+  String get clientRecordExportNotDelivered =>
+      'Le fichier n’a été ni enregistré ni transmis. Exportez à nouveau pour l’obtenir : cela reste un seul export.';
+
+  @override
+  String get clientRecordExportNotReached =>
+      'Aucun fichier n’a été créé : la réponse n’est pas arrivée. Exportez à nouveau : cela reste un seul export.';
+
+  @override
+  String get clientRecordExportOpen => 'Exporter le dossier pour le client';
+
+  @override
+  String get clientRecordExportReason => 'Motif';
+
+  @override
+  String get clientRecordExportReasonRequired =>
+      'Indiquez le motif, en 500 caractères au plus.';
+
+  @override
+  String get clientRecordExportSubmit => 'Exporter';
+
+  @override
+  String get clientRecordGroundAdministrator =>
+      'en tant qu’administration des dossiers';
+
+  @override
+  String get clientRecordGroundAppointmentUpcoming => 'un rendez-vous à venir';
+
+  @override
+  String get clientRecordGroundAppointmentWindow => 'un rendez-vous passé';
+
+  @override
+  String get clientRecordGroundAssignment => 'affecté au client';
+
+  @override
+  String get clientRecordGroundAuthor => 'en tant qu’auteur';
+
+  @override
+  String get clientRecordGroundConsentStaff => 'enregistre les consentements';
+
+  @override
+  String get clientRecordGroundSubject => 'le client lui-même';
+
+  @override
+  String get clientRecordGroundUnknown => 'un autre motif';
+
+  @override
   String get clientRecordNotReached =>
       'Pas enregistré : la réponse n’est pas arrivée. Enregistrez à nouveau : rien n’est jamais enregistré deux fois.';
 
@@ -10833,6 +10883,58 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get clientRecordPurposeRequired =>
       'Dites à quoi il sert, en 200 caractères au plus.';
+
+  @override
+  String get clientRecordReadKindConsents => 'A ouvert les consentements';
+
+  @override
+  String get clientRecordReadKindExport =>
+      'A exporté le dossier pour le client';
+
+  @override
+  String get clientRecordReadKindRecord => 'A ouvert un dossier';
+
+  @override
+  String get clientRecordReadKindRecords => 'A ouvert la liste des dossiers';
+
+  @override
+  String get clientRecordReadKindUnknown => 'Une autre lecture';
+
+  @override
+  String clientRecordReadRevisions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versions de notes',
+      one: '1 version de note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clientRecordReaderErased =>
+      'Une personne dont le compte a été effacé';
+
+  @override
+  String get clientRecordReadsClientUnnamed => 'Un client';
+
+  @override
+  String get clientRecordReadsHint =>
+      'Personnes, dates et motifs ; jamais le contenu d’un dossier.';
+
+  @override
+  String get clientRecordReadsMore => 'Afficher les lectures plus anciennes';
+
+  @override
+  String get clientRecordReadsNone => 'Personne n’a encore rien lu.';
+
+  @override
+  String clientRecordReadsOfReader(String name) {
+    return 'Ce que $name a lu';
+  }
+
+  @override
+  String get clientRecordReadsOpen => 'Qui a lu le dossier de ce client';
 
   @override
   String get clientRecordReviewNeeded => 'Conservé sans politique : à revoir';

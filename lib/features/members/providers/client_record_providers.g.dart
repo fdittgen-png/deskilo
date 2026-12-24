@@ -426,7 +426,7 @@ final class ClientRecordReadsProvider
   }
 }
 
-String _$clientRecordReadsHash() => r'1222aae458276c9761e3624062c7d5a5fb9235fd';
+String _$clientRecordReadsHash() => r'5b2479afef7be1f9eb3c884fe9f61d4b1ca176a6';
 
 /// Who read the record of a client, or what a reader read: asked when the person opens the list, a page at a time.
 

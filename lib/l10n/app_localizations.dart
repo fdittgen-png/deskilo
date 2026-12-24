@@ -16010,6 +16010,96 @@ abstract class AppLocalizations {
   /// **'Someone changed this since you opened it. Open it again to see their change.'**
   String get clientRecordChanged;
 
+  /// one sentence on the export form
+  ///
+  /// In en, this message translates to:
+  /// **'The reason is kept with the export, and the client can read it in the export of their own data.'**
+  String get clientRecordExportKept;
+
+  /// the export was made but its file was neither saved nor handed over
+  ///
+  /// In en, this message translates to:
+  /// **'The file was not saved or handed over. Export again to get it: it stays one export.'**
+  String get clientRecordExportNotDelivered;
+
+  /// the answer to an export did not come
+  ///
+  /// In en, this message translates to:
+  /// **'No file was made: the answer did not come. Export again: it stays one export.'**
+  String get clientRecordExportNotReached;
+
+  /// the line in the client's tab that exports the record for the client
+  ///
+  /// In en, this message translates to:
+  /// **'Export the record for the client'**
+  String get clientRecordExportOpen;
+
+  /// field: the reason of the export
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get clientRecordExportReason;
+
+  /// the reason is missing or too long
+  ///
+  /// In en, this message translates to:
+  /// **'Say why, in at most 500 characters.'**
+  String get clientRecordExportReasonRequired;
+
+  /// button of the export form
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get clientRecordExportSubmit;
+
+  /// ground of a read
+  ///
+  /// In en, this message translates to:
+  /// **'as record administrator'**
+  String get clientRecordGroundAdministrator;
+
+  /// ground of a read
+  ///
+  /// In en, this message translates to:
+  /// **'an appointment to come'**
+  String get clientRecordGroundAppointmentUpcoming;
+
+  /// ground of a read
+  ///
+  /// In en, this message translates to:
+  /// **'a past appointment'**
+  String get clientRecordGroundAppointmentWindow;
+
+  /// ground of a read
+  ///
+  /// In en, this message translates to:
+  /// **'assigned to the client'**
+  String get clientRecordGroundAssignment;
+
+  /// ground of a read
+  ///
+  /// In en, this message translates to:
+  /// **'as the author'**
+  String get clientRecordGroundAuthor;
+
+  /// ground of a read
+  ///
+  /// In en, this message translates to:
+  /// **'records consents'**
+  String get clientRecordGroundConsentStaff;
+
+  /// ground of a read
+  ///
+  /// In en, this message translates to:
+  /// **'the client themself'**
+  String get clientRecordGroundSubject;
+
+  /// ground this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'another ground'**
+  String get clientRecordGroundUnknown;
+
   /// #4182 the client records tab
   ///
   /// In en, this message translates to:
@@ -16063,6 +16153,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Say what it is for, in at most 200 characters.'**
   String get clientRecordPurposeRequired;
+
+  /// kind of read
+  ///
+  /// In en, this message translates to:
+  /// **'Opened the consents'**
+  String get clientRecordReadKindConsents;
+
+  /// kind of read
+  ///
+  /// In en, this message translates to:
+  /// **'Exported the record for the client'**
+  String get clientRecordReadKindExport;
+
+  /// kind of read
+  ///
+  /// In en, this message translates to:
+  /// **'Opened a record'**
+  String get clientRecordReadKindRecord;
+
+  /// kind of read
+  ///
+  /// In en, this message translates to:
+  /// **'Opened the list of records'**
+  String get clientRecordReadKindRecords;
+
+  /// kind of read this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Another kind of read'**
+  String get clientRecordReadKindUnknown;
+
+  /// how many note revisions a read showed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 note revision} other{{count} note revisions}}'**
+  String clientRecordReadRevisions(int count);
+
+  /// a reader whose account carries no name any more
+  ///
+  /// In en, this message translates to:
+  /// **'A person whose account was erased'**
+  String get clientRecordReaderErased;
+
+  /// a client whose name the person may not see
+  ///
+  /// In en, this message translates to:
+  /// **'A client'**
+  String get clientRecordReadsClientUnnamed;
+
+  /// under that line: what the list holds
+  ///
+  /// In en, this message translates to:
+  /// **'People, times and grounds; never what a record says.'**
+  String get clientRecordReadsHint;
+
+  /// loads the next page of the list of reads
+  ///
+  /// In en, this message translates to:
+  /// **'Show earlier reads'**
+  String get clientRecordReadsMore;
+
+  /// the list of reads is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has read anything yet.'**
+  String get clientRecordReadsNone;
+
+  /// title of the list of what one person read
+  ///
+  /// In en, this message translates to:
+  /// **'What {name} read'**
+  String clientRecordReadsOfReader(String name);
+
+  /// the line in the client's tab that opens the list of who read
+  ///
+  /// In en, this message translates to:
+  /// **'Who read this client\'s record'**
+  String get clientRecordReadsOpen;
 
   /// #4182 the client records tab
   ///

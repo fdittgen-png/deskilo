@@ -12,26 +12,18 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_dialog.dart';
-import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../application/client_record_commands.dart';
 import '../../domain/client_consent.dart';
 import '../../domain/client_record.dart';
 import '../../domain/client_record_repository.dart';
 import '../../providers/client_record_providers.dart';
+import 'client_record_export_form.dart';
 import 'client_record_forms.dart';
+import 'client_record_reads_list.dart';
 
-/// Whether [error] is the server saying the page is closed to the reader.
-bool _closed(Object error) => ClientRecordCommands.isClosed(error);
-
-/// A read that failed: closed in those words, anything else with its retry.
-Widget _failed(AppLocalizations l10n, Object error, VoidCallback retry) => _closed(error)
-    ? Padding(padding: AppSpacing.lgAll, child: Text(l10n.clientRecordsClosed, key: const ValueKey('client-records-closed')))
-    : Padding(padding: AppSpacing.lgAll, child: ReadFailureBanner(error: error, onRetry: retry));
-
-/// The client records and consents of the customer [memberId] of [workspaceId].
+/// The client records and consents of the customer [memberId] of [workspaceId], who read them and their export, each for
+/// whoever holds its right. What the person may not see is not asked for and not mentioned.
 class ClientRecordsTab extends ConsumerWidget {
   const ClientRecordsTab({super.key, required this.workspaceId, required this.memberId, required this.rights});
 
@@ -42,7 +34,6 @@ class ClientRecordsTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final records = ref.watch(clientRecordsOfProvider(workspaceId, memberId));
     return ListView(
       key: const ValueKey('client-records'),
       padding: AppSpacing.lgAll,
@@ -51,29 +42,63 @@ class ClientRecordsTab extends ConsumerWidget {
           title: Text(l10n.featureClientRecordsTitle, style: Theme.of(context).textTheme.titleMedium),
           trailing: HelpDot(l10n.featureClientRecordsTitle, anchor: HelpAnchor.clientRecords),
         ),
-        switch (records) {
-          AsyncValue(hasValue: true, :final value?) => Column(children: [
-            if (value.isEmpty) Text(l10n.clientRecordsEmpty, key: const ValueKey('client-records-empty')),
-            for (final r in value) _RecordTile(workspaceId: workspaceId, summary: r, canWrite: rights.canWrite),
-            if (rights.canWrite)
-              ListTile(
-                key: const ValueKey('client-records-new'),
-                leading: const Icon(Icons.add),
-                title: Text(l10n.clientRecordsNew),
-                onTap: () => showClientRecordCreate(context, workspaceId, memberId),
-              ),
-          ]),
-          AsyncValue(:final error?) =>
-            _failed(l10n, error, () => ref.invalidate(clientRecordsOfProvider(workspaceId, memberId))),
-          _ => const LoadingView(),
-        },
-        const Divider(),
-        _Consents(workspaceId: workspaceId, memberId: memberId, rights: rights),
+        if (rights.seesRecords) ...[
+          _Records(workspaceId: workspaceId, memberId: memberId, rights: rights),
+          const Divider(),
+          _Consents(workspaceId: workspaceId, memberId: memberId, rights: rights),
+          if (rights.canAudit || rights.canExport) const Divider(),
+        ],
+        if (rights.canAudit)
+          ListTile(
+            key: const ValueKey('client-record-reads-open'),
+            leading: const Icon(Icons.visibility_outlined),
+            title: Text(l10n.clientRecordReadsOpen),
+            subtitle: Text(l10n.clientRecordReadsHint),
+            onTap: () => showClientRecordReads(context, workspaceId, memberId),
+          ),
+        if (rights.canExport)
+          ListTile(
+            key: const ValueKey('client-record-export-open'),
+            leading: const Icon(Icons.download_outlined),
+            title: Text(l10n.clientRecordExportOpen),
+            onTap: () => showClientRecordExport(context, ref, workspaceId, memberId),
+          ),
       ],
     );
   }
 }
 
+/// The client's records the reader may open, and the way to a new one.
+class _Records extends ConsumerWidget {
+  const _Records({required this.workspaceId, required this.memberId, required this.rights});
+
+  final String workspaceId;
+  final String memberId;
+  final ClientRecordRights rights;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return switch (ref.watch(clientRecordsOfProvider(workspaceId, memberId))) {
+      AsyncValue(hasValue: true, :final value?) => Column(children: [
+        if (value.isEmpty) Text(l10n.clientRecordsEmpty, key: const ValueKey('client-records-empty')),
+        for (final r in value) _RecordTile(workspaceId: workspaceId, summary: r, canWrite: rights.canWrite),
+        if (rights.canWrite)
+          ListTile(
+            key: const ValueKey('client-records-new'),
+            leading: const Icon(Icons.add),
+            title: Text(l10n.clientRecordsNew),
+            onTap: () => showClientRecordCreate(context, workspaceId, memberId),
+          ),
+      ]),
+      AsyncValue(:final error?) =>
+        clientRecordReadFailed(l10n, error, () => ref.invalidate(clientRecordsOfProvider(workspaceId, memberId))),
+      _ => const LoadingView(),
+    };
+  }
+}
+
+/// One record in the list: opened on its notes.
 class _RecordTile extends StatelessWidget {
   const _RecordTile({required this.workspaceId, required this.summary, required this.canWrite});
 
@@ -138,7 +163,7 @@ class ClientRecordNotes extends ConsumerWidget {
             ),
         ],
       ),
-      AsyncValue(:final error?) => _failed(l10n, error, () => ref.invalidate(clientRecordProvider(workspaceId, recordId))),
+      AsyncValue(:final error?) => clientRecordReadFailed(l10n, error, () => ref.invalidate(clientRecordProvider(workspaceId, recordId))),
       _ => const LoadingView(),
     };
   }
@@ -187,7 +212,7 @@ class _Consents extends ConsumerWidget {
         ],
       ),
       AsyncValue(:final error?) =>
-        _failed(l10n, error, () => ref.invalidate(clientConsentsOfProvider(workspaceId, memberId))),
+        clientRecordReadFailed(l10n, error, () => ref.invalidate(clientConsentsOfProvider(workspaceId, memberId))),
       _ => const LoadingView(),
     };
   }

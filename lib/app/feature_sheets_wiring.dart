@@ -295,6 +295,9 @@ ClientRecordRights clientRecordRightsOf(WidgetRef ref, String memberId) {
     canWrite: held.contains(WorkspacePermission.writeClientRecords),
     canRecordConsent: held.contains(WorkspacePermission.recordClientConsent),
     isCustomer: ref.read(myMemberProvider).value?.id == memberId,
+    seesRecords: clientRecordsReadable(held),
+    canAudit: held.contains(WorkspacePermission.auditClientRecords),
+    canExport: held.contains(WorkspacePermission.administerClientRecords),
   );
 }
 

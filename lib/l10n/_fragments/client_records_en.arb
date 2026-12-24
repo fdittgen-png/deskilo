@@ -214,5 +214,127 @@
         "type": "String"
       }
     }
+  },
+  "clientRecordReadsOpen": "Who read this client's record",
+  "@clientRecordReadsOpen": {
+    "description": "the line in the client's tab that opens the list of who read"
+  },
+  "clientRecordReadsHint": "People, times and grounds; never what a record says.",
+  "@clientRecordReadsHint": {
+    "description": "under that line: what the list holds"
+  },
+  "clientRecordReadsOfReader": "What {name} read",
+  "@clientRecordReadsOfReader": {
+    "description": "title of the list of what one person read",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "clientRecordReadsNone": "Nobody has read anything yet.",
+  "@clientRecordReadsNone": {
+    "description": "the list of reads is empty"
+  },
+  "clientRecordReadsMore": "Show earlier reads",
+  "@clientRecordReadsMore": {
+    "description": "loads the next page of the list of reads"
+  },
+  "clientRecordReaderErased": "A person whose account was erased",
+  "@clientRecordReaderErased": {
+    "description": "a reader whose account carries no name any more"
+  },
+  "clientRecordReadsClientUnnamed": "A client",
+  "@clientRecordReadsClientUnnamed": {
+    "description": "a client whose name the person may not see"
+  },
+  "clientRecordReadKindRecord": "Opened a record",
+  "@clientRecordReadKindRecord": {
+    "description": "kind of read"
+  },
+  "clientRecordReadKindRecords": "Opened the list of records",
+  "@clientRecordReadKindRecords": {
+    "description": "kind of read"
+  },
+  "clientRecordReadKindConsents": "Opened the consents",
+  "@clientRecordReadKindConsents": {
+    "description": "kind of read"
+  },
+  "clientRecordReadKindExport": "Exported the record for the client",
+  "@clientRecordReadKindExport": {
+    "description": "kind of read"
+  },
+  "clientRecordReadKindUnknown": "Another kind of read",
+  "@clientRecordReadKindUnknown": {
+    "description": "kind of read this app does not know"
+  },
+  "clientRecordGroundAdministrator": "as record administrator",
+  "@clientRecordGroundAdministrator": {
+    "description": "ground of a read"
+  },
+  "clientRecordGroundAuthor": "as the author",
+  "@clientRecordGroundAuthor": {
+    "description": "ground of a read"
+  },
+  "clientRecordGroundAssignment": "assigned to the client",
+  "@clientRecordGroundAssignment": {
+    "description": "ground of a read"
+  },
+  "clientRecordGroundAppointmentUpcoming": "an appointment to come",
+  "@clientRecordGroundAppointmentUpcoming": {
+    "description": "ground of a read"
+  },
+  "clientRecordGroundAppointmentWindow": "a past appointment",
+  "@clientRecordGroundAppointmentWindow": {
+    "description": "ground of a read"
+  },
+  "clientRecordGroundConsentStaff": "records consents",
+  "@clientRecordGroundConsentStaff": {
+    "description": "ground of a read"
+  },
+  "clientRecordGroundSubject": "the client themself",
+  "@clientRecordGroundSubject": {
+    "description": "ground of a read"
+  },
+  "clientRecordGroundUnknown": "another ground",
+  "@clientRecordGroundUnknown": {
+    "description": "ground this app does not know"
+  },
+  "clientRecordReadRevisions": "{count, plural, one{1 note revision} other{{count} note revisions}}",
+  "@clientRecordReadRevisions": {
+    "description": "how many note revisions a read showed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clientRecordExportOpen": "Export the record for the client",
+  "@clientRecordExportOpen": {
+    "description": "the line in the client's tab that exports the record for the client"
+  },
+  "clientRecordExportReason": "Reason",
+  "@clientRecordExportReason": {
+    "description": "field: the reason of the export"
+  },
+  "clientRecordExportReasonRequired": "Say why, in at most 500 characters.",
+  "@clientRecordExportReasonRequired": {
+    "description": "the reason is missing or too long"
+  },
+  "clientRecordExportKept": "The reason is kept with the export, and the client can read it in the export of their own data.",
+  "@clientRecordExportKept": {
+    "description": "one sentence on the export form"
+  },
+  "clientRecordExportSubmit": "Export",
+  "@clientRecordExportSubmit": {
+    "description": "button of the export form"
+  },
+  "clientRecordExportNotReached": "No file was made: the answer did not come. Export again: it stays one export.",
+  "@clientRecordExportNotReached": {
+    "description": "the answer to an export did not come"
+  },
+  "clientRecordExportNotDelivered": "The file was not saved or handed over. Export again to get it: it stays one export.",
+  "@clientRecordExportNotDelivered": {
+    "description": "the export was made but its file was neither saved nor handed over"
   }
 }
