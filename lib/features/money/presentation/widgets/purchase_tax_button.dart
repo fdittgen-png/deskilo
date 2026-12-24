@@ -11,7 +11,7 @@ import '../../providers/credit_providers.dart';
 import 'purchase_tax_sheet.dart';
 
 /// The button for who approves expenses; for everybody else, and while the document is not [approved], a chip that says what is
-/// missing and who can state it.
+/// missing and who can state it. Nothing in a business that charges no VAT: it deducts none.
 class PurchaseTaxButton extends ConsumerWidget {
   const PurchaseTaxButton({required this.workspaceId, required this.purchaseId, this.approved = true, super.key});
 
@@ -22,6 +22,7 @@ class PurchaseTaxButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    if (!ref.watch(businessChargesVatProvider)) return const SizedBox.shrink();
     if (!approved || !ref.watch(purchaseApprovalAccessProvider(workspaceId))) {
       return ReadOnlyChip(
         key: ValueKey('purchase-tax-missing-$purchaseId'),

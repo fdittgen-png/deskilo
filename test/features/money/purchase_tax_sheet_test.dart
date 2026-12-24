@@ -1,26 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // From a bill the VAT return leaves out to its VAT stated: the button, the sheet, the list, and the question before filing.
-import 'package:deskilo/app/realtime_invalidations.dart';
-import 'package:deskilo/core/demo/data/book_profile_repository.dart';
-import 'package:deskilo/core/demo/data/demo_money.dart';
-import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
-import 'package:deskilo/core/realtime/realtime_wiring.dart';
 import 'package:deskilo/features/money/domain/purchase_tax_repository.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_tax_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/vat_left_out_section.dart';
-import 'package:deskilo/features/money/providers/credit_providers.dart';
-import 'package:deskilo/features/money/providers/money_providers.dart';
-import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
-import 'package:deskilo/l10n/app_localizations.dart';
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'purchase_tax_kit.dart';
 import 'supplier_bill_vat_fixture.dart';
 
 const _ws = 'ws-1';
@@ -28,95 +19,38 @@ final _start = DateTime(2026, 4);
 final _end = DateTime(2026, 6, 30);
 final _day = DateTime(2026, 5, 4);
 
-/// The Demo's answers, with failures put in front of them and every request id kept.
-class _Taxes implements PurchaseTaxRepository {
-  _Taxes(this._held);
-
-  final PurchaseTaxRepository _held;
-  Object? failSave;
-  Object? failRead;
-  final requests = <String>[];
-
-  @override
-  Future<PurchaseTaxStated> stateTax(
-    String workspaceId,
-    String purchaseId, {
-    required List<PurchaseTaxStatement> lines,
-    required String requestId,
-    DateTime? originalDate,
-  }) async {
-    requests.add(requestId);
-    if (failSave case final e?) Error.throwWithStackTrace(e, StackTrace.current);
-    return _held.stateTax(workspaceId, purchaseId, lines: lines, requestId: requestId, originalDate: originalDate);
-  }
-
-  @override
-  Future<List<VatLeftOut>> leftOut(String workspaceId, DateTime start, DateTime end) async {
-    if (failRead case final e?) Error.throwWithStackTrace(e, StackTrace.current);
-    return _held.leftOut(workspaceId, start, end);
-  }
-}
-
 void main() {
   late FakePurchaseRepository purchases;
-  late _Taxes taxes;
+  late TaxesUnderTest taxes;
   bool? filed;
 
   setUp(() {
     filed = null;
-    purchases = FakePurchaseRepository();
-    FakeBookProfileRepository(
-      money: DemoMoney(clock: () => DateTime(2026, 7, 10), events: FakeEventRepository()),
-      purchases: purchases,
-    );
-    purchases.held.clear();
-    taxes = _Taxes(purchases.taxes);
+    purchases = purchasesWithoutDocument();
+    taxes = TaxesUnderTest(purchases.taxes);
   });
 
   /// The list of the quarter and a button that files its return.
-  Future<void> show(WidgetTester tester, {bool mayState = true, double width = 1440, double scale = 1}) async {
-    tester.view.physicalSize = Size(width, 1400);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      ProviderScope(
-        retry: (_, _) => null,
-        overrides: [
-          invalidationLookupProvider.overrideWithValue(invalidationFor),
-          purchaseRepositoryProvider.overrideWithValue(purchases),
-          purchaseTaxRepositoryProvider.overrideWithValue(taxes),
-          purchaseApprovalAccessProvider.overrideWith((ref, ws) => mayState),
-          businessChargesVatProvider.overrideWithValue(true),
-          enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.purchases}),
-          vatRatesProvider.overrideWith((ref) async => const [VatRate(id: 'n', label: 'Standard', percent: 20, isDefault: true)]),
-        ],
-        child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
-            child: child!,
-          ),
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: Column(
-                children: [
-                  VatLeftOutSection(workspaceId: _ws, start: _start, end: _end),
-                  Consumer(
-                    builder: (context, ref, _) => TextButton(
-                      onPressed: () async => filed = await VatFilingQuestion(ref).mayFile(context, _ws, _start, _end),
-                      child: const Text('file'),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+  Future<void> show(WidgetTester tester, {bool mayState = true, double width = 1440, double scale = 1}) => pumpPurchaseTax(
+    tester,
+    Column(
+      children: [
+        VatLeftOutSection(workspaceId: _ws, start: _start, end: _end),
+        Consumer(
+          builder: (context, ref, _) => TextButton(
+            onPressed: () async => filed = await VatFilingQuestion(ref).mayFile(context, _ws, _start, _end),
+            child: const Text('file'),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+      ],
+    ),
+    overrides: [
+      ...purchaseTaxOverrides(purchases, taxes, mayState: mayState),
+      enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.purchases}),
+    ],
+    width: width,
+    scale: scale,
+  );
 
   Future<void> tap(WidgetTester tester, String key) async {
     await tester.ensureVisible(find.byKey(ValueKey(key)));

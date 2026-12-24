@@ -3,6 +3,7 @@
 // #2577 C2 — the three answers of a purchase document side by side, each in
 // its own words: approved or not, settled or not, qualified or not.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -11,6 +12,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
 import '../../domain/purchase_status.dart';
 import '../../domain/purchase_tax_start.dart';
+import '../../providers/credit_providers.dart';
 import 'purchase_labels.dart';
 import 'purchase_tax_button.dart';
 
@@ -31,8 +33,8 @@ String _qualification(AppLocalizations l10n, PurchaseQualification q) =>
     };
 
 /// Document, settlement and accounting of [detail], as three chips; a bill whose VAT is missing has the way to state it instead
-/// of the third.
-class PurchaseStatusChips extends StatelessWidget {
+/// of the third. A business that charges no VAT reads nothing about a tax it does not deduct.
+class PurchaseStatusChips extends ConsumerWidget {
   const PurchaseStatusChips({super.key, required this.workspaceId, required this.detail});
 
   final String workspaceId;
@@ -40,10 +42,12 @@ class PurchaseStatusChips extends StatelessWidget {
   final PurchaseDetail detail;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final chargesVat = ref.watch(businessChargesVatProvider);
     final status = purchaseStatusOf(detail);
-    final taxMissing = purchaseTaxToState(detail) != null;
+    final taxMissing = chargesVat && purchaseTaxToState(detail) != null;
+    final aboutTax = status.qualification == PurchaseQualification.taxNotQualified;
     Widget chip(String key, IconData icon, String label) => ReadOnlyChip(
       key: ValueKey(key),
       avatar: Icon(icon, size: 18),
@@ -69,7 +73,7 @@ class PurchaseStatusChips extends StatelessWidget {
           Icons.account_balance_wallet_outlined,
           _settlement(l10n, status.settlement),
         ),
-        if (!taxMissing || status.qualification == PurchaseQualification.needsReview)
+        if ((!taxMissing || status.qualification == PurchaseQualification.needsReview) && (chargesVat || !aboutTax))
           chip(
             'purchase-chip-qualification',
             Icons.rule_outlined,
