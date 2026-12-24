@@ -14,6 +14,7 @@ import 'package:deskilo/features/reservations/providers/reservation_providers.da
 import 'package:deskilo/features/sessions/data/in_memory_my_sessions.dart';
 import 'package:deskilo/features/sessions/domain/my_sessions.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
+import 'package:deskilo/features/sessions/domain/session_leaders.dart';
 import 'package:deskilo/features/sessions/providers/my_sessions_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -67,7 +68,7 @@ class _Host implements SessionBookingPort {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-MySessionItem _class({required bool open}) => MySessionItem(
+MySessionItem _class({required bool open, List<SessionLeader> leaders = const []}) => MySessionItem(
   id: 'booking-yoga',
   workspaceId: 'ws-1',
   workspaceName: 'Pézenas',
@@ -82,11 +83,16 @@ MySessionItem _class({required bool open}) => MySessionItem(
   stateWire: 'booked',
   canCheckIn: open,
   memberId: 'member-1',
+  leaders: leaders,
 );
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
-Future<(_Host, List<String>)> _pump(WidgetTester tester, {bool open = true}) async {
+Future<(_Host, List<String>)> _pump(
+  WidgetTester tester, {
+  bool open = true,
+  List<SessionLeader> leaders = const [],
+}) async {
   final host = _Host();
   final hosts = <String>[];
   final places = _NoPlaces();
@@ -102,7 +108,7 @@ Future<(_Host, List<String>)> _pump(WidgetTester tester, {bool open = true}) asy
       mySessionsSourcesProvider.overrideWith((ref) async => const <PersonalSource>[_a]),
       mySessionsLimitsProvider.overrideWith((ref) async => _limits),
       mySessionsRepositoryProvider.overrideWithValue(
-        InMemoryMySessions(items: () => [_class(open: open)], zoneOf: (_) => null),
+        InMemoryMySessions(items: () => [_class(open: open, leaders: leaders)], zoneOf: (_) => null),
       ),
       mySessionBookingPortProvider.overrideWith((ref, source) {
         hosts.add(source.installationId);
@@ -120,6 +126,20 @@ Future<void> _tapAction(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('Next up names the one who leads a class', (tester) async {
+    await _pump(tester);
+    expect(find.textContaining(' · Inès Morel · '), findsOneWidget);
+  });
+
+  testWidgets('Next up names the three who lead a class', (tester) async {
+    await _pump(tester, leaders: const [
+      SessionLeader('p-ines', name: 'Inès Morel'),
+      SessionLeader('p-tom', name: 'Tom'),
+      SessionLeader('p-zoe', role: LeaderRole.organiser, name: 'Zoé'),
+    ]);
+    expect(find.textContaining(' · Inès Morel, Tom and Zoé · '), findsOneWidget);
+  });
+
   testWidgets('inside the window the class offers Check in, and it checks in on its own host', (tester) async {
     final (host, hosts) = await _pump(tester);
     expect(find.descendant(of: _key('me-overview-next-action'), matching: find.text('Check in')), findsOneWidget);

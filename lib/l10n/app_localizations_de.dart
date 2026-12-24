@@ -46919,6 +46919,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionLeadersLead => 'Leitet den Kurs';
 
   @override
+  String sessionLeadersMore(int more) {
+    return '+$more';
+  }
+
+  @override
   String sessionLeadersMoveDown(String name) {
     return '$name nach unten';
   }

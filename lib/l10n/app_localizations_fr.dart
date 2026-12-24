@@ -46973,6 +46973,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionLeadersLead => 'Mène le cours';
 
   @override
+  String sessionLeadersMore(int more) {
+    return '+$more';
+  }
+
+  @override
   String sessionLeadersMoveDown(String name) {
     return 'Descendre $name';
   }

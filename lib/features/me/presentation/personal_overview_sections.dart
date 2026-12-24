@@ -23,6 +23,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/kit/retry_notice.dart';
 import '../../../core/ui/kit/status_chip.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../sessions/presentation/session_leader_words.dart';
 import '../application/personal_commitments.dart';
 import '../application/personal_overview.dart';
 import '../domain/personal_commitment.dart';
@@ -324,7 +325,7 @@ class _Commitment extends StatelessWidget {
           style: theme.textTheme.bodyLarge,
         ),
         Text(
-          [kind, c.givenBy, c.businessName].where((w) => w.isNotEmpty).join(' · '),
+          [kind, leaderNamesJoined(l10n, c.leaderNames), c.businessName].where((w) => w.isNotEmpty).join(' · '),
           style: secondary,
         ),
         if (showZone) Text(l10n.meOverviewNextZone(zone), style: secondary),

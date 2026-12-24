@@ -25933,6 +25933,7 @@
   "sessionLeadersLast": "{before} e {last}",
   "sessionLeadersLastBeforeI": "{before} e {last}",
   "sessionLeadersLead": "Guida il corso",
+  "sessionLeadersMore": "+{more}",
   "sessionLeadersMoveDown": "Sposta in giù {name}",
   "sessionLeadersMoveUp": "Sposta in su {name}",
   "sessionLeadersNameOrganiser": "{name}, organizzatore",

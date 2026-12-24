@@ -801,6 +801,7 @@ Einen Kurs können mehrere Personen gemeinsam leiten: Lehrende, die ihn geben, u
 4. Speichern Sie.
 
 - Wer bucht, liest die Namen in dieser Reihenfolge, von allen, die ihrer Nennung zugestimmt haben.
+- In der **Wochenplanung** zeigt ein Kurs, wer ihn leitet und wie viele weitere Personen es sind, etwa **+2**. Zeigen Sie darauf, um alle Namen zu lesen.
 - Wer organisiert, findet den Kurs unter den eigenen, liest die Teilnehmerliste und checkt die Personen ein. Die Notiz zum Kurs und die Akten der Kundschaft bleiben bei den Lehrenden.
 - Ein einzelner Termin kann eigene Personen und Plätze haben: Tippen Sie in der **Wochenplanung** auf den Kurs, ändern Sie **Lehrende und Organisierende** oder **Plätze**, tippen Sie auf **Zum Entwurf hinzufügen** und dann auf **Veröffentlichen**. **Lehrende und Organisierende des Stundenplans übernehmen** und **Plätze des Stundenplans übernehmen** geben dem Termin zurück, was der Stundenplan sagt.
 - Um einen Termin für Buchungen zu schließen, setzen Sie seine **Plätze** auf die Zahl der schon gebuchten. Niemand kann mehr buchen, und wer anfragt, wartet auf einen Platz.
@@ -843,7 +844,7 @@ Sie buchen einen Platz in den Kursen der kommenden Wochen (8, wenn das Unternehm
 
 **Schritte**
 
-1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Fachkraft und Plätze —, am Telefon ist jeder Kurs eine Karte. Hat eine Fachkraft nicht zugestimmt, steht dort **Fachkraft nicht genannt**. Die Tage der nächsten zwei Wochen haben je eine Taste, und **Später** zeigt die Kurse danach. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter. Ein Kurs mit Preis zeigt ihn mit der MwSt., oder **Von Ihrer Karte abgedeckt**, wenn etwas, das Sie besitzen, ihn bezahlt; ein kostenloser Kurs sagt nichts über Geld.
+1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Leitung und Plätze —, am Telefon ist jeder Kurs eine Karte. Leiten mehrere Personen einen Kurs, stehen dort alle, die ihrer Nennung zugestimmt haben, die leitende Person zuerst; hat niemand zugestimmt, steht dort **Fachkraft nicht genannt**. Die Tage der nächsten zwei Wochen haben je eine Taste, und **Später** zeigt die Kurse danach. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter. Ein Kurs mit Preis zeigt ihn mit der MwSt., oder **Von Ihrer Karte abgedeckt**, wenn etwas, das Sie besitzen, ihn bezahlt; ein kostenloser Kurs sagt nichts über Geld.
 2. Tippen Sie auf **Buchen** für einen Platz oder auf **Auf die Warteliste**, wenn der Kurs voll ist.
 3. Um einen Platz zurückzugeben, tippen Sie auf **Buchung stornieren**; auf der Warteliste auf **Liste verlassen**.
 

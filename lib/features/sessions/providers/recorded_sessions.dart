@@ -133,6 +133,7 @@ ClientBookingOptions recordingBookingOptions(ClientBookingOptions options, Pract
               practitioner: _practitioner(keys, d.practitioner),
               capacity: d.capacity,
               taken: d.taken,
+              leaders: _leaders(d.leaders, keys),
             ),
         ],
       ),
@@ -159,6 +160,7 @@ MySessionItem recordingMySession(MySessionItem s, PractitionerKeys keys) => MySe
   offeredUntil: s.offeredUntil,
   cancelDeadline: s.cancelDeadline,
   appointment: s.appointment,
+  leaders: _leaders(s.leaders, keys),
 );
 
 /// Who leads a class, each under an invented name; somebody the server did not name stays without one.

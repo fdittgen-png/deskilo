@@ -61054,6 +61054,15 @@
   "@sessionLeadersLead": {
     "description": "Under the first name of the list: this teacher leads the class."
   },
+  "sessionLeadersMore": "+{more}",
+  "@sessionLeadersMore": {
+    "description": "after the name of who leads a class, in a narrow block: how many more people lead it, a plus and the number with no word beside them [not a count: more]",
+    "placeholders": {
+      "more": {
+        "type": "int"
+      }
+    }
+  },
   "sessionLeadersMoveDown": "Move {name} down",
   "@sessionLeadersMoveDown": {
     "description": "Button: this person one place further down in the list of who leads the class.",

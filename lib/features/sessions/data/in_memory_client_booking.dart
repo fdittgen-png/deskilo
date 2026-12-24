@@ -99,6 +99,7 @@ class InMemoryClientBooking implements ClientBookingPort {
                     practitioner: s.practitioner,
                     capacity: s.capacity,
                     taken: s.places.length,
+                    leaders: s.leaders,
                   ),
             ],
           ),
