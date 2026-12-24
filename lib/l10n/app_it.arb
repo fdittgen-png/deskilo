@@ -22855,7 +22855,9 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditUsedUp": "Di questa nota di credito non resta nulla: una fattura o un altro movimento l'ha utilizzata nel frattempo. Nulla è stato modificato.",
   "refusalSupplierReferenceTaken": "Questo numero di fattura è già registrato per questo fornitore, anche se quella fattura è stata annullata o stornata.",
+  "refusalSupplierRefundClosedPeriod": "Questo movimento ha una data compresa in un periodo contabile chiuso: non può essere abbinato alla nota di credito. Nulla è stato modificato; solo il proprietario può riaprire il periodo.",
   "refusalTillEnforceByCommand": "Solo il titolare attiva l'obbligo, dalla messa in servizio della cassa.",
   "refusalTillEnforceRefused": "La messa in servizio si può imporre solo quando sono registrate le prove dell'attività e di ogni cassa, o un'esenzione.",
   "refusalTillNotCommissioned": "Questa cassa non è messa in servizio qui: registrate le sue prove, oppure il titolare concede un'esenzione.",

@@ -42373,8 +42373,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Lieferantenkontakt kann nicht gespeichert werden: Prüfen Sie Name, Rolle und E-Mail, oder bitten Sie den Inhaber, eine stillgelegte Rolle wieder zu aktivieren.';
 
   @override
+  String get refusalSupplierCreditUsedUp =>
+      'Von dieser Gutschrift ist nichts mehr übrig: Eine Rechnung oder eine andere Bewegung hat sie inzwischen aufgebraucht. Nichts wurde geändert.';
+
+  @override
   String get refusalSupplierReferenceTaken =>
       'Diese Rechnungsnummer ist für diesen Lieferanten bereits erfasst, auch wenn jene Rechnung storniert oder gutgeschrieben wurde.';
+
+  @override
+  String get refusalSupplierRefundClosedPeriod =>
+      'Diese Bewegung liegt in einem abgeschlossenen Buchungszeitraum und kann der Gutschrift nicht zugeordnet werden. Nichts wurde geändert; nur der Inhaber kann den Zeitraum wieder öffnen.';
 
   @override
   String get refusalTillEnforceByCommand =>

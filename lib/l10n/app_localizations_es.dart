@@ -42229,8 +42229,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se puede guardar este contacto de proveedor: compruebe su nombre, su rol y su correo electrónico, o pida al propietario que recupere un rol retirado.';
 
   @override
+  String get refusalSupplierCreditUsedUp =>
+      'No queda nada de esta nota de crédito: una factura u otro movimiento la ha utilizado entretanto. No se cambió nada.';
+
+  @override
   String get refusalSupplierReferenceTaken =>
       'Este número de factura ya está registrado para este proveedor, aunque esa factura se haya anulado o abonado.';
+
+  @override
+  String get refusalSupplierRefundClosedPeriod =>
+      'Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con la nota de crédito. No se cambió nada; solo el propietario puede reabrir el periodo.';
 
   @override
   String get refusalTillEnforceByCommand =>

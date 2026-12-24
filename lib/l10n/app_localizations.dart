@@ -65165,11 +65165,23 @@ abstract class AppLocalizations {
   /// **'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.'**
   String get refusalSupplierContact;
 
+  /// Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.'**
+  String get refusalSupplierCreditUsedUp;
+
   /// #4968 purchase controls
   ///
   /// In en, this message translates to:
   /// **'This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.'**
   String get refusalSupplierReferenceTaken;
+
+  /// Refusal DKB08 of a supplier refund: the value day of the movement lies inside a closed period of the books.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.'**
+  String get refusalSupplierRefundClosedPeriod;
 
   /// #4932 till commissioning
   ///

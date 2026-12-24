@@ -22855,7 +22855,9 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditUsedUp": "No queda nada de esta nota de crédito: una factura u otro movimiento la ha utilizado entretanto. No se cambió nada.",
   "refusalSupplierReferenceTaken": "Este número de factura ya está registrado para este proveedor, aunque esa factura se haya anulado o abonado.",
+  "refusalSupplierRefundClosedPeriod": "Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con la nota de crédito. No se cambió nada; solo el propietario puede reabrir el periodo.",
   "refusalTillEnforceByCommand": "Solo el propietario activa la exigencia, desde la puesta en servicio de la caja.",
   "refusalTillEnforceRefused": "La puesta en servicio solo se puede exigir cuando las pruebas de la empresa y de cada caja, o una exención, están registradas.",
   "refusalTillNotCommissioned": "Esta caja no está puesta en servicio aquí: registre sus pruebas, o el propietario concede una exención.",

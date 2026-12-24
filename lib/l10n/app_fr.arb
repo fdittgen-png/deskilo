@@ -22855,7 +22855,9 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditUsedUp": "Il ne reste rien de cet avoir : une facture ou un autre mouvement l'a utilisé entre-temps. Rien n'a été modifié.",
   "refusalSupplierReferenceTaken": "Ce numéro de facture est déjà enregistré pour ce fournisseur, même si cette facture a été annulée ou créditée.",
+  "refusalSupplierRefundClosedPeriod": "Ce mouvement est daté dans une période comptable clôturée : il ne peut pas être rapproché de l'avoir. Rien n'a été modifié ; seul le propriétaire peut rouvrir la période.",
   "refusalTillEnforceByCommand": "Seul le propriétaire active l'obligation, depuis la mise en service de la caisse.",
   "refusalTillEnforceRefused": "La mise en service ne peut être imposée qu'une fois les preuves de l'entreprise et de chaque caisse, ou une exemption, en place.",
   "refusalTillNotCommissioned": "Cette caisse n'est pas mise en service ici : enregistrez ses preuves, ou le propriétaire accorde une exemption.",

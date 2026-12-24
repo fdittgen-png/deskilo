@@ -42416,8 +42416,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce contact de fournisseur ne peut pas être enregistré : vérifiez son nom, son rôle et son e-mail, ou demandez au propriétaire de rétablir un rôle retiré.';
 
   @override
+  String get refusalSupplierCreditUsedUp =>
+      'Il ne reste rien de cet avoir : une facture ou un autre mouvement l\'a utilisé entre-temps. Rien n\'a été modifié.';
+
+  @override
   String get refusalSupplierReferenceTaken =>
       'Ce numéro de facture est déjà enregistré pour ce fournisseur, même si cette facture a été annulée ou créditée.';
+
+  @override
+  String get refusalSupplierRefundClosedPeriod =>
+      'Ce mouvement est daté dans une période comptable clôturée : il ne peut pas être rapproché de l\'avoir. Rien n\'a été modifié ; seul le propriétaire peut rouvrir la période.';
 
   @override
   String get refusalTillEnforceByCommand =>

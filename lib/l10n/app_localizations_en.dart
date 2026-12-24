@@ -41947,8 +41947,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.';
 
   @override
+  String get refusalSupplierCreditUsedUp =>
+      'Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.';
+
+  @override
   String get refusalSupplierReferenceTaken =>
       'This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.';
+
+  @override
+  String get refusalSupplierRefundClosedPeriod =>
+      'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.';
 
   @override
   String get refusalTillEnforceByCommand =>

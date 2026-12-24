@@ -55360,9 +55360,17 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditUsedUp": "Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.",
+  "@refusalSupplierCreditUsedUp": {
+    "description": "Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left."
+  },
   "refusalSupplierReferenceTaken": "This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.",
   "@refusalSupplierReferenceTaken": {
     "description": "#4968 purchase controls"
+  },
+  "refusalSupplierRefundClosedPeriod": "This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.",
+  "@refusalSupplierRefundClosedPeriod": {
+    "description": "Refusal DKB08 of a supplier refund: the value day of the movement lies inside a closed period of the books."
   },
   "refusalTillEnforceByCommand": "Only the owner turns the enforcement on, from the till's commissioning.",
   "@refusalTillEnforceByCommand": {

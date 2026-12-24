@@ -74,5 +74,13 @@
   "bankOutHoldOther": "the reason is on the bill",
   "@bankOutHoldOther": {
     "description": "Reason of a hold inside bankOutBillHeld that has no words of its own."
+  },
+  "refusalSupplierCreditUsedUp": "Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.",
+  "@refusalSupplierCreditUsedUp": {
+    "description": "Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left."
+  },
+  "refusalSupplierRefundClosedPeriod": "This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.",
+  "@refusalSupplierRefundClosedPeriod": {
+    "description": "Refusal DKB08 of a supplier refund: the value day of the movement lies inside a closed period of the books."
   }
 }
