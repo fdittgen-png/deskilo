@@ -39,6 +39,7 @@ class BusinessKindTile extends ConsumerWidget {
     final profile = ref.watch(businessProfileProvider).value;
     return ListTile(
       key: const ValueKey('business-kind-tile'),
+      contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.storefront_outlined),
       title: Text(l10n.settingLabelBusinessKind),
       subtitle: profile == null

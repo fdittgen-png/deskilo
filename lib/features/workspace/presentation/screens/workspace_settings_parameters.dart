@@ -381,6 +381,7 @@ class WorkspaceParameterTiles {
   /// The billing tools beside the payment rows.
   List<Widget> _billingTools(AppLocalizations l10n) => [
                   HelpRow(key: const Key('workspaceSettingsReports'),
+                    contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.summarize_outlined),
                     title: l10n.uxReportsTitle,
                     subtitle: Text(l10n.uxReportsHint),

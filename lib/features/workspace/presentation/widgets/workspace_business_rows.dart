@@ -44,15 +44,19 @@ class WorkspaceBusinessRows extends ConsumerWidget {
         if (owner && organisation)
           ListTile(
             key: const ValueKey('workspace-settings-organisation'),
+            contentPadding: EdgeInsets.zero,
             title: Text(l10n.organisationTitle),
             leading: const Icon(Icons.account_tree_outlined),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => OrganisationSheet.openAndEnter(context, ref, workspace),
           ),
         if (owner)
           ListTile(
             key: const ValueKey('workspace-settings-portal-publication'),
+            contentPadding: EdgeInsets.zero,
             title: Text(l10n.portalPublication),
             leading: const Icon(Icons.public),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(Routes.settingsPublicPage),
           ),
         ...setupReadinessCards(workspace.id),
