@@ -36,6 +36,9 @@ enum TaskSize {
   /// A form: a side panel at the desk, the page behind it readable.
   standard,
 
+  /// A form with a table of lines: a wide centred dialog where the window has room for it.
+  wide,
+
   /// More than a panel holds: a page of its own with the form in its column
   /// and a summary beside it (a deep link, the browser's back).
   long,

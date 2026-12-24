@@ -318,6 +318,7 @@ void main() {
     expect(typed('purchase-gross'), '150');
 
     // the paper says 8: the comparison offers the 6 that were accepted
+    await tap(field('purchase-line-more'));
     await tap(field('purchase-item'));
     await tap(find.text('Goods').last);
     await tester.enterText(field('purchase-quantity'), '6');
@@ -367,7 +368,7 @@ void main() {
     expect(orders.reads, greaterThan(0));
 
     final orderId = (await theOrder(f)).id;
-    await pump(PurchaseBillEntryMatch(workspaceId: 'ws-1', orderId: orderId, currency: 'EUR', proposed: _line(6, 3000)));
+    await pump(PurchaseBillEntryMatch(workspaceId: 'ws-1', orderId: orderId, currency: 'EUR', proposed: [_line(6, 3000)]));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('purchase-match-ok')), findsOneWidget);
     expect(find.byKey(const ValueKey('purchase-match-bill-b8')), findsOneWidget, reason: 'the bill awaiting approval is linked');

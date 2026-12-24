@@ -63,5 +63,35 @@
         "type": "String"
       }
     }
+  },
+  "purchasesPurposeService": "Eingekaufte Dienstleistung",
+  "@purchasesPurposeService": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillVatLine": "USt. {rate} · {tax} · abziehbar {deductible}",
+  "@purchaseBillVatLine": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {"rate": {"type": "String"}, "tax": {"type": "String"}, "deductible": {"type": "String"}}
+  },
+  "purchaseBillVatUndecided": "Wählen Sie einen Steuersatz oder „Keine USt.“.",
+  "@purchaseBillVatUndecided": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxHelper": "Nur, wenn der Beleg um einen Cent abweicht. Leer: aus dem Satz berechnet.",
+  "@purchaseBillTaxHelper": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxRange": "Bei diesem Satz liegt die Steuer zwischen {low} und {high}.",
+  "@purchaseBillTaxRange": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}
+  },
+  "purchaseBillMore": "Mehr zu dieser Zeile",
+  "@purchaseBillMore": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillLinesKept": "Ihre eingegebenen Zeilen stehen weiter neben denen der Bestellung. Entfernen Sie, was doppelt berechnet würde.",
+  "@purchaseBillLinesKept": {
+    "description": "The form of a supplier's bill"
   }
 }

@@ -21139,6 +21139,14 @@
   "purchaseBankPaidBy": "Payée par la ligne bancaire du {day} : {amount}",
   "purchaseBillCategoryProposed": "Proposée d'après la dernière facture de ce fournisseur",
   "purchaseBillForOrder": "Bon de commande {reference}",
+  "purchaseBillLinesKept": "Les lignes que vous avez saisies restent à côté de celles de la commande. Supprimez ce qui serait compté deux fois.",
+  "@purchaseBillLinesKept": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillMore": "Plus de détails sur cette ligne",
+  "@purchaseBillMore": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseBillNoCategory": "Sans catégorie",
   "purchaseBillNoOrder": "Aucune commande",
   "purchaseBillOptional": "{label} (facultatif)",
@@ -21148,6 +21156,41 @@
   "purchaseBillSectionAmount": "Montant et taxe",
   "purchaseBillSectionDescription": "Description et article",
   "purchaseBillSectionSupplier": "Fournisseur et document",
+  "purchaseBillTaxHelper": "Seulement si le document diffère d’un centime. Vide : calculée d’après le taux.",
+  "@purchaseBillTaxHelper": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxRange": "À ce taux, la TVA est comprise entre {low} et {high}.",
+  "@purchaseBillTaxRange": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatLine": "TVA {rate} · {tax} · déductible {deductible}",
+  "@purchaseBillVatLine": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "tax": {
+        "type": "String"
+      },
+      "deductible": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatUndecided": "Choisissez un taux de TVA, ou l’absence de TVA.",
+  "@purchaseBillVatUndecided": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseCategoryAll": "Toutes les catégories",
   "purchaseCategoryNone": "Aucun achat dans cette catégorie.",
   "purchaseCategoryNotChanged": "La catégorie n'a pas été modifiée. Réessayez.",
@@ -21684,6 +21727,10 @@
   "purchasesPurposeReview": "À vérifier",
   "@purchasesPurposeReview": {
     "description": "#2576 equipment register: what a purchase line is for"
+  },
+  "purchasesPurposeService": "Prestation achetée",
+  "@purchasesPurposeService": {
+    "description": "The form of a supplier's bill"
   },
   "purchasesPurposeStock": "Marchandises à revendre",
   "@purchasesPurposeStock": {

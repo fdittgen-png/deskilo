@@ -38847,6 +38847,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get purchaseBillLinesKept =>
+      'Ihre eingegebenen Zeilen stehen weiter neben denen der Bestellung. Entfernen Sie, was doppelt berechnet würde.';
+
+  @override
+  String get purchaseBillMore => 'Mehr zu dieser Zeile';
+
+  @override
   String get purchaseBillNoCategory => 'Keine Kategorie';
 
   @override
@@ -38875,6 +38882,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchaseBillSectionSupplier => 'Lieferant und Beleg';
+
+  @override
+  String get purchaseBillTaxHelper =>
+      'Nur, wenn der Beleg um einen Cent abweicht. Leer: aus dem Satz berechnet.';
+
+  @override
+  String purchaseBillTaxRange(String low, String high) {
+    return 'Bei diesem Satz liegt die Steuer zwischen $low und $high.';
+  }
+
+  @override
+  String purchaseBillVatLine(String rate, String tax, String deductible) {
+    return 'USt. $rate · $tax · abziehbar $deductible';
+  }
+
+  @override
+  String get purchaseBillVatUndecided =>
+      'Wählen Sie einen Steuersatz oder „Keine USt.“.';
 
   @override
   String get purchaseCategoryAll => 'Alle Kategorien';
@@ -39742,6 +39767,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesPurposeReview => 'Zu prüfen';
+
+  @override
+  String get purchasesPurposeService => 'Eingekaufte Dienstleistung';
 
   @override
   String get purchasesPurposeStock => 'Handelsware zum Weiterverkauf';

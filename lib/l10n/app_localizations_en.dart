@@ -38452,6 +38452,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get purchaseBillLinesKept =>
+      'The lines you typed were kept beside those of the order. Remove what would be charged twice.';
+
+  @override
+  String get purchaseBillMore => 'More about this line';
+
+  @override
   String get purchaseBillNoCategory => 'No category';
 
   @override
@@ -38480,6 +38487,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseBillSectionSupplier => 'Supplier and document';
+
+  @override
+  String get purchaseBillTaxHelper =>
+      'Only where the paper differs by a cent. Empty: worked out from the rate.';
+
+  @override
+  String purchaseBillTaxRange(String low, String high) {
+    return 'At this rate the VAT is between $low and $high.';
+  }
+
+  @override
+  String purchaseBillVatLine(String rate, String tax, String deductible) {
+    return 'VAT $rate · $tax · deductible $deductible';
+  }
+
+  @override
+  String get purchaseBillVatUndecided => 'Choose a VAT rate, or \"No VAT\".';
 
   @override
   String get purchaseCategoryAll => 'All categories';
@@ -39342,6 +39366,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesPurposeReview => 'Needs review';
+
+  @override
+  String get purchasesPurposeService => 'Service bought';
 
   @override
   String get purchasesPurposeStock => 'Goods for resale';

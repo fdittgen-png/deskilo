@@ -10,6 +10,7 @@ import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart' show BankBillProposal;
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_dialogs.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -17,6 +18,7 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -53,6 +55,7 @@ Future<_Recording> _open(
     ProviderScope(
       overrides: [
         purchaseRepositoryProvider.overrideWithValue(repo),
+        vatRatesProvider.overrideWith((ref) async => const [VatRate(id: 'r-20', label: 'Standard', percent: 20, isDefault: true)]),
         expenseCategoryRepositoryProvider.overrideWith((ref) => InMemoryExpenseCategories()),
         enabledFeaturesSyncProvider.overrideWithValue({
           ...WorkspaceFeature.values,
@@ -110,11 +113,11 @@ void main() {
     expect(find.byKey(const ValueKey('purchase-category')), findsOneWidget);
     expect(_shown(_en.purchaseBillNoCategory), findsOneWidget, reason: 'no supplier, no proposal');
 
-    await _choose(tester, 'purchase-supplier', '401 · Papeterie Martin');
+    await _choose(tester, 'purchase-supplier', 'Papeterie Martin');
     expect(_shown(_en.expenseCategorySupplies), findsOneWidget, reason: 'the last of its two bills');
     expect(find.text(_en.purchaseBillCategoryProposed), findsOneWidget);
 
-    await _choose(tester, 'purchase-supplier', '402 · Durand Bureautique');
+    await _choose(tester, 'purchase-supplier', 'Durand Bureautique');
     expect(_shown(_en.expenseCategoryEquipment), findsOneWidget, reason: 'the proposal follows the supplier');
 
     expect((await _save(tester, repo))['category_id'], '$_ws-cat-equipment');
@@ -122,11 +125,11 @@ void main() {
 
   testWidgets('a category chosen stays when the supplier changes, and is the one saved', (tester) async {
     final repo = await _open(tester);
-    await _choose(tester, 'purchase-supplier', '401 · Papeterie Martin');
+    await _choose(tester, 'purchase-supplier', 'Papeterie Martin');
     await _choose(tester, 'purchase-category', _en.expenseCategoryOther);
     expect(find.text(_en.purchaseBillCategoryProposed), findsNothing);
 
-    await _choose(tester, 'purchase-supplier', '402 · Durand Bureautique');
+    await _choose(tester, 'purchase-supplier', 'Durand Bureautique');
     expect(_shown(_en.expenseCategoryOther), findsOneWidget);
 
     expect((await _save(tester, repo))['category_id'], '$_ws-cat-other');
@@ -145,7 +148,7 @@ void main() {
 
   testWidgets('with the expense categories off there is no field and the bill names no category', (tester) async {
     final repo = await _open(tester, categoriesOn: false);
-    await _choose(tester, 'purchase-supplier', '401 · Papeterie Martin');
+    await _choose(tester, 'purchase-supplier', 'Papeterie Martin');
     expect(find.byKey(const ValueKey('purchase-category')), findsNothing);
     expect((await _save(tester, repo)).containsKey('category_id'), isFalse);
   });

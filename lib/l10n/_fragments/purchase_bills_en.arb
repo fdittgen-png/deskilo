@@ -63,5 +63,35 @@
         "type": "String"
       }
     }
+  },
+  "purchasesPurposeService": "Service bought",
+  "@purchasesPurposeService": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillVatLine": "VAT {rate} · {tax} · deductible {deductible}",
+  "@purchaseBillVatLine": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {"rate": {"type": "String"}, "tax": {"type": "String"}, "deductible": {"type": "String"}}
+  },
+  "purchaseBillVatUndecided": "Choose a VAT rate, or \"No VAT\".",
+  "@purchaseBillVatUndecided": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxHelper": "Only where the paper differs by a cent. Empty: worked out from the rate.",
+  "@purchaseBillTaxHelper": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxRange": "At this rate the VAT is between {low} and {high}.",
+  "@purchaseBillTaxRange": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}
+  },
+  "purchaseBillMore": "More about this line",
+  "@purchaseBillMore": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillLinesKept": "The lines you typed were kept beside those of the order. Remove what would be charged twice.",
+  "@purchaseBillLinesKept": {
+    "description": "The form of a supplier's bill"
   }
 }

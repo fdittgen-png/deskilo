@@ -21139,6 +21139,14 @@
   "purchaseBankPaidBy": "Pagada con el movimiento bancario del {day}: {amount}",
   "purchaseBillCategoryProposed": "Propuesta a partir de la última factura de este proveedor",
   "purchaseBillForOrder": "Pedido de compra {reference}",
+  "purchaseBillLinesKept": "Las líneas que usted escribió siguen junto a las del pedido. Elimine lo que se cobraría dos veces.",
+  "@purchaseBillLinesKept": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillMore": "Más sobre esta línea",
+  "@purchaseBillMore": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseBillNoCategory": "Sin categoría",
   "purchaseBillNoOrder": "Ningún pedido",
   "purchaseBillOptional": "{label} (opcional)",
@@ -21148,6 +21156,41 @@
   "purchaseBillSectionAmount": "Importe e impuesto",
   "purchaseBillSectionDescription": "Descripción y artículo",
   "purchaseBillSectionSupplier": "Proveedor y documento",
+  "purchaseBillTaxHelper": "Solo si el documento difiere en un céntimo. Vacío: calculado con el tipo.",
+  "@purchaseBillTaxHelper": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxRange": "Con este tipo, el IVA está entre {low} y {high}.",
+  "@purchaseBillTaxRange": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatLine": "IVA {rate} · {tax} · deducible {deductible}",
+  "@purchaseBillVatLine": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "tax": {
+        "type": "String"
+      },
+      "deductible": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatUndecided": "Elija un tipo de IVA o indique que no lleva IVA.",
+  "@purchaseBillVatUndecided": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseCategoryAll": "Todas las categorías",
   "purchaseCategoryNone": "Ninguna compra en esta categoría.",
   "purchaseCategoryNotChanged": "La categoría no se ha cambiado. Inténtelo de nuevo.",
@@ -21684,6 +21727,10 @@
   "purchasesPurposeReview": "Por revisar",
   "@purchasesPurposeReview": {
     "description": "#2576 equipment register: what a purchase line is for"
+  },
+  "purchasesPurposeService": "Servicio comprado",
+  "@purchasesPurposeService": {
+    "description": "The form of a supplier's bill"
   },
   "purchasesPurposeStock": "Mercancías para reventa",
   "@purchasesPurposeStock": {

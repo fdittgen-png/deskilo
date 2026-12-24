@@ -63,5 +63,35 @@
         "type": "String"
       }
     }
+  },
+  "purchasesPurposeService": "Servizio acquistato",
+  "@purchasesPurposeService": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillVatLine": "IVA {rate} · {tax} · detraibile {deductible}",
+  "@purchaseBillVatLine": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {"rate": {"type": "String"}, "tax": {"type": "String"}, "deductible": {"type": "String"}}
+  },
+  "purchaseBillVatUndecided": "Scelga un’aliquota IVA o indichi che non c’è IVA.",
+  "@purchaseBillVatUndecided": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxHelper": "Solo se il documento differisce di un centesimo. Vuoto: calcolata dall’aliquota.",
+  "@purchaseBillTaxHelper": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxRange": "Con questa aliquota l’IVA è compresa tra {low} e {high}.",
+  "@purchaseBillTaxRange": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}
+  },
+  "purchaseBillMore": "Altro su questa riga",
+  "@purchaseBillMore": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillLinesKept": "Le righe inserite da Lei restano accanto a quelle dell’ordine. Rimuova ciò che sarebbe addebitato due volte.",
+  "@purchaseBillLinesKept": {
+    "description": "The form of a supplier's bill"
   }
 }

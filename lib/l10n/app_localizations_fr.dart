@@ -38897,6 +38897,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get purchaseBillLinesKept =>
+      'Les lignes que vous avez saisies restent à côté de celles de la commande. Supprimez ce qui serait compté deux fois.';
+
+  @override
+  String get purchaseBillMore => 'Plus de détails sur cette ligne';
+
+  @override
   String get purchaseBillNoCategory => 'Sans catégorie';
 
   @override
@@ -38925,6 +38932,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchaseBillSectionSupplier => 'Fournisseur et document';
+
+  @override
+  String get purchaseBillTaxHelper =>
+      'Seulement si le document diffère d’un centime. Vide : calculée d’après le taux.';
+
+  @override
+  String purchaseBillTaxRange(String low, String high) {
+    return 'À ce taux, la TVA est comprise entre $low et $high.';
+  }
+
+  @override
+  String purchaseBillVatLine(String rate, String tax, String deductible) {
+    return 'TVA $rate · $tax · déductible $deductible';
+  }
+
+  @override
+  String get purchaseBillVatUndecided =>
+      'Choisissez un taux de TVA, ou l’absence de TVA.';
 
   @override
   String get purchaseCategoryAll => 'Toutes les catégories';
@@ -39789,6 +39814,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesPurposeReview => 'À vérifier';
+
+  @override
+  String get purchasesPurposeService => 'Prestation achetée';
 
   @override
   String get purchasesPurposeStock => 'Marchandises à revendre';

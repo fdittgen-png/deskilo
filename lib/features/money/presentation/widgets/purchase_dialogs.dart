@@ -7,15 +7,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/backend/sent_requests.dart';
-import '../../../../core/format/cents.dart';
-import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
@@ -26,16 +23,20 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/purchase_order_commands.dart';
 import '../../domain/bank/bank_records.dart' show BankBillProposal;
 import '../../domain/purchase.dart';
+import '../../domain/purchase_bill_due.dart';
 import '../../domain/purchase_order.dart';
+import '../../providers/credit_providers.dart';
+import '../../providers/money_providers.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
-import '../screens/money_view_data.dart';
-import 'purchase_bill_accounting.dart';
+import 'purchase_bill_category_field.dart';
+import 'purchase_bill_line_fields.dart';
+import 'purchase_bill_lines.dart';
 import 'purchase_bill_order_field.dart';
 import 'purchase_bill_start.dart';
 import 'purchase_bill_supplier_field.dart';
+import 'purchase_bill_totals.dart';
 import 'purchase_exchange_rate.dart';
-import 'purchase_item_fields.dart';
 import 'purchase_labels.dart';
 import 'purchase_line_match_section.dart';
 import 'supplier_order_defaults.dart';
@@ -47,9 +48,8 @@ import 'supplier_order_defaults.dart';
 /// [order]: the purchase order the bill charges, chosen with its supplier from the start.
 Future<bool?> showPurchaseBillDialog(BuildContext context, String workspaceId, {BankBillProposal? proposal, PurchaseOrder? order}) =>
     showTask<bool>(
-      // #3615 — a standard task: a side panel beside the purchases at the desk.
       context,
-      size: TaskSize.standard,
+      size: TaskSize.wide,
       builder: (_) => _BillDialog(workspaceId: workspaceId, proposal: proposal, order: order),
     );
 
@@ -66,18 +66,27 @@ class _BillDialog extends ConsumerStatefulWidget {
 
 class _BillDialogState extends ConsumerState<_BillDialog> {
   final _reference = TextEditingController();
-  final _description = TextEditingController();
-  final _gross = TextEditingController();
-  final _tax = TextEditingController();
+  final _lines = BillLines();
   String? _supplierId;
 
   /// #3307 — the order the bill charges, when one is picked.
   String? _orderId;
-  final _item = ValueNotifier<PurchaseItemEntry>((itemId: null, quantity: '', unit: ''));
-  BillAccounting _booked = (purpose: 'unresolved', place: null, categoryId: null);
+  String? _categoryId;
+  PurchaseOrder? _order;
+
+  /// Whether typed lines stayed beside those of the order picked last.
+  bool _linesKept = false;
+
+  /// The presets being read; a save waits for them.
+  Future<void> _following = Future.value();
+  int _followTurn = 0;
+
+  /// Lines that left the form, whose fields may still be on the page.
+  final _gone = <BillLineEntry>[];
   PurchaseCurrencyChoice _money = (currency: null, rate: null);
-  late DateRead _invoiceDate = (date: ref.read(clockProvider).now(), problem: null);
+  late DateRead _invoiceDate = (date: SupplierOrderDefaults.today(ref), problem: null);
   DateRead _dueDate = (date: null, problem: null);
+  BillDue _due = const BillDue.proposed(null);
   bool _invalid = false;
 
   /// Bumped when the due date is proposed, so its field shows it.
@@ -99,11 +108,14 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       // the words of the order's description need the page's language, which is not there yet
       WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _takeOrder(order) : null);
     }
+    _lines.all.first.item.addListener(_itemChanged);
     final p = widget.proposal;
+    if (p != null) {
+      _lines.all.first.propose(cents: p.grossCents, text: p.description);
+      _invoiceDate = (date: p.day, problem: null);
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _follow() : null);
     if (p == null) return;
-    _gross.text = centsToMajor(p.grossCents);
-    _description.text = p.description;
-    _invoiceDate = (date: p.day, problem: null);
     unawaited(ref.read(suppliersAsSentProvider(widget.workspaceId).future).then((all) { // the one supplier the payee names
       final id = p.supplierAmong([for (final s in all) if (s.isActive) (id: s.id, name: s.name)]);
       if (mounted && id != null && _supplierId == null) _pickSupplier(id);
@@ -112,10 +124,11 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
 
   @override
   void dispose() {
-    for (final c in [_reference, _description, _gross, _tax]) {
-      c.dispose();
+    _reference.dispose();
+    _lines.dispose();
+    for (final l in _gone) {
+      l.dispose();
     }
-    _item.dispose();
     for (final node in _focus.values) {
       node.dispose();
     }
@@ -125,95 +138,87 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   /// The bill's currency: the one picked for it, else the space's.
   String get _currency => _money.currency ?? appFormatOf(context).currencyCode;
 
-  double? get _quantity =>
-      parseDecimalInput(_item.value.quantity, grouping: false)?.toDouble();
-
-  /// #4065 — the fields the bill is refused for, in the form's order: the
-  /// summary names them, and nothing is saved while any remains.
-  List<_Problem> _problems() {
+  /// The names of the fields the bill is refused for, in the form's order: the summary names them, and nothing is saved
+  /// while any remains.
+  List<({String field, String label})> _problems(AppLocalizations l10n) {
     final format = appFormatOf(context);
-    final gross = format
-        .readAmount(_gross.text, currency: _currency, allowNegative: false)
-        .minor;
-    final tax =
-        format.readAmount(_tax.text, currency: _currency, allowNegative: false);
-    final taxMinor = tax.minor;
+    final withVat = ref.read(businessChargesVatProvider);
+    String labelOf(BillLineProblem p) => switch (p) {
+      BillLineProblem.gross => l10n.purchasesGross,
+      BillLineProblem.vat => l10n.expenseVatRate,
+      BillLineProblem.tax => l10n.purchasesTaxField,
+      BillLineProblem.share => l10n.expenseVatDeductible,
+      BillLineProblem.quantity => l10n.purchasesQuantity,
+    };
     return [
-      if (_invoiceDate.problem != null || _invoiceDate.date == null) _Problem.invoiceDate,
+      if (_invoiceDate.problem != null || _invoiceDate.date == null) (field: 'invoiceDate', label: l10n.purchasesInvoiceDate),
       // Another currency than the space's is captured with its rate.
-      if (_money.currency != null && _money.rate == null) _Problem.fxRate,
-      if (gross == null || gross <= 0) _Problem.gross,
-      if (tax.problem != null ||
-          (taxMinor != null && gross != null && taxMinor > gross))
-        _Problem.tax,
-      if (_dueDate.problem != null) _Problem.dueDate,
-      // #3294 — an item is bought in a quantity above zero.
-      if (_item.value.itemId != null && !((_quantity ?? 0) > 0)) _Problem.quantity,
+      if (_money.currency != null && _money.rate == null) (field: 'fxRate', label: l10n.purchasesFxTitle),
+      for (final (i, line) in _lines.all.indexed)
+        for (final p in line.problems(format, _currency, withVat: withVat)) (field: billLineKey(p.name, i), label: labelOf(p)),
+      if (_dueDate.problem != null) (field: 'dueDate', label: l10n.purchasesDueDate),
     ];
   }
 
-  /// The label a problem is named by in the summary.
-  String _problemLabel(AppLocalizations l10n, _Problem p) => switch (p) {
-    _Problem.invoiceDate => l10n.purchasesInvoiceDate,
-    _Problem.fxRate => l10n.purchasesFxTitle,
-    _Problem.gross => l10n.purchasesGross,
-    _Problem.tax => l10n.purchasesTaxField,
-    _Problem.dueDate => l10n.purchasesDueDate,
-    _Problem.quantity => l10n.purchasesQuantity,
-  };
+  /// The lines as entered, without those that have no amount yet.
+  List<PurchaseLineDraft> _entered() {
+    final format = appFormatOf(context);
+    final withVat = ref.read(businessChargesVatProvider);
+    return [for (final l in _lines.all) ?l.draft(format, _currency, withVat: withVat)];
+  }
 
   PurchaseBillDraft? _draft() {
-    if (_problems().isNotEmpty) return null;
-    final format = appFormatOf(context);
-    final gross = format
-        .readAmount(_gross.text, currency: _currency, allowNegative: false)
-        .minor!;
-    final tax = format
-        .readAmount(_tax.text, currency: _currency, allowNegative: false)
-        .minor;
-    final item = switch (_item.value.itemId) {
-      final id? => PurchaseItem(
-        serviceId: id,
-        quantity: _quantity!,
-        unit: _item.value.unit.trim(),
-      ),
-      null => null,
-    };
-    return PurchaseBillDraft(
-      grossCents: gross,
+    if (_problems(context.l10n).isNotEmpty) return null;
+    return PurchaseBillDraft.withLines(
+      lines: _entered(),
       supplierId: _supplierId,
       reference: _reference.text.trim(),
-      description: _description.text.trim(),
       originalDate: _invoiceDate.date,
       dueOn: _dueDate.date,
-      taxCents: tax,
-      recognitionKind: _booked.purpose,
-      place: _booked.place,
       currency: _money.currency,
       exchangeRate: _money.rate,
-      item: item,
       sourceBankLineId: widget.proposal?.lineId,
-      categoryId: _booked.categoryId,
+      categoryId: _categoryId,
     );
   }
 
-  /// #4964 -- the one line as entered, as the comparison reads it; null before its amount is.
-  MatchBillLine? _proposedLine() {
-    final format = appFormatOf(context);
-    final gross = format.readAmount(_gross.text, currency: _currency, allowNegative: false).minor;
-    if (gross == null) return null;
-    final tax = format.readAmount(_tax.text, currency: _currency, allowNegative: false).minor;
-    return MatchBillLine(
-      serviceId: _item.value.itemId,
-      description: _description.text,
-      quantity: orderQuantityOf(_item.value.itemId == null ? 1 : _quantity ?? 0),
-      unit: _item.value.unit.trim(),
-      netCents: lineNetCents(grossCents: gross, taxCents: tax),
-      advance: const {PurchasePurpose.prepayment, PurchasePurpose.deposit}.contains(PurchasePurpose.fromWire(_booked.purpose)),
-    );
+  /// Another item on a line can change its purpose and its VAT.
+  void _itemChanged() => unawaited(_follow());
+
+  /// Works the presets out again after a choice; only what nobody touched follows.
+  Future<void> _follow() => _following = _readPresets(++_followTurn);
+
+  Future<void> _readPresets(int turn) async {
+    final withItems = _lines.all.any((l) => l.item.value.itemId != null);
+    final reads = await BillPresetReads.read(ref, widget.workspaceId, _supplierId, withItems: withItems);
+    if (!mounted || turn != _followTurn) return;
+    setState(() {
+      for (final l in _lines.all) {
+        final itemId = l.item.value.itemId;
+        if (!l.purposeTouched) {
+          final start = reads.purposeOf(itemId);
+          l
+            ..purpose = start.purpose
+            ..isService = start.isService;
+        }
+        l.follow(reads.vatOf(purpose: l.purpose, itemId: itemId, categoryId: _categoryId, orderLine: l.orderLine));
+      }
+    });
+  }
+
+  /// Puts [next] in place of the lines nobody touched.
+  void _replaceLines(List<BillLineEntry> next) {
+    for (final l in next) {
+      l.item.addListener(_itemChanged);
+    }
+    _gone.addAll(_lines.replaceUntouched(next));
+    _linesKept = next.isNotEmpty && _lines.all.length > next.length;
+    if (next.isEmpty) _lines.all.last.item.addListener(_itemChanged);
   }
 
   Future<void> _save() async {
+    await _following;
+    if (!mounted) return;
     final draft = _draft();
     if (draft == null) {
       setState(() => _invalid = true);
@@ -249,56 +254,63 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     if (ok && mounted) navigator.pop(true);
   }
 
-  /// Puts [amounts] into the bill's amount and its tax.
-  void _putAmounts(BillAmounts amounts) {
-    _gross.text = centsToMajor(amounts.grossCents);
-    _tax.text = centsToMajor(amounts.taxCents);
-  }
-
-  /// #3307 — takes the picked order's supplier and amounts; the bill's own
-  /// figures stay editable, as the supplier wrote them.
+  /// Takes the picked order's supplier and lines; the bill's own figures stay editable, as the supplier wrote them.
   void _takeOrder(PurchaseOrder? order) {
+    _order = order;
     _orderId = order?.id;
-    if (order == null) return;
-    _gross.clear();
-    _tax.clear();
-    unawaited(_startAmounts(order));
-    if (_description.text.trim().isEmpty) {
-      _description.text = context.l10n.purchaseBillForOrder(purchaseOrderNumberText(context.l10n, order));
+    if (order == null) {
+      setState(() => _replaceLines(const []));
+      unawaited(_follow());
+      return;
     }
     _pickSupplier(order.supplierId);
+    _following = _copyLines(order);
   }
 
-  /// Starts the bill at what [order] has left to charge, unless an amount was typed meanwhile.
-  Future<void> _startAmounts(PurchaseOrder order) async {
-    final start = await readBillStart(ref, widget.workspaceId, order);
-    if (start != null && mounted && _orderId == order.id && _gross.text.isEmpty) _putAmounts(start);
+  /// Copies what [order] has left to charge, line by line. Where that could not be read no amount is proposed.
+  Future<void> _copyLines(PurchaseOrder order) async {
+    final found = await readBillOrder(ref, widget.workspaceId, order);
+    if (!mounted || _order != order) return;
+    const use = (purpose: PurchasePurpose.operating, isService: false, deductiblePct: 100.0);
+    // the copies are made in the order of its lines; a line with nothing left has none
+    final entries = <BillLineEntry>[];
+    if (found != null) {
+      for (final l in order.lines) {
+        final only = billLinesOf(found.of, useOf: (_) => use, unitStep: found.step, only: l.lineNo);
+        entries.addAll([for (final d in only) BillLineEntry(orderLine: l)..fill(d)]);
+      }
+    }
+    setState(() {
+      _replaceLines(entries);
+      if (entries.isEmpty) _lines.all.last.propose(text: context.l10n.purchaseBillForOrder(purchaseOrderNumberText(context.l10n, order)));
+    });
+    await _readPresets(++_followTurn);
   }
 
-  /// Charges the accepted quantity of the order line of [c] in place of the one typed, at the ordered price.
-  void _takeAccepted(LineComparison c) {
-    _item.value = (itemId: c.line.serviceId, quantity: c.available.text, unit: c.line.unit);
-    _putAmounts(billAmountsOf(c.line, c.available));
-  }
+  /// Charges the accepted quantity of the order line of [c] on the line that charges it, at the ordered price.
+  void _takeAccepted(LineComparison c) => _lines.charging(c.line).take(c.line, c.available);
 
   void _pickSupplier(String? id) {
     setState(() => _supplierId = id);
-    if (id != null) unawaited(_proposeDue(id));
+    unawaited(_follow());
+    unawaited(_proposeDue());
   }
 
-  /// #4518 -- the due date a supplier's agreed term gives; only where none was entered, and a failed read leaves the field as it was.
-  Future<void> _proposeDue(String supplier) async {
-    if (!MoneyViewData.gates(ref).supplierContactsOn || _dueDate.date != null) return;
-    final DateTime? due;
+  /// The due day after the bill's date and its supplier's term, until a person types one; a failed read leaves it as it was.
+  Future<void> _proposeDue() async {
+    final (supplier, date) = (_supplierId, _invoiceDate.date);
+    if (supplier == null || _due.isTyped) return;
+    final DateTime? day;
     try {
-      due = await SupplierOrderDefaults.dueOn(ref, widget.workspaceId, supplier, from: _invoiceDate.date);
+      day = date == null ? null : await SupplierOrderDefaults.dueOn(ref, widget.workspaceId, supplier, from: date);
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'the due date was not proposed', error: e, stackTrace: st);
       return; // the person enters it as before
     }
-    if (!mounted || due == null || _supplierId != supplier || _dueDate.date != null) return;
+    if (!mounted || _supplierId != supplier || _invoiceDate.date != date || _due.isTyped) return;
     setState(() {
-      _dueDate = (date: due, problem: null);
+      _due = _due.follow(day);
+      _dueDate = (date: _due.day, problem: null);
       _dueProposed++;
     });
   }
@@ -309,17 +321,17 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   /// #4065 — what is in error, at the top: each field named, a link to it.
   List<Widget> _summary(AppLocalizations l10n) {
     if (!_invalid) return const [];
-    final problems = _problems();
+    final problems = _problems(l10n);
     return [
       FormErrorSummary(
         count: problems.length,
-        onGoToFirst: () => _nodeFor(problems.first.name).requestFocus(),
+        onGoToFirst: () => _nodeFor(problems.first.field).requestFocus(),
         problems: [
           for (final p in problems)
             (
-              key: ValueKey('purchase-problem-${p.name}'),
-              label: _problemLabel(l10n, p),
-              onGo: () => _nodeFor(p.name).requestFocus(),
+              key: ValueKey('purchase-problem-${p.field}'),
+              label: p.label,
+              onGo: () => _nodeFor(p.field).requestFocus(),
             ),
         ],
       ),
@@ -386,7 +398,10 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                 pickerHelpText: l10n.purchasesPickDate,
                 showProblem: _invalid,
                 textInputAction: TextInputAction.next,
-                onChanged: (d) => _invoiceDate = d,
+                onChanged: (d) {
+                  _invoiceDate = d;
+                  unawaited(_proposeDue());
+                },
               ),
               PurchaseBillOrderField(
                 workspaceId: widget.workspaceId,
@@ -398,12 +413,12 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
               // #4964 -- the bill as entered, compared with the order's lines.
               if (_orderId case final order?)
                 ListenableBuilder(
-                  listenable: Listenable.merge([_gross, _tax, _description, _item]),
+                  listenable: Listenable.merge([for (final l in _lines.all) l.changes]),
                   builder: (context, _) => PurchaseBillEntryMatch(
                     workspaceId: widget.workspaceId,
                     orderId: order,
                     currency: _currency,
-                    proposed: _proposedLine(),
+                    proposed: [for (final l in _entered()) MatchBillLine.ofDraft(l)],
                     onTakeAccepted: _takeAccepted,
                   ),
                 ),
@@ -415,26 +430,43 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                 // recorder-key-exempt: a data callback; the fields are keyed.
                 onChanged: (m) => setState(() => _money = m),
               ),
-              AppAmountField(
-                key: const ValueKey('purchase-gross'),
-                fieldKey: 'gross',
-                controller: _gross,
-                label: l10n.purchasesGross,
-                currency: _currency,
-                allowNegative: false,
-                showProblem: _invalid,
-                textInputAction: TextInputAction.next,
+              if (_linesKept) Text(l10n.purchaseBillLinesKept, key: const ValueKey('purchase-lines-kept')),
+              for (final (i, line) in _lines.all.indexed)
+                PurchaseBillLineFields(
+                  key: ObjectKey(line),
+                  workspaceId: widget.workspaceId,
+                  line: line,
+                  index: i,
+                  currency: _currency,
+                  withVat: ref.watch(businessChargesVatProvider),
+                  rates: ref.watch(vatRatesProvider).value ?? const [], // empty-ok: without the rates none is named
+                  showProblems: _invalid,
+                  // recorder-key-exempt: a data callback; the fields are keyed.
+                  onChanged: _follow,
+                  onRemove: _lines.all.length < 2 ? null : () => setState(() => _gone.add(_lines.removeAt(i))),
+                ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  key: const ValueKey('purchase-add-line'),
+                  onPressed: () {
+                    setState(_lines.add);
+                    _lines.all.last.item.addListener(_itemChanged);
+                    unawaited(_follow());
+                  },
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.purchaseOrderAddLine),
+                ),
               ),
-              AppAmountField(
-                key: const ValueKey('purchase-tax'),
-                fieldKey: 'tax',
-                controller: _tax,
-                label: optional(l10n.purchasesTaxField),
-                helper: l10n.purchasesTaxFieldHelper,
-                currency: _currency,
-                allowNegative: false,
-                showProblem: _invalid,
-                textInputAction: TextInputAction.next,
+              PurchaseBillTotals(lines: _lines.all, currency: _currency, withVat: ref.watch(businessChargesVatProvider)),
+              PurchaseBillCategoryField(
+                workspaceId: widget.workspaceId,
+                supplierId: _supplierId,
+                // recorder-key-exempt: a data callback; the dropdown is keyed.
+                onChanged: (c) {
+                  _categoryId = c;
+                  unawaited(_follow());
+                },
               ),
             ]),
             _section(l10n.invoicePageMorePayment, [
@@ -447,27 +479,13 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                     value: _dueDate.date,
                     pickerHelpText: l10n.purchasesPickDate,
                     showProblem: _invalid,
-                    onChanged: (d) => _dueDate = d,
+                    onChanged: (d) {
+                      _dueDate = d;
+                      _due = BillDue.typed(d.date);
+                    },
                     onSubmitted: (_) => _save(),
                   ),
               ),
-            ]),
-            PurchaseBillAccounting(
-              workspaceId: widget.workspaceId,
-              supplierId: _supplierId,
-              initial: _booked,
-              // recorder-key-exempt: a data callback; the fields are keyed.
-              onChanged: (c) => _booked = c,
-            ),
-            _section(l10n.purchaseBillSectionDescription, [
-              AppTextField(
-                key: const ValueKey('purchase-description'),
-                controller: _description,
-                label: optional(l10n.purchasesDescription),
-                maxLength: TextLimits.purchaseLineDescription,
-              ),
-              // #3294 — the item the line bought, with the purchase figures on.
-              PurchaseItemFields(workspaceId: widget.workspaceId, entry: _item),
             ]),
           ],
         ),
@@ -487,6 +505,3 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     );
   }
 }
-
-/// #4418 -- the fields a bill is refused for; each name is its field key.
-enum _Problem { invoiceDate, fxRate, gross, tax, dueDate, quantity }

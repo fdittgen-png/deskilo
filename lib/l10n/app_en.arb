@@ -50874,6 +50874,14 @@
       }
     }
   },
+  "purchaseBillLinesKept": "The lines you typed were kept beside those of the order. Remove what would be charged twice.",
+  "@purchaseBillLinesKept": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillMore": "More about this line",
+  "@purchaseBillMore": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseBillNoCategory": "No category",
   "@purchaseBillNoCategory": {
     "description": "#5201 Bill dialog: the category choice that files the bill under none."
@@ -50914,6 +50922,41 @@
   "purchaseBillSectionSupplier": "Supplier and document",
   "@purchaseBillSectionSupplier": {
     "description": "#4065 — a heading of the supplier-bill form."
+  },
+  "purchaseBillTaxHelper": "Only where the paper differs by a cent. Empty: worked out from the rate.",
+  "@purchaseBillTaxHelper": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxRange": "At this rate the VAT is between {low} and {high}.",
+  "@purchaseBillTaxRange": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatLine": "VAT {rate} · {tax} · deductible {deductible}",
+  "@purchaseBillVatLine": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "tax": {
+        "type": "String"
+      },
+      "deductible": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatUndecided": "Choose a VAT rate, or \"No VAT\".",
+  "@purchaseBillVatUndecided": {
+    "description": "The form of a supplier's bill"
   },
   "purchaseCategoryAll": "All categories",
   "@purchaseCategoryAll": {
@@ -52135,6 +52178,10 @@
   "purchasesPurposeReview": "Needs review",
   "@purchasesPurposeReview": {
     "description": "#2576 equipment register: what a purchase line is for"
+  },
+  "purchasesPurposeService": "Service bought",
+  "@purchasesPurposeService": {
+    "description": "The form of a supplier's bill"
   },
   "purchasesPurposeStock": "Goods for resale",
   "@purchasesPurposeStock": {

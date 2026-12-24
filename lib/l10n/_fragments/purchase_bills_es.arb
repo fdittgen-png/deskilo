@@ -63,5 +63,35 @@
         "type": "String"
       }
     }
+  },
+  "purchasesPurposeService": "Servicio comprado",
+  "@purchasesPurposeService": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillVatLine": "IVA {rate} · {tax} · deducible {deductible}",
+  "@purchaseBillVatLine": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {"rate": {"type": "String"}, "tax": {"type": "String"}, "deductible": {"type": "String"}}
+  },
+  "purchaseBillVatUndecided": "Elija un tipo de IVA o indique que no lleva IVA.",
+  "@purchaseBillVatUndecided": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxHelper": "Solo si el documento difiere en un céntimo. Vacío: calculado con el tipo.",
+  "@purchaseBillTaxHelper": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxRange": "Con este tipo, el IVA está entre {low} y {high}.",
+  "@purchaseBillTaxRange": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}
+  },
+  "purchaseBillMore": "Más sobre esta línea",
+  "@purchaseBillMore": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillLinesKept": "Las líneas que usted escribió siguen junto a las del pedido. Elimine lo que se cobraría dos veces.",
+  "@purchaseBillLinesKept": {
+    "description": "The form of a supplier's bill"
   }
 }

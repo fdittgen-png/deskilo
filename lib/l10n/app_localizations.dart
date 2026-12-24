@@ -59794,6 +59794,18 @@ abstract class AppLocalizations {
   /// **'Purchase order {reference}'**
   String purchaseBillForOrder(String reference);
 
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'The lines you typed were kept beside those of the order. Remove what would be charged twice.'**
+  String get purchaseBillLinesKept;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'More about this line'**
+  String get purchaseBillMore;
+
   /// #5201 Bill dialog: the category choice that files the bill under none.
   ///
   /// In en, this message translates to:
@@ -59847,6 +59859,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supplier and document'**
   String get purchaseBillSectionSupplier;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'Only where the paper differs by a cent. Empty: worked out from the rate.'**
+  String get purchaseBillTaxHelper;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'At this rate the VAT is between {low} and {high}.'**
+  String purchaseBillTaxRange(String low, String high);
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate} · {tax} · deductible {deductible}'**
+  String purchaseBillVatLine(String rate, String tax, String deductible);
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a VAT rate, or \"No VAT\".'**
+  String get purchaseBillVatUndecided;
 
   /// Purchase list: the category filter's choice that shows every purchase.
   ///
@@ -61252,6 +61288,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needs review'**
   String get purchasesPurposeReview;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'Service bought'**
+  String get purchasesPurposeService;
 
   /// #2576 equipment register: what a purchase line is for
   ///

@@ -310,14 +310,14 @@ typedef BillLineUse = ({PurchasePurpose purpose, bool isService, double deductib
 /// The lines a new bill against the order of [of] starts with: item, description, unit, price and VAT as ordered, each with
 /// what its accepted goods leave to charge, or with all it ordered while nothing of the order was accepted. A line with
 /// nothing left is left out. An order line without VAT is "No VAT" on the bill: the order's was decided when it was saved.
-/// [useOf] says what each line is bought for.
-List<PurchaseLineDraft> billLinesOf(OrderBills of, {required BillLineUse Function(PurchaseOrderLine line) useOf, UnitStep? unitStep}) {
+/// [useOf] says what each line is bought for; [only] keeps the order line of that number alone.
+List<PurchaseLineDraft> billLinesOf(OrderBills of, {required BillLineUse Function(PurchaseOrderLine line) useOf, UnitStep? unitStep, int? only}) {
   final left =
       _leftToCharge(of, unitStep: unitStep) ??
       [for (final l in of.order.lines) (line: l, quantity: l.ordered, netCents: _at(l.ordered, l.unitPriceCents))];
   return [
     for (final (:line, :quantity, :netCents) in left)
-      if (!quantity.isZero) _billLine(line, double.parse(quantity.text), netCents, useOf(line)),
+      if (!quantity.isZero && (only == null || line.lineNo == only)) _billLine(line, double.parse(quantity.text), netCents, useOf(line)),
   ];
 }
 

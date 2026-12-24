@@ -1,0 +1,210 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// What the form of a supplier's bill holds of its lines: the entries, which of them a person touched, and the draft they make.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+import 'package:flutter/widgets.dart';
+
+import '../../../../core/format/cents.dart';
+import '../../../../core/format/decimal_input.dart';
+import '../../../../core/i18n/app_format.dart';
+import '../../domain/purchase.dart';
+import '../../domain/purchase_bill_amounts.dart';
+import '../../domain/purchase_bill_presets.dart';
+import '../../domain/purchase_order.dart';
+import 'purchase_item_fields.dart';
+
+/// The fields of a line a bill can be refused for; each name begins its field key.
+enum BillLineProblem { gross, vat, tax, share, quantity }
+
+/// The key of the field [name] of line [index]. The first line keeps the plain name.
+String billLineKey(String name, int index) => index == 0 ? name : '$name-$index';
+
+/// [value] as a person types it: without decimals where it has none.
+String _plain(double value) => value == value.roundToDouble() ? value.toInt().toString() : value.toString();
+
+/// One line of the bill as it is entered.
+class BillLineEntry {
+  /// An empty line, or the one of an [orderLine] when `fill` follows.
+  BillLineEntry({this.orderLine});
+
+  /// The line of the order this one charges; null for a line of its own.
+  final PurchaseOrderLine? orderLine;
+
+  final gross = TextEditingController();
+
+  /// The VAT printed on the paper; empty while it is worked out from the rate.
+  final tax = TextEditingController();
+  final share = TextEditingController(text: '100');
+  final description = TextEditingController();
+  final item = ValueNotifier<PurchaseItemEntry>((itemId: null, quantity: '', unit: ''));
+  PurchasePlace? place;
+  PurchasePurpose purpose = PurchasePurpose.operating;
+  bool isService = false;
+
+  /// The VAT rate; 0 is "No VAT", null is undecided.
+  double? percent;
+
+  // what a person chose: the presets leave it alone
+  bool vatTouched = false;
+  bool purposeTouched = false;
+  String _shareGiven = '100';
+
+  // the amount and the words the form gave: other ones were typed
+  String _grossGiven = '';
+  String _descriptionGiven = '';
+
+  /// Whether a person changed anything of the line.
+  bool get isTouched =>
+      vatTouched ||
+      purposeTouched ||
+      place != null ||
+      gross.text != _grossGiven ||
+      description.text != _descriptionGiven ||
+      share.text != _shareGiven;
+
+  /// Everything of the line that is typed, to rebuild what is worked out from it.
+  Listenable get changes => Listenable.merge([gross, tax, share, description, item]);
+
+  /// Puts the amount [cents] and the words [text] in, as a proposal nobody typed.
+  void propose({int? cents, String? text}) {
+    if (cents != null) gross.text = _grossGiven = centsToMajor(cents);
+    if (text != null) description.text = _descriptionGiven = text;
+  }
+
+  /// Takes what [preset] says of the VAT where nobody chose it.
+  void follow(BillVatPreset preset) {
+    if (!vatTouched) percent = preset.percent;
+    if (share.text == _shareGiven) share.text = _shareGiven = _plain(preset.deductiblePct);
+  }
+
+  /// Takes the line [l] of the order.
+  void fill(PurchaseLineDraft l) {
+    propose(cents: l.grossCents, text: l.description);
+    percent = l.taxRatePercent;
+    item.value = (itemId: l.item?.serviceId, quantity: _plain(l.chargedQuantity), unit: l.chargedUnit);
+    _keepPrinted(l.grossCents, l.taxCents);
+  }
+
+  /// Charges [quantity] of the order line [l] instead of what stands here.
+  void take(PurchaseOrderLine l, ExactQuantity quantity) {
+    final amounts = billAmountsOf(l, quantity);
+    item.value = (itemId: l.serviceId, quantity: quantity.text, unit: l.unit);
+    gross.text = centsToMajor(amounts.grossCents);
+    _keepPrinted(amounts.grossCents, amounts.taxCents);
+  }
+
+  /// Keeps [cents] as the printed VAT only where the rate gives another amount.
+  void _keepPrinted(int grossCents, int? cents) {
+    final worked = billLineAmounts(grossCents: grossCents, percent: percent ?? 0, deductiblePct: 100).taxCents;
+    tax.text = cents == null || cents == worked ? '' : centsToMajor(cents);
+  }
+
+  /// The amount with VAT; null where it is no amount above zero.
+  int? grossCents(AppFormat format, String currency) {
+    final minor = format.readAmount(gross.text, currency: currency, allowNegative: false).minor;
+    return minor != null && minor > 0 ? minor : null;
+  }
+
+  double? get _share => parseDecimalInput(share.text, grouping: false)?.toDouble();
+  double? get _quantity => parseDecimalInput(item.value.quantity, grouping: false)?.toDouble();
+
+  /// What the line comes to; null while its amount, rate or share is missing.
+  BillLineAmounts? amounts(AppFormat format, String currency) {
+    final cents = grossCents(format, currency);
+    final (rate, deductible) = (percent, _share);
+    if (cents == null || rate == null || deductible == null) return null;
+    final printed = format.readAmount(tax.text, currency: currency, allowNegative: false).minor;
+    return billLineAmounts(grossCents: cents, percent: rate, deductiblePct: deductible, taxCents: printed);
+  }
+
+  /// What the line is refused for; [withVat] is false for a business without VAT.
+  List<BillLineProblem> problems(AppFormat format, String currency, {required bool withVat}) {
+    final cents = grossCents(format, currency);
+    final printed = format.readAmount(tax.text, currency: currency, allowNegative: false);
+    final (rate, deductible, quantity) = (percent, _share, _quantity);
+    final fits =
+        printed.minor == null || cents == null || rate == null || rate == 0 || billTaxFits(grossCents: cents, percent: rate, taxCents: printed.minor!);
+    return [
+      if (cents == null) BillLineProblem.gross,
+      if (withVat && rate == null) BillLineProblem.vat,
+      if (withVat && (printed.problem != null || !fits)) BillLineProblem.tax,
+      if (withVat && (deductible == null || deductible < 0 || deductible > 100)) BillLineProblem.share,
+      if (item.value.itemId != null && !((quantity ?? 0) > 0)) BillLineProblem.quantity,
+    ];
+  }
+
+  /// The line as the draft holds it; null while its amount is missing. A rate nobody chose yet states no tax.
+  PurchaseLineDraft? draft(AppFormat format, String currency, {required bool withVat}) {
+    final cents = grossCents(format, currency);
+    if (cents == null) return null;
+    final rate = withVat ? percent : 0.0;
+    final deductible = _share ?? 100;
+    var line = rate == null
+        ? PurchaseLineDraft(grossCents: cents, description: description.text.trim(), recognitionKind: purpose.wire, place: place)
+        : PurchaseLineDraft.atRate(
+            grossCents: cents,
+            percent: rate,
+            deductiblePct: deductible,
+            description: description.text.trim(),
+            recognitionKind: purpose.wire,
+            place: place,
+          );
+    final printed = format.readAmount(tax.text, currency: currency, allowNegative: false).minor;
+    if (printed != null && (rate ?? 0) > 0) line = line.withPrintedTax(printed, deductiblePct: deductible);
+    final (:itemId, quantity: _, :unit) = item.value;
+    return line.charging(
+      item: itemId == null ? null : PurchaseItem(serviceId: itemId, quantity: _quantity ?? 0, unit: unit.trim()),
+      quantity: _quantity ?? 1,
+      unit: unit.trim(),
+      isService: isService,
+    );
+  }
+
+  /// Picks the rate [rate]; null is "No VAT".
+  void pickVat(VatRate? rate) {
+    percent = rate?.percent ?? 0;
+    vatTouched = true;
+  }
+
+  void dispose() {
+    for (final c in [gross, tax, share, description]) {
+      c.dispose();
+    }
+    item.dispose();
+  }
+}
+
+/// The lines of a bill, at least one.
+class BillLines {
+  final List<BillLineEntry> all = [BillLineEntry()];
+
+  /// Adds an empty line.
+  void add() => all.add(BillLineEntry());
+
+  /// Removes line [index] and answers it, for its owner to dispose of once the fields are gone.
+  BillLineEntry removeAt(int index) => all.removeAt(index);
+
+  /// Puts [next] in place of the lines nobody touched and answers those; the touched ones stay in front. An empty line
+  /// stands there where nothing else would.
+  List<BillLineEntry> replaceUntouched(List<BillLineEntry> next) {
+    final gone = [for (final l in all) if (!l.isTouched) l];
+    all
+      ..removeWhere(gone.contains)
+      ..addAll(next);
+    if (all.isEmpty) add();
+    return gone;
+  }
+
+  /// The line that charges the order line [l]: its own copy, else the one of the same item, else the first.
+  BillLineEntry charging(PurchaseOrderLine l) =>
+      all.where((e) => e.orderLine?.lineNo == l.lineNo).firstOrNull ??
+      all.where((e) => l.serviceId != null && e.item.value.itemId == l.serviceId).firstOrNull ??
+      all.first;
+
+  void dispose() {
+    for (final l in all) {
+      l.dispose();
+    }
+  }
+}
