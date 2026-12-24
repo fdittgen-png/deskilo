@@ -5261,6 +5261,8 @@
     }
   },
   "calendarSessionInRoom": "{name} · {room}",
+  "calendarSessionYouOrganise": "Sie organisieren ihn",
+  "calendarSessionYouTeach": "Sie geben ihn",
   "calendarShowOnPlan": "Auf dem Plan anzeigen",
   "calendarTimelineAllEmpty": "Auf keiner Etage gibt es an diesem Tag Reservierungen.",
   "calendarTimelineEmpty": "Keine Reservierungen auf dieser Etage an diesem Tag.",
@@ -17298,6 +17300,7 @@
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
   },
+  "meCalendarAllDay": "Ganztägig",
   "meCalendarBusinessFilter": "Unternehmen",
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
@@ -17360,6 +17363,7 @@
     "description": "#4735 an item's kind"
   },
   "meCalendarKindMeeting": "Besprechung",
+  "meCalendarKindOrganising": "Kurs, den Sie organisieren",
   "meCalendarKindReminder": "Mahnung erhalten",
   "@meCalendarKindReminder": {
     "description": "#4735 an item's kind"

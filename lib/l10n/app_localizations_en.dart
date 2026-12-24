@@ -9663,6 +9663,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get calendarSessionYouOrganise => 'You organise it';
+
+  @override
+  String get calendarSessionYouTeach => 'You teach it';
+
+  @override
   String get calendarShowOnPlan => 'Show on plan';
 
   @override
@@ -30176,6 +30182,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meCalendarAllBusinesses => 'All businesses';
 
   @override
+  String get meCalendarAllDay => 'All day';
+
+  @override
   String get meCalendarBusinessFilter => 'Business';
 
   @override
@@ -30285,6 +30294,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meCalendarKindMeeting => 'Meeting';
+
+  @override
+  String get meCalendarKindOrganising => 'Class you organise';
 
   @override
   String get meCalendarKindReminder => 'Reminder received';
