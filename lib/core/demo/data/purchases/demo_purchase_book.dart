@@ -42,6 +42,9 @@ abstract class DemoPurchaseBook {
   /// The country of a supplier by its id; null (a test that wires none) reads as the business's own.
   String? Function(String supplierId)? supplierCountry;
 
+  /// The name of a supplier by its id, which a bill saved here shows; null (a test that wires none) names nobody.
+  String? Function(String supplierId)? supplierName;
+
   /// The day each document was approved here, by purchase: a bill without a date counts then.
   final Map<String, DateTime> approvedOn = {};
 

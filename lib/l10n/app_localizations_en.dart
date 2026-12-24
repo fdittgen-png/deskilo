@@ -29087,6 +29087,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lineAskVariant => 'Choose a variant';
 
   @override
+  String lineBaseQuantity(String quantity) {
+    return 'The price is for $quantity units';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'From $quote, line $line';
   }
@@ -29094,6 +29099,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String lineFromQuoteOnly(String quote) {
     return 'From $quote';
+  }
+
+  @override
+  String get lineLess => 'Close the details of this line';
+
+  @override
+  String get lineMore => 'More about this line';
+
+  @override
+  String get lineMoreParts => 'Partial delivery';
+
+  @override
+  String lineMoreSet(String what) {
+    return 'More about this line. Set: $what';
   }
 
   @override
@@ -29219,6 +29238,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get linePricesUnchecked =>
       'Draft saved, but its prices could not be read back. Save it again before you go on.';
+
+  @override
+  String lineServiceUnitNotOffered(String unit) {
+    return 'The service is sold in “$unit”, a unit your business does not offer. The line counts pieces.';
+  }
+
+  @override
+  String get lineServiceUnread =>
+      'The service is saved. The list of services could not be read again: choose the service in the line later.';
 
   @override
   String get lineUnitAddConversion => 'Add a conversion…';
@@ -34582,6 +34610,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Set by the order\'s day: clear that day to give each line its own';
 
   @override
+  String get orderMoreAbout => 'More about this order';
+
+  @override
   String get orderNoCustomers =>
       'Add a billing customer first: an order is taken from one.';
 
@@ -34663,6 +34694,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderProjectNone => 'The project book holds no project yet.';
+
+  @override
+  String get orderProjectNotFor => 'Not for a project';
+
+  @override
+  String get orderProjectProposed =>
+      'The only project running for this customer. Choose \"Not for a project\" if the order is for none.';
+
+  @override
+  String get orderProjectUnread =>
+      'The projects could not be read, so none is proposed.';
 
   @override
   String get orderRestClose => 'Close the rest';

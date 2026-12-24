@@ -29388,6 +29388,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lineAskVariant => 'Wählen Sie eine Variante';
 
   @override
+  String lineBaseQuantity(String quantity) {
+    return 'Der Preis gilt für $quantity Einheiten';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Aus Angebot $quote, Position $line';
   }
@@ -29395,6 +29400,20 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String lineFromQuoteOnly(String quote) {
     return 'Aus Angebot $quote';
+  }
+
+  @override
+  String get lineLess => 'Einzelheiten dieser Position schließen';
+
+  @override
+  String get lineMore => 'Mehr zu dieser Position';
+
+  @override
+  String get lineMoreParts => 'Teillieferung';
+
+  @override
+  String lineMoreSet(String what) {
+    return 'Mehr zu dieser Position. Angegeben: $what';
   }
 
   @override
@@ -29521,6 +29540,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get linePricesUnchecked =>
       'Entwurf gespeichert, aber seine Preise konnten nicht zurückgelesen werden. Speichern Sie ihn erneut, bevor Sie fortfahren.';
+
+  @override
+  String lineServiceUnitNotOffered(String unit) {
+    return 'Die Leistung wird in „$unit“ verkauft, einer Einheit, die Ihr Betrieb nicht anbietet. Die Zeile zählt Stück.';
+  }
+
+  @override
+  String get lineServiceUnread =>
+      'Die Leistung ist gespeichert. Die Liste der Leistungen konnte nicht neu gelesen werden: Wählen Sie die Leistung später in der Position aus.';
 
   @override
   String get lineUnitAddConversion => 'Umrechnung hinzufügen…';
@@ -34932,6 +34960,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vom Tag des Auftrags vorgegeben: diesen Tag leeren, um jeder Position ihren eigenen zu geben';
 
   @override
+  String get orderMoreAbout => 'Mehr zu diesem Auftrag';
+
+  @override
   String get orderNoCustomers =>
       'Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.';
 
@@ -35013,6 +35044,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderProjectNone => 'Das Projektbuch enthält noch kein Projekt.';
+
+  @override
+  String get orderProjectNotFor => 'Nicht für ein Projekt';
+
+  @override
+  String get orderProjectProposed =>
+      'Das einzige laufende Projekt dieses Kunden. Wählen Sie „Nicht für ein Projekt“, wenn der Auftrag zu keinem gehört.';
+
+  @override
+  String get orderProjectUnread =>
+      'Die Projekte konnten nicht gelesen werden, daher wird keines vorgeschlagen.';
 
   @override
   String get orderRestClose => 'Rest abschließen';

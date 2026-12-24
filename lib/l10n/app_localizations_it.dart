@@ -29335,6 +29335,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get lineAskVariant => 'Scelga una variante';
 
   @override
+  String lineBaseQuantity(String quantity) {
+    return 'Il prezzo vale per $quantity unità';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Dal preventivo $quote, riga $line';
   }
@@ -29342,6 +29347,20 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String lineFromQuoteOnly(String quote) {
     return 'Dal preventivo $quote';
+  }
+
+  @override
+  String get lineLess => 'Chiudere i dettagli di questa riga';
+
+  @override
+  String get lineMore => 'Altro su questa riga';
+
+  @override
+  String get lineMoreParts => 'Consegna parziale';
+
+  @override
+  String lineMoreSet(String what) {
+    return 'Altro su questa riga. Indicato: $what';
   }
 
   @override
@@ -29468,6 +29487,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get linePricesUnchecked =>
       'Bozza salvata, ma non è stato possibile rileggere i suoi prezzi. Salvarla di nuovo prima di continuare.';
+
+  @override
+  String lineServiceUnitNotOffered(String unit) {
+    return 'Il servizio si vende in «$unit», un’unità che la Sua azienda non offre. La riga conta pezzi.';
+  }
+
+  @override
+  String get lineServiceUnread =>
+      'Il servizio è salvato. Non è stato possibile rileggere l’elenco dei servizi: scelga il servizio più tardi nella riga.';
 
   @override
   String get lineUnitAddConversion => 'Aggiungi una conversione…';
@@ -34884,6 +34912,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Fissato dalla data dell\'ordine: cancellala per dare a ogni riga la sua';
 
   @override
+  String get orderMoreAbout => 'Altro su questo ordine';
+
+  @override
   String get orderNoCustomers =>
       'Aggiunga prima un cliente fatturato: un ordine si prende da uno di loro.';
 
@@ -34966,6 +34997,17 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get orderProjectNone =>
       'Il registro dei progetti non contiene ancora alcun progetto.';
+
+  @override
+  String get orderProjectNotFor => 'Per nessun progetto';
+
+  @override
+  String get orderProjectProposed =>
+      'L\'unico progetto in corso di questo cliente. Scelga «Per nessun progetto» se l\'ordine non ne riguarda nessuno.';
+
+  @override
+  String get orderProjectUnread =>
+      'Non è stato possibile leggere i progetti, quindi non ne viene proposto nessuno.';
 
   @override
   String get orderRestClose => 'Chiudi il resto';
