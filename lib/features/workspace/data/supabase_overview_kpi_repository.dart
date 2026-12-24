@@ -19,6 +19,12 @@ class SupabaseOverviewKpiRepository implements OverviewKpiRepository {
     'operations.pending_actions_current': 'kpi_pending_actions_current',
     classPlacesKpiId: 'kpi_class_places',
     passesEndingKpiId: 'kpi_passes_ending',
+    openReceivablesKpiId: 'kpi_open_receivables',
+    counterTodayKpiId: 'kpi_counter_today',
+    openQuotesKpiId: 'kpi_open_quotes',
+    openPayablesKpiId: 'kpi_open_payables',
+    appointmentsAheadKpiId: 'kpi_appointments_ahead',
+    stockBelowMinimumKpiId: 'kpi_stock_below_minimum',
   };
 
   @override

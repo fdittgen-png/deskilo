@@ -59,7 +59,7 @@ final class BiModuleResultProvider
   }
 }
 
-String _$biModuleResultHash() => r'cfe02d5e373f6f3c9e58210f2e2a80833fde2d82';
+String _$biModuleResultHash() => r'62577ac77e6b7aaa2f2569c3fec69d93034acf03';
 
 final class BiModuleResultFamily extends $Family
     with

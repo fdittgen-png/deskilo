@@ -122,7 +122,13 @@ Future<BiResult> biModuleResult(
     'sales.overdue_receivables' ||
     'operations.pending_actions_current' ||
     'sessions.places_booked_ahead' ||
-    'sessions.passes_ending' => biOverviewResult(
+    'sessions.passes_ending' ||
+    'sales.open_receivables' ||
+    'sales.counter_today' ||
+    'sales.open_quotes' ||
+    'purchases.open_payables' ||
+    'sessions.appointments_ahead' ||
+    'stock.below_minimum' => biOverviewResult(
       ref,
       workspaceId,
       moduleId,

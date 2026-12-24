@@ -43,6 +43,12 @@ enum BiWindowedFigure {
   ]),
   classPlaces('kpi_class_places', ['sessions.places_booked_ahead']),
   passesEnding('kpi_passes_ending', ['sessions.passes_ending']),
+  openReceivables('kpi_open_receivables', [openReceivablesKpiId]),
+  counterToday('kpi_counter_today', [counterTodayKpiId]),
+  openQuotes('kpi_open_quotes', [openQuotesKpiId]),
+  openPayables('kpi_open_payables', [openPayablesKpiId]),
+  appointmentsAhead('kpi_appointments_ahead', [appointmentsAheadKpiId]),
+  stockBelowMinimum('kpi_stock_below_minimum', [stockBelowMinimumKpiId]),
   customers('kpi_customer_quality', [
     'customers.payment_behaviour',
     'customers.dunning_load',
@@ -95,7 +101,13 @@ enum BiWindowedFigure {
     overdueReceivables ||
     pendingActions ||
     classPlaces ||
-    passesEnding => overviewFigureFromJson(json),
+    passesEnding ||
+    openReceivables ||
+    counterToday ||
+    openQuotes ||
+    openPayables ||
+    appointmentsAhead ||
+    stockBelowMinimum => overviewFigureFromJson(json),
     customers => customerQualityFromJson(json),
     vendors => vendorQualityFromJson(json),
     sales => salesQualityFromJson(json),

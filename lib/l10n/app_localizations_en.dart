@@ -35797,6 +35797,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewAllIndicators => 'All indicators';
 
   @override
+  String overviewAppointmentsAhead(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Appointments, next $days days',
+      one: 'Appointments today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overviewAppointmentsDefinition =>
+      'The appointments that take place today and on the days after it. A cancelled one is not counted.';
+
+  @override
+  String get overviewAppointmentsTitle => 'Appointments ahead';
+
+  @override
   String overviewAttentionAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -35849,6 +35867,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewCopyTo => 'Save as a report';
 
   @override
+  String get overviewCounterToday => 'Sales today';
+
+  @override
+  String get overviewCounterTodayDefinition =>
+      'The sales finished at the till today. A correction is not a sale.';
+
+  @override
   String get overviewCurrentState =>
       'Today\'s figure: no history of it is kept for a past period.';
 
@@ -35895,6 +35920,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'The active people with a plan above 0 or a running membership of the studio, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.';
 
   @override
+  String get overviewMoreFigures => 'More figures';
+
+  @override
   String overviewMoveEarlier(String title) {
     return 'Move $title earlier';
   }
@@ -35916,6 +35944,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get overviewNoPinned =>
       'No tile is pinned: pin the figures you want to see here first.';
+
+  @override
+  String get overviewOpenPayables => 'To pay';
+
+  @override
+  String get overviewOpenPayablesDefinition =>
+      'What the business still owes on its purchases, to suppliers and to its own people.';
+
+  @override
+  String get overviewOpenQuotes => 'Open quotes';
+
+  @override
+  String get overviewOpenQuotesDefinition =>
+      'The quotes sent, still valid and not yet answered.';
+
+  @override
+  String get overviewOpenReceivables => 'Still to be paid';
+
+  @override
+  String get overviewOpenReceivablesDefinition =>
+      'What customers owe today on every open invoice, due or not. What you pay back is not part of it.';
 
   @override
   String overviewOverdueBasis(int count, String unknown, String held) {
@@ -36031,6 +36080,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overviewReadFailed => 'Could not be read';
+
+  @override
+  String get overviewStockBelowMinimum => 'Goods to order again';
+
+  @override
+  String get overviewStockBelowMinimumDefinition =>
+      'The goods at or under the level at which you order them again.';
 
   @override
   String get overviewThisMonth => 'This month';

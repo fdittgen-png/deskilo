@@ -11,7 +11,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/money/providers/asset_valuation_providers.dart';
+import '../../features/money/providers/business_receivables_providers.dart';
+import '../../features/money/providers/counter_book_providers.dart';
+import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/premises_lease_providers.dart';
+import '../../features/stock/providers/stock_providers.dart';
 import '../../features/workspace/domain/workspace.dart';
 import '../../features/workspace/providers/cost_allocation_providers.dart';
 import '../../features/workspace/providers/kpi_providers.dart';
@@ -20,6 +24,7 @@ import '../../features/workspace/providers/workspace_providers.dart';
 import 'data/asset_valuation_repository.dart';
 import 'data/demo_cost_allocation_repository.dart';
 import 'data/demo_cost_kpi_repository.dart';
+import 'data/demo_first_figures.dart';
 import 'data/demo_overview_kpi_repository.dart';
 import 'data/demo_session_analysis.dart';
 import 'data/lease_commitment_repository.dart';
@@ -108,6 +113,13 @@ Override _overviewOverride(
       now: fixture.seededAt,
       timezoneOf: timezoneOf,
       analysis: _analysisOf(ref, space.money.clock, timezoneOf),
+      firstFigures: DemoFirstFigures(
+        receivables: () => ref.read(businessReceivablesRepositoryProvider),
+        payables: () => ref.read(businessPayablesRepositoryProvider),
+        receipts: () => ref.read(counterBookPortProvider),
+        quotes: () => ref.read(customerQuoteRepositoryProvider),
+        reorder: () => ref.read(stockReorderProvider),
+      ),
     );
   });
 }

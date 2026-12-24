@@ -30,6 +30,7 @@ import '../../../features/workspace/domain/kpi_overview.dart';
 import '../../../features/workspace/domain/member.dart';
 import '../demo_clock.dart';
 import '../seed/demo_course_features.dart' show ClassAhead;
+import 'demo_first_figures.dart';
 import 'demo_money.dart';
 import 'demo_session_analysis.dart';
 import 'event_repository.dart';
@@ -139,7 +140,11 @@ class DemoOverviewKpiRepository implements OverviewKpiRepository {
     required this.now,
     this.timezoneOf,
     this.analysis,
+    this.firstFigures,
   });
+
+  /// The figures counted from the lists of the money, the till and the stock; null in a space asked for none of them.
+  final DemoFirstFigures? firstFigures;
 
   /// What the business's classes, passes and memberships are read from; null in a space asked for nothing of them.
   final DemoSessionAnalysis? analysis;
@@ -188,7 +193,14 @@ class DemoOverviewKpiRepository implements OverviewKpiRepository {
         current,
       ),
       'sales.overdue_receivables' => _overdue(workspaceId, current, today),
-      _ => throw KpiUnavailable('no overview figure $kpiId'),
+      _ => await (firstFigures ?? (throw KpiUnavailable('no overview figure $kpiId'))).figure(
+        workspaceId,
+        kpiId,
+        analysis: _analysis,
+        currency: _currencyOf(workspaceId),
+        now: now,
+        current: current,
+      ),
     };
   }
 
@@ -244,15 +256,12 @@ class DemoOverviewKpiRepository implements OverviewKpiRepository {
       .where((i) => _dunningFactsOf(i, money, today).phase != _DunningPhase.settled)
       .length;
 
+  /// The currency the business keeps its books in.
+  String _currencyOf(String workspaceId) =>
+      workspaces.workspaces.where((w) => w.id == workspaceId).firstOrNull?.currencyCode.trim().toUpperCase() ?? '';
+
   OverviewFigure _overdue(String workspaceId, bool current, DateTime today) {
-    final currency =
-        workspaces.workspaces
-            .where((w) => w.id == workspaceId)
-            .firstOrNull
-            ?.currencyCode
-            .trim()
-            .toUpperCase() ??
-        '';
+    final currency = _currencyOf(workspaceId);
     var amount = 0, overdue = 0, unknown = 0, held = 0;
     var mixed = false;
     for (final i in money.invoices) {

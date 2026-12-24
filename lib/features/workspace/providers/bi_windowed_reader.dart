@@ -53,7 +53,13 @@ WindowedFigureReader windowedFigureReader(Ref ref) =>
         BiWindowedFigure.overdueReceivables ||
         BiWindowedFigure.pendingActions ||
         BiWindowedFigure.classPlaces ||
-        BiWindowedFigure.passesEnding => current(),
+        BiWindowedFigure.passesEnding ||
+        BiWindowedFigure.openReceivables ||
+        BiWindowedFigure.counterToday ||
+        BiWindowedFigure.openQuotes ||
+        BiWindowedFigure.openPayables ||
+        BiWindowedFigure.appointmentsAhead ||
+        BiWindowedFigure.stockBelowMinimum => current(),
         BiWindowedFigure.customers =>
           ref.read(customerKpiRepositoryProvider).quality(workspaceId, fromMonth: fromMonth, toMonth: toMonth),
         BiWindowedFigure.vendors =>

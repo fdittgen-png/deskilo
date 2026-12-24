@@ -11,6 +11,7 @@
 library;
 
 import 'bi_modules_classes.dart';
+import 'bi_modules_first_figures.dart';
 import 'bi_modules_purchasing.dart';
 import 'bi_query.dart';
 import 'kpi_contract.dart';
@@ -168,7 +169,7 @@ const biModules = <BiModule>[
   BiModule(
     id: 'finance.invoiced',
     area: BiArea.finance,
-    feature: WorkspaceFeature.workspaceStatus,
+    feature: WorkspaceFeature.invoicing,
     permissions: {
       WorkspacePermission.viewAnalytics,
       WorkspacePermission.viewFinances,
@@ -449,6 +450,7 @@ const biModules = <BiModule>[
   // #3294 steps 2-4 — the vendor, sales and item figures (bi_modules_purchasing.dart).
   ...purchasingBiModules,
   ...classBiModules,
+  ...firstFigureBiModules,
 ];
 
 /// #3294 — the invoices behind a customer figure, for its months.

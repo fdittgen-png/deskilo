@@ -5,10 +5,11 @@
 //
 //   * Needs attention: the decision surface's own lines (#1247), each
 //     opening the screen where the decision is made.
-//   * Key indicators: one compact tile per analytics module the reader may
-//     see (the module registry, never a separate list), grouped Capacity /
-//     Sales / Purchases / Cash, each the module's own current-month result
-//     in its own words; a figure that is unknown says so, never 0. A tile
+//   * Key indicators: first what the person pinned, then the four figures the
+//     kind of business reads first, then the other analytics modules the reader
+//     may see, closed under "More figures" and grouped Capacity / Sales /
+//     Purchases / Cash; each tile is the module's own current-month result in
+//     its own words; a figure that is unknown says so, never 0. A tile
 //     opens the analytics page; it never decides, pays or sends anything.
 //   * People: the active memberships (0536), a module like the others.
 //
@@ -16,7 +17,7 @@
 // analytics may Customize — pin, unpin and reorder the tiles, copy a
 // report's layout, save it as a report. The layout is their own saved
 // report (bi_overview_layout.dart), so two people's layouts are independent
-// and it survives a restart; without one, the registry's grouped layout.
+// and it survives a restart.
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,7 +31,6 @@ import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../domain/attention.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_overview_layout.dart';
@@ -48,35 +48,15 @@ import '../../providers/workspace_providers.dart';
 import '../widgets/attention_lines.dart';
 import '../widgets/bi_module_section.dart';
 import '../widgets/business_entries_card.dart';
+import '../widgets/overview_first_figures_section.dart';
 import '../widgets/overview_indicator_tile.dart';
 import '../widgets/overview_layout_editor.dart';
 import '../widgets/overview_new_menu.dart';
 import '../widgets/setup_resume_banner.dart';
 
-/// The groups of the key indicators, in their order.
-@visibleForTesting
-enum OverviewGroup { people, capacity, sales, purchases, cash }
+export '../widgets/overview_grouped_figures.dart' show OverviewGroup, overviewGroupOf;
 
-/// The group [module] is shown in.
-@visibleForTesting
-OverviewGroup overviewGroupOf(BiModule module) => switch (module) {
-  BiModule(area: BiArea.people) => OverviewGroup.people,
-  BiModule(area: BiArea.capacity) => OverviewGroup.capacity,
-  BiModule(area: BiArea.treasury) => OverviewGroup.cash,
-  BiModule(id: 'finance.invoiced' || 'finance.collected') =>
-    OverviewGroup.sales,
-  BiModule(:final id) when id.startsWith('sales.') => OverviewGroup.sales,
-  _ => OverviewGroup.purchases,
-};
-
-String _groupLabel(AppLocalizations l10n, OverviewGroup g) => switch (g) {
-  OverviewGroup.people => l10n.overviewGroupPeople,
-  OverviewGroup.capacity => l10n.overviewGroupCapacity,
-  OverviewGroup.sales => l10n.bookReportJournalSales,
-  OverviewGroup.purchases => l10n.overviewGroupPurchases,
-  OverviewGroup.cash => l10n.overviewGroupCash,
-};
-
+/// The page a business opens on: what needs the person, and the figures they may read.
 class WorkspaceOverviewScreen extends ConsumerStatefulWidget {
   const WorkspaceOverviewScreen({super.key});
 
@@ -248,7 +228,7 @@ class _WorkspaceOverviewScreenState
   }
 
   /// The key indicators: Customize, then the person's layout being edited,
-  /// their pinned tiles, or the registry's groups.
+  /// or their pinned tiles, the first figures of the kind and the others.
   List<Widget> _indicators(
     String workspaceId,
     List<BiModule> modules,
@@ -283,54 +263,25 @@ class _WorkspaceOverviewScreenState
       // The person's own layout needs the designer: with it off, the
       // registry's layout returns (and nothing is left nobody can change).
       else if (canCustomize && report != null)
-        _Pinned(
-          workspaceId: workspaceId,
-          modules: [
-            for (final id in biTilesOf(report))
-              ?modules.where((m) => m.id == id).firstOrNull,
-          ],
-        )
+        ..._pinnedAndFirst(workspaceId, modules, biTilesOf(report))
       else
-        _Grouped(workspaceId: workspaceId, modules: modules),
+        OverviewFirstFiguresSection(workspaceId: workspaceId, modules: modules),
     ];
   }
-}
 
-/// The registry's layout: the tiles grouped Capacity / Sales / Purchases /
-/// Cash.
-class _Grouped extends StatelessWidget {
-  const _Grouped({required this.workspaceId, required this.modules});
-
-  final String workspaceId;
-  final List<BiModule> modules;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      for (final group in OverviewGroup.values)
-        if (modules.where((m) => overviewGroupOf(m) == group).toList()
-            case final inGroup when inGroup.isNotEmpty) ...[
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-            child: Text(
-              _groupLabel(context.l10n, group),
-              key: ValueKey('overview-group-${group.name}'),
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
-          ),
-          DashboardGrid(
-            key: ValueKey('overview-grid-${group.name}'),
-            minTileWidth: kpiTileMinWidth,
-            children: [
-              for (final m in inGroup)
-                OverviewIndicatorTile(workspaceId: workspaceId, module: m),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-        ],
-    ],
-  );
+  /// What the person pinned, then the first figures of the kind among the rest: no figure stands twice.
+  List<Widget> _pinnedAndFirst(String workspaceId, List<BiModule> modules, Iterable<String> ids) {
+    final pinned = [
+      for (final id in ids) ?modules.where((m) => m.id == id).firstOrNull,
+    ];
+    return [
+      _Pinned(workspaceId: workspaceId, modules: pinned),
+      OverviewFirstFiguresSection(
+        workspaceId: workspaceId,
+        modules: [for (final m in modules) if (!pinned.contains(m)) m],
+      ),
+    ];
+  }
 }
 
 /// The person's pinned tiles, in their order, without the registry groups.

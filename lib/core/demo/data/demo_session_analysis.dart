@@ -88,6 +88,20 @@ class DemoSessionAnalysis implements SessionAnalysisPort {
     );
   }
 
+  /// How many appointments start today and on the days after it, and how many days that is.
+  Future<({int count, int days})> appointmentsAhead(String workspaceId) async {
+    final ahead = await booking.upcoming(
+      workspaceId,
+      from: _dayStart(workspaceId, 0),
+      to: _dayStart(workspaceId, _daysAhead),
+    );
+    return (count: ahead.where((s) => s.appointment).length, days: _daysAhead);
+  }
+
+  /// Whether [at] is on today's date of the business.
+  bool isToday(String workspaceId, DateTime at) =>
+      !at.isBefore(_dayStart(workspaceId, 0)) && at.isBefore(_dayStart(workspaceId, 1));
+
   /// The ids of the members of [workspaceId] with a running membership.
   Future<Set<String>> membershipHolders(String workspaceId) async => {
     for (final c in (await customers.read(workspaceId)).customers)

@@ -55681,6 +55681,24 @@ abstract class AppLocalizations {
   /// **'All indicators'**
   String get overviewAllIndicators;
 
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Appointments today} other{Appointments, next {days} days}}'**
+  String overviewAppointmentsAhead(int days);
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'The appointments that take place today and on the days after it. A cancelled one is not counted.'**
+  String get overviewAppointmentsDefinition;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments ahead'**
+  String get overviewAppointmentsTitle;
+
   /// Overview, under the first lines of what needs the person: the button that opens the whole list, with its number of lines
   ///
   /// In en, this message translates to:
@@ -55728,6 +55746,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save as a report'**
   String get overviewCopyTo;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Sales today'**
+  String get overviewCounterToday;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'The sales finished at the till today. A correction is not a sale.'**
+  String get overviewCounterTodayDefinition;
 
   /// #2583 the overview's own figures
   ///
@@ -55813,6 +55843,12 @@ abstract class AppLocalizations {
   /// **'The active people with a plan above 0 or a running membership of the studio, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.'**
   String get overviewMembershipsDefinition;
 
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'More figures'**
+  String get overviewMoreFigures;
+
   /// #2583 C2 overview layout
   ///
   /// In en, this message translates to:
@@ -55848,6 +55884,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No tile is pinned: pin the figures you want to see here first.'**
   String get overviewNoPinned;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get overviewOpenPayables;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'What the business still owes on its purchases, to suppliers and to its own people.'**
+  String get overviewOpenPayablesDefinition;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Open quotes'**
+  String get overviewOpenQuotes;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'The quotes sent, still valid and not yet answered.'**
+  String get overviewOpenQuotesDefinition;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Still to be paid'**
+  String get overviewOpenReceivables;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'What customers owe today on every open invoice, due or not. What you pay back is not part of it.'**
+  String get overviewOpenReceivablesDefinition;
 
   /// #2583 the overview's own figures
   ///
@@ -55962,6 +56034,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not be read'**
   String get overviewReadFailed;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Goods to order again'**
+  String get overviewStockBelowMinimum;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'The goods at or under the level at which you order them again.'**
+  String get overviewStockBelowMinimumDefinition;
 
   /// #2583 the workspace overview
   ///
