@@ -3134,6 +3134,7 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 **Bon à savoir**
 
 - **Des marchandises achetées et rapportées par vous-même** ne demandent pas de commande préalable : sous **Nouvelle commande**, choisissez le fournisseur, les articles et les quantités, puis touchez **Déjà là**. La commande est enregistrée et marquée comme envoyée, sans e-mail, et ce formulaire s’ouvre. Si vous le fermez, la commande attend sa livraison.
+- **Une commande que vous avez déjà passée**, par téléphone ou dans la boutique du fournisseur : terminez le formulaire par **Enregistrer et marquer comme envoyée**. La commande est enregistrée et marquée comme envoyée en une seule étape, sans e-mail, et sa page s’ouvre. Si le marquage échoue, le brouillon est conservé et la page dit pourquoi : touchez-y **Marquer comme envoyée**.
 - Une ligne d’une nouvelle commande commence avec l’unité, le prix et la TVA d’achat de l’article ; pour un fournisseur à l’étranger, vous choisissez la TVA. **Dernier prix payé** montre le prix de la dernière facture. Si vous changez le prix, **Retenir pour ce fournisseur** le garde pour la prochaine commande dès que celle-ci est envoyée.
 - Est accepté ce qui est arrivé, moins ce qui est refusé. Les marchandises refusées n’entrent jamais en stock.
 - **Mettre les marchandises en stock** est activé quand l’entreprise tient en stock un article de la commande. Les marchandises vont à l’emplacement habituel de chaque article, au prix de la commande. Désactivez-le pour n’enregistrer que la livraison.
@@ -3143,6 +3144,7 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 - La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.
 - Un brouillon n’a pas encore de numéro. Il indique le jour où il a été commencé, ses lignes et son total, pour distinguer deux brouillons.
 - Dès que des marchandises sont acceptées et qu’aucune facture ne nomme la commande, **Saisir la facture du fournisseur** ouvre la facture avec le fournisseur et la commande choisis.
+- Une facture enregistrée pour la commande figure sur sa page avec son numéro, son état et son montant, tout comme un avoir. Touchez-la pour l’ouvrir ; **Retour** ramène à la commande. Une facture retirée n’est pas nommée.
 - Le fournisseur a facturé des marchandises refusées ? Une fois cette facture approuvée, la commande montre **Enregistrer l'avoir** : voir [Enregistrer l'avoir d'un fournisseur](#enregistrer-lavoir-dun-fournisseur).
 
 **Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](#une-facture-fournisseur-de-la-saisie-à-lapprobation)
@@ -3574,7 +3576,7 @@ Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son c
 
 **Public:** Administrateur·rice · Propriétaire
 
-Ouvrez **Achats**, puis **Fournisseurs**. Le solde dû à chaque fournisseur est distinct des achats enregistrés pour l'année ; les devises sont affichées séparément. Un montant en attente fait partie du solde dû, mais n'est pas payable actuellement.
+**Fournisseurs** est dans le menu dès que **Achats** ou **Fournitures via les dépenses** est activé. Ouvrez **Achats**, puis **Fournisseurs**. Le solde dû à chaque fournisseur est distinct des achats enregistrés pour l'année ; les devises sont affichées séparément. Un montant en attente fait partie du solde dû, mais n'est pas payable actuellement.
 
 Choisissez **Voir les dettes fournisseur** pour consulter ses factures et les montants restants. Utilisez **Charger plus** si proposé. Si le solde ou la liste est indisponible, réessayez au lieu de le considérer comme nul. La fonction Achats doit être activée et vous devez pouvoir voir les finances ou gérer les achats.
 

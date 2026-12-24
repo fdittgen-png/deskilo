@@ -3134,6 +3134,7 @@ The goods of an order have come and you want to say what arrived, and have it in
 **Good to know**
 
 - **Goods you bought and brought back yourself** need no order beforehand: under **New order** choose the supplier, the items and the quantities, then tap **Already here**. The order is saved and marked as sent, without a mail, and this form opens. Close it and the order waits for its delivery.
+- **An order you have placed yourself**, by phone or in the supplier's shop: end the form with **Save and mark as sent**. The order is saved and marked as sent in one step, without a mail, and its page opens. If marking it fails, the draft stays and the page says why: tap **Mark as sent** there.
 - A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent.
 - What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
 - **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
@@ -3143,6 +3144,7 @@ The goods of an order have come and you want to say what arrived, and have it in
 - The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT. Tap the quantity in stock to see where the goods went.
 - A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
 - Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
+- A bill recorded for the order stands on its page with its number, its state and its amount; so does a credit note. Tap it to open it, and **Back** returns to the order. A bill that was withdrawn is not named.
 - Did the supplier bill goods you rejected? Once that bill is approved, the order shows **Record the credit note**: see [Record a supplier's credit note](#record-a-suppliers-credit-note).
 
 **See also:** [A supplier bill, from capture to approval](#a-supplier-bill-from-capture-to-approval)
@@ -3574,7 +3576,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 
 **Audience:** Administrator · Owner
 
-Open **Purchases** and then **Suppliers**. Each supplier's outstanding balance is separate from its annual purchase-document spend, and amounts in different currencies are shown separately. An amount on hold is part of the outstanding balance but is not currently payable.
+**Suppliers** is in the menu as soon as **Purchases** or **Supplies from expenses** is switched on. Open **Purchases** and then **Suppliers**. Each supplier's outstanding balance is separate from its annual purchase-document spend, and amounts in different currencies are shown separately. An amount on hold is part of the outstanding balance but is not currently payable.
 
 Choose **View supplier payables** to see that supplier's bills and their remaining amounts. Use **Load more** when offered. If the balance or list is unavailable, retry rather than treating it as zero. The workspace needs Purchases enabled and you need permission to view finances or manage purchases.
 
