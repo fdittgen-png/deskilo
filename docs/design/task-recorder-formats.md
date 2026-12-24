@@ -9,13 +9,13 @@ a token, a request id or a value somebody typed.
 |---|---|---|---|
 | `*.json` (a recording) | `deskilo.task-recording` | `schema_version` 4, or 3 without a page of one record (reads 1 to 3) | `lib/features/task_recorder/domain/task_recording_codec.dart` (`decodeRecording`) |
 | `*.deskilo-task.zip` (a task package) | `deskilo.task-package` | `package_version` 1, or 2 with a storyboard | `lib/features/task_recorder/package/task_package.dart` (`readTaskPackage`) |
-| `deskilo-guide.json` (a guide draft) | `deskilo.task-guide` | `schema_version` 4, or 3 without anything new in 4 (reads 1 to 3) | `lib/features/task_recorder/guide/guide_codec.dart` (`decodeGuideText`) |
+| `deskilo-guide.json` (a guide draft) | `deskilo.task-guide` | `schema_version` 4, or 3 without anything new in 4 (reads 1 to 3) | `packages/deskilo_task_recording/lib/guide_codec.dart` (`decodeGuideText`), bound to the app's actions and pages in `lib/features/task_recorder/guide/app_guides.dart` |
 
 ## The recording
 
 A recording is a list of steps, each naming a **registered** surface,
 action and (for a command) outcome from
-`domain/action_registry.dart` (`action_contract_version` 1). Payload
+`lib/app/recorder_actions.dart` (`action_contract_version` 1). Payload
 values are categories from the finite vocabulary in
 `domain/safe_payload.dart`; anything else is the placeholder
 `withheld`. Times are milliseconds since the recording started. A
@@ -155,7 +155,11 @@ The player compares the pattern with the page on top. While a record of the kind
 is open, "Show me" stays on it, and another page of the same record opens for
 that record. While none is open, the pane asks for it ("Open the quote you
 mean.") and its button opens the list. The kind and, where the list does not lie
-above the page's address, the list come from the coverage manifest. Before the
+above the page's address, the list come from the page catalogue
+(`AppPageCatalogue` in `domain/page_catalogue.dart`), which reads the coverage
+manifest and answers the package's `PageCatalogue`. It also says
+what a page is called, which page a surface is on and which control an action is
+done with. Before the
 player leaves a page it asks through `LeaveGuards.leave`, also on a page without
 a guard of its own when somebody typed in a field.
 
@@ -212,12 +216,16 @@ Back, Resume, Stop).
 * Recording a new form: give every control a `ValueKey<String>` and
   guard its commands with `runGuarded`: the generic layer then records
   it (below). For precise steps (categories such as a period or a
-  refusal reason), register its surface, actions and outcomes in
-  `domain/action_registry.dart`, call `recordTaskStep` /
-  `recordTaskAttempt` (`presentation/recorder_seam.dart`) at the
+  refusal reason), name its surface, actions and outcomes in the
+  feature's own `domain/`, add them to the list of all in
+  `lib/app/recorder_actions.dart`, call `taskObserver.step` /
+  `taskObserver.attempt` (`lib/core/observe/task_observer.dart`) at the
   callbacks that already exist, classify its route in
   `domain/coverage_manifest.dart` (recorded, excluded with its
-  protected category, or planned with its owner), and add words for the
+  protected category, or planned with its owner) with the message key of
+  the page's title, or a guide calls it "another page". Say there, in the
+  feature's `domain/`, the `page` of the surface and the `control` and
+  `ask` of an action a guide points at, and add words for the
   new identifiers in `presentation/recorder_labels.dart`; a seam wins
   over the generic layer for the same tap or command.
 * Offline: in a browser, the workbench's *Keep it on this device* card

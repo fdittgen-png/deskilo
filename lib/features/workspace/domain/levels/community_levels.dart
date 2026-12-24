@@ -45,6 +45,7 @@ const List<SetupLevel> communityLevels = [
       WorkspaceFeature.calendarValidations,
       WorkspaceFeature.whatsappIntegration,
       WorkspaceFeature.clientRecords, // #4182 a customer's client record, kept and read under its own rights
+      WorkspaceFeature.memberAbsences,
     },
   ),
 ];

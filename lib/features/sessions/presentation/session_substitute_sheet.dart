@@ -6,6 +6,7 @@
 // twice. A refusal stays in the sheet in the server's words.
 import 'package:flutter/material.dart';
 
+import '../../../core/backend/connection_outcome.dart' show leftOutcomeUnknown;
 import '../../../core/backend/sent_requests.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
@@ -50,7 +51,7 @@ Future<bool> showSubstituteSheet(
           );
         } on Object catch (e, st) {
           // a lost answer keeps the request id: sending again asks for the first answer
-          if (isTransientNetworkFailure(e)) return l10n.sessionSubstituteLost;
+          if (leftOutcomeUnknown(e)) return l10n.sessionSubstituteLost;
           TraceLogger.instance.warn('sessions', 'the substitute request was refused', error: e, stackTrace: st);
           return knownRefusalText(l10n, e) ?? sessionNotDoneText(l10n, e);
         }

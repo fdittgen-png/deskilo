@@ -471,6 +471,10 @@ void main() {
 
       await tester.tap(find.byKey(ValueKey('vat-decl-filed-$id')));
       await tester.pumpAndSettle();
+      // nobody could read here which bills the return leaves out: filing asks about that first
+      await tester.tap(find.byKey(const ValueKey('vat-file-anyway-confirm')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
       final confirm = find.byKey(const ValueKey('vat-decl-filed-confirm'));
       expect(tester.widget<FilledButton>(confirm).onPressed, isNull,
           reason: 'no receipt reference, no filing');

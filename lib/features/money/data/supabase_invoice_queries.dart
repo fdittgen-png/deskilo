@@ -17,6 +17,9 @@ import 'invoice_preview_decoder.dart';
 import 'invoice_reminder_fold.dart';
 import 'workspace_timezone_read.dart';
 
+/// What is read of an invoice: the due date and the track ids of its goods lines were frozen with it and travel with it.
+const _invoiceColumns = '*, invoice_maturities(due_on, basis), invoice_line_tracks(line_id, tracks)';
+
 /// The payment of a match row, read beside it: the row points at the ledger twice, so the key names which entry.
 const _partPayment = 'ledger_entries!invoice_match_payments_payment_ledger_id_fkey';
 
@@ -39,14 +42,29 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
       table: 'invoices',
       build: () => _client
           .from('invoices')
-          // #1913 — the frozen due date travels with the invoice.
-          // #4436 — the track IDs frozen on its goods lines travel with it
-          .select('*, invoice_maturities(due_on, basis), invoice_line_tracks(line_id, tracks)')
+          .select(_invoiceColumns)
           .eq('workspace_id', workspaceId)
           .order('issued_at', ascending: false)
           .order('id', ascending: true),
     );
     return rows.map(Invoice.fromRow).toList();
+  }
+
+  @override
+  Future<Invoice?> fetchInvoice(String workspaceId, String invoiceId) async {
+    try {
+      final row = await _client
+          .from('invoices')
+          .select(_invoiceColumns)
+          .eq('workspace_id', workspaceId)
+          .eq('id', invoiceId)
+          .maybeSingle();
+      return row == null ? null : Invoice.fromRow(row);
+    } on Object catch (e, st) {
+      // an address whose last part is no id at all names no invoice
+      if (serverErrorCode(e) == PgCode.invalidTextRepresentation) return null;
+      Error.throwWithStackTrace(e, st);
+    }
   }
 
   @override

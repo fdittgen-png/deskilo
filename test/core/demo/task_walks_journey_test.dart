@@ -256,7 +256,7 @@ void main() {
       await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('purchase-supplier')));
       await _settle(tester);
-      await tester.tap(find.text('2 · Net & Clair SARL').last);
+      await tester.tap(find.text('Net & Clair SARL').last);
       await _settle(tester);
       await tester.enterText(find.byKey(const ValueKey('purchase-reference')), 'NC-2026-118');
       await tester.enterText(find.byKey(const ValueKey('purchase-gross')), '12O.50');

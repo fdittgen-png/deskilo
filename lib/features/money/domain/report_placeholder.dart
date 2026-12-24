@@ -170,7 +170,18 @@ enum ReportPlaceholder {
   invoiceReference('invoice_reference', ReportFieldGroup.bank),
   // The dated tax rules the document froze at issue, each a `line`. No shipped
   // design reads it: naming them on paper is the business's own choice.
-  taxRules('tax_rules', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list);
+  taxRules('tax_rules', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list),
+  // What a month's bill lists, each row a `label` and an `amount` with its sign, and how its balance stands.
+  entitlement('entitlement', ReportFieldGroup.usage),
+  services('services', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list),
+  servicesTotal('services_total', ReportFieldGroup.money),
+  packages('packages', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list),
+  openPositions('open_positions', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list),
+  paymentsCredits('payments_credits', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list),
+  invoicedSeparately('invoiced_separately', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list),
+  balanceState('balance_state', ReportFieldGroup.money),
+  balanceAmount('balance_amount', ReportFieldGroup.money),
+  balanceNote('balance_note', ReportFieldGroup.money);
 
   const ReportPlaceholder(this.key, this.group, {this.fill = ReportPlaceholderFill.text, this.till = false});
 

@@ -105,11 +105,11 @@ extension _RecorderPersistence on RecorderController {
     String? target,
     String? page,
   }) {
-    if (page != null) return guidePageOf(page);
+    if (page != null) return pageCatalogue.pageOf(page);
     if (action == RecorderActions.uiOpenScreen) {
-      return guidePageOf(target);
+      return pageCatalogue.pageOf(target);
     }
-    return _page ?? guideSurfaceRoutes[surface];
+    return _page ?? pageCatalogue.pageOfSurface(surface);
   }
 
   int _elapsed() => max(0, _clock() - _startMs);

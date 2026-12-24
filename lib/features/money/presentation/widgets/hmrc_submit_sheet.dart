@@ -31,19 +31,23 @@ Widget hmrcSubmitButton(
   BuildContext context,
   VatDeclaration declaration, {
   required String? issuerSiteId,
+  required Future<bool> Function() mayFile,
 }) => OutlinedButton.icon(
   key: ValueKey('vat-decl-mtd-${declaration.id}'),
   icon: const Icon(Icons.send_outlined, size: 18),
   label: Text(context.l10n.hmrcSubmitButton),
-  onPressed: () => showAppSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    showDragHandle: true,
-    builder: (_) => _HmrcSubmitSheet(
-      declaration: declaration,
-      issuerSiteId: issuerSiteId,
-    ),
-  ),
+  onPressed: () async {
+    if (!await mayFile() || !context.mounted) return;
+    await showAppSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _HmrcSubmitSheet(
+        declaration: declaration,
+        issuerSiteId: issuerSiteId,
+      ),
+    );
+  },
 );
 
 class _HmrcSubmitSheet extends ConsumerStatefulWidget {

@@ -103,7 +103,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
     // #1865 — the task recorder notes that the form was entered.
     unawaited(
       Future.microtask(() {
-        if (mounted) ReserveHubRecorder(ref).openedReserve();
+        if (mounted) const ReserveHubRecorder().openedReserve();
       }),
     );
     // A focus request may already be pending when this screen is first
@@ -227,7 +227,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
   void selectDay(DateTime day) {
     final dayOnly = DateTime(day.year, day.month, day.day);
     if (DateUtils.isSameDay(dayOnly, _selectedDay)) return;
-    ReserveHubRecorder(ref).selectedDate(dayOnly, _today); // #1865
+    const ReserveHubRecorder().selectedDate(dayOnly, _today); // #1865
     HalfDayWindow? moved;
     if (_windowStart != null && _windowEnd != null) {
       moved = _rules.remapWindow(bookingWindow, fromDay: _selectedDay, toDay: dayOnly);
@@ -270,7 +270,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
       _windowStart = from;
       _windowEnd = end;
     });
-    ReserveHubRecorder(ref).selectedCustomPeriod(from, end); // #1865
+    const ReserveHubRecorder().selectedCustomPeriod(from, end); // #1865
   }
 
   Future<void> _pickTo() async {

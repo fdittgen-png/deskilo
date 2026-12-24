@@ -16310,6 +16310,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get erasurePreviewTitle => 'Ce que l\'effacement fait ici';
 
   @override
+  String get erasureStoreAbsences => 'Vos absences et demandes d’absence';
+
+  @override
   String get erasureStoreAccounts =>
       'Factures et grand livre — pièces comptables, conservées pendant la durée légale ; les documents émis ne sont pas réécrits';
 
@@ -16570,6 +16573,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String eventMemberAbsenceLine(String person) {
+    return 'Absence de $person';
+  }
+
+  @override
   String eventMemberRolesLeft(Object actor, Object roles) {
     return '$actor est parti : $roles. Ils restent sans cette personne.';
   }
@@ -16658,6 +16666,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'other': 'un autre incident',
     });
     return 'Un incident de confidentialité a été enregistré : $_temp0. $note';
+  }
+
+  @override
+  String eventPurchaseHoldEnded(String credit, String bill) {
+    return 'L’avoir $credit a levé le blocage de la facture $bill.';
   }
 
   @override
@@ -16993,6 +17006,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Changement de la matrice des permissions';
 
   @override
+  String get eventTypeMemberAbsence => 'Absence d’un membre';
+
+  @override
   String get eventTypeMemberJoin => 'Nouveau membre';
 
   @override
@@ -17023,6 +17039,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Incident de confidentialité';
+
+  @override
+  String get eventTypePurchaseHoldEnded => 'Blocage d’une facture levé';
 
   @override
   String get eventTypePurchaseTaxQualified => 'TVA de la facture indiquée';
@@ -17219,10 +17238,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get expenseCategoryAdd => 'Nouvelle catégorie';
 
   @override
+  String get expenseCategoryBadVatRate => 'Saisissez un taux entre 0 et 100.';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Intégrée';
 
   @override
   String get expenseCategoryCoffee => 'Café et cuisine';
+
+  @override
+  String get expenseCategoryDeductible =>
+      'Part déductible habituelle (%), facultative';
+
+  @override
+  String get expenseCategoryDeductibleHint =>
+      'La part de cette TVA que l\'entreprise déduit. Vide : la totalité.';
 
   @override
   String get expenseCategoryEditTitle => 'Modifier la catégorie';
@@ -17277,6 +17307,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get expenseCategorySupplies => 'Fournitures';
+
+  @override
+  String get expenseCategoryVatRate => 'Taux de TVA habituel (%), facultatif';
+
+  @override
+  String get expenseCategoryVatRateHint =>
+      'Rempli sur une facture fournisseur classée ici. Vide : le taux normal de l\'entreprise.';
 
   @override
   String get expenseInvalidAmount => 'Saisissez un montant supérieur à zéro.';
@@ -17946,6 +17983,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportSheetNamePurchaseOrders => 'Bons de commande';
+
+  @override
+  String get exportSheetNamePurchaseSupplierCredits =>
+      'Dû par les fournisseurs';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Extensions de quota';
@@ -18924,6 +18965,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureMeetingRoomsTitle => 'Salles de réunion';
+
+  @override
+  String get featureMemberAbsencesDesc =>
+      'Une personne demande du temps libre ou signale une absence urgente. Les personnes désignées par la règle de validation décident. Les cours et les rendez-vous montrent qui est absent, et personne d’autre n’apprend pourquoi.';
+
+  @override
+  String get featureMemberAbsencesTitle => 'Absences du personnel';
 
   @override
   String get featureMemberAccountMenuDesc =>
@@ -34303,6 +34351,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderEventCancelled => 'Annulée';
 
   @override
+  String get orderEventClosed => 'Reste soldé';
+
+  @override
   String orderEventConfirmed(String revision) {
     return 'Révision $revision confirmée';
   }
@@ -34466,6 +34517,71 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderProjectNone =>
       'Le carnet de projets ne contient encore aucun projet.';
+
+  @override
+  String get orderRestClose => 'Solder le reste';
+
+  @override
+  String get orderRestClosed => 'Soldée';
+
+  @override
+  String orderRestClosedBecause(String reason) {
+    return 'Reste soldé : $reason';
+  }
+
+  @override
+  String orderRestClosedDelivered(String done, String ordered) {
+    return 'Soldée · $done sur $ordered livrés';
+  }
+
+  @override
+  String orderRestClosedReceived(String done, String ordered) {
+    return 'Soldée · $done sur $ordered reçus';
+  }
+
+  @override
+  String get orderRestHintPurchase =>
+      'Plus rien n’est attendu et plus rien ne peut être reçu. La commande garde ce qui a été commandé et ce qui est arrivé.';
+
+  @override
+  String get orderRestHintSales =>
+      'Plus rien n’est livré. La facture reprend ce qui a été livré.';
+
+  @override
+  String get orderRestReason => 'Pourquoi le reste est-il soldé ?';
+
+  @override
+  String orderRestRefusedAdvance(String amount) {
+    return 'Le client a versé $amount de plus en acompte que le prix de la marchandise livrée. Remboursez d’abord la différence.';
+  }
+
+  @override
+  String get orderRestRefusedCancelled =>
+      'La commande est annulée : il n’y a pas de reste à solder.';
+
+  @override
+  String get orderRestRefusedClosed =>
+      'Le reste de cette commande est déjà soldé.';
+
+  @override
+  String get orderRestRefusedInvoiced =>
+      'Toute la commande est facturée, elle garde donc son reste.';
+
+  @override
+  String get orderRestRefusedNothingDelivered =>
+      'Rien n’a encore été livré. Annulez plutôt la commande.';
+
+  @override
+  String get orderRestRefusedNothingLeft =>
+      'La commande est complète : il n’y a pas de reste à solder.';
+
+  @override
+  String get orderRestRefusedNothingReceived =>
+      'Rien n’est encore arrivé. Annulez plutôt la commande.';
+
+  @override
+  String get orderRestStale =>
+      'La commande a changé depuis que vous l’avez ouverte. Rouvrez-la pour voir où elle en est.';
 
   @override
   String get orderReturnExceeds =>
@@ -39071,12 +39187,37 @@ class AppLocalizationsFr extends AppLocalizations {
       'Proposée d\'après la dernière facture de ce fournisseur';
 
   @override
+  String get purchaseBillChanged =>
+      'Quelqu\'un a modifié ce brouillon entre-temps. Rien n\'a été enregistré, et vos saisies sont toujours là.';
+
+  @override
+  String get purchaseBillDateMissing =>
+      'Cette facture n\'a pas encore de date. Il lui faut la date inscrite sur le papier avant de pouvoir être envoyée.';
+
+  @override
+  String get purchaseBillEditTitle => 'Modifier la facture du fournisseur';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Bon de commande $reference';
   }
 
   @override
+  String get purchaseBillLinesKept =>
+      'Les lignes que vous avez saisies restent à côté de celles de la commande. Supprimez ce qui serait compté deux fois.';
+
+  @override
+  String get purchaseBillLoadAgain => 'Recharger et abandonner mes saisies';
+
+  @override
+  String get purchaseBillMore => 'Plus de détails sur cette ligne';
+
+  @override
   String get purchaseBillNoCategory => 'Sans catégorie';
+
+  @override
+  String get purchaseBillNoDraft =>
+      'Cette facture a été envoyée entre-temps et n\'est plus un brouillon. Vos saisies n\'ont pas été enregistrées.';
 
   @override
   String get purchaseBillNoOrder => 'Aucune commande';
@@ -39094,6 +39235,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La commande que cette facture règle : ses montants sont repris et restent modifiables';
 
   @override
+  String get purchaseBillReadFailed =>
+      'Le brouillon n\'a pas pu être lu. Rien n\'a été modifié ; réessayez.';
+
+  @override
   String get purchaseBillSectionAccounting => 'Comptabilité';
 
   @override
@@ -39104,6 +39249,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchaseBillSectionSupplier => 'Fournisseur et document';
+
+  @override
+  String get purchaseBillTaxHelper =>
+      'Seulement si le document diffère d’un centime. Vide : calculée d’après le taux.';
+
+  @override
+  String purchaseBillTaxRange(String low, String high) {
+    return 'À ce taux, la TVA est comprise entre $low et $high.';
+  }
+
+  @override
+  String purchaseBillVatLine(String rate, String tax, String deductible) {
+    return 'TVA $rate · $tax · déductible $deductible';
+  }
+
+  @override
+  String get purchaseBillVatUndecided =>
+      'Choisissez un taux de TVA, ou l’absence de TVA.';
 
   @override
   String get purchaseCategoryAll => 'Toutes les catégories';
@@ -39663,7 +39826,45 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseSettlementUnpaid => 'Non réglé';
 
   @override
+  String get purchaseTaxAlreadySent =>
+      'Ceci a déjà été envoyé avec d\'autres montants. Fermez la page et rouvrez-la pour voir ce qui a été enregistré.';
+
+  @override
+  String get purchaseTaxDate => 'Date figurant sur le document';
+
+  @override
+  String get purchaseTaxDateNeeded =>
+      'Saisissez la date du document, au plus tard aujourd\'hui.';
+
+  @override
+  String get purchaseTaxFieldRefused =>
+      'La TVA n\'a pas été enregistrée. Vérifiez la date, ainsi que le taux, la TVA et la part de chaque ligne.';
+
+  @override
+  String get purchaseTaxGrossStays =>
+      'Le montant du document ne change pas. Seule sa TVA est indiquée.';
+
+  @override
+  String get purchaseTaxMissing =>
+      'TVA déductible non indiquée. Une personne qui approuve les dépenses peut l\'indiquer.';
+
+  @override
+  String get purchaseTaxMissingOpen =>
+      'TVA déductible non indiquée. Elle pourra l\'être une fois le document approuvé.';
+
+  @override
+  String get purchaseTaxNoRight =>
+      'Vous ne pouvez pas indiquer la TVA de ce document. Une personne qui approuve les dépenses le peut.';
+
+  @override
+  String get purchaseTaxNotApproved =>
+      'Le document n\'est plus approuvé. Sa TVA n\'a pas été enregistrée.';
+
+  @override
   String get purchaseTaxNotQualified => 'TVA non qualifiée';
+
+  @override
+  String get purchaseTaxState => 'Indiquer la TVA déductible';
 
   @override
   String get purchaseUnverified => 'Non vérifié (classé avant les achats)';
@@ -39968,6 +40169,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesPurposeReview => 'À vérifier';
+
+  @override
+  String get purchasesPurposeService => 'Prestation achetée';
 
   @override
   String get purchasesPurposeStock => 'Marchandises à revendre';
@@ -41128,6 +41332,53 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refTypeCreditNote => 'Avoir';
+
+  @override
+  String get refusalAbsenceAsked =>
+      'D’autres jours sont déjà demandés. Attendez d’abord la réponse.';
+
+  @override
+  String get refusalAbsenceAway =>
+      'Cette personne est absente à ce moment. Choisissez une autre heure ou une autre personne.';
+
+  @override
+  String get refusalAbsenceBegun =>
+      'Cette absence a commencé. Terminez-la en signalant le retour.';
+
+  @override
+  String get refusalAbsenceClassAssigned =>
+      'Un cours a été confié à cette personne entre-temps. Regardez les cours concernés, puis décidez à nouveau.';
+
+  @override
+  String get refusalAbsenceEarlier => 'Choisissez un jour plus tard.';
+
+  @override
+  String get refusalAbsenceNoHours =>
+      'Il n’y a pas d’heures de travail ce jour-là, donc pas de demi-journée. Demandez la journée entière.';
+
+  @override
+  String get refusalAbsenceNotBegun =>
+      'Cette absence n’a pas commencé. Retirez-la plutôt.';
+
+  @override
+  String get refusalAbsenceNotSaved => 'L’absence n’a pas été enregistrée.';
+
+  @override
+  String get refusalAbsenceOver => 'Cette absence est déjà terminée.';
+
+  @override
+  String get refusalAbsencePast => 'Cette période est déjà passée.';
+
+  @override
+  String get refusalAbsenceSettled =>
+      'Cette absence ne peut plus être modifiée ainsi.';
+
+  @override
+  String get refusalAbsenceShape =>
+      'Choisissez un motif et les jours, du premier au dernier.';
+
+  @override
+  String get refusalAbsenceUnknown => 'Cette absence n’existe pas.';
 
   @override
   String get refusalAccountingClosed =>
@@ -43338,6 +43589,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportFieldMeaningAccountHolder => 'Le titulaire du compte';
 
   @override
+  String get reportFieldMeaningBalanceAmount =>
+      'Le solde avec son signe : en dessous de zéro, c’est ce qui reste à payer (facture mensuelle)';
+
+  @override
+  String get reportFieldMeaningBalanceNote =>
+      'Ce que le solde ne comprend pas tant qu’un document attend sa vérification (facture mensuelle)';
+
+  @override
+  String get reportFieldMeaningBalanceState =>
+      'Où en est le solde : réglé, à régler ou non vérifié (facture mensuelle)';
+
+  @override
   String get reportFieldMeaningBankAccount => 'Le numéro de compte';
 
   @override
@@ -43420,6 +43683,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportFieldMeaningDueDate => 'La date d\'échéance';
 
   @override
+  String get reportFieldMeaningEntitlement =>
+      'Les demi-journées utilisées sur celles que le mois comprend (facture mensuelle)';
+
+  @override
   String get reportFieldMeaningEscompte => 'La mention d\'escompte';
 
   @override
@@ -43439,6 +43706,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportFieldMeaningInvoiceReference =>
       'La référence de paiement propre à la facture, fixée à son émission';
+
+  @override
+  String get reportFieldMeaningInvoicedSeparately =>
+      'Frais sur une facture à part, avec son numéro ; dans aucun total du mois';
 
   @override
   String get reportFieldMeaningIssued => 'La date d\'émission';
@@ -43463,6 +43734,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportFieldMeaningNumber => 'Le numéro du document';
 
   @override
+  String get reportFieldMeaningOpenPositions =>
+      'Ce qui attend encore une validation, avec son montant (facture mensuelle)';
+
+  @override
+  String get reportFieldMeaningPackages =>
+      'Les forfaits de jours achetés dans le mois, chacun avec son montant (facture mensuelle)';
+
+  @override
   String get reportFieldMeaningPaidSoFar =>
       'Ce qui a déjà été payé, dès qu\'un paiement a eu lieu';
 
@@ -43480,6 +43759,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPayments => 'Les règlements déjà reçus';
+
+  @override
+  String get reportFieldMeaningPaymentsCredits =>
+      'Chaque paiement et crédit du mois, avec sa date et son montant (facture mensuelle)';
 
   @override
   String get reportFieldMeaningPendingExpensesTotal =>
@@ -43586,6 +43869,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportFieldMeaningSellerVatId => 'Le numéro de TVA du vendeur';
+
+  @override
+  String get reportFieldMeaningServices =>
+      'Les services du mois, chacun avec son montant (facture mensuelle)';
+
+  @override
+  String get reportFieldMeaningServicesTotal =>
+      'Ce que coûtent ensemble les services du mois (facture mensuelle)';
 
   @override
   String get reportFieldMeaningSiteAddress => 'L\'adresse du site du document';
@@ -63992,6 +64283,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get vatExigibilityTitle => 'Exigibilité de la TVA';
 
   @override
+  String get vatFileAnyway => 'Déclarer quand même';
+
+  @override
   String get vatFilingFactsNotRecorded =>
       'Cette déclaration a été déposée avant que ses informations soient enregistrées : confirmez-les pour ce fichier.';
 
@@ -64080,6 +64374,48 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get vatKeptRate =>
       'Un taux encore utilisé par une facture ou un service est conservé, désactivé.';
+
+  @override
+  String vatLeftOutCount(int count, String tax) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count factures ne sont pas dans cette déclaration : TVA $tax',
+      one: '$count facture n\'est pas dans cette déclaration : TVA $tax',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vatLeftOutReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'input_vat_off':
+          'La déduction de la TVA est désactivée pour cette entreprise.',
+      'no_rate': 'Aucun taux de TVA n\'est indiqué.',
+      'no_share': 'La part déductible n\'est pas indiquée.',
+      'tax_not_rate': 'La TVA ne correspond pas à son taux.',
+      'no_exchange_rate': 'Le taux de change manque.',
+      'no_date': 'Le document n\'a pas de date.',
+      'other': 'La TVA n\'est pas indiquée.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String vatLeftOutUndated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count factures sans date sont comptées au jour de leur approbation',
+      one: '$count facture sans date est comptée au jour de son approbation',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vatLeftOutUnread =>
+      'Impossible de lire si des factures manquent dans cette déclaration.';
 
   @override
   String get vatNeedsDefault =>

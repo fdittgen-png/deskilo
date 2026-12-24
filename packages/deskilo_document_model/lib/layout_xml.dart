@@ -12,6 +12,7 @@ import 'package:xml/xml.dart';
 import 'address_window_kind.dart';
 import 'layout_model.dart';
 import 'layout_units.dart';
+import 'markup_guard.dart';
 
 /// The vocabulary, as tag and attribute names. `describe` and the
 /// generated how-to block read THESE, so documentation cannot list an
@@ -202,7 +203,7 @@ LayoutElement _element(XmlElement e, String path) {
   final frame = _frame(e, path);
   return switch (e.name.local) {
     LayoutXml.text => LayoutText(
-        _innerText(e),
+        _innerText(openMarkup(e.innerText)),
         style: _enum(e, LayoutXml.attrStyle, LayoutStyle.values, path,
             fallback: LayoutStyle.body),
         align: _enum(e, LayoutXml.attrAlign, LayoutAlign.values, path,
@@ -211,9 +212,9 @@ LayoutElement _element(XmlElement e, String path) {
         frame: frame,
       ),
     LayoutXml.image => LayoutImage(
-        e.getAttribute(LayoutXml.attrName) ??
+        openMarkup(e.getAttribute(LayoutXml.attrName) ??
             (throw LayoutException(
-                LayoutError.badAttribute, '$path needs name="…"')),
+                LayoutError.badAttribute, '$path needs name="…"'))),
         fit: _enum(e, LayoutXml.attrFit, LayoutFit.values, path,
             fallback: LayoutFit.contain),
         align: _enum(e, LayoutXml.attrAlign, LayoutAlign.values, path,
@@ -239,7 +240,7 @@ LayoutElement _element(XmlElement e, String path) {
         ],
         frame: frame,
       ),
-    LayoutXml.markup => LayoutMarkup(_innerText(e), frame: frame),
+    LayoutXml.markup => LayoutMarkup(_guardedLines(_innerText(e.innerText)), frame: frame),
     _ => throw LayoutException(LayoutError.unknownElement, path),
   };
 }
@@ -262,7 +263,7 @@ LayoutTable _table(XmlElement e, String path, LayoutFrame frame) {
           for (final cell in c.childElements)
             if (cell.name.local == LayoutXml.cell)
               LayoutCell(
-                _innerText(cell),
+                _innerText(openMarkup(cell.innerText)),
                 align: cell.getAttribute(LayoutXml.attrAlign) == null
                     ? null
                     : _enum(cell, LayoutXml.attrAlign, LayoutAlign.values,
@@ -318,13 +319,19 @@ bool _bool(XmlElement e, String attr, String path) {
   };
 }
 
-/// The element's text, whitespace-trimmed line by line so an indented
+/// The [text] of an element, whitespace-trimmed line by line so an indented
 /// file reads the same as a flat one.
-String _innerText(XmlElement e) => e.innerText
+///
+/// `<text>` and `<cell>` hand it over with their guarded values opened; a `<markup>` keeps them guarded, its
+/// blocks open them.
+String _innerText(String text) => text
     .split('\n')
     .map((l) => l.trim())
     .where((l) => l.isNotEmpty)
     .join('\n');
+
+/// The blank lines inside a guarded value of a `<markup>` go, as every other blank line of an element does.
+String _guardedLines(String text) => text.replaceAll(RegExp('$guardedLineBreak[\\s$guardedLineBreak]*'), guardedLineBreak);
 
 // ─── Writing ─────────────────────────────────────────────────────────
 

@@ -18,6 +18,7 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../features/money/purchase_bill_form_kit.dart';
 import '../../features/money/supplier_bill_vat_fixture.dart';
 
 const _ws = 'ws-1';
@@ -63,7 +64,7 @@ void main() {
   group('sending a bill', () {
     Future<PurchaseDetail> draft(DateTime? date) async => purchases.fetchDetail(
       _ws,
-      await purchases.saveDraft(_ws, 'r', PurchaseBillDraft(grossCents: 12000, supplierId: 's', originalDate: date)),
+      await purchases.saveDraft(_ws, 'r', oneLineBill(grossCents: 12000, supplierId: 's', originalDate: date)),
     );
 
     test('without a date is refused at its field, and stays a draft', () async {
@@ -117,6 +118,17 @@ void main() {
     );
   });
 
+  test('a bill of 2,664.00 goes from left out to 444.00 in the return', () async {
+    purchases.held.add(supplierBill('B', _day, [billLine(266400, 44400, null, null)]));
+    final before = (await purchases.taxes.leftOut(_ws, _start, _end)).single;
+    expect((before.number, before.reason, before.taxCents), ('B', VatLeftOutReason.noRate, 44400));
+    expect(await theReturn(), '[] 0', reason: 'the return does not count what nobody stated');
+    await purchases.taxes.stateTax(_ws, 'B', lines: [_line(44400, 44400)], requestId: 'q');
+    expect(await purchases.taxes.leftOut(_ws, _start, _end), isEmpty);
+    expect(await theReturn(), '[44400] -44400');
+    expect(purchases.held.single.grossCents, 266400, reason: 'what is paid and owed stays as it is');
+  });
+
   test('every refusal of a statement names its field and changes nothing', () async {
     purchases.held.addAll([
       supplierBill('B', _day, [billLine(12000, 2000, null, null)]),
@@ -148,7 +160,7 @@ void main() {
     final id = await purchases.saveDraft(
       _ws,
       'r',
-      PurchaseBillDraft(grossCents: 12000, supplierId: 's', reference: 'OWN', originalDate: _day),
+      oneLineBill(grossCents: 12000, supplierId: 's', reference: 'OWN', originalDate: _day),
     );
     await expectLater(
       purchases.taxes.stateTax(_ws, id, lines: [_line(2000, 0)], requestId: 'a'),
@@ -185,6 +197,44 @@ void main() {
     others = [];
     await purchases.taxes.stateTax(_ws, id, lines: [_line(2000, 0)], requestId: 'c');
     expect(records.single.what.wire, 'bill_tax_stated');
+  });
+
+  test('the return takes the tax of a credit note back once, also when its bill was paid and a later bill used it', () async {
+    /// A document of the supplier with the figures of the server's fixture; a note names the bill B.
+    PurchaseDetail doc(String id, PurchaseLine line, {bool note = false}) => PurchaseDetail(
+      summary: PurchaseSummary(
+        id: id,
+        kind: note ? PurchaseKind.creditNote : PurchaseKind.bill,
+        state: PurchaseState.draft,
+        category: '',
+        reference: id,
+        currency: 'EUR',
+        grossCents: line.grossCents,
+        originalDate: _day,
+        supplierId: 's',
+      ),
+      revision: 1,
+      lines: [line],
+      sources: const [],
+      originalDocumentId: note ? 'B' : null,
+    );
+    purchases
+      ..addApprovedBill(doc('LATER', billLine(79343, 4136, 5.5, 4136)), 's')
+      ..addApprovedBill(doc('B', billLine(79343, 4136, 5.5, 4136)), 's', payments: [
+        SettlementAllocation(
+          id: 'paid', isReversal: false, amountCents: 75000, method: 'cash', reference: '', paidOn: _day),
+      ])
+      ..add(doc('N', billLine(9759, 509, 5.5, 509), note: true));
+    await purchases.applyCreditNote(_ws, 'N', 1, 'a');
+    expect(await theReturn(), startsWith('[${2 * 4136 - 509}]'));
+    final credit = (await purchases.fetchSupplierCredits(_ws)).single;
+    expect(credit.leftCents, 5416);
+    await purchases.useSupplierCredit(
+      _ws,
+      SupplierCreditCommand(
+        creditId: credit.creditId!, obligationId: 'demo-payable-LATER', revision: 1, amountCents: 5416, requestId: 'u'),
+    );
+    expect(await theReturn(), startsWith('[${2 * 4136 - 509}]'));
   });
 
   test('the list names each bill the return leaves out, and why', () async {

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_card.dart';
@@ -110,11 +111,7 @@ abstract final class OrderShipDatesSheet {
           final outcome = await ref
               .read(customerOrderCommandProvider)
               .setShipDates(workspaceId, order.id, expectedVersion: order.ship.version, input: state.input());
-          if (outcome is CommandDone) {
-            ref
-              ..invalidate(customerOrdersProvider(workspaceId))
-              ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: order.id)));
-          }
+          if (outcome is CommandDone) await SavedTables(ref, const ['customer_orders']).readAgain();
           return switch (outcome) {
             CommandDone() => null,
             CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)) => orderRefusalText(l10n, refusal),

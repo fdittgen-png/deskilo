@@ -43,6 +43,17 @@ class PurchaseOrderCommands {
     _repo.cancel(workspaceId, order.id, order.revision, reason, requestId),
   );
 
+  /// Closes the rest of [order] with [reason].
+  Future<PurchaseOrder> closeRest(
+    String workspaceId,
+    PurchaseOrder order,
+    String reason,
+    String requestId,
+  ) => _refreshed(
+    workspaceId,
+    _repo.closeRest(workspaceId, order.id, order.revision, reason, requestId),
+  );
+
   /// E-mails [order] under [attemptId]; the list and the attempts are
   /// read again whatever the outcome.
   Future<PurchaseOrderSend> sendByEmail(

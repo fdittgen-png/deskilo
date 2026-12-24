@@ -6,7 +6,7 @@
 // onto a finite vocabulary at capture time, so a private value has no
 // field it could travel in.
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
-import 'package:deskilo/features/task_recorder/domain/recording_reference.dart';
+import 'package:deskilo/features/task_recorder/domain/page_catalogue.dart';
 import 'package:deskilo/features/task_recorder/domain/safe_payload.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -55,7 +55,7 @@ void main() {
       outcomes: [OutcomeSpec('a.never', state: ObservationState.attempted)],
       prerequisites: [],
       safeFields: safeFields,
-      acceptsPage: isGuideDestination,
+      acceptsPage: isCataloguePage,
     );
     final problems = broken.problems(safeFields.keys.toSet()).join('\n');
     expect(problems, contains('duplicate action a.go'));

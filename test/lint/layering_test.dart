@@ -61,27 +61,13 @@ const Set<String> _knownPairs = {
   // and plugs into the order pane through money's own seam; money imports
   // nothing of the stock.
   'stock -> money',
-  // #1865 — the task recorder: the help screen offers "Record this
-  // task"; the Reserve hub, the booking sheet flow and the reservation
-  // sheet call the recorder's seam, and the booking feature maps its own
-  // outcome to the recorder's (#2495); the recorder reads the workspace's
-  // flag and active workspace for its scope.
-  'reservations -> task_recorder',
   'stock -> workspace', // #4161 the stock reads use the selected business's client
   'sessions -> money', // #3630 a practitioner gives services of the money catalogue, offered as sessions
   // a guest who buys a class pass confirms who the invoice names in the one identity form (profile's own widget)
   'sessions -> profile',
   'sessions -> workspace', // #3630 the studio's rooms and practitioners are read with the selected business's client
+  // The task recorder reads the workspace's flag and the active workspace for its scope.
   'task_recorder -> workspace',
-  // #1884 — the feature switch calls the recorder's seam.
-  'workspace -> task_recorder',
-  // #2142 — Me → Account offers "Record a task" (the recorder's route).
-  'me -> task_recorder',
-  // #1881 B — the calendar and its decisions call the recorder's seam
-  // and its calendar adapter; the recorder names a calendar kind through
-  // core/calendar (#2495), as the calendar does.
-  'calendar -> task_recorder',
-  'events -> task_recorder',
   // #1823 — the Me layer is the account's home: it shows the account
   // messenger and discovery (directory), my spaces and memberships
   // (workspace), my photo and account rows (profile), and signs out (auth).

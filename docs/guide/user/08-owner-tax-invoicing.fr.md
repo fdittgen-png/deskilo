@@ -626,6 +626,7 @@ Vous voulez la TVA d'une période calculée à partir de vos factures et de vos 
 
 **Bon à savoir**
 
+- **Des factures peuvent manquer dans une déclaration.** Elle nomme chacune d'elles, et l'application vous interroge avant le dépôt : voir [Les factures absentes de la déclaration de TVA](help:user.money.vat.left-out).
 - Elle n'existe que sous le régime des assujettis à la TVA. La note en haut indique quand la TVA de la période devient exigible.
 - Le serveur calcule les montants, à partir des factures, des encaissements enregistrés un à un et de l'exigibilité de chaque facture. Chaque taux est ventilé par catégorie : taux normal, autoliquidation, exonération et taux zéro restent séparés. Les factures de regroupement sont écartées ; leur paiement compte pour les factures qu'elles regroupent.
 - Une déclaration passe de **Brouillon** à **Préparée** puis **Déposée**. La préparer à nouveau remplace les montants ; une fois déposée, plus rien ne la modifie. Si une facture ou un encaissement de la période a changé depuis la préparation, l'application refuse de la marquer déposée tant qu'elle n'a pas été préparée à nouveau.
@@ -638,6 +639,34 @@ Vous voulez la TVA d'une période calculée à partir de vos factures et de vos 
 - C'est une aide au dépôt, pas un conseil fiscal. Vérifiez-la avec votre comptabilité avant de la déposer.
 
 **Voir aussi:** [Exigibilité de la TVA](help:user.money.vat.due) · [Exports comptables](help:user.invoicing.accounting-export)
+
+<!-- anchor: user.money.vat.left-out -->
+### Les factures absentes de la déclaration de TVA
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez que chaque facture fournisseur approuvée compte dans la déclaration de TVA. DesKilo laisse une facture de côté tant que sa TVA n'est pas certaine, vous la nomme et vous permet d'indiquer ce qui manque.
+
+**Étapes**
+
+1. Ouvrez [Déclaration de TVA](app:/vat-declarations) et touchez **Ouvrir la déclaration**. Au-dessus des cases, vous lisez par exemple : « 1 facture n'est pas dans cette déclaration : TVA 444,00 € ». Chaque facture suit, avec son fournisseur, son numéro et la raison.
+2. Touchez **Indiquer la TVA déductible** à côté de la facture.
+3. Vérifiez pour chaque ligne le taux de TVA, la TVA et la **Part déductible (%)**, et activez **Prestation achetée** si la ligne en est une. Si la facture n'a pas de date, saisissez la **Date figurant sur le document**.
+4. Touchez **Enregistrer**. La facture quitte la liste.
+5. Si la déclaration était déjà préparée, touchez de nouveau **Préparer**, pour que ses montants comprennent la facture.
+
+**Bon à savoir**
+
+- **Pourquoi une facture est laissée de côté.** Elle porte de la TVA, mais quelque chose manque ou ne va pas : « Aucun taux de TVA n'est indiqué. », « La part déductible n'est pas indiquée. » ou « La TVA ne correspond pas à son taux. » Cela se répare ici. Si le taux de change manque, ou si la déduction de la TVA est désactivée pour l'entreprise, indiquer la TVA n'y change rien et aucun bouton n'est proposé.
+- **Une facture sans date est comptée**, au jour de son approbation. Elle est nommée à part, pour que vous puissiez saisir la date du papier.
+- **Où la trouver encore.** **Indiquer la TVA déductible** se trouve aussi sur la page de la facture et dans **Achats**. Dans le tableau d'un grand écran, la facture porte un signe à côté de son fournisseur, et le bouton est dans sa ligne. La liste des factures absentes apparaît aussi sous [La période est-elle juste ?](help:user.money.accounting.period-check) une fois la période vérifiée.
+- **Qui peut le faire.** Toute personne qui a le droit **Approuver les dépenses**. Les autres lisent ce qui manque et qui peut l'indiquer. Si vous avez soumis la facture vous-même, une autre personne ayant ce droit indique sa TVA ; l'application dit qui le peut.
+- **Ce qui est payé et dû ne change pas.** Seule la TVA est indiquée. Le montant de la facture reste le même.
+- **Avant le dépôt, l'application demande confirmation.** Tant qu'une facture manque, ou que la liste n'a pas pu être lue, **Marquer comme déposée**, le fichier de dépôt et **Déposer via MTD** posent d'abord la question. **Annuler** ne dépose rien. **Déclarer quand même** continue sans les factures absentes.
+- **Une facture d'une période déjà déposée** reste dans la liste des déclarations suivantes jusqu'à ce que sa TVA soit indiquée. La prochaine déclaration que vous préparez la reprend alors comme correction.
+- Une entreprise qui ne facture pas de TVA n'en déduit pas : ses factures ne demandent rien.
+
+**Voir aussi:** [Préparer la déclaration de TVA](help:user.money.vat.declaration) · [Remplir une facture fournisseur](help:user.money.purchases.bill-form)
 
 <!-- anchor: user.money.einvoice.overview -->
 ### La plateforme de facturation électronique

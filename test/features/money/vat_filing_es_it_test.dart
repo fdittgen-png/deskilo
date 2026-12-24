@@ -29,6 +29,7 @@ import 'package:xml/xml.dart';
 
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
+import 'purchase_tax_kit.dart';
 import 'support/filing_product.dart';
 
 VatDeclarationLine _line(
@@ -416,6 +417,7 @@ void main() {
       ProviderScope(
         overrides: [
           ...standardTestOverrides(money: money, workspace: workspace),
+          noBillLeftOut(),
           fileSaverProvider.overrideWithValue(({
             required List<int> bytes,
             required String fileName,

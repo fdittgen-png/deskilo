@@ -107,6 +107,6 @@ void main() {
       });
       await door('w', 'bill', {'id': id, 'project': 'p-1'});
     }
-    expect(purchases.drafts.cast<PurchaseBillDraft>().map((b) => (b.grossCents, b.taxCents)), [(6300, 1050), (4000, null)]);
+    expect(purchases.drafts.cast<PurchaseBillDraft>().map((b) => (b.grossCents, b.lines.single.taxCents)), [(6300, 1050), (4000, null)]);
   });
 }

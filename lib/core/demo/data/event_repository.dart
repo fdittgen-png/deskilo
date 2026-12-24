@@ -142,6 +142,21 @@ class FakeEventRepository implements EventRepository {
     return id;
   }
 
+  /// Files the entry that the credit note [actorId] applied ended the hold on its bill, applied when it is written.
+  void recordPurchaseHoldEnded(String actorId, Map<String, Object?> payload) => events.add(
+    WorkspaceEvent(
+      id: 'hold-${events.length + 1}',
+      workspaceId: workspaceId,
+      type: EventType.purchaseHoldEnded,
+      action: EventAction.created,
+      actorMemberId: actorId,
+      subjectMemberId: actorId,
+      payload: payload,
+      status: EventStatus.applied,
+      createdAt: now(),
+    ),
+  );
+
   var _nextDecisionId = 1;
 
   /// #4017 — the Demo's failure switch for this read: while on, the events
@@ -752,6 +767,7 @@ const _withdrawableTypes = {
   EventType.serviceCharge,
   EventType.sessionLateCheckIn,
   EventType.sessionSubstitute,
+  EventType.memberAbsence,
   EventType.usageCorrection,
   EventType.usageRecordDelete,
 };

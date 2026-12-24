@@ -373,14 +373,14 @@ Future<void> showReservationDetail(
   Reservation reservation, {
   List<BookingDeskAct> deskActs = const [],
 }) async {
-  recordTaskStep(ref, RecorderActions.viewDetails); // #1865
+  taskObserver.step(BookingActions.viewDetails); // #1865
   final target = await showAppSheet<SeatContext>(
     context: context,
     isScrollControlled: true,
     builder: (_) => ReservationDetailSheet(reservation: reservation, deskActs: deskActs),
   );
   if (target == null && context.mounted) {
-    recordTaskStep(ref, RecorderActions.back); // #1865
+    taskObserver.step(NavigationActions.back); // #1865
   }
   if (target == null || !context.mounted) return;
   reservationActionsOf(

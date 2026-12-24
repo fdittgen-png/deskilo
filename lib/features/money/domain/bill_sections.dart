@@ -50,6 +50,10 @@ class BillSections {
 
   int get servicesTotalCents =>
       serviceEntries.fold(0, (sum, e) => sum + e.amountCents);
+
+  /// What the day packages of the month cost together.
+  int get packagesTotalCents =>
+      packageEntries.fold(0, (sum, e) => sum + e.amountCents);
 }
 
 /// The current month's period key ('yyyy-MM') — where payments/expenses

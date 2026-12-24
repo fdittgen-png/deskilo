@@ -22,6 +22,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/settings/active_settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart';
@@ -282,9 +283,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         .confirm(workspaceId, id, revision: revision, version: version);
     if (!mounted) return;
     final l10n = context.l10n;
-    ref
-      ..invalidate(customerOrdersProvider(workspaceId))
-      ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: id)));
+    unawaited(savedTo(ref, const ['customer_orders']));
     switch (outcome) {
       case CommandDone():
         context.go(Routes.moneyOrder(id));

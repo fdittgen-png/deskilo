@@ -256,10 +256,10 @@ select is(pg_temp.bill('owner', pg_temp.v('l4'), '00000000-0000-4000-8000-000008
 select is(pg_temp.line(pg_temp.v('l4')) #>> '{line_bill,state}', 'draft', 'the debit reads the bill and its state');
 select ok(pg_temp.line(pg_temp.v('l4'), 'biller') -> 'line_bill' = 'null'::jsonb,
           'a bank reader who neither reads the payments, pays bills nor manages purchases does not see it');
-select is(pg_temp.bill('buyer', pg_temp.v('l4'), '00000000-0000-4000-8000-0000085903a6') ->> 'refused', '42501',
+select is(pg_temp.bill('buyer', pg_temp.v('l4'), '00000000-0000-4000-8000-0000085903a6') ->> 'refused', 'DKN01',
           'who does not read the bank statements records no bill from a line');
 update public.workspaces set feature_flags = feature_flags || '{"bankImport": false}'::jsonb where id = pg_temp.v('ws')::uuid;
-select is(pg_temp.bill('owner', pg_temp.v('l4'), '00000000-0000-4000-8000-0000085903a7') ->> 'refused', '42501',
+select is(pg_temp.bill('owner', pg_temp.v('l4'), '00000000-0000-4000-8000-0000085903a7') ->> 'refused', 'DKN01',
           'with the bank import off, no bill is recorded from a line');
 update public.workspaces set feature_flags = feature_flags || '{"bankImport": true}'::jsonb where id = pg_temp.v('ws')::uuid;
 select is(pg_temp.bill('owner', pg_temp.v('l4'), '00000000-0000-4000-8000-0000085903a2') ->> 'refused', 'DKB01',

@@ -6,8 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../task_recorder/presentation/route_classification.dart'
-    show taskWizardRoute;
+import '../../../core/navigation/routes.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 
@@ -44,7 +43,7 @@ class TaskWizardEntry extends ConsumerWidget {
       trailing: chevron ? const Icon(Icons.chevron_right) : null,
       onTap: () {
         if (closesDrawer) Navigator.of(context).pop();
-        unawaited(context.push(taskWizardRoute));
+        unawaited(context.push(Routes.taskWizard));
       },
     );
   }

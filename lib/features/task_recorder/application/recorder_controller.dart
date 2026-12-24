@@ -47,7 +47,7 @@ import 'package:deskilo_task_recording/task_recording.dart';
 import '../../../core/cache/cache_scope.dart' show cacheDigest;
 import '../../../core/trace/trace_logger.dart';
 import '../domain/action_registry.dart';
-import '../domain/recording_reference.dart';
+import '../domain/page_catalogue.dart';
 import '../domain/safe_payload.dart';
 import '../domain/task_recording_codec.dart' show encodeStep;
 
@@ -66,7 +66,7 @@ class RecorderController {
     String? initialPage,
   }) : _clock = clock ?? stopwatchClock(),
        _newId = newId ?? _randomId,
-       _page = initialPage != null && isGuideDestination(initialPage)
+       _page = initialPage != null && pageCatalogue.holds(initialPage)
            ? initialPage
            : null;
 
@@ -98,7 +98,7 @@ class RecorderController {
 
   /// Route context is updated even while paused, before deferred UI capture.
   void setPage(String? page) {
-    _page = guidePageOf(page);
+    _page = pageCatalogue.pageOf(page);
   }
 
   int _startMs = 0;

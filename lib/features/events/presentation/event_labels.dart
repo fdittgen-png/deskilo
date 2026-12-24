@@ -23,6 +23,7 @@ String eventTypeLabel(AppLocalizations l10n, EventType type) {
     EventType.supplierPartyLink: l10n.eventTypeSupplierPartyLink,
     EventType.soleDecision: l10n.eventTypeSoleDecision,
     EventType.purchaseTaxQualified: l10n.eventTypePurchaseTaxQualified,
+    EventType.purchaseHoldEnded: l10n.eventTypePurchaseHoldEnded,
     EventType.memberRolesLeft: l10n.eventTypeMemberRolesLeft,
     EventType.sessionBooked: l10n.eventTypeSessionBooked,
     EventType.sessionReminder: l10n.eventTypeSessionReminder,
@@ -79,6 +80,7 @@ String _specialLabel(AppLocalizations l10n, EventType type) => switch (type) {
   EventType.commitmentVariance => l10n.eventTypeCommitmentVariance,
   EventType.sessionLateCheckIn => l10n.eventTypeSessionLateCheckIn,
   EventType.sessionSubstitute => l10n.eventTypeSessionSubstitute,
+  EventType.memberAbsence => l10n.eventTypeMemberAbsence,
   EventType.sessionRoomReservation => l10n.eventTypeSessionRoomReservation,
   _ => l10n.eventTypeUnknown,
 };

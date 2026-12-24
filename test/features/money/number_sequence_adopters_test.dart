@@ -50,7 +50,7 @@ void main() {
   group('the readers', () {
     test('the buyer party carries the member number, frozen at issue', () {
       final party = InvoiceParty.fromSnapshot({
-        'name': 'SASU KaloA',
+        'name': 'SASU Exemple',
         'legal_id': '849 149 108',
         'member_number': 'M-0011',
       });

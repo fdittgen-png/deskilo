@@ -10,7 +10,7 @@
 //   * a field left: the text field that lost focus, named the same way,
 //     labelled by its decoration; its value is never read;
 //   * a guarded command: an attempt before runGuarded's action and its
-//     real result after (core/trace/guarded.dart's watcher);
+//     real result after (core/trace/guarded.dart, through core/observe/);
 //   * a window (dialog, sheet, menu) pushed or popped on the root
 //     navigator.
 //
@@ -20,23 +20,22 @@
 // and the recorder's own controls are never noted. Every call is
 // guarded: the capture can fail, the app never does.
 //
-// #1867 — a running guide hears the same resolved names
-// ([GuideEvents.sink]) while no recording is live: the guide follows
-// what this layer already understands, and writes nothing anywhere.
+// A running guide hears the same resolved names (the observer's
+// followers), recording or not: the guide follows what this layer already
+// understands, and writes nothing anywhere.
 import 'dart:async';
 
 import 'package:deskilo_task_recording/step_values.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-import '../../../core/trace/guarded.dart';
+import '../../../core/observe/command_outcome.dart';
+import '../../../core/observe/task_observer.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../../l10n/app_localizations.dart';
-import '../application/booking_observation.dart' show errorObservation;
 import '../application/recorder_controller.dart';
 import '../domain/action_registry.dart';
-import '../guide/guide_session.dart';
 import 'guided_command.dart';
 import 'toggle_capture.dart';
 import 'ui_capture/guide_listener.dart';
@@ -47,7 +46,7 @@ import 'ui_label_words.dart';
 export 'ui_capture_observer.dart' show RecorderWindowObserver;
 
 /// The live capture, while the recorder's indicator is mounted.
-class UiCapture implements GuardedCommandWatcher {
+class UiCapture with TaskListener {
   UiCapture({required this.controller, required this.protectedNow});
 
   /// The text typed on the pages of the app and not saved yet.
@@ -64,8 +63,8 @@ class UiCapture implements GuardedCommandWatcher {
   /// Whether the screen on top is protected or the recorder's own.
   final bool Function() protectedNow;
 
-  /// The capture the window observer reports to, when one is live.
-  static UiCapture? current;
+  /// Ends the listening that [attach] began.
+  void Function()? _stopListening;
 
   AppLocalizations? _l10n;
   Map<String, String>? _labelIndex;
@@ -75,8 +74,8 @@ class UiCapture implements GuardedCommandWatcher {
 
   bool get _recording => controller().state == RecorderState.recording;
 
-  /// A guide is being followed: it hears what happens (#1867).
-  static GuideEventSink? get _guide => GuideEvents.sink;
+  /// Who follows each control and page now: the running guide.
+  static TaskAudience? get _guide => taskObserver.followers;
 
   bool get _listening => _guide != null || _recording;
 
@@ -89,9 +88,12 @@ class UiCapture implements GuardedCommandWatcher {
     _labelIndex = null;
   }
 
+  @override
+  bool get holdsUnsavedText => typedText.unsaved;
+
+  /// Starts noting.
   void attach() {
-    current = this;
-    guardedCommandWatcher = this;
+    _stopListening = taskObserver.listen(this);
     FocusManager.instance.addListener(_onFocus);
     // The app is only just being built around this: look after the frame.
     WidgetsBinding.instance.addPostFrameCallback(
@@ -100,9 +102,10 @@ class UiCapture implements GuardedCommandWatcher {
     guideListener.attach();
   }
 
+  /// Stops noting.
   void detach() {
-    if (identical(current, this)) current = null;
-    if (identical(guardedCommandWatcher, this)) guardedCommandWatcher = null;
+    _stopListening?.call();
+    _stopListening = null;
     FocusManager.instance.removeListener(_onFocus);
     guideListener.detach();
   }
@@ -314,7 +317,7 @@ class UiCapture implements GuardedCommandWatcher {
   /// shows it, the app message its bar carries.
   void screenOpened(String pattern, {String? meTab}) {
     if (!_listening) return;
-    _guide?.action(RecorderActions.uiOpenScreen, target: pattern);
+    _guide?.step(RecorderActions.uiOpenScreen, target: pattern);
     if (!_recording) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       try {
@@ -350,13 +353,14 @@ class UiCapture implements GuardedCommandWatcher {
     return label;
   }
 
+  @override
   void windowChanged({required bool opened}) {
     try {
       if (!_listening || protectedNow()) return;
       final action = opened
           ? RecorderActions.uiOpenWindow
           : RecorderActions.uiCloseWindow;
-      _guide?.action(action);
+      _guide?.step(action);
       if (!_recording) return;
       controller().record(action);
     } on Object catch (err, st) {
@@ -372,10 +376,7 @@ class UiCapture implements GuardedCommandWatcher {
       final target = uiCommandMessages.contains(message) ? message : null;
       // #1867 — a guide hears the attempt and, later, its real result.
       final guide = protectedNow() ? null : _guide;
-      final guideToken = guide?.action(
-        RecorderActions.uiCommand,
-        target: target,
-      );
+      final told = guide?.attempt(RecorderActions.uiCommand, target: target);
       final c = controller();
       final OperationToken? token =
           c.state != RecorderState.recording ||
@@ -384,7 +385,7 @@ class UiCapture implements GuardedCommandWatcher {
           ? null
           : c.attempt(RecorderActions.uiCommand, target: target);
       if (guide == null) return token;
-      return GuidedCommand(guide, token, guideToken);
+      return GuidedCommand(told, token);
     } on Object catch (err, st) {
       TraceLogger.instance.warn(
         'recorder',
@@ -400,16 +401,10 @@ class UiCapture implements GuardedCommandWatcher {
     try {
       if (error == null) typedText.saved();
       final OperationToken? recorded;
-      GuideEventSink? guide;
-      Object? guideToken;
+      TaskAttempt? told;
       switch (token) {
-        case GuidedCommand(
-          guide: final g,
-          token: final t,
-          guideToken: final gt,
-        ):
-          guideToken = gt;
-          guide = g;
+        case GuidedCommand(told: final attempt, token: final t):
+          told = attempt;
           recorded = t;
         case OperationToken():
           recorded = token;
@@ -428,10 +423,7 @@ class UiCapture implements GuardedCommandWatcher {
       } else {
         o = (outcome: RecorderOutcomes.commandDone, payload: const {});
       }
-      // Only the guide that saw the attempt, if it still runs.
-      if (guide != null && identical(GuideEvents.sink, guide)) {
-        guide.outcome(o.outcome, token: guideToken);
-      }
+      told?.resolve(o.outcome);
       if (recorded != null) {
         controller().outcome(recorded, o.outcome, payload: o.payload);
       }

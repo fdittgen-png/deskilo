@@ -212,6 +212,5 @@ final guideReplayFactsProvider = Provider<GuideReplayFacts?>((ref) {
         member.isLoading ||
         !member.hasValue ||
         member.value?.status.name == 'active',
-    actsForReservations: ref.watch(actsForReservationsProvider),
   );
 });

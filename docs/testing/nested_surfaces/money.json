@@ -20,7 +20,6 @@
     "lib/features/money/presentation/invoicing/reminder_queue_mail.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/orders/order_page_parts.dart::showAppDialog>_CancelDialog": 1,
     "lib/features/money/presentation/reminder_email_actions.dart::showAppDialog>inline": 2,
-    "lib/features/money/presentation/reminder_email_actions.dart::showAppSheet>inline": 1,
     "lib/features/money/presentation/screens/accounting_export_profiles_screen.dart::showScopedFormSheet>inline": 1,
     "lib/features/money/presentation/screens/bank_accounts_screen.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/screens/customer_links_screen.dart::showAppDialog>inline": 1,

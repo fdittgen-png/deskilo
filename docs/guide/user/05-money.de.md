@@ -429,16 +429,17 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 
 **Schritte**
 
-1. Tippen Sie in **Einkäufe** auf **Lieferantenrechnung hinzufügen**, oder nutzen Sie **Einkauf / Ausgabe hinzufügen**.
-2. Wählen Sie den **Lieferant** und geben Sie die **Rechnungsnummer**, die Positionen und den Betrag **Gesamt** ein. Eine unvollständig gespeicherte Rechnung bleibt ein Entwurf: „Ein Entwurf: Reichen Sie ihn zur Genehmigung ein, wenn er vollständig ist.“
-3. Tippen Sie auf **Zur Genehmigung einreichen**.
-4. Eine andere Person öffnet [Lieferantenrechnungen zur Genehmigung](app:/money/purchases/approvals) und tippt auf **Genehmigen**, oder auf **Ablehnen** mit Begründung. Sie arbeiten allein? Öffnen Sie sie selbst.
-5. Nach der Genehmigung schuldet der Raum dem Lieferanten die Rechnung, bis sie bezahlt ist.
+1. Öffnen Sie nach einer Lieferung die Bestellung und tippen Sie auf **Lieferantenrechnung erfassen**: Das Formular öffnet sich mit den Zeilen der Bestellung. Ohne Bestellung tippen Sie in **Einkäufe** auf **Lieferantenrechnung hinzufügen**, oder nutzen Sie **Einkauf / Ausgabe hinzufügen**.
+2. Füllen Sie das Formular aus: siehe [Eine Lieferantenrechnung ausfüllen](help:user.money.purchases.bill-form).
+3. Tippen Sie auf **Entwurf speichern**. Auf der Seite der Rechnung steht: „Ein Entwurf: Reichen Sie ihn zur Genehmigung ein, wenn er vollständig ist.“
+4. Tippen Sie auf **Zur Genehmigung einreichen**.
+5. Eine andere Person öffnet [Lieferantenrechnungen zur Genehmigung](app:/money/purchases/approvals) und tippt auf **Genehmigen**, oder auf **Ablehnen** mit Begründung. Sie arbeiten allein? Öffnen Sie sie selbst.
+6. Nach der Genehmigung schuldet der Raum dem Lieferanten die Rechnung, bis sie bezahlt ist.
 
 **Gut zu wissen**
 
-- Eine Rechnung braucht ihren Lieferanten und einen Betrag, bevor sie eingereicht werden kann.
-- Wählen Sie die **Bestellung**, zu der die Rechnung gehört, und ihre Beträge beginnen bei dem, was die angenommene Ware noch zu berechnen lässt, frühere Rechnungen abgezogen; solange nichts angenommen wurde, beim Gesamtbetrag der Bestellung. Korrigieren Sie sie auf das, was auf dem Papier steht. Unter **Abgleich mit der Bestellung** bietet eine Zeile, die mehr berechnet als angenommen wurde, während der Erfassung **Angenommene Menge übernehmen** an.
+- Eine Rechnung braucht ihren Lieferanten, ihr Datum und einen Betrag, bevor sie eingereicht werden kann. Bis dahin können Sie sie korrigieren: siehe [Einen Rechnungsentwurf ändern](help:user.money.purchases.bill-draft).
+- Die Schaltfläche auf der Seite der Bestellung ist da, sobald Ware angenommen wurde und solange keine Rechnung die Bestellung nennt.
 - Über eine Rechnung, die Sie erfasst oder eingereicht haben, entscheidet eine andere Person: Ihre Seite zeigt **Wartet auf:** und die Namen derer, die es können.
 - Kann sonst niemand entscheiden, tun Sie es: Auf der Schaltfläche steht **Genehmigen (nur Sie können das)**. Wer eingeladen, aber noch nicht beigetreten ist, ein pausiertes Mitglied und ein Mitglied ohne Anmeldung zählen nicht. Die Entscheidung bleibt auf der Seite der Rechnung unter **Entschieden von der einzigen Person, die es konnte** und in den Ereignissen. Sobald eine zweite Person entscheiden kann, wartet Ihre nächste Rechnung auf sie.
 - Auf einer Testseite, die nie echt war, genehmigt und bezahlt der Inhaber die eigene Rechnung allein, auch wenn jemand anderes es könnte. Die Seite sagt, wer auf der echten Seite entscheiden würde: siehe [Wofür ein Testspace da ist](help:user.advanced.test-space).
@@ -447,6 +448,59 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 - Eine Rechnung zu erfassen braucht **Lieferantenrechnungen erfassen**. Über sie zu entscheiden braucht **Ausgaben genehmigen**.
 
 **Siehe auch:** [Was der Raum schuldet: Zu zahlen](help:user.money.purchases.to-pay) · [Lieferantensalden](help:user.money.suppliers.balance)
+
+<!-- anchor: user.money.purchases.bill-form -->
+### Eine Lieferantenrechnung ausfüllen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Vor Ihnen liegt der Beleg des Lieferanten, und Sie wollen erfassen, was er berechnet und welche Umsatzsteuer das Unternehmen abziehen darf.
+
+**Schritte**
+
+1. Wählen Sie den **Lieferant**.
+2. Geben Sie die **Rechnungsnummer** und das **Rechnungsdatum** ein, die auf dem Beleg stehen.
+3. Rechnet die Rechnung eine Bestellung ab, wählen Sie diese unter **Bestellung**. Ihre Zeilen werden für Sie eingetragen.
+4. Geben Sie den **Gesamtbetrag inkl. Steuer** der Zeile ein.
+5. Wählen Sie den Steuersatz unter **Umsatzsteuer auf diese Ausgabe**, oder **Ohne Umsatzsteuer**.
+6. Sagen Sie unter **Wofür ist es?**, wofür Sie es gekauft haben: zum Beispiel **Laufender Bedarf**, **Eingekaufte Dienstleistung**, **Handelsware zum Weiterverkauf** oder **Langlebige Ausstattung**.
+7. Darf ein Teil der Steuer nicht abgezogen werden, tippen Sie auf **Mehr zu dieser Zeile** und senken Sie den **Abziehbarer Anteil (%)**.
+8. Tippen Sie für alles Weitere auf dem Beleg auf **Position hinzufügen**.
+9. Vergleichen Sie **MwSt.** und **Gesamt** unter den Zeilen mit dem Beleg.
+10. Wählen Sie die **Kategorie**, prüfen Sie die **Fälligkeit** und tippen Sie auf **Entwurf speichern**.
+
+**Gut zu wissen**
+
+- **Was die App vorschlägt.** Der Steuersatz, der abziehbare Anteil und der Zweck kommen aus der Bestellung, dem Artikel, der letzten Rechnung dieses Lieferanten oder der Kategorie. Was Sie selbst wählen, bleibt, auch wenn Sie danach etwas anderes ändern. Bei einem Lieferanten im Ausland schlägt nur die Bestellung oder eine frühere Rechnung einen Satz vor; sonst wählen Sie ihn selbst.
+- **Was abgezogen wird.** Der Satz unter einer Zeile nennt ihren Steuersatz, ihre Steuer und wie viel davon abziehbar ist. Eine Rechnung, deren Zeile keinen Steuersatz hat, zieht nichts ab, bis ihre Umsatzsteuer angegeben ist: siehe [Rechnungen, die in der Voranmeldung fehlen](help:user.money.vat.left-out).
+- **Mehr zu dieser Zeile** enthält auch **Darin enthaltene Steuer**, für einen Beleg, der um einen Cent abweicht, die **Beschreibung**, den **Gekaufter Artikel** mit Menge und Einheit und **Wo die Kosten anfallen**. Die letzten beiden stehen dort, wenn das Unternehmen sie nutzt.
+- **Die Bestellung.** Die Beträge beginnen bei dem, was die angenommene Ware noch zu berechnen lässt, frühere Rechnungen abgezogen; solange nichts angenommen wurde, beim Gesamtbetrag der Bestellung. Korrigieren Sie sie auf das, was auf dem Beleg steht. Zeilen, die Sie vorher eingegeben haben, bleiben neben denen der Bestellung stehen: Entfernen Sie, was doppelt berechnet würde. Unter **Abgleich mit der Bestellung** bietet eine Zeile, die mehr berechnet als angenommen wurde, **Angenommene Menge übernehmen** an.
+- **Die Fälligkeit** wird aus dem Rechnungsdatum und dem Zahlungsziel des Lieferanten berechnet, sonst aus dem üblichen Zahlungsziel des Unternehmens. Ein Tag, den Sie selbst eingeben, bleibt.
+- Ein Unternehmen ohne Umsatzsteuer sieht keinen Satz, keinen Anteil und keine Steuersumme.
+
+**Siehe auch:** [Die Kategorie einer Lieferantenrechnung](help:user.money.purchases.category) · [Ausgabenkategorien](help:user.money.expense.categories) · [Eine Lieferung erfassen](help:user.money.purchases.delivery)
+
+<!-- anchor: user.money.purchases.bill-draft -->
+### Einen Rechnungsentwurf ändern
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie haben eine Lieferantenrechnung gespeichert und wollen sie korrigieren, bevor sie zur Genehmigung geht.
+
+**Schritte**
+
+1. Öffnen Sie den Entwurf in **Einkäufe** und tippen Sie auf **Bearbeiten**. Das Formular zeigt alles, was Sie gespeichert haben.
+2. Korrigieren Sie, was falsch ist, und tippen Sie auf **Entwurf speichern**.
+3. Tippen Sie auf **Zur Genehmigung einreichen**, wenn die Rechnung vollständig ist.
+
+**Gut zu wissen**
+
+- **Jemand anderes hat den Entwurf inzwischen geändert.** Es wird nichts gespeichert, und das Formular sagt es. Ihre Eingaben sind noch da: Notieren Sie, was Sie brauchen, tippen Sie auf **Neu laden und meine Eingaben verwerfen** und geben Sie es noch einmal ein.
+- **Jemand hat den Entwurf inzwischen eingereicht.** Er ist kein Entwurf mehr: Das Formular schließt sich und sagt, dass Ihre Eingaben nicht gespeichert wurden.
+- **Eine Rechnung ohne Datum wird nicht eingereicht.** Die App sagt, dass das Datum fehlt. Tippen Sie auf **Bearbeiten**, geben Sie das **Rechnungsdatum** vom Beleg ein, speichern Sie und reichen Sie die Rechnung noch einmal ein.
+- Nur ein Entwurf lässt sich bearbeiten, und es braucht **Lieferantenrechnungen erfassen**.
+
+**Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills) · [Eine Lieferantenrechnung ausfüllen](help:user.money.purchases.bill-form)
 
 <!-- anchor: user.money.purchases.delivery -->
 ### Eine Lieferung erfassen
@@ -741,20 +795,26 @@ Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite:
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird, sind die eigene Liste des Unternehmens, in seinen eigenen Worten. Ein Unternehmen beginnt mit vier: Kaffee & Küche, Verbrauchsmaterial, Ausstattung und Sonstiges.
+Die Kategorien, unter denen eine Ausgabe, ein Beleg oder eine Lieferantenrechnung erfasst wird, sind die eigene Liste des Unternehmens, in seinen eigenen Worten. Ein Unternehmen beginnt mit vier: Kaffee & Küche, Verbrauchsmaterial, Ausstattung und Sonstiges.
 
 **Schritte**
 
 1. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Ausgabenkategorien**.
 2. Tippen Sie auf **Neue Kategorie**, geben Sie den **Name** ein und speichern Sie. Tippen Sie auf eine Kategorie, um sie umzubenennen, oder ordnen Sie sie mit **Nach oben** und **Nach unten** in der Reihenfolge, in der das Ausgabenformular sie anbietet.
-3. Tippen Sie bei einer nicht mehr gebrauchten Kategorie auf **Stilllegen**: Sie wird für neue Ausgaben nicht mehr angeboten. **Stillgelegte Kategorien** führt sie mit **Wieder aktivieren** auf.
+3. Berechnet das Unternehmen Umsatzsteuer, können Sie auch den **Üblicher USt-Satz (%)** und den **Üblicher abziehbarer Anteil (%)** der hier abgelegten Rechnungen eingeben. Beides ist optional.
+4. Tippen Sie bei einer nicht mehr gebrauchten Kategorie auf **Stilllegen**: Sie wird für neue Ausgaben nicht mehr angeboten. **Stillgelegte Kategorien** führt sie mit **Wieder aktivieren** auf.
 
 **Gut zu wissen**
 
 - Eine Ausgabe behält die Kategorie, unter der sie erfasst wurde: Umbenennen oder Stilllegen ändert nie, was schon erfasst ist.
 - Eine vorgegebene Kategorie steht in den Worten der App, bis Sie ihr einen eigenen Namen geben; ein leerer Name gibt die Worte der App zurück.
 - Zwei aktive Kategorien können nicht denselben Namen tragen. Eine Kategorie wird nie gelöscht, nur stillgelegt.
-- Das Ausgabenformular und das Belegformular bieten nur die Kategorien dieser Liste an.
+- Das Ausgabenformular, das Belegformular und das Formular einer Lieferantenrechnung bieten nur die Kategorien dieser Liste an.
+- **Der übliche USt-Satz** wird auf einer Lieferantenrechnung dieser Kategorie eingetragen, wenn weder die Bestellung noch der Artikel noch die letzte Rechnung dieses Lieferanten einen Satz nennt. Bleibt er leer, gilt der Regelsatz des Unternehmens. Bei einem Lieferanten im Ausland wird er nicht vorgeschlagen.
+- **Der übliche abziehbare Anteil** wird eingetragen, wenn die letzte Rechnung dieses Lieferanten keinen nennt. Bleibt er leer, ist die ganze Umsatzsteuer abziehbar.
+- Auf der Rechnung können Sie anders wählen, und Ihre Wahl bleibt. Ein neuer üblicher Satz oder Anteil ändert keine schon gespeicherte Rechnung.
+
+**Siehe auch:** [Eine Lieferantenrechnung ausfüllen](help:user.money.purchases.bill-form)
 
 <!-- anchor: user.money.service.categories -->
 ### Leistungskategorien
@@ -1126,6 +1186,8 @@ Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder be
 
 **Was noch offen ist.** Die Liste sagt bei jedem Auftrag **Teilweise geliefert** oder **Geliefert**, und der Filter **Teilweise geliefert** zeigt nur die Aufträge, die zum Teil hinausgingen. **Noch zu liefern** über der Liste macht daraus eine Reihe je Zeile, von der etwas offen ist, der früheste gewünschte Tag zuerst; tippen Sie auf eine Reihe, um den Auftrag zu öffnen. In der Demo hat Atelier Lumi, ein Kunde in einer Gruppe, sechs Tassen bestellt und vier erhalten: Zwei sind offen.
 
+**Wenn der Rest nicht mehr kommt.** Einen bestätigten Auftrag, der zum Teil geliefert ist, können Sie abschließen: Öffnen Sie ihn und wählen Sie unter **Mehr** die Aktion **Rest abschließen**, mit dem Grund. Der Auftrag heißt dann **Abgeschlossen · 6 von 8 geliefert**, steht nicht mehr unter **Noch zu liefern**, und seine Rechnung nimmt, was geliefert wurde. Ein Auftrag, der schon eine Rechnung hat, behält seinen Rest. Hat der Kunde mehr angezahlt, als die gelieferte Ware kostet, nennt die App den Unterschied: Zahlen Sie ihn zuerst zurück.
+
 **Die Auftragsbestätigung.** Ein bestätigter Auftrag hat sein Dokument: Wählen Sie unter **Auftragsbestätigung** **Ansehen**, um es anzuzeigen, zu speichern oder zu teilen, wie bei einem Angebot. Sie trägt die Nummer des Auftrags, den Tag der Aufnahme und den Wunschtermin, die eigene Referenz Ihres Kunden, das Angebot, aus dem der Auftrag stammt, die Positionen mit ihren Beträgen, wie sie bestätigt wurden, die Umsatzsteuer je Satz und die Zahlungsbedingungen, die der Auftrag nennt. Sie ist keine Rechnung und trägt keine Rechnungsnummer. Ist der Briefstandard eingeschaltet, steht die Adresse Ihres Kunden im Fenster des Umschlags. Liegt ein Preis unter dem Listenpreis, steht der Listenpreis daneben, gegebenenfalls mit dem abgezogenen Prozentsatz. Gibt es einen Rabatt auf den Auftrag, steht er unter den Daten des Auftrags.
 
 <!-- anchor: user.money.lines.service -->
@@ -1220,6 +1282,8 @@ Fällt ein Artikel auf seinen Meldebestand, erhält, wer den Lagerbestand oder d
 - **Was zu bestellen ist** gruppiert, was knapp ist, nach dem Lieferanten, dessen Artikel als **bevorzugt** markiert ist, in der Einkaufseinheit dieses Artikels, auf ganze Einheiten aufgerundet. Ein Artikel ohne bevorzugten Lieferantenartikel steht unter **Kein Lieferant gewählt**: Markieren Sie einen in den Lieferantenartikeln des Artikels. Ein knapper Artikel, den eine gesendete Bestellung schon deckt, zeigt **Unterwegs** anstelle der Schaltfläche.
 
 **Bestellentwurf erstellen** erstellt aus einer Gruppe einen Einkaufsbestellungs-Entwurf. Er übernimmt Preis, Beschreibung, Mindestmenge und Bestellvielfaches des Lieferantenartikels und erwartet die Ware nach der längsten Lieferzeit. Eine Zeile, deren Artikel keinen Preis in der Währung der Bestellung hat, bleibt bei 0: Die Seite sagt, wie viele Zeilen einen Preis brauchen, und **Bestellentwurf öffnen** führt dorthin. Es ist nur ein Entwurf: Nichts wird bestellt oder gesendet, bis Sie ihn in den Einkaufsbestellungen bestätigen. Dafür brauchen Sie das Recht, Einkäufe zu verwalten; derselbe Entwurf, zweimal angefordert, entsteht nur einmal.
+
+**Wenn der Rest einer Lieferung nicht mehr kommt.** Öffnen Sie die Bestellung, von der ein Teil ankam, und wählen Sie **Rest abschließen**, mit dem Grund. Die Bestellung heißt dann **Abgeschlossen · 6 von 8 erhalten**, und der Bestand erwartet die fehlende Ware nicht mehr. Auf ihr wird nichts mehr empfangen: Ware, die doch noch kommt, bestellen Sie neu.
 
 Die **Meldebestände** (unter den beiden Listen) machen einen Artikel knapp. Jeder zeigt Artikel, Standort, die Schwelle und was dann zu bestellen ist: eine Menge, *bis* zu einem Niveau, oder nichts (er meldet nur). Wer den Lagerbestand verwalten darf, legt einen mit **Meldebestand hinzufügen** an oder öffnet einen zum Ändern. Schwelle und Menge sind exakte Zahlen (ein Dezimalkomma genügt); ein Auffüllniveau muss über dem Meldebestand liegen, ein Meldebestand nennt eine Menge oder ein Niveau, nicht beides, und ein Artikel hat einen Meldebestand je Standort (und Variante). Artikel, Variante und Standort lassen sich danach nicht ändern: Legen Sie einen neuen an. Ein abgeschalteter Meldebestand bleibt erhalten und meldet nichts.
 <!-- anchor: user.money.stock.registry -->

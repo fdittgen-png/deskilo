@@ -4,6 +4,9 @@
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/presentation/stock_mapping_editor.dart';
+import 'package:deskilo/features/stock/providers/stock_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -40,11 +43,16 @@ void main() {
         Builder(
           builder: (context) => TextButton(
             key: const ValueKey('open'),
-            onPressed: () => showStockMappings(context, config, workspaceId: 'ws-1', itemId: 'demo-item-mugs', itemName: 'Mugs', groups: _Groups()),
+            onPressed: () => showStockMappings(context, workspaceId: 'ws-1', itemId: 'demo-item-mugs', itemName: 'Mugs'),
             child: const Text('open'),
           ),
         ),
         size: size,
+        overrides: [
+          stockConfigCommandsProvider.overrideWithValue(config),
+          itemGroupsProvider.overrideWithValue(_Groups()),
+          enabledFeaturesSyncProvider.overrideWithValue(const {WorkspaceFeature.stockManagement, WorkspaceFeature.stockItemGroups}),
+        ],
       );
       await tester.tap(find.byKey(const ValueKey('open')));
       await _settle(tester);

@@ -9243,6 +9243,7 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureStoreAbsences": "Ihre Abwesenheiten und Anträge auf freie Zeit",
   "erasureStoreAccounts": "Rechnungen und Buchungen — Buchhaltungsbelege, für die gesetzliche Frist aufbewahrt; ausgestellte Dokumente werden nicht geändert",
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
@@ -9411,6 +9412,7 @@
   },
   "eventLineForSubject": "{line} für {name}",
   "eventLineRepeated": "{line} ×{count}",
+  "eventMemberAbsenceLine": "{person} ist nicht da",
   "eventMemberRolesLeft": "{actor} ist gegangen: {roles}. Diese bleiben ohne die Person.",
   "eventOpenSource": "Einkaufsbeleg öffnen",
   "eventOutcomeApplied": "Erledigt",
@@ -9451,6 +9453,7 @@
       }
     }
   },
+  "eventPurchaseHoldEnded": "Die Gutschrift {credit} hat die Zurückhaltung der Rechnung {bill} beendet.",
   "eventPurchaseTaxQualified": "{actor} hat die Umsatzsteuer der Rechnung {reference} angegeben",
   "eventQuotaRequested": "{actor} beantragt {halfDays, plural, one{1 zusätzlichen halben Tag} other{{halfDays} zusätzliche halbe Tage}} für {period}",
   "eventReject": "Ablehnen",
@@ -9610,6 +9613,7 @@
   "@eventTypeMatrixChange": {
     "description": "#982 validation domains: eventTypeMatrixChange"
   },
+  "eventTypeMemberAbsence": "Abwesenheit eines Mitglieds",
   "eventTypeMemberJoin": "Neues Mitglied",
   "eventTypeMemberRolesLeft": "Rollen ohne ihre Person",
   "eventTypeMemberStatusChange": "Mitgliedschaftsänderung",
@@ -9626,6 +9630,7 @@
   },
   "eventTypePriceNegotiation": "Preisverhandlung",
   "eventTypePrivacyIncident": "Datenschutzvorfall",
+  "eventTypePurchaseHoldEnded": "Zurückhaltung einer Rechnung beendet",
   "eventTypePurchaseTaxQualified": "Umsatzsteuer einer Rechnung angegeben",
   "eventTypeQuota": "Zusätzliche halbe Tage",
   "eventTypeRefund": "Erstattung",
@@ -9698,11 +9703,23 @@
   "@expenseCategoryAdd": {
     "description": "#4512 expense categories: expenseCategoryAdd"
   },
+  "expenseCategoryBadVatRate": "Geben Sie einen Satz zwischen 0 und 100 ein.",
+  "@expenseCategoryBadVatRate": {
+    "description": "expense categories: a usual VAT rate outside 0 to 100"
+  },
   "expenseCategoryBuiltInMark": "Vorgegeben",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
   },
   "expenseCategoryCoffee": "Kaffee & Küche",
+  "expenseCategoryDeductible": "Üblicher abziehbarer Anteil (%), optional",
+  "@expenseCategoryDeductible": {
+    "description": "expense categories: the usual deductible share of an expense category"
+  },
+  "expenseCategoryDeductibleHint": "Wie viel dieser USt das Unternehmen abzieht. Leer: alles.",
+  "@expenseCategoryDeductibleHint": {
+    "description": "expense categories: what the usual deductible share of a category does"
+  },
   "expenseCategoryEditTitle": "Kategorie bearbeiten",
   "@expenseCategoryEditTitle": {
     "description": "#4512 expense categories: expenseCategoryEditTitle"
@@ -9762,6 +9779,14 @@
     "description": "#4512 expense categories: the built-in category scheduled occurrences are filed under"
   },
   "expenseCategorySupplies": "Verbrauchsmaterial",
+  "expenseCategoryVatRate": "Üblicher USt-Satz (%), optional",
+  "@expenseCategoryVatRate": {
+    "description": "expense categories: the usual VAT rate of an expense category"
+  },
+  "expenseCategoryVatRateHint": "Wird auf einer hier abgelegten Lieferantenrechnung eingetragen. Leer: der Regelsatz des Unternehmens.",
+  "@expenseCategoryVatRateHint": {
+    "description": "expense categories: what the usual VAT rate of a category does"
+  },
   "expenseInvalidAmount": "Geben Sie einen Betrag über null ein.",
   "expenseInvalidDeductible": "Geben Sie einen Anteil zwischen 0 und 100 ein.",
   "@expenseInvalidDeductible": {
@@ -10043,6 +10068,7 @@
   "exportSheetNamePurchaseOrderReceipts": "Wareneingänge",
   "exportSheetNamePurchaseOrderSends": "Bestellversand",
   "exportSheetNamePurchaseOrders": "Bestellungen",
+  "exportSheetNamePurchaseSupplierCredits": "Von Lieferanten geschuldet",
   "exportSheetNameQuotaExtensions": "Kontingenterweiterungen",
   "exportSheetNameRightsRequests": "Datenschutzanfragen",
   "exportSheetNameRoomRentalFees": "Mietgebühren",
@@ -10579,6 +10605,8 @@
   "@featureMeetingRoomsTitle": {
     "description": "#2631 meeting rooms: featureMeetingRoomsTitle"
   },
+  "featureMemberAbsencesDesc": "Eine Person bittet um freie Zeit oder meldet eine dringende Abwesenheit. Wer in der Prüfregel genannt ist, entscheidet. Kurse und Termine zeigen, wer nicht da ist, und sonst erfährt niemand den Grund.",
+  "featureMemberAbsencesTitle": "Abwesenheiten",
   "featureMemberAccountMenuDesc": "Ein Mitglied, das nichts verwaltet, findet Mein Konto statt Einstellungen — denselben Bildschirm, der ihm ohnehin nur sein Konto, seine Mitgliedschaft und seine Einstellungen zeigt, unter dem Namen, der das sagt. Wer durch seine Rolle etwas verwalten darf, behält Einstellungen und alles, was sich darin öffnet. Dies benennt einen Eintrag um; es gewährt und entzieht nichts.",
   "@featureMemberAccountMenuDesc": {
     "description": "#1598 member account menu: featureMemberAccountMenuDesc"
@@ -18954,6 +18982,7 @@
   "orderEditTitle": "Auftrag bearbeiten",
   "orderEventAmended": "Änderung {revision} begonnen",
   "orderEventCancelled": "Storniert",
+  "orderEventClosed": "Rest abgeschlossen",
   "orderEventConfirmed": "Revision {revision} bestätigt",
   "orderEventCreated": "Angelegt",
   "orderEventDelivered": "Ware geliefert",
@@ -19033,6 +19062,22 @@
   "orderPaymentVoid": "Rechnung storniert",
   "orderProjectLine": "Projekt: {title}",
   "orderProjectNone": "Das Projektbuch enthält noch kein Projekt.",
+  "orderRestClose": "Rest abschließen",
+  "orderRestClosed": "Abgeschlossen",
+  "orderRestClosedBecause": "Rest abgeschlossen: {reason}",
+  "orderRestClosedDelivered": "Abgeschlossen · {done} von {ordered} geliefert",
+  "orderRestClosedReceived": "Abgeschlossen · {done} von {ordered} erhalten",
+  "orderRestHintPurchase": "Es wird nichts mehr erwartet, und es kann nichts mehr eingehen. Die Bestellung behält, was bestellt wurde und was angekommen ist.",
+  "orderRestHintSales": "Es wird nichts mehr geliefert. Die Rechnung übernimmt, was geliefert wurde.",
+  "orderRestReason": "Warum wird der Rest abgeschlossen?",
+  "orderRestRefusedAdvance": "Der Kunde hat {amount} mehr angezahlt, als die gelieferte Ware kostet. Zahlen Sie zuerst die Differenz zurück.",
+  "orderRestRefusedCancelled": "Die Bestellung ist storniert: Es gibt keinen Rest zum Abschließen.",
+  "orderRestRefusedClosed": "Der Rest ist bereits abgeschlossen.",
+  "orderRestRefusedInvoiced": "Der ganze Auftrag ist berechnet und behält deshalb seinen Rest.",
+  "orderRestRefusedNothingDelivered": "Es wurde noch nichts geliefert. Stornieren Sie stattdessen den Auftrag.",
+  "orderRestRefusedNothingLeft": "Alles ist vollständig: Es gibt keinen Rest zum Abschließen.",
+  "orderRestRefusedNothingReceived": "Es ist noch nichts angekommen. Stornieren Sie stattdessen die Bestellung.",
+  "orderRestStale": "Der Auftrag hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen Stand zu sehen.",
   "orderReturnExceeds": "Eine Rücksendung nimmt nur Positionen des zurückgegebenen Auftrags zurück und nicht mehr, als geliefert und noch nicht zurückgegeben wurde.",
   "orderReturnNotMoved": "Ein Rücksendeauftrag ist nur ein Beleg: Auf ihn wird keine Ware geliefert und er wird nicht berechnet.",
   "orderReturnsField": "Zurückgegebener Auftrag",
@@ -21173,16 +21218,65 @@
   "purchaseBankFrom": "Erfasst aus der Bankbuchung vom {day}: {amount}",
   "purchaseBankPaidBy": "Bezahlt mit der Bankbuchung vom {day}: {amount}",
   "purchaseBillCategoryProposed": "Vorgeschlagen aus der letzten Rechnung dieses Lieferanten",
+  "purchaseBillChanged": "Dieser Entwurf wurde inzwischen von jemandem geändert. Es wurde nichts gespeichert, und Ihre Eingaben sind noch da.",
+  "purchaseBillDateMissing": "Diese Rechnung hat noch kein Datum. Sie braucht das Datum, das auf dem Papier steht, bevor sie gesendet werden kann.",
+  "purchaseBillEditTitle": "Lieferantenrechnung bearbeiten",
   "purchaseBillForOrder": "Bestellung {reference}",
+  "purchaseBillLinesKept": "Ihre eingegebenen Zeilen stehen weiter neben denen der Bestellung. Entfernen Sie, was doppelt berechnet würde.",
+  "@purchaseBillLinesKept": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillLoadAgain": "Neu laden und meine Eingaben verwerfen",
+  "purchaseBillMore": "Mehr zu dieser Zeile",
+  "@purchaseBillMore": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseBillNoCategory": "Keine Kategorie",
+  "purchaseBillNoDraft": "Diese Rechnung wurde inzwischen eingereicht und ist kein Entwurf mehr. Ihre Eingaben wurden nicht gespeichert.",
   "purchaseBillNoOrder": "Keine Bestellung",
   "purchaseBillOptional": "{label} (optional)",
   "purchaseBillOrder": "Bestellung",
   "purchaseBillOrderHint": "Die Bestellung, die diese Rechnung abrechnet: ihre Beträge werden übernommen und bleiben änderbar",
+  "purchaseBillReadFailed": "Der Entwurf konnte nicht gelesen werden. Es wurde nichts geändert; versuchen Sie es noch einmal.",
   "purchaseBillSectionAccounting": "Buchhaltung",
   "purchaseBillSectionAmount": "Betrag und Steuer",
   "purchaseBillSectionDescription": "Beschreibung und Artikel",
   "purchaseBillSectionSupplier": "Lieferant und Beleg",
+  "purchaseBillTaxHelper": "Nur, wenn der Beleg um einen Cent abweicht. Leer: aus dem Satz berechnet.",
+  "@purchaseBillTaxHelper": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxRange": "Bei diesem Satz liegt die Steuer zwischen {low} und {high}.",
+  "@purchaseBillTaxRange": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatLine": "USt. {rate} · {tax} · abziehbar {deductible}",
+  "@purchaseBillVatLine": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "tax": {
+        "type": "String"
+      },
+      "deductible": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatUndecided": "Wählen Sie einen Steuersatz oder „Keine USt.“.",
+  "@purchaseBillVatUndecided": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseCategoryAll": "Alle Kategorien",
   "purchaseCategoryNone": "Kein Einkauf in dieser Kategorie.",
   "purchaseCategoryNotChanged": "Die Kategorie wurde nicht geändert. Bitte erneut versuchen.",
@@ -21392,7 +21486,17 @@
   "purchaseSettlementPartly": "Teilweise beglichen",
   "purchaseSettlementSettled": "Beglichen",
   "purchaseSettlementUnpaid": "Unbezahlt",
+  "purchaseTaxAlreadySent": "Dies wurde schon mit anderen Zahlen gesendet. Schließen Sie die Seite und öffnen Sie sie erneut, um zu sehen, was gespeichert wurde.",
+  "purchaseTaxDate": "Datum auf dem Beleg",
+  "purchaseTaxDateNeeded": "Geben Sie das Datum auf dem Beleg ein, nicht nach heute.",
+  "purchaseTaxFieldRefused": "Die Vorsteuer wurde nicht gespeichert. Prüfen Sie das Datum sowie Satz, Steuer und Anteil jeder Zeile.",
+  "purchaseTaxGrossStays": "Der Betrag des Belegs ändert sich nicht. Nur seine Vorsteuer wird angegeben.",
+  "purchaseTaxMissing": "Vorsteuer nicht angegeben. Wer Ausgaben genehmigt, kann sie angeben.",
+  "purchaseTaxMissingOpen": "Vorsteuer nicht angegeben. Sie kann angegeben werden, sobald der Beleg genehmigt ist.",
+  "purchaseTaxNoRight": "Sie dürfen die Vorsteuer dieses Belegs nicht angeben. Wer Ausgaben genehmigt, kann es.",
+  "purchaseTaxNotApproved": "Der Beleg ist nicht mehr genehmigt. Die Vorsteuer wurde nicht gespeichert.",
   "purchaseTaxNotQualified": "Steuer nicht qualifiziert",
+  "purchaseTaxState": "Vorsteuer angeben",
   "purchaseUnverified": "Ungeprüft (vor dem Einkauf abgelegt)",
   "purchasesAddBill": "Lieferantenrechnung hinzufügen",
   "@purchasesAddBill": {
@@ -21719,6 +21823,10 @@
   "purchasesPurposeReview": "Zu prüfen",
   "@purchasesPurposeReview": {
     "description": "#2576 equipment register: what a purchase line is for"
+  },
+  "purchasesPurposeService": "Eingekaufte Dienstleistung",
+  "@purchasesPurposeService": {
+    "description": "The form of a supplier's bill"
   },
   "purchasesPurposeStock": "Handelsware zum Weiterverkauf",
   "@purchasesPurposeStock": {
@@ -22381,6 +22489,19 @@
   "refStatusPaid": "Bezahlt",
   "refStatusRefunded": "Erstattet",
   "refTypeCreditNote": "Gutschrift",
+  "refusalAbsenceAsked": "Es sind schon weitere Tage angefragt. Warten Sie zuerst die Antwort ab.",
+  "refusalAbsenceAway": "Diese Person ist dann nicht da. Wählen Sie eine andere Zeit oder eine andere Person.",
+  "refusalAbsenceBegun": "Diese Abwesenheit hat begonnen. Beenden Sie sie mit der Rückkehr.",
+  "refusalAbsenceClassAssigned": "Dieser Person wurde inzwischen ein Kurs zugeteilt. Sehen Sie sich die betroffenen Kurse an und entscheiden Sie dann erneut.",
+  "refusalAbsenceEarlier": "Wählen Sie einen späteren Tag.",
+  "refusalAbsenceNoHours": "An diesem Tag gibt es keine Arbeitszeit, also auch keinen halben Tag. Bitten Sie um den ganzen Tag.",
+  "refusalAbsenceNotBegun": "Diese Abwesenheit hat noch nicht begonnen. Ziehen Sie sie stattdessen zurück.",
+  "refusalAbsenceNotSaved": "Die Abwesenheit wurde nicht gespeichert.",
+  "refusalAbsenceOver": "Diese Abwesenheit ist schon vorbei.",
+  "refusalAbsencePast": "Diese Zeit ist schon vorbei.",
+  "refusalAbsenceSettled": "Diese Abwesenheit lässt sich so nicht mehr ändern.",
+  "refusalAbsenceShape": "Wählen Sie einen Grund und die Tage, vom ersten bis zum letzten.",
+  "refusalAbsenceUnknown": "Diese Abwesenheit gibt es nicht.",
   "refusalAccountingClosed": "Diese Verbindung lässt das nicht mehr zu: Sie wurde widerrufen oder hat bereits übermittelt. Widerrufen Sie sie und verbinden Sie neu. Nichts wurde gespeichert.",
   "refusalAccountingExportProfile": "Dieses Exportprofil kann nicht verwendet werden: Wählen Sie eines, das das Unternehmen führt, oder bitten Sie den Inhaber, es wieder zu aktivieren.",
   "@refusalAccountingExportProfile": {
@@ -23513,6 +23634,18 @@
   "@reportFieldMeaningAccountHolder": {
     "description": "#966 report guide: meaning of account_holder"
   },
+  "reportFieldMeaningBalanceAmount": "Der Saldo mit Vorzeichen: unter null ist noch zu zahlen (Monatsrechnung)",
+  "@reportFieldMeaningBalanceAmount": {
+    "description": "Report guide: meaning of balance_amount"
+  },
+  "reportFieldMeaningBalanceNote": "Was der Saldo nicht enthält, solange ein Dokument auf Prüfung wartet (Monatsrechnung)",
+  "@reportFieldMeaningBalanceNote": {
+    "description": "Report guide: meaning of balance_note"
+  },
+  "reportFieldMeaningBalanceState": "Wie der Saldo steht: beglichen, offen oder ungeprüft (Monatsrechnung)",
+  "@reportFieldMeaningBalanceState": {
+    "description": "Report guide: meaning of balance_state"
+  },
   "reportFieldMeaningBankAccount": "Die Kontonummer",
   "@reportFieldMeaningBankAccount": {
     "description": "#966 report guide: meaning of bank_account"
@@ -23594,6 +23727,10 @@
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"
   },
+  "reportFieldMeaningEntitlement": "Die verbrauchten Halbtage von denen, die der Monat enthält (Monatsrechnung)",
+  "@reportFieldMeaningEntitlement": {
+    "description": "Report guide: meaning of entitlement"
+  },
   "reportFieldMeaningEscompte": "Der Hinweis zum Skonto",
   "@reportFieldMeaningEscompte": {
     "description": "#966 report guide: meaning of escompte"
@@ -23615,6 +23752,10 @@
     "description": "#966 report guide: meaning of insurance"
   },
   "reportFieldMeaningInvoiceReference": "Die eigene Zahlungsreferenz der Rechnung, bei der Ausstellung festgelegt",
+  "reportFieldMeaningInvoicedSeparately": "Posten auf einer eigenen Rechnung, mit deren Nummer; in keiner Summe des Monats",
+  "@reportFieldMeaningInvoicedSeparately": {
+    "description": "Report guide: meaning of invoiced_separately"
+  },
   "reportFieldMeaningIssued": "Das Ausstellungsdatum",
   "@reportFieldMeaningIssued": {
     "description": "#966 report guide: meaning of issued"
@@ -23643,6 +23784,14 @@
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
   },
+  "reportFieldMeaningOpenPositions": "Was noch auf Bestätigung wartet, jeweils mit seinem Betrag (Monatsrechnung)",
+  "@reportFieldMeaningOpenPositions": {
+    "description": "Report guide: meaning of open_positions"
+  },
+  "reportFieldMeaningPackages": "Die im Monat gekauften Tagespakete, jedes mit seinem Betrag (Monatsrechnung)",
+  "@reportFieldMeaningPackages": {
+    "description": "Report guide: meaning of packages"
+  },
   "reportFieldMeaningPaidSoFar": "Was bisher bezahlt wurde, sobald etwas bezahlt ist",
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
@@ -23662,6 +23811,10 @@
   "reportFieldMeaningPayments": "Bereits erhaltene Zahlungen",
   "@reportFieldMeaningPayments": {
     "description": "#966 report guide: meaning of payments"
+  },
+  "reportFieldMeaningPaymentsCredits": "Jede Zahlung und Gutschrift des Monats mit Datum und Betrag (Monatsrechnung)",
+  "@reportFieldMeaningPaymentsCredits": {
+    "description": "Report guide: meaning of payments_credits"
   },
   "reportFieldMeaningPendingExpensesTotal": "Noch freizugebende Ausgaben",
   "@reportFieldMeaningPendingExpensesTotal": {
@@ -23762,6 +23915,14 @@
   "reportFieldMeaningSellerVatId": "Die USt-IdNr. des Verkäufers",
   "@reportFieldMeaningSellerVatId": {
     "description": "#966 report guide: meaning of seller_vat_id"
+  },
+  "reportFieldMeaningServices": "Die Leistungen des Monats, jede mit ihrem Betrag (Monatsrechnung)",
+  "@reportFieldMeaningServices": {
+    "description": "Report guide: meaning of services"
+  },
+  "reportFieldMeaningServicesTotal": "Was die Leistungen des Monats zusammen kosten (Monatsrechnung)",
+  "@reportFieldMeaningServicesTotal": {
+    "description": "Report guide: meaning of services_total"
   },
   "reportFieldMeaningSiteAddress": "Die Adresse des Dokument-Standorts",
   "@reportFieldMeaningSiteAddress": {
@@ -35111,6 +35272,7 @@
   "@vatExigibilityTitle": {
     "description": "#896 vat exigibility: vatExigibilityTitle"
   },
+  "vatFileAnyway": "Trotzdem abgeben",
   "vatFilingFactsNotRecorded": "Diese Erklärung wurde abgegeben, bevor ihre Angaben gespeichert wurden: Bestätigen Sie sie für diese Datei.",
   "@vatFilingFactsNotRecorded": {
     "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
@@ -35217,6 +35379,10 @@
   },
   "vatIntro": "Preise in DesKilo sind Bruttopreise. Sätze anzulegen ändert nichts daran, was Mitglieder zahlen — die Steuer wird aus dem bestehenden Preis herausgerechnet und auf der Rechnung ausgewiesen.",
   "vatKeptRate": "Ein Satz, den eine Rechnung oder eine Leistung noch nutzt, bleibt erhalten und wird deaktiviert.",
+  "vatLeftOutCount": "{count, plural, one{{count} Rechnung fehlt in dieser Meldung: Vorsteuer {tax}} other{{count} Rechnungen fehlen in dieser Meldung: Vorsteuer {tax}}}",
+  "vatLeftOutReason": "{reason, select, input_vat_off{Der Vorsteuerabzug ist für diesen Betrieb ausgeschaltet.} no_rate{Es ist kein Steuersatz angegeben.} no_share{Der abziehbare Anteil ist nicht angegeben.} tax_not_rate{Die Steuer passt nicht zum Steuersatz.} no_exchange_rate{Der Wechselkurs fehlt.} no_date{Der Beleg hat kein Datum.} other{Die Vorsteuer ist nicht angegeben.}}",
+  "vatLeftOutUndated": "{count, plural, one{{count} Rechnung ohne Datum zählt am Tag ihrer Genehmigung} other{{count} Rechnungen ohne Datum zählen am Tag ihrer Genehmigung}}",
+  "vatLeftOutUnread": "Ob Rechnungen in dieser Meldung fehlen, konnte nicht gelesen werden.",
   "vatNeedsDefault": "Genau einen Satz als Standard markieren.",
   "vatNewPercent": "Neuer Satz %",
   "@vatNewPercent": {

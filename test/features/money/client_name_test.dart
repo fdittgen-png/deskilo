@@ -7,7 +7,7 @@
 // name renderer looked at the two personal halves only, so a company
 // client was named '' — the document addressed nobody, and every
 // surface that interpolated the name printed an orphan separator
-// ("INV-2026-0055 ·", "Facturé à: , SASU KaloA, …", "waiting for  's
+// ("INV-2026-0055 ·", "Facturé à: , SASU Exemple, …", "waiting for  's
 // payment"). The company was frozen beside it the whole time.
 import 'dart:io';
 
@@ -33,7 +33,7 @@ Invoice _invoice({
       totalCents: 10000,
       currency: 'EUR',
       memberName: memberName,
-      memberAddress: 'SASU KaloA\n209 rue Jean Bart\n31670 LABÈGE',
+      memberAddress: 'SASU Exemple\n12 rue des Exemples\n34500 BÉZIERS',
       workspaceName: 'COWORKONTI',
       workspaceAddress: '',
       issuerName: 'Flo2',
@@ -47,25 +47,25 @@ void main() {
       expect(
         _invoice(
           memberName: 'snapshot',
-          buyer: const InvoiceParty(name: 'Guilhem MARTIN'),
+          buyer: const InvoiceParty(name: 'Gaspard MOREAU'),
         ).clientName,
-        'Guilhem MARTIN',
+        'Gaspard MOREAU',
       );
     });
 
     test('else the frozen snapshot', () {
-      expect(_invoice(memberName: 'Guilhem MARTIN').clientName,
-          'Guilhem MARTIN');
+      expect(_invoice(memberName: 'Gaspard MOREAU').clientName,
+          'Gaspard MOREAU');
     });
 
     test('and when neither names anybody, the frozen COMPANY does — this '
         'is what rescues a document already issued, without rewriting a '
         'single byte of it', () {
       final issued = _invoice(
-        buyer: const InvoiceParty(company: 'SASU KaloA'),
+        buyer: const InvoiceParty(company: 'SASU Exemple'),
       );
       expect(issued.memberName, '', reason: 'the defect, as frozen');
-      expect(issued.clientName, 'SASU KaloA');
+      expect(issued.clientName, 'SASU Exemple');
     });
 
     test('nothing at all stays empty rather than inventing a client', () {
@@ -77,9 +77,9 @@ void main() {
       expect(
         _invoice(
           memberName: '   ',
-          buyer: const InvoiceParty(name: '  ', company: 'SASU KaloA'),
+          buyer: const InvoiceParty(name: '  ', company: 'SASU Exemple'),
         ).clientName,
-        'SASU KaloA',
+        'SASU Exemple',
       );
     });
   });
@@ -125,37 +125,37 @@ void main() {
     test('the two renderings agree, case by case, with the Dart ones', () {
       // Captured from the live harness on 2026-09-05, before applying.
       const company = PersonalInfo(
-        company: 'SASU KaloA',
-        street: '209 rue Jean Bart, Immeuble AGORA 1B',
-        postalCode: '31670',
-        city: 'Labège',
+        company: 'SASU Exemple',
+        street: '12 rue des Exemples, Bâtiment B 1',
+        postalCode: '34500',
+        city: 'Béziers',
         countryCode: 'FR',
       );
-      expect(company.fullName, 'SASU KaloA');
+      expect(company.fullName, 'SASU Exemple');
       expect(company.postalBlock(workspaceCountry: 'FR'),
-          '209 rue Jean Bart, Immeuble AGORA 1B\n31670 LABÈGE');
+          '12 rue des Exemples, Bâtiment B 1\n34500 BÉZIERS');
       expect(company.postalBlock(workspaceCountry: 'DE'),
-          '209 rue Jean Bart, Immeuble AGORA 1B\n31670 LABÈGE\nFR');
+          '12 rue des Exemples, Bâtiment B 1\n34500 BÉZIERS\nFR');
       // Captured from the 0159 harness on 2026-09-05: A, B, D and E.
       const both = PersonalInfo(
-        firstName: 'Guilhem',
-        lastName: 'martin',
-        company: 'SASU KaloA',
-        street: '209 rue Jean Bart',
-        postalCode: '31670',
-        city: 'Labège',
+        firstName: 'Gaspard',
+        lastName: 'moreau',
+        company: 'SASU Exemple',
+        street: '12 rue des Exemples',
+        postalCode: '34500',
+        city: 'Béziers',
         countryCode: 'FR',
       );
       // #912 — the organisation is the addressee; the person is named
       // under it, with the title they chose.
-      expect(both.fullName, 'SASU KaloA');
+      expect(both.fullName, 'SASU Exemple');
       expect(both.postalBlock(workspaceCountry: 'FR'),
-          'Guilhem MARTIN\n209 rue Jean Bart\n31670 LABÈGE');
+          'Gaspard MOREAU\n12 rue des Exemples\n34500 BÉZIERS');
       expect(
         both
             .copyWith(courtesy: Courtesy.mr)
             .postalBlock(workspaceCountry: 'FR', courtesyWord: 'Monsieur'),
-        'Monsieur Guilhem MARTIN\n209 rue Jean Bart\n31670 LABÈGE',
+        'Monsieur Gaspard MOREAU\n12 rue des Exemples\n34500 BÉZIERS',
       );
     });
   });

@@ -76,7 +76,9 @@ class PurchaseBillEntryMatch extends ConsumerWidget {
   final String workspaceId;
   final String orderId;
   final String currency;
-  final MatchBillLine? proposed;
+
+  /// Every line of the bill as entered; empty before the first amount.
+  final List<MatchBillLine> proposed;
 
   /// Puts the accepted quantity of a line the bill charges too much of into the entry; null offers none.
   final ValueChanged<LineComparison>? onTakeAccepted;
@@ -85,9 +87,8 @@ class PurchaseBillEntryMatch extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final of = ref.watch(orderBillsProvider((workspaceId: workspaceId, orderId: orderId))).value;
     final step = ref.watch(purchaseUnitStepProvider(workspaceId)).value;
-    final line = proposed;
-    if (of == null || line == null) return const SizedBox.shrink();
-    final comparison = compareBill(of: of, billCurrency: currency, proposed: [line], unitStep: step);
+    if (of == null || proposed.isEmpty) return const SizedBox.shrink();
+    final comparison = compareBill(of: of, billCurrency: currency, proposed: proposed, unitStep: step);
     return PurchaseLineMatchView(
       view: BillMatchView(comparison: comparison, of: of),
       currency: currency,

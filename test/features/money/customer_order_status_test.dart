@@ -13,6 +13,7 @@ import 'package:deskilo/core/demo/dataset/demo_cast.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_orders.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
@@ -150,7 +151,7 @@ void main() {
     const open = {'en': 'Open', 'fr': 'Ouverte', 'de': 'Offen', 'es': 'Abierto', 'it': 'Aperto'};
     for (final MapEntry(key: language, value: word) in open.entries) {
       final l10n = lookupAppLocalizations(Locale(language));
-      await tester.pumpWidget(MaterialApp(home: Scaffold(body: orderStatusChip(l10n, draft))));
+      await tester.pumpWidget(MaterialApp(home: Scaffold(body: orderStatusChip(l10n, draft, format: AppFormat.fallback))));
       expect(find.widgetWithText(StatusChip, word), findsOneWidget, reason: language);
       expect(find.text(l10n.invoicingStatusDraft), findsNothing, reason: '$language: a draft order is not said as a draft');
     }

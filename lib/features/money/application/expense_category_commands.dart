@@ -32,10 +32,11 @@ class ExpenseCategoryCommands {
   Future<List<ExpenseCategory>> categories(String workspaceId) => _repository.categories(workspaceId);
 
   /// A new category (no [id]) or the new name of [id]; an empty [label] on a built-in one gives the app's words back.
-  Future<ExpenseCategoryProblem?> save(String workspaceId, {String? id, required String label}) => _do(
+  /// [vat] is its usual VAT; null leaves what it has.
+  Future<ExpenseCategoryProblem?> save(String workspaceId, {String? id, required String label, CategoryVat? vat}) => _do(
     'save expense category failed',
     () async {
-      await _repository.save(workspaceId, id: id, label: label.trim(), requestId: newRequestId());
+      await _repository.save(workspaceId, id: id, label: label.trim(), vat: vat, requestId: newRequestId());
     },
   );
 
