@@ -514,9 +514,12 @@ final List<MeScreen> meScreens = [
 ];
 
 /// The files holding a Scaffold the guards cover without a table row of their
-/// own: the shell around every screen and the screen of another person.
+/// own: the shell around every screen, the screen of another person, and the
+/// detail of a business, which opens in the peek and has no address: its own
+/// test (me_who_sees_me_test) opens it at both widths and with large text.
 const List<String> meShellScaffolds = [
   'me_personal_shell.dart',
   'me_shell.dart',
   'public_person_screen.dart',
+  'known_business_peek.dart',
 ];

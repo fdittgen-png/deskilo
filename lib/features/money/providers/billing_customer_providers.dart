@@ -5,6 +5,7 @@ import 'dart:collection' show UnmodifiableListView;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/backend/context_client_providers.dart';
 import '../../../core/privacy/recording_providers.dart';
 import '../application/billing_access_commands.dart';
 import '../application/billing_customer_commands.dart';
@@ -108,6 +109,16 @@ final billingAccessRepositoryProvider = Provider<BillingAccessRepository>(
 
 final billingAccessCommandProvider = Provider<BillingAccessCommands>(
   (ref) => BillingAccessCommands(ref.watch(billingAccessRepositoryProvider)),
+);
+
+/// The same grants on my personal home, whatever workspace is selected: where Me ends an access my account accepted.
+final personalBillingAccessRepositoryProvider = Provider<BillingAccessRepository>(
+  (ref) => SupabaseBillingAccessRepository(ref.watch(personalClientProvider)),
+);
+
+/// Ending one of my own accesses, behind the pure rules.
+final personalBillingAccessCommandProvider = Provider<BillingAccessCommands>(
+  (ref) => BillingAccessCommands(ref.watch(personalBillingAccessRepositoryProvider)),
 );
 
 /// #4168 -- the links of billing customers to the businesses they are (1048).

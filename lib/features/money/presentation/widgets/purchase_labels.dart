@@ -15,6 +15,15 @@ String purchaseKindLabel(AppLocalizations l10n, PurchaseKind kind) =>
       PurchaseKind.memberReceipt => l10n.purchasesKindReceipt,
     };
 
+/// What a document is and its number ("Supplier bill INV-2026-0002"); only what it is while it has no number.
+String purchaseNumberTitle(AppLocalizations l10n, PurchaseSummary doc) => doc.reference.isEmpty
+    ? purchaseKindLabel(l10n, doc.kind)
+    : l10n.purchaseTitleNumber(purchaseKindLabel(l10n, doc.kind), doc.reference);
+
+/// The title of the page of [detail]: what it is, its number and its supplier.
+String purchaseTitle(AppLocalizations l10n, PurchaseDetail detail) =>
+    [purchaseNumberTitle(l10n, detail.summary), ?detail.supplierName].join(' · ');
+
 /// The words of a document's [state]; a state this app does not know is
 /// shown as the server's [wire] text (#3730).
 String purchaseStateLabel(

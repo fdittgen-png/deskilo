@@ -2226,6 +2226,7 @@ Vous voulez savoir quelles entreprises vous connaissent, à quel titre et depuis
 1. Ouvrez [Moi](app:/me?tab=me) et faites défiler jusqu'à **Confidentialité**.
 2. Allez à **Entreprises qui me connaissent**. Chaque entreprise y figure une fois, avec ce que vous êtes pour elle : **Membre**, **Demande à rejoindre**, **Intervenant**, **Accès aux factures** ou **Invité d’un cours**.
 3. Touchez une entreprise. **À quel titre elle vous connaît** donne les jours de chaque titre, **Ce qui lui parvient de votre profil** les parties qu'elle peut lire.
+4. Mettez fin à ce qui dépend de vous : **Quitter ce lieu** pour une adhésion, **Mettre fin à cet accès** pour un accès aux factures, **Retirer** pour une partie dont vous avez choisi l'entreprise. La question indique les places que vous y avez réservées et les factures ouvertes, ou dit qu'on ne les connaît pas. Confirmez.
 
 **Bon à savoir**
 
@@ -2235,6 +2236,10 @@ Vous voulez savoir quelles entreprises vous connaissent, à quel titre et depuis
 - Quand vous demandez à la rejoindre, l'entreprise voit votre nom et votre photo. Votre adresse e-mail n'accompagne pas la demande.
 - Une fois membre, tout le monde dans l'espace voit votre nom et votre photo. Votre numéro WhatsApp, votre statut et votre dernière présence suivent vos choix dans **Qui me voit**.
 - Les administrateurs qui vous facturent ou tiennent le registre des membres voient ce dont ils ont besoin pour vous facturer : nom, société, adresse, téléphone, e-mail, numéro de TVA, identifiant légal et langue préférée. Votre date d'anniversaire, si vous l'avez indiquée, n'est vue que par ceux qui tiennent le registre des membres.
+- Mettre fin à quelque chose n'annule ni réservation ni facture. Cela ne vaut que pour cette entreprise : votre compte et les autres titres restent.
+- C'est l'entreprise qui met fin à un engagement, pas vous, et c'est elle qui répond à une demande d'adhésion. Le propriétaire transmet l'entreprise avant de partir.
+- Trois choses sont distinctes : un accès que vous arrêtez ici prend fin aussitôt ; une demande à une entreprise d'une autre installation reste en chemin jusqu'à sa réponse ; et l'entreprise conserve les factures et documents qu'elle a l'obligation de garder.
+- Les entreprises dont vous faites partie voient toujours votre nom et votre photo. Le choix à **Nom et photo** concerne toutes les autres personnes.
 
 **Voir aussi:** [Choisir qui me voit](help:user.privacy.audiences)
 
@@ -2854,11 +2859,43 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 - Si personne d'autre ne peut décider, c'est vous : le bouton indique **Approuver (vous êtes la seule personne à pouvoir le faire)**. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. La décision reste sur la page de la facture, sous **Décidé par la seule personne qui le pouvait**, et dans les événements. Dès qu'une deuxième personne peut décider, votre prochaine facture l'attend.
 - Sur un côté test qui n'a jamais été réel, le propriétaire approuve et paie seul sa propre facture, même si une autre personne le pouvait. La page dit qui déciderait du côté réel : voir [À quoi sert un espace de test](help:user.advanced.test-space).
 - **Vous l'autoriser jusqu'à un montant**, sur une facture en attente, ouvre le réglage **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. En dessous, vous décidez de vos propres factures, avoirs et remboursements, si vous en avez le droit. 0 conserve la règle selon laquelle une autre personne décide. Refuser la vôtre demande toujours une autre personne, sauf si vous êtes la seule.
+- Un mot dit où en est la facture, sur sa page et dans la liste : voir [Où en est une facture fournisseur](help:user.money.purchases.bill-state).
 - Une facture qui demande plus que les marchandises acceptées est **En attente** une fois approuvée. Quand le fournisseur la corrige, touchez **Enregistrer l'avoir** sur sa page : voir [Enregistrer l'avoir d'un fournisseur](help:user.money.purchases.credit-note).
-- Chaque pièce montre à part son approbation, son règlement (**Non réglé**, **Réglé en partie**, **Réglé**, **Rien de dû**) et son état comptable.
 - Saisir une facture demande **Saisir les factures fournisseur**. La décider demande **Approuver les dépenses**.
 
 **Voir aussi:** [Ce que l'espace doit : À payer](help:user.money.purchases.to-pay) · [Soldes des fournisseurs](help:user.money.suppliers.balance)
+
+### Où en est une facture fournisseur
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez voir d'un coup d'œil ce qu'attend une facture fournisseur, et faire l'étape suivante.
+
+**Étapes**
+
+1. Ouvrez [Achats](app:/money/purchases) et touchez **Achats**. La colonne **État** dit où en est chaque facture ; sur un téléphone, l'état est sur la carte de la facture.
+2. Touchez la facture. La première ligne de sa page dit le même état, avec l'étape suivante en dessous.
+3. Faites ce que demande l'état, comme l'indique le tableau.
+
+| État | Ce qu'il signifie | Ce qu'il faut faire |
+|---|---|---|
+| **Brouillon** | La facture n'est pas encore envoyée. | Touchez **Modifier** pour la corriger, puis **Envoyer pour approbation**. |
+| **En attente d'approbation** | Une autre personne décide. La page nomme qui le peut. | Qui le peut touche **Approuver** ou **Refuser**. |
+| **En attente** | La facture diffère des marchandises acceptées, et rien n'est payé tant que vous n'avez pas décidé. | Touchez le bouton qui commence par **Débloquer et devoir** et donnez la raison : le montant entier est alors dû. Ou touchez **Enregistrer l'avoir**. |
+| **À payer** | Vous lisez ce qu'il reste et l'échéance. | Touchez **Enregistrer le paiement**. |
+| **Payée** | Il ne reste rien. Vous lisez le jour du dernier paiement. | Rien. |
+| **Réglée par avoir** | Il ne reste rien, et un avoir a réglé le reste. | Rien. Ce que le fournisseur vous doit encore peut payer sa prochaine facture. |
+
+**Quand le fournisseur vous doit de l'argent.** Un avoir peut reprendre plus que ce qu'il restait de sa facture. La prochaine facture de ce fournisseur à l'état **À payer** le dit alors, par exemple « Atelier Plume vous doit 97,59 € ». Touchez **L'utiliser pour cette facture**, vérifiez le montant et confirmez. La page dit ce qu'il reste ensuite à payer, et ce que le fournisseur vous doit encore.
+
+**Bon à savoir**
+
+- Rien n'est réglé avant votre confirmation, et vous pouvez n'utiliser qu'une partie de l'avoir. De plusieurs avoirs, le plus ancien est proposé d'abord, un à la fois. Un avoir paie les factures dans sa propre devise.
+- Une facture payée en partie reste **À payer** et dit ce qu'il reste.
+- Un avoir utilisé par erreur se reprend comme un paiement, avec **Annuler**.
+- Débloquer une facture demande **Approuver les dépenses**, enregistrer un avoir **Saisir les factures fournisseur**, et payer ou utiliser un avoir **Enregistrer les paiements aux membres**.
+
+**Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](help:user.money.purchases.bills) · [Ce que l'espace doit : À payer](help:user.money.purchases.to-pay)
 
 ### Remplir une facture fournisseur
 
@@ -3003,7 +3040,7 @@ Vous voulez voir ce que l'espace doit encore, et enregistrer ce qui a été pay�
 - N'enregistrez que de l'argent réellement versé. Le paiement est déclaré par vous ; il n'est pas confirmé par la banque.
 - Un paiement erroné n'est jamais supprimé. Touchez **Annuler** et donnez la raison. Un paiement déjà appliqué à une facture ne peut pas être annulé.
 - Une compensation garde les ventes et la TVA de la facture ; seul son paiement est expliqué.
-- Un avoir s'applique à une facture approuvée du même fournisseur, même bloquée ou payée, et ne reprend jamais plus que ce qu'elle a facturé. Ce qui dépasse le montant ouvert, le fournisseur vous le doit. Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise n'y est pas comparé.
+- Un avoir s'applique à une facture approuvée du même fournisseur, même en attente ou payée, et ne reprend jamais plus que ce qu'elle a facturé. Ce qui dépasse le montant ouvert, le fournisseur vous le doit: voir [Où en est une facture fournisseur](help:user.money.purchases.bill-state). Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise n'y est pas comparé.
 - Dans les paramètres de l'espace, **Paiements enregistrés par une seconde personne à partir de (unités monétaires)** signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. 0 désactive la règle. Si la personne qui a approuvé est la seule à pouvoir enregistrer des paiements, elle l'enregistre, et cela reste dans les événements.
 - Enregistrer un paiement demande **Enregistrer les paiements aux membres** ; une compensation demande **Émettre les factures et rapprocher les paiements**.
 

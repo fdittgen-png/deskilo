@@ -48,7 +48,7 @@
   "@purchasesCreditApplied": {
     "description": "#2574 supplier credit notes"
   },
-  "purchasesCreditRefused": "Il n'a pas été appliqué. Un avoir s'applique à une facture approuvée du même fournisseur dont le reste dû est au moins égal, ou une autre personne doit l'appliquer.",
+  "purchasesCreditRefused": "Il n'a pas été appliqué. Un avoir s'applique à une facture approuvée du même fournisseur et reprend au plus ce qu'elle a facturé ; ou une autre personne doit l'appliquer.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },

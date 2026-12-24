@@ -32,8 +32,8 @@ String _qualification(AppLocalizations l10n, PurchaseQualification q) =>
       PurchaseQualification.unverified => l10n.purchaseUnverified,
     };
 
-/// Document, settlement and accounting of [detail], as three chips; a bill whose VAT is missing has the way to state it instead
-/// of the third. A business that charges no VAT reads nothing about a tax it does not deduct.
+/// Document, settlement and accounting of [detail], as three chips; of a bill, whose state has a line of its own, only an
+/// accounting that asks for something. A missing VAT has the way to state it instead of the chip. A business that charges no VAT reads nothing about a tax it does not deduct.
 class PurchaseStatusChips extends ConsumerWidget {
   const PurchaseStatusChips({super.key, required this.workspaceId, required this.detail});
 
@@ -41,13 +41,18 @@ class PurchaseStatusChips extends ConsumerWidget {
 
   final PurchaseDetail detail;
 
+  /// Whether what is missing is the deductible share of a VAT.
+  static bool aboutTax(PurchaseStatus status) => status.qualification == PurchaseQualification.taxNotQualified;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final chargesVat = ref.watch(businessChargesVatProvider);
     final status = purchaseStatusOf(detail);
+    final isBill = detail.summary.kind == PurchaseKind.bill;
+    // what is in order, or filed before there were documents (said below), asks nothing of a bill
+    final asks = !isBill || status.qualification == PurchaseQualification.needsReview || aboutTax(status);
     final taxMissing = chargesVat && purchaseTaxToState(detail) != null;
-    final aboutTax = status.qualification == PurchaseQualification.taxNotQualified;
     Widget chip(String key, IconData icon, String label) => ReadOnlyChip(
       key: ValueKey(key),
       avatar: Icon(icon, size: 18),
@@ -55,11 +60,11 @@ class PurchaseStatusChips extends ConsumerWidget {
       compact: true,
     );
     return Wrap(
-      key: const ValueKey('purchase-state'),
+      key: ValueKey(isBill ? 'purchase-accounting' : 'purchase-state'),
       spacing: AppSpacing.sm,
       runSpacing: AppSpacing.xs,
       children: [
-        chip(
+        if (!isBill) chip(
           'purchase-chip-approval',
           Icons.fact_check_outlined,
           purchaseStateLabel(
@@ -68,12 +73,12 @@ class PurchaseStatusChips extends ConsumerWidget {
             wire: detail.summary.stateWire,
           ),
         ),
-        chip(
+        if (!isBill) chip(
           'purchase-chip-settlement',
           Icons.account_balance_wallet_outlined,
           _settlement(l10n, status.settlement),
         ),
-        if ((!taxMissing || status.qualification == PurchaseQualification.needsReview) && (chargesVat || !aboutTax))
+        if ((!taxMissing || status.qualification == PurchaseQualification.needsReview) && (chargesVat || !aboutTax(status)) && asks)
           chip(
             'purchase-chip-qualification',
             Icons.rule_outlined,

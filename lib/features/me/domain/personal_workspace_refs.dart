@@ -157,11 +157,28 @@ class PersonalWorkspaceRef {
   String get workspaceId => networkId.split(':').last;
 }
 
+/// One access to a customer's invoices that my account accepted and that still stands: what ending it names.
+class BillingAccessSource {
+  const BillingAccessSource({required this.grantId, required this.workspaceId});
+
+  /// One access of the home's answer.
+  factory BillingAccessSource.fromJson(JsonReader r) => BillingAccessSource(
+    grantId: r.string('grant_id'),
+    workspaceId: r.string('workspace_id'),
+  );
+
+  final String grantId;
+
+  /// The business that makes out the invoices, by its id on my personal home.
+  final String workspaceId;
+}
+
 /// My references, and the home that answered them.
 class PersonalWorkspaceRefs {
   const PersonalWorkspaceRefs({
     required this.homeInstallationId,
     this.refs = const [],
+    this.billingSources = const [],
   });
 
   static const PersonalWorkspaceRefs none = PersonalWorkspaceRefs(
@@ -174,11 +191,15 @@ class PersonalWorkspaceRefs {
     return PersonalWorkspaceRefs(
       homeInstallationId: home?.string('installation_id') ?? '',
       refs: r.objects('refs', PersonalWorkspaceRef.fromJson),
+      billingSources: r.objects('billing_sources', BillingAccessSource.fromJson),
     );
   }
 
   final String homeInstallationId;
   final List<PersonalWorkspaceRef> refs;
+
+  /// The accesses to invoices that stand, by business and then by the day they were accepted.
+  final List<BillingAccessSource> billingSources;
 
   /// The references My spaces does not already show as a space of this
   /// installation: another installation's workspaces, and saved ones I

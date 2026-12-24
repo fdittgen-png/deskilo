@@ -16,6 +16,7 @@ import '../core/realtime/invalidation_registry.dart';
 import '../core/realtime/realtime_wiring.dart';
 import '../features/calendar/providers/realtime_invalidations.dart';
 import '../features/events/providers/realtime_invalidations.dart';
+import '../features/me/providers/realtime_invalidations.dart';
 import '../features/members/providers/realtime_invalidations.dart';
 import '../features/money/providers/realtime_invalidations.dart';
 import '../features/plan/providers/floor_plan_providers.dart';
@@ -46,6 +47,7 @@ final List<Override> realtimeWiringFromApp = [
 final InvalidationRegistry realtimeInvalidationRegistry = InvalidationRegistry([
   ...calendarInvalidations,
   ...eventsInvalidations,
+  ...meInvalidations,
   ...membersInvalidations,
   ...moneyInvalidations,
   ...planInvalidations,

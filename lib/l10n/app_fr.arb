@@ -4055,6 +4055,13 @@
   "billServices": "Services consommés",
   "billServicesTotal": "Total des services",
   "billSettled": "Réglé",
+  "billStateColumn": "État",
+  "billStateHeldBecause": "diffère des marchandises acceptées ({expected} HT)",
+  "billStateLeft": "reste {amount}",
+  "billStatePaid": "Payée",
+  "billStatePaidOn": "Payée le {date}",
+  "billStateSettledByCredit": "Réglée par avoir",
+  "billStateSupplierOwes": "le fournisseur doit {amount}",
   "billSubscription": "Abonnement {pct}",
   "billSubscriptionMonth": "Abonnement {month} {pct}",
   "@billSubscriptionMonth": {
@@ -17424,6 +17431,10 @@
   "meAccountInMe": "Mon compte est dans Moi",
   "meAccountInMeBody": "Photo, langue, thème et connexions sont à vous, dans chaque espace.",
   "meAddressSaveFailed": "Impossible d'enregistrer votre adresse. Veuillez réessayer.",
+  "meAudienceAlways": "Les entreprises dont vous faites partie voient toujours votre nom et votre photo. Ce choix concerne toutes les autres personnes.",
+  "@meAudienceAlways": {
+    "description": "Who sees me, at Name and photo: whom the choice does not concern"
+  },
   "meAvatarMenu": "Votre compte",
   "meCalendarAllBusinesses": "Toutes les entreprises",
   "@meCalendarAllBusinesses": {
@@ -17550,6 +17561,36 @@
   "meDemoSessionBadgeHint": "Vous explorez une entreprise de démonstration. Rien ici ne quitte cet appareil.",
   "meDockHello": "Salut {name}",
   "meDockHelloNoName": "Salut !",
+  "meEndBillingAction": "Mettre fin à cet accès",
+  "@meEndBillingAction": {
+    "description": "The act that ends an access to invoices"
+  },
+  "meEndBillingBody": "Vous ne lisez plus ces factures ici. L’entreprise les conserve et peut vous inviter à nouveau.",
+  "@meEndBillingBody": {
+    "description": "What ending an access to invoices does"
+  },
+  "meEndBillingDone": "Votre accès aux factures chez {name} a pris fin.",
+  "@meEndBillingDone": {
+    "description": "After ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meEndBillingFailed": "Impossible de mettre fin à l’accès aux factures. Veuillez réessayer.",
+  "@meEndBillingFailed": {
+    "description": "Ending an access to invoices failed"
+  },
+  "meEndBillingTitle": "Mettre fin à votre accès aux factures chez {name} ?",
+  "@meEndBillingTitle": {
+    "description": "The question before ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meFinanceGlanceOwed": "À payer :",
   "@meFinanceGlanceOwed": {
     "description": "The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)"
@@ -17614,6 +17655,10 @@
   "@meKnownBilling": {
     "description": "A capacity: reading the invoices made out to one of its customers"
   },
+  "meKnownChosenFor": "Vous avez choisi cette entreprise pour",
+  "@meKnownChosenFor": {
+    "description": "The detail of a business: the parts whose chosen places name it"
+  },
   "meKnownElsewhere": "Les autres installations que vous avez connectées répondent pour elles-mêmes : ce qu’une entreprise y sait de vous n’est pas connu ici.",
   "@meKnownElsewhere": {
     "description": "Shown when the person connected other installations"
@@ -17643,6 +17688,14 @@
   "@meKnownEndedNoDay": {
     "description": "A capacity that ended on a day the business did not record"
   },
+  "meKnownEndsHere": "Ce que vous arrêtez ici ne s’arrête que dans cette entreprise. Votre compte et les autres raisons pour lesquelles elle vous connaît restent inchangés.",
+  "@meKnownEndsHere": {
+    "description": "What an act in the detail of a business ends"
+  },
+  "meKnownEngagementEnds": "C’est l’entreprise qui met fin à cet engagement, pas vous.",
+  "@meKnownEngagementEnds": {
+    "description": "An engagement has no act for the person"
+  },
   "meKnownGuest": "Invité d’un cours",
   "@meKnownGuest": {
     "description": "A capacity: a guest of one of its classes"
@@ -17655,9 +17708,17 @@
   "@meKnownIntro": {
     "description": "What the list shows"
   },
+  "meKnownKeeps": "L’entreprise conserve ses factures et les autres documents qu’elle a l’obligation de garder.",
+  "@meKnownKeeps": {
+    "description": "Documents the business keeps by its own duty"
+  },
   "meKnownMember": "Membre",
   "@meKnownMember": {
     "description": "A capacity: a member of the business"
+  },
+  "meKnownNoCapacity": "Elle ne vous connaît actuellement à aucun titre.",
+  "@meKnownNoCapacity": {
+    "description": "The detail of a business that is no longer in the list"
   },
   "meKnownNoDay": "Le premier jour n’est pas enregistré",
   "@meKnownNoDay": {
@@ -17670,6 +17731,10 @@
   "meKnownNone": "Aucune entreprise de cette installation ne vous connaît encore.",
   "@meKnownNone": {
     "description": "The list is empty"
+  },
+  "meKnownOnTheWay": "Une demande envoyée à une entreprise d’une autre installation est encore en chemin. Rien de ce que vous arrêtez ici ne la retire.",
+  "@meKnownOnTheWay": {
+    "description": "A request to a business of another installation has no answer yet"
   },
   "meKnownOther": "Un autre titre",
   "@meKnownOther": {
@@ -17699,6 +17764,10 @@
   "meKnownRequest": "Demande à rejoindre",
   "@meKnownRequest": {
     "description": "A capacity: a request to join the business"
+  },
+  "meKnownRequestWaits": "Votre demande attend la réponse de l’entreprise.",
+  "@meKnownRequestWaits": {
+    "description": "A request to join has no act here"
   },
   "meKnownSince": "Depuis le {since}",
   "@meKnownSince": {
@@ -17822,6 +17891,51 @@
   "meNextNothingWeek": "Rien de réservé cette semaine.",
   "meNoSpaceBody": "Trouvez-en un près de chez vous, rejoignez-en un avec un code d'invitation ou créez le vôtre.",
   "meNoSpaceTitle": "Vous n'avez encore aucun lieu",
+  "meOpenInvoices": "{count, plural, =0{Aucune facture ouverte.} one{1 facture ouverte.} other{{count} factures ouvertes.}}",
+  "@meOpenInvoices": {
+    "description": "Before an act: the invoices still owed at the business",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meOpenInvoicesUnknown": "On ne sait pas si des factures y sont ouvertes.",
+  "@meOpenInvoicesUnknown": {
+    "description": "Before an act: the invoices could not be read"
+  },
+  "meOpenPlaces": "{count, plural, =0{Aucune place réservée jusqu’au {date}.} one{1 place réservée jusqu’au {date}.} other{{count} places réservées jusqu’au {date}.}}",
+  "@meOpenPlaces": {
+    "description": "Before an act: the booked places still to come at the business, up to a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesMore": "{count, plural, one{Au moins {count} place réservée jusqu’au {date}.} other{Au moins {count} places réservées jusqu’au {date}.}}",
+  "@meOpenPlacesMore": {
+    "description": "Before an act: the business holds more bookings than were read",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesUnknown": "On ne sait pas si vous y avez des places réservées.",
+  "@meOpenPlacesUnknown": {
+    "description": "Before an act: the bookings could not be read"
+  },
+  "meOpenStays": "Cela n’annule ni réservation ni facture : ce qui est ouvert le reste.",
+  "@meOpenStays": {
+    "description": "Before an act: it cancels neither bookings nor invoices"
+  },
   "meOverviewAttentionApplication": "Votre demande pour rejoindre {name} est en attente.",
   "meOverviewAttentionApplicationsUnavailable": "Vos demandes n'ont pas pu être lues.",
   "meOverviewAttentionConversation": "{count, plural, one{{count} message non lu} other{{count} messages non lus}}",
@@ -17890,6 +18004,35 @@
   "meTabMe": "Moi",
   "meTabSpacesShort": "Lieux",
   "meTabToday": "Aujourd'hui",
+  "meTakeOutAction": "Retirer",
+  "@meTakeOutAction": {
+    "description": "The act that takes a business out of the chosen places of a part"
+  },
+  "meTakeOutBody": "{name} ne fait alors plus partie des lieux que vous avez choisis pour cette partie.",
+  "@meTakeOutBody": {
+    "description": "What taking a business out does",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutLast": "C’est le seul lieu que vous avez choisi : ensuite, votre choix pour cette partie est « Personne ».",
+  "@meTakeOutLast": {
+    "description": "The business is the only chosen place of the part"
+  },
+  "meTakeOutTitle": "Retirer {name} de « {part} » ?",
+  "@meTakeOutTitle": {
+    "description": "The question before taking a business out of the chosen places of a part",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "part": {
+        "type": "String"
+      }
+    }
+  },
   "meTestBusiness": "Entreprise de test",
   "meTestBusinessHint": "Entreprise de test : réservations et factures d’essai",
   "meThreadShared": "En commun",
@@ -21715,6 +21858,7 @@
   "purchaseTaxNotApproved": "Le document n'est plus approuvé. Sa TVA n'a pas été enregistrée.",
   "purchaseTaxNotQualified": "TVA non qualifiée",
   "purchaseTaxState": "Indiquer la TVA déductible",
+  "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Non vérifié (classé avant les achats)",
   "purchasesAddBill": "Ajouter une facture fournisseur",
   "@purchasesAddBill": {
@@ -21749,7 +21893,6 @@
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
   },
-  "purchasesClaimHeldVariance": "Bloquée : diffère des marchandises acceptées ({expected} HT)",
   "purchasesClaimOpen": "Ouvert · {amount} restant",
   "@purchasesClaimOpen": {
     "description": "#2574 purchase payables",
@@ -21790,7 +21933,7 @@
       }
     }
   },
-  "purchasesCreditRefused": "Il n'a pas été appliqué. Un avoir s'applique à une facture approuvée du même fournisseur dont le reste dû est au moins égal, ou une autre personne doit l'appliquer.",
+  "purchasesCreditRefused": "Il n'a pas été appliqué. Un avoir s'applique à une facture approuvée du même fournisseur et reprend au plus ce qu'elle a facturé ; ou une autre personne doit l'appliquer.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
@@ -22077,11 +22220,13 @@
     "description": "#2574 supplier bills"
   },
   "purchasesReleaseAction": "Débloquer",
+  "purchasesReleaseOwe": "Débloquer et devoir {amount}",
   "purchasesReleaseReason": "Pourquoi elle peut être payée",
   "purchasesReleaseReasonNeeded": "Indiquez pourquoi la facture est débloquée",
   "purchasesReleaseRefused": "La facture n’a pas été débloquée",
   "purchasesReleaseSaved": "Débloquée : la facture peut être payée",
   "purchasesReleaseTitle": "Débloquer la facture bloquée",
+  "purchasesReleaseWhole": "Le montant entier de {amount} est alors dû au fournisseur.",
   "purchasesReleasedBecause": "Débloquée : {reason}",
   "purchasesReversalLine": "Annulation · {amount}",
   "@purchasesReversalLine": {
@@ -22195,7 +22340,7 @@
   "@purchasesTitle": {
     "description": "#2573 purchases"
   },
-  "purchasesToPayIntro": "Ce que l'espace doit encore pour les achats approuvés. La créance d'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu'une facture le reprend. L'enregistrement des paiements et des compensations viendra plus tard.",
+  "purchasesToPayIntro": "Ce que l'espace doit encore pour les achats approuvés. La créance d'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu'une facture le reprend.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },
@@ -22708,6 +22853,8 @@
   "refStatusPaid": "Payée",
   "refStatusRefunded": "Remboursée",
   "refTypeCreditNote": "Avoir",
+  "refusalAboveSupplierCredit": "C'est plus que ce que le fournisseur doit encore. Rien n'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.",
+  "refusalAboveWhatIsOwed": "C'est plus que ce qu'il reste à payer. Rien n'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.",
   "refusalAbsenceAsked": "D’autres jours sont déjà demandés. Attendez d’abord la réponse.",
   "refusalAbsenceAway": "Cette personne est absente à ce moment. Choisissez une autre heure ou une autre personne.",
   "refusalAbsenceBegun": "Cette absence a commencé. Terminez-la en signalant le retour.",
@@ -31635,6 +31782,16 @@
   "supplierCreditNoteUnreadable": "Saisissez un nombre, par exemple 5",
   "supplierCreditNoteWaits": "L'avoir est enregistré comme brouillon. Une autre personne qui approuve les dépenses doit l'imputer.",
   "supplierCreditNoteWaitsWho": "L'avoir est enregistré comme brouillon. Peut l'imputer : {who}.",
+  "supplierCreditOffer": "{supplier} vous doit {amount}",
+  "supplierCreditUse": "L'utiliser pour cette facture",
+  "supplierCreditUseAmount": "Montant à utiliser",
+  "supplierCreditUseFrom": "De l'avoir {reference}",
+  "supplierCreditUseHint": "Le fournisseur vous doit {amount}. Ce que vous utilisez ici règle cette facture sans paiement.",
+  "supplierCreditUseRefused": "L'avoir n'a pas été utilisé. Vérifiez le montant et réessayez ; un nouvel essai envoie la même demande.",
+  "supplierCreditUseThenOwes": "Il reste ensuite {amount} à payer sur cette facture",
+  "supplierCreditUseTitle": "Payer avec l'avoir du fournisseur",
+  "supplierCreditUsedOwes": "{amount} réglés par avoir. {supplier} vous doit encore {left}.",
+  "supplierCreditUsedUp": "{amount} réglés par avoir. Il ne reste rien de ce que {supplier} vous devait.",
   "supplierFieldEdited": "Modifié par vous",
   "@supplierFieldEdited": {
     "description": "#2863 supplier lookup"

@@ -124,6 +124,7 @@
   "user.money.guest-passes": "Sell and revoke a guest pass",
   "user.money.purchases": "The Purchases page and Add purchase / expense",
   "user.money.purchases.bills": "A supplier bill, from capture to approval",
+  "user.money.purchases.bill-state": "Where a supplier bill stands",
   "user.money.purchases.bill-form": "Fill in a supplier bill",
   "user.money.purchases.bill-draft": "Change a draft bill",
   "user.money.purchases.delivery": "Record a delivery",

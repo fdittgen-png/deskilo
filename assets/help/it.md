@@ -2226,6 +2226,7 @@ Vuole sapere quali attività la conoscono, a quale titolo e da quando, e quali p
 1. Apra [Io](app:/me?tab=me) e scorra fino a **Privacy**.
 2. Vada a **Attività che mi conoscono**. Ogni attività vi compare una volta, con ciò che lei è per essa: **Membro**, **Richiesta di adesione**, **Professionista**, **Accesso alle fatture** o **Ospite di un corso**.
 3. Tocchi un'attività. **Come la conosce** indica i giorni di ogni titolo, **Che cosa le arriva dal suo profilo** le parti che può leggere.
+4. Termini ciò che dipende da lei: **Lascia questo posto** per un'adesione, **Termina questo accesso** per un accesso alle fatture, **Togli** per una parte per cui ha scelto l'attività. La domanda indica i posti che ha prenotato lì e le fatture aperte, o dice che non si conoscono. Confermi.
 
 **Da sapere**
 
@@ -2235,6 +2236,10 @@ Vuole sapere quali attività la conoscono, a quale titolo e da quando, e quali p
 - Quando chiede di unirsi, l'attività vede il suo nome e la sua foto. Il suo indirizzo e-mail non accompagna la richiesta.
 - Una volta socio, tutti nello spazio vedono il suo nome e la sua foto. Il suo numero WhatsApp, il suo stato e quando è stato presente l'ultima volta seguono le sue scelte in **Chi mi vede**.
 - Gli amministratori che le fatturano o tengono il registro dei soci vedono ciò che serve per fatturarle: nome, società, indirizzo, telefono, e-mail, partita IVA, identificativo legale e lingua preferita. Il suo compleanno, se lo ha indicato, lo vede solo chi tiene il registro dei soci.
+- Terminare qualcosa non annulla né prenotazioni né fatture. Termina solo in questa attività: il suo account e gli altri titoli restano.
+- Una collaborazione la termina l'attività, non lei, ed è l'attività a rispondere a una richiesta di adesione. Il proprietario cede l'attività prima di uscire.
+- Tre cose sono distinte: un accesso che termina qui finisce subito; una richiesta a un'attività di un'altra installazione è in viaggio finché questa non risponde; e l'attività conserva le fatture e i documenti che ha il dovere di conservare.
+- Le attività di cui fa parte vedono sempre il suo nome e la sua foto. La scelta in **Nome e foto** vale per tutti gli altri.
 
 **Vedi anche:** [Scegliere chi mi vede](help:user.privacy.audiences)
 
@@ -2854,11 +2859,43 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 - Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
 - Su un lato di prova che non è mai stato reale, il proprietario approva e paga da solo la propria fattura, anche se un'altra persona potrebbe farlo. La pagina dice chi deciderebbe sul lato reale: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
+- Una parola dice a che punto è la fattura, sulla sua pagina e nella lista: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state).
 - Una fattura che addebita più della merce accettata è **In sospeso** una volta approvata. Quando il fornitore la corregge, tocchi **Registra la nota di credito** nella sua pagina: veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
-- Ogni documento mostra separatamente la sua approvazione, il suo saldo (**Non pagato**, **Saldato in parte**, **Saldato**, **Nulla di dovuto**) e il suo stato contabile.
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](help:user.money.purchases.to-pay) · [Saldi dei fornitori](help:user.money.suppliers.balance)
+
+### A che punto è una fattura fornitore
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole vedere a colpo d'occhio che cosa attende una fattura fornitore e fare il passo successivo.
+
+**Passaggi**
+
+1. Apra [Acquisti](app:/money/purchases) e tocchi **Acquisti**. La colonna **Stato** dice a che punto è ogni fattura; su un telefono lo stato è sulla scheda della fattura.
+2. Tocchi la fattura. La prima riga della sua pagina dice lo stesso stato, con il passo successivo sotto.
+3. Faccia ciò che lo stato richiede, come indica la tabella.
+
+| Stato | Che cosa significa | Che cosa fare |
+|---|---|---|
+| **Bozza** | La fattura non è ancora stata inviata. | Tocchi **Modifica** per correggerla, poi **Invia all'approvazione**. |
+| **In attesa di approvazione** | Decide un'altra persona. La pagina nomina chi può. | Chi può tocca **Approva** o **Rifiuta**. |
+| **In sospeso** | La fattura differisce dalla merce accettata, e nulla viene pagato finché Lei non decide. | Tocchi il pulsante che inizia con **Sbloccare e dovere** e indichi il motivo: è poi dovuto l'intero importo. Oppure tocchi **Registra la nota di credito**. |
+| **Da pagare** | Legge quanto resta e quando scade. | Tocchi **Registra pagamento**. |
+| **Pagata** | Non resta nulla. Legge il giorno dell'ultimo pagamento. | Nulla. |
+| **Saldata con nota di credito** | Non resta nulla, e una nota di credito ha saldato il resto. | Nulla. Ciò che il fornitore Le deve ancora può pagare la sua prossima fattura. |
+
+**Quando il fornitore Le deve denaro.** Una nota di credito può riprendere più di quanto restava della sua fattura. La prossima fattura di quel fornitore nello stato **Da pagare** lo dice, per esempio «Atelier Plume Le deve 97,59 €». Tocchi **Usarlo per questa fattura**, controlli l'importo e confermi. La pagina dice quanto resta poi da pagare e quanto il fornitore Le deve ancora.
+
+**Da sapere**
+
+- Nulla viene saldato prima della Sua conferma, e può usare anche solo una parte del credito. Di più crediti viene proposto prima il più vecchio, uno alla volta. Un credito paga fatture nella propria valuta.
+- Una fattura pagata in parte resta **Da pagare** e dice quanto resta.
+- Un credito usato per errore si riprende come un pagamento, con **Storna**.
+- Sbloccare una fattura richiede **Approvare le spese**, registrare una nota di credito **Registrare le fatture dei fornitori**, e pagare o usare un credito **Registrare i pagamenti ai soci**.
+
+**Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills) · [Ciò che lo spazio deve: Da pagare](help:user.money.purchases.to-pay)
 
 ### Compilare una fattura fornitore
 
@@ -3003,7 +3040,7 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
 - Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
-- Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche bloccata o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore. La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
+- Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
 - Nelle impostazioni dello spazio, **Pagamenti registrati da una seconda persona a partire da (unità monetarie)** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
 - Registrare un pagamento richiede **Registrare i pagamenti ai soci**; una compensazione richiede **Emettere fatture e riconciliare pagamenti**.
 

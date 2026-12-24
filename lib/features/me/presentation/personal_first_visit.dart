@@ -17,7 +17,6 @@ import '../../../core/theme/personal_theme.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/filled_field.dart';
-import '../../../core/ui/kit/kit_card.dart';
 import '../../../core/ui/kit/status_chip.dart';
 import '../../../core/ui/kit/tile_row.dart';
 import '../../../l10n/app_localizations.dart';
@@ -32,6 +31,7 @@ import '../domain/greeting.dart';
 import '../domain/my_spaces.dart';
 import '../domain/personal_workspace_refs.dart';
 import '../providers/me_providers.dart';
+import 'kit/me_card.dart';
 import 'me_shell.dart';
 import 'personal_overview_attention.dart';
 
@@ -157,12 +157,12 @@ class _FirstStepsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final tokens = PersonalTheme.of(context);
-    return KitCard(
+    return MeCard(
       key: const ValueKey('me-getting-started'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          KitLabel(l10n.meStartedTitle),
+          MeCardLabel(l10n.meStartedTitle),
           const SizedBox(height: AppSpacing.xs),
           for (final row in startedRows(facts))
             TileRow(
@@ -223,7 +223,7 @@ class FirstStepsRow extends StatelessWidget {
     final left = rows.where((r) => r.state != StartedState.done).toList();
     final next = rows.firstWhere((r) => r.state == StartedState.next).step;
     final text = l10n.meStartedLeft(left.length, _stepLabel(l10n, next));
-    return KitCard(
+    return MeCard(
       key: const ValueKey('me-first-steps-row'),
       child: TileRow(
         key: const ValueKey('me-first-steps-open'),
@@ -296,9 +296,9 @@ class _FirstVisitState extends ConsumerState<PersonalFirstVisit> {
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
-        KitCard(
+        MeCard(
           key: const ValueKey('me-first-visit-hero'),
-          tone: KitCardTone.hero,
+          hero: true,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -337,7 +337,7 @@ class _FirstVisitState extends ConsumerState<PersonalFirstVisit> {
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        KitCard(
+        MeCard(
           child: TileRow(
             key: const ValueKey('me-first-visit-invitation'),
             title: l10n.meInvitationTitle,

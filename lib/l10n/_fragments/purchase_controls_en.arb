@@ -7,15 +7,6 @@
   "@purchaseOrderReceiveRejectionReasonNeeded": {
     "description": "#4968 purchase controls"
   },
-  "purchasesClaimHeldVariance": "Held: differs from the goods accepted ({expected} before VAT)",
-  "@purchasesClaimHeldVariance": {
-    "description": "#4968 purchase controls",
-    "placeholders": {
-      "expected": {
-        "type": "String"
-      }
-    }
-  },
   "purchasesReleaseAction": "Release",
   "@purchasesReleaseAction": {
     "description": "#4968 purchase controls"

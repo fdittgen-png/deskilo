@@ -2226,6 +2226,7 @@ You want to know which businesses know you, in what capacity and since when, and
 1. Open [Me](app:/me?tab=me) and scroll to **Privacy**.
 2. Go to **Businesses that know me**. Each business stands there once, with what you are to it: **Member**, **Asked to join**, **Practitioner**, **Invoice access** or **Class guest**.
 3. Tap a business. **How it knows you** gives the days of each capacity, **What reaches it from your profile** the parts it can read.
+4. End what is yours to end: **Leave this place** at a membership, **End this access** at an invoice access, **Take out** at a part for which you chose the business. The question names the places you booked there and the open invoices, or says that they are not known. Confirm.
 
 **Good to know**
 
@@ -2235,6 +2236,10 @@ You want to know which businesses know you, in what capacity and since when, and
 - When you ask to join, the business sees your name and photo. Your e-mail address is not shown with a request.
 - Once you are a member, everyone in the space sees your name and photo. Your WhatsApp number, your status and when you were last seen follow your choices in **Who sees me**.
 - The administrators who invoice you or keep the member records see the details they need to invoice you: name, company, address, phone, e-mail, VAT number, legal id and preferred language. Your birthday, if you gave it, is seen only by those who keep the member records.
+- Ending something cancels no booking and no invoice. It ends at this business only: your account and the other capacities stay.
+- The business ends an engagement, not you, and it answers a request to join. The owner hands the business over before leaving.
+- Three things are separate: an access you end here ends at once; a request to a business of another installation is still on its way until it answers; and the business keeps the invoices and documents it has a duty to keep.
+- The businesses you belong to always see your name and photo. The choice at **Name and photo** is for everybody else.
 
 **See also:** [Choose who sees me](help:user.privacy.audiences)
 
@@ -2854,11 +2859,43 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 - If nobody else can decide, you do: the button says **Approve (you are the only one who can)**. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under **Decided by the only person who could**, and under **Events**. As soon as a second person can decide, the next bill of yours waits for them.
 - On a test side that was never live, the owner approves and pays their own bill alone, even when somebody else could. The page says who would decide on the live side: see [What a test space is for](help:user.advanced.test-space).
 - **Allow yourself up to an amount** on a waiting bill opens the setting **Amount below which one person may decide their own bills and reimbursements (currency units)**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
+- One word says where the bill stands, on its page and in the list: see [Where a supplier bill stands](help:user.money.purchases.bill-state).
 - A bill that charges more than the goods you accepted is **On hold** once it is approved. When the supplier corrects it, tap **Record the credit note** on its page: see [Record a supplier's credit note](help:user.money.purchases.credit-note).
-- Each document shows its approval, its settlement (**Unpaid**, **Partly settled**, **Settled**, **Nothing owed**) and its accounting state apart.
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
 
 **See also:** [What the space owes: To pay](help:user.money.purchases.to-pay) · [Supplier balances](help:user.money.suppliers.balance)
+
+### Where a supplier bill stands
+
+**Audience:** Administrator · Owner
+
+You want to see at a glance what a supplier bill waits for, and take the next step.
+
+**Steps**
+
+1. Open [Purchases](app:/money/purchases) and tap **Purchases**. The column **State** says where each bill stands; on a phone the state is on the bill's card.
+2. Tap the bill. The first line of its page says the same state, with the next step under it.
+3. Do what the state asks for, as the table says.
+
+| State | What it means | What to do |
+|---|---|---|
+| **Draft** | The bill is not sent yet. | Tap **Edit** to correct it, then **Send for approval**. |
+| **Awaiting approval** | Another person decides. The page names who can. | Whoever can taps **Approve** or **Reject**. |
+| **On hold** | The bill differs from the goods accepted, and nothing is paid until you decide. | Tap the button that starts with **Release and owe** and give the reason: the whole amount is then owed. Or tap **Record the credit note**. |
+| **To pay** | You read what is left and when it is due. | Tap **Record payment**. |
+| **Paid** | Nothing is left. You read the day of the last payment. | Nothing. |
+| **Settled by credit** | Nothing is left, and a credit note took the last of it. | Nothing. What the supplier still owes you can pay their next bill. |
+
+**When the supplier owes you money.** A credit note can take back more than was left of its bill. The next bill of that supplier **To pay** then says it, for example "Atelier Plume owes you €97.59". Tap **Use it for this bill**, check the amount and confirm. The page says what the bill then owes, and what the supplier still owes you.
+
+**Good to know**
+
+- Nothing is settled before you confirm, and you can use a part of the credit only. Of several credits the oldest is offered first, one at a time. A credit pays bills in its own currency.
+- A partly paid bill stays **To pay** and says what is left.
+- A credit used by mistake is taken back like a payment, with **Reverse**.
+- Releasing a bill needs **Approve expenses**, recording a credit note **Capture supplier bills**, and paying or using a credit **Record payments to members**.
+
+**See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills) · [What the space owes: To pay](help:user.money.purchases.to-pay)
 
 ### Fill in a supplier bill
 
@@ -3003,7 +3040,7 @@ You want to see what the space still owes, and record what was paid.
 - Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.
 - A wrong payment is never deleted. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed.
 - An offset keeps the invoice's sales and VAT; only its payment is explained.
-- A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you. Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below **Amount below which one person may decide their own bills and reimbursements (currency units)**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
+- A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you: see [Where a supplier bill stands](help:user.money.purchases.bill-state). Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below **Amount below which one person may decide their own bills and reimbursements (currency units)**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
 - In the workspace settings, **Payments a second person records from (currency units)** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
 - Recording a payment needs **Record payments to members**; an offset needs **Issue invoices & match payments**.
 
