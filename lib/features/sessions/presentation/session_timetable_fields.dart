@@ -17,14 +17,21 @@ import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/field_pair.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
+import '../../profile/providers/profile_providers.dart' show myProfileProvider;
+import '../../workspace/providers/workspace_providers.dart' show myMemberProvider;
+import '../domain/first_class.dart';
 import '../domain/session_leaders.dart';
 import '../domain/session_timetable.dart';
 import '../providers/session_providers.dart';
+import 'class_rows.dart' show noRoomRow;
 import 'session_leaders_field.dart';
 import 'session_teacher_name_ask.dart';
 import 'session_timetable_course_fields.dart';
+import 'session_timetable_day_field.dart';
+import 'session_timetable_new_class.dart';
 import 'session_timetable_sheet_draft.dart';
 
 export 'session_timetable_sheet_draft.dart';
@@ -73,17 +80,57 @@ class _WhoAndWhere extends ConsumerWidget {
   /// not give the new class is unchosen; the organisers stay.
   void _pick(ServiceItem s, List<ServiceItem> services, List<SessionPractitioner> practitioners) {
     final before = services.where((x) => x.id == f.draft.serviceId).firstOrNull;
+    final wasNew = f.draft.makesClass;
     void propose(String key, int? previous, int? next) {
       final text = f.fields.text(key);
       if (next != null && (text.isEmpty || text == '$previous')) f.fields[key].text = '$next';
     }
 
-    propose('entryDuration', before?.durationMinutes, s.durationMinutes);
-    propose('entryCapacity', before?.session.usualCapacity, s.session.usualCapacity);
+    propose('entryDuration', wasNew ? NewClassDefaults.durationMinutes : before?.durationMinutes, s.durationMinutes);
+    propose('entryCapacity', wasNew ? f.draft.placesProposed : before?.session.usualCapacity, s.session.usualCapacity);
     f.draft
       ..serviceId = s.id
       ..roomNeeded = s.session.delivery != ServiceDelivery.online;
     f.draft.leaders = f.draft.leaders.forService(s.id, practitioners);
+  }
+
+  /// Once for a new entry: where the business has one class, one teacher or one room it is chosen, and where it has none,
+  /// the new class, the person themselves and "No room yet" are. After the frame, since it writes into the fields.
+  void _preselect(
+    BuildContext context,
+    List<ServiceItem> services,
+    List<SessionPractitioner> practitioners,
+    List<SessionRoom> rooms,
+  ) {
+    final makes = f.draft.newClass != null;
+    if (f.draft.heldId != null || f.draft.preselected || !makes && services.isEmpty) return;
+    f.draft.preselected = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!context.mounted) return;
+      final teachers = practitioners.where((p) => !p.retired).toList();
+      final places = rooms.where((r) => !r.retired).toList();
+      if (services.isEmpty) {
+        f.draft.chooseNewClass(f.fields);
+      } else if (services.length == 1) {
+        _pick(services.single, services, teachers);
+      }
+      if (f.draft.leaders.isEmpty && (teachers.length == 1 || makes && teachers.isEmpty)) {
+        f.draft.practitionerId = teachers.firstOrNull?.id ?? callerAsTeacher;
+      }
+      if (f.draft.roomChoice.isEmpty && places.length < 2) f.draft.roomChoice = places.firstOrNull?.id ?? noRoomRow;
+      f.draft.proposePlaces(f.fields, rooms);
+      f.refresh();
+    });
+  }
+
+  /// The person filling in the form as a teacher to choose, where no practitioner is linked to them; without their name
+  /// while none may be shown. The server finds one they wrote down under their own name.
+  String? _me(BuildContext context, WidgetRef ref, List<SessionPractitioner> practitioners) {
+    final member = ref.watch(myMemberProvider).value;
+    final name = ref.watch(myProfileProvider).value?.displayName.trim() ?? '';
+    if (practitioners.any((p) => !p.retired && p.memberId != null && p.memberId == member?.id)) return null;
+    final l10n = context.l10n;
+    return name.isEmpty || !ref.watch(keepsShownPeopleProvider) ? l10n.sessionTeacherYouAlone : l10n.sessionTeacherYou(name);
   }
 
   /// A held entry's leaders are read first: the sheet never offers, or saves, less than the entry has.
@@ -118,20 +165,72 @@ class _WhoAndWhere extends ConsumerWidget {
             value: ref.watch(sessionRoomsProvider(f.workspaceId)),
             onRetry: () => ref.invalidate(sessionRoomsProvider(f.workspaceId)),
             data: (roomList) =>
-                _choices(context, serviceList, practitionerList, roomList),
+                _choices(context, ref, serviceList, practitionerList, roomList),
           ),
         ),
       );
 
+  /// The classes to choose from, and "New class" where the form can make one.
+  Widget _service(BuildContext context, List<ServiceItem> services, List<SessionPractitioner> asRead, List<SessionRoom> rooms) {
+    final l10n = context.l10n, draft = f.draft;
+    return _ChipGroup(
+      key: const ValueKey('session-timetable-service-group'),
+      title: lexiconText(context, key: 'sessionTimetableService', fallback: l10n.sessionTimetableService),
+      fieldKey: 'service',
+      choices: {
+        for (final s in services) s.id: s.name,
+        if (draft.heldId == null && draft.newClass != null) newClassId: l10n.sessionClassNew,
+      },
+      selected: draft.serviceId,
+      onSelected: (id) => id == newClassId
+          ? (f.draft..chooseNewClass(f.fields)).proposePlaces(f.fields, rooms)
+          : _pick(
+              services.firstWhere((s) => s.id == id),
+              services,
+              draft.heldId != null || draft.newClass == null
+                  ? asRead
+                  : teachersOffered(asRead, serviceId: id, me: ''),
+            ),
+      refresh: f.refresh,
+    );
+  }
+
+  /// The rooms in use and "No room yet".
+  Widget _room(AppLocalizations l10n, List<SessionRoom> rooms) {
+    final draft = f.draft;
+    return _ChipGroup(
+      key: const ValueKey('session-timetable-room-group'),
+      title: l10n.sessionTimetableRoom,
+      fieldKey: 'room',
+      choices: {
+        for (final r in rooms)
+          if (!r.retired || r.id == draft.roomId) r.id: r.name,
+        noRoomRow: l10n.sessionNoRoomYet,
+      },
+      selected: draft.roomChoice,
+      onSelected: (id) => (draft..roomChoice = id).proposePlaces(f.fields, rooms),
+      refresh: f.refresh,
+    );
+  }
+
   Widget _choices(
     BuildContext context,
+    WidgetRef ref,
     List<ServiceItem> all,
-    List<SessionPractitioner> practitioners,
+    List<SessionPractitioner> asRead,
     List<SessionRoom> rooms,
   ) {
     final l10n = context.l10n;
     final draft = f.draft;
     final services = _classes(all, draft.serviceId);
+    _preselect(context, services, asRead, rooms);
+    draft.asRead = asRead;
+    if (services.isEmpty && draft.newClass == null) {
+      return Text(l10n.sessionTimetableNoClasses, key: const ValueKey('session-timetable-no-classes'));
+    }
+    final practitioners = draft.heldId != null || draft.newClass == null
+        ? asRead
+        : teachersOffered(asRead, serviceId: draft.serviceId, me: _me(context, ref, asRead));
     // #4804 -- the room's capacity, which the places may not pass
     draft.roomCapacity = rooms.where((r) => r.id == draft.roomId).firstOrNull?.capacity;
     draft.practitioners = practitioners;
@@ -142,27 +241,18 @@ class _WhoAndWhere extends ConsumerWidget {
         if ((!p.retired && (draft.serviceId.isEmpty || p.serviceIds.contains(draft.serviceId))) || p.id == draft.practitionerId) p,
     ];
     final chosen = giving.where((p) => p.id == draft.practitionerId).firstOrNull;
-    final outside = chosen != null &&
+    // nobody without hours of their own is outside them
+    final outside = chosen != null && chosen.hours.isNotEmpty &&
         !weeklyHoursHold(chosen.hours, weekday: draft.weekday, startMinute: draft.startMinute,
             durationMinutes: int.tryParse(f.fields.text('entryDuration')) ?? 0);
-    if (services.isEmpty) {
-      return Text(
-        l10n.sessionTimetableNoClasses,
-        key: const ValueKey('session-timetable-no-classes'),
-      );
-    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _ChipGroup(
-          key: const ValueKey('session-timetable-service-group'),
-          title: lexiconText(context, key: 'sessionTimetableService', fallback: l10n.sessionTimetableService),
-          fieldKey: 'service',
-          choices: {for (final s in services) s.id: s.name},
-          selected: draft.serviceId,
-          onSelected: (id) => _pick(services.firstWhere((s) => s.id == id), services, practitioners),
-          refresh: f.refresh,
-        ),
+        _service(context, services, asRead, rooms),
+        if (draft.makesClass) ...[
+          const FormGap(),
+          NewClassFields(key: const ValueKey('session-timetable-new-class'), draft: draft.newClass!, fields: f.fields),
+        ],
         if (draft.course.given) TimetableCourseFields(draft: draft.course, fields: f.fields),
         const FormGap(),
         if (draft.severalLead)
@@ -194,21 +284,7 @@ class _WhoAndWhere extends ConsumerWidget {
         else if (outside)
           Text(l10n.sessionTimetableOutsideHours(chosen.displayName), key: const ValueKey('session-timetable-outside-hours')),
         SessionTeacherNameAsk(workspaceId: f.workspaceId, practitioner: chosen),
-        if (draft.roomNeeded) ...[
-          const FormGap(),
-          _ChipGroup(
-            key: const ValueKey('session-timetable-room-group'),
-            title: l10n.sessionTimetableRoom,
-            fieldKey: 'room',
-            choices: {
-              for (final r in rooms)
-                if (!r.retired || r.id == draft.roomId) r.id: r.name,
-            },
-            selected: draft.roomId ?? '',
-            onSelected: (id) => draft.roomId = id,
-            refresh: f.refresh,
-          ),
-        ],
+        if (draft.roomNeeded) ...[const FormGap(), _room(l10n, rooms)],
       ],
     );
   }
@@ -281,56 +357,10 @@ class _WhenAndHow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const FormGap(),
-        Text(
-          l10n.sessionTimetableWeekday,
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
-        AppChoiceChips<int>(
-          key: const ValueKey('session-timetable-days'),
-          choices: [
-            for (final d in days)
-              AppChoice(
-                value: d.weekday,
-                label: d.name,
-                key: ValueKey('session-timetable-day-${d.weekday}'),
-              ),
-          ],
-          selected: draft.weekday,
-          onSelected: (d) {
-            draft.weekday = d;
-            refresh();
-          },
-        ),
+        TimetableDayField(draft: draft, days: days, refresh: refresh),
         const FormGap(),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: TextButton.icon(
-            key: const ValueKey('session-timetable-starts'),
-            icon: const Icon(Icons.schedule_outlined),
-            label: Text(
-              l10n.sessionTimetableStarts(
-                MaterialLocalizations.of(context).formatTimeOfDay(
-                  TimeOfDay(
-                    hour: draft.startMinute ~/ 60,
-                    minute: draft.startMinute % 60,
-                  ),
-                ),
-              ),
-            ),
-            onPressed: () async {
-              final picked = await showAppTimePicker(
-                context: context,
-                initialTime: TimeOfDay(
-                  hour: draft.startMinute ~/ 60,
-                  minute: draft.startMinute % 60,
-                ),
-              );
-              if (picked == null) return;
-              draft.startMinute = picked.hour * 60 + picked.minute;
-              refresh();
-            },
-          ),
-        ),
+        _StartTimeField(draft: draft, refresh: refresh),
+        const FormGap(),
         FieldPair(
           labels: (l10n.sessionTimetableDuration, l10n.sessionTimetableCapacity),
           first: AppTextField(
@@ -346,6 +376,7 @@ class _WhenAndHow extends StatelessWidget {
             controller: fields['entryCapacity'],
             fieldKey: 'entryCapacity',
             label: l10n.sessionTimetableCapacity,
+            onChanged: (text) => draft.placesTyped = text.isNotEmpty,
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           ),
@@ -370,10 +401,66 @@ class _WhenAndHow extends StatelessWidget {
           ),
         ),
         const FormGap(),
-        Text(
-          l10n.sessionTimetableClockChange,
-          style: Theme.of(context).textTheme.titleSmall,
+        _MoreFields(draft: draft, refresh: refresh),
+      ],
+    );
+  }
+}
+
+/// The time the class starts at, as a field with its label; a tap opens the clock.
+class _StartTimeField extends StatelessWidget {
+  const _StartTimeField({required this.draft, required this.refresh});
+
+  final TimetableSheetDraft draft;
+  final VoidCallback refresh;
+
+  /// Asks for the time and takes what was picked.
+  Future<void> _pick(BuildContext context, TimeOfDay now) async {
+    final picked = await showAppTimePicker(context: context, initialTime: now);
+    if (picked == null) return;
+    draft.startMinute = picked.hour * 60 + picked.minute;
+    refresh();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final now = TimeOfDay(hour: draft.startMinute ~/ 60, minute: draft.startMinute % 60);
+    return Semantics(
+      button: true,
+      child: InkWell(
+        key: const ValueKey('session-timetable-starts'),
+        onTap: () => _pick(context, now),
+        child: InputDecorator(
+          decoration: InputDecoration(
+            labelText: context.l10n.sessionTimetableStartTime,
+            suffixIcon: const Icon(Icons.schedule_outlined),
+          ),
+          child: Text(MaterialLocalizations.of(context).formatTimeOfDay(now)),
         ),
+      ),
+    );
+  }
+}
+
+/// What is rarely needed, closed until it is asked for: what the class does on a day the clock changes. Open from the start
+/// where an entry holds another answer than the usual one, so that it is seen.
+class _MoreFields extends StatelessWidget {
+  const _MoreFields({required this.draft, required this.refresh});
+
+  final TimetableSheetDraft draft;
+  final VoidCallback refresh;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return ExpansionTile(
+      key: const ValueKey('session-timetable-more'),
+      title: Text(l10n.featureMore),
+      tilePadding: EdgeInsets.zero,
+      initiallyExpanded: draft.dstPolicy != DstPolicy.earlier,
+      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.sessionTimetableClockChange, style: Theme.of(context).textTheme.titleSmall),
         AppChoiceChips<DstPolicy>(
           key: const ValueKey('session-timetable-dst'),
           choices: [

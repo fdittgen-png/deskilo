@@ -155,12 +155,10 @@ Future<(_Refusing, ({String course, String yoga}))> _pump(
   return (timetable, ids);
 }
 
-/// Opens the sheet of a new entry and chooses the course, Ana and the room.
+/// Opens the sheet of a new entry and chooses the course; Ana and the room, each the only one, are chosen already.
 Future<void> _new(WidgetTester tester, String course) async {
   await pressBoardTool(tester, 'new');
   await _tap(tester, 'service-$course');
-  await _tap(tester, 'practitioner-ana');
-  await _tap(tester, 'room-room-1');
 }
 
 void main() {
@@ -181,8 +179,6 @@ void main() {
         findsOneWidget,
         reason: 'the helper names what an empty price stands for',
       );
-      await _tap(tester, 'practitioner-ana');
-      await _tap(tester, 'room-room-1');
       await _tap(tester, 'day-2');
       await tester.enterText(_text('course-title'), '  Breathing in winter ');
       await tester.enterText(_text('course-occurrences'), '6');

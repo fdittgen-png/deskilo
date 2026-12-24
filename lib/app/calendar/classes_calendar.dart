@@ -21,6 +21,8 @@ import '../../core/ui/board/board_file.dart';
 import '../../core/ui/board/board_filters.dart';
 import '../../core/ui/board/board_tools.dart';
 import '../../core/ui/board/board_zones.dart' show BoardDay;
+import '../../features/money/domain/service_item.dart' show onlineServiceIds;
+import '../../features/money/providers/money_providers.dart' show allServicesProvider;
 import '../../features/sessions/domain/class_calendar_file.dart' show classUid;
 import '../../features/sessions/domain/class_plan.dart' show ClassAhead;
 import '../../features/sessions/domain/session_change_set.dart';
@@ -191,6 +193,7 @@ class _ClassesCalendarState extends ConsumerState<ClassesCalendar> {
     now: _now,
     timetable: plan.ground.facts.entries,
     editable: plan.editable,
+    onlineServices: onlineServiceIds(ref.watch(allServicesProvider).value ?? const []), // empty-ok: said once it is read
   );
 
   /// [classes] and what else takes a room, as far as the filter keeps them.

@@ -5110,7 +5110,7 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 **Passaggi**
 
 1. Apri **Dati anagrafici** e tocca **Orario**.
-2. Tocca **Aggiungi una lezione alla settimana**, scegli la **Lezione**, gli **Insegnanti e organizzatori** (o il **Professionista**, quando una sola persona guida ogni lezione), la **Sala** e il **Giorno**, e l'ora.
+2. Tocca **Aggiungi una lezione alla settimana**, scegli la **Lezione** o **Nuova lezione** (vedi [La prima lezione](help:user.sessions.timetable.first)), gli **Insegnanti e organizzatori** (o il **Professionista**, quando una sola persona guida ogni lezione), la **Sala** o **Ancora senza sala**, e il **Giorno**. Imposta l'**Ora di inizio**.
 3. Controlla **Durata in minuti** e **Posti** (presi dalla lezione) e il **Primo giorno**, poi salva: la pagina dice quante sessioni sono state create.
 
 **Da sapere**
@@ -5120,11 +5120,27 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 - Nessuna sessione si crea in un giorno di chiusura o festivo; una lezione del sabato o della domenica si crea come le altre.
 - Tocca la riga in alto che dice con quante settimane di anticipo, poi **Settimane di anticipo**, per cambiare con quante settimane di anticipo si creano le sessioni; ogni ora si aggiungono le successive.
 - Un professionista o una sala già occupati a quell'ora vengono rifiutati, e il messaggio dice il giorno.
-- **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
+- Sotto **Altro**, **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
 - Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è. **Ritirati** elenca queste lezioni, per ripristinarle.
 - Quando pianifica una lezione che tiene Lei e non ha ancora accettato di essere mostrato, il modulo della lezione lo chiede una volta: **Mostrare il mio nome ai clienti**. Solo Lei può accettare.
 
 **Vedi anche:** [Pianificare le lezioni nel Calendario](help:user.sessions.planner) · [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
+
+#### La prima lezione
+
+Uno studio che non ha ancora lezioni, insegnanti o sale mette la sua prima lezione nell'orario con un solo modulo.
+
+1. In **Orario** tocchi **Aggiungi una lezione alla settimana**. **Nuova lezione**, **Lei** e **Ancora senza sala** sono già scelti.
+2. Compili il **Nome della lezione** e il suo **Prezzo**. Sotto il prezzo sta quanto paga un cliente.
+3. Tocchi ogni **Giorno** in cui si tiene la lezione e imposti l'**Ora di inizio**.
+4. Controlli **Durata in minuti** (60) e **Posti** (12, o quanti ne contiene la sala se sono meno), poi tocchi **Salva**.
+
+- Più giorni si salvano in una volta, tutti alla stessa ora. Poi ogni giorno sta da solo nell'orario: lo apra per modificare solo quel giorno.
+- La lezione fa allora parte dei Suoi **Servizi**, e chi la tiene dei Suoi **Professionisti**. **Lei** collega il Suo account; i clienti leggono il Suo nome solo quando Lei accetta.
+- Con **Ancora senza sala** la lezione si può prenotare: l'orario e il Calendario lo dicono, e i clienti non leggono alcun luogo. La apra più tardi e scelga la **Sala**.
+- Se un giorno non si può salvare, perché l'insegnante o la sala è già occupata, non si salva nulla e il modulo conserva ciò che ha scritto.
+
+**Vedi anche:** [Offerto come sessione](help:user.money.services.session) · [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
 
 #### Un corso nell'orario
 

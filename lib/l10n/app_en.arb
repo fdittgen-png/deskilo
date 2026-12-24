@@ -57697,6 +57697,22 @@
   "@refusalChoiceInUse": {
     "description": "#4498 a choice an answer holds"
   },
+  "refusalClassMalformed": "The class could not be read. Reload the app and save again.",
+  "@refusalClassMalformed": {
+    "description": "The server could not read the class"
+  },
+  "refusalClassOwnNameMissing": "Your account has no name yet. Enter it in your profile, then save again.",
+  "@refusalClassOwnNameMissing": {
+    "description": "The account of the person who would give the class has no name"
+  },
+  "refusalClassTeacherUnknown": "This person no longer gives classes here. Choose somebody else.",
+  "@refusalClassTeacherUnknown": {
+    "description": "The server does not know who should give the class"
+  },
+  "refusalClassWeekdays": "Choose each day of the week once.",
+  "@refusalClassWeekdays": {
+    "description": "The server refused the days of a class"
+  },
   "refusalCounterCashEntry": "This cash entry is not accepted: the reason is not on the list, the amount is above the limit for you, or the counts do not add up.",
   "@refusalCounterCashEntry": {
     "description": "#4367 setting label/hint or refusal"
@@ -65093,6 +65109,14 @@
   "@sessionBusinessCancelUnreadable": {
     "description": "the business's cancel sheet: what it offers could not be read"
   },
+  "sessionClassName": "Name of the class",
+  "@sessionClassName": {
+    "description": "The name of the class that is made"
+  },
+  "sessionClassNew": "New class",
+  "@sessionClassNew": {
+    "description": "The choice that opens the fields of a class to be made with its first weekly time"
+  },
   "sessionClientChange": "Change",
   "@sessionClientChange": {
     "description": "#3635 #4356 the client picker: choose another client"
@@ -66218,6 +66242,10 @@
   "sessionNameRequired": "Give it a name.",
   "@sessionNameRequired": {
     "description": "#3630 the rooms and practitioners editors: sessionNameRequired"
+  },
+  "sessionNoRoomYet": "No room yet",
+  "@sessionNoRoomYet": {
+    "description": "What the board, the calendar and the form say of a class on site that has no room"
   },
   "sessionNoteEdit": "Edit the note",
   "@sessionNoteEdit": {
@@ -67986,6 +68014,19 @@
   "@sessionTeacherShowNameNote": {
     "description": "under \"Show my name to clients\" in the class form"
   },
+  "sessionTeacherYou": "You ({name})",
+  "@sessionTeacherYou": {
+    "description": "Who gives the class: the person filling in the form, by name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTeacherYouAlone": "You",
+  "@sessionTeacherYouAlone": {
+    "description": "Who gives the class: the person filling in the form, while no name may be shown"
+  },
   "sessionTimetableAdd": "Add a class to the week",
   "@sessionTimetableAdd": {
     "description": "#3631 the timetable: sessionTimetableAdd"
@@ -68024,6 +68065,10 @@
         "type": "String"
       }
     }
+  },
+  "sessionTimetableChooseDay": "Choose at least one day.",
+  "@sessionTimetableChooseDay": {
+    "description": "A new class with no day of the week chosen"
   },
   "sessionTimetableChoosePractitioner": "Choose a practitioner.",
   "@sessionTimetableChoosePractitioner": {
@@ -68155,6 +68200,10 @@
         "type": "String"
       }
     }
+  },
+  "sessionTimetableStartTime": "Start time",
+  "@sessionTimetableStartTime": {
+    "description": "the timetable's form: the label of the field with the time a class starts at"
   },
   "sessionTimetableStarts": "Starts at {time}",
   "@sessionTimetableStarts": {
