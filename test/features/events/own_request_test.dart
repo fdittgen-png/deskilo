@@ -112,6 +112,7 @@ Future<(_Events, FakeWorkspaceRepository)> _pump(
   int required = 1,
   DemoMoney? money,
   _Events? repository,
+  bool testSide = false,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -119,6 +120,7 @@ Future<(_Events, FakeWorkspaceRepository)> _pump(
   final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: const {'memberPage': false})
     ..memberNames = {'member-1': 'Flo', 'member-2': 'Ana', 'member-3': 'Bo'}
     ..otherMembers.addAll([_member('member-3'), ...others]);
+  if (testSide) workspace.workspaces[0] = workspace.workspaces[0].copyWith(environment: 'dev');
   final roles = FakeWorkspaceRoles();
   final events = (repository ?? _Events())
     ..events.add(_deal())
@@ -215,6 +217,22 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('on the test side the owner decides their own beside another owner, and the record says where', (tester) async {
+    final (events, _) = await _pump(
+      tester,
+      const Size(390, 844),
+      others: [_member('member-2', owner: true)],
+      testSide: true,
+    );
+    await _openAlerts(tester);
+    expect(_says('On the live side another person decides: Ana'), findsOneWidget);
+    expect(_says('Waiting for'), findsNothing);
+    await _tap(tester, _accept);
+    expect(events.events.first.status, EventStatus.confirmed);
+    expect(find.textContaining('decided alone on the test side: Own request accepted'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('What needs you lists the own request only while nobody else can decide it', (tester) async {
     final (_, workspace) = await _pump(tester, _sizes.first);

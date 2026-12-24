@@ -48,8 +48,9 @@ class MeCalendarChip extends ConsumerWidget {
     final site = meCalendarSiteTimeText(l10n, format, item, ref.watch(meCalendarZonesProvider));
     // #5224 -- two dates at one hour are told apart by their business; one on another clock says its time there
     final line = [
-      format.time(item.at),
+      meCalendarTimeOf(l10n, format, item),
       meCalendarTitleOf(l10n, item),
+      if (item.role != null) '· ${meCalendarItemKind(l10n, item)}',
       if (item.business.isNotEmpty) '· ${item.business}',
       if (site != null) '($site)',
     ].join(' ');

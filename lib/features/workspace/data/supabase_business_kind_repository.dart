@@ -67,6 +67,7 @@ class SupabaseBusinessKindRepository implements BusinessKindRepository {
     required ReviewedKind reviewed,
     required Map<String, bool> flags,
     required Map<String, bool> expected,
+    String? shopType,
   }) async {
     try {
       final answer = await _client.rpc<Object?>(
@@ -80,6 +81,7 @@ class SupabaseBusinessKindRepository implements BusinessKindRepository {
           'p_reviewed_digest': reviewed.digest,
           'p_flags': flags,
           'p_expected': expected.isEmpty ? null : expected,
+          'p_shop_type': ?shopType,
         },
       );
       final r = JsonReader.of(answer, context: 'apply_business_kind_v1');
@@ -90,6 +92,18 @@ class SupabaseBusinessKindRepository implements BusinessKindRepository {
         moved: r.strings('moved'),
       );
     } on PostgrestException catch (e, st) {
+      if (isMissingFunction(e) && shopType != null) {
+        // a server from before 1336 knows the function without the type: the kind is saved, and the caller says the rest
+        TraceLogger.instance.warn('workspace', 'the server takes no type of shop with the kind', error: e, stackTrace: st);
+        final kindOnly = await applyKind(
+          workspaceId,
+          requestId: requestId,
+          reviewed: reviewed,
+          flags: flags,
+          expected: expected,
+        );
+        return kindOnly.withoutShopType();
+      }
       if (isMissingFunction(e)) {
         Error.throwWithStackTrace(const BusinessKindApplyUnsupported(), st);
       }

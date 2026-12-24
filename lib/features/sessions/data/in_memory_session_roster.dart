@@ -14,6 +14,7 @@ import '../../../core/codes/dk_code.dart';
 import '../domain/roster_payment.dart';
 import '../domain/session_booking_refusal.dart';
 import '../domain/session_clients.dart';
+import '../domain/session_leaders.dart';
 import '../domain/session_roster.dart';
 import '../domain/session_roster_refusal.dart';
 import 'in_memory_place_payments.dart';
@@ -36,6 +37,24 @@ class InMemorySessionRoster implements SessionRosterPort {
   }
 
   final Set<String> _mine;
+
+  /// Says which practitioner the caller is, for the sessions that name their leaders; null where only [_mine] does.
+  String? Function()? practitioner;
+
+  /// The practitioner the caller is, null when they give no class.
+  String? get practitionerId => practitioner?.call();
+
+  /// The caller among the leaders of [sessionId]; null when they are none of them, or it names none.
+  SessionLeader? _meIn(String sessionId) => switch (practitionerId) {
+    null => null,
+    final me => _read(sessionId)?.leaders.where((l) => l.practitionerId == me).firstOrNull,
+  };
+
+  /// Whether the caller leads [sessionId], as teacher or organiser: it is one of their own.
+  bool leads(String sessionId) => _mine.contains(sessionId) || _meIn(sessionId) != null;
+
+  /// Whether the caller teaches [sessionId]: its note and its people's records are a teacher's, not an organiser's.
+  bool teaches(String sessionId) => _meIn(sessionId)?.teaches ?? _mine.contains(sessionId);
 
   /// What the classes cost and the people hold; null where a roster tells nobody what a place owes.
   final InMemoryPlacePayments? payments;
@@ -104,8 +123,8 @@ class InMemorySessionRoster implements SessionRosterPort {
   /// The request ids this port answered, for a test that proves a resend.
   int get answered => _answers.length;
 
-  /// #5255 -- [sessionId] when it is a session of the caller's practitioner, else null.
-  SessionRoster? ownSession(String sessionId) => _mine.contains(sessionId) ? _read(sessionId) : null;
+  /// #5255 -- [sessionId] when the caller leads it, else null.
+  SessionRoster? ownSession(String sessionId) => leads(sessionId) ? _read(sessionId) : null;
 
   /// The clock the rules read.
   DateTime now() => _now();
@@ -139,6 +158,7 @@ class InMemorySessionRoster implements SessionRosterPort {
         capacity: s.capacity,
         closesAt: s.closesAt,
         places: s.places,
+        leaders: s.leaders,
       ),
     );
   }
@@ -159,7 +179,7 @@ class InMemorySessionRoster implements SessionRosterPort {
       ]..sort((a, b) => a.startsAt.compareTo(b.startsAt)))
         if (!s.startsAt.isBefore(from) &&
             s.startsAt.isBefore(to) &&
-            (!mine || _mine.contains(s.sessionId)))
+            (!mine || leads(s.sessionId)))
           RosterDaySession(
             id: s.sessionId,
             startsAt: s.startsAt,
@@ -173,6 +193,7 @@ class InMemorySessionRoster implements SessionRosterPort {
             attended: s.places
                 .where((p) => p.state == RosterPlaceState.attended)
                 .length,
+            leaders: s.leaders,
           ),
     ];
   }

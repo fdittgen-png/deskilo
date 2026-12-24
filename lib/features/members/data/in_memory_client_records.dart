@@ -11,23 +11,28 @@ import '../domain/client_record.dart';
 import '../domain/client_record_repository.dart';
 
 class _Record {
-  _Record(this.summary, this.memberId);
+  _Record(this.summary, this.memberId, this.author);
 
   ClientRecordSummary summary;
   final String memberId;
+
+  /// The member who opened it: the record stays open to them.
+  final String author;
 
   /// note id -> its revisions, oldest first.
   final notes = <String, List<ClientNote>>{};
 }
 
 class InMemoryClientRecords implements ClientRecordRepository {
-  /// [now] stamps each note revision; [writer] names the member who writes it.
-  InMemoryClientRecords({DateTime Function()? now, String Function()? writer})
+  /// [now] stamps each note revision; [writer] names the member who writes it. [teaches] says whether that member teaches
+  /// a client: somebody else's record is closed to whoever does not, an organiser among them. Null opens every record.
+  InMemoryClientRecords({DateTime Function()? now, String Function()? writer, this._teaches})
     : _now = now ?? DateTime.now,
       _writer = writer ?? (() => 'demo-member');
 
   final DateTime Function() _now;
   final String Function() _writer;
+  final bool Function(String workspaceId, String memberId)? _teaches;
 
   /// workspace -> record id -> record.
   final Map<String, Map<String, _Record>> _records = {};
@@ -44,8 +49,16 @@ class InMemoryClientRecords implements ClientRecordRepository {
 
   Map<String, _Record> _of(String workspaceId) => _records.putIfAbsent(workspaceId, () => {});
 
-  _Record _record(String workspaceId, String recordId) =>
-      _of(workspaceId)[recordId] ?? (throw _refused(DkCode.dkn01, 'closed'));
+  /// Whether the reader may open [r]: they wrote it, or they teach its client.
+  bool _opens(String workspaceId, _Record r) =>
+      r.author == _writer() || (_teaches?.call(workspaceId, r.memberId) ?? true);
+
+  _Record _record(String workspaceId, String recordId) {
+    final r = _of(workspaceId)[recordId];
+    // a record that is closed reads as one that is not there
+    if (r == null || !_opens(workspaceId, r)) throw _refused(DkCode.dkn01, 'closed');
+    return r;
+  }
 
   T _once<T extends Object>(String requestId, String body, T Function() act) {
     final seen = _requests[requestId];
@@ -61,7 +74,7 @@ class InMemoryClientRecords implements ClientRecordRepository {
   @override
   Future<List<ClientRecordSummary>> recordsOf(String workspaceId, String memberId) async => [
     for (final r in _of(workspaceId).values)
-      if (r.memberId == memberId) r.summary,
+      if (r.memberId == memberId && _opens(workspaceId, r)) r.summary,
   ];
 
   @override
@@ -106,6 +119,7 @@ class InMemoryClientRecords implements ClientRecordRepository {
         reviewNeeded: policyId == null,
       ),
       memberId,
+      _writer(),
     );
     return id;
   });

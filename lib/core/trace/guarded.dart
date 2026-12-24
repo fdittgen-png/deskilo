@@ -191,13 +191,14 @@ Future<String?> guardSave({
     await (requestId == null ? action() : sentRequests.send(requestId, action));
     TraceLogger.instance.log(TraceLevel.info, domain, '$what — done');
     if (watched != null) watcher?.ended(watched);
-    await saves?.readAgain();
-    return null;
   } on Object catch (e, st) {
     if (watched != null) watcher?.ended(watched, error: e);
     _traceCaught(domain, message, e, st, otherwise: TraceLevel.warn);
     return problem(e);
   }
+  // It is saved, whatever becomes of the reads: outside of what turns an error into "not saved".
+  await saves?.readAgain();
+  return null;
 }
 
 /// #4402 -- a read a screen needs before it can go on (the item behind an

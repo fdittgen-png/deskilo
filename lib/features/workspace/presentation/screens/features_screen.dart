@@ -6,6 +6,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -22,6 +23,7 @@ import '../widgets/feature_maturity_badge.dart';
 import '../widgets/feature_switch_flow.dart';
 import '../widgets/features_filter_bar.dart';
 import '../widgets/features_table.dart';
+import '../widgets/features_together_sheet.dart';
 import '../widgets/features_view_switch.dart';
 import '../widgets/process_overview.dart';
 
@@ -169,6 +171,23 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
                   switches: switches,
                   onChanged: (value) => setState(() => _switches = value),
                 ),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                    child: TextButton.icon(
+                      key: const ValueKey('features-together'),
+                      icon: const Icon(Icons.checklist_outlined),
+                      label: Text(l10n.featuresTogetherTitle),
+                      onPressed: () => showFeaturesTogether(
+                        context,
+                        workspace: workspace,
+                        schema: ref.read(currentWorkspaceSchemaProvider),
+                        assessments: widget.assessments,
+                      ),
+                    ),
+                  ),
+                ),
                 if (!switches)
                   Expanded(
                     child: ProcessOverview(
@@ -187,6 +206,7 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
                       child: FeaturesTable(
                         key: const ValueKey('features-table'),
                         raw: raw,
+                        assessments: widget.assessments,
                         query: _search.text,
                         onQuery: _keepSearch,
                         asked: widget.asked,

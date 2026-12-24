@@ -32,6 +32,7 @@ import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/purchase.dart';
 import '../../domain/purchase_order.dart';
 import '../../domain/seller_address.dart';
+import '../../providers/agreed_articles_provider.dart' show agreedArticlesProvider;
 import '../../providers/purchase_order_providers.dart';
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../purchase_order_print.dart';
@@ -40,6 +41,7 @@ import 'purchase_labels.dart';
 import 'purchase_order_receipt_actions.dart';
 import 'purchase_order_send_actions.dart';
 import 'purchase_order_sheet.dart';
+import 'remember_agreed_articles.dart';
 
 /// The words of an order's [state]; a state this app does not know is
 /// shown as the server's [wire] text (#3730).
@@ -216,7 +218,7 @@ class PurchaseOrderDetails extends ConsumerWidget {
   Future<void> _markSent(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     final requestId = newRequestId();
-    await runGuarded(
+    final sent = await runGuarded(
       context,
       domain: 'money',
       message: 'purchase order mark sent failed',
@@ -228,6 +230,9 @@ class PurchaseOrderDetails extends ConsumerWidget {
             .markSent(workspaceId, order, requestId);
       },
     );
+    if (!sent || !context.mounted) return;
+    final missed = await ref.read(agreedArticlesProvider.notifier).remember(workspaceId, order.id);
+    if (context.mounted) tellNotRemembered(context, missed);
   }
 
   @override

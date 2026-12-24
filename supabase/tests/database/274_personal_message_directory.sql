@@ -8,7 +8,7 @@
 -- local workspace uuid; facts are seeded as membership_fact_apply would
 -- store them (273 proves the apply). Everything rolls back.
 begin;
-select plan(31);
+select plan(36);
 
 create function pg_temp.id(p_tail text) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-' || p_tail)::uuid $$;
@@ -122,6 +122,13 @@ select is(pg_temp.dir('workspaces')->>'relationship_status', 'ready', 'every fac
 select is((select string_agg(k, ',' order by k) from jsonb_object_keys(pg_temp.dir('groups')) k),
   'has_more,items,next_key,relationship_status,schema_version,section', 'no hidden total in the envelope');
 
+-- ── the two sides of one business ─────────────────────────────────────
+-- "Loft P" has only its test side.
+select is((select e->>'environment' from jsonb_array_elements(pg_temp.dir('workspaces')->'items') e where e->>'permitted_name' = 'Loft P'),
+  'dev', 'a business that has only a test side is listed, and says so');
+select is((select string_agg(coalesce(e->>'environment', '-'), ',') from jsonb_array_elements(pg_temp.dir('workspaces')->'items') e
+            where e->>'permitted_name' is null), '-,-', 'a business of another installation says no side');
+
 -- ── people ────────────────────────────────────────────────────────────
 select is(pg_temp.keys(pg_temp.dir('people', pg_temp.ref('a'))), '002,007,010',
   'W-A: Ada, Zed and Al; not me, paused, lapsed, tombstoned, blocked, unreachable or unrelated');
@@ -207,6 +214,22 @@ select throws_ok($$select public.my_personal_message_directory_v1('groups')$$, '
   'an anonymous caller reads nothing');
 reset role;
 select set_config('request.jwt.claims', '', true);
+
+-- ── a business with both sides, the same two people on each ───────────
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, pair_id, role_permissions)
+values (pg_temp.id('000002472f03'), 'Prints', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'prod', pg_temp.id('000002472f0a'), '{"member": ["accessProd"]}'),
+       (pg_temp.id('000002472f04'), 'Prints', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'dev', pg_temp.id('000002472f0a'), '{}');
+insert into public.members (workspace_id, user_id, is_owner, is_admin, status)
+select w, pg_temp.u(n), true, true, 'active' from generate_series(1, 9, 8) n
+ cross join unnest(array[pg_temp.id('000002472f03'), pg_temp.id('000002472f04')]) w
+on conflict do nothing;
+select is((select string_agg(e->>'environment', ',') from jsonb_array_elements(pg_temp.dir('workspaces')->'items') e
+            where e->>'permitted_name' = 'Prints'), 'prod', 'of a business with two sides only the live one is listed');
+select is(pg_temp.keys(pg_temp.dir('people', (select network_id from public.workspaces where id = pg_temp.id('000002472f04')))), '009',
+  'its test side is still a business of mine');
+update public.members set status = 'paused' where workspace_id = pg_temp.id('000002472f03') and user_id = pg_temp.u(1);
+select is((select string_agg(e->>'environment', ',') from jsonb_array_elements(pg_temp.dir('workspaces')->'items') e
+            where e->>'permitted_name' = 'Prints'), 'dev', 'whoever is not on the live side finds the test side');
 
 select * from finish();
 rollback;

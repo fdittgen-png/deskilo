@@ -7,8 +7,8 @@ CREATE OR REPLACE FUNCTION public.session_fee_lines_guard()
  SET search_path TO 'public'
 AS $function$
 declare
-  v_old jsonb := case when tg_op <> 'INSERT' then to_jsonb(old) - public.system_column_names() - 'member_id' end;
-  v_new jsonb := case when tg_op <> 'DELETE' then to_jsonb(new) - public.system_column_names() - 'member_id' end;
+  v_old jsonb := case when tg_op <> 'INSERT' then to_jsonb(old) - public.system_column_names() - 'member_id' - 'owner_known' end;
+  v_new jsonb := case when tg_op <> 'DELETE' then to_jsonb(new) - public.system_column_names() - 'member_id' - 'owner_known' end;
 begin
   -- a business deleted takes its statements with it; a member deleted leaves the line without them
   if v_old is distinct from v_new

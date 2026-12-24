@@ -31,7 +31,8 @@ class HeldJoin extends FakeWorkspaceRepository {
     await gate?.future;
     if (failure != null) throw failure!;
     final id = await super.joinWorkspace(code);
-    this.myMember = this.myMember.copyWith(workspaceId: id);
+    // Whoever joins is a member there, not its owner.
+    this.myMember = this.myMember.copyWith(workspaceId: id, isOwner: false, isAdmin: false);
     return id;
   }
 }
@@ -42,8 +43,10 @@ Future<ProviderContainer> pumpStart(WidgetTester tester, HeldJoin repo,
   tester.view.physicalSize = const Size(800, 1400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final router = GoRouter(routes: [GoRoute(path: '/',
-    builder: (_, _) => const OnboardingScreen()),
+  // The bare address is the way into the business; this app's start page is the plan.
+  final router = GoRouter(initialLocation: '/onboarding', routes: [
+    GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
+    GoRoute(path: '/', redirect: (_, _) => '/reserve'),
     GoRoute(path: '/reserve',
       builder: (_, _) => const SizedBox(key: ValueKey('at-reserve'))),
     GoRoute(path: '/setup',

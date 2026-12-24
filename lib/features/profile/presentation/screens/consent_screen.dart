@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/entry_intents.dart';
-import '../../../../app/route_classes.dart';
 import '../../../../core/help/guide_site.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -194,7 +193,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
     // #1650 — where the person was going, read BEFORE the refresh: the
     // router usually moves them there itself as the profile lands, and
     // spends the continuation on arrival — read afterwards it is gone.
-    final next = ref.read(entryIntentsProvider)?.destination ?? kDefaultHome;
+    final next = ref.read(entryIntentsProvider)?.destination ?? kHomeAddress;
     ref.invalidate(myProfileProvider);
     // The router's redirect reads the refreshed profile and lets the
     // app through; the explicit go covers a refresh that lands late —

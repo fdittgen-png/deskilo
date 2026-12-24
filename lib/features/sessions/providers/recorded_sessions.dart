@@ -15,6 +15,7 @@ import '../domain/session_clients.dart';
 import '../domain/session_desk_customers.dart';
 import '../domain/session_engagement_choice.dart';
 import '../domain/session_join_requests.dart';
+import '../domain/session_leaders.dart';
 import '../domain/session_resources.dart';
 import '../domain/session_room_reservations.dart';
 import '../domain/session_roster.dart';
@@ -132,6 +133,7 @@ ClientBookingOptions recordingBookingOptions(ClientBookingOptions options, Pract
               practitioner: _practitioner(keys, d.practitioner),
               capacity: d.capacity,
               taken: d.taken,
+              leaders: _leaders(d.leaders, keys),
             ),
         ],
       ),
@@ -158,7 +160,34 @@ MySessionItem recordingMySession(MySessionItem s, PractitionerKeys keys) => MySe
   offeredUntil: s.offeredUntil,
   cancelDeadline: s.cancelDeadline,
   appointment: s.appointment,
+  leaders: _leaders(s.leaders, keys),
 );
+
+/// Who leads a class, each under an invented name; somebody the server did not name stays without one.
+List<SessionLeader> _leaders(List<SessionLeader> leaders, PractitionerKeys keys) => [
+  for (final l in leaders)
+    SessionLeader(l.practitionerId, role: l.role, name: _practitioner(keys, l.name, id: l.practitionerId)),
+];
+
+/// Who leads an entry of the timetable and the date read with it, their names invented; null stays null.
+EntryLeaders? recordingEntryLeaders(EntryLeaders? read, PractitionerKeys keys) => read == null
+    ? null
+    : EntryLeaders(
+        leaders: _leaders(read.leaders, keys),
+        capacity: read.capacity,
+        maxLeaders: read.maxLeaders,
+        date: switch (read.date) {
+          null => null,
+          final d => DateLeaders(
+            leaders: _leaders(d.leaders, keys),
+            capacity: d.capacity,
+            kind: d.kind,
+            ownLeaders: d.ownLeaders,
+            ownCapacity: d.ownCapacity,
+            booked: d.booked,
+          ),
+        },
+      );
 
 /// A page of the class directory, its teachers invented; [keysOf] answers with the keys of a business.
 ClassFeed recordingClassFeed(ClassFeed feed, PractitionerKeys Function(String workspaceId) keysOf) => ClassFeed(
@@ -199,6 +228,7 @@ ClassFeed recordingClassFeed(ClassFeed feed, PractitionerKeys Function(String wo
         level: c.level,
         practitioner: c.practitioner,
         timeZone: c.timeZone,
+        leaders: _leaders(c.leaders, keysOf(c.workspace)),
       ),
   ],
 );
@@ -244,6 +274,7 @@ RosterDaySession recordingRosterDay(RosterDaySession s, PractitionerKeys keys) =
   booked: s.booked,
   attended: s.attended,
   room: s.room,
+  leaders: _leaders(s.leaders, keys),
 );
 
 /// The roster of a session, its practitioner and everybody on it invented.
@@ -257,6 +288,7 @@ SessionRoster recordingRoster(SessionRoster r, PractitionerKeys keys) => Session
   capacity: r.capacity,
   room: r.room,
   closesAt: r.closesAt,
+  leaders: _leaders(r.leaders, keys),
   places: [
     for (final p in r.places)
       RosterPlace(

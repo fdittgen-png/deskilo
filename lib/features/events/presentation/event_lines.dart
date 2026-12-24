@@ -15,7 +15,6 @@ import '../domain/session_notice_from_json.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
 import 'event_booking_changed_line.dart';
-import 'event_labels.dart';
 import 'event_pass_ending_line.dart';
 import 'event_person_name.dart';
 import 'event_session_request_line.dart';
@@ -424,7 +423,7 @@ String _noticeOrFallbackLine(
             actor,
             '${event.payload['from_workspace_name']}',
           ),
-  _ => eventFallbackLine(l10n, event),
+  _ => billTaxOrFallbackLine(l10n, event, actor),
 };
 
 /// #3914 — who set, replaced or cleared which provider's credentials, and the

@@ -155,7 +155,7 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'rooms9511-' || n || '@example.test',
        '', now(), now(), now() from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags, role_permissions) values
-  (pg_temp.u(101), 'Studio Rooms', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'dev',
+  (pg_temp.u(101), 'Studio Rooms', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'prod',
    '{"mcpAccess": true, "services": true, "sessions": true, "sessionRoomReservations": true}', '{"member": ["makeReservations", "reserveRooms"]}');
 -- 201 the owner; 202 Emil and 203 Dalia practise; 204 Carl is a member who practises nothing; user 5 is a stranger;
 -- 206 Ada, an administrator, validates beside the owner

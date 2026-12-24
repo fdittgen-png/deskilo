@@ -28,9 +28,10 @@ import '../../domain/service_item.dart';
 import '../../providers/bank_statement_providers.dart'
     show WorkspaceFeature, currentWorkspaceProvider, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider,
         readyWorkspaceContextProvider;
-import '../../providers/credit_providers.dart' show spaceCurrencyProvider;
+import '../../providers/credit_providers.dart' show spaceChargesVatProvider, spaceCurrencyProvider;
 import '../../providers/money_providers.dart';
 import '../../providers/service_sale_unit_provider.dart';
+import '../vat_price_label.dart';
 import 'line_unit_picker.dart' show LineUnitPicker;
 import 'service_category_picker.dart';
 import 'service_offer_terms_fields.dart';
@@ -42,7 +43,8 @@ import 'vat_rate_field.dart';
 abstract final class ServiceEditor {
   /// Edits [service], or creates one when it is null, in the current
   /// workspace; its category is picked among the business's own (#4529).
-  static Future<void> open(
+  /// Answers the id of what was saved; null when the sheet was left or refused.
+  static Future<String?> open(
     BuildContext context,
     WidgetRef ref, {
     required String workspaceId,
@@ -65,7 +67,8 @@ abstract final class ServiceEditor {
     );
     final picked = saleUnit.value;
     saleUnit.dispose();
-    if (draft == null || !context.mounted) return;
+    if (draft == null || !context.mounted) return null;
+    ServiceItem? saved;
     // #3552 — one write, from here and from the setup guide's step alike.
     if (!await runGuarded(
       context,
@@ -73,16 +76,16 @@ abstract final class ServiceEditor {
       message: 'service save failed',
       requestId: requestId,
       errorText: l10n.servicesSaveFailed,
-      action: () => ref
+      action: () async => saved = await ref
           .read(saveServiceProvider)
           .save(workspaceId, draft, serviceId: service?.id, requestId: requestId),
     )) {
-      return;
+      return null;
     }
     final saver = ref.read(serviceSaleUnitSaverProvider);
     final id = service?.id;
     if (picked != null && saver != null && id != null) {
-      if (!context.mounted) return;
+      if (!context.mounted) return saved?.id;
       await runGuarded(
         context,
         domain: 'money',
@@ -94,6 +97,7 @@ abstract final class ServiceEditor {
     ref
       ..invalidate(allServicesProvider)
       ..invalidate(servicesProvider);
+    return saved?.id;
   }
 }
 
@@ -294,7 +298,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
               currency: ref.watch(spaceCurrencyProvider) ?? '',
               allowNegative: false,
               // #537 — kill the net-or-gross ambiguity at the input.
-              helper: l10n.priceGrossHint,
+              helper: priceVatHint(l10n, chargesVat: ref.watch(spaceChargesVatProvider)),
             ),
             const FormGap(),
             AppTextField(

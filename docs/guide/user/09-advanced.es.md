@@ -77,6 +77,9 @@ Está a punto de cambiar precios, reglas o el plano y quiere ver antes el efecto
 - El interruptor **Tipo de espacio** en [Ajustes](app:/settings) (bajo **Gobernanza**) indica de qué clase es un espacio. Solo lo ven los propietarios.
 - Declarar un espacio de producción plantea **¿Declarar este espacio de producción?**: el banner desaparece y los documentos pierden su marca de agua. Las facturas ya emitidas conservan la marca de agua que tenían.
 - Declare producción solo cuando las facturas que salen del espacio se deban realmente.
+- **Decidir como segunda persona (lado de prueba)**: en un lado de prueba que nunca fue real, su propietario toma las decisiones que esperan a una segunda persona: una solicitud, una factura de proveedor, un pago, un crédito, un abono. La página dice quién decidiría en el lado real, y el historial indica que se decidió en solitario en el lado de prueba. Un espacio que fue real sigue pidiendo a su segunda persona, también después de pasarlo a prueba.
+- Una factura, un recordatorio o un pedido que usted envía por correo desde el lado de prueba le llega a usted, nunca al cliente ni al proveedor. Su asunto empieza por [Test], y la página lo dice antes de enviar. Una notificación del lado de prueba dice al principio que es una prueba.
+- Bajo el interruptor **Tipo de espacio**, el lado de prueba de un par dice qué contiene. **Mostrar aquí nombres inventados** sustituye en la pantalla los nombres, las direcciones y las fotos por otros inventados, solo en este lado; nada de lo guardado cambia.
 - Al invitar a alguien, puede elegir si también accede al espacio de producción: **Espacio de prueba** o **Espacio de producción**. En ambos casos se une al espacio de prueba.
 
 **Véase también:** [Un espacio tiene dos caras](help:user.advanced.environments)
@@ -424,7 +427,7 @@ Quiere capturar lo que hace, para que pueda convertirse en un documento o en una
 
 **Conviene saber**
 
-- Una grabación dura hasta 500 pasos o 30 minutos, y se borra del dispositivo a los 30 días. Un archivo que haya exportado queda donde lo guardó.
+- Una grabación dura hasta 500 pasos o 30 minutos, y se borra del dispositivo a los 30 días. Un archivo que haya exportado queda donde lo guardó. Se borra la próxima vez que se inicia la aplicación, no mientras mira la lista. Una grabación que no se puede leer queda en la lista hasta que la elimine.
 - Cada paso nombra la pantalla, la acción y lo que respondió la aplicación, como **Reservado** o **Rechazado**.
 - El inicio de sesión, el pago, los mensajes y otras pantallas protegidas dejan solo una marca.
 - Si cambia a otra cuenta o espacio, la grabación termina.
@@ -538,11 +541,13 @@ Una guía se lee mal, o un paso apunta a la página equivocada. Corríjalo en el
 1. En el [Asistente de tareas](app:/task-wizard), pulse **Editar** junto a su guía.
 2. En un paso, pulse **Escribir el texto** y escriba su propio texto.
 3. Bajo **Destino del paso**, elija la página a la que se refiere el paso. Pulse **Abrir y resaltar** para comprobarlo.
-4. Active **El lector puede omitirlo** en un paso opcional.
-5. Pulse **Guardar los cambios**.
+4. Con los botones de un paso puede subirlo o bajarlo, añadir una nota debajo, unirlo con el paso siguiente o eliminarlo. En **Si se rechaza**, escriba qué hacer entonces. **Deshacer** revierte el último cambio.
+5. Active **El lector puede omitirlo** en un paso opcional.
+6. Pulse **Guardar los cambios**.
 
 **Conviene saber**
 
+- Al salir con cambios se pregunta primero. Iniciar la guía o mostrar un paso conserva sus cambios: el [asistente de tareas](app:/task-wizard) los muestra en **Aún sin guardar**. Al cerrar la aplicación se pierden; guárdelos al terminar.
 - Un paso marcado como **Una instrucción aún por escribir** necesita sus palabras. **Un paso que el grabador no puede describir** y **Haga este paso usted mismo** los hace el lector.
 - Los pasos en pantallas protegidas, como el pago, piden al lector que los haga a solas.
 - No puede hacer que una guía espere un resultado que su acción no tiene; esa parte es fija.

@@ -6,8 +6,10 @@
 import 'package:timezone/timezone.dart' as tz;
 
 import '../domain/session_change_set.dart';
+import '../domain/session_leaders.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_timetable.dart';
+import 'in_memory_timetable_leaders.dart' show dateLeadersOf;
 
 /// A week: how far a date may be moved into the one drawn.
 const _week = Duration(days: DateTime.daysPerWeek);
@@ -61,7 +63,8 @@ class TimetableSessionPlan implements SessionPlanReader {
         var startsAt = o.startsAt;
         var practitionerId = entry.practitionerId;
         var roomId = entry.roomId;
-        switch (changed[o.recurrenceDate]) {
+        final change = changed[o.recurrenceDate];
+        switch (change) {
           case DateCancelled():
             continue;
           case DateMoved(:final date, :final startMinute, practitionerId: final p, roomId: final r):
@@ -78,7 +81,7 @@ class TimetableSessionPlan implements SessionPlanReader {
           case DateRestaffed(practitionerId: final p, roomId: final r):
             practitionerId = p ?? practitionerId;
             roomId = r ?? roomId;
-          case null:
+          case DatePlacesSet() || null:
             break;
         }
         if (startsAt.isBefore(from) || !startsAt.isBefore(to)) continue;
@@ -87,13 +90,14 @@ class TimetableSessionPlan implements SessionPlanReader {
             id: '${entry.id}@${o.recurrenceDate.toIso8601String().substring(0, 10)}',
             serviceId: entry.serviceId,
             serviceName: name,
-            practitionerId: practitionerId,
+            practitionerId: change?.own?.leaders?.leadId ?? practitionerId,
             roomId: roomId,
             startsAt: startsAt,
             endsAt: startsAt.add(Duration(minutes: entry.durationMinutes)),
-            capacity: entry.capacity,
+            capacity: change?.own?.capacity ?? entry.capacity,
             entryId: entry.id,
             recurrenceDate: o.recurrenceDate,
+            leaders: dateLeadersOf(entry, change, booked: 0).leaders,
             booked: (bookedDates?.call(entry.id) ?? const <DateTime>{}).contains(o.recurrenceDate) ? 1 : 0,
           ),
         );

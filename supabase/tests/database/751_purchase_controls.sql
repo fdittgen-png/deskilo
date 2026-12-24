@@ -13,7 +13,7 @@ select ('00000000-0000-4000-8000-0000049680'||suffix)::uuid,'00000000-0000-0000-
  'authenticated','authenticated',suffix||'@controls.test','',now(),now(),now()
   from unnest(array['a1','a2','a9']) suffix;
 insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,role_permissions,feature_flags) values
- ('00000000-0000-4000-8000-0000049680b1','Controls','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000049680a1','dev',
+ ('00000000-0000-4000-8000-0000049680b1','Controls','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000049680a1','prod',
   '{"member":["approveExpenses","viewFinances"]}',
   '{"moneyTab":true,"services":true,"purchases":true,"purchaseOrders":true}');
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin,status) values
@@ -28,6 +28,10 @@ insert into public.purchase_documents (workspace_id, kind, state, supplier_id, o
 
 create function pg_temp.u(p text) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-0000049680' || p)::uuid;
+$$;
+-- the business's day, for a person who may not ask for it
+create function pg_temp.today() returns date language sql security definer as $$
+  select public.workspace_today(pg_temp.u('b1'));
 $$;
 create function pg_temp.as_user(p_user text, p_sql text) returns jsonb language plpgsql as $$
 declare v jsonb;
@@ -48,7 +52,7 @@ $$;
 -- a bill line of [p_net] at 20 %, or, [p_gross_only], a line captured with its gross alone (net_cents stays null)
 create function pg_temp.bill_sql(p_supplier text, p_ref text, p_net int, p_gross_only boolean default false) returns text language sql as $$
   select format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)', pg_temp.u('b1'), gen_random_uuid(),
-    jsonb_build_object('kind', 'bill', 'supplier_id', pg_temp.u(p_supplier), 'original_reference', p_ref,
+    jsonb_build_object('kind', 'bill', 'original_date', pg_temp.today(), 'supplier_id', pg_temp.u(p_supplier), 'original_reference', p_ref,
       'due_on', current_date + 30, 'payer_kind', 'unpaid',
       'lines', case when p_gross_only
                  then jsonb_build_array(jsonb_build_object('description', 'Goods', 'gross_cents', p_net))
@@ -126,15 +130,15 @@ select ok(pg_temp.err('a1', pg_temp.bill_sql('f1', 'void-1', 500)) like 'DKX09%'
 select is(pg_temp.err('a1', pg_temp.bill_sql('f2', 'INV-7', 500)), '', 'another supplier may use the same reference');
 select is(pg_temp.err('a1', pg_temp.bill_sql('f1', 'INV-8', 500)), '', 'the next reference of the supplier is recorded');
 select is(pg_temp.err('a1', format('select public.save_purchase_draft_v1(%L, %L, 1, %L::jsonb)', pg_temp.u('b1'), gen_random_uuid(),
-    jsonb_build_object('purchase_id', current_setting('t.inv7'), 'kind', 'bill', 'supplier_id', pg_temp.u('f1'),
+    jsonb_build_object('purchase_id', current_setting('t.inv7'), 'kind', 'bill', 'original_date', pg_temp.today(), 'supplier_id', pg_temp.u('f1'),
       'original_reference', 'INV-7', 'payer_kind', 'unpaid',
       'lines', jsonb_build_array(jsonb_build_object('description', 'Goods', 'gross_cents', 1200))))), '',
   'the bill that holds the reference is edited with it');
 select ok(pg_temp.err('a1', format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)', pg_temp.u('b1'), gen_random_uuid(),
-    jsonb_build_object('kind', 'bill', 'supplier_id', pg_temp.u('f1'), 'original_reference', '', 'payer_kind', 'unpaid',
+    jsonb_build_object('kind', 'bill', 'original_date', pg_temp.today(), 'supplier_id', pg_temp.u('f1'), 'original_reference', '', 'payer_kind', 'unpaid',
       'lines', jsonb_build_array(jsonb_build_object('description', 'Goods', 'gross_cents', 100))))) = ''
   and pg_temp.err('a1', format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)', pg_temp.u('b1'), gen_random_uuid(),
-    jsonb_build_object('kind', 'bill', 'supplier_id', pg_temp.u('f1'), 'original_reference', '', 'payer_kind', 'unpaid',
+    jsonb_build_object('kind', 'bill', 'original_date', pg_temp.today(), 'supplier_id', pg_temp.u('f1'), 'original_reference', '', 'payer_kind', 'unpaid',
       'lines', jsonb_build_array(jsonb_build_object('description', 'Goods', 'gross_cents', 100))))) = '',
   'a blank reference is not compared');
 

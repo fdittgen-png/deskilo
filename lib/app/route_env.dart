@@ -13,10 +13,13 @@ import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'closed_page_notice.dart';
+import 'resume_places.dart';
 import 'route_access.dart';
+import 'route_classes.dart' show kDefaultHome;
 import 'shell/desk_scaffold.dart' show deskShownAt;
 import 'shell/main_activities.dart' show startPageFor;
 import 'shell/main_activity_lead.dart';
+import 'start_page.dart';
 
 /// #4844 -- whether the person may open Money now: its tab enabled and one
 /// of the permissions `/money` asks held. What a screen outside Money asks
@@ -68,6 +71,58 @@ class RouteEnv implements AccessContext {
     permissions,
     lead: ref.read(mainActivityLeadProvider),
   );
+
+  /// Where a person who asked for no page opens: their start page, or null while the business is still read or the place
+  /// they left last is still looked up. That place wins over the start page (resume_places.dart).
+  String? get _home {
+    final keeper = ref.read(resumeKeeperProvider);
+    if (!keeper.started) {
+      final left = ref.read(startPlaceProvider);
+      if (left.pending || left.location != null) return null;
+    }
+    final page = ref.read(startPageProvider);
+    if (page != null) {
+      keeper
+        ..startPage = page
+        // Their business is read, so the link that opened the app was followed.
+        ..openedByLink = false;
+    }
+    return page;
+  }
+
+  /// [_home], or [kDefaultHome] for the time before it is known.
+  String get home => _home ?? kDefaultHome;
+
+  /// Somebody who asked for no page was sent [to] a location: on [kDefaultHome] they wait for their start page while it
+  /// is not known.
+  void sentHome(String? to) {
+    if (to != kDefaultHome || _home != null) return;
+    ref.read(resumeKeeperProvider)
+      ..awaitsHome = true
+      ..sentThere = true;
+  }
+
+  /// The start page for somebody who waits for it at [at], as soon as it is known; null to stay. Whoever went on to
+  /// another page meanwhile, or to [kDefaultHome] of their own will, waits no longer.
+  String? homeFrom(Uri at) {
+    final keeper = ref.read(resumeKeeperProvider);
+    final wentThere = !keeper.reasking && !keeper.sentThere;
+    keeper.sentThere = false;
+    if (!keeper.awaitsHome) return null;
+    if (wentThere || at.path != kDefaultHome || at.hasQuery) {
+      keeper.awaitsHome = false;
+      return null;
+    }
+    final home = _home;
+    if (home == null) return null;
+    keeper.awaitsHome = false;
+    return home == kDefaultHome ? null : home;
+  }
+
+  /// The redirect of the plan in a business without places: the start page, without a word, since the old links and
+  /// bookmarks of a business still name the plan. Null while the business is read: the functions known until then may be
+  /// those of the business before, and the router asks again once it is.
+  String? withoutPlaces() => _home;
 
   /// #4866 — a page closed for [reason], [feature] when a function is
   /// switched off: the person is told why where they land, [to] or their own

@@ -91,8 +91,8 @@ begin
                  (u_subj, 'subject'), (u_plain, 'plain'), (u_other, 'other'),
                  (u_res, 'resident')) v(u, n);
 
-  insert into public.workspaces (name, country_code, currency_code, timezone, created_by)
-  values ('Validation', 'FR', 'EUR', 'Europe/Paris', u_owner) returning id into ws;
+  insert into public.workspaces (name, country_code, currency_code, timezone, created_by, environment)
+  values ('Validation', 'FR', 'EUR', 'Europe/Paris', u_owner, 'prod') returning id into ws;
   insert into public.workspaces (name, country_code, currency_code, timezone, created_by)
   values ('Elsewhere', 'FR', 'EUR', 'Europe/Paris', u_other) returning id into other_ws;
 

@@ -9,7 +9,9 @@
   "shopTypeFlorist": "Fiorista",
   "shopTypeCornerShop": "Negozio di quartiere",
   "settingLabelBusinessShopType": "Tipo di negozio",
-  "settingHintBusinessShopType": "Alimentari, panificio, macelleria, fiorista o negozio di quartiere. Cambia le parole e gli esempi dell’app, mai ciò che fa.",
+  "settingHintBusinessShopType": "Alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio. Cambia le parole e gli esempi dell’app, mai ciò che fa.",
   "settingLabelStockWeighedGoods": "La merce si vende a peso",
-  "settingHintStockWeighedGoods": "Attivo: un nuovo articolo di magazzino viene proposto in chilogrammi anziché in pezzi (macelleria, panificio, banco). Ogni articolo può avere un’altra unità."
+  "settingHintStockWeighedGoods": "Attivo: un nuovo articolo di magazzino viene proposto in chilogrammi anziché in pezzi (macelleria, panificio, banco). Ogni articolo può avere un’altra unità.",
+  "shopTypeWholesale": "Ingrosso",
+  "shopTypeOther": "Altro negozio"
 }

@@ -21,6 +21,12 @@ import 'quotes/quote_text.dart';
 String mailAddressShown(Invoice invoice, String real, {required bool filming}) =>
     filming ? recordingAccessAccount(invoice.memberId.isEmpty ? invoice.id : invoice.memberId, real) : real;
 
+/// The customer of [invoice] by the name a page shows: while the app is being filmed the invented one, the same as on the
+/// invoice's own page. For a page that holds the invoice as the server sent it.
+String mailNameShown(Invoice invoice, {required bool filming}) => filming
+    ? recordingName(invoice.memberId.isEmpty ? invoice.id : invoice.memberId, invoice.clientName)
+    : invoice.clientName;
+
 /// The start of an action on what a page shows, with that page's context.
 class SentInvoice {
   /// Errors are told on [context]; the invoices are read with [ref].

@@ -378,6 +378,8 @@ Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes
 4. Affinez avec **Entreprise** (ou **Toutes les entreprises**) et avec **Réservations et présence**, **Alertes et messages** ou **Finances**.
 5. Touchez une date. Dans une entreprise dont vous êtes membre, elle s'ouvre. Une facture ou une relance envoyée par une autre entreprise s'ouvre dans **Mes finances**, telle que vous l'avez reçue.
 
+Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou **Cours que vous organisez**. Dans une entreprise dont vous pouvez lire les projets, leurs dates y figurent aussi : un travail avec une heure à cette heure, un autre travail ainsi que le premier et le dernier jour d'un projet en tête de la journée, comme **Toute la journée**, **Premier jour** ou **Dernier jour**. Chacune donne le titre et l'entreprise, jamais un montant ni un client. **Projets** affine l'agenda sur ces dates, et en ouvrir une mène au projet dans son entreprise. Votre adresse d'agenda transmet ces jours comme des dates sans heure, et les laisse de côté tant qu'elle montre seulement quand vous êtes occupé.
+
 Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entreprises et les groupes sont à gauche, la semaine, le mois ou l'agenda occupe le milieu, et le jour choisi est détaillé à droite. Cliquez sur une date pour la voir à droite avec son entreprise, son heure et, pour un document reçu, son numéro et son montant, puis ouvrez-la de là. Les touches T (aujourd'hui), ← et → (la période précédente et la suivante), W (semaine) et M (mois) fonctionnent sur cette page.
 
 **Votre agenda ailleurs.** Le bouton de téléchargement en haut enregistre les dates affichées dans un fichier d'agenda (.ics) qu'Outlook, Calendrier Apple ou Google Agenda importent, chaque date en entier. Pour tenir un autre agenda à jour, touchez **S'abonner depuis un autre agenda** puis **Créer mon adresse** : elle montre les **Heures occupées seulement** (quand vous êtes pris, sous le mot « Occupé », et rien d'autre), sauf si vous choisissez **Chaque date en entier**. L'adresse n'est montrée qu'une fois : **Copier l'adresse**, puis ajoutez-la comme abonnement dans votre autre agenda. Elle suit ce qui change ici. **Nouvelle adresse** la remplace (l'actuelle cesse de fonctionner), et **Supprimer l'adresse** y met fin. Passer une adresse en service à tous les détails, créer une nouvelle adresse ou la supprimer demande d’abord confirmation, en disant ce qui change.
@@ -459,6 +461,7 @@ Vous êtes dans un espace et voulez atteindre un écran. Tout est dans un seul m
 
 - Les destinations vont et viennent selon les fonctionnalités que le propriétaire a activées et selon votre rôle. Un simple membre ne voit aucun des groupes d'administration.
 - Le menu et la barre commencent par vos activités principales, dans l'ordre où votre rôle travaille : un membre commence par **Réserver**, puis le **Calendrier** et les cours ; l'équipe commence par le **Calendrier**, puis **Réserver**, les cours et la caisse ; les propriétaires commencent par la vue d'ensemble. Là où le menu montre aussi **Cours et rendez-vous**, les cours à réserver s'appellent **Réserver un cours** : la page porte ce nom et c'est la première page du groupe, son chemin se lit donc **Cours et rendez-vous › Réserver un cours**. Avec **Activité principale en tête** activé, l'entreprise choisit dans les paramètres celle qui vient en premier pour son équipe et pour ses membres.
+- Une entreprise s'ouvre sur la première de ces activités, quel que soit le chemin par lequel vous y entrez : depuis **Me**, depuis **Mes entreprises**, après l'avoir créée ou rejointe, ou au démarrage de l'application. Qui gère une entreprise dont la vue d'ensemble est activée commence par la vue d'ensemble ; sans elle, par l'activité suivante de l'entreprise. Un lien que vous ouvrez passe avant, de même que la dernière page quittée sur cet appareil.
 - Lorsque votre espace a activé Événements, **Événements** en haut à droite (l'icône de plateau avec un compteur) rassemble ce qui s'est passé et ce qui attend votre décision ; lorsque le Calendrier contient les alertes, utilisez sa vue **Alertes**. **Scanner un code d'espace** et **Modifier l'espace** apparaissent sur l'écran Réserver quand vous pouvez les utiliser.
 - Sur une fenêtre large, le menu reste ouvert en barre latérale. Une fenêtre étroite ou un texte agrandi utilisent le menu ☰.
 - Dans les applications pour téléphones et ordinateurs, le [Style de navigation](help:user.profile.settings.navigation) dans Réglages permet de choisir la barre classique en bas avec le bouton rond **Réserver**. Faites glisser cette barre vers le bas pour un affichage plein écran ; faites glisser vers le haut, ou appuyez longuement sur le bouton **Réserver**, pour la faire revenir. Un navigateur utilise toujours le menu.
@@ -487,7 +490,7 @@ Vous ouvrez l'espace et voulez voir d'abord ce qui vous attend, puis les chiffre
 
 **Bon à savoir**
 
-- Une activité sans lieux s’ouvre sur **Votre activité** : **Facturer un client**, **Devis**, **Clients**, **Factures** et **Me**, chacun seulement quand sa fonction est activée et que votre rôle peut l’utiliser.
+- Dans une activité sans lieux, la page commence par **Votre activité** : **Facturer un client**, **Devis**, **Clients**, **Factures** et **Me**, chacun seulement quand sa fonction est activée et que votre rôle peut l’utiliser.
 - Vous ne voyez que les chiffres que votre rôle peut lire. Un chiffre qui n'a pas pu être lu affiche **Non disponible**, jamais zéro.
 - **Adhésions actives** compte des adhésions, pas des personnes. **Créances échues** laisse de côté les factures sans échéance prouvée ou en attente, et les compte à part. Ce sont des chiffres du jour : aucun historique n'est conservé.
 - **Personnaliser** demande le droit de lire les chiffres de l'espace et le concepteur de rapports.
@@ -1277,6 +1280,7 @@ Quelqu'un vous a demandé de confirmer quelque chose, et vous voulez répondre.
 - Personne ne confirme sa propre demande : elle attend une autre personne, ou l'exception prévue par la règle. La seule autre exception : un propriétaire qui est la seule personne à pouvoir décider en décide ([règles de validation](help:user.validation.overview)).
 - Votre propre demande en attente indique ce qui a été proposé et **En attente de :** avec les noms. Si **Retirer** s'affiche, vous pouvez la reprendre tant qu'elle n'est pas décidée : rien ne change, et plus personne n'est sollicité. Une réservation ou une dépense se reprend là où vous l'avez faite ; annuler une réservation retire aussi sa demande.
 - Si vous êtes le propriétaire et que personne d'autre ne peut décider, la demande propose **Décider vous-même**, et la liste de ce qui vous attend la montre. La décision est enregistrée comme prise seul. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. Dès qu'une deuxième personne peut décider, votre prochaine demande l'attend.
+- Sur un côté test qui n'a jamais été réel, le propriétaire décide sa propre demande même si une autre personne le pouvait : voir [À quoi sert un espace de test](help:user.advanced.test-space).
 - Une réservation, un paiement, un service ou la suppression d'un relevé d'utilisation que vous saisissez pour une personne qui a un compte attend cette personne, même si elle est en pause ou partie. La demande le dit, et vous pouvez la reprendre.
 - Après sept jours sans réponse, un acte qui crée ou modifie quelque chose (un administrateur qui réserve pour vous, par exemple) est confirmé automatiquement ; une suppression ou un débit expire à la place.
 - Une ligne peut afficher un avancement comme « 1/2 validations » lorsque la règle en demande plusieurs.
@@ -1530,6 +1534,8 @@ Vous voulez écrire à quelqu'un de nouveau, ou à plusieurs personnes à la foi
 - Vous trouvez les personnes qui ont choisi d'être joignables : chacune décide sous **Qui peut démarrer une conversation avec moi**.
 - Dans un groupe, touchez son nom pour voir les membres ; un administrateur peut ajouter ou retirer des personnes, le renommer ou n'autoriser que les administrateurs à écrire (**Seuls les admins peuvent écrire**). Chacun peut **Quitter le groupe**.
 - Un long message est limité à 4 000 caractères.
+- Un espace n'est listé qu'une fois. Si vous ne partagez que son côté test, son nom porte la marque **DEV**, comme chaque conversation qui s'y tient.
+- La personne qui gère les membres lit aussi combien de personnes de l'espace n'ont pas de compte : elles ne reçoivent aucun message. **Les inviter** en donne la liste, **Écrire un e-mail** ouvre votre propre messagerie avec leurs adresses en copie cachée.
 
 **Voir aussi:** [Demandes de message](help:user.collaborate.message-requests)
 
@@ -2822,6 +2828,7 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 - Choisissez le **Bon de commande** de la facture et ses montants partent de ce que la marchandise acceptée laisse à facturer, factures précédentes déduites ; tant que rien n'est accepté, du total de la commande. Corrigez-les d'après le papier. Sous **Comparaison avec la commande**, une ligne qui facture plus que l'accepté propose **Reprendre la quantité acceptée** pendant la saisie.
 - Une autre personne décide d'une facture que vous avez saisie ou envoyée : sa page montre **En attente de :** et les noms de celles qui le peuvent.
 - Si personne d'autre ne peut décider, c'est vous : le bouton indique **Approuver (vous êtes la seule personne à pouvoir le faire)**. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. La décision reste sur la page de la facture, sous **Décidé par la seule personne qui le pouvait**, et dans les événements. Dès qu'une deuxième personne peut décider, votre prochaine facture l'attend.
+- Sur un côté test qui n'a jamais été réel, le propriétaire approuve et paie seul sa propre facture, même si une autre personne le pouvait. La page dit qui déciderait du côté réel : voir [À quoi sert un espace de test](help:user.advanced.test-space).
 - **Vous l'autoriser jusqu'à un montant**, sur une facture en attente, ouvre le réglage **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. En dessous, vous décidez de vos propres factures, avoirs et remboursements, si vous en avez le droit. 0 conserve la règle selon laquelle une autre personne décide. Refuser la vôtre demande toujours une autre personne, sauf si vous êtes la seule.
 - Chaque pièce montre à part son approbation, son règlement (**Non réglé**, **Réglé en partie**, **Réglé**, **Rien de dû**) et son état comptable.
 - Saisir une facture demande **Saisir les factures fournisseur**. La décider demande **Approuver les dépenses**.
@@ -2843,6 +2850,8 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 
 **Bon à savoir**
 
+- **Des marchandises achetées et rapportées par vous-même** ne demandent pas de commande préalable : sous **Nouvelle commande**, choisissez le fournisseur, les articles et les quantités, puis touchez **Déjà là**. La commande est enregistrée et marquée comme envoyée, sans e-mail, et ce formulaire s’ouvre. Si vous le fermez, la commande attend sa livraison.
+- Une ligne d’une nouvelle commande commence avec l’unité, le prix et la TVA d’achat de l’article ; pour un fournisseur à l’étranger, vous choisissez la TVA. **Dernier prix payé** montre le prix de la dernière facture. Si vous changez le prix, **Retenir pour ce fournisseur** le garde pour la prochaine commande dès que celle-ci est envoyée.
 - Est accepté ce qui est arrivé, moins ce qui est refusé. Les marchandises refusées n’entrent jamais en stock.
 - **Mettre les marchandises en stock** est activé quand l’entreprise tient en stock un article de la commande. Les marchandises vont à l’emplacement habituel de chaque article, au prix de la commande. Désactivez-le pour n’enregistrer que la livraison.
 - **Emplacement pour toute la livraison** envoie chaque ligne au même emplacement. Avec un seul emplacement, le champ n’apparaît pas.
@@ -4646,7 +4655,8 @@ Vous voulez activer ou désactiver une seule fonctionnalité.
 - Activez une fonctionnalité et toutes ses parties apparaissent : l'onglet, le bouton, le lien. Désactivez-la et il n'en reste rien, pas même un lien enregistré.
 - Une fonctionnalité qui en nécessite une autre se place sous elle avec **Nécessite** et indique **En attente de la fonction au-dessus** tant que la fonctionnalité parente est désactivée. Son propre choix est conservé.
 - Activer une fonctionnalité peut aussi activer ce dont elle a besoin. L'application vous le dit.
-- Une fonctionnalité pas encore validée comme stable vous demande d'abord de confirmer : elle peut changer et a des limites connues.
+- Une fonctionnalité en **Alpha** vous demande d’abord de confirmer : elle peut changer et a des limites connues. Une fonctionnalité **Bêta** porte une petite marque et s’active aussitôt.
+- Pour en activer plusieurs d’un coup, touchez **Activer ensemble**, cochez-les et touchez **Activer**. Toutes s’activent en une étape, avec ce dont elles ont besoin, ou aucune.
 - Ce qui est déjà fait reste fait. Une facture émise pendant qu'une fonctionnalité était activée garde son contenu.
 
 **Voir aussi:** [Activer ou désactiver des processus entiers](help:user.features.processes)
@@ -4663,19 +4673,19 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 1. Ouvrez [Espace](app:/workspace-settings).
 2. Touchez **Quel genre d’activité est-ce ?**, choisissez un genre et, si l’activité est plusieurs choses, cochez d’autres genres en dessous (facultatif).
-3. Lisez ce qu’il **Active** et **Désactive**, puis touchez **Enregistrer**.
+3. Lisez les listes **S’active** et **Se désactive**, décochez ce que vous ne voulez pas, puis touchez **Utiliser cela**.
 
 **Bon à savoir**
 
 - Chaque genre reçoit ce qu’il faut pour son premier jour : les prestations avec leurs catégories et leurs prix, **Clients facturés**, les factures du mois et **Factures ponctuelles**, **Avoirs sur factures**, **Gestion de la TVA**, **Achats** et **Fournitures via les dépenses**. **Studio**, **Cabinet**, **Salon** et **Entreprise de services** reçoivent aussi le paiement en ligne, les messages et une page publique.
 - Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](help:user.sessions.booking)) et, avec **Rendez-vous**, une heure libre ([Rendez-vous](help:user.sessions.appointments)) ; vous pouvez aussi réserver pour un client ([Réserver pour un client](help:user.sessions.book-for-client)). Avec **Cartes de séances**, vous vendez les cartes, les essais et les séances uniques avec leur facture ([Cartes et abonnements](help:user.sessions.products)).
-- Un genre sans places désactive tout ce qui concerne les places — sièges, plan, borne, salles. **Tout afficher** liste chaque fonction.
+- Un genre sans places désactive tout ce qui concerne les places — sièges, plan, borne, salles. Ce qui reste figure sous **Reste activé**.
 - Rien ne change avant **Enregistrer** ; **Annuler** laisse tout tel quel. Choisir un genre plus tard propose à nouveau et ne change jamais rien en silence.
 - Une fonction pas encore stable n’est activée que si vous la cochez ; sinon activez-la plus tard dans **Fonctions**.
 - Le coworking propose ses places, et désactiver les places ne supprime rien : réactivez-les et le plan et les réservations reviennent.
 
 - **Indépendant** est pour une personne seule qui vend des services à des clients : il garde les lieux désactivés et active la facturation, les clients de facturation, les devis et les achats, jamais un prestataire, des messages ni une page publique.
-- **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste ou supérette : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse ; les puces RFID sont offertes, jamais proposées.
+- **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse ; les puces RFID sont offertes, jamais proposées.
 - Me nomme le type que chacune de vos activités a choisi, à côté de son pays et de sa devise.
 
 **Voir aussi:** [Fonctions](help:user.features.processes)
@@ -4875,7 +4885,7 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 **Étapes**
 
 1. Ouvrez **Données de base** et touchez **Emploi du temps**.
-2. Touchez **Ajouter un cours à la semaine**, choisissez le **Cours**, l'**Intervenant**, la **Salle** et le **Jour**, puis l'heure.
+2. Touchez **Ajouter un cours à la semaine**, choisissez le **Cours**, les **Enseignants et organisateurs** (ou l'**Intervenant**, quand une seule personne mène chaque cours), la **Salle** et le **Jour**, puis l'heure.
 3. Vérifiez **Durée en minutes** et **Places** (repris du cours) et le **Premier jour**, puis enregistrez : la page dit combien de séances ont été créées.
 
 **Bon à savoir**
@@ -4914,6 +4924,23 @@ Un cycle est une suite de séances que l'on réserve et que l'on règle comme un
 
 **Voir aussi:** [Réserver un cycle](help:user.sessions.course) · [Liste d'appel](help:user.sessions.roster)
 
+#### Enseignants et organisateurs
+
+Plusieurs personnes peuvent mener un cours ensemble : des enseignants, qui le donnent, et des organisateurs, qui accueillent les participants et pointent leur arrivée.
+
+1. Dans **Emploi du temps**, ouvrez le cours et allez à **Enseignants et organisateurs**.
+2. Sous **Ajouter**, touchez la personne. Qui donne ce cours arrive comme enseignant, toute autre personne comme organisateur.
+3. Choisissez **Enseignant** ou **Organisateur** à côté de chaque nom et réglez l'ordre avec les flèches. En premier se trouve un enseignant : il **Mène le cours**.
+4. Enregistrez.
+
+- Les personnes qui réservent lisent les noms dans cet ordre, ceux des personnes qui ont accepté d'être nommées.
+- Dans le **Planning de la semaine**, un cours montre qui le dirige et combien d'autres personnes l'animent, par exemple **+2**. Pointez-le pour lire tous les noms.
+- Un organisateur trouve le cours parmi les siens, lit sa liste d'appel et pointe les arrivées. La note du cours et les fiches des clients restent aux enseignants.
+- Une date peut avoir ses propres personnes et ses propres places : touchez le cours dans le **Planning de la semaine**, changez **Enseignants et organisateurs** ou **Nombre de places**, touchez **Ajouter au brouillon**, puis **Publier**. **Reprendre les enseignants et organisateurs du planning** et **Reprendre les places du planning** rendent à la date ce que dit l'emploi du temps.
+- Pour fermer une date à la réservation, mettez son **Nombre de places** au nombre déjà réservé. Personne d'autre ne peut réserver, et qui le demande attend une place.
+
+**Voir aussi:** [Intervenants](help:user.sessions.practitioners) · [Liste d'appel](help:user.sessions.roster)
+
 ### Cartes et abonnements
 
 **Public:** Administrateur·rice · Propriétaire
@@ -4948,7 +4975,7 @@ Vous réservez une place dans les cours des prochaines semaines (8, sauf si l'en
 
 **Étapes**
 
-1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente. Sur un ordinateur, ils forment un tableau — le jour, l'heure, le cours, la salle, l'intervenant et les places —, et sur un téléphone chaque cours est une carte. Si un intervenant n'a pas accepté d'être nommé, vous lisez **Intervenant non communiqué**. Les jours des deux prochaines semaines ont chacun leur bouton, et **Plus tard** montre les cours suivants. Une fois votre place prise, les places restantes restent affichées, avec votre propre place sur la ligne en dessous. Un cours payant affiche son prix avec sa TVA, ou **Couvert par votre carte** quand quelque chose que vous possédez le paie ; un cours gratuit ne dit rien sur l'argent.
+1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente. Sur un ordinateur, ils forment un tableau — le jour, l'heure, le cours, la salle, qui l'anime et les places —, et sur un téléphone chaque cours est une carte. Un cours animé par plusieurs personnes nomme toutes celles qui ont accepté d'être nommées, la personne responsable en premier ; si aucune ne l'a accepté, vous lisez **Intervenant non communiqué**. Les jours des deux prochaines semaines ont chacun leur bouton, et **Plus tard** montre les cours suivants. Une fois votre place prise, les places restantes restent affichées, avec votre propre place sur la ligne en dessous. Un cours payant affiche son prix avec sa TVA, ou **Couvert par votre carte** quand quelque chose que vous possédez le paie ; un cours gratuit ne dit rien sur l'argent.
 2. Touchez **Réserver** pour une place, ou **Liste d'attente** quand le cours est complet.
 3. Pour rendre une place, touchez **Annuler la réservation** ; sur la liste d'attente, **Quitter la liste**.
 
@@ -7740,6 +7767,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 **Bon à savoir**
 
 - **Par e-mail** envoie la facture à l'e-mail de contact du client, et **Renvoyer** l'envoie une fois de plus. Un e-mail accepté par le fournisseur ne prouve pas qu'il a été lu.
+- Depuis le côté test, la facture vous parvient à vous, pas au client, et la page le dit avant l'envoi : voir [À quoi sert un espace de test](help:user.advanced.test-space).
 - Suspendue, aucune relance ne part tant que vous ne la levez pas.
 - Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais.
 - Un client qui dit avoir payé attend votre réponse : vérifiez votre banque, puis **Confirmer le paiement** ou **Non reçu**. Seule une personne qui peut en décider maintenant a ces boutons ; les autres lisent **Attend une seconde validation**.
@@ -8289,6 +8317,9 @@ Vous allez changer des prix, des règles ou le plan et vous voulez d'abord voir 
 - L'interrupteur **Type d’espace** dans [Réglages](app:/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls les propriétaires le voient.
 - Déclarer un espace en production demande **Déclarer cet espace en production ?** — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.
 - Ne déclarez la production que lorsque les factures qui quittent l'espace sont vraiment dues.
+- **Décider comme deuxième personne (côté test)** : sur un côté test qui n'a jamais été réel, son propriétaire prend les décisions qui attendent une deuxième personne : une demande, une facture de fournisseur, un paiement, une créance, un avoir. La page nomme qui déciderait du côté réel, et l'historique indique que la décision a été prise seul du côté test. Un espace qui a été réel continue de demander à sa deuxième personne, même après son passage en test.
+- Une facture, une relance ou une commande que vous envoyez par e-mail depuis le côté test vous parvient à vous, jamais au client ni au fournisseur. Son objet commence par [Test], et la page le dit avant l'envoi. Une notification du côté test dit dès le début qu'il s'agit d'un test.
+- Sous l'interrupteur **Type d’espace**, le côté test d'une paire dit ce qu'il contient. **Afficher ici des noms inventés** remplace à l'écran les noms, les adresses et les photos par des inventés, de ce côté seulement ; rien de ce qui est enregistré ne change.
 - Quand vous invitez quelqu'un, vous pouvez choisir s'il accède aussi à l'espace de production : **Espace de test** ou **Espace de production**. Dans les deux cas, il rejoint l'espace de test.
 
 **Voir aussi:** [Un espace a deux côtés](help:user.advanced.environments)
@@ -8621,7 +8652,7 @@ Vous voulez garder la trace de ce que vous faites, pour en tirer un document ou 
 
 **Bon à savoir**
 
-- Un enregistrement dure jusqu'à 500 étapes ou 30 minutes, et il est supprimé de l'appareil après 30 jours. Un fichier que vous avez exporté reste là où vous l'avez enregistré.
+- Un enregistrement dure jusqu'à 500 étapes ou 30 minutes, et il est supprimé de l'appareil après 30 jours. Un fichier que vous avez exporté reste là où vous l'avez enregistré. La suppression a lieu au prochain démarrage de l’application, pas pendant que vous consultez la liste. Un enregistrement illisible reste dans la liste jusqu’à ce que vous le supprimiez.
 - Chaque étape nomme l'écran, l'action et ce que l'app a répondu, comme **Réservé** ou **Refusé**.
 - La connexion, le paiement, les messages et les autres écrans protégés ne laissent qu'un repère.
 - Si vous passez à un autre compte ou à un autre espace, l'enregistrement s'arrête.
@@ -8730,11 +8761,13 @@ Un guide se lit mal, ou une étape pointe vers la mauvaise page. Corrigez-le dan
 1. Dans l'[Assistant de tâches](app:/task-wizard), touchez **Modifier** à côté de votre guide.
 2. Sur une étape, touchez **Écrire le texte** et saisissez votre propre texte.
 3. Sous **Destination de l’étape**, choisissez la page à laquelle l'étape renvoie. Touchez **Ouvrir et mettre en évidence** pour vérifier.
-4. Activez **Le lecteur peut la passer** pour une étape facultative.
-5. Touchez **Enregistrer les modifications**.
+4. Avec les boutons d’une étape, déplacez-la vers le haut ou le bas, ajoutez une note en dessous, réunissez-la avec l’étape suivante ou supprimez-la. Sous **En cas de refus**, écrivez ce qu’il faut faire alors. **Annuler** revient sur la dernière modification.
+5. Activez **Le lecteur peut la passer** pour une étape facultative.
+6. Touchez **Enregistrer les modifications**.
 
 **Bon à savoir**
 
+- Quitter avec des modifications pose d’abord la question. Démarrer le guide ou montrer une étape conserve vos modifications : l’[assistant de tâches](app:/task-wizard) les affiche sous **Pas encore enregistré**. Fermer l’application les perd ; enregistrez-les à la fin.
 - Une étape marquée **Une instruction encore à écrire** attend vos mots. **Une étape que l'enregistreur ne sait pas décrire** et **Faites cette étape vous-même** sont faites par le lecteur.
 - Les étapes sur des écrans protégés, comme le paiement, demandent au lecteur de les faire seul.
 - Vous ne pouvez pas faire attendre à un guide un résultat que son action n'a pas ; cette partie est fixée.
@@ -9028,13 +9061,14 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 
 1. Ouvrez [Espace](app:/workspace-settings), ou suivez la première étape du guide de configuration.
 2. Touchez **Quel genre d’activité est-ce ?** et choisissez un genre. Si l’activité est plusieurs choses à la fois, cochez d’autres genres sous **C’est aussi… (facultatif)**.
-3. Lisez ce qu’il **Active** et **Désactive**, puis touchez **Enregistrer**. **Tout afficher** liste chaque fonction.
+3. Lisez les deux listes, **S’active** et **Se désactive**. Chaque ligne est cochée : décochez ce que vous ne voulez pas. Ce dont une ligne a besoin, ou ce qui part avec elle, est indiqué dessous. Un **Commerce** choisit aussi son type ici. Touchez ensuite **Utiliser cela**.
 
 **Bon à savoir**
 
-- Rien ne change avant **Enregistrer**. Choisir un genre plus tard propose de nouveau et ne change jamais rien en silence.
+- Rien ne change avant **Utiliser cela** ; le genre, le type de commerce et les fonctions sont alors enregistrés ensemble. Choisir un genre plus tard propose de nouveau et ne change jamais rien en silence.
 - **Espace de coworking** propose ses places et ce qu’il faut pour son premier jour. Ce qu’une activité a déjà n’est pas proposé de nouveau.
-- Une fonction pas encore revue comme stable n’est activée que si vous la cochez ; sinon, activez-la plus tard dans **Fonctions**.
+- La plupart des fonctions sont en **Bêta**. L’application le dit une fois au-dessus de la liste et ne demande rien de plus ; seule une fonction **Alpha** a sa propre case, que vous cochez vous-même.
+- Ce que votre pays n’a pas encore est indiqué avant votre accord : une caisse qui manque, ou des factures qui attendent le canal national. Ce que vous gardez figure sous **Reste activé**.
 - Chaque genre reçoit ce qu’il faut pour son premier jour : les prestations avec leurs catégories et leurs prix, **Clients facturés**, les factures du mois et **Factures ponctuelles**, **Avoirs sur factures**, **Gestion de la TVA**, **Achats** et **Fournitures via les dépenses**. **Studio**, **Cabinet**, **Salon** et **Entreprise de services** reçoivent aussi le paiement en ligne, les messages et une page publique.
 - **Studio**, **Cabinet** et **Salon** proposent aussi **Cours et rendez-vous**, **Cartes de séances**, **Rendez-vous** et **Avis de séance** ; un studio, en plus, **Cours sur demande** et **Réservations de salles**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](help:user.money.services.session)).
 - Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](help:user.sessions.booking)), des cycles entiers, chacun avec son titre, son nombre de séances et son prix ([Un cycle dans l’emploi du temps](help:user.sessions.timetable.course)), et, avec **Rendez-vous**, une heure libre ([Rendez-vous](help:user.sessions.appointments)) ; vous pouvez aussi réserver pour un client ([Réserver pour un client](help:user.sessions.book-for-client)). Avec **Cartes de séances**, vous vendez les cartes, les essais et les séances uniques avec leur facture ([Cartes et abonnements](help:user.sessions.products)).
@@ -9081,7 +9115,7 @@ Vous voulez voir une configuration complète pour une activité sans places, du 
 
 **Étapes**
 
-1. **Quel genre d’activité est-ce ?** Choisissez **Cabinet**. La proposition désactive les places et laisse activés la facturation, le paiement en ligne, les messages et la page publique. Touchez **Enregistrer**.
+1. **Quel genre d’activité est-ce ?** Choisissez **Cabinet**. La proposition désactive les places et laisse activés la facturation, le paiement en ligne, les messages et la page publique. Touchez **Utiliser cela**.
 2. **Nom, pays et fuseau horaire.** Nommez-le *Lindner Beratung*, pays Allemagne, devise EUR, fuseau Europe/Berlin (voir [Pays, devise, fuseau horaire et langue](help:setup.place.where)).
 3. **Horaires d’ouverture** et **Ce que les membres peuvent faire.** Les clients du cabinet sont ses membres : fixez les jours d’ouverture et ce qu’un client voit de son propre compte. Il n’y a pas d’étape **Places sur le plan**.
 4. **Services.** Listez ce que le cabinet vend, chacun avec un nom, un prix et le taux de TVA (voir [Un service](help:user.money.services.overview)). Il n’y a pas d’étape **Tarifs et formules** : un service a son propre prix.
@@ -9136,7 +9170,7 @@ Vous voulez une vue d’ensemble avant de choisir quoi que ce soit. DesKilo regr
 
 - Un nouvel espace démarre avec un ensemble raisonnable de fonctionnalités activées ; vous n’avez pas à les décider une par une. Désactiver une fonctionnalité arrête seulement les nouvelles opérations et ne supprime rien.
 - Une fonctionnalité qui en nécessite une autre l’active avec elle, et l’écran nomme ce qui s’est activé. Voir [Un interrupteur de fonctionnalité](help:user.features.switch).
-- Les fonctionnalités marquées alpha ou bêta demandent votre consentement quand vous les activez.
+- Les fonctionnalités marquées alpha demandent votre consentement quand vous les activez. Celles en bêta portent une petite marque et ne demandent rien.
 
 **Voir aussi :** [Activer et désactiver des fonctionnalités](help:user.features.processes)
 
@@ -9600,15 +9634,15 @@ Chaque ligne de **Interrupteurs** porte un badge de maturité, qui dit jusqu’o
 
 *Ce que demande l’application*
 
-1. Basculez l’interrupteur d’une fonctionnalité **Alpha** ou **Bêta**.
+1. Basculez l’interrupteur d’une fonctionnalité **Alpha**.
 2. L’application demande **Activer une fonctionnalité expérimentale ?** et dit : « Pas encore évaluée comme stable : … Elle peut changer et a des limites connues. N’activez que si cet espace l’accepte. »
 3. Elle nomme le stade de chaque fonctionnalité et celles qui s’activeraient avec elle parce qu’elles sont nécessaires.
 4. Touchez **Activer** pour accepter, ou **Annuler** : rien n’est enregistré.
 
 **Bon à savoir**
 
-- Les fonctionnalités **Non évaluée** ne demandent rien. Seules **Alpha** et **Bêta** demandent.
-- La question se pose sur un seul interrupteur. Un **Activer** de processus entier montre ce qu’il va activer, mais ne pose pas cette question : activez les fonctionnalités **Bêta** une par une.
+- Seules les fonctionnalités **Alpha** demandent. Les fonctionnalités **Bêta** portent une petite marque à côté de leur nom et s’activent aussitôt.
+- Pour activer plusieurs fonctionnalités d’un coup, touchez **Activer ensemble** sur la page Fonctions, cochez-les et touchez **Activer**. Ce dont elles ont besoin s’active avec elles. Si quelqu’un a modifié les fonctions entre-temps, rien ne change et l’application le dit.
 - Parmi les fonctionnalités bêta, à l’heure où nous écrivons : **Factures**, **Paiements en ligne**, **Gestion de la TVA**, **Carnets**, **Dépenses partagées**, **Relevés d'usage**, **Règles de réservation**, **Réservation en série**, **Garde-fou de réservation**, **Demandes de suppression de réservation**, **Finances en quatre volets**, **Fournitures via les dépenses**, **Validateurs par rôle ou par personne**, **Validations enchaînées**, **Arrivée/départ auto en fin de journée**, **Export des données (Excel)**, **Remise des factures au client** et **L'espace de démonstration**. Lisez les limites de chaque fonctionnalité avec **Plus** avant de vous y fier pour de l’argent.
 - Plusieurs d’entre elles sont de niveau Essentiel et déjà activées dans un nouvel espace. Elles démarrent activées, sans la question ; elle n’apparaît que si vous en réactivez une.
 - **Maturité** réduit la liste à un seul stade : c’est un moyen rapide de voir tout ce qui est expérimental et que votre espace utilise déjà.

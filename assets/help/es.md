@@ -378,6 +378,8 @@ Un solo calendario reúne las fechas de todas las empresas con las que está vin
 4. Afine con **Empresa** (o **Todas las empresas**) y con **Reservas y presencia**, **Alertas y mensajes** o **Finanzas**.
 5. Toque una fecha. En una empresa de la que es miembro, esta se abre. Una factura o un recordatorio de otra empresa se abre en **Mis finanzas**, tal como lo recibió.
 
+Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase que organiza**. En una empresa cuyos proyectos puede leer, aparecen también sus fechas: el trabajo con hora, a esa hora; el demás trabajo y el primer y el último día de un proyecto, al principio del día, como **Todo el día**, **Primer día** o **Último día**. Cada una indica el título y la empresa, nunca un importe ni un cliente. **Proyectos** limita el calendario a ellas, y al abrir una se llega al proyecto en su empresa. La dirección de su calendario transmite esos días como fechas sin hora, y los omite mientras solo muestra cuándo está ocupado.
+
 En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y los grupos están a la izquierda, la semana, el mes o la agenda ocupan el centro, y el día elegido se detalla a la derecha. Haga clic en una fecha para verla allí con su empresa, su hora y, para un documento recibido, su número y su importe, y ábrala desde allí. Las teclas T (hoy), ← y → (el periodo anterior y el siguiente), W (semana) y M (mes) funcionan en esta página.
 
 **Su calendario en otro lugar.** El botón de descarga de arriba guarda las fechas en pantalla como un archivo de calendario (.ics) que Outlook, Calendario de Apple o Google Calendar importan, cada fecha completa. Para mantener otro calendario al día, toque **Suscribirse desde otro calendario** y **Crear mi dirección**: muestra **Solo horas ocupadas** (cuándo está ocupado, con la palabra «Ocupado», y nada más), salvo que elija **Cada fecha completa**. La dirección se muestra una sola vez: **Copiar la dirección** y añádala como suscripción en su otro calendario. Sigue lo que cambia aquí. **Nueva dirección** la sustituye (la actual deja de funcionar) y **Eliminar la dirección** la termina. Pasar una dirección en uso a todos los detalles, crear una dirección nueva o eliminarla pide confirmación antes, diciendo qué cambia.
@@ -459,6 +461,7 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 
 - Los destinos aparecen y desaparecen según las funciones que el propietario haya activado y según su rol. Un miembro sin más no ve ninguno de los grupos de administración.
 - El menú y la barra empiezan por sus actividades principales, en el orden en que trabaja su rol: un miembro empieza por **Reservar**, luego el **Calendario** y las clases; el equipo empieza por el **Calendario**, luego **Reservar**, las clases y la caja; los propietarios empiezan por el resumen. Donde el menú muestra también **Clases y citas**, las clases que se reservan se llaman **Reservar una clase**: la página lleva ese nombre y es la primera página del grupo, así que su ruta se lee **Clases y citas › Reservar una clase**. Con **Actividad principal primero** activada, la empresa elige en la configuración cuál va primero para su equipo y para sus miembros.
+- Un negocio se abre en la primera de estas actividades, entre por donde entre: desde **Me**, desde **Mis negocios**, después de crearlo o de unirse a él, o al iniciar la aplicación. Quien dirige un negocio con el resumen activado empieza por el resumen; sin él, por la siguiente actividad que tenga el negocio. Un enlace que usted abre va primero, igual que la última página que dejó en este dispositivo.
 - Si su espacio tiene activados los Eventos, **Eventos**, arriba a la derecha (el icono de bandeja con un contador), reúne lo ocurrido y lo que espera su decisión; cuando el Calendario contiene las alertas, use su vista **Alertas**. **Escanear un código de espacio** y **Editar espacio** aparecen en la pantalla Reservar cuando puede usarlos.
 - En una ventana ancha, el menú permanece abierto como barra lateral. Una ventana estrecha o un texto ampliado usan el menú ☰.
 - En las apps para teléfonos y ordenadores, [Estilo de navegación](help:user.profile.settings.navigation) en Ajustes le permite elegir la barra inferior clásica con el botón redondo **Reservar**. Deslice esa barra hacia abajo para una vista de pantalla completa; deslice hacia arriba, o mantenga pulsado el botón **Reservar**, para recuperarla. Un navegador usa siempre el menú.
@@ -487,7 +490,7 @@ Abre el espacio y quiere ver primero lo que le espera, y después las cifras que
 
 **Conviene saber**
 
-- Un negocio sin lugares se abre en **Su negocio**: **Facturar a un cliente**, **Presupuestos**, **Clientes**, **Facturas** y **Me**, cada uno solo cuando su función está activada y su rol puede usarla.
+- En un negocio sin lugares, la página empieza por **Su negocio**: **Facturar a un cliente**, **Presupuestos**, **Clientes**, **Facturas** y **Me**, cada uno solo cuando su función está activada y su rol puede usarla.
 - Solo ve las cifras que su rol puede leer. Una cifra que no pudo leerse muestra **No disponible**, nunca cero.
 - **Membresías activas** cuenta membresías, no personas. **Cobros vencidos** deja fuera las facturas sin vencimiento probado o en espera y las cuenta aparte. Ambas son cifras de hoy: no se guarda historial.
 - **Personalizar** requiere el derecho a leer las cifras del espacio y el diseñador de informes.
@@ -1277,6 +1280,7 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 - Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide ([reglas de validación](help:user.validation.overview)).
 - Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva o un gasto se recupera donde usted lo hizo; al cancelar una reserva se retira también su solicitud.
 - Si usted es el propietario y nadie más puede decidir, la solicitud ofrece **Decidirlo usted mismo**, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.
+- En un lado de prueba que nunca fue real, el propietario decide su propia solicitud aunque otra persona pudiera hacerlo: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - Una reserva, un pago, un servicio o la eliminación de un registro de uso que usted introduce para una persona con cuenta espera a esa persona, también si está en pausa o se ha ido. La solicitud lo dice, y usted puede recuperarla.
 - Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
@@ -1530,6 +1534,8 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 - Encuentra a las personas que han elegido ser localizables: cada persona decide en **Quién puede iniciar una conversación conmigo**.
 - En un grupo, toque su nombre para ver los miembros; un administrador puede añadir o quitar personas, cambiarle el nombre o permitir que solo escriban los administradores (**Solo los admins pueden escribir**). Cualquiera puede **Salir del grupo**.
 - Un mensaje largo está limitado a 4000 caracteres.
+- Un espacio aparece una sola vez. Si usted solo comparte su lado de prueba, su nombre lleva la marca **DEV**, igual que cada conversación dentro de él.
+- Quien gestiona los miembros lee también cuántas personas del espacio no tienen cuenta: no reciben mensajes. **Invitarlas** las muestra en una lista, **Escribir un correo** abre su propio programa de correo con las direcciones en copia oculta.
 
 **Véase también:** [Solicitudes de mensaje](help:user.collaborate.message-requests)
 
@@ -2822,6 +2828,7 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 - Elija el **Pedido de compra** de la factura y sus importes parten de lo que la mercancía aceptada deja por facturar, descontadas las facturas anteriores; mientras no se haya aceptado nada, del total del pedido. Corríjalos según el papel. En **Comparación con el pedido**, una línea que factura más de lo aceptado ofrece **Tomar la cantidad aceptada** mientras registra la factura.
 - Otra persona decide una factura que usted registró o envió: su página muestra **A la espera de:** y los nombres de quienes pueden.
 - Si nadie más puede decidir, decide usted: el botón dice **Aprobar (usted es la única persona que puede)**. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. La decisión queda en la página de la factura, en **Decidido por la única persona que podía**, y en los eventos. En cuanto una segunda persona puede decidir, su próxima factura la espera.
+- En un lado de prueba que nunca fue real, el propietario aprueba y paga en solitario su propia factura, aunque otra persona pudiera hacerlo. La página dice quién decidiría en el lado real: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - **Permitírselo hasta un importe**, en una factura en espera, abre el ajuste **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Por debajo, usted decide sobre sus propias facturas, notas de crédito y reembolsos, si tiene el derecho. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere otra persona, salvo que usted sea la única.
 - Cada documento muestra por separado su aprobación, su liquidación (**Sin pagar**, **Saldado en parte**, **Saldado**, **Nada adeudado**) y su estado contable.
 - Registrar una factura requiere **Registrar facturas de proveedor**. Decidirla requiere **Aprobar gastos**.
@@ -2843,6 +2850,8 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 
 **Conviene saber**
 
+- **La mercancía que usted mismo compró y trajo** no necesita un pedido previo: en **Nuevo pedido** elija el proveedor, los artículos y las cantidades, y toque **Ya está aquí**. El pedido se guarda y se marca como enviado, sin correo, y se abre este formulario. Si lo cierra, el pedido espera su entrega.
+- Una línea de un pedido nuevo empieza con la unidad, el precio y el IVA con que se compra el artículo; con un proveedor extranjero, el IVA lo elige usted. **Último pago** muestra el precio de la última factura. Si cambia el precio, **Recordar para este proveedor** lo guarda para el próximo pedido en cuanto este se envía.
 - Se acepta lo que llegó menos lo rechazado. La mercancía rechazada nunca entra en existencias.
 - **Poner la mercancía en existencias** está activado cuando el negocio lleva en existencias un artículo del pedido. La mercancía va al lugar habitual de cada artículo, al precio del pedido. Desactívelo para registrar solo la entrega.
 - **Lugar para toda la entrega** envía cada línea a un mismo lugar. Con un solo lugar, el campo no aparece.
@@ -4646,7 +4655,8 @@ Usted quiere activar o desactivar una sola función.
 - Active una función y aparece cada parte de ella: la pestaña, el botón, el enlace. Desactívela y no queda ninguna, ni siquiera un enlace guardado.
 - Una función que necesita otra queda bajo ella con **Requiere** y dice **Esperando a la función de arriba: actívela y esta vuelve a funcionar.** mientras la principal está desactivada. Su propia elección se conserva.
 - Activar una función también puede activar lo que necesita. La app se lo indica.
-- Una función que aún no se ha revisado como estable le pide confirmar primero: puede cambiar y tiene límites conocidos.
+- Una función en **Alfa** le pide confirmar primero: puede cambiar y tiene límites conocidos. Una función **Beta** lleva una pequeña marca y se activa enseguida.
+- Para activar varias de una vez, pulse **Activar juntas**, márquelas y pulse **Activar**. Todas se activan en un paso, con lo que necesitan, o ninguna.
 - Lo que ya está hecho se queda hecho. Una factura emitida mientras una función estaba activada conserva lo que dice.
 
 **Véase también:** [Activar o desactivar procesos enteros](help:user.features.processes)
@@ -4663,19 +4673,19 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 1. Abra [Espacio](app:/workspace-settings).
 2. Toque **¿Qué tipo de negocio es?**, elija un tipo y, si el negocio es varias cosas, marque otros tipos debajo (opcional).
-3. Lea lo que **Activa** y **Desactiva** y toque **Guardar**.
+3. Lea las listas **Se activa** y **Se desactiva**, desmarque lo que no quiera y pulse **Usar esto**.
 
 **Conviene saber**
 
 - Cada tipo obtiene lo que necesita su primer día: servicios con categorías y precios, **Clientes facturados**, facturas del mes y **Facturas independientes**, **Facturas rectificativas**, **Gestión del IVA**, **Compras** y **Suministros desde gastos**. **Estudio**, **Consulta**, **Salón** y **Empresa de servicios** obtienen además pago en línea, mensajes y una página pública.
 - Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](help:user.sessions.booking)) y, con **Citas**, una hora libre ([Citas](help:user.sessions.appointments)); también puede reservar para un cliente ([Reservar para un cliente](help:user.sessions.book-for-client)). Con **Bonos de sesiones**, vende bonos, pruebas y sesiones sueltas con su factura ([Bonos y membresías](help:user.sessions.products)).
-- Un tipo sin plazas desactiva todo lo relativo a plazas — asientos, plano, quiosco, salas. **Mostrar todo** lista cada función.
+- Un tipo sin plazas desactiva todo lo relativo a plazas — asientos, plano, quiosco, salas. Lo que se queda figura en **Sigue activado**.
 - Nada cambia hasta **Guardar**; **Cancelar** lo deja todo como está. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
 - Una función aún no estable solo se activa si la marca; si no, actívela más tarde en **Funciones**.
 - El coworking propone sus plazas, y desactivar las plazas no borra nada: vuelva a activarlas y el plano y las reservas regresan.
 
 - **Autónomo** es para una persona que vende servicios a clientes: mantiene los lugares desactivados y activa la facturación, los clientes de facturación, los presupuestos y las compras, nunca un proveedor, mensajes ni una página pública.
-- **Tienda** es para un negocio que compra, guarda en stock y vende mercancías. Mantiene los lugares desactivados y propone el stock (recepción, salida, lotes por fecha, puntos de reposición), los servicios como catálogo, las compras y los pedidos. También elige el **tipo de tienda** — comestibles, panadería, carnicería, floristería o tienda de barrio: cambia las palabras y los ejemplos, nunca lo que hace la aplicación. Si vende al peso, active **Las mercancías se venden al peso** en los ajustes del stock: un artículo nuevo se propone entonces en kilogramos. La caja (**Tickets de caja**, **Sesiones de caja y cierre del día**) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja; las etiquetas RFID se ofrecen, nunca se proponen.
+- **Tienda** es para un negocio que compra, guarda en stock y vende mercancías. Mantiene los lugares desactivados y propone el stock (recepción, salida, lotes por fecha, puntos de reposición), los servicios como catálogo, las compras y los pedidos. También elige el **tipo de tienda** — comestibles, panadería, carnicería, floristería, tienda de barrio, venta al por mayor u otra tienda: cambia las palabras y los ejemplos, nunca lo que hace la aplicación. Si vende al peso, active **Las mercancías se venden al peso** en los ajustes del stock: un artículo nuevo se propone entonces en kilogramos. La caja (**Tickets de caja**, **Sesiones de caja y cierre del día**) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja; las etiquetas RFID se ofrecen, nunca se proponen.
 - Me nombra el tipo que cada uno de sus negocios eligió, junto a su país y su moneda.
 
 **Véase también:** [Funciones](help:user.features.processes)
@@ -4875,7 +4885,7 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 **Pasos**
 
 1. Abra **Datos maestros** y toque **Horario**.
-2. Toque **Añadir una clase a la semana**, elija la **Clase**, el **Profesional**, la **Sala** y el **Día**, y la hora.
+2. Toque **Añadir una clase a la semana**, elija la **Clase**, los **Docentes y organizadores** (o el **Profesional**, cuando una sola persona dirige cada clase), la **Sala** y el **Día**, y la hora.
 3. Revise **Duración en minutos** y **Plazas** (tomadas de la clase) y el **Primer día**, y guarde: la página dice cuántas sesiones se crearon.
 
 **Conviene saber**
@@ -4914,6 +4924,23 @@ Un curso es una serie de sesiones que se reservan y se pagan como una sola cosa:
 
 **Véase también:** [Reservar un curso](help:user.sessions.course) · [Lista de asistencia](help:user.sessions.roster)
 
+#### Docentes y organizadores
+
+Varias personas pueden dirigir una clase juntas: docentes, que la dan, y organizadores, que reciben a las personas y registran su llegada.
+
+1. En **Horario**, abra la clase y vaya a **Docentes y organizadores**.
+2. En **Añadir**, toque a la persona. Quien da esta clase entra como docente, cualquier otra persona como organizador.
+3. Elija **Docente** u **Organizador** junto a cada nombre y ponga el orden con las flechas. En primer lugar va un docente: **Dirige la clase**.
+4. Guarde.
+
+- Quien reserva lee los nombres en este orden, los de quienes aceptaron ser nombrados.
+- En el **Planificador semanal**, una clase muestra quién la dirige y cuántas personas más lo hacen, por ejemplo **+2**. Señálela para leer todos los nombres.
+- Un organizador encuentra la clase entre las suyas, lee su lista de asistencia y registra las llegadas. La nota de la clase y las fichas de los clientes quedan para los docentes.
+- Una fecha puede tener sus propias personas y plazas: toque la clase en el **Planificador semanal**, cambie **Docentes y organizadores** o **Plazas**, toque **Añadir al borrador** y luego **Publicar**. **Usar los docentes y organizadores del horario** y **Usar las plazas del horario** devuelven a la fecha lo que dice el horario.
+- Para cerrar una fecha a las reservas, ponga en **Plazas** el número de las ya reservadas. Nadie más puede reservar, y quien lo pida espera una plaza.
+
+**Véase también:** [Profesionales](help:user.sessions.practitioners) · [Lista de asistencia](help:user.sessions.roster)
+
 ### Bonos y membresías
 
 **Público:** Administrador/a · Propietario
@@ -4948,7 +4975,7 @@ Reserva una plaza en las clases de las próximas semanas (8, salvo que el negoci
 
 **Pasos**
 
-1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Si un profesional no aceptó mostrarse, se lee **Profesional no indicado**. Los días de las próximas dos semanas tienen un botón cada uno, y **Más tarde** muestra las clases posteriores. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo. Una clase con precio lo muestra con su IVA, o **Cubierta por su bono** cuando algo que usted tiene la paga; una clase gratuita no dice nada de dinero.
+1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, quién la dirige y las plazas— y en un teléfono cada clase es una tarjeta. Una clase que dirigen varias personas nombra a todas las que aceptaron mostrarse, primero la responsable; si ninguna aceptó, se lee **Profesional no indicado**. Los días de las próximas dos semanas tienen un botón cada uno, y **Más tarde** muestra las clases posteriores. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo. Una clase con precio lo muestra con su IVA, o **Cubierta por su bono** cuando algo que usted tiene la paga; una clase gratuita no dice nada de dinero.
 2. Toque **Reservar** para una plaza, o **Lista de espera** cuando la clase está completa.
 3. Para devolver una plaza, toque **Cancelar la reserva**; en la lista de espera, **Salir de la lista**.
 
@@ -7740,6 +7767,7 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 **Conviene saber**
 
 - **Por correo** envía la factura al correo de contacto del cliente, y **Volver a enviar** la envía una vez más. Un correo aceptado por el proveedor no prueba que se haya leído.
+- Desde el lado de prueba la factura le llega a usted, no al cliente, y la página lo dice antes de enviar: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - En pausa, no sale ningún recordatorio hasta que la reanude.
 - La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita.
 - Un cliente que dice haber pagado espera su respuesta: compruebe su banco y después **Confirmar el pago** o **No recibido**. Solo quien puede decidirlo ahora tiene estos botones; los demás leen **Espera una segunda aprobación**.
@@ -8289,6 +8317,9 @@ Está a punto de cambiar precios, reglas o el plano y quiere ver antes el efecto
 - El interruptor **Tipo de espacio** en [Ajustes](app:/settings) (bajo **Gobernanza**) indica de qué clase es un espacio. Solo lo ven los propietarios.
 - Declarar un espacio de producción plantea **¿Declarar este espacio de producción?**: el banner desaparece y los documentos pierden su marca de agua. Las facturas ya emitidas conservan la marca de agua que tenían.
 - Declare producción solo cuando las facturas que salen del espacio se deban realmente.
+- **Decidir como segunda persona (lado de prueba)**: en un lado de prueba que nunca fue real, su propietario toma las decisiones que esperan a una segunda persona: una solicitud, una factura de proveedor, un pago, un crédito, un abono. La página dice quién decidiría en el lado real, y el historial indica que se decidió en solitario en el lado de prueba. Un espacio que fue real sigue pidiendo a su segunda persona, también después de pasarlo a prueba.
+- Una factura, un recordatorio o un pedido que usted envía por correo desde el lado de prueba le llega a usted, nunca al cliente ni al proveedor. Su asunto empieza por [Test], y la página lo dice antes de enviar. Una notificación del lado de prueba dice al principio que es una prueba.
+- Bajo el interruptor **Tipo de espacio**, el lado de prueba de un par dice qué contiene. **Mostrar aquí nombres inventados** sustituye en la pantalla los nombres, las direcciones y las fotos por otros inventados, solo en este lado; nada de lo guardado cambia.
 - Al invitar a alguien, puede elegir si también accede al espacio de producción: **Espacio de prueba** o **Espacio de producción**. En ambos casos se une al espacio de prueba.
 
 **Véase también:** [Un espacio tiene dos caras](help:user.advanced.environments)
@@ -8621,7 +8652,7 @@ Quiere capturar lo que hace, para que pueda convertirse en un documento o en una
 
 **Conviene saber**
 
-- Una grabación dura hasta 500 pasos o 30 minutos, y se borra del dispositivo a los 30 días. Un archivo que haya exportado queda donde lo guardó.
+- Una grabación dura hasta 500 pasos o 30 minutos, y se borra del dispositivo a los 30 días. Un archivo que haya exportado queda donde lo guardó. Se borra la próxima vez que se inicia la aplicación, no mientras mira la lista. Una grabación que no se puede leer queda en la lista hasta que la elimine.
 - Cada paso nombra la pantalla, la acción y lo que respondió la aplicación, como **Reservado** o **Rechazado**.
 - El inicio de sesión, el pago, los mensajes y otras pantallas protegidas dejan solo una marca.
 - Si cambia a otra cuenta o espacio, la grabación termina.
@@ -8730,11 +8761,13 @@ Una guía se lee mal, o un paso apunta a la página equivocada. Corríjalo en el
 1. En el [Asistente de tareas](app:/task-wizard), pulse **Editar** junto a su guía.
 2. En un paso, pulse **Escribir el texto** y escriba su propio texto.
 3. Bajo **Destino del paso**, elija la página a la que se refiere el paso. Pulse **Abrir y resaltar** para comprobarlo.
-4. Active **El lector puede omitirlo** en un paso opcional.
-5. Pulse **Guardar los cambios**.
+4. Con los botones de un paso puede subirlo o bajarlo, añadir una nota debajo, unirlo con el paso siguiente o eliminarlo. En **Si se rechaza**, escriba qué hacer entonces. **Deshacer** revierte el último cambio.
+5. Active **El lector puede omitirlo** en un paso opcional.
+6. Pulse **Guardar los cambios**.
 
 **Conviene saber**
 
+- Al salir con cambios se pregunta primero. Iniciar la guía o mostrar un paso conserva sus cambios: el [asistente de tareas](app:/task-wizard) los muestra en **Aún sin guardar**. Al cerrar la aplicación se pierden; guárdelos al terminar.
 - Un paso marcado como **Una instrucción aún por escribir** necesita sus palabras. **Un paso que el grabador no puede describir** y **Haga este paso usted mismo** los hace el lector.
 - Los pasos en pantallas protegidas, como el pago, piden al lector que los haga a solas.
 - No puede hacer que una guía espere un resultado que su acción no tiene; esa parte es fija.
@@ -9028,13 +9061,14 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 
 1. Abra [Espacio](app:/workspace-settings), o dé el primer paso de la guía de configuración.
 2. Pulse **¿Qué tipo de negocio es?** y elija un tipo. Si el negocio es varias cosas, marque otros tipos en **También es… (opcional)**.
-3. Lea lo que **Activa** y **Desactiva** y pulse **Guardar**. **Mostrar todo** lista todas las funciones.
+3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Después pulse **Usar esto**.
 
 **Conviene saber**
 
-- Nada cambia hasta **Guardar**. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
+- Nada cambia hasta **Usar esto**; entonces el tipo de negocio, el tipo de tienda y las funciones se guardan juntos. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
 - **Espacio de coworking** propone sus plazas y lo que necesita su primer día. Lo que un negocio ya tiene no se propone de nuevo.
-- Una función aún no revisada como estable solo se activa si la marca; si no, actívela más tarde en **Funciones**.
+- La mayoría de las funciones están en **Beta**. La aplicación lo dice una vez encima de la lista y no pregunta más; solo una función **Alfa** tiene su propia casilla, que marca usted.
+- Lo que su país todavía no tiene se indica antes de que acepte: una caja que falta o facturas que esperan el canal nacional. Lo que conserva figura en **Sigue activado**.
 - Cada tipo obtiene lo que necesita su primer día: servicios con categorías y precios, **Clientes facturados**, facturas del mes y **Facturas independientes**, **Facturas rectificativas**, **Gestión del IVA**, **Compras** y **Suministros desde gastos**. **Estudio**, **Consulta**, **Salón** y **Empresa de servicios** obtienen además pago en línea, mensajes y una página pública.
 - **Estudio**, **Consulta** y **Salón** proponen además **Clases y citas**, **Bonos de sesiones**, **Citas** y **Avisos de sesión**; un estudio, también **Clases bajo solicitud** y **Reservas de salas**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](help:user.money.services.session)).
 - Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](help:user.sessions.booking)), cursos completos, cada uno con su título, su número de sesiones y su precio ([Un curso en el horario](help:user.sessions.timetable.course)), y, con **Citas**, una hora libre ([Citas](help:user.sessions.appointments)); también puede reservar para un cliente ([Reservar para un cliente](help:user.sessions.book-for-client)). Con **Bonos de sesiones**, vende bonos, pruebas y sesiones sueltas con su factura ([Bonos y membresías](help:user.sessions.products)).
@@ -9081,7 +9115,7 @@ Quiere ver una configuración entera para un negocio sin plazas, desde el tipo h
 
 **Pasos**
 
-1. **¿Qué tipo de negocio es?** Elija **Consulta**. La propuesta desactiva las plazas y deja activadas la facturación, el pago en línea, los mensajes y la página pública. Pulse **Guardar**.
+1. **¿Qué tipo de negocio es?** Elija **Consulta**. La propuesta desactiva las plazas y deja activadas la facturación, el pago en línea, los mensajes y la página pública. Pulse **Usar esto**.
 2. **Nombre, país y zona horaria.** Llámela *Lindner Beratung*, país Alemania, moneda EUR, zona horaria Europe/Berlin (véase [País, moneda, zona horaria e idioma](help:setup.place.where)).
 3. **Horario de apertura** y **Qué pueden hacer los miembros.** Los clientes de la consulta son sus miembros: fije los días de apertura y lo que un cliente ve de su propia cuenta. No hay un paso **Puestos en el plano**.
 4. **Servicios.** Liste lo que vende la consulta, cada uno con nombre, precio y tipo de IVA (véase [Un servicio](help:user.money.services.overview)). No hay un paso **Precios y planes**: un servicio tiene su propio precio.
@@ -9136,7 +9170,7 @@ Usted quiere ver el conjunto antes de elegir nada. DesKilo agrupa sus funciones 
 
 - Un espacio nuevo arranca con un conjunto sensato de funciones activadas; no tiene que decidir una por una. Desactivar una función solo detiene lo nuevo y no borra nada.
 - Una función que depende de otra la activa consigo, y la pantalla indica qué se ha activado. Véase [Un interruptor de función](help:user.features.switch).
-- Las funciones marcadas como alfa o beta piden su consentimiento al activarlas.
+- Las funciones marcadas como alfa piden su consentimiento al activarlas. Las funciones en beta llevan una pequeña marca y no preguntan nada.
 
 **Véase también:** [Activar y desactivar funciones](help:user.features.processes)
 
@@ -9600,15 +9634,15 @@ En el momento de escribir esto, la mayoría de las funciones figuran como **Sin 
 
 *Qué pregunta la aplicación*
 
-1. Accione el interruptor de una función **Alfa** o **Beta**.
+1. Accione el interruptor de una función **Alfa**.
 2. La aplicación pregunta **¿Activar una función experimental?** y dice: «Aún no evaluada como estable: … Puede cambiar y tiene límites conocidos. Actívela solo si este espacio lo acepta.»
 3. Nombra la fase de cada función y las funciones que se activarían con ella por ser necesarias.
 4. Toque **Activar** para aceptar, o **Cancelar**: no se escribe nada.
 
 **Conviene saber**
 
-- Las funciones **Sin evaluar** no preguntan. Solo preguntan **Alfa** y **Beta**.
-- La pregunta se hace con un solo interruptor. Un **Activar** de un proceso entero muestra lo que va a activar, pero no hace esta pregunta: active las funciones **Beta** una a una.
+- Solo preguntan las funciones **Alfa**. Las funciones **Beta** llevan una pequeña marca junto a su nombre y se activan enseguida.
+- Para activar varias funciones de una vez, pulse **Activar juntas** en la página Funciones, márquelas y pulse **Activar**. Lo que necesitan se activa con ellas. Si alguien cambió las funciones entretanto, no se activa nada y la aplicación lo dice.
 - Entre las funciones Beta en el momento de escribir esto figuran **Facturas**, **Pagos en línea**, **Gestión del IVA**, **Bonos**, **Gastos compartidos**, **Registros de uso**, **Políticas de reserva**, **Reserva en serie**, **Guarda de reserva**, **Solicitudes de eliminación de reservas**, **Finanzas en cuatro vistas**, **Suministros desde gastos**, **Validadores por rol o persona**, **Validaciones encadenadas**, **Entrada/salida automática al final del día**, **Exportación de datos (Excel)**, **Entrega de facturas al cliente** y el espacio de demostración. Lea los límites de cada función con **Más** antes de apoyarse en ella para el dinero.
 - Varias de ellas son Esenciales y ya están activadas en un espacio nuevo. Arrancan activadas sin la pregunta; solo aparece cuando usted vuelve a activar una.
 - **Madurez** limita la lista a una fase, lo que permite ver rápidamente todo lo experimental que su espacio ya utiliza.

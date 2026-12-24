@@ -803,8 +803,6 @@ void main() {
     final business = await _pumpOff(tester, {WorkspacePermission.workspaceSettings});
     expect(find.text('Credit notes are switched off'), findsOneWidget);
     await _tap(tester, 'credit-notes-off-switch');
-    // the consent every feature under test asks for
-    await _tap(tester, 'feature-opt-in-confirm');
     expect(business.workspaces.single.featureFlags[WorkspaceFeature.invoiceCreditNotes.dbKey], isTrue);
     expect(business.workspaces.single.featureFlags[WorkspaceFeature.standaloneInvoicing.dbKey], isTrue);
     expect(find.text('Credit note for F-1'), findsOneWidget);

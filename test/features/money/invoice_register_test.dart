@@ -308,6 +308,8 @@ void main() {
           // Issuing stays: what disappears is the BULK export, not the
           // invoices themselves.
           WorkspacePermission.issueInvoices.wireName,
+          // Like every member: the app opens on the plan.
+          WorkspacePermission.makeReservations.wireName,
         ],
       },
     );
@@ -327,6 +329,8 @@ void main() {
           WorkspacePermission.viewFinances.wireName,
           WorkspacePermission.exportData.wireName,
           WorkspacePermission.manageBilling.wireName,
+          // Like every member: the app opens on the plan.
+          WorkspacePermission.makeReservations.wireName,
         ],
       },
     );

@@ -19,6 +19,7 @@ import '../../domain/messenger.dart';
 import '../../providers/blocks_providers.dart';
 import '../directory_pages.dart';
 import 'context_labels.dart';
+import 'environment_pill.dart';
 import 'message_requests_card.dart';
 
 /// The inbox's exclusive views: every conversation, the unread ones, the
@@ -211,10 +212,9 @@ class InboxListRow extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
+            ConversationPlace(
               contextSubtitle(l10n, entry, servers),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              workspaceId: entry.isRemote ? null : entry.workspaceId,
             ),
             PrivateValue(
               onlyWhereOffered: true,

@@ -128,7 +128,6 @@ void main() {
       for (final label in [
         _en.purchasesSupplier,
         _en.purchasesReference,
-        _en.purchasesInvoiceDate,
         _en.purchasesTaxField,
         _en.purchasesDueDate,
         _en.purchasesDescription,
@@ -144,6 +143,7 @@ void main() {
         findsNothing,
       );
       expect(find.text(_en.purchasesGross), findsOneWidget, reason: 'required');
+      expect(find.text(_en.purchasesInvoiceDate), findsOneWidget, reason: 'required');
     });
 
     testWidgets('at ${size.width.toInt()} px: an amount that is not a number '

@@ -77,6 +77,9 @@ Sta per cambiare prezzi, regole o la piantina e vuole vedere prima l'effetto. Lo
 - L'interruttore **Tipo di spazio** in [Impostazioni](app:/settings) (sotto **Governance**) indica di che tipo è uno spazio. Lo vedono solo i proprietari.
 - Dichiarare uno spazio di produzione fa comparire **Dichiarare questo spazio di produzione?** — il banner scompare e i documenti perdono la filigrana. Le fatture già emesse conservano la filigrana che avevano.
 - Dichiari la produzione solo quando le fatture che escono dallo spazio sono davvero dovute.
+- **Decidere come seconda persona (lato di prova)**: su un lato di prova che non è mai stato reale, il suo proprietario prende le decisioni che attendono una seconda persona: una richiesta, una fattura fornitore, un pagamento, un credito, una nota di credito. La pagina dice chi deciderebbe sul lato reale, e la cronologia riporta che si è deciso da soli sul lato di prova. Uno spazio che è stato reale continua a chiedere alla sua seconda persona, anche dopo il passaggio a prova.
+- Una fattura, un sollecito o un ordine d'acquisto che Lei invia per e-mail dal lato di prova arriva a Lei, mai al cliente o al fornitore. Il suo oggetto comincia con [Test], e la pagina lo dice prima dell'invio. Una notifica dal lato di prova dice all'inizio che è una prova.
+- Sotto l'interruttore **Tipo di spazio**, il lato di prova di una coppia dice che cosa contiene. **Mostrare qui nomi inventati** sostituisce sullo schermo nomi, indirizzi e foto con altri inventati, solo su questo lato; nulla di ciò che è salvato cambia.
 - Quando invita qualcuno, può scegliere se raggiunge anche lo spazio di produzione: **Spazio di prova** o **Spazio di produzione**. In ogni caso la persona entra nello spazio di prova.
 
 **Vedi anche:** [Uno spazio ha due lati](help:user.advanced.environments)
@@ -424,7 +427,7 @@ Vuole catturare ciò che fa, perché diventi un documento o una guida.
 
 **Da sapere**
 
-- Una registrazione dura fino a 500 passaggi o 30 minuti e viene eliminata dal dispositivo dopo 30 giorni. Un file esportato resta dove l'ha salvato.
+- Una registrazione dura fino a 500 passaggi o 30 minuti e viene eliminata dal dispositivo dopo 30 giorni. Un file esportato resta dove l'ha salvato. Viene eliminata al successivo avvio dell’app, non mentre guarda l’elenco. Una registrazione illeggibile resta nell’elenco finché non la elimina.
 - Ogni passaggio indica la schermata, l'azione e ciò che l'app ha risposto, come **Prenotato** o **Rifiutato**.
 - Accesso, pagamento, messaggi e altre schermate protette lasciano soltanto un segnaposto.
 - Se passa a un altro account o a un altro spazio, la registrazione termina.
@@ -538,11 +541,13 @@ Una guida si legge male, oppure un passaggio rimanda alla pagina sbagliata. La c
 1. Nella [Procedura guidata delle attività](app:/task-wizard), tocchi **Modifica** accanto alla Sua guida.
 2. Su un passaggio, tocchi **Scrivi il testo** e digiti il Suo testo.
 3. Sotto **Destinazione del passaggio**, scelga la pagina a cui il passaggio si riferisce. Tocchi **Apri ed evidenzia** per verificare.
-4. Attivi **Il lettore può saltarlo** per un passaggio facoltativo.
-5. Tocchi **Salva le modifiche**.
+4. Con i pulsanti di un passaggio può spostarlo su o giù, aggiungere una nota sotto, unirlo al passaggio successivo o eliminarlo. In **Se viene rifiutato** scriva che cosa fare in quel caso. **Annulla** ripristina l’ultima modifica.
+5. Attivi **Il lettore può saltarlo** per un passaggio facoltativo.
+6. Tocchi **Salva le modifiche**.
 
 **Da sapere**
 
+- Uscendo con modifiche viene prima chiesta conferma. Avviare la guida o mostrare un passaggio conserva le modifiche: l'[Assistente attività](app:/task-wizard) le elenca in **Non ancora salvata**. Chiudendo l’app si perdono; le salvi alla fine.
 - Un passaggio contrassegnato **Un'istruzione ancora da scrivere** richiede le Sue parole. **Un passaggio che il registratore non sa descrivere** ed **Esegua questo passaggio da sé** li esegue il lettore.
 - I passaggi su schermate protette, come il pagamento, chiedono al lettore di eseguirli da solo.
 - Non può far attendere a una guida un esito che la sua azione non ha; quella parte è fissa.

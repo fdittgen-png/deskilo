@@ -425,5 +425,13 @@
       "name": {"type": "String"},
       "room": {"type": "String"}
     }
+  },
+  "calendarSessionYouTeach": "You teach it",
+  "@calendarSessionYouTeach": {
+    "description": "on a class of the person's calendar: they teach it"
+  },
+  "calendarSessionYouOrganise": "You organise it",
+  "@calendarSessionYouOrganise": {
+    "description": "on a class of the person's calendar: they organise it"
   }
 }

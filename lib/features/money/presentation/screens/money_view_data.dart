@@ -151,6 +151,9 @@ class MoneyViewData {
   /// Whether the person may add to the business's own lists: a service category, for one.
   static bool mayChangeSettings(WidgetRef ref) => ref.watch(mayChangeSettingsProvider);
 
+  /// Whether the person may add an item or a service to the catalogue.
+  static bool mayManageServices(WidgetRef ref) => ref.watch(mayManageServicesProvider);
+
   /// Whether the person may add a supplier.
   static bool mayManagePurchases(WidgetRef ref) => ref.watch(mayManagePurchasesProvider);
 

@@ -11712,17 +11712,25 @@
   "@businessExampleVatRegistered": {
     "description": "#3283 a business example under the setup question vat_registered."
   },
-  "businessKindAndMore": "{count, plural, one{{list} and 1 more} other{{list} and {count} more}}",
-  "@businessKindAndMore": {
-    "description": "#3550 a shortened list: {list} is the first names, {count} how many more",
+  "businessKindBetaOnce": "These functions are in beta: tell us when something is wrong.",
+  "@businessKindBetaOnce": {
+    "description": "once above the lists of the kind sheet: the functions are in beta"
+  },
+  "businessKindBrings": "Ticked as well, because {feature} needs it: {features}",
+  "@businessKindBrings": {
+    "description": "after ticking {feature}: the functions ticked with it because it needs them",
     "placeholders": {
-      "list": {
+      "feature": {
         "type": "String"
       },
-      "count": {
-        "type": "int"
+      "features": {
+        "type": "String"
       }
     }
+  },
+  "businessKindComesOn": "Comes on",
+  "@businessKindComesOn": {
+    "description": "heading of the functions that come on with the kind, a box each"
   },
   "businessKindConsentLater": "You can switch these on later in Features.",
   "@businessKindConsentLater": {
@@ -11760,13 +11768,50 @@
   "@businessKindDescStudio": {
     "description": "#3550 the one-line description of the business kind 'studio'"
   },
+  "businessKindFallsWith": "Not switched on without {feature}: {features}",
+  "@businessKindFallsWith": {
+    "description": "after unticking {feature} among those that come on: the functions unticked with it",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      },
+      "features": {
+        "type": "String"
+      }
+    }
+  },
   "businessKindFlagsMoved": "Nothing was saved: the features changed since you opened this. Look at the choice again and confirm it.",
   "@businessKindFlagsMoved": {
     "description": "#3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved"
   },
+  "businessKindGoesOff": "Goes off",
+  "@businessKindGoesOff": {
+    "description": "heading of the functions that go off with the kind, a box each"
+  },
+  "businessKindGoesWith": "Goes off together with {feature}: {features}",
+  "@businessKindGoesWith": {
+    "description": "after ticking {feature} among those that go off: the functions that go off with it",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      },
+      "features": {
+        "type": "String"
+      }
+    }
+  },
   "businessKindHidesNeverDeletes": "Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.",
   "@businessKindHidesNeverDeletes": {
     "description": "#4619 the kind sheet: switching off hides, never deletes"
+  },
+  "businessKindInvoicesWait": "Invoices wait until this app can use the national channel of {country}.",
+  "@businessKindInvoicesWait": {
+    "description": "after what works: invoices of this country wait for its national channel",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
   },
   "businessKindKeepPlaces": "{floors, plural, one{Keep place booking: the floor and its bookings stay as they are} other{Keep place booking: the {floors} floors and their bookings stay as they are}}",
   "@businessKindKeepPlaces": {
@@ -11774,6 +11819,18 @@
     "placeholders": {
       "floors": {
         "type": "int"
+      }
+    }
+  },
+  "businessKindListAnd": "{list} and {last}",
+  "@businessKindListAnd": {
+    "description": "the last joint of a list inside a sentence",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
       }
     }
   },
@@ -11809,20 +11866,16 @@
   "@businessKindNameStudio": {
     "description": "#3550 the name of the business kind 'studio'"
   },
-  "businessKindNoBookingYet": "Booking of classes and appointments is not part of this version. Today you get: your services with prices, invoices, online payment, messages and your public page.",
-  "@businessKindNoBookingYet": {
-    "description": "#3550 under the proposal of a kind without places: what this version does not do yet, and what it gives today"
-  },
   "businessKindNoChange": "The features stay as they are.",
   "@businessKindNoChange": {
     "description": "#3550 the proposal of a kind that changes no feature"
   },
-  "businessKindPlacesOff": "{count, plural, one{everything about places — seats, floor plan, kiosk, rooms (1 feature)} other{everything about places — seats, floor plan, kiosk, rooms ({count} features)}}",
-  "@businessKindPlacesOff": {
-    "description": "#3550 what a kind without places switches off, in one phrase; {count} features in all",
+  "businessKindNoTill": "There is no till for {country} yet.",
+  "@businessKindNoTill": {
+    "description": "the kind proposes a till and the country has none yet",
     "placeholders": {
-      "count": {
-        "type": "int"
+      "country": {
+        "type": "String"
       }
     }
   },
@@ -11834,23 +11887,21 @@
   "@businessKindSavedFlagsRefused": {
     "description": "#4168 the freelancer business kind and its review"
   },
-  "businessKindShowAll": "Show all",
-  "@businessKindShowAll": {
-    "description": "#3550 the disclosure that lists every feature name of the proposal"
+  "businessKindShopTypeNotSaved": "The kind of business is saved. The type of shop is not: your server is older than this app. Choose the type again once the server is updated.",
+  "@businessKindShopTypeNotSaved": {
+    "description": "an older server saved the kind and refused the type of shop"
   },
-  "businessKindSwitchesOff": "Switches off: {features}",
-  "@businessKindSwitchesOff": {
-    "description": "#3550 the proposal's sentence of features it switches off; {features} is a list or the places phrase",
+  "businessKindStaysOn": "Stays on",
+  "@businessKindStaysOn": {
+    "description": "heading of the functions that are on today, are not part of the kind and stay on; names only"
+  },
+  "businessKindStaysWith": "Stays on together with {feature}: {features}",
+  "@businessKindStaysWith": {
+    "description": "after unticking {feature} among those that go off: the functions that stay on with it",
     "placeholders": {
-      "features": {
+      "feature": {
         "type": "String"
-      }
-    }
-  },
-  "businessKindSwitchesOn": "Switches on: {features}",
-  "@businessKindSwitchesOn": {
-    "description": "#3550 the proposal's sentence of features it switches on; {features} is a list of feature names",
-    "placeholders": {
+      },
       "features": {
         "type": "String"
       }
@@ -11859,6 +11910,22 @@
   "businessKindTitle": "What kind of business is it?",
   "@businessKindTitle": {
     "description": "#3550 the kind chooser's title, in settings and the setup guide"
+  },
+  "businessKindUse": "Use this",
+  "@businessKindUse": {
+    "description": "the one button of the kind sheet: uses the kind with the ticked functions"
+  },
+  "businessKindWorksHere": "{count, plural, one{{features} works here.} other{{features} work here.}}",
+  "@businessKindWorksHere": {
+    "description": "the functions of the kind that work in a country whose invoices wait",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "features": {
+        "type": "String"
+      }
+    }
   },
   "businessLinkAlreadyDecided": "This request was already answered. The list shows where it stands.",
   "@businessLinkAlreadyDecided": {
@@ -12671,6 +12738,14 @@
         "type": "String"
       }
     }
+  },
+  "calendarSessionYouOrganise": "You organise it",
+  "@calendarSessionYouOrganise": {
+    "description": "on a class of the person's calendar: they organise it"
+  },
+  "calendarSessionYouTeach": "You teach it",
+  "@calendarSessionYouTeach": {
+    "description": "on a class of the person's calendar: they teach it"
   },
   "calendarShowOnPlan": "Show on plan",
   "@calendarShowOnPlan": {
@@ -21912,6 +21987,18 @@
       }
     }
   },
+  "eventPurchaseTaxQualified": "{actor} stated the VAT of bill {reference}",
+  "@eventPurchaseTaxQualified": {
+    "description": "A line of the activity log: somebody stated the VAT of an approved supplier's bill afterwards. reference is the bill's own number.",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "eventQuotaRequested": "{actor} requests {halfDays, plural, one{1 extra half-day} other{{halfDays} extra half-days}} for {period}",
   "@eventQuotaRequested": {
     "description": "Feed line of a quota-extension request event",
@@ -22504,6 +22591,10 @@
   "eventTypePrivacyIncident": "Privacy incident",
   "@eventTypePrivacyIncident": {
     "description": "Shown as the text in event labels (events)."
+  },
+  "eventTypePurchaseTaxQualified": "VAT of a bill stated",
+  "@eventTypePurchaseTaxQualified": {
+    "description": "The name of a kind of entry in the activity log: somebody stated the VAT of an approved supplier's bill afterwards."
   },
   "eventTypeQuota": "Extra half-days",
   "@eventTypeQuota": {
@@ -26102,6 +26193,22 @@
   "@featuresTitle": {
     "description": "App-bar title of the owner feature-management screen and its settings tile"
   },
+  "featuresTogetherFind": "Find a function",
+  "@featuresTogetherFind": {
+    "description": "the search field in it"
+  },
+  "featuresTogetherIntro": "Tick the functions you want. What they need comes on with them.",
+  "@featuresTogetherIntro": {
+    "description": "under that title"
+  },
+  "featuresTogetherNone": "Every function this business can use is on.",
+  "@featuresTogetherNone": {
+    "description": "its text when no function is off"
+  },
+  "featuresTogetherTitle": "Switch on together",
+  "@featuresTogetherTitle": {
+    "description": "Features page: the button and the title of the task that switches several functions on with one press"
+  },
   "featuresViewProcesses": "Processes",
   "@featuresViewProcesses": {
     "description": "#1327 the process-first overview of the Features screen"
@@ -28142,6 +28249,26 @@
   "@guideActionSelectResource": {
     "description": "#1867 live guide host"
   },
+  "guideAdviceAdd": "Add advice",
+  "@guideAdviceAdd": {
+    "description": "The guides and their editor: guideAdviceAdd"
+  },
+  "guideAdviceDelete": "Delete the advice",
+  "@guideAdviceDelete": {
+    "description": "The guides and their editor: guideAdviceDelete"
+  },
+  "guideAdviceDeleted": "Advice deleted.",
+  "@guideAdviceDeleted": {
+    "description": "The guides and their editor: guideAdviceDeleted"
+  },
+  "guideAdviceEdit": "Edit the advice",
+  "@guideAdviceEdit": {
+    "description": "The guides and their editor: guideAdviceEdit"
+  },
+  "guideAdviceTitle": "If it is refused",
+  "@guideAdviceTitle": {
+    "description": "The guides and their editor: guideAdviceTitle"
+  },
   "guideBookingRefusedRecovery": "The booking was refused (the place is taken or a rule forbids it). Choose another place or period, then confirm again.",
   "@guideBookingRefusedRecovery": {
     "description": "#1867 live guide host"
@@ -28153,6 +28280,73 @@
   "guideBuiltinBookingIntro": "This guide shows how to book a place: choose the day and the period, pick a place, then confirm. Nothing is booked until you confirm.",
   "@guideBuiltinBookingIntro": {
     "description": "#1867 live guide host"
+  },
+  "guideDraftContinue": "Go on editing",
+  "@guideDraftContinue": {
+    "description": "The guides and their editor: guideDraftContinue"
+  },
+  "guideDraftOpen": "Not kept yet: {name}",
+  "@guideDraftOpen": {
+    "description": "The guides and their editor: guideDraftOpen",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guideEditAddNote": "Add a note below",
+  "@guideEditAddNote": {
+    "description": "The guides and their editor: guideEditAddNote"
+  },
+  "guideEditDelete": "Delete the step",
+  "@guideEditDelete": {
+    "description": "The guides and their editor: guideEditDelete"
+  },
+  "guideEditDeleted": "Step deleted.",
+  "@guideEditDeleted": {
+    "description": "The guides and their editor: guideEditDeleted"
+  },
+  "guideEditFull": "A guide takes {max, plural, one{{max} step} other{{max} steps}} at most. Delete one first.",
+  "@guideEditFull": {
+    "description": "The guides and their editor: guideEditFull",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "guideEditJoin": "Join with the next step",
+  "@guideEditJoin": {
+    "description": "The guides and their editor: guideEditJoin"
+  },
+  "guideEditJoined": "Steps joined.",
+  "@guideEditJoined": {
+    "description": "The guides and their editor: guideEditJoined"
+  },
+  "guideEditMoveDown": "Move down",
+  "@guideEditMoveDown": {
+    "description": "The guides and their editor: guideEditMoveDown"
+  },
+  "guideEditMoveUp": "Move up",
+  "@guideEditMoveUp": {
+    "description": "The guides and their editor: guideEditMoveUp"
+  },
+  "guideEditMoved": "Step moved.",
+  "@guideEditMoved": {
+    "description": "The guides and their editor: guideEditMoved"
+  },
+  "guideEditNoteAdded": "Note added.",
+  "@guideEditNoteAdded": {
+    "description": "The guides and their editor: guideEditNoteAdded"
+  },
+  "guideEditTooLong": "Together the words are longer than {max, plural, one{{max} character} other{{max} characters}}. Shorten one of the steps first.",
+  "@guideEditTooLong": {
+    "description": "The guides and their editor: guideEditTooLong",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "guideHostBack": "Back",
   "@guideHostBack": {
@@ -28399,6 +28593,10 @@
   "@guideHostTitle": {
     "description": "#1867 live guide host"
   },
+  "guideHostTwice": "This is on the page more than once. Choose the one you mean.",
+  "@guideHostTwice": {
+    "description": "The guides and their editor: guideHostTwice"
+  },
   "guideHostUncertain": "The answer did not arrive. Check whether it happened before trying again.",
   "@guideHostUncertain": {
     "description": "#1867 live guide host"
@@ -28406,6 +28604,10 @@
   "guideHostWaiting": "Waiting for the result…",
   "@guideHostWaiting": {
     "description": "#1867 live guide host"
+  },
+  "guidePageUnnamed": "another page",
+  "@guidePageUnnamed": {
+    "description": "Said of a page whose own title is not known to a guide, as in: Open: another page"
   },
   "guideRecordKind": "{kind, select, bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
   "@guideRecordKind": {
@@ -28415,6 +28617,37 @@
         "type": "String"
       }
     }
+  },
+  "guideSecondBody": "“{running}” is not finished. Which guide goes on?",
+  "@guideSecondBody": {
+    "description": "The guides and their editor: guideSecondBody",
+    "placeholders": {
+      "running": {
+        "type": "String"
+      }
+    }
+  },
+  "guideSecondKeep": "Go on with “{name}”",
+  "@guideSecondKeep": {
+    "description": "The guides and their editor: guideSecondKeep",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guideSecondStart": "Start “{name}”",
+  "@guideSecondStart": {
+    "description": "The guides and their editor: guideSecondStart",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guideSecondTitle": "Another guide is running",
+  "@guideSecondTitle": {
+    "description": "The guides and their editor: guideSecondTitle"
   },
   "guideStart": "Start the guide",
   "@guideStart": {
@@ -39918,6 +40151,10 @@
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
   },
+  "meCalendarAllDay": "All day",
+  "@meCalendarAllDay": {
+    "description": "in place of the hour of an item that takes the day"
+  },
   "meCalendarBusinessFilter": "Business",
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
@@ -40062,6 +40299,10 @@
   "meCalendarKindMeeting": "Meeting",
   "@meCalendarKindMeeting": {
     "description": "#4735 M3 a date of the calendar: a meeting"
+  },
+  "meCalendarKindOrganising": "Class you organise",
+  "@meCalendarKindOrganising": {
+    "description": "an item's kind: a class the person organises and does not teach"
   },
   "meCalendarKindReminder": "Reminder received",
   "@meCalendarKindReminder": {
@@ -49061,9 +49302,9 @@
   "@preferencesWorkspaceOnly": {
     "description": "Shown as the title in preference scope controls (profile)."
   },
-  "priceGrossHint": "Gross price — what the member pays; VAT is part of it.",
+  "priceGrossHint": "Price, VAT included",
   "@priceGrossHint": {
-    "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
+    "description": "Helper under a price field of a business that charges VAT: the price typed there includes it. A business without VAT shows no helper."
   },
   "priceUnitDays": "{count, plural, one{{count} day} other{{count} days}}",
   "@priceUnitDays": {
@@ -51196,6 +51437,10 @@
   "@purchaseOrderAddLine": {
     "description": "#3307 purchase orders"
   },
+  "purchaseOrderAlreadyHere": "Already here",
+  "@purchaseOrderAlreadyHere": {
+    "description": "Order form: the button beside Save, for goods bought and already here (purchaseOrderAlreadyHere)"
+  },
   "purchaseOrderBadEmail": "One e-mail address, or leave it empty to print",
   "@purchaseOrderBadEmail": {
     "description": "#3307 purchase orders"
@@ -51279,9 +51524,26 @@
   "@purchaseOrderFreeText": {
     "description": "#3307 purchase orders"
   },
+  "purchaseOrderHereNotSent": "The order is saved, but it was not marked as sent. Mark it as sent here, then record the delivery.",
+  "@purchaseOrderHereNotSent": {
+    "description": "Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)"
+  },
   "purchaseOrderItem": "Catalogue item",
   "@purchaseOrderItem": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderLastPaid": "Last paid {amount} on {date}",
+  "@purchaseOrderLastPaid": {
+    "description": "Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the price, arrives formatted with its currency"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "purchaseOrderLine": "Line {n}",
   "@purchaseOrderLine": {
@@ -51520,6 +51782,19 @@
   "purchaseOrderRefused": "The order was not changed. Check the entries and try again.",
   "@purchaseOrderRefused": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderRemember": "Remember for this supplier",
+  "@purchaseOrderRemember": {
+    "description": "Order line: a tick that keeps the new price as the supplier's article (purchaseOrderRemember)"
+  },
+  "purchaseOrderRememberFailed": "The order is sent. The price of these items could not be remembered for the supplier: {items}. Enter it on the supplier article.",
+  "@purchaseOrderRememberFailed": {
+    "description": "After an order was sent: the supplier articles that could not be written (purchaseOrderRememberFailed)",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
   },
   "purchaseOrderRemoveLine": "Remove the line",
   "@purchaseOrderRemoveLine": {
@@ -60155,6 +60430,23 @@
   "@sessionClientSearchHint": {
     "description": "#3635 #4356 the client picker: helper under the search field"
   },
+  "sessionDatePlacesAsTimetable": "Use the places of the timetable",
+  "@sessionDatePlacesAsTimetable": {
+    "description": "Button in the form of one date: it has the number of places the timetable names again."
+  },
+  "sessionDatePlacesBooked": "{count, plural, =0{No place is booked yet.} one{1 place is booked.} other{{count} places are booked.}}",
+  "@sessionDatePlacesBooked": {
+    "description": "Under the number of places of one date: how many are booked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionDatePlacesFull": "Every place is booked: nobody else can book, and whoever asks waits for a place.",
+  "@sessionDatePlacesFull": {
+    "description": "In the form of one date, when its places are exactly those booked."
+  },
   "sessionEngagementAdd": "Add an engagement",
   "@sessionEngagementAdd": {
     "description": "#4352 practitioner engagements: the button that adds an engagement"
@@ -61075,6 +61367,134 @@
   "@sessionJoinModeSession": {
     "description": "label of a session's own way to join"
   },
+  "sessionLeadersAsOrganiser": "{name} as organiser",
+  "@sessionLeadersAsOrganiser": {
+    "description": "Choice to add somebody who does not give this class: they join as an organiser.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersAsTimetable": "Use the teachers and organisers of the timetable",
+  "@sessionLeadersAsTimetable": {
+    "description": "Button in the form of one date: it is led again by the people the timetable names."
+  },
+  "sessionLeadersLast": "{before} and {last}",
+  "@sessionLeadersLast": {
+    "description": "the end of a list of names: the names before and the last one",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersLastBeforeI": "{before} and {last}",
+  "@sessionLeadersLastBeforeI": {
+    "description": "as sessionLeadersLast, before a name that begins with the sound of i (Inès): Spanish says \"e\" and not \"y\"; the other languages say the same",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersLead": "Leads the class",
+  "@sessionLeadersLead": {
+    "description": "Under the first name of the list: this teacher leads the class."
+  },
+  "sessionLeadersMore": "+{more}",
+  "@sessionLeadersMore": {
+    "description": "after the name of who leads a class, in a narrow block: how many more people lead it, a plus and the number with no word beside them [not a count: more]",
+    "placeholders": {
+      "more": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionLeadersMoveDown": "Move {name} down",
+  "@sessionLeadersMoveDown": {
+    "description": "Button: this person one place further down in the list of who leads the class.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersMoveUp": "Move {name} up",
+  "@sessionLeadersMoveUp": {
+    "description": "Button: this person one place further up in the list of who leads the class.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersNameOrganiser": "{name}, organiser",
+  "@sessionLeadersNameOrganiser": {
+    "description": "one of several people who lead a class, with their role: an organiser",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersNameTeacher": "{name}, teacher",
+  "@sessionLeadersNameTeacher": {
+    "description": "one of several people who lead a class, with their role: a teacher",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersNext": "{before}, {next}",
+  "@sessionLeadersNext": {
+    "description": "a list of names that goes on: the names before and the next one, with another still to come",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersOrganiser": "Organiser",
+  "@sessionLeadersOrganiser": {
+    "description": "The role of somebody who helps to run a class without teaching it."
+  },
+  "sessionLeadersTakeOut": "Take {name} out",
+  "@sessionLeadersTakeOut": {
+    "description": "Button: this person no longer leads the class.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersTeacher": "Teacher",
+  "@sessionLeadersTeacher": {
+    "description": "The role of somebody who teaches a class."
+  },
+  "sessionLeadersTitle": "Teachers and organisers",
+  "@sessionLeadersTitle": {
+    "description": "Title of the list of people who lead a class, in the timetable's form and in the form of one date."
+  },
+  "sessionLeadersWith": "with {names}",
+  "@sessionLeadersWith": {
+    "description": "who a class is with, on its card; names is one name or a list already joined",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "sessionMyRoomsGone": "This reservation is no longer there: it was cancelled or moved to another week.",
   "@sessionMyRoomsGone": {
     "description": "the reservation a notice leads to is not there any more"
@@ -61228,6 +61648,10 @@
   "@sessionPlannerBookedNotNotified": {
     "description": "#3636 the planner: after Publish, with the session notices off, the people moved or called off were not told"
   },
+  "sessionPlannerBookedNotNotifiedClients": "Clients are not notified: notices are off.",
+  "@sessionPlannerBookedNotNotifiedClients": {
+    "description": "The same warning in a business whose people are clients (a practice, a salon): kind_words.dart"
+  },
   "sessionPlannerBookedQuestion": "Somebody booked this class. What becomes of them?",
   "@sessionPlannerBookedQuestion": {
     "description": "#3636 the planner: the question a change to a booked class asks"
@@ -61286,6 +61710,18 @@
       }
     }
   },
+  "sessionPlannerChangeLeaders": "{service} of {date}: other teachers or organisers",
+  "@sessionPlannerChangeLeaders": {
+    "description": "A planned change in the planner's draft: one date of a class is led by other people.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "sessionPlannerChangeMoved": "{service} of {date}: to {day} {time}",
   "@sessionPlannerChangeMoved": {
     "description": "#3636 the week planner at the desk: its draft and its publication",
@@ -61316,6 +61752,21 @@
       },
       "time": {
         "type": "String"
+      }
+    }
+  },
+  "sessionPlannerChangePlaces": "{service} on {date}: {count, plural, one{one place} other{{count} places}}",
+  "@sessionPlannerChangePlaces": {
+    "description": "a planned change of the places of one date",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -63395,7 +63846,7 @@
   "@settingHintBusinessMoreKinds": {
     "description": "Settings editor: the hint under the further kinds setting (#3549)."
   },
-  "settingHintBusinessShopType": "Grocery, bakery, butcher, florist or corner shop. It changes the words and examples the app shows, never what it does.",
+  "settingHintBusinessShopType": "Grocery, bakery, butcher, florist, corner shop, wholesale or another shop. It changes the words and examples the app shows, never what it does.",
   "@settingHintBusinessShopType": {
     "description": "#4365 G16 the shop business kind"
   },
@@ -67883,6 +68334,14 @@
   "@shopTypeGrocery": {
     "description": "#4365 G16 the shop business kind"
   },
+  "shopTypeOther": "Another shop",
+  "@shopTypeOther": {
+    "description": "a type of shop: none of the named ones; what a new shop starts with"
+  },
+  "shopTypeWholesale": "Wholesale",
+  "@shopTypeWholesale": {
+    "description": "a type of shop: sells to other businesses"
+  },
   "shortcutClose": "Close",
   "@shortcutClose": {
     "description": "#3610 a line of the keys overlay: what the key does"
@@ -68116,7 +68575,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}",
+  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}",
   "@soleDecisionWhat": {
     "description": "What was decided alone",
     "placeholders": {
@@ -75879,6 +76338,10 @@
   "@taskWizardGuideName": {
     "description": "Task wizard: taskWizardGuideName"
   },
+  "taskWizardGuideNotDeleted": "The guide could not be deleted.",
+  "@taskWizardGuideNotDeleted": {
+    "description": "The guides and their editor: taskWizardGuideNotDeleted"
+  },
   "taskWizardGuideNotSaved": "The guide could not be kept.",
   "@taskWizardGuideNotSaved": {
     "description": "Task wizard: taskWizardGuideNotSaved"
@@ -75922,6 +76385,18 @@
   "taskWizardUnavailable": "The task recorder is turned off in this workspace: guides can be read and edited here, but not followed.",
   "@taskWizardUnavailable": {
     "description": "Task wizard: taskWizardUnavailable"
+  },
+  "taskWizardUnreadableGuide": "A guide that cannot be read",
+  "@taskWizardUnreadableGuide": {
+    "description": "The guides and their editor: taskWizardUnreadableGuide"
+  },
+  "taskWizardUnreadableGuideBody": "A newer version of the app may still be able to read it. Once deleted, it cannot be brought back.",
+  "@taskWizardUnreadableGuideBody": {
+    "description": "The guides and their editor: taskWizardUnreadableGuideBody"
+  },
+  "taskWizardUnreadableGuideHint": "It may come from a newer version of the app. It stays until you delete it.",
+  "@taskWizardUnreadableGuideHint": {
+    "description": "The guides and their editor: taskWizardUnreadableGuideHint"
   },
   "taskWorkbenchAccepted": "Accepted: .json and .deskilo-task.zip, up to {megabytes} MB.",
   "@taskWorkbenchAccepted": {
@@ -76790,6 +77265,104 @@
         "type": "String"
       }
     }
+  },
+  "testSideAction": "{action} as the second person (test side)",
+  "@testSideAction": {
+    "description": "A decision on one's own on the test side; action is the button's word (Approve, Release)",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideDecide": "Decide as the second person (test side)",
+  "@testSideDecide": {
+    "description": "Button: the owner decides their own request on the test side"
+  },
+  "testSideDecidedAlone": "decided alone on the test side",
+  "@testSideDecidedAlone": {
+    "description": "Mark beside a decision in the history of a document"
+  },
+  "testSideEventSoleDecision": "{actor} decided alone on the test side: {what} · {amount}",
+  "@testSideEventSoleDecision": {
+    "description": "Line of the event of a decision taken alone on the test side (amount arrives formatted)",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideEventSoleDecisionPlain": "{actor} decided alone on the test side: {what}",
+  "@testSideEventSoleDecisionPlain": {
+    "description": "The same line without an amount",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideHistoryTitle": "Decided alone",
+  "@testSideHistoryTitle": {
+    "description": "Heading of the decisions taken alone on a document of the test side"
+  },
+  "testSideHoldsNobodyElse": "No customers, no suppliers and nobody without an account",
+  "@testSideHoldsNobodyElse": {
+    "description": "Third line"
+  },
+  "testSideHoldsPeople": "The same people with an account, under their real names",
+  "@testSideHoldsPeople": {
+    "description": "Second line"
+  },
+  "testSideHoldsSetup": "The setup as it was on the day this side was made, with the payment details printed on invoices",
+  "@testSideHoldsSetup": {
+    "description": "First line"
+  },
+  "testSideHoldsTitle": "What the test side holds",
+  "@testSideHoldsTitle": {
+    "description": "Heading of what the test side of a business holds"
+  },
+  "testSideInventedNames": "Show invented names here",
+  "@testSideInventedNames": {
+    "description": "Switch: filming mode of the test side"
+  },
+  "testSideInventedNamesFailed": "The names could not be switched. Try again.",
+  "@testSideInventedNamesFailed": {
+    "description": "Shown when switching the invented names of the test side failed; the switch goes back."
+  },
+  "testSideInventedNamesHint": "Filming mode of the test side: names, addresses and photos on the screen are invented. Nothing stored changes.",
+  "@testSideInventedNamesHint": {
+    "description": "Below that switch"
+  },
+  "testSideLiveDecides": "On the live side another person decides: {who}",
+  "@testSideLiveDecides": {
+    "description": "Who would take the decision on the live side; who is one or more names",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideMailToYou": "Test side: this goes to you, not to {name}.",
+  "@testSideMailToYou": {
+    "description": "One mail from the test side; name is the customer or supplier",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideMailsToYou": "Test side: these e-mails go to you, not to the customers.",
+  "@testSideMailsToYou": {
+    "description": "Several mails from the test side in one press"
   },
   "themeDark": "Dark",
   "@themeDark": {
@@ -83361,6 +83934,27 @@
   "withdrawalsTitle": "Withdrawal notices",
   "@withdrawalsTitle": {
     "description": "Withdrawing from a pass bought online: withdrawalsTitle"
+  },
+  "withoutAccountInvite": "Invite them",
+  "@withoutAccountInvite": {
+    "description": "Button: opens the list of these people"
+  },
+  "withoutAccountLine": "{count, plural, one{1 person has no account and gets no messages here.} other{{count} people have no account and get no messages here.}}",
+  "@withoutAccountLine": {
+    "description": "People of a business who have no account",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withoutAccountMail": "Write an e-mail",
+  "@withoutAccountMail": {
+    "description": "Button: opens the person's own mail program with the addresses as blind copies"
+  },
+  "withoutAccountNoAddress": "None of these people has an e-mail address on file.",
+  "@withoutAccountNoAddress": {
+    "description": "Shown instead of an e-mail when none of these people has an address"
   },
   "wizardBack": "Back",
   "@wizardBack": {

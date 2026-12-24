@@ -43,6 +43,10 @@ insert into public.services (id, workspace_id, name, price_cents, active, stock)
 create function pg_temp.u(p text) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-0000032944' || p)::uuid;
 $$;
+-- the business's day, for a person who may not ask for it
+create function pg_temp.today() returns date language sql security definer as $$
+  select public.workspace_today(pg_temp.u('b1'));
+$$;
 create function pg_temp.as_user(p_user text, p_sql text) returns jsonb language plpgsql as $$
 declare v jsonb;
 begin
@@ -126,11 +130,11 @@ set local role authenticated;
 select is(pg_temp.as_user('a1', format('select public.purchase_detail_v1(%L, %L)', pg_temp.u('b1'), current_setting('t.b4')))
             -> 'lines' -> 0 ->> 'service_id', pg_temp.u('d2')::text, 'the purchase detail names the item');
 select ok(pg_temp.err('a1', format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)',
-    pg_temp.u('b1'), gen_random_uuid(), jsonb_build_object('kind', 'bill', 'payer_kind', 'unpaid',
+    pg_temp.u('b1'), gen_random_uuid(), jsonb_build_object('kind', 'bill', 'original_date', pg_temp.today(), 'payer_kind', 'unpaid',
       'lines', jsonb_build_array(jsonb_build_object('gross_cents', 100, 'service_id', pg_temp.u('d9'), 'quantity', 1)))))
   like '%unknown item%', 'another space''s item is refused');
 select ok(pg_temp.err('a1', format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)',
-    pg_temp.u('b1'), gen_random_uuid(), jsonb_build_object('kind', 'bill', 'payer_kind', 'unpaid',
+    pg_temp.u('b1'), gen_random_uuid(), jsonb_build_object('kind', 'bill', 'original_date', pg_temp.today(), 'payer_kind', 'unpaid',
       'lines', jsonb_build_array(jsonb_build_object('gross_cents', 100, 'service_id', pg_temp.u('d1'), 'quantity', 0)))))
   like '%quantity above zero%', 'an item bought in no quantity is refused');
 

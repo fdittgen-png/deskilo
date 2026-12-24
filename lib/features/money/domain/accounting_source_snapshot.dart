@@ -352,7 +352,8 @@ Map<String, List<CreditNoteRefund>> _refunds(JsonReader r, String? timezone) {
 }
 
 SourcePurchase _purchase(JsonReader row) {
-  final dated = row.stringOrNull('original_date') ?? row.stringOrNull('received_on');
+  // The day the ledger books it; a server that does not say it yet gives the two dates it is read from.
+  final dated = row.stringOrNull('booked_on') ?? row.stringOrNull('original_date') ?? row.stringOrNull('received_on');
   return (
     id: row.string('id'),
     kind: row.string('kind'),

@@ -77,6 +77,9 @@ Sie wollen Preise, Regeln oder den Plan ändern und zuerst die Wirkung sehen. Tu
 - Der Schalter **Art des Space** in den [Einstellungen](app:/settings) (unter **Governance**) sagt, welche Art ein Space ist. Nur Inhaber sehen ihn.
 - Wenn Sie einen Space zur Produktion erklären, fragt die App **Diesen Space zur Produktion erklären?** — das Banner verschwindet und Dokumente verlieren ihr Wasserzeichen. Bereits ausgestellte Rechnungen behalten das Wasserzeichen, das sie hatten.
 - Erklären Sie einen Space nur dann zur Produktion, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind.
+- **Als zweite Person entscheiden (Testseite)**: Auf einer Testseite, die nie echt war, trifft ihr Inhaber die Entscheidungen, die sonst auf eine zweite Person warten: eine Anfrage, eine Lieferantenrechnung, eine Zahlung, eine Forderung, eine Gutschrift. Die Seite nennt, wer auf der echten Seite entscheiden würde, und der Verlauf hält fest, dass allein auf der Testseite entschieden wurde. Ein Space, der einmal echt war, fragt weiter seine zweite Person, auch nachdem er auf Test umgestellt wurde.
+- Eine Rechnung, eine Mahnung oder eine Bestellung, die Sie von der Testseite per E-Mail senden, geht an Sie, nie an den Kunden oder den Lieferanten. Ihr Betreff beginnt mit [Test], und die Seite sagt es vor dem Senden. Eine Benachrichtigung von der Testseite sagt am Anfang, dass sie ein Test ist.
+- Unter dem Schalter **Art des Space** sagt die Testseite eines Paars, was sie enthält. **Hier erfundene Namen zeigen** ersetzt Namen, Adressen und Fotos auf dem Bildschirm durch erfundene, nur auf dieser Seite; am Gespeicherten ändert sich nichts.
 - Wenn Sie jemanden einladen, können Sie wählen, ob die Person auch den Produktions-Space erreicht: **Testbereich** oder **Produktions-Workspace**. Dem Testspace tritt sie in jedem Fall bei.
 
 **Siehe auch:** [Ein Space hat zwei Seiten](help:user.advanced.environments)
@@ -424,7 +427,7 @@ Sie möchten festhalten, was Sie tun, damit daraus ein Dokument oder eine Anleit
 
 **Gut zu wissen**
 
-- Eine Aufzeichnung dauert bis zu 500 Schritte oder 30 Minuten und wird nach 30 Tagen vom Gerät gelöscht. Eine exportierte Datei bleibt dort, wo Sie sie gespeichert haben.
+- Eine Aufzeichnung dauert bis zu 500 Schritte oder 30 Minuten und wird nach 30 Tagen vom Gerät gelöscht. Eine exportierte Datei bleibt dort, wo Sie sie gespeichert haben. Gelöscht wird beim nächsten Start der App, nicht beim Ansehen der Liste. Eine nicht lesbare Aufzeichnung bleibt in der Liste, bis Sie sie löschen.
 - Jeder Schritt nennt den Bildschirm, die Aktion und was die App geantwortet hat, etwa **Gebucht** oder **Abgelehnt**.
 - Anmeldung, Zahlung, Nachrichten und andere geschützte Bildschirme hinterlassen nur eine Markierung.
 - Wechseln Sie zu einem anderen Konto oder Workspace, endet die Aufzeichnung.
@@ -538,11 +541,13 @@ Eine Anleitung liest sich schlecht, oder ein Schritt zeigt auf die falsche Seite
 1. Tippen Sie im [Aufgaben-Assistenten](app:/task-wizard) neben Ihrer Anleitung auf **Bearbeiten**.
 2. Tippen Sie bei einem Schritt auf **Text schreiben** und geben Sie Ihren eigenen Text ein.
 3. Wählen Sie unter **Ziel des Schritts** die Seite, auf die sich der Schritt bezieht. Tippen Sie zum Prüfen auf **Öffnen und hervorheben**.
-4. Schalten Sie **Darf übersprungen werden** bei einem Schritt ein, der optional ist.
-5. Tippen Sie auf **Änderungen speichern**.
+4. Mit den Schaltflächen am Schritt verschieben Sie ihn nach oben oder unten, fügen darunter eine Notiz hinzu, verbinden ihn mit dem nächsten Schritt oder löschen ihn. Unter **Wenn es abgelehnt wird** schreiben Sie, was dann zu tun ist. **Rückgängig** nimmt die letzte Änderung zurück.
+5. Schalten Sie **Darf übersprungen werden** bei einem Schritt ein, der optional ist.
+6. Tippen Sie auf **Änderungen speichern**.
 
 **Gut zu wissen**
 
+- Beim Verlassen mit Änderungen wird zuerst gefragt. Wenn Sie die Anleitung starten oder einen Schritt ansehen, bleiben Ihre Änderungen erhalten: der [Aufgaben-Assistent](app:/task-wizard) führt sie unter **Noch nicht gespeichert**. Beim Schließen der App gehen sie verloren; speichern Sie sie am Ende.
 - Ein Schritt mit der Kennzeichnung **Eine noch zu schreibende Anweisung** braucht Ihre Worte. **Ein Schritt, den der Rekorder nicht beschreiben kann** und **Diesen Schritt selbst ausführen** erledigt die lesende Person.
 - Schritte auf geschützten Bildschirmen, etwa bei der Zahlung, bitten die lesende Person, sie allein auszuführen.
 - Sie können eine Anleitung nicht ein Ergebnis erwarten lassen, das ihre Aktion nicht hat; dieser Teil ist fest.

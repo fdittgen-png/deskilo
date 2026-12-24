@@ -80,6 +80,7 @@ Future<GoRouter> pumpMeApp(
   Clock? clock,
   TimeZoneMode? timeZoneMode,
   List<Override> extraOverrides = const [],
+  bool opensOnPlan = true,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -106,6 +107,7 @@ Future<GoRouter> pumpMeApp(
             waiting: waiting,
             clock: clock,
             timeZoneMode: timeZoneMode ?? TimeZoneMode.workspace,
+            opensOnPlan: opensOnPlan,
           )..addAll([
             if (launcher != null)
               linkLauncherProvider.overrideWithValue(launcher),

@@ -53,7 +53,7 @@ begin
       'net_cents', g * 5 / 6, 'tax_cents', g - g * 5 / 6, 'tax_rate_percent', 20));
   end loop;
   v_id := pg_temp.as_json(pg_temp.u(1), format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)',
-    current_setting('t.a'), gen_random_uuid(), jsonb_build_object('kind', 'bill', 'supplier_id', p_supplier,
+    current_setting('t.a'), gen_random_uuid(), jsonb_build_object('kind', 'bill', 'original_date', public.workspace_today(current_setting('t.a')::uuid), 'supplier_id', p_supplier,
       'original_reference', p_ref, 'due_on', '2026-12-15', 'payer_kind', 'unpaid', 'lines', v_lines)::text)) ->> 'purchase_id';
   if p_submit then
     perform pg_temp.as_json(pg_temp.u(1), format('select public.submit_purchase_v1(%L, %L, 1, %L)', current_setting('t.a'), v_id, gen_random_uuid()));

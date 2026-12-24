@@ -16,6 +16,9 @@ import '../../codes/sole_decision_kind.dart';
 import 'event_visibility.dart';
 import 'fixture_clock.dart';
 
+/// A confirmed expense as the VAT return reads it.
+typedef DemoConfirmedExpense = ({String id, DateTime decidedAt, Map<String, Object?> payload});
+
 /// In-memory [EventRepository] mimicking respond_to_event semantics
 /// (incl. the #130 quorum: an accept below required_count stays pending).
 class FakeEventRepository implements EventRepository {
@@ -59,6 +62,9 @@ class FakeEventRepository implements EventRepository {
   /// Whether the space keeps purchases, whose bills people decide.
   bool Function()? purchasesOn;
 
+  /// Whether the business deducts the VAT of its purchases; null (a test that wires none) reads as yes.
+  bool Function()? inputVatOn;
+
   final events = <WorkspaceEvent>[];
   final decisions = <EventDecision>[];
 
@@ -88,6 +94,12 @@ class FakeEventRepository implements EventRepository {
     _responding = memberId;
   }
 
+  /// Whether the business is on its test side now, which the history of a decision taken alone says.
+  bool Function() testSide = () => false;
+
+  /// Whether the business only ever was a test side: there its owner decides their own requests alone.
+  bool Function() practises = () => false;
+
   /// Files the entry of a decision [actorId] took alone on what is their own, decided when it is written, as the server
   /// records it (record_sole_decision).
   void recordSoleDecision(String actorId, Map<String, Object?> payload) => events.add(
@@ -98,11 +110,37 @@ class FakeEventRepository implements EventRepository {
       action: EventAction.created,
       actorMemberId: actorId,
       subjectMemberId: actorId,
-      payload: payload,
+      payload: {...payload, if (testSide()) 'test_side': true},
       status: EventStatus.applied,
       createdAt: now(),
     ),
   );
+
+  /// The confirmed expenses with the moment each was decided.
+  Iterable<DemoConfirmedExpense> confirmedExpenses() => [
+    for (final e in events)
+      if (e.type == EventType.expense && e.status == EventStatus.confirmed)
+        if (e.decidedAt case final decided?) (id: e.id, decidedAt: decided, payload: e.payload),
+  ];
+
+  /// Files the entry that [actorId] stated the tax of a bill, applied when it is written; answers its id.
+  String recordPurchaseTaxQualified(String actorId, Map<String, Object?> payload) {
+    final id = 'tax-${events.length + 1}';
+    events.add(
+      WorkspaceEvent(
+        id: id,
+        workspaceId: workspaceId,
+        type: EventType.purchaseTaxQualified,
+        action: EventAction.created,
+        actorMemberId: actorId,
+        subjectMemberId: actorId,
+        payload: payload,
+        status: EventStatus.applied,
+        createdAt: now(),
+      ),
+    );
+    return id;
+  }
 
   var _nextDecisionId = 1;
 
@@ -196,7 +234,8 @@ class FakeEventRepository implements EventRepository {
     final required = policyFor(event.type.dbName, policies).requiredCount;
     final accepts =
         decisions.where((d) => d.eventId == eventId && d.accept).length;
-    if (accepts >= required) {
+    // where the owner decides alone on the test side, their yes is all their own request needs
+    if (accepts >= required || (alone && practises())) {
       events[i] = event.copyWith(
         status: EventStatus.confirmed,
         decidedAt: _clock(),
@@ -232,8 +271,13 @@ class FakeEventRepository implements EventRepository {
     });
   }
 
-  _RequestRules get _rules =>
-      _RequestRules(people: people?.call() ?? const [], policies: policies, decisions: decisions);
+  _RequestRules get _rules => _RequestRules(
+    people: people?.call() ?? const [],
+    policies: policies,
+    decisions: decisions,
+    testSide: testSide(),
+    practises: practises(),
+  );
 
   /// The signed-in member among the space's [people]; null when they are not
   /// an active one.
@@ -720,11 +764,23 @@ bool _withdrawable(WorkspaceEvent e) =>
 
 /// What one space knows when it says who decides: its [people], its [policies] and the [decisions] taken.
 class _RequestRules {
-  const _RequestRules({required this.people, required this.policies, required this.decisions});
+  const _RequestRules({
+    required this.people,
+    required this.policies,
+    required this.decisions,
+    this.testSide = false,
+    this.practises = false,
+  });
 
   final List<DemoSpacePerson> people;
   final List<ValidationPolicy> policies;
   final List<EventDecision> decisions;
+
+  /// The business is on its test side now.
+  final bool testSide;
+
+  /// The business only ever was a test side: its owner decides their own requests alone.
+  final bool practises;
 
   ValidationPolicy _rule(WorkspaceEvent e) => policyFor(e.type.dbName, policies);
 
@@ -756,6 +812,7 @@ class _RequestRules {
   bool hasItsYeses(WorkspaceEvent e) {
     final rule = _rule(e);
     final yes = {for (final d in decisions) if (d.eventId == e.id && d.accept) d.memberId};
+    if (practises && alone(e, e.actorMemberId) && yes.contains(e.actorMemberId)) return true;
     return yes.length >= (rule.requiredCount < 1 ? 1 : rule.requiredCount) &&
         (!rule.ownerRequired || yes.any((id) => id != null && (_member(id)?.isOwner ?? false)));
   }
@@ -842,17 +899,19 @@ class _RequestRules {
     };
   }
 
-  /// Whether [memberId], the owner who asked for [e], is the only one who can decide it under a rule for one person. The
-  /// say of a person with a login is never replaced, also while they cannot give it.
+  /// Whether [memberId], the owner who asked for [e], decides it alone: as the only one who can under a rule for one
+  /// person, where the say of a person with a login is never replaced, also while they cannot give it; or because the
+  /// business only ever was a test side.
   bool alone(WorkspaceEvent e, String memberId) {
     final me = _member(memberId);
     return e.actorMemberId == memberId &&
         me != null &&
         me.isOwner &&
         me.status == MemberStatus.active &&
-        _rule(e).requiredCount <= 1 &&
-        deciders(e).isEmpty &&
-        !(_subjectDecides(e) && !(_member(e.subjectMemberId)?.isManaged ?? true));
+        (practises ||
+            (_rule(e).requiredCount <= 1 &&
+                deciders(e).isEmpty &&
+                !(_subjectDecides(e) && !(_member(e.subjectMemberId)?.isManaged ?? true))));
   }
 
   /// What [me] reads of the waiting request [e].
@@ -872,6 +931,7 @@ class _RequestRules {
     return RequestWaits(
       eventId: e.id,
       alone: isAlone,
+      testSide: isAlone && testSide,
       short: !isAlone && _short(e, rule, yes),
       required: rule.requiredCount,
       able: yes.length,

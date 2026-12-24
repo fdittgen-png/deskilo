@@ -48,13 +48,14 @@ class FakeWorkspaceRepository extends FakeWorkspaceState
   /// and the shared fixture is a business with a wall tablet.
   FakeWorkspaceRepository.withWorkspace({
     Map<String, dynamic> featureFlags = const {},
+    String countryCode = 'DE',
   }) : super(
          workspaces: [
            Workspace(
              id: 'ws-1',
              rolePermissions: everydayMatrix(),
              name: 'Test Space',
-             countryCode: 'DE',
+             countryCode: countryCode,
              currencyCode: 'EUR',
              timezone: 'Europe/Berlin',
              inviteCode: 'GOODCODE22',

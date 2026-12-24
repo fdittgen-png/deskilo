@@ -5,7 +5,7 @@
 -- What a race would be: two people proposing or confirming at once. Every command waits for the one before it in the same
 -- business, and the second finds what the first left.
 begin;
-select plan(130);
+select plan(136);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009751' || lpad(n::text, 4, '0'))::uuid;
@@ -99,9 +99,9 @@ create temp table kept (k text primary key, v text) on commit drop;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'fees975-' || n || '@example.test', '', now(), now(), now()
-  from generate_series(1, 6) n;
+  from generate_series(1, 8) n;
 -- 1 the owner; 2 an admin who captures and approves bills and does not read the finances; 3 Emil and 5 Noor teach here;
--- 4 owns another business; 6 is a customer
+-- 4 owns another business; 6 is a customer; 7 and 8 come later
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, role_permissions, feature_flags) values
   (pg_temp.u(101), 'Studio 975', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
    '{"admin": ["managePurchases", "approveExpenses", "recordOutgoingPayments", "manageServices"], "member": []}',
@@ -244,8 +244,8 @@ select is(pg_temp.f((select v from kept where k = 'c1'), 'statement.document.sta
 select is(pg_temp.confirm(1, 1204, 351, 3, '', (select (v::jsonb #>> '{statement,revision}')::int - 1 from kept where k = 'c1')), (select v from kept where k = 'c1'), 'the same request answers the same bill');
 select is(pg_temp.f(pg_temp.confirm(1, 1205, 351, 3, '', 1), 'statement.document.purchase_id'), pg_temp.doc(351, 3), 'and so does another one after a lost answer');
 select is((select count(*)::int from public.purchase_documents), 1, 'there is one bill');
-select is((select concat_ws('|', original_reference, original_date, (select concat_ws('|', count(*), max(gross_cents), max(tax_cents)) from public.purchase_lines l where l.purchase_id = d.id))
-             from public.purchase_documents d), '|1|20000', 'it has no invoice reference, no invoice date, one line and no tax');
+select is((select concat_ws('|', original_reference, original_date = public.workspace_today(d.workspace_id), (select concat_ws('|', count(*), max(gross_cents), max(tax_cents)) from public.purchase_lines l where l.purchase_id = d.id))
+             from public.purchase_documents d), '|t|1|20000', 'it has no invoice reference, the date it was written, one line and no tax');
 select is(pg_temp.owed(pg_temp.doc(351, 3)), '0 0', 'nothing is owed before the approval');
 select is(pg_temp.f(pg_temp.propose(1, 1108, 351, 3), 'statement.state'), 'confirmed', 'proposing a confirmed statement answers it');
 select throws_ok(format('update public.session_fee_lines set fee_minor = 1 where session_id = %L', pg_temp.u(601)), 'DKO18', null, 'its lines are kept');
@@ -384,6 +384,27 @@ select is(pg_temp.f(pg_temp.mine(6), 's'), '[]', 'a customer has none');
 update public.session_practitioners set member_id = pg_temp.u(206) where id = pg_temp.u(302);
 select is(pg_temp.f(pg_temp.mine(6), 's') || jsonb_array_length(pg_temp.mine(5)::jsonb -> 's'), '[]1', 'whoever takes over a teacher''s entry reads nothing stated for the one before');
 update public.session_practitioners set member_id = pg_temp.u(205) where id = pg_temp.u(302);
+-- a statement stays with the person it was confirmed for: Pia teaches without an account, 7 gets one and leaves, 8 comes after
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
+  (pg_temp.u(207), pg_temp.u(101), pg_temp.u(7), false, false, 'active'), (pg_temp.u(208), pg_temp.u(101), pg_temp.u(8), false, false, 'active');
+create function pg_temp.pia() returns int language sql as $f$
+  select count(distinct t.id)::int from public.session_fee_lines l join public.session_fee_statements t on t.id = l.statement_id
+   where l.practitioner_id = pg_temp.u(303) and t.state = 'confirmed'
+$f$;
+select ok(pg_temp.pia() > 0 and not exists (select 1 from public.session_fee_lines where practitioner_id = pg_temp.u(303) and (owner_known or member_id is not null)),
+          'a statement of a teacher without an account waits for their first one');
+update public.session_practitioners set member_id = pg_temp.u(207) where id = pg_temp.u(303);
+select is(jsonb_array_length(pg_temp.mine(7)::jsonb -> 's'), pg_temp.pia(), 'the first account reads what was confirmed before it');
+update public.session_practitioners set member_id = pg_temp.u(208) where id = pg_temp.u(303);
+select is(pg_temp.f(pg_temp.mine(8), 's') || (jsonb_array_length(pg_temp.mine(7)::jsonb -> 's') = pg_temp.pia()), '[]true', 'a second one reads none of it, and the first still does');
+update public.session_practitioners set member_id = pg_temp.u(207) where id = pg_temp.u(303);
+delete from public.members where id = pg_temp.u(207);
+select is((select member_id is null and had_account from public.session_practitioners where id = pg_temp.u(303)), true, 'the member gone, the entry keeps that it had an account');
+update public.session_practitioners set member_id = pg_temp.u(208) where id = pg_temp.u(303);
+select is(pg_temp.f(pg_temp.mine(8), 's'), '[]', 'and whoever is named next reads nothing stated before');
+select is(jsonb_array_length(pg_temp.run_as(1, format('select public.session_fee_statements_v1(%L, null, %L)::text', pg_temp.u(101), pg_temp.u(352)))::jsonb -> 'statements')
+          >= pg_temp.pia(), true, 'the business reads every statement as before');
+update public.session_practitioners set member_id = null where id = pg_temp.u(303);
 select is(pg_temp.mine(4), 'ERR DKN01', 'somebody of another business reads none');
 select is(pg_temp.mine(3, '{"client_id": "assistant"}'), 'ERR DKN01', 'nor does an assistant');
 select is((select string_agg(pg_temp.run_as(3, 'select count(*)::text from public.' || x), ' ') from unnest(array['session_fee_rules', 'session_fee_statements', 'session_fee_lines']) x),

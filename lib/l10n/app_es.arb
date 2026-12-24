@@ -4844,7 +4844,9 @@
   "businessExampleSeveralRoomsOrSites": "Por ejemplo: un espacio abierto, dos salas de reuniones y una segunda dirección en la ciudad.",
   "businessExampleTracksPurchases": "Por ejemplo: el alquiler, la limpieza y la cafetera que compra para el espacio.",
   "businessExampleVatRegistered": "Por ejemplo: sus facturas muestran el IVA y usted presenta declaraciones de IVA.",
-  "businessKindAndMore": "{count, plural, one{{list} y 1 más} other{{list} y {count} más}}",
+  "businessKindBetaOnce": "Estas funciones están en beta: díganos si algo no va bien.",
+  "businessKindBrings": "Marcado también, porque {feature} lo necesita: {features}",
+  "businessKindComesOn": "Se activa",
   "businessKindConsentLater": "Puede activarlas más tarde en Funciones.",
   "businessKindConsentTitle": "Aún no estable — solo se activa si lo marca",
   "businessKindDescCoworking": "Los miembros reservan plazas, mesas y salas en un plano.",
@@ -4854,12 +4856,17 @@
   "businessKindDescService": "Cualquier otro negocio que vende sus servicios.",
   "businessKindDescShop": "Mercancías compradas, guardadas en stock y vendidas: una tienda de comestibles, una panadería, una carnicería, una floristería o una tienda de barrio.",
   "businessKindDescStudio": "Clases y cursos: yoga, danza, música, arte.",
+  "businessKindFallsWith": "No se activa sin {feature}: {features}",
   "businessKindFlagsMoved": "No se ha guardado nada: las funciones han cambiado desde que abrió esto. Revise la elección y confírmela.",
   "@businessKindFlagsMoved": {
     "description": "#3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved"
   },
+  "businessKindGoesOff": "Se desactiva",
+  "businessKindGoesWith": "Se desactiva junto con {feature}: {features}",
   "businessKindHidesNeverDeletes": "Desactivar una función la oculta; no se borra nada, y al volver a activarla aparece como estaba.",
+  "businessKindInvoicesWait": "Las facturas esperan hasta que esta aplicación pueda usar el canal nacional ({country}).",
   "businessKindKeepPlaces": "{floors, plural, one{Mantener la reserva de puestos: la planta y sus reservas quedan como están} other{Mantener la reserva de puestos: las {floors} plantas y sus reservas quedan como están}}",
+  "businessKindListAnd": "{list} y {last}",
   "businessKindMoreTitle": "También es… (opcional)",
   "businessKindNameCoworking": "Espacio de coworking",
   "businessKindNameFreelancer": "Profesional independiente",
@@ -4868,15 +4875,16 @@
   "businessKindNameService": "Empresa de servicios",
   "businessKindNameShop": "Tienda",
   "businessKindNameStudio": "Estudio",
-  "businessKindNoBookingYet": "La reserva de clases y citas no forma parte de esta versión. Hoy obtiene: sus servicios con precios, facturas, pago en línea, mensajes y su página pública.",
   "businessKindNoChange": "Las funciones se quedan como están.",
-  "businessKindPlacesOff": "{count, plural, one{todo lo relativo a plazas — asientos, plano, quiosco, salas (1 función)} other{todo lo relativo a plazas — asientos, plano, quiosco, salas ({count} funciones)}}",
+  "businessKindNoTill": "Todavía no hay caja para este país: {country}.",
   "businessKindProfileChanged": "Este tipo de negocio se actualizó mientras elegía. Cierre esta ventana y ábrala de nuevo para revisar lo que propone ahora.",
   "businessKindSavedFlagsRefused": "Se guardó el tipo, pero no se cambiaron sus funciones: cambiaron entretanto. Revíselas en Funciones.",
-  "businessKindShowAll": "Mostrar todo",
-  "businessKindSwitchesOff": "Desactiva: {features}",
-  "businessKindSwitchesOn": "Activa: {features}",
+  "businessKindShopTypeNotSaved": "El tipo de negocio está guardado. El tipo de tienda no: su servidor es más antiguo que esta aplicación. Elíjalo de nuevo cuando el servidor esté actualizado.",
+  "businessKindStaysOn": "Sigue activado",
+  "businessKindStaysWith": "Sigue activado junto con {feature}: {features}",
   "businessKindTitle": "¿Qué tipo de negocio es?",
+  "businessKindUse": "Usar esto",
+  "businessKindWorksHere": "{count, plural, one{Aquí funciona: {features}.} other{Aquí funcionan: {features}.}}",
   "businessLinkAlreadyDecided": "Esta solicitud ya fue respondida. La lista muestra en qué estado está.",
   "businessLinkAskedLine": "{seller} · su cliente «{customer}»",
   "businessLinkAskedOn": "Solicitado el {date}",
@@ -5261,6 +5269,8 @@
     }
   },
   "calendarSessionInRoom": "{name} · {room}",
+  "calendarSessionYouOrganise": "La organiza usted",
+  "calendarSessionYouTeach": "La imparte usted",
   "calendarShowOnPlan": "Ver en el plano",
   "calendarTimelineAllEmpty": "No hay reservas en ninguna planta ese día.",
   "calendarTimelineEmpty": "No hay reservas en esta planta ese día.",
@@ -9441,6 +9451,7 @@
       }
     }
   },
+  "eventPurchaseTaxQualified": "{actor} ha indicado el IVA de la factura {reference}",
   "eventQuotaRequested": "{actor} solicita {halfDays, plural, one{1 media jornada extra} other{{halfDays} medias jornadas extra}} para {period}",
   "eventReject": "Rechazar",
   "eventRejectedBy": "Rechazado por {name} · {when}",
@@ -9615,6 +9626,7 @@
   },
   "eventTypePriceNegotiation": "Negociación de precios",
   "eventTypePrivacyIncident": "Incidente de privacidad",
+  "eventTypePurchaseTaxQualified": "IVA de una factura indicado",
   "eventTypeQuota": "Medias jornadas extra",
   "eventTypeRefund": "Reembolso",
   "@eventTypeRefund": {
@@ -11223,6 +11235,10 @@
   "featuresNoMatch": "Ninguna función coincide.",
   "featuresSearchLabel": "Buscar funciones",
   "featuresTitle": "Funciones",
+  "featuresTogetherFind": "Buscar una función",
+  "featuresTogetherIntro": "Marque las funciones que quiera. Lo que necesitan se activa con ellas.",
+  "featuresTogetherNone": "Todas las funciones que este negocio puede usar están activadas.",
+  "featuresTogetherTitle": "Activar juntas",
   "featuresViewProcesses": "Procesos",
   "featuresViewSwitches": "Interruptores",
   "fecAccountCustomers": "Clientes",
@@ -12067,9 +12083,27 @@
   "guideActionSelectDate": "elija el día",
   "guideActionSelectPeriod": "elija el periodo",
   "guideActionSelectResource": "elija un sitio en el plano o en la lista",
+  "guideAdviceAdd": "Añadir un consejo",
+  "guideAdviceDelete": "Eliminar el consejo",
+  "guideAdviceDeleted": "Consejo eliminado.",
+  "guideAdviceEdit": "Editar el consejo",
+  "guideAdviceTitle": "Si se rechaza",
   "guideBookingRefusedRecovery": "Se rechazó la reserva (sitio ocupado o una regla lo impide). Elija otro sitio o periodo y vuelva a confirmar.",
   "guideBuiltinBooking": "Reservar un sitio",
   "guideBuiltinBookingIntro": "Esta guía muestra cómo reservar un sitio: elija el día y el periodo, un sitio y confirme. No se reserva nada hasta que confirme.",
+  "guideDraftContinue": "Seguir editando",
+  "guideDraftOpen": "Aún sin guardar: {name}",
+  "guideEditAddNote": "Añadir una nota debajo",
+  "guideEditDelete": "Eliminar el paso",
+  "guideEditDeleted": "Paso eliminado.",
+  "guideEditFull": "Una guía admite como máximo {max, plural, one{{max} paso} other{{max} pasos}}. Elimine uno primero.",
+  "guideEditJoin": "Unir con el paso siguiente",
+  "guideEditJoined": "Pasos unidos.",
+  "guideEditMoveDown": "Bajar",
+  "guideEditMoveUp": "Subir",
+  "guideEditMoved": "Paso movido.",
+  "guideEditNoteAdded": "Nota añadida.",
+  "guideEditTooLong": "Juntos, los textos superan los {max, plural, one{{max} carácter} other{{max} caracteres}}. Acorte primero uno de los pasos.",
   "guideHostBack": "Atrás",
   "guideHostBlocked": "Resuelva primero el mensaje en pantalla; la guía espera.",
   "guideHostClose": "Cerrar",
@@ -12171,8 +12205,10 @@
   "guideHostTapControl": "Toque el control resaltado.",
   "guideHostTapLabel": "Toque «{label}».",
   "guideHostTitle": "Tarea guiada",
+  "guideHostTwice": "Esto aparece varias veces en la página. Elija el que corresponda.",
   "guideHostUncertain": "No llegó la respuesta. Compruebe si ocurrió antes de volver a intentarlo.",
   "guideHostWaiting": "Esperando el resultado…",
+  "guidePageUnnamed": "otra página",
   "guideRecordKind": "{kind, select, bill{Factura} booking{Reserva} conversation{Conversación} count{Recuento} customer{Cliente} engagement{Servicio} invoice{Factura} item{Artículo} level{Planta} member{Miembro} movement{Movimiento} order{Pedido} organisation{Organización} place{Puesto} plan{Plan} project{Proyecto} purchaseOrder{Pedido de compra} quote{Presupuesto} report{Informe} request{Solicitud} session{Sesión} step{Paso} supplier{Proveedor} till{Caja} vatReturn{Declaración de IVA} other{Elemento}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
@@ -12182,6 +12218,10 @@
       }
     }
   },
+  "guideSecondBody": "«{running}» no ha terminado. ¿Qué guía continúa?",
+  "guideSecondKeep": "Seguir con «{name}»",
+  "guideSecondStart": "Iniciar «{name}»",
+  "guideSecondTitle": "Hay otra guía en curso",
   "guideStart": "Iniciar la guía",
   "guideStartNotRunnable": "Esta guía nombra pasos que esta versión de la aplicación no conoce; puede leerse, no seguirse.",
   "guideStartRefused": "Esta guía no puede iniciarse aquí: inicie sesión y active la grabadora de tareas en este espacio.",
@@ -17296,6 +17336,7 @@
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
   },
+  "meCalendarAllDay": "Todo el día",
   "meCalendarBusinessFilter": "Empresa",
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
@@ -17358,6 +17399,7 @@
     "description": "#4735 an item's kind"
   },
   "meCalendarKindMeeting": "Reunión",
+  "meCalendarKindOrganising": "Clase que organiza",
   "meCalendarKindReminder": "Recordatorio recibido",
   "@meCalendarKindReminder": {
     "description": "#4735 an item's kind"
@@ -20453,9 +20495,9 @@
   "preferencesScopeHint": "Idioma, apariencia y formatos regionales. Desactivado: editar mis valores predeterminados.",
   "preferencesUseDefaults": "Usar mis valores predeterminados",
   "preferencesWorkspaceOnly": "Solo para este espacio",
-  "priceGrossHint": "Precio bruto — lo que paga el miembro; el IVA está dentro.",
+  "priceGrossHint": "Precio, IVA incluido",
   "@priceGrossHint": {
-    "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
+    "description": "Helper under a price field of a business that charges VAT: the price typed there includes it. A business without VAT shows no helper."
   },
   "priceUnitDays": "{count, plural, one{{count} día} other{{count} días}}",
   "priceUnitFlat": "{count, plural, one{{count} tarifa plana} other{{count} tarifas planas}}",
@@ -21179,6 +21221,10 @@
   "purchaseMatchWhole": "Esta factura no se compara con un pedido: {reason}.",
   "purchaseNeedsReview": "Por revisar",
   "purchaseOrderAddLine": "Añadir una línea",
+  "purchaseOrderAlreadyHere": "Ya está aquí",
+  "@purchaseOrderAlreadyHere": {
+    "description": "Order form: the button beside Save, for goods bought and already here (purchaseOrderAlreadyHere)"
+  },
   "purchaseOrderBadEmail": "Una dirección de correo, o déjelo vacío para imprimir",
   "purchaseOrderBadVatRate": "Un tipo de IVA de 0 a 99",
   "purchaseOrderCancel": "Anular el pedido",
@@ -21195,7 +21241,24 @@
   "purchaseOrderEmail": "Dirección de correo para enviarlo",
   "purchaseOrderExpected": "Entrega prevista",
   "purchaseOrderFreeText": "Texto libre",
+  "purchaseOrderHereNotSent": "El pedido está guardado, pero no se marcó como enviado. Márquelo aquí como enviado y registre después la entrega.",
+  "@purchaseOrderHereNotSent": {
+    "description": "Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)"
+  },
   "purchaseOrderItem": "Artículo del catálogo",
+  "purchaseOrderLastPaid": "Último pago: {amount} el {date}",
+  "@purchaseOrderLastPaid": {
+    "description": "Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the price, arrives formatted with its currency"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderLine": "Línea {n}",
   "purchaseOrderLineReceived": "{description}: {received} de {ordered} recibidos",
   "purchaseOrderMailInvalid": "Una dirección de remitente, un nombre sin < > ni comillas y, la primera vez, la clave de API",
@@ -21270,6 +21333,19 @@
     }
   },
   "purchaseOrderRefused": "El pedido no se modificó. Revise los datos e inténtelo de nuevo.",
+  "purchaseOrderRemember": "Recordar para este proveedor",
+  "@purchaseOrderRemember": {
+    "description": "Order line: a tick that keeps the new price as the supplier's article (purchaseOrderRemember)"
+  },
+  "purchaseOrderRememberFailed": "El pedido está enviado. No se pudo recordar el precio de estos artículos para el proveedor: {items}. Introdúzcalo en el artículo del proveedor.",
+  "@purchaseOrderRememberFailed": {
+    "description": "After an order was sent: the supplier articles that could not be written (purchaseOrderRememberFailed)",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderRemoveLine": "Quitar la línea",
   "purchaseOrderSave": "Guardar el borrador",
   "purchaseOrderSendArrived": "Llegó",
@@ -25687,6 +25763,9 @@
   "sessionClientNone": "Ningún cliente con este nombre.",
   "sessionClientSearch": "Nombre del cliente",
   "sessionClientSearchHint": "Escriba al menos dos letras.",
+  "sessionDatePlacesAsTimetable": "Usar las plazas del horario",
+  "sessionDatePlacesBooked": "{count, plural, =0{Aún no hay plazas reservadas.} one{Hay 1 plaza reservada.} other{Hay {count} plazas reservadas.}}",
+  "sessionDatePlacesFull": "Todas las plazas están reservadas: nadie más puede reservar, y quien lo pida espera una plaza.",
   "sessionEngagementAdd": "Añadir un vínculo",
   "sessionEngagementAlsoEmployee": "También empleado",
   "sessionEngagementAlsoSupplier": "También proveedor",
@@ -25936,6 +26015,22 @@
   "sessionJoinModeFollows": "Como lo fija su servicio ({mode})",
   "sessionJoinModeSaved": "Forma de participar: {mode}",
   "sessionJoinModeSession": "Forma de participar en esta sesión",
+  "sessionLeadersAsOrganiser": "{name} como organizador",
+  "sessionLeadersAsTimetable": "Usar los docentes y organizadores del horario",
+  "sessionLeadersLast": "{before} y {last}",
+  "sessionLeadersLastBeforeI": "{before} e {last}",
+  "sessionLeadersLead": "Dirige la clase",
+  "sessionLeadersMore": "+{more}",
+  "sessionLeadersMoveDown": "Bajar a {name}",
+  "sessionLeadersMoveUp": "Subir a {name}",
+  "sessionLeadersNameOrganiser": "{name}, organizador",
+  "sessionLeadersNameTeacher": "{name}, docente",
+  "sessionLeadersNext": "{before}, {next}",
+  "sessionLeadersOrganiser": "Organizador",
+  "sessionLeadersTakeOut": "Quitar a {name}",
+  "sessionLeadersTeacher": "Docente",
+  "sessionLeadersTitle": "Docentes y organizadores",
+  "sessionLeadersWith": "con {names}",
   "sessionMyRoomsGone": "Esta reserva ya no está: se canceló o se movió a otra semana.",
   "@sessionMyRoomsGone": {
     "description": "the reservation a notice leads to is not there any more"
@@ -25986,6 +26081,7 @@
   "sessionPlannerBookedMove": "Moverla con las personas inscritas",
   "sessionPlannerBookedMovedBody": "Movidas con las personas inscritas, que conservan su plaza:",
   "sessionPlannerBookedNotNotified": "Los miembros no reciben aviso: los avisos están desactivados.",
+  "sessionPlannerBookedNotNotifiedClients": "Los clientes no reciben aviso: los avisos están desactivados.",
   "sessionPlannerBookedQuestion": "Alguien reservó esta clase. ¿Qué pasa con su reserva?",
   "sessionPlannerBookedTitle": "Las clases reservadas",
   "sessionPlannerCancelDate": "Cancelar esta fecha",
@@ -25993,8 +26089,10 @@
   "sessionPlannerChangeCancelled": "{service} del {date}: cancelada",
   "sessionPlannerChangeCopied": "Copiada: {service}, {date} {time}",
   "sessionPlannerChangeEntry": "Cambiado: {service}, {day} {time}",
+  "sessionPlannerChangeLeaders": "{service} del {date}: otros docentes u organizadores",
   "sessionPlannerChangeMoved": "{service} del {date}: al {day} {time}",
   "sessionPlannerChangeNew": "Nuevo: {service}, {day} {time}",
+  "sessionPlannerChangePlaces": "{service} el {date}: {count, plural, one{una plaza} other{{count} plazas}}",
   "sessionPlannerChangeRestaffed": "{service} del {date}: otra sala u otro profesional",
   "sessionPlannerChangeRestored": "{service} del {date}: como en el horario",
   "sessionPlannerConflictChange": "Cambio {position}: {what}",
@@ -26778,7 +26876,7 @@
   },
   "settingHintBusinessKind": "Qué es el negocio: un espacio de coworking, un estudio, una consulta, un salón u otro negocio de servicios. Propone las funciones y las palabras que necesita; un espacio de coworking lo conserva todo como estaba.",
   "settingHintBusinessMoreKinds": "Otros tipos que el negocio también es, si los hay, además del principal.",
-  "settingHintBusinessShopType": "Tienda de comestibles, panadería, carnicería, floristería o tienda de barrio. Cambia las palabras y los ejemplos de la aplicación, nunca lo que hace.",
+  "settingHintBusinessShopType": "Tienda de comestibles, panadería, carnicería, floristería, tienda de barrio, venta al por mayor u otra tienda. Cambia las palabras y los ejemplos de la aplicación, nunca lo que hace.",
   "settingHintCalendarRangeDays": "Fijado por la plataforma: el periodo más largo que puede pedir una consulta del calendario. Acota la consulta.",
   "@settingHintCalendarRangeDays": {
     "description": "#2487 settings: Setting hint."
@@ -28410,6 +28508,8 @@
   "shopTypeCornerShop": "Tienda de barrio",
   "shopTypeFlorist": "Floristería",
   "shopTypeGrocery": "Tienda de comestibles",
+  "shopTypeOther": "Otra tienda",
+  "shopTypeWholesale": "Venta al por mayor",
   "shortcutClose": "Cerrar",
   "shortcutDeclineItem": "Rechazar la invitación",
   "shortcutDoItem": "Hacer lo que pide el elemento",
@@ -28545,7 +28645,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} requestAccepted{Solicitud propia aceptada} requestDeclined{Solicitud propia rechazada} other{Decidido}}",
+  "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} billTaxStated{IVA de una factura indicado} requestAccepted{Solicitud propia aceptada} requestDeclined{Solicitud propia rechazada} other{Decidido}}",
   "spaceAlreadyCheckedInHere": "Ya ha fichado aquí. Elija « Fichar la salida » para dejar la plaza.",
   "spaceBackToMe": "Volver a Yo",
   "spaceBlockedByYou": "Ya tiene este espacio para ese periodo.",
@@ -31999,6 +32099,7 @@
   "@taskWizardGuideName": {
     "description": "Task wizard: taskWizardGuideName"
   },
+  "taskWizardGuideNotDeleted": "No se pudo eliminar la guía.",
   "taskWizardGuideNotSaved": "No se pudo guardar la guía.",
   "@taskWizardGuideNotSaved": {
     "description": "Task wizard: taskWizardGuideNotSaved"
@@ -32043,6 +32144,9 @@
   "@taskWizardUnavailable": {
     "description": "Task wizard: taskWizardUnavailable"
   },
+  "taskWizardUnreadableGuide": "Una guía que no se puede leer",
+  "taskWizardUnreadableGuideBody": "Quizá una versión más reciente de la aplicación pueda leerla. Una vez eliminada, no se puede recuperar.",
+  "taskWizardUnreadableGuideHint": "Puede proceder de una versión más reciente de la aplicación. Se conserva hasta que la elimine.",
   "taskWorkbenchAccepted": "Se aceptan: .json y .deskilo-task.zip, hasta {megabytes} MB.",
   "taskWorkbenchChoose": "Elegir un archivo de tarea",
   "taskWorkbenchClaim": "El archivo indica {key}: {value}",
@@ -32551,6 +32655,104 @@
   "templateWidenCount": "{count, plural, one{1 ajuste pasa a ser legible, tal como lo contiene ahora la plantilla.} other{{count} ajustes pasan a ser legibles, tal como los contiene ahora la plantilla.}}",
   "templateWidenExcluded": "{count, plural, one{1 tipo de valor nunca sale con ella (datos bancarios, sedes, direcciones…).} other{{count} tipos de valores nunca salen con ella (datos bancarios, sedes, direcciones…).}}",
   "templateWidenTitle": "¿Hacer esta plantilla legible para: {audience}?",
+  "testSideAction": "{action} como segunda persona (lado de prueba)",
+  "@testSideAction": {
+    "description": "A decision on one's own on the test side; action is the button's word (Approve, Release)",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideDecide": "Decidir como segunda persona (lado de prueba)",
+  "@testSideDecide": {
+    "description": "Button: the owner decides their own request on the test side"
+  },
+  "testSideDecidedAlone": "decidido en solitario en el lado de prueba",
+  "@testSideDecidedAlone": {
+    "description": "Mark beside a decision in the history of a document"
+  },
+  "testSideEventSoleDecision": "{actor} decidió en solitario en el lado de prueba: {what} · {amount}",
+  "@testSideEventSoleDecision": {
+    "description": "Line of the event of a decision taken alone on the test side (amount arrives formatted)",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideEventSoleDecisionPlain": "{actor} decidió en solitario en el lado de prueba: {what}",
+  "@testSideEventSoleDecisionPlain": {
+    "description": "The same line without an amount",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideHistoryTitle": "Decidido en solitario",
+  "@testSideHistoryTitle": {
+    "description": "Heading of the decisions taken alone on a document of the test side"
+  },
+  "testSideHoldsNobodyElse": "Ni clientes, ni proveedores, ni personas sin cuenta",
+  "@testSideHoldsNobodyElse": {
+    "description": "Third line"
+  },
+  "testSideHoldsPeople": "Las mismas personas con cuenta, con su nombre real",
+  "@testSideHoldsPeople": {
+    "description": "Second line"
+  },
+  "testSideHoldsSetup": "La configuración del día en que se creó este lado, con los datos de pago que se imprimen en las facturas",
+  "@testSideHoldsSetup": {
+    "description": "First line"
+  },
+  "testSideHoldsTitle": "Qué contiene el lado de prueba",
+  "@testSideHoldsTitle": {
+    "description": "Heading of what the test side of a business holds"
+  },
+  "testSideInventedNames": "Mostrar aquí nombres inventados",
+  "@testSideInventedNames": {
+    "description": "Switch: filming mode of the test side"
+  },
+  "testSideInventedNamesFailed": "No se pudieron cambiar los nombres. Inténtelo de nuevo.",
+  "@testSideInventedNamesFailed": {
+    "description": "Shown when switching the invented names of the test side failed; the switch goes back."
+  },
+  "testSideInventedNamesHint": "Modo de grabación del lado de prueba: los nombres, direcciones y fotos en pantalla son inventados. Nada de lo guardado cambia.",
+  "@testSideInventedNamesHint": {
+    "description": "Below that switch"
+  },
+  "testSideLiveDecides": "En el lado real decide otra persona: {who}",
+  "@testSideLiveDecides": {
+    "description": "Who would take the decision on the live side; who is one or more names",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideMailToYou": "Lado de prueba: esto le llega a usted, no a {name}.",
+  "@testSideMailToYou": {
+    "description": "One mail from the test side; name is the customer or supplier",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideMailsToYou": "Lado de prueba: estos correos le llegan a usted, no a los clientes.",
+  "@testSideMailsToYou": {
+    "description": "Several mails from the test side in one press"
+  },
   "themeDark": "Oscuro",
   "themeLight": "Claro",
   "themeSystem": "Predeterminado del sistema",
@@ -35477,6 +35679,27 @@
   "withdrawalUpdated": "Aviso actualizado.",
   "withdrawalsIntro": "Avisos sobre bonos comprados en línea. Los reembolsos se pagan fuera de la aplicación; indique aquí qué pasó con el dinero.",
   "withdrawalsTitle": "Avisos de desistimiento",
+  "withoutAccountInvite": "Invitarlas",
+  "@withoutAccountInvite": {
+    "description": "Button: opens the list of these people"
+  },
+  "withoutAccountLine": "{count, plural, one{1 persona no tiene cuenta y no recibe mensajes aquí.} other{{count} personas no tienen cuenta y no reciben mensajes aquí.}}",
+  "@withoutAccountLine": {
+    "description": "People of a business who have no account",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withoutAccountMail": "Escribir un correo",
+  "@withoutAccountMail": {
+    "description": "Button: opens the person's own mail program with the addresses as blind copies"
+  },
+  "withoutAccountNoAddress": "Ninguna de estas personas tiene un correo registrado.",
+  "@withoutAccountNoAddress": {
+    "description": "Shown instead of an e-mail when none of these people has an address"
+  },
   "wizardBack": "Atrás",
   "wizardCloseHint": "Un cliente con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.",
   "wizardCloseNone": "Nada que reagrupar, anular o reembolsar.",

@@ -18,6 +18,7 @@ import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
 import '../domain/session_timetable.dart';
+import 'session_leader_words.dart';
 import 'session_timetable_editor.dart';
 import 'session_timetable_fields.dart' show timetableDayStart;
 
@@ -211,9 +212,10 @@ class TimetableClassCard extends ConsumerWidget {
     final span = '${clock(e.startMinute)} – ${clock(e.startMinute + e.durationMinutes)}';
     final weekday = weekdayHeaders(appFormatOf(context))[(e.weekday - weekStartOf(appFormatOf(context)) + 7) % 7].full;
     final day = showDay ? '$weekday · ' : '';
-    final who = [names.practitioners[e.practitionerId] ?? '', ?names.rooms[e.roomId]].join(' · ');
+    final leaders = timetableLeaderNames(l10n, e, names.practitioners);
+    final who = [leaders, ?names.rooms[e.roomId]].join(' · ');
     final act = e.retired ? l10n.sessionRestore : l10n.sessionRetire;
-    final spoken = [names.services[e.serviceId] ?? '', weekday, span, ?names.practitioners[e.practitionerId], ?names.rooms[e.roomId]]
+    final spoken = [names.services[e.serviceId] ?? '', weekday, span, leaders, ?names.rooms[e.roomId]]
         .where((part) => part.isNotEmpty)
         .join(', ');
     return Card(
