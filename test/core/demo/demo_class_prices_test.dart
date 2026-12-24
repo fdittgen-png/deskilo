@@ -6,6 +6,7 @@ import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/seed/demo_class_bookings.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_studio_history_seed.dart';
 import 'package:deskilo/features/sessions/domain/session_roster.dart';
 import 'package:deskilo/features/sessions/providers/class_price_providers.dart';
 import 'package:deskilo/features/sessions/providers/open_places_providers.dart';
@@ -62,8 +63,20 @@ void main() {
       );
       router.go('/attention');
       await _settle(tester);
-      // the one of its course, whole and once, in the studio's own money: nobody owes a class there
-      expect(find.text('1 class or course place open, £90.00'), findsOneWidget);
+      // the one of its course, whole and once, and the classes of the coming fortnight that no pass pays for: as many as
+      // the years behind the studio say, for what their rosters show
+      final port = container.read(sessionRosterPortProvider);
+      final unpaid = [
+        for (final c in demoStudioHistory(demoSeedNow).coming)
+          if (c.waiting == null && c.paidBy == null) c,
+      ];
+      final owed = [
+        for (final id in {for (final c in unpaid) c.held.id})
+          for (final RosterPlace(:payment) in (await port.roster(demoStudioSpaceId, id)).openPlaces) payment!.openMinor!,
+      ];
+      expect((owed.length, owed.fold(0, (a, b) => a + b)), (unpaid.length, 15400));
+      expect(owed, hasLength(12));
+      expect(find.text('13 class or course places open, £244.00'), findsOneWidget);
       expect(
         {
           for (final o in await container.read(
@@ -71,7 +84,7 @@ void main() {
           ))
             (o.currency, o.places, o.openMinor),
         },
-        {('GBP', 1, 9000)},
+        {('GBP', 13, 24400)},
       );
     },
   );

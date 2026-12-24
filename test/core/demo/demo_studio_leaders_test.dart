@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_studio_history_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_leaders.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/settings/setting_defaults.g.dart';
@@ -137,12 +138,14 @@ void main() {
       leadersOf: (id) => id == demoStudioLedClassId(demoDateOf(demoSeedNow)) ? demoStudioThursdayLeaders : const [],
     );
     expect(await names(public), ['Dalia Okafor', 'Emil Brandt']);
-    // nobody has a place on it yet, and its price is the one of every Pilates Mat
+    // it is the class of the coming days that is full, with the places the years behind the studio give it
     final session = (await demo.read(sessionBookingPortProvider).upcoming(
       _ws,
       from: demoSeedNow,
       to: demoSeedNow.add(const Duration(days: 8)),
     )).singleWhere((s) => s.id == demoStudioLedClassId(demoDateOf(demoSeedNow)));
-    expect((session.taken, session.capacity, session.practitionerId), (0, 8, 'demo-studio-dalia'));
+    final placed = demoStudioHistory(demoSeedNow).coming.where((c) => c.held.id == session.id && c.waiting == null);
+    expect((session.taken, session.capacity, session.practitionerId), (placed.length, 8, 'demo-studio-dalia'));
+    expect(placed, hasLength(8));
   });
 }
