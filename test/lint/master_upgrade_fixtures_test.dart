@@ -94,6 +94,10 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
+  // whoever was marked as employed is employed since a day nobody knows
+  '1353_employment_terms.sql': _Fixture(
+    'supabase/tests/database/899_employment_terms.sql',
+  ),
   // the customers and members from before keep their rows and start in no group
   '1283_customer_groups_partial_delivery.sql': _Fixture(
     'supabase/tests/database/884_upgrade_customer_groups.sql',
