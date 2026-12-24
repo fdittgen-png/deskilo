@@ -26,6 +26,7 @@ import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
 import '../../time/calendar_days.dart';
 import '../data/business_kind_repository.dart';
+import '../data/demo_customers_domain.dart';
 import '../data/demo_money.dart';
 import '../data/fake_billing_customers.dart';
 import '../data/fake_billing_party_links.dart';
