@@ -22,6 +22,10 @@ begin
   if v_o.id is not null then
     return jsonb_build_object('order_id', v_o.id, 'status', v_o.status, 'replayed', true);
   end if;
+  if v_q.status = 'draft' then
+    perform public.document_lines_complete((select r.lines from public.customer_quote_revisions r
+                                             where r.quote_id = v_q.id and r.status = 'draft'));
+  end if;
   if v_q.status <> 'accepted' then
     raise exception 'only an accepted quote becomes an order' using errcode = 'DKQ03';
   end if;

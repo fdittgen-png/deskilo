@@ -45,7 +45,8 @@ begin
         select * into v_rev from public.customer_order_revisions r
          where r.order_id = v_o.id order by r.revision desc limit 1;
         return jsonb_build_object('order_id', v_o.id, 'revision', v_rev.revision, 'version', v_rev.draft_version,
-                                  'currency', public.customer_order_revision_currency(v_rev), 'replayed', true);
+                                  'currency', public.customer_order_revision_currency(v_rev), 'replayed', true,
+                                  'missing', to_jsonb(public.document_lines_missing(v_rev.lines)));
       end if;
     elsif p_subject is null then
       -- a later save of the draft may send the party alone: the order names its customer
@@ -183,6 +184,7 @@ begin
   -- the answer says the currency the draft is in: a draft never confirmed takes the business's, whatever was sent,
   -- so the editor shows the currency the server kept
   return jsonb_build_object('order_id', v_o.id, 'revision', v_rev.revision, 'version', v_rev.draft_version,
-                            'currency', v_rev.header ->> 'currency');
+                            'currency', v_rev.header ->> 'currency',
+                            'missing', to_jsonb(public.document_lines_missing(v_rev.lines)));
 end;
 $function$

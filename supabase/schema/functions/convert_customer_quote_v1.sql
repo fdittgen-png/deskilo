@@ -28,6 +28,10 @@ begin
     select * into v_inv from public.invoices where id = v_conv.invoice_id;
     return jsonb_build_object('invoice_id', v_conv.invoice_id, 'number', v_inv.number, 'replayed', true);
   end if;
+  if v_q.status = 'draft' then
+    perform public.document_lines_complete((select r.lines from public.customer_quote_revisions r
+                                             where r.quote_id = v_q.id and r.status = 'draft'));
+  end if;
   if v_q.status <> 'accepted' then
     raise exception 'only an accepted quote is converted' using errcode = 'DKQ03';
   end if;

@@ -34,6 +34,10 @@ begin
     select * into v_inv from public.invoices where id = v_done.invoice_id;
     return jsonb_build_object('invoice_id', v_done.invoice_id, 'number', v_inv.number, 'replayed', true);
   end if;
+  if v_o.status = 'draft' then
+    perform public.document_lines_complete((select r.lines from public.customer_order_revisions r
+                                             where r.order_id = v_o.id and r.status = 'draft'));
+  end if;
   if v_o.status <> 'confirmed' then
     raise exception 'only a confirmed order is invoiced' using errcode = 'DKQ03';
   end if;

@@ -28,6 +28,8 @@ AS $function$
         'line_prices', public.document_line_prices(r.lines),
         -- the address of each line that says its own
         'line_addresses', public.document_line_addresses(r.lines),
+        -- what a draft still misses, by the names a refusal uses
+        'missing', case when r.status = 'draft' then to_jsonb(public.document_lines_missing(r.lines)) else '[]'::jsonb end,
         'totals', case when r.status = 'sent' then r.frozen -> 'totals' else null end,
         'content_digest', r.content_digest, 'sent_at', r.sent_at, 'superseded', r.superseded_at is not null)
         order by r.revision)

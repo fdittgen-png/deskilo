@@ -35,7 +35,8 @@ begin
     else
       v_source := coalesce(case when v_same then v_had ->> 'price_source' end, 'manual');
     end if;
-    if v_item is null then
+    -- an item is priced by its unit: while the unit is left out it has no configured price, and none is guessed
+    if v_item is null or (v_source <> 'manual' and v_line ->> 'supply' = 'goods' and v_line -> 'unit' is null) then
       v_line := v_line || jsonb_build_object('price_source', 'none');
     elsif v_source = 'manual' then
       v_line := v_line || jsonb_build_object('price_source', 'manual');
