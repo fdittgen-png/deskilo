@@ -1401,11 +1401,19 @@ Sie möchten alles über einen Artikel an einem Ort sehen und jeden Teil dort ä
 
 Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel** an: Er öffnet sich als eigene Seite. Auf einem quer gehaltenen Tablet oder einem Computer doppelklicken Sie seine Zeile, drücken auf ihr die Eingabetaste oder wählen **Öffnen**: Er öffnet sich neben der Liste, die ihre Suche, Filter und Auswahl behält. Jeder Teil der Seite hat seine eigene Aktion, benannt nach dem, was sie ändert:
 
-- **Übersicht**: Preis, MwSt., Einheit, Barcode und zuletzt bekannte Kosten. **Name, Preis und MwSt. bearbeiten** öffnet den Editor der Leistung.
+- **Übersicht**: Preis, MwSt., Einheit, Barcode und zuletzt bekannte Kosten. **Name, Preis und MwSt. bearbeiten** öffnet das Formular **Artikel bearbeiten**.
 - **Bestand**: der Bestand und der feste Lagerort des Artikels oder jeder Variante, und **Wo er liegt**: die ersten Orte, an denen er liegt (**Alle Orte ansehen** zeigt alle). **Festen Lagerort ändern** sagt, wohin der Artikel gehört: Gang, Fach oder Behälter. Es ist ein Hinweis für Einlagerung, Zählung und Kommissionierung: Bestand kann anderswo liegen, und eine Änderung bewegt nichts. **Einheiten, Codes und Verfolgung bearbeiten** öffnet die Lagereinstellungen des Artikels.
 - **Gruppe und Tags**, wo das Unternehmen sie nutzt: die Gruppe des Artikels. **Gruppe ändern** verschiebt ihn und zeigt, woher jede Einstellung kommt; **Tags bearbeiten** bindet seine Tags oder nimmt sie außer Dienst.
 - **Varianten**: die Varianten im Verkauf mit ihren eigenen Preisen. **Varianten bearbeiten** fügt welche hinzu oder ändert sie.
 - **Lieferantenartikel**: die Artikel von Lieferanten, die auf diesen Artikel verweisen. **Lieferantenartikel bearbeiten** ordnet einen weiteren zu. Ein Artikel ohne eigene Einheit folgt der Einheit, in der die Gruppe seines Artikels einkauft; die erste Wahl der Liste, **Von der Artikelgruppe**, führt zurück zur Gruppe. **Was zu bestellen ist** und der daraus erzeugte Bestellentwurf kaufen in dieser Einheit, in ganzen Einheiten.
+
+**Neuer Artikel** und **Artikel bearbeiten** sind ein Formular. Es fragt nach dem Namen, dem **Preis inkl. MwSt.** mit dem **Steuersatz** daneben, worin der Artikel **gezählt** wird, dem Barcode und dem Heimatort. Unter dem Preis steht, was vor der Steuer bleibt, schon während Sie tippen; ein Unternehmen, das keine MwSt. berechnet, sieht einen Preis und keinen Satz. Ein neuer Artikel beginnt mit dem Satz des zuletzt angelegten Artikels und, wenn es nur einen Ort gibt, mit diesem.
+
+- **Mehr** zeigt die **Beschreibung** und die **Verkaufseinheit**; sie folgt der Einheit, bis Sie eine andere wählen. Bei einem vorhandenen Artikel öffnet **Kategorie, Aktion und öffentliche Seite** den Rest über dem Formular: Was Sie eingegeben haben, bleibt stehen und wird mit dem Formular gespeichert.
+- **Wurde nur ein Teil gespeichert**, bleibt das Formular offen und nennt, was gespeichert ist, was nicht und warum. Speichern Sie noch einmal: Nur der Rest wird gesendet.
+- **Hat jemand anderes den Artikel inzwischen geändert**, nennt das Formular, was jetzt gespeichert ist. Ein Feld, das Sie nicht berührt haben, übernimmt den neuen Wert. Prüfen Sie die Felder und speichern Sie noch einmal.
+- **Können die Steuersätze oder die Orte nicht gelesen werden**, sagt es das Formular und bietet **Erneut versuchen** an.
+- **Wer was ändern darf.** Name, Preis, Steuersatz und Beschreibung brauchen das Recht, Leistungen zu verwalten, alles andere das Recht, den Bestand zu verwalten. Was Sie nicht ändern dürfen, ist ausgegraut, und das nötige Recht steht dabei.
 
 **Gut zu wissen**
 
