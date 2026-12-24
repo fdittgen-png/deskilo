@@ -12,12 +12,12 @@ declare
   v_name text;
   v_answer jsonb;
 begin
+  -- before anything else is looked at, so that nobody without the right learns whether a code works
+  perform public.command_actor(p_workspace_id, case p_kind when 'supplier' then 'managePurchases' else 'manageBillingCustomers' end,
+    null, 'only someone who manages the customers or the suppliers makes one from a code');
   if p_kind is null or p_kind not in ('customer', 'supplier') then
     raise exception 'a code makes a customer or a supplier' using errcode = 'DKU07';
   end if;
-  -- before the code is looked at, so that nobody without the right learns whether it works
-  perform public.command_actor(p_workspace_id, case p_kind when 'supplier' then 'managePurchases' else 'manageBillingCustomers' end,
-    null, 'only someone who manages the customers or the suppliers makes one from a code');
   if p_request_id is null then
     raise exception 'a link request names its request id' using errcode = 'DKU07';
   end if;
