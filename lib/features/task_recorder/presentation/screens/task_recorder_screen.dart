@@ -31,6 +31,7 @@ import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/app_recorder.dart';
 import '../../domain/stored_recording.dart';
+import '../../providers/recorder_alive.dart';
 import '../../providers/recorder_providers.dart';
 import '../recorder_labels.dart';
 import '../recorder_pages.dart';

@@ -4,7 +4,7 @@
 // paths (they were `Navigator.push`es the router did not know). A link
 // without the guide or the recording lands on the recorder.
 import '../../../core/navigation/page_spec.dart';
-import 'route_classification.dart' show taskRecorderRoute;
+import 'recorder_addresses.dart' show taskRecorderRoute;
 import 'screens/guide_draft_screen.dart';
 import 'screens/recording_review_screen.dart';
 import 'screens/task_workbench_screen.dart' show workbenchPages;

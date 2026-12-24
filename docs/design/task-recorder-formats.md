@@ -251,8 +251,10 @@ the steps below while a recording is live. How they are read off the screen is i
 `packages/deskilo_task_guide_ui` (`ControlCapture`); `presentation/ui_capture.dart`
 gives it the app's names, words, actions, recorder and log, and reports commands and
 windows to it from the app's one observer. The bar with pause, resume and stop is
-the package's `RecordingBar`; whether it is there, and which page is protected,
-`presentation/widgets/recording_indicator.dart` decides.
+the package's `RecordingBar`; which page is protected,
+`presentation/widgets/recording_indicator.dart` decides. That live layer comes over
+the app when the recorder is opened or a guide starts (`presentation/recorder_gate.dart`) and
+stays until the app ends.
 
 | Step | Named by | Never |
 |---|---|---|

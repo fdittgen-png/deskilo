@@ -8,62 +8,6 @@ part of 'recorder_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Where recordings are kept on this device: a file per recording, or
-/// the browser's own storage.
-
-@ProviderFor(recorderLogBackend)
-final recorderLogBackendProvider = RecorderLogBackendProvider._();
-
-/// Where recordings are kept on this device: a file per recording, or
-/// the browser's own storage.
-
-final class RecorderLogBackendProvider
-    extends
-        $FunctionalProvider<
-          RecorderLogBackend,
-          RecorderLogBackend,
-          RecorderLogBackend
-        >
-    with $Provider<RecorderLogBackend> {
-  /// Where recordings are kept on this device: a file per recording, or
-  /// the browser's own storage.
-  RecorderLogBackendProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'recorderLogBackendProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$recorderLogBackendHash();
-
-  @$internal
-  @override
-  $ProviderElement<RecorderLogBackend> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
-
-  @override
-  RecorderLogBackend create(Ref ref) {
-    return recorderLogBackend(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(RecorderLogBackend value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<RecorderLogBackend>(value),
-    );
-  }
-}
-
-String _$recorderLogBackendHash() =>
-    r'e012bf02aa3eced22fe5feeded27a962a546834b';
-
 /// The signed-in account's private recordings; null when signed out.
 /// Kept alive with the recorder that reads it.
 
@@ -447,68 +391,6 @@ final class MyRecordingsProvider
 }
 
 String _$myRecordingsHash() => r'6b47236e18b1e01365178b3a2302642709a9723b';
-
-/// Whether the recorder was opened in this run. Until it was, the
-/// indicator renders its child and nothing else, and reads nothing.
-
-@ProviderFor(RecorderOpened)
-final recorderOpenedProvider = RecorderOpenedProvider._();
-
-/// Whether the recorder was opened in this run. Until it was, the
-/// indicator renders its child and nothing else, and reads nothing.
-final class RecorderOpenedProvider
-    extends $NotifierProvider<RecorderOpened, bool> {
-  /// Whether the recorder was opened in this run. Until it was, the
-  /// indicator renders its child and nothing else, and reads nothing.
-  RecorderOpenedProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'recorderOpenedProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$recorderOpenedHash();
-
-  @$internal
-  @override
-  RecorderOpened create() => RecorderOpened();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(bool value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<bool>(value),
-    );
-  }
-}
-
-String _$recorderOpenedHash() => r'5e099faa78a8a5b2b6895089f79752531ed74d1f';
-
-/// Whether the recorder was opened in this run. Until it was, the
-/// indicator renders its child and nothing else, and reads nothing.
-
-abstract class _$RecorderOpened extends $Notifier<bool> {
-  bool build();
-  @$mustCallSuper
-  @override
-  WhenComplete runBuild() {
-    final ref = this.ref as $Ref<bool, bool>;
-    final element =
-        ref.element
-            as $ClassProviderElement<
-              AnyNotifier<bool, bool>,
-              bool,
-              Object?,
-              Object?
-            >;
-    return element.handleCreate(ref, build);
-  }
-}
 
 /// #1872 — the outputs the workbench offers. Capability-detected by each
 /// generator, never workspace-gated.

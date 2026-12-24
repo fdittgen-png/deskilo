@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/ui_vocabulary.g.dart' show uiLabelKeys;
-import '../ui_label_words.dart';
+import '../ui_labels.g.dart';
 
 /// The app's own words, for the capture: which message a text on the screen
 /// is, in the language the person reads, and what a page's bar calls it.
@@ -26,7 +26,7 @@ class AppControlWords implements ControlWords {
   @override
   String? keyOf(String? text) {
     final l10n = _l10n;
-    if (text == null || l10n == null || !uiLabelsLoaded) return null;
+    if (text == null || l10n == null) return null;
     final index = _index ??= () {
       final out = <String, String>{};
       for (final key in uiLabelKeys) {
