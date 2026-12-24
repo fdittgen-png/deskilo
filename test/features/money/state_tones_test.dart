@@ -5,6 +5,7 @@
 // invoices give the same meaning (`statusToneOf`). Nothing to act on is
 // neutral, waiting for the other side is information, done is done, a
 // refusal is due, and a validity that ran out asks for a look.
+import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
@@ -57,14 +58,14 @@ void main() {
       ),
     };
     for (final MapEntry(key: state, value: (label, same)) in expected.entries) {
-      final chip = purchaseOrderStateChip(_en, _order(state));
+      final chip = purchaseOrderStateChip(_en, _order(state), format: AppFormat.fallback);
       expect(chip.label, label, reason: state);
       expect(chip.tone, statusToneOf(same), reason: state);
     }
     expect(
       {
         for (final state in expected.keys)
-          state: purchaseOrderStateChip(_en, _order(state)).tone,
+          state: purchaseOrderStateChip(_en, _order(state), format: AppFormat.fallback).tone,
       },
       {
         'draft': StatusTone.neutral,
@@ -78,7 +79,7 @@ void main() {
 
   test('a state this app does not know keeps its text and claims no '
       'meaning', () {
-    final chip = purchaseOrderStateChip(_en, _order('future_locked'));
+    final chip = purchaseOrderStateChip(_en, _order('future_locked'), format: AppFormat.fallback);
     expect(chip.label, contains('future_locked'));
     expect(chip.tone, StatusTone.neutral);
   });

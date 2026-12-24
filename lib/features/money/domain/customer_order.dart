@@ -17,6 +17,7 @@ import 'customer_order_status.dart';
 import 'customer_order_type.dart';
 import 'customer_quote.dart' show QuoteTotals;
 import 'customer_quote_lines.dart';
+import 'order_closed_rest.dart';
 import 'order_dates.dart';
 import 'order_delivery.dart';
 import 'order_line_origin.dart';
@@ -38,6 +39,7 @@ export 'document_handover.dart';
 // the goods lines an order delivers
 export 'goods_delivery.dart' show DeliverableLine, goodsLinesOfQuote;
 // the quote line each order line came from, and the days of an order and its lines
+export 'order_closed_rest.dart';
 export 'order_dates.dart';
 export 'order_delivery.dart';
 export 'order_discount.dart';
@@ -191,6 +193,7 @@ class CustomerOrder {
     this.payment = OrderPayment.none,
     this.ship = OrderShipDates.none,
     this.delivery,
+    this.closed,
   });
 
   factory CustomerOrder.fromJson(Object? raw) {
@@ -218,6 +221,7 @@ class CustomerOrder {
       payment: OrderPayment.fromJson(r.objectOrNull('payment')),
       ship: OrderShipDates.fromJson(r),
       delivery: OrderDelivery.fromJson(r.objectOrNull('delivery')),
+      closed: OrderClosedRest.fromJson(r.objectOrNull('closed')),
       invoice: switch (r.objectOrNull('invoicing')) {
         final i? => (id: i.string('invoice_id'), number: i.stringOrNull('number')),
         null => null,
@@ -240,6 +244,14 @@ class CustomerOrder {
 
   /// #4623 SO2 -- the number of that quote.
   final String? originQuoteReference;
+
+  /// The closed rest; null while the order may still deliver all of it.
+  final OrderClosedRest? closed;
+
+  /// Whether the order has a rest to close: a part was delivered, and nothing was invoiced nor is being changed.
+  bool get restClosable =>
+      status == OrderStatus.confirmed && closed == null && invoice == null && draft == null &&
+      delivery?.state == OrderDeliveryState.partial;
 
   /// Why a cancelled order was cancelled, as the issuer wrote it.
   final String cancelReason;
@@ -368,6 +380,10 @@ enum OrderRefusalKind {
   /// DKQ15: the goods are delivered and the order has no address for them.
   addressMissing,
 
+  /// DKQ16: the rest of the order is not closed, or the order is closed; [OrderRefusal.missing] starts with one of
+  /// [RestRefusalWords].
+  restKept,
+
   /// DKQ10: orders are switched off in this business.
   featureOff,
 
@@ -403,7 +419,7 @@ class OrderRefusal implements TypedRefusal {
 }
 
 /// The server's reads and writes of sales orders.
-abstract interface class CustomerOrderRepository implements OrderShipDatesWriter, OrderPaymentRecorder {
+abstract interface class CustomerOrderRepository implements OrderShipDatesWriter, OrderPaymentRecorder, OrderRestCloser {
   /// The orders of the business, newest first, only those in [status] and of
   /// the kind [type] when they are given, and only the late ones with [late], with the count of every state over
   /// all the orders of that kind (of every kind without [type]).

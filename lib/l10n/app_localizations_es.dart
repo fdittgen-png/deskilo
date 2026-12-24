@@ -34139,6 +34139,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderEventCancelled => 'Cancelado';
 
   @override
+  String get orderEventClosed => 'Resto cerrado';
+
+  @override
   String orderEventConfirmed(String revision) {
     return 'Revisión $revision confirmada';
   }
@@ -34301,6 +34304,71 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get orderProjectNone =>
       'El libro de proyectos aún no tiene ningún proyecto.';
+
+  @override
+  String get orderRestClose => 'Cerrar el resto';
+
+  @override
+  String get orderRestClosed => 'Cerrado';
+
+  @override
+  String orderRestClosedBecause(String reason) {
+    return 'Resto cerrado: $reason';
+  }
+
+  @override
+  String orderRestClosedDelivered(String done, String ordered) {
+    return 'Cerrado · $done de $ordered entregados';
+  }
+
+  @override
+  String orderRestClosedReceived(String done, String ordered) {
+    return 'Cerrado · $done de $ordered recibidos';
+  }
+
+  @override
+  String get orderRestHintPurchase =>
+      'No se espera nada más y no se puede recibir nada más. El pedido conserva lo que se pidió y lo que llegó.';
+
+  @override
+  String get orderRestHintSales =>
+      'No se entrega nada más. La factura recoge lo entregado.';
+
+  @override
+  String get orderRestReason => '¿Por qué se cierra el resto?';
+
+  @override
+  String orderRestRefusedAdvance(String amount) {
+    return 'El cliente pagó por adelantado $amount más de lo que cuesta la mercancía entregada. Devuelva primero la diferencia.';
+  }
+
+  @override
+  String get orderRestRefusedCancelled =>
+      'El pedido está cancelado: no hay resto que cerrar.';
+
+  @override
+  String get orderRestRefusedClosed =>
+      'El resto de este pedido ya está cerrado.';
+
+  @override
+  String get orderRestRefusedInvoiced =>
+      'Todo el pedido está facturado, por eso conserva su resto.';
+
+  @override
+  String get orderRestRefusedNothingDelivered =>
+      'Todavía no se ha entregado nada. Cancele el pedido en su lugar.';
+
+  @override
+  String get orderRestRefusedNothingLeft =>
+      'El pedido está completo: no hay resto que cerrar.';
+
+  @override
+  String get orderRestRefusedNothingReceived =>
+      'Todavía no ha llegado nada. Cancele el pedido en su lugar.';
+
+  @override
+  String get orderRestStale =>
+      'El pedido ha cambiado desde que usted lo abrió. Ábralo de nuevo para ver cómo está.';
 
   @override
   String get orderReturnExceeds =>

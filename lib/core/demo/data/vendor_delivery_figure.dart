@@ -35,7 +35,7 @@ DeliveryCohort _cohortOf(
     if (expected == null || last == null) return DeliveryCohort.unknownExpected;
     return last.isAfter(expected) ? DeliveryCohort.late : DeliveryCohort.onTime;
   }
-  if (state == PurchaseOrderState.partlyReceived) return DeliveryCohort.partial;
+  if (state == PurchaseOrderState.partlyReceived || state == PurchaseOrderState.closed) return DeliveryCohort.partial;
   return expected != null && expected.isBefore(today)
       ? DeliveryCohort.overdue
       : DeliveryCohort.open;
