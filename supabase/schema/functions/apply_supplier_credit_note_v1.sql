@@ -116,7 +116,7 @@ begin
     update public.purchase_obligations
        set hold_expected_cents = coalesce(v_expected, hold_expected_cents),
            state = case when v_ended then 'open' else state end,
-           release_reason = case when v_ended then left(d.original_reference, 300) else release_reason end,
+           release_reason = case when v_ended then d.original_reference else release_reason end,
            released_by_member_id = case when v_ended then v_me else released_by_member_id end,
            released_at = case when v_ended then now() else released_at end
      where id = o.id;

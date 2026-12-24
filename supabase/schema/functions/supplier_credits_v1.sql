@@ -9,11 +9,11 @@ AS $function$
 declare
   v_rows jsonb;
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
+  if public.mcp_is_delegated()
      or not coalesce(public.has_permission(p_workspace_id, 'viewFinances')
                      or public.has_permission(p_workspace_id, 'managePurchases'), false)
      or public.feature_effective(p_workspace_id, 'purchases') is not true then
-    raise exception using errcode = '42501', message = 'supplier payables are not available';
+    perform public.refuse('DKN01', null, 'supplier payables are not available');
   end if;
   select coalesce(jsonb_agg(public.purchase_credit_note_json(c.credit_document_id)
                             || jsonb_build_object('supplier_id', c.supplier_id, 'supplier_name', s.name)

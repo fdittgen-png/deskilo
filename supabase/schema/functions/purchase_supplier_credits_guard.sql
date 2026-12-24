@@ -6,6 +6,6 @@ CREATE OR REPLACE FUNCTION public.purchase_supplier_credits_guard()
  SET search_path TO 'public'
 AS $function$
 begin
-  raise exception 'what a supplier owes is never edited; use it for a bill' using errcode = 'DKD01';
+  raise exception 'what a supplier owes is never edited, it is used for a bill' using errcode = 'DKD01';
 end;
 $function$

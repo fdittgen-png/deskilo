@@ -197,7 +197,7 @@ select is(pg_temp.err(pg_temp.use('n-paid', pg_temp.k('held'), 100)), 'DKX10  ',
 select is(pg_temp.err(pg_temp.use('n-paid', pg_temp.k('late'), 100, 9)), 'DK409  ', 'C: not on a stale revision');
 select pg_temp.me(2);
 select isnt(pg_temp.err(pg_temp.use('n-paid', pg_temp.k('late'), 100)), 'none', 'C: a plain member uses no credit');
-select throws_ok(format('select public.supplier_credits_v1(%L)', pg_temp.w()), '42501', null, 'C: nor reads what suppliers owe');
+select throws_ok(format('select public.supplier_credits_v1(%L)', pg_temp.w()), 'DKN01', null, 'C: nor reads what suppliers owe');
 select pg_temp.me(1);
 create temp table twice as select pg_temp.use('n-paid', pg_temp.k('late'), 6000, null, '00000000-0000-4000-8000-0000005441e1') as q;
 select is((select pg_temp.run(q) from twice), (select pg_temp.run(q) from twice), 'C: the same request answers the same');

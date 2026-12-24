@@ -37,7 +37,6 @@ begin
   if a.id is null then raise exception 'unknown allocation'; end if;
   select * into o from public.purchase_obligations
    where id = a.obligation_id and workspace_id = p_workspace_id for update;
-  -- what a supplier owes, used for a bill, is given back; a note set against its own bill stays
   if a.kind <> 'payment' and not (a.kind = 'credit' and a.supplier_credit_id is not null) then raise exception 'only a payment can be reversed'; end if;
   if o.creditor_member_id = v_me then
     -- the amount compared is the whole claim, so that a payment in parts is judged as one
