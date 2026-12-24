@@ -16,7 +16,7 @@
 // none of them came out the other side.
 import 'dart:io';
 
-import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
+import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/domain/safe_payload.dart';
@@ -74,12 +74,12 @@ Map<String, Object?> canaryPayload([Map<String, Object?> legit = const {}]) => {
 };
 
 /// The scope the canary journeys are recorded in.
-final RecorderScope canaryScope = RecorderScope.of(
+final RecorderScope canaryScope = recorderScopeOf(
   backendUrl: kCanaryUrl,
   userId: kCanaryUserId,
 );
 
-final String canaryNamespace = RecorderScope.accountNamespace(
+final String canaryNamespace = recorderAccountNamespace(
   backendUrl: kCanaryUrl,
   userId: kCanaryUserId,
 );

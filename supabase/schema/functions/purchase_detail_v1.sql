@@ -11,6 +11,7 @@ declare
   v_wide boolean;
   v_readable boolean;
   v_me uuid;
+  v_rule jsonb;
 begin
   select * into d from public.purchase_documents
    where id = p_purchase_id and workspace_id = p_workspace_id;
@@ -24,10 +25,36 @@ begin
   if d.id is null or not coalesce(v_readable, false) then
     perform public.refuse('DKG11', '{"field": "purchase", "reason": "unknown"}'::jsonb, 'unknown purchase');
   end if;
+  if d.kind = 'bill' and d.state = 'approved' and not public.mcp_is_delegated()
+     and public.has_permission(p_workspace_id, 'managePurchases') then
+    -- the same questions apply_supplier_credit_note_v1 asks about one's own note, answered before the amount is known
+    v_rule := jsonb_build_object(
+        'decides', public.has_permission(p_workspace_id, 'approveExpenses'),
+        'any_amount', public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, null, d.currency) is not null,
+        'below_cents', case when d.currency = (select w.currency_code from public.workspaces w where w.id = p_workspace_id)
+                            then public.purchase_own_limit_units(p_workspace_id) * power(10, public.currency_minor_digits(d.currency))::bigint
+                            else 0 end)
+      || public.decision_waits_for(p_workspace_id, 'approveExpenses', v_me);
+  end if;
   return jsonb_build_object(
     'id', d.id, 'kind', d.kind, 'state', d.state, 'revision', d.revision,
     'category', d.category, 'category_id', d.category_id, 'currency', d.currency,
     'original_reference', d.original_reference, 'original_date', d.original_date,
+    'original_document_id', d.original_document_id,
+    -- the bill a credit note names, and the notes that name this bill, for whoever reads every purchase
+    'original_document', (select jsonb_build_object('id', b.id, 'reference', b.original_reference, 'date', b.original_date)
+        from public.purchase_documents b
+       where v_wide and b.workspace_id = d.workspace_id and b.id = d.original_document_id),
+    'credit_notes', coalesce((select jsonb_agg(jsonb_build_object(
+        'id', n.id, 'reference', n.original_reference, 'date', n.original_date, 'state', n.state,
+        'gross_cents', (select coalesce(sum(l.gross_cents), 0)::bigint from public.purchase_lines l where l.purchase_id = n.id),
+        'lines', coalesce((select jsonb_agg(jsonb_build_object('description', l.description, 'quantity', l.quantity,
+                                                               'unit', l.unit, 'gross_cents', l.gross_cents) order by l.line_no)
+                             from public.purchase_lines l where l.purchase_id = n.id), '[]'::jsonb))
+        order by n.original_date nulls last, n.created_datetime, n.id)
+        from public.purchase_documents n
+       where v_wide and n.workspace_id = d.workspace_id and n.original_document_id = d.id and n.kind = 'credit_note'), '[]'::jsonb),
+    'credit_note_rule', v_rule,
     'received_on', d.received_on, 'service_from', d.service_from, 'service_to', d.service_to,
     'due_on', d.due_on, 'payer_kind', d.payer_kind, 'payer_member_id', d.payer_member_id,
     'submitter_member_id', d.submitter_member_id, 'approved_event_id', d.approved_event_id,

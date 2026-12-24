@@ -1629,8 +1629,11 @@
   "bankMatchPick": "La factura que liquida este pago",
   "bankMatchTitle": "Conciliar {amount}",
   "bankNoticeMap": "Asignar sus movimientos",
+  "bankOutBillDraft": "{number}, {amount}, todavía es un borrador",
   "bankOutBillDue": "vence el {day}",
+  "bankOutBillHeld": "{number}, {amount}, está retenida: {reason}",
   "bankOutBillLeft": "{what} · quedan {amount}",
+  "bankOutBillWaits": "{number}, {amount}, espera aprobación",
   "bankOutBillsHeading": "Facturas abiertas que paga",
   "bankOutConfirmBill": "Confirmar {amount} para la factura {number}",
   "@bankOutConfirmBill": {
@@ -1692,6 +1695,8 @@
   "bankOutExpectedNamedIban": "Pagado al IBAN de {supplier}",
   "bankOutExpectedNamedName": "Pagado a {supplier}, por su nombre",
   "bankOutExpectedPeriod": "{what} de {month}",
+  "bankOutHoldOther": "el motivo figura en la factura",
+  "bankOutHoldVariance": "difiere de la mercancía aceptada",
   "bankOutNone": "No hay ningún pago de este importe registrado como realizado.",
   "bankOutOpenBill": "Abrir la factura",
   "bankOutPaymentsHeading": "Pagos declarados como hechos",
@@ -2095,6 +2100,10 @@
   "bankStatementsIntro": "Importe los archivos que genera su banco. Cada movimiento se lee una sola vez; los pagos se concilian con sus facturas cuando usted confirma.",
   "bankStatementsLoadFailed": "No se han podido cargar los extractos bancarios.",
   "bankStatementsTitle": "Extractos bancarios",
+  "bankSupplierRefund": "Reembolso de {supplier}, nota de crédito {number}",
+  "bankSupplierRefundBody": "Un proveedor debe dinero a la empresa por una nota de crédito. Si usted concilia el movimiento, salda lo que debe el proveedor; no se registra ningún gasto ni IVA.",
+  "bankSupplierRefundTitle": "¿Le devuelve dinero un proveedor?",
+  "bankSupplierRefundUndo": "Deshacer el reembolso",
   "bankTakeBackBody": "El pago se anula en la cuenta del cliente con una corrección y el movimiento vuelve a estar abierto. El motivo queda registrado.",
   "bankTakeBackTitle": "¿Retirar este pago?",
   "bankUnattachedAssign": "Añadir a una cuenta",
@@ -2110,6 +2119,7 @@
   "bankUndoReasonRequired": "Indique por qué se deshace la conciliación.",
   "bankUndoRefundBody": "El movimiento vuelve a estar abierto. El reembolso de la factura rectificativa sigue registrado. La conciliación y el motivo de deshacerla quedan registrados.",
   "bankUndoReverseBill": "Anular también el pago de la factura: la factura vuelve a estar abierta",
+  "bankUndoSupplierRefundBody": "El movimiento vuelve a estar abierto y el proveedor vuelve a deber el importe. La anulación queda registrada.",
   "bankUndoTitle": "¿Deshacer esta conciliación?",
   "bankUndoWhichPayment": "¿Qué pago se deshace?",
   "bankUnmatchBody": "La factura vuelve a estar abierta. El pago sigue registrado y este movimiento puede conciliarse de nuevo con él. La conciliación y el motivo por el que se deshizo quedan registrados. El pago sigue con este miembro: puede conciliarse de nuevo con una de sus facturas, no con la de otro miembro.",
@@ -10130,6 +10140,7 @@
   "exportSheetNamePurchaseOrderSends": "Envíos de pedidos",
   "exportSheetNamePurchaseOrders": "Pedidos de compra",
   "exportSheetNamePurchaseSupplierCredits": "Adeudado por proveedores",
+  "exportSheetNamePurchaseSupplierRefunds": "Reembolsos de proveedores",
   "exportSheetNameQuotaExtensions": "Ampliaciones de cuota",
   "exportSheetNameRightsRequests": "Solicitudes de privacidad",
   "exportSheetNameRoomRentalFees": "Tarifas de alquiler",
@@ -23023,7 +23034,9 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditUsedUp": "No queda nada de esta nota de crédito: una factura u otro movimiento la ha utilizado entretanto. No se cambió nada.",
   "refusalSupplierReferenceTaken": "Este número de factura ya está registrado para este proveedor, aunque esa factura se haya anulado o abonado.",
+  "refusalSupplierRefundClosedPeriod": "Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con la nota de crédito. No se cambió nada; solo el propietario puede reabrir el periodo.",
   "refusalTillEnforceByCommand": "Solo el propietario activa la exigencia, desde la puesta en servicio de la caja.",
   "refusalTillEnforceRefused": "La puesta en servicio solo se puede exigir cuando las pruebas de la empresa y de cada caja, o una exención, están registradas.",
   "refusalTillNotCommissioned": "Esta caja no está puesta en servicio aquí: registre sus pruebas, o el propietario concede una exención.",
@@ -23459,6 +23472,7 @@
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
   },
+  "reportBusinessDesignNotPrinted": "El diseño propio de la empresa no se pudo imprimir; se usó otro.",
   "reportCoaAccounts": "Cuentas sugeridas",
   "@reportCoaAccounts": {
     "description": "#671 - report document text (reportCoaAccounts)"
@@ -24339,6 +24353,8 @@
   "@reportMarkupTable": {
     "description": "#966 report guide: reportMarkupTable"
   },
+  "reportOpenEditor": "Abrir el editor de informes",
+  "reportOwnDesignNotPrinted": "Su propio diseño no se pudo imprimir; se usó otro.",
   "reportPaymentsPeriodTotal": "Pagos del periodo",
   "@reportPaymentsPeriodTotal": {
     "description": "#955/#956 audit follow-ups: reportPaymentsPeriodTotal"
@@ -31439,6 +31455,39 @@
       }
     }
   },
+  "supplierCreditNoteAmount": "Importe devuelto, con IVA",
+  "supplierCreditNoteAtMost": "Como máximo {most}",
+  "supplierCreditNoteBillOwes": "Quedarán {amount} por pagar de la factura",
+  "supplierCreditNoteBillPick": "¿Qué factura corrige?",
+  "supplierCreditNoteBilled": "En la factura: {what}",
+  "supplierCreditNoteCorrects": "Corrige la factura {reference}",
+  "supplierCreditNoteDate": "Fecha del abono",
+  "supplierCreditNoteDateBefore": "Es anterior a la fecha de la factura, {date}.",
+  "supplierCreditNoteForBill": "Para la factura {reference}",
+  "supplierCreditNoteHint": "El proveedor anula parte de una factura",
+  "supplierCreditNoteLines": "Lo que se devuelve",
+  "supplierCreditNoteListed": "Abonos de esta factura",
+  "supplierCreditNoteNoBills": "No hay ninguna factura aprobada que corregir. Un abono siempre nombra la factura que corrige.",
+  "supplierCreditNoteNothing": "Todavía no se devuelve nada. Indíquelo al menos en una línea.",
+  "supplierCreditNoteNothingLeft": "Ya abonado",
+  "supplierCreditNoteNumber": "Número del abono",
+  "supplierCreditNoteNumberMissing": "Introduzca el número impreso en el abono",
+  "supplierCreditNoteOpenBills": "Facturas abiertas y retenidas",
+  "supplierCreditNoteOpenDraft": "Abrir el borrador del abono",
+  "supplierCreditNoteOtherBill": "Elegir otra factura",
+  "supplierCreditNotePaidBills": "Facturas pagadas",
+  "supplierCreditNoteQuantity": "Cantidad devuelta",
+  "supplierCreditNoteRecord": "Registrar el abono",
+  "supplierCreditNoteRefused": "El abono no se guardó. Sus datos siguen aquí; inténtelo de nuevo.",
+  "supplierCreditNoteSaveApply": "Guardar y aplicar",
+  "supplierCreditNoteStateApplied": "Aplicado",
+  "supplierCreditNoteStateWaiting": "Aún no aplicado",
+  "supplierCreditNoteStateWithdrawn": "Retirado",
+  "supplierCreditNoteSupplierOwes": "El proveedor le deberá {amount}",
+  "supplierCreditNoteTitle": "Abono de un proveedor",
+  "supplierCreditNoteUnreadable": "Introduzca un número, por ejemplo 5",
+  "supplierCreditNoteWaits": "Se guarda como borrador. Otra persona que apruebe gastos debe aplicarlo.",
+  "supplierCreditNoteWaitsWho": "Se guarda como borrador. Puede aplicarlo: {who}.",
   "supplierFieldEdited": "Editado por usted",
   "@supplierFieldEdited": {
     "description": "#2863 supplier lookup"

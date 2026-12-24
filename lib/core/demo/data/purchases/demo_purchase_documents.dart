@@ -6,6 +6,7 @@
 import '../../../codes/dk_code.dart';
 import '../book_profile_repository.dart' show demoDayOf;
 import '../purchase_receipt_line.dart';
+import 'demo_credit_note_links.dart';
 import 'demo_purchase_book.dart';
 import 'demo_purchase_rules.dart';
 import 'demo_purchases_domain.dart';
@@ -68,16 +69,19 @@ class DemoPurchaseDocuments {
     } else {
       demoRefuseNewDraft(draft);
     }
+    final corrects = demoCorrectedBill(_b, draft);
     // a new draft holds nothing yet, so a retired category is refused on it: only a draft filed before keeps one
     final held = at < 0 ? null : _b.held[at].summary.categoryId;
     final resolved = switch (draft) {
-      PurchaseBillDraft(:final categoryId) => demoResolveCategory(offered, id: categoryId, held: held),
+      PurchaseBillDraft(:final categoryId) ||
+      SupplierCreditNoteDraft(:final categoryId) => demoResolveCategory(offered, id: categoryId, held: held),
       PurchaseReceiptDraft(:final category) => demoResolveCategory(offered, text: category, held: held),
       _ => null,
     };
     // a bill and a receipt alike keep the text the server writes beside the id, which the vendor figures group by
     final filedUnder = resolved == null ? null : (id: resolved.id, filed: resolved.filed);
-    final detail = demoDraftDetail(id, draft, filedUnder: filedUnder, held: at < 0 ? null : _b.held[at]);
+    final before = at < 0 ? null : _b.held[at];
+    final detail = demoDraftDetail(id, draft, filedUnder: filedUnder, held: before, corrects: corrects);
     _refuseTakenReference(detail);
     if (at < 0) {
       _b.held.add(detail);

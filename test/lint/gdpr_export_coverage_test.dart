@@ -224,6 +224,8 @@ const Map<String, String> _notExported = {
   'purchase_settlement_allocations':
       '#2574 — the append-only link from a claim to a payment; it names rows '
           'exported elsewhere (the payment, the ledger entry)',
+  'purchase_supplier_refunds':
+      'money a supplier paid back; the member column names who matched it, not whose data it is',
   'bank_line_unlinks':
       'BK1 of #5136 — the append-only record of such a movement detached, with '
           'its reason; it names who detached it (a member) but is an accounting '

@@ -2816,6 +2816,7 @@ Compró algo para el espacio, o un proveedor envió una factura, y quiere regist
    - **Pagué yo**: se abre el formulario de gasto. Una vez aprobado, el espacio se lo debe.
    - **Aún sin pagar**: una factura de proveedor que el espacio todavía debe pagar.
    - **El espacio ya pagó**: registre la factura. Una vez aprobada, registre su pago desde **Por pagar**.
+   - **Abono de un proveedor**: el proveedor devuelve parte de una factura. Véase [Registrar el abono de un proveedor](help:user.money.purchases.credit-note).
 4. Rellene el formulario que se abre y guárdelo.
 
 **Conviene saber**
@@ -2849,6 +2850,7 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 - Si nadie más puede decidir, decide usted: el botón dice **Aprobar (usted es la única persona que puede)**. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. La decisión queda en la página de la factura, en **Decidido por la única persona que podía**, y en los eventos. En cuanto una segunda persona puede decidir, su próxima factura la espera.
 - En un lado de prueba que nunca fue real, el propietario aprueba y paga en solitario su propia factura, aunque otra persona pudiera hacerlo. La página dice quién decidiría en el lado real: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - **Permitírselo hasta un importe**, en una factura en espera, abre el ajuste **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Por debajo, usted decide sobre sus propias facturas, notas de crédito y reembolsos, si tiene el derecho. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere otra persona, salvo que usted sea la única.
+- Una factura que cobra más que la mercancía aceptada queda **En espera** una vez aprobada. Cuando el proveedor la corrija, toque **Registrar el abono** en su página: véase [Registrar el abono de un proveedor](help:user.money.purchases.credit-note).
 - Cada documento muestra por separado su aprobación, su liquidación (**Sin pagar**, **Saldado en parte**, **Saldado**, **Nada adeudado**) y su estado contable.
 - Registrar una factura requiere **Registrar facturas de proveedor**. Decidirla requiere **Aprobar gastos**.
 
@@ -2930,8 +2932,32 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 - La página del pedido muestra cada artículo una vez: lo pedido, lo recibido, lo rechazado y lo que está en existencias, su precio y su total sin IVA. Toque la cantidad en existencias para ver adónde fue la mercancía.
 - Un borrador aún no tiene número. Indica el día en que se empezó, sus líneas y su total, para distinguir dos borradores.
 - Cuando se ha aceptado mercancía y ninguna factura nombra el pedido, **Registrar la factura del proveedor** abre la factura con el proveedor y el pedido elegidos.
+- ¿El proveedor facturó mercancía rechazada? Una vez aprobada esa factura, el pedido muestra **Registrar el abono**: véase [Registrar el abono de un proveedor](help:user.money.purchases.credit-note).
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
+
+### Registrar el abono de un proveedor
+
+**Público:** Administrador/a · Propietario
+
+Un proveedor devuelve parte de una factura, por ejemplo por mercancía que usted rechazó, y usted quiere que lo debido vuelva a ser correcto.
+
+**Pasos**
+
+1. Empiece donde esté. En la página de una factura retenida, o del pedido cuya mercancía rechazada se facturó, toque **Registrar el abono**. Para cualquier otra factura aprobada, toque **Añadir compra / gasto** en **Compras**, elija **Abono de un proveedor**, después el **Proveedor** y la factura en **¿Qué factura corrige?**.
+2. Introduzca el **Número del abono** y compruebe la **Fecha del abono**: ambos figuran en el papel.
+3. Compare **Lo que se devuelve** con el papel. La mercancía facturada pero no aceptada ya está rellenada; cualquier otra línea empieza sin nada. Corrija la **Cantidad devuelta** o, en una línea sin cantidad, el **Importe devuelto, con IVA**.
+4. Lea la última línea. Dice lo que quedará por pagar de la factura, o lo que el proveedor le deberá.
+5. Toque **Guardar y aplicar**. El abono cuenta enseguida y se abre su página. Para aplicarlo más tarde, toque **Guardar borrador**.
+
+**Conviene saber**
+
+- **¿No puede aplicarlo usted?** Entonces solo está **Guardar borrador**, y el formulario dice quién puede aplicarlo. Esa persona abre el borrador en **Compras** y toca **Aplicar a su factura**. Registrarlo requiere **Registrar facturas de proveedor**, aplicarlo requiere **Aprobar gastos**.
+- **Una factura retenida** se libera sola en cuanto lo que todavía cobra coincide con la mercancía aceptada.
+- **Una factura pagada** sigue pagada: el proveedor le debe lo que el abono devuelve. Cuando llegue el dinero, elija el abono en ese movimiento: véase [Asignar los movimientos bancarios](help:user.money.bank.lines).
+- **La factura y sus abonos se nombran entre sí.** La factura los muestra en **Abonos de esta factura**, cada uno como **Aplicado**, **Aún no aplicado** o **Retirado**; el abono nombra la factura que corrige. Toque uno para abrirlo. Mientras un borrador ya devuelva toda la mercancía rechazada, el pedido muestra en su lugar **Abrir el borrador del abono**.
+
+**Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills) · [Registrar una entrega](help:user.money.purchases.delivery)
 
 ### La categoría de una factura de proveedor
 
@@ -2966,14 +2992,14 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 2. Lea **Debido a proveedores** para las facturas aprobadas y **Debido a miembros** para los reembolsos de justificantes aprobados.
 3. Toque **Registrar pago** en una línea. Introduzca el **Importe pagado**, la fecha (**Pagado el**), el **Método** y, si lo desea, una **Referencia (opcional)**.
 4. Para un miembro que también debe dinero al espacio, toque en su lugar **Compensar con una factura**. Elija la **Factura**: el crédito liquida esa factura abierta en lugar de pagarse.
-5. Para aplicar una nota de crédito de proveedor, toque **Aplicar a su factura** en la nota de crédito.
+5. Para aplicar el abono de un proveedor, toque **Aplicar a su factura** en el abono. Para introducir uno, véase [Registrar el abono de un proveedor](help:user.money.purchases.credit-note).
 
 **Conviene saber**
 
 - Registre solo el dinero realmente pagado. El pago lo declara usted; el banco no lo confirma.
 - Un pago erróneo nunca se borra. Toque **Revertir** e indique el motivo. Un pago ya aplicado a una factura no puede revertirse.
 - Una compensación mantiene las ventas y el IVA de la factura; solo se explica su pago.
-- Una nota de crédito se aplica a una factura aprobada del mismo proveedor que todavía deba al menos ese importe. La aplica una persona distinta de quien la registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior a **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Ese importe está en la moneda del espacio; un reembolso o una nota de crédito en otra moneda no se mide con él.
+- Un abono se aplica a una factura aprobada del mismo proveedor, también a una retenida o pagada, y nunca devuelve más de lo que la factura cobró. Lo que supere el importe pendiente se lo debe el proveedor. Lo aplica una persona distinta de quien lo registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior a **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Ese importe está en la moneda del espacio; un reembolso o un abono en otra moneda no se mide con él.
 - En los ajustes del espacio, **Pagos que registra una segunda persona desde (unidades monetarias)** significa que un pago de al menos ese importe no puede registrarlo la persona que aprobó la factura que paga. 0 desactiva la regla. Si quien aprobó es la única persona que puede registrar pagos, lo registra, y eso queda en los eventos.
 - Registrar un pago requiere **Registrar pagos a miembros**; una compensación requiere **Emitir facturas y conciliar pagos**.
 
@@ -3138,6 +3164,8 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 10. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque el botón que indica el importe. Una rectificativa reembolsada en varias partes aparece una vez por cada parte: cada movimiento reembolsa una parte, y DesKilo muestra lo que queda por reembolsar.
 11. Una transferencia entre sus propias cuentas: toque el movimiento que salió de una cuenta. **¿Una transferencia entre sus propias cuentas?** propone los movimientos de sus otras cuentas del mismo importe dentro de los días de la ventana de conciliación, las transferencias del banco primero, la primera elegida. Toque **Emparejarlos**, o **Decidir de otro modo** para pasar a las demás opciones.
 12. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones.
+13. Dinero recibido que un proveedor le devuelve: toque el movimiento. **¿Le devuelve dinero un proveedor?** muestra lo que sus proveedores aún deben por sus notas de crédito, primero las de quien paga, cada una con su importe: *Reembolso de Fibre Nord, nota de crédito GS-7*. Toque la que se devuelve y el movimiento queda conciliado, o **Decidir de otro modo** para pasar a las demás opciones. En una ventana ancha, las mismas notas de crédito aparecen junto al movimiento, encima de las facturas.
+14. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
 
 **Conviene saber**
 
@@ -3159,6 +3187,7 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 - Una factura o un reembolso cuyo número figura en el texto del banco ya está elegido al abrir el movimiento: compruebe el importe antes de confirmar. Si solo coincide el importe, aparece como **Propuesto** y elige usted.
 - El movimiento de un reembolso tampoco registra nada nuevo: el reembolso ya está registrado en la rectificativa, y él, o una de sus partes, debe estar confirmado por ese importe. Deshacerlo vuelve a abrir el movimiento con un motivo; el reembolso queda.
 - Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**.
+- El reembolso de un proveedor toma el menor de los dos importes: lo que queda del movimiento o lo que queda de la nota de crédito. Un movimiento mayor sigue abierto con el resto, para otra nota de crédito del mismo proveedor. No se registra ningún gasto ni IVA: ya lo hizo la nota de crédito. Para deshacerlo, toque el movimiento, luego **Deshacer el reembolso** si una parte sigue abierta, y diga por qué: el proveedor vuelve a deber el importe. Dentro de un periodo contable cerrado no es posible ninguna de las dos cosas. Ambas requieren **Registrar pagos a miembros**.
 
 ### Catálogo de abonos y bonos
 
@@ -11071,7 +11100,7 @@ Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete
 | Biblioteca de imágenes | Un logotipo, un sello o una firma que se reutiliza en varios diseños | Tiene un logotipo |
 | Intercambio de diseños | Un diseño escrito en un archivo y leído de nuevo | Una persona o una herramienta ajena a la aplicación lo edita |
 
-Dos datos le evitan sorpresas. La norma de la carta imprime el destinatario en la ventana de la derecha para un espacio francés y en la de la izquierda para uno alemán, salvo que usted lo modifique. Y un diseño que no se consigue generar nunca bloquea un documento: entra en su lugar el diseño incorporado.
+Dos datos le evitan sorpresas. La norma de la carta imprime el destinatario en la ventana de la derecha para un espacio francés y en la de la izquierda para uno alemán, salvo que usted lo modifique. Y un diseño que no se consigue generar nunca bloquea un documento: entra en su lugar el diseño incorporado. Si era su propio diseño, la aplicación se lo dice; el registro de la pantalla [Desarrollador](app:/developer) indica el motivo y el lugar del diseño.
 
 > **Atención** El texto de un diseño no es asesoramiento jurídico. El aspecto y la traducción por sí solos no establecen el cumplimiento legal ni satisfacen una obligación de facturación electrónica. Lo que debe decir una factura se decide en [Su identidad legal](help:user.money.legal.identity) y lo confirma su gestor.
 

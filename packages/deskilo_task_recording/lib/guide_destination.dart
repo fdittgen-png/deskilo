@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Which page a step of a guide is on.
+// Which page a step of a guide is on, and which control it is done with.
 
 import 'action_catalogue.dart';
 import 'page_catalogue.dart';
@@ -29,6 +29,17 @@ String? guideStepRoute(
     if (pages.pageOfAction(s.action) case final named?) return named;
   }
   return null;
+}
+
+/// The key of the control the reader needs for [step]: the one its action is
+/// done with, else the button its recorded command was started with. Null when
+/// the step happens anywhere (the host then only says it).
+String? guideStepControl(GuideStep step, {required ActionRegistry registry}) {
+  final spec = registry.action(step.action);
+  final target = step.target;
+  return spec?.control ??
+      (target == null ? null : spec?.controlOf?.call(target)) ??
+      step.anchor;
 }
 
 /// Resolve legacy context once, before playback. A guide with even one

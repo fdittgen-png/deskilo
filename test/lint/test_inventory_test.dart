@@ -138,6 +138,7 @@ void main() {
         'working-directory: packages/deskilo_document_pdf\n'
         'working-directory: packages/deskilo_document_editor\n'
         'working-directory: packages/deskilo_task_recording\n'
+        'working-directory: packages/deskilo_task_guide_ui\n'
         'working-directory: packages/deskilo_asset_gzip\n'
         'working-directory: packages/deskilo_money_kernel\n'
         'working-directory: packages/deskilo_tax_reference\n'
@@ -170,6 +171,8 @@ void main() {
         "$header// E.\nvoid main() {}\n");
     write('packages/deskilo_task_recording/test/t_test.dart',
         "$header// T.\nvoid main() {}\n");
+    write('packages/deskilo_task_guide_ui/test/u_test.dart',
+        "$header// U.\nvoid main() {}\n");
     write('packages/deskilo_asset_gzip/test/g_test.dart',
         "$header// G.\nvoid main() {}\n");
     write('packages/deskilo_accounting_interchange/test/i_test.dart',

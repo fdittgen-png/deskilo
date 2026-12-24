@@ -3996,13 +3996,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankNoticeMap => 'Affecter ses mouvements';
 
   @override
+  String bankOutBillDraft(String number, String amount) {
+    return '$number, $amount, est encore un brouillon';
+  }
+
+  @override
   String bankOutBillDue(String day) {
     return 'échéance $day';
   }
 
   @override
+  String bankOutBillHeld(String number, String amount, String reason) {
+    return '$number, $amount, est bloquée : $reason';
+  }
+
+  @override
   String bankOutBillLeft(String what, String amount) {
     return '$what · reste $amount';
+  }
+
+  @override
+  String bankOutBillWaits(String number, String amount) {
+    return '$number, $amount, attend une approbation';
   }
 
   @override
@@ -4068,6 +4083,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String bankOutExpectedPeriod(String what, String month) {
     return '$what de $month';
   }
+
+  @override
+  String get bankOutHoldOther => 'le motif figure sur la facture';
+
+  @override
+  String get bankOutHoldVariance => 'elle diffère des marchandises acceptées';
 
   @override
   String get bankOutNone =>
@@ -4659,6 +4680,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankStatementsTitle => 'Relevés bancaires';
 
   @override
+  String bankSupplierRefund(String supplier, String number) {
+    return 'Remboursement de $supplier, avoir $number';
+  }
+
+  @override
+  String get bankSupplierRefundBody =>
+      'Un fournisseur doit de l\'argent à l\'entreprise à la suite d\'un avoir. Si vous rapprochez le mouvement, il solde ce que le fournisseur doit ; aucune charge ni TVA n\'est comptabilisée.';
+
+  @override
+  String get bankSupplierRefundTitle => 'Un fournisseur vous rembourse ?';
+
+  @override
+  String get bankSupplierRefundUndo => 'Annuler le remboursement';
+
+  @override
   String get bankTakeBackBody =>
       'Le paiement est annulé sur le compte du client par une correction et le mouvement est de nouveau ouvert. La raison reste consignée.';
 
@@ -4721,6 +4757,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bankUndoReverseBill =>
       'Annuler aussi le paiement de la facture : la facture est de nouveau ouverte';
+
+  @override
+  String get bankUndoSupplierRefundBody =>
+      'Le mouvement est de nouveau ouvert et le fournisseur doit de nouveau le montant. L\'annulation reste enregistrée.';
 
   @override
   String get bankUndoTitle => 'Annuler ce rapprochement ?';
@@ -18213,6 +18253,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get exportSheetNamePurchaseSupplierCredits =>
       'Dû par les fournisseurs';
+
+  @override
+  String get exportSheetNamePurchaseSupplierRefunds =>
+      'Remboursements des fournisseurs';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Extensions de quota';
@@ -42839,8 +42883,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce contact de fournisseur ne peut pas être enregistré : vérifiez son nom, son rôle et son e-mail, ou demandez au propriétaire de rétablir un rôle retiré.';
 
   @override
+  String get refusalSupplierCreditUsedUp =>
+      'Il ne reste rien de cet avoir : une facture ou un autre mouvement l\'a utilisé entre-temps. Rien n\'a été modifié.';
+
+  @override
   String get refusalSupplierReferenceTaken =>
       'Ce numéro de facture est déjà enregistré pour ce fournisseur, même si cette facture a été annulée ou créditée.';
+
+  @override
+  String get refusalSupplierRefundClosedPeriod =>
+      'Ce mouvement est daté dans une période comptable clôturée : il ne peut pas être rapproché de l\'avoir. Rien n\'a été modifié ; seul le propriétaire peut rouvrir la période.';
 
   @override
   String get refusalTillEnforceByCommand =>
@@ -43517,6 +43569,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportBadgesTitle => 'Badges des membres';
+
+  @override
+  String get reportBusinessDesignNotPrinted =>
+      'La mise en page propre à l\'entreprise n\'a pas pu être imprimée ; une autre a été utilisée.';
 
   @override
   String get reportCoaAccounts => 'Comptes suggérés';
@@ -44422,6 +44478,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportMarkupTable => 'Une ligne de tableau, une cellule par |';
+
+  @override
+  String get reportOpenEditor => 'Ouvrir l\'éditeur de rapports';
+
+  @override
+  String get reportOwnDesignNotPrinted =>
+      'Votre propre mise en page n\'a pas pu être imprimée ; une autre a été utilisée.';
 
   @override
   String get reportPaymentsPeriodTotal => 'Paiements de la période';
@@ -57854,6 +57917,128 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String supplierContactsTitle(String supplier) {
     return 'Contacts de $supplier';
+  }
+
+  @override
+  String get supplierCreditNoteAmount => 'Montant repris, TVA comprise';
+
+  @override
+  String supplierCreditNoteAtMost(String most) {
+    return 'Au plus $most';
+  }
+
+  @override
+  String supplierCreditNoteBillOwes(String amount) {
+    return 'Il restera $amount à payer sur la facture';
+  }
+
+  @override
+  String get supplierCreditNoteBillPick => 'Quelle facture corrige-t-il ?';
+
+  @override
+  String supplierCreditNoteBilled(String what) {
+    return 'Sur la facture : $what';
+  }
+
+  @override
+  String supplierCreditNoteCorrects(String reference) {
+    return 'Corrige la facture $reference';
+  }
+
+  @override
+  String get supplierCreditNoteDate => 'Date de l\'avoir';
+
+  @override
+  String supplierCreditNoteDateBefore(String date) {
+    return 'C\'est avant la date de la facture, $date.';
+  }
+
+  @override
+  String supplierCreditNoteForBill(String reference) {
+    return 'Pour la facture $reference';
+  }
+
+  @override
+  String get supplierCreditNoteHint =>
+      'Le fournisseur annule une partie d\'une facture';
+
+  @override
+  String get supplierCreditNoteLines => 'Ce qui est repris';
+
+  @override
+  String get supplierCreditNoteListed => 'Avoirs de cette facture';
+
+  @override
+  String get supplierCreditNoteNoBills =>
+      'Aucune facture approuvée à corriger. Un avoir nomme toujours la facture qu\'il corrige.';
+
+  @override
+  String get supplierCreditNoteNothing =>
+      'Rien n\'est encore repris. Indiquez-le sur au moins une ligne.';
+
+  @override
+  String get supplierCreditNoteNothingLeft => 'Déjà crédité';
+
+  @override
+  String get supplierCreditNoteNumber => 'Numéro de l\'avoir';
+
+  @override
+  String get supplierCreditNoteNumberMissing =>
+      'Saisissez le numéro imprimé sur l\'avoir';
+
+  @override
+  String get supplierCreditNoteOpenBills => 'Factures ouvertes et bloquées';
+
+  @override
+  String get supplierCreditNoteOpenDraft => 'Ouvrir le brouillon de l\'avoir';
+
+  @override
+  String get supplierCreditNoteOtherBill => 'Choisir une autre facture';
+
+  @override
+  String get supplierCreditNotePaidBills => 'Factures payées';
+
+  @override
+  String get supplierCreditNoteQuantity => 'Quantité reprise';
+
+  @override
+  String get supplierCreditNoteRecord => 'Enregistrer l\'avoir';
+
+  @override
+  String get supplierCreditNoteRefused =>
+      'L\'avoir n\'a pas été enregistré. Vos saisies sont toujours là ; réessayez.';
+
+  @override
+  String get supplierCreditNoteSaveApply => 'Enregistrer et imputer';
+
+  @override
+  String get supplierCreditNoteStateApplied => 'Imputé';
+
+  @override
+  String get supplierCreditNoteStateWaiting => 'Pas encore imputé';
+
+  @override
+  String get supplierCreditNoteStateWithdrawn => 'Retiré';
+
+  @override
+  String supplierCreditNoteSupplierOwes(String amount) {
+    return 'Le fournisseur vous devra $amount';
+  }
+
+  @override
+  String get supplierCreditNoteTitle => 'Avoir d\'un fournisseur';
+
+  @override
+  String get supplierCreditNoteUnreadable =>
+      'Saisissez un nombre, par exemple 5';
+
+  @override
+  String get supplierCreditNoteWaits =>
+      'L\'avoir est enregistré comme brouillon. Une autre personne qui approuve les dépenses doit l\'imputer.';
+
+  @override
+  String supplierCreditNoteWaitsWho(String who) {
+    return 'L\'avoir est enregistré comme brouillon. Peut l\'imputer : $who.';
   }
 
   @override

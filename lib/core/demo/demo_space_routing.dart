@@ -101,6 +101,9 @@ List<Override> _mySessions(DemoFixture fixture) => demoMySessionsOverride(
 DemoFinanceKpiRepository _cityKpi(DemoFixture fixture, DemoMoney money, Future<void>? ready) =>
     DemoFinanceKpiRepository(money: money, workspaces: fixture.workspaces, now: fixture.seededAt, ready: ready);
 
+/// Whether the person looking at the open space holds [permission] there.
+bool _may(Ref ref, WorkspacePermission permission) => ref.read(myPermissionsProvider).contains(permission);
+
 /// The per-space overrides of a Demo scope over [fixture]. Each provider
 /// answers with the space being looked at, and that space is built when it is
 /// first read (#3846): nothing here builds the others.
@@ -189,6 +192,9 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     bankStatementRepositoryProvider.overrideWith((ref) {
       return demoPickSpace<FakeBankStatementRepository>(ref, banks)
         ..actingMemberId = (() => fixture.activeMemberId)
+        ..mayPaySuppliers = (() => _may(ref, WorkspacePermission.recordOutgoingPayments))
+        ..mayOpenBills = (() =>
+            _may(ref, WorkspacePermission.viewFinances) || _may(ref, WorkspacePermission.managePurchases))
         ..mayUnmatch = (() => ref
             .read(myPermissionsProvider)
             .contains(WorkspacePermission.issueInvoices));

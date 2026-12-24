@@ -18,7 +18,9 @@ action and (for a command) outcome from
 `lib/app/recorder_actions.dart` (`action_contract_version` 1). Payload
 values are categories from the finite vocabulary in
 `domain/safe_payload.dart`; anything else is the placeholder
-`withheld`. Times are milliseconds since the recording started. A
+`withheld`. What records is the package's `RecorderController`, bound to the
+app's actions, pages and log in `application/app_recorder.dart`. Times are
+milliseconds since the recording started. A
 command is recorded as an `attempted` step with a recording-local alias
 (`op1`, `op2`, …) *before* the command runs; its outcome
 (`confirmed`, `pending`, `refused`, `outcome_unknown`) answers that
@@ -150,6 +152,10 @@ page. A perform step for a command may carry an `anchor`: the control that was
 tapped just before the command, which the ring points at while the step waits. A
 guide with neither is written as schema 3; a file that states 4 and has neither
 is read all the same.
+
+What the player shows, its pane, its circle and its ring, and the layer that
+places them come from `packages/deskilo_task_guide_ui`; the app gives the layer
+its words, its pages, its router and its session (`presentation/guide_host/`).
 
 The player compares the pattern with the page on top. While a record of the kind
 is open, "Show me" stays on it, and another page of the same record opens for

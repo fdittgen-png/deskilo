@@ -67,6 +67,11 @@ void main() {
   test('a key or a message can change the names the recorder knows', () {
     const recorder = 'dart run tool/recorder_vocabulary.dart';
     expect(_commands(['lib/core/ui/app_text_field.dart']), contains(recorder));
+    // What a running guide shows lives in a package; its keys count too.
+    expect(
+      _commands(['packages/deskilo_task_guide_ui/lib/guide_pane.dart']),
+      contains(recorder),
+    );
     final arb = _commands(['lib/l10n/_fragments/custom_roles_fr.arb']);
     expect(
       arb.indexOf('dart run tool/build_arb.dart'),

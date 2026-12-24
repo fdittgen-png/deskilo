@@ -1629,8 +1629,11 @@
   "bankMatchPick": "La fattura che questo pagamento salda",
   "bankMatchTitle": "Abbinare {amount}",
   "bankNoticeMap": "Assegnare i suoi movimenti",
+  "bankOutBillDraft": "{number}, {amount}, è ancora una bozza",
   "bankOutBillDue": "scade il {day}",
+  "bankOutBillHeld": "{number}, {amount}, è bloccata: {reason}",
   "bankOutBillLeft": "{what} · restano {amount}",
+  "bankOutBillWaits": "{number}, {amount}, attende l'approvazione",
   "bankOutBillsHeading": "Fatture aperte che paga",
   "bankOutConfirmBill": "Confermi {amount} per la fattura {number}",
   "@bankOutConfirmBill": {
@@ -1692,6 +1695,8 @@
   "bankOutExpectedNamedIban": "Pagato all'IBAN di {supplier}",
   "bankOutExpectedNamedName": "Pagato a {supplier}, per nome",
   "bankOutExpectedPeriod": "{what} di {month}",
+  "bankOutHoldOther": "il motivo è sulla fattura",
+  "bankOutHoldVariance": "differisce dalla merce accettata",
   "bankOutNone": "Nessun pagamento di questo importo risulta registrato come effettuato.",
   "bankOutOpenBill": "Aprire la fattura",
   "bankOutPaymentsHeading": "Pagamenti dichiarati come eseguiti",
@@ -2095,6 +2100,10 @@
   "bankStatementsIntro": "Importi i file prodotti dalla Sua banca. Ogni movimento viene letto una sola volta; i pagamenti vengono abbinati alle fatture quando Lei conferma.",
   "bankStatementsLoadFailed": "Non è stato possibile caricare gli estratti conto.",
   "bankStatementsTitle": "Estratti conto",
+  "bankSupplierRefund": "Rimborso di {supplier}, nota di credito {number}",
+  "bankSupplierRefundBody": "Un fornitore deve denaro all'azienda per una nota di credito. Se Lei riconcilia il movimento, questo salda quanto deve il fornitore; non viene registrato alcun costo né IVA.",
+  "bankSupplierRefundTitle": "Un fornitore Le restituisce denaro?",
+  "bankSupplierRefundUndo": "Annulla il rimborso",
   "bankTakeBackBody": "Il pagamento è annullato sul conto del cliente con una correzione e il movimento è di nuovo aperto. Il motivo resta registrato.",
   "bankTakeBackTitle": "Ritirare questo pagamento?",
   "bankUnattachedAssign": "Aggiungere a un conto",
@@ -2110,6 +2119,7 @@
   "bankUndoReasonRequired": "Indichi perché la riconciliazione viene annullata.",
   "bankUndoRefundBody": "Il movimento torna aperto. Il rimborso della nota di credito resta registrato. La riconciliazione e il motivo dell'annullamento restano registrati.",
   "bankUndoReverseBill": "Annulla anche il pagamento della fattura: la fattura torna aperta",
+  "bankUndoSupplierRefundBody": "Il movimento è di nuovo aperto e il fornitore deve di nuovo l'importo. L'annullamento resta registrato.",
   "bankUndoTitle": "Annullare questa riconciliazione?",
   "bankUndoWhichPayment": "Quale pagamento viene annullato?",
   "bankUnmatchBody": "La fattura torna aperta. Il pagamento resta registrato e questo movimento può essere abbinato di nuovo ad esso. L'abbinamento e il motivo dell'annullamento restano registrati. Il pagamento resta presso questo membro: può essere abbinato di nuovo a una delle sue fatture, non a quella di un altro membro.",
@@ -10130,6 +10140,7 @@
   "exportSheetNamePurchaseOrderSends": "Invii degli ordini",
   "exportSheetNamePurchaseOrders": "Ordini di acquisto",
   "exportSheetNamePurchaseSupplierCredits": "Dovuto dai fornitori",
+  "exportSheetNamePurchaseSupplierRefunds": "Rimborsi dai fornitori",
   "exportSheetNameQuotaExtensions": "Estensioni di quota",
   "exportSheetNameRightsRequests": "Richieste privacy",
   "exportSheetNameRoomRentalFees": "Tariffe di affitto",
@@ -23023,7 +23034,9 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditUsedUp": "Di questa nota di credito non resta nulla: una fattura o un altro movimento l'ha utilizzata nel frattempo. Nulla è stato modificato.",
   "refusalSupplierReferenceTaken": "Questo numero di fattura è già registrato per questo fornitore, anche se quella fattura è stata annullata o stornata.",
+  "refusalSupplierRefundClosedPeriod": "Questo movimento ha una data compresa in un periodo contabile chiuso: non può essere abbinato alla nota di credito. Nulla è stato modificato; solo il proprietario può riaprire il periodo.",
   "refusalTillEnforceByCommand": "Solo il titolare attiva l'obbligo, dalla messa in servizio della cassa.",
   "refusalTillEnforceRefused": "La messa in servizio si può imporre solo quando sono registrate le prove dell'attività e di ogni cassa, o un'esenzione.",
   "refusalTillNotCommissioned": "Questa cassa non è messa in servizio qui: registrate le sue prove, oppure il titolare concede un'esenzione.",
@@ -23459,6 +23472,7 @@
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
   },
+  "reportBusinessDesignNotPrinted": "Non è stato possibile stampare il layout proprio dell'attività; ne è stato usato un altro.",
   "reportCoaAccounts": "Conti suggeriti",
   "@reportCoaAccounts": {
     "description": "#671 - report document text (reportCoaAccounts)"
@@ -24339,6 +24353,8 @@
   "@reportMarkupTable": {
     "description": "#966 report guide: reportMarkupTable"
   },
+  "reportOpenEditor": "Apri l'editor dei report",
+  "reportOwnDesignNotPrinted": "Non è stato possibile stampare il Suo layout; ne è stato usato un altro.",
   "reportPaymentsPeriodTotal": "Pagamenti del periodo",
   "@reportPaymentsPeriodTotal": {
     "description": "#955/#956 audit follow-ups: reportPaymentsPeriodTotal"
@@ -31439,6 +31455,39 @@
       }
     }
   },
+  "supplierCreditNoteAmount": "Importo stornato, IVA inclusa",
+  "supplierCreditNoteAtMost": "Al massimo {most}",
+  "supplierCreditNoteBillOwes": "Resteranno {amount} da pagare sulla fattura",
+  "supplierCreditNoteBillPick": "Quale fattura corregge?",
+  "supplierCreditNoteBilled": "Sulla fattura: {what}",
+  "supplierCreditNoteCorrects": "Corregge la fattura {reference}",
+  "supplierCreditNoteDate": "Data della nota di credito",
+  "supplierCreditNoteDateBefore": "È precedente alla data della fattura, {date}.",
+  "supplierCreditNoteForBill": "Per la fattura {reference}",
+  "supplierCreditNoteHint": "Il fornitore storna una parte di una fattura",
+  "supplierCreditNoteLines": "Che cosa viene stornato",
+  "supplierCreditNoteListed": "Note di credito di questa fattura",
+  "supplierCreditNoteNoBills": "Nessuna fattura approvata da correggere. Una nota di credito indica sempre la fattura che corregge.",
+  "supplierCreditNoteNothing": "Non viene ancora stornato nulla. Lo indichi in almeno una riga.",
+  "supplierCreditNoteNothingLeft": "Già accreditato",
+  "supplierCreditNoteNumber": "Numero della nota di credito",
+  "supplierCreditNoteNumberMissing": "Inserisca il numero stampato sulla nota di credito",
+  "supplierCreditNoteOpenBills": "Fatture aperte e bloccate",
+  "supplierCreditNoteOpenDraft": "Apri la bozza della nota di credito",
+  "supplierCreditNoteOtherBill": "Scegli un'altra fattura",
+  "supplierCreditNotePaidBills": "Fatture pagate",
+  "supplierCreditNoteQuantity": "Quantità stornata",
+  "supplierCreditNoteRecord": "Registra la nota di credito",
+  "supplierCreditNoteRefused": "La nota di credito non è stata salvata. I dati inseriti sono ancora qui; riprovi.",
+  "supplierCreditNoteSaveApply": "Salva e applica",
+  "supplierCreditNoteStateApplied": "Applicata",
+  "supplierCreditNoteStateWaiting": "Non ancora applicata",
+  "supplierCreditNoteStateWithdrawn": "Ritirata",
+  "supplierCreditNoteSupplierOwes": "Il fornitore Le dovrà {amount}",
+  "supplierCreditNoteTitle": "Nota di credito di un fornitore",
+  "supplierCreditNoteUnreadable": "Inserisca un numero, ad esempio 5",
+  "supplierCreditNoteWaits": "Viene salvata come bozza. Deve applicarla un’altra persona che approva le spese.",
+  "supplierCreditNoteWaitsWho": "Viene salvata come bozza. Può applicarla: {who}.",
   "supplierFieldEdited": "Modificato da Lei",
   "@supplierFieldEdited": {
     "description": "#2863 supplier lookup"

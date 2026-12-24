@@ -2945,6 +2945,7 @@ You bought something for the space, or a supplier sent a bill, and you want to r
    - **I paid personally**: the expense form opens. Once approved, the space owes it to you.
    - **Not paid yet**: a supplier bill the space still has to pay.
    - **The space already paid**: capture the bill. Once it is approved, record its payment from **To pay**.
+   - **Credit note of a supplier**: the supplier takes back part of a bill. See [Record a supplier's credit note](#record-a-suppliers-credit-note).
 4. Fill in the form that opens and save it.
 
 **Good to know**
@@ -2979,6 +2980,7 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 - If nobody else can decide, you do: the button says **Approve (you are the only one who can)**. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under **Decided by the only person who could**, and under **Events**. As soon as a second person can decide, the next bill of yours waits for them.
 - On a test side that was never live, the owner approves and pays their own bill alone, even when somebody else could. The page says who would decide on the live side: see [What a test space is for](#what-a-test-space-is-for).
 - **Allow yourself up to an amount** on a waiting bill opens the setting **Amount below which one person may decide their own bills and reimbursements (currency units)**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
+- A bill that charges more than the goods you accepted is **On hold** once it is approved. When the supplier corrects it, tap **Record the credit note** on its page: see [Record a supplier's credit note](#record-a-suppliers-credit-note).
 - Each document shows its approval, its settlement (**Unpaid**, **Partly settled**, **Settled**, **Nothing owed**) and its accounting state apart.
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
 
@@ -3063,8 +3065,33 @@ The goods of an order have come and you want to say what arrived, and have it in
 - The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT. Tap the quantity in stock to see where the goods went.
 - A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
 - Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
+- Did the supplier bill goods you rejected? Once that bill is approved, the order shows **Record the credit note**: see [Record a supplier's credit note](#record-a-suppliers-credit-note).
 
 **See also:** [A supplier bill, from capture to approval](#a-supplier-bill-from-capture-to-approval)
+
+<!-- anchor: user.money.purchases.credit-note -->
+### Record a supplier's credit note
+
+**Audience:** Administrator · Owner
+
+A supplier takes back part of a bill, for example goods you rejected, and you want what is owed to be right again.
+
+**Steps**
+
+1. Start where you are. On the page of a bill on hold, or of the order whose rejected goods were billed, tap **Record the credit note**. For any other approved bill, tap **Add purchase / expense** in **Purchases**, choose **Credit note of a supplier**, then the **Supplier** and the bill under **Which bill does it correct?**.
+2. Enter the **Number of the credit note** and check the **Date of the credit note**: both stand on the paper.
+3. Compare **What is taken back** with the paper. Goods that were billed but not accepted are filled in already; every other line starts at nothing. Correct the **Quantity taken back**, or, on a line without a quantity, the **Amount taken back, with VAT**.
+4. Read the last line. It says what the bill then owes, or what the supplier then owes you.
+5. Tap **Save and apply**. The credit note counts at once, and its page opens. To apply it later, tap **Save draft**.
+
+**Good to know**
+
+- **You may not apply it yourself?** Then only **Save draft** is there, and the form says who can apply it. That person opens the draft in **Purchases** and taps **Apply to its bill**. Recording needs **Capture supplier bills**, applying needs **Approve expenses**.
+- **A bill on hold** is released by itself once what it still charges agrees with the goods you accepted.
+- **A paid bill** stays paid: the supplier owes you what the credit note takes back. When the money arrives, choose the credit note at that movement: see [Map the bank movements](#map-the-bank-movements).
+- **The bill and its credit notes name each other.** The bill lists them under **Credit notes of this bill**, each as **Applied**, **Not applied yet** or **Withdrawn**; the credit note names the bill it corrects. Tap one to open it. While a draft already takes back all the rejected goods, the order shows **Open the draft credit note** instead.
+
+**See also:** [A supplier bill, from capture to approval](#a-supplier-bill-from-capture-to-approval) · [Record a delivery](#record-a-delivery)
 
 <!-- anchor: user.money.purchases.category -->
 ### The category of a supplier bill
@@ -3101,14 +3128,14 @@ You want to see what the space still owes, and record what was paid.
 2. Read **Owed to suppliers** for approved bills and **Owed to members** for the reimbursements of approved receipts.
 3. Tap **Record payment** on a line. Enter the **Amount paid**, the date (**Paid on**), the **Method** and, if you wish, a **Reference (optional)**.
 4. For a member who also owes the space, tap **Offset against an invoice** instead. Choose the **Invoice**: the claim settles that open invoice rather than being paid out.
-5. To apply a supplier credit note, tap **Apply to its bill** on the credit note.
+5. To apply a supplier credit note, tap **Apply to its bill** on the credit note. To enter one, see [Record a supplier's credit note](#record-a-suppliers-credit-note).
 
 **Good to know**
 
 - Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.
 - A wrong payment is never deleted. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed.
 - An offset keeps the invoice's sales and VAT; only its payment is explained.
-- A credit note goes to an approved bill of the same supplier that still owes at least that much. Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below **Amount below which one person may decide their own bills and reimbursements (currency units)**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
+- A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you. Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below **Amount below which one person may decide their own bills and reimbursements (currency units)**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
 - In the workspace settings, **Payments a second person records from (currency units)** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
 - Recording a payment needs **Record payments to members**; an offset needs **Issue invoices & match payments**.
 
@@ -3280,6 +3307,8 @@ Each movement of an imported statement waits until a person says what it is. A s
 10. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap the button that names the amount. A credit note paid back in several parts is listed once for each part: every movement pays back one part, and DesKilo shows what is still to pay back.
 11. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
 12. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
+13. Money in that a supplier pays back: tap the movement. **Money a supplier pays back?** lists what your suppliers still owe from their credit notes, the payer's first, each with its amount: *Refund of Fibre Nord, credit note GS-7*. Tap the one it pays back and the movement is matched, or **Decide otherwise** to go on to the other choices. On a wide window the same credit notes stand beside the movement, above the invoices.
+14. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](https://fdittgen-png.github.io/deskilo/#/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
 
 **Good to know**
 
@@ -3301,6 +3330,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 - A bill or a refund whose number stands in the bank's text is already chosen when you open the movement: check the amount before you confirm. One that only fits by its amount is marked **Proposed** and is left for you to pick.
 - A refund's movement records nothing new either: the refund is already recorded on the credit note, and it, or one of its parts, must be confirmed for that amount. Undoing it opens the movement again with a reason; the refund stays.
 - Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**.
+- A supplier's refund takes the smaller of what is left of the movement and what is left of the credit note. A larger movement stays open with the rest, for another credit note of the same supplier. It books no cost and no VAT: the credit note already did. To take it back, tap the movement, tap **Undo the refund** if part of it is still open, and say why: the supplier owes the amount again. Neither is possible inside a closed period of the books. Both need **Record payments to members**.
 
 <!-- anchor: user.money.use.catalogue -->
 ### Passes and memberships catalogue

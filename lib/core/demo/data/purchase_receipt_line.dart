@@ -37,12 +37,13 @@ PurchaseLine claimReceiptLine(PayableRow row, double? rate) {
 /// its supplier, whom it is owed to once approved, in the space's own
 /// currency when it names none (#4051). A draft [filedUnder] a resolved category keeps its id and the text the server
 /// keeps for it; without one, a bill keeps the id it names and a receipt its own text. An edit of the draft [held] keeps its
-/// evidence.
+/// evidence. A supplier's credit note keeps the bill it [corrects] and that bill's supplier.
 PurchaseDetail demoDraftDetail(
   String id,
   PurchaseDraft draft, {
   ({String id, String filed})? filedUnder,
   PurchaseDetail? held,
+  PurchaseDetail? corrects,
 }) => PurchaseDetail(
   summary: PurchaseSummary(
     id: id,
@@ -50,11 +51,17 @@ PurchaseDetail demoDraftDetail(
     state: PurchaseState.draft,
     category: filedUnder?.filed ?? draft.category,
     reference: draft.reference,
-    currency: draft is PurchaseBillDraft ? draft.currency ?? '' : '',
+    currency: switch (draft) {
+      PurchaseBillDraft(:final currency) || SupplierCreditNoteDraft(:final currency) => currency ?? '',
+      _ => '',
+    },
     grossCents: draft.lines.fold(0, (sum, l) => sum + l.grossCents),
     receivedOn: draft.originalDate,
     originalDate: draft.originalDate,
-    supplierId: draft is PurchaseBillDraft ? draft.supplierId : null,
+    supplierId: switch (draft) {
+      PurchaseBillDraft(:final supplierId) || SupplierCreditNoteDraft(:final supplierId) => supplierId,
+      _ => null,
+    },
     categoryId: filedUnder?.id ?? (draft is PurchaseBillDraft ? draft.categoryId : null),
   ),
   revision: draft.expectedRevision + 1,
@@ -63,6 +70,9 @@ PurchaseDetail demoDraftDetail(
   ],
   sources: held?.sources ?? const [],
   dueOn: draft.dueOn,
+  supplierName: corrects?.supplierName,
+  supplierNumber: corrects?.supplierNumber,
+  originalDocumentId: corrects?.summary.id,
 );
 
 /// #2573 — the places of [workspaceId] in the demonstration, read from its

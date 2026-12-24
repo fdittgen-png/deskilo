@@ -435,6 +435,13 @@ packages:
       relative: true
     source: path
     version: "1.0.0"
+  deskilo_task_guide_ui:
+    dependency: transitive
+    description:
+      path: "../../packages/deskilo_task_guide_ui"
+      relative: true
+    source: path
+    version: "0.1.0"
   deskilo_task_recording:
     dependency: transitive
     description:

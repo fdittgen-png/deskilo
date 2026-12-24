@@ -181,6 +181,15 @@ const runnerFamilies = <RunnerFamily>[
     layer: 'package',
   ),
   RunnerFamily(
+    name: 'task guide UI package',
+    root: 'packages/deskilo_task_guide_ui/test',
+    suffix: '_test.dart',
+    owner: 'quality.yml: flutter test in packages/deskilo_task_guide_ui',
+    workflow: 'quality.yml',
+    command: 'working-directory: packages/deskilo_task_guide_ui',
+    layer: 'package',
+  ),
+  RunnerFamily(
     name: 'jurisdiction API package',
     root: 'packages/deskilo_jurisdiction_api/test',
     suffix: '_test.dart',
