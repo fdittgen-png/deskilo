@@ -140,6 +140,13 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
       ? (right: _approve, also: null, amountCents: d.grossCents, currency: d.summary.currency)
       : null;
 
+  /// Refuses with [message] when the actor is known and does not hold [right], as the server does before anything else.
+  Future<void> requireRight(String workspaceId, String right, String message) async {
+    final people = (await decisionFacts?.call(workspaceId))?.people ?? const <DemoDecider>[];
+    final me = people.where((p) => p.id == actor()).firstOrNull;
+    if (me != null && !me.rights.contains(right)) throw PostgrestException(message: message, code: DkCode.dkn01);
+  }
+
   bool _mine(PurchaseObligation o) => o.creditorKind == CreditorKind.member && o.creditorId == actor();
 
   /// A payment of the claim [o] (its reversal, or its offset when [offset]) when it is owed to the actor. The amount is
@@ -251,4 +258,5 @@ PurchaseObligation _owned(PurchaseObligation o, {required bool mine, required Ob
       allocations: o.allocations,
       appliedInvoice: o.appliedInvoice,
       hold: o.hold,
+      creditNotes: o.creditNotes,
     );

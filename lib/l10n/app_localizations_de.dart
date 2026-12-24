@@ -16641,6 +16641,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventPurchaseHoldEnded(String credit, String bill) {
+    return 'Die Gutschrift $credit hat die Zurückhaltung der Rechnung $bill beendet.';
+  }
+
+  @override
   String eventPurchaseTaxQualified(String actor, String reference) {
     return '$actor hat die Umsatzsteuer der Rechnung $reference angegeben';
   }
@@ -17001,6 +17006,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Datenschutzvorfall';
+
+  @override
+  String get eventTypePurchaseHoldEnded =>
+      'Zurückhaltung einer Rechnung beendet';
 
   @override
   String get eventTypePurchaseTaxQualified =>
@@ -17926,6 +17935,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportSheetNamePurchaseOrders => 'Bestellungen';
+
+  @override
+  String get exportSheetNamePurchaseSupplierCredits =>
+      'Von Lieferanten geschuldet';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Kontingenterweiterungen';

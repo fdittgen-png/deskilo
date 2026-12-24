@@ -1,10 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #3634 (1144, 1147): my_sessions_page_v1 -- the person's own session bookings, read like their place bookings: a confirmed
 -- class and a waiting one each as they stand, the check-in only where the host opens it, nobody else's row, nothing of a
--- business whose sessions are off, and no read without a signed-in person. Each row names who leads the class (1337): the
--- lead always, the others to a member only when they agreed to be shown, as the class card names them. Rolled back.
+-- business whose sessions are off, and no read without a signed-in person. Each row names who leads the class (1337, 1339):
+-- to a member the lead and the others only when they agreed to be shown, as the class card names them. Rolled back.
 begin;
-select plan(20);
+select plan(22);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003634' || lpad(n::text, 4, '0'))::uuid;
@@ -93,17 +93,21 @@ create function pg_temp.led(n int, s int) returns text language sql as $f$
                   case when e ? 'leaders' then 'nobody' else 'no key' end)
     from jsonb_array_elements(pg_temp.page(n) -> 'items') e where e ->> 'session_id' = pg_temp.u(s)::text;
 $f$;
-select is(pg_temp.led(2, 601), 'Emil teacher', 'a member reads, beside the lead, only who agreed to be shown');
-select is((pg_temp.page(2) -> 'items' -> 0 ->> 'practitioner_name'), 'Dalia', 'and the lead as before, under practitioner_name');
+select is(pg_temp.led(2, 601), 'Emil teacher', 'a member reads only who agreed to be shown');
+select is((pg_temp.page(2) -> 'items' -> 0 ->> 'practitioner_name'), '', 'the lead, who did not agree, is not named either');
+select is((select string_agg(distinct e ->> 'practitioner_name', ',') from jsonb_array_elements(pg_temp.page(1) -> 'items') e), 'Dalia',
+          'whoever runs the services reads the lead');
 select is(pg_temp.led(2, 602), 'Emil teacher', 'a waiting place names them alike');
 select is((pg_temp.page(2) -> 'items' -> 0 -> 'leaders'), public.session_leaders_json(pg_temp.u(601), true),
           'the leaders a member reads are those of the class card');
 select is(pg_temp.led(1, 602), 'Dalia teacher, Emil teacher, Ada organiser', 'whoever runs the services reads every leader, the lead first');
 update public.session_practitioners set public_consent = true where id = pg_temp.u(504);
 select is(pg_temp.led(2, 601), 'Emil teacher, Ada organiser', 'somebody who agrees is named from then on');
+update public.session_practitioners set public_consent = true where display_name = 'Dalia' and workspace_id = pg_temp.u(101);
+select is((pg_temp.page(2) -> 'items' -> 0 ->> 'practitioner_name'), 'Dalia', 'a lead who agrees is named');
 update public.session_practitioners set public_consent = false where workspace_id = pg_temp.u(101);
 select is(pg_temp.led(2, 601), 'nobody', 'and nobody who takes it back');
-select is((pg_temp.page(2) -> 'items' -> 0 ->> 'practitioner_name'), 'Dalia', 'the lead still is');
+select is((pg_temp.page(2) -> 'items' -> 0 ->> 'practitioner_name'), '', 'nor is the lead');
 
 select * from finish();
 rollback;

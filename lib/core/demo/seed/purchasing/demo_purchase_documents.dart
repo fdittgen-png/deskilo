@@ -48,6 +48,8 @@ typedef DemoDocumentMeta = ({
   DateTime received,
   Supplier? supplier,
   DateTime? dueOn,
+  // the bill a credit note was written for
+  String? billId,
 });
 
 DemoDocumentMeta demoMeta(
@@ -55,11 +57,13 @@ DemoDocumentMeta demoMeta(
   DateTime received, {
   Supplier? supplier,
   DateTime? dueOn,
+  String? billId,
 }) => (
   reference: reference,
   received: received,
   supplier: supplier,
   dueOn: dueOn,
+  billId: billId,
 );
 
 /// A document of [kind] in [state], its category its first line's.
@@ -89,4 +93,5 @@ PurchaseDetail demoPurchaseDocument(
   supplierName: meta.supplier?.name,
   supplierNumber: meta.supplier?.number,
   dueOn: meta.dueOn,
+  originalDocumentId: meta.billId,
 );
