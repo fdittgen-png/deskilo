@@ -2,7 +2,7 @@
   "@@locale": "en",
   "bankSupplierRefund": "Refund of {supplier}, credit note {number}",
   "@bankSupplierRefund": {
-    "description": "Offer and status of money in: a supplier pays back what is left of a credit note. supplier is the name, number the credit note number.",
+    "description": "Offer and status of money in: a supplier pays back what is left of a credit note. supplier is the name, number the reference of the credit note.",
     "placeholders": {
       "supplier": {
         "type": "String"
@@ -30,7 +30,7 @@
   },
   "bankOutBillHeld": "{number}, {amount}, is on hold: {reason}",
   "@bankOutBillHeld": {
-    "description": "Money out: the bill of the payee and the amount is on hold. reason is bankOutHoldVariance or bankOutHoldOther.",
+    "description": "Money out: the bill of the payee and the amount is on hold. number is the reference of the bill, amount arrives formatted, reason is bankOutHoldVariance or bankOutHoldOther.",
     "placeholders": {
       "number": {
         "type": "String"
@@ -45,7 +45,7 @@
   },
   "bankOutBillWaits": "{number}, {amount}, waits for approval",
   "@bankOutBillWaits": {
-    "description": "Money out: the bill of the payee and the amount is not approved yet.",
+    "description": "Money out: the bill of the payee and the amount is not approved yet. number is the reference of the bill, amount arrives formatted.",
     "placeholders": {
       "number": {
         "type": "String"
@@ -57,7 +57,7 @@
   },
   "bankOutBillDraft": "{number}, {amount}, is still a draft",
   "@bankOutBillDraft": {
-    "description": "Money out: the bill of the payee and the amount is a draft.",
+    "description": "Money out: the bill of the payee and the amount is a draft. number is the reference of the bill, amount arrives formatted.",
     "placeholders": {
       "number": {
         "type": "String"

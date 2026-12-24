@@ -5,13 +5,13 @@
 // bills money out would pay if they did not wait; with the server's refusals.
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/bank/bank_records.dart';
-import '../../../features/money/domain/supplier_credit.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import 'bank_line_ends.dart';
 import 'bank_statement_demo_seed.dart';
 import 'bank_unmatch_in.dart';
+import 'demo_bank_domain.dart';
+import 'purchases/demo_purchases_domain.dart' show SupplierCredit;
 
 /// What the Demo's bank page reads of the space's purchases and writes back to them.
 abstract interface class DemoBankSupplierMoney {
@@ -32,7 +32,8 @@ PostgrestException _refusal(String code, String message, [String? details]) =>
     PostgrestException(message: message, code: code, details: details);
 
 /// The refunds of suppliers on the Demo's bank movements.
-mixin DemoBankSupplierRefunds on DemoBankLineEnds, DemoBankLineCloses, DemoBankLineLinks, DemoBankLinePairs, DemoBankLineSplit {
+mixin DemoBankSupplierRefunds
+    on DemoBankLineEnds, DemoBankLineCloses, DemoBankLineLinks, DemoBankLinePairs, DemoBankLineSplit {
   /// Whether the person records outgoing payments, wired by the space.
   bool Function() mayPaySuppliers = () => true;
 
@@ -121,7 +122,11 @@ mixin DemoBankSupplierRefunds on DemoBankLineEnds, DemoBankLineCloses, DemoBankL
   };
 
   @override
-  Future<BankLineStatus?> matchSupplierCredit(String lineId, {required String creditId, required String requestId}) async {
+  Future<BankLineStatus?> matchSupplierCredit(
+    String lineId, {
+    required String creditId,
+    required String requestId,
+  }) async {
     _requireRight();
     final asked = 'match $lineId $creditId';
     if (_doneBefore(lineId, requestId, asked) case final s?) return s;
@@ -137,11 +142,19 @@ mixin DemoBankSupplierRefunds on DemoBankLineEnds, DemoBankLineCloses, DemoBankL
       throw _refusal(DkCode.dkb02, 'unknown supplier credit', '{"field": "credit", "reason": "unknown"}');
     }
     if (credit.currency != line.currency) {
-      throw _refusal(DkCode.dkb02, 'the credit is in another currency than the movement', '{"field": "currency", "reason": "not_the_credits"}');
+      throw _refusal(
+        DkCode.dkb02,
+        'the credit is in another currency than the movement',
+        '{"field": "currency", "reason": "not_the_credits"}',
+      );
     }
     final carried = line.supplierMoney.refunds;
     if (carried.any((r) => r.supplier != credit.supplierName)) {
-      throw _refusal(DkCode.dkb02, 'this movement carries the refund of another supplier', '{"field": "credit", "reason": "another_supplier"}');
+      throw _refusal(
+        DkCode.dkb02,
+        'this movement carries the refund of another supplier',
+        '{"field": "credit", "reason": "another_supplier"}',
+      );
     }
     if (credit.leftCents <= 0) {
       throw _refusal(DkCode.dkb02, 'nothing is left of this credit', '{"field": "credit", "reason": "nothing_left"}');
@@ -173,7 +186,11 @@ mixin DemoBankSupplierRefunds on DemoBankLineEnds, DemoBankLineCloses, DemoBankL
   }
 
   @override
-  Future<BankLineStatus?> unmatchSupplierCredit(String lineId, {required String reason, required String requestId}) async {
+  Future<BankLineStatus?> unmatchSupplierCredit(
+    String lineId, {
+    required String reason,
+    required String requestId,
+  }) async {
     _requireRight();
     final asked = 'unmatch $lineId ${reason.trim()}';
     if (_doneBefore(lineId, requestId, asked) case final s?) return s;
@@ -182,7 +199,11 @@ mixin DemoBankSupplierRefunds on DemoBankLineEnds, DemoBankLineCloses, DemoBankL
     }
     final line = lineOf(lineId);
     if (line.supplierMoney.refunds.isEmpty) {
-      throw _refusal(DkCode.dkb01, 'this movement carries no refund of a supplier', '{"field": "line", "reason": "no_refund"}');
+      throw _refusal(
+        DkCode.dkb01,
+        'this movement carries no refund of a supplier',
+        '{"field": "line", "reason": "no_refund"}',
+      );
     }
     if (_closed(line)) throw _refusal(DkCode.dkb06, 'this refund is dated inside a closed period of the books');
     _money?.takeBack(lineId);
@@ -221,7 +242,11 @@ mixin DemoBankSupplierRefunds on DemoBankLineEnds, DemoBankLineCloses, DemoBankL
   }
 
   @override
-  Future<BankLineStatus?> attachDeclared(String lineId, {required String paymentLedgerId, required String requestId}) async {
+  Future<BankLineStatus?> attachDeclared(
+    String lineId, {
+    required String paymentLedgerId,
+    required String requestId,
+  }) async {
     requireNoRefund(lineId);
     return super.attachDeclared(lineId, paymentLedgerId: paymentLedgerId, requestId: requestId);
   }

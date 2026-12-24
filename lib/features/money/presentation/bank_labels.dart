@@ -101,15 +101,15 @@ String _allocatedLabel(AppLocalizations l10n, StoredBankLine line, String Functi
 /// The number of the one invoice [line] settles. A customer's payment assigned later names it only in its parts.
 String _oneInvoice(StoredBankLine line) => line.invoiceNumber ?? line.allocations.firstOrNull?.number ?? '';
 
-/// An open movement: money in waiting, or money out; #5202 how much of it is
-/// left once partly mapped; #5201 the bill recorded from it, waiting or approved.
+/// What the movement [line] carries of a supplier's money: whose refund on which credit note, and what is still free.
 String _supplierRefundLabel(AppLocalizations l10n, StoredBankLine line, String Function(int cents)? money) => [
   for (final r in line.supplierMoney.refunds) l10n.bankSupplierRefund(r.supplier, r.reference),
   if (line.supplierMoney.leftCents > 0 && money != null)
     l10n.bankLineLeftToMap(money(line.supplierMoney.leftCents), money(line.amountCents)),
 ].join(' · ');
 
-/// Where a movement still open stands: nothing, partly used, or its bill waiting.
+/// An open movement: money in waiting, or money out; how much of it is left once partly mapped; the bill recorded from
+/// it, waiting or approved.
 String _openLabel(AppLocalizations l10n, StoredBankLine line, String Function(int cents)? money) {
   if (line.isMoneyIn) return l10n.bankLineOpen;
   if (line.isPartlyMapped && money != null) {

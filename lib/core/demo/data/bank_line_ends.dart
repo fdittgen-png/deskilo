@@ -19,11 +19,11 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/bank/bank_records.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import 'bank_supplier_refunds.dart' show DemoBankSupplierMoney;
 import 'bank_unmatch_in.dart';
+import 'demo_bank_domain.dart';
 import 'demo_money.dart';
 import 'money/demo_payment_apply.dart' show demoAllOrNone, demoStillDue;
 import 'purchase_repository.dart';

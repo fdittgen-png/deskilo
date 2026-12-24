@@ -5532,7 +5532,7 @@ abstract class AppLocalizations {
   /// **'Map its movements'**
   String get bankNoticeMap;
 
-  /// Money out: the bill of the payee and the amount is a draft.
+  /// Money out: the bill of the payee and the amount is a draft. number is the reference of the bill, amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'{number}, {amount}, is still a draft'**
@@ -5544,7 +5544,7 @@ abstract class AppLocalizations {
   /// **'due {day}'**
   String bankOutBillDue(String day);
 
-  /// Money out: the bill of the payee and the amount is on hold. reason is bankOutHoldVariance or bankOutHoldOther.
+  /// Money out: the bill of the payee and the amount is on hold. number is the reference of the bill, amount arrives formatted, reason is bankOutHoldVariance or bankOutHoldOther.
   ///
   /// In en, this message translates to:
   /// **'{number}, {amount}, is on hold: {reason}'**
@@ -5556,7 +5556,7 @@ abstract class AppLocalizations {
   /// **'{what} · {amount} left'**
   String bankOutBillLeft(String what, String amount);
 
-  /// Money out: the bill of the payee and the amount is not approved yet.
+  /// Money out: the bill of the payee and the amount is not approved yet. number is the reference of the bill, amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'{number}, {amount}, waits for approval'**
@@ -6528,7 +6528,7 @@ abstract class AppLocalizations {
   /// **'Bank statements'**
   String get bankStatementsTitle;
 
-  /// Offer and status of money in: a supplier pays back what is left of a credit note. supplier is the name, number the credit note number.
+  /// Offer and status of money in: a supplier pays back what is left of a credit note. supplier is the name, number the reference of the credit note.
   ///
   /// In en, this message translates to:
   /// **'Refund of {supplier}, credit note {number}'**

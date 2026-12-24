@@ -34,9 +34,19 @@ Future<BankSupplierRefundChoice?> showBankSupplierRefundDialog(
           children: [
             Text(l10n.bankSupplierRefundBody),
             const FormGap.small(),
-            for (final r in money.refunds) BankSupplierRefundTile(refund: r, currency: line.currency),
+            for (final r in money.refunds)
+              BankSupplierRefundTile(
+                tileKey: ValueKey('bank-refund-carried-${r.creditId}'),
+                refund: r,
+                currency: line.currency,
+              ),
             for (final c in money.credits)
-              BankSupplierRefundTile(refund: c, currency: line.currency, onTap: () => answer(credit: c)),
+              BankSupplierRefundTile(
+                tileKey: ValueKey('bank-refund-credit-${c.creditId}'),
+                refund: c,
+                currency: line.currency,
+                onTap: () => answer(credit: c),
+              ),
           ],
         ),
       ),
@@ -65,7 +75,16 @@ Future<BankSupplierRefundChoice?> showBankSupplierRefundDialog(
 
 /// One credit note a movement pays back, or could: a click on it matches the movement.
 class BankSupplierRefundTile extends StatelessWidget {
-  const BankSupplierRefundTile({required this.refund, required this.currency, this.onTap, super.key});
+  const BankSupplierRefundTile({
+    required this.tileKey,
+    required this.refund,
+    required this.currency,
+    this.onTap,
+    super.key,
+  });
+
+  /// Names the control for tests and the task recorder.
+  final Key tileKey;
 
   final SupplierRefund refund;
   final String currency;
@@ -75,7 +94,7 @@ class BankSupplierRefundTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListTile(
-    key: ValueKey(onTap == null ? 'bank-refund-carried-${refund.creditId}' : 'bank-refund-credit-${refund.creditId}'),
+    key: tileKey,
     contentPadding: EdgeInsets.zero,
     leading: Icon(onTap == null ? Icons.check : Icons.assignment_return_outlined),
     title: Text(context.l10n.bankSupplierRefund(refund.supplier, refund.reference)),

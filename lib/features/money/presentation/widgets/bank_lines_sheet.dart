@@ -376,6 +376,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
                     // What a supplier owes, before any invoice: one click matches the movement.
                     for (final c in item.line.supplierMoney.credits)
                       BankSupplierRefundTile(
+                        tileKey: ValueKey('bank-refund-credit-${c.creditId}'),
                         refund: c,
                         currency: item.line.currency,
                         onTap: _busy ? null : () => _decide(list, item, credit: c),
