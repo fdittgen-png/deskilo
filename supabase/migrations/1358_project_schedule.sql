@@ -12,8 +12,9 @@
 --     to have) and 'remove'. Who issues the invoices of the business has it, never a delegated assistant (command_actor), while the
 --     feature is on.
 --   * A task that changed since it was read is DK409 (task_changed): nothing is merged. A new task sent twice is one task.
---   * A link belongs to two tasks and is filed with one of them. So a change takes out only links its person had read: one
---     somebody else made meanwhile stays, and counts when a circle is looked for.
+--   * A link belongs to two tasks and is filed with one of them. So a change takes out only links its person had read, and
+--     puts in only those that were not there when they read it: a link somebody else made meanwhile stays, and counts when
+--     a circle is looked for; one somebody else took out meanwhile stays out.
 
 create table public.project_tasks (
  id uuid primary key, workspace_id uuid not null, project uuid not null,
@@ -110,13 +111,18 @@ begin
    and k.from_task=(b->>'from')::uuid and k.to_task=(b->>'to')::uuid
    and not exists(select from jsonb_array_elements(coalesce(data->'links','[]'::jsonb)) l
     where (l->>'from')::uuid=k.from_task and (l->>'to')::uuid=k.to_task);
- -- in go those it is to have; one to a task that is gone meanwhile falls away with it
+ -- in goes what is new or other than it was read; what stands as it was read is left to the server, also when somebody
+ -- took it out meanwhile. A link to a task that is gone falls away with it
  insert into public.project_task_links(workspace_id,project,from_task,to_task,kind,lag)
   select w,p.id,a.id,b.id,coalesce(l->>'kind','finish_start'),coalesce((l->>'lag')::int,0)
    from jsonb_array_elements(coalesce(data->'links','[]'::jsonb)) l
    join public.project_tasks a on a.workspace_id=w and a.project=p.id and a.id=(l->>'from')::uuid
    join public.project_tasks b on b.workspace_id=w and b.project=p.id and b.id=(l->>'to')::uuid
    where t.id in (a.id,b.id)
+    and not exists(select from jsonb_array_elements(coalesce(data->'links_before','[]'::jsonb)) k
+     where (k->>'from')::uuid=a.id and (k->>'to')::uuid=b.id
+      and coalesce(k->>'kind','finish_start')=coalesce(l->>'kind','finish_start')
+      and coalesce((k->>'lag')::int,0)=coalesce((l->>'lag')::int,0))
   on conflict(from_task,to_task) do update set kind=excluded.kind,lag=excluded.lag;
  if exists(
   with recursive after_it(id) as (

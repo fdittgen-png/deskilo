@@ -21,7 +21,8 @@ DemoTable<_Row> _tasks([Iterable<_Row> rows = const []]) => DemoTable((task) => 
 typedef _Plan = ({DemoTable<_Row> tasks, List<_Row> links});
 
 /// The schedules of the projects that [projects] lists, in memory for this demo scope. As on the server a task that changed
-/// since it was read is refused, a link somebody else made since stays, and tasks never wait for each other in a circle.
+/// since it was read is refused, a link somebody else made since stays, one they took out stays out, and tasks never wait
+/// for each other in a circle.
 Future<Map<String, Object?>> Function(String w, String op, Map<String, Object?> data) demoProjectSchedule(
   Future<Map<String, Object?>> Function(String w, String op, Map<String, Object?> data) projects,
 ) {
@@ -59,7 +60,12 @@ Future<Map<String, Object?>> Function(String w, String op, Map<String, Object?> 
     }
     final task = {...data, 'revision': (seen ?? 0) + 1};
     final before = _takeLinks(task, 'links_before'), after = _takeLinks(task, 'links');
-    final filed = [...links.where((link) => !_holds(before, link) && !_holds(after, link)), ...after];
+    // what is sent as it was read is left as it stands here, also when somebody else took it out meanwhile
+    final fresh = [...after.where((link) => !before.any((read) => _same(read, link)))];
+    final filed = [
+      ...links.where((link) => !_holds(fresh, link) && (_holds(after, link) || !_holds(before, link))),
+      ...fresh,
+    ];
     if (_inACircle(id, filed)) {
       throw Refusal(
         code: DkCode.dkg11,
@@ -81,6 +87,9 @@ List<_Row> _takeLinks(_Row task, String key) => [...?(task.remove(key) as List<_
 /// Whether [links] has one between the two tasks of [link].
 bool _holds(List<_Row> links, _Row link) =>
     links.any((other) => other['from'] == link['from'] && other['to'] == link['to']);
+
+/// Whether [a] and [b] are one link, of the same kind and with the same days between.
+bool _same(_Row a, _Row b) => ['from', 'to', 'kind', 'lag'].every((key) => a[key] == b[key]);
 
 /// Whether what waits for the task [id] over [links] leads back to it.
 bool _inACircle(String? id, List<_Row> links) {

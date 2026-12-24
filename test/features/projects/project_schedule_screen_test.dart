@@ -61,6 +61,21 @@ class _Door {
     });
   }
 
+  /// Another person makes the task [waits] wait for [first] no longer, from the form of [first].
+  Future<void> unlinkedByAnother({required String first, required String waits}) async {
+    final read = await _answers('ws-1', 'read', const {'project': _website});
+    final links = [
+      for (final link in read['links']! as List<ProjectRow>)
+        if (link['from'] == 'website-$first' || link['to'] == 'website-$first') link,
+    ];
+    await _answers('ws-1', 'put', {
+      ...await task(first),
+      'project': _website,
+      'links_before': links,
+      'links': [...links.where((link) => link['to'] != 'website-$waits')],
+    });
+  }
+
   /// The task [id] as the door has it now.
   Future<ProjectRow> task(String id) async =>
       ((await _answers('ws-1', 'read', const {'project': _website}))['tasks']! as List<ProjectRow>).singleWhere(
@@ -210,6 +225,16 @@ void main() {
     await press(tester, find.byTooltip('Undo').first);
     expect((await door.task('pages'))['days'], 6);
     expect(boardEntryWords(tester, 'Photos of the vineyard'), contains('Pages and texts'), reason: 'after Undo too');
+  });
+
+  testWidgets('a link somebody else took out while a form was open stays out after the form was saved', (tester) async {
+    final door = await _pump(tester);
+    await press(tester, boardEntry('Pages and texts'));
+    await door.unlinkedByAnother(first: 'approved', waits: 'pages');
+    await tester.enterText(field('title'), 'Pages');
+    await save(tester);
+    expect((await door.task('pages'))['title'], 'Pages');
+    expect(boardEntryWords(tester, 'Pages'), isNot(contains('Starts after')));
   });
 
   testWidgets('a form that would close a circle over a link it did not know says so, and changes nothing', (

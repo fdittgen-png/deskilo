@@ -2,11 +2,11 @@
 -- The schedule of a project: a task is filed with what it waits for and read back as it was sent; the same new task
 -- sent twice is one; a change names the revision it was made on and another's change meanwhile is refused as changed; tasks
 -- never wait for each other in a round, whether two or three close it; a link somebody else made while a task was open in
--- a form stays, and closes the circle as any other does; a removed task takes its links along, and is filed
+-- a form stays, and closes the circle as any other does, and one somebody else took out meanwhile stays out; a removed task takes its links along, and is filed
 -- again with them; a promised day belongs to a milestone only; and nobody reads or changes a schedule without the right to
 -- issue invoices, in another business or while the feature is off. Rolled back.
 begin;
-select plan(24);
+select plan(27);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009750' || lpad(n::text, 4, '0'))::uuid;
@@ -99,6 +99,15 @@ do $$ begin perform pg_temp.put(2, 4, seen => 2, more => jsonb_build_object('lin
     'links', (select jsonb_agg(l || '{"lag": 2}') from jsonb_array_elements(pg_temp.wire('1>2', '2>5')) l))); end $$;
 select is((select jsonb_agg(l->'lag') from jsonb_array_elements(pg_temp.door('read', '{}')->'links') l), '[2, 2]'::jsonb,
   'a link that stays takes the days it is sent with, and one taken out is gone');
+
+-- ── two people at once: task 2 was open in a form, with 1>2 and 2>5, when somebody else took 1>2 out ──
+do $$ begin perform pg_temp.put(1, 3, seen => 1, more => jsonb_build_object('links_before', pg_temp.wire('1>2'))); end $$;
+select is(pg_temp.links(), '2>5', 'a task is made to wait no longer from the side of what it waited for');
+select is(pg_temp.put(2, 4, seen => 3, more => (select jsonb_build_object('title', 'Another name', 'links_before', l, 'links', l)
+    from (select jsonb_agg(x || '{"lag": 2}') l from jsonb_array_elements(pg_temp.wire('1>2', '2>5')) x) read)),
+  '{"revision": 4}'::jsonb, 'the form is saved with another title');
+select is(pg_temp.links() || ' ' || (select x->>'title' from jsonb_array_elements(pg_temp.tasks()) x where x->>'id' = pg_temp.u(2)::text),
+  '2>5 Another name', 'the title is changed, and the link somebody else took out stays out');
 
 -- ── who, where and when not ──
 select throws_ok($$select pg_temp.put(4, 2, more => '{"promised": "2026-03-06"}')$$, '23514', null,
