@@ -380,3 +380,120 @@ final class ClientConsentsOfFamily extends $Family
   @override
   String toString() => r'clientConsentsOfProvider';
 }
+
+/// Who read the record of a client, or what a reader read: asked when the person opens the list, a page at a time.
+
+@ProviderFor(ClientRecordReads)
+final clientRecordReadsProvider = ClientRecordReadsFamily._();
+
+/// Who read the record of a client, or what a reader read: asked when the person opens the list, a page at a time.
+final class ClientRecordReadsProvider
+    extends $AsyncNotifierProvider<ClientRecordReads, ClientRecordReadsShown> {
+  /// Who read the record of a client, or what a reader read: asked when the person opens the list, a page at a time.
+  ClientRecordReadsProvider._({
+    required ClientRecordReadsFamily super.from,
+    required (String, ClientRecordReadsBy, String) super.argument,
+  }) : super(
+         retry: _noRetry,
+         name: r'clientRecordReadsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$clientRecordReadsHash();
+
+  @override
+  String toString() {
+    return r'clientRecordReadsProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  ClientRecordReads create() => ClientRecordReads();
+
+  @override
+  bool operator ==(Object other) {
+    return other is ClientRecordReadsProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$clientRecordReadsHash() => r'1222aae458276c9761e3624062c7d5a5fb9235fd';
+
+/// Who read the record of a client, or what a reader read: asked when the person opens the list, a page at a time.
+
+final class ClientRecordReadsFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          ClientRecordReads,
+          AsyncValue<ClientRecordReadsShown>,
+          ClientRecordReadsShown,
+          FutureOr<ClientRecordReadsShown>,
+          (String, ClientRecordReadsBy, String)
+        > {
+  ClientRecordReadsFamily._()
+    : super(
+        retry: _noRetry,
+        name: r'clientRecordReadsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Who read the record of a client, or what a reader read: asked when the person opens the list, a page at a time.
+
+  ClientRecordReadsProvider call(
+    String workspaceId,
+    ClientRecordReadsBy by,
+    String id,
+  ) => ClientRecordReadsProvider._(argument: (workspaceId, by, id), from: this);
+
+  @override
+  String toString() => r'clientRecordReadsProvider';
+}
+
+/// Who read the record of a client, or what a reader read: asked when the person opens the list, a page at a time.
+
+abstract class _$ClientRecordReads
+    extends $AsyncNotifier<ClientRecordReadsShown> {
+  late final _$args = ref.$arg as (String, ClientRecordReadsBy, String);
+  String get workspaceId => _$args.$1;
+  ClientRecordReadsBy get by => _$args.$2;
+  String get id => _$args.$3;
+
+  FutureOr<ClientRecordReadsShown> build(
+    String workspaceId,
+    ClientRecordReadsBy by,
+    String id,
+  );
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref
+            as $Ref<AsyncValue<ClientRecordReadsShown>, ClientRecordReadsShown>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<
+                AsyncValue<ClientRecordReadsShown>,
+                ClientRecordReadsShown
+              >,
+              AsyncValue<ClientRecordReadsShown>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(
+      ref,
+      () => build(_$args.$1, _$args.$2, _$args.$3),
+    );
+  }
+}
