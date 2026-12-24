@@ -63,6 +63,7 @@ void main() {
     _expectInOrder(_stepsOf(jobs['package'] as YamlMap).join('\n'), const [
       'node source/tool/site/build_site.mjs --web web --out site/public',
       'bash source/scripts/godaddy_site_smoke.sh',
+      'bash source/scripts/godaddy_site_smoke_refuses.sh',
       'git push origin',
     ]);
   });

@@ -169,6 +169,12 @@ jobs:
           SOURCE_SHA: ${{ needs.build.outputs.sha }}
         run: bash source/scripts/godaddy_site_smoke.sh site "$SOURCE_SHA"
 
+      - name: See the smoke test refuse an exchanged file
+        # The same check over a copy of the package in which one byte of the program is another.
+        env:
+          SOURCE_SHA: ${{ needs.build.outputs.sha }}
+        run: bash source/scripts/godaddy_site_smoke_refuses.sh site "$SOURCE_SHA"
+
       - uses: actions/upload-artifact@v7
         with:
           name: deskilo-site-${{ needs.build.outputs.sha }}

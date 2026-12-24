@@ -7,9 +7,9 @@
 //   node --test tool/web/site_smoke_test.mjs
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {dirname, join} from 'node:path';
+import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 
@@ -66,8 +66,8 @@ function tool(script, ...args) {
 }
 
 /// Smokes the package made of the fake build, after [prepare] has worked on the build and
-/// [damage] on the finished package.
-function smoke({prepare = () => {}, damage = () => {}}) {
+/// [damage] on the finished package. [script] is the check that runs over it.
+function smoke({prepare = () => {}, damage = () => {}, script = 'scripts/godaddy_site_smoke.sh'}) {
   const dir = mkdtempSync(join(tmpdir(), 'site-smoke-'));
   try {
     const web = join(dir, 'web');
@@ -80,11 +80,18 @@ function smoke({prepare = () => {}, damage = () => {}}) {
     tool('tool/site/build_site.mjs', '--web', web, '--out', join(site, 'public'));
     writeFileSync(join(site, 'server.js'), server);
     damage(join(site, 'public'));
-    const run = spawnSync('bash', [join(repository, 'scripts/godaddy_site_smoke.sh'), site, commit], {encoding: 'utf8'});
+    const run = spawnSync('bash', [resolve(repository, script), site, commit], {encoding: 'utf8'});
     return {status: run.status, output: run.stdout + run.stderr};
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }
+}
+
+/// Changes the first byte of the file [path] and leaves its length.
+function changeByte(path) {
+  const bytes = readFileSync(path);
+  bytes[0] ^= 1;
+  writeFileSync(path, bytes);
 }
 
 /// Gives the build in [web] its folder and its addresses, as the workflow does.
@@ -122,5 +129,44 @@ test('a build without its program, a part or its assets is refused', () => {
     const run = smoke({prepare: sideBySide, damage: (site) => rmSync(join(site, 'b', commit, path))});
     assert.equal(run.status, 1, run.output);
     assert.match(run.output, new RegExp(path === 'main.dart.js_1.part.js' ? 'no part of the program' : `${path}: expected 200`));
+  }
+});
+
+test('every served file is the built one: a changed byte, a file that is gone and another list are refused', () => {
+  const plan = 'assets/assets/help/images/plan.jpg';
+  const damages = [
+    [(site) => changeByte(join(site, plan)), /plan\.jpg: another content than built/],
+    [(site) => changeByte(join(site, 'guide/en.html')), /guide\/en\.html: another content than built/],
+    [(site) => rmSync(join(site, 'favicon.png')), /favicon\.png: expected 200, got 404/],
+    [(site) => changeByte(join(site, 'FILES.txt')), /not a list of files|FILES\.txt is not the list/],
+  ];
+  for (const [damage, named] of damages) {
+    const run = smoke({prepare: sideBySide, damage});
+    assert.equal(run.status, 1, run.output);
+    assert.match(run.output, named);
+  }
+});
+
+const refuses = 'scripts/godaddy_site_smoke_refuses.sh';
+
+test('the second pass exchanges the program in a copy, sees the refusal and leaves the package alone', () => {
+  const run = smoke({prepare: sideBySide, script: refuses});
+  assert.equal(run.status, 0, run.output);
+  assert.match(run.output, /refuses the package/);
+  const again = smoke({prepare: sideBySide, script: refuses, damage: (site) => rmSync(join(site, 'guide/en.html'))});
+  assert.equal(again.status, 1, 'a package that is red for another reason proves nothing');
+  assert.match(again.output, /but not because/);
+});
+
+test('the second pass is red when the smoke test stays green', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'smoke-refuses-'));
+  try {
+    copyFileSync(join(repository, refuses), join(dir, 'refuses.sh'));
+    writeFileSync(join(dir, 'godaddy_site_smoke.sh'), 'exit 0\n');
+    const run = smoke({prepare: sideBySide, script: join(dir, 'refuses.sh')});
+    assert.equal(run.status, 1, run.output);
+    assert.match(run.output, /stayed green although b\/15ea3c2c99a+\/main\.dart\.js was exchanged/);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
   }
 });
