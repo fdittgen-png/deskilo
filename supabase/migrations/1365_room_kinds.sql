@@ -133,6 +133,21 @@ insert into public.session_practitioner_accounts (practitioner_id, workspace_id,
 select p.id, p.workspace_id, p.member_id, p.created_by_user, p.created_datetime
   from public.session_practitioners p where p.member_id is not null;
 
+-- After a teacher got their first account: the statements confirmed before it are theirs to read, when somebody else linked it.
+-- restates 1333
+create or replace function public.session_practitioners_first_account()
+returns trigger language plpgsql security definer set search_path = public as $function$
+begin
+  if exists (select 1 from public.members m where m.id = new.member_id and m.user_id = auth.uid()) then return null; end if;
+  update public.session_fee_lines l set member_id = new.member_id, owner_known = true
+    from public.session_fee_statements t
+   where l.workspace_id = new.workspace_id and l.practitioner_id = new.id and not l.owner_known
+     and t.id = l.statement_id and t.state = 'confirmed';
+  return null;
+end;
+$function$;
+revoke execute on function public.session_practitioners_first_account() from public, anon, authenticated;
+
 -- The account of a teacher counts for an appointment booked since it was linked, for one somebody else gave them since, or when
 -- somebody else linked it.
 -- restates 1197

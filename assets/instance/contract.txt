@@ -7126,7 +7126,7 @@ routine public.session_practitioner_taken(p_workspace_id uuid, p_practitioner_id
 routine public.session_practitioner_works(p_workspace_id uuid, p_practitioner_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> boolean | function | definer | stable | exec:service_role | body:1be1f70d7f7e
 routine public.session_practitioners_account() -> trigger | function | definer | volatile | exec:service_role | body:c1bddfc778ef
 routine public.session_practitioners_consent_rule() -> trigger | function | invoker | volatile | exec:service_role | body:a9aeab4a4e68
-routine public.session_practitioners_first_account() -> trigger | function | definer | volatile | exec:service_role | body:e6402bd02161
+routine public.session_practitioners_first_account() -> trigger | function | definer | volatile | exec:service_role | body:b473aed68d64
 routine public.session_prices_follow(p_workspace_id uuid, p_service_id uuid, p_entry_id uuid) -> integer | function | definer | volatile | exec:service_role | body:52444b935dd7
 routine public.session_promote_first(p_workspace_id uuid, p_session_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:ae5b52ad46f2
 routine public.session_publish_list(p_ids uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:fa7b7c12dda3
