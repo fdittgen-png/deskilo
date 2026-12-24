@@ -13,7 +13,7 @@ select pg_temp.u(s),'00000000-0000-0000-0000-000000000000','authenticated','auth
   from unnest(array['a1','a2','a3','a5']) s;
 update public.profiles set display_name = 'Marc' where id = pg_temp.u('a2');
 insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,role_permissions,feature_flags) values
- (pg_temp.u('b1'),'Studio','FR','EUR','Europe/Paris',pg_temp.u('a1'),'dev','{}',
+ (pg_temp.u('b1'),'Studio','FR','EUR','Europe/Paris',pg_temp.u('a1'),'prod','{}',
   '{"moneyTab":true,"services":true,"invoicing":true,"placeBooking":true}');
 delete from public.validation_policies where workspace_id = pg_temp.u('b1');
 -- Olga owns the business; Marc administrates it, later; Eva has an account; Hugo and Ines have none

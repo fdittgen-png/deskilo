@@ -61,7 +61,9 @@ class DemoStock {
           if (s.active) (id: s.id, name: s.name),
       ],
     );
-    config = DemoStockConfigCommands(id, candidates: candidates);
+    config = DemoStockConfigCommands(id, candidates: candidates)
+      // an article may be of any supplier the business buys from
+      ..purchasing = fixture.stores.at(key).buying.suppliers;
     ledger = DemoStockLedger(
       id,
       config,

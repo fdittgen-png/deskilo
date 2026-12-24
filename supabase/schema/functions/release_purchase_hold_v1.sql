@@ -55,7 +55,7 @@ begin
      set state = 'open', release_reason = left(btrim(p_reason), 300), released_by_member_id = v_me,
          released_at = now(), revision = revision + 1
    where id = o.id;
-  if v_rule = 'sole' then
+  if v_rule in ('sole', 'test_side') then
     perform public.record_sole_decision(p_workspace_id, v_me, 'hold_released', v_gross, d.currency, d.id);
   end if;
   select jsonb_build_object('obligation', public.purchase_obligation_json(po)) into v_result

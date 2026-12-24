@@ -19,6 +19,8 @@ import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/domain/reminder_mail.dart';
 import 'package:deskilo/features/money/presentation/invoicing/reminder_queue_screen.dart';
 import 'package:deskilo/features/money/providers/reminder_mail_providers.dart';
+import 'package:deskilo/features/workspace/providers/test_side_mail_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_schema_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,6 +29,7 @@ import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/real_async.dart';
+import '../../helpers/test_side.dart';
 
 Finder _key(String k) => find.byKey(ValueKey(k));
 
@@ -163,7 +166,7 @@ void main() {
     ReminderMode.byHand,
   );
 
-  Future<void> pump(WidgetTester tester) async {
+  Future<void> pump(WidgetTester tester, {bool testSide = false}) async {
     await pumpApp(
       tester,
       Consumer(
@@ -204,7 +207,7 @@ void main() {
               'paymentReminders': true,
               'reminderEmail': true,
             },
-          ),
+          )..setSide(testSide ? 'dev' : 'prod'),
           fileSharer: ({
             required bytes,
             required fileName,
@@ -213,6 +216,7 @@ void main() {
           }) async => FileShareOutcome.sent,
         ),
         reminderMailProvider.overrideWithValue(server),
+        if (testSide) currentWorkspaceSchemaProvider.overrideWithValue(testSideMailsSince),
       ],
     );
     await tester.runAsync(() async {
@@ -307,6 +311,13 @@ void main() {
     );
     await tapReal(tester, _key('reminder-queue-email-all-cancel'));
     expect(server.sends, isEmpty);
+  });
+
+  testWidgets('from the test side the question says that they all come to the sender', (tester) async {
+    await pump(tester, testSide: true);
+    await tapReal(tester, _key('reminder-queue-email-all'));
+    expect(find.text('Test side: these e-mails go to you, not to the customers.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('on confirm each invoice is its own attempt, and a refused one '

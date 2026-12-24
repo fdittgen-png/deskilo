@@ -10,6 +10,7 @@ import 'package:deskilo/features/sessions/data/in_memory_session_change_sets.dar
 import 'package:deskilo/features/sessions/data/in_memory_session_timetable.dart';
 import 'package:deskilo/features/sessions/data/supabase_session_change_sets.dart' show changeSetOf;
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';
+import 'package:deskilo/features/sessions/domain/session_leaders.dart';
 import 'package:deskilo/features/sessions/domain/session_plan.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
 import 'package:deskilo/features/sessions/domain/session_week_copy.dart';
@@ -120,6 +121,42 @@ void main() {
     };
     expect([for (final c in changeSetOf(row).changes) c.toItem()], row['items']);
     expect((changeSetOf(row).changes.single as EntryPlanned).entry.copiedFrom, copy.single.entry.copiedFrom);
+  });
+
+  test('a class is copied with everybody who led that date, and with the practitioner alone where nobody else did', () async {
+    const ines = SessionLeader('ines');
+    const ben = SessionLeader('ben');
+    const ada = SessionLeader('ada', role: LeaderRole.organiser);
+    final asked = <(String, DateTime)>[];
+    Future<TimetableEntryDraft> copyOf(EntryLeaders? read) async {
+      final copies = await copyWeekAsLed(
+        sessions: [_ran('once'), _ran('weekly')],
+        entries: [_entry('once', only: DateTime(2026, 12)), _entry('weekly')],
+        wall: _wall,
+        leadersOf: (id, on) async {
+          asked.add((id, on));
+          return read;
+        },
+      );
+      return copies.single.entry;
+    }
+
+    EntryLeaders of(List<SessionLeader> date) => EntryLeaders(
+      leaders: const [ines],
+      capacity: 12,
+      maxLeaders: 4,
+      date: DateLeaders(leaders: date, capacity: 12),
+    );
+
+    final led = await copyOf(of(const [ines, ben, ada]));
+    expect(led.leaders, [ines, ben, ada]);
+    expect(led.practitionerId, 'ines');
+    expect(led.toPayload()['leaders'], [ines.toPayload(), ben.toPayload(), ada.toPayload()]);
+    expect(asked, [('once', DateTime(2026, 12))], reason: 'a class its entry brings back is not asked for');
+
+    expect((await copyOf(of(const [ben, ada]))).leaders, [ines, ada], reason: 'the session says who gave it');
+    expect((await copyOf(of(const [ines]))).leaders, isNull);
+    expect((await copyOf(null)).leaders, isNull, reason: 'an older server knows the practitioner alone');
   });
 
   test('a week copied twice is in the draft once; the Demo refuses a copy twice into one date', () async {

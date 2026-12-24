@@ -37,7 +37,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { type OrderMailResult, sendOrderViaResend } from "../_shared/resend.ts";
 import { logLine } from "../_shared/log.ts";
 import { ok, refuse, refuseDb } from "../_shared/respond.ts";
-import { openMailRequest, outcomeOf } from "../_shared/mail_send.ts";
+import { openMailRequest, outcomeOf, subjectOf } from "../_shared/mail_send.ts";
 import { guard } from "../_shared/serve.ts";
 import { MAIL_BODY_MAX_BYTES } from "../_shared/limits.ts";
 
@@ -194,7 +194,7 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
       sender: c.sender_email,
       senderName: name,
       recipient: attempt.recipient,
-      subject: parsed.subject,
+      subject: subjectOf(begun.data, parsed.subject),
       text: parsed.text,
       pdfBase64: parsed.pdf_base64,
       fileName: parsed.file_name,

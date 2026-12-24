@@ -14,9 +14,9 @@ update public.profiles p set display_name = n.name
  where p.id = ('00000000-0000-4000-8000-0000543910'||n.suffix)::uuid;
 
 insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,role_permissions,feature_flags) values
- ('00000000-0000-4000-8000-0000543910b1','One person','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000543910a1','dev','{}',
+ ('00000000-0000-4000-8000-0000543910b1','One person','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000543910a1','prod','{}',
   '{"moneyTab":true,"services":true,"supplyExpenses":true,"purchases":true,"configurableSettings":true,"customRoles":true}'),
- ('00000000-0000-4000-8000-0000543910b2','Next door','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000543910a9','dev','{}',
+ ('00000000-0000-4000-8000-0000543910b2','Next door','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000543910a9','prod','{}',
   '{"moneyTab":true,"purchases":true}');
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin,status) values
  ('00000000-0000-4000-8000-0000543910c1','00000000-0000-4000-8000-0000543910b1','00000000-0000-4000-8000-0000543910a1',true,true,'active'),

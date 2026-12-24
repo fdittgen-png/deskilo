@@ -21,10 +21,11 @@ final class ClassFilter {
 
   bool get active => service != null || practitioner != null || level != null;
 
-  /// Whether a class of [service], given by [practitioner] at [level] ('' or null: none) passes.
-  bool keeps({String? service, String? practitioner, String? level}) =>
+  /// Whether a class of [service], given by [practitioners] at [level] ('' or null: none) passes; one of the
+  /// practitioners chosen is enough.
+  bool keeps({String? service, Iterable<String> practitioners = const [], String? level}) =>
       (this.service == null || this.service == service) &&
-      (this.practitioner == null || this.practitioner == practitioner) &&
+      (practitioner == null || practitioners.contains(practitioner)) &&
       (this.level == null || this.level == level);
 
   ClassFilter withService(String? value) => ClassFilter(service: value, practitioner: practitioner, level: level);
@@ -46,10 +47,14 @@ typedef ClassFilterChoice = ({String key, String label});
 
 /// The choices one filter offers over [rows]: each key [of] gives once (a row giving none offers nothing), in the order
 /// of their words.
-List<ClassFilterChoice> classFilterChoices<T>(Iterable<T> rows, ClassFilterChoice? Function(T row) of) {
+List<ClassFilterChoice> classFilterChoices<T>(Iterable<T> rows, ClassFilterChoice? Function(T row) of) =>
+    classFilterChoicesOfEach(rows, (row) => [?of(row)]);
+
+/// As [classFilterChoices], where a row may give several choices: a class with two teachers is found under both.
+List<ClassFilterChoice> classFilterChoicesOfEach<T>(Iterable<T> rows, Iterable<ClassFilterChoice> Function(T row) of) {
   final byKey = <String, String>{};
-  for (final row in rows) {
-    if (of(row) case (:final key, :final label) when key.isNotEmpty && label.isNotEmpty) byKey.putIfAbsent(key, () => label);
+  for (final (:key, :label) in rows.expand(of)) {
+    if (key.isNotEmpty && label.isNotEmpty) byKey.putIfAbsent(key, () => label);
   }
   return [for (final e in byKey.entries) (key: e.key, label: e.value)]
     ..sort((a, b) => compareNames(a.label, b.label));

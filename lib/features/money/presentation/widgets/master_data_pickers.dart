@@ -30,7 +30,11 @@ class VatRatePicker extends ConsumerWidget {
     this.enabled = true,
     this.fieldKey,
     this.undecided = false,
+    this.percentFirst = false,
   });
+
+  /// Whether a rate reads "20 % · Standard", for a narrow field that cuts its end, instead of "Standard (20 %)".
+  final bool percentFirst;
 
   /// The rate the row holds; null while none is chosen.
   final String? rateId;
@@ -62,6 +66,7 @@ class VatRatePicker extends ConsumerWidget {
       label: label,
       fieldKey: fieldKey,
       undecided: undecided && rateId == null && percent == null,
+      percentFirst: percentFirst,
     ),
     AsyncError(:final error) => ReadFailureBanner(
       key: const ValueKey('vat-rates-failed'),
@@ -87,8 +92,10 @@ class _VatChoice extends StatelessWidget {
     required this.label,
     this.fieldKey,
     this.undecided = false,
+    this.percentFirst = false,
   });
 
+  final bool percentFirst;
   final List<VatRate> rates;
   final String? rateId;
   final double? percent;
@@ -117,7 +124,8 @@ class _VatChoice extends StatelessWidget {
       items: [
         if (!known) (current, percent == null ? current : format.ratePercent(percent!)),
         (_noVat, l.masterDataNoVat),
-        for (final r in rates) (r.id, '${r.label} (${format.ratePercent(r.percent)})'),
+        for (final r in rates)
+          (r.id, percentFirst ? '${format.ratePercent(r.percent)} · ${r.label}' : '${r.label} (${format.ratePercent(r.percent)})'),
       ],
       onChanged: picked == null
           ? null

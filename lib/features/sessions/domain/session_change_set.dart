@@ -7,12 +7,16 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, clockFromMinutes, isoDay;
 import 'package:meta/meta.dart';
 
+import 'session_leaders.dart';
 import 'session_timetable.dart';
 
 /// What becomes of one date of an entry.
 @immutable
 sealed class DateChange {
-  const DateChange();
+  const DateChange({this.own});
+
+  /// The leaders and the places the date has of its own; null leaves them as they are.
+  final DateOwn? own;
 
   /// What the server's command reads (session_exception_save's p_change).
   Map<String, Object?> toPayload();
@@ -28,7 +32,7 @@ final class DateCancelled extends DateChange {
 
 /// The date's session runs on [date] at [startMinute], with another practitioner or room when given.
 final class DateMoved extends DateChange {
-  const DateMoved({required this.date, required this.startMinute, this.practitionerId, this.roomId});
+  const DateMoved({required this.date, required this.startMinute, this.practitionerId, this.roomId, super.own});
 
   final DateTime date;
   final int startMinute;
@@ -42,18 +46,38 @@ final class DateMoved extends DateChange {
     'moved_to_time': clockFromMinutes(startMinute),
     'practitioner_id': practitionerId,
     'room_id': roomId,
+    ...?own?.toPayload(),
   };
 }
 
-/// The date's session keeps its time, with another practitioner or room.
+/// The date's session keeps its time, with other leaders or another room.
 final class DateRestaffed extends DateChange {
-  const DateRestaffed({this.practitionerId, this.roomId}) : assert(practitionerId != null || roomId != null, 'a restaffed date names who or where');
+  const DateRestaffed({this.practitionerId, this.roomId, super.own})
+    : assert(practitionerId != null || roomId != null || own != null, 'a restaffed date names who or where');
 
   final String? practitionerId;
   final String? roomId;
 
   @override
-  Map<String, Object?> toPayload() => {'kind': 'restaffed', 'practitioner_id': practitionerId, 'room_id': roomId};
+  Map<String, Object?> toPayload() => {
+    'kind': 'restaffed',
+    'practitioner_id': practitionerId,
+    'room_id': roomId,
+    ...?own?.toPayload(),
+  };
+}
+
+/// The date's session is as the timetable says, with other places.
+final class DatePlacesSet extends DateChange {
+  const DatePlacesSet(int capacity) : _capacity = capacity;
+
+  final int _capacity;
+
+  @override
+  DateOwn get own => DateOwn(capacity: _capacity);
+
+  @override
+  Map<String, Object?> toPayload() => {'kind': 'places', ...own.toPayload()};
 }
 
 /// #3636 -- what becomes of the booked classes a change touches (1167): kept as they were, moved with the change (the

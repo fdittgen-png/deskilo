@@ -1461,7 +1461,7 @@ begin
   values (o.workspace_id, o.id, 'credit', v_amount, d.id, p_request_id, v_me)
   returning id into v_alloc;
   update public.purchase_obligations set revision = revision + 1 where id = o.id;
-  if v_rule = 'sole' then
+  if v_rule in ('sole', 'test_side') then
     perform public.record_sole_decision(p_workspace_id, v_me, 'credit_applied', v_amount, d.currency, d.id);
   end if;
 
@@ -1672,7 +1672,7 @@ begin
     jsonb_build_object('purchase_id', d.id, 'reference', d.original_reference, 'currency', d.currency,
       'before', jsonb_build_object('original_date', d.original_date, 'lines', v_before),
       'after', jsonb_build_object('original_date', coalesce(d.original_date, p_original_date), 'lines', v_after)));
-  if v_rule = 'sole' then
+  if v_rule in ('sole', 'test_side') then
     perform public.record_sole_decision(p_workspace_id, v_me, 'bill_tax_stated', v_gross, d.currency, d.id);
   end if;
   return public.purchase_request_end(p_workspace_id, p_request_id, 'qualify_tax', v_digest,

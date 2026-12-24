@@ -60051,6 +60051,12 @@ abstract class AppLocalizations {
   /// **'Add a line'**
   String get purchaseOrderAddLine;
 
+  /// Order form: the button beside Save, for goods bought and already here (purchaseOrderAlreadyHere)
+  ///
+  /// In en, this message translates to:
+  /// **'Already here'**
+  String get purchaseOrderAlreadyHere;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
@@ -60147,11 +60153,23 @@ abstract class AppLocalizations {
   /// **'Free text'**
   String get purchaseOrderFreeText;
 
+  /// Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)
+  ///
+  /// In en, this message translates to:
+  /// **'The order is saved, but it was not marked as sent. Mark it as sent here, then record the delivery.'**
+  String get purchaseOrderHereNotSent;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
   /// **'Catalogue item'**
   String get purchaseOrderItem;
+
+  /// Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)
+  ///
+  /// In en, this message translates to:
+  /// **'Last paid {amount} on {date}'**
+  String purchaseOrderLastPaid(String amount, String date);
 
   /// #3307 purchase orders
   ///
@@ -60406,6 +60424,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The order was not changed. Check the entries and try again.'**
   String get purchaseOrderRefused;
+
+  /// Order line: a tick that keeps the new price as the supplier's article (purchaseOrderRemember)
+  ///
+  /// In en, this message translates to:
+  /// **'Remember for this supplier'**
+  String get purchaseOrderRemember;
+
+  /// After an order was sent: the supplier articles that could not be written (purchaseOrderRememberFailed)
+  ///
+  /// In en, this message translates to:
+  /// **'The order is sent. The price of these items could not be remembered for the supplier: {items}. Enter it on the supplier article.'**
+  String purchaseOrderRememberFailed(String items);
 
   /// #3307 purchase orders
   ///
@@ -71025,6 +71055,24 @@ abstract class AppLocalizations {
   /// **'Type at least two letters.'**
   String get sessionClientSearchHint;
 
+  /// Button in the form of one date: it has the number of places the timetable names again.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the places of the timetable'**
+  String get sessionDatePlacesAsTimetable;
+
+  /// Under the number of places of one date: how many are booked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No place is booked yet.} one{1 place is booked.} other{{count} places are booked.}}'**
+  String sessionDatePlacesBooked(int count);
+
+  /// In the form of one date, when its places are exactly those booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Every place is booked: nobody else can book, and whoever asks waits for a place.'**
+  String get sessionDatePlacesFull;
+
   /// #4352 practitioner engagements: the button that adds an engagement
   ///
   /// In en, this message translates to:
@@ -72037,6 +72085,96 @@ abstract class AppLocalizations {
   /// **'Way to join this class'**
   String get sessionJoinModeSession;
 
+  /// Choice to add somebody who does not give this class: they join as an organiser.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} as organiser'**
+  String sessionLeadersAsOrganiser(String name);
+
+  /// Button in the form of one date: it is led again by the people the timetable names.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the teachers and organisers of the timetable'**
+  String get sessionLeadersAsTimetable;
+
+  /// the end of a list of names: the names before and the last one
+  ///
+  /// In en, this message translates to:
+  /// **'{before} and {last}'**
+  String sessionLeadersLast(String before, String last);
+
+  /// as sessionLeadersLast, before a name that begins with the sound of i (Inès): Spanish says "e" and not "y"; the other languages say the same
+  ///
+  /// In en, this message translates to:
+  /// **'{before} and {last}'**
+  String sessionLeadersLastBeforeI(String before, String last);
+
+  /// Under the first name of the list: this teacher leads the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads the class'**
+  String get sessionLeadersLead;
+
+  /// Button: this person one place further down in the list of who leads the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} down'**
+  String sessionLeadersMoveDown(String name);
+
+  /// Button: this person one place further up in the list of who leads the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} up'**
+  String sessionLeadersMoveUp(String name);
+
+  /// one of several people who lead a class, with their role: an organiser
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, organiser'**
+  String sessionLeadersNameOrganiser(String name);
+
+  /// one of several people who lead a class, with their role: a teacher
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, teacher'**
+  String sessionLeadersNameTeacher(String name);
+
+  /// a list of names that goes on: the names before and the next one, with another still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{before}, {next}'**
+  String sessionLeadersNext(String before, String next);
+
+  /// The role of somebody who helps to run a class without teaching it.
+  ///
+  /// In en, this message translates to:
+  /// **'Organiser'**
+  String get sessionLeadersOrganiser;
+
+  /// Button: this person no longer leads the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {name} out'**
+  String sessionLeadersTakeOut(String name);
+
+  /// The role of somebody who teaches a class.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get sessionLeadersTeacher;
+
+  /// Title of the list of people who lead a class, in the timetable's form and in the form of one date.
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers and organisers'**
+  String get sessionLeadersTitle;
+
+  /// who a class is with, on its card; names is one name or a list already joined
+  ///
+  /// In en, this message translates to:
+  /// **'with {names}'**
+  String sessionLeadersWith(String names);
+
   /// the reservation a notice leads to is not there any more
   ///
   /// In en, this message translates to:
@@ -72289,6 +72427,12 @@ abstract class AppLocalizations {
   /// **'Changed: {service}, {day} {time}'**
   String sessionPlannerChangeEntry(String service, String day, String time);
 
+  /// A planned change in the planner's draft: one date of a class is led by other people.
+  ///
+  /// In en, this message translates to:
+  /// **'{service} of {date}: other teachers or organisers'**
+  String sessionPlannerChangeLeaders(String service, String date);
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
@@ -72305,6 +72449,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New: {service}, {day} {time}'**
   String sessionPlannerChangeNew(String service, String day, String time);
+
+  /// a planned change of the places of one date
+  ///
+  /// In en, this message translates to:
+  /// **'{service} on {date}: {count, plural, one{one place} other{{count} places}}'**
+  String sessionPlannerChangePlaces(String service, String date, int count);
 
   /// #3636 the week planner at the desk: its draft and its publication
   ///
@@ -91512,6 +91662,102 @@ abstract class AppLocalizations {
   /// **'Make this template readable by: {audience}?'**
   String templateWidenTitle(String audience);
 
+  /// A decision on one's own on the test side; action is the button's word (Approve, Release)
+  ///
+  /// In en, this message translates to:
+  /// **'{action} as the second person (test side)'**
+  String testSideAction(String action);
+
+  /// Button: the owner decides their own request on the test side
+  ///
+  /// In en, this message translates to:
+  /// **'Decide as the second person (test side)'**
+  String get testSideDecide;
+
+  /// Mark beside a decision in the history of a document
+  ///
+  /// In en, this message translates to:
+  /// **'decided alone on the test side'**
+  String get testSideDecidedAlone;
+
+  /// Line of the event of a decision taken alone on the test side (amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} decided alone on the test side: {what} · {amount}'**
+  String testSideEventSoleDecision(String actor, String what, String amount);
+
+  /// The same line without an amount
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} decided alone on the test side: {what}'**
+  String testSideEventSoleDecisionPlain(String actor, String what);
+
+  /// Heading of the decisions taken alone on a document of the test side
+  ///
+  /// In en, this message translates to:
+  /// **'Decided alone'**
+  String get testSideHistoryTitle;
+
+  /// Third line
+  ///
+  /// In en, this message translates to:
+  /// **'No customers, no suppliers and nobody without an account'**
+  String get testSideHoldsNobodyElse;
+
+  /// Second line
+  ///
+  /// In en, this message translates to:
+  /// **'The same people with an account, under their real names'**
+  String get testSideHoldsPeople;
+
+  /// First line
+  ///
+  /// In en, this message translates to:
+  /// **'The setup as it was on the day this side was made, with the payment details printed on invoices'**
+  String get testSideHoldsSetup;
+
+  /// Heading of what the test side of a business holds
+  ///
+  /// In en, this message translates to:
+  /// **'What the test side holds'**
+  String get testSideHoldsTitle;
+
+  /// Switch: filming mode of the test side
+  ///
+  /// In en, this message translates to:
+  /// **'Show invented names here'**
+  String get testSideInventedNames;
+
+  /// Shown when switching the invented names of the test side failed; the switch goes back.
+  ///
+  /// In en, this message translates to:
+  /// **'The names could not be switched. Try again.'**
+  String get testSideInventedNamesFailed;
+
+  /// Below that switch
+  ///
+  /// In en, this message translates to:
+  /// **'Filming mode of the test side: names, addresses and photos on the screen are invented. Nothing stored changes.'**
+  String get testSideInventedNamesHint;
+
+  /// Who would take the decision on the live side; who is one or more names
+  ///
+  /// In en, this message translates to:
+  /// **'On the live side another person decides: {who}'**
+  String testSideLiveDecides(String who);
+
+  /// One mail from the test side; name is the customer or supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Test side: this goes to you, not to {name}.'**
+  String testSideMailToYou(String name);
+
+  /// Several mails from the test side in one press
+  ///
+  /// In en, this message translates to:
+  /// **'Test side: these e-mails go to you, not to the customers.'**
+  String get testSideMailsToYou;
+
   /// Theme option forcing the dark appearance
   ///
   /// In en, this message translates to:
@@ -99269,6 +99515,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Withdrawal notices'**
   String get withdrawalsTitle;
+
+  /// Button: opens the list of these people
+  ///
+  /// In en, this message translates to:
+  /// **'Invite them'**
+  String get withoutAccountInvite;
+
+  /// People of a business who have no account
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person has no account and gets no messages here.} other{{count} people have no account and get no messages here.}}'**
+  String withoutAccountLine(int count);
+
+  /// Button: opens the person's own mail program with the addresses as blind copies
+  ///
+  /// In en, this message translates to:
+  /// **'Write an e-mail'**
+  String get withoutAccountMail;
+
+  /// Shown instead of an e-mail when none of these people has an address
+  ///
+  /// In en, this message translates to:
+  /// **'None of these people has an e-mail address on file.'**
+  String get withoutAccountNoAddress;
 
   /// Shown as a button or chip label in wizard scaffold (core).
   ///

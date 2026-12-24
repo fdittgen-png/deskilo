@@ -85,10 +85,12 @@ class PurchaseDecisionSection extends ConsumerWidget {
     final state = read.requireValue;
     final l10n = context.l10n;
     final waits = _open && !state.canApprove;
+    final live = liveDecisionText(l10n, state.rule, state.live, filming: ref.watch(recordingPrivacyProvider));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _bar(state),
+        if (live != null) Text(live, key: const ValueKey('purchase-live-decides')),
         if (waits)
           Text(
             decisionWaitingText(l10n, state.waits, filming: ref.watch(recordingPrivacyProvider)),
@@ -117,7 +119,7 @@ class PurchaseDecisionSection extends ConsumerWidget {
   );
 }
 
-/// The decisions somebody took on the document as the only person who could.
+/// The decisions somebody took alone on the document: as the only person who could, or on the test side.
 @visibleForTesting
 class PurchaseSoleHistory extends ConsumerWidget {
   const PurchaseSoleHistory({required this.history, super.key});
@@ -134,7 +136,11 @@ class PurchaseSoleHistory extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: AppSpacing.sm),
-        Text(l10n.decideHistoryTitle, style: Theme.of(context).textTheme.titleSmall),
+        Text(
+          // on the test side somebody else could have decided: the heading says only what is true of every line
+          history.any((h) => h.testSide) ? l10n.testSideHistoryTitle : l10n.decideHistoryTitle,
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
         for (final h in history)
           ListTile(
             key: ValueKey('purchase-sole-${h.id}'),
@@ -150,6 +156,7 @@ class PurchaseSoleHistory extends ConsumerWidget {
               [
                 if (h.who.isNotEmpty) decisionPeople(l10n, (who: [h.who], more: 0), filming: filming),
                 if (h.at case final at?) format.dates(DateShape.date).format(businessDayOf(calendar, at)),
+                if (h.testSide) l10n.testSideDecidedAlone,
               ].join(' · '),
             ),
           ),

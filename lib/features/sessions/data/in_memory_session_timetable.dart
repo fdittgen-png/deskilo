@@ -11,10 +11,15 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
+import '../../../core/settings/setting_defaults.g.dart';
 import '../domain/session_change_set.dart';
+import '../domain/session_leader_refusal.dart';
+import '../domain/session_leaders.dart';
+import '../domain/session_resources.dart' show SessionPractitioner;
 import '../domain/session_timetable.dart';
 import '../domain/timetable_course.dart';
 import 'in_memory_timetable_course.dart';
+import 'in_memory_timetable_leaders.dart';
 
 class InMemorySessionTimetable implements SessionTimetableRepository {
   /// [today] is the business's day the sessions are made from; [location] its zone; [entries] those each business starts
@@ -40,6 +45,15 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
 
   /// Told of every course set up or changed with its entry, so that who books it finds it as it is now.
   Future<void> Function(String workspaceId, TimetableEntry entry)? onCourseSaved;
+
+  /// The practitioners of a business, whom its classes may be led by; null asks nothing of them.
+  Future<List<SessionPractitioner>> Function(String workspaceId)? practitioners;
+
+  /// The most people who may lead one class of a business.
+  int Function(String workspaceId) maxLeaders = (_) => SettingDefaults.sessionsMaxLeaders;
+
+  /// How many places of a booked date are taken; null counts one.
+  int Function(String entryId, DateTime date)? placesBooked;
 
   final DateTime Function() today;
   final tz.Location Function() location;
@@ -86,6 +100,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     required TimetableEntry? before,
     required TimetableEntry? held,
     required TimetableCourse? course,
+    required List<SessionLeader> leaders,
   }) => TimetableEntry(
     id: id,
     serviceId: draft.serviceId,
@@ -105,7 +120,37 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     revision: (before?.revision ?? 0) + 1,
     copiedFrom: before == null ? draft.copiedFrom : before.copiedFrom,
     course: course,
+    leaders: leaders,
   );
+
+  /// Who leads the entry [draft] makes of [before]: those it names, or the practitioner before the others who were there.
+  Future<List<SessionLeader>> _leadersOf(String workspaceId, TimetableEntryDraft draft, TimetableEntry? before) async =>
+      judgedLeaders(
+        draft.leaders ??
+            (before == null ? const <SessionLeader>[] : leadersOfEntry(before)).ledBy(draft.practitionerId),
+        practitioners: draft.leaders == null && (before?.leaders.length ?? 0) < 2 ? null : await practitioners?.call(workspaceId),
+        serviceId: draft.serviceId,
+        max: maxLeaders(workspaceId),
+        lead: draft.practitionerId,
+      );
+
+  @override
+  Future<EntryLeaders?> leadersOf(String workspaceId, String entryId, {DateTime? on}) async {
+    final entry = (_entries[workspaceId] ?? const <TimetableEntry>[]).where((e) => e.id == entryId).firstOrNull;
+    if (entry == null) {
+      throw const PostgrestException(message: 'no such timetable entry', code: DkCode.dko01, details: 'entry_unknown');
+    }
+    return EntryLeaders(
+      leaders: leadersOfEntry(entry),
+      capacity: entry.capacity,
+      maxLeaders: maxLeaders(workspaceId),
+      date: on == null ? null : dateLeadersOf(entry, _dates[entryId]?[on], booked: _placesTaken(entryId, on)),
+    );
+  }
+
+  /// How many places of [date] are taken.
+  int _placesTaken(String entryId, DateTime date) =>
+      (booked[entryId] ?? const <DateTime>{}).contains(date) ? placesBooked?.call(entryId, date) ?? 1 : 0;
 
   @override
   Future<TimetableSaved> saveEntry(
@@ -145,7 +190,8 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       booked: held == null ? 0 : (booked[held.id] ?? const <DateTime>{}).length,
     );
     final entryId = before?.id ?? '$workspaceId-entry-${_next++}';
-    final entry = _entryOf(draft, id: entryId, before: before, held: held, course: course);
+    final leaders = await _leadersOf(workspaceId, draft, before);
+    final entry = _entryOf(draft, id: entryId, before: before, held: held, course: course, leaders: leaders);
     if (at >= 0) {
       all[at] = entry;
     } else {
@@ -233,10 +279,24 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       throw const PostgrestException(message: 'the entry has no session that day', code: DkCode.dko01, details: 'not_a_recurrence');
     }
     final dates = _dates.putIfAbsent(entryId, () => {});
-    if (change == null) {
+    final kept = change == null ? null : dateChangeKept(change, dates[recurrenceDate]);
+    if (change?.own?.leaders case final given?) {
+      judgedLeaders(
+        given,
+        practitioners: await practitioners?.call(workspaceId),
+        serviceId: entry.serviceId,
+        max: maxLeaders(workspaceId),
+      );
+    }
+    // the places of a date are never fewer than those taken; a date called off has none
+    final taken = _placesTaken(entryId, recurrenceDate);
+    if (kept is! DateCancelled && (kept?.own?.capacity ?? entry.capacity) < taken) {
+      throw leaderRefused(SessionLeaderRefusal(SessionLeaderRefusalReason.placesBooked, taken));
+    }
+    if (kept == null) {
       dates.remove(recurrenceDate);
     } else {
-      dates[recurrenceDate] = change;
+      dates[recurrenceDate] = kept;
     }
     all[at] = _withRevision(entry, entry.revision + 1);
     return entry.revision + 1;
@@ -262,4 +322,5 @@ TimetableEntry _withRevision(TimetableEntry e, int revision) => TimetableEntry(
   revision: revision,
   copiedFrom: e.copiedFrom,
   course: e.course,
+  leaders: e.leaders,
 );

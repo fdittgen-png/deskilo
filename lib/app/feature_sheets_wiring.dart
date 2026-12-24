@@ -35,6 +35,7 @@ import '../features/money/presentation/purchase_order_stock_seam.dart';
 import '../features/money/presentation/screens/tax_reference_screen.dart';
 import '../features/money/presentation/widgets/invoice_template_sheet.dart';
 import '../features/money/presentation/widgets/money_settings_rows.dart';
+import '../features/money/providers/agreed_articles_provider.dart' show agreedArticleSaverProvider;
 import '../features/money/providers/billing_customer_names.dart';
 import '../features/money/providers/book_profile_providers.dart' show holdRetentionPoliciesProvider;
 import '../features/money/providers/customer_order_providers.dart' show orderProjectChoicesProvider;
@@ -51,6 +52,7 @@ import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/plan/providers/floor_plan_providers.dart' show levelsProvider;
 import '../features/profile/providers/profile_providers.dart' show retentionPoliciesProvider;
 import '../features/projects/providers/project_providers.dart' show projectBookProvider;
+import '../features/stock/application/save_agreed_article.dart';
 import '../features/stock/domain/group_unit_defaults.dart';
 import '../features/stock/domain/stock_config.dart' show ItemUnitsChange, OwnUnit, StockItemConfig, StockUnitDraft, UnitChange, stockAddressJoint;
 import '../features/stock/domain/unit_conversions.dart';
@@ -270,6 +272,11 @@ final List<Override> featureSheetsFromApp = [
       orderMultiple: t.orderMultiple,
       leadDays: t.leadDays,
     );
+  }),
+  // A price agreed on an order is written to the supplier's article, by who may change the stock (money never imports it).
+  agreedArticleSaverProvider.overrideWith((ref) {
+    if (!ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock)) return null;
+    return (workspaceId, article, requestId) => saveAgreedArticle(ref.read(stockConfigCommandsProvider), workspaceId, article, requestId);
   }),
   // #4495 — the places a setting may name, each with its full path as site › place (the workspace feature never imports the stock).
   settingPlacesProvider.overrideWith((ref, workspaceId) async {

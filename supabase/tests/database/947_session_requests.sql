@@ -8,7 +8,7 @@
 -- given again for the same request id and read back by session_request_outcome; each decision is audited once and
 -- told to the person once. With the feature off every class is booked directly. Rolled back.
 begin;
-select plan(47);
+select plan(50);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009471' || lpad(n::text, 4, '0'))::uuid;
@@ -73,9 +73,9 @@ grant execute on all functions in schema pg_temp to authenticated;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'join9471-' || n || '@example.test',
        '', now(), now(), now() from generate_series(1, 7) n;
-insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
-  (pg_temp.u(101), 'Studio Requests', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
-   '{"services": true, "sessions": true, "sessionNotices": true, "sessionRequests": true}', '{"member": ["makeReservations"]}');
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags, role_permissions) values
+  (pg_temp.u(101), 'Studio Requests', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'prod',
+   '{"services": true, "sessions": true, "sessionNotices": true, "sessionRequests": true}', '{"member": ["makeReservations", "accessProd"]}');
 -- 201 the owner (books for anyone); 202 Bea, 203 Carl, 204 Dina book for themselves; 206 Ana and 207 Ben teach
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n = 1, 'active', '2026-01-01'
@@ -216,6 +216,20 @@ select is(pg_temp.run_as(4, format('select (select count(*) from jsonb_array_ele
 update public.workspaces set feature_flags = feature_flags || '{"sessionRequests": false}' where id = pg_temp.u(101);
 select is(pg_temp.f(pg_temp.send(3, 9070, 712, 203), 'x'), 'ERR DKN01', 'with the feature off no request is sent');
 select ok(pg_temp.book(3, 9071, 712, 203) like '{%', 'and the class is booked directly');
+
+-- ── on the test side the owner answers their own ──────────────────────────────────────────────────────────────────
+update public.workspaces set environment = 'dev', feature_flags = feature_flags || '{"sessions": true, "sessionRequests": true}' where id = pg_temp.u(101);
+select is(pg_temp.f(pg_temp.decide(1, 9098, pg_temp.jr(201, 716), true), 'x'), 'DKO08 own_request',
+  'a business that was live keeps asking its second person after the switch to test');
+-- the business of this file is a live one: without the day it went live it is a side that only ever was a test side
+alter table public.workspaces disable trigger workspaces_keep_live_since;
+update public.workspaces set live_since = null where id = pg_temp.u(101);
+alter table public.workspaces enable trigger workspaces_keep_live_since;
+select is(pg_temp.f(pg_temp.decide(1, 9099, pg_temp.jr(201, 716), true), 'state'), 'accepted',
+  'the owner accepts their own request where the business only ever practised');
+select is((select e.payload ->> 'what' || ' ' || (e.payload ->> 'test_side') from public.events e
+            where e.workspace_id = pg_temp.u(101) and e.type = 'sole_decision'), 'request_accepted true',
+  'and the history says that it was decided alone on the test side');
 
 select * from finish();
 rollback;

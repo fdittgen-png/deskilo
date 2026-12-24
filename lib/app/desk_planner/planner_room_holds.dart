@@ -191,7 +191,8 @@ _Planned? _givenBy(PlanChange change, Map<String, TimetableEntry> entries, Works
           on(date, startMinute, entry, room: roomId, practitioner: practitionerId),
         DateRestaffed(:final roomId, :final practitionerId) =>
           on(recurrenceDate, entry.startMinute, entry, room: roomId, practitioner: practitionerId),
-        DateCancelled() || null => null,
+        // more or fewer places need no other room
+        DateCancelled() || DatePlacesSet() || null => null,
       };
   }
 }

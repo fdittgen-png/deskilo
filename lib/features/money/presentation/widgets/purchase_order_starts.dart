@@ -16,18 +16,32 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/purchase_order.dart';
 import '../../domain/purchase_order_proposals.dart';
+import '../../domain/service_item.dart';
 import '../../domain/supplier_contact.dart';
 import '../../domain/supplier_item_terms.dart';
 import '../../providers/item_rates_provider.dart';
 import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
+import '../../providers/supplier_billed_provider.dart';
 import '../../providers/supplier_item_terms_provider.dart';
+import '../../providers/supplier_providers.dart' show supplierCountryProvider;
 import '../screens/money_view_data.dart';
 import 'supplier_order_defaults.dart';
 
 /// What a line was started from.
 class LineStart {
-  const LineStart({this.price, this.lead, this.elsewhere, this.description, this.vatDecided = false});
+  const LineStart({
+    this.price,
+    this.lead,
+    this.elsewhere,
+    this.description,
+    this.vatDecided = false,
+    this.vatProposed,
+    this.article,
+    this.articleRead = false,
+    this.remembers = true,
+    this.describes,
+  });
 
   static const none = LineStart();
 
@@ -47,10 +61,70 @@ class LineStart {
   /// #5226 -- whether the line's VAT was decided: a rate, or "No VAT" picked on purpose (a stored line's is).
   final bool vatDecided;
 
-  LineStart decided({String? description}) =>
-      LineStart(price: price, lead: lead, elsewhere: elsewhere, description: description ?? this.description, vatDecided: true);
+  /// The id of the rate the line was proposed, while it is still the one it holds: another item or supplier replaces it; a rate
+  /// the person picked is kept.
+  final String? vatProposed;
 
-  LineStart described(String? text) => LineStart(price: price, lead: lead, elsewhere: elsewhere, description: text, vatDecided: vatDecided);
+  /// What the supplier's article said when the line was started; null where there is none, or none was read ([articleRead]).
+  final SupplierItemTerms? article;
+
+  /// Whether the article of the line's item was asked for: only then can the line differ from it.
+  final bool articleRead;
+
+  /// Whether what is new on the line is to be remembered for the supplier.
+  final bool remembers;
+
+  /// Whether the person opened the description of a line that names an item, or closed it; null while they did neither.
+  final bool? describes;
+
+  /// The line after the person picked a rate, or "No VAT".
+  LineStart decided() => _with(vatDecided: true, vatProposed: null);
+
+  /// The line under the proposed rate [rateId]; null leaves it undecided.
+  LineStart proposedVat(String? rateId) => _with(vatDecided: rateId != null, vatProposed: rateId);
+
+  /// The line whose description was given as [text] from its item.
+  LineStart described(String? text) => LineStart(
+    price: price,
+    lead: lead,
+    elsewhere: elsewhere,
+    description: text,
+    vatDecided: vatDecided,
+    vatProposed: vatProposed,
+    article: article,
+    articleRead: articleRead,
+    remembers: remembers,
+    describes: describes,
+  );
+
+  /// The line whose supplier's article was read as [terms].
+  LineStart ofArticle(SupplierItemTerms? terms) => _with(vatDecided: vatDecided, vatProposed: vatProposed, article: () => terms);
+
+  /// The line whose new price is to be remembered for the supplier, or not.
+  LineStart remembering({required bool on}) => _with(vatDecided: vatDecided, vatProposed: vatProposed, remembers: on);
+
+  /// The line with its description open, or closed.
+  LineStart describing({required bool open}) => _with(vatDecided: vatDecided, vatProposed: vatProposed, describes: open);
+
+  /// The same start with other parts.
+  LineStart _with({
+    required bool vatDecided,
+    required String? vatProposed,
+    SupplierItemTerms? Function()? article,
+    bool? remembers,
+    bool? describes,
+  }) => LineStart(
+    price: price,
+    lead: lead,
+    elsewhere: elsewhere,
+    description: description,
+    vatDecided: vatDecided,
+    vatProposed: vatProposed,
+    article: article == null ? this.article : article(),
+    articleRead: article != null || articleRead,
+    remembers: remembers ?? this.remembers,
+    describes: describes ?? this.describes,
+  );
 }
 
 /// What each line of a form was started from, parallel to its items; and the expected day, while it is still the one proposed.
@@ -225,12 +299,23 @@ void _startLine(OrderStartScope scope, int i, SupplierItemTerms? terms, Supplier
   final text = cents == null ? null : amountInputText(cents, currency: currency, locale: locale);
   if (text != null) price.text = text;
   final kept = starts[i].price == price.text ? starts[i].price : null;
-  starts[i] = LineStart(price: text ?? kept, lead: proposal.leadDays, elsewhere: proposal.elsewhere, description: starts[i].description, vatDecided: starts[i].vatDecided);
+  starts[i] = LineStart(
+    price: text ?? kept,
+    lead: proposal.leadDays,
+    elsewhere: proposal.elsewhere,
+    description: starts[i].description,
+    vatDecided: starts[i].vatDecided,
+    vatProposed: starts[i].vatProposed,
+    article: terms,
+    articleRead: scope.itemIds[i] != null,
+    remembers: starts[i].remembers,
+    describes: starts[i].describes,
+  );
 }
 
-/// What a line that names an item starts with besides the supplier's article (#4479): the unit the supplier sells it in, else its default
-/// purchase unit, unless a unit the item converts from is already chosen; and the purchase rate the item is under, its own else its group's.
-Future<({String? unit, VatRate? rate})> lineStartOf(
+/// The unit a line that names an item starts in: the one the supplier sells it in, else its default purchase unit; null where a unit the
+/// item converts from is already chosen.
+Future<String?> startUnitOf(
   ProviderContainer container, {
   required String workspaceId,
   required String? supplierId,
@@ -238,9 +323,37 @@ Future<({String? unit, VatRate? rate})> lineStartOf(
   required String Function() unitNow,
 }) async {
   final found = await readLineUnitOffer(container, workspaceId: workspaceId, itemId: itemId, supplierId: supplierId, use: LineUnitUse.buy);
-  final rateId = (await container.read(itemRatesInForceProvider(workspaceId).future))[itemId]?.purchase;
   final start = found.startUnit;
   final chosen = unitNow();
   final keeps = start == null || (chosen.isNotEmpty && found.units.any((u) => u.code == chosen));
-  return (unit: keeps ? null : start, rate: container.read(vatRatesProvider).value?.where((r) => r.id == rateId && r.active).firstOrNull);
+  return keeps ? null : start;
+}
+
+/// The VAT rate a line that names [item] is proposed (see [proposeVatRate]); null where nothing says one, or what says it cannot be read.
+Future<VatRate?> lineVatOf(
+  ProviderContainer container, {
+  required String workspaceId,
+  required String homeCountry,
+  required String? supplierId,
+  required ServiceItem item,
+}) async {
+  try {
+    final group = (await container.read(itemRatesInForceProvider(workspaceId).future))[item.id]?.purchase;
+    final country = supplierId == null ? '' : await container.read(supplierCountryProvider((workspaceId: workspaceId, supplierId: supplierId)).future);
+    VatRate? propose([double? billed]) => proposeVatRate(
+      rates: container.read(vatRatesProvider).value ?? const [], // empty-ok: without the rates none is proposed
+      place: SupplierPlace.of(supplier: country, business: homeCountry),
+      groupRateId: group,
+      itemRateId: item.vatRateId,
+      lastBillPercent: billed,
+    );
+    final known = propose();
+    if (known != null || supplierId == null) return known;
+    // the bills are read only where nothing nearer says a rate
+    final billed = await container.read(supplierBilledProvider((workspaceId: workspaceId, supplierId: supplierId)).future);
+    return propose(billed.vatPercentOf(item.id));
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('money', 'the VAT rate of an order line was not proposed', error: e, stackTrace: st);
+    return null; // the person picks it
+  }
 }

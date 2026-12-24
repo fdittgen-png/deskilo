@@ -46,6 +46,16 @@ export async function openMailRequest<T>(
   return { authorization, parsed: parsed as T };
 }
 
+/** The subject a mail leaves with. The database says whether the address of
+ * the customer or the supplier was replaced by the sender's own, because the
+ * business is a test side; the word before the subject is put here, so it
+ * stands there whichever version of the app wrote the subject. */
+export function subjectOf(attempt: unknown, subject: string): string {
+  const replaced = typeof attempt === "object" && attempt !== null &&
+    (attempt as Record<string, unknown>).recipient_replaced === true;
+  return replaced ? `[Test] ${subject}` : subject;
+}
+
 /** The outcome of one send as a sender's `finish_*` records it. */
 export function outcomeOf(result: OrderMailResult) {
   switch (result.kind) {

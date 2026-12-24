@@ -11,10 +11,10 @@ insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_co
 select ('00000000-0000-4000-8000-000000544'||s)::uuid,'00000000-0000-0000-0000-000000000000','authenticated','authenticated',s||'@billvat.test','',now(),now(),now()
   from unnest(array['0a1','0a2','0a3','0a4']) s;
 insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,feature_flags,invoice_legal,vat_regime) values
- ('00000000-0000-4000-8000-0000005440b1','Numa','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000005440a1','dev',
+ ('00000000-0000-4000-8000-0000005440b1','Numa','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000005440a1','prod',
   '{"moneyTab":true,"invoicing":true,"accountingBook":true,"purchases":true,"supplyExpenses":true,"inputVat":true,"vatManagement":true,"vatDeclarations":true,"foreignCurrencyPurchases":true}',
   '{"vat_tax_point":"invoice","vat_exigibility":"invoice"}','vat_registered'),
- ('00000000-0000-4000-8000-0000005440b2','Other','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000005440a4','dev','{"moneyTab":true,"purchases":true}','{}','vat_registered');
+ ('00000000-0000-4000-8000-0000005440b2','Other','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000005440a4','prod','{"moneyTab":true,"purchases":true}','{}','vat_registered');
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin,status) values
  ('00000000-0000-4000-8000-0000005440c1','00000000-0000-4000-8000-0000005440b1','00000000-0000-4000-8000-0000005440a1',true,true,'active'),
  ('00000000-0000-4000-8000-0000005440c2','00000000-0000-4000-8000-0000005440b1','00000000-0000-4000-8000-0000005440a2',false,false,'active'),
