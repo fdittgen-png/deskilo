@@ -5,6 +5,8 @@
 // applied on top, as the kind sheet applies it. Its goods ledger mirrors the reference business's (the
 // same four items, the same places and movements), kept in the Demo's own memory under this business.
 import '../data/business_kind_repository.dart';
+import '../data/demo_customers_domain.dart';
+import '../data/fake_billing_customers.dart';
 import '../data/workspace_repository.dart';
 import '../demo_persona.dart';
 import '../demo_space_ids.dart';
@@ -28,10 +30,32 @@ DemoBusinessRow demoShopSpace() => demoBusinessRow((
   registered: (vatRegime: 'vat_registered', legalId: '81234567800027'),
 ), demoKindProfile('shop'));
 
-/// Bruno owns the business; a regular customer with no account is its other member.
+/// Bruno owns the business; a regular customer and a business it sells to, both with no account, are its other members.
 void seedShopPeople(FakeWorkspaceRepository space) => seedDemoBusinessPeople(
   space,
   demoShopSpaceId,
   DemoPersona.member.person,
-  const [('marche-customer-faure', 'Marie Faure')],
+  const [('marche-customer-faure', 'Marie Faure'), (demoMarketAtelierId, 'Atelier du Marché')],
 );
+
+/// The shop's customer that is the Demo's reference business.
+const demoMarketAtelierId = 'marche-customer-atelier';
+
+/// The shop's one customer who is a business: the reference business buys its groceries there.
+FakeBillingCustomerRepository seedShopBillingCustomers() => FakeBillingCustomerRepository()
+  ..seed(
+    demoShopSpaceId,
+    const BillingParty(
+      subjectId: demoMarketAtelierId,
+      revision: 1,
+      capacity: 'business',
+      draft: BillingPartyDraft(
+        company: 'Atelier du Marché',
+        street: '4 place du Marché',
+        postalCode: '34120',
+        city: 'Pézenas',
+        countryCode: 'FR',
+        legalId: '81234567800017',
+      ),
+    ),
+  );

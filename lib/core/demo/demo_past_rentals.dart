@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The bookings of the Demo's own rentals, and the two rentals that are over and on no invoice, so that its invoicing page has
-// a customer to invoice on whatever day it is opened.
+// The bookings of the Demo's own rentals; the two rentals that are over and on no invoice, so that its invoicing page has
+// a customer to invoice on whatever day it is opened; and what its linked customer rents, which that business reads.
 import 'package:timezone/timezone.dart' as tz;
 
 import 'data/demo_rentals_domain.dart';
@@ -44,35 +44,87 @@ void layPastRentals(
   required String customerId,
   required tz.Location location,
 }) {
-  final today = tz.TZDateTime.from(fixture.seededAt, location);
-  final place = (kind: RentalPlaceKind.seat, id: DemoSpace.studioSeats.last);
   for (final daysAgo in [5, 2]) {
-    final start = tz.TZDateTime(location, today.year, today.month, today.day - daysAgo, 7).toUtc();
-    final end = start.add(const Duration(hours: 2));
-    final id = 'demo-rental-past-$daysAgo';
-    layRentalBooking(fixture, id, place, customerId: customerId, held: (startsAt: start, endsAt: end), over: true);
-    rentals.charge(
-      demoFirstSpaceId,
-      (
-        requestId: id,
-        customerId: customerId,
-        place: place,
-        startsAt: start,
-        endsAt: null,
-        unit: PriceUnit.hour,
-        units: 2,
-      ),
-      id,
-      end,
-      RentalQuote(
-        lineId: 'demo-line-past',
-        owner: place,
-        unit: PriceUnit.hour,
-        mode: PriceLineMode.perUnit,
-        units: 2,
-        unitPriceMinor: 600,
-        amountMinor: 1200,
-      ),
+    _layMorning(
+      fixture,
+      rentals,
+      'demo-rental-past-$daysAgo',
+      customerId: customerId,
+      location: location,
+      inDays: -daysAgo,
+      over: true,
     );
   }
+}
+
+/// Lays down what the linked customer [customerId] rents of the last studio seat: a morning three days ago for which
+/// nothing was charged, and one in two weeks at €6 an hour.
+void layLinkedCustomerRentals(
+  DemoFixture fixture,
+  FakeRentalSeriesRepository rentals, {
+  required String customerId,
+  required tz.Location location,
+}) {
+  _layMorning(
+    fixture,
+    rentals,
+    'demo-rental-linked-free',
+    customerId: customerId,
+    location: location,
+    inDays: -3,
+    over: true,
+    charged: false,
+  );
+  _layMorning(
+    fixture,
+    rentals,
+    'demo-rental-linked',
+    customerId: customerId,
+    location: location,
+    inDays: 14,
+    over: false,
+  );
+}
+
+/// Books the last studio seat for [customerId] from 7:00 to 9:00, [inDays] days from the Demo's today, under [id]; with
+/// its charge of two hours at €6 when it is [charged].
+void _layMorning(
+  DemoFixture fixture,
+  FakeRentalSeriesRepository rentals,
+  String id, {
+  required String customerId,
+  required tz.Location location,
+  required int inDays,
+  required bool over,
+  bool charged = true,
+}) {
+  final today = tz.TZDateTime.from(fixture.seededAt, location);
+  final place = (kind: RentalPlaceKind.seat, id: DemoSpace.studioSeats.last);
+  final start = tz.TZDateTime(location, today.year, today.month, today.day + inDays, 7).toUtc();
+  final end = start.add(const Duration(hours: 2));
+  layRentalBooking(fixture, id, place, customerId: customerId, held: (startsAt: start, endsAt: end), over: over);
+  if (!charged) return;
+  rentals.charge(
+    demoFirstSpaceId,
+    (
+      requestId: id,
+      customerId: customerId,
+      place: place,
+      startsAt: start,
+      endsAt: null,
+      unit: PriceUnit.hour,
+      units: 2,
+    ),
+    id,
+    end,
+    RentalQuote(
+      lineId: 'demo-line-past',
+      owner: place,
+      unit: PriceUnit.hour,
+      mode: PriceLineMode.perUnit,
+      units: 2,
+      unitPriceMinor: 600,
+      amountMinor: 1200,
+    ),
+  );
 }

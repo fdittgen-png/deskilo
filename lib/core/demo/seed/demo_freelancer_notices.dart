@@ -30,10 +30,18 @@ WorkspaceEvent demoDeclaredPayment(String id, String customer, DateTime day, {re
 );
 
 /// A link asked of a business tells it in the inbox: its owner the actor and the subject, as the server tells it.
-/// The Demo's only business that can be asked with an owner to tell is the practice.
-void demoTellLinkAsked(DemoFixture fixture, String targetWorkspaceId, String noticeId, String linkId, String type) {
-  if (targetWorkspaceId != demoPracticeSpaceId) return;
-  _tell(fixture, targetWorkspaceId, demoCast.first.memberId, noticeId, type, {'link': linkId});
+/// The Demo's businesses that can be asked with an owner to tell are the two of Ada: the reference business and the
+/// practice. [at] is when it was asked, the Demo's now without it.
+void demoTellLinkAsked(
+  DemoFixture fixture,
+  String targetWorkspaceId,
+  String noticeId,
+  String linkId,
+  String type, {
+  DateTime? at,
+}) {
+  if (targetWorkspaceId != demoPracticeSpaceId && targetWorkspaceId != demoFirstSpaceId) return;
+  _tell(fixture, targetWorkspaceId, demoCast.first.memberId, noticeId, type, {'link': linkId}, at: at);
 }
 
 /// One notice in the business that asked, ended when it is written: an answer, no task. A seeded link names nobody to
@@ -63,8 +71,9 @@ void _tell(
   String memberId,
   String id,
   String type,
-  Map<String, Object?> payload,
-) => fixture.events.events.add(
+  Map<String, Object?> payload, {
+  DateTime? at,
+}) => fixture.events.events.add(
   WorkspaceEvent(
     id: id,
     workspaceId: workspaceId,
@@ -74,6 +83,6 @@ void _tell(
     subjectMemberId: memberId,
     payload: payload,
     status: EventStatus.applied,
-    createdAt: fixture.seededAt,
+    createdAt: at ?? fixture.seededAt,
   ),
 );
