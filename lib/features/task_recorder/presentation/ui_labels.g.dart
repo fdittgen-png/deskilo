@@ -7035,6 +7035,7 @@ Map<String, _Getter> _part11() => {
   'purchaseReceiptSubmitted': (l) => l.purchaseReceiptSubmitted,
   'purchaseSettlementOnceApproved': (l) => l.purchaseSettlementOnceApproved,
   'purchaseSettlementPartly': (l) => l.purchaseSettlementPartly,
+  'purchasesApprovedHeld': (l) => l.purchasesApprovedHeld,
   'purchasesCreditApplied': (l) => l.purchasesCreditApplied,
   'purchasesDueDate': (l) => l.purchasesDueDate,
   'purchasesPayTitle': (l) => l.purchasesPayTitle,

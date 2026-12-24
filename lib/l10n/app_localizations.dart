@@ -62597,6 +62597,12 @@ abstract class AppLocalizations {
   /// **'Approved: it is now owed to the supplier'**
   String get purchasesApprovedDone;
 
+  /// The notice after approving a supplier bill that waits because it differs from the goods accepted for its order
+  ///
+  /// In en, this message translates to:
+  /// **'Approved. It is not to be paid yet: it differs from the goods accepted'**
+  String get purchasesApprovedHeld;
+
   /// #2574 purchase payables
   ///
   /// In en, this message translates to:

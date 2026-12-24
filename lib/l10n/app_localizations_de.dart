@@ -40640,6 +40640,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Genehmigt: Sie wird dem Lieferanten nun geschuldet';
 
   @override
+  String get purchasesApprovedHeld =>
+      'Genehmigt. Sie ist noch nicht zu zahlen: sie weicht von der angenommenen Ware ab';
+
+  @override
   String purchasesClaimApplied(String number) {
     return 'Auf Rechnung $number angewendet';
   }
