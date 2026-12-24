@@ -80,6 +80,7 @@ class MeWhoSeesMe extends ConsumerWidget {
                   VisibilityField.reachability => l10n.visibilityAskWrite,
                   _ => null,
                 },
+                note: field == VisibilityField.identity ? l10n.meAudienceAlways : null,
                 onEditAbout: field == VisibilityField.about
                     ? () => editing.editAbout(context, visibility)
                     : null,

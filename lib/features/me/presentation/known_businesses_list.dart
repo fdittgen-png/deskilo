@@ -16,7 +16,9 @@ import '../../../core/state/settled_value.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
 import '../domain/business_capacities.dart';
+import '../domain/personal_workspace_refs.dart';
 import '../providers/business_capacities_provider.dart';
+import '../providers/me_providers.dart';
 import 'business_capacity_words.dart';
 import 'kit/me_peek.dart';
 import 'kit/me_tokens.dart';
@@ -38,6 +40,12 @@ class KnownBusinessesList extends ConsumerWidget {
       AsyncLoading() => false,
       _ => true,
     };
+    // Said only while such a request is known: an unread list of references claims nothing about it.
+    final onTheWay =
+        ref.watch(personalWorkspaceRefsProvider).settled?.refs.any(
+          (r) => !r.hostedHere && r.status == RefStatus.pending,
+        ) ??
+        false;
     Widget note(String words, [String? key]) => Padding(
       padding: const EdgeInsets.only(top: MeSpace.s2),
       child: Text(
@@ -89,6 +97,7 @@ class KnownBusinessesList extends ConsumerWidget {
           note(l10n.meKnownGuests, 'known-businesses-guests'),
           if (elsewhere)
             note(l10n.meKnownElsewhere, 'known-businesses-elsewhere'),
+          if (onTheWay) note(l10n.meKnownOnTheWay, 'known-businesses-on-the-way'),
           note(l10n.meKnownTerms),
         ],
       ),

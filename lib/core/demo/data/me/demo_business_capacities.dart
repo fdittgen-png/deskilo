@@ -11,7 +11,9 @@ import '../../seed/demo_session_seed.dart' show demoEngagementDays;
 import 'demo_me_domain.dart';
 
 /// The businesses that know the persona of [fixture] now, by name, each with its capacities as the server orders them.
-List<KnowingBusiness> demoKnowingBusinesses(DemoFixture fixture) {
+///
+/// A business of [left] was left during the visit: its membership is over today, the other capacities stay.
+List<KnowingBusiness> demoKnowingBusinesses(DemoFixture fixture, {Set<String> left = const {}}) {
   final now = fixture.seededAt;
   final today = DateTime(now.year, now.month, now.day);
   final me = fixture.profiles.myUserId;
@@ -22,7 +24,7 @@ List<KnowingBusiness> demoKnowingBusinesses(DemoFixture fixture) {
 
   for (final m in [home.myMember, ...home.extraMyMemberships]) {
     if (m.userId != me || m.isKiosk) continue;
-    add(m.workspaceId, _membership(m, today));
+    add(m.workspaceId, _membership(m, today, left: left.contains(m.workspaceId)));
     for (final (:since, :until) in demoEngagementDays(m.workspaceId, m.id)) {
       add(m.workspaceId, _dated(BusinessCapacityKind.practitioner, since, until, today));
     }
@@ -43,13 +45,25 @@ List<KnowingBusiness> demoKnowingBusinesses(DemoFixture fixture) {
   return businesses..sort((a, b) => compareNames(a.name ?? '', b.name ?? ''));
 }
 
-/// The membership [m]: a request while it waits, ended once the member left.
-BusinessCapacity _membership(Member m, DateTime today) {
+/// The accesses to invoices the persona accepted and still holds, by business and then by the day they were accepted.
+List<BillingAccessSource> demoBillingSources(DemoFixture fixture) {
+  final held = [
+    for (final row in fixture.stores.home.billingAccess.acceptedBy(fixture.profiles.myUserId))
+      if (row.grant.revokedAt == null) row,
+  ];
+  return [
+    for (final (:workspaceId, :grant) in held) BillingAccessSource(grantId: grant.id, workspaceId: workspaceId),
+  ];
+}
+
+/// The membership [m]: a request while it waits, ended once the member left, today where they [left] in this visit.
+BusinessCapacity _membership(Member m, DateTime today, {required bool left}) {
   final joined = m.joinedAt;
   return BusinessCapacity(
     m.status == MemberStatus.pending ? BusinessCapacityKind.request : BusinessCapacityKind.member,
-    m.status == MemberStatus.exited ? BusinessCapacityState.ended : BusinessCapacityState.holds,
+    left || m.status == MemberStatus.exited ? BusinessCapacityState.ended : BusinessCapacityState.holds,
     since: joined == null ? null : DateTime(joined.year, joined.month, joined.day),
+    until: left ? today : null,
   );
 }
 

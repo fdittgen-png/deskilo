@@ -164,10 +164,14 @@ void main() {
       await tester.tap(_key('space-menu-r'));
       await tester.pumpAndSettle();
       expect(find.text('Server: own.example'), findsOneWidget);
+      // a fact above the entries: none of them, and a tap on it leaves the menu open
       expect(
-        tester.widget<PopupMenuItem<Object?>>(_key('space-menu-r-host')).enabled,
-        isFalse,
+        find.ancestor(of: _key('space-menu-r-host'), matching: find.byType(ListTile)),
+        findsNothing,
       );
+      await tester.tap(_key('space-menu-r-host'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(_key('space-menu-r-favorite'), findsOneWidget);
     });
   });
 }
