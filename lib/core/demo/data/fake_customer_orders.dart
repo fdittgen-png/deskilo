@@ -9,6 +9,7 @@
 // Atelier du Marché's telephone order is seeded beside the space's orders (demo_space_orders.dart).
 // #4623 -- an accepted quote becomes one order (fromQuote, [quoteOf]); a confirmed order is invoiced once, its quote
 // converted ([quoteInvoiced]); its lines in force are what the Demo delivers (linesInForce).
+import '../../../features/money/domain/order_closed_rest.dart';
 import '../../codes/dk_code.dart';
 import '../../failure/app_failure.dart';
 import '../../time/calendar_days.dart';
@@ -17,6 +18,7 @@ import 'demo_document_dates.dart';
 import 'demo_document_handover.dart';
 import 'demo_line_prices.dart';
 import 'demo_order_delivery.dart';
+import 'demo_order_rest.dart';
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_dates.dart';
 import 'fake_customer_order_rows.dart';
@@ -614,6 +616,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   Future<OrderSaved> amend(String workspaceId, String orderId) async {
     _check('amend', write: true);
     final o = _find(workspaceId, orderId);
+    if (o.closed != null) throw const OrderRefusal(OrderRefusalKind.restKept, missing: [RestRefusalWords.closed]);
     if (o.status != OrderStatus.confirmed || !o.revisions.last.confirmed) {
       throw const OrderRefusal(OrderRefusalKind.state);
     }
@@ -628,6 +631,28 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     o.revisions.add(next);
     _story.note(o.id, OrderEventKind.amended, revision: next.revision);
     return OrderSaved(orderId: o.id, revision: next.revision, version: next.version);
+  }
+
+  /// Closes the rest as the server does: a last confirmed revision holds what was delivered.
+  @override
+  Future<void> closeRest(
+    String workspaceId,
+    String orderId, {
+    required int revision,
+    required String reason,
+    required String requestId,
+  }) async {
+    _check('closeRest', write: true);
+    final o = _find(workspaceId, orderId);
+    if (o.closed?.requestId == requestId) return;
+    final delivery = _delivery(o);
+    _story.note(
+      o.id,
+      OrderEventKind.closed,
+      revision: demoCloseRest(o, delivery, revision: revision, reason: reason.trim(), requestId: requestId, freeze: _freeze),
+      reason: reason.trim(),
+      by: actor?.call(),
+    );
   }
 
   @override

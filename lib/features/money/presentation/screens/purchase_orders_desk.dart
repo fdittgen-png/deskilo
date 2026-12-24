@@ -161,7 +161,7 @@ class _OrdersTable extends StatelessWidget {
           sortKey: (o) => o.state.index,
           cell: (_, o) => Align(
             alignment: AlignmentDirectional.centerStart,
-            child: purchaseOrderStateChip(l, o),
+            child: purchaseOrderStateChip(l, o, format: format),
           ),
         ),
         RecordColumn(
@@ -200,7 +200,7 @@ class _OrdersTable extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.end,
-            children: [Text(total(o)), purchaseOrderStateChip(l, o)],
+            children: [Text(total(o)), purchaseOrderStateChip(l, o, format: format)],
           ),
         ),
       ),

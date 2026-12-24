@@ -15,6 +15,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
+import '../../../../core/i18n/format_controller.dart' show appFormatOf;
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
@@ -320,7 +321,7 @@ class _OrdersTable extends StatelessWidget {
           label: l10n.invoicingColStatus,
           flex: 3,
           sortKey: (o) => o.status.index,
-          cell: (_, o) => Align(alignment: AlignmentDirectional.centerStart, child: orderStatusChip(l10n, o)),
+          cell: (_, o) => Align(alignment: AlignmentDirectional.centerStart, child: orderStatusChip(l10n, o, format: appFormatOf(context))),
         ),
         if (deliveriesOn) _deliveryColumn(l10n),
         // whether the order's invoice was paid, read from the invoice; empty before there is one
@@ -372,7 +373,7 @@ class _OrdersTable extends StatelessWidget {
         return ListTile(
           key: ValueKey('order-row-${o.id}'),
           title: Text(head.isEmpty ? l10n.orderDocName : head.join(' · ')),
-          subtitle: switch ((wanted(o), orderPaymentChip(context, o), deliveriesOn ? orderDeliveryChip(l10n, o.delivery) : null)) {
+          subtitle: switch ((wanted(o), orderPaymentChip(context, o), deliveriesOn && o.closed == null ? orderDeliveryChip(l10n, o.delivery) : null)) {
             ('', null, null) => null,
             (final day, final paid, final delivered) => Wrap(
               spacing: AppSpacing.sm,
@@ -384,7 +385,7 @@ class _OrdersTable extends StatelessWidget {
           trailing: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.end,
-            children: [if (amount(o).isNotEmpty) Text(amount(o)), orderStatusChip(l10n, o)],
+            children: [if (amount(o).isNotEmpty) Text(amount(o)), orderStatusChip(l10n, o, format: appFormatOf(context))],
           ),
         );
       },

@@ -10,6 +10,7 @@
 // read through demoOrderView, the shape the server answers.
 import 'package:meta/meta.dart';
 
+import '../../../features/money/domain/order_closed_rest.dart';
 import 'demo_document_handover.dart' show demoLineAddressesJson, demoTaxPlaceWarning;
 import 'demo_line_prices.dart' show demoLinePricesJson;
 import 'demo_order_delivery.dart';
@@ -26,6 +27,9 @@ class DemoOrderRow {
   String? reference;
   OrderStatus status = OrderStatus.draft;
   String cancelReason = '';
+
+  /// The closed rest, and the request that closed it; null while it is open.
+  ({String reason, String requestId, RestCount? count})? closed;
   String? quoteId;
   String? quoteReference;
   ({String id, String? number})? invoice;
@@ -244,6 +248,10 @@ CustomerOrder demoOrderView(
   'origin_quote_id': o.quoteId,
   'origin_quote_reference': o.quoteReference,
   'cancel_reason': o.cancelReason,
+  'closed': switch (o.closed) {
+    final c? => {'reason': c.reason, 'ordered': c.count?.ordered.toString(), 'delivered': c.count?.done.toString()},
+    null => null,
+  },
   ...o.kind.toJson(referenceOf),
   'has_open_change': o.status == OrderStatus.confirmed && o.revisions.any((r) => !r.confirmed),
   // #4623 SO4 -- goods left: a standing order with a goods line not marked delivered (Demo: from invoices only); a

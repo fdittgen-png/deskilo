@@ -12,6 +12,7 @@ library;
 import 'dart:math' as math;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'order_closed_rest.dart';
 import 'purchase_match.dart';
 import 'purchase_order_mail_settings.dart';
 import 'purchase_order_receipt.dart';
@@ -29,6 +30,9 @@ enum PurchaseOrderState {
   partlyReceived('partly_received'),
   received('received'),
   cancelled('cancelled'),
+
+  /// Partly received, and its rest closed: nothing more is expected. The server keeps the state and marks the order.
+  closed('closed'),
 
   /// #3730 — a state a newer server sent and this app does not know: the
   /// order is read (its text is kept in [PurchaseOrder.stateWire]) and
@@ -133,6 +137,7 @@ class PurchaseOrder {
     this.sentVia,
     this.cancelledAt,
     this.cancelReason = '',
+    this.closeReason = '',
     this.createdAt,
     this.stateWire = '',
     this.documentNumber,
@@ -153,7 +158,9 @@ class PurchaseOrder {
       supplierId: r.string('supplier_id'),
       supplierName:
           r.stringOrNull('supplier_name') ?? supplier?.stringOr('name') ?? '',
-      state: PurchaseOrderState.of(r.stringOr('state', 'draft')),
+      state: r.stringOrNull('closed_at') != null
+          ? PurchaseOrderState.closed
+          : PurchaseOrderState.of(r.stringOr('state', 'draft')),
       stateWire: r.stringOr('state', 'draft'),
       currency: r.stringOr('currency'),
       revision: r.integer('revision'),
@@ -165,6 +172,7 @@ class PurchaseOrder {
       sentVia: r.stringOrNull('sent_via'),
       cancelledAt: DateTime.tryParse(r.stringOr('cancelled_at')),
       cancelReason: r.stringOr('cancel_reason'),
+      closeReason: r.stringOr('close_reason'),
       documentNumber: r.stringOrNull('document_number'),
       createdAt: DateTime.tryParse(
         r.stringOrNull('created_at') ?? r.stringOr('created_datetime'),
@@ -205,11 +213,22 @@ class PurchaseOrder {
   final String? sentVia;
   final DateTime? cancelledAt;
   final String cancelReason;
+
+  /// Why the rest was closed; '' while it is open.
+  final String closeReason;
   final DateTime? createdAt;
 
   int get netCents => lines.fold(0, (s, l) => s + l.netCents);
   int get vatCents => lines.fold(0, (s, l) => s + l.vatCents);
   int get totalCents => netCents + vatCents;
+
+  /// What was received of what was ordered; null when the lines are counted in several units.
+  RestCount? get receivedCount =>
+      restCountOf([for (final l in lines) (unit: l.unit.trim(), done: l.receivedQuantity, ordered: l.ordered)]);
+
+  /// Whether the order has a rest to close: a part of it was kept, and more is expected.
+  bool get restClosable =>
+      state == PurchaseOrderState.partlyReceived && lines.any((l) => l.receivedQuantity > ExactQuantity.zero);
 
   /// What the accepted goods come to at the ordered prices, before VAT: what a bill is matched against (#4968).
   int get acceptedCents => acceptedGoodsCents([for (final l in lines) l.accepted]);
@@ -393,6 +412,15 @@ abstract interface class PurchaseOrderRepository {
 
   /// Cancels an order that is not received, with [reason].
   Future<PurchaseOrder> cancel(
+    String workspaceId,
+    String orderId,
+    int revision,
+    String reason,
+    String requestId,
+  );
+
+  /// Closes the rest of a partly received order, with [reason].
+  Future<PurchaseOrder> closeRest(
     String workspaceId,
     String orderId,
     int revision,
