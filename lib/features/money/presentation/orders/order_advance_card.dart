@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../domain/customer_order.dart';
@@ -41,9 +42,7 @@ class OrderAdvanceCard extends ConsumerWidget {
   final bool canIssue;
 
   /// The order and the list are read again: their payment changed.
-  void _readAgain(WidgetRef ref) => ref
-    ..invalidate(customerOrdersProvider(workspaceId))
-    ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: order.id)));
+  void _readAgain(WidgetRef ref) => unawaited(savedTo(ref, const ['customer_orders']));
 
   Future<void> _record(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;

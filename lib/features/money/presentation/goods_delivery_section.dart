@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/async_read_body.dart' show ReadFailureBanner;
 import '../../../core/ui/form_kit.dart';
@@ -38,7 +39,6 @@ class GoodsDeliverySection extends ConsumerWidget {
     this.delivery,
     this.destinations = const {},
     this.canTrack = false,
-    this.onClosed,
   });
 
   final String workspaceId;
@@ -68,8 +68,6 @@ class GoodsDeliverySection extends ConsumerWidget {
   /// Whether the person may say who carries a delivery: the order's right.
   final bool canTrack;
 
-  /// Told when the delivery sheet or the carrier's closed, delivered or not: whoever shows the document reads it again.
-  final VoidCallback? onClosed;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -110,6 +108,7 @@ class GoodsDeliverySection extends ConsumerWidget {
           data: (made) {
             final rows = deliverableLines(goods, made);
             return [
+              if (deliveries.isLoading) const LinearProgressIndicator(key: ValueKey('goods-delivery-refreshing')),
               for (final line in rows)
                 ListTile(
                   key: ValueKey('goods-line-${line.lineId}'),
@@ -131,7 +130,8 @@ class GoodsDeliverySection extends ConsumerWidget {
                     key: const ValueKey('goods-deliver'),
                     icon: const Icon(Icons.local_shipping_outlined),
                     label: Text(l10n.goodsDeliverAction),
-                    onPressed: () => _deliver(context, rows),
+                    // rests while the deliveries are read again: what is left may have changed
+                    onPressed: deliveries.isCurrent ? () => _deliver(context, rows) : null,
                   ),
                 ),
               if (made.isNotEmpty) ...[
@@ -192,7 +192,6 @@ class GoodsDeliverySection extends ConsumerWidget {
       delivery: delivery,
       destinations: destinations,
     );
-    if (context.mounted) onClosed?.call();
   }
 
   /// Opens the sheet that says who carries [made] and its code.
@@ -202,6 +201,5 @@ class GoodsDeliverySection extends ConsumerWidget {
       document: (workspaceId: workspaceId, source: source, sourceId: sourceId),
       delivery: made,
     );
-    if (context.mounted) onClosed?.call();
   }
 }
