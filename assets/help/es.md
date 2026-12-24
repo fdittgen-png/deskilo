@@ -3382,7 +3382,7 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 - El texto de contacto antiguo de un proveedor puede ser su primer contacto con **Hacer un contacto del texto de contacto antiguo**.
 - Los roles son Pedidos, Facturas y pagos, Entrega, Contabilidad y Otro hasta que lleve una lista propia.
 - Una factura nueva del proveedor propone su vencimiento: la fecha de la factura (o hoy) más los días de vencimiento. El pedido y su correo nombran al contacto de compras preferido.
-- La asociación de un artículo del proveedor con un artículo (**Existencias → Artículos → Editar artículos del proveedor**) lleva además lo que una compra necesita, todo opcional: una **Descripción de compra**, el **Precio neto por unidad de compra** con la **Moneda del precio**, la **Cantidad mínima de pedido** (un múltiplo del **Múltiplo de pedido**) y el **Plazo en días**. Al elegir ese artículo en un pedido al proveedor, una línea vacía parte de ellos: la descripción, la unidad, la cantidad subida al mínimo y al múltiplo, el precio y, según el plazo, el día esperado (el más largo de las líneas, si no el del proveedor). Lo que usted escribió se queda, y el pedido conserva con lo que empezó: un cambio posterior del artículo nunca lo reescribe. Un precio en otra moneda que la del pedido se muestra bajo el campo y no se aplica.
+- La asociación de un artículo del proveedor con un artículo (**Existencias → Artículos → Editar artículos del proveedor**) lleva además lo que una compra necesita, todo opcional: una **Descripción de compra**, el **Precio sin IVA** de una unidad de compra, la **Cantidad mínima de pedido** (un múltiplo del **Múltiplo de pedido**) y el **Plazo en días**. Al elegir ese artículo en un pedido al proveedor, una línea vacía parte de ellos: la descripción, la unidad, la cantidad subida al mínimo y al múltiplo, el precio y, según el plazo, el día esperado (el más largo de las líneas, si no el del proveedor). Lo que usted escribió se queda, y el pedido conserva con lo que empezó: un cambio posterior del artículo nunca lo reescribe. Un precio en otra moneda que la del pedido se muestra bajo el campo y no se aplica.
 
 ### Saldos de proveedores
 
@@ -3790,7 +3790,7 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 - **Existencias**: lo que hay disponible y la ubicación habitual, del artículo o de cada variante, y **Dónde está**: las primeras ubicaciones que lo tienen (**Ver todas las ubicaciones** las muestra todas). **Cambiar la ubicación habitual** dice dónde va el artículo: su pasillo, estante o cajón. Es una indicación para colocar, contar y preparar: el stock puede estar en otro sitio, y cambiarla no mueve nada. **Editar unidades, códigos y seguimiento** abre los ajustes de existencias del artículo.
 - **Grupo y etiquetas**, donde el negocio los usa: el grupo del artículo. **Cambiar de grupo** lo mueve y muestra de dónde viene cada ajuste; **Editar etiquetas** vincula o retira sus etiquetas.
 - **Variantes**: las variantes a la venta, con sus propios precios. **Editar variantes** añade o cambia variantes.
-- **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo. **Qué pedir** y el pedido borrador que se hace con la lista compran en esa unidad, en unidades enteras.
+- **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo. **Qué pedir** y el pedido borrador que se hace con la lista compran en esa unidad, en unidades enteras. El precio está en la moneda de los pedidos a ese proveedor, si no en la de su empresa; **Otra moneda** la cambia. La lista dice lo que cobra cada proveedor, por ejemplo **Atelier Plume · AP-204 · 215,00 € por pieza · 5 días**. **Dejar de usar este artículo** vale de inmediato, y **Deshacer** lo revierte: un artículo así figura en **Ya no se usan**, no propone precio ni pedido, y **Volver a usar este artículo** lo recupera.
 
 **Conviene saber**
 
@@ -5318,6 +5318,41 @@ El expediente de un cliente guarda notas sobre él para una finalidad, y los con
 - **Quién leyó el expediente de este cliente** abre una lista: quién abrió algo, cuándo, por qué motivo, qué se abrió y cuántas versiones de notas, lo más reciente primero; toque una línea para ver lo que leyó esa persona. Solo la ven las personas con el derecho **Ver quién leyó los expedientes**: el propietario y a quien él se lo dé en la página de roles. La lista nunca dice qué contiene un expediente y no abre ninguno.
 - El administrador de expedientes puede **Exportar el expediente para el cliente**, por ejemplo cuando el cliente lo pide. Indique el motivo: se guarda, y el cliente puede leerlo en la exportación de sus propios datos. El archivo (JSON) contiene los expedientes, cada versión de las notas, los consentimientos y las asignaciones. Deja fuera, y lo dice, si la empresa tiene que guardar un expediente más tiempo y quién lo leyó. Cada exportación figura en la lista de quién leyó.
 - Un archivo exportado, impreso o entregado queda fuera de DesKilo: lo que se cambie o elimine aquí más tarde no cambia esas copias.
+
+### Eliminar expedientes de clientes
+
+**Público:** Administrador/a · Propietario
+
+La página es para quien administra los expedientes de clientes, mientras estén activados. La línea «Expedientes que han llegado al final de su política» está en la página de miembros y en la página de privacidad.
+
+Un expediente que ha llegado al final de su política de retención está **vencido**. La página muestra lo que ha vencido hoy, según el día del negocio: de quién es el expediente, su tipo, cuándo se creó, con qué política y versión se conserva, qué se hará con él y desde cuándo está vencido. Nunca muestra lo que dice un expediente. Cuando se borró una membresía, también vencen los expedientes sobre esa persona.
+
+**Qué hace cada acción**
+
+- **Hecho anónimo:** se quitan el contenido y el vínculo con el cliente. De un expediente hecho anónimo quedan su tipo, la política bajo la que se conservaba y el día en que se creó el expediente.
+- **Borrado:** el expediente se quita con todo lo que contiene.
+- **Archivado:** el expediente queda y se puede leer, y ya no cambia.
+
+Hacer anónimo y borrar no se pueden deshacer.
+
+**Pasos**
+
+1. Abrir la página. No hay nada elegido de antemano.
+2. Marcar los expedientes, o elegir todos los que se muestran y pueden irse.
+3. Tocar el botón. La pregunta dice para cada acción cuántos expedientes son. Confirmar.
+4. Leer qué fue de cada expediente: hecho, dejado como está con el motivo, o fallido. Cada expediente se examina de nuevo en ese momento: el que cambió desde entonces, está retenido o ya no está vencido queda como está.
+
+Si la respuesta no llega, la página dice que no conoce el resultado. Preguntar otra vez: es la misma eliminación y nada se hace dos veces.
+
+**Conviene saber**
+
+- Nada se elimina solo. Una eliminación empieza siempre con una persona en esta página.
+- Un día posterior muestra lo que habrá vencido para entonces. Esa vista solo mira hacia delante; desde ella no se puede eliminar nada.
+- Un expediente con una **retención** se muestra y lo dice. No se puede elegir y queda mientras dure la retención.
+- **Por revisar** muestra los expedientes que ninguna política elimina, cada uno con su motivo: no nombra ninguna política, su política está retirada, aún no está en vigor, cambió desde entonces o no fija ningún plazo.
+- Lo que queda tras una eliminación: los consentimientos, la lista de quién abrió un expediente y la constancia de que se eliminó.
+- Lo que no abarca: las copias fuera de DesKilo, como archivos exportados e impresiones, y las copias de seguridad hasta que caduquen.
+- El negocio fija sus plazos y responde de ellos. DesKilo no propone ninguno.
 
 ### Lista de asistencia
 

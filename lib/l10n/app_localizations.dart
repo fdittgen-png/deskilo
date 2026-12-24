@@ -64541,6 +64541,402 @@ abstract class AppLocalizations {
   /// **'Nothing was reverse-charged in this period.'**
   String get recapEmpty;
 
+  /// Banner while the list is of a later day
+  ///
+  /// In en, this message translates to:
+  /// **'This only looks ahead to {day}. Nothing can be disposed of from here.'**
+  String recordDisposalAhead(String day);
+
+  /// Asks for the outcome of the same disposal again
+  ///
+  /// In en, this message translates to:
+  /// **'Ask again'**
+  String get recordDisposalAskAgain;
+
+  /// Ticks every record shown that can go
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Choose the {count} that can go} other{Choose all {count} that can go}}'**
+  String recordDisposalChooseAll(int count);
+
+  /// How many of the chosen records are made anonymous
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} record is made anonymous.} other{{count} records are made anonymous.}}'**
+  String recordDisposalConfirmAnonymise(int count);
+
+  /// How many of the chosen records are archived
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} record is archived.} other{{count} records are archived.}}'**
+  String recordDisposalConfirmArchive(int count);
+
+  /// How many of the chosen records are erased
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} record is erased.} other{{count} records are erased.}}'**
+  String recordDisposalConfirmErase(int count);
+
+  /// Which of the actions cannot be taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Making anonymous and erasing cannot be taken back.'**
+  String get recordDisposalConfirmFinal;
+
+  /// What is left of a record that was made anonymous
+  ///
+  /// In en, this message translates to:
+  /// **'What stays of a record made anonymous is its kind, the policy it was kept under and the day the record was created.'**
+  String get recordDisposalConfirmLeaves;
+
+  /// What the disposal does not touch
+  ///
+  /// In en, this message translates to:
+  /// **'What stays: the consents, the list of who read the records, and that this was done.'**
+  String get recordDisposalConfirmStays;
+
+  /// Title of the question before the disposal
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Dispose of {count} client record?} other{Dispose of {count} client records?}}'**
+  String recordDisposalConfirmTitle(int count);
+
+  /// Label of the field for the day the list is of
+  ///
+  /// In en, this message translates to:
+  /// **'Due on'**
+  String get recordDisposalDay;
+
+  /// Under the day field
+  ///
+  /// In en, this message translates to:
+  /// **'Today, or a later day to look ahead.'**
+  String get recordDisposalDayHelper;
+
+  /// The day asked for is over by the clock of the business
+  ///
+  /// In en, this message translates to:
+  /// **'That day is over. Choose today or a later day.'**
+  String get recordDisposalDayRefused;
+
+  /// What was done with a record
+  ///
+  /// In en, this message translates to:
+  /// **'Made anonymous'**
+  String get recordDisposalDoneAnonymise;
+
+  /// What was done with a record
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get recordDisposalDoneArchive;
+
+  /// What was done with a record
+  ///
+  /// In en, this message translates to:
+  /// **'Erased'**
+  String get recordDisposalDoneErase;
+
+  /// A record was disposed of in a way this app has no word for
+  ///
+  /// In en, this message translates to:
+  /// **'Done, in a way this version of the app does not know'**
+  String get recordDisposalDoneOther;
+
+  /// Heading of the records that are due, with how many
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Due: {count} record} other{Due: {count} records}}'**
+  String recordDisposalDue(int count);
+
+  /// From which later day a record is due
+  ///
+  /// In en, this message translates to:
+  /// **'Due from {day}'**
+  String recordDisposalDueFrom(String day);
+
+  /// No record is due on the day
+  ///
+  /// In en, this message translates to:
+  /// **'No client record is due on this day.'**
+  String get recordDisposalDueNone;
+
+  /// Since when a record is due
+  ///
+  /// In en, this message translates to:
+  /// **'Due since {day}'**
+  String recordDisposalDueSince(String day);
+
+  /// A record is due because its client left with an erasure, whatever its policy says
+  ///
+  /// In en, this message translates to:
+  /// **'Due because the client erased their membership'**
+  String get recordDisposalErasedMember;
+
+  /// The disposal of one record failed
+  ///
+  /// In en, this message translates to:
+  /// **'Failed: the record is as it was'**
+  String get recordDisposalFailed;
+
+  /// On a record that cannot be chosen because a hold keeps it
+  ///
+  /// In en, this message translates to:
+  /// **'A hold keeps this record'**
+  String get recordDisposalHeld;
+
+  /// Under the title: what the page shows and that nothing happens by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Here you see which client records have reached the end of their retention policy. Nothing goes by itself: you choose, and you confirm.'**
+  String get recordDisposalIntro;
+
+  /// Kind of a record, with the day it was created
+  ///
+  /// In en, this message translates to:
+  /// **'Ordinary record, created on {day}'**
+  String recordDisposalKindOrdinary(String day);
+
+  /// A record of a kind this app does not know, with the day it was created
+  ///
+  /// In en, this message translates to:
+  /// **'Record created on {day}'**
+  String recordDisposalKindOther(String day);
+
+  /// Kind of a record, with the day it was created
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive record, created on {day}'**
+  String recordDisposalKindSensitive(String day);
+
+  /// Why a chosen record was left as it is
+  ///
+  /// In en, this message translates to:
+  /// **'Left as it is: it was changed since you looked'**
+  String get recordDisposalLeftChanged;
+
+  /// Why nothing was done with a chosen record
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing done: the record was no longer there'**
+  String get recordDisposalLeftGone;
+
+  /// Why a chosen record was left as it is
+  ///
+  /// In en, this message translates to:
+  /// **'Left as it is: a hold keeps it'**
+  String get recordDisposalLeftHeld;
+
+  /// Why a chosen record was left as it is
+  ///
+  /// In en, this message translates to:
+  /// **'Left as it is: it is not due'**
+  String get recordDisposalLeftNotDue;
+
+  /// A chosen record was left as it is for a reason this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Left as it is, for a reason this version of the app does not know'**
+  String get recordDisposalLeftOther;
+
+  /// Why a chosen record was left as it is
+  ///
+  /// In en, this message translates to:
+  /// **'Left as it is: it is to review now'**
+  String get recordDisposalLeftReview;
+
+  /// Second line of the row that leads to the disposal page
+  ///
+  /// In en, this message translates to:
+  /// **'Client records that have reached the end of their policy'**
+  String get recordDisposalLink;
+
+  /// In place of the name of a client whose name is no longer kept
+  ///
+  /// In en, this message translates to:
+  /// **'Client without a name'**
+  String get recordDisposalNoName;
+
+  /// Why a record is to review
+  ///
+  /// In en, this message translates to:
+  /// **'Its policy names no period.'**
+  String get recordDisposalNoPeriod;
+
+  /// Why a record is to review
+  ///
+  /// In en, this message translates to:
+  /// **'It is kept under no policy.'**
+  String get recordDisposalNoPolicy;
+
+  /// What no disposal reaches
+  ///
+  /// In en, this message translates to:
+  /// **'Copies outside DesKilo and backups are not covered.'**
+  String get recordDisposalNotCovered;
+
+  /// A disposal was refused or undone
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was disposed of. Look at the list again, then try once more.'**
+  String get recordDisposalNotDone;
+
+  /// A disposal was refused because the person may not do it
+  ///
+  /// In en, this message translates to:
+  /// **'This page is closed to you. Nothing was disposed of.'**
+  String get recordDisposalNotDoneClosed;
+
+  /// The answer to a disposal did not come
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not come. It is not known yet whether the records were disposed of. Ask again: nothing is done twice.'**
+  String get recordDisposalOpen;
+
+  /// The page was closed to the person before the answer to their disposal came
+  ///
+  /// In en, this message translates to:
+  /// **'This page is closed to you now. Whether the records were disposed of was not answered.'**
+  String get recordDisposalOpenClosed;
+
+  /// On each chosen record while its outcome is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Not known yet'**
+  String get recordDisposalOpenRow;
+
+  /// Heading over what became of the records chosen
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{What became of the record} other{What became of the {count} records}}'**
+  String recordDisposalOutcome(int count);
+
+  /// The policy a record is kept under, with its version [not a count: version]
+  ///
+  /// In en, this message translates to:
+  /// **'Policy: {name}, version {version}'**
+  String recordDisposalPolicy(String name, int version);
+
+  /// Why a record is to review
+  ///
+  /// In en, this message translates to:
+  /// **'Its policy has a newer version than the one the record names.'**
+  String get recordDisposalPolicyChanged;
+
+  /// Why a record is to review
+  ///
+  /// In en, this message translates to:
+  /// **'Its policy is not in force yet on this day.'**
+  String get recordDisposalPolicyNotInForce;
+
+  /// Why a record is to review
+  ///
+  /// In en, this message translates to:
+  /// **'Its policy is retired.'**
+  String get recordDisposalPolicyRetired;
+
+  /// Heading of the records a person has to look at, with how many
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{To review: {count} record} other{To review: {count} records}}'**
+  String recordDisposalReview(int count);
+
+  /// Under the heading of the records to review
+  ///
+  /// In en, this message translates to:
+  /// **'No policy disposes of these records as they stand. They stay as they are.'**
+  String get recordDisposalReviewIntro;
+
+  /// No record is to review
+  ///
+  /// In en, this message translates to:
+  /// **'No client record is to review.'**
+  String get recordDisposalReviewNone;
+
+  /// A reason this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Someone has to look at it. This version of the app does not know the reason.'**
+  String get recordDisposalReviewOther;
+
+  /// Button that asks to confirm the disposal of the records chosen
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Choose records first} one{Dispose of {count} record} other{Dispose of {count} records}}'**
+  String recordDisposalRun(int count);
+
+  /// While the server disposes of the records
+  ///
+  /// In en, this message translates to:
+  /// **'The chosen records are being disposed of…'**
+  String get recordDisposalRunning;
+
+  /// Gives up on the lost answer and shows what is due now
+  ///
+  /// In en, this message translates to:
+  /// **'See what is due now'**
+  String get recordDisposalSeeDue;
+
+  /// When more records are there than one list shows
+  ///
+  /// In en, this message translates to:
+  /// **'{shown, plural, one{{shown} is shown} other{{shown} are shown}} of {total, plural, one{{total}} other{{total}}}.'**
+  String recordDisposalShown(int shown, int total);
+
+  /// Title of the page that disposes of client records, and of the line that leads to it
+  ///
+  /// In en, this message translates to:
+  /// **'Dispose of client records'**
+  String get recordDisposalTitle;
+
+  /// Button back to the list of today
+  ///
+  /// In en, this message translates to:
+  /// **'Back to today'**
+  String get recordDisposalToday;
+
+  /// How many of the chosen records the answer does not name
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} record is not in the answer.} other{{count} records are not in the answer.}}'**
+  String recordDisposalTotalUntold(int count);
+
+  /// How many of the chosen records were done, left out and failed
+  ///
+  /// In en, this message translates to:
+  /// **'Done: {done, plural, one{{done} record} other{{done} records}}. Left as they are: {left, plural, one{{left} record} other{{left} records}}. Failed: {failed, plural, one{{failed} record} other{{failed} records}}.'**
+  String recordDisposalTotals(int done, int left, int failed);
+
+  /// The answer does not name this record
+  ///
+  /// In en, this message translates to:
+  /// **'The answer does not name this record'**
+  String get recordDisposalUntold;
+
+  /// What will be done with a due record
+  ///
+  /// In en, this message translates to:
+  /// **'Will be made anonymous'**
+  String get recordDisposalWillAnonymise;
+
+  /// What will be done with a due record
+  ///
+  /// In en, this message translates to:
+  /// **'Will be archived'**
+  String get recordDisposalWillArchive;
+
+  /// What will be done with a due record
+  ///
+  /// In en, this message translates to:
+  /// **'Will be erased'**
+  String get recordDisposalWillErase;
+
+  /// A due record this app cannot say enough about to let it be chosen
+  ///
+  /// In en, this message translates to:
+  /// **'This version of the app cannot tell what would be done. It cannot be chosen here.'**
+  String get recordDisposalWillOther;
+
   /// #3627 payments table column: the day the payment was matched to its invoice
   ///
   /// In en, this message translates to:
@@ -86541,6 +86937,24 @@ abstract class AppLocalizations {
   /// **'Article reference'**
   String get stockMappingArticle;
 
+  /// the title of the form of one supplier article: the item and who sells it
+  ///
+  /// In en, this message translates to:
+  /// **'{item} at {supplier}'**
+  String stockMappingAt(String item, String supplier);
+
+  /// said when somebody else changed a supplier article before it was stopped, used again or saved
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else has changed this article in the meantime. Nothing was overwritten. The list shows it as it is now.'**
+  String get stockMappingChangedMeanwhile;
+
+  /// the days a supplier takes for an article, in the list
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{same day} one{{days} day} other{{days} days}}'**
+  String stockMappingDays(int days);
+
   /// #4521 supplier item purchasing terms: stockMappingDescription
   ///
   /// In en, this message translates to:
@@ -86565,6 +86979,18 @@ abstract class AppLocalizations {
   /// **'Order multiple'**
   String get stockMappingMultiple;
 
+  /// the title of the form of a new supplier article before its supplier is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'New supplier article for {item}'**
+  String stockMappingNewFor(String item);
+
+  /// the heading over the supplier articles that were stopped
+  ///
+  /// In en, this message translates to:
+  /// **'No longer used'**
+  String get stockMappingNoLongerUsed;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -86577,17 +87003,47 @@ abstract class AppLocalizations {
   /// **'No supplier article is mapped yet.'**
   String get stockMappingNone;
 
-  /// #4521 supplier item purchasing terms: stockMappingPrice
+  /// said where every supplier article of an item was stopped
   ///
   /// In en, this message translates to:
-  /// **'Net price per purchase unit'**
-  String get stockMappingPrice;
+  /// **'No supplier article is in use.'**
+  String get stockMappingNoneInUse;
+
+  /// the small button under the price of a supplier article that opens the choice of another currency
+  ///
+  /// In en, this message translates to:
+  /// **'Other currency'**
+  String get stockMappingOtherCurrency;
+
+  /// the price of a supplier article, before VAT, for one of the unit it is bought in
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT per {unit}'**
+  String stockMappingPrice(String unit);
 
   /// #4521 supplier item purchasing terms: stockMappingPriceCurrency
   ///
   /// In en, this message translates to:
   /// **'Currency of the price'**
   String get stockMappingPriceCurrency;
+
+  /// the price of a supplier article in the list, before VAT, for one of the unit it is bought in: €215.00 per piece
+  ///
+  /// In en, this message translates to:
+  /// **'{price} per {unit}'**
+  String stockMappingPriceOf(String price, String unit);
+
+  /// the button under a supplier article that is not to be bought any more
+  ///
+  /// In en, this message translates to:
+  /// **'Stop using this article'**
+  String get stockMappingStop;
+
+  /// said after a supplier article was stopped, beside Undo
+  ///
+  /// In en, this message translates to:
+  /// **'{article} is no longer used. Its price is not proposed any more.'**
+  String stockMappingStopped(String article);
 
   /// #4169 the stock editors: a label or message
   ///
@@ -86619,17 +87075,29 @@ abstract class AppLocalizations {
   /// **'This article has a unit of its own. Choose \"From the item\'s group\" to follow the group again.'**
   String get stockMappingUnitOwnHelp;
 
+  /// the button under a stopped supplier article that puts it back in use
+  ///
+  /// In en, this message translates to:
+  /// **'Use this article again'**
+  String get stockMappingUseAgain;
+
+  /// what did not happen when a supplier article could not be stopped or used again
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed.'**
+  String get stockMappingUseUnchanged;
+
+  /// said after a stopped supplier article was put back in use
+  ///
+  /// In en, this message translates to:
+  /// **'{article} is used again.'**
+  String stockMappingUsedAgain(String article);
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Variant'**
   String get stockMappingVariant;
-
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
-  /// **'Supplier articles'**
-  String get stockMappingsEdit;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -87536,6 +88004,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This item already has a reorder point at this site.'**
   String get stockReasonPointTwice;
+
+  /// the server refused a supplier article because another one of the item is the preferred one
+  ///
+  /// In en, this message translates to:
+  /// **'Another supplier article of this item is the preferred one. Stop using that one first.'**
+  String get stockReasonPreferredTwice;
 
   /// #4169 the stock editors: a text under a field the server refused
   ///

@@ -3382,7 +3382,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 - A supplier's old contact text can be made its first contact with **Make a contact of the old contact text**.
 - The roles are Orders, Invoices and payments, Delivery, Accounting and Other until you keep a list of your own.
 - A new bill from the supplier proposes its due date: the bill's date (or today) plus the days a bill is due. The purchase order and its e-mail name the preferred purchasing contact.
-- The mapping of a supplier's article to an item (**Stock → Items → Edit supplier items**) also carries what a purchase needs, all optional: a **Purchase description**, the **Net price per purchase unit** with its **Currency of the price**, the **Minimum order quantity** (a multiple of the **Order multiple**) and the **Lead time in days**. When you choose that item on an order to the supplier, an empty line starts from them: the description, the unit, the quantity raised to the minimum and the multiple, the price and, from the lead time, the expected day (the longest of the lines, else the supplier's own). What you typed stays, and the order keeps what it was started with: a later change to the article never rewrites it. A price in another currency than the order's is shown under the field and not applied.
+- The mapping of a supplier's article to an item (**Stock → Items → Edit supplier items**) also carries what a purchase needs, all optional: a **Purchase description**, the **Price before VAT** of one unit you buy in, the **Minimum order quantity** (a multiple of the **Order multiple**) and the **Lead time in days**. When you choose that item on an order to the supplier, an empty line starts from them: the description, the unit, the quantity raised to the minimum and the multiple, the price and, from the lead time, the expected day (the longest of the lines, else the supplier's own). What you typed stays, and the order keeps what it was started with: a later change to the article never rewrites it. A price in another currency than the order's is shown under the field and not applied.
 
 ### Supplier balances
 
@@ -3790,7 +3790,7 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 - **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. **Edit units, codes and tracking** opens the item's stock settings.
 - **Group and tags**, where the business uses them: the group the item is in. **Change group** moves it and shows where each setting comes from; **Edit tags** binds or retires its tags.
 - **Variants**: the variants on sale, with their own prices. **Edit variants** adds or changes them.
-- **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units.
+- **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units. The price stands in the currency of the supplier's orders, else in your business's own; **Other currency** changes it. The list says what each supplier charges, for example **Atelier Plume · AP-204 · €215.00 per piece · 5 days**. **Stop using this article** takes effect at once, and **Undo** takes it back: a stopped article stands under **No longer used**, proposes no price and no order, and **Use this article again** brings it back.
 
 **Good to know**
 
@@ -5318,6 +5318,41 @@ A customer's client record keeps notes about them for one purpose, and the conse
 - **Who read this client's record** opens a list of who opened something, when, on what ground, what was opened and how many note revisions, the newest first; tap a line to see what that person read. Only people with the right **See who read client records** see it: the owner, and whoever the owner gives it to on the roles page. The list never says what a record holds, and it opens none.
 - The record administrator can **Export the record for the client**, for example when the client asks for it. Say why: the reason is kept, and the client can read it in the export of their own data. The file (JSON) holds the records, every version of the notes, the consents and the assignments. It leaves out, and says so, whether the business has to keep a record longer and who read it. Every export stands in the list of who read.
 - A file that was exported, printed or passed on lies outside DesKilo: what is changed or removed here later does not change those copies.
+
+### Dispose of client records
+
+**Audience:** Administrator · Owner
+
+The page is there for whoever administers the client records, while the client records are on. The line "Client records that have reached the end of their policy" stands on the members' page and on the privacy desk.
+
+A record that has reached the end of its retention policy is **due**. The page lists what is due today, by the day of the business: whose record it is, its kind, when it was created, under which policy and version it is kept, what will be done with it and since when it is due. It never shows what a record says. When somebody's membership was erased, the records about them are due as well.
+
+**What each action does**
+
+- **Made anonymous:** the content and the link to the client are removed. What stays of a record made anonymous is its kind, the policy it was kept under and the day the record was created.
+- **Erased:** the record is removed with everything in it.
+- **Archived:** the record stays and can be read, and no longer changes.
+
+Making anonymous and erasing cannot be taken back.
+
+**Steps**
+
+1. Open the page. Nothing is chosen beforehand.
+2. Tick the records, or choose all that are shown and can go.
+3. Tap the button. The question says for each action how many records it concerns. Confirm.
+4. Read what became of each record: done, left as it is with the reason, or failed. Every record is judged again at that moment: one that changed since, is held or is no longer due stays as it is.
+
+If the answer does not arrive, the page says that it does not know the outcome. Ask again: it is the same disposal and nothing is done twice.
+
+**Good to know**
+
+- Nothing is disposed of by itself. A disposal always starts with a person on this page.
+- Choose a later day to see what will be due by then. That view only looks ahead; nothing can be disposed of from it.
+- A record kept by a **hold** is shown and says so. It cannot be chosen and stays as long as the hold does.
+- **To review** lists the records no policy disposes of, each with its reason: it names no policy, its policy is retired, not in force yet, was changed since, or sets no period.
+- What stays after a disposal: the consents, the list of who opened a record, and the entry that the disposal was done.
+- What is not covered: copies outside DesKilo, such as exported files and printouts, and backups until they run out.
+- The business sets its periods and answers for them. DesKilo suggests none.
 
 ### Roster
 

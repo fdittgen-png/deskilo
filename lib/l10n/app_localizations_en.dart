@@ -41353,6 +41353,355 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recapEmpty => 'Nothing was reverse-charged in this period.';
 
   @override
+  String recordDisposalAhead(String day) {
+    return 'This only looks ahead to $day. Nothing can be disposed of from here.';
+  }
+
+  @override
+  String get recordDisposalAskAgain => 'Ask again';
+
+  @override
+  String recordDisposalChooseAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Choose all $count that can go',
+      one: 'Choose the $count that can go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmAnonymise(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records are made anonymous.',
+      one: '$count record is made anonymous.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmArchive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records are archived.',
+      one: '$count record is archived.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmErase(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records are erased.',
+      one: '$count record is erased.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalConfirmFinal =>
+      'Making anonymous and erasing cannot be taken back.';
+
+  @override
+  String get recordDisposalConfirmLeaves =>
+      'What stays of a record made anonymous is its kind, the policy it was kept under and the day the record was created.';
+
+  @override
+  String get recordDisposalConfirmStays =>
+      'What stays: the consents, the list of who read the records, and that this was done.';
+
+  @override
+  String recordDisposalConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dispose of $count client records?',
+      one: 'Dispose of $count client record?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalDay => 'Due on';
+
+  @override
+  String get recordDisposalDayHelper => 'Today, or a later day to look ahead.';
+
+  @override
+  String get recordDisposalDayRefused =>
+      'That day is over. Choose today or a later day.';
+
+  @override
+  String get recordDisposalDoneAnonymise => 'Made anonymous';
+
+  @override
+  String get recordDisposalDoneArchive => 'Archived';
+
+  @override
+  String get recordDisposalDoneErase => 'Erased';
+
+  @override
+  String get recordDisposalDoneOther =>
+      'Done, in a way this version of the app does not know';
+
+  @override
+  String recordDisposalDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Due: $count records',
+      one: 'Due: $count record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalDueFrom(String day) {
+    return 'Due from $day';
+  }
+
+  @override
+  String get recordDisposalDueNone => 'No client record is due on this day.';
+
+  @override
+  String recordDisposalDueSince(String day) {
+    return 'Due since $day';
+  }
+
+  @override
+  String get recordDisposalErasedMember =>
+      'Due because the client erased their membership';
+
+  @override
+  String get recordDisposalFailed => 'Failed: the record is as it was';
+
+  @override
+  String get recordDisposalHeld => 'A hold keeps this record';
+
+  @override
+  String get recordDisposalIntro =>
+      'Here you see which client records have reached the end of their retention policy. Nothing goes by itself: you choose, and you confirm.';
+
+  @override
+  String recordDisposalKindOrdinary(String day) {
+    return 'Ordinary record, created on $day';
+  }
+
+  @override
+  String recordDisposalKindOther(String day) {
+    return 'Record created on $day';
+  }
+
+  @override
+  String recordDisposalKindSensitive(String day) {
+    return 'Sensitive record, created on $day';
+  }
+
+  @override
+  String get recordDisposalLeftChanged =>
+      'Left as it is: it was changed since you looked';
+
+  @override
+  String get recordDisposalLeftGone =>
+      'Nothing done: the record was no longer there';
+
+  @override
+  String get recordDisposalLeftHeld => 'Left as it is: a hold keeps it';
+
+  @override
+  String get recordDisposalLeftNotDue => 'Left as it is: it is not due';
+
+  @override
+  String get recordDisposalLeftOther =>
+      'Left as it is, for a reason this version of the app does not know';
+
+  @override
+  String get recordDisposalLeftReview => 'Left as it is: it is to review now';
+
+  @override
+  String get recordDisposalLink =>
+      'Client records that have reached the end of their policy';
+
+  @override
+  String get recordDisposalNoName => 'Client without a name';
+
+  @override
+  String get recordDisposalNoPeriod => 'Its policy names no period.';
+
+  @override
+  String get recordDisposalNoPolicy => 'It is kept under no policy.';
+
+  @override
+  String get recordDisposalNotCovered =>
+      'Copies outside DesKilo and backups are not covered.';
+
+  @override
+  String get recordDisposalNotDone =>
+      'Nothing was disposed of. Look at the list again, then try once more.';
+
+  @override
+  String get recordDisposalNotDoneClosed =>
+      'This page is closed to you. Nothing was disposed of.';
+
+  @override
+  String get recordDisposalOpen =>
+      'The answer did not come. It is not known yet whether the records were disposed of. Ask again: nothing is done twice.';
+
+  @override
+  String get recordDisposalOpenClosed =>
+      'This page is closed to you now. Whether the records were disposed of was not answered.';
+
+  @override
+  String get recordDisposalOpenRow => 'Not known yet';
+
+  @override
+  String recordDisposalOutcome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'What became of the $count records',
+      one: 'What became of the record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalPolicy(String name, int version) {
+    return 'Policy: $name, version $version';
+  }
+
+  @override
+  String get recordDisposalPolicyChanged =>
+      'Its policy has a newer version than the one the record names.';
+
+  @override
+  String get recordDisposalPolicyNotInForce =>
+      'Its policy is not in force yet on this day.';
+
+  @override
+  String get recordDisposalPolicyRetired => 'Its policy is retired.';
+
+  @override
+  String recordDisposalReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'To review: $count records',
+      one: 'To review: $count record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalReviewIntro =>
+      'No policy disposes of these records as they stand. They stay as they are.';
+
+  @override
+  String get recordDisposalReviewNone => 'No client record is to review.';
+
+  @override
+  String get recordDisposalReviewOther =>
+      'Someone has to look at it. This version of the app does not know the reason.';
+
+  @override
+  String recordDisposalRun(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dispose of $count records',
+      one: 'Dispose of $count record',
+      zero: 'Choose records first',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalRunning =>
+      'The chosen records are being disposed of…';
+
+  @override
+  String get recordDisposalSeeDue => 'See what is due now';
+
+  @override
+  String recordDisposalShown(int shown, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: '$shown are shown',
+      one: '$shown is shown',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total',
+      one: '$total',
+    );
+    return '$_temp0 of $_temp1.';
+  }
+
+  @override
+  String get recordDisposalTitle => 'Dispose of client records';
+
+  @override
+  String get recordDisposalToday => 'Back to today';
+
+  @override
+  String recordDisposalTotalUntold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records are not in the answer.',
+      one: '$count record is not in the answer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalTotals(int done, int left, int failed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done records',
+      one: '$done record',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left records',
+      one: '$left record',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: '$failed records',
+      one: '$failed record',
+    );
+    return 'Done: $_temp0. Left as they are: $_temp1. Failed: $_temp2.';
+  }
+
+  @override
+  String get recordDisposalUntold => 'The answer does not name this record';
+
+  @override
+  String get recordDisposalWillAnonymise => 'Will be made anonymous';
+
+  @override
+  String get recordDisposalWillArchive => 'Will be archived';
+
+  @override
+  String get recordDisposalWillErase => 'Will be erased';
+
+  @override
+  String get recordDisposalWillOther =>
+      'This version of the app cannot tell what would be done. It cannot be chosen here.';
+
+  @override
   String get recordedPaymentsColMatched => 'Matched on';
 
   @override
@@ -55889,6 +56238,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockMappingArticle => 'Article reference';
 
   @override
+  String stockMappingAt(String item, String supplier) {
+    return '$item at $supplier';
+  }
+
+  @override
+  String get stockMappingChangedMeanwhile =>
+      'Somebody else has changed this article in the meantime. Nothing was overwritten. The list shows it as it is now.';
+
+  @override
+  String stockMappingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '$days day',
+      zero: 'same day',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stockMappingDescription => 'Purchase description';
 
   @override
@@ -55901,16 +56271,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockMappingMultiple => 'Order multiple';
 
   @override
+  String stockMappingNewFor(String item) {
+    return 'New supplier article for $item';
+  }
+
+  @override
+  String get stockMappingNoLongerUsed => 'No longer used';
+
+  @override
   String get stockMappingNoVariant => 'No variant';
 
   @override
   String get stockMappingNone => 'No supplier article is mapped yet.';
 
   @override
-  String get stockMappingPrice => 'Net price per purchase unit';
+  String get stockMappingNoneInUse => 'No supplier article is in use.';
+
+  @override
+  String get stockMappingOtherCurrency => 'Other currency';
+
+  @override
+  String stockMappingPrice(String unit) {
+    return 'Price before VAT per $unit';
+  }
 
   @override
   String get stockMappingPriceCurrency => 'Currency of the price';
+
+  @override
+  String stockMappingPriceOf(String price, String unit) {
+    return '$price per $unit';
+  }
+
+  @override
+  String get stockMappingStop => 'Stop using this article';
+
+  @override
+  String stockMappingStopped(String article) {
+    return '$article is no longer used. Its price is not proposed any more.';
+  }
 
   @override
   String get stockMappingSupplier => 'Supplier of the article';
@@ -55932,10 +56331,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'This article has a unit of its own. Choose \"From the item\'s group\" to follow the group again.';
 
   @override
-  String get stockMappingVariant => 'Variant';
+  String get stockMappingUseAgain => 'Use this article again';
 
   @override
-  String get stockMappingsEdit => 'Supplier articles';
+  String get stockMappingUseUnchanged => 'Nothing was changed.';
+
+  @override
+  String stockMappingUsedAgain(String article) {
+    return '$article is used again.';
+  }
+
+  @override
+  String get stockMappingVariant => 'Variant';
 
   @override
   String stockMappingsTitle(String item) {
@@ -56519,6 +56926,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stockReasonPointTwice =>
       'This item already has a reorder point at this site.';
+
+  @override
+  String get stockReasonPreferredTwice =>
+      'Another supplier article of this item is the preferred one. Stop using that one first.';
 
   @override
   String get stockReasonPriceInvalid => 'A price is zero or more.';

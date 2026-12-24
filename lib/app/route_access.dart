@@ -174,6 +174,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/members/managed': {_P.manageMembers},
   '/members/privacy': {_P.managePrivacy, _P.viewPersonalData},
   '/members/privacy/:id': {_P.managePrivacy, _P.viewPersonalData},
+  // the client records' administrator disposes of them, with or without the rights of the privacy page
+  Routes.membersRecordDisposal: {_P.administerClientRecords},
   '/members/:id': {_P.manageMembers},
   '/money/guest-passes': {_P.issueInvoices, _P.manageServices},
   '/validation': {_P.manageValidation},

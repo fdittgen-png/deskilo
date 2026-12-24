@@ -22828,6 +22828,72 @@
     }
   },
   "recapEmpty": "No hubo inversión del sujeto pasivo en este periodo.",
+  "recordDisposalAhead": "Esto solo mira adelante, al {day}. Desde aquí no se puede eliminar nada.",
+  "recordDisposalAskAgain": "Preguntar de nuevo",
+  "recordDisposalChooseAll": "{count, plural, one{Elegir el expediente que puede irse} other{Elegir los {count} expedientes que pueden irse}}",
+  "recordDisposalConfirmAnonymise": "{count, plural, one{{count} expediente se hace anónimo.} other{{count} expedientes se hacen anónimos.}}",
+  "recordDisposalConfirmArchive": "{count, plural, one{{count} expediente se archiva.} other{{count} expedientes se archivan.}}",
+  "recordDisposalConfirmErase": "{count, plural, one{{count} expediente se borra.} other{{count} expedientes se borran.}}",
+  "recordDisposalConfirmFinal": "Hacer anónimo y borrar no se pueden deshacer.",
+  "recordDisposalConfirmLeaves": "De un expediente hecho anónimo quedan su tipo, la política bajo la que se conservaba y el día en que se creó el expediente.",
+  "recordDisposalConfirmStays": "Se quedan: los consentimientos, la lista de quién leyó los expedientes y que esto se hizo.",
+  "recordDisposalConfirmTitle": "{count, plural, one{¿Eliminar {count} expediente?} other{¿Eliminar {count} expedientes?}}",
+  "recordDisposalDay": "Vencidos el",
+  "recordDisposalDayHelper": "Hoy, o un día posterior para mirar adelante.",
+  "recordDisposalDayRefused": "Ese día ya ha pasado. Elija hoy o un día posterior.",
+  "recordDisposalDoneAnonymise": "Hecho anónimo",
+  "recordDisposalDoneArchive": "Archivado",
+  "recordDisposalDoneErase": "Borrado",
+  "recordDisposalDoneOther": "Hecho, de una forma que esta versión de la aplicación no conoce",
+  "recordDisposalDue": "{count, plural, one{Vencido: {count} expediente} other{Vencidos: {count} expedientes}}",
+  "recordDisposalDueFrom": "Vence el {day}",
+  "recordDisposalDueNone": "Ningún expediente vence ese día.",
+  "recordDisposalDueSince": "Vencido desde el {day}",
+  "recordDisposalErasedMember": "Vencido porque el cliente borró su membresía",
+  "recordDisposalFailed": "Falló: el expediente sigue como estaba",
+  "recordDisposalHeld": "Una retención conserva este expediente",
+  "recordDisposalIntro": "Aquí ve qué expedientes de clientes han llegado al final de su política de conservación. Nada ocurre por sí solo: usted elige y confirma.",
+  "recordDisposalKindOrdinary": "Expediente ordinario, creado el {day}",
+  "recordDisposalKindOther": "Expediente creado el {day}",
+  "recordDisposalKindSensitive": "Expediente sensible, creado el {day}",
+  "recordDisposalLeftChanged": "Dejado como está: se cambió desde que lo miró",
+  "recordDisposalLeftGone": "No se hizo nada: el expediente ya no estaba",
+  "recordDisposalLeftHeld": "Dejado como está: una retención lo conserva",
+  "recordDisposalLeftNotDue": "Dejado como está: no ha vencido",
+  "recordDisposalLeftOther": "Dejado como está, por un motivo que esta versión de la aplicación no conoce",
+  "recordDisposalLeftReview": "Dejado como está: ahora está por revisar",
+  "recordDisposalLink": "Expedientes que han llegado al final de su política",
+  "recordDisposalNoName": "Cliente sin nombre",
+  "recordDisposalNoPeriod": "Su política no indica ningún plazo.",
+  "recordDisposalNoPolicy": "No está bajo ninguna política.",
+  "recordDisposalNotCovered": "Las copias fuera de DesKilo y las copias de seguridad no están incluidas.",
+  "recordDisposalNotDone": "No se eliminó nada. Mire de nuevo la lista e inténtelo otra vez.",
+  "recordDisposalNotDoneClosed": "Esta página está cerrada para usted. No se eliminó nada.",
+  "recordDisposalOpen": "La respuesta no llegó. Aún no se sabe si los expedientes se eliminaron. Pregunte de nuevo: nada se hace dos veces.",
+  "recordDisposalOpenClosed": "Esta página ahora está cerrada para usted. No se respondió si los expedientes se eliminaron.",
+  "recordDisposalOpenRow": "Aún no se sabe",
+  "recordDisposalOutcome": "{count, plural, one{Qué pasó con el expediente} other{Qué pasó con los {count} expedientes}}",
+  "recordDisposalPolicy": "Política: {name}, versión {version}",
+  "recordDisposalPolicyChanged": "Su política tiene una versión más nueva que la que indica el expediente.",
+  "recordDisposalPolicyNotInForce": "Su política aún no está en vigor ese día.",
+  "recordDisposalPolicyRetired": "Su política está retirada.",
+  "recordDisposalReview": "{count, plural, one{Por revisar: {count} expediente} other{Por revisar: {count} expedientes}}",
+  "recordDisposalReviewIntro": "Ninguna política elimina estos expedientes tal como están. Se quedan como están.",
+  "recordDisposalReviewNone": "No hay expedientes por revisar.",
+  "recordDisposalReviewOther": "Alguien tiene que verlo. Esta versión de la aplicación no conoce el motivo.",
+  "recordDisposalRun": "{count, plural, =0{Elija primero expedientes} one{Eliminar {count} expediente} other{Eliminar {count} expedientes}}",
+  "recordDisposalRunning": "Se están eliminando los expedientes elegidos…",
+  "recordDisposalSeeDue": "Ver lo que vence ahora",
+  "recordDisposalShown": "{shown, plural, one{Se muestra {shown}} other{Se muestran {shown}}} de {total, plural, one{{total}} other{{total}}}.",
+  "recordDisposalTitle": "Eliminar expedientes de clientes",
+  "recordDisposalToday": "Volver a hoy",
+  "recordDisposalTotalUntold": "{count, plural, one{{count} expediente no está en la respuesta.} other{{count} expedientes no están en la respuesta.}}",
+  "recordDisposalTotals": "Hechos: {done, plural, one{{done} expediente} other{{done} expedientes}}. Dejados como están: {left, plural, one{{left} expediente} other{{left} expedientes}}. Fallidos: {failed, plural, one{{failed} expediente} other{{failed} expedientes}}.",
+  "recordDisposalUntold": "La respuesta no menciona este expediente",
+  "recordDisposalWillAnonymise": "Se hará anónimo",
+  "recordDisposalWillArchive": "Se archivará",
+  "recordDisposalWillErase": "Se borrará",
+  "recordDisposalWillOther": "Esta versión de la aplicación no sabe decir qué se haría. No se puede elegir aquí.",
   "recordedPaymentsColMatched": "Conciliado el",
   "recordedPaymentsEmpty": "Ningún pago se asignó a una factura en este periodo.",
   "recordedPaymentsMore": "Mostrar más pagos",
@@ -30664,6 +30730,31 @@
   "@stockMappingArticle": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockMappingAt": "{item} de {supplier}",
+  "@stockMappingAt": {
+    "description": "the title of the form of one supplier article: the item and who sells it",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingChangedMeanwhile": "Otra persona ha cambiado este artículo mientras tanto. No se ha sobrescrito nada. La lista lo muestra como está ahora.",
+  "@stockMappingChangedMeanwhile": {
+    "description": "said when somebody else changed a supplier article before it was stopped, used again or saved"
+  },
+  "stockMappingDays": "{days, plural, =0{el mismo día} one{{days} día} other{{days} días}}",
+  "@stockMappingDays": {
+    "description": "the days a supplier takes for an article, in the list",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "stockMappingDescription": "Descripción de compra",
   "@stockMappingDescription": {
     "description": "#4521 supplier item purchasing terms: stockMappingDescription"
@@ -30680,6 +30771,19 @@
   "@stockMappingMultiple": {
     "description": "#4521 supplier item purchasing terms: stockMappingMultiple"
   },
+  "stockMappingNewFor": "Nuevo artículo del proveedor para {item}",
+  "@stockMappingNewFor": {
+    "description": "the title of the form of a new supplier article before its supplier is chosen",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingNoLongerUsed": "Ya no se usan",
+  "@stockMappingNoLongerUsed": {
+    "description": "the heading over the supplier articles that were stopped"
+  },
   "stockMappingNoVariant": "Sin variante",
   "@stockMappingNoVariant": {
     "description": "#4169 the stock editors: a label or message"
@@ -30688,13 +30792,51 @@
   "@stockMappingNone": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockMappingPrice": "Precio neto por unidad de compra",
+  "stockMappingNoneInUse": "No se usa ningún artículo del proveedor.",
+  "@stockMappingNoneInUse": {
+    "description": "said where every supplier article of an item was stopped"
+  },
+  "stockMappingOtherCurrency": "Otra moneda",
+  "@stockMappingOtherCurrency": {
+    "description": "the small button under the price of a supplier article that opens the choice of another currency"
+  },
+  "stockMappingPrice": "Precio sin IVA por {unit}",
   "@stockMappingPrice": {
-    "description": "#4521 supplier item purchasing terms: stockMappingPrice"
+    "description": "the price of a supplier article, before VAT, for one of the unit it is bought in",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "stockMappingPriceCurrency": "Moneda del precio",
   "@stockMappingPriceCurrency": {
     "description": "#4521 supplier item purchasing terms: stockMappingPriceCurrency"
+  },
+  "stockMappingPriceOf": "{price} por {unit}",
+  "@stockMappingPriceOf": {
+    "description": "the price of a supplier article in the list, before VAT, for one of the unit it is bought in: €215.00 per piece",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingStop": "Dejar de usar este artículo",
+  "@stockMappingStop": {
+    "description": "the button under a supplier article that is not to be bought any more"
+  },
+  "stockMappingStopped": "{article} ya no se usa. Su precio ya no se propone.",
+  "@stockMappingStopped": {
+    "description": "said after a supplier article was stopped, beside Undo",
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
   },
   "stockMappingSupplier": "Proveedor del artículo",
   "@stockMappingSupplier": {
@@ -30721,12 +30863,25 @@
   "@stockMappingUnitOwnHelp": {
     "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitOwnHelp)"
   },
+  "stockMappingUseAgain": "Volver a usar este artículo",
+  "@stockMappingUseAgain": {
+    "description": "the button under a stopped supplier article that puts it back in use"
+  },
+  "stockMappingUseUnchanged": "No se ha cambiado nada.",
+  "@stockMappingUseUnchanged": {
+    "description": "what did not happen when a supplier article could not be stopped or used again"
+  },
+  "stockMappingUsedAgain": "{article} se vuelve a usar.",
+  "@stockMappingUsedAgain": {
+    "description": "said after a stopped supplier article was put back in use",
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
+  },
   "stockMappingVariant": "Variante",
   "@stockMappingVariant": {
-    "description": "#4169 the stock editors: a label or message"
-  },
-  "stockMappingsEdit": "Artículos del proveedor",
-  "@stockMappingsEdit": {
     "description": "#4169 the stock editors: a label or message"
   },
   "stockMappingsTitle": "Artículos del proveedor de {item}",
@@ -31216,6 +31371,10 @@
   },
   "stockReasonPointFixed": "El artículo, la variante y la sede de un punto de reposición no se cambian: cree otro.",
   "stockReasonPointTwice": "Este artículo ya tiene un punto de reposición en esta sede.",
+  "stockReasonPreferredTwice": "Otro artículo del proveedor de este artículo ya es el preferido. Deje de usar ese primero.",
+  "@stockReasonPreferredTwice": {
+    "description": "the server refused a supplier article because another one of the item is the preferred one"
+  },
   "stockReasonPriceInvalid": "Un precio es cero o más.",
   "@stockReasonPriceInvalid": {
     "description": "#4169 the stock editors: a text under a field the server refused"

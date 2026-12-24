@@ -187,12 +187,13 @@ class StockItemSuppliersSection extends ConsumerWidget {
       lines: [
         switch (read) {
           AsyncValue(hasValue: true, :final value?)
-              when value.mappings.isEmpty =>
-            Text(l10n.stockItemNoSuppliers),
+              when !value.mappings.any((m) => m.active) =>
+            Text(value.mappings.isEmpty ? l10n.stockItemNoSuppliers : l10n.stockMappingNoneInUse),
           AsyncValue(hasValue: true, :final value?) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final m in value.mappings)
+              // one that was stopped is not what the supplier sells: it stands in the editor alone
+              for (final m in value.mappings.where((m) => m.active))
                 StockItemLine(
                   key: ValueKey('stock-item-supplier-${m.id}'),
                   title: m.articleRef,

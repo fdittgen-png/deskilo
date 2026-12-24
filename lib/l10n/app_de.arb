@@ -22828,6 +22828,72 @@
     }
   },
   "recapEmpty": "In diesem Zeitraum gab es keine Steuerschuldnerschaft des Empfängers.",
+  "recordDisposalAhead": "Dies ist nur eine Vorschau auf den {day}. Von hier aus kann nichts ausgesondert werden.",
+  "recordDisposalAskAgain": "Noch einmal fragen",
+  "recordDisposalChooseAll": "{count, plural, one{Die {count} Akte auswählen, die gehen kann} other{Alle {count} Akten auswählen, die gehen können}}",
+  "recordDisposalConfirmAnonymise": "{count, plural, one{{count} Akte wird anonym gemacht.} other{{count} Akten werden anonym gemacht.}}",
+  "recordDisposalConfirmArchive": "{count, plural, one{{count} Akte wird archiviert.} other{{count} Akten werden archiviert.}}",
+  "recordDisposalConfirmErase": "{count, plural, one{{count} Akte wird gelöscht.} other{{count} Akten werden gelöscht.}}",
+  "recordDisposalConfirmFinal": "Anonym machen und Löschen lassen sich nicht rückgängig machen.",
+  "recordDisposalConfirmLeaves": "Von einer anonym gemachten Akte bleiben ihre Art, die Richtlinie, unter der sie stand, und der Tag, an dem die Akte angelegt wurde.",
+  "recordDisposalConfirmStays": "Es bleiben: die Einwilligungen, die Liste, wer die Akten gelesen hat, und dass dies getan wurde.",
+  "recordDisposalConfirmTitle": "{count, plural, one{{count} Kundenakte aussondern?} other{{count} Kundenakten aussondern?}}",
+  "recordDisposalDay": "Fällig am",
+  "recordDisposalDayHelper": "Heute oder ein späterer Tag, um vorauszuschauen.",
+  "recordDisposalDayRefused": "Dieser Tag ist vorbei. Wählen Sie heute oder einen späteren Tag.",
+  "recordDisposalDoneAnonymise": "Anonym gemacht",
+  "recordDisposalDoneArchive": "Archiviert",
+  "recordDisposalDoneErase": "Gelöscht",
+  "recordDisposalDoneOther": "Erledigt, auf eine Weise, die diese Version der App nicht kennt",
+  "recordDisposalDue": "{count, plural, one{Fällig: {count} Akte} other{Fällig: {count} Akten}}",
+  "recordDisposalDueFrom": "Fällig ab {day}",
+  "recordDisposalDueNone": "An diesem Tag ist keine Kundenakte fällig.",
+  "recordDisposalDueSince": "Fällig seit {day}",
+  "recordDisposalErasedMember": "Fällig, weil der Kunde seine Mitgliedschaft gelöscht hat",
+  "recordDisposalFailed": "Fehlgeschlagen: Die Akte ist, wie sie war",
+  "recordDisposalHeld": "Eine Sperre bewahrt diese Akte",
+  "recordDisposalIntro": "Hier sehen Sie, welche Kundenakten das Ende ihrer Aufbewahrungsrichtlinie erreicht haben. Nichts geschieht von selbst: Sie wählen aus und bestätigen.",
+  "recordDisposalKindOrdinary": "Gewöhnliche Akte, angelegt am {day}",
+  "recordDisposalKindOther": "Akte, angelegt am {day}",
+  "recordDisposalKindSensitive": "Sensible Akte, angelegt am {day}",
+  "recordDisposalLeftChanged": "Unverändert gelassen: Sie wurde geändert, seit Sie nachgesehen haben",
+  "recordDisposalLeftGone": "Nichts getan: Die Akte war nicht mehr da",
+  "recordDisposalLeftHeld": "Unverändert gelassen: Eine Sperre bewahrt sie",
+  "recordDisposalLeftNotDue": "Unverändert gelassen: Sie ist nicht fällig",
+  "recordDisposalLeftOther": "Unverändert gelassen, aus einem Grund, den diese Version der App nicht kennt",
+  "recordDisposalLeftReview": "Unverändert gelassen: Sie ist jetzt zu prüfen",
+  "recordDisposalLink": "Kundenakten, deren Aufbewahrungsrichtlinie abgelaufen ist",
+  "recordDisposalNoName": "Kunde ohne Namen",
+  "recordDisposalNoPeriod": "Ihre Richtlinie nennt keine Frist.",
+  "recordDisposalNoPolicy": "Sie steht unter keiner Richtlinie.",
+  "recordDisposalNotCovered": "Kopien außerhalb von DesKilo und Sicherungen sind nicht erfasst.",
+  "recordDisposalNotDone": "Es wurde nichts ausgesondert. Sehen Sie die Liste noch einmal an und versuchen Sie es erneut.",
+  "recordDisposalNotDoneClosed": "Diese Seite ist Ihnen verschlossen. Es wurde nichts ausgesondert.",
+  "recordDisposalOpen": "Die Antwort kam nicht an. Es ist noch nicht bekannt, ob die Akten ausgesondert wurden. Fragen Sie noch einmal: Nichts geschieht doppelt.",
+  "recordDisposalOpenClosed": "Diese Seite ist Ihnen jetzt verschlossen. Ob die Akten ausgesondert wurden, wurde nicht beantwortet.",
+  "recordDisposalOpenRow": "Noch nicht bekannt",
+  "recordDisposalOutcome": "{count, plural, one{Was aus der Akte wurde} other{Was aus den {count} Akten wurde}}",
+  "recordDisposalPolicy": "Richtlinie: {name}, Version {version}",
+  "recordDisposalPolicyChanged": "Ihre Richtlinie hat eine neuere Version als die, die in der Akte steht.",
+  "recordDisposalPolicyNotInForce": "Ihre Richtlinie gilt an diesem Tag noch nicht.",
+  "recordDisposalPolicyRetired": "Ihre Richtlinie ist zurückgezogen.",
+  "recordDisposalReview": "{count, plural, one{Zu prüfen: {count} Akte} other{Zu prüfen: {count} Akten}}",
+  "recordDisposalReviewIntro": "Keine Richtlinie sondert diese Akten in ihrem jetzigen Stand aus. Sie bleiben, wie sie sind.",
+  "recordDisposalReviewNone": "Keine Kundenakte ist zu prüfen.",
+  "recordDisposalReviewOther": "Jemand muss sie ansehen. Diese Version der App kennt den Grund nicht.",
+  "recordDisposalRun": "{count, plural, =0{Zuerst Akten auswählen} one{{count} Akte aussondern} other{{count} Akten aussondern}}",
+  "recordDisposalRunning": "Die ausgewählten Akten werden ausgesondert …",
+  "recordDisposalSeeDue": "Zeigen, was jetzt fällig ist",
+  "recordDisposalShown": "{shown, plural, one{{shown} wird gezeigt} other{{shown} werden gezeigt}} von {total, plural, one{{total}} other{{total}}}.",
+  "recordDisposalTitle": "Kundenakten aussondern",
+  "recordDisposalToday": "Zurück zu heute",
+  "recordDisposalTotalUntold": "{count, plural, one{{count} Akte steht nicht in der Antwort.} other{{count} Akten stehen nicht in der Antwort.}}",
+  "recordDisposalTotals": "Erledigt: {done, plural, one{{done} Akte} other{{done} Akten}}. Unverändert gelassen: {left, plural, one{{left} Akte} other{{left} Akten}}. Fehlgeschlagen: {failed, plural, one{{failed} Akte} other{{failed} Akten}}.",
+  "recordDisposalUntold": "Die Antwort nennt diese Akte nicht",
+  "recordDisposalWillAnonymise": "Wird anonym gemacht",
+  "recordDisposalWillArchive": "Wird archiviert",
+  "recordDisposalWillErase": "Wird gelöscht",
+  "recordDisposalWillOther": "Diese Version der App kann nicht sagen, was geschehen würde. Hier nicht auswählbar.",
   "recordedPaymentsColMatched": "Zugeordnet am",
   "recordedPaymentsEmpty": "In diesem Zeitraum wurde keine Zahlung einer Rechnung zugeordnet.",
   "recordedPaymentsMore": "Weitere Zahlungen anzeigen",
@@ -30664,6 +30730,31 @@
   "@stockMappingArticle": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockMappingAt": "{item} bei {supplier}",
+  "@stockMappingAt": {
+    "description": "the title of the form of one supplier article: the item and who sells it",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingChangedMeanwhile": "Jemand anderes hat diesen Artikel inzwischen geändert. Nichts wurde überschrieben. Die Liste zeigt ihn, wie er jetzt ist.",
+  "@stockMappingChangedMeanwhile": {
+    "description": "said when somebody else changed a supplier article before it was stopped, used again or saved"
+  },
+  "stockMappingDays": "{days, plural, =0{am selben Tag} one{{days} Tag} other{{days} Tage}}",
+  "@stockMappingDays": {
+    "description": "the days a supplier takes for an article, in the list",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "stockMappingDescription": "Einkaufsbeschreibung",
   "@stockMappingDescription": {
     "description": "#4521 supplier item purchasing terms: stockMappingDescription"
@@ -30680,6 +30771,19 @@
   "@stockMappingMultiple": {
     "description": "#4521 supplier item purchasing terms: stockMappingMultiple"
   },
+  "stockMappingNewFor": "Neuer Lieferantenartikel für {item}",
+  "@stockMappingNewFor": {
+    "description": "the title of the form of a new supplier article before its supplier is chosen",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingNoLongerUsed": "Nicht mehr verwendet",
+  "@stockMappingNoLongerUsed": {
+    "description": "the heading over the supplier articles that were stopped"
+  },
   "stockMappingNoVariant": "Ohne Variante",
   "@stockMappingNoVariant": {
     "description": "#4169 the stock editors: a label or message"
@@ -30688,13 +30792,51 @@
   "@stockMappingNone": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockMappingPrice": "Nettopreis je Einkaufseinheit",
+  "stockMappingNoneInUse": "Kein Lieferantenartikel ist in Verwendung.",
+  "@stockMappingNoneInUse": {
+    "description": "said where every supplier article of an item was stopped"
+  },
+  "stockMappingOtherCurrency": "Andere Währung",
+  "@stockMappingOtherCurrency": {
+    "description": "the small button under the price of a supplier article that opens the choice of another currency"
+  },
+  "stockMappingPrice": "Preis ohne MwSt. je {unit}",
   "@stockMappingPrice": {
-    "description": "#4521 supplier item purchasing terms: stockMappingPrice"
+    "description": "the price of a supplier article, before VAT, for one of the unit it is bought in",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "stockMappingPriceCurrency": "Währung des Preises",
   "@stockMappingPriceCurrency": {
     "description": "#4521 supplier item purchasing terms: stockMappingPriceCurrency"
+  },
+  "stockMappingPriceOf": "{price} je {unit}",
+  "@stockMappingPriceOf": {
+    "description": "the price of a supplier article in the list, before VAT, for one of the unit it is bought in: €215.00 per piece",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingStop": "Diesen Artikel nicht mehr verwenden",
+  "@stockMappingStop": {
+    "description": "the button under a supplier article that is not to be bought any more"
+  },
+  "stockMappingStopped": "{article} wird nicht mehr verwendet. Sein Preis wird nicht mehr vorgeschlagen.",
+  "@stockMappingStopped": {
+    "description": "said after a supplier article was stopped, beside Undo",
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
   },
   "stockMappingSupplier": "Lieferant des Artikels",
   "@stockMappingSupplier": {
@@ -30721,12 +30863,25 @@
   "@stockMappingUnitOwnHelp": {
     "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitOwnHelp)"
   },
+  "stockMappingUseAgain": "Diesen Artikel wieder verwenden",
+  "@stockMappingUseAgain": {
+    "description": "the button under a stopped supplier article that puts it back in use"
+  },
+  "stockMappingUseUnchanged": "Nichts wurde geändert.",
+  "@stockMappingUseUnchanged": {
+    "description": "what did not happen when a supplier article could not be stopped or used again"
+  },
+  "stockMappingUsedAgain": "{article} wird wieder verwendet.",
+  "@stockMappingUsedAgain": {
+    "description": "said after a stopped supplier article was put back in use",
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
+  },
   "stockMappingVariant": "Variante",
   "@stockMappingVariant": {
-    "description": "#4169 the stock editors: a label or message"
-  },
-  "stockMappingsEdit": "Lieferantenartikel",
-  "@stockMappingsEdit": {
     "description": "#4169 the stock editors: a label or message"
   },
   "stockMappingsTitle": "Lieferantenartikel von {item}",
@@ -31216,6 +31371,10 @@
   },
   "stockReasonPointFixed": "Artikel, Variante und Standort eines Meldebestands lassen sich nicht ändern: Legen Sie einen neuen an.",
   "stockReasonPointTwice": "Dieser Artikel hat an diesem Standort bereits einen Meldebestand.",
+  "stockReasonPreferredTwice": "Ein anderer Lieferantenartikel dieses Artikels ist der bevorzugte. Verwenden Sie zuerst diesen nicht mehr.",
+  "@stockReasonPreferredTwice": {
+    "description": "the server refused a supplier article because another one of the item is the preferred one"
+  },
   "stockReasonPriceInvalid": "Ein Preis ist null oder größer.",
   "@stockReasonPriceInvalid": {
     "description": "#4169 the stock editors: a text under a field the server refused"
