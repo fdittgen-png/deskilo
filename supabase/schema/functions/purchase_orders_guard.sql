@@ -10,6 +10,10 @@ begin
      or new.year is distinct from old.year or new.number is distinct from old.number then
     raise exception 'a purchase order keeps its space and its number';
   end if;
+  -- a closed rest is final: no delivery, no cancelling and no edit after it
+  if old.closed_at is not null then
+    raise exception 'the rest of this purchase order is closed' using errcode = 'DKG32', detail = '{"reason": "closed"}';
+  end if;
   if old.state in ('received', 'cancelled') then
     raise exception 'a % purchase order is final', old.state;
   end if;
