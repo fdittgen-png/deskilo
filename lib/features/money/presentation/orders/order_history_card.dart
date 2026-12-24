@@ -23,7 +23,10 @@ import 'order_text.dart';
 /// happened and the person who acted when the server names one. The order's
 /// page shows it under the order's revisions.
 class OrderHistoryCard extends ConsumerWidget {
-  const OrderHistoryCard({super.key, required this.workspaceId, required this.orderId, this.invoiceId});
+  const OrderHistoryCard({super.key, required this.workspaceId, required this.orderId, this.invoiceId, this.onDelivery});
+
+  /// Leads to the delivery of the id, for the events of a delivery; null where the page shows no deliveries.
+  final void Function(String deliveryId)? onDelivery;
 
   /// The invoice the order became, which its event opens; null while it has none.
   final String? invoiceId;
@@ -61,7 +64,13 @@ class OrderHistoryCard extends ConsumerWidget {
                     key: ValueKey('order-event-$i'),
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (event.kind == OrderEventKind.invoiced && invoiceId != null)
+                      if (event.deliveryId case final delivery? when onDelivery != null)
+                        TextButton(
+                          key: ValueKey('order-event-delivery-$i'),
+                          onPressed: () => onDelivery!(delivery),
+                          child: Text(orderEventText(l10n, event)),
+                        )
+                      else if (event.kind == OrderEventKind.invoiced && invoiceId != null)
                         TextButton(
                           key: const ValueKey('order-event-invoice'),
                           onPressed: () => context.go(Routes.invoice(invoiceId!)),

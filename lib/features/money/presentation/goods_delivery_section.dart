@@ -39,7 +39,11 @@ class GoodsDeliverySection extends ConsumerWidget {
     this.delivery,
     this.destinations = const {},
     this.canTrack = false,
+    this.rows,
   });
+
+  /// Where the page finds the row of a delivery that something else on it names; null on a page that names none.
+  final DeliveryRows? rows;
 
   final String workspaceId;
   final GoodsDeliverySource source;
@@ -143,6 +147,7 @@ class GoodsDeliverySection extends ConsumerWidget {
                   GoodsDeliveryRow(
                     key: ValueKey('goods-delivery-${d.id}'),
                     delivery: d,
+                    focusNode: this.rows?.nodeOf(d.id),
                     onTrack: canTrack ? () => _track(context, d) : null,
                     // #4561 C3 — the note that goes with these goods
                     onPrint: () async {

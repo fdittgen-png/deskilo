@@ -19,16 +19,25 @@ class DemoOrderStory {
   final Map<String, List<Map<String, Object?>>> _byOrder = {};
 
   /// Notes that [kind] (an order event kind, by its name) happened to [orderId] now, with what that kind carries and
-  /// the person [by] who did it, when the Demo knows them.
-  void note(String orderId, Enum kind, {int? revision, String? reason, String? invoiceNumber, DemoOrderActor? by}) {
+  /// the person [by] who did it, when the Demo knows them; [delivery] is the one it is about, and when it was made.
+  void note(
+    String orderId,
+    Enum kind, {
+    int? revision,
+    String? reason,
+    String? invoiceNumber,
+    DemoOrderActor? by,
+    ({String id, DateTime? at})? delivery,
+  }) {
     _byOrder.putIfAbsent(orderId, () => []).add({
       'kind': kind.name,
-      'at': _clock().toUtc().toIso8601String(),
+      'at': (delivery?.at ?? _clock()).toUtc().toIso8601String(),
       'member_id': ?by?.memberId,
       'actor': ?by?.name,
       'revision': ?revision,
       'reason': ?reason,
       'invoice_number': ?invoiceNumber,
+      'delivery_id': ?delivery?.id,
     });
   }
 

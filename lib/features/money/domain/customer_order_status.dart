@@ -153,6 +153,7 @@ class OrderEvent {
     this.revision,
     this.reason,
     this.invoiceNumber,
+    this.deliveryId,
   });
 
   /// Reads one event of the history; the keys an event does not carry stay null.
@@ -166,6 +167,7 @@ class OrderEvent {
       revision: r.intOrNull('revision'),
       reason: r.stringOrNull('reason'),
       invoiceNumber: r.stringOrNull('invoice_number'),
+      deliveryId: r.stringOrNull('delivery_id'),
     );
   }
 
@@ -177,6 +179,9 @@ class OrderEvent {
 
   /// That member's name, as the server read it; null when it knows none.
   final String? actor;
+
+  /// The delivery that was made, or whose carrier was said.
+  final String? deliveryId;
 
   /// The revision a creation, an amendment or a confirmation is about.
   final int? revision;
