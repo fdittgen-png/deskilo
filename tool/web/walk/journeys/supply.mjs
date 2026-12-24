@@ -204,14 +204,16 @@ async function recordBill(buyer, t) {
     await app.tap(t('purchaseEntryAdd'));
     await app.tap(t('purchaseEntryUnpaid'));
     await app.choose(t('purchaseBillOptional', { label: t('purchasesSupplier') }), 'Atelier Boismont');
+    // This business has not said that it charges VAT: it deducts none, and the form asks for no rate.
     await app.fill(t('purchasesGross'), '3736.80');
-    await app.fill(t('purchasesTaxField'), '622.80');
+    await app.tap(t('purchaseBillMore'));
     await app.fill(t('purchasesDescription'), 'Chairs, desks and panels');
   };
   await buyer.measure('Supplier\'s bill', { fill: typeBill, button: t('purchasesSave') });
   await buyer.step('records the supplier\'s bill', async (app) => {
     await typeBill(app);
     await app.tap(t('purchasesSave'));
+    await app.see(t('purchaseEntryAdd')); // the open form hides the page under it
   });
   await buyer.step('opens the bill', async (app) => {
     await app.tap('Atelier Boismont');
