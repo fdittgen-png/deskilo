@@ -151,7 +151,7 @@ Future<void> _typePerson(WidgetTester tester, {String name = '', String email = 
 
 void main() {
   testWidgets('the page of an order names its contact and its addresses as before, and invented ones on film', (tester) async {
-    final turn = await _open(tester, Scaffold(body: ListView(children: [OrderSummaryCard(order: _order())])));
+    final turn = await _open(tester, Scaffold(body: ListView(children: [OrderSummaryCard(order: _order(), deliveriesOn: true, mayAct: true)])));
     expect(_shown(), containsAll(['Ines Garnier', 'ines@lumi.test', 'Atelier Lumi', '9 quai Vieux', '1 rue du Port']));
 
     turn(on: true);
