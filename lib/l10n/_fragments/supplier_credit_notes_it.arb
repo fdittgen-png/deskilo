@@ -22,5 +22,14 @@
   "supplierCreditNoteNothing": "Non viene ancora stornato nulla. Lo indichi in almeno una riga.",
   "supplierCreditNoteBillOwes": "Resteranno {amount} da pagare sulla fattura",
   "supplierCreditNoteSupplierOwes": "Il fornitore Le dovrà {amount}",
-  "supplierCreditNoteRefused": "La nota di credito non è stata salvata. I dati inseriti sono ancora qui; riprovi."
+  "supplierCreditNoteRefused": "La nota di credito non è stata salvata. I dati inseriti sono ancora qui; riprovi.",
+  "supplierCreditNoteSaveApply": "Salva e applica",
+  "supplierCreditNoteWaitsWho": "Viene salvata come bozza. Può applicarla: {who}.",
+  "supplierCreditNoteWaits": "Viene salvata come bozza. Deve applicarla un’altra persona che approva le spese.",
+  "supplierCreditNoteListed": "Note di credito di questa fattura",
+  "supplierCreditNoteCorrects": "Corregge la fattura {reference}",
+  "supplierCreditNoteStateApplied": "Applicata",
+  "supplierCreditNoteStateWaiting": "Non ancora applicata",
+  "supplierCreditNoteStateWithdrawn": "Ritirata",
+  "supplierCreditNoteOpenDraft": "Apri la bozza della nota di credito"
 }

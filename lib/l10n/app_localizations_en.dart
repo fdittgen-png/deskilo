@@ -56971,6 +56971,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String supplierCreditNoteCorrects(String reference) {
+    return 'Corrects bill $reference';
+  }
+
+  @override
   String get supplierCreditNoteDate => 'Date of the credit note';
 
   @override
@@ -56988,6 +56993,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierCreditNoteLines => 'What is taken back';
+
+  @override
+  String get supplierCreditNoteListed => 'Credit notes of this bill';
 
   @override
   String get supplierCreditNoteNoBills =>
@@ -57011,6 +57019,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierCreditNoteOpenBills => 'Open and held bills';
 
   @override
+  String get supplierCreditNoteOpenDraft => 'Open the draft credit note';
+
+  @override
   String get supplierCreditNoteOtherBill => 'Choose another bill';
 
   @override
@@ -57027,6 +57038,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'The credit note was not saved. Your entries are still here; try again.';
 
   @override
+  String get supplierCreditNoteSaveApply => 'Save and apply';
+
+  @override
+  String get supplierCreditNoteStateApplied => 'Applied';
+
+  @override
+  String get supplierCreditNoteStateWaiting => 'Not applied yet';
+
+  @override
+  String get supplierCreditNoteStateWithdrawn => 'Withdrawn';
+
+  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'The supplier then owes you $amount';
   }
@@ -57036,6 +57059,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierCreditNoteUnreadable => 'Enter a number, for example 5';
+
+  @override
+  String get supplierCreditNoteWaits =>
+      'It is saved as a draft. Another person who approves expenses has to apply it.';
+
+  @override
+  String supplierCreditNoteWaitsWho(String who) {
+    return 'It is saved as a draft. $who can apply it.';
+  }
 
   @override
   String get supplierFieldEdited => 'Edited by you';

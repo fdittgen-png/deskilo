@@ -22,5 +22,14 @@
   "supplierCreditNoteNothing": "Noch nichts wird zurückgenommen. Geben Sie es in mindestens einer Zeile ein.",
   "supplierCreditNoteBillOwes": "Die Rechnung ist danach noch mit {amount} offen",
   "supplierCreditNoteSupplierOwes": "Der Lieferant schuldet Ihnen danach {amount}",
-  "supplierCreditNoteRefused": "Die Gutschrift wurde nicht gespeichert. Ihre Eingaben sind noch da; versuchen Sie es erneut."
+  "supplierCreditNoteRefused": "Die Gutschrift wurde nicht gespeichert. Ihre Eingaben sind noch da; versuchen Sie es erneut.",
+  "supplierCreditNoteSaveApply": "Speichern und anwenden",
+  "supplierCreditNoteWaitsWho": "Sie wird als Entwurf gespeichert. Anwenden kann sie: {who}.",
+  "supplierCreditNoteWaits": "Sie wird als Entwurf gespeichert. Eine andere Person, die Ausgaben genehmigt, muss sie anwenden.",
+  "supplierCreditNoteListed": "Gutschriften zu dieser Rechnung",
+  "supplierCreditNoteCorrects": "Korrigiert die Rechnung {reference}",
+  "supplierCreditNoteStateApplied": "Angewendet",
+  "supplierCreditNoteStateWaiting": "Noch nicht angewendet",
+  "supplierCreditNoteStateWithdrawn": "Zurückgezogen",
+  "supplierCreditNoteOpenDraft": "Entwurf der Gutschrift öffnen"
 }

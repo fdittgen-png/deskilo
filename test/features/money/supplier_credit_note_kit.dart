@@ -4,7 +4,6 @@
 // bill that is held for them and owes 793.43.
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
-import 'package:deskilo/features/money/domain/supplier_credit_note.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'purchase_bill_form_kit.dart';

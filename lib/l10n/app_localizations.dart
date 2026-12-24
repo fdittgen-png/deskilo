@@ -88332,6 +88332,12 @@ abstract class AppLocalizations {
   /// **'On the bill: {what}'**
   String supplierCreditNoteBilled(String what);
 
+  /// On a credit note: the bill it names; leads to that bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrects bill {reference}'**
+  String supplierCreditNoteCorrects(String reference);
+
   /// Field for the date printed on the credit note.
   ///
   /// In en, this message translates to:
@@ -88361,6 +88367,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What is taken back'**
   String get supplierCreditNoteLines;
+
+  /// Heading on a bill, above the credit notes that name it.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit notes of this bill'**
+  String get supplierCreditNoteListed;
 
   /// Said in the form of a credit note when there is no bill to choose.
   ///
@@ -88398,6 +88410,12 @@ abstract class AppLocalizations {
   /// **'Open and held bills'**
   String get supplierCreditNoteOpenBills;
 
+  /// Button on an order whose rejected goods a draft credit note already takes back.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the draft credit note'**
+  String get supplierCreditNoteOpenDraft;
+
   /// Button beside the chosen bill.
   ///
   /// In en, this message translates to:
@@ -88428,6 +88446,30 @@ abstract class AppLocalizations {
   /// **'The credit note was not saved. Your entries are still here; try again.'**
   String get supplierCreditNoteRefused;
 
+  /// Button: saves the credit note and sets it against its bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and apply'**
+  String get supplierCreditNoteSaveApply;
+
+  /// State of a credit note listed on its bill: set against it.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied'**
+  String get supplierCreditNoteStateApplied;
+
+  /// State of a credit note listed on its bill: only a draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Not applied yet'**
+  String get supplierCreditNoteStateWaiting;
+
+  /// State of a credit note listed on its bill: given up.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get supplierCreditNoteStateWithdrawn;
+
   /// Under the total of a credit note that goes beyond what the bill still owes; the amount arrives formatted with its currency.
   ///
   /// In en, this message translates to:
@@ -88445,6 +88487,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a number, for example 5'**
   String get supplierCreditNoteUnreadable;
+
+  /// As supplierCreditNoteWaitsWho, when nobody can be named.
+  ///
+  /// In en, this message translates to:
+  /// **'It is saved as a draft. Another person who approves expenses has to apply it.'**
+  String get supplierCreditNoteWaits;
+
+  /// Under the credit note form of a person who may not apply it; who names the people who can.
+  ///
+  /// In en, this message translates to:
+  /// **'It is saved as a draft. {who} can apply it.'**
+  String supplierCreditNoteWaitsWho(String who);
 
   /// #2863 supplier lookup
   ///

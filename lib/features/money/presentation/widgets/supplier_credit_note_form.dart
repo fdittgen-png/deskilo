@@ -18,6 +18,7 @@ import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/refusal_text.dart' show requestHeldElsewhere, serverAnswered;
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
@@ -29,14 +30,19 @@ import '../../application/supplier_credit_note_start.dart';
 import '../../domain/supplier_credit_note.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
+import '../own_decision_words.dart';
 import 'supplier_credit_note_bills.dart';
 import 'supplier_credit_note_lines.dart';
 import 'supplier_order_defaults.dart';
 
-/// Records a supplier's credit note as a draft and gives its id; null when the form was left. [billId] is the bill it
+/// A credit note that was recorded: its [id], and in words why it was not applied where that was asked and refused.
+typedef RecordedCreditNote = ({String id, String? refusal});
+
+/// Records a supplier's credit note, applies it when that was chosen, and says which; null when the form was left. [billId] is the bill it
 /// corrects, for a form opened from that bill or its order; without one the supplier and the bill are chosen. A refused save
 /// keeps the form and every entry, and a retry of the same entries never records a second note.
-Future<String?> showSupplierCreditNoteForm(BuildContext context, String workspaceId, {String? billId}) => showTask<String>(
+Future<RecordedCreditNote?> showSupplierCreditNoteForm(BuildContext context, String workspaceId, {String? billId}) =>
+    showTask<RecordedCreditNote>(
   context,
   size: TaskSize.wide,
   builder: (_) => _CreditNoteForm(workspaceId: workspaceId, billId: billId),
@@ -73,6 +79,12 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
   // The entries of the last attempt and the id they were sent under.
   String? _attempted;
   String _requestId = newRequestId();
+
+  /// The note once it was saved; its entries are locked from then on, and a retry only applies it.
+  String? _savedId;
+
+  /// The id the note is applied under, the same for every retry.
+  final _applyId = newRequestId();
 
   /// Shows [change].
   void _show(VoidCallback change) => setState(change);
@@ -147,18 +159,56 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
     );
   }
 
-  /// Saves the note as a draft and closes the form with its id.
-  Future<void> _save() async {
+  /// Saves the note, applies it when [apply], and closes the form. An answer that got lost keeps the form open, and the retry
+  /// sends the same requests again.
+  Future<void> _save({required bool apply}) async {
     final start = _start;
     if (_busy || start == null) return;
     final draft = _draft(start, appFormatOf(context));
     if (draft == null) return _show(() => _invalid = true);
+    _show(() => _busy = true);
+    if (_savedId == null) await _saveDraft(draft);
+    final id = _savedId;
+    if (!mounted) return;
+    if (id == null) return _show(() => _busy = false);
+    final (:closes, :refusal) = apply ? await _apply(id) : (closes: true, refusal: null);
+    if (!mounted) return;
+    if (closes) return Navigator.of(context).pop((id: id, refusal: refusal));
+    _show(() => _busy = false);
+  }
+
+  /// Applies the saved note [id]: whether the form is done, and the server's refusal in words.
+  Future<({bool closes, String? refusal})> _apply(String id) async {
+    final l10n = context.l10n;
+    final saves = SavedTables(ref, const ['purchase_documents']);
+    String? refusal;
+    final answered = await runGuarded(
+      context,
+      domain: 'money',
+      message: 'credit note application failed',
+      requestId: _applyId,
+      errorText: l10n.purchasesCreditRefused,
+      action: () async {
+        try {
+          await ref.read(purchaseCommandProvider).applySavedCreditNote(widget.workspaceId, id, _applyId);
+        } on Object catch (e, st) {
+          // without an answer the note may be applied: the form stays, and the same request is sent again
+          if (!serverAnswered(e) || requestHeldElsewhere(e)) rethrow;
+          TraceLogger.instance.warn('money', 'a saved credit note was not applied', error: e, stackTrace: st);
+          refusal = guardedFailureText(l10n, e, otherwise: l10n.purchasesCreditRefused);
+        }
+      },
+    );
+    if (answered) await saves.readAgain();
+    return (closes: answered, refusal: refusal);
+  }
+
+  /// Saves [draft] and keeps its id.
+  Future<void> _saveDraft(SupplierCreditNoteDraft draft) async {
     // the same entries keep their id, so that a lost answer is replayed and not recorded twice
     final sent = jsonEncode(draft.toPayload());
     if (_attempted != null && _attempted != sent) _requestId = newRequestId();
     _attempted = sent;
-    _show(() => _busy = true);
-    final navigator = Navigator.of(context);
     final saves = SavedTables(ref, const ['purchase_documents']);
     String? id;
     final ok = await runGuarded(
@@ -171,10 +221,54 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
         id = await ref.read(purchaseCommandProvider).saveCreditNote(widget.workspaceId, _requestId, draft);
       },
     );
+    if (ok) _savedId = id;
     if (ok) await saves.readAgain();
-    if (!mounted) return;
-    if (ok && id != null) return navigator.pop(id);
-    _show(() => _busy = false);
+  }
+
+  /// What the note comes to as entered; 0 while a line cannot be read.
+  int _cents(CreditNoteStart start, AppFormat format) =>
+      _lines.fold(0, (sum, l) => sum + (l.draft(format, _currencyOf(start, format))?.grossCents ?? 0));
+
+  /// Builds [builder] with whether the person may apply the note as entered, again after every key.
+  Widget _asEntered(CreditNoteStart start, Widget Function(BuildContext context, {required bool mayApply}) builder) => ListenableBuilder(
+    listenable: Listenable.merge([for (final l in _lines) l.text]),
+    builder: (context, _) =>
+        builder(context, mayApply: start.bill.creditNoteRule?.mayApply(_cents(start, appFormatOf(context))) ?? false),
+  );
+
+  /// Who can apply the note, for a person who may not.
+  Widget _waits(CreditNoteStart start) => _asEntered(start, (context, {required mayApply}) {
+    final rule = start.bill.creditNoteRule;
+    if (mayApply || rule == null) return const SizedBox.shrink();
+    final who = decisionPeople(context.l10n, rule.waits);
+    return Text(
+      who.isEmpty ? context.l10n.supplierCreditNoteWaits : context.l10n.supplierCreditNoteWaitsWho(who),
+      key: const ValueKey('credit-note-waits'),
+    );
+  });
+
+  /// Saves the draft alone, and beside it saves and applies the note for a person who may.
+  Widget _saveButtons(CreditNoteStart? start) {
+    if (start == null) return const SizedBox.shrink();
+    return _asEntered(start, (context, {required mayApply}) {
+      final l10n = context.l10n;
+      final draft = _busy ? null : () => _save(apply: false);
+      const draftKey = ValueKey('credit-note-save');
+      if (!mayApply) return FilledButton(key: draftKey, onPressed: draft, child: Text(l10n.purchasesSave));
+      return Wrap(
+        spacing: AppSpacing.sm,
+        runSpacing: AppSpacing.sm,
+        alignment: WrapAlignment.end,
+        children: [
+          OutlinedButton(key: draftKey, onPressed: draft, child: Text(l10n.purchasesSave)),
+          FilledButton(
+            key: const ValueKey('credit-note-apply'),
+            onPressed: _busy ? null : () => _save(apply: true),
+            child: Text(l10n.supplierCreditNoteSaveApply),
+          ),
+        ],
+      );
+    });
   }
 
   /// The supplier and its bills, while no bill is chosen.
@@ -279,14 +373,28 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
           ),
         ],
       ),
+      _waits(start),
       const SizedBox(height: AppSpacing.md),
     ];
+  }
+
+  /// The [fields] of the note, closed to every change while it is sent and once it was saved.
+  Widget _locked(List<Widget> fields) {
+    final locked = _busy || _savedId != null;
+    return IgnorePointer(
+      ignoring: locked,
+      child: ExcludeFocus(
+        excluding: locked,
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: fields),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final start = _start;
+    final saved = _savedId;
     return TaskChoice(
       title: l10n.supplierCreditNoteTitle,
       content: Column(
@@ -300,20 +408,17 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
           else if (start == null)
             const LoadingView()
           else
-            ..._note(start),
+            _locked(_note(start)),
         ],
       ),
       actions: [
         TextButton(
           key: const ValueKey('credit-note-cancel'),
-          onPressed: () => Navigator.of(context).pop(),
+          // a note that was saved is shown, not forgotten
+          onPressed: () => Navigator.of(context).pop(saved == null ? null : (id: saved, refusal: null)),
           child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
         ),
-        FilledButton(
-          key: const ValueKey('credit-note-save'),
-          onPressed: _busy || start == null ? null : _save,
-          child: Text(l10n.purchasesSave),
-        ),
+        _saveButtons(start),
       ],
     );
   }

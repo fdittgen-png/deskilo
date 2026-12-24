@@ -5,7 +5,6 @@
 // (managePurchases for a bill, purchases on); this refuses only what cannot
 // be a document at all.
 import '../domain/purchase.dart';
-import '../domain/supplier_credit_note.dart';
 
 class PurchaseCommands {
   const PurchaseCommands(this._repository);
@@ -29,6 +28,12 @@ class PurchaseCommands {
   /// save). Null, nothing sent, when it takes nothing back.
   Future<String?> saveCreditNote(String workspaceId, String requestId, SupplierCreditNoteDraft draft) async =>
       draft.grossCents <= 0 ? null : _repository.saveDraft(workspaceId, requestId, draft);
+
+  /// Applies the credit note [noteId] just saved by [saveCreditNote] to its bill under [requestId] (the same id retries the
+  /// same step). A refusal propagates.
+  Future<PurchaseState> applySavedCreditNote(String workspaceId, String noteId, String requestId) =>
+      // a draft that was only saved once is at its first revision
+      _repository.applyCreditNote(workspaceId, noteId, 1, requestId);
 
   /// Files the draft bill [change] names under its new category, and changes nothing else, under [requestId] (the same
   /// id retries the same change). Returns the bill's next revision and category; null, nothing sent, for a document

@@ -22,5 +22,14 @@
   "supplierCreditNoteNothing": "Todavía no se devuelve nada. Indíquelo al menos en una línea.",
   "supplierCreditNoteBillOwes": "Quedarán {amount} por pagar de la factura",
   "supplierCreditNoteSupplierOwes": "El proveedor le deberá {amount}",
-  "supplierCreditNoteRefused": "El abono no se guardó. Sus datos siguen aquí; inténtelo de nuevo."
+  "supplierCreditNoteRefused": "El abono no se guardó. Sus datos siguen aquí; inténtelo de nuevo.",
+  "supplierCreditNoteSaveApply": "Guardar y aplicar",
+  "supplierCreditNoteWaitsWho": "Se guarda como borrador. Puede aplicarlo: {who}.",
+  "supplierCreditNoteWaits": "Se guarda como borrador. Otra persona que apruebe gastos debe aplicarlo.",
+  "supplierCreditNoteListed": "Abonos de esta factura",
+  "supplierCreditNoteCorrects": "Corrige la factura {reference}",
+  "supplierCreditNoteStateApplied": "Aplicado",
+  "supplierCreditNoteStateWaiting": "Aún no aplicado",
+  "supplierCreditNoteStateWithdrawn": "Retirado",
+  "supplierCreditNoteOpenDraft": "Abrir el borrador del abono"
 }

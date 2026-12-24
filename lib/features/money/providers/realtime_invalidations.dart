@@ -76,6 +76,7 @@ final moneyInvalidations = [
     [
       purchasesProvider,
       purchaseDetailProvider,
+      payablesProvider,
       purchaseApprovalPageProvider,
       purchaseApprovalDetailProvider,
       purchaseDecisionProvider,

@@ -36,9 +36,11 @@ PurchaseDetail demoWithNoteLinks(DemoPurchaseBook b, PurchaseDetail d, {CreditNo
   return demoWithObligations(
     d,
     d.obligations,
-    correctedBill: bill == null ? null : CorrectedBill(id: bill.id, reference: bill.reference, date: bill.originalDate),
-    creditNotes: [for (final n in notes) _listed(n)],
-    creditNoteRule: rule,
+    links: (
+      bill: bill == null ? null : CorrectedBill(id: bill.id, reference: bill.reference, date: bill.originalDate),
+      notes: [for (final n in notes) _listed(n)],
+      rule: rule,
+    ),
   );
 }
 

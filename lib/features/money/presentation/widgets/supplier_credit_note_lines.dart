@@ -17,7 +17,6 @@ import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
-import '../../domain/supplier_credit_note.dart';
 import 'purchase_labels.dart';
 
 /// Why what stands on a line cannot be taken back.

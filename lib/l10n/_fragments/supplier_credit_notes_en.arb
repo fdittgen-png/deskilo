@@ -124,5 +124,51 @@
   "supplierCreditNoteRefused": "The credit note was not saved. Your entries are still here; try again.",
   "@supplierCreditNoteRefused": {
     "description": "A credit note was refused by the server; the form stays open."
+  },
+  "supplierCreditNoteSaveApply": "Save and apply",
+  "@supplierCreditNoteSaveApply": {
+    "description": "Button: saves the credit note and sets it against its bill."
+  },
+  "supplierCreditNoteWaitsWho": "It is saved as a draft. {who} can apply it.",
+  "@supplierCreditNoteWaitsWho": {
+    "description": "Under the credit note form of a person who may not apply it; who names the people who can.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteWaits": "It is saved as a draft. Another person who approves expenses has to apply it.",
+  "@supplierCreditNoteWaits": {
+    "description": "As supplierCreditNoteWaitsWho, when nobody can be named."
+  },
+  "supplierCreditNoteListed": "Credit notes of this bill",
+  "@supplierCreditNoteListed": {
+    "description": "Heading on a bill, above the credit notes that name it."
+  },
+  "supplierCreditNoteCorrects": "Corrects bill {reference}",
+  "@supplierCreditNoteCorrects": {
+    "description": "On a credit note: the bill it names; leads to that bill.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteStateApplied": "Applied",
+  "@supplierCreditNoteStateApplied": {
+    "description": "State of a credit note listed on its bill: set against it."
+  },
+  "supplierCreditNoteStateWaiting": "Not applied yet",
+  "@supplierCreditNoteStateWaiting": {
+    "description": "State of a credit note listed on its bill: only a draft."
+  },
+  "supplierCreditNoteStateWithdrawn": "Withdrawn",
+  "@supplierCreditNoteStateWithdrawn": {
+    "description": "State of a credit note listed on its bill: given up."
+  },
+  "supplierCreditNoteOpenDraft": "Open the draft credit note",
+  "@supplierCreditNoteOpenDraft": {
+    "description": "Button on an order whose rejected goods a draft credit note already takes back."
   }
 }

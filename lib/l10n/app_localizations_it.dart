@@ -57488,6 +57488,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String supplierCreditNoteCorrects(String reference) {
+    return 'Corregge la fattura $reference';
+  }
+
+  @override
   String get supplierCreditNoteDate => 'Data della nota di credito';
 
   @override
@@ -57506,6 +57511,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get supplierCreditNoteLines => 'Che cosa viene stornato';
+
+  @override
+  String get supplierCreditNoteListed => 'Note di credito di questa fattura';
 
   @override
   String get supplierCreditNoteNoBills =>
@@ -57529,6 +57537,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supplierCreditNoteOpenBills => 'Fatture aperte e bloccate';
 
   @override
+  String get supplierCreditNoteOpenDraft =>
+      'Apri la bozza della nota di credito';
+
+  @override
   String get supplierCreditNoteOtherBill => 'Scegli un\'altra fattura';
 
   @override
@@ -57545,6 +57557,18 @@ class AppLocalizationsIt extends AppLocalizations {
       'La nota di credito non è stata salvata. I dati inseriti sono ancora qui; riprovi.';
 
   @override
+  String get supplierCreditNoteSaveApply => 'Salva e applica';
+
+  @override
+  String get supplierCreditNoteStateApplied => 'Applicata';
+
+  @override
+  String get supplierCreditNoteStateWaiting => 'Non ancora applicata';
+
+  @override
+  String get supplierCreditNoteStateWithdrawn => 'Ritirata';
+
+  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'Il fornitore Le dovrà $amount';
   }
@@ -57555,6 +57579,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get supplierCreditNoteUnreadable =>
       'Inserisca un numero, ad esempio 5';
+
+  @override
+  String get supplierCreditNoteWaits =>
+      'Viene salvata come bozza. Deve applicarla un’altra persona che approva le spese.';
+
+  @override
+  String supplierCreditNoteWaitsWho(String who) {
+    return 'Viene salvata come bozza. Può applicarla: $who.';
+  }
 
   @override
   String get supplierFieldEdited => 'Modificato da Lei';

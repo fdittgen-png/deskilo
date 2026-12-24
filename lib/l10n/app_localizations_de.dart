@@ -57579,6 +57579,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String supplierCreditNoteCorrects(String reference) {
+    return 'Korrigiert die Rechnung $reference';
+  }
+
+  @override
   String get supplierCreditNoteDate => 'Datum der Gutschrift';
 
   @override
@@ -57597,6 +57602,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supplierCreditNoteLines => 'Was zurückgenommen wird';
+
+  @override
+  String get supplierCreditNoteListed => 'Gutschriften zu dieser Rechnung';
 
   @override
   String get supplierCreditNoteNoBills =>
@@ -57620,6 +57628,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supplierCreditNoteOpenBills => 'Offene und angehaltene Rechnungen';
 
   @override
+  String get supplierCreditNoteOpenDraft => 'Entwurf der Gutschrift öffnen';
+
+  @override
   String get supplierCreditNoteOtherBill => 'Andere Rechnung wählen';
 
   @override
@@ -57636,6 +57647,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Gutschrift wurde nicht gespeichert. Ihre Eingaben sind noch da; versuchen Sie es erneut.';
 
   @override
+  String get supplierCreditNoteSaveApply => 'Speichern und anwenden';
+
+  @override
+  String get supplierCreditNoteStateApplied => 'Angewendet';
+
+  @override
+  String get supplierCreditNoteStateWaiting => 'Noch nicht angewendet';
+
+  @override
+  String get supplierCreditNoteStateWithdrawn => 'Zurückgezogen';
+
+  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'Der Lieferant schuldet Ihnen danach $amount';
   }
@@ -57646,6 +57669,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get supplierCreditNoteUnreadable =>
       'Geben Sie eine Zahl ein, zum Beispiel 5';
+
+  @override
+  String get supplierCreditNoteWaits =>
+      'Sie wird als Entwurf gespeichert. Eine andere Person, die Ausgaben genehmigt, muss sie anwenden.';
+
+  @override
+  String supplierCreditNoteWaitsWho(String who) {
+    return 'Sie wird als Entwurf gespeichert. Anwenden kann sie: $who.';
+  }
 
   @override
   String get supplierFieldEdited => 'Von Ihnen geändert';

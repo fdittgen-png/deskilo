@@ -22,5 +22,14 @@
   "supplierCreditNoteNothing": "Rien n'est encore repris. Indiquez-le sur au moins une ligne.",
   "supplierCreditNoteBillOwes": "Il restera {amount} à payer sur la facture",
   "supplierCreditNoteSupplierOwes": "Le fournisseur vous devra {amount}",
-  "supplierCreditNoteRefused": "L'avoir n'a pas été enregistré. Vos saisies sont toujours là ; réessayez."
+  "supplierCreditNoteRefused": "L'avoir n'a pas été enregistré. Vos saisies sont toujours là ; réessayez.",
+  "supplierCreditNoteSaveApply": "Enregistrer et imputer",
+  "supplierCreditNoteWaitsWho": "L'avoir est enregistré comme brouillon. Peut l'imputer : {who}.",
+  "supplierCreditNoteWaits": "L'avoir est enregistré comme brouillon. Une autre personne qui approuve les dépenses doit l'imputer.",
+  "supplierCreditNoteListed": "Avoirs de cette facture",
+  "supplierCreditNoteCorrects": "Corrige la facture {reference}",
+  "supplierCreditNoteStateApplied": "Imputé",
+  "supplierCreditNoteStateWaiting": "Pas encore imputé",
+  "supplierCreditNoteStateWithdrawn": "Retiré",
+  "supplierCreditNoteOpenDraft": "Ouvrir le brouillon de l'avoir"
 }

@@ -35,6 +35,7 @@ import 'purchase_payables.dart';
 import 'purchase_receipt_sheet.dart';
 import 'purchase_recurring_offer.dart';
 import 'purchase_status_chips.dart';
+import 'supplier_credit_note_links.dart';
 import 'supplier_credit_note_opener.dart';
 import 'supplier_payables_view.dart';
 
@@ -218,12 +219,13 @@ Future<void> _showDetailSheet(
 
 /// #2573 — one document, read only, opened from elsewhere (the decision on
 /// the expense request it was filed from): paying, capturing and deciding
-/// stay on the purchases page. [canDecide] offers the decision as well, on a credit note that was just recorded.
+/// stay on the purchases page. [canDecide] offers the decision as well, on a credit note; [notice] stands above the document.
 Future<void> showPurchaseDetail(
   BuildContext context,
   String workspaceId,
   String purchaseId, {
   bool canDecide = false,
+  String? notice,
 }) => showAppSheet<void>(
   context: context,
   isScrollControlled: true,
@@ -233,6 +235,7 @@ Future<void> showPurchaseDetail(
     canPay: false,
     canCapture: false,
     canDecide: canDecide,
+    notice: notice,
   ),
 );
 
@@ -344,6 +347,7 @@ class _PurchaseDetailView extends ConsumerWidget {
     required this.canCapture,
     required this.canDecide,
     this.approval,
+    this.notice,
   });
 
   final String workspaceId;
@@ -352,6 +356,9 @@ class _PurchaseDetailView extends ConsumerWidget {
   final bool canCapture;
   final bool canDecide;
   final PurchaseApprovalDetail? approval;
+
+  /// Why the step before this page was refused, in words.
+  final String? notice;
 
   /// Records the credit note of the bill [detail]; the server names a rule only to who may record one.
   VoidCallback? _creditOf(BuildContext context, PurchaseDetail detail) => canCapture && detail.creditNoteRule != null
@@ -379,6 +386,7 @@ class _PurchaseDetailView extends ConsumerWidget {
       title: purchaseKindLabel(l10n, s.kind),
       children: [
         const SizedBox(height: AppSpacing.sm),
+        PurchaseNotice(notice),
         // #2577 — approval, settlement and qualification, apart.
         PurchaseStatusChips(detail: detail),
         if (s.state == PurchaseState.draft &&
@@ -390,6 +398,7 @@ class _PurchaseDetailView extends ConsumerWidget {
           ApprovalExchangeRateTile(fx: scoped.fx),
         ],
         PurchaseDecisionSection(workspaceId: workspaceId, detail: detail, canCapture: canCapture, canDecide: canDecide, closeOnDecision: approval != null),
+        SupplierCreditNoteLinks(workspaceId: workspaceId, detail: detail, canDecide: canDecide),
         PurchaseLineMatchSection(workspaceId: workspaceId, bill: s, canCapture: canCapture, canDecide: canDecide), // #4964
         PurchaseBankLinesSection(workspaceId: workspaceId, purchaseId: purchaseId), // #5201
         PurchaseRecurringOffer(workspaceId: workspaceId, detail: detail), // #5203 -- this comes back every month

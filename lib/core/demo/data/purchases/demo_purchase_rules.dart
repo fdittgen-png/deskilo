@@ -160,9 +160,7 @@ PurchaseDetail demoWithObligations(
   List<PurchaseObligation> obligations, {
   PurchaseBooking? booking,
   SupplierCredit? credit,
-  CorrectedBill? correctedBill,
-  List<BillCreditNote>? creditNotes,
-  CreditNoteRule? creditNoteRule,
+  ({CorrectedBill? bill, List<BillCreditNote> notes, CreditNoteRule? rule})? links,
 }) => PurchaseDetail(
   summary: d.summary,
   revision: d.revision,
@@ -175,9 +173,9 @@ PurchaseDetail demoWithObligations(
   booking: booking ?? d.booking,
   originalDocumentId: d.originalDocumentId,
   credit: credit ?? d.credit,
-  correctedBill: correctedBill ?? d.correctedBill,
-  creditNotes: creditNotes ?? d.creditNotes,
-  creditNoteRule: creditNoteRule ?? d.creditNoteRule,
+  correctedBill: links?.bill ?? d.correctedBill,
+  creditNotes: links?.notes ?? d.creditNotes,
+  creditNoteRule: links?.rule ?? d.creditNoteRule,
 );
 
 /// What the approved bill [bill] owes its supplier [supplierId] in [currency], [paid] of it through [payments].

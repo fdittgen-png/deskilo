@@ -2,7 +2,6 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../features/money/domain/purchase.dart';
-import '../../../features/money/domain/supplier_credit_note.dart';
 import 'floor_plan_repository.dart';
 import 'workspace_repository.dart';
 

@@ -57398,6 +57398,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String supplierCreditNoteCorrects(String reference) {
+    return 'Corrige la factura $reference';
+  }
+
+  @override
   String get supplierCreditNoteDate => 'Fecha del abono';
 
   @override
@@ -57416,6 +57421,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get supplierCreditNoteLines => 'Lo que se devuelve';
+
+  @override
+  String get supplierCreditNoteListed => 'Abonos de esta factura';
 
   @override
   String get supplierCreditNoteNoBills =>
@@ -57439,6 +57447,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get supplierCreditNoteOpenBills => 'Facturas abiertas y retenidas';
 
   @override
+  String get supplierCreditNoteOpenDraft => 'Abrir el borrador del abono';
+
+  @override
   String get supplierCreditNoteOtherBill => 'Elegir otra factura';
 
   @override
@@ -57455,6 +57466,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'El abono no se guardó. Sus datos siguen aquí; inténtelo de nuevo.';
 
   @override
+  String get supplierCreditNoteSaveApply => 'Guardar y aplicar';
+
+  @override
+  String get supplierCreditNoteStateApplied => 'Aplicado';
+
+  @override
+  String get supplierCreditNoteStateWaiting => 'Aún no aplicado';
+
+  @override
+  String get supplierCreditNoteStateWithdrawn => 'Retirado';
+
+  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'El proveedor le deberá $amount';
   }
@@ -57465,6 +57488,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get supplierCreditNoteUnreadable =>
       'Introduzca un número, por ejemplo 5';
+
+  @override
+  String get supplierCreditNoteWaits =>
+      'Se guarda como borrador. Otra persona que apruebe gastos debe aplicarlo.';
+
+  @override
+  String supplierCreditNoteWaitsWho(String who) {
+    return 'Se guarda como borrador. Puede aplicarlo: $who.';
+  }
 
   @override
   String get supplierFieldEdited => 'Editado por usted';

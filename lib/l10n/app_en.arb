@@ -74552,6 +74552,15 @@
       }
     }
   },
+  "supplierCreditNoteCorrects": "Corrects bill {reference}",
+  "@supplierCreditNoteCorrects": {
+    "description": "On a credit note: the bill it names; leads to that bill.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "supplierCreditNoteDate": "Date of the credit note",
   "@supplierCreditNoteDate": {
     "description": "Field for the date printed on the credit note."
@@ -74582,6 +74591,10 @@
   "@supplierCreditNoteLines": {
     "description": "Heading over the lines of a credit note."
   },
+  "supplierCreditNoteListed": "Credit notes of this bill",
+  "@supplierCreditNoteListed": {
+    "description": "Heading on a bill, above the credit notes that name it."
+  },
   "supplierCreditNoteNoBills": "No approved bill to correct. A credit note always names the bill it corrects.",
   "@supplierCreditNoteNoBills": {
     "description": "Said in the form of a credit note when there is no bill to choose."
@@ -74606,6 +74619,10 @@
   "@supplierCreditNoteOpenBills": {
     "description": "Heading over the unpaid bills a credit note can name."
   },
+  "supplierCreditNoteOpenDraft": "Open the draft credit note",
+  "@supplierCreditNoteOpenDraft": {
+    "description": "Button on an order whose rejected goods a draft credit note already takes back."
+  },
   "supplierCreditNoteOtherBill": "Choose another bill",
   "@supplierCreditNoteOtherBill": {
     "description": "Button beside the chosen bill."
@@ -74626,6 +74643,22 @@
   "@supplierCreditNoteRefused": {
     "description": "A credit note was refused by the server; the form stays open."
   },
+  "supplierCreditNoteSaveApply": "Save and apply",
+  "@supplierCreditNoteSaveApply": {
+    "description": "Button: saves the credit note and sets it against its bill."
+  },
+  "supplierCreditNoteStateApplied": "Applied",
+  "@supplierCreditNoteStateApplied": {
+    "description": "State of a credit note listed on its bill: set against it."
+  },
+  "supplierCreditNoteStateWaiting": "Not applied yet",
+  "@supplierCreditNoteStateWaiting": {
+    "description": "State of a credit note listed on its bill: only a draft."
+  },
+  "supplierCreditNoteStateWithdrawn": "Withdrawn",
+  "@supplierCreditNoteStateWithdrawn": {
+    "description": "State of a credit note listed on its bill: given up."
+  },
   "supplierCreditNoteSupplierOwes": "The supplier then owes you {amount}",
   "@supplierCreditNoteSupplierOwes": {
     "description": "Under the total of a credit note that goes beyond what the bill still owes; the amount arrives formatted with its currency.",
@@ -74642,6 +74675,19 @@
   "supplierCreditNoteUnreadable": "Enter a number, for example 5",
   "@supplierCreditNoteUnreadable": {
     "description": "Refuses a quantity that cannot be read."
+  },
+  "supplierCreditNoteWaits": "It is saved as a draft. Another person who approves expenses has to apply it.",
+  "@supplierCreditNoteWaits": {
+    "description": "As supplierCreditNoteWaitsWho, when nobody can be named."
+  },
+  "supplierCreditNoteWaitsWho": "It is saved as a draft. {who} can apply it.",
+  "@supplierCreditNoteWaitsWho": {
+    "description": "Under the credit note form of a person who may not apply it; who names the people who can.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
   },
   "supplierFieldEdited": "Edited by you",
   "@supplierFieldEdited": {

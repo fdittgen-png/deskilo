@@ -18,6 +18,7 @@ export 'purchase_line.dart';
 export 'purchase_match.dart';
 export 'purchase_obligation.dart';
 export 'supplier_credit.dart';
+export 'supplier_credit_note.dart';
 
 /// The permission that captures supplier bills; pinned to
 /// `WorkspacePermission.managePurchases.wireName` by test, so the money

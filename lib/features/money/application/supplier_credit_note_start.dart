@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 
 import '../../../core/features/enabled_feature_keys.dart';
 import '../domain/purchase.dart';
-import '../domain/supplier_credit_note.dart';
 import '../providers/credit_providers.dart';
 import '../providers/purchase_order_providers.dart';
 import '../providers/purchase_providers.dart';

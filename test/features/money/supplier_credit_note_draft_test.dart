@@ -4,7 +4,6 @@
 // ordered, five of them rejected and billed all the same.
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
-import 'package:deskilo/features/money/domain/supplier_credit_note.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
