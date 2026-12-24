@@ -52736,7 +52736,7 @@ abstract class AppLocalizations {
   /// **'Why is the rest closed?'**
   String get orderRestReason;
 
-  /// Why the rest of an order is not closed
+  /// Why the rest of an order is not closed; amount arrives formatted as money
   ///
   /// In en, this message translates to:
   /// **'The customer paid {amount} more in advance than the delivered goods cost. Pay the difference back first.'**

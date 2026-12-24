@@ -10,7 +10,6 @@
 // read through demoOrderView, the shape the server answers.
 import 'package:meta/meta.dart';
 
-import '../../../features/money/domain/order_closed_rest.dart';
 import 'demo_document_handover.dart' show demoLineAddressesJson, demoTaxPlaceWarning;
 import 'demo_line_prices.dart' show demoLinePricesJson;
 import 'demo_order_delivery.dart';

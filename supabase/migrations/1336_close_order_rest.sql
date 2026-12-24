@@ -23,6 +23,7 @@
 --     first. What was paid up to the total stays with the order and pays its invoice.
 --   * An order that has its invoice keeps its rest (DKQ16, invoiced): the invoice holds the whole order.
 
+-- audience: all row readers (whoever reads the order reads that its rest was closed, and why)
 alter table public.purchase_orders
   add column closed_at timestamptz,
   add column close_reason text not null default '' check (char_length(close_reason) <= 300),
@@ -32,6 +33,7 @@ alter table public.purchase_orders
 comment on column public.purchase_orders.closed_at is
   'when the rest of a partly received order was closed: nothing more is expected and nothing more is received';
 
+-- audience: all row readers (whoever reads the order reads that its rest was closed, and why)
 alter table public.customer_orders
   add column closed_at timestamptz,
   add column close_reason text not null default '' check (char_length(close_reason) <= 500),
@@ -48,38 +50,21 @@ comment on column public.customer_orders.closed_revision is
 comment on column public.customer_orders.closed_ordered is
   'the goods ordered when the rest was closed; empty when they are counted in several units';
 
-CREATE OR REPLACE FUNCTION public.purchase_orders_guard()
- RETURNS trigger
- LANGUAGE plpgsql
- SET search_path TO 'public'
-AS $function$
+-- a closed rest is final: no delivery, no cancelling and no edit after it
+create function public.purchase_orders_rest_final()
+ returns trigger
+ language plpgsql
+ set search_path to 'public'
+as $function$
 begin
-  if new.workspace_id is distinct from old.workspace_id
-     or new.year is distinct from old.year or new.number is distinct from old.number then
-    raise exception 'a purchase order keeps its space and its number';
-  end if;
-  -- a closed rest is final: no delivery, no cancelling and no edit after it
-  if old.closed_at is not null then
-    raise exception 'the rest of this purchase order is closed' using errcode = 'DKG32', detail = '{"reason": "closed"}';
-  end if;
-  if old.state in ('received', 'cancelled') then
-    raise exception 'a % purchase order is final', old.state;
-  end if;
-  if new.state is distinct from old.state and not (
-       (old.state = 'draft' and new.state in ('sent', 'cancelled'))
-    or (old.state = 'sent' and new.state in ('partly_received', 'received', 'cancelled'))
-    or (old.state = 'partly_received' and new.state in ('received', 'cancelled'))) then
-    raise exception 'a purchase order does not go from % to %', old.state, new.state;
-  end if;
-  if old.state <> 'draft' and (
-       new.supplier_id is distinct from old.supplier_id or new.currency is distinct from old.currency
-    or new.expected_on is distinct from old.expected_on or new.note is distinct from old.note) then
-    raise exception 'only a draft purchase order is edited';
-  end if;
-  return new;
+  raise exception 'the rest of this purchase order is closed' using errcode = 'DKG32', detail = '{"reason": "closed"}';
 end;
 $function$;
+revoke execute on function public.purchase_orders_rest_final() from public, anon, authenticated;
+create trigger purchase_orders_rest_final before update on public.purchase_orders
+  for each row when (old.closed_at is not null) execute function public.purchase_orders_rest_final();
 
+-- restates 1198: the two fields of the closing
 CREATE OR REPLACE FUNCTION public.purchase_order_json(p_order uuid)
  RETURNS jsonb
  LANGUAGE sql
@@ -104,7 +89,9 @@ AS $function$
     from public.purchase_orders o join public.suppliers s on s.id = o.supplier_id
    where o.id = p_order;
 $function$;
+revoke execute on function public.purchase_order_json(uuid) from public, anon;
 
+-- restates 1272: a closed order is not on its way
 CREATE OR REPLACE FUNCTION public.stock_outlook(p_workspace_id uuid)
  RETURNS TABLE(item_id uuid, on_order numeric, in_drafts numeric, promised numeric, unread integer)
  LANGUAGE sql
@@ -143,6 +130,7 @@ AS $function$
     from counted c
    group by c.item_id;
 $function$;
+revoke execute on function public.stock_outlook(uuid) from public, anon;
 
 create function public.close_purchase_order_rest_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_reason text, p_request_id uuid)
  returns jsonb
@@ -157,7 +145,9 @@ declare
   v_order public.purchase_orders;
 begin
   perform public.purchase_order_actor(p_workspace_id);
-  if p_request_id is null then raise exception 'a request id is required' using errcode = '22023'; end if;
+  if p_request_id is null then
+    perform public.refuse('DKG32', '{"reason": "no_request"}', 'a request id is required');
+  end if;
   if v_reason = '' or char_length(v_reason) > 300 then
     perform public.refuse('DKG32', '{"reason": "no_reason"}', 'a closed rest says why, in at most 300 characters');
   end if;
@@ -165,7 +155,9 @@ begin
   if v_done is not null then return v_done; end if;
   select * into v_order from public.purchase_orders
    where id = p_order_id and workspace_id = p_workspace_id for update;
-  if v_order.id is null then raise exception 'unknown purchase order' using errcode = '22023'; end if;
+  if v_order.id is null then
+    perform public.refuse('DKG32', '{"reason": "unknown"}', 'unknown purchase order');
+  end if;
   if v_order.closed_at is not null then
     perform public.refuse('DKG32', '{"reason": "closed"}', 'the rest of this purchase order is closed');
   end if;
@@ -194,6 +186,7 @@ $function$;
 revoke execute on function public.close_purchase_order_rest_v1(uuid, uuid, integer, text, uuid) from public, anon;
 grant execute on function public.close_purchase_order_rest_v1(uuid, uuid, integer, text, uuid) to authenticated;
 
+-- restates 1283: the field closed
 CREATE OR REPLACE FUNCTION public.customer_order_json(o customer_orders)
  RETURNS jsonb
  LANGUAGE sql
@@ -262,7 +255,9 @@ AS $function$
     'goods_to_deliver', o.order_type <> 'return' and o.status in ('confirmed', 'invoiced') and exists (
       select 1 from public.order_goods_left(o.id) g where g.quantity_left > 0));
 $function$;
+revoke execute on function public.customer_order_json(public.customer_orders) from public, anon;
 
+-- restates 1293: the event closed
 CREATE OR REPLACE FUNCTION public.customer_order_events(o customer_orders)
  RETURNS TABLE(kind text, at timestamp with time zone, rank integer, id uuid, member_id uuid, revision integer, reason text, delivery_id uuid, invoice_id uuid, invoice_number text)
  LANGUAGE sql
@@ -306,7 +301,9 @@ AS $function$
   select 'cancelled', o.cancelled_at, 3000000, o.id, o.cancelled_by_member_id, null, o.cancel_reason, null, null, null
    where o.cancelled_at is not null;
 $function$;
+revoke execute on function public.customer_order_events(public.customer_orders) from public, anon;
 
+-- restates 1122: a closed order is not amended
 CREATE OR REPLACE FUNCTION public.amend_customer_order_v1(p_workspace_id uuid, p_order_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -342,6 +339,7 @@ begin
   return jsonb_build_object('order_id', v_o.id, 'revision', v_new.revision, 'version', v_new.draft_version);
 end
 $function$;
+revoke execute on function public.amend_customer_order_v1(uuid, uuid) from public, anon;
 
 create function public.close_customer_order_rest_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_reason text, p_request_id uuid)
  returns jsonb

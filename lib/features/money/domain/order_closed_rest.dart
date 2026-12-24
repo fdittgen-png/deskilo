@@ -20,6 +20,8 @@ RestCount? restCountOf(Iterable<({String unit, ExactQuantity done, ExactQuantity
 /// Why the rest of an order is not closed, by the words the server sends with its refusal.
 abstract final class RestRefusalWords {
   static const noReason = 'no_reason';
+  static const stale = 'stale';
+  static const unknown = 'unknown';
   static const closed = 'closed';
   static const nothingLeft = 'nothing_left';
   static const nothingReceived = 'nothing_received';

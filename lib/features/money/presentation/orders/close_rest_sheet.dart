@@ -2,20 +2,19 @@
 //
 // "Close the rest" of an order, buying and selling: one small form with the
 // reason, what closing means above it, and the words of a refusal.
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/codes/dk_code.dart';
-import '../../../../core/codes/pg_code.dart';
-import '../../../../core/data/server_error.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/trace/order_rest_refusal.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/order_closed_rest.dart';
+
+/// The one field of the form.
+const _reason = 'reason';
 
 /// Asks why the rest is closed under [hint], which says what closing does, and sends it through [close]. What [close]
 /// answers is the refusal in words, shown in the form; null closes the form. One form sends one request identity.
@@ -35,14 +34,14 @@ Future<void> showCloseRestSheet(
       submitLabel: l10n.orderRestClose,
       submitKey: const ValueKey('close-rest-confirm'),
       onDispose: reason.dispose,
-      validate: () => reason.values['reason']!.isEmpty ? {'reason': l10n.orderRestReason} : const {},
-      onSubmit: () => close(ref, reason.values['reason']!, requestId),
+      validate: () => reason.values[_reason]!.isEmpty ? {_reason: l10n.orderRestReason} : const {},
+      onSubmit: () => close(ref, reason.values[_reason]!, requestId),
       builder: (context, refresh) => [
         Text(hint, key: const ValueKey('close-rest-hint')),
         AppTextField(
           key: const ValueKey('close-rest-reason'),
-          controller: reason['reason'],
-          fieldKey: 'reason',
+          controller: reason[_reason],
+          fieldKey: _reason,
           label: l10n.orderRestReason,
           maxLength: maxLength,
         ),
@@ -61,19 +60,13 @@ String? restRefusalWords(AppLocalizations l10n, String? word, {String amount = '
   RestRefusalWords.cancelled => l10n.orderRestRefusedCancelled,
   RestRefusalWords.invoiced => l10n.orderRestRefusedInvoiced,
   RestRefusalWords.advance => l10n.orderRestRefusedAdvance(amount),
+  RestRefusalWords.stale => l10n.orderRestStale,
   _ => null,
 };
 
 /// Why the server did not close the rest of a purchase order, in words; null when it did not say.
-String? purchaseRestRefusal(AppLocalizations l10n, Object error) {
-  final code = serverErrorCode(error);
-  if (code == PgCode.serializationFailure) return l10n.orderRestStale;
-  if (code != DkCode.dkg32) return null;
-  return switch (jsonDecode(serverErrorDetails(error) ?? 'null')) {
-    {'reason': final String word} => restRefusalWords(l10n, word),
-    _ => null,
-  };
-}
+String? purchaseRestRefusal(AppLocalizations l10n, Object error) =>
+    restRefusalWords(l10n, orderRestRefusalWord(error));
 
 /// "Closed · 6 of 8 received"; "Closed" alone when [count] has no one unit.
 String purchaseRestClosedText(AppLocalizations l10n, AppFormat format, RestCount? count) => switch (count) {

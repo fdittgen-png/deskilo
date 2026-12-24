@@ -39,6 +39,7 @@ export 'document_handover.dart';
 // the goods lines an order delivers
 export 'goods_delivery.dart' show DeliverableLine, goodsLinesOfQuote;
 // the quote line each order line came from, and the days of an order and its lines
+export 'order_closed_rest.dart';
 export 'order_dates.dart';
 export 'order_delivery.dart';
 export 'order_discount.dart';

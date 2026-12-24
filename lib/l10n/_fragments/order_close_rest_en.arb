@@ -83,7 +83,7 @@
   },
   "orderRestRefusedAdvance": "The customer paid {amount} more in advance than the delivered goods cost. Pay the difference back first.",
   "@orderRestRefusedAdvance": {
-    "description": "Why the rest of an order is not closed",
+    "description": "Why the rest of an order is not closed; amount arrives formatted as money",
     "placeholders": {
       "amount": {
         "type": "String"

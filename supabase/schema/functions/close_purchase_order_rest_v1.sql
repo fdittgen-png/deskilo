@@ -13,7 +13,9 @@ declare
   v_order public.purchase_orders;
 begin
   perform public.purchase_order_actor(p_workspace_id);
-  if p_request_id is null then raise exception 'a request id is required' using errcode = '22023'; end if;
+  if p_request_id is null then
+    perform public.refuse('DKG32', '{"reason": "no_request"}', 'a request id is required');
+  end if;
   if v_reason = '' or char_length(v_reason) > 300 then
     perform public.refuse('DKG32', '{"reason": "no_reason"}', 'a closed rest says why, in at most 300 characters');
   end if;
@@ -21,7 +23,9 @@ begin
   if v_done is not null then return v_done; end if;
   select * into v_order from public.purchase_orders
    where id = p_order_id and workspace_id = p_workspace_id for update;
-  if v_order.id is null then raise exception 'unknown purchase order' using errcode = '22023'; end if;
+  if v_order.id is null then
+    perform public.refuse('DKG32', '{"reason": "unknown"}', 'unknown purchase order');
+  end if;
   if v_order.closed_at is not null then
     perform public.refuse('DKG32', '{"reason": "closed"}', 'the rest of this purchase order is closed');
   end if;

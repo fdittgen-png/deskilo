@@ -3,8 +3,7 @@
 // The Demo's closing of the rest of a sales order, with the server's refusals.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../../../features/money/domain/customer_order.dart';
-import '../../../features/money/domain/order_closed_rest.dart';
+import 'demo_orders_domain.dart';
 import 'fake_customer_order_rows.dart';
 
 /// The refusal of a closing for [word].

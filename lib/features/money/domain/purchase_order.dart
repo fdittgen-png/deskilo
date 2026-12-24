@@ -18,6 +18,7 @@ import 'purchase_order_mail_settings.dart';
 import 'purchase_order_receipt.dart';
 import 'purchase_order_send.dart';
 
+export 'order_closed_rest.dart';
 export 'purchase_match.dart' show MatchBill, OrderBills;
 export 'purchase_order_mail_settings.dart' show PurchaseOrderMailDraft, PurchaseOrderMailSettings;
 export 'purchase_order_send.dart';

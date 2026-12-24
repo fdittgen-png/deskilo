@@ -9,7 +9,6 @@
 // Atelier du Marché's telephone order is seeded beside the space's orders (demo_space_orders.dart).
 // #4623 -- an accepted quote becomes one order (fromQuote, [quoteOf]); a confirmed order is invoiced once, its quote
 // converted ([quoteInvoiced]); its lines in force are what the Demo delivers (linesInForce).
-import '../../../features/money/domain/order_closed_rest.dart';
 import '../../codes/dk_code.dart';
 import '../../failure/app_failure.dart';
 import '../../time/calendar_days.dart';
@@ -646,11 +645,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     final o = _find(workspaceId, orderId);
     if (o.closed?.requestId == requestId) return;
     final delivery = _delivery(o);
+    final why = reason.trim();
     _story.note(
       o.id,
       OrderEventKind.closed,
-      revision: demoCloseRest(o, delivery, revision: revision, reason: reason.trim(), requestId: requestId, freeze: _freeze),
-      reason: reason.trim(),
+      revision: demoCloseRest(o, delivery, revision: revision, reason: why, requestId: requestId, freeze: _freeze),
+      reason: why,
       by: actor?.call(),
     );
   }

@@ -16,7 +16,6 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/order_closed_rest.dart';
 import '../../../features/money/domain/purchase_order.dart';
 import '../../../features/money/domain/purchase_order_receipt.dart';
 import '../../../features/money/domain/service_item.dart';
@@ -317,7 +316,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     if (_requests[requestId] case final done?) return done;
     if (reason.trim().isEmpty) throw _restRefused(RestRefusalWords.noReason);
     final i = _index(orderId);
-    if (i < 0) throw _refused('unknown purchase order');
+    if (i < 0) throw _restRefused(RestRefusalWords.unknown);
     final o = orders[i];
     if (!o.restClosable) {
       throw _restRefused(switch (o.state) {

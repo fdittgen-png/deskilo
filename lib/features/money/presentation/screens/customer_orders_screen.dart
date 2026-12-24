@@ -29,6 +29,7 @@ import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/view_toggle.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_order.dart';
@@ -370,25 +371,39 @@ class _OrdersTable extends StatelessWidget {
           ?o.reference,
           if (customer(o).isNotEmpty) customer(o),
         ];
+        final status = orderStatusChip(l10n, o, format: appFormatOf(context));
+        // How much came of a closed order takes a line of its own; every other state stands beside the amount.
+        final closed = o.closed != null;
         return ListTile(
           key: ValueKey('order-row-${o.id}'),
           title: Text(head.isEmpty ? l10n.orderDocName : head.join(' · ')),
-          subtitle: switch ((wanted(o), orderPaymentChip(context, o), deliveriesOn && o.closed == null ? orderDeliveryChip(l10n, o.delivery) : null)) {
-            ('', null, null) => null,
-            (final day, final paid, final delivered) => Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.xs,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [if (day.isNotEmpty) Text(l10n.orderWantedBy(day)), ?delivered, ?paid],
-            ),
-          },
+          subtitle: _cardFacts(context, o, wanted(o), closed ? status : null),
           trailing: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.end,
-            children: [if (amount(o).isNotEmpty) Text(amount(o)), orderStatusChip(l10n, o, format: appFormatOf(context))],
+            children: [if (amount(o).isNotEmpty) Text(amount(o)), if (!closed) status],
           ),
         );
       },
     );
+  }
+
+  /// Under the name of a card: the day it is wanted by, how much came of a [closed] order or else what is delivered,
+  /// and how it is paid; null when there is nothing to say.
+  Widget? _cardFacts(BuildContext context, CustomerOrder o, String wanted, StatusChip? closed) {
+    final l10n = context.l10n;
+    final facts = [
+      if (wanted.isNotEmpty) Text(l10n.orderWantedBy(wanted)),
+      ?closed ?? (deliveriesOn ? orderDeliveryChip(l10n, o.delivery) : null),
+      ?orderPaymentChip(context, o),
+    ];
+    return facts.isEmpty
+        ? null
+        : Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: facts,
+          );
   }
 }
