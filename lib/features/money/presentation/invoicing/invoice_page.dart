@@ -60,6 +60,23 @@ class InvoicePage extends ConsumerWidget {
   // #4414 kept: an invoice no longer readable says so on its page
   static bool _hasAnswered(AsyncValue<Object?> read) => read.hasValue && !read.isLoading;
 
+  /// The invoice of this page: from the list ([read]), else asked for alone once the list has answered without it or
+  /// not at all. Without one, the server says that it cannot be read (unreadable) or did not answer (failure).
+  ({Invoice? invoice, bool listed, bool unreadable, Object? failure}) _find(WidgetRef ref, AsyncValue<List<Invoice>> read) {
+    final listed = read.value?.where((i) => i.id == invoiceId).firstOrNull;
+    // #4414 kept: a list that failed is not the last word on this invoice
+    final asksAlone = listed == null && (read.hasValue || read.hasError);
+    if (!asksAlone) return (invoice: listed, listed: listed != null, unreadable: false, failure: null);
+    final alone = ref.watch(shownInvoiceByIdProvider(invoiceId));
+    final missing = alone.value == null;
+    return (
+      invoice: alone.value,
+      listed: false,
+      unreadable: missing && _hasAnswered(alone) && !read.isLoading,
+      failure: missing && !alone.isLoading ? alone.error : null,
+    );
+  }
+
   /// The page before its invoice is read, once it cannot be, or when reading it alone failed ([failure], which
   /// [onRetry] reads again): a way out in every case.
   Widget _waiting(BuildContext context, {required bool unreadable, Object? failure, required VoidCallback onRetry}) => Scaffold(
@@ -106,11 +123,8 @@ class InvoicePage extends ConsumerWidget {
     final l = context.l10n;
     final read = ref.watch(shownInvoicesProvider);
     final invoices = read.value;
-    final listed = invoices?.where((i) => i.id == invoiceId).firstOrNull;
-    // the list has answered without it, or not at all: the invoice alone is asked for, and the server says whether it
-    // can be read
-    final alone = listed == null && (read.hasValue || read.hasError) ? ref.watch(shownInvoiceByIdProvider(invoiceId)) : null;
-    final invoice = listed ?? alone?.value;
+    final found = _find(ref, read);
+    final invoice = found.invoice;
     // #3680 — the status is stated once the match is read (a failed read is
     // a named source that withholds actions).
     final matchRead = ref.watch(invoiceMatchesProvider);
@@ -120,15 +134,15 @@ class InvoicePage extends ConsumerWidget {
       // way out.
       return _waiting(
         context,
-        unreadable: invoice == null && alone != null && _hasAnswered(alone) && !read.isLoading,
-        failure: invoice == null && alone != null && !alone.isLoading ? alone.error : null,
+        unreadable: found.unreadable,
+        failure: found.failure,
         onRetry: () => ref.invalidate(invoiceByIdProvider(invoiceId)),
       );
     }
     // #3607 — read among every invoice, so a regrouped source names the
     // settlement it went into (its number is another invoice's); then this
     // invoice's own receivable.
-    final documents = [if (listed == null) invoice, ...?invoices];
+    final documents = [if (!found.listed) invoice, ...?invoices];
     final all = ref.watch(invoicingReaderProvider).read(documents);
     final receivables = [
       for (final r in all)

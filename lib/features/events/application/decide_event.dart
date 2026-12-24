@@ -82,8 +82,8 @@ Future<bool> answerEvent(WidgetRef ref, String eventId, {required bool accept}) 
   var now = true;
   try {
     await ref.read(eventRepositoryProvider).respond(eventId, accept: accept);
-  } on Object catch (e) {
-    if (refusalCodeOf(e).code != DkCode.dkd01) rethrow;
+  } on Object catch (e, st) {
+    if (refusalCodeOf(e).code != DkCode.dkd01) Error.throwWithStackTrace(e, st);
     now = false;
   }
   await _leavesPile(container, eventId);

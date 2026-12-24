@@ -61,8 +61,8 @@ class _MappingsSheet extends ConsumerWidget {
     final l10n = context.l10n;
     final provider = stockItemMappingsProvider((workspaceId: workspaceId, itemId: itemId));
     ref.listen(provider, (_, next) {
-      if (next case AsyncError(:final error, :final stackTrace)) {
-        TraceLogger.instance.warn('stock', 'the supplier articles could not be read', error: error, stackTrace: stackTrace);
+      if (next.error case final error? when !next.isLoading) {
+        TraceLogger.instance.warn('stock', 'the supplier articles could not be read', error: error, stackTrace: next.stackTrace);
       }
     });
     final read = ref.watch(provider).settledRead;
@@ -103,48 +103,42 @@ class _MappingsSheet extends ConsumerWidget {
             subtitle: Text(
               data.suppliers.where((s) => s.id == m.supplierId).map((s) => s.name).firstOrNull ?? '',
             ),
-            onTap: current ? () => _showMappingEditor(context, ref, workspaceId: workspaceId, data: data, mapping: m) : null,
+            onTap: current ? () => _edit(context, ref, data, m) : null,
           ),
         TextButton.icon(
           key: const ValueKey('stock-mapping-add'),
           icon: const Icon(Icons.add),
           label: Text(l10n.stockMappingAdd),
-          onPressed: current ? () => _showMappingEditor(context, ref, workspaceId: workspaceId, data: data, mapping: null) : null,
+          onPressed: current ? () => _edit(context, ref, data, null) : null,
         ),
       ],
     );
   }
-}
 
-/// Opens the editor of [mapping], or of a new article. It closes when the saved article is in the list.
-Future<bool> _showMappingEditor(
-  BuildContext context,
-  WidgetRef ref, {
-  required String workspaceId,
-  required StockMappingsRead data,
-  required SupplierItemMapping? mapping,
-}) {
-  final l10n = context.l10n;
-  final format = appFormatOf(context);
-  final draft = _MappingDraft(data, mapping, format);
-  final commands = ref.read(stockConfigCommandsProvider);
-  final saves = SavedTables(ref, const ['supplier_item_mappings']);
-  return showAppFormSheet(
-    context,
-    AppFormSheet(
-      title: l10n.stockMappingsEdit,
-      submitLabel: l10n.stockEditSave,
-      submitKey: const ValueKey('stock-mapping-save'),
-      onDispose: draft.dispose,
-      validate: () => {
-        if (draft.supplier == null) 'supplier_id': l10n.stockRequiredSupplier,
-        if (draft.article.text.trim().isEmpty) 'article_ref': l10n.stockRequiredArticle,
-        ...draft.termProblems(l10n),
-      },
-      onSubmit: () => draft.save(l10n, commands, workspaceId, saves),
-      builder: draft.build,
-    ),
-  );
+  /// Opens the editor of [mapping], or of a new article. It closes when the saved article is in the list.
+  Future<bool> _edit(BuildContext context, WidgetRef ref, StockMappingsRead data, SupplierItemMapping? mapping) {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    final draft = _MappingDraft(data, mapping, format);
+    final commands = ref.read(stockConfigCommandsProvider);
+    final saves = SavedTables(ref, const ['supplier_item_mappings']);
+    return showAppFormSheet(
+      context,
+      AppFormSheet(
+        title: l10n.stockMappingsEdit,
+        submitLabel: l10n.stockEditSave,
+        submitKey: const ValueKey('stock-mapping-save'),
+        onDispose: draft.dispose,
+        validate: () => {
+          if (draft.supplier == null) 'supplier_id': l10n.stockRequiredSupplier,
+          if (draft.article.text.trim().isEmpty) 'article_ref': l10n.stockRequiredArticle,
+          ...draft.termProblems(l10n),
+        },
+        onSubmit: () => draft.save(l10n, commands, workspaceId, saves),
+        builder: draft.build,
+      ),
+    );
+  }
 }
 
 class _MappingDraft {

@@ -60,10 +60,10 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
           .eq('id', invoiceId)
           .maybeSingle();
       return row == null ? null : Invoice.fromRow(row);
-    } on PostgrestException catch (e) {
+    } on Object catch (e, st) {
       // an address whose last part is no id at all names no invoice
-      if (e.code == PgCode.invalidTextRepresentation) return null;
-      rethrow;
+      if (serverErrorCode(e) == PgCode.invalidTextRepresentation) return null;
+      Error.throwWithStackTrace(e, st);
     }
   }
 
