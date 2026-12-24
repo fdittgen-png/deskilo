@@ -13,6 +13,7 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/presentation/event_destination.dart';
+import 'package:deskilo/features/events/presentation/widgets/pending_decisions_section.dart';
 import 'package:deskilo/features/sessions/data/in_memory_member_absences.dart';
 import 'package:deskilo/features/sessions/domain/member_absences.dart';
 import 'package:deskilo/features/sessions/providers/member_absence_providers.dart';
@@ -26,6 +27,7 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/pump_app.dart';
 
 const _ws = 'ws-1';
 final _today = DateTime(kTestNow.year, kTestNow.month, kTestNow.day);
@@ -39,6 +41,19 @@ const AbsenceReader _colleague = (memberId: 'm-ben', manages: false, plans: fals
 
 /// The three words nobody else may read, as a page would write them.
 final _reasonWords = RegExp(r'\b(leave|sick|other)\b', caseSensitive: false);
+
+/// Dalia's request for time away, as whoever decides receives it.
+WorkspaceEvent _asked() => WorkspaceEvent(
+  id: 'e',
+  workspaceId: _ws,
+  actorMemberId: 'm-dalia',
+  subjectMemberId: 'm-dalia',
+  type: EventType.memberAbsence,
+  action: EventAction.submitted,
+  status: EventStatus.pending,
+  payload: const {'absence_id': 'a-1'},
+  createdAt: kTestNow,
+);
 
 /// The absences of the studio, the reader changed as the story goes on.
 class _Studio {
@@ -398,18 +413,44 @@ void main() {
     expect(find.text('Withdrawn'), findsOneWidget);
   });
 
-  test('a request of time away leads whoever decides to that absence', () {
-    final asked = WorkspaceEvent(
-      id: 'e',
-      workspaceId: _ws,
-      actorMemberId: 'm-dalia',
-      subjectMemberId: 'm-dalia',
-      type: EventType.memberAbsence,
-      action: EventAction.submitted,
-      status: EventStatus.pending,
-      payload: const {'absence_id': 'a-1'},
-      createdAt: kTestNow,
+  testWidgets('time away is reached from the calendar in Me and from the own week', (tester) async {
+    final studio = _Studio(_dalia);
+    await _open(tester, studio.absences, '/me/calendar');
+    await _tap(tester, 'me-calendar-absences');
+    expect(find.byKey(const ValueKey('absence-report')), findsOneWidget);
+    unawaited(GoRouter.of(tester.element(find.byType(Scaffold).last)).push(Routes.sessionRoster));
+    await _settle(tester);
+    await _tap(tester, 'absence-ask');
+    expect(find.byKey(const ValueKey('absence-kinds')), findsOneWidget);
+  });
+
+  testWidgets('a session of the own absence asks for a substitute; whoever plans opens the planner on its day', (tester) async {
+    final studio = _Studio(_dalia);
+    final id = await studio.dalia(approve: true);
+    await _open(tester, studio.absences, Routes.absenceOf(id));
+    await _tap(tester, 'touched-substitute-s-yoga');
+    expect(find.byKey(const ValueKey('substitute-send')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    studio.reader = _planner;
+    await _open(tester, studio.absences, Routes.absenceOf(id));
+    expect(find.byKey(const ValueKey('touched-substitute-s-yoga')), findsNothing);
+    await _tap(tester, 'touched-planner-s-yoga');
+    final router = GoRouter.of(tester.element(find.byType(Scaffold).last));
+    expect(router.state.uri.toString(), Routes.calendarSessionsOn(_day(1)));
+  });
+
+  testWidgets('beside the decision stands the way to the sessions concerned', (tester) async {
+    await pumpApp(
+      tester,
+      Scaffold(body: SingleChildScrollView(child: PendingDecisionsSection(pending: [_asked()]))),
+      overrides: standardTestOverrides(),
     );
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('pending-absence-e')), findsOneWidget);
+  });
+
+  test('a request of time away leads whoever decides to that absence', () {
+    final asked = _asked();
     expect(eventDestination(asked), Routes.absenceOf('a-1'));
   });
 

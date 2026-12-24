@@ -72,7 +72,8 @@ class TouchedSessionTile extends ConsumerWidget {
               act('people', l10n.absencePeople, () => unawaited(_leave(context, ref, Routes.sessionRosterOf(s.sessionId)))),
             ],
             if (plans && (s.kind == TouchedKind.lesson || s.kind == TouchedKind.course))
-              act('planner', l10n.absencePlanner, () => unawaited(_leave(context, ref, Routes.calendarSessionsOn(day)))),
+              // the planner is a page of the main menu: it is gone to, for laid over another page it would stand there twice
+              act('planner', l10n.absencePlanner, () => context.go(Routes.calendarSessionsOn(day))),
           ],
         ),
       ],
