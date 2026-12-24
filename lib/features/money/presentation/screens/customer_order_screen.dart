@@ -337,7 +337,7 @@ class _Content extends ConsumerWidget {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
-        if (asksForPart) MissingWay(address: Routes.moneyOrderEdit(order.id, showMissing: true), keyPrefix: 'order'),
+        if (asksForPart) MissingWay(address: Routes.moneyOrderEditMissing(order.id), keyPrefix: 'order'),
         OrderSummaryCard(order: order, customer: names[order.subjectId]),
         // what came in before the invoice, and its assignment once there is one
         OrderAdvanceCard(

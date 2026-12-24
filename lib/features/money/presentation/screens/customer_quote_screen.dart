@@ -424,7 +424,7 @@ class _Content extends ConsumerWidget {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
-        if (asksForPart) MissingWay(address: Routes.moneyQuoteEdit(quote.id, showMissing: true), keyPrefix: 'quote'),
+        if (asksForPart) MissingWay(address: Routes.moneyQuoteEditMissing(quote.id), keyPrefix: 'quote'),
         QuoteSummaryCard(quote: quote, customer: names[quote.subjectId]),
         if (shown != null) ...[
           const SizedBox(height: AppSpacing.md),

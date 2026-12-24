@@ -230,17 +230,19 @@ abstract final class Routes {
       '/members/managed?member=$memberId';
   static String moneyEngagement(String id) => '/money/engagements/$id';
   static String moneyOrder(String id) => '/money/orders/$id';
-  static String moneyOrderEdit(String id, {bool showMissing = false}) => '/money/orders/$id/edit${_missingQuery(showMissing)}';
+  static String moneyOrderEdit(String id) => '/money/orders/$id/edit';
+
+  /// The editor of the order [id], opened at the first part the draft still lacks.
+  static String moneyOrderEditMissing(String id) => '/money/orders/$id/edit?show=missing';
   static String moneyProject(String id) => '/money/projects/$id';
   static String moneyQuote(String id) => '/money/quotes/$id';
-  static String moneyQuoteEdit(String id, {bool showMissing = false}) => '/money/quotes/$id/edit${_missingQuery(showMissing)}';
+  static String moneyQuoteEdit(String id) => '/money/quotes/$id/edit';
 
-  /// What an editor's address says so that the editor opens at the first part the draft still lacks.
-  static String _missingQuery(bool showMissing) => showMissing ? '?$_missing' : '';
-  static const _missing = 'show=missing';
+  /// The editor of the quote [id], opened at the first part the draft still lacks.
+  static String moneyQuoteEditMissing(String id) => '/money/quotes/$id/edit?show=missing';
 
   /// Whether [address] asks its editor to open at the first part the draft still lacks.
-  static bool showsMissing(Uri address) => address.query == _missing;
+  static bool showsMissing(Uri address) => address.queryParameters['show'] == 'missing';
 
   /// #3636 -- the calendar's sessions board on [day].
   static String calendarSessionsOn(DateTime day) => '/calendar?day=${isoDay(day)}&board=sessions';
