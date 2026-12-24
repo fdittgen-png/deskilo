@@ -138,7 +138,7 @@
     {
      "id": "message",
      "from": "@invitationTemplateTitle",
-     "below": "0/2000"
+     "below": "field:@invitationTemplateTitle"
     }
    ]
   },

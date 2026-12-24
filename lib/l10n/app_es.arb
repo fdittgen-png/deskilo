@@ -37553,7 +37553,7 @@
   "workspaceSettingsConflict": "Alguien cambió estos ajustes mientras los editaba. No se guardó nada; sus cambios siguen aquí.",
   "workspaceSettingsCurrencyHelper": "Se propone según el país — cámbiela si su comunidad factura en otra moneda.",
   "workspaceSettingsSaved": "Espacio guardado.",
-  "workspaceSettingsTitle": "Espacio de coworking",
+  "workspaceSettingsTitle": "Espacio",
   "workspaceTaxContextNotReady": "El espacio aún carga su configuración fiscal. Inténtelo de nuevo en unos instantes.",
   "workspaceTimezoneHint": "Europe/Madrid",
   "workspaceTimezoneLabel": "Zona horaria",

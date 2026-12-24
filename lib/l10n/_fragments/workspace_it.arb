@@ -45,7 +45,7 @@
   },
   "onboardingScanButton": "Scansiona codice QR",
   "workspaceCodeSharePng": "Condividi come PNG",
-  "workspaceSettingsTitle": "Spazio di coworking",
+  "workspaceSettingsTitle": "Spazio di lavoro",
   "workspaceSettingsSaved": "Spazio salvato.",
   "workspaceSettingsConflict": "Qualcuno ha modificato queste impostazioni mentre le stava modificando. Non è stato salvato nulla; le sue modifiche sono ancora qui.",
   "provenanceProductDefault": "Valore predefinito del prodotto",

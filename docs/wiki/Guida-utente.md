@@ -3580,7 +3580,7 @@ Scelga **Vedi debiti verso il fornitore** per consultare le sue fatture e gli im
 
 Un fornitore che è anche uno dei suoi membri o clienti fatturati (un insegnante che le vende tappetini, un'azienda a cui emette fattura e che ripara le sue lampade) può essere collegato a loro come la stessa persona: nella scheda del fornitore scelga **Collega a un membro o cliente** e poi il membro o il cliente; chi porta il nome del fornitore compare per primo. La scheda indica allora **Anche membro** o **Anche cliente fatturato**, e la scheda del membro o del cliente **Anche fornitore**. Il collegamento non sposta denaro: ciò che deve al fornitore e ciò che la persona le deve restano due importi separati. Collegare e scollegare richiedono i permessi su acquisti e clienti fatturati; se qualcuno ha cambiato il collegamento nel frattempo, ne è avvisato e lo vede com'è ora.
 
-Un fornitore o un insegnante con una propria attività nell'app può essere collegato anche a quell'attività, con il suo consenso: chieda all'attività un codice di collegamento (il suo amministratore lo crea in **Spazio di coworking**, **Codici di collegamento per i fornitori**), poi, nella scheda del fornitore o in quella dell'insegnante, lo inserisca in **La sua attività** e scelga **Chiedi all’azienda**. Un amministratore di quell'attività conferma o rifiuta in **Collegamenti cliente richiesti a questa azienda**, in **Insegnanti e fornitori**; una volta confermato, la scheda indica **Collegato a** e il nome dell'attività. Il collegamento dice chi è il fornitore o l'insegnante e non concede nulla a nessuna delle due parti; ciascuna lo termina con **Termina il collegamento**. Chiedere richiede il permesso di gestire gli acquisti per un fornitore, e quello di gestire i servizi per un insegnante.
+Un fornitore o un insegnante con una propria attività nell'app può essere collegato anche a quell'attività, con il suo consenso: chieda all'attività un codice di collegamento (il suo amministratore lo crea in **Spazio di lavoro**, **Codici di collegamento per i fornitori**), poi, nella scheda del fornitore o in quella dell'insegnante, lo inserisca in **La sua attività** e scelga **Chiedi all’azienda**. Un amministratore di quell'attività conferma o rifiuta in **Collegamenti cliente richiesti a questa azienda**, in **Insegnanti e fornitori**; una volta confermato, la scheda indica **Collegato a** e il nome dell'attività. Il collegamento dice chi è il fornitore o l'insegnante e non concede nulla a nessuna delle due parti; ciascuna lo termina con **Termina il collegamento**. Chiedere richiede il permesso di gestire gli acquisti per un fornitore, e quello di gestire i servizi per un insegnante.
 
 Una volta confermato il collegamento di un insegnante con la sua attività, può anche permettere a quell'attività di leggere le lezioni che l'insegnante ha tenuto da Lei, per fatturarLe: sul collegamento dell'insegnante, attivi **Condividere le lezioni tenute e le loro ore con …**. Legge, mese per mese, ogni lezione tenuta (terminata e non annullata) con giorno, orari e servizio, e le ore in tutto; nient'altro della Sua attività: né sala, né partecipanti, né prezzo. Lo disattivi per ritirare la condivisione. Nell'attività dell'insegnante, le lezioni compaiono nella Sua scheda di cliente fatturato, sotto **Lezioni tenute per questo cliente**, non appena quel cliente è collegato alla Sua attività.
 
@@ -3623,10 +3623,10 @@ Quando un cliente a cui emette fattura è un'azienda che usa anch'essa l'app, pu
 
 **Passaggi**
 
-1. Chieda al cliente un codice di collegamento. Un amministratore di quell'azienda apre **Spazio di coworking** e poi **Codici di collegamento per i fornitori**, sceglie **Crea un codice** e lo copia con **Copia il codice**. Il codice è mostrato solo allora; vale una volta, per due settimane.
+1. Chieda al cliente un codice di collegamento. Un amministratore di quell'azienda apre **Spazio di lavoro** e poi **Codici di collegamento per i fornitori**, sceglie **Crea un codice** e lo copia con **Copia il codice**. Il codice è mostrato solo allora; vale una volta, per due settimane.
 2. Apra **Vendite e incassi** e poi **Clienti fatturati**, apra il cliente e scelga **Gestire** sotto **Collegamento aziendale**. Le serve il diritto di gestire i clienti fatturati.
 3. Scriva o incolli il codice e scelga **Chiedi all'azienda**. Appena l'azienda conferma, il cliente mostra **Azienda verificata**.
-4. Nell'azienda interpellata, il proprietario riceve un avviso nella posta in arrivo. Un amministratore apre **Spazio di coworking** e poi **Collegamenti cliente richiesti a questa azienda**, legge chi chiede e per quale cliente, e sceglie **Conferma** o **Rifiuta**.
+4. Nell'azienda interpellata, il proprietario riceve un avviso nella posta in arrivo. Un amministratore apre **Spazio di lavoro** e poi **Collegamenti cliente richiesti a questa azienda**, legge chi chiede e per quale cliente, e sceglie **Conferma** o **Rifiuta**.
 
 **Da sapere**
 
@@ -5122,7 +5122,7 @@ Vuole attivare o disattivare una singola funzionalità.
 
 Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworking e vuole che l’app si adatti. La guida di configurazione lo chiede al primo passo; qui può cambiarlo più tardi.
 
-<!-- image: user-workspace-settings--business-kind -->
+<p><img src="images/user-workspace-settings--business-kind.it.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -5219,7 +5219,7 @@ Vuole che gli inviti e i documenti parlino la lingua della sua comunità.
 
 Vuole che le sue fatture e lettere siano stampate sulla carta che usa il suo paese.
 
-<!-- image: user-workspace-settings--paper -->
+<p><img src="images/user-workspace-settings--paper.it.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -5942,7 +5942,7 @@ Un’attività può tenere i propri registri della privacy: le sue **Politiche d
 
 I suoi articoli, preventivi e fatture sono misurati in unità, e alcune unità si convertono in altre: 1 km sono 1000 m. Ogni attività parte con quelle usuali (pezzo, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); lei aggiunge le sue, per esempio una matassa di cavo da 50 m.
 
-<!-- image: user-workspace-settings--units -->
+<p><img src="images/user-workspace-settings--units.it.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -6117,13 +6117,13 @@ Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sotto **Informazioni generali**, compili **Indirizzo dello spazio**.
-2. Tocchi **Salva**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sotto **Informazioni generali**, tocchi **Indirizzo dello spazio**: si apre [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+2. Compili la via, il codice postale e la località, poi tocchi **Salva**.
 
 **Da sapere**
 
-- È un testo libero, stampato così com'è su lettere e fatture.
-- L'indirizzo strutturato necessario a una fattura elettronica è una voce separata, sotto l'identità legale.
+- L'indirizzo si inserisce una volta sola: lettere, fatture e fatture elettroniche lo prendono da lì.
+- Solo un proprietario può modificarlo. Le altre persone che aprono questa pagina lo leggono.
 
 **Vedi anche:** [Paese](#paese)
 
@@ -7209,7 +7209,7 @@ Vuole scegliere quando partono le due fatture automatiche: l'abbonamento prima d
 
 **Passaggi**
 
-1. Apra [Spazio di coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) e il gruppo **Pagamenti e fatturazione**.
+1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) e il gruppo **Pagamenti e fatturazione**.
 2. Tocchi **Calendario di fatturazione**.
 3. Sotto **Abbonamento, in anticipo**, attivi o disattivi **Emetti automaticamente** e scelga i **Giorni prima dell’inizio del mese**. La riga sotto indica la data risultante.
 4. Sotto **Il mese appena concluso**, attivi o disattivi **Emetti automaticamente**. Attivi **Anche quando non c’è nulla da pagare** per inviare un documento a zero.
@@ -7484,7 +7484,7 @@ Vuole che le Sue fatture La indichino correttamente: chi è, come è registrato 
 
 **Passaggi**
 
-1. Apra [Spazio di coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) e tocchi **Identità legale e fatturazione elettronica**, oppure vada direttamente a [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) e tocchi **Identità legale e fatturazione elettronica**, oppure vada direttamente a [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Proceda dall'alto: prima il regime IVA, poi gli identificativi, l'indirizzo e le **Menzioni di fatturazione**.
 3. Tocchi **Salva**: il pulsante resta visibile sotto la pagina ed è offerto appena qualcosa cambia. In una finestra ampia, il nome di ogni sezione sta accanto ai suoi campi.
 
@@ -8671,14 +8671,14 @@ Un pagamento è già sul conto del cliente, per esempio dall'estratto conto, e l
 
 L'attività deve del denaro a un cliente per una nota di credito, e lei registra che gli è stato rimborsato.
 
-<p><img src="images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds--refund.en.b800f8256.jpg" width="280"></p>
 
 *L’attività deve questo rimborso*
 
 <details>
 <summary>Schermata completa (in inglese)</summary>
 
-<p><img src="images/user-invoicing-refunds.en.b37e2c0fb.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds.en.b800f8256.jpg" width="280"></p>
 
 </details>
 

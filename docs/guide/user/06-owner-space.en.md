@@ -517,7 +517,7 @@ You want to turn one single feature on or off.
 
 You run a studio, a practice or a salon rather than a coworking space, and want the app to match. The setup guide asks it on its first step; you can change it here later.
 
-<!-- image: user-workspace-settings--business-kind -->
+<p><img src="images/user-workspace-settings--business-kind.en.jpg" width="280"></p>
 
 **Steps**
 
@@ -614,7 +614,7 @@ You want invitations and documents to speak the language of your community.
 
 You want your invoices and letters printed on the paper your country uses.
 
-<!-- image: user-workspace-settings--paper -->
+<p><img src="images/user-workspace-settings--paper.en.jpg" width="280"></p>
 
 **Steps**
 
@@ -1337,7 +1337,7 @@ A business may keep its privacy records: its **Retention policies**, how long it
 
 Your items, quotes and invoices are measured in units, and some units convert into others: 1 km is 1000 m. Every business starts with the usual ones (piece, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); you add your own, such as a cable drum of 50 m.
 
-<!-- image: user-workspace-settings--units -->
+<p><img src="images/user-workspace-settings--units.en.jpg" width="280"></p>
 
 **Steps**
 
@@ -1512,13 +1512,13 @@ You want your postal address on the paper the space sends out.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings?section=general), under **General details**, fill in **Workspace address**.
-2. Tap **Save**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, tap **Workspace address**: it opens [Legal identity & e-invoicing](app:/legal-identity).
+2. Fill in the street, the post code and the town, then tap **Save**.
 
 **Good to know**
 
-- It is free text, printed as it is on letters and invoices.
-- The structured address that an e-invoice needs is a separate entry, under the legal identity.
+- The address is entered once: letters, invoices and e-invoices all take it from there.
+- Only an owner can change it. Everybody else who opens this page reads it.
 
 **See also:** [Country](help:user.workspace.settings.country)
 

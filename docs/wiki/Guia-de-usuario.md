@@ -3580,7 +3580,7 @@ Elija **Ver pagos pendientes del proveedor** para consultar sus facturas y los i
 
 Un proveedor que también es uno de sus miembros o clientes facturados (un profesor que le vende esterillas, una empresa a la que factura y que repara sus lámparas) puede vincularse a ellos como la misma persona: en la ficha del proveedor, elija **Vincular a un miembro o cliente** y después el miembro o el cliente; quien lleva el nombre del proveedor aparece primero. La ficha indica entonces **También miembro** o **También cliente facturado**, y la ficha del miembro o del cliente **También proveedor**. El vínculo no mueve dinero: lo que debe al proveedor y lo que la persona le debe siguen siendo dos importes separados. Vincular y desvincular requieren los permisos de compras y clientes facturados; si alguien cambió el vínculo mientras tanto, se le avisa y se muestra como está ahora.
 
-Un proveedor o un profesor con su propia empresa en la aplicación también puede vincularse a esa empresa, con su consentimiento: pida a la empresa un código de vínculo (su administrador lo crea en **Espacio de coworking**, **Códigos de vínculo para proveedores**) y, en la ficha del proveedor o en la del profesor, escríbalo en **Su propia empresa** y elija **Solicitar a la empresa**. Un administrador de esa empresa confirma o rechaza en **Vínculos de cliente solicitados a esta empresa**, en **Profesores y proveedores**; una vez confirmado, la ficha indica **Vinculado a** y el nombre de la empresa. El vínculo dice quién es el proveedor o el profesor y no concede nada a ninguna de las partes; cualquiera lo termina con **Terminar el vínculo**. Preguntar requiere el permiso de gestionar compras para un proveedor, y el de gestionar servicios para un profesor.
+Un proveedor o un profesor con su propia empresa en la aplicación también puede vincularse a esa empresa, con su consentimiento: pida a la empresa un código de vínculo (su administrador lo crea en **Espacio**, **Códigos de vínculo para proveedores**) y, en la ficha del proveedor o en la del profesor, escríbalo en **Su propia empresa** y elija **Solicitar a la empresa**. Un administrador de esa empresa confirma o rechaza en **Vínculos de cliente solicitados a esta empresa**, en **Profesores y proveedores**; una vez confirmado, la ficha indica **Vinculado a** y el nombre de la empresa. El vínculo dice quién es el proveedor o el profesor y no concede nada a ninguna de las partes; cualquiera lo termina con **Terminar el vínculo**. Preguntar requiere el permiso de gestionar compras para un proveedor, y el de gestionar servicios para un profesor.
 
 Una vez confirmado el vínculo de un profesor con su empresa, también puede permitir que esa empresa lea las clases que el profesor impartió para usted, para facturarle: en el vínculo del profesor, active **Compartir las clases impartidas y sus horas con …**. Lee, mes a mes, cada clase impartida (terminada y no cancelada) con su día, horario y servicio, y las horas en total; nada más de su empresa: ni sala, ni participantes, ni precio. Desactívelo para retirarlo. En la empresa del profesor, las clases aparecen en su ficha de cliente facturado, en **Clases impartidas para este cliente**, en cuanto ese cliente esté vinculado a su empresa.
 
@@ -3623,10 +3623,10 @@ Cuando un cliente al que factura es una empresa que también usa la aplicación,
 
 **Pasos**
 
-1. Pida al cliente un código de vínculo. Un administrador de esa empresa abre **Espacio de coworking** y después **Códigos de vínculo para proveedores**, elige **Crear un código** y lo copia con **Copiar el código**. El código solo se muestra entonces; sirve una vez, durante dos semanas.
+1. Pida al cliente un código de vínculo. Un administrador de esa empresa abre **Espacio** y después **Códigos de vínculo para proveedores**, elige **Crear un código** y lo copia con **Copiar el código**. El código solo se muestra entonces; sirve una vez, durante dos semanas.
 2. Abra **Ventas y cobros** y después **Clientes facturados**, abra el cliente y elija **Gestionar** en **Vínculo de empresa**. Necesita el derecho de gestionar los clientes facturados.
 3. Escriba o pegue el código y elija **Solicitar a la empresa**. Cuando la empresa confirma, el cliente muestra **Empresa verificada**.
-4. En la empresa solicitada, el propietario recibe un aviso en su bandeja de entrada. Un administrador abre **Espacio de coworking** y después **Vínculos de cliente solicitados a esta empresa**, lee quién solicita y para qué cliente, y elige **Confirmar** o **Rechazar**.
+4. En la empresa solicitada, el propietario recibe un aviso en su bandeja de entrada. Un administrador abre **Espacio** y después **Vínculos de cliente solicitados a esta empresa**, lee quién solicita y para qué cliente, y elige **Confirmar** o **Rechazar**.
 
 **Conviene saber**
 
@@ -5122,7 +5122,7 @@ Usted quiere activar o desactivar una sola función.
 
 Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y quiere que la aplicación se adapte. La guía de configuración lo pregunta en su primer paso; aquí puede cambiarlo más tarde.
 
-<!-- image: user-workspace-settings--business-kind -->
+<p><img src="images/user-workspace-settings--business-kind.es.jpg" width="280"></p>
 
 **Pasos**
 
@@ -5219,7 +5219,7 @@ Usted quiere que las invitaciones y los documentos hablen el idioma de su comuni
 
 Usted quiere que sus facturas y cartas se impriman en el papel que usa su país.
 
-<!-- image: user-workspace-settings--paper -->
+<p><img src="images/user-workspace-settings--paper.es.jpg" width="280"></p>
 
 **Pasos**
 
@@ -5942,7 +5942,7 @@ Una empresa puede llevar sus registros de privacidad: sus **Políticas de conser
 
 Sus artículos, presupuestos y facturas se miden en unidades, y algunas se convierten en otras: 1 km son 1000 m. Cada negocio empieza con las habituales (pieza, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); usted añade las suyas, por ejemplo una bobina de cable de 50 m.
 
-<!-- image: user-workspace-settings--units -->
+<p><img src="images/user-workspace-settings--units.es.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6117,13 +6117,13 @@ Usted quiere su dirección postal en el papel que envía el espacio.
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), bajo **Datos generales**, rellene **Dirección del espacio**.
-2. Toque **Guardar**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), bajo **Datos generales**, toque **Dirección del espacio**: se abre [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+2. Rellene la calle, el código postal y la localidad, y toque **Guardar**.
 
 **Conviene saber**
 
-- Es texto libre, impreso tal cual en cartas y facturas.
-- La dirección estructurada que necesita una factura electrónica es una entrada aparte, bajo la identidad legal.
+- La dirección se introduce una sola vez: las cartas, las facturas y las facturas electrónicas la toman de ahí.
+- Solo un propietario puede cambiarla. Las demás personas que abren esta página la leen.
 
 **Véase también:** [País](#país)
 
@@ -7209,7 +7209,7 @@ Quiere elegir cuándo salen las dos facturas automáticas: la suscripción antes
 
 **Pasos**
 
-1. Abra [Espacio de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) y el grupo **Pagos y facturación**.
+1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) y el grupo **Pagos y facturación**.
 2. Pulse **Calendario de facturación**.
 3. Bajo **Suscripción, por adelantado**, active o desactive **Emitir automáticamente** y elija **Días antes de que empiece el mes**. La línea de debajo le indica la fecha resultante.
 4. Bajo **El mes recién terminado**, active o desactive **Emitir automáticamente**. Active **También cuando no hay nada que pagar** para enviar un documento a cero.
@@ -7484,7 +7484,7 @@ Quiere que sus facturas le nombren correctamente: quién es, cómo está registr
 
 **Pasos**
 
-1. Abra [Espacio de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Trabaje de arriba abajo: primero el régimen de IVA, después los identificadores, la dirección y las **Menciones de facturación**.
 3. Pulse **Guardar**: el botón sigue visible bajo la página y se ofrece en cuanto algo cambia. En una ventana ancha, el nombre de cada sección está junto a sus campos.
 
@@ -8671,14 +8671,14 @@ Un pago ya está en la cuenta del cliente, por ejemplo desde el extracto bancari
 
 La empresa debe dinero a un cliente por una nota de crédito, y usted registra que se le devolvió.
 
-<p><img src="images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds--refund.en.b800f8256.jpg" width="280"></p>
 
 *La empresa debe este reembolso*
 
 <details>
 <summary>Captura completa (en inglés)</summary>
 
-<p><img src="images/user-invoicing-refunds.en.b37e2c0fb.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds.en.b800f8256.jpg" width="280"></p>
 
 </details>
 

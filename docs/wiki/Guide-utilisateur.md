@@ -1121,7 +1121,7 @@ Ce qui attend une confirmation :
 
 Vous voulez tout ce qui est daté au même endroit : vos réservations, vos cours, vos alertes, vos messages, vos paiements à venir. Le Calendrier montre chaque élément à son jour et à son heure, et chacun ouvre sa source.
 
-<p><img src="images/user-reserve-calendar.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1146,7 +1146,7 @@ Vous voulez tout ce qui est daté au même endroit : vos réservations, vos cour
 
 Vous voulez voir un jour, une semaine ou un mois d'un coup d'œil, ou les lire en liste.
 
-<p><img src="images/user-reserve-calendar-views.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-views.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1195,7 +1195,7 @@ Vos plans ont changé. Prenez la réservation dans le Calendrier et posez-la là
 
 On vous a demandé de confirmer quelque chose. Le nombre sur **Alertes** dans le Calendrier indique combien de décisions vous attendent.
 
-<p><img src="images/user-reserve-calendar-decisions.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-decisions.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1217,7 +1217,7 @@ On vous a demandé de confirmer quelque chose. Le nombre sur **Alertes** dans le
 
 Vous ne cherchez que des réservations, ou une seule salle. **Filtres** montre ce qu'il vous faut et laisse le reste de côté.
 
-<p><img src="images/user-reserve-calendar-filters.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-filters.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1240,7 +1240,7 @@ Vous ne cherchez que des réservations, ou une seule salle. **Filtres** montre c
 
 Vous voulez une réservation, ou tout ce qui est à l'écran, dans le calendrier de votre téléphone ou de votre ordinateur. L'application écrit un fichier calendrier standard que Google, Outlook, Apple et d'autres savent importer.
 
-<p><img src="images/user-reserve-calendar-file.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-file.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -3580,7 +3580,7 @@ Choisissez **Voir les dettes fournisseur** pour consulter ses factures et les mo
 
 Un fournisseur qui est aussi l'un de vos membres ou clients facturés (un enseignant qui vous vend des tapis, une entreprise que vous facturez et qui répare vos lampes) peut leur être lié comme la même personne : sur la fiche du fournisseur, choisissez **Lier à un membre ou un client** puis le membre ou le client ; celui qui porte le nom du fournisseur est proposé en premier. La fiche indique alors **Aussi membre** ou **Aussi client facturé**, et la fiche du membre ou du client **Aussi fournisseur**. Le lien ne déplace aucun argent : ce que vous devez au fournisseur et ce que la personne vous doit restent deux montants séparés. Lier et délier demandent les droits sur les achats et les clients facturés ; si quelqu'un a modifié le lien entre-temps, vous en êtes averti et le lien est affiché tel qu'il est maintenant.
 
-Un fournisseur ou un enseignant qui a sa propre entreprise dans l'application peut aussi être lié à cette entreprise, avec son accord : demandez-lui un code de liaison (son administrateur en crée un sous **Espace de coworking**, **Codes de liaison pour les fournisseurs**), puis, sur la fiche du fournisseur ou dans la fiche de l'enseignant, saisissez-le sous **Son entreprise** et choisissez **Demander à l’entreprise**. Un administrateur de cette entreprise confirme ou refuse sous **Liens clients demandés à cette entreprise**, dans **Enseignants et fournisseurs** ; une fois confirmé, la fiche indique **Lié à** et le nom de l'entreprise. Le lien dit qui est le fournisseur ou l'enseignant et n'accorde rien à aucune des deux parties ; chacune y met fin avec **Mettre fin au lien**. Demander requiert le droit de gérer les achats pour un fournisseur, et celui de gérer les prestations pour un enseignant.
+Un fournisseur ou un enseignant qui a sa propre entreprise dans l'application peut aussi être lié à cette entreprise, avec son accord : demandez-lui un code de liaison (son administrateur en crée un sous **Espace**, **Codes de liaison pour les fournisseurs**), puis, sur la fiche du fournisseur ou dans la fiche de l'enseignant, saisissez-le sous **Son entreprise** et choisissez **Demander à l’entreprise**. Un administrateur de cette entreprise confirme ou refuse sous **Liens clients demandés à cette entreprise**, dans **Enseignants et fournisseurs** ; une fois confirmé, la fiche indique **Lié à** et le nom de l'entreprise. Le lien dit qui est le fournisseur ou l'enseignant et n'accorde rien à aucune des deux parties ; chacune y met fin avec **Mettre fin au lien**. Demander requiert le droit de gérer les achats pour un fournisseur, et celui de gérer les prestations pour un enseignant.
 
 Une fois le lien d'un enseignant avec son entreprise confirmé, vous pouvez aussi permettre à cette entreprise de lire les cours que l'enseignant a donnés chez vous, pour vous facturer : sur le lien de l'enseignant, activez **Partager les cours donnés et leurs heures avec …**. Elle lit, mois par mois, chaque cours donné (terminé et non annulé) avec son jour, ses horaires et sa prestation, et les heures en tout ; rien d'autre de votre entreprise : ni salle, ni participants, ni prix. Désactivez-le pour retirer le partage. Dans l'entreprise de l'enseignant, les cours apparaissent sur votre fiche de client facturé, sous **Cours donnés pour ce client**, dès que ce client est lié à votre entreprise.
 
@@ -3623,10 +3623,10 @@ Lorsqu'un client que vous facturez est une entreprise qui utilise aussi l'applic
 
 **Étapes**
 
-1. Demandez au client un code de liaison. Un administrateur de cette entreprise ouvre **Espace de coworking**, puis **Codes de liaison pour les fournisseurs**, choisit **Créer un code** et le copie avec **Copier le code**. Le code n'est affiché qu'à ce moment ; il sert une fois, pendant deux semaines.
+1. Demandez au client un code de liaison. Un administrateur de cette entreprise ouvre **Espace**, puis **Codes de liaison pour les fournisseurs**, choisit **Créer un code** et le copie avec **Copier le code**. Le code n'est affiché qu'à ce moment ; il sert une fois, pendant deux semaines.
 2. Ouvrez **Ventes et encaissements** puis **Clients facturés**, ouvrez le client et choisissez **Gérer** sous **Lien entreprise**. Il vous faut le droit de gérer les clients facturés.
 3. Saisissez ou collez le code et choisissez **Demander à l'entreprise**. Dès que l'entreprise confirme, le client affiche **Entreprise vérifiée**.
-4. Dans l'entreprise sollicitée, le propriétaire est averti dans sa boîte de réception. Un administrateur ouvre **Espace de coworking**, puis **Liens clients demandés à cette entreprise**, lit qui demande et pour quel client, et choisit **Confirmer** ou **Refuser**.
+4. Dans l'entreprise sollicitée, le propriétaire est averti dans sa boîte de réception. Un administrateur ouvre **Espace**, puis **Liens clients demandés à cette entreprise**, lit qui demande et pour quel client, et choisit **Confirmer** ou **Refuser**.
 
 **Bon à savoir**
 
@@ -5122,7 +5122,7 @@ Vous voulez activer ou désactiver une seule fonctionnalité.
 
 Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking, et voulez que l’application s’y adapte. Le guide de mise en place le demande à sa première étape ; vous pouvez le changer ici plus tard.
 
-<!-- image: user-workspace-settings--business-kind -->
+<p><img src="images/user-workspace-settings--business-kind.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -5152,7 +5152,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 Vous voulez que l'espace sache où il est établi. **Espace** présente la liste de ses rubriques : sur un ordinateur, la liste reste à côté de la rubrique que vous lisez ; sur un téléphone, la liste vient d'abord et une rubrique s'ouvre à sa place.
 
-<p><img src="images/user-workspace-settings--country.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--country.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -5175,7 +5175,7 @@ Vous voulez que l'espace sache où il est établi. **Espace** présente la liste
 
 Vous voulez que les prix et les jours soient comptés comme votre espace les compte.
 
-<p><img src="images/user-workspace-settings--currency-timezone.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--currency-timezone.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -5197,7 +5197,7 @@ Vous voulez que les prix et les jours soient comptés comme votre espace les com
 
 Vous voulez que les invitations et les documents parlent la langue de votre communauté.
 
-<p><img src="images/user-workspace-settings--language.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--language.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -5219,7 +5219,7 @@ Vous voulez que les invitations et les documents parlent la langue de votre comm
 
 Vous voulez que vos factures et vos lettres s'impriment sur le papier qu'utilise votre pays.
 
-<!-- image: user-workspace-settings--paper -->
+<p><img src="images/user-workspace-settings--paper.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -5942,7 +5942,7 @@ Une entreprise peut tenir ses registres de confidentialité : ses **Politiques d
 
 Vos articles, devis et factures sont mesurés dans des unités, et certaines se convertissent en d’autres : 1 km vaut 1000 m. Chaque entreprise commence avec les unités usuelles (pièce, g, kg, ml, cl, l, mm, cm, m, km, m², min, h) ; vous ajoutez les vôtres, par exemple un touret de câble de 50 m.
 
-<!-- image: user-workspace-settings--units -->
+<p><img src="images/user-workspace-settings--units.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6113,17 +6113,17 @@ Vous gérez deux entreprises ou plus et voulez voir d'un coup d'œil où en est 
 
 Vous voulez votre adresse postale sur le papier que l'espace envoie.
 
-<p><img src="images/user-workspace-settings--address.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--address.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sous **Informations générales**, remplissez **Adresse de l'espace**.
-2. Touchez **Enregistrer**.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sous **Informations générales**, touchez **Adresse de l'espace** : [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity) s'ouvre.
+2. Remplissez la rue, le code postal et la ville, puis touchez **Enregistrer**.
 
 **Bon à savoir**
 
-- C'est un texte libre, imprimé tel quel sur les courriers et les factures.
-- L'adresse structurée dont une facture électronique a besoin est une saisie distincte, sous l'identité juridique.
+- L'adresse se saisit une seule fois : les courriers, les factures et les factures électroniques la prennent là.
+- Seul un propriétaire peut la modifier. Les autres personnes qui ouvrent cette page la lisent.
 
 **Voir aussi:** [Pays](#pays)
 
@@ -6134,7 +6134,7 @@ Vous voulez votre adresse postale sur le papier que l'espace envoie.
 
 Vous voulez que les membres trouvent le groupe WhatsApp de votre communauté.
 
-<p><img src="images/user-workspace-settings-community--whatsapp-group.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-community--whatsapp-group.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6156,7 +6156,7 @@ Vous voulez que les membres trouvent le groupe WhatsApp de votre communauté.
 
 Vous voulez que les invitations vous ressemblent, dans chaque langue que vous utilisez.
 
-<p><img src="images/user-workspace-settings-community--invitation-message.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-community--invitation-message.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6180,7 +6180,7 @@ Vous voulez que les invitations vous ressemblent, dans chaque langue que vous ut
 
 Vous voulez que chaque personne qui rejoint l'espace commence avec le même abonnement et la même règle quand ses jours sont épuisés.
 
-<p><img src="images/user-workspace-settings-members--defaults.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-members--defaults.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6227,7 +6227,7 @@ Un studio planifie par pas de cinq minutes, un bureau réserve à la demi-journ�
 
 Vous voulez que l'application emploie vos mots : un autre nom pour une place, pour un état sur le plan, pour un onglet.
 
-<p><img src="images/user-workspace-settings-wording.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-wording.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6251,7 +6251,7 @@ Vous voulez que l'application emploie vos mots : un autre nom pour une place, po
 
 Vous voulez que l'application porte votre couleur. Choisissez-en une et l'application en déduit ses thèmes clair et sombre.
 
-<p><img src="images/user-workspace-settings-colours--colours.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--colours.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6275,7 +6275,7 @@ Vous voulez que l'application porte votre couleur. Choisissez-en une et l'applic
 
 Vous voulez que votre espace se distingue facilement des autres auxquels une personne appartient.
 
-<p><img src="images/user-workspace-settings-colours--pattern.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--pattern.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6296,7 +6296,7 @@ Vous voulez que votre espace se distingue facilement des autres auxquels une per
 
 Vous voulez une petite marque qui représente l'espace : des lettres sur une couleur, ou votre propre logo.
 
-<p><img src="images/user-workspace-settings-colours--branding.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--branding.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6319,7 +6319,7 @@ Vous voulez une petite marque qui représente l'espace : des lettres sur une cou
 
 Vous avez dessiné le plan sur une photo et voulez que la pièce apparaisse à travers le mobilier.
 
-<p><img src="images/user-workspace-settings-appearance--desk-transparency.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-appearance--desk-transparency.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6343,7 +6343,7 @@ Vous voulez que les personnes extérieures à votre espace le trouvent et voient
 
 Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que vous pouvez confirmer. Une case non cochée ne publie aucune information sur ce point ; elle ne signifie pas que l’entreprise est inaccessible. Les **Horaires d’ouverture** suivent les jours, les heures et le fuseau configurés pour une entreprise avec des places réservables. Utilisez **Modifier les disponibilités** pour les changer. Tant que ces horaires ne sont pas configurés, la page indique **Non publié**. Une entreprise sans places réservables peut rédiger une note sur ses horaires habituels dans son propre fuseau. Il ne s’agit ni d’une disponibilité en temps réel ni d’une liste de fermetures. Modifier un autre champ conserve ces faits ; décocher un choix le retire de la liste publiée.
 
-<p><img src="images/user-workspace-settings-public-page.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-public-page.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6606,7 +6606,7 @@ Vous voulez certains documents pour tout le monde et d'autres pour le bureau seu
 
 Vous voulez un fichier contenant le plan et les réglages, pour le garder en sauvegarde, le réutiliser ou le déplacer vers un autre espace.
 
-<p><img src="images/user-workspace-settings-tools--tools.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-tools--tools.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -7209,7 +7209,7 @@ Vous voulez choisir quand partent les deux factures automatiques : l'abonnement 
 
 **Étapes**
 
-1. Ouvrez [Espace de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) et le groupe **Paiements et facturation**.
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) et le groupe **Paiements et facturation**.
 2. Touchez **Calendrier de facturation**.
 3. Sous **Abonnement, à l’avance**, activez ou désactivez **Émettre automatiquement** et choisissez **Jours avant le début du mois**. La ligne en dessous indique la date obtenue.
 4. Sous **Le mois qui vient de finir**, activez ou désactivez **Émettre automatiquement**. Activez **Même s’il n’y a rien à payer** pour envoyer un document à zéro.
@@ -7484,7 +7484,7 @@ Vous voulez que vos factures vous désignent correctement : qui vous êtes, comm
 
 **Étapes**
 
-1. Ouvrez [Espace de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) et touchez **Identité légale et facturation électronique**, ou allez directement à [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) et touchez **Identité légale et facturation électronique**, ou allez directement à [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Avancez de haut en bas : le régime de TVA d'abord, puis les identifiants, l'adresse et les **Mentions de facturation**.
 3. Touchez **Enregistrer** : le bouton reste visible sous la page et n'est proposé qu'une fois quelque chose modifié. Dans une fenêtre large, le nom de chaque section se tient à côté de ses champs.
 
@@ -8671,14 +8671,14 @@ Un paiement est déjà sur le compte du client, par exemple depuis le relevé ba
 
 L'entreprise doit de l'argent à un client sur un avoir, et vous enregistrez qu'il a été remboursé.
 
-<p><img src="images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds--refund.en.b800f8256.jpg" width="280"></p>
 
 *L’entreprise doit ce remboursement*
 
 <details>
 <summary>Capture complète (en anglais)</summary>
 
-<p><img src="images/user-invoicing-refunds.en.b37e2c0fb.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds.en.b800f8256.jpg" width="280"></p>
 
 </details>
 

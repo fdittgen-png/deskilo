@@ -1121,7 +1121,7 @@ Was auf eine Bestätigung wartet:
 
 Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Nachrichten, fällige Zahlungen. Der Kalender zeigt alles an seinem Tag und zu seiner Uhrzeit, und jeder Eintrag öffnet seine Quelle.
 
-<p><img src="images/user-reserve-calendar.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -1195,7 +1195,7 @@ Ihre Pläne haben sich geändert. Nehmen Sie die Buchung im Kalender und setzen 
 
 Sie wurden gebeten, etwas zu bestätigen. Die Zahl an **Hinweise** im Kalender sagt, wie viele Entscheidungen auf Sie warten.
 
-<p><img src="images/user-reserve-calendar-decisions.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-decisions.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -5122,7 +5122,7 @@ Sie möchten eine einzelne Funktion ein- oder ausschalten.
 
 Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space und möchten, dass die App dazu passt. Der Einrichtungsleitfaden fragt es im ersten Schritt; hier können Sie es später ändern.
 
-<!-- image: user-workspace-settings--business-kind -->
+<p><img src="images/user-workspace-settings--business-kind.de.jpg" width="280"></p>
 
 **Schritte**
 
@@ -5219,7 +5219,7 @@ Sie möchten, dass Einladungen und Dokumente die Sprache Ihrer Gemeinschaft spre
 
 Sie möchten, dass Ihre Rechnungen und Briefe auf dem Papier gedruckt werden, das Ihr Land verwendet.
 
-<!-- image: user-workspace-settings--paper -->
+<p><img src="images/user-workspace-settings--paper.de.jpg" width="280"></p>
 
 **Schritte**
 
@@ -5942,7 +5942,7 @@ Ein Unternehmen kann seine Datenschutzverzeichnisse führen: seine **Aufbewahrun
 
 Ihre Artikel, Angebote und Rechnungen werden in Einheiten gemessen, und manche Einheiten rechnen sich in andere um: 1 km sind 1000 m. Jeder Betrieb beginnt mit den üblichen Einheiten (Stück, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); eigene ergänzen Sie selbst, etwa eine Kabeltrommel zu 50 m.
 
-<!-- image: user-workspace-settings--units -->
+<p><img src="images/user-workspace-settings--units.de.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6117,13 +6117,13 @@ Sie möchten Ihre Postadresse auf dem Papier, das der Space verschickt.
 
 **Schritte**
 
-1. Füllen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) unter **Allgemeine Angaben** **Adresse des Workspace** aus.
-2. Tippen Sie auf **Speichern**.
+1. Tippen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) unter **Allgemeine Angaben** auf **Adresse des Workspace**: Es öffnet sich [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+2. Füllen Sie Straße, Postleitzahl und Ort aus und tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
-- Es ist freier Text, der so auf Briefen und Rechnungen gedruckt wird.
-- Die strukturierte Adresse, die eine E-Rechnung braucht, ist ein eigener Eintrag unter der rechtlichen Identität.
+- Die Adresse wird einmal eingegeben: Briefe, Rechnungen und E-Rechnungen nehmen sie von dort.
+- Nur ein Inhaber kann sie ändern. Alle anderen, die diese Seite öffnen, lesen sie.
 
 **Siehe auch:** [Land](#land)
 
@@ -8671,14 +8671,14 @@ Eine Zahlung steht schon auf dem Konto des Kunden, zum Beispiel aus dem Kontoaus
 
 Der Betrieb schuldet einem Kunden Geld aus einer Gutschrift, und Sie erfassen, dass es ausgezahlt wurde.
 
-<p><img src="images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds--refund.en.b800f8256.jpg" width="280"></p>
 
 *Der Betrieb schuldet diese Erstattung*
 
 <details>
 <summary>Vollständiger Screenshot (Englisch)</summary>
 
-<p><img src="images/user-invoicing-refunds.en.b37e2c0fb.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds.en.b800f8256.jpg" width="280"></p>
 
 </details>
 

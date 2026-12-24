@@ -1076,7 +1076,7 @@ What waits for a confirmation:
 
 You want everything dated in one place: your bookings, classes, alerts, messages, payments due. The Calendar shows each on its day and hour, and every entry opens its source.
 
-![](assets/help/images/user-reserve-calendar.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar.en.b800f8256.jpg)
 
 **Steps**
 
@@ -1100,7 +1100,7 @@ You want everything dated in one place: your bookings, classes, alerts, messages
 
 You want to see a day, a week or a month at a glance, or read it as a list.
 
-![](assets/help/images/user-reserve-calendar-views.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-views.en.b800f8256.jpg)
 
 **Steps**
 
@@ -1147,7 +1147,7 @@ Your plans changed. Take the booking in the Calendar and put it where it should 
 
 You were asked to confirm something. The number on **Alerts** in the Calendar says how many decisions wait for you.
 
-![](assets/help/images/user-reserve-calendar-decisions.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-decisions.en.b800f8256.jpg)
 
 **Steps**
 
@@ -1168,7 +1168,7 @@ You were asked to confirm something. The number on **Alerts** in the Calendar sa
 
 You only look for bookings, or for one room. **Filters** shows what you need and leaves out the rest.
 
-![](assets/help/images/user-reserve-calendar-filters.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-filters.en.b800f8256.jpg)
 
 **Steps**
 
@@ -1190,7 +1190,7 @@ You only look for bookings, or for one room. **Filters** shows what you need and
 
 You want a booking, or everything on the screen, in the calendar of your phone or computer. The app writes a standard calendar file that Google, Outlook, Apple and others import.
 
-![](assets/help/images/user-reserve-calendar-file.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-file.en.b800f8256.jpg)
 
 **Steps**
 
@@ -4884,7 +4884,7 @@ You want to turn one single feature on or off.
 
 You run a studio, a practice or a salon rather than a coworking space, and want the app to match. The setup guide asks it on its first step; you can change it here later.
 
-<!-- image: user-workspace-settings--business-kind -->
+![](assets/help/images/user-workspace-settings--business-kind.en.b800f8256.jpg)
 
 **Steps**
 
@@ -4913,7 +4913,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 You want the space to know where it is established. **Workspace** lists its sections: on a computer the list stays beside the section you read, on a phone the list comes first and a section opens in its place.
 
-![](assets/help/images/user-workspace-settings--country.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--country.en.b800f8256.jpg)
 
 **Steps**
 
@@ -4935,7 +4935,7 @@ You want the space to know where it is established. **Workspace** lists its sect
 
 You want prices and days to be counted the way your space counts them.
 
-![](assets/help/images/user-workspace-settings--currency-timezone.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--currency-timezone.en.b800f8256.jpg)
 
 **Steps**
 
@@ -4956,7 +4956,7 @@ You want prices and days to be counted the way your space counts them.
 
 You want invitations and documents to speak the language of your community.
 
-![](assets/help/images/user-workspace-settings--language.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--language.en.b800f8256.jpg)
 
 **Steps**
 
@@ -4977,7 +4977,7 @@ You want invitations and documents to speak the language of your community.
 
 You want your invoices and letters printed on the paper your country uses.
 
-<!-- image: user-workspace-settings--paper -->
+![](assets/help/images/user-workspace-settings--paper.en.b800f8256.jpg)
 
 **Steps**
 
@@ -5665,7 +5665,7 @@ A business may keep its privacy records: its **Retention policies**, how long it
 
 Your items, quotes and invoices are measured in units, and some units convert into others: 1 km is 1000 m. Every business starts with the usual ones (piece, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); you add your own, such as a cable drum of 50 m.
 
-<!-- image: user-workspace-settings--units -->
+![](assets/help/images/user-workspace-settings--units.en.b800f8256.jpg)
 
 **Steps**
 
@@ -5830,17 +5830,17 @@ You run two businesses or more and want to see at a glance where each stands tod
 
 You want your postal address on the paper the space sends out.
 
-![](assets/help/images/user-workspace-settings--address.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--address.en.b800f8256.jpg)
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings?section=general), under **General details**, fill in **Workspace address**.
-2. Tap **Save**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, tap **Workspace address**: it opens [Legal identity & e-invoicing](app:/legal-identity).
+2. Fill in the street, the post code and the town, then tap **Save**.
 
 **Good to know**
 
-- It is free text, printed as it is on letters and invoices.
-- The structured address that an e-invoice needs is a separate entry, under the legal identity.
+- The address is entered once: letters, invoices and e-invoices all take it from there.
+- Only an owner can change it. Everybody else who opens this page reads it.
 
 **See also:** [Country](help:user.workspace.settings.country)
 
@@ -5850,7 +5850,7 @@ You want your postal address on the paper the space sends out.
 
 You want members to find your community's WhatsApp group.
 
-![](assets/help/images/user-workspace-settings-community--whatsapp-group.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-community--whatsapp-group.en.b800f8256.jpg)
 
 **Steps**
 
@@ -5871,7 +5871,7 @@ You want members to find your community's WhatsApp group.
 
 You want invitations to sound like you, in every language you use.
 
-![](assets/help/images/user-workspace-settings-community--invitation-message.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-community--invitation-message.en.b800f8256.jpg)
 
 **Steps**
 
@@ -5894,7 +5894,7 @@ You want invitations to sound like you, in every language you use.
 
 You want everyone who joins to begin with the same subscription and the same rule for when their days run out.
 
-![](assets/help/images/user-workspace-settings-members--defaults.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-members--defaults.en.b800f8256.jpg)
 
 **Steps**
 
@@ -5939,7 +5939,7 @@ A studio plans in steps of five minutes, an office books by the half day. Say on
 
 You want the app to use your words: another name for a seat, for a status on the plan, for a tab.
 
-![](assets/help/images/user-workspace-settings-wording.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-wording.en.b800f8256.jpg)
 
 **Steps**
 
@@ -5962,7 +5962,7 @@ You want the app to use your words: another name for a seat, for a status on the
 
 You want the app to wear your colour. Pick one and the app derives its light and dark themes from it.
 
-![](assets/help/images/user-workspace-settings-colours--colours.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--colours.en.b800f8256.jpg)
 
 **Steps**
 
@@ -5985,7 +5985,7 @@ You want the app to wear your colour. Pick one and the app derives its light and
 
 You want your space easy to tell apart from the others a person belongs to.
 
-![](assets/help/images/user-workspace-settings-colours--pattern.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--pattern.en.b800f8256.jpg)
 
 **Steps**
 
@@ -6005,7 +6005,7 @@ You want your space easy to tell apart from the others a person belongs to.
 
 You want a small mark that stands for the space: letters on a colour, or your own logo.
 
-![](assets/help/images/user-workspace-settings-colours--branding.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--branding.en.b800f8256.jpg)
 
 **Steps**
 
@@ -6027,7 +6027,7 @@ You want a small mark that stands for the space: letters on a colour, or your ow
 
 You drew the plan over a photograph and want the room to show through the furniture.
 
-![](assets/help/images/user-workspace-settings-appearance--desk-transparency.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-appearance--desk-transparency.en.b800f8256.jpg)
 
 **Steps**
 
@@ -6050,7 +6050,7 @@ You want people outside your space to find it and see what it offers.
 
 Choose **Facilities** and **Accessibility** only for facts you can confirm. Leaving a choice unchecked publishes no information about that fact; it does not mean the business is inaccessible. **Opening hours** follow the configured weekdays, working hours and timezone for a business with bookable places. Use **Edit availability** to change them. Until those hours are configured, the page says **Not published**. A business without bookable places can write a regular-hours note in its own timezone. These are regular hours, not a promise of live availability or a list of closures. Saving another field keeps these facts; clearing a choice removes it from the published list.
 
-![](assets/help/images/user-workspace-settings-public-page.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-public-page.en.b800f8256.jpg)
 
 **Steps**
 
@@ -6300,7 +6300,7 @@ You want some documents for everyone and some for the board only.
 
 You want a file with the floor plan and settings, to keep as a backup, to reuse or to move to another space.
 
-![](assets/help/images/user-workspace-settings-tools--tools.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-tools--tools.en.b800f8256.jpg)
 
 **Steps**
 
@@ -8226,7 +8226,7 @@ A payment is already on the customer's account, for example from the bank statem
 
 The business owes a customer money back on a credit note, and you record that it was paid out.
 
-![](assets/help/images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg)
+![](assets/help/images/user-invoicing-refunds--refund.en.b800f8256.jpg)
 
 *The business owes this refund*
 
@@ -9729,7 +9729,7 @@ In this chapter:
 
 You want the space to know where it lives. These four choices drive more than they seem to.
 
-![](assets/help/images/setup-place-country.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-country.en.b800f8256.jpg)
 
 *What each choice drives*
 
@@ -10560,7 +10560,7 @@ You want an invitation that sounds like your space, in the language of the perso
 
 ![](assets/help/images/setup-people-invite.en.b8fa17aa9.jpg)
 
-![](assets/help/images/setup-people-invitation-message--message.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-people-invitation-message--message.en.b800f8256.jpg)
 
 **Steps**
 

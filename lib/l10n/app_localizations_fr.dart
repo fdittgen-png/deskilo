@@ -69373,7 +69373,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get workspaceSettingsSaved => 'Espace enregistré.';
 
   @override
-  String get workspaceSettingsTitle => 'Espace de coworking';
+  String get workspaceSettingsTitle => 'Espace';
 
   @override
   String get workspaceTaxContextNotReady =>

@@ -37553,7 +37553,7 @@
   "workspaceSettingsConflict": "Qualcuno ha modificato queste impostazioni mentre le stava modificando. Non è stato salvato nulla; le sue modifiche sono ancora qui.",
   "workspaceSettingsCurrencyHelper": "Proposta in base al paese — la modifichi se la sua community fattura in un’altra valuta.",
   "workspaceSettingsSaved": "Spazio salvato.",
-  "workspaceSettingsTitle": "Spazio di coworking",
+  "workspaceSettingsTitle": "Spazio di lavoro",
   "workspaceTaxContextNotReady": "Lo spazio sta ancora caricando le sue impostazioni fiscali. Riprova tra un momento.",
   "workspaceTimezoneHint": "Europe/Rome",
   "workspaceTimezoneLabel": "Fuso orario",

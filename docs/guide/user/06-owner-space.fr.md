@@ -517,7 +517,7 @@ Vous voulez activer ou désactiver une seule fonctionnalité.
 
 Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking, et voulez que l’application s’y adapte. Le guide de mise en place le demande à sa première étape ; vous pouvez le changer ici plus tard.
 
-<!-- image: user-workspace-settings--business-kind -->
+<p><img src="images/user-workspace-settings--business-kind.fr.jpg" width="280"></p>
 
 **Étapes**
 
@@ -614,7 +614,7 @@ Vous voulez que les invitations et les documents parlent la langue de votre comm
 
 Vous voulez que vos factures et vos lettres s'impriment sur le papier qu'utilise votre pays.
 
-<!-- image: user-workspace-settings--paper -->
+<p><img src="images/user-workspace-settings--paper.fr.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1337,7 +1337,7 @@ Une entreprise peut tenir ses registres de confidentialité : ses **Politiques d
 
 Vos articles, devis et factures sont mesurés dans des unités, et certaines se convertissent en d’autres : 1 km vaut 1000 m. Chaque entreprise commence avec les unités usuelles (pièce, g, kg, ml, cl, l, mm, cm, m, km, m², min, h) ; vous ajoutez les vôtres, par exemple un touret de câble de 50 m.
 
-<!-- image: user-workspace-settings--units -->
+<p><img src="images/user-workspace-settings--units.fr.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1512,13 +1512,13 @@ Vous voulez votre adresse postale sur le papier que l'espace envoie.
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings?section=general), sous **Informations générales**, remplissez **Adresse de l'espace**.
-2. Touchez **Enregistrer**.
+1. Dans [Espace](app:/workspace-settings?section=general), sous **Informations générales**, touchez **Adresse de l'espace** : [Identité légale et facturation électronique](app:/legal-identity) s'ouvre.
+2. Remplissez la rue, le code postal et la ville, puis touchez **Enregistrer**.
 
 **Bon à savoir**
 
-- C'est un texte libre, imprimé tel quel sur les courriers et les factures.
-- L'adresse structurée dont une facture électronique a besoin est une saisie distincte, sous l'identité juridique.
+- L'adresse se saisit une seule fois : les courriers, les factures et les factures électroniques la prennent là.
+- Seul un propriétaire peut la modifier. Les autres personnes qui ouvrent cette page la lisent.
 
 **Voir aussi:** [Pays](help:user.workspace.settings.country)
 

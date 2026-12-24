@@ -517,7 +517,7 @@ Vuole attivare o disattivare una singola funzionalità.
 
 Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworking e vuole che l’app si adatti. La guida di configurazione lo chiede al primo passo; qui può cambiarlo più tardi.
 
-<!-- image: user-workspace-settings--business-kind -->
+<p><img src="images/user-workspace-settings--business-kind.it.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -614,7 +614,7 @@ Vuole che gli inviti e i documenti parlino la lingua della sua comunità.
 
 Vuole che le sue fatture e lettere siano stampate sulla carta che usa il suo paese.
 
-<!-- image: user-workspace-settings--paper -->
+<p><img src="images/user-workspace-settings--paper.it.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -1337,7 +1337,7 @@ Un’attività può tenere i propri registri della privacy: le sue **Politiche d
 
 I suoi articoli, preventivi e fatture sono misurati in unità, e alcune unità si convertono in altre: 1 km sono 1000 m. Ogni attività parte con quelle usuali (pezzo, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); lei aggiunge le sue, per esempio una matassa di cavo da 50 m.
 
-<!-- image: user-workspace-settings--units -->
+<p><img src="images/user-workspace-settings--units.it.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -1512,13 +1512,13 @@ Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings?section=general), sotto **Informazioni generali**, compili **Indirizzo dello spazio**.
-2. Tocchi **Salva**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=general), sotto **Informazioni generali**, tocchi **Indirizzo dello spazio**: si apre [Identità legale e fatturazione elettronica](app:/legal-identity).
+2. Compili la via, il codice postale e la località, poi tocchi **Salva**.
 
 **Da sapere**
 
-- È un testo libero, stampato così com'è su lettere e fatture.
-- L'indirizzo strutturato necessario a una fattura elettronica è una voce separata, sotto l'identità legale.
+- L'indirizzo si inserisce una volta sola: lettere, fatture e fatture elettroniche lo prendono da lì.
+- Solo un proprietario può modificarlo. Le altre persone che aprono questa pagina lo leggono.
 
 **Vedi anche:** [Paese](help:user.workspace.settings.country)
 

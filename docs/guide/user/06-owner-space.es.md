@@ -517,7 +517,7 @@ Usted quiere activar o desactivar una sola función.
 
 Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y quiere que la aplicación se adapte. La guía de configuración lo pregunta en su primer paso; aquí puede cambiarlo más tarde.
 
-<!-- image: user-workspace-settings--business-kind -->
+<p><img src="images/user-workspace-settings--business-kind.es.jpg" width="280"></p>
 
 **Pasos**
 
@@ -614,7 +614,7 @@ Usted quiere que las invitaciones y los documentos hablen el idioma de su comuni
 
 Usted quiere que sus facturas y cartas se impriman en el papel que usa su país.
 
-<!-- image: user-workspace-settings--paper -->
+<p><img src="images/user-workspace-settings--paper.es.jpg" width="280"></p>
 
 **Pasos**
 
@@ -1337,7 +1337,7 @@ Una empresa puede llevar sus registros de privacidad: sus **Políticas de conser
 
 Sus artículos, presupuestos y facturas se miden en unidades, y algunas se convierten en otras: 1 km son 1000 m. Cada negocio empieza con las habituales (pieza, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); usted añade las suyas, por ejemplo una bobina de cable de 50 m.
 
-<!-- image: user-workspace-settings--units -->
+<p><img src="images/user-workspace-settings--units.es.jpg" width="280"></p>
 
 **Pasos**
 
@@ -1512,13 +1512,13 @@ Usted quiere su dirección postal en el papel que envía el espacio.
 
 **Pasos**
 
-1. En [Espacio](app:/workspace-settings?section=general), bajo **Datos generales**, rellene **Dirección del espacio**.
-2. Toque **Guardar**.
+1. En [Espacio](app:/workspace-settings?section=general), bajo **Datos generales**, toque **Dirección del espacio**: se abre [Identidad legal y facturación electrónica](app:/legal-identity).
+2. Rellene la calle, el código postal y la localidad, y toque **Guardar**.
 
 **Conviene saber**
 
-- Es texto libre, impreso tal cual en cartas y facturas.
-- La dirección estructurada que necesita una factura electrónica es una entrada aparte, bajo la identidad legal.
+- La dirección se introduce una sola vez: las cartas, las facturas y las facturas electrónicas la toman de ahí.
+- Solo un propietario puede cambiarla. Las demás personas que abren esta página la leen.
 
 **Véase también:** [País](help:user.workspace.settings.country)
 

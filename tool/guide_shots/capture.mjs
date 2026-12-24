@@ -128,7 +128,11 @@ for (const lang of langs) {
       else throw new Error('unknown step ' + JSON.stringify(s));
     }
   }
-  // The demo banner sits above the app; every shot starts below it.
+  // The demo banner sits above the app; every shot starts below it. The fixed cuts of the recipes are measured from a
+  // line this far below the banner; a whole picture begins at the app's own edge.
+  const BAR_GAP = 8;
+  // How far the Demo's bar itself reaches below its controls: a whole picture begins under it.
+  const BAR_RIM = 4;
   async function topOfApp() {
     let bottom = 0;
     for (const k of ['demoSessionLeave', 'demoSessionReset']) {
@@ -138,7 +142,7 @@ for (const lang of langs) {
         if (r && r.height < 120) bottom = Math.max(bottom, r.y + r.height);
       }
     }
-    return bottom ? Math.ceil(bottom) + 8 : 0;
+    return bottom ? Math.ceil(bottom) + BAR_GAP : 0;
   }
   // A tip is a help bubble over the content: click it away, never shoot it.
   async function clearTips() {
@@ -187,25 +191,35 @@ for (const lang of langs) {
         .some(value => /GoException:|Cannot use the Ref of routerProvider|^Page Not Found$/i.test(value?.trim() ?? ''))));
     if (failed) throw new Error('Router error screen during guide capture');
     const top = await topOfApp();
-    const c = clip ? [clip[0], clip[1] + top, clip[2], clip[3]] : [0, top, w, h - top];
+    const edge = Math.max(0, top - BAR_GAP + BAR_RIM);
+    const c = clip ? [clip[0], clip[1] + top, clip[2], clip[3]] : [0, edge, w, h - edge];
     await page.screenshot({ path: file, type: 'jpeg', quality, clip: { x: c[0], y: c[1], width: c[2], height: c[3] } });
   }
   function name(id, partId) { return path.join(outDir, `${id}${partId ? '--' + partId : ''}.${lang}.${stamp}.jpg`); }
+  // Where the control that says [label] stands. A field says its name on the input inside its node, where [locate]
+  // does not look: `field:NAME` is the field that is called exactly so, not a text that contains the words.
+  async function boxOf(label) {
+    if (typeof label !== 'string' || !label.startsWith('field:')) return locate(Array.isArray(label) ? label.map(txt) : txt(label));
+    const words = txt(label.slice('field:'.length));
+    const box = await page.getByLabel(words, { exact: true }).first().boundingBox({ timeout: 5000 }).catch(() => null);
+    if (!box) throw new Error('no field is called "' + words + '" (' + lang + ')');
+    return box;
+  }
   // Where a part starts or ends: a label on screen, relative to the app.
   async function yOf(label, top, pad = 10) {
-    const box = await locate(Array.isArray(label) ? label.map(txt) : txt(label));
+    const box = await boxOf(label);
     return Math.max(0, Math.floor(box.y - top - pad));
   }
   // Where a part ends that closes with a control: the lower edge of what says [label], relative to the app.
   async function below(label, top, pad = 10) {
-    const box = await locate(Array.isArray(label) ? label.map(txt) : txt(label));
+    const box = await boxOf(label);
     return Math.min(h - top, Math.ceil(box.y + box.height - top + pad));
   }
   async function part(file, p, top) {
     if (p.steps) await run(p.steps);
     if (p.from || p.to || p.below) {
       const y0 = p.from ? await yOf(p.from, top, p.pad ?? 10) : 0;
-      const y1 = p.below ? await below(p.below, top, p.pad ?? 10) : p.to ? await yOf(p.to, top, p.pad ?? 10) : h - top;
+      const y1 = p.below ? await below(p.below, top, p.padBelow ?? p.pad ?? 10) : p.to ? await yOf(p.to, top, p.pad ?? 10) : h - top;
       await shoot(file, [0, y0, w, Math.max(40, y1 - y0)], true);
     } else await shoot(file, p.clip, true);
   }

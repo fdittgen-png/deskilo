@@ -273,7 +273,7 @@
    "parts": [
     {
      "id": "country",
-     "from": "@workspaceCountryLabel",
+     "from": "field:@workspaceCountryLabel",
      "to": "@workspaceCurrencyLabel"
     },
     {
@@ -287,9 +287,40 @@
      "to": "@workspacePaperLabel"
     },
     {
+     "id": "paper",
+     "from": "@workspacePaperLabel",
+     "to": "@workspaceAddressLabel"
+    },
+    {
      "id": "address",
      "from": "@workspaceAddressLabel",
      "below": "@workspaceAddressLabel"
+    },
+    {
+     "id": "business-kind",
+     "steps": [
+      {
+       "hash": "#/workspace-settings?section=business",
+       "wait": 3000
+      }
+     ],
+     "from": "@businessKindTitle",
+     "below": "@businessKindTitle"
+    },
+    {
+     "id": "units",
+     "steps": [
+      {
+       "hash": "#/settings/units",
+       "wait": 3500
+      }
+     ],
+     "clip": [
+      0,
+      0,
+      390,
+      620
+     ]
     }
    ]
   },
@@ -313,7 +344,7 @@
     {
      "id": "invitation-message",
      "from": "@invitationTemplateTitle",
-     "below": "0/2000"
+     "below": "field:@invitationTemplateTitle"
     }
    ]
   },
@@ -331,7 +362,9 @@
    "parts": [
     {
      "id": "desk-transparency",
-     "from": "@workspaceDeskTransparencyTitle"
+     "from": "@workspaceDeskTransparencyTitle",
+     "below": "@workspaceDeskOpacityValue|percent=100",
+     "padBelow": 30
     }
    ]
   },
@@ -367,7 +400,9 @@
    "clip": false,
    "parts": [
     {
-     "id": "tools"
+     "id": "tools",
+     "from": "@libraryTitle",
+     "below": "@workspaceXmlImportSubtitle"
     }
    ]
   },
@@ -385,30 +420,18 @@
    "parts": [
     {
      "id": "colours",
-     "clip": [
-      0,
-      50,
-      390,
-      430
-     ]
+     "from": "@coloursIntro",
+     "below": "@coloursReset"
     },
     {
      "id": "pattern",
-     "clip": [
-      0,
-      485,
-      390,
-      155
-     ]
+     "from": "@coloursPatternTitle",
+     "to": "@symbolTitle"
     },
     {
      "id": "branding",
-     "clip": [
-      0,
-      850,
-      390,
-      430
-     ]
+     "from": "@symbolTitle",
+     "below": "@coloursLogoHint"
     }
    ]
   },

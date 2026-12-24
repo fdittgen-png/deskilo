@@ -69056,7 +69056,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get workspaceSettingsSaved => 'Espacio guardado.';
 
   @override
-  String get workspaceSettingsTitle => 'Espacio de coworking';
+  String get workspaceSettingsTitle => 'Espacio';
 
   @override
   String get workspaceTaxContextNotReady =>
