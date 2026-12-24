@@ -710,7 +710,6 @@ Map<String, _Getter> _part1() => {
   'carnetsTitle': (l) => l.carnetsTitle,
   'claimRefusedCannotTake': (l) => l.claimRefusedCannotTake,
   'classBuyDetailsTitle': (l) => l.classBuyDetailsTitle,
-  'clientRecordExportSubmit': (l) => l.clientRecordExportSubmit,
   'clientRecordGroundAdministrator': (l) => l.clientRecordGroundAdministrator,
   'clientRecordReadKindUnknown': (l) => l.clientRecordReadKindUnknown,
   'clientRecordSensitive': (l) => l.clientRecordSensitive,

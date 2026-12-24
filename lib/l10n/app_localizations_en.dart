@@ -10706,9 +10706,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Say why, in at most 500 characters.';
 
   @override
-  String get clientRecordExportSubmit => 'Export';
-
-  @override
   String get clientRecordGroundAdministrator => 'as record administrator';
 
   @override

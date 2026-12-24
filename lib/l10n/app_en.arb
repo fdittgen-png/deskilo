@@ -14130,10 +14130,6 @@
   "@clientRecordExportReasonRequired": {
     "description": "the reason is missing or too long"
   },
-  "clientRecordExportSubmit": "Export",
-  "@clientRecordExportSubmit": {
-    "description": "button of the export form"
-  },
   "clientRecordGroundAdministrator": "as record administrator",
   "@clientRecordGroundAdministrator": {
     "description": "ground of a read"

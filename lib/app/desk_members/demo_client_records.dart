@@ -5,22 +5,23 @@
 // so that what one person of the cast opens stands in the list another one reads.
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../core/demo/demo_persona.dart';
+import '../../core/demo/demo_space_ids.dart';
+import '../../core/time/clock.dart';
 import '../../features/members/data/in_memory_client_records.dart';
 import '../../features/members/domain/client_consent.dart';
 import '../../features/members/domain/client_record.dart';
 import '../../features/members/domain/client_record_repository.dart';
 import '../../features/members/providers/client_record_providers.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
-import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
-import '../time/clock.dart';
-import 'dataset/demo_cast.dart';
-import 'demo_persona.dart';
-import 'demo_space_ids.dart';
+import '../feature_sheets_wiring.dart' show clientRecordRightsHeld;
 
 /// The practice's client whose record the Demo tells about.
+@visibleForTesting
 const demoRecordClient = 'practice-member-1';
 
 /// The policy the seeded records are kept under.
@@ -31,27 +32,26 @@ const _policy = 'practice-client-record-policy';
 final Override clientRecordsFromDemo = clientRecordRepositoryProvider.overrideWith((ref) {
   ref.keepAlive();
   // the seeded acts are the practitioner's, some weeks ago; everything after them is the visitor's, now
-  final today = ref.read(clockProvider).now();
-  DateTime? seededAt = today;
+  final clock = ref.read(clockProvider);
+  int? daysAgo = 0;
   String? me() => ref.read(myMemberProvider).value?.id;
   final store = InMemoryClientRecords(
-    now: () => seededAt ?? ref.read(clockProvider).now(),
-    writer: () => seededAt == null ? me() ?? '' : DemoPersona.admin.memberId,
-    held: (_) => seededAt != null
+    now: () => clock.now().subtract(Duration(days: daysAgo ?? 0)),
+    writer: () => daysAgo == null ? me() ?? '' : DemoPersona.admin.memberId,
+    held: (_) => daysAgo != null
         ? const {
-            WorkspacePermission.readClientRecords,
-            WorkspacePermission.writeClientRecords,
-            WorkspacePermission.recordClientConsent,
+            ClientRecordRight.read,
+            ClientRecordRight.recordConsent,
           }
         : ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.clientRecords)
-        ? ref.read(myPermissionsProvider)
+        ? clientRecordRightsHeld(ref.read(myPermissionsProvider))
         : const {},
     // the practice makes no appointments, so nobody reads a record around one: its author and the administrator do
     teaches: (_, _) => false,
-    nameOf: (_, id) => demoCast.where((p) => p.memberId == id).firstOrNull?.name,
+    nameOf: (_, id) => DemoPersona.values.where((p) => p.memberId == id).firstOrNull?.person.name,
   );
-  _seed(store, at: (days) => seededAt = today.subtract(Duration(days: days)));
-  seededAt = null;
+  _seed(store, at: (days) => daysAgo = days);
+  daysAgo = null;
   return store;
 });
 
@@ -60,7 +60,11 @@ final Override clientRecordsFromDemo = clientRecordRepositoryProvider.overrideWi
 void _seed(InMemoryClientRecords store, {required void Function(int days) at}) {
   const space = demoPracticeSpaceId;
   void create(String id, String purpose, ClientRecordCategory category) => unawaited(store.create(space,
-      memberId: demoRecordClient, purpose: purpose, category: category, policyId: _policy, requestId: 'demo-record-$id'));
+      memberId: demoRecordClient,
+      purpose: purpose,
+      category: category,
+      policyId: _policy,
+      requestId: 'demo-record-$id'));
   void note(int record, String id, String body, ClientRecordCategory category, {int over = 0}) =>
       unawaited(store.writeNote(
           space,

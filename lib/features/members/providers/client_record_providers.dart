@@ -41,6 +41,11 @@ Future<ClientRecord> clientRecord(Ref ref, String workspaceId, String recordId) 
 Future<List<ClientConsent>> clientConsentsOf(Ref ref, String workspaceId, String memberId) =>
     ref.watch(clientRecordRepositoryProvider).consentsOf(workspaceId, memberId);
 
+/// The names of the business's people as the app shows them to this person, for the client of a read: wired by the app,
+/// empty without it, so that a client is then named by a neutral word.
+@riverpod
+AsyncValue<Map<String, String>> clientRecordNames(Ref ref) => const AsyncData({});
+
 /// The reads shown so far: the pages read, the key of the next one, and what became of asking for it.
 class ClientRecordReadsShown {
   const ClientRecordReadsShown({required this.items, required this.next, this.readingMore = false, this.moreError});

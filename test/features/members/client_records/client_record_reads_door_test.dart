@@ -4,14 +4,15 @@
 // export leaves a read, one export per request id, the right asked at every call, reads of one time neither lost nor
 // repeated), and the server's door passes the key of a page on as it came.
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/mcp/mcp_operations.dart';
 import 'package:deskilo/features/members/data/in_memory_client_records.dart';
 import 'package:deskilo/features/members/data/supabase_client_record_repository.dart';
 import 'package:deskilo/features/members/domain/client_record.dart';
 import 'package:deskilo/features/members/domain/client_record_reads.dart';
 import 'package:deskilo/features/members/domain/client_record_repository.dart';
-import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -20,15 +21,15 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException,
 Matcher _refused(String code) => throwsA(isA<PostgrestException>().having((e) => e.code, 'code', code));
 
 void main() {
-  late Set<WorkspacePermission> held;
+  late Set<ClientRecordRight> held;
   late String me;
   late InMemoryClientRecords store;
 
   setUp(() {
     held = {
-      WorkspacePermission.readClientRecords,
-      WorkspacePermission.administerClientRecords,
-      WorkspacePermission.auditClientRecords,
+      ClientRecordRight.read,
+      ClientRecordRight.administer,
+      ClientRecordRight.audit,
     };
     me = 'm-ada';
     store = InMemoryClientRecords(
@@ -115,13 +116,13 @@ void main() {
   test('the right is asked at every call: taken away, an answered export and the list are closed', () async {
     final id = await record();
     await export('e');
-    held = {WorkspacePermission.auditClientRecords};
+    held = {ClientRecordRight.audit};
     await expectLater(export('e'), _refused(DkCode.dkn01));
     await expectLater(store.recordsOf('ws', 'm-client'), _refused(DkCode.dkn01));
     await expectLater(store.read('ws', id), _refused(DkCode.dkn01));
     await expectLater(store.consentsOf('ws', 'm-client'), _refused(DkCode.dkn01));
     expect((await reads()).items, hasLength(1), reason: 'a refused opening is no read');
-    held = {WorkspacePermission.administerClientRecords};
+    held = {ClientRecordRight.administer};
     await expectLater(reads(), _refused(DkCode.dkn01));
   });
 
@@ -133,7 +134,7 @@ void main() {
         policyId: 'p',
         requestId: 'c');
     me = 'm-bruno';
-    held = {WorkspacePermission.readClientRecords};
+    held = {ClientRecordRight.read};
     expect(await store.recordsOf('ws', 'm-client'), isEmpty);
     await expectLater(store.read('ws', id), _refused(DkCode.dkn01));
   });
@@ -174,5 +175,19 @@ void main() {
     expect((asked.first['p_member_id'], asked.first['p_reader_member_id'], asked.first['p_after']), ('m-client', null, null));
     expect((asked.last['p_member_id'], asked.last['p_reader_member_id']), (null, 'm-ada'));
     expect(asked.last['p_after'], key);
+  });
+
+  test('no assistant reads the list or exports a record: no operation is named for it and none asks the server for it', () {
+    expect(mcpOperations.keys.where((o) => o.contains('client_record')), isEmpty);
+    final sources = [
+      for (final folder in const ['lib/core/mcp', 'lib/core/webmcp', 'supabase/functions/deskilo-mcp', 'supabase/functions/_shared'])
+        for (final f in Directory(folder).listSync(recursive: true).whereType<File>())
+          if (f.path.endsWith('.dart') || f.path.endsWith('.ts') || f.path.endsWith('.json')) f,
+    ];
+    expect(sources, isNotEmpty);
+    expect([
+      for (final f in sources)
+        if (f.readAsStringSync().contains(RegExp('client_record_(export|reads)'))) f.path,
+    ], isEmpty);
   });
 }

@@ -16046,12 +16046,6 @@ abstract class AppLocalizations {
   /// **'Say why, in at most 500 characters.'**
   String get clientRecordExportReasonRequired;
 
-  /// button of the export form
-  ///
-  /// In en, this message translates to:
-  /// **'Export'**
-  String get clientRecordExportSubmit;
-
   /// ground of a read
   ///
   /// In en, this message translates to:

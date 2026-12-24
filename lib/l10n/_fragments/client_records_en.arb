@@ -325,10 +325,6 @@
   "@clientRecordExportKept": {
     "description": "one sentence on the export form"
   },
-  "clientRecordExportSubmit": "Export",
-  "@clientRecordExportSubmit": {
-    "description": "button of the export form"
-  },
   "clientRecordExportNotReached": "No file was made: the answer did not come. Export again: it stays one export.",
   "@clientRecordExportNotReached": {
     "description": "the answer to an export did not come"

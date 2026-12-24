@@ -67,6 +67,9 @@ class ClientNoteDraft {
       body.trim().isNotEmpty && body.length <= ClientRecordLimits.noteBody && category != ClientRecordCategory.unknown;
 }
 
+/// The rights on the client records that open something to read, as the store kept in memory asks for them.
+enum ClientRecordRight { read, administer, recordConsent, audit }
+
 /// What the person may do on a customer's client records, as their rights say; the server decides again.
 class ClientRecordRights {
   const ClientRecordRights({

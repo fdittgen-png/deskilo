@@ -3,7 +3,7 @@
 // The client records of the Demo's practice, by role: the practitioner opens the record of a client with its notes and
 // a consent withdrawn, and sees neither who read nor the export; a client of the practice meets no tab; the owner sees
 // who read, and exports the record.
-import 'package:deskilo/core/demo/demo_client_records.dart';
+import 'package:deskilo/app/desk_members/demo_client_records.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/features/members/domain/client_record_reads.dart';
@@ -87,6 +87,14 @@ void main() {
       expect(row(DemoPersona.admin.person.name), findsWidgets);
       expect(row(DemoPersona.owner.person.name), findsWidgets, reason: 'the owner opened the tab');
       expect(row(en.clientRecordGroundAuthor), findsWidgets, reason: 'the practitioner read what they wrote');
+      await tester.ensureVisible(row(DemoPersona.admin.person.name).first);
+      await tester.pump();
+      await tester.tap(row(DemoPersona.admin.person.name).first);
+      await _frames(tester);
+      expect(find.text(en.clientRecordReadsOfReader(DemoPersona.admin.person.name)), findsOneWidget);
+      expect(row(en.clientRecordReadsClientUnnamed), findsNothing, reason: 'the owner knows the client by name');
+      Navigator.of(tester.element(_key('client-record-reads').last)).pop();
+      await _frames(tester);
       Navigator.of(tester.element(_key('client-record-reads'))).pop();
       await _frames(tester);
 

@@ -5700,7 +5700,6 @@
   "clientRecordExportOpen": "Exportar el expediente para el cliente",
   "clientRecordExportReason": "Motivo",
   "clientRecordExportReasonRequired": "Indique el motivo, en 500 caracteres como máximo.",
-  "clientRecordExportSubmit": "Exportar",
   "clientRecordGroundAdministrator": "como administración de expedientes",
   "clientRecordGroundAppointmentUpcoming": "una cita próxima",
   "clientRecordGroundAppointmentWindow": "una cita pasada",

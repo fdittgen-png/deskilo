@@ -13,6 +13,8 @@ import '../core/navigation/feature_sheets.dart'
     show FeatureSheet, clientRecordsOfferedProvider, clientRecordsOpenerProvider, featureSheetsProvider,
         memberProfileOpenerProvider, settingEditOpenerProvider;
 import '../core/navigation/note_money_records.dart';
+import '../core/state/keeps_shown_people.dart';
+import '../core/state/settled_value.dart';
 import '../core/time/business_calendar.dart';
 import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
@@ -102,6 +104,10 @@ final List<Override> featureSheetsFromApp = [
     featureOn: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.clientRecords),
     held: ref.watch(myPermissionsProvider),
   )),
+  // the names a client of the list of reads is shown by: those of every other page (the workspace's, handed to the members' pages here).
+  clientRecordNamesProvider.overrideWith(
+    (ref) => ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
+  ),
   // #4795 -- the business's calendar for any feature, from its captured context (they never import the workspace).
   businessCalendarProvider.overrideWith((ref) => ref.watch(readyWorkspaceContextProvider)?.calendar),
   // #4766 -- the invoices and payments a message references, from money (the workspace never imports it).
@@ -298,6 +304,14 @@ ClientRecordRights clientRecordRightsOf(WidgetRef ref, String memberId) {
     canExport: held.contains(WorkspacePermission.administerClientRecords),
   );
 }
+
+/// Those of the rights [held] in the business that open something of the client records to read, in the records' words.
+Set<ClientRecordRight> clientRecordRightsHeld(Set<WorkspacePermission> held) => {
+  if (held.contains(WorkspacePermission.readClientRecords)) ClientRecordRight.read,
+  if (held.contains(WorkspacePermission.administerClientRecords)) ClientRecordRight.administer,
+  if (held.contains(WorkspacePermission.recordClientConsent)) ClientRecordRight.recordConsent,
+  if (held.contains(WorkspacePermission.auditClientRecords)) ClientRecordRight.audit,
+};
 
 /// #4182 -- the live client records, on the selected business's client (main.dart).
 final Override clientRecordsFromApp = clientRecordRepositoryProvider.overrideWith(

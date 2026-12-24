@@ -10791,9 +10791,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Indichi il motivo, in al massimo 500 caratteri.';
 
   @override
-  String get clientRecordExportSubmit => 'Esporta';
-
-  @override
   String get clientRecordGroundAdministrator =>
       'come amministrazione delle schede';
 

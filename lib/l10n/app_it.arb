@@ -5700,7 +5700,6 @@
   "clientRecordExportOpen": "Esporta la scheda per il cliente",
   "clientRecordExportReason": "Motivo",
   "clientRecordExportReasonRequired": "Indichi il motivo, in al massimo 500 caratteri.",
-  "clientRecordExportSubmit": "Esporta",
   "clientRecordGroundAdministrator": "come amministrazione delle schede",
   "clientRecordGroundAppointmentUpcoming": "un appuntamento futuro",
   "clientRecordGroundAppointmentWindow": "un appuntamento passato",

@@ -10818,9 +10818,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Geben Sie den Grund an, in höchstens 500 Zeichen.';
 
   @override
-  String get clientRecordExportSubmit => 'Exportieren';
-
-  @override
   String get clientRecordGroundAdministrator => 'als Aktenverwaltung';
 
   @override

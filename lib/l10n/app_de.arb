@@ -5700,7 +5700,6 @@
   "clientRecordExportOpen": "Akte für den Kunden exportieren",
   "clientRecordExportReason": "Grund",
   "clientRecordExportReasonRequired": "Geben Sie den Grund an, in höchstens 500 Zeichen.",
-  "clientRecordExportSubmit": "Exportieren",
   "clientRecordGroundAdministrator": "als Aktenverwaltung",
   "clientRecordGroundAppointmentUpcoming": "ein bevorstehender Termin",
   "clientRecordGroundAppointmentWindow": "ein vergangener Termin",

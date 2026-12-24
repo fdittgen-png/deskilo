@@ -6,7 +6,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
-import '../../workspace/domain/workspace_permission.dart';
 import '../domain/client_consent.dart';
 import '../domain/client_record.dart';
 import '../domain/client_record_reads.dart';
@@ -60,7 +59,7 @@ class InMemoryClientRecords implements ClientRecordRepository {
   final DateTime Function() _now;
   final String Function() _writer;
   final bool Function(String workspaceId, String memberId)? _teaches;
-  final Set<WorkspacePermission> Function(String workspaceId)? _held;
+  final Set<ClientRecordRight> Function(String workspaceId)? _held;
   final String? Function(String workspaceId, String memberId)? _nameOf;
   final bool Function(String workspaceId, String memberId)? _isClient;
 
@@ -89,14 +88,14 @@ class InMemoryClientRecords implements ClientRecordRepository {
   Map<String, _Record> _of(String workspaceId) => _records.putIfAbsent(workspaceId, () => {});
 
   /// Whether the person holds [right] in the business now.
-  bool _may(String workspaceId, WorkspacePermission right) => _held?.call(workspaceId).contains(right) ?? true;
+  bool _may(String workspaceId, ClientRecordRight right) => _held?.call(workspaceId).contains(right) ?? true;
 
   /// The ground on which what [author] wrote of the client [memberId] in [category] is open to the person, or null.
   ClientRecordGround? _ground(String workspaceId, String memberId, ClientRecordCategory category, String? author) {
     // without rights to ask, whoever reads is the author or a teacher
     if (_held != null) {
-      if (_may(workspaceId, WorkspacePermission.administerClientRecords)) return ClientRecordGround.administrator;
-      if (!_may(workspaceId, WorkspacePermission.readClientRecords)) return null;
+      if (_may(workspaceId, ClientRecordRight.administer)) return ClientRecordGround.administrator;
+      if (!_may(workspaceId, ClientRecordRight.read)) return null;
     }
     if (author == _writer()) return ClientRecordGround.author;
     if (_held != null && category != ClientRecordCategory.operational) return null;
@@ -179,7 +178,7 @@ class InMemoryClientRecords implements ClientRecordRepository {
   Future<List<ClientConsent>> consentsOf(String workspaceId, String memberId) async {
     final ground = _writer() == memberId
         ? ClientRecordGround.subject
-        : _may(workspaceId, WorkspacePermission.recordClientConsent)
+        : _may(workspaceId, ClientRecordRight.recordConsent)
         ? ClientRecordGround.consentStaff
         : _ground(workspaceId, memberId, ClientRecordCategory.operational, null);
     if (ground == null) throw _refused(DkCode.dkn01, 'closed');
@@ -293,7 +292,7 @@ class InMemoryClientRecords implements ClientRecordRepository {
 
   @override
   Future<ClientRecordReadsPage> reads(String workspaceId, ClientRecordReadsBy by, String id, {Object? after}) async {
-    if (!_may(workspaceId, WorkspacePermission.auditClientRecords)) throw _refused(DkCode.dkn01, 'closed');
+    if (!_may(workspaceId, ClientRecordRight.audit)) throw _refused(DkCode.dkn01, 'closed');
     final key = after == null ? null : _pageKey(after);
     final found = [
       for (final r in _reads)
@@ -346,7 +345,7 @@ class InMemoryClientRecords implements ClientRecordRepository {
     required String reason,
     required String requestId,
   }) async {
-    if (!_may(workspaceId, WorkspacePermission.administerClientRecords) ||
+    if (!_may(workspaceId, ClientRecordRight.administer) ||
         !(_isClient?.call(workspaceId, memberId) ?? true)) {
       throw _refused(DkCode.dkn01, 'closed');
     }

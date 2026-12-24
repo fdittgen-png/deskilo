@@ -74,7 +74,6 @@
   "clientRecordExportReason": "Motivo",
   "clientRecordExportReasonRequired": "Indique el motivo, en 500 caracteres como máximo.",
   "clientRecordExportKept": "El motivo se guarda con la exportación, y el cliente puede leerlo en la exportación de sus propios datos.",
-  "clientRecordExportSubmit": "Exportar",
   "clientRecordExportNotReached": "No se creó ningún archivo: la respuesta no llegó. Exporte de nuevo: sigue siendo una sola exportación.",
   "clientRecordExportNotDelivered": "El archivo no se guardó ni se entregó. Exporte de nuevo para obtenerlo: sigue siendo una sola exportación."
 }

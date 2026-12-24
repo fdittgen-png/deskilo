@@ -16,7 +16,6 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/client_record_commands.dart';
 import '../../domain/client_record_reads.dart';
 import '../../providers/client_record_providers.dart';
@@ -57,22 +56,20 @@ String _readerText(AppLocalizations l10n, ClientRecordRead read) {
   return name.isEmpty ? l10n.clientRecordReaderErased : name;
 }
 
-/// Opens who read the record of the client [memberId].
-Future<void> showClientRecordReads(BuildContext context, String workspaceId, String memberId) => _show(
-  context,
-  ClientRecordReadsList(
-    workspaceId: workspaceId,
-    by: ClientRecordReadsBy.client,
-    id: memberId,
-    title: context.l10n.clientRecordReadsOpen,
-  ),
+/// Opens, under [title], who read the record of the client [id], or what the reader [id] read, as [by] says.
+Future<void> showClientRecordReads(
+  BuildContext context,
+  String workspaceId, {
+  required ClientRecordReadsBy by,
+  required String id,
+  required String title,
+}) => showAppDialog<void>(
+  context: context,
+  builder: (_) => AppDialog(child: ClientRecordReadsList(workspaceId: workspaceId, by: by, id: id, title: title)),
 );
 
-/// Opens [list] in a dialog over the page.
-Future<void> _show(BuildContext context, ClientRecordReadsList list) =>
-    showAppDialog<void>(context: context, builder: (_) => AppDialog(child: list));
-
 /// The reads of one client's record, or those of one reader, under [title].
+@visibleForTesting
 class ClientRecordReadsList extends ConsumerWidget {
   const ClientRecordReadsList({
     super.key,
@@ -153,14 +150,12 @@ class _ReadTile extends ConsumerWidget {
         if (read.revisions > 0) l10n.clientRecordReadRevisions(read.revisions),
       ].join(' · ')),
       onTap: byClient
-          ? () => _show(
+          ? () => showClientRecordReads(
               context,
-              ClientRecordReadsList(
-                workspaceId: workspaceId,
-                by: ClientRecordReadsBy.reader,
-                id: read.readerMemberId,
-                title: l10n.clientRecordReadsOfReader(reader),
-              ),
+              workspaceId,
+              by: ClientRecordReadsBy.reader,
+              id: read.readerMemberId,
+              title: l10n.clientRecordReadsOfReader(reader),
             )
           : null,
     );
@@ -169,7 +164,7 @@ class _ReadTile extends ConsumerWidget {
   /// The client as the app names them to this person everywhere else; without such a name, a neutral word. The list of
   /// reads itself carries no client's name.
   String _clientText(AppLocalizations l10n, WidgetRef ref) {
-    final names = ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value;
+    final names = ref.watch(clientRecordNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value;
     final name = (names?[read.memberId] ?? '').trim();
     return name.isEmpty ? l10n.clientRecordReadsClientUnnamed : name;
   }

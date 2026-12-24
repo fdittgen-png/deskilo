@@ -76,12 +76,13 @@ Map<String, bool> _practiceFlags() {
 
 /// What each role may do in the practice: the everyday rights, and for its practitioner, who is an administrator here,
 /// the client records too. Who read them, and their export, stay with the owner.
-Map<String, dynamic> _practiceRights() {
-  final everyday = everydayMatrix();
+Map<String, Object?> _practiceRights() {
+  final Map<String, Object?> everyday = everydayMatrix();
+  final adviser = PermissionRole.admin.name;
   return {
     ...everyday,
-    'admin': [
-      ...everyday['admin'] as List,
+    adviser: [
+      ...?everyday[adviser] as List<Object?>?,
       WorkspacePermission.readClientRecords.wireName,
       WorkspacePermission.writeClientRecords.wireName,
       WorkspacePermission.recordClientConsent.wireName,

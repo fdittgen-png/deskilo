@@ -10827,9 +10827,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Indiquez le motif, en 500 caractères au plus.';
 
   @override
-  String get clientRecordExportSubmit => 'Exporter';
-
-  @override
   String get clientRecordGroundAdministrator =>
       'en tant qu’administration des dossiers';
 
@@ -10906,7 +10903,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count versions de notes',
-      one: '1 version de note',
+      one: '$count version de note',
     );
     return '$_temp0';
   }

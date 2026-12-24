@@ -16,6 +16,7 @@ import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/client_consent.dart';
 import '../../domain/client_record.dart';
+import '../../domain/client_record_reads.dart';
 import '../../domain/client_record_repository.dart';
 import '../../providers/client_record_providers.dart';
 import 'client_record_export_form.dart';
@@ -54,14 +55,20 @@ class ClientRecordsTab extends ConsumerWidget {
             leading: const Icon(Icons.visibility_outlined),
             title: Text(l10n.clientRecordReadsOpen),
             subtitle: Text(l10n.clientRecordReadsHint),
-            onTap: () => showClientRecordReads(context, workspaceId, memberId),
+            onTap: () => showClientRecordReads(
+              context,
+              workspaceId,
+              by: ClientRecordReadsBy.client,
+              id: memberId,
+              title: l10n.clientRecordReadsOpen,
+            ),
           ),
         if (rights.canExport)
           ListTile(
             key: const ValueKey('client-record-export-open'),
             leading: const Icon(Icons.download_outlined),
             title: Text(l10n.clientRecordExportOpen),
-            onTap: () => showClientRecordExport(context, ref, workspaceId, memberId),
+            onTap: () => showClientRecordExport(context, workspaceId, memberId),
           ),
       ],
     );

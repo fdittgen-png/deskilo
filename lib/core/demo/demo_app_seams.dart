@@ -6,6 +6,7 @@
 // app (Settings › Devices once listed no board). test/lint/demo_seams_test.dart keeps this list whole.
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../app/desk_members/demo_client_records.dart' show clientRecordsFromDemo;
 import '../../app/session_wiring.dart' show placeClassSpansFromDemo, planClassInRoomFromApp, sessionRoomPlacesFromApp;
 import '../../app/space_rental/place_rate_card.dart' show openPlaceRateCardFromApp;
 import '../../app/space_rental/rentable_places.dart' show rentOutPlacesFromApp;
@@ -26,7 +27,6 @@ import '../../app/till_wiring.dart'
         tillPrinterOnFromApp,
         tillSellingPlaceFromApp,
         tillSessionsFromApp;
-import 'demo_client_records.dart' show clientRecordsFromDemo;
 
 /// The till's policies: its sessions, cash reasons, selling place, passes, board places, drawer settings, receipt
 /// channel, printer, layouts and the business it prints for. The audience and the active settings are wired beside

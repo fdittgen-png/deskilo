@@ -381,6 +381,63 @@ final class ClientConsentsOfFamily extends $Family
   String toString() => r'clientConsentsOfProvider';
 }
 
+/// The names of the business's people as the app shows them to this person, for the client of a read: wired by the app,
+/// empty without it, so that a client is then named by a neutral word.
+
+@ProviderFor(clientRecordNames)
+final clientRecordNamesProvider = ClientRecordNamesProvider._();
+
+/// The names of the business's people as the app shows them to this person, for the client of a read: wired by the app,
+/// empty without it, so that a client is then named by a neutral word.
+
+final class ClientRecordNamesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Map<String, String>>,
+          AsyncValue<Map<String, String>>,
+          AsyncValue<Map<String, String>>
+        >
+    with $Provider<AsyncValue<Map<String, String>>> {
+  /// The names of the business's people as the app shows them to this person, for the client of a read: wired by the app,
+  /// empty without it, so that a client is then named by a neutral word.
+  ClientRecordNamesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'clientRecordNamesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$clientRecordNamesHash();
+
+  @$internal
+  @override
+  $ProviderElement<AsyncValue<Map<String, String>>> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AsyncValue<Map<String, String>> create(Ref ref) {
+    return clientRecordNames(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AsyncValue<Map<String, String>> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AsyncValue<Map<String, String>>>(
+        value,
+      ),
+    );
+  }
+}
+
+String _$clientRecordNamesHash() => r'107440624efd50b40fe7387ac3efe2934cc9bf27';
+
 /// Who read the record of a client, or what a reader read: asked when the person opens the list, a page at a time.
 
 @ProviderFor(ClientRecordReads)

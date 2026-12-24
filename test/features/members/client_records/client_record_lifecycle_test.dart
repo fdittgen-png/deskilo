@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:deskilo/app/feature_sheets_wiring.dart' show clientRecordRightsHeld;
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
@@ -17,6 +18,7 @@ import 'package:deskilo/features/members/domain/client_consent.dart';
 import 'package:deskilo/features/members/domain/client_record.dart';
 import 'package:deskilo/features/members/domain/client_record_reads.dart';
 import 'package:deskilo/features/members/domain/client_record_repository.dart';
+import 'package:deskilo/features/members/presentation/widgets/client_record_reads_list.dart';
 import 'package:deskilo/features/members/presentation/widgets/client_records_tab.dart';
 import 'package:deskilo/features/members/providers/client_record_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -126,7 +128,7 @@ class _Tab {
     door = _Door(
       now: () => DateTime.utc(2026, 12, 18, 9, minute ~/ 60, minute % 60),
       writer: () => me,
-      held: (_) => held,
+      held: (_) => clientRecordRightsHeld(held),
       nameOf: (_, id) => id == 'm-ada' ? 'Ada Lindner' : null,
     );
     final id = await door.create('ws-1',
@@ -213,13 +215,14 @@ void main() {
 
   for (final size in [_phone, _desk]) {
     group('at ${size.width.toInt()}', () {
-      testWidgets('the list is asked for when it is opened, newest first, in words, and opens no record', (tester) async {
+      testWidgets('the list (showClientRecordReads) is asked for when it is opened, newest first, in words, and opens no record', (tester) async {
         final tab = _Tab(tester);
         await tab.open(size);
         expect(tab.door.asked, ['records', 'consents'], reason: 'neither the list nor the export is asked with the tab');
         tab.door.asked.clear();
         await tab.tap('client-record-reads-open');
         expect(tab.door.asked, ['reads']);
+        expect(find.byType(ClientRecordReadsList), findsOneWidget);
         expect(tab.row('Ada Lindner'), findsWidgets);
         expect(tab.row(en.clientRecordReaderErased), findsOneWidget);
         expect(tab.row(en.clientRecordReadKindRecord), findsOneWidget);
@@ -254,7 +257,7 @@ void main() {
         expect(tab.key('client-record-export-open'), findsNothing);
       });
 
-      testWidgets('the export asks a reason, hands out the file and names neither client nor reason', (tester) async {
+      testWidgets('the export (showClientRecordExport) asks a reason, hands out the file and names neither client nor reason', (tester) async {
         final tab = _Tab(tester);
         await tab.open(size);
         await tab.tap('client-record-export-open');

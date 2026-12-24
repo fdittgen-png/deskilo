@@ -125,7 +125,7 @@ class ClientRecordReadsPage {
     final r = JsonReader.of(json, context: 'client_record_reads_v1');
     return ClientRecordReadsPage(
       items: [for (final i in r.requiredList('items')) ClientRecordRead.fromJson(i)],
-      next: json is Map ? json['next'] as Object? : null,
+      next: r.raw('next'),
     );
   }
 
@@ -138,28 +138,25 @@ class ClientRecordReadsPage {
 
 /// The export of a client's record, made for the client.
 class ClientRecordExport {
-  const ClientRecordExport._(this._answer);
+  const ClientRecordExport._(this.id, this._answer);
 
   /// The export in the server's [json]. An answer without one of its parts is refused: a file that lacks a part would
   /// read as if there were nothing of it.
   factory ClientRecordExport.fromJson(Object? json) {
-    final r = JsonReader.of(json, context: 'client_record_export_v1')
-      ..string('id')
-      ..dateTime('exported_at');
+    final r = JsonReader.of(json, context: 'client_record_export_v1')..dateTime('exported_at');
     for (final part in const ['records', 'notes', 'consents', 'assignments', 'left_out']) {
       r.requiredList(part);
     }
-    return ClientRecordExport._({
+    return ClientRecordExport._(r.string('id'), {
       for (final MapEntry(:key, :value) in (json! as Map).entries)
         // whether the request was sent twice is of no use to the client, and would make two files of one export
         if (key != 'replayed') '$key': value,
     });
   }
 
-  final Map<String, Object?> _answer;
-
   /// The export's id: the same for a request sent again.
-  String get id => _answer['id']! as String;
+  final String id;
+  final Map<String, Object?> _answer;
 
   /// The file: the server's answer as readable JSON, with what is left out in the server's words.
   Uint8List bytes() => Uint8List.fromList(utf8.encode(const JsonEncoder.withIndent('  ').convert(_answer)));
