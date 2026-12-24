@@ -413,7 +413,6 @@
   "invoiceTemplateBodyLabel": "Bande de corps (les lignes de la facture)",
   "invoiceTemplateReset": "Réinitialiser au modèle par défaut",
   "invoiceTemplatePreview": "Aperçu",
-  "invoiceTemplateNoPreview": "Émettez d'abord une facture — l'aperçu rend la plus récente.",
   "reminderPdfTitleFriendly": "Rappel de paiement",
   "reminderPdfTitleFirm": "Relance",
   "reminderPdfTitleLevel": "Relance {level}",

@@ -6,11 +6,8 @@
 // `DesignFallbackNoticeHost` says it on whatever page is open. The reason, with
 // its place in the design, stands in the trace.
 import 'package:flutter/foundation.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../domain/invoice_pdf_template.dart';
-import '../providers/money_providers.dart';
-import '../providers/money_workspace_seam.dart';
+import 'printed_design.dart';
 
 /// Holds that an own design was not printed, until the person was told.
 class DesignFallbacks extends ChangeNotifier {
@@ -35,13 +32,9 @@ class DesignFallbacks extends ChangeNotifier {
 /// alone, without a provider scope to ask.
 final designFallbacks = DesignFallbacks();
 
-/// Reports that [layoutXml] was refused when it is a design of the business's
-/// own. A refused layout that the app ships is no fault of the business's: it
-/// stays in the trace and nobody is told about "your design".
-void reportRefusedLayout(WidgetRef ref, String layoutXml) {
-  if (!ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoicePdfTemplate)) return;
-  // The document came from the template that was read; one that is not there
-  // (any more) has no own design to speak of, and must not stop the document.
-  final InvoicePdfTemplate? template = ref.read(invoicePdfTemplateProvider).value;
-  if (template != null && template.ownsLayout(layoutXml)) designFallbacks.add();
+/// Reports that [design] was refused when it is one of the business's own. A
+/// refused design that the app ships is no fault of the business's: it stays in
+/// the trace and nobody is told about "your design".
+void reportRefusedDesign(PrintedDesign design) {
+  if (design.own) designFallbacks.add();
 }

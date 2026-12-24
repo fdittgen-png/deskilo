@@ -125,17 +125,19 @@ class ReportBlocksView extends StatelessWidget {
 /// stamp its PDF page wears.
 typedef QuickPreviewAnnex = ({InvoiceReport report, String stamp});
 
+/// #5221 — the document shown, named by its caller; without a name a preview
+/// of real data is a quick view, never "your newest invoice". #3853 — an
+/// invoice that keeps its original says the preview is one, and offers the
+/// download of that original.
+typedef PreviewName = ({String title, VoidCallback? download});
+
 Future<void> showReportQuickPreview(
   BuildContext context, {
   required InvoiceReport report,
   required bool simulated,
   Map<String, Uint8List> images = const {},
   List<QuickPreviewAnnex> annexes = const [],
-  // #5221 — the document shown, named by its caller; without a name a preview
-  // of real data is a quick view, never "your newest invoice". #3853 — an
-  // invoice that keeps its original says the preview is one, and offers the
-  // download of that original.
-  ({String title, VoidCallback? download})? named,
+  PreviewName? named,
 }) =>
     showAppDialog<void>(
       context: context,
@@ -169,7 +171,7 @@ Future<void> showReportQuickPreview(
                   reports: [report, for (final annex in annexes) annex.report],
                 ),
                 Flexible(
-                  child: _ZoomablePages(
+                  child: ZoomablePages(
                     paper: report.paper,
                     children: [
                       _PreviewSheet(report: report, images: images),
@@ -236,8 +238,8 @@ Future<void> showReportQuickPreview(
 /// point of a preview — and pinch or the buttons take it from there.
 /// Never above 100 % on a wide screen: a 595 px document blown up to
 /// fill a tablet is not what the paper looks like.
-class _ZoomablePages extends StatefulWidget {
-  const _ZoomablePages({required this.paper, required this.children});
+class ZoomablePages extends StatefulWidget {
+  const ZoomablePages({super.key, required this.paper, required this.children});
 
   /// #4119 — the sheet the pages are drawn on, whose width the view fits.
   final Paper paper;
@@ -250,10 +252,10 @@ class _ZoomablePages extends StatefulWidget {
   static const double maxScale = 5;
 
   @override
-  State<_ZoomablePages> createState() => _ZoomablePagesState();
+  State<ZoomablePages> createState() => _ZoomablePagesState();
 }
 
-class _ZoomablePagesState extends State<_ZoomablePages> {
+class _ZoomablePagesState extends State<ZoomablePages> {
   final _transform = TransformationController();
   double? _fitted;
 
@@ -268,13 +270,13 @@ class _ZoomablePagesState extends State<_ZoomablePages> {
   /// Fit the page's WIDTH, never magnifying past 100 %.
   double _fitFor(double viewport) =>
       ((viewport - AppSpacing.md * 2) / ReportPage.widthOf(widget.paper)).clamp(
-        _ZoomablePages.minScale,
+        ZoomablePages.minScale,
         1.0,
       );
 
   void _apply(double scale) {
     final clamped =
-        scale.clamp(_ZoomablePages.minScale, _ZoomablePages.maxScale);
+        scale.clamp(ZoomablePages.minScale, ZoomablePages.maxScale);
     final current = _transform.value.getMaxScaleOnAxis();
     if (current == 0) {
       return;
@@ -316,8 +318,8 @@ class _ZoomablePagesState extends State<_ZoomablePages> {
                 key: const ValueKey('report-quick-preview'),
                 transformationController: _transform,
                 constrained: false,
-                minScale: _ZoomablePages.minScale,
-                maxScale: _ZoomablePages.maxScale,
+                minScale: ZoomablePages.minScale,
+                maxScale: ZoomablePages.maxScale,
                 boundaryMargin: const EdgeInsets.all(AppSpacing.lg),
                 child: Padding(
                   padding: AppSpacing.mdAll,
@@ -341,9 +343,9 @@ class _ZoomablePagesState extends State<_ZoomablePages> {
                       IconButton(
                         key: const ValueKey('preview-zoom-out'),
                         tooltip: l10n.reportPreviewZoomOut,
-                        onPressed: _scale <= _ZoomablePages.minScale + 1e-6
+                        onPressed: _scale <= ZoomablePages.minScale + 1e-6
                             ? null
-                            : () => _apply(_scale / _ZoomablePages.step),
+                            : () => _apply(_scale / ZoomablePages.step),
                         icon: const Icon(Icons.remove),
                       ),
                       IconButton(
@@ -355,9 +357,9 @@ class _ZoomablePagesState extends State<_ZoomablePages> {
                       IconButton(
                         key: const ValueKey('preview-zoom-in'),
                         tooltip: l10n.reportPreviewZoomIn,
-                        onPressed: _scale >= _ZoomablePages.maxScale - 1e-6
+                        onPressed: _scale >= ZoomablePages.maxScale - 1e-6
                             ? null
-                            : () => _apply(_scale * _ZoomablePages.step),
+                            : () => _apply(_scale * ZoomablePages.step),
                         icon: const Icon(Icons.add),
                       ),
                     ],

@@ -26451,10 +26451,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Introducción (sobre el bloque del destinatario)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Emita primero una factura — la vista previa usa la más reciente.';
-
-  @override
   String get invoiceTemplatePresets => 'Plantillas';
 
   @override
@@ -43732,6 +43728,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ese archivo no es un diseño de informe de DesKilo.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'Este documento se imprime siempre a partir de sus bandas. No se le puede aplicar una maqueta.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'Ese diseño es de un informe que este espacio no tiene.';
 
@@ -43747,6 +43747,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportDesignExport => 'Exportar este diseño';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'Este archivo es el diseño para el idioma «$language». ¿Importarlo en ese idioma?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'El diseño que hay allí se reemplaza. Deshacer lo recupera.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -43755,6 +43764,30 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reportDesignImported =>
       'Diseño importado. Guarde para conservarlo.';
+
+  @override
+  String get reportDesignNoticeEmptied =>
+      'Todas las bandas están vacías. El documento se imprime como si no tuviera un diseño propio.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'La proforma imprime el diseño de la factura. Su primer cambio le da un diseño propio.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'Este idioma imprime el diseño del idioma predeterminado. Su primer cambio crea un diseño para este idioma.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'La maqueta de este documento lo imprime. Estas bandas estándar solo se imprimen si la maqueta no se puede usar.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'La carta estándar imprime este documento. Su primer cambio la sustituye por su propio diseño.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'Este es el diseño estándar. Su primer cambio lo convierte en el suyo.';
 
   @override
   String get reportDesignerDesign => 'Diseño';
@@ -44386,6 +44419,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'La dirección del espacio, o la de la sede del documento';
 
   @override
+  String get reportFileLanguageConfirm => 'Importar en ese idioma';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'Este archivo es para el idioma «$language». El editor de informes no ofrece ese idioma.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => '¿Importar en otro idioma?';
+
+  @override
   String get reportGuideInsertField => 'Insertar un campo…';
 
   @override
@@ -44497,7 +44541,66 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportLayoutBands => 'Bandas';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'La maqueta no se puede leer: en «$place» un atributo es desconocido, falta o tiene un valor incorrecto.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'La maqueta no se puede leer: «$place» solo puede aparecer una vez.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'La maqueta no se puede leer: «$place» no es un elemento de una maqueta.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'La maqueta no se puede leer: el marcador o la condición «$place» no es correcto.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'La maqueta no se puede leer: este texto está fuera de todo elemento y no se imprimiría: «$place».';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'La maqueta no se puede leer: su XML no es correcto cerca de «$place».';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'El archivo no contiene una maqueta. Empieza por «$place».';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'La maqueta no se puede imprimir: «$place» es más alto que una página.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'La maqueta no se puede leer: «$place» no es una longitud. Use mm, cm, px, pt o %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'La maqueta no se puede leer: la versión «$place» no se conoce aquí. Actualice DesKilo e impórtela de nuevo.';
+  }
+
+  @override
   String get reportLayoutExport => 'Exportar XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'Este archivo es la maqueta para el idioma «$language». ¿Importarla en ese idioma?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'La maqueta que hay allí se reemplaza. Deshacer la recupera.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';
@@ -44510,10 +44613,25 @@ class AppLocalizationsEs extends AppLocalizations {
       'Maqueta importada. Guarde para conservarla.';
 
   @override
-  String get reportLayoutPreview => 'Vista de página';
+  String get reportLayoutInherited =>
+      'Este idioma no tiene maqueta propia: se imprime la maqueta del idioma predeterminado.';
 
   @override
   String get reportLayoutRemove => 'Quitar la maqueta (bandas)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'Este documento se imprimirá entonces sin esta maqueta. Deshacer la recupera.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Quitar';
+
+  @override
+  String get reportLayoutRemoveTitle => '¿Quitar la maqueta?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'La maqueta de este documento se reemplaza. Deshacer la recupera.';
 
   @override
   String get reportLayoutSubtitle =>

@@ -26576,10 +26576,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Introduction (au-dessus du bloc destinataire)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Émettez d\'abord une facture — l\'aperçu rend la plus récente.';
-
-  @override
   String get invoiceTemplatePresets => 'Modèles';
 
   @override
@@ -43925,6 +43921,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce fichier n\'est pas une maquette de rapport DesKilo.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'Ce document s’imprime toujours à partir de ses bandes. Une maquette ne peut pas lui être appliquée.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'Cette maquette concerne un rapport que cet espace n\'a pas.';
 
@@ -43940,6 +43940,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportDesignExport => 'Exporter cette maquette';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'Ce fichier est la maquette pour la langue « $language ». L’importer dans cette langue ?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'La maquette qui s’y trouve est remplacée. Annuler la restaure.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -43948,6 +43957,30 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportDesignImported =>
       'Maquette importée. Enregistrez pour la conserver.';
+
+  @override
+  String get reportDesignNoticeEmptied =>
+      'Toutes les bandes sont vides. Le document s’imprime comme s’il n’avait pas de modèle propre.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'La proforma imprime le modèle de la facture. Votre première modification lui donne son propre modèle.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'Cette langue imprime le modèle de la langue par défaut. Votre première modification crée un modèle pour cette langue.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'La maquette de ce document l’imprime. Ces bandes standard ne s’impriment que si la maquette est inutilisable.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'La lettre standard imprime ce document. Votre première modification la remplace par votre propre modèle.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'Ceci est le modèle standard. Votre première modification en fait le vôtre.';
 
   @override
   String get reportDesignerDesign => 'Conception';
@@ -44582,6 +44615,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'adresse de l\'espace, ou celle du site du document';
 
   @override
+  String get reportFileLanguageConfirm => 'Importer dans cette langue';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'Ce fichier est pour la langue « $language ». L’éditeur de rapports ne propose pas cette langue.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => 'Importer dans une autre langue ?';
+
+  @override
   String get reportGuideInsertField => 'Insérer un champ…';
 
   @override
@@ -44693,7 +44737,66 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportLayoutBands => 'Bandes';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'La maquette est illisible : à « $place », un attribut est inconnu, manquant ou a une valeur incorrecte.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'La maquette est illisible : « $place » ne peut y figurer qu’une fois.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'La maquette est illisible : « $place » n’est pas un élément d’une maquette.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'La maquette est illisible : la variable ou la condition « $place » n’est pas correcte.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'La maquette est illisible : ce texte est en dehors de tout élément et ne serait pas imprimé : « $place ».';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'La maquette est illisible : son XML n’est pas correct près de « $place ».';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'Le fichier ne contient pas de maquette. Il commence par « $place ».';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'La maquette ne peut pas être imprimée : « $place » est plus haut qu’une page.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'La maquette est illisible : « $place » n’est pas une longueur. Utilisez mm, cm, px, pt ou %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'La maquette est illisible : la version « $place » n’est pas connue ici. Mettez DesKilo à jour, puis importez-la de nouveau.';
+  }
+
+  @override
   String get reportLayoutExport => 'Exporter le XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'Ce fichier est la maquette pour la langue « $language ». L’importer dans cette langue ?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'La maquette qui s’y trouve est remplacée. Annuler la restaure.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';
@@ -44706,10 +44809,25 @@ class AppLocalizationsFr extends AppLocalizations {
       'Maquette importée. Enregistrez pour la conserver.';
 
   @override
-  String get reportLayoutPreview => 'Aperçu de la page';
+  String get reportLayoutInherited =>
+      'Cette langue n’a pas de maquette propre : la maquette de la langue par défaut est imprimée.';
 
   @override
   String get reportLayoutRemove => 'Supprimer la maquette (bandes)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'Ce document sera alors imprimé sans cette maquette. Annuler la restaure.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Supprimer';
+
+  @override
+  String get reportLayoutRemoveTitle => 'Supprimer la maquette ?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'La maquette de ce document est remplacée. Annuler la restaure.';
 
   @override
   String get reportLayoutSubtitle =>

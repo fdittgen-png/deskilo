@@ -26493,10 +26493,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Introduzione (sopra il blocco del destinatario)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Emetta prima una fattura — l\'anteprima usa la più recente.';
-
-  @override
   String get invoiceTemplatePresets => 'Modelli';
 
   @override
@@ -43808,6 +43804,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo file non è un modello di report DesKilo.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'Questo documento viene sempre stampato a partire dalle sue bande. Un layout non può essere usato.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'Questo modello riguarda un report che questo spazio non ha.';
 
@@ -43823,6 +43823,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportDesignExport => 'Esporta questo modello';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'Questo file è il modello per la lingua «$language». Vuole importarlo in quella lingua?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'Il modello presente lì viene sostituito. Annulla lo riporta.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -43831,6 +43840,30 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reportDesignImported =>
       'Modello importato. Salvi per conservarlo.';
+
+  @override
+  String get reportDesignNoticeEmptied =>
+      'Tutte le bande sono vuote. Il documento viene stampato come se non avesse un modello proprio.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'La proforma stampa il modello della fattura. La Sua prima modifica le dà un modello proprio.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'Questa lingua stampa il modello della lingua predefinita. La Sua prima modifica crea un modello per questa lingua.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'Il layout di questo documento lo stampa. Queste bande standard vengono stampate solo se il layout non è utilizzabile.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'La lettera standard stampa questo documento. La Sua prima modifica la sostituisce con il Suo modello.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'Questo è il modello standard. La Sua prima modifica lo rende Suo.';
 
   @override
   String get reportDesignerDesign => 'Progetto';
@@ -44466,6 +44499,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'indirizzo dello spazio, o quello della sede del documento';
 
   @override
+  String get reportFileLanguageConfirm => 'Importa in quella lingua';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'Questo file è per la lingua «$language». L’editor dei report non offre questa lingua.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => 'Importare in un’altra lingua?';
+
+  @override
   String get reportGuideInsertField => 'Inserisci un campo…';
 
   @override
@@ -44579,7 +44623,66 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportLayoutBands => 'Bande';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'Il layout non è leggibile: in «$place» un attributo è sconosciuto, manca o ha un valore errato.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'Il layout non è leggibile: «$place» può comparire una sola volta.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'Il layout non è leggibile: «$place» non è un elemento di un layout.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'Il layout non è leggibile: il segnaposto o la condizione «$place» non è corretto.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'Il layout non è leggibile: questo testo sta fuori da ogni elemento e non verrebbe stampato: «$place».';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'Il layout non è leggibile: il suo XML non è corretto vicino a «$place».';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'Il file non contiene un layout. Inizia con «$place».';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'Il layout non si può stampare: «$place» è più alto di una pagina.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'Il layout non è leggibile: «$place» non è una lunghezza. Usi mm, cm, px, pt o %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'Il layout non è leggibile: la versione «$place» non è conosciuta qui. Aggiorni DesKilo e lo importi di nuovo.';
+  }
+
+  @override
   String get reportLayoutExport => 'Esporta XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'Questo file è il layout per la lingua «$language». Vuole importarlo in quella lingua?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'Il layout presente lì viene sostituito. Annulla lo riporta.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';
@@ -44591,10 +44694,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportLayoutImported => 'Layout importato. Salvi per conservarlo.';
 
   @override
-  String get reportLayoutPreview => 'Anteprima pagina';
+  String get reportLayoutInherited =>
+      'Questa lingua non ha un layout proprio: viene stampato il layout della lingua predefinita.';
 
   @override
   String get reportLayoutRemove => 'Rimuovi il layout (bande)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'Questo documento viene poi stampato senza questo layout. Annulla lo riporta.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Rimuovi';
+
+  @override
+  String get reportLayoutRemoveTitle => 'Rimuovere il layout?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'Il layout di questo documento viene sostituito. Annulla lo riporta.';
 
   @override
   String get reportLayoutSubtitle =>

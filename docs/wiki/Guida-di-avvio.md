@@ -2040,6 +2040,8 @@ Vuole una lettera che somigli alla Sua senza imparare un linguaggio di marcatura
 
 Un documento è una pagina composta da **bande**. L'*intestazione* porta la Sua carta intestata e il destinatario. Il *corpo* porta le righe. La striscia di *continuazione* parte dalla seconda pagina, e il *piè di pagina* si ripete su ogni pagina con i Suoi termini di pagamento e le menzioni legali. Le modifica in **Progetto** e le verifica in **Anteprima**; **Markup** mostra le stesse bande come testo per il giorno in cui servirà.
 
+Il designer si apre su ciò che oggi viene stampato. Un documento che nessuno ha progettato mostra il modello standard, e una riga in alto lo dice. La Sua prima modifica si aggiunge a quel modello e lo rende Suo; fino ad allora non viene salvato nulla. Una lingua senza un modello proprio mostra allo stesso modo quello della lingua predefinita, una proforma quello della fattura. Dove la lettera standard stampa un documento, la Sua prima modifica sostituisce la lettera. **Ripristina il modello predefinito** toglie di nuovo il Suo modello: il documento torna allo standard, una lingua torna alla lingua predefinita. La domanda compare solo se c'è un modello Suo da perdere, e Annulla lo riporta.
+
 | Elemento | Che cosa Le dà | Lo scelga quando |
 |---|---|---|
 | Modelli predefiniti (**Professionale**, **Classico**, **Semplice**, **Dettagliato**, **Lettera formale**) | Un progetto finito da cui partire. I modelli differiscono per fatture, proforma, estratti conto, accordi e solleciti; i documenti strutturali hanno un solo layout fornito | Sempre: parta da **Professionale** e cambi poco |
@@ -2210,6 +2212,8 @@ Una persona tecnica La sta aiutando e un progetto va modificato o verificato fuo
 **Da sapere**
 
 - Lo scambio di modelli è una funzione (**Esporta e importa i modelli di report**), tra le funzioni dei report in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features). La attivi per prima.
+- Un layout posizionato ha un proprio file: **Esporta XML** e **Importa XML**. Senza un layout proprio, un documento fornisce la sua lettera standard come punto di partenza. Il file torna esattamente come è stato scritto, con i suoi cicli e le sue condizioni. Un layout non leggibile viene rifiutato e l'app indica il punto dell'errore.
+- Un file di modello e un file di layout indicano la propria lingua. Se non è la lingua sullo schermo, l'app chiede una sola volta, apre quella lingua e importa lì il file. Una lingua che l'editor non offre viene rifiutata. Il file di modello contiene anche la fascia in alto nella pagina 2.
 - Lo strumento richiede il codice sorgente dell'app; è per la persona che gestisce la Sua installazione, non per l'uso quotidiano.
 
 **Vedi anche:** [L'editor dei report](Guida-utente#leditor-dei-report) · [Il modello PDF della fattura](Guida-utente#il-modello-pdf-della-fattura)

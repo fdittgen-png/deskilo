@@ -23,7 +23,6 @@ import 'invoice_documents.dart';
 import 'quotes/quote_text.dart' show composerUnitQuantity;
 import 'report_actions.dart';
 import 'report_facts_of.dart';
-import 'report_layout_actions.dart';
 import 'report_strings_l10n.dart' show reportStringsOf;
 
 /// The revision a quote document prints: the offer the customer holds.
@@ -109,39 +108,20 @@ class QuotePrint {
         reference: reference,
       ),
     };
-    final rendered = renderLetterDoc(
+    final letter = prepareLetter(
       context,
       ref,
-      docId: 'quote',
+      letter: PrintedLetter(kind: 'quote', title: l10n.reportDocQuoteTitle(quote.reference ?? '')),
       data: data,
       language: locale.language,
+      pageLabel: l10n.invoicePdfPage,
     );
-    final title = l10n.reportDocQuoteTitle(quote.reference ?? '');
     await runReportActions(
       context,
       ref,
       keyPrefix: 'quote-print',
       logMessage: 'quote pdf failed',
-      render: () => rendered,
-      buildPdf: () async {
-        final pdf = await letterPdfOf(
-          ref,
-          (
-            report: rendered,
-            title: title,
-            layoutXml: letterLayoutXml(ref, docId: 'quote'),
-            data: data,
-            images: const {},
-          ),
-          kind: 'quote',
-          pageLabel: l10n.invoicePdfPage,
-          watermark: developmentMark(context, ref),
-        );
-        return (
-          bytes: pdf.bytes,
-          fileName: 'quote-${quote.reference ?? quote.id}.pdf',
-        );
-      },
+      document: SheetDocument.letter(ref, letter, fileName: 'quote-${quote.reference ?? quote.id}.pdf'),
     );
   });
 }

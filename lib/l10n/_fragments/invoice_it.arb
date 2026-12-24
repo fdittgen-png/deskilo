@@ -413,7 +413,6 @@
   "invoiceTemplateBodyLabel": "Banda del corpo (le righe della fattura)",
   "invoiceTemplateReset": "Ripristina il modello predefinito",
   "invoiceTemplatePreview": "Anteprima",
-  "invoiceTemplateNoPreview": "Emetta prima una fattura — l'anteprima usa la più recente.",
   "reminderPdfTitleFriendly": "Promemoria di pagamento",
   "reminderPdfTitleFirm": "Sollecito",
   "reminderPdfTitleLevel": "Sollecito {level}",

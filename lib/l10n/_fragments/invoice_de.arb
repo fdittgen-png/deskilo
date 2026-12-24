@@ -413,7 +413,6 @@
   "invoiceTemplateBodyLabel": "Rumpfband (die Rechnungszeilen)",
   "invoiceTemplateReset": "Auf Standard zurücksetzen",
   "invoiceTemplatePreview": "Vorschau",
-  "invoiceTemplateNoPreview": "Stellen Sie zuerst eine Rechnung aus — die Vorschau rendert die neueste.",
   "reminderPdfTitleFriendly": "Zahlungserinnerung",
   "reminderPdfTitleFirm": "Mahnung",
   "reminderPdfTitleLevel": "Mahnung {level}",

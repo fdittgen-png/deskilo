@@ -67,6 +67,7 @@ void main() {
     expect(find.byKey(const ValueKey('report-quick-preview')), findsOneWidget);
     // #496 — the fixture workspace resolves the document language to
     // German, like every member letter.
-    expect(find.textContaining('Verbrauchsbericht'), findsWidgets);
+    // The standard letter prints it, and sets its heading in capitals.
+    expect(find.textContaining(RegExp('verbrauchsbericht', caseSensitive: false)), findsWidgets);
   });
 }

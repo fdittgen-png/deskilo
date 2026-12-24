@@ -26264,10 +26264,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceTemplateIntroLabel => 'Intro (above the billed-to block)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Issue an invoice first — the preview renders your newest one.';
-
-  @override
   String get invoiceTemplatePresets => 'Templates';
 
   @override
@@ -43443,6 +43439,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'That file is not a DesKilo report design.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'This document is always printed from its bands. A layout cannot be used for it.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'That design is for a report this workspace does not have.';
 
@@ -43458,6 +43458,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportDesignExport => 'Export this design';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'This file is the design for $language. Import it there?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'The design that stands there is replaced. Undo brings it back.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -43465,6 +43474,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportDesignImported => 'Design imported. Save to keep it.';
+
+  @override
+  String get reportDesignNoticeEmptied =>
+      'Every band is empty. The document prints as if it had no design of its own.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'The proforma prints the design of the invoice. Your first change makes a design of its own.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'This language prints the design of the default language. Your first change makes a design for this language.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'The layout of this document prints it. These standard bands print only when the layout cannot be used.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'The standard letter prints this document. Your first change replaces it by your own design.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'This is the standard design. Your first change makes it your own.';
 
   @override
   String get reportDesignerDesign => 'Design';
@@ -44090,6 +44123,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'The workspace\'s address, or the document site\'s';
 
   @override
+  String get reportFileLanguageConfirm => 'Import there';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'This file is for $language. The report editor does not offer that language.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => 'Import into another language?';
+
+  @override
   String get reportGuideInsertField => 'Insert a field…';
 
   @override
@@ -44199,7 +44243,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportLayoutBands => 'Bands';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'The layout cannot be read: at \"$place\" an attribute is unknown, missing or has a wrong value.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'The layout cannot be read: \"$place\" may stand in it only once.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'The layout cannot be read: \"$place\" is not an element of a layout.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'The layout cannot be read: the placeholder or condition \"$place\" is not correct.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'The layout cannot be read: this text stands outside every element and would not print: \"$place\".';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'The layout cannot be read: its XML is not correct near \"$place\".';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'The file does not hold a layout. It begins with \"$place\".';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'The layout cannot be printed: \"$place\" is taller than a page.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'The layout cannot be read: \"$place\" is not a length. Use mm, cm, px, pt or %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'The layout cannot be read: version \"$place\" is not known here. Update DesKilo, then import it again.';
+  }
+
+  @override
   String get reportLayoutExport => 'Export XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'This file is the layout for $language. Import it there?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'The layout that stands there is replaced. Undo brings it back.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';
@@ -44211,10 +44314,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportLayoutImported => 'Layout imported. Save to keep it.';
 
   @override
-  String get reportLayoutPreview => 'Page preview';
+  String get reportLayoutInherited =>
+      'This language has no layout of its own: the layout of the default language is printed.';
 
   @override
   String get reportLayoutRemove => 'Remove layout (use bands)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'This document is then printed without this layout. Undo brings it back.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Remove';
+
+  @override
+  String get reportLayoutRemoveTitle => 'Remove the layout?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'The layout of this document is replaced. Undo brings it back.';
 
   @override
   String get reportLayoutSubtitle =>
