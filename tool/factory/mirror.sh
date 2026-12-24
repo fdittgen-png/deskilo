@@ -12,13 +12,18 @@ copy() { # <installed name> <name here>
   else { echo "$licence"; cat "$from/$1"; } > "$to/$2"; fi
 }
 for f in analyze.sh anchor_check.py check.sh contract_merge.py db.py export_look.py since_green.py first_tests.txt lane_map.txt lane_map_picks.py merge_int.sh \
-  red.py regen.sh rules.py rules_first.txt rules_seconds.txt snapshot_check.py sql_check.sh sql_parse_check.py tests.sh tool_picks.py word_picks.py provider_hash.dart; do
+  red.py regen.sh rules.py rules_first.txt rules_seconds.txt snapshot_check.py sql_check.sh sql_parse_check.py tests.sh tool_picks.py walk_picks.py word_picks.py provider_hash.dart; do
   copy "$f" "$f"
 done
 copy preview_parts.sh preview.sh
 # the shared memory budget all of them book from, and what a session reads at its start
 copy ram.py ram.py
 copy session_start.sh session_start.sh
+# the guard every Flutter test goes through, and the hook that sends every session to it
+hooks=${HOOKS:-$HOME/.claude/hooks}
+for f in guarded-flutter-test.sh require_guarded_flutter_test.py; do
+  { head -1 "$hooks/$f"; echo "$licence"; tail -n +2 "$hooks/$f"; } > "tool/factory/hooks/$f"
+done
 mkdir -p "$to/pg/extension"
 cp "$from"/pg/*.mjs "$from/pg/platform.sql" "$to/pg/"
 cp "$from"/pg/extension/* "$to/pg/extension/"
@@ -30,4 +35,4 @@ for f in autopilot.sh walk_batch.sh wait_event.sh; do
     -e 's#\{REPO_DIR:-#{FACTORY_ROOT:-#' -e 's/ via Fable//; s/Fable, //; s/\(Fable\)/(owner)/' -e 's/ — Lead, 21 Dec \(coordinator, token plan rule 4: events, not ticks\)\./: events, not ticks./'; } > "tool/factory/lead/$f"
   chmod +x "tool/factory/lead/$f"
 done
-git status --short "$to" tool/factory/lead
+git status --short "$to" tool/factory/lead tool/factory/hooks

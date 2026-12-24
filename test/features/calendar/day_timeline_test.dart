@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #187 — the day timeline: pinned axis metrics, blocks placed by hour,
-// level chips and the collapsible All-levels view.
+// #187 — the day timeline of Reserve: pinned axis metrics, blocks placed by
+// hour, every seat with its row, level chips and the collapsible All-levels
+// view.
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/calendar/presentation/widgets/day_timeline.dart';
 import 'package:deskilo/features/calendar/presentation/widgets/day_timeline_axis.dart';
+import 'package:deskilo/features/calendar/presentation/widgets/day_timeline_cells.dart';
 import 'package:deskilo/features/plan/domain/level.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,12 +35,10 @@ void main() {
     expect(TimelineAxis.blockInset, 4.0);
   });
 
-  testWidgets(
-      'the timeline toggle swaps the day list for seat rows under an '
-      'office · desk header, and back', (tester) async {
+  testWidgets('seat rows stand under an office · desk header on one axis of '
+      'hours', (tester) async {
     await pumpTimeline(tester, seed: [todayReservation()]);
 
-    expect(find.byType(DayTimeline), findsOneWidget);
     // #1273 — the seeded level holds one room, so the header names the level.
     expect(find.text('Ground floor · Window desk'), findsOneWidget);
     expect(find.text('A1'), findsOneWidget);
@@ -48,16 +48,6 @@ void main() {
     expect(find.text('09:00'), findsNothing);
     // The selected day is today → "now" line present.
     expect(find.byKey(DayTimeline.nowLineKey), findsOneWidget);
-    // No day-list card in timeline mode (the ruler shows 08:00, not the
-    // booking's own 09:00 time range).
-    expect(find.textContaining('09:00'), findsNothing);
-
-    // Back to the (default) list view: the modern reservation card shows
-    // the booking's time range.
-    await tester.tap(find.byIcon(Icons.view_list_outlined));
-    await tester.pumpAndSettle();
-    expect(find.byType(DayTimeline), findsNothing);
-    expect(find.textContaining('09:00'), findsOneWidget);
   });
 
   testWidgets('a 09:00–11:00 block sits at 9×hourWidth and spans 2 hours',
@@ -202,13 +192,11 @@ void main() {
     expect(find.byKey(DayTimeline.trackKey('seat-4')), findsOneWidget);
   });
 
-  testWidgets(
-      'All levels skips levels with no seats and levels without a visible '
-      'reservation that day (#221)', (tester) async {
+  testWidgets('All levels skips a level without seats, never one that is '
+      'free (#221)', (tester) async {
     await pumpTimeline(
       tester,
       twoLevels: true,
-      // A third, seat-less level must never contribute a header row.
       mutatePlans: (plans) => plans.levels.add(
         const Level(
           id: 'level-99',
@@ -223,74 +211,19 @@ void main() {
     await tester.tap(find.widgetWithText(ChoiceChip, 'All levels'));
     await tester.pumpAndSettle();
 
-    expect(find.byKey(DayTimeline.levelHeaderKey('level-1')), findsOneWidget);
     expect(find.byKey(DayTimeline.trackKey('seat-4')), findsOneWidget);
-    // First floor has seats but no visible reservation → skipped, like the
-    // single-level empty rule; the seat-less Attic is skipped too.
-    expect(find.byKey(DayTimeline.levelHeaderKey('level-9')), findsNothing);
-    expect(find.byKey(DayTimeline.trackKey('seat-9')), findsNothing);
+    expect(find.byKey(DayTimeline.levelHeaderKey('level-9')), findsOneWidget);
+    expect(find.byKey(DayTimeline.trackKey('seat-9')), findsOneWidget);
     expect(find.byKey(DayTimeline.levelHeaderKey('level-99')), findsNothing);
   });
 
-  testWidgets(
-      'All levels with nothing to show anywhere uses the all-levels empty '
-      'hint (#221)', (tester) async {
-    await pumpTimeline(tester, twoLevels: true);
-
-    await tester.tap(find.widgetWithText(ChoiceChip, 'All levels'));
-    await tester.pumpAndSettle();
-
-    expect(
-      find.text('No reservations on any level for this day.'),
-      findsOneWidget,
-    );
-    expect(find.byKey(DayTimeline.trackKey('seat-4')), findsNothing);
-  });
-
-  testWidgets(
-      "Mine hides other members' blocks; Everyone shows them with the "
-      'occupant name inside', (tester) async {
-    await pumpTimeline(
+  testWidgets('somebody else\'s block names them, and a tap says until when',
+      (tester) async {
+    final asked = await pumpTimeline(
       tester,
       seed: [todayReservation(id: 'res-x', memberId: 'member-2')],
     );
-
-    // Mine (default): the other member's booking is invisible.
-    expect(find.byKey(DayTimeline.blockKey('res-x')), findsNothing);
-    expect(
-      find.text('No reservations on this level for this day.'),
-      findsOneWidget,
-    );
-
-    await tester.tap(find.text('Everyone'));
-    await tester.pumpAndSettle();
-
-    expect(find.byKey(DayTimeline.blockKey('res-x')), findsOneWidget);
     expect(find.text('Ana'), findsOneWidget);
-  });
-
-  testWidgets('tapping my block opens the reservation detail sheet (#182)',
-      (tester) async {
-    await pumpTimeline(tester, seed: [todayReservation()]);
-
-    await tester.tap(find.byKey(DayTimeline.blockKey('res-1')));
-    await tester.pumpAndSettle();
-
-    expect(
-      find.text('Ground floor · Main room · Window desk · A1'),
-      findsOneWidget,
-    );
-    expect(find.text('Show on plan'), findsOneWidget);
-  });
-
-  testWidgets("tapping another member's block shows the occupant snackbar",
-      (tester) async {
-    await pumpTimeline(
-      tester,
-      seed: [todayReservation(id: 'res-x', memberId: 'member-2')],
-    );
-    await tester.tap(find.text('Everyone'));
-    await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(DayTimeline.blockKey('res-x')));
     await tester.pump();
@@ -303,6 +236,20 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining('until 11:00'), findsOneWidget);
+    expect(asked, isEmpty, reason: 'only one\'s own booking opens');
+  });
+
+  testWidgets('one\'s own block opens the booking, a free hour asks for it',
+      (tester) async {
+    final asked = await pumpTimeline(tester, seed: [todayReservation()]);
+
+    await tester.tap(find.byKey(DayTimeline.blockKey('res-1')));
+    final free = find.byKey(const ValueKey('timeline-free-seat-4'));
+    await tester.tapAt(tester.getTopLeft(free) +
+        const Offset(12.5 * TimelineAxis.hourWidth, 10));
+    await tester.pumpAndSettle();
+
+    expect(asked, ['res-1', 'seat-4 12']);
   });
 
   testWidgets('a whole-office reservation spans every seat of the office',
@@ -324,14 +271,17 @@ void main() {
     );
   });
 
-  testWidgets('an empty day shows the localized timeline hint',
+  testWidgets('a free day shows every seat, a level without seats the hint',
       (tester) async {
     await pumpTimeline(tester);
+    expect(find.byKey(DayTimeline.trackKey('seat-4')), findsOneWidget);
+    expect(find.byType(TimelineBlock), findsNothing);
 
+    await tester.pumpWidget(const SizedBox());
+    await pumpTimeline(tester, mutatePlans: (plans) => plans.seats.clear());
     expect(
-      find.text('No reservations on this level for this day.'),
+      find.text('This level has no seats yet.'),
       findsOneWidget,
     );
-    expect(find.byKey(DayTimeline.trackKey('seat-4')), findsNothing);
   });
 }

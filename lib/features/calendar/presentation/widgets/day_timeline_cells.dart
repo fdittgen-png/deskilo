@@ -200,8 +200,7 @@ class TimelineTrack extends StatelessWidget {
     required this.height,
     required this.blocked,
     required this.blocks,
-    this.onFreeTap,
-    this.onFreeTapAt,
+    required this.onFreeTapAt,
   });
 
   final String seatId;
@@ -213,12 +212,9 @@ class TimelineTrack extends StatelessWidget {
   /// The [TimelineBlock]s on this track.
   final List<Widget> blocks;
 
-  /// Tap on the free area — the hub books the selected window on it.
-  final VoidCallback? onFreeTap;
-
-  /// #2631 — the same tap with how far along the track the finger landed;
-  /// wins over [onFreeTap] where both are set.
-  final void Function(double dx)? onFreeTapAt;
+  /// Tap on the free area, with how far along the track the finger landed
+  /// (#2631).
+  final void Function(double dx) onFreeTapAt;
 
   @override
   Widget build(BuildContext context) {
@@ -227,7 +223,6 @@ class TimelineTrack extends StatelessWidget {
       SeatState.blocked,
       brightness: Theme.of(context).brightness,
     ).withValues(alpha: 0.15);
-    final freeTapAt = onFreeTapAt;
     return Container(
       key: DayTimeline.trackKey(seatId),
       height: height,
@@ -244,14 +239,11 @@ class TimelineTrack extends StatelessWidget {
         children: [
           // Free-area tap books this seat (hub); the blocks above keep
           // their own handlers and win hit-testing.
-          if ((onFreeTap != null || freeTapAt != null) && !blocked)
+          if (!blocked)
             Positioned.fill(
               child: InkWell(
                 key: ValueKey('timeline-free-$seatId'),
-                onTap: freeTapAt == null ? onFreeTap : null,
-                onTapUp: freeTapAt == null
-                    ? null
-                    : (d) => freeTapAt(d.localPosition.dx),
+                onTapUp: (d) => onFreeTapAt(d.localPosition.dx),
               ),
             ),
           ...blocks,
@@ -284,7 +276,7 @@ class TimelineBlock extends StatelessWidget {
   /// The occupant's name, '' when unknown.
   final String occupant;
 
-  /// Everyone's bookings are shown and the block is wide enough for a name.
+  /// The block is wide enough for a name.
   final bool showOccupant;
 
   /// Opens the booking (mine) or names its occupant (someone else's).

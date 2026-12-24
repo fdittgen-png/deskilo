@@ -8,6 +8,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_bank.dart';
 import 'bi_module_section.dart';
+import 'bi_tile_face.dart';
 
 BankMovementsKpi? _bank(BiMeasure m) => m.detail as BankMovementsKpi?;
 
@@ -26,12 +27,13 @@ List<String> _accountLines(
     currencyCode: '',
   ).dates(DateShape.date);
   final several = k.accounts.length > 1;
+  bool leftOut(BankAccountMovements a) => k.sums.any((s) => s.currency == a.currency && s.ownTransfersLeftOut);
   return [
     for (final a in k.accounts) ...[
       if (several)
         l10n.biBankAccountFigure(
           a.account,
-          biMoneyCell(a.figure(moduleId), locale, a.currency),
+          biMoneyCell(a.figure(moduleId, added: leftOut(a)), locale, a.currency),
         ),
       l10n.biBankCoverage(
         a.account,
@@ -42,16 +44,53 @@ List<String> _accountLines(
         l10n.biBankRecordedApart(
           biMoneyCell(a.recordedInMinor, locale, a.currency),
         ),
-      if (moduleId == bankInflowsKpiId && a.setAsideInMinor != 0)
+      if (moduleId == bankInflowsKpiId &&
+          a.setAsideInMinor != (leftOut(a) ? a.ownTransferInMinor : 0))
         l10n.biBankSetAsideApart(
-          biMoneyCell(a.setAsideInMinor, locale, a.currency),
+          biMoneyCell(a.setAsideInMinor - (leftOut(a) ? a.ownTransferInMinor : 0), locale, a.currency),
         ),
-      if (moduleId == bankOutflowsKpiId && a.setAsideOutMinor != 0)
+      if (leftOut(a) && _ownTransfer(a, moduleId) != 0)
+        l10n.biBankOwnTransferApart(biMoneyCell(_ownTransfer(a, moduleId), locale, a.currency)),
+      if (moduleId == bankOutflowsKpiId &&
+          a.setAsideOutMinor != (leftOut(a) ? a.ownTransferOutMinor : 0))
         l10n.biBankSetAsideApart(
-          biMoneyCell(a.setAsideOutMinor, locale, a.currency),
+          biMoneyCell(a.setAsideOutMinor - (leftOut(a) ? a.ownTransferOutMinor : 0), locale, a.currency),
         ),
     ],
   ];
+}
+
+/// What of the figure [moduleId] of [a] only moved between own accounts.
+int _ownTransfer(BankAccountMovements a, String moduleId) => switch (moduleId) {
+  bankInflowsKpiId => a.ownTransferInMinor,
+  bankOutflowsKpiId => a.ownTransferOutMinor,
+  _ => 0,
+};
+
+/// One line per currency of [k] that adds several accounts: the amount, how many accounts, and what was left out.
+List<String> _addedLines(BankMovementsKpi k, String moduleId, AppLocalizations l10n, String locale) => [
+  for (final s in k.sums)
+    if (s.accounts > 1)
+      l10n.biBankAccountsAddedIn(biMoneyCell(s.figure(moduleId), locale, s.currency), s.accounts),
+];
+
+/// The tile of a bank figure: the accounts it adds, one line per currency when there are several (never one amount), and
+/// that days are missing when the statements do not cover the month.
+BiTileFace _bankTile(BiMeasure m, String moduleId, AppLocalizations l10n, String locale) {
+  final k = _bank(m);
+  if (k == null) return const BiTileFace();
+  final several = k.sums.length > 1;
+  return BiTileFace(
+    figure: several
+        ? [for (final s in k.sums) biMoneyCell(s.figure(moduleId), locale, s.currency)].join('\n')
+        : null,
+    lines: [
+      for (final s in k.sums)
+        if (s.accounts > 1)
+          if (several) l10n.biBankAccountsAddedIn(s.currency, s.accounts) else l10n.biBankAccountsAdded(s.accounts),
+      if (k.sums.any((s) => !s.coversPeriod)) l10n.biBankPartialSum,
+    ],
+  );
 }
 
 BiModuleView _bankView(
@@ -82,13 +121,17 @@ BiModuleView _bankView(
   notes: (m, l10n, locale) => [
     l10n.biBankDateBasis,
     if (m.reasons.contains('several_accounts')) l10n.biBankSeveralAccounts,
-    if (_bank(m) case final k?) ..._accountLines(k, moduleId, l10n, locale),
+    if (_bank(m) case final k?) ...[
+      ..._addedLines(k, moduleId, l10n, locale),
+      ..._accountLines(k, moduleId, l10n, locale),
+    ],
     if (m.reasons.contains('no_statements')) l10n.biBankNoStatements,
     if (m.reasons.contains('coverage_partial')) l10n.biBankCoveragePartial,
     if (m.reasons.contains('amount_not_exact')) l10n.biFinanceNotExact,
     if (m.reasons.contains('period_not_over')) l10n.biFinancePartial,
-    l10n.biBankOwnTransfers,
+    if (!(_bank(m)?.sums.any((s) => s.ownTransfersLeftOut) ?? false)) l10n.biBankOwnTransfers,
   ],
+  tile: (m, l10n, locale) => _bankTile(m, moduleId, l10n, locale),
   details: (m, l10n, format) => [definition(l10n)],
 );
 

@@ -1,5 +1,4 @@
 {
   "calendarFilters": "Filtres",
-  "calendarFiltersClear": "Effacer",
   "calendarAlertsNew": "{count, plural, one{Alertes, {count} nouvelle} other{Alertes, {count} nouvelles}}"
 }

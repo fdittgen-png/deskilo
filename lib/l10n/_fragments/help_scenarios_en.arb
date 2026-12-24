@@ -39,17 +39,21 @@
   "@tipReserveDefault": {
     "description": "Tip (#2313) on the reserve surface: a scenario \"To …: …\". Links to /settings."
   },
-  "tipCalendarViews": "To see a week or a month at once: tap “Week” or “Month”; “Today” brings you back.",
+  "tipCalendarViews": "To see a week or a month at once: choose “Week” or “Month” above the calendar; “Today” brings you back.",
   "@tipCalendarViews": {
     "description": "Tip (#2313) on the calendar surface: a scenario \"To …: …\"."
   },
-  "tipCalendarKinds": "To see one kind of item only: tap its chip — bookings, invoices, payments…; “Reset filters” shows everything again.",
+  "tipCalendarKinds": "To see only some entries, such as bookings: open “Filters”. Each choice stands above the days as a chip; its cross drops it.",
   "@tipCalendarKinds": {
     "description": "Tip (#2313) on the calendar surface: a scenario \"To …: …\"."
   },
-  "tipCalendarMine": "To see only your own bookings: tap “My bookings”.",
-  "@tipCalendarMine": {
+  "tipCalendarMove": "To move a booking: drag it to its new time; on a phone, hold it first. Pull its end to make it longer. “Undo” takes it back.",
+  "@tipCalendarMove": {
     "description": "Tip (#2313) on the calendar surface: a scenario \"To …: …\"."
+  },
+  "tipCalendarFile": "To have these dates in the calendar of your phone or computer: “Save as calendar file”.",
+  "@tipCalendarFile": {
+    "description": "Tip on the calendar surface: a scenario \"To …: …\"; quotes the button meCalendarDownload."
   },
   "tipCalendarAlerts": "To handle alerts and decisions waiting for you: open “Alerts”.",
   "@tipCalendarAlerts": {

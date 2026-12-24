@@ -18,6 +18,7 @@ declare
   v_kept uuid[] := array[]::uuid[];
   v_moved uuid[] := array[]::uuid[];
   v_called_off uuid[] := array[]::uuid[];
+  v_skipped jsonb := '{}'::jsonb;
   v_outcome jsonb;
   v_state text;
   v_message text;
@@ -62,6 +63,10 @@ begin
     v_expected := coalesce((v_revisions ->> v_entry::text)::int, (v_item ->> 'expected_revision')::int);
     begin
       if v_item ->> 'kind' = 'entry' then
+        if (v_item ->> 'from') is not null then
+          perform public.session_entry_hold(p_workspace_id, v_entry, v_expected, (v_item ->> 'from')::date,
+                                            v_item -> 'entry');
+        end if;
         v_result := public.session_entry_save(p_workspace_id, v_entry, v_expected, v_item -> 'entry',
                                               coalesce(v_item ->> 'booked', 'keep'));
       else
@@ -85,6 +90,8 @@ begin
     v_moved := v_moved || array(select jsonb_array_elements_text(coalesce(v_result -> 'sessions' -> 'moved', '[]'))::uuid);
     v_called_off := v_called_off
       || array(select jsonb_array_elements_text(coalesce(v_result -> 'sessions' -> 'called_off', '[]'))::uuid);
+    -- each run makes all dates of the entry, so the last one says which it could not
+    v_skipped := v_skipped || jsonb_build_object(v_result ->> 'entry_id', coalesce(v_result -> 'sessions' -> 'skipped', '[]'));
     v_applied := v_applied || jsonb_build_array(jsonb_build_object(
       'position', v_position, 'entry_id', v_result ->> 'entry_id', 'revision', (v_result ->> 'revision')::int));
   end loop;
@@ -94,6 +101,12 @@ begin
     'kept', public.session_publish_list(array(select unnest(v_kept) except select unnest(v_moved || v_called_off))),
     'moved', public.session_publish_list(array(select unnest(v_moved) except select unnest(v_called_off))),
     'called_off', public.session_publish_list(v_called_off),
+    'not_given', (select coalesce(jsonb_agg(jsonb_build_object('service_id', t.service_id, 'day', d.value ->> 'date',
+                                                               'reason', d.value ->> 'reason')
+                                            order by d.value ->> 'date', t.id), '[]')
+                    from jsonb_each(v_skipped) k
+                    join public.session_timetable_entries t on t.id = k.key::uuid
+                    cross join lateral jsonb_array_elements(k.value) d),
     -- whether the people moved or called off were told: not while the session notices are off
     'notified', public.feature_effective(p_workspace_id, 'sessionNotices'));
   update public.session_change_sets

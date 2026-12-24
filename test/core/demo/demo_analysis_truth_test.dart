@@ -368,11 +368,10 @@ void main() {
               ),
               toMonth: yearMonth(fixture.seededAt.year, fixture.seededAt.month),
             );
-        final active = listed
-            .where((m) => m.status == MemberStatus.active)
-            .length;
-        expect(active, greaterThan(0));
-        expect(f.value, active);
+        final active = [for (final m in listed) if (m.status == MemberStatus.active && !m.isKiosk) m];
+        expect(active, isNotEmpty);
+        expect(f.people, active.length);
+        expect(f.value, active.where((m) => m.subscriptionPct > 0).length, reason: 'nobody here holds a studio membership');
       });
 
       test('overdue receivables in $name: the invoicing page', () async {

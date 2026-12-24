@@ -20,7 +20,7 @@ import fcntl, json, os, re, signal, stat, subprocess, sys, time
 
 DIR = os.environ.get('RAM_DIR', '/tmp/deskilo-ram')
 BUDGET = int(os.environ.get('RAM_BUDGET_MB', 7000))    # all heavy jobs together; the rest is macOS, the apps, the sessions
-FLOOR = 800                                            # stays free after a job has taken all it asked for
+FLOOR = 1000                                           # stays free after a job has taken all it asked for (800 until 24 Dec)
 LOW_LEVEL = 18                                         # kern.memorystatus_level (percent) at which the youngest job goes
 SMALL = 2300                                           # a job up to this size may pass a bigger one that waits
 REPO = os.path.expanduser('~/orgcowrk')

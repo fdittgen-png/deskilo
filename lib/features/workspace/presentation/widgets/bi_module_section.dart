@@ -34,6 +34,7 @@ import 'bi_overview_views.dart';
 import 'bi_purchase_views.dart';
 import 'bi_result_views.dart';
 import 'bi_sales_views.dart';
+import 'bi_tile_face.dart';
 import 'bi_toolbar.dart';
 import 'bi_vendor_views.dart';
 import 'capacity_evidence.dart';
@@ -48,6 +49,7 @@ class BiModuleView {
     required this.notes,
     required this.details,
     this.action,
+    this.tile,
     this.rowLabel = _ownLabel,
   });
 
@@ -81,6 +83,9 @@ class BiModuleView {
   /// #2582 — what the card offers beyond reading it (the allocation rules,
   /// #5208 the lines behind the amounts of [BiResult]).
   final Widget Function(BuildContext context, BiResult result)? action;
+
+  /// What its tile on the Overview says of its own; null says the figure.
+  final BiTileFaceOf? tile;
 
   /// #3294 — the name of one of the module's own rows (a cohort, a level,
   /// a customer's rank); null leaves the row's label.

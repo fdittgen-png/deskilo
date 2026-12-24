@@ -60,14 +60,12 @@ void main() {
     expect(newYork.wall(instant), DateTime(2026, 10, 16, 19, 30));
   });
 
-  test('open days and closures answer per calendar date', () {
+  test('a closure closes its own day, and nobody adds an open day', () {
     final calendar = _calendar(closures: [
       CalendarClosure(id: 'c-1', day: DateTime(2026, 12, 25), reason: 'Noël'),
     ]);
-    expect(calendar.isOpenOn(DateTime(2026, 12, 24)), isTrue); // Thursday
+    expect(calendar.isClosedOn(DateTime(2026, 12, 24)), isFalse);
     expect(calendar.isClosedOn(DateTime(2026, 12, 25)), isTrue);
-    expect(calendar.isOpenOn(DateTime(2026, 12, 25)), isFalse);
-    expect(calendar.isOpenOn(DateTime(2026, 12, 26)), isFalse); // Saturday
     expect(() => calendar.openWeekdays.add(6), throwsUnsupportedError);
   });
 

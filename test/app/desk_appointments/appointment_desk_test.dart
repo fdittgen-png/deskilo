@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The appointments at the desk (1440 wide): one column per practitioner the caller may book with, an appointment opened
-// beside the grid, a practitioner's free time tapped opening "book for a client" in the panel on that practitioner and
+// beside the board, a practitioner's free time tapped opening "book for a client" in the panel on that practitioner and
 // the first free time from the tap; a refused time offering the next free times; an answer lost sent again with the same
 // request id and booked once; nothing to book, and nothing booked yet. On a phone (390 wide) the page as it was.
 import 'dart:async';
@@ -19,11 +19,13 @@ import 'package:deskilo/features/sessions/providers/session_booking_providers.da
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/class_book.dart';
 import '../../helpers/mock_providers.dart';
 
@@ -167,10 +169,12 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
-/// The day view of tomorrow, where Emil's appointment stands.
+/// Tomorrow by practitioner, where Emil's appointment stands.
 Future<void> _tomorrowsDay(WidgetTester tester) async {
-  await _tap(tester, find.descendant(of: _key('appointment-desk-view'), matching: find.text('Day')));
-  await _tap(tester, _key('appointment-desk-next'));
+  await tester.sendKeyEvent(LogicalKeyboardKey.keyD);
+  await tester.pumpAndSettle();
+  await tester.tap(find.byTooltip('Next'));
+  await tester.pumpAndSettle();
 }
 
 /// Taps Emil's column just under its name: a free time early in the day.
@@ -191,21 +195,21 @@ Future<void> _pickCamille(WidgetTester tester) async {
 bool _chosen(WidgetTester tester, String key) => tester.widget<ChoiceChip>(_key(key)).selected;
 
 void main() {
-  testWidgets('on a phone, booking for a client is the page it was: no grid, no panel', (tester) async {
+  testWidgets('on a phone, booking for a client is the page it was: no board, no panel', (tester) async {
     await _pump(tester, _Clients(), size: const Size(390, 844));
     expect(find.widgetWithText(TextField, 'Client\'s name'), findsOneWidget);
-    expect(_key('appointment-desk-view'), findsNothing);
+    expect(_key('appointment-desk-board'), findsNothing);
     expect(_key('appointment-desk-panel'), findsNothing);
   });
 
-  testWidgets('at the desk, a column per practitioner; an appointment opens beside the grid', (tester) async {
+  testWidgets('at the desk, a column per practitioner; an appointment opens beside the board', (tester) async {
     await _pump(tester, _Clients());
     expect(tester.takeException(), isNull);
     await _tomorrowsDay(tester);
     expect(find.text('Emil Brandt'), findsOneWidget);
     expect(find.text('Dalia Rossi'), findsOneWidget);
     expect(_key('appointment-desk-empty'), findsNothing);
-    await _tap(tester, _key('planner-session-appt-1'));
+    await _tap(tester, boardItem('appt-1'));
     expect(_key('appointment-desk-detail-appt-1'), findsOneWidget);
     expect(find.text('With Emil Brandt'), findsOneWidget);
     expect(find.text('Room: Studio A'), findsOneWidget);
@@ -229,7 +233,7 @@ void main() {
     expect(clients.asked.single.practitionerId, 'p-emil');
     expect(clients.asked.single.startsAt.day, _tomorrow.day);
     expect(find.text('The appointment of Camille Roux is booked.'), findsOneWidget);
-    expect(_key('appointment-desk-panel'), findsNothing, reason: 'booked: the panel closes, the grid stays');
+    expect(_key('appointment-desk-panel'), findsNothing, reason: 'booked: the panel closes, the board stays');
   });
 
   testWidgets('a refused time offers the next free times; the one picked is booked', (tester) async {
@@ -269,13 +273,13 @@ void main() {
   testWidgets('nothing booked in the period says how to book one', (tester) async {
     await _pump(tester, _Clients(), appointments: false);
     expect(_key('appointment-desk-empty'), findsOneWidget);
-    await _tap(tester, _key('appointment-desk-book'));
+    await pressBoardTool(tester, 'new');
     expect(find.widgetWithText(TextField, 'Client\'s name'), findsOneWidget);
   });
 
   testWidgets('no service to book for a client says so', (tester) async {
     await _pump(tester, _Clients(services: const []));
     expect(_key('appointment-no-services'), findsOneWidget);
-    expect(_key('appointment-desk-view'), findsNothing);
+    expect(_key('appointment-desk-board'), findsNothing);
   });
 }

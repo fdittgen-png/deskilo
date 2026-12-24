@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #2494 — the day timeline's axis: its geometry, the rows stacked on it,
-// the scrolling body that shows them and the hint for an empty day.
+// the scrolling body that shows them and the hint where there is no seat.
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
@@ -198,15 +198,13 @@ class TimelineAxisView extends StatelessWidget {
 class TimelineEmptyHint extends StatelessWidget {
   const TimelineEmptyHint({super.key, required this.allLevels});
 
-  /// Every level came up empty, not just the one chosen.
+  /// No level has a seat, not just the one chosen.
   final bool allLevels;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final hint = allLevels
-        ? (l10n.calendarTimelineAllEmpty)
-        : (l10n.calendarTimelineEmpty);
+    final hint = allLevels ? l10n.overviewPlacesNone : l10n.planNoSeats;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       children: [

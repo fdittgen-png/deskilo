@@ -158,7 +158,16 @@ class KpiTile extends StatelessWidget {
     this.tapKey,
     this.asks,
     this.trendPoints = const [],
+    this.lines = const [],
+    this.onRetry,
   });
+
+  /// What belongs to the figure, one line each; long ones wrap.
+  final List<String> lines;
+
+  /// Reads the figure again; given only when its read failed, and drawn as a
+  /// button under what the tile says then.
+  final VoidCallback? onRetry;
 
   /// What the tile asks of the reader, in words; null when it only states.
   final String? asks;
@@ -214,6 +223,13 @@ class KpiTile extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(figure, key: figureKey, style: text.titleLarge),
+          for (final line in lines) Text(line, style: text.bodySmall),
+          if (onRetry case final retry?)
+            TextButton(
+              onPressed: retry,
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              child: Text(context.l10n.commonRetry),
+            ),
           if (note case final note?)
             Text(
               note,

@@ -169,6 +169,14 @@ class ErasurePreview {
   final List<ErasureStore> restricted;
   final List<ErasureStore> retained;
   final List<ErasureStore> pendingExternal;
+
+  /// This preview with the stores of [other] after its own.
+  ErasurePreview and(ErasurePreview other) => ErasurePreview(
+    removed: [...removed, ...other.removed],
+    restricted: [...restricted, ...other.restricted],
+    retained: [...retained, ...other.retained],
+    pendingExternal: [...pendingExternal, ...other.pendingExternal],
+  );
 }
 
 /// #4418 -- a store an erasure preview or a request outcome names, decoded
@@ -188,6 +196,12 @@ enum ErasureStoreKind {
 
   /// The records a business keeps on a client: one fixed sentence without a count, the same whether or not there are any.
   clientRecords('client_records'),
+
+  /// The account somebody is paid to, with every earlier one: it goes with the membership.
+  employeeBankAccount('employee_bank_account'),
+
+  /// Since when and on what terms somebody was employed: the business keeps them.
+  employmentTerms('employment_terms'),
   otherInstallations('other_installations'),
   deviceCaches('device_caches'),
   operatorBackups('operator_backups'),

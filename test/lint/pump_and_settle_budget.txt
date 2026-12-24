@@ -103,9 +103,6 @@
 21 test/features/auth/password_reset_test.dart
 15 test/features/auth/social_sign_in_test.dart
 14 test/features/auth/verification_pending_test.dart
-16 test/features/calendar/calendar_hub_test.dart
-12 test/features/calendar/calendar_screen_test.dart
-11 test/features/calendar/day_timeline_test.dart
 18 test/features/directory/account_groups_test.dart
 19 test/features/directory/connect_with_identity_sheet_test.dart
 10 test/features/directory/discovery_facets_test.dart
@@ -171,6 +168,7 @@
 13 test/features/money/purchase_bill_flow_test.dart
 17 test/features/money/purchase_document_test.dart
 11 test/features/money/purchase_settlement_test.dart
+15 test/features/money/recorded_order_contact_test.dart
 38 test/features/money/report_designer_test.dart
 16 test/features/money/report_wysiwyg_test.dart
 21 test/features/money/services_screen_test.dart
@@ -194,7 +192,7 @@
 12 test/features/reservations/booking_gate_test.dart
 11 test/features/reservations/booking_review_test.dart
 37 test/features/reservations/bound_confirmation_switch_test.dart
-13 test/features/reservations/calendar_file_button_test.dart
+12 test/features/reservations/calendar_file_button_test.dart
 13 test/features/reservations/checkin_rides_reservation_test.dart
 15 test/features/reservations/getting_started_card_test.dart
 17 test/features/reservations/plan_double_tap_test.dart
@@ -206,7 +204,6 @@
 10 test/features/sessions/session_resources_screens_test.dart
 10 test/features/task_recorder/admin_journey_test.dart
 10 test/features/task_recorder/booking_journey_test.dart
-20 test/features/task_recorder/calendar_journey_test.dart
 11 test/features/task_recorder/guide_booking_journey_test.dart
 17 test/features/task_recorder/guide_draft_screen_test.dart
 10 test/features/task_recorder/guide_go_to_page_test.dart
@@ -247,4 +244,3 @@
 15 test/features/workspace/workspace_xml_import_screen_test.dart
 14 test/ux/first_booking_journey_test.dart
 11 test/ux/journey_contracts_test.dart
-15 test/features/money/recorded_order_contact_test.dart

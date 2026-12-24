@@ -25,6 +25,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/mock_providers.dart';
 
 const _yoga = 'demo-roster-session-yoga';
@@ -176,8 +177,8 @@ void main() {
       (tester) async {
     await _pump(tester, _Clients(), Routes.sessionAppointmentForClient, size: const Size(1440, 900));
     expect(tester.takeException(), isNull);
-    // at the desk the page is the appointments' grid; Book for a client opens the panel beside it
-    await _tap(tester, _key('appointment-desk-book'));
+    // at the desk the page is the appointments' board; Book for a client opens the panel beside it
+    await pressBoardTool(tester, 'new');
     expect(tester.takeException(), isNull);
     expect(find.widgetWithText(TextField, 'Client\'s name'), findsOneWidget);
     expect(_key('appointment-practitioner-p-emil'), findsOneWidget);

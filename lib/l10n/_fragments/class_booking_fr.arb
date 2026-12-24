@@ -1,0 +1,12 @@
+{
+  "@@locale": "fr",
+  "classMoved": "Déplacé au {when}.",
+  "classOtherDates": "Autres dates",
+  "classMoveStart": "Changer de date",
+  "classMoveHere": "Choisir cette date",
+  "classMoveWhich": "Quelle date à la place ?",
+  "classMoveKeep": "Garder cette date",
+  "classMoveNone": "Aucune autre date de ce cours n’a de place libre. Les nouvelles dates apparaissent ici dès qu’elles sont prévues.",
+  "refusalSessionOtherClass": "Une place ne peut passer qu’à une autre date du même cours. Pour un autre cours, annulez cette réservation et réservez-le.",
+  "refusalSessionPlaceInvoiced": "Cette place a sa propre facture : seule l’entreprise peut la déplacer. Demandez-lui de le faire."
+}

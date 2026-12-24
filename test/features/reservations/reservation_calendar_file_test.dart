@@ -3,19 +3,20 @@
 // #1643 — one owned reservation as an RFC 5545 file, held to the RFC by
 // an independent reader.
 //
-// The serializer is fifty lines; the rules that bite are CRLF, folding
-// at 75 octets without cutting a UTF-8 sequence, and text escaping, and
-// each of those is checked here by a small unfolding parser written
-// AGAINST the RFC rather than against the serializer — plus two golden
-// files, byte for byte, so a change to the output is a change somebody
-// has to look at.
+// The file is written by schedule_board_core, which has its own tests of
+// folding and escaping. What is checked here is what THIS app puts in it,
+// read back by a small unfolding parser written against the RFC — plus
+// two golden files, byte for byte, so a change to the output is a change
+// somebody has to look at.
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:deskilo/core/calendar/calendar_uid.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/domain/reservation_calendar_file.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:schedule_board_core/schedule_board_core.dart';
 
 /// The independent reader: unfolds (CRLF followed by one space or tab),
 /// splits content lines at the first `:` after the name and its
@@ -87,19 +88,21 @@ Reservation _reservation({
       status: status,
     );
 
-CalendarSnapshot _snapshot(
+ICalEvent _event(
   Reservation r, {
   String installation = 'example.test',
   String spaceName = 'A1',
   String workspaceName = 'Test Space',
 }) =>
-    calendarSnapshotOf(
+    calendarEventOf(
       r,
       installation: installation,
       spaceName: spaceName,
       workspaceName: workspaceName,
-      now: _now,
     );
+
+String _file(ICalEvent event, {DateTime? now}) =>
+    writeICalendar([event], productId: calendarProductId, stamp: now ?? _now);
 
 String _golden(String name) =>
     File('test/features/reservations/goldens/$name').readAsStringSync();
@@ -109,12 +112,12 @@ void main() {
   tearDownAll(WorkspaceTime.reset);
 
   test('the plain file is byte-identical to its golden', () {
-    final text = serializeCalendarFile(_snapshot(_reservation()));
+    final text = _file(_event(_reservation()));
     expect(text, _golden('reservation_calendar_file.ics'));
   });
 
   test('the escaped and folded file is byte-identical to its golden', () {
-    final text = serializeCalendarFile(_snapshot(
+    final text = _file(_event(
       _reservation(status: ReservationStatus.cancelled),
       spaceName: 'Salle «Été»; bureau 12, côté fenêtre\\ étage 2\r\n'
           'rangée B — éééééééééééééééééééé fin',
@@ -124,9 +127,9 @@ void main() {
   });
 
   test('the required properties, read back by an independent parser', () {
-    final props = parseIcs(serializeCalendarFile(_snapshot(_reservation())));
+    final props = parseIcs(_file(_event(_reservation())));
     expect(props['VERSION'], '2.0');
-    expect(props['PRODID'], calendarProdId);
+    expect(props['PRODID'], calendarProductId);
     expect(props['UID'], endsWith('@deskilo.app'));
     expect(props['DTSTAMP'], '20260513T100000Z');
     expect(props['DTSTART'], '20260329T003000Z');
@@ -145,7 +148,7 @@ void main() {
 
   test('every line ends in CRLF and the file is one VCALENDAR / one VEVENT',
       () {
-    final text = serializeCalendarFile(_snapshot(_reservation()));
+    final text = _file(_event(_reservation()));
     final lines = text.split('\r\n');
     expect(lines.last, isEmpty, reason: 'the file ends with CRLF');
     expect(lines.first, 'BEGIN:VCALENDAR');
@@ -157,7 +160,7 @@ void main() {
   test('instants: a DST-crossing booking exports its UTC instants, not the '
       'wall clock, and the end is the exclusive end', () {
     // The screen says 01:30–03:30 (two wall hours); the instant is one.
-    final props = parseIcs(serializeCalendarFile(_snapshot(_reservation())));
+    final props = parseIcs(_file(_event(_reservation())));
     expect(props['DTSTART'], '20260329T003000Z');
     expect(props['DTEND'], '20260329T013000Z');
     // Autumn: 25 October 2026, 02:30 Berlin after the fall-back is 01:30Z.
@@ -165,27 +168,20 @@ void main() {
       start: WorkspaceTime.at(2026, 10, 25, 1, 30),
       end: WorkspaceTime.at(2026, 10, 25, 3, 30),
     );
-    final p2 = parseIcs(serializeCalendarFile(_snapshot(autumn)));
+    final p2 = parseIcs(_file(_event(autumn)));
     expect(p2['DTSTART'], '20261024T233000Z');
     expect(p2['DTEND'], '20261025T023000Z');
     // A booking given as a LOCAL DateTime still exports with `Z`.
-    expect(formatCalendarInstant(DateTime(2026, 7, 1, 12)),
-        formatCalendarInstant(DateTime(2026, 7, 1, 12).toUtc()));
-    expect(formatCalendarInstant(DateTime.utc(2026, 7, 1, 12, 5, 9)),
+    expect(iCalInstant(DateTime(2026, 7, 1, 12)),
+        iCalInstant(DateTime(2026, 7, 1, 12).toUtc()));
+    expect(iCalInstant(DateTime.utc(2026, 7, 1, 12, 5, 9)),
         '20260701T120509Z');
   });
 
   test('the stamp comes from the clock the caller passes, so two exports at '
       'different instants differ only there', () {
-    final a = serializeCalendarFile(_snapshot(_reservation()));
-    final later = calendarSnapshotOf(
-      _reservation(),
-      installation: 'example.test',
-      spaceName: 'A1',
-      workspaceName: 'Test Space',
-      now: _now.add(const Duration(minutes: 1)),
-    );
-    final b = serializeCalendarFile(later);
+    final a = _file(_event(_reservation()));
+    final b = _file(_event(_reservation()), now: _now.add(const Duration(minutes: 1)));
     expect(a, isNot(b));
     expect(parseIcs(b)['DTSTAMP'], '20260513T100100Z');
     expect(a.replaceAll('20260513T100000Z', 'X'),
@@ -195,8 +191,8 @@ void main() {
   group('UID', () {
     test('is stable for the same installation and reservation, across '
         'retimes and status changes', () {
-      final a = _snapshot(_reservation()).uid;
-      final moved = _snapshot(_reservation(
+      final a = _event(_reservation()).uid;
+      final moved = _event(_reservation(
         start: WorkspaceTime.at(2026, 4, 2, 9),
         end: WorkspaceTime.at(2026, 4, 2, 13),
         status: ReservationStatus.cancelled,
@@ -205,20 +201,20 @@ void main() {
     });
 
     test('differs across installations and across reservations', () {
-      final a = _snapshot(_reservation()).uid;
-      expect(_snapshot(_reservation(), installation: 'other.test').uid,
+      final a = _event(_reservation()).uid;
+      expect(_event(_reservation(), installation: 'other.test').uid,
           isNot(a));
-      expect(_snapshot(_reservation(id: 'res-2')).uid, isNot(a));
+      expect(_event(_reservation(id: 'res-2')).uid, isNot(a));
       // And the two halves cannot be shuffled into a collision: the
       // separator is a character that appears in neither.
       expect(
-        calendarUidFor(installation: 'ab', reservationId: 'c'),
-        isNot(calendarUidFor(installation: 'a', reservationId: 'bc')),
+        _event(_reservation(id: 'c'), installation: 'ab').uid,
+        isNot(_event(_reservation(id: 'bc'), installation: 'a').uid),
       );
     });
 
     test('names neither the backend nor the row', () {
-      final text = serializeCalendarFile(_snapshot(_reservation()));
+      final text = _file(_event(_reservation()));
       expect(text, isNot(contains('example.test')));
       expect(text, isNot(contains('res-1')));
       expect(parseIcs(text)['UID'],
@@ -230,7 +226,7 @@ void main() {
       'and released are CANCELLED — never a live event for a dead booking',
       () {
     String statusOf(ReservationStatus s) =>
-        parseIcs(serializeCalendarFile(_snapshot(_reservation(status: s))))[
+        parseIcs(_file(_event(_reservation(status: s))))[
             'STATUS']!;
     expect(statusOf(ReservationStatus.reserved), 'CONFIRMED');
     expect(statusOf(ReservationStatus.checkedIn), 'CONFIRMED');
@@ -244,7 +240,7 @@ void main() {
         () {
       const summary = 'A\\B; C, D\r\nE\nF\rG';
       final props = parseIcs(
-          serializeCalendarFile(_snapshot(_reservation(), spaceName: summary)));
+          _file(_event(_reservation(), spaceName: summary)));
       expect(props['SUMMARY'], r'A\\B\; C\, D\nE\nF\nG');
       expect(unescapeText(props['SUMMARY']!), 'A\\B; C, D\nE\nF\nG');
     });
@@ -252,7 +248,7 @@ void main() {
     test('a CRLF in a name cannot inject a second content line', () {
       const hostile = 'A1\r\nATTENDEE:mailto:x@example.test\r\nSUMMARY:pwned';
       final text =
-          serializeCalendarFile(_snapshot(_reservation(), spaceName: hostile));
+          _file(_event(_reservation(), spaceName: hostile));
       final props = parseIcs(text);
       expect(props.containsKey('ATTENDEE'), isFalse);
       expect(props['SUMMARY'], r'A1\nATTENDEE:mailto:x@example.test\nSUMMARY:pwned');
@@ -260,67 +256,30 @@ void main() {
           1);
     });
 
-    test('other control characters are dropped, not written', () {
-      expect(escapeCalendarText('A BCD\tE'), 'ABCDE');
-    });
-
     test('empty summary falls back to the venue; empty venue omits LOCATION',
         () {
-      final props = parseIcs(serializeCalendarFile(
-          _snapshot(_reservation(), spaceName: '  ', workspaceName: 'Venue')));
+      final props = parseIcs(_file(
+          _event(_reservation(), spaceName: '  ', workspaceName: 'Venue')));
       expect(props['SUMMARY'], 'Venue');
-      final p2 = parseIcs(serializeCalendarFile(
-          _snapshot(_reservation(), workspaceName: '')));
+      final p2 = parseIcs(_file(
+          _event(_reservation(), workspaceName: '')));
       expect(p2.containsKey('LOCATION'), isFalse);
     });
   });
 
-  group('folding', () {
-    test('no physical line exceeds 75 octets and unfolding restores the '
-        'value', () {
-      final long = List.filled(30, 'Salle été').join(' · ');
-      final text =
-          serializeCalendarFile(_snapshot(_reservation(), spaceName: long));
-      for (final line in physicalLines(text)) {
-        expect(line.length, lessThanOrEqualTo(calendarLineOctets),
-            reason: 'line of ${line.length} octets');
-        // Strict decode: a line that started mid-sequence would throw.
-        utf8.decode(line, allowMalformed: false);
-      }
-      expect(parseIcs(text)['SUMMARY'], long);
-    });
-
-    test('a cut that would land inside a UTF-8 sequence moves back to the '
-        'character boundary', () {
-      // 8 octets of name + 40 × 2-octet é = 88: the 75th octet is the
-      // second byte of the 34th é, so the first line stops at 74.
-      final pieces = foldCalendarLine('SUMMARY:${'é' * 40}');
-      expect(pieces.length, 2);
-      expect(utf8.encode(pieces.first).length, 74);
-      expect(pieces.first, 'SUMMARY:${'é' * 33}');
-      expect(pieces.last, ' ${'é' * 7}');
-      // A four-octet character (emoji) at the boundary, likewise.
-      final emoji = foldCalendarLine('SUMMARY:${'🪑' * 20}');
-      for (final p in emoji) {
-        expect(utf8.encode(p).length, lessThanOrEqualTo(75));
-        utf8.decode(utf8.encode(p), allowMalformed: false);
-      }
-      expect(emoji.join().replaceAll('\r\n ', ''),
-          isNot('SUMMARY:${'🪑' * 20}'),
-          reason: 'joined pieces still carry the fold spaces');
-      expect(emoji.map((p) => p.startsWith(' ') ? p.substring(1) : p).join(),
-          'SUMMARY:${'🪑' * 20}');
-    });
-
-    test('a line of exactly 75 octets is not folded', () {
-      final line = 'SUMMARY:${'x' * 67}';
-      expect(utf8.encode(line).length, 75);
-      expect(foldCalendarLine(line), [line]);
-    });
+  test('a long name is folded: no line exceeds 75 octets, and unfolding restores it', () {
+    final long = List.filled(30, 'Salle été').join(' · ');
+    final text = _file(_event(_reservation(), spaceName: long));
+    for (final line in physicalLines(text)) {
+      expect(line.length, lessThanOrEqualTo(75));
+      // Strict decode: a line that started mid-sequence would throw.
+      utf8.decode(line, allowMalformed: false);
+    }
+    expect(parseIcs(text)['SUMMARY'], long);
   });
 
   test('canaries: nothing private reaches the file', () {
-    final text = serializeCalendarFile(_snapshot(_reservation()));
+    final text = _file(_event(_reservation()));
     for (final canary in [
       'member-secret-8f2c', // the member id
       'res-1', // the row

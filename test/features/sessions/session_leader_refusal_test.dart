@@ -40,6 +40,14 @@ void main() {
     }
   });
 
+  test('an engagement refused says why, and terms that are missing are named as such', () {
+    expect(words('employee_without_terms'), l10n.refusalSessionEmployeeWithoutTerms);
+    expect(words('member_not_employee'), l10n.refusalSessionNotAnEmployee);
+    expect(words('engagement_overlap'), l10n.refusalSessionEngagementOverlap);
+    // a rule this app does not know is worded as one
+    expect(words('a_rule_of_a_newer_server'), l10n.refusalSessionRule);
+  });
+
   test('what was refused before keeps its words', () {
     expect(words('practitioner_taken', code: DkCode.dko02), l10n.refusalSessionPractitionerTaken);
     expect(words('room_taken', code: DkCode.dko02), l10n.refusalSessionRoomTaken);

@@ -17,6 +17,7 @@ import '../../features/task_recorder/presentation/recorder_addresses.dart'
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../l10n/app_localizations.dart';
+import '../desk_members/employees_access.dart';
 import '../master_data/master_data_kinds.dart';
 import '../members_entry.dart';
 import '../space_rental/rate_card_access.dart';
@@ -284,6 +285,10 @@ class DrawerEntries {
     return <DrawerEntry>[
       if (members != null)
         DrawerEntry('drawer-members', Icons.group_outlined, members.title, () => go(members.route), route: members.route),
+      // the employees, for whoever reads or manages the pay
+      if (readsPay(features, permissions))
+        DrawerEntry('drawer-employees', Icons.work_outline, l10n.featureEmployeesTitle,
+            () => go(Routes.membersEmployees), route: Routes.membersEmployees),
       // #4485 — every kind of master data, for whoever may open one of them.
       if (masterDataKindsFor(features.contains, permissions).isNotEmpty)
         DrawerEntry('drawer-master-data', Icons.dataset_outlined, l10n.deploymentKindMasterData,

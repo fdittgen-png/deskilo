@@ -12,7 +12,5 @@
   "uxPrivacySection": "Privacy",
   "uxPreferencesSection": "Preferenze",
   "uxAdvancedSection": "Avanzate",
-  "uxMyBookings": "Le mie prenotazioni",
-  "uxBookingResourceUnavailable": "Risorsa non disponibile",
-  "uxResetFilters": "Reimposta filtri"
+  "uxBookingResourceUnavailable": "Risorsa non disponibile"
 }

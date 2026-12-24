@@ -11,17 +11,11 @@ import '../../features/workspace/providers/workspace_providers.dart';
 import 'resource_agenda_panel.dart';
 
 /// The day's reservations and classes of every resource, composed by the app: it reads the places of the
-/// reservations and the rooms and classes of the sessions, so neither feature imports the other. The screens
-/// that show it receive one of the builders below.
+/// reservations and the rooms and classes of the sessions, so neither feature imports the other. The reserve screen is
+/// handed it by its route, opened on the place it is asked for.
 class ResourceAgenda extends ConsumerWidget {
-  const ResourceAgenda(
-    this.day, {
-    super.key,
-    this.compact = false,
-    this.resource,
-  });
+  const ResourceAgenda(this.day, {super.key, this.resource});
   final DateTime day;
-  final bool compact;
   final String? resource;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,14 +34,6 @@ class ResourceAgenda extends ConsumerWidget {
         ),
       ),
     );
-    if (compact) {
-      return IconButton(
-        key: const ValueKey('resource-agenda-open'),
-        tooltip: context.l10n.resourceAgendaOpen,
-        onPressed: open,
-        icon: const Icon(Icons.meeting_room_outlined),
-      );
-    }
     return TextButton.icon(
       key: const ValueKey('resource-agenda-open-wide'),
       onPressed: open,
@@ -56,14 +42,3 @@ class ResourceAgenda extends ConsumerWidget {
     );
   }
 }
-
-/// The labelled agenda button of a day, handed to the calendar hub.
-Widget resourceAgendaFor(DateTime day) => ResourceAgenda(day);
-
-/// The icon agenda button of a day, handed to the timetable.
-Widget compactResourceAgendaFor(DateTime day) =>
-    ResourceAgenda(day, compact: true);
-
-/// The agenda button of a day opened on [resource], handed to the reserve screen.
-Widget resourceAgendaOn(DateTime day, String? resource) =>
-    ResourceAgenda(day, resource: resource);

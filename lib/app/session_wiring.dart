@@ -15,7 +15,7 @@ import '../features/sessions/providers/session_room_reservation_providers.dart' 
 import '../features/sessions/providers/session_roster_providers.dart' show rosterOutboxOwnerProvider;
 import '../features/workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../features/workspace/providers/workspace_providers.dart' show currentAccountIdProvider;
-import 'desk_planner/planner_room_holds.dart' show planClassInHeldRoom;
+import 'calendar/class_rooms.dart' show planClassInHeldRoom;
 import 'plan_place_class_spans.dart';
 
 /// The places a class room may be, from the business's floor plan.

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4735 M1 -- how a date of the person's calendar is drawn, on the phone and at the desk: its group, its words, its
-// business's colour, and the dates the filters leave.
+// #4735 M1 -- how a date of the person's calendar is said, on the phone and at the desk: its group, its words, and the
+// dates the filters leave.
 import 'package:flutter/material.dart';
 
 import '../../../core/calendar/calendar_item.dart' show CalendarGroup;
@@ -11,7 +11,6 @@ import '../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_zone.dart';
-import 'kit/me_tokens.dart';
 
 /// What the calendar is narrowed to beside a business: the three groups a business's calendar has, and the projects.
 enum MeCalendarFilter {
@@ -28,7 +27,7 @@ enum MeCalendarFilter {
   /// The filter that leaves a date of [kind].
   static MeCalendarFilter of(MeCalendarKind kind) => kind == MeCalendarKind.project
       ? projects
-      : values.firstWhere((f) => f.group == meCalendarGroupOf(kind));
+      : values.firstWhere((f) => f.group == _groupOf(kind));
 
   /// The filters offered over [items]: the projects while there is one, or while the calendar is narrowed to them.
   static List<MeCalendarFilter> offered(List<MeCalendarItem> items, MeCalendarFilter? chosen) => [
@@ -43,11 +42,8 @@ enum MeCalendarFilter {
   IconData get icon => this == projects ? meDateIcon(MeCalendarKind.project) : calendarGroupIcon(group);
 }
 
-/// How strongly a date is tinted by its business's colour.
-const meCalendarTint = 0.15;
-
 /// The group a kind of date belongs to: the same three as a business's calendar.
-CalendarGroup meCalendarGroupOf(MeCalendarKind kind) => switch (kind) {
+CalendarGroup _groupOf(MeCalendarKind kind) => switch (kind) {
   MeCalendarKind.booking ||
   MeCalendarKind.attendedClass ||
   MeCalendarKind.teaching ||
@@ -66,7 +62,7 @@ IconData meDateIcon(MeCalendarKind kind) => switch (kind) {
   MeCalendarKind.teaching => Icons.school_outlined,
   MeCalendarKind.meeting => Icons.groups_outlined,
   MeCalendarKind.project => Icons.work_outline,
-  _ => calendarGroupIcon(meCalendarGroupOf(kind)),
+  _ => calendarGroupIcon(_groupOf(kind)),
 };
 
 /// What a kind of date is called; a kind this app does not know has no words.
@@ -104,11 +100,6 @@ String meCalendarTimeOf(AppLocalizations l10n, AppFormat format, MeCalendarItem 
 String meCalendarTitleOf(AppLocalizations l10n, MeCalendarItem item) =>
     item.title.isEmpty ? meCalendarItemKind(l10n, item) : item.title;
 
-/// A business's colour on the calendar: its Me hue (#4921), the same for a business on every Me surface and device,
-/// whatever the order its dates come in.
-Color meCalendarBusinessColor(BuildContext context, String businessId) =>
-    MeTokens.of(context).sourceHueOf(businessId);
-
 /// The businesses of [items] by id, in the order they first come (a date of no business names none).
 Map<String, String> meCalendarBusinesses(List<MeCalendarItem> items) => {
   for (final i in items)
@@ -138,16 +129,10 @@ String? meCalendarSiteTimeText(AppLocalizations l10n, AppFormat format, MeCalend
   return l10n.meCalendarSiteTime(times, site.place);
 }
 
-/// #5224 -- a date read out whole: its day, its hours on the person's clock or that it takes the day, what it is, its business, and its time
-/// on its business's clock when that differs.
-String meCalendarSpokenLabel(AppLocalizations l10n, AppFormat format, MeCalendarItem item, String? siteTime) {
-  final until = item.until;
-  return [
-    format.dates(DateShape.weekdayDate).format(item.shownOn),
-    if (until == null || item.allDay) meCalendarTimeOf(l10n, format, item) else '${format.time(item.at)} – ${format.time(until)}',
-    meCalendarTitleOf(l10n, item),
-    if (item.title.isNotEmpty && (item.role != null || item.kind == MeCalendarKind.project)) meCalendarItemKind(l10n, item),
-    if (item.business.isNotEmpty) item.business,
-    ?siteTime,
-  ].join(', ');
-}
+/// The number and the amount of a document the person received; null for any other date.
+String? meCalendarDocumentText(AppLocalizations l10n, AppFormat format, MeCalendarItem item) =>
+    switch ((item.number, item.amountMinor)) {
+      (final number?, final amount?) =>
+        l10n.meCalendarInvoiceLine(number, format.moneyNamed(item.currency ?? '').formatMinor(amount)),
+      _ => null,
+    };

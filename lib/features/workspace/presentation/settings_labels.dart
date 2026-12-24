@@ -8,7 +8,7 @@
 import '../../../core/settings/setting_group.dart';
 import '../../../core/settings/settings.dart';
 import '../../../l10n/app_localizations.dart';
-import 'appointment_setting_words.dart';
+import 'calendar_setting_words.dart';
 import 'file_limit_setting_words.dart';
 import 'quote_setting_words.dart';
 
@@ -196,7 +196,7 @@ String _sessionSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'sessions.min_participants_check_hours' => l10n.settingLabelSessionsMinParticipantsCheckHours,
       'menu.staff_first_activity' => l10n.settingLabelMenuStaffFirstActivity, // #4620
       'menu.member_first_activity' => l10n.settingLabelMenuMemberFirstActivity,
-      _ => appointmentSettingLabel(l10n, key, _regionSettingLabel),
+      _ => calendarSettingLabel(l10n, key, _regionSettingLabel),
     };
 
 String? settingHint(AppLocalizations l10n, String key) => switch (key) {
@@ -376,13 +376,13 @@ String? _sessionSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'sessions.min_participants_check_hours' => l10n.settingHintSessionsMinParticipantsCheckHours,
       'menu.staff_first_activity' => l10n.settingHintMenuStaffFirstActivity, // #4620
       'menu.member_first_activity' => l10n.settingHintMenuMemberFirstActivity,
-      _ => appointmentSettingHint(l10n, key, _regionSettingHint),
+      _ => calendarSettingHint(l10n, key, _regionSettingHint),
     };
 
 String settingGroupLabel(AppLocalizations l10n, String group) => switch (SettingGroup.fromWire(group)) {
       SettingGroup.dunning => l10n.settingGroupDunning,
       SettingGroup.security => l10n.settingGroupSecurity,
-      SettingGroup.booking => l10n.settingGroupBooking,
+      SettingGroup.booking => l10n.settingGroupBooking, SettingGroup.calendar => l10n.settingGroupCalendar,
       SettingGroup.billing => l10n.settingGroupBilling,
       SettingGroup.directory => l10n.settingGroupDirectory,
       SettingGroup.presence => l10n.settingGroupPresence,

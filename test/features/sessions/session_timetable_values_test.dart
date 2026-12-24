@@ -19,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
@@ -77,7 +78,7 @@ Future<(InMemorySessionTimetable, String, String)> _pump(WidgetTester tester) as
   await tester.pumpAndSettle();
   unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push('/sessions/timetable'));
   await tester.pumpAndSettle();
-  await _tap(tester, _key('session-timetable-add'));
+  await pressBoardTool(tester, 'new');
   return (timetable, yoga, pilates);
 }
 

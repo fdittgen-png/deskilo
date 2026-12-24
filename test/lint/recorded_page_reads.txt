@@ -1,5 +1,4 @@
 # Names a page takes past the seam of recording mode, per file (recorded_page_reads_test.dart). The numbers only fall.
-2 lib/app/desk_calendar/desk_calendar_body.dart
 1 lib/app/desk_members/member_change_task.dart
 1 lib/app/desk_members/member_record.dart
 1 lib/app/desk_members/member_roles_task.dart
@@ -11,8 +10,6 @@
 1 lib/app/overview_today/today_bookings_card.dart
 1 lib/app/space_rental/rented_from_others.dart
 1 lib/app/till_wiring.dart
-1 lib/features/calendar/presentation/screens/calendar_hub_screen.dart
-1 lib/features/calendar/presentation/screens/calendar_screen.dart
 1 lib/features/calendar/presentation/widgets/access_sheet.dart
 2 lib/features/calendar/presentation/widgets/day_timeline.dart
 1 lib/features/directory/presentation/messenger/inbox_message_matches.dart

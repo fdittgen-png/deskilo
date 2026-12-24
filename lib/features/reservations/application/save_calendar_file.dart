@@ -16,11 +16,11 @@
 //     answers for (revoked membership, wrong workspace) and one that
 //     never existed are all refused the same way, so a refusal does not
 //     say which.
-//   - what the file says: the snapshot, built from the reservation the
+//   - what the file says: the event, built from the reservation the
 //     repository returns NOW — never from the row the sheet was opened
 //     with, which may be minutes old.
 //   - whether the preview is still true at save time: the booking is
-//     read again and compared with the previewed snapshot; a retime or
+//     read again and compared with the previewed event; a retime or
 //     a cancellation in between hands back a FRESH preview to look at
 //     instead of a stale file.
 //
@@ -33,6 +33,9 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:schedule_board_core/schedule_board_core.dart';
+
+import '../../../core/calendar/calendar_uid.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/reservation.dart';
@@ -52,13 +55,13 @@ typedef CalendarFileWriter = Future<String?> Function({
 final class CalendarFilePreview {
   const CalendarFilePreview({
     required this.reservationId,
-    required this.snapshot,
+    required this.event,
     required this.fileName,
     required this.text,
   });
 
   final String reservationId;
-  final CalendarSnapshot snapshot;
+  final ICalEvent event;
   final String fileName;
 
   /// The file's text; its UTF-8 encoding is what gets written.
@@ -184,7 +187,7 @@ class CalendarFiles {
       return const CalendarSaveRefused(CalendarFileRefusal.notYours);
     }
     final fresh = await _previewOf(reservation);
-    if (!fresh.snapshot.sameBookingAs(preview.snapshot)) {
+    if (fresh.event != preview.event) {
       return CalendarFileStale(fresh);
     }
     final handle = await _write(bytes: preview.bytes, fileName: preview.fileName);
@@ -194,27 +197,17 @@ class CalendarFiles {
 
   Future<CalendarFilePreview> _previewOf(Reservation reservation) async {
     final names = await _targetNames();
-    final snapshot = calendarSnapshotOf(
+    final event = calendarEventOf(
       reservation,
       installation: _installation,
       spaceName: reservation.spaceNameFrom(names),
       workspaceName: await _workspaceName(),
-      now: _clock.now(),
     );
     return CalendarFilePreview(
       reservationId: reservation.id,
-      snapshot: snapshot,
-      fileName: _calendarFileNameFor(snapshot),
-      text: serializeCalendarFile(snapshot),
+      event: event,
+      fileName: calendarFileName(event.start, event.uid),
+      text: writeICalendar([event], productId: calendarProductId, stamp: _clock.now()),
     );
   }
-}
-
-/// `deskilo-20260329-1a2b3c4d.ics`: the start date and the first eight
-/// hex digits of the UID. Nothing in the name says whose booking it is
-/// or where it was booked — the name travels further than the file.
-String _calendarFileNameFor(CalendarSnapshot snapshot) {
-  final date = formatCalendarInstant(snapshot.startUtc).substring(0, 8);
-  final tag = snapshot.uid.substring(0, 8);
-  return 'deskilo-$date-$tag.ics';
 }

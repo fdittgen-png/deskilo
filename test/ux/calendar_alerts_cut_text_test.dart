@@ -2,7 +2,7 @@
 //
 // #4055 — in the Alerts view a decision's sentence wraps, never cut: the
 // cut-text guard walks the Demo's own decisions at 320 and 390 px wide,
-// with text at 1.0 and 1.3, the Alerts opened from the one "Decisions" row.
+// with text at 1.0 and 1.3, the Alerts opened from their tab.
 import 'package:deskilo/app/router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,8 +29,7 @@ void main() {
             .read(routerProvider)
             .go('/calendar');
         await _settle(tester);
-        final entry = find.byKey(const ValueKey('calendar-decisions-entry'));
-        expect(entry, findsOneWidget, reason: 'the Demo has decisions');
+        final entry = find.byKey(const ValueKey('calendar-tab-alerts'));
         await tester.ensureVisible(entry);
         await tester.tap(entry);
         await _settle(tester);

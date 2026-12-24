@@ -43,7 +43,7 @@
   "@helpHintPlanTopic": {
     "description": "Shown as a text in help tips (core)."
   },
-  "helpHintCalendar": "Pick a day or a range: everything dated that you may see, in one list, each row opening its source.",
+  "helpHintCalendar": "Your dates in this business. Tap one to open it, drag a booking to move it, and choose a day, a week or a month at the top.",
   "helpHintCalendarTopic": "Calendar",
   "@helpHintCalendarTopic": {
     "description": "Shown as a text in help tips (core)."

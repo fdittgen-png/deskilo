@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_event_repository.dart';
-import '../../helpers/screens/reservation_detail_sheet.dart' show pumpCalendarApp, reservationAt;
+import '../../helpers/screens/reservation_detail_sheet.dart';
 import '../../helpers/test_clock.dart';
 
 void main() {
@@ -28,19 +28,11 @@ void main() {
     ).copyWith(status: status ?? ReservationStatus.reserved);
   }
 
-  Future<void> openSheet(WidgetTester tester, DateTime start) async {
-    // Select yesterday in the month grid, then open the reservation.
-    await tester.tap(find.text('${start.day}'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.textContaining('09:00'));
-    await tester.pumpAndSettle();
-  }
-
   testWidgets('#4814 an owner, who decides such requests, cancels a started booking of their own directly',
       (tester) async {
     final reservation = pastReservation();
     await pumpCalendarApp(tester, seed: [reservation]);
-    await openSheet(tester, reservation.startsAt);
+    await openFromCalendar(tester, reservation);
     expect(find.byKey(const ValueKey('reservation-delete-request')), findsNothing,
         reason: 'a request to themself would reach nobody');
     expect(find.byKey(const ValueKey('reservation-edit')), findsNothing, reason: 'a started booking is not edited');
@@ -55,7 +47,7 @@ void main() {
       'reason (#492)', (tester) async {
     final reservation = pastReservation();
     await pumpCalendarApp(tester, decides: false, seed: [reservation]);
-    await openSheet(tester, reservation.startsAt);
+    await openFromCalendar(tester, reservation);
 
     // The direct actions are gone; the REQUEST wording is there.
     expect(find.byKey(const ValueKey('reservation-cancel')), findsNothing);
@@ -87,7 +79,7 @@ void main() {
     final reservation =
         pastReservation(status: ReservationStatus.checkedIn);
     await pumpCalendarApp(tester, decides: false, seed: [reservation]);
-    await openSheet(tester, reservation.startsAt);
+    await openFromCalendar(tester, reservation);
 
     expect(find.byKey(const ValueKey('reservation-cancel')), findsNothing);
     expect(find.byKey(const ValueKey('reservation-delete-request')),
@@ -103,8 +95,7 @@ void main() {
       seatId: 'seat-4',
     );
     await pumpCalendarApp(tester, decides: false, seed: [reservation]);
-    await tester.tap(find.textContaining('23:00'));
-    await tester.pumpAndSettle();
+    await openFromCalendar(tester, reservation);
 
     expect(find.byKey(const ValueKey('reservation-cancel')),
         findsOneWidget);
@@ -135,7 +126,7 @@ void main() {
     await pumpCalendarApp(tester, decides: false, seed: [reservation], events: events);
 
     Future<void> request(String reason) async {
-      await openSheet(tester, reservation.startsAt);
+      await openFromCalendar(tester, reservation);
       final requestButton =
           find.byKey(const ValueKey('reservation-delete-request'));
       await tester.ensureVisible(requestButton);
@@ -179,7 +170,7 @@ void main() {
         .copyWith(id: 'res-2');
     await pumpCalendarApp(tester, seed: [past, upcoming]);
 
-    await openSheet(tester, upcoming.startsAt);
+    await openFromCalendar(tester, upcoming);
     expect(find.byKey(const ValueKey('reservation-edit')), findsOneWidget);
     expect(find.byKey(changePlace), findsOneWidget);
     expect(find.text('Change place'), findsOneWidget);
@@ -187,7 +178,7 @@ void main() {
     Navigator.of(tester.element(find.byKey(changePlace))).pop();
     await tester.pumpAndSettle();
 
-    await openSheet(tester, past.startsAt);
+    await openFromCalendar(tester, past);
     expect(find.byKey(const ValueKey('reservation-cancel')), findsOneWidget, reason: 'the owner still cancels it');
     expect(find.byKey(const ValueKey('reservation-edit')), findsNothing);
     expect(find.byKey(changePlace), findsNothing, reason: 'a past booking keeps its place');

@@ -50,6 +50,15 @@ DateTime? _zoneWall(DateTime instant, String? zone) {
   );
 }
 
+/// When [row] takes place on the clock of its business, where the reader of [format] has another; null where they agree or
+/// its zone is not known.
+String? classTimeThere(BuildContext context, AppFormat format, ClassListing row) {
+  final there = _zoneWall(row.start, row.timeZone), here = format.wall(row.start);
+  if (there == null || (there.day, there.hour, there.minute) == (here.day, here.hour, here.minute)) return null;
+  final words = classBookedWords(context, format, row);
+  return [words.when, ?words.zone].join('\n');
+}
+
 /// The confirmation of the booked [row]; [onCalendar] null offers no calendar file.
 class ClassBookedDialog extends StatelessWidget {
   const ClassBookedDialog({super.key, required this.row, required this.format, this.onCalendar});

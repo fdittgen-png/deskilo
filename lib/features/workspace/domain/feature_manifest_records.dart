@@ -22,4 +22,13 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     defaultOn: false,
     since: 1253,
   ),
+  // Since when somebody is employed, on what monthly terms and to which bank account, under the two pay rights. Off, the
+  // member's switch says only whether they are employed. Asked for.
+  WorkspaceFeature.employees: FeatureManifestEntry(
+    feature: WorkspaceFeature.employees,
+    surface: FeatureSurface.members,
+    tier: FeatureTier.platform,
+    defaultOn: false,
+    since: 1356,
+  ),
 };

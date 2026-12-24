@@ -9,6 +9,7 @@ import '../domain/party_roles_from_json.dart';
 import '../domain/session_notice_from_json.dart';
 import '../domain/sole_decision_from_json.dart';
 import '../domain/workspace_event.dart';
+import 'link_answer_line.dart';
 
 /// Where the row of [event] leads, or null when it leads nowhere: #4136 —
 /// the notice that a payment could not be checked opens the account of the
@@ -24,7 +25,8 @@ String? eventDestination(WorkspaceEvent event) =>
       // #4295 — the overdue count notice opens the cycle counts, where the open task is.
       (EventType.stockCountOverdue, _) => '/stock/cycle-counts',
       // #4168 — the link notice opens the links asked of this business.
-      (EventType.billingPartyLinkRequested || EventType.partyLinkRequested, _) => '/settings/customer-links',
+      (EventType.billingPartyLinkRequested || EventType.partyLinkRequested, _) =>
+        linkAnswerDestination(event) ?? '/settings/customer-links',
       // #3855 — the suppliers, where the link is seen and changed.
       (EventType.supplierPartyLink, _) => '/money/suppliers',
       // #4690 — the teachers first when one was left, else the suppliers.
