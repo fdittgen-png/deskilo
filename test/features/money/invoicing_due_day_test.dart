@@ -25,8 +25,8 @@ final _dayAfter = DateTime(2026, 11, 11);
 /// the app fills it in.
 Receivable _sold(DateTime today, {int open = 10000}) => Receivable(
   invoiceId: 'sold',
-  customerId: 'kalo',
-  customerName: 'SASU KaloA',
+  customerId: 'exemple',
+  customerName: 'SASU Exemple',
   number: '2026-0070',
   currency: 'EUR',
   totalMinor: 10000,
@@ -123,12 +123,12 @@ Future<void> _customer(
   await pumpApp(
     tester,
     CustomerPage(
-      customerId: 'kalo',
+      customerId: 'exemple',
       receivables: [invoice],
       today: today,
       mode: ReminderMode.byHand,
       statement: customerStatementOfPage(
-        customerId: 'kalo',
+        customerId: 'exemple',
         asOf: today,
         receivables: [invoice],
         unassigned: const [],

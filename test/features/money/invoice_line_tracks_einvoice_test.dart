@@ -19,11 +19,11 @@ const _seller = InvoiceParty(
   legalId: '10825191900016',
 );
 const _buyer = InvoiceParty(
-  name: 'SASU KaloA',
-  company: 'SASU KaloA',
-  street: '209 rue Jean Bart',
-  city: 'Labège',
-  postalCode: '31670',
+  name: 'SASU Exemple',
+  company: 'SASU Exemple',
+  street: '12 rue des Exemples',
+  city: 'Béziers',
+  postalCode: '34500',
   country: 'FR',
 );
 
@@ -74,7 +74,7 @@ Invoice _invoice(List<InvoiceLine> lines, {int total = 1080, Map<String, List<Li
   lines: lines,
   totalCents: total,
   currency: 'EUR',
-  memberName: 'SASU KaloA',
+  memberName: 'SASU Exemple',
   memberAddress: '',
   workspaceName: 'COWORKONTI',
   workspaceAddress: '',
