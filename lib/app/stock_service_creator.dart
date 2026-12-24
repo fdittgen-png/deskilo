@@ -55,7 +55,8 @@ class MoneyStockServiceCreator implements StockServiceCreator {
 
   @override
   Future<void> change(String itemId, StockServiceChange change) async {
-    final service = await _service(itemId);
+    // a new description is sent with the other words of the service beside it: those must be the ones of now
+    final service = await _service(itemId, again: change.description != null);
     if (service == null) throw StateError('the service of the item is not there');
     await _ref.read(saveServiceProvider).changeGoods(
       service,
@@ -66,7 +67,11 @@ class MoneyStockServiceCreator implements StockServiceCreator {
     );
   }
 
-  /// The service [itemId] is, as last read.
-  Future<ServiceItem?> _service(String itemId) async =>
-      (await _ref.read(allServicesProvider.future)).where((s) => s.id == itemId).firstOrNull;
+  /// The service [itemId] is, as last read. The list is read anew when [again] is asked, and when the item is not in
+  /// it: one made a moment ago cannot be.
+  Future<ServiceItem?> _service(String itemId, {bool again = false}) async {
+    ServiceItem? of(List<ServiceItem> services) => services.where((s) => s.id == itemId).firstOrNull;
+    final known = again ? null : of(await _ref.read(allServicesProvider.future));
+    return known ?? of(await _ref.refresh(allServicesProvider.future));
+  }
 }
