@@ -5565,6 +5565,9 @@ Die Kundenakte eines Kunden hält Notizen zu ihm für einen Zweck fest, und die 
 - Eine Berichtigung überschreibt nie: jede Fassung bleibt. Hat jemand die Notiz geändert, seit Sie sie geöffnet haben, erfahren Sie es und öffnen sie neu.
 - Jedes Öffnen einer Akte wird festgehalten. Eine Seite, die Sie nicht öffnen dürfen, sagt nur, dass sie Ihnen verschlossen ist.
 - Eine Einwilligung gilt für die Fassung des Dokuments, die sie nennt; eine neue Fassung wird neu erfragt. Ein Widerruf ist eine neue Entscheidung, die früheren bleiben.
+- **Wer die Akte dieses Kunden gelesen hat** öffnet eine Liste: wer etwas geöffnet hat, wann, aus welchem Grund, was geöffnet wurde und wie viele Notizfassungen, das Neueste zuerst; tippen Sie auf eine Zeile, um zu sehen, was diese Person gelesen hat. Nur Personen mit dem Recht **Zugriffe auf Kundenakten einsehen** sehen sie: der Inhaber und wem er es auf der Rollenseite gibt. Die Liste sagt nie, was in einer Akte steht, und öffnet keine.
+- Die Aktenverwaltung kann die **Akte für den Kunden exportieren**, zum Beispiel wenn der Kunde darum bittet. Geben Sie den Grund an: Er wird aufbewahrt, und der Kunde kann ihn im Export seiner eigenen Daten lesen. Die Datei (JSON) enthält die Akten, jede Fassung der Notizen, die Einwilligungen und die Zuweisungen. Sie lässt weg und sagt es auch: ob das Unternehmen eine Akte länger aufbewahren muss und wer sie gelesen hat. Jeder Export steht in der Liste, wer gelesen hat.
+- Eine exportierte, gedruckte oder weitergegebene Datei liegt außerhalb von DesKilo: Was hier später geändert oder entfernt wird, ändert diese Kopien nicht.
 
 <!-- anchor: user.sessions.roster -->
 ### Teilnehmerliste

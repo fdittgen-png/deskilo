@@ -70,13 +70,30 @@ Map<String, bool> _practiceFlags() {
       country: demoPracticeCountry,
     ).flags,
     WorkspaceFeature.workspaceOverview.dbKey: true,
+    WorkspaceFeature.clientRecords.dbKey: true,
+  };
+}
+
+/// What each role may do in the practice: the everyday rights, and for its practitioner, who is an administrator here,
+/// the client records too. Who read them, and their export, stay with the owner.
+Map<String, Object?> _practiceRights() {
+  final Map<String, Object?> everyday = everydayMatrix();
+  final adviser = PermissionRole.admin.name;
+  return {
+    ...everyday,
+    adviser: [
+      ...?everyday[adviser] as List<Object?>?,
+      WorkspacePermission.readClientRecords.wireName,
+      WorkspacePermission.writeClientRecords.wireName,
+      WorkspacePermission.recordClientConsent.wireName,
+    ],
   };
 }
 
 /// The practice as its owner set it up: German, in euros, registered for VAT.
 Workspace demoPracticeSpace() => Workspace(
   id: demoPracticeSpaceId,
-  rolePermissions: everydayMatrix(),
+  rolePermissions: _practiceRights(),
   name: demoPracticeName,
   countryCode: demoPracticeCountry,
   currencyCode: 'EUR',
@@ -103,7 +120,7 @@ Workspace demoPracticeSpace() => Workspace(
 /// The practice's clients, people of the city.
 const _clients = 4;
 
-/// Ada owns the practice; four city clients and Bruno receive its invoices.
+/// Ada owns the practice and Chiara advises there; four city clients and Bruno receive its invoices.
 /// Bruno also belongs to the coworking organisation. A persona switch moves
 /// the "mine" pointer; the city clients keep their original invoice order.
 void seedPracticePeople(FakeWorkspaceRepository space) {
@@ -149,6 +166,19 @@ void seedPracticePeople(FakeWorkspaceRepository space) {
   ));
   space.memberNames[customer.memberId] = customer.name;
   space.memberEmails[customer.memberId] = customer.email;
+  // the practitioner: the one person of the practice who advises beside the owner
+  final practitioner = DemoPersona.admin.person;
+  space.otherMembers.add(Member(
+    id: practitioner.memberId,
+    workspaceId: demoPracticeSpaceId,
+    userId: practitioner.userId,
+    isAdmin: true,
+    isOwner: false,
+    status: MemberStatus.active,
+    subscriptionPct: 0,
+  ));
+  space.memberNames[practitioner.memberId] = practitioner.name;
+  space.memberEmails[practitioner.memberId] = practitioner.email;
 }
 
 /// Publish the two timed consultations from the practice's existing catalogue.

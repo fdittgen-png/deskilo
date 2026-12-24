@@ -10684,6 +10684,52 @@ class AppLocalizationsEn extends AppLocalizations {
       'Someone changed this since you opened it. Open it again to see their change.';
 
   @override
+  String get clientRecordExportKept =>
+      'The reason is kept with the export, and the client can read it in the export of their own data.';
+
+  @override
+  String get clientRecordExportNotDelivered =>
+      'The file was not saved or handed over. Export again to get it: it stays one export.';
+
+  @override
+  String get clientRecordExportNotReached =>
+      'No file was made: the answer did not come. Export again: it stays one export.';
+
+  @override
+  String get clientRecordExportOpen => 'Export the record for the client';
+
+  @override
+  String get clientRecordExportReason => 'Reason';
+
+  @override
+  String get clientRecordExportReasonRequired =>
+      'Say why, in at most 500 characters.';
+
+  @override
+  String get clientRecordGroundAdministrator => 'as record administrator';
+
+  @override
+  String get clientRecordGroundAppointmentUpcoming => 'an appointment to come';
+
+  @override
+  String get clientRecordGroundAppointmentWindow => 'a past appointment';
+
+  @override
+  String get clientRecordGroundAssignment => 'assigned to the client';
+
+  @override
+  String get clientRecordGroundAuthor => 'as the author';
+
+  @override
+  String get clientRecordGroundConsentStaff => 'records consents';
+
+  @override
+  String get clientRecordGroundSubject => 'the client themself';
+
+  @override
+  String get clientRecordGroundUnknown => 'another ground';
+
+  @override
   String get clientRecordNotReached =>
       'Not saved: the answer did not come. Save again: it is never recorded twice.';
 
@@ -10712,6 +10758,56 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get clientRecordPurposeRequired =>
       'Say what it is for, in at most 200 characters.';
+
+  @override
+  String get clientRecordReadKindConsents => 'Opened the consents';
+
+  @override
+  String get clientRecordReadKindExport => 'Exported the record for the client';
+
+  @override
+  String get clientRecordReadKindRecord => 'Opened a record';
+
+  @override
+  String get clientRecordReadKindRecords => 'Opened the list of records';
+
+  @override
+  String get clientRecordReadKindUnknown => 'Another kind of read';
+
+  @override
+  String clientRecordReadRevisions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count note revisions',
+      one: '1 note revision',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clientRecordReaderErased => 'A person whose account was erased';
+
+  @override
+  String get clientRecordReadsClientUnnamed => 'A client';
+
+  @override
+  String get clientRecordReadsHint =>
+      'People, times and grounds; never what a record says.';
+
+  @override
+  String get clientRecordReadsMore => 'Show earlier reads';
+
+  @override
+  String get clientRecordReadsNone => 'Nobody has read anything yet.';
+
+  @override
+  String clientRecordReadsOfReader(String name) {
+    return 'What $name read';
+  }
+
+  @override
+  String get clientRecordReadsOpen => 'Who read this client\'s record';
 
   @override
   String get clientRecordReviewNeeded => 'Kept under no policy: to review';

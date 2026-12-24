@@ -11,6 +11,7 @@ import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_dialogs.dart';
+import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
@@ -131,7 +132,8 @@ const billRates = [
   VatRate(id: 'r-10', label: 'Reduced', percent: 10),
 ];
 
-/// Shows [body] in a window of [size], with text at [scale], over [purchases] and [orders], on 23 December 2026.
+/// Shows [body] in a window of [size], with text at [scale], over [purchases] and [orders], on 23 December 2026, in a business
+/// whose own currency is the euro.
 Future<void> pumpBill(
   WidgetTester tester,
   Widget body, {
@@ -160,6 +162,7 @@ Future<void> pumpBill(
         supplierTermsProvider.overrideWith((ref, key) async => const SupplierTerms(paymentTermDays: 30)),
         paymentTermProfilesProvider.overrideWith((ref, ws) async => const []),
         vatRatesProvider.overrideWith((ref) async => billRates),
+        spaceCurrencyProvider.overrideWithValue('EUR'),
         ...overrides,
       ],
       child: MaterialApp(

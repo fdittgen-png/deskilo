@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/client_consent.dart';
 import '../domain/client_record.dart';
+import '../domain/client_record_reads.dart';
 import '../domain/client_record_repository.dart';
 
 class SupabaseClientRecordRepository implements ClientRecordRepository {
@@ -89,4 +90,26 @@ class SupabaseClientRecordRepository implements ClientRecordRepository {
     'p_expected_version': expectedVersion,
     'p_evidence': draft.evidence,
   })).integer('version');
+
+  @override
+  Future<ClientRecordReadsPage> reads(String workspaceId, ClientRecordReadsBy by, String id, {Object? after}) async =>
+      ClientRecordReadsPage.fromJson(await _client.rpc<Object?>('client_record_reads_v1', params: {
+        'p_workspace_id': workspaceId,
+        'p_member_id': by == ClientRecordReadsBy.client ? id : null,
+        'p_reader_member_id': by == ClientRecordReadsBy.reader ? id : null,
+        'p_after': after,
+      }));
+
+  @override
+  Future<ClientRecordExport> export(
+    String workspaceId, {
+    required String memberId,
+    required String reason,
+    required String requestId,
+  }) async => ClientRecordExport.fromJson(await _client.rpc<Object?>('client_record_export_v1', params: {
+    'p_workspace_id': workspaceId,
+    'p_request_id': requestId,
+    'p_member_id': memberId,
+    'p_reason': reason,
+  }));
 }

@@ -10769,6 +10769,53 @@ class AppLocalizationsIt extends AppLocalizations {
       'Qualcuno l’ha cambiato da quando l’ha aperto. Lo riapra per vedere la modifica.';
 
   @override
+  String get clientRecordExportKept =>
+      'Il motivo è conservato con l’esportazione, e il cliente può leggerlo nell’esportazione dei propri dati.';
+
+  @override
+  String get clientRecordExportNotDelivered =>
+      'Il file non è stato salvato né consegnato. Esporti di nuovo per ottenerlo: resta una sola esportazione.';
+
+  @override
+  String get clientRecordExportNotReached =>
+      'Nessun file creato: la risposta non è arrivata. Esporti di nuovo: resta una sola esportazione.';
+
+  @override
+  String get clientRecordExportOpen => 'Esporta la scheda per il cliente';
+
+  @override
+  String get clientRecordExportReason => 'Motivo';
+
+  @override
+  String get clientRecordExportReasonRequired =>
+      'Indichi il motivo, in al massimo 500 caratteri.';
+
+  @override
+  String get clientRecordGroundAdministrator =>
+      'come amministrazione delle schede';
+
+  @override
+  String get clientRecordGroundAppointmentUpcoming => 'un appuntamento futuro';
+
+  @override
+  String get clientRecordGroundAppointmentWindow => 'un appuntamento passato';
+
+  @override
+  String get clientRecordGroundAssignment => 'assegnato al cliente';
+
+  @override
+  String get clientRecordGroundAuthor => 'come autore';
+
+  @override
+  String get clientRecordGroundConsentStaff => 'registra i consensi';
+
+  @override
+  String get clientRecordGroundSubject => 'il cliente stesso';
+
+  @override
+  String get clientRecordGroundUnknown => 'un altro motivo';
+
+  @override
   String get clientRecordNotReached =>
       'Non salvato: la risposta non è arrivata. Salvi di nuovo: non viene mai registrato due volte.';
 
@@ -10797,6 +10844,59 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get clientRecordPurposeRequired =>
       'Dica a cosa serve, in al massimo 200 caratteri.';
+
+  @override
+  String get clientRecordReadKindConsents => 'Ha aperto i consensi';
+
+  @override
+  String get clientRecordReadKindExport =>
+      'Ha esportato la scheda per il cliente';
+
+  @override
+  String get clientRecordReadKindRecord => 'Ha aperto una scheda';
+
+  @override
+  String get clientRecordReadKindRecords => 'Ha aperto l’elenco delle schede';
+
+  @override
+  String get clientRecordReadKindUnknown => 'Un altro tipo di lettura';
+
+  @override
+  String clientRecordReadRevisions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versioni di note',
+      one: '1 versione di nota',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clientRecordReaderErased =>
+      'Una persona il cui account è stato cancellato';
+
+  @override
+  String get clientRecordReadsClientUnnamed => 'Un cliente';
+
+  @override
+  String get clientRecordReadsHint =>
+      'Persone, date e motivi; mai ciò che dice una scheda.';
+
+  @override
+  String get clientRecordReadsMore => 'Mostra letture precedenti';
+
+  @override
+  String get clientRecordReadsNone => 'Nessuno ha ancora letto nulla.';
+
+  @override
+  String clientRecordReadsOfReader(String name) {
+    return 'Che cosa ha letto $name';
+  }
+
+  @override
+  String get clientRecordReadsOpen =>
+      'Chi ha letto la scheda di questo cliente';
 
   @override
   String get clientRecordReviewNeeded =>
