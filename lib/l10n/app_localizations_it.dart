@@ -20185,6 +20185,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featurePrivacyRecordsTitle => 'Registri della privacy';
 
   @override
+  String get featureProjectScheduleDesc =>
+      'Pianifichi le attività di un progetto e che cosa dipende da che cosa. Il diagramma mostra le tappe, la fine e il percorso che la determina.';
+
+  @override
+  String get featureProjectScheduleTitle => 'Pianificazione dei progetti';
+
+  @override
   String get featurePromotionsDesc =>
       'Un articolo può avere un prezzo promozionale con una data di inizio e di fine. Finché la data dell’attività è compresa tra le due, la cassa, una riga di preventivo o di fattura e l’etichetta del prezzo applicano il prezzo promozionale; uno scontrino o una fattura mantiene il prezzo addebitato.';
 
@@ -40422,6 +40429,57 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profilesTitle => 'Profili';
 
   @override
+  String get projectScheduleChangeTask => 'Modifica attività';
+
+  @override
+  String get projectScheduleDaysProblem =>
+      'Inserisca un numero intero da 0 a 2000.';
+
+  @override
+  String get projectScheduleDoneProblem =>
+      'Indichi entrambi i giorni, la fine non prima dell\'inizio.';
+
+  @override
+  String get projectScheduleFieldAfter => 'Inizia dopo';
+
+  @override
+  String get projectScheduleFieldDays => 'Giorni lavorativi';
+
+  @override
+  String get projectScheduleFieldDaysHelp => '0 ne fa una tappa.';
+
+  @override
+  String get projectScheduleFieldDoneFrom => 'Iniziata davvero il';
+
+  @override
+  String get projectScheduleFieldDoneTo => 'Finita davvero il';
+
+  @override
+  String get projectScheduleFieldNotBefore => 'Non prima del';
+
+  @override
+  String get projectScheduleFieldPhase => 'Fase';
+
+  @override
+  String get projectScheduleFieldPromised => 'Promesso per il';
+
+  @override
+  String get projectScheduleFieldTitle => 'Che cosa c\'è da fare';
+
+  @override
+  String get projectScheduleNewTask => 'Nuova attività';
+
+  @override
+  String get projectScheduleNone =>
+      'Ancora nessuna attività. Con le prime vedrà quando il progetto può finire.';
+
+  @override
+  String get projectScheduleRemove => 'Rimuovi attività';
+
+  @override
+  String get projectScheduleTitle => 'Pianificazione';
+
+  @override
   String projectsAddKind(String kind) {
     return '+ $kind';
   }
@@ -48573,6 +48631,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get searchWordsFunctionPaymentReminders =>
       'scaduto, non pagato, insoluto';
+
+  @override
+  String get searchWordsFunctionProjectSchedule =>
+      'gantt, cronoprogramma, scadenza, calendario';
 
   @override
   String get searchWordsFunctionPromotions => 'saldi, offerta speciale, sconto';

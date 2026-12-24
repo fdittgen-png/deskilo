@@ -158,6 +158,11 @@ const _mirrors = <Mirror>[
   Mirror('TextLimits.workspaceSymbol (0397)', _text, 'workspaceSymbol', r'\[\[:alnum:\]\]\{1,(\d+)\}\$', migration: '0397'),
   Mirror('TextLimits.organisationName (0775)', _text, 'organisationName', r"length\(btrim\(coalesce\(p_name, ''\)\)\) not between 1 and (\d+)", migration: '0775'),
   Mirror('TextLimits.allocationRuleBasis (0531)', _text, 'allocationRuleBasis', r'basis text not null check \(char_length\(btrim\(basis\)\) between 1 and (\d+)\)', migration: '0531'),
+  // the widths of a project's task, as its form counts them and its table refuses them
+  Mirror('TextLimits.projectTaskTitle (project_tasks.title)', _text, 'projectTaskTitle',
+      r'title text not null check\(length\(trim\(title\)\) between 1 and (\d+)\)'),
+  Mirror('TextLimits.projectTaskPhase (project_tasks.phase)', _text, 'projectTaskPhase',
+      r"phase text not null default '' check\(length\(phase\)<=(\d+)\)"),
   Mirror('BiSavedView.maxName (0588)', 'lib/features/workspace/domain/bi_saved_view.dart', 'maxName',
       r'char_length\(btrim\(p_name\)\) not between 1 and (\d+)', migration: '0588'),
   // A notice of withdrawal: the person's own words, and the note the business sends with its answer.

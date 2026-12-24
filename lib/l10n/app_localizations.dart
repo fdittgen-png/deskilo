@@ -31195,6 +31195,18 @@ abstract class AppLocalizations {
   /// **'Privacy records'**
   String get featurePrivacyRecordsTitle;
 
+  /// calendar: description of the feature that plans a project's tasks and shows its critical path
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.'**
+  String get featureProjectScheduleDesc;
+
+  /// calendar: name of the feature that plans a project's tasks and shows its critical path
+  ///
+  /// In en, this message translates to:
+  /// **'Project schedule'**
+  String get featureProjectScheduleTitle;
+
   /// #4681 promotional prices: featurePromotionsDesc
   ///
   /// In en, this message translates to:
@@ -62075,6 +62087,102 @@ abstract class AppLocalizations {
   /// **'Profiles'**
   String get profilesTitle;
 
+  /// calendar: title of the form of a task of a project schedule
+  ///
+  /// In en, this message translates to:
+  /// **'Change task'**
+  String get projectScheduleChangeTask;
+
+  /// calendar: problem under the field of the working days of a task
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 0 to 2000.'**
+  String get projectScheduleDaysProblem;
+
+  /// calendar: problem under the days a finished task really took
+  ///
+  /// In en, this message translates to:
+  /// **'Give both days, the end not before the beginning.'**
+  String get projectScheduleDoneProblem;
+
+  /// calendar: field: the task that has to end before this one starts
+  ///
+  /// In en, this message translates to:
+  /// **'Starts after'**
+  String get projectScheduleFieldAfter;
+
+  /// calendar: field: how many working days a task takes
+  ///
+  /// In en, this message translates to:
+  /// **'Working days'**
+  String get projectScheduleFieldDays;
+
+  /// calendar: help under the field of the working days of a task
+  ///
+  /// In en, this message translates to:
+  /// **'0 makes it a milestone.'**
+  String get projectScheduleFieldDaysHelp;
+
+  /// calendar: field: the day a finished task really began
+  ///
+  /// In en, this message translates to:
+  /// **'Really began on'**
+  String get projectScheduleFieldDoneFrom;
+
+  /// calendar: field: the day a finished task really ended
+  ///
+  /// In en, this message translates to:
+  /// **'Really ended on'**
+  String get projectScheduleFieldDoneTo;
+
+  /// calendar: field: the first day a task may start on
+  ///
+  /// In en, this message translates to:
+  /// **'Not before'**
+  String get projectScheduleFieldNotBefore;
+
+  /// calendar: field: the heading a task of a project stands under
+  ///
+  /// In en, this message translates to:
+  /// **'Phase'**
+  String get projectScheduleFieldPhase;
+
+  /// calendar: field: the day a milestone was promised to the customer for
+  ///
+  /// In en, this message translates to:
+  /// **'Promised for'**
+  String get projectScheduleFieldPromised;
+
+  /// calendar: field: the name of a task of a project schedule
+  ///
+  /// In en, this message translates to:
+  /// **'What is to be done'**
+  String get projectScheduleFieldTitle;
+
+  /// calendar: button and title: adds a task to a project schedule
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get projectScheduleNewTask;
+
+  /// calendar: said on the page of a project schedule without a task
+  ///
+  /// In en, this message translates to:
+  /// **'No task yet. With the first ones you see when the project can end.'**
+  String get projectScheduleNone;
+
+  /// calendar: button in the form of a task: takes it out of the schedule. It can be undone
+  ///
+  /// In en, this message translates to:
+  /// **'Remove task'**
+  String get projectScheduleRemove;
+
+  /// calendar: title and button of the page with the tasks of a project on their days
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get projectScheduleTitle;
+
   /// Chip that adds an entry of a kind (time, sale, purchase, partner) to the open project.
   ///
   /// In en, this message translates to:
@@ -74432,6 +74540,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'unpaid, overdue, chase'**
   String get searchWordsFunctionPaymentReminders;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Project schedule"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'gantt, timeline, deadline, to-do list'**
+  String get searchWordsFunctionProjectSchedule;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Promotional prices"; words a person would type, not a translation
   ///

@@ -578,6 +578,10 @@ public.profiles.profiles_select
 public.profiles.profiles_update
 public.project_entries.mcp_delegated_deny
 public.project_entries.project_entries_select
+public.project_task_links.mcp_delegated_deny
+public.project_task_links.project_task_links_select
+public.project_tasks.mcp_delegated_deny
+public.project_tasks.project_tasks_select
 public.provenance_envelopes.mcp_delegated_deny
 public.provenance_envelopes.provenance_envelopes_select
 public.provider_payouts.mcp_delegated_deny

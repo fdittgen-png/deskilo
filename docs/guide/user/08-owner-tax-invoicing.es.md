@@ -1090,6 +1090,29 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Véase también:** [Emitir una factura](help:user.invoicing.new-invoice)
 
+<!-- anchor: user.invoicing.project-schedule -->
+### Planificar un proyecto
+
+**Público:** Propietario · Administrador/a de facturación
+
+Usted quiere saber cuándo puede terminar un proyecto y qué tarea lo decide. La planificación dibuja las tareas, qué depende de qué y los hitos.
+
+**Pasos**
+
+1. Abra un proyecto y toque **Planificación**.
+2. Toque **Nueva tarea**. Diga **Qué hay que hacer** y cuántos **Días laborables** lleva; 0 la convierte en un hito. En **Empieza después de**, elija las tareas a las que espera.
+3. Lea encima del diagrama cuándo termina el proyecto. Una tarea marcada con **Determina la fecha final** mueve el final con cada día que dura de más; las demás muestran sus **Días de margen**.
+4. Arrastre una tarea a otro día, tire de su final o arrástrela sobre otra tarea para que empiece después de ella. Todo lo que la espera la sigue mientras usted la sostiene. **Deshacer** revierte el cambio.
+
+**Conviene saber**
+
+- El trabajo se planifica en los días en que su empresa está abierta. **No antes del** evita que una tarea empiece demasiado pronto.
+- Un hito puede llevar el día que usted prometió: **Prometido para el**. Si se retrasa, el diagrama sigue mostrando ese día. El **Fin** del proyecto es su **Fecha límite** en el diagrama.
+- Cuando una tarea está hecha, introduzca **Empezó realmente el** y **Terminó realmente el**: lo que la espera se planifica desde esos días.
+- La planificación existe en cuanto **Planificación de proyectos** está activada, en [Funciones](app:/features). **Guardar como archivo de calendario** entrega sus días a Outlook, Calendario de Apple o Google Calendar.
+
+**Véase también:** [Llevar un proyecto de cliente](help:user.invoicing.projects) · [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views)
+
 <!-- anchor: user.invoicing.open -->
 ### Seguir una factura
 

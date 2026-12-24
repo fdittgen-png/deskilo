@@ -138,6 +138,7 @@ Map<String, bool> _flags() {
       country: _country,
     ).flags,
     WorkspaceFeature.workspaceOverview.dbKey: true,
+    WorkspaceFeature.projectSchedule.dbKey: true,
   };
 }
 

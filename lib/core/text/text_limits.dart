@@ -262,4 +262,10 @@ abstract final class TextLimits {
 
   /// The basis of a cost allocation rule (cost_allocation_rules.basis).
   static const int allocationRuleBasis = 300;
+
+  /// What a task or a milestone of a project is called (project_tasks.title).
+  static const int projectTaskTitle = 120;
+
+  /// The phase of a project a task belongs to (project_tasks.phase).
+  static const int projectTaskPhase = 60;
 }

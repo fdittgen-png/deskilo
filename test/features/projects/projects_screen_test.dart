@@ -7,8 +7,10 @@
 // remove it, open its invoice or bill — the server's decision, a refusal said
 // instead of shown as done. A category kept from before that names no service
 // category is marked so.
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/ui/async_read_body.dart';
 import 'package:deskilo/features/projects/presentation/project_record_screen.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -274,5 +276,25 @@ void main() {
       await settle(tester);
       expect(find.text('bill-b-1'), findsOneWidget);
     });
+  }
+
+  for (final plans in [false, true]) {
+    testWidgets(
+      'an open project ${plans ? 'leads to its schedule' : 'has none where the business does not plan its projects'}',
+      (tester) async {
+        await pumpProjects(
+          tester,
+          FakeProjectDoor(),
+          at: '${Routes.moneyProjects}/p-1',
+          features: {WorkspaceFeature.standaloneInvoicing, if (plans) WorkspaceFeature.projectSchedule},
+        );
+        final way = find.byKey(const ValueKey('project-schedule'));
+        expect(way, plans ? findsOneWidget : findsNothing);
+        if (!plans) return;
+        await tester.tap(way);
+        await settle(tester);
+        expect(find.text('schedule-p-1'), findsOneWidget);
+      },
+    );
   }
 }

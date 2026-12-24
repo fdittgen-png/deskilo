@@ -395,6 +395,7 @@
   "user.invoicing.month": "Facturer le mois",
   "user.invoicing.new-invoice": "Émettre une facture",
   "user.invoicing.projects": "Mener un projet client",
+  "user.invoicing.project-schedule": "Planifier un projet",
   "user.invoicing.open": "Suivre une facture",
   "user.invoicing.reminders": "Partager les relances",
   "user.invoicing.payments": "Rapprocher un paiement reçu",
