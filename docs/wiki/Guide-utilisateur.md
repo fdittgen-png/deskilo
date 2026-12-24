@@ -3580,7 +3580,7 @@ Choisissez **Voir les dettes fournisseur** pour consulter ses factures et les mo
 
 Un fournisseur qui est aussi l'un de vos membres ou clients facturés (un enseignant qui vous vend des tapis, une entreprise que vous facturez et qui répare vos lampes) peut leur être lié comme la même personne : sur la fiche du fournisseur, choisissez **Lier à un membre ou un client** puis le membre ou le client ; celui qui porte le nom du fournisseur est proposé en premier. La fiche indique alors **Aussi membre** ou **Aussi client facturé**, et la fiche du membre ou du client **Aussi fournisseur**. Le lien ne déplace aucun argent : ce que vous devez au fournisseur et ce que la personne vous doit restent deux montants séparés. Lier et délier demandent les droits sur les achats et les clients facturés ; si quelqu'un a modifié le lien entre-temps, vous en êtes averti et le lien est affiché tel qu'il est maintenant.
 
-Un fournisseur ou un enseignant qui a sa propre entreprise dans l'application peut aussi être lié à cette entreprise, avec son accord : demandez-lui un code de liaison (son administrateur en crée un sous **Espace de coworking**, **Codes de liaison pour les fournisseurs**), puis, sur la fiche du fournisseur ou dans la fiche de l'enseignant, saisissez-le sous **Son entreprise** et choisissez **Demander à l’entreprise**. Un administrateur de cette entreprise confirme ou refuse sous **Liens clients demandés à cette entreprise**, dans **Enseignants et fournisseurs** ; une fois confirmé, la fiche indique **Lié à** et le nom de l'entreprise. Le lien dit qui est le fournisseur ou l'enseignant et n'accorde rien à aucune des deux parties ; chacune y met fin avec **Mettre fin au lien**. Demander requiert le droit de gérer les achats pour un fournisseur, et celui de gérer les prestations pour un enseignant.
+Un fournisseur ou un enseignant qui a sa propre entreprise sur DesKilo peut aussi être lié à cette entreprise, avec son accord. Sa fiche l’affiche alors sous **Entreprise liée** : voir [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée).
 
 Une fois le lien d'un enseignant avec son entreprise confirmé, vous pouvez aussi permettre à cette entreprise de lire les cours que l'enseignant a donnés chez vous, pour vous facturer : sur le lien de l'enseignant, activez **Partager les cours donnés et leurs heures avec …**. Elle lit, mois par mois, chaque cours donné (terminé et non annulé) avec son jour, ses horaires et sa prestation, et les heures en tout ; rien d'autre de votre entreprise : ni salle, ni participants, ni prix. Désactivez-le pour retirer le partage. Dans l'entreprise de l'enseignant, les cours apparaissent sur votre fiche de client facturé, sous **Cours donnés pour ce client**, dès que ce client est lié à votre entreprise.
 
@@ -3601,6 +3601,8 @@ Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **
 
 Un client peut aussi être l'un de vos fournisseurs. Si vous pouvez gérer les achats et les clients facturés, sa fiche demande **Ce client est-il aussi l'un de vos fournisseurs ?** : choisissez **Lier à un fournisseur** puis le fournisseur ; un fournisseur du nom du client est proposé en premier. La fiche indique alors **Aussi fournisseur** et ce que vous devez à ce fournisseur, une ligne par devise ; ce montant n'est jamais déduit de ce que le client vous doit. Choisissez la ligne pour ouvrir le fournisseur, et revenez en arrière pour retrouver le client. Seul qui peut ouvrir les fournisseurs voit cela.
 
+Un client qui utilise lui aussi DesKilo peut être lié à son entreprise : voir [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée).
+
 <!-- anchor: user.money.customers.access -->
 ### Accès par compte d'un client facturé
 
@@ -3615,25 +3617,29 @@ La liste montre chaque invitation comme invitée, en lecture, expirée ou termin
 **Voir aussi:** [Clients facturés](#clients-facturés)
 
 <!-- anchor: user.money.customers.link -->
-### Lier un client facturé à son entreprise
+### Travailler avec une entreprise liée
 
 **Public:** Administrateur·rice · Propriétaire
 
-Lorsqu'un client que vous facturez est une entreprise qui utilise aussi l'application, vous pouvez lui demander de confirmer que votre fiche client est cette entreprise. Un lien dit aux deux parties qui est qui et n'accorde rien à aucune : ce que le client lit de vos factures vient toujours de l'**Accès par compte**.
+Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utilise aussi DesKilo, vous pouvez lier les deux. Un lien dit qui est qui et ne donne à aucune des parties un droit dans l’entreprise de l’autre : ce qu’un client lit de vos factures vient toujours de l’**Accès par compte**.
 
 **Étapes**
 
-1. Demandez au client un code de liaison. Un administrateur de cette entreprise ouvre **Espace de coworking**, puis **Codes de liaison pour les fournisseurs**, choisit **Créer un code** et le copie avec **Copier le code**. Le code n'est affiché qu'à ce moment ; il sert une fois, pendant deux semaines.
-2. Ouvrez **Ventes et encaissements** puis **Clients facturés**, ouvrez le client et choisissez **Gérer** sous **Lien entreprise**. Il vous faut le droit de gérer les clients facturés.
-3. Saisissez ou collez le code et choisissez **Demander à l'entreprise**. Dès que l'entreprise confirme, le client affiche **Entreprise vérifiée**.
-4. Dans l'entreprise sollicitée, le propriétaire est averti dans sa boîte de réception. Un administrateur ouvre **Espace de coworking**, puis **Liens clients demandés à cette entreprise**, lit qui demande et pour quel client, et choisit **Confirmer** ou **Refuser**.
+1. Demandez à l’autre entreprise un code de liaison. Son administrateur ouvre **Espace de coworking**, puis **Codes de liaison pour les fournisseurs**, choisit **Créer un code** et le copie avec **Copier le code**. Le code n’est affiché qu’à ce moment ; il sert une fois, pendant deux semaines.
+2. Pour un client ou un fournisseur que vous avez déjà, choisissez **Gérer** sous **Entreprise liée**, saisissez le code et choisissez **Demander à l’entreprise**. Pour un enseignant, faites de même dans sa fiche.
+3. Si vous ne l’avez pas encore, commencez un nouveau client ou fournisseur, saisissez le code sous **Cette entreprise est-elle sur DesKilo ? Saisissez son code** et choisissez **Demander le lien**. La fiche est créée avec le seul nom ; les autres données suivent avec la confirmation.
+4. L’autre entreprise est prévenue dans sa boîte de réception. Son administrateur ouvre **Espace de coworking**, puis **Entreprises liées**, et choisit **Confirmer** ou **Refuser**. À la confirmation, il lui est demandé s’il vous ajoute à ses fournisseurs ou à ses clients : une nouvelle fiche, une fiche existante ou **Ne pas l’ajouter**. Une seule réponse lie alors les deux sens.
+5. Vous recevez la réponse. La fiche dit ensuite avec quelle entreprise elle est liée et depuis quand.
 
 **Bon à savoir**
 
-- Un code mal saisi, utilisé, expiré ou révoqué, et un code de votre propre entreprise, sont refusés avec les mêmes mots : un code ne dit jamais s'il a existé. Les espaces, les tirets et la casse des lettres ne comptent pas.
-- L'entreprise qui a créé un code liste ses codes sur le même écran, avec le jour où chacun cesse de servir, et révoque celui qu'elle ne veut plus voir utilisé avec **Révoquer**.
-- Choisir de nouveau **Demander à l'entreprise** après une réponse perdue ne demande qu'une fois. Après un refus, vous pouvez redemander : c'est une nouvelle demande.
-- Chaque partie met fin à un lien avec **Mettre fin au lien**. Rien n'est effacé : la demande et sa réponse restent enregistrées.
+- **Ses données.** Si la fiche dit autre chose que ce que l’entreprise déclare d’elle-même, elle affiche **Ses propres données sont différentes**, les deux côte à côte. **Utiliser les siennes** les enregistre dans votre fiche ; rien ne change tout seul. Une facture déjà émise garde ce qu’elle disait. Les coordonnées bancaires ne passent jamais par un lien : prenez-les sur la facture. Une nouvelle fiche créée en confirmant un lien porte ses données aussitôt si l’administrateur de l’autre entreprise a demandé le lien ; sinon, elle ne porte que le nom jusqu’à l’accord de cet administrateur.
+- **Écrire.** **Écrire** sur la fiche envoie un message à la personne qui a accepté le lien. Le menu d’une facture, d’une commande ou d’une facture fournisseur le propose aussi ; le message commence alors par le numéro du document.
+- **Affaires avec ce client.** La fiche d’un client affiche **Doit** (ce qui reste dû, avant les paiements pas encore rapprochés), **Commandes en cours** (brouillons et confirmées) et **Nouveau**, qui commence un devis, une commande ou une facture pour ce client.
+- **Ce que vous louez.** Si une entreprise vous a comme client lié, **Entreprises liées** affiche sous **Ce que vous louez aux entreprises liées** chaque place, l’horaire et le montant facturé. Il faut le droit de gérer les achats.
+- Demander requiert le droit de gérer les clients facturés pour un client, les achats pour un fournisseur et les prestations pour un enseignant.
+- Un code mal saisi, utilisé, expiré ou révoqué est refusé avec les mêmes mots. Redemander après une réponse perdue ne demande qu’une fois ; après un refus, utilisez un nouveau code.
+- Chaque partie met fin au lien avec **Mettre fin au lien**. Ses données, les messages depuis la fiche et la liste de ce qui est loué s’arrêtent alors. Vos fiches et vos documents restent.
 
 **Voir aussi:** [Clients facturés](#clients-facturés) · [Accès par compte d'un client facturé](#accès-par-compte-dun-client-facturé)
 
@@ -5327,7 +5333,7 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 - Seules les prestations proposées en séance peuvent être choisies : s'il n'y en a aucune, la fiche le dit.
 - La page publique ne montre un intervenant qu'une fois qu'il y a consenti lui-même ; changer le nom ou les lignes redemande son accord.
 - Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés.
-- Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Son entreprise** (pour le code, voir [Lier un client facturé à son entreprise](#lier-un-client-facturé-à-son-entreprise)).
+- Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Entreprise liée** (pour le code, voir [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Horaires et exceptions

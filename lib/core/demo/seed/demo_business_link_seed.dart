@@ -10,11 +10,13 @@ import '../data/fake_business_links.dart';
 import '../data/supplier_repository.dart';
 import '../demo_fixture.dart';
 import '../demo_space_ids.dart';
+import '../demo_space_rentals.dart' show demoLinkedRentals;
 import '../demo_spaces.dart';
 import 'demo_freelancer_notices.dart';
 import 'demo_freelancer_seed.dart';
 import 'demo_party_link_seed.dart';
 import 'demo_practice_seed.dart' show demoPracticeSpace;
+import 'demo_shop_seed.dart' show demoShopSpace;
 
 final _sessions = Expando<FakeBusinessLinkRepository>('business links');
 
@@ -38,7 +40,8 @@ FakeBusinessLinkRepository _wire(DemoFixture fixture) {
       return false;
     },
     mayPurchase: (id) => demoHoldsRight(fixture, id, 'managePurchases'),
-    send: (id, body) => fixture.messenger.sendAccountMessage('demo-business-$id', body),
+    send: (id, body) => _writeTo(fixture, id, body),
+    rentals: (id, customerId) => demoLinkedRentals(fixture, id, customerId),
   );
   customerLinks
     ..mirrorOf = links.mirrorCustomer
@@ -118,6 +121,7 @@ BusinessCard _cardOf(DemoFixture fixture, String id) {
     ...fixture.workspaces.workspaces,
     demoFreelancerSpace(),
     demoPracticeSpace(),
+    demoShopSpace(),
   ].firstWhere((w) => w.id == id);
   return BusinessCard(
     legalName: w.name,
@@ -137,3 +141,11 @@ Future<FakeAsker?> _whoAsks(DemoFixture fixture, String id) async {
   final me = (await fixture.workspaces.fetchMyMembers()).where((m) => m.workspaceId == id).firstOrNull;
   return me == null ? null : (memberId: me.id, admin: me.isAdmin || me.isOwner);
 }
+
+/// Writes [body] to the person of the business [id] who agreed to the link. A first message opens the conversation, which
+/// then stands among the person's messages under the name of that business.
+Future<String> _writeTo(DemoFixture fixture, String id, String body) => fixture.messenger.sendFirstMessage(
+  'demo-business-$id',
+  title: _cardOf(fixture, id).legalName,
+  body: body,
+);

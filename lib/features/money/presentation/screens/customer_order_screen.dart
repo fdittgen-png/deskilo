@@ -33,6 +33,7 @@ import '../../../../core/ui/kit/record_actions.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../application/customer_order_commands.dart';
 import '../../application/deliver_and_invoice.dart';
+import '../../domain/business_link.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/goods_delivery.dart';
 import '../../domain/order_next_step.dart';
@@ -58,6 +59,7 @@ import '../orders/sales_contribution_section.dart';
 import '../quotes/quote_text.dart';
 import '../sent_invoice.dart';
 import '../standalone/line_asks.dart';
+import '../widgets/linked_business_write.dart';
 import 'money_view_data.dart';
 
 class CustomerOrderScreen extends ConsumerStatefulWidget {
@@ -320,7 +322,14 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
       null => l10n.orderDocName,
     };
     // #4795 -- the action of the moment in the bar at the desk, under the order on a phone
-    final more = [if (acts) ...recordMoreEntries(context, actions), if (acts) ..._corrections(id, order)];
+    final more = [if (acts) ...recordMoreEntries(context, actions), if (acts) ..._corrections(id, order),
+      if (id != null && order != null)
+        ...linkedWriteEntries(context, ref, (
+          workspaceId: id,
+          kind: NewLinkedRecordKind.customer,
+          recordId: order.subjectId,
+        ), title),
+    ];
     final barActions = [
       ...recordBarActions(context, actions),
       if (more.isNotEmpty)

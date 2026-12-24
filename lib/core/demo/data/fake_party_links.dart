@@ -132,7 +132,10 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
             subject: _nameOf(l.link.subjectId) ?? '',
             state: l.link.state,
             requestedAt: l.link.requestedAt,
-            match: l.link.isLive && l.link.kind == PartyLinkKind.supplier
+            match:
+                l.link.isLive &&
+                    l.link.kind == PartyLinkKind.supplier &&
+                    FakeBusinessLinkRepository.agrees(_order.askerOf(l.link.id))
                 ? await matchOf?.call(workspaceId, l.host)
                 : null,
           ),

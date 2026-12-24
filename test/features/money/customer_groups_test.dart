@@ -174,7 +174,8 @@ void main() {
     final repo = _seeded()..groups.failReads = StateError('unreached');
     await _pump(tester, const BillingCustomersScreen(), repo);
     await _edit(tester, 'c-lumi');
-    expect(find.byKey(const ValueKey('read-failure')), findsOneWidget);
+    // the retry of the groups: the figures on the record behind the form have a read of their own
+    expect(find.byKey(const ValueKey('billing-customer-group-retry')), findsOneWidget);
     expect(find.byKey(_picker), findsNothing);
     // a save beside the failure leaves the group as it is
     await _tap(tester, const ValueKey('billing-customer-save'));
@@ -183,7 +184,7 @@ void main() {
     await _tap(tester, const ValueKey('billing-customer-edit'));
     repo.groups.failReads = null;
     await _tap(tester, const ValueKey('billing-customer-group-retry'));
-    expect(find.byKey(const ValueKey('read-failure')), findsNothing);
+    expect(find.byKey(const ValueKey('billing-customer-group-retry')), findsNothing);
     expect(find.byKey(_picker), findsOneWidget);
   });
 

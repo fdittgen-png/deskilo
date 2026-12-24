@@ -8,8 +8,11 @@ import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_business_link_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_freelancer_seed.dart' show demoBillingPartyLinks, demoKesslerChiaraId;
+import 'package:deskilo/core/demo/seed/demo_party_link_seed.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
+import 'package:deskilo/features/money/domain/linked_details.dart';
+import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -60,7 +63,11 @@ void main() {
 
     final pair = demoBusinessLinks(fixture);
     expect((await pair.card(made.linkId!)).legalName, 'Kessler Conseil');
-    expect(await pair.write(made.linkId!, 'About invoice 12'), isNotEmpty);
+    final conversation = await pair.write(made.linkId!, 'About invoice 12');
+    expect(await pair.write(made.linkId!, 'And invoice 13'), conversation);
+    // the conversation opens from the person's messages, once, under the name of the business
+    final listed = fixture.messenger.inboxRows.where((r) => r['context_id'] == conversation);
+    expect(listed.single['title'], 'Kessler Conseil');
 
     final told = answers(id).single;
     expect((told.workspaceId, told.payload['answer']), (demoFreelancerSpaceId, 'confirmed'));
@@ -86,5 +93,81 @@ void main() {
     expect((answer.state, answer.reason), (MirrorState.notMade, MirrorReason.unknownRecord));
     final asks = await links.askedOf(demoPracticeSpaceId);
     expect(asks.firstWhere((l) => l.id == id).state, BillingPartyLinkState.confirmed);
+  });
+
+  // the reference business's links to its suppliers and teachers
+  PartyLinkRepository parties() =>
+      demoPartyLinks(fixture, fixture.stores.at(DemoSpaceKey.home).buying.suppliers);
+
+  // the one link of Kessler Conseil's customer that is the reference business
+  Future<BillingPartyLink> customerLink() async {
+    fixture.becomePersona(DemoPersona.member);
+    final links = await demoBillingPartyLinks(fixture).linksOf(demoFreelancerSpaceId);
+    return links.singleWhere((l) => l.targetWorkspaceId == demoFirstSpaceId);
+  }
+
+  test('the reference business and Kessler Conseil hold each other, confirmed on the same days', () async {
+    fixture.becomePersona(DemoPersona.owner);
+    final supplier = (await parties().linksOf(demoFirstSpaceId, PartyLinkKind.supplier)).single;
+    final customer = await customerLink();
+    expect((supplier.targetWorkspaceId, supplier.state), (demoFreelancerSpaceId, BillingPartyLinkState.confirmed));
+    expect((customer.state, customer.business), (BillingPartyLinkState.confirmed, 'Atelier du Marché'));
+    expect((customer.requestedAt, customer.decidedAt), (supplier.requestedAt, supplier.decidedAt));
+  });
+
+  test('the customer record keeps an older street, and taking theirs over leaves no difference', () async {
+    final link = await customerLink();
+    final records = fixture.stores.at(DemoSpaceKey.freelancer).billingCustomers.of(demoFreelancerSpaceId);
+    final record = records.singleWhere((c) => c.subjectId == link.subjectId);
+    final card = await demoBusinessLinks(fixture).card(link.id);
+    final differences = differencesOf(customerDetails(record), card);
+    expect([for (final d in differences) d.detail], [LinkedDetail.street]);
+    expect(differences.single.theirs, '4 place du Marché', reason: 'what the business states is untouched');
+    final taken = customerWithTheirs(record, differences);
+    expect((taken.street, taken.city), ('4 place du Marché', 'Pézenas'));
+  });
+
+  test('Bruno reads what Kessler Conseil rents from the reference business, with and without a charge, while the link '
+      'stands', () async {
+    fixture.becomePersona(DemoPersona.member);
+    final pair = demoBusinessLinks(fixture);
+    final rented = (await pair.rentalsOf(demoFreelancerSpaceId)).single;
+    expect(rented.business, 'Atelier du Marché');
+    expect([for (final r in rented.rentals) r.chargeCents], unorderedEquals([1200, null]));
+    expect({for (final r in rented.rentals) r.currency}, {'EUR'});
+    for (final r in rented.rentals) {
+      expect(r.place, matches(RegExp(r'^[^·]+ · .+ · Seat [A-Z]$')), reason: 'the floor first, and no name of a seat');
+      expect(r.until.isAfter(r.from), isTrue);
+    }
+    final starts = [for (final r in rented.rentals) r.from];
+    expect(starts, [...starts]..sort((a, b) => b.compareTo(a)), reason: 'the latest first');
+
+    await demoBillingPartyLinks(fixture).revoke(rented.linkId);
+    expect(await pair.rentalsOf(demoFreelancerSpaceId), isEmpty);
+  });
+
+  test('one request waits for Ada: confirmed, the business that asked is among her suppliers', () async {
+    fixture.becomePersona(DemoPersona.owner);
+    final links = demoBillingPartyLinks(fixture);
+    final waiting = [
+      for (final id in [demoFirstSpaceId, demoPracticeSpaceId]) ...[
+        for (final l in await links.askedOf(id))
+          if (l.state == BillingPartyLinkState.requested) (id: l.id, business: id, from: l.seller, match: l.match),
+        for (final l in await parties().askedOf(id))
+          if (l.state == BillingPartyLinkState.requested) (id: l.id, business: id, from: l.host, match: l.match),
+      ],
+    ];
+    expect(waiting, hasLength(1));
+    final ask = waiting.single;
+    expect((ask.business, ask.from, ask.match), (demoFirstSpaceId, 'Épicerie du Marché', null));
+    final made = await links.decide(ask.id, accept: true, mirror: const MirrorChoice.newRecord());
+    expect(made.state, MirrorState.made);
+    final supplier = fixture.stores
+        .at(DemoSpaceKey.home)
+        .buying
+        .suppliers
+        .suppliers
+        .singleWhere((s) => s.id == made.recordId);
+    expect((supplier.name, supplier.street), ('Épicerie du Marché', '3 place du Marché'));
   });
 }

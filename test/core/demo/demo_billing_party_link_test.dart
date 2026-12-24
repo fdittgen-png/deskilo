@@ -40,10 +40,11 @@ void main() {
   test('Bruno reads Lindner Beratung as a verified link to the practice', () async {
     fixture.becomePersona(DemoPersona.member);
     final mine = await links().linksOf(demoFreelancerSpaceId);
-    expect(mine.map((l) => l.id), [demoLindnerLinkId]);
-    expect(mine.single.subjectId, demoKesslerLindnerId);
-    expect(mine.single.targetWorkspaceId, demoPracticeSpaceId);
-    expect(mine.single.state, BillingPartyLinkState.confirmed);
+    expect(mine.map((l) => l.id), contains(demoLindnerLinkId));
+    final lindner = mine.singleWhere((l) => l.id == demoLindnerLinkId);
+    expect(lindner.subjectId, demoKesslerLindnerId);
+    expect(lindner.targetWorkspaceId, demoPracticeSpaceId);
+    expect(lindner.state, BillingPartyLinkState.confirmed);
   });
 
   test('Ada, the practice\'s owner, reads who asked and for which customer, '

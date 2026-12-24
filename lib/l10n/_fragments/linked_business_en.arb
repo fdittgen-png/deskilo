@@ -1,0 +1,400 @@
+{
+  "linkedBusinessTitle": "Linked business",
+  "@linkedBusinessTitle": {
+    "description": "The one name of the link between a customer, supplier or teacher and the DesKilo business it is."
+  },
+  "linkedBusinessAskedCustomers": "Asked of you as a customer",
+  "@linkedBusinessAskedCustomers": {
+    "description": "Heading of the link requests of businesses that hold this one as their customer."
+  },
+  "linkedBusinessWith": "Linked with {business}",
+  "@linkedBusinessWith": {
+    "description": "A confirmed link whose day is not known.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessSince": "Linked with {business} since {date}",
+  "@linkedBusinessSince": {
+    "description": "A confirmed link: the other business and the day it was confirmed.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessAskSupplier": "{business} wants to add you as its customer. You buy from it: add it to your suppliers?",
+  "@linkedBusinessAskSupplier": {
+    "description": "The question when a business that sells to this one asks for a link.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessAskCustomer": "{business} wants to add you as its supplier. It buys from you: add it to your customers?",
+  "@linkedBusinessAskCustomer": {
+    "description": "The question when a business that buys from this one asks for a link.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessMineSupplier": "Your supplier: {name}",
+  "@linkedBusinessMineSupplier": {
+    "description": "The choice of a supplier that has the same tax number.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessMineCustomer": "Your customer: {name}",
+  "@linkedBusinessMineCustomer": {
+    "description": "The choice of a customer that has the same tax number.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessTheirName": "They call themselves: {name}",
+  "@linkedBusinessTheirName": {
+    "description": "The name the other business states, under the name this business has for it.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessMatchNote": "Same tax number. Nobody has checked it: compare the two names.",
+  "@linkedBusinessMatchNote": {
+    "description": "Why a record is suggested, and what the person should look at."
+  },
+  "linkedBusinessOtherSupplier": "Another of your suppliers",
+  "@linkedBusinessOtherSupplier": {
+    "description": "Choice: link a supplier found by name."
+  },
+  "linkedBusinessOtherCustomer": "Another of your customers",
+  "@linkedBusinessOtherCustomer": {
+    "description": "Choice: link a customer found by name."
+  },
+  "linkedBusinessNone": "Do not add it",
+  "@linkedBusinessNone": {
+    "description": "Choice: confirm the link alone."
+  },
+  "linkedBusinessSearch": "Search by name",
+  "@linkedBusinessSearch": {
+    "description": "Field that finds a supplier or customer by its name."
+  },
+  "linkedBusinessNoHit": "Nothing has this name.",
+  "@linkedBusinessNoHit": {
+    "description": "The search by name found no supplier or customer."
+  },
+  "linkedBusinessTaken": "Already linked",
+  "@linkedBusinessTaken": {
+    "description": "A supplier or customer that has a link and cannot take a second one; never says to whom."
+  },
+  "linkedBusinessPick": "Choose one from the list first.",
+  "@linkedBusinessPick": {
+    "description": "Shown when another record is wanted and none was chosen."
+  },
+  "linkedBusinessOnlySupplier": "You may not manage suppliers: only the link is confirmed.",
+  "@linkedBusinessOnlySupplier": {
+    "description": "In place of the choice, for a person without the right to manage suppliers."
+  },
+  "linkedBusinessOnlyCustomer": "You may not manage customers: only the link is confirmed.",
+  "@linkedBusinessOnlyCustomer": {
+    "description": "In place of the choice, for a person without the right to manage customers."
+  },
+  "linkedBusinessConfirmed": "The link with {business} is confirmed.",
+  "@linkedBusinessConfirmed": {
+    "description": "First sentence after every confirmation; what became of the record follows it.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessNothing": "Nothing was added.",
+  "@linkedBusinessNothing": {
+    "description": "After a confirmation that asked for no record."
+  },
+  "linkedBusinessMadeSupplier": "{business} is now one of your suppliers.",
+  "@linkedBusinessMadeSupplier": {
+    "description": "A new supplier was made and linked.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessMadeCustomer": "{business} is now one of your customers.",
+  "@linkedBusinessMadeCustomer": {
+    "description": "A new customer was made and linked.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessLinkedSupplier": "Your supplier is linked with it.",
+  "@linkedBusinessLinkedSupplier": {
+    "description": "A supplier that existed is linked with the other business."
+  },
+  "linkedBusinessLinkedCustomer": "Your customer is linked with it.",
+  "@linkedBusinessLinkedCustomer": {
+    "description": "A customer that existed is linked with the other business."
+  },
+  "linkedBusinessAskedBack": "{business} still has to agree to this direction: its admin finds the request there.",
+  "@linkedBusinessAskedBack": {
+    "description": "The opposite link waits for an admin of the other business.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessNoRightSupplier": "It was not added: you may not manage suppliers.",
+  "@linkedBusinessNoRightSupplier": {
+    "description": "Not made: the right to manage suppliers is missing."
+  },
+  "linkedBusinessNoRightCustomer": "It was not added: you may not manage customers.",
+  "@linkedBusinessNoRightCustomer": {
+    "description": "Not made: the right to manage customers is missing."
+  },
+  "linkedBusinessTaxTaken": "It was not added: another of your suppliers has its tax number. Choose that supplier.",
+  "@linkedBusinessTaxTaken": {
+    "description": "Not made: the tax number is another supplier's."
+  },
+  "linkedBusinessElsewhere": "It was not added: the one you chose is already linked.",
+  "@linkedBusinessElsewhere": {
+    "description": "Not made: the record has a link; never says to whom."
+  },
+  "linkedBusinessEnded": "It was not added: {business} has taken back its agreement to this direction. Ask it for a new link code.",
+  "@linkedBusinessEnded": {
+    "description": "Not made: the other business refused or ended such a link.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessUnknown": "It was not added: the one you chose was not found.",
+  "@linkedBusinessUnknown": {
+    "description": "Not made: the record is none of this business."
+  },
+  "linkedBusinessRefused": "It was not added: its details do not make a valid record, for instance because the name is missing.",
+  "@linkedBusinessRefused": {
+    "description": "Not made: the record's own rules refused it."
+  },
+  "linkedBusinessAgain": "Confirm again",
+  "@linkedBusinessAgain": {
+    "description": "Button after a record was not made: tries with the choice shown."
+  },
+  "linkedDetailsDiffer": "Their own details are different",
+  "@linkedDetailsDiffer": {
+    "description": "Heading over the lines where the record and the other business differ."
+  },
+  "linkedDetailsYours": "Yours",
+  "@linkedDetailsYours": {
+    "description": "Column: what this business has on the record."
+  },
+  "linkedDetailsTheirs": "Theirs",
+  "@linkedDetailsTheirs": {
+    "description": "Column: what the other business states about itself."
+  },
+  "linkedDetailsUse": "Use theirs",
+  "@linkedDetailsUse": {
+    "description": "Button that saves the other business's details in the record."
+  },
+  "linkedDetailsSaved": "Saved: {fields}",
+  "@linkedDetailsSaved": {
+    "description": "After Use theirs: the names of the fields that were saved.",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedDetailsRegion": "The region “{region}” is removed: their details name none.",
+  "@linkedDetailsRegion": {
+    "description": "Said before Use theirs when the address moves and the record has a region.",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedDetailsVat": "Charges VAT",
+  "@linkedDetailsVat": {
+    "description": "The other business charges VAT."
+  },
+  "linkedDetailsNoVat": "Does not charge VAT",
+  "@linkedDetailsNoVat": {
+    "description": "The other business charges no VAT."
+  },
+  "linkedDetailsUnread": "Their own details could not be read.",
+  "@linkedDetailsUnread": {
+    "description": "The server refused the read of the other business's details."
+  },
+  "linkedDetailsChanged": "This supplier was changed in the meantime. Compare the details again.",
+  "@linkedDetailsChanged": {
+    "description": "Use theirs was refused: somebody changed the supplier since it was read."
+  },
+  "linkedDetailsTaxTaken": "Another of your suppliers already has this tax number.",
+  "@linkedDetailsTaxTaken": {
+    "description": "Use theirs was refused: the tax number is another supplier's."
+  },
+  "linkedDetailsNotSaved": "The details were not saved.",
+  "@linkedDetailsNotSaved": {
+    "description": "Use theirs failed for a reason the app does not know; the sentence that the cause is not known follows."
+  },
+  "linkedWriteDoor": "Write",
+  "@linkedWriteDoor": {
+    "description": "The door to write a message to the linked business while its name is hidden, and the title of that task."
+  },
+  "linkedWriteTo": "Write to {business}",
+  "@linkedWriteTo": {
+    "description": "The button and the title of the task that writes to the linked business.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWriteAbout": "{document}:",
+  "@linkedWriteAbout": {
+    "description": "The first words of a message about a document, for instance Invoice 2026-012; the person writes on behind it.",
+    "placeholders": {
+      "document": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWriteField": "Your message",
+  "@linkedWriteField": {
+    "description": "The one field of the task that writes to a linked business."
+  },
+  "linkedWriteSend": "Send",
+  "@linkedWriteSend": {
+    "description": "Sends the message to the linked business."
+  },
+  "linkedWriteEmpty": "Please write a message first.",
+  "@linkedWriteEmpty": {
+    "description": "Send was pressed while nothing was written."
+  },
+  "linkedWriteEnded": "The link with this business has ended. Nothing was sent.",
+  "@linkedWriteEnded": {
+    "description": "The message was refused: the link is no longer confirmed."
+  },
+  "linkedWriteLeft": "The person who agreed to the link has left this business. Nothing was sent.",
+  "@linkedWriteLeft": {
+    "description": "The message was refused: whoever confirmed the link is no longer a member there."
+  },
+  "linkedWriteUnreachable": "This person cannot be written to. Nothing was sent.",
+  "@linkedWriteUnreachable": {
+    "description": "The message was refused: one of the two blocked the other, or the person lets nobody write."
+  },
+  "linkedWriteLimit": "You have sent many messages in a short time. Nothing was sent. Please try again later.",
+  "@linkedWriteLimit": {
+    "description": "The message was refused: too many messages."
+  },
+  "linkedWriteMaybeSent": "No answer came. Your message may have arrived. Please look in your messages before you send it again.",
+  "@linkedWriteMaybeSent": {
+    "description": "Sending got no answer, so it is not known whether the message was sent."
+  },
+  "linkedWriteFailed": "The message was not sent.",
+  "@linkedWriteFailed": {
+    "description": "Sending failed for a reason the app does not know; the sentence that the cause is not known follows."
+  },
+  "linkedRentalsTitle": "What you rent from linked businesses",
+  "@linkedRentalsTitle": {
+    "description": "Heading on the page of linked businesses, over what this business rents from those that hold it as a linked customer."
+  },
+  "linkedRentalsSpan": "From {from} until {until}",
+  "@linkedRentalsSpan": {
+    "description": "When a rented place is booked; both are a date and a time.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedRentalsNoCharge": "no charge yet",
+  "@linkedRentalsNoCharge": {
+    "description": "Stands where the charge of a rental would be while there is none."
+  },
+  "newFromCodeField": "Are they on DesKilo? Enter their code",
+  "@newFromCodeField": {
+    "description": "The question over the first field of a new customer or supplier: the link code that business gave."
+  },
+  "newFromCodeLabel": "DesKilo code",
+  "@newFromCodeLabel": {
+    "description": "The label of the field under that question: the link code of the other business. Short, it stands on the field's line."
+  },
+  "newFromCodeHelp": "Their name comes with the code. The other details follow when they confirm the link.",
+  "@newFromCodeHelp": {
+    "description": "Under the code field of a new customer or supplier once a code is typed."
+  },
+  "newFromCodeAsk": "Ask for the link",
+  "@newFromCodeAsk": {
+    "description": "The button of a new customer or supplier while a code is typed, in place of Save."
+  },
+  "newFromCodeBad": "This code does not work. Nothing was added.",
+  "@newFromCodeBad": {
+    "description": "Under the code field: the code names no business that can be asked."
+  },
+  "newFromCodeNoAnswer": "No answer came. The link may have been asked for. Please press again: nothing is added twice.",
+  "@newFromCodeNoAnswer": {
+    "description": "Under the code field: the request got no answer."
+  },
+  "newFromCodeWaits": "{name} is added. The link waits for their answer.",
+  "@newFromCodeWaits": {
+    "description": "Told once a new customer or supplier was made from a code.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newFromCodeKnown": "{name} is already here.",
+  "@newFromCodeKnown": {
+    "description": "Told when the code is of a business that is already a customer or supplier.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customerFiguresTitle": "Business with this customer",
+  "@customerFiguresTitle": {
+    "description": "Heading on a customer's record over what it owes, its open orders and New."
+  },
+  "customerFiguresOrders": "Open orders",
+  "@customerFiguresOrders": {
+    "description": "Label of the number of a customer's orders that are not yet invoiced or cancelled."
+  },
+  "customerFiguresNew": "New",
+  "@customerFiguresNew": {
+    "description": "Button on a customer's record: opens a new quote, order or invoice for that customer."
+  },
+  "ordersOfCustomer": "Orders of {name}",
+  "@ordersOfCustomer": {
+    "description": "Above the order list while it shows one customer's orders only; it can be taken away.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -3580,7 +3580,7 @@ Scelga **Vedi debiti verso il fornitore** per consultare le sue fatture e gli im
 
 Un fornitore che è anche uno dei suoi membri o clienti fatturati (un insegnante che le vende tappetini, un'azienda a cui emette fattura e che ripara le sue lampade) può essere collegato a loro come la stessa persona: nella scheda del fornitore scelga **Collega a un membro o cliente** e poi il membro o il cliente; chi porta il nome del fornitore compare per primo. La scheda indica allora **Anche membro** o **Anche cliente fatturato**, e la scheda del membro o del cliente **Anche fornitore**. Il collegamento non sposta denaro: ciò che deve al fornitore e ciò che la persona le deve restano due importi separati. Collegare e scollegare richiedono i permessi su acquisti e clienti fatturati; se qualcuno ha cambiato il collegamento nel frattempo, ne è avvisato e lo vede com'è ora.
 
-Un fornitore o un insegnante con una propria attività nell'app può essere collegato anche a quell'attività, con il suo consenso: chieda all'attività un codice di collegamento (il suo amministratore lo crea in **Spazio di coworking**, **Codici di collegamento per i fornitori**), poi, nella scheda del fornitore o in quella dell'insegnante, lo inserisca in **La sua attività** e scelga **Chiedi all’azienda**. Un amministratore di quell'attività conferma o rifiuta in **Collegamenti cliente richiesti a questa azienda**, in **Insegnanti e fornitori**; una volta confermato, la scheda indica **Collegato a** e il nome dell'attività. Il collegamento dice chi è il fornitore o l'insegnante e non concede nulla a nessuna delle due parti; ciascuna lo termina con **Termina il collegamento**. Chiedere richiede il permesso di gestire gli acquisti per un fornitore, e quello di gestire i servizi per un insegnante.
+Un fornitore o un insegnante con una propria azienda su DesKilo può essere collegato anche a quell’azienda, con il suo consenso. La scheda la mostra allora in **Azienda collegata**: veda [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata).
 
 Una volta confermato il collegamento di un insegnante con la sua attività, può anche permettere a quell'attività di leggere le lezioni che l'insegnante ha tenuto da Lei, per fatturarLe: sul collegamento dell'insegnante, attivi **Condividere le lezioni tenute e le loro ore con …**. Legge, mese per mese, ogni lezione tenuta (terminata e non annullata) con giorno, orari e servizio, e le ore in tutto; nient'altro della Sua attività: né sala, né partecipanti, né prezzo. Lo disattivi per ritirare la condivisione. Nell'attività dell'insegnante, le lezioni compaiono nella Sua scheda di cliente fatturato, sotto **Lezioni tenute per questo cliente**, non appena quel cliente è collegato alla Sua attività.
 
@@ -3601,6 +3601,8 @@ Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **A
 
 Un cliente può essere anche uno dei suoi fornitori. Se lei può gestire acquisti e clienti fatturati, la sua scheda chiede **Questo cliente è anche uno dei suoi fornitori?**: scelga **Collega a un fornitore** e poi il fornitore; un fornitore con il nome del cliente compare per primo. La scheda indica allora **Anche fornitore** e ciò che lei deve a quel fornitore, una riga per valuta; non viene mai tolto da ciò che il cliente le deve. Scelga la riga per aprire il fornitore e torni indietro per ritrovare il cliente. Solo chi può aprire i fornitori vede tutto questo.
 
+Un cliente che usa anch’esso DesKilo può essere collegato alla sua azienda: veda [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata).
+
 <!-- anchor: user.money.customers.access -->
 ### Accesso con account per un cliente fatturato
 
@@ -3615,25 +3617,29 @@ L'elenco mostra ogni invito come invitato, in lettura, scaduto o terminato. **Te
 **Vedere anche:** [Clienti fatturati](#clienti-fatturati)
 
 <!-- anchor: user.money.customers.link -->
-### Collegare un cliente fatturato alla sua azienda
+### Lavorare con un’azienda collegata
 
 **Destinatari:** Amministratore · Proprietario
 
-Quando un cliente a cui emette fattura è un'azienda che usa anch'essa l'app, può chiederle di confermare che la sua scheda cliente è quell'azienda. Un collegamento dice a entrambe le parti chi è chi e non concede nulla a nessuna: ciò che il cliente legge delle sue fatture continua a venire dall'**Accesso con account**.
+Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’essa DesKilo, può collegare le due. Un collegamento dice chi è chi e non dà a nessuna delle parti diritti nell’azienda dell’altra: ciò che un cliente legge delle Sue fatture viene sempre dall’**Accesso con account**.
 
 **Passaggi**
 
-1. Chieda al cliente un codice di collegamento. Un amministratore di quell'azienda apre **Spazio di coworking** e poi **Codici di collegamento per i fornitori**, sceglie **Crea un codice** e lo copia con **Copia il codice**. Il codice è mostrato solo allora; vale una volta, per due settimane.
-2. Apra **Vendite e incassi** e poi **Clienti fatturati**, apra il cliente e scelga **Gestire** sotto **Collegamento aziendale**. Le serve il diritto di gestire i clienti fatturati.
-3. Scriva o incolli il codice e scelga **Chiedi all'azienda**. Appena l'azienda conferma, il cliente mostra **Azienda verificata**.
-4. Nell'azienda interpellata, il proprietario riceve un avviso nella posta in arrivo. Un amministratore apre **Spazio di coworking** e poi **Collegamenti cliente richiesti a questa azienda**, legge chi chiede e per quale cliente, e sceglie **Conferma** o **Rifiuta**.
+1. Chieda all’altra azienda un codice di collegamento. Il suo amministratore apre **Spazio di coworking**, poi **Codici di collegamento per i fornitori**, sceglie **Crea un codice** e lo copia con **Copia il codice**. Il codice è mostrato solo allora; vale una volta, per due settimane.
+2. Per un cliente o fornitore che ha già, scelga **Gestire** in **Azienda collegata**, inserisca il codice e scelga **Chiedi all’azienda**. Per un insegnante faccia lo stesso nella sua scheda.
+3. Se non lo ha ancora, inizi un nuovo cliente o fornitore, inserisca il codice in **È su DesKilo? Inserisca il suo codice** e scelga **Chiedere il collegamento**. La scheda nasce con il solo nome; gli altri dati arrivano con la conferma.
+4. L’altra azienda è avvisata nella sua posta in arrivo. Il suo amministratore apre **Spazio di coworking**, poi **Aziende collegate**, e sceglie **Conferma** o **Rifiuta**. Alla conferma gli viene chiesto se aggiungerLa ai propri fornitori o clienti: una scheda nuova, una che ha già o **Non aggiungerla**. Una sola risposta collega allora entrambe le direzioni.
+5. Lei riceve la risposta. La scheda dice poi con quale azienda è collegata e da quando.
 
 **Da sapere**
 
-- Un codice scritto male, usato, scaduto o revocato, e un codice della sua stessa azienda, sono rifiutati con le stesse parole: un codice non dice mai se è esistito. Spazi, trattini e maiuscole o minuscole non contano.
-- L'azienda che ha creato un codice vede i suoi codici nella stessa schermata, con il giorno in cui ciascuno smette di valere, e revoca quello che non vuole più far usare con **Revoca**.
-- Scegliere di nuovo **Chiedi all'azienda** dopo una risposta persa chiede una sola volta. Dopo un rifiuto può chiedere di nuovo: è una nuova richiesta.
-- Ciascuna parte termina un collegamento con **Termina il collegamento**. Nulla viene cancellato: la richiesta e la sua risposta restano registrate.
+- **I suoi dati.** Se la scheda dice altro da ciò che l’azienda dichiara di sé, mostra **I suoi dati sono diversi**, con i due valori uno accanto all’altro. **Usa quelli dell’azienda** li salva nella Sua scheda; nulla cambia da solo. Una fattura già emessa conserva ciò che diceva. I dati bancari non arrivano mai da un collegamento: li prenda dalla fattura. Una scheda nuova creata alla conferma di un collegamento contiene subito i suoi dati se lo ha chiesto l’amministratore dell’altra azienda; altrimenti contiene solo il nome finché quell’amministratore non è d’accordo.
+- **Scrivere.** **Scrivere** nella scheda invia un messaggio alla persona che ha accettato il collegamento. C’è anche nel menu di una fattura, di un ordine o di una fattura fornitore; il messaggio inizia allora con il numero del documento.
+- **Affari con questo cliente.** La scheda di un cliente mostra **Deve** (quanto resta, prima dei pagamenti non ancora abbinati), **Ordini aperti** (bozze e confermati) e **Nuovo**, che inizia un preventivo, un ordine o una fattura per quel cliente.
+- **Che cosa noleggia.** Se un’azienda La tiene come cliente collegato, **Aziende collegate** mostra in **Che cosa noleggia dalle aziende collegate** ogni posto, l’orario e quanto addebitato. Per leggerlo serve il permesso di gestire gli acquisti.
+- Chiedere richiede il permesso di gestire i clienti fatturati per un cliente, gli acquisti per un fornitore e i servizi per un insegnante.
+- Un codice errato, usato, scaduto o revocato è rifiutato con le stesse parole. Chiedere di nuovo dopo una risposta persa chiede una volta sola; dopo un rifiuto usi un codice nuovo.
+- Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
 
 **Vedere anche:** [Clienti fatturati](#clienti-fatturati) · [Accesso con account per un cliente fatturato](#accesso-con-account-per-un-cliente-fatturato)
 
@@ -5327,7 +5333,7 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 - Si possono scegliere solo servizi offerti come sessione: se non ce ne sono, la scheda lo dice.
 - La pagina pubblica mostra un professionista solo dopo che ha acconsentito lui stesso; cambiare il nome o le righe lo richiede di nuovo.
 - Un professionista non si elimina mai: lo ritiri e lo ripristini dall'elenco dei ritirati.
-- Un insegnante con una propria attività nell'app può esservi collegato, con il suo consenso: apra l'insegnante e usi **La sua attività** (per il codice, veda [Collegare un cliente fatturato alla sua attività](#collegare-un-cliente-fatturato-alla-sua-azienda)).
+- Un insegnante con una propria attività nell'app può esservi collegato, con il suo consenso: apra l'insegnante e usi **Azienda collegata** (per il codice, veda [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Orari ed eccezioni
