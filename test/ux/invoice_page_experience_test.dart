@@ -36,7 +36,7 @@ Invoice _invoice(String id, {required DateTime due, int total = 10000}) =>
     Invoice(
       id: id,
       workspaceId: 'ws-1',
-      memberId: 'kalo',
+      memberId: 'exemple',
       number: '2026-$id',
       issuedAt: due.subtract(const Duration(days: 14)),
       period: '2026-09',
@@ -50,7 +50,7 @@ Invoice _invoice(String id, {required DateTime due, int total = 10000}) =>
       ],
       totalCents: total,
       currency: 'CHF',
-      memberName: 'SASU KaloA',
+      memberName: 'SASU Exemple',
       memberAddress: '',
       workspaceName: 'Space',
       workspaceAddress: '',

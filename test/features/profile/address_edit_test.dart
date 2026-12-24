@@ -75,12 +75,12 @@ void main() {
       expect(find.text('Not filled in yet'), findsOneWidget);
       await openForm(tester);
 
-      await type(tester, 'first-name', ' Guilhem ');
+      await type(tester, 'first-name', ' Gaspard ');
       await type(tester, 'last-name', 'martin');
-      await type(tester, 'company', 'SASU KaloA');
-      await type(tester, 'street', '209 rue Jean Bart, Immeuble AGORA 1B');
-      await type(tester, 'postal-code', '31670');
-      await type(tester, 'city', 'Labège');
+      await type(tester, 'company', 'SASU Exemple');
+      await type(tester, 'street', '12 rue des Exemples, Bâtiment B 1');
+      await type(tester, 'postal-code', '34500');
+      await type(tester, 'city', 'Béziers');
       await type(tester, 'phone-number', ' +33 6 00 00 00 00 ');
 
       // The preview IS the envelope window: the addressee, then the
@@ -94,8 +94,8 @@ void main() {
       );
       expect(
         preview.data,
-        'SASU KaloA\n'
-        'Guilhem MARTIN\n209 rue Jean Bart, Immeuble AGORA 1B\n31670 LABÈGE',
+        'SASU Exemple\n'
+        'Gaspard MOREAU\n12 rue des Exemples, Bâtiment B 1\n34500 BÉZIERS',
       );
 
       await tester.tap(find.byKey(const ValueKey('personal-info-save')));
@@ -103,7 +103,7 @@ void main() {
 
       final saved = profile.lastPersonalInfo;
       expect(saved, isNotNull);
-      expect(saved!.firstName, 'Guilhem', reason: 'trimmed');
+      expect(saved!.firstName, 'Gaspard', reason: 'trimmed');
       expect(
         saved.lastName,
         'martin',
@@ -125,7 +125,7 @@ void main() {
       expect(find.text('Not filled in yet'), findsNothing);
       // #912 — the company leads, the person follows it.
       expect(
-        find.textContaining('SASU KaloA · Guilhem MARTIN'),
+        find.textContaining('SASU Exemple · Gaspard MOREAU'),
         findsOneWidget,
       );
     },

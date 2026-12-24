@@ -26,7 +26,7 @@ final ValueNotifier<Map<String, InvoiceMatch>> _matchesNow = ValueNotifier({});
 Invoice _invoice(
   String id, {
   List<SettledSource> settles = const [],
-  String member = 'kalo',
+  String member = 'exemple',
 }) => Invoice(
   id: id,
   workspaceId: 'ws-1',
@@ -38,7 +38,7 @@ Invoice _invoice(
   lines: const [InvoiceLine(label: 'Flexible desk', amountCents: 10000)],
   totalCents: 10000,
   currency: 'CHF',
-  memberName: 'SASU KaloA',
+  memberName: 'SASU Exemple',
   memberAddress: '',
   workspaceName: 'Space',
   workspaceAddress: '',
@@ -54,8 +54,8 @@ Receivable _receivable(
   bool awaitingSecondApproval = false,
 }) => Receivable(
   invoiceId: id,
-  customerId: 'kalo',
-  customerName: 'SASU KaloA',
+  customerId: 'exemple',
+  customerName: 'SASU Exemple',
   number: '2026-$id',
   currency: 'CHF',
   totalMinor: 10000,

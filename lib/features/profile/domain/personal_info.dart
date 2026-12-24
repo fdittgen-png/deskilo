@@ -132,15 +132,15 @@ class PersonalInfo {
   /// [nameAbove] is the line the document prints over the block —
   /// [fullName] by default. When it IS the company (a client with no
   /// personal name, #910), the company line is dropped: printing
-  /// "SASU KaloA" twice, once as the addressee and again as the first
+  /// "SASU Exemple" twice, once as the addressee and again as the first
   /// line of its own address, is not an address.
   /// #912 — when the company holds the line above, the person moves
   /// INTO the block, on top of the street, with the title they chose:
   ///
-  ///     SASU KaloA                  <- [nameAbove]
-  ///     Monsieur Guilhem MARTIN     <- here
-  ///     209 rue Jean Bart
-  ///     31670 LABÈGE
+  ///     SASU Exemple                <- [nameAbove]
+  ///     Monsieur Gaspard MOREAU     <- here
+  ///     12 rue des Exemples
+  ///     34500 BÉZIERS
   ///
   /// [courtesyWord] is that title in the reader's language; empty
   /// prints the name alone, which is what [Courtesy.none] means.

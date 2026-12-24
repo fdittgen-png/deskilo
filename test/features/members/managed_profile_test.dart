@@ -228,18 +228,18 @@ void main() {
     expect(find.textContaining('has no account yet'), findsOneWidget,
         reason: 'the form says whose data this is');
 
-    await _type(tester, 'first-name', 'Guilhem');
-    await _type(tester, 'last-name', 'Martin');
-    await _type(tester, 'company', 'SASU KaloA');
-    await _type(tester, 'street', '209 rue Jean Bart');
-    await _type(tester, 'postal-code', '31670');
-    await _type(tester, 'city', 'Labège');
+    await _type(tester, 'first-name', 'Gaspard');
+    await _type(tester, 'last-name', 'Moreau');
+    await _type(tester, 'company', 'SASU Exemple');
+    await _type(tester, 'street', '12 rue des Exemples');
+    await _type(tester, 'postal-code', '34500');
+    await _type(tester, 'city', 'Béziers');
     await tester.tap(find.byKey(const ValueKey('personal-info-save')));
     await tester.pumpAndSettle();
 
     final created = workspace.otherMembers.last;
     expect(created.isManaged, isTrue);
-    expect(created.managedIdentity.company, 'SASU KaloA');
+    expect(created.managedIdentity.company, 'SASU Exemple');
     expect(find.text('Managed profile created'), findsOneWidget);
     // Let that snack expire: the messenger queues the next behind it.
     await tester.pump(const Duration(seconds: 5));
@@ -247,7 +247,7 @@ void main() {
 
     // Straight on the member page: named from the identity, marked.
     // #912 — a client with a company is named by the company.
-    expect(find.text('SASU KaloA'), findsWidgets);
+    expect(find.text('SASU Exemple'), findsWidgets);
     expect(find.text('Managed'), findsOneWidget);
     expect(find.byKey(const ValueKey('member-page-message')), findsNothing,
         reason: 'nobody reads a message to a managed member');
@@ -261,7 +261,7 @@ void main() {
     // #912 — the company is the tile's title; the block beneath it
     // carries the address, no longer repeating the company.
     expect(
-        find.text('Guilhem MARTIN, 209 rue Jean Bart, 31670 LABÈGE'),
+        find.text('Gaspard MOREAU, 12 rue des Exemples, 34500 BÉZIERS'),
         findsOneWidget,
         reason: 'the identity tile shows the postal block');
 
@@ -277,8 +277,8 @@ void main() {
     // the code it mints is bound to the member.
     await tester.tap(find.byKey(const ValueKey('member-page-hand-over')));
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(TextField, 'Guilhem'), findsOneWidget);
-    expect(find.widgetWithText(TextField, 'Martin'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'Gaspard'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'Moreau'), findsOneWidget);
   });
 
   group('#1561 — the edit form never saves an identity it never loaded', () {

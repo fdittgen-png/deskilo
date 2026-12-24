@@ -13,7 +13,7 @@
 ///
 /// Names in this app are rarely two tidy words — they arrive as
 /// `mathieu.bouchard`, `marion.blein.gauthier`, `flo1` or a bare
-/// `Guilhem` — so the "first name" is the first token and the "family
+/// `Gaspard` — so the "first name" is the first token and the "family
 /// name" is the LAST one, split on the separators people actually type.
 /// A single token has no family name, so it starts at one letter and
 /// grows through itself: `F`, `FL`, `FLO`.
