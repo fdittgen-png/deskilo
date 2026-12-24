@@ -57007,6 +57007,126 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteAmount => 'Amount taken back, with VAT';
+
+  @override
+  String supplierCreditNoteAtMost(String most) {
+    return 'At most $most';
+  }
+
+  @override
+  String supplierCreditNoteBillOwes(String amount) {
+    return 'The bill then owes $amount';
+  }
+
+  @override
+  String get supplierCreditNoteBillPick => 'Which bill does it correct?';
+
+  @override
+  String supplierCreditNoteBilled(String what) {
+    return 'On the bill: $what';
+  }
+
+  @override
+  String supplierCreditNoteCorrects(String reference) {
+    return 'Corrects bill $reference';
+  }
+
+  @override
+  String get supplierCreditNoteDate => 'Date of the credit note';
+
+  @override
+  String supplierCreditNoteDateBefore(String date) {
+    return 'This is before the date of the bill, $date.';
+  }
+
+  @override
+  String supplierCreditNoteForBill(String reference) {
+    return 'For bill $reference';
+  }
+
+  @override
+  String get supplierCreditNoteHint => 'The supplier takes back part of a bill';
+
+  @override
+  String get supplierCreditNoteLines => 'What is taken back';
+
+  @override
+  String get supplierCreditNoteListed => 'Credit notes of this bill';
+
+  @override
+  String get supplierCreditNoteNoBills =>
+      'No approved bill to correct. A credit note always names the bill it corrects.';
+
+  @override
+  String get supplierCreditNoteNothing =>
+      'Nothing is taken back yet. Enter it on at least one line.';
+
+  @override
+  String get supplierCreditNoteNothingLeft => 'Already credited';
+
+  @override
+  String get supplierCreditNoteNumber => 'Number of the credit note';
+
+  @override
+  String get supplierCreditNoteNumberMissing =>
+      'Enter the number printed on the credit note';
+
+  @override
+  String get supplierCreditNoteOpenBills => 'Open and held bills';
+
+  @override
+  String get supplierCreditNoteOpenDraft => 'Open the draft credit note';
+
+  @override
+  String get supplierCreditNoteOtherBill => 'Choose another bill';
+
+  @override
+  String get supplierCreditNotePaidBills => 'Paid bills';
+
+  @override
+  String get supplierCreditNoteQuantity => 'Quantity taken back';
+
+  @override
+  String get supplierCreditNoteRecord => 'Record the credit note';
+
+  @override
+  String get supplierCreditNoteRefused =>
+      'The credit note was not saved. Your entries are still here; try again.';
+
+  @override
+  String get supplierCreditNoteSaveApply => 'Save and apply';
+
+  @override
+  String get supplierCreditNoteStateApplied => 'Applied';
+
+  @override
+  String get supplierCreditNoteStateWaiting => 'Not applied yet';
+
+  @override
+  String get supplierCreditNoteStateWithdrawn => 'Withdrawn';
+
+  @override
+  String supplierCreditNoteSupplierOwes(String amount) {
+    return 'The supplier then owes you $amount';
+  }
+
+  @override
+  String get supplierCreditNoteTitle => 'Credit note of a supplier';
+
+  @override
+  String get supplierCreditNoteUnreadable => 'Enter a number, for example 5';
+
+  @override
+  String get supplierCreditNoteWaits =>
+      'It is saved as a draft. Another person who approves expenses has to apply it.';
+
+  @override
+  String supplierCreditNoteWaitsWho(String who) {
+    return 'It is saved as a draft. $who can apply it.';
+  }
+
+  @override
   String get supplierFieldEdited => 'Edited by you';
 
   @override
