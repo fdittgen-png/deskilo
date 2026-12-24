@@ -42,7 +42,6 @@ void layPastRentals(
   DemoFixture fixture,
   FakeRentalSeriesRepository rentals, {
   required String customerId,
-  required tz.Location location,
 }) {
   for (final daysAgo in [5, 2]) {
     _layMorning(
@@ -50,9 +49,7 @@ void layPastRentals(
       rentals,
       'demo-rental-past-$daysAgo',
       customerId: customerId,
-      location: location,
       inDays: -daysAgo,
-      over: true,
     );
   }
 }
@@ -63,16 +60,13 @@ void layLinkedCustomerRentals(
   DemoFixture fixture,
   FakeRentalSeriesRepository rentals, {
   required String customerId,
-  required tz.Location location,
 }) {
   _layMorning(
     fixture,
     rentals,
     'demo-rental-linked-free',
     customerId: customerId,
-    location: location,
     inDays: -3,
-    over: true,
     charged: false,
   );
   _layMorning(
@@ -80,29 +74,25 @@ void layLinkedCustomerRentals(
     rentals,
     'demo-rental-linked',
     customerId: customerId,
-    location: location,
     inDays: 14,
-    over: false,
   );
 }
 
-/// Books the last studio seat for [customerId] from 7:00 to 9:00, [inDays] days from the Demo's today, under [id]; with
-/// its charge of two hours at €6 when it is [charged].
+/// Books the last studio seat for [customerId] from 7:00 to 9:00, [inDays] days from the Demo's today (over when that is
+/// negative), under [id]; with its charge of two hours at €6 when it is [charged].
 void _layMorning(
   DemoFixture fixture,
   FakeRentalSeriesRepository rentals,
   String id, {
   required String customerId,
-  required tz.Location location,
   required int inDays,
-  required bool over,
   bool charged = true,
 }) {
-  final today = tz.TZDateTime.from(fixture.seededAt, location);
+  final today = tz.TZDateTime.from(fixture.seededAt, rentals.location);
   final place = (kind: RentalPlaceKind.seat, id: DemoSpace.studioSeats.last);
-  final start = tz.TZDateTime(location, today.year, today.month, today.day + inDays, 7).toUtc();
+  final start = tz.TZDateTime(rentals.location, today.year, today.month, today.day + inDays, 7).toUtc();
   final end = start.add(const Duration(hours: 2));
-  layRentalBooking(fixture, id, place, customerId: customerId, held: (startsAt: start, endsAt: end), over: over);
+  layRentalBooking(fixture, id, place, customerId: customerId, held: (startsAt: start, endsAt: end), over: inDays < 0);
   if (!charged) return;
   rentals.charge(
     demoFirstSpaceId,

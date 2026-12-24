@@ -52,8 +52,11 @@ const _name = 'Kessler Conseil';
 const demoKesslerChiaraId = 'kessler-customer-chiara';
 const demoKesslerLindnerId = 'kessler-customer-lindner';
 
+/// The country of the business and of the customers near it.
+const _country = 'FR';
+
 /// The customer that is the Demo's reference business, linked to it.
-const demoKesslerAtelierId = 'kessler-customer-atelier';
+const _atelierCustomerId = 'kessler-customer-atelier';
 
 /// The customers, none of them with an account here.
 const _customers = <BillingParty>[
@@ -66,7 +69,7 @@ const _customers = <BillingParty>[
       street: '2 chemin des Vignes',
       postalCode: '34120',
       city: 'Pézenas',
-      countryCode: 'FR',
+      countryCode: _country,
     ),
   ),
   BillingParty(
@@ -79,7 +82,7 @@ const _customers = <BillingParty>[
       street: '14 rue du Four',
       postalCode: '34500',
       city: 'Béziers',
-      countryCode: 'FR',
+      countryCode: _country,
     ),
   ),
   BillingParty(
@@ -97,7 +100,7 @@ const _customers = <BillingParty>[
   ),
   // the street is the one the business had before it moved: its own details differ
   BillingParty(
-    subjectId: demoKesslerAtelierId,
+    subjectId: _atelierCustomerId,
     revision: 1,
     capacity: 'business',
     draft: BillingPartyDraft(
@@ -105,7 +108,7 @@ const _customers = <BillingParty>[
       street: '11 rue de la Foire',
       postalCode: '34120',
       city: 'Pézenas',
-      countryCode: 'FR',
+      countryCode: _country,
       legalId: '81234567800017',
     ),
   ),
@@ -132,7 +135,7 @@ Map<String, bool> _flags() {
     ...proposalFor(
       profile: demoKindProfile('freelancer'),
       raw: resolveEnabledFeatures(fresh),
-      country: 'FR',
+      country: _country,
     ).flags,
     WorkspaceFeature.workspaceOverview.dbKey: true,
   };
@@ -143,7 +146,7 @@ Workspace demoFreelancerSpace() => Workspace(
   id: demoFreelancerSpaceId,
   rolePermissions: everydayMatrix(),
   name: _name,
-  countryCode: 'FR',
+  countryCode: _country,
   currencyCode: 'EUR',
   timezone: 'Europe/Paris',
   inviteCode: 'KESSLER2026',
@@ -498,7 +501,7 @@ FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
   );
   final paired = fixture.seededAt.subtract(const Duration(days: demoPairAskedDaysAgo));
   for (final (id, seller, customer, target) in const [
-    (_atelierLinkId, demoFreelancerSpaceId, demoKesslerAtelierId, demoFirstSpaceId),
+    (_atelierLinkId, demoFreelancerSpaceId, _atelierCustomerId, demoFirstSpaceId),
     (_kesslerLinkId, demoFirstSpaceId, demoKesslerCustomerId, demoFreelancerSpaceId),
   ]) {
     repository.seedConfirmed(

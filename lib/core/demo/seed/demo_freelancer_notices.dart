@@ -41,7 +41,8 @@ void demoTellLinkAsked(
   DateTime? at,
 }) {
   if (targetWorkspaceId != demoPracticeSpaceId && targetWorkspaceId != demoFirstSpaceId) return;
-  _tell(fixture, targetWorkspaceId, demoCast.first.memberId, noticeId, type, {'link': linkId}, at: at);
+  final owner = (workspaceId: targetWorkspaceId, memberId: demoCast.first.memberId);
+  _tell(fixture, owner, noticeId, type, {'link': linkId}, at: at);
 }
 
 /// One notice in the business that asked, ended when it is written: an answer, no task. A seeded link names nobody to
@@ -49,7 +50,7 @@ void demoTellLinkAsked(
 void demoTellLinkAnswered(DemoFixture fixture, FakeLinkAnswer answer, String type) {
   final by = answer.by;
   if (by == null) return;
-  _tell(fixture, answer.asker, by.memberId, 'demo-link-answer-${answer.linkId}', type, {
+  _tell(fixture, (workspaceId: answer.asker, memberId: by.memberId), 'demo-link-answer-${answer.linkId}', type, {
     'answered_link': answer.linkId,
     'subject_kind': answer.subjectKind,
     'answer': answer.state.name,
@@ -65,10 +66,11 @@ void demoEndLinkNotice(DemoFixture fixture, String noticeId, String ended) {
   }
 }
 
+/// Writes one notice of the [type] in the inbox of the business and for the member [to] names; [at] is when, the Demo's now
+/// without it.
 void _tell(
   DemoFixture fixture,
-  String workspaceId,
-  String memberId,
+  ({String workspaceId, String memberId}) to,
   String id,
   String type,
   Map<String, Object?> payload, {
@@ -76,11 +78,11 @@ void _tell(
 }) => fixture.events.events.add(
   WorkspaceEvent(
     id: id,
-    workspaceId: workspaceId,
+    workspaceId: to.workspaceId,
     type: EventType.fromDb(type),
     action: EventAction.created,
-    actorMemberId: memberId,
-    subjectMemberId: memberId,
+    actorMemberId: to.memberId,
+    subjectMemberId: to.memberId,
     payload: payload,
     status: EventStatus.applied,
     createdAt: at ?? fixture.seededAt,

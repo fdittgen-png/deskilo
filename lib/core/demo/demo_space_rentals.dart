@@ -183,12 +183,12 @@ String _pathOf(FakeFloorPlanRepository plan, Reservation r) {
   final desk = plan.desks.where((d) => chain.contains(d.id)).firstOrNull;
   final seats = plan.seats.where((s) => s.deskId == desk?.id).toList()
     ..sort((a, b) => a.y != b.y ? a.y.compareTo(b.y) : a.x != b.x ? a.x.compareTo(b.x) : a.id.compareTo(b.id));
-  final at = seats.indexWhere((s) => s.id == r.seatId);
+  final before = seats.takeWhile((s) => s.id != r.seatId).length;
   return [
     for (final l in plan.levels) if (chain.contains(l.id)) l.name,
     for (final o in plan.offices) if (chain.contains(o.id)) o.name,
     ?desk?.name,
-    if (at >= 0) 'Seat ${String.fromCharCode('A'.codeUnitAt(0) + at)}',
+    if (r.seatId != null) 'Seat ${String.fromCharCode('A'.codeUnitAt(0) + before)}',
   ].where((name) => name.isNotEmpty).join(' · ');
 }
 
@@ -250,8 +250,8 @@ FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey ke
             held: (startsAt: startsAt, endsAt: endsAt),
           ),
         );
-        layPastRentals(fixture, rentals, customerId: 'demo-customer-lumi', location: _location);
-        layLinkedCustomerRentals(fixture, rentals, customerId: demoKesslerCustomerId, location: _location);
+        layPastRentals(fixture, rentals, customerId: 'demo-customer-lumi');
+        layLinkedCustomerRentals(fixture, rentals, customerId: demoKesslerCustomerId);
       }
       if (key.id == demoStudioSpaceId) {
         // the rooms the studio hires out to the practitioners who give their own classes there

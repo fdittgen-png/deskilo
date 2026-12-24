@@ -12,11 +12,14 @@ import '../demo_persona.dart';
 import '../demo_space_ids.dart';
 import 'demo_business_shell.dart';
 
+/// The country of the shop and of its customers.
+const _country = 'FR';
+
 /// The business as its owner set it up: French, in euros, registered for VAT.
 DemoBusinessRow demoShopSpace() => demoBusinessRow((
   id: demoShopSpaceId,
   name: 'Épicerie du Marché',
-  country: 'FR',
+  country: _country,
   currency: 'EUR',
   timezone: 'Europe/Paris',
   invite: 'MARCHE2026',
@@ -54,7 +57,7 @@ FakeBillingCustomerRepository seedShopBillingCustomers() => FakeBillingCustomerR
         street: '4 place du Marché',
         postalCode: '34120',
         city: 'Pézenas',
-        countryCode: 'FR',
+        countryCode: _country,
         legalId: '81234567800017',
       ),
     ),
