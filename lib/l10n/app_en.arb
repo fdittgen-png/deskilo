@@ -72853,6 +72853,10 @@
   "@stockPlaceKindBin": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceKindOther": "Another kind of place",
+  "@stockPlaceKindOther": {
+    "description": "The kind of a storage place that this version of the app does not know, in the list of places"
+  },
   "stockPlaceKindShelf": "Shelf",
   "@stockPlaceKindShelf": {
     "description": "#4169 the stock editors: a label or message"

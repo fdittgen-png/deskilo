@@ -86301,6 +86301,12 @@ abstract class AppLocalizations {
   /// **'Bin'**
   String get stockPlaceKindBin;
 
+  /// The kind of a storage place that this version of the app does not know, in the list of places
+  ///
+  /// In en, this message translates to:
+  /// **'Another kind of place'**
+  String get stockPlaceKindOther;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:

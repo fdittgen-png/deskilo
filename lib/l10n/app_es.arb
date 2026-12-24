@@ -30564,6 +30564,7 @@
   "@stockPlaceKindBin": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceKindOther": "Otro tipo de ubicación",
   "stockPlaceKindShelf": "Estantería",
   "@stockPlaceKindShelf": {
     "description": "#4169 the stock editors: a label or message"

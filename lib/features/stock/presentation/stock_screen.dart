@@ -178,9 +178,11 @@ class _OnHandList extends ConsumerWidget {
     final provider = stockOnHandWalkProvider(_filtersOf(workspaceId, view));
     final addresses = stockPlaceWords(ref, l10n, workspaceId);
     final walk = ref.watch(provider);
-    String where(StockOnHandRow row) =>
-        '${addresses[row.locationId] ?? row.locationLabel} · '
-        '${row.lotCode == null ? l10n.stockNoLot : l10n.stockLotLabel(row.lotCode!)}';
+    // goods without lots: the place alone
+    String where(StockOnHandRow row) => [
+      addresses[row.locationId] ?? row.locationLabel,
+      if (row.lotCode case final lot?) l10n.stockLotLabel(lot),
+    ].join(' · ');
     String quantity(StockOnHandRow row) => stockQuantityShown(context, row.quantity, row.unit);
     String key(StockOnHandRow row) => 'stock-onhand-${row.itemId}-${row.locationId}-${row.lotId}';
     final strong = Theme.of(context).textTheme.titleMedium;

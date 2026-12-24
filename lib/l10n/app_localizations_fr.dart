@@ -56332,6 +56332,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockPlaceKindBin => 'Bac';
 
   @override
+  String get stockPlaceKindOther => 'Autre type d’emplacement';
+
+  @override
   String get stockPlaceKindShelf => 'Étagère';
 
   @override

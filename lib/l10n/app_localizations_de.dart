@@ -56246,6 +56246,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockPlaceKindBin => 'Fach';
 
   @override
+  String get stockPlaceKindOther => 'Andere Art von Lagerort';
+
+  @override
   String get stockPlaceKindShelf => 'Regal';
 
   @override

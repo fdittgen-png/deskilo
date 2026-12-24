@@ -173,7 +173,7 @@ void main() {
         await _open(tester, stock, size);
         expect(find.text('12.5 kg'), findsOneWidget);
         expect(find.text('1 l'), findsOneWidget, reason: '#4812: three thirds shown to three decimals, never 0.999999 l');
-        expect(find.text('MAIN · ${_en.stockNoLot}'), findsNWidgets(2));
+        expect(find.text('MAIN'), findsNWidgets(2));
         expect(find.byKey(const ValueKey('stock-more')), findsOneWidget, reason: 'the page is not complete: it says so');
         expect(find.text('4 pieces'), findsNothing);
         await tester.tap(find.byKey(const ValueKey('stock-more')));

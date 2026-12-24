@@ -55668,6 +55668,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockPlaceKindBin => 'Bin';
 
   @override
+  String get stockPlaceKindOther => 'Another kind of place';
+
+  @override
   String get stockPlaceKindShelf => 'Shelf';
 
   @override

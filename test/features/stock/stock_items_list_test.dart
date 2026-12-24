@@ -7,6 +7,7 @@ import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
+import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
 import 'package:deskilo/features/stock/presentation/stock_item_page.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
@@ -53,6 +54,28 @@ const _main = StockPlaceConfig(
 /// An item nobody gave a price.
 final _unpriced = StockRegistryRow(itemId: 'i-Filter', itemName: 'Filter paper', unit: 'piece', onHand: ExactQuantity.parse('1'));
 
+/// The stock's reads with the services that are no items yet.
+class _Queries extends FakeItemQueries {
+  _Queries(this.candidates);
+
+  final List<StockItem> candidates;
+
+  @override
+  Future<List<StockItem>> unstocked(String workspaceId) async => candidates;
+}
+
+/// The registry of a business without an item.
+class _NoItems extends FakeItemRegistry {
+  @override
+  Future<StockPage<StockRegistryRow>> page(
+    String workspaceId, {
+    String? placeId,
+    bool noHome = false,
+    int limit = 50,
+    StockCursor? after,
+  }) async => const StockPage(rows: [], complete: true);
+}
+
 /// Opens the list at [size] in a business that charges VAT or not ([vat]), with the places of the fakes or [places].
 Future<void> _open(
   WidgetTester tester,
@@ -61,6 +84,13 @@ Future<void> _open(
   List<StockPlaceConfig>? places,
   double textScale = 1,
   String at = '/stock/items',
+  bool empty = false,
+  List<StockItem> candidates = const [],
+  Set<WorkspacePermission> held = const {
+    WorkspacePermission.viewStock,
+    WorkspacePermission.manageStock,
+    WorkspacePermission.manageServices,
+  },
 }) async {
   _router = stockItemsRouter(at: at);
   addTearDown(_router.dispose);
@@ -91,16 +121,12 @@ Future<void> _open(
           ),
         ),
         vatRatesProvider.overrideWith((ref) async => _rates),
-        stockQueriesProvider.overrideWithValue(FakeItemQueries()),
+        stockQueriesProvider.overrideWithValue(_Queries(candidates)),
         stockConfigCommandsProvider.overrideWithValue(FakeItemConfig()),
         if (places != null) stockPlaceConfigsProvider.overrideWith((ref, id) async => places),
-        stockRegistryProvider.overrideWithValue(FakeItemRegistry(money: money, extra: [_unpriced])),
+        stockRegistryProvider.overrideWithValue(empty ? _NoItems() : FakeItemRegistry(money: money, extra: [_unpriced])),
         stockCodeResolverProvider.overrideWithValue(FakeItemResolver()),
-        myPermissionsProvider.overrideWithValue(const {
-          WorkspacePermission.viewStock,
-          WorkspacePermission.manageStock,
-          WorkspacePermission.manageServices,
-        }),
+        myPermissionsProvider.overrideWithValue(held),
         enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.stockManagement}),
       ],
       child: MaterialApp.router(
@@ -172,6 +198,36 @@ void main() {
     testWidgets('at $width px a link opens the same item', (tester) async {
       await _open(tester, Size(width, 900), at: '/stock/items/i-Tea');
       expect(find.byKey(const ValueKey('stock-item-page-i-Tea')), findsOneWidget);
+    });
+  }
+
+  for (final width in [390.0, 1440.0]) {
+    testWidgets('at $width px an empty list offers the first item, and the form opens at once', (tester) async {
+      await _open(tester, Size(width, 900), empty: true);
+      expect(find.text(_en.stockItemsEmpty), findsOneWidget);
+      final add = find.byKey(const ValueKey('stock-items-empty-add'));
+      expect(tester.getSize(add).height, greaterThanOrEqualTo(48));
+      await tester.tap(add);
+      await settleStock(tester);
+      expect(find.byKey(const ValueKey('stock-item-add-dialog')), findsNothing, reason: 'there is nothing to choose');
+      expect(find.byKey(const ValueKey('stock-new-item-name')), findsOneWidget);
+    });
+
+    testWidgets('at $width px a service that can become an item is offered, and Cancel leaves', (tester) async {
+      await _open(tester, Size(width, 900), empty: true, candidates: const [StockItem(id: 's-Mug', name: 'Mug', unit: 'piece')]);
+      await tester.tap(find.byKey(const ValueKey('stock-items-empty-add')));
+      await settleStock(tester);
+      expect(find.byKey(const ValueKey('stock-item-candidate-s-Mug')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('stock-item-add-cancel')));
+      await settleStock(tester);
+      expect(find.byKey(const ValueKey('stock-item-add-dialog')), findsNothing);
+      expect(find.byKey(const ValueKey('stock-new-item-name')), findsNothing);
+    });
+
+    testWidgets('at $width px who may only look reads the sentence and no button', (tester) async {
+      await _open(tester, Size(width, 900), empty: true, held: const {WorkspacePermission.viewStock});
+      expect(find.text(_en.stockItemsEmpty), findsOneWidget);
+      expect(find.byKey(const ValueKey('stock-items-empty-add')), findsNothing);
     });
   }
 

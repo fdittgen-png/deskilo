@@ -3,6 +3,7 @@
 // #4812 -- how the stock's lists name a place and a unit: the server's places and the road by the app's word in the reader's
 // language, never their code; a place of the business by its address and name; a piece by the app's word, a symbol as it is.
 import 'package:deskilo/features/stock/domain/stock_config.dart';
+import 'package:deskilo/features/stock/presentation/stock_place_editor.dart' show stockPlaceKindLabel;
 import 'package:deskilo/features/stock/presentation/stock_place_text.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_de.dart';
@@ -33,6 +34,22 @@ void main() {
     expect(stockPlaceShown(de, _place('loss', 'LOSS', virtual: true), '-'), de.stockPlaceLoss);
     expect(stockPlaceShown(en, _place('in_transit', 'TRANSIT', name: 'In transit'), '-'), en.stockPlaceInTransit);
     expect(de.invoicingColCustomer, isNot('CUSTOMER'));
+  });
+
+  test('every kind of place the server knows, and one it may learn, is said in words', () {
+    const wire = ['site', 'warehouse', 'zone', 'aisle', 'bay', 'shelf', 'bin', 'in_transit', 'supplier', 'customer', 'loss', 'opening', 'cold_room'];
+    for (final language in ['en', 'fr', 'de', 'es', 'it']) {
+      final l10n = lookupAppLocalizations(Locale(language));
+      for (final kind in wire) {
+        final said = stockPlaceKindLabel(l10n, kind);
+        expect(said, isNotEmpty);
+        expect(said, isNot(kind), reason: '$language: $kind is the server\'s word');
+        expect(said, isNot(contains('_')));
+      }
+      expect(stockPlaceKindLabel(l10n, 'in_transit'), l10n.stockPlaceInTransit);
+      expect(stockPlaceKindLabel(l10n, 'cold_room'), l10n.stockPlaceKindOther);
+    }
+    expect(en.stockPlaceInTransit, 'On the way');
   });
 
   test('a place of the business keeps its address, with its name beside it', () {

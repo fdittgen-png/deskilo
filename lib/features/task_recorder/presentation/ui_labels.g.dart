@@ -7717,6 +7717,7 @@ Map<String, _Getter> _part12() => {
   'stockMoveFrom': (l) => l.stockMoveFrom,
   'stockMoveOpen': (l) => l.stockMoveOpen,
   'stockMoveReasonReceipt': (l) => l.stockMoveReasonReceipt,
+  'stockPlaceKindOther': (l) => l.stockPlaceKindOther,
   'stockPlaceParent': (l) => l.stockPlaceParent,
   'stockPutAwayDone': (l) => l.stockPutAwayDone,
   'stockReasonLotCodeRequired': (l) => l.stockReasonLotCodeRequired,

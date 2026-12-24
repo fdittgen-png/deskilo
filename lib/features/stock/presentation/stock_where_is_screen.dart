@@ -135,7 +135,7 @@ String _what(BuildContext context, WhereIsPlace p) {
   final l10n = context.l10n;
   return [
     if (p.variantLabel != null) p.variantLabel!,
-    if (p.lotCode == null || p.lotId == null) l10n.stockNoLot else l10n.stockLotLabel(p.lotCode!),
+    if (p.lotId != null && p.lotCode != null) l10n.stockLotLabel(p.lotCode!),
   ].join(' \u00b7 ');
 }
 

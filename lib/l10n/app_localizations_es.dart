@@ -56083,6 +56083,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockPlaceKindBin => 'Cajón';
 
   @override
+  String get stockPlaceKindOther => 'Otro tipo de ubicación';
+
+  @override
   String get stockPlaceKindShelf => 'Estantería';
 
   @override

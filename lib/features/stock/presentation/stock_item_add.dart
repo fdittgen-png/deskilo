@@ -3,8 +3,8 @@
 // #4350 -- "Add an item" on the Stock page. An item IS a service whose stock setting is on, so an item is
 // added in one of two ways: a NEW item (one sheet with its name, price, VAT, unit, barcode and home place,
 // offered to whoever may manage both the services and the stock), or an EXISTING service of the business
-// that is not kept in stock yet, whose stock settings open with the setting already on. A business with
-// neither is told to add a service and is taken to its services. Nothing is written by choosing: only the
+// that is not kept in stock yet, whose stock settings open with the setting already on. With no such service the
+// form for a new item opens at once: there is nothing to choose. A person who may not make one and finds none is told to add a service and is taken to its services. Nothing is written by choosing: only the
 // saves write, once per sheet.
 import 'dart:async';
 
@@ -51,7 +51,10 @@ class StockItemAdd {
     if (!context.mounted) return false;
     final held = _ref.read(myPermissionsProvider);
     final mayCreate = _ref.read(stockServiceCreatorProvider) != null && held.contains(WorkspacePermission.manageServices);
-    final chosen = await showAppDialog<_Choice>(context: context, builder: (dialog) => _dialog(dialog, candidates, mayCreate));
+    // nothing to choose: the form for a new item opens at once
+    final chosen = candidates.isEmpty && mayCreate
+        ? (brandNew: true, service: null)
+        : await showAppDialog<_Choice>(context: context, builder: (dialog) => _dialog(dialog, candidates, mayCreate));
     if (chosen == null || !context.mounted) return false;
     final saved = chosen.brandNew ? await StockItemForms.openNew(context, _ref, workspaceId) : await _existing(context, workspaceId, chosen.service!);
     if (saved) _ref.invalidate(stockItemsProvider(workspaceId));
@@ -98,6 +101,17 @@ class StockItemAdd {
               ],
             ),
           ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+          child: Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton(
+              key: const ValueKey('stock-item-add-cancel'),
+              onPressed: () => Navigator.of(dialog).pop(),
+              child: Text(l10n.commonCancel),
+            ),
+          ),
+        ),
       ],
     );
   }

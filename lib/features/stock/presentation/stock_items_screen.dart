@@ -35,6 +35,7 @@ import '../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/records_table_model.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart';
 import '../../workspace/domain/workspace_feature.dart';
@@ -271,10 +272,11 @@ class _ItemsState extends ConsumerState<_Items> {
           )
         : null;
     final actionsOf = acts.offer();
+    final add = mayAdd ? () => unawaited(_add()) : null;
     final list = rows.isEmpty && walk.loading
         ? const LoadingView()
         : shown.isEmpty
-        ? EmptyState(key: const ValueKey('stock-items-empty'), icon: Icons.inventory_2_outlined, title: l10n.stockItemsEmpty)
+        ? _empty(l10n, filtered: rows.isNotEmpty || _noHome || _place != null, add: add)
         : widget.desk
         ? StockItemsGrid(
             workspaceId: widget.workspaceId,
@@ -292,7 +294,6 @@ class _ItemsState extends ConsumerState<_Items> {
       padding: AppSpacing.mdAll,
       child: Text(l10n.stockItemsIntro, style: Theme.of(context).textTheme.bodyMedium),
     );
-    final add = mayAdd ? () => unawaited(_add()) : null;
     final print = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockLabels) ? () => _printLabels(shown, selected) : null;
     if (!widget.desk) {
       return Column(
@@ -352,6 +353,30 @@ class _ItemsState extends ConsumerState<_Items> {
       ],
     );
   }
+
+  /// What a list without a row says: that the filters keep nothing, or that there is no item yet, with the button that
+  /// makes the first one ([add], null for who may not).
+  Widget _empty(AppLocalizations l10n, {required bool filtered, required VoidCallback? add}) => Center(
+    child: SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          EmptyState(
+            key: const ValueKey('stock-items-empty'),
+            icon: Icons.inventory_2_outlined,
+            title: filtered ? l10n.stockEmptyFiltered : l10n.stockItemsEmpty,
+          ),
+          if (add != null && !filtered)
+            FilledButton.icon(
+              key: const ValueKey('stock-items-empty-add'),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.stockItemAddButton),
+              onPressed: add,
+            ),
+        ],
+      ),
+    ),
+  );
 
   /// #4523 -- Print labels of the items [shown], the [selected] one ticked.
   void _printLabels(List<StockRegistryRow> shown, StockRegistryRow? selected) => unawaited(

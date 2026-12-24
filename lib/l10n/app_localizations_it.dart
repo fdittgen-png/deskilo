@@ -56161,6 +56161,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockPlaceKindBin => 'Cassetto';
 
   @override
+  String get stockPlaceKindOther => 'Altro tipo di ubicazione';
+
+  @override
   String get stockPlaceKindShelf => 'Scaffale';
 
   @override
