@@ -58,6 +58,7 @@ defined,public.bank_line_customer_payments,workspace_id member_id,public.members
 defined,public.bank_line_links,invoice_id,public.invoices,id,bank_line_links_invoice_id_fkey,NO ACTION,NO ACTION,true
 defined,public.bank_line_links,line_id,public.bank_statement_lines,id,bank_line_links_line_id_fkey,CASCADE,NO ACTION,true
 defined,public.bank_line_links,payment_ledger_id,public.ledger_entries,id,bank_line_links_payment_ledger_id_fkey,NO ACTION,NO ACTION,true
+defined,public.bank_line_links,refund_id,public.credit_note_refunds,id,bank_line_links_refund_id_fkey,SET NULL,NO ACTION,true
 defined,public.bank_line_links,workspace_id,public.workspaces,id,bank_line_links_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.bank_line_links,workspace_id actor_member_id,public.members,workspace_id id,bank_line_links_workspace_id_actor_member_id_fkey,NO ACTION,NO ACTION,true
 defined,public.bank_line_pairs,credit_line_id,public.bank_statement_lines,id,bank_line_pairs_credit_line_id_fkey,CASCADE,NO ACTION,true
@@ -102,6 +103,7 @@ defined,public.bank_statement_lines,outgoing_payment_id,public.outgoing_payments
 defined,public.bank_statement_lines,paired_line_id,public.bank_statement_lines,id,bank_statement_lines_paired_line_id_fkey,SET NULL,NO ACTION,true
 defined,public.bank_statement_lines,payment_ledger_id,public.ledger_entries,id,bank_statement_lines_payment_ledger_id_fkey,SET NULL,NO ACTION,true
 defined,public.bank_statement_lines,payout_id,public.provider_payouts,id,bank_statement_lines_payout_id_fkey,NO ACTION,NO ACTION,true
+defined,public.bank_statement_lines,refund_id,public.credit_note_refunds,id,bank_statement_lines_refund_id_fkey,SET NULL,NO ACTION,true
 defined,public.bank_statement_lines,resembles_line_id,public.bank_statement_lines,id,bank_statement_lines_resembles_line_id_fkey,SET NULL,NO ACTION,true
 defined,public.bank_statement_lines,reviewed_by_member_id,public.members,id,bank_statement_lines_reviewed_by_member_id_fkey,SET NULL,NO ACTION,true
 defined,public.bank_statement_lines,statement_id,public.bank_statements,id,bank_statement_lines_statement_id_fkey,CASCADE,NO ACTION,true
@@ -847,6 +849,9 @@ defined,public.session_entitlements,workspace_id granted_by_member_id,public.mem
 defined,public.session_entitlements,workspace_id member_id,public.members,workspace_id id,session_entitlements_workspace_id_member_id_fkey,CASCADE,NO ACTION,true
 defined,public.session_entitlements,workspace_id product_id,public.session_entitlement_products,workspace_id id,session_entitlements_workspace_id_product_id_fkey,NO ACTION,NO ACTION,true
 defined,public.session_entitlements,workspace_id source_invoice_id,public.invoices,workspace_id id,session_entitlements_source_invoice_fk,NO ACTION,NO ACTION,true
+defined,public.session_entry_leaders,workspace_id,public.workspaces,id,session_entry_leaders_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.session_entry_leaders,workspace_id entry_id,public.session_timetable_entries,workspace_id id,session_entry_leaders_workspace_id_entry_id_fkey,CASCADE,NO ACTION,true
+defined,public.session_entry_leaders,workspace_id practitioner_id,public.session_practitioners,workspace_id id,session_entry_leaders_workspace_id_practitioner_id_fkey,NO ACTION,NO ACTION,true
 defined,public.session_fee_lines,workspace_id,public.workspaces,id,session_fee_lines_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.session_fee_lines,workspace_id corrects_line_id,public.session_fee_lines,workspace_id id,session_fee_lines_workspace_id_corrects_line_id_fkey,NO ACTION,NO ACTION,true
 defined,public.session_fee_lines,workspace_id engagement_id,public.session_practitioner_engagements,workspace_id id,session_fee_lines_workspace_id_engagement_id_fkey,NO ACTION,NO ACTION,true
@@ -873,6 +878,10 @@ defined,public.session_join_requests,workspace_id enrolment_id,public.session_en
 defined,public.session_join_requests,workspace_id member_id,public.members,workspace_id id,session_join_requests_workspace_id_member_id_fkey,NO ACTION,NO ACTION,true
 defined,public.session_join_requests,workspace_id requested_by,public.members,workspace_id id,session_join_requests_workspace_id_requested_by_fkey,NO ACTION,NO ACTION,true
 defined,public.session_join_requests,workspace_id session_id,public.sessions,workspace_id id,session_join_requests_workspace_id_session_id_fkey,NO ACTION,NO ACTION,true
+defined,public.session_leaders,workspace_id,public.workspaces,id,session_leaders_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.session_leaders,workspace_id engagement_id,public.session_practitioner_engagements,workspace_id id,session_leaders_workspace_id_engagement_id_fkey,NO ACTION,NO ACTION,true
+defined,public.session_leaders,workspace_id practitioner_id,public.session_practitioners,workspace_id id,session_leaders_workspace_id_practitioner_id_fkey,NO ACTION,NO ACTION,true
+defined,public.session_leaders,workspace_id session_id,public.sessions,workspace_id id,session_leaders_workspace_id_session_id_fkey,CASCADE,NO ACTION,true
 defined,public.session_notes,workspace_id,public.workspaces,id,session_notes_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.session_notes,workspace_id session_id,public.sessions,workspace_id id,session_notes_workspace_id_session_id_fkey,CASCADE,NO ACTION,true
 defined,public.session_notice_attempts,delivery_id,public.session_notice_deliveries,id,session_notice_attempts_delivery_id_fkey,CASCADE,NO ACTION,true

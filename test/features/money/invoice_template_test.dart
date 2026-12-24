@@ -171,7 +171,10 @@ void main() {
         'invoice_reference',
         // The dated tax rules a reprint names.
         'tax_rules',
-      ]);
+      // what a month's bill lists
+      'entitlement', 'services', 'services_total', 'packages', 'open_positions', 'payments_credits',
+      'invoiced_separately', 'balance_state', 'balance_amount', 'balance_note',
+    ]);
     });
 
     test('the default template renders the full built-in shape', () {

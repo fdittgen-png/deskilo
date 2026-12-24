@@ -56544,6 +56544,18 @@
   "@reportFieldMeaningAccountHolder": {
     "description": "#966 report guide: meaning of account_holder"
   },
+  "reportFieldMeaningBalanceAmount": "The balance with its sign: below zero is what is still to pay (monthly bill)",
+  "@reportFieldMeaningBalanceAmount": {
+    "description": "Report guide: meaning of balance_amount"
+  },
+  "reportFieldMeaningBalanceNote": "What the balance does not include while a document awaits verification (monthly bill)",
+  "@reportFieldMeaningBalanceNote": {
+    "description": "Report guide: meaning of balance_note"
+  },
+  "reportFieldMeaningBalanceState": "How the balance stands: settled, outstanding, or not verified (monthly bill)",
+  "@reportFieldMeaningBalanceState": {
+    "description": "Report guide: meaning of balance_state"
+  },
   "reportFieldMeaningBankAccount": "The account number",
   "@reportFieldMeaningBankAccount": {
     "description": "#966 report guide: meaning of bank_account"
@@ -56640,6 +56652,10 @@
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"
   },
+  "reportFieldMeaningEntitlement": "The half-days used of those the month includes (monthly bill)",
+  "@reportFieldMeaningEntitlement": {
+    "description": "Report guide: meaning of entitlement"
+  },
   "reportFieldMeaningEscompte": "The early-payment discount mention",
   "@reportFieldMeaningEscompte": {
     "description": "#966 report guide: meaning of escompte"
@@ -56663,6 +56679,10 @@
   "reportFieldMeaningInvoiceReference": "The invoice's own payment reference, fixed when it was issued",
   "@reportFieldMeaningInvoiceReference": {
     "description": "#966 report guide: meaning of invoice_reference"
+  },
+  "reportFieldMeaningInvoicedSeparately": "Charges on an invoice of their own, with its number; in no total of the month",
+  "@reportFieldMeaningInvoicedSeparately": {
+    "description": "Report guide: meaning of invoiced_separately"
   },
   "reportFieldMeaningIssued": "The issue date",
   "@reportFieldMeaningIssued": {
@@ -56692,6 +56712,14 @@
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
   },
+  "reportFieldMeaningOpenPositions": "What still awaits validation, each with its amount (monthly bill)",
+  "@reportFieldMeaningOpenPositions": {
+    "description": "Report guide: meaning of open_positions"
+  },
+  "reportFieldMeaningPackages": "The day packages bought in the month, each with its amount (monthly bill)",
+  "@reportFieldMeaningPackages": {
+    "description": "Report guide: meaning of packages"
+  },
   "reportFieldMeaningPaidSoFar": "What was paid so far, once something was paid",
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
@@ -56711,6 +56739,10 @@
   "reportFieldMeaningPayments": "Payments already received",
   "@reportFieldMeaningPayments": {
     "description": "#966 report guide: meaning of payments"
+  },
+  "reportFieldMeaningPaymentsCredits": "Each payment and credit of the month, with its date and amount (monthly bill)",
+  "@reportFieldMeaningPaymentsCredits": {
+    "description": "Report guide: meaning of payments_credits"
   },
   "reportFieldMeaningPendingExpensesTotal": "Expenses still to validate",
   "@reportFieldMeaningPendingExpensesTotal": {
@@ -56823,6 +56855,14 @@
   "reportFieldMeaningSellerVatId": "The seller's VAT number",
   "@reportFieldMeaningSellerVatId": {
     "description": "#966 report guide: meaning of seller_vat_id"
+  },
+  "reportFieldMeaningServices": "The month's services, each with its amount (monthly bill)",
+  "@reportFieldMeaningServices": {
+    "description": "Report guide: meaning of services"
+  },
+  "reportFieldMeaningServicesTotal": "What the month's services cost together (monthly bill)",
+  "@reportFieldMeaningServicesTotal": {
+    "description": "Report guide: meaning of services_total"
   },
   "reportFieldMeaningSiteAddress": "The document site's address",
   "@reportFieldMeaningSiteAddress": {

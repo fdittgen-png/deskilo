@@ -32,7 +32,7 @@ Read the first row and the row of your change, not the whole file.
 0. **No work stays unpushed (owner, 24 Nov 2026 — repeated, never to be ignored again).** Commit after every coherent step and push your branch after every few commits (at most 30 minutes of work, and always before you stop, hand off, wait or run a long suite). A branch with no PR starts no CI, so a push costs nothing. Twice a restart nearly destroyed hours of unpushed work (23 Nov: #4367 app half, #4184, #4185, #4162, #3732 and more lived only in local worktrees). A machine job (`~/.claude/hooks/rescue-push.sh`, every 10 minutes) pushes committed work and snapshots uncommitted work to `rescue/<branch>`; it is the safety net, not the rule: a READY whose branch was saved by the net instead of by its owner is a process failure the lead records.
 1. **No hard-coded user-facing text.** Every string goes through ARB / `AppLocalizations`, read as `context.l10n.key` — never null: without delegates it reads the English ARB, so there is no Dart-side English fallback (#2388; `test/lint/no_nullable_l10n_test.dart`). English (`en`) is the canonical locale — every key must exist there. FR, DE, ES and IT are maintained launch locales: every new key needs all five translations in the same PR. Enforced by a lint test with a ratchet-to-zero baseline.
 2. **Never develop without a GitHub issue.** Work larger than one PR is split into finite checkpoints that are already stated in the issue (or its approved breakdown); do not run a recursive decomposition pass. See [Ready, Done and closure](#ready-done-and-closure).
-3. **Clean codegen before push.** After touching any freezed class or `@riverpod` annotation: `dart run build_runner build --delete-conflicting-outputs` from clean; commit the generated files; zero drift on push.
+3. **Clean codegen before push.** After touching any freezed class or `@riverpod` annotation: `dart run build_runner build --delete-conflicting-outputs` from clean; commit the generated files; zero drift on push. On the shared machine `regen.sh` writes the hash of a provider whose body alone changed and names the providers that need the generator.
 4. **Locale key parity.** The key-parity test fails CI if any locale is missing keys vs. `app_en.arb`.
 5. **Every parameter has its point in the configurator.** A configurable parameter is not finished until the app's configurator reaches it — its settings screen and the setup step that opens that screen — in the SAME PR. Gated by `test/lint/setup_step_coverage_test.dart`; see the section below.
 
@@ -147,8 +147,9 @@ unregistered keys, nested double gates, gates living only in screens another fea
 On the shared development machine one command runs all of it, bundled, and names every red at
 once (`tool/factory/lane`; what each does: the wiki page CI and automation):
 
-- an item with a migration, or one with more than 500 picked test files: `check.sh`, about
-  six minutes, the whole pgTAP suite included. Its merge run repeats everything, so it needs no
+- an item with a migration, or one with more than 500 picked test files: `check.sh`, six
+  to nine minutes, the whole pgTAP suite included; a red source rule or analyzer ends it after
+  three to five. Its merge run repeats everything, so it needs no
   preview, neither lint nor database (`db.py` answers while you write). When the machine's
   long test slot is taken, it sends the tests to CI instead of waiting and names the run;
 - every other item: `preview.sh`, one run in CI.
@@ -825,6 +826,14 @@ whose zones and elements state their own geometry in `mm`, `cm`, `px`
 (the CSS pixel), `pt` or `%`. When a kind has a layout it **wins** over
 its bands; when it has none, the bands print exactly as before. The two
 engines coexist on purpose — a workspace moves one document at a time.
+
+What the law asks of an invoice stands **outside every design**, and both
+engines take it from the same `InvoicePdfRequest`: the file with its author,
+its colour profile and `factur-x.xml` (`invoicePdfDocument`), the stamp, the
+sentence on a voided invoice (`InvoiceSheet.legalBefore`), the detail pages
+(`legalAfter`) and the signature. A design cannot leave them out, so whatever is added to one
+engine is added to the other. `invoice_layout_complete_test.dart` prints an
+invoice by the bands, by the standard letter and by an own layout.
 
 **Never import a layout that has not been checked.** The runner is pure
 Dart and needs no app:

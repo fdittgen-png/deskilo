@@ -11,20 +11,49 @@ import 'report_preset_style.dart';
 ReportBands defaultStatementBands(AppLocalizations l10n) =>
     statementPresetBands(l10n, ReportPresetStyle.classic);
 
+/// What the month's bill lists, in every [ReportPresetStyle]: its charges with the half-days they cover, each service,
+/// day package, open position and payment, the balance with how it stands, and what is on an invoice of its own.
+/// A section without a row leaves its title out; a statement without these lists prints its lines alone.
+String _billRows(AppLocalizations l10n) {
+  String section(String title, String list, {String note = ''}) =>
+      '{% for row in $list %}{% if forloop.first %}## $title\n${note.isEmpty ? '' : '> $note\n'}{% endif %}'
+      '{{ row.label }} | {{ row.amount }}\n{% endfor %}';
+  return [
+    '{% for line in lines %}{% unless line.listed %}{% if forloop.first %}= {% endif %}'
+        '{{ line.label }} | {{ line.signed }}\n{% endunless %}'
+        '{% if forloop.first and entitlement != "" %}> {{ entitlement }}\n{% endif %}{% endfor %}',
+    section(l10n.billServices, 'services'),
+    '{% if services_total != "" %}= ${l10n.billServicesTotal} | {{ services_total }}\n{% endif %}',
+    section(l10n.billPackages, 'packages'),
+    section(l10n.billOpenPositions, 'open_positions', note: l10n.billPendingBadge),
+    section(l10n.billPaymentsCredits, 'payments_credits'),
+    '---\n',
+    '{% if credited != "" %}${l10n.billInvoiceCredited} | | {{ credited }}\n{% endif %}',
+    '{% if paid_so_far != "" %}${l10n.billInvoicePaid} | | {{ paid_so_far }}\n{% endif %}',
+    '{% if balance_amount != "" %}= ${l10n.bookReportBalance} | {{ balance_state }} | {{ balance_amount }}\n'
+        '{% else %}= ${l10n.bookReportBalance} | {{ total }}\n{% endif %}',
+    '{% if balance_note != "" %}> {{ balance_note }}\n{% endif %}',
+    section(l10n.billInvoicedSeparately, 'invoiced_separately'),
+  ].join();
+}
+
+/// The strip on every page of a bill after the first: whose bill it is, and of which month.
+String _billContinuation(AppLocalizations l10n) =>
+    l10n.billPdfContinuation('{{ workspace }}', l10n.billPdfTitle, '{{ member }}', '{{ period }}');
+
 /// The member statement in [style].
 ReportBands statementPresetBands(
   AppLocalizations l10n,
   ReportPresetStyle style,
 ) {
-  const lines =
-      '{% for line in lines %}'
-      '{{ line.label }} | {{ line.amount }}\n{% endfor %}';
-  final balance = '= ${l10n.bookReportBalance} | {{ total }}';
+  final rows = _billRows(l10n);
+  final continuation = _billContinuation(l10n);
   switch (style) {
     case ReportPresetStyle.simple:
       return ReportBands(
         header: '# {{ member }} — {{ period }}',
-        body: [lines, balance].join(),
+        body: rows,
+        continuation: continuation,
       );
     case ReportPresetStyle.verbose:
       return ReportBands(
@@ -37,10 +66,10 @@ ${reportSellerBlock(l10n)}
         body:
             '''
 ## ${l10n.invoicePdfDescription}
-$lines---
+$rows---
 ${l10n.invoicePdfCharges} | {{ charges }}
-${l10n.invoicePdfPayments} | {{ payments }}
-$balance''',
+${l10n.invoicePdfPayments} | {{ payments }}''',
+        continuation: continuation,
       );
     case ReportPresetStyle.formal:
       return ReportBands(
@@ -57,8 +86,8 @@ ${reportSellerBlock(l10n)}
 
 {{ member }},
 
-$lines---
-$balance''',
+$rows''',
+        continuation: continuation,
         footer:
             '''
 ${l10n.reportRegards},
@@ -72,7 +101,8 @@ ${l10n.reportRegards},
 {{ workspace }}
 > {{ member }}
 ---''',
-        body: '$lines---\n$balance',
+        body: rows,
+        continuation: continuation,
       );
   }
 }

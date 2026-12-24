@@ -43362,6 +43362,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportFieldMeaningAccountHolder => 'Der Kontoinhaber';
 
   @override
+  String get reportFieldMeaningBalanceAmount =>
+      'Der Saldo mit Vorzeichen: unter null ist noch zu zahlen (Monatsrechnung)';
+
+  @override
+  String get reportFieldMeaningBalanceNote =>
+      'Was der Saldo nicht enthält, solange ein Dokument auf Prüfung wartet (Monatsrechnung)';
+
+  @override
+  String get reportFieldMeaningBalanceState =>
+      'Wie der Saldo steht: beglichen, offen oder ungeprüft (Monatsrechnung)';
+
+  @override
   String get reportFieldMeaningBankAccount => 'Die Kontonummer';
 
   @override
@@ -43444,6 +43456,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportFieldMeaningDueDate => 'Das Fälligkeitsdatum';
 
   @override
+  String get reportFieldMeaningEntitlement =>
+      'Die verbrauchten Halbtage von denen, die der Monat enthält (Monatsrechnung)';
+
+  @override
   String get reportFieldMeaningEscompte => 'Der Hinweis zum Skonto';
 
   @override
@@ -43462,6 +43478,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportFieldMeaningInvoiceReference =>
       'Die eigene Zahlungsreferenz der Rechnung, bei der Ausstellung festgelegt';
+
+  @override
+  String get reportFieldMeaningInvoicedSeparately =>
+      'Posten auf einer eigenen Rechnung, mit deren Nummer; in keiner Summe des Monats';
 
   @override
   String get reportFieldMeaningIssued => 'Das Ausstellungsdatum';
@@ -43485,6 +43505,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportFieldMeaningNumber => 'Die Nummer des Dokuments';
 
   @override
+  String get reportFieldMeaningOpenPositions =>
+      'Was noch auf Bestätigung wartet, jeweils mit seinem Betrag (Monatsrechnung)';
+
+  @override
+  String get reportFieldMeaningPackages =>
+      'Die im Monat gekauften Tagespakete, jedes mit seinem Betrag (Monatsrechnung)';
+
+  @override
   String get reportFieldMeaningPaidSoFar =>
       'Was bisher bezahlt wurde, sobald etwas bezahlt ist';
 
@@ -43502,6 +43530,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPayments => 'Bereits erhaltene Zahlungen';
+
+  @override
+  String get reportFieldMeaningPaymentsCredits =>
+      'Jede Zahlung und Gutschrift des Monats mit Datum und Betrag (Monatsrechnung)';
 
   @override
   String get reportFieldMeaningPendingExpensesTotal =>
@@ -43607,6 +43639,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportFieldMeaningSellerVatId => 'Die USt-IdNr. des Verkäufers';
+
+  @override
+  String get reportFieldMeaningServices =>
+      'Die Leistungen des Monats, jede mit ihrem Betrag (Monatsrechnung)';
+
+  @override
+  String get reportFieldMeaningServicesTotal =>
+      'Was die Leistungen des Monats zusammen kosten (Monatsrechnung)';
 
   @override
   String get reportFieldMeaningSiteAddress =>
