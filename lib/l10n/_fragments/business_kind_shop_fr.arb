@@ -9,7 +9,9 @@
   "shopTypeFlorist": "Fleuriste",
   "shopTypeCornerShop": "Supérette",
   "settingLabelBusinessShopType": "Type de commerce",
-  "settingHintBusinessShopType": "Épicerie, boulangerie, boucherie, fleuriste ou supérette. Cela change les mots et les exemples de l’application, jamais ce qu’elle fait.",
+  "settingHintBusinessShopType": "Épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce. Cela change les mots et les exemples de l’application, jamais ce qu’elle fait.",
   "settingLabelStockWeighedGoods": "Les marchandises se vendent au poids",
-  "settingHintStockWeighedGoods": "Activé : un nouvel article de stock est proposé en kilogrammes plutôt qu’en pièces (boucherie, boulangerie, comptoir d’épicerie). Tout article peut garder une autre unité."
+  "settingHintStockWeighedGoods": "Activé : un nouvel article de stock est proposé en kilogrammes plutôt qu’en pièces (boucherie, boulangerie, comptoir d’épicerie). Tout article peut garder une autre unité.",
+  "shopTypeWholesale": "Commerce de gros",
+  "shopTypeOther": "Autre commerce"
 }

@@ -29,7 +29,7 @@ const _extraTables = [
 void main() {
   test('every table maps to the providers it always did', () {
     final lines = <String>[];
-    for (final table in {...mappedTables, ..._extraTables}.toList()..sort()) {
+    for (final table in {...mappedTables, ...realtimeInvalidationRegistry.tables, ..._extraTables}.toList()..sort()) {
       final entry = invalidationFor(table);
       final names = [for (final p in entry.providers) '${p.name ?? p}']..sort();
       lines.add(

@@ -461,6 +461,7 @@ Sie sind in einem Space und möchten einen Bildschirm erreichen. Alles liegt in 
 
 - Die Ziele kommen und gehen mit den Funktionen, die der Inhaber eingeschaltet hat, und mit Ihrer Rolle. Ein einfaches Mitglied sieht keine der Verwaltungsgruppen.
 - Das Menü und die Leiste beginnen mit Ihren Hauptaktivitäten, in der Reihenfolge, in der Ihre Rolle arbeitet: ein Mitglied beginnt mit **Reservieren**, dann dem **Kalender** und den Kursen; das Team beginnt mit dem **Kalender**, dann **Reservieren**, den Kursen und der Kasse; die Inhaber beginnen mit der Übersicht. Wo das Menü auch **Kurse und Termine** zeigt, heißen die buchbaren Kurse **Kurs buchen**: Die Seite trägt diesen Namen und ist die erste Seite der Gruppe, ihr Pfad lautet also **Kurse und Termine › Kurs buchen**. Mit eingeschalteter **Hauptaktivität zuerst** wählt das Unternehmen in den Einstellungen, welche für sein Team und für seine Mitglieder zuerst kommt.
+- Ein Unternehmen öffnet mit der ersten dieser Aktivitäten, egal auf welchem Weg Sie hineingehen: von **Me**, von **Meine Unternehmen**, nachdem Sie es angelegt haben oder ihm beigetreten sind, oder beim Start der App. Wer ein Unternehmen mit eingeschalteter Übersicht führt, beginnt mit der Übersicht; ohne sie mit der nächsten Aktivität, die das Unternehmen hat. Ein Link, den Sie öffnen, geht vor, ebenso die Seite, die Sie auf diesem Gerät zuletzt verlassen haben.
 - Wenn Ihr Space Ereignisse eingeschaltet hat, sammelt **Ereignisse** oben rechts (das Ablagesymbol mit einer Zahl), was geschehen ist und was auf Ihre Entscheidung wartet; enthält der Kalender die Hinweise, nutzen Sie dessen Ansicht **Hinweise**. **Raumcode scannen** und **Workspace bearbeiten** erscheinen auf dem Reservieren-Bildschirm, wenn Sie sie nutzen dürfen.
 - In einem breiten Fenster bleibt das Menü als Seitenleiste offen. Ein schmales Fenster oder vergrößerte Schrift nutzt das Menü ☰.
 - In den Apps für Smartphones und Computer können Sie mit dem [Navigationsstil](help:user.profile.settings.navigation) in den Einstellungen die klassische untere Leiste mit der runden Schaltfläche **Reservieren** wählen. Wischen Sie diese Leiste nach unten für eine Vollbildansicht; wischen Sie nach oben oder drücken Sie lange auf die Schaltfläche **Reservieren**, um sie zurückzuholen. Ein Browser nutzt immer das Menü.
@@ -489,7 +490,7 @@ Sie öffnen den Raum und möchten zuerst sehen, was auf Sie wartet, dann die Zah
 
 **Gut zu wissen**
 
-- Ein Geschäft ohne Orte öffnet auf **Ihr Geschäft**: **Einem Kunden eine Rechnung stellen**, **Angebote**, **Kunden**, **Rechnungen** und **Me**, jeweils nur, wenn die Funktion eingeschaltet ist und Ihre Rolle sie nutzen darf.
+- In einem Geschäft ohne Orte beginnt die Seite mit **Ihr Geschäft**: **Einem Kunden eine Rechnung stellen**, **Angebote**, **Kunden**, **Rechnungen** und **Me**, jeweils nur, wenn die Funktion eingeschaltet ist und Ihre Rolle sie nutzen darf.
 - Sie sehen nur die Zahlen, die Ihre Rolle lesen darf. Eine Zahl, die nicht gelesen werden konnte, zeigt **Nicht verfügbar**, nie null.
 - **Aktive Mitgliedschaften** zählt Mitgliedschaften, nicht Personen. **Überfällige Forderungen** lässt Rechnungen ohne nachgewiesene Fälligkeit oder in der Warteschleife weg und zählt sie getrennt. Beides sind Zahlen von heute: Es wird kein Verlauf aufbewahrt.
 - **Anpassen** braucht das Recht, die Zahlen des Raums zu lesen, und den Berichtsdesigner.
@@ -4654,7 +4655,8 @@ Sie möchten eine einzelne Funktion ein- oder ausschalten.
 - Schalten Sie eine Funktion ein, erscheint jeder Teil von ihr: der Tab, die Schaltfläche, der Link. Schalten Sie sie aus, bleibt nichts davon übrig, nicht einmal ein gespeicherter Link.
 - Eine Funktion, die eine andere braucht, steht darunter mit **Benötigt** und sagt „Wartet auf die Funktion darüber“, solange die übergeordnete aus ist. Ihre eigene Wahl bleibt erhalten.
 - Eine Funktion einzuschalten kann auch einschalten, was sie braucht. Die App sagt es Ihnen.
-- Eine Funktion, die noch nicht als stabil geprüft ist, fragt zuerst nach Ihrer Bestätigung: Sie kann sich ändern und hat bekannte Grenzen.
+- Eine Funktion in **Alpha** fragt zuerst nach Ihrer Bestätigung: Sie kann sich ändern und hat bekannte Grenzen. Eine Funktion in **Beta** trägt ein kleines Zeichen und geht sofort an.
+- Um mehrere auf einmal einzuschalten, tippen Sie auf **Zusammen einschalten**, kreuzen sie an und tippen auf **Einschalten**. Alle gehen in einem Schritt an, mit dem, was sie brauchen, oder keine.
 - Was bereits geschehen ist, bleibt geschehen. Eine Rechnung, die bei eingeschalteter Funktion ausgestellt wurde, behält ihren Inhalt.
 
 **Siehe auch:** [Ganze Prozesse ein- oder ausschalten](help:user.features.processes)
@@ -4671,19 +4673,19 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 1. Öffnen Sie [Workspace](app:/workspace-settings).
 2. Tippen Sie auf **Was für ein Unternehmen ist es?**, wählen Sie eine Art und kreuzen Sie darunter weitere Arten an, wenn das Unternehmen mehreres ist (optional).
-3. Lesen Sie, was sie **Schaltet ein** und **Schaltet aus**, und tippen Sie auf **Speichern**.
+3. Lesen Sie die Listen **Kommt dazu** und **Fällt weg**, nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten, und tippen Sie auf **Das nehmen**.
 
 **Gut zu wissen**
 
 - Jede Art erhält, was ihr erster Tag braucht: Leistungen mit Kategorien und Preisen, **Rechnungskunden**, Monatsrechnungen und **Einzelrechnungen**, **Gutschriften zu Rechnungen**, **USt-Verwaltung**, **Einkäufe** und **Vorräte aus Ausgaben**. **Studio**, **Praxis**, **Salon** und **Dienstleistungsunternehmen** erhalten außerdem Online-Zahlung, Nachrichten und eine öffentliche Seite.
 - Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](help:user.sessions.booking)) und mit **Termine** eine freie Zeit ([Termine](help:user.sessions.appointments)); Sie können auch für einen Kunden buchen ([Für einen Kunden buchen](help:user.sessions.book-for-client)). Mit **Sitzungskarten** verkaufen Sie Mehrfachkarten, Probestunden und Einzeltermine mit ihrer Rechnung ([Karten und Mitgliedschaften](help:user.sessions.products)).
-- Eine Art ohne Plätze schaltet alles rund um Plätze aus — Sitzplätze, Raumplan, Kiosk, Räume. **Alle anzeigen** listet jede Funktion.
+- Eine Art ohne Plätze schaltet alles rund um Plätze aus — Sitzplätze, Raumplan, Kiosk, Räume. Was bleibt, steht unter **Bleibt an**.
 - Nichts ändert sich vor **Speichern**; **Abbrechen** lässt alles, wie es ist. Eine spätere Wahl schlägt erneut vor und schaltet nie stillschweigend um.
 - Eine noch nicht stabile Funktion wird nur eingeschaltet, wenn Sie sie ankreuzen; sonst später unter **Funktionen**.
 - Coworking schlägt seine Plätze vor, und Plätze auszuschalten löscht nichts: Schalten Sie sie wieder ein, und Raumplan und Buchungen sind zurück.
 
 - **Freiberufler** ist für eine Person, die Kunden Dienstleistungen verkauft: Orte bleiben ausgeschaltet, eingeschaltet werden Rechnungen, Rechnungskunden, Angebote und Einkäufe, nie ein Anbieter, Nachrichten oder eine öffentliche Seite.
-- **Laden** ist für einen Betrieb, der Ware einkauft, lagert und verkauft. Er lässt die Platzbuchung aus und schlägt das Lager vor (Wareneingang, Ausbuchen, Chargen nach Datum, Meldebestände), Leistungen als Katalog, Einkäufe und Bestellungen. Außerdem wählen Sie die **Art des Ladens** – Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen oder Späti: Sie ändert Wörter und Beispiele, nie das Verhalten der App. Wenn Sie nach Gewicht verkaufen, schalten Sie in den Lagereinstellungen **Ware wird nach Gewicht verkauft** ein; ein neuer Artikel wird dann in Kilogramm vorgeschlagen. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat; RFID-Tags werden angeboten, nie vorgeschlagen.
+- **Laden** ist für einen Betrieb, der Ware einkauft, lagert und verkauft. Er lässt die Platzbuchung aus und schlägt das Lager vor (Wareneingang, Ausbuchen, Chargen nach Datum, Meldebestände), Leistungen als Katalog, Einkäufe und Bestellungen. Außerdem wählen Sie die **Art des Ladens** – Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen, Späti, Großhandel oder anderer Laden: Sie ändert Wörter und Beispiele, nie das Verhalten der App. Wenn Sie nach Gewicht verkaufen, schalten Sie in den Lagereinstellungen **Ware wird nach Gewicht verkauft** ein; ein neuer Artikel wird dann in Kilogramm vorgeschlagen. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat; RFID-Tags werden angeboten, nie vorgeschlagen.
 - Me nennt die Art, die jedes Ihrer Geschäfte gewählt hat, neben Land und Währung.
 
 **Siehe auch:** [Funktionen](help:user.features.processes)
@@ -9059,13 +9061,14 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 
 1. Öffnen Sie [Workspace](app:/workspace-settings) oder gehen Sie den ersten Schritt des Einrichtungsleitfadens.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?** und wählen Sie eine Art. Ist das Unternehmen mehreres, kreuzen Sie unter **Es ist auch … (optional)** weitere Arten an.
-3. Lesen Sie, was die Art **Schaltet ein** und **Schaltet aus**, und tippen Sie dann auf **Speichern**. **Alle anzeigen** listet jede Funktion.
+3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Tippen Sie dann auf **Das nehmen**.
 
 **Gut zu wissen**
 
-- Bis **Speichern** ändert sich nichts. Eine später gewählte Art schlägt neu vor und schaltet nie etwas stillschweigend um.
+- Bis **Das nehmen** ändert sich nichts; dann werden die Art, die Art des Ladens und die Funktionen zusammen gespeichert. Eine später gewählte Art schlägt neu vor und schaltet nie etwas stillschweigend um.
 - **Coworking-Space** schlägt seine Plätze vor und was der erste Tag braucht. Was ein Unternehmen schon hat, wird nicht noch einmal vorgeschlagen.
-- Eine Funktion, die noch nicht als stabil geprüft ist, wird nur eingeschaltet, wenn Sie sie ankreuzen; sonst schalten Sie sie später unter **Funktionen** ein.
+- Die meisten Funktionen sind in der **Beta**. Die App sagt es einmal über der Liste und fragt nicht weiter; nur eine Funktion in **Alpha** hat ein eigenes Kästchen, das Sie selbst ankreuzen.
+- Was es in Ihrem Land noch nicht gibt, steht da, bevor Sie zustimmen: eine fehlende Kasse oder Rechnungen, die auf den nationalen Kanal warten. Was Sie behalten, steht unter **Bleibt an**.
 - Jede Art erhält, was ihr erster Tag braucht: Leistungen mit Kategorien und Preisen, **Rechnungskunden**, Monatsrechnungen und **Einzelrechnungen**, **Gutschriften zu Rechnungen**, **USt-Verwaltung**, **Einkäufe** und **Vorräte aus Ausgaben**. **Studio**, **Praxis**, **Salon** und **Dienstleistungsunternehmen** erhalten außerdem Online-Zahlung, Nachrichten und eine öffentliche Seite.
 - **Studio**, **Praxis** und **Salon** schlagen außerdem **Kurse und Termine**, **Sitzungskarten**, **Termine** und **Hinweise zu Einheiten** vor; ein Studio dazu **Kurse auf Anfrage** und **Raumreservierungen**. Ein Studio bietet seine Leistungen zuerst als Kurse an, eine Praxis oder ein Salon als Termine ([Als Sitzung angeboten](help:user.money.services.session)).
 - Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](help:user.sessions.booking)), ganze Kursreihen, jede mit ihrem Titel, der Anzahl ihrer Termine und ihrem Preis ([Eine Kursreihe im Stundenplan](help:user.sessions.timetable.course)), und mit **Termine** eine freie Zeit ([Termine](help:user.sessions.appointments)); Sie können auch für einen Kunden buchen ([Für einen Kunden buchen](help:user.sessions.book-for-client)). Mit **Sitzungskarten** verkaufen Sie Mehrfachkarten, Probestunden und Einzeltermine mit ihrer Rechnung ([Karten und Mitgliedschaften](help:user.sessions.products)).
@@ -9112,7 +9115,7 @@ Sie möchten eine ganze Einrichtung für ein Unternehmen ohne Plätze sehen, von
 
 **Schritte**
 
-1. **Was für ein Unternehmen ist es?** Wählen Sie **Praxis**. Der Vorschlag schaltet Plätze aus und lässt Rechnungsstellung, Online-Zahlung, Nachrichten und die öffentliche Seite eingeschaltet. Tippen Sie auf **Speichern**.
+1. **Was für ein Unternehmen ist es?** Wählen Sie **Praxis**. Der Vorschlag schaltet Plätze aus und lässt Rechnungsstellung, Online-Zahlung, Nachrichten und die öffentliche Seite eingeschaltet. Tippen Sie auf **Das nehmen**.
 2. **Name, Land und Zeitzone.** Nennen Sie sie *Lindner Beratung*, Land Deutschland, Währung EUR, Zeitzone Europe/Berlin (siehe [Land, Währung, Zeitzone und Sprache](help:setup.place.where)).
 3. **Öffnungszeiten** und **Was Mitglieder dürfen.** Die Kunden der Praxis sind ihre Mitglieder: Legen Sie die Öffnungstage fest und was ein Kunde von seinem eigenen Konto sieht. Einen Schritt **Plätze auf dem Plan** gibt es nicht.
 4. **Leistungen.** Listen Sie auf, was die Praxis verkauft, jeweils mit Name, Preis und Steuersatz (siehe [Eine Leistung](help:user.money.services.overview)). Einen Schritt **Preise und Tarife** gibt es nicht: Eine Leistung hat ihren eigenen Preis.
@@ -9167,7 +9170,7 @@ Sie möchten das Ganze überblicken, bevor Sie etwas auswählen. DesKilo glieder
 
 - Ein neuer Space startet mit einer sinnvollen Auswahl eingeschalteter Funktionen; Sie müssen nicht über jede einzeln entscheiden. Eine Funktion auszuschalten stoppt nur neue Vorgänge und löscht nichts.
 - Braucht eine Funktion eine andere, schaltet sie diese mit ein, und der Bildschirm nennt, was dazugekommen ist. Siehe [Ein Funktionsschalter](help:user.features.switch).
-- Funktionen mit dem Vermerk Alpha oder Beta fragen beim Einschalten nach Ihrer Zustimmung.
+- Funktionen mit dem Vermerk Alpha fragen beim Einschalten nach Ihrer Zustimmung. Funktionen in der Beta tragen ein kleines Zeichen und fragen nicht.
 
 **Siehe auch:** [Funktionen ein- und ausschalten](help:user.features.processes)
 
@@ -9631,15 +9634,15 @@ Zum Zeitpunkt dieses Textes stehen die meisten Funktionen auf **Nicht bewertet**
 
 *Was die App fragt*
 
-1. Legen Sie den Schalter einer Funktion mit **Alpha** oder **Beta** um.
+1. Legen Sie den Schalter einer Funktion mit **Alpha** um.
 2. Die App fragt **Experimentelle Funktion einschalten?** und sagt: „Noch nicht als stabil bewertet: … Sie kann sich ändern und hat bekannte Grenzen. Nur einschalten, wenn dieser Space das akzeptiert.“
 3. Sie nennt die Stufe jeder Funktion und die Funktionen, die mit eingeschaltet würden, weil sie gebraucht werden.
 4. Tippen Sie zum Akzeptieren auf **Einschalten** oder auf **Abbrechen**: Dann wird nichts gespeichert.
 
 **Gut zu wissen**
 
-- Funktionen mit **Nicht bewertet** fragen nicht. Nur **Alpha** und **Beta** fragen.
-- Die Frage kommt bei einem einzelnen Schalter. Ein **Einschalten** für einen ganzen Prozess zeigt, was es einschalten wird, stellt diese Frage aber nicht: Schalten Sie **Beta**-Funktionen einzeln ein.
+- Nur Funktionen mit **Alpha** fragen. Funktionen mit **Beta** tragen ein kleines Zeichen neben dem Namen und gehen sofort an.
+- Um mehrere Funktionen auf einmal einzuschalten, tippen Sie auf der Seite Funktionen auf **Zusammen einschalten**, kreuzen sie an und tippen auf **Einschalten**. Was sie brauchen, kommt mit. Hat inzwischen jemand die Funktionen geändert, wird nichts umgeschaltet, und die App sagt es.
 - Zu den Beta-Funktionen gehören zum Zeitpunkt dieses Textes **Rechnungen**, **Online-Zahlungen**, **USt-Verwaltung**, **Mehrfachkarten**, **Gemeinsame Ausgaben**, **Nutzungssätze**, **Buchungsregeln**, **Serienbuchung**, **Buchungsprüfung**, **Lösch-Anträge für Buchungen**, **Finanzen in vier Ansichten**, **Vorräte aus Ausgaben**, **Prüfer nach Rolle oder Person**, **Verkettete Freigaben**, **Auto-Check-in/-out am Tagesende**, **Datenexport (Excel)**, **E-Rechnungszustellung an Kunden** und **Der Demobereich**. Lesen Sie die Grenzen jeder Funktion mit **Mehr**, bevor Sie sich bei Geld darauf verlassen.
 - Einige davon gehören zum Kern und sind in einem neuen Space schon an. Sie starten ohne die Frage eingeschaltet; sie erscheint erst, wenn Sie eine davon wieder einschalten.
 - **Reife** grenzt die Liste auf eine Stufe ein; so sehen Sie schnell alles Experimentelle, das Ihr Space schon nutzt.

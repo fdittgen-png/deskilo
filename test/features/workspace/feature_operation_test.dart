@@ -157,7 +157,7 @@ void main() {
     );
   });
 
-  test('only alpha and beta ask for an explicit opt-in', () {
+  test('only alpha asks for an explicit opt-in', () {
     Map<WorkspaceFeature, FeatureAssessment> as(FeatureMaturity m) => {
       _f: FeatureAssessment(maturity: m, rationale: 'x', evidence: ['booking']),
     };
@@ -171,7 +171,7 @@ void main() {
     );
     expect(
       featureNeedsOptIn(_f, assessments: as(FeatureMaturity.beta)),
-      isTrue,
+      isFalse,
     );
     expect(
       featureNeedsOptIn(_f, assessments: as(FeatureMaturity.stable)),

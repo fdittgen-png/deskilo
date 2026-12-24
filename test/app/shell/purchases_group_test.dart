@@ -75,7 +75,8 @@ Future<void> _open(
       overrides: [
         ...standardTestOverrides(workspace: workspace),
         webShellProvider.overrideWithValue(true),
-        if (permissions != null) myPermissionsProvider.overrideWithValue(permissions),
+        // like every member they may book a place, so the app opens on the plan, where the menu is
+        if (permissions != null) myPermissionsProvider.overrideWithValue({WorkspacePermission.makeReservations, ...permissions}),
         purchaseApprovalReadsProvider.overrideWithValue(approvals),
         purchasesProvider.overrideWith(
           (ref, id) async => [

@@ -504,7 +504,8 @@ You want to turn one single feature on or off.
 - Switch a feature on and every part of it appears: the tab, the button, the link. Switch it off and none remains, even a saved link.
 - A feature that needs another sits under it with **Requires…** and says **Waiting on the feature above** while the parent is off. Its own choice is kept.
 - Switching a feature on can also switch on what it needs. The app tells you.
-- A feature not yet reviewed as stable asks you to confirm first: it may change and has known limits.
+- A feature in **Alpha** asks you to confirm first: it may change and has known limits. A **Beta** feature carries a small mark and comes on at once.
+- To switch several on in one go, tap **Switch on together**, tick them and tap **Switch on**. All of them come on in one step with what they need, or none does.
 - Something already done stays done. An invoice issued while a feature was on keeps what it says.
 
 **See also:** [Switch whole processes on or off](help:user.features.processes)
@@ -522,19 +523,19 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 1. Open [Workspace](app:/workspace-settings).
 2. Tap **What kind of business is it?**, choose a kind and, if the business is several things, tick further kinds below (optional).
-3. Read what it **Switches on** and **Switches off**, then tap **Save**.
+3. Read the lists **Comes on** and **Goes off**, untick what you do not want, then tap **Use this**.
 
 **Good to know**
 
 - Every kind gets what its first day needs: services with categories and prices, **Billing customers**, monthly invoices and **Standalone invoices**, **Credit notes for invoices**, **VAT management**, **Purchases** and **Supplies from expenses**. A **Studio**, a **Practice**, a **Salon** and a **Service business** also get online payment, messages and a public page.
 - With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)) and, with **Appointments** on, a free time ([Appointments](help:user.sessions.appointments)); you can also book for a client ([Book for a client](help:user.sessions.book-for-client)). With **Session passes** on, you sell passes, trials and single sessions with their invoice ([Passes and memberships](help:user.sessions.products)).
-- A kind without places switches off everything about places — seats, the floor plan, the kiosk, rooms. **Show all** lists every feature.
+- A kind without places switches off everything about places — seats, the floor plan, the kiosk, rooms. What stays is named under **Stays on**.
 - Nothing changes until **Save**; **Cancel** leaves everything as it is. Choosing a kind later proposes again and never switches anything silently.
 - A feature not yet reviewed as stable is switched on only if you tick it; switch it on later in **Features** otherwise.
 - Coworking proposes its places, and switching places off deletes nothing: switch them on again and the floor plan and bookings are back.
 
 - **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page.
-- **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist or corner shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
+- **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist, corner shop, wholesale or another shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
 - Me names the kind each of your businesses set, beside its country and currency.
 
 **See also:** [Features](help:user.features.processes)

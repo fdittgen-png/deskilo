@@ -11712,17 +11712,25 @@
   "@businessExampleVatRegistered": {
     "description": "#3283 a business example under the setup question vat_registered."
   },
-  "businessKindAndMore": "{count, plural, one{{list} and 1 more} other{{list} and {count} more}}",
-  "@businessKindAndMore": {
-    "description": "#3550 a shortened list: {list} is the first names, {count} how many more",
+  "businessKindBetaOnce": "These functions are in beta: tell us when something is wrong.",
+  "@businessKindBetaOnce": {
+    "description": "once above the lists of the kind sheet: the functions are in beta"
+  },
+  "businessKindBrings": "Ticked as well, because {feature} needs it: {features}",
+  "@businessKindBrings": {
+    "description": "after ticking {feature}: the functions ticked with it because it needs them",
     "placeholders": {
-      "list": {
+      "feature": {
         "type": "String"
       },
-      "count": {
-        "type": "int"
+      "features": {
+        "type": "String"
       }
     }
+  },
+  "businessKindComesOn": "Comes on",
+  "@businessKindComesOn": {
+    "description": "heading of the functions that come on with the kind, a box each"
   },
   "businessKindConsentLater": "You can switch these on later in Features.",
   "@businessKindConsentLater": {
@@ -11760,13 +11768,50 @@
   "@businessKindDescStudio": {
     "description": "#3550 the one-line description of the business kind 'studio'"
   },
+  "businessKindFallsWith": "Not switched on without {feature}: {features}",
+  "@businessKindFallsWith": {
+    "description": "after unticking {feature} among those that come on: the functions unticked with it",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      },
+      "features": {
+        "type": "String"
+      }
+    }
+  },
   "businessKindFlagsMoved": "Nothing was saved: the features changed since you opened this. Look at the choice again and confirm it.",
   "@businessKindFlagsMoved": {
     "description": "#3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved"
   },
+  "businessKindGoesOff": "Goes off",
+  "@businessKindGoesOff": {
+    "description": "heading of the functions that go off with the kind, a box each"
+  },
+  "businessKindGoesWith": "Goes off together with {feature}: {features}",
+  "@businessKindGoesWith": {
+    "description": "after ticking {feature} among those that go off: the functions that go off with it",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      },
+      "features": {
+        "type": "String"
+      }
+    }
+  },
   "businessKindHidesNeverDeletes": "Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.",
   "@businessKindHidesNeverDeletes": {
     "description": "#4619 the kind sheet: switching off hides, never deletes"
+  },
+  "businessKindInvoicesWait": "Invoices wait until this app can use the national channel of {country}.",
+  "@businessKindInvoicesWait": {
+    "description": "after what works: invoices of this country wait for its national channel",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
   },
   "businessKindKeepPlaces": "{floors, plural, one{Keep place booking: the floor and its bookings stay as they are} other{Keep place booking: the {floors} floors and their bookings stay as they are}}",
   "@businessKindKeepPlaces": {
@@ -11774,6 +11819,18 @@
     "placeholders": {
       "floors": {
         "type": "int"
+      }
+    }
+  },
+  "businessKindListAnd": "{list} and {last}",
+  "@businessKindListAnd": {
+    "description": "the last joint of a list inside a sentence",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
       }
     }
   },
@@ -11809,20 +11866,16 @@
   "@businessKindNameStudio": {
     "description": "#3550 the name of the business kind 'studio'"
   },
-  "businessKindNoBookingYet": "Booking of classes and appointments is not part of this version. Today you get: your services with prices, invoices, online payment, messages and your public page.",
-  "@businessKindNoBookingYet": {
-    "description": "#3550 under the proposal of a kind without places: what this version does not do yet, and what it gives today"
-  },
   "businessKindNoChange": "The features stay as they are.",
   "@businessKindNoChange": {
     "description": "#3550 the proposal of a kind that changes no feature"
   },
-  "businessKindPlacesOff": "{count, plural, one{everything about places — seats, floor plan, kiosk, rooms (1 feature)} other{everything about places — seats, floor plan, kiosk, rooms ({count} features)}}",
-  "@businessKindPlacesOff": {
-    "description": "#3550 what a kind without places switches off, in one phrase; {count} features in all",
+  "businessKindNoTill": "There is no till for {country} yet.",
+  "@businessKindNoTill": {
+    "description": "the kind proposes a till and the country has none yet",
     "placeholders": {
-      "count": {
-        "type": "int"
+      "country": {
+        "type": "String"
       }
     }
   },
@@ -11834,23 +11887,21 @@
   "@businessKindSavedFlagsRefused": {
     "description": "#4168 the freelancer business kind and its review"
   },
-  "businessKindShowAll": "Show all",
-  "@businessKindShowAll": {
-    "description": "#3550 the disclosure that lists every feature name of the proposal"
+  "businessKindShopTypeNotSaved": "The kind of business is saved. The type of shop is not: your server is older than this app. Choose the type again once the server is updated.",
+  "@businessKindShopTypeNotSaved": {
+    "description": "an older server saved the kind and refused the type of shop"
   },
-  "businessKindSwitchesOff": "Switches off: {features}",
-  "@businessKindSwitchesOff": {
-    "description": "#3550 the proposal's sentence of features it switches off; {features} is a list or the places phrase",
+  "businessKindStaysOn": "Stays on",
+  "@businessKindStaysOn": {
+    "description": "heading of the functions that are on today, are not part of the kind and stay on; names only"
+  },
+  "businessKindStaysWith": "Stays on together with {feature}: {features}",
+  "@businessKindStaysWith": {
+    "description": "after unticking {feature} among those that go off: the functions that stay on with it",
     "placeholders": {
-      "features": {
+      "feature": {
         "type": "String"
-      }
-    }
-  },
-  "businessKindSwitchesOn": "Switches on: {features}",
-  "@businessKindSwitchesOn": {
-    "description": "#3550 the proposal's sentence of features it switches on; {features} is a list of feature names",
-    "placeholders": {
+      },
       "features": {
         "type": "String"
       }
@@ -11859,6 +11910,22 @@
   "businessKindTitle": "What kind of business is it?",
   "@businessKindTitle": {
     "description": "#3550 the kind chooser's title, in settings and the setup guide"
+  },
+  "businessKindUse": "Use this",
+  "@businessKindUse": {
+    "description": "the one button of the kind sheet: uses the kind with the ticked functions"
+  },
+  "businessKindWorksHere": "{count, plural, one{{features} works here.} other{{features} work here.}}",
+  "@businessKindWorksHere": {
+    "description": "the functions of the kind that work in a country whose invoices wait",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "features": {
+        "type": "String"
+      }
+    }
   },
   "businessLinkAlreadyDecided": "This request was already answered. The list shows where it stands.",
   "@businessLinkAlreadyDecided": {
@@ -26125,6 +26192,22 @@
   "featuresTitle": "Features",
   "@featuresTitle": {
     "description": "App-bar title of the owner feature-management screen and its settings tile"
+  },
+  "featuresTogetherFind": "Find a function",
+  "@featuresTogetherFind": {
+    "description": "the search field in it"
+  },
+  "featuresTogetherIntro": "Tick the functions you want. What they need comes on with them.",
+  "@featuresTogetherIntro": {
+    "description": "under that title"
+  },
+  "featuresTogetherNone": "Every function this business can use is on.",
+  "@featuresTogetherNone": {
+    "description": "its text when no function is off"
+  },
+  "featuresTogetherTitle": "Switch on together",
+  "@featuresTogetherTitle": {
+    "description": "Features page: the button and the title of the task that switches several functions on with one press"
   },
   "featuresViewProcesses": "Processes",
   "@featuresViewProcesses": {
@@ -49219,9 +49302,9 @@
   "@preferencesWorkspaceOnly": {
     "description": "Shown as the title in preference scope controls (profile)."
   },
-  "priceGrossHint": "Gross price — what the member pays; VAT is part of it.",
+  "priceGrossHint": "Price, VAT included",
   "@priceGrossHint": {
-    "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
+    "description": "Helper under a price field of a business that charges VAT: the price typed there includes it. A business without VAT shows no helper."
   },
   "priceUnitDays": "{count, plural, one{{count} day} other{{count} days}}",
   "@priceUnitDays": {
@@ -61565,6 +61648,10 @@
   "@sessionPlannerBookedNotNotified": {
     "description": "#3636 the planner: after Publish, with the session notices off, the people moved or called off were not told"
   },
+  "sessionPlannerBookedNotNotifiedClients": "Clients are not notified: notices are off.",
+  "@sessionPlannerBookedNotNotifiedClients": {
+    "description": "The same warning in a business whose people are clients (a practice, a salon): kind_words.dart"
+  },
   "sessionPlannerBookedQuestion": "Somebody booked this class. What becomes of them?",
   "@sessionPlannerBookedQuestion": {
     "description": "#3636 the planner: the question a change to a booked class asks"
@@ -63759,7 +63846,7 @@
   "@settingHintBusinessMoreKinds": {
     "description": "Settings editor: the hint under the further kinds setting (#3549)."
   },
-  "settingHintBusinessShopType": "Grocery, bakery, butcher, florist or corner shop. It changes the words and examples the app shows, never what it does.",
+  "settingHintBusinessShopType": "Grocery, bakery, butcher, florist, corner shop, wholesale or another shop. It changes the words and examples the app shows, never what it does.",
   "@settingHintBusinessShopType": {
     "description": "#4365 G16 the shop business kind"
   },
@@ -68246,6 +68333,14 @@
   "shopTypeGrocery": "Grocery",
   "@shopTypeGrocery": {
     "description": "#4365 G16 the shop business kind"
+  },
+  "shopTypeOther": "Another shop",
+  "@shopTypeOther": {
+    "description": "a type of shop: none of the named ones; what a new shop starts with"
+  },
+  "shopTypeWholesale": "Wholesale",
+  "@shopTypeWholesale": {
+    "description": "a type of shop: sells to other businesses"
   },
   "shortcutClose": "Close",
   "@shortcutClose": {

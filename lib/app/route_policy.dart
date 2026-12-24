@@ -156,7 +156,8 @@ class RouteFacts {
   final bool Function(WorkspaceFeature) featureEnabled;
 
   /// The validated destination a signed-in person returns to: the
-  /// original intent when there is one (#1650 C3), else [kDefaultHome].
+  /// original intent when there is one (#1650 C3), else the person's start
+  /// page, and [kDefaultHome] while that is not known.
   final String home;
 
   bool get signedIn => auth == AuthFact.signedIn;

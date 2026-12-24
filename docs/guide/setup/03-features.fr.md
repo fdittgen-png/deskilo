@@ -165,15 +165,15 @@ Chaque ligne de **Interrupteurs** porte un badge de maturité, qui dit jusqu’o
 
 *Ce que demande l’application*
 
-1. Basculez l’interrupteur d’une fonctionnalité **Alpha** ou **Bêta**.
+1. Basculez l’interrupteur d’une fonctionnalité **Alpha**.
 2. L’application demande **Activer une fonctionnalité expérimentale ?** et dit : « Pas encore évaluée comme stable : … Elle peut changer et a des limites connues. N’activez que si cet espace l’accepte. »
 3. Elle nomme le stade de chaque fonctionnalité et celles qui s’activeraient avec elle parce qu’elles sont nécessaires.
 4. Touchez **Activer** pour accepter, ou **Annuler** : rien n’est enregistré.
 
 **Bon à savoir**
 
-- Les fonctionnalités **Non évaluée** ne demandent rien. Seules **Alpha** et **Bêta** demandent.
-- La question se pose sur un seul interrupteur. Un **Activer** de processus entier montre ce qu’il va activer, mais ne pose pas cette question : activez les fonctionnalités **Bêta** une par une.
+- Seules les fonctionnalités **Alpha** demandent. Les fonctionnalités **Bêta** portent une petite marque à côté de leur nom et s’activent aussitôt.
+- Pour activer plusieurs fonctionnalités d’un coup, touchez **Activer ensemble** sur la page Fonctions, cochez-les et touchez **Activer**. Ce dont elles ont besoin s’active avec elles. Si quelqu’un a modifié les fonctions entre-temps, rien ne change et l’application le dit.
 - Parmi les fonctionnalités bêta, à l’heure où nous écrivons : **Factures**, **Paiements en ligne**, **Gestion de la TVA**, **Carnets**, **Dépenses partagées**, **Relevés d'usage**, **Règles de réservation**, **Réservation en série**, **Garde-fou de réservation**, **Demandes de suppression de réservation**, **Finances en quatre volets**, **Fournitures via les dépenses**, **Validateurs par rôle ou par personne**, **Validations enchaînées**, **Arrivée/départ auto en fin de journée**, **Export des données (Excel)**, **Remise des factures au client** et **L'espace de démonstration**. Lisez les limites de chaque fonctionnalité avec **Plus** avant de vous y fier pour de l’argent.
 - Plusieurs d’entre elles sont de niveau Essentiel et déjà activées dans un nouvel espace. Elles démarrent activées, sans la question ; elle n’apparaît que si vous en réactivez une.
 - **Maturité** réduit la liste à un seul stade : c’est un moyen rapide de voir tout ce qui est expérimental et que votre espace utilise déjà.

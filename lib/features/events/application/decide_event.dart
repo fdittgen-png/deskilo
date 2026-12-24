@@ -8,31 +8,64 @@
 // every surface that renders bookings, money or the decision trail,
 // because a quorum may keep the event pending and only the fresh decision
 // row moves it off this member's pile.
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
+import '../../../core/realtime/invalidation_map.dart';
+import '../../../core/realtime/saved_to.dart';
+import '../../../core/state/settled_value.dart';
+import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/workspace_event.dart';
+import '../providers/decided_here_provider.dart';
 import '../providers/event_providers.dart';
 
 /// Records this member's decision on [eventId].
 ///
-/// Returns null when it landed. On a refusal it returns the server's own
+/// Returns null when it landed, and the request has then left this member's pile. A request that was decided already is
+/// as done as one decided now: null too, and [onDecidedBefore] is told. On a refusal it returns the server's own
 /// reason — an empty string when the failure carried none — because a
 /// hidden reason cost a debug round-trip once already (#107). [onRefused]
-/// gets the refusal itself, for a caller that has a sentence for it.
+/// gets the refusal itself, for a caller that has a sentence for it. Whatever the
+/// answer, the lists are read again: the caller's page may be gone by then.
 Future<String?> decideEvent(WidgetRef ref, String eventId,
-    {required bool accept, void Function(Object error)? onRefused}) async {
+    {required bool accept, void Function(Object error)? onRefused, void Function()? onDecidedBefore}) async {
+  // taken now: the row that asked leaves with the answer
+  final lists = SavedTables(ref, decisionMutationTables);
+  final container = ProviderScope.containerOf(ref.context, listen: false);
   try {
     await ref.read(eventRepositoryProvider).respond(eventId, accept: accept);
   } on Object catch (e, st) {
-    TraceLogger.instance
-        .error('events', 'respond failed', error: e, stackTrace: st);
-    onRefused?.call(e);
-    return serverErrorMessage(e) ?? '';
+    if (refusalCodeOf(e).code != DkCode.dkd01) {
+      TraceLogger.instance
+          .error('events', 'respond failed', error: e, stackTrace: st);
+      unawaited(lists.refresh());
+      onRefused?.call(e);
+      return serverErrorMessage(e) ?? '';
+    }
+    TraceLogger.instance.log(TraceLevel.info, 'events', 'the request was decided already');
+    onDecidedBefore?.call();
   }
-  invalidateDecisionData(ref);
+  await _leavesPile(container, eventId);
+  unawaited(lists.refresh());
   return null;
+}
+
+/// Takes [eventId], whose decision the server has, off this member's pile and its count, over the lists as they were
+/// read. The lists are read again only after it: a pile that waits for them would show the request until they are there.
+Future<void> _leavesPile(ProviderContainer container, String eventId) async {
+  container.read(decidedHereProvider.notifier).add(
+    eventId,
+    events: container.read(eventsProvider).value,
+    decisions: container.read(eventDecisionsProvider).value,
+  );
+  if (container.read(eventsProvider).isCurrent && container.read(eventDecisionsProvider).isCurrent) {
+    // both lists are there, so this reads nothing from the server
+    await container.read(myPendingEventCountProvider.future).then((_) {}, onError: (_) {});
+  }
 }
 
 /// Takes back the waiting request [eventId] of [workspaceId], which the reader asked for. [requestId] stays the same for
