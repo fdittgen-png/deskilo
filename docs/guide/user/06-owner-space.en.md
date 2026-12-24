@@ -861,14 +861,16 @@ You book a place in the business's classes of the coming weeks (8 unless the bus
 
 **Steps**
 
-1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, who leads it and the places — and on a phone each class is a card. A class that several people lead names all of them who agreed to be shown, the lead first; when nobody did, it reads **Teacher not named**. The days of the next two weeks have a button each, and **Later** shows the classes after them. Once you hold a place, the places left are still shown, with your own place on the line below. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
-2. Tap **Book** for a place, or **Join the waiting list** when the class is full.
-3. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
+1. Open **Classes**. The classes to come stand in a list by day; choose **Week** or **Month** and **Calendar** to see them on their hours. Each names its room, who leads it and how many places are left, or how many people wait. Of several people who lead a class, those who agreed to be shown are named, the lead first; when nobody did, it reads **Teacher not named**. **Filters** narrows the list to a class, a practitioner or a level. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
+2. Tap **Book** for a place, or **Join the waiting list** when the class is full. The message that follows offers **Undo** as long as giving the place back costs nothing.
+3. To come on another date instead, tap the class, then **Change date**, then **Move here** beside the date you want.
+4. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
 
 **Good to know**
 
 - If nothing you hold pays for a class, the booking is refused and the message says what the class costs. While the business sells a pass for it, **Buy this place** stands beside the message. When the prices could not be read, the page says so and shows none; you can still book.
 - When a place frees up, the first person waiting takes it. If something must be paid first, the place is held for them for a while: **Take the place** books it; after that time it goes to the next person.
+- **Change date** goes to another date of the same class that has a place left, and takes along what paid for it. Your place stays yours until the new one is. It is offered as long as cancelling is free.
 - A cancellation after the business's deadline is late: you are asked first, and under the business's rule the session the booking used may stay spent. A booking keeps the rule it was made under.
 - If the answer does not arrive, **Send again** is safe: nothing is booked twice.
 - **Cancel booking** and **Leave the list** ask first and name the class; **Keep my place** changes nothing.

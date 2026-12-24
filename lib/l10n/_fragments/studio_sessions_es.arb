@@ -246,10 +246,6 @@
   "@sessionBookingTitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingSubtitle": "{weeks, plural, one{Las clases de la próxima semana.} other{Las clases de las próximas {weeks} semanas.}} Reserve una plaza, apúntese a la lista de espera de una clase completa o cancele.",
-  "@sessionBookingSubtitle": {
-    "description": "#3632 the booking page"
-  },
   "sessionBookingNone": "{weeks, plural, one{No hay ninguna clase prevista en la próxima semana.} other{No hay ninguna clase prevista en las próximas {weeks} semanas.}}",
   "@sessionBookingNone": {
     "description": "#3632 the booking page"
@@ -392,21 +388,9 @@
   "sessionPlannerCopied": "{count, plural, one{{count} clase copiada en el borrador} other{{count} clases copiadas en el borrador}}",
   "sessionPlannerNothingToCopy": "La semana pasada no tiene ninguna clase que su horario no repita ya.",
   "sessionPlannerChangeCopied": "Copiada: {service}, {date} {time}",
-  "sessionBookingColumnDay": "Día",
-  "@sessionBookingColumnDay": {
-    "description": "#4689 the classes table at the desk: the column of the day"
-  },
-  "sessionBookingColumnTime": "Hora",
-  "@sessionBookingColumnTime": {
-    "description": "#4689 the classes table at the desk: the column of the start and end time"
-  },
   "sessionBookingColumnClass": "Clase",
   "@sessionBookingColumnClass": {
     "description": "#4689 the classes table at the desk: the column of the class"
-  },
-  "sessionBookingColumnPlaces": "Plazas",
-  "@sessionBookingColumnPlaces": {
-    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
   },
   "refusalSessionRoomPlaceBooked": "El espacio de la sala está reservado a esa hora.",
   "@refusalSessionRoomPlaceBooked": {

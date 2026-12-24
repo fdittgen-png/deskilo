@@ -861,14 +861,16 @@ Reserva una plaza en las clases de las próximas semanas (8, salvo que el negoci
 
 **Pasos**
 
-1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, quién la dirige y las plazas— y en un teléfono cada clase es una tarjeta. Una clase que dirigen varias personas nombra a todas las que aceptaron mostrarse, primero la responsable; si ninguna aceptó, se lee **Profesional no indicado**. Los días de las próximas dos semanas tienen un botón cada uno, y **Más tarde** muestra las clases posteriores. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo. Una clase con precio lo muestra con su IVA, o **Cubierta por su bono** cuando algo que usted tiene la paga; una clase gratuita no dice nada de dinero.
-2. Toque **Reservar** para una plaza, o **Lista de espera** cuando la clase está completa.
-3. Para devolver una plaza, toque **Cancelar la reserva**; en la lista de espera, **Salir de la lista**.
+1. Abra **Clases**. Las próximas clases aparecen en una lista por días; elija **Semana** o **Mes** y **Calendario** para verlas en sus horas. Cada una nombra su sala, quién la dirige y cuántas plazas quedan o cuántas personas esperan. Una clase que dirigen varias personas nombra a todas las que aceptaron mostrarse, primero la responsable; si ninguna aceptó, se lee **Profesional no indicado**. **Filtros** reduce la lista a una clase, un profesional o un nivel. Una clase con precio lo muestra con su IVA, o **Cubierta por su bono** cuando algo que usted tiene la paga; una clase gratuita no dice nada de dinero.
+2. Toque **Reservar** para una plaza, o **Lista de espera** cuando la clase está completa. El mensaje que sigue ofrece **Deshacer** mientras devolver la plaza no cueste nada.
+3. Para venir en otra fecha, toque la clase, luego **Cambiar de fecha** y después **Cambiar a esta** junto a la fecha que quiera.
+4. Para devolver una plaza, toque **Cancelar la reserva**; en la lista de espera, **Salir de la lista**.
 
 **Bueno saber**
 
 - Si nada de lo que tiene paga la clase, la reserva se rechaza y el mensaje dice cuánto cuesta. Mientras el negocio venda un bono para ella, **Comprar esta plaza** aparece junto al mensaje. Si no se han podido leer los precios, la página lo dice y no muestra ninguno; puede reservar igualmente.
 - Cuando se libera una plaza, la primera persona en espera la toma. Si antes hay que pagar, la plaza se le reserva un tiempo: **Tomar la plaza** la reserva; pasado ese tiempo, pasa a la siguiente persona.
+- **Cambiar de fecha** lleva a otra fecha de la misma clase que tenga una plaza libre y traslada lo que la pagó. Su plaza sigue siendo suya hasta que lo sea la nueva. Se ofrece mientras cancelar sea gratuito.
 - Una cancelación después del plazo de la empresa es tardía: se le pregunta antes, y según la regla de la empresa la sesión usada puede quedar gastada. Una reserva conserva la regla con la que se hizo.
 - Si la respuesta no llega, **Enviar de nuevo** es seguro: nada se reserva dos veces.
 - **Cancelar la reserva** y **Salir de la lista** preguntan antes y nombran la clase; **Mantener mi plaza** no cambia nada.

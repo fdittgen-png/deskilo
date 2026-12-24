@@ -5,6 +5,7 @@
 import 'dart:io' show SocketException;
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/features/sessions/domain/class_offer.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo/features/sessions/domain/session_courses.dart';
 import 'package:deskilo/features/sessions/domain/session_join_requests.dart';
@@ -104,12 +105,12 @@ void main() {
       sessionId: 'd0',
       state: SessionBookingState.booked,
     );
-    expect(SessionActKind.of(session, null), SessionActKind.bookCourse);
+    expect(SessionActKind.of(ClassOffer(session)), SessionActKind.bookCourse);
     expect(
-      SessionActKind.of(session, null, onRequest: true),
+      SessionActKind.of(ClassOffer(session, onRequest: true)),
       SessionActKind.askCourse,
     );
-    expect(SessionActKind.of(session, mine), SessionActKind.cancel);
+    expect(SessionActKind.of(ClassOffer(session, mine: mine)), SessionActKind.cancel);
   });
 
   testWidgets(

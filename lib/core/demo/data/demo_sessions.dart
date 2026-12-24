@@ -1039,6 +1039,7 @@ class DemoSessionBooking implements SessionBookingPort {
       bookingId: booking.id,
       state: booking.state,
       waitingPosition: booking.waitingPosition,
+      cancelDeadline: booking.cancelDeadline,
     );
   }
 
@@ -1093,6 +1094,41 @@ class DemoSessionBooking implements SessionBookingPort {
     );
   }
 
+  /// As `session_move_booking_v1`: a booked place goes to another date of the same class while its free cancellation
+  /// lasts, never to a waiting list; the first person waiting for the date it leaves gets that place.
+  @override
+  Future<SessionBookingAnswer> move(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+    required String sessionId,
+  }) async {
+    if (_answers[requestId] case final a?) return replayed(a);
+    final i = _bookings.indexOfId(bookingId);
+    if (i < 0) throw _refused(DkCode.dko09, 'unknown');
+    final (:booking, :memberId) = _bookings[i];
+    final from = _of(booking.sessionId), to = _of(sessionId);
+    Never refuse(SessionBookingRefusal reason) => throw _refused(DkCode.dko08, reason.wire);
+    if (booking.state != SessionBookingState.booked || from.appointment || !from.startsAt.isAfter(_now())) {
+      refuse(SessionBookingRefusal.notMovable);
+    }
+    if (to.id == from.id || to.serviceId != from.serviceId || to.appointment) refuse(SessionBookingRefusal.otherClass);
+    if (_bookings.any(
+      (b) => b.memberId == memberId && b.booking.sessionId == to.id && b.booking.state != SessionBookingState.cancelled,
+    )) {
+      refuse(SessionBookingRefusal.alreadyBooked);
+    }
+    if (booking.lateAt(_now())) refuse(SessionBookingRefusal.tooLate);
+    if (to.placesLeft == 0) refuse(SessionBookingRefusal.full);
+    await cancel(workspaceId, requestId: '$requestId/from', bookingId: bookingId);
+    return _answers[requestId] = await book(
+      workspaceId,
+      requestId: '$requestId/to',
+      sessionId: sessionId,
+      memberId: memberId,
+    );
+  }
+
   /// #3635 -- as `session_check_in_me_v1`: a booked or held place becomes attended from the self check-in window before
   /// the start until the end; an attended one answers the same; anything else is refused with its reason.
   @override
@@ -1130,8 +1166,8 @@ class DemoSessionBooking implements SessionBookingPort {
 
   /// The same request's answer again, marked replayed: a class's booking, or an appointment's with its hold.
   static SessionBookingAnswer replayed(SessionBookingAnswer a) => SessionBookingAnswer(bookingId: a.bookingId,
-      state: a.state, waitingPosition: a.waitingPosition, late: a.late, heldUntil: a.heldUntil, deposit: a.deposit,
-      replayed: true);
+      state: a.state, waitingPosition: a.waitingPosition, late: a.late, cancelDeadline: a.cancelDeadline,
+      heldUntil: a.heldUntil, deposit: a.deposit, replayed: true);
 
   static PostgrestException _refused(String code, String reason) =>
       PostgrestException(message: 'refused', code: code, details: '{"reason": "$reason"}');

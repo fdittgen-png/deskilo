@@ -1,15 +1,17 @@
 {
   "debt": {
-    "lib/features/sessions/presentation/class_directory_panel.dart::showAppDialog>inline": 1,
-    "lib/features/sessions/presentation/class_directory_panel.dart::showTask>_Directory": 1,
     "lib/features/sessions/presentation/practitioner_engagement_dialog.dart::showAppDialog>_EngagementDialog": 1,
     "lib/features/sessions/presentation/practitioner_hours_fields.dart::showAppTimePicker>inline": 1,
-    "lib/features/sessions/presentation/session_booking_act.dart::showAppDialog>inline": 1,
     "lib/features/sessions/presentation/session_notices_dialog.dart::showAppDialog>SessionNoticesDialog": 1,
     "lib/features/sessions/presentation/session_product_sheet.dart::showScopedFormSheet>inline": 1,
     "lib/features/sessions/presentation/session_timetable_fields.dart::showAppTimePicker>inline": 1
   },
   "excluded": {
+    "lib/features/sessions/presentation/business_class_desk.dart::showAppDialog>inline": "asked before a place is given up: test/features/sessions/session_booking_screen_test.dart keeps it and gives it up, in time and late",
+    "lib/features/sessions/presentation/class_offer_details.dart::showTask>ClassOfferDetails": "opened from a class of the list: test/features/sessions/class_offer_details_test.dart books, moves and reads there",
+    "lib/features/sessions/presentation/class_publishing.dart::showTask>_ClassPublishing": "private to the button of the timetable: test/features/sessions/class_publishing_test.dart opens it and publishes a class, a teacher and the business",
+    "lib/features/sessions/presentation/directory_class_desk.dart::showAppDialog>ClassBookedDialog": "shown once a class is booked from Me: test/features/sessions/class_directory_panel_test.dart reads it at three widths and takes the calendar file",
+    "lib/features/sessions/presentation/directory_class_desk.dart::showAppDialog>inline": "asked before a place is given up from Me: test/features/sessions/class_directory_panel_test.dart answers it",
     "lib/features/sessions/presentation/session_course_entry.dart::showAppDialog>inline": "private to the entry and opened by its button: test/features/sessions/session_course_entry_test.dart opens it, reads the question, keeps the course and gives it up",
     "lib/features/sessions/presentation/session_course_strip.dart::showTask>_EntrySheet": "private to the strip and opened by a course's line: test/features/sessions/session_course_strip_test.dart opens it at three widths and two text scales and finds the course's entry",
     "lib/features/sessions/presentation/session_timetable_board.dart::showTask>_Former": "the classes that are over, opened by their button: test/features/sessions/session_timetable_screen_test.dart brings one back"
