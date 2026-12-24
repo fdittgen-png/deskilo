@@ -13,9 +13,9 @@ Read the first row and the row of your change, not the whole file.
 | Any branch | [HARD RULES](#hard-rules) · [Coding rules](#coding-rules) · [Testing rules](#testing-rules) · [Before a push: the fast gates; the full suite runs in CI](#before-a-push-the-fast-gates-the-full-suite-runs-in-ci-1447-2121) · [Decide, commit, never park](#decide-commit-never-park-owner-2026-10-25) |
 | A feature flag | [Feature management (lifetime rule, #502)](#feature-management-lifetime-rule-502) · [One feature branch at a time — the registries are append-at-one-spot](#one-feature-branch-at-a-time--the-registries-are-append-at-one-spot) · [The Features screen's process overview has no feature flag](#the-features-screens-process-overview-has-no-feature-flag-1327) · [The development mark has no feature flag](#the-development-mark-has-no-feature-flag-917) |
 | A migration, function or policy | [Every migration ends with its version](#every-migration-ends-with-its-version-1312--no-exceptions) · [System columns on every table](#system-columns-on-every-table-992--no-exceptions) · [A grant row never proves access](#a-grant-row-never-proves-access-1120) · [Generated files must merge cleanly](#generated-files-must-merge-cleanly-2121) |
-| A form or an input | [The configurator — every parameter has its point](#the-configurator--every-parameter-has-its-point-4792) · [Every parameter carries a help symbol](#every-parameter-carries-a-help-symbol-763) · [Data integrity: a read, an edit and a failure mean one thing each](#data-integrity-a-read-an-edit-and-a-failure-mean-one-thing-each-4489) · [The identity form is ONE form](#the-identity-form-is-one-form-886887) |
+| A form or an input | [A form asks only for what the app cannot know](#a-form-asks-only-for-what-the-app-cannot-know-5484) · [The configurator — every parameter has its point](#the-configurator--every-parameter-has-its-point-4792) · [Every parameter carries a help symbol](#every-parameter-carries-a-help-symbol-763) · [Data integrity: a read, an edit and a failure mean one thing each](#data-integrity-a-read-an-edit-and-a-failure-mean-one-thing-each-4489) · [The identity form is ONE form](#the-identity-form-is-one-form-886887) |
 | A printed document | [Printed reports: the window-envelope contract](#printed-reports-the-window-envelope-contract-873874--no-exceptions) · [US Letter has its own convention](#us-letter-has-its-own-convention-3981) · [The edges belong to the design](#the-edges-belong-to-the-design-902) · [Positioned report layouts — the CLI is the tester](#positioned-report-layouts-875--the-cli-is-the-tester) |
-| A page or a route | [Feature management (lifetime rule, #502)](#feature-management-lifetime-rule-502) · [The trailing chevron means one thing](#the-trailing-chevron-means-one-thing-1182) · [Every parameter carries a help symbol](#every-parameter-carries-a-help-symbol-763) |
+| A page or a route | [A form asks only for what the app cannot know](#a-form-asks-only-for-what-the-app-cannot-know-5484) · [Feature management (lifetime rule, #502)](#feature-management-lifetime-rule-502) · [The trailing chevron means one thing](#the-trailing-chevron-means-one-thing-1182) · [Every parameter carries a help symbol](#every-parameter-carries-a-help-symbol-763) |
 | A configurable value | [No hardcoded values — every configurable value has a UI point](#no-hardcoded-values--every-configurable-value-has-a-ui-point-2476) · [The configurator — every parameter has its point](#the-configurator--every-parameter-has-its-point-4792) · [Every parameter carries a help symbol](#every-parameter-carries-a-help-symbol-763) |
 | A permission or a validation domain | [Validation domains grow in FOUR places](#validation-domains-grow-in-four-places-767769) · [A grant row never proves access](#a-grant-row-never-proves-access-1120) · [One feature branch at a time — the registries are append-at-one-spot](#one-feature-branch-at-a-time--the-registries-are-append-at-one-spot) |
 | Master data | [Master data lives on the Master data page](#master-data-lives-on-the-master-data-page-4485) · [No hardcoded values — every configurable value has a UI point](#no-hardcoded-values--every-configurable-value-has-a-ui-point-2476) |
@@ -532,6 +532,38 @@ top level, per-case `begin/exception` subtransactions, and a final
 `raise exception 'HARNESS_RESULTS %'` to smuggle the JSON out while aborting everything.
 That harness has caught defects no unit test would have — always run it after applying a
 migration that changes an RPC.
+
+## A form asks only for what the app cannot know (#5484)
+
+A day of trading through five test businesses cost more typing than the work
+itself: "the customer said yes, deliver and invoice it" took four typed fields
+and ten presses, although the order already held every answer. These seven
+points decide what a form may ask. They hold for every new form and for each
+form a change touches; the forms of today are not swept.
+
+1. **Known is filled in.** Price, open quantity, day, place, VAT, unit,
+   currency, customer, project: the first source that answers fills the field.
+   The person can change it, and the field says where the value comes from when
+   that is not obvious ("from the order", "as last time"). Money and VAT come
+   from a record or a rule of the business, never from a guess.
+2. **One possible answer is no question.** One place, one bank account, one
+   site: shown as text, or left out.
+3. **The person's words.** A form says what happened, not which record it
+   writes: "12 of 46 half-days used", not "12/46". No name of a field, code or
+   batch.
+4. **One person can do all of it.** A step for a second person exists only
+   where a second person can take it.
+5. **What comes next is on the page.** A record that waits says for whom and
+   since when. A record that can go on has one filled button with the next step.
+6. **Unfinished work is kept.** A draft may have gaps; sending, issuing and
+   paying check strictly.
+7. **Steps that always follow each other are one press.** The documents
+   underneath are made as before, each with its own number and its place in the
+   history.
+
+Fewer presses never skip a check of the law: issuing an invoice, filing a return
+and paying keep their own confirmation. The questions to ask before a form is
+built stand in the skill `deskilo-forms`.
 
 ## Every parameter carries a help symbol (#763)
 
