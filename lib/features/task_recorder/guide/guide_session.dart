@@ -20,6 +20,7 @@
 import 'package:deskilo_task_recording/deskilo_task_recording.dart'
     show ReplayRequest, ReplayVerdict;
 import 'package:deskilo_task_recording/task_guide.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_riverpod/flutter_riverpod.dart'
     show ProviderSubscription;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -70,7 +71,7 @@ class GuideSessionState {
   bool get canResume =>
       pauseReason != GuidePauseReason.businessChanged || elsewhere == null;
 
-  /// Bumps on every change: the run itself is mutable.
+  /// Bumps on every change of what a person sees: the run itself is mutable.
   final int revision;
 
   bool get active =>
@@ -97,6 +98,9 @@ class GuideSession extends _$GuideSession with TaskListener {
   /// is open, as soon as that one is known.
   bool _bound = false;
   ProviderSubscription<GuideReplayFacts?>? _factsWatch;
+
+  /// What [state] says, as it was when it was made: the run in it goes on.
+  List<Object?> _said = const [];
 
   /// Ends the listening of the run that is going on; null while none is.
   void Function()? _stopListening;
@@ -297,6 +301,8 @@ class GuideSession extends _$GuideSession with TaskListener {
   /// Closes a finished or stopped guide.
   void close() {
     _release();
+    if (state.run == null) return;
+    _said = const [];
     state = GuideSessionState(revision: state.revision + 1);
     _tellArbiter();
   }
@@ -317,20 +323,45 @@ class GuideSession extends _$GuideSession with TaskListener {
     _set(run, pauseReason: state.pauseReason, elsewhere: state.elsewhere);
   }
 
+  /// Tells everybody who watches where [run] is now and why it is paused. Most
+  /// of what a person does is no part of the guide: that makes no new state,
+  /// so nothing is built for it.
   void _set(
     GuideRun run, {
     required GuidePauseReason? pauseReason,
     String? elsewhere,
   }) {
-    state = GuideSessionState(
+    final paused = run.state == GuideRunState.paused;
+    final next = GuideSessionState(
       run: run,
-      pauseReason: run.state == GuideRunState.paused ? pauseReason : null,
+      pauseReason: paused ? pauseReason : null,
       revision: state.revision + 1,
       business: _home?.name,
-      elsewhere: run.state == GuideRunState.paused ? elsewhere : null,
+      elsewhere: paused ? elsewhere : null,
     );
+    final said = [
+      ..._standOf(run),
+      next.pauseReason,
+      next.business,
+      next.elsewhere,
+    ];
+    if (listEquals(said, _said)) return;
+    _said = said;
+    state = next;
     _tellArbiter();
   }
+
+  /// All that is shown of [run], to compare it with what it was before.
+  List<Object?> _standOf(GuideRun run) => [
+    run,
+    run.state,
+    run.current?.id,
+    run.uncertain,
+    for (final step in run.guide.steps) ...[
+      run.statusOf(step.id),
+      for (final advice in step.recovery) run.statusOf(advice.id),
+    ],
+  ];
 
   /// The help surface's one arbiter: an open guide outranks tips.
   void _tellArbiter() =>

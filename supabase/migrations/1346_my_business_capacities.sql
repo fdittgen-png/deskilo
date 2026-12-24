@@ -106,4 +106,4 @@ grant execute on function public.my_business_capacities_v1() to authenticated;
 comment on function public.my_business_capacities_v1() is
   'The signed-in account''s own list: each business of this installation that knows it, in which capacity, since and until which day, and the parts of the profile that reach the business';
 
-select public.set_deskilo_schema_version(1345);
+select public.set_deskilo_schema_version(1346);

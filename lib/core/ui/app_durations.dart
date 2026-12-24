@@ -19,6 +19,10 @@ abstract final class AppDurations {
   /// #4421 -- a bulk reader types a burst of tags: the tally is asked once this long after the last one.
   static const Duration bulkReadQuiet = Duration(milliseconds: 600);
 
+  /// A guide looks for the control its step names: the least time between two searches of the page while the app
+  /// keeps drawing.
+  static const Duration controlSearch = Duration(milliseconds: 500);
+
   /// #4849 -- how long a notice (snackbar) stays: Flutter's own default.
   static const Duration notice = Duration(milliseconds: 4000);
 
