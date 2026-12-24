@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The step a quote and an order offer first, and where an order stands: worked out from what the server says alone.
+import 'package:deskilo/features/money/domain/all_at_once.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/order_next_step.dart';
@@ -176,6 +177,89 @@ void main() {
       final draft = _ordered(2, [_goods], confirmed: false);
       expect(steps(_order(revisions: [_ordered(1, [_goods]), draft])), [SalesStep.edit, SalesStep.confirm]);
       expect(steps(_order(status: OrderStatus.draft, revisions: [draft])), [SalesStep.confirm, SalesStep.edit]);
+    });
+  });
+
+  group('one press for order, delivery and invoice', () {
+    /// A line of [quantity] pieces of the item [item], wanted on [on].
+    StandaloneLine stocked(String id, String quantity, {String? item, DateTime? on, String unit = 'C62'}) => StandaloneLine(
+      lineId: id,
+      description: 'Line $id',
+      quantity: quantity,
+      unitCode: unit,
+      unitLabel: unit,
+      unitPrice: '10',
+      supply: 'goods',
+      itemId: item,
+      requestedOn: on,
+    );
+    final three = [stocked('a', '20', item: 'mug'), stocked('b', '5', item: 'mug'), stocked('c', '2', item: 'cap')];
+    PlaceStock there(String item, String quantity, {String unit = 'C62'}) =>
+        (itemId: item, variantId: null, quantity: ExactQuantity.parse(quantity), unit: unit);
+    final enough = [there('mug', '10'), there('mug', '15'), there('cap', '2')];
+    final whole = _left({'a': ('20', '0'), 'b': ('5', '0'), 'c': ('2', '0')});
+    AllAtOnce? ofQuote(List<StandaloneLine> lines, {QuoteOrder? order, bool delivered = false}) => allAtOnceOfQuote(
+      _quote(QuoteStatus.accepted, [_offer(1, lines)], order: order),
+      delivered: delivered,
+      today: _day,
+    );
+    AllAtOnce? ofOrder(CustomerOrder order) => allAtOnceOfOrder(order, today: _day);
+
+    test('comes first when offered, the single steps beside it', () {
+      final quote = _quote(QuoteStatus.accepted, [_offer(1, three)]);
+      expect(quoteSteps(quote, ordersOn: true, allAtOnce: true), [
+        SalesStep.allAtOnce,
+        SalesStep.createOrder,
+        SalesStep.invoice,
+      ]);
+      expect(quoteSteps(quote, ordersOn: false, allAtOnce: true), [SalesStep.invoice], reason: 'orders are off');
+      final order = _order(lines: three, delivery: whole);
+      expect(orderSteps(order, deliveriesOn: true, allAtOnce: true), [
+        SalesStep.allAtOnce,
+        SalesStep.deliver,
+        SalesStep.invoice,
+      ]);
+      expect(orderSteps(order, deliveriesOn: false, allAtOnce: true), [SalesStep.invoice], reason: 'deliveries are off');
+      expect(orderSteps(_order(invoiced: true, lines: three, delivery: whole), deliveriesOn: true, allAtOnce: true), [
+        SalesStep.deliver,
+        SalesStep.openInvoice,
+      ]);
+    });
+
+    test('is for an accepted quote and a confirmed order, over what is left', () {
+      expect(ofQuote(three)!.goods, hasLength(3));
+      expect(ofQuote([...three, _service])!.goods, hasLength(3), reason: 'a service is only invoiced');
+      expect(allAtOnceOfQuote(_quote(QuoteStatus.sent, [_offer(1, three)]), delivered: false, today: _day), isNull);
+      expect(ofQuote([_service]), isNull, reason: 'nothing to hand over');
+      expect(ofQuote(three, delivered: true), isNull, reason: 'the quote itself delivered already');
+      expect(ofQuote(three, order: const QuoteOrder(id: 'o', reference: 'ORD-1', cancelled: true)), isNull);
+      final part = ofOrder(_order(lines: three, delivery: _left({'a': ('20', '20'), 'b': ('5', '1'), 'c': ('2', '0')})))!;
+      expect({for (final g in part.goods) g.line.lineId: g.left.text}, {'b': '4', 'c': '2'});
+      expect(ofOrder(_order(lines: three, delivery: _left({'a': ('20', '20')}))), isNull, reason: 'nothing is left');
+    });
+
+    test('is not for a return, an advance, a later day, a line without its item, or two addresses', () {
+      expect(ofOrder(_order(lines: three, delivery: whole)), isNotNull);
+      expect(ofOrder(_order(type: OrderType.returnOrder, lines: three, delivery: whole)), isNull);
+      for (final advance in const [
+        OrderPayment(state: OrderPaymentState.unpaid, advanceMinor: 100),
+        OrderPayment(state: OrderPaymentState.unpaid, advancePendingMinor: 100),
+      ]) {
+        expect(ofOrder(_order(lines: three, delivery: whole, payment: advance)), isNull);
+      }
+      expect(ofOrder(_order(lines: three, delivery: _left({'a': ('20', '0')}, state: OrderDeliveryState.unknown))), isNull);
+      expect(ofQuote([stocked('a', '1', item: 'mug', on: _day.add(const Duration(days: 1)))]), isNull);
+      expect(ofQuote([stocked('a', '1', item: 'mug', on: _day)]), isNotNull, reason: 'wanted today');
+      expect(ofQuote([...three, _goods]), isNull, reason: 'free text has no stock');
+    });
+
+    test('needs enough of every item at the place, in the unit the stock counts in', () {
+      final plan = ofQuote(three)!;
+      expect(plan.itemIds, {'mug', 'cap'});
+      expect(plan.coveredBy(enough), isTrue);
+      expect(plan.coveredBy([there('mug', '24'), there('cap', '2')]), isFalse, reason: 'two lines of one item together');
+      expect(plan.coveredBy([there('mug', '25')]), isFalse, reason: 'no cap lies there');
+      expect(plan.coveredBy([there('mug', '25', unit: 'BX'), there('cap', '2')]), isFalse, reason: 'another unit');
     });
   });
 
