@@ -11,7 +11,7 @@
 //     never "verified"), Skip (skipped, never done), Back, Show me, the
 //     accessible list of all steps, Stop; Resume while paused;
 //   * a ring around the control the step points at, found by the same
-//     key the recorder names it with (ui_capture.dart) on the route on
+//     key the recorder names it with (control_watch.dart) on the route on
 //     top. The ring never takes a tap: the app stays fully usable, there
 //     is no focus trap and nothing is entered for the person. When the
 //     control is not on screen the pane says so instead of guessing.
@@ -37,9 +37,9 @@ import '../../domain/action_registry.dart';
 import '../../domain/page_catalogue.dart';
 import '../../guide/app_guides.dart';
 import '../../guide/guide_session.dart';
-import '../ui_capture.dart';
 import '../ui_label_words.dart' show uiLabelsReadyProvider;
 import 'app_guide_words.dart';
+import 'control_watch.dart';
 import 'guide_page.dart';
 
 /// The layer above the navigator that shows the running guide.
@@ -55,13 +55,18 @@ class GuideHostLayer extends ConsumerStatefulWidget {
 }
 
 class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
-  Timer? _poll;
-  Rect? _target;
-  bool _targetSearched = false;
+  /// Follows the control of the step and says when it is not to be found.
+  late final ControlWatch _watch = ControlWatch(
+    layerOf: () => context.findRenderObject(),
+    isHere: _isOnPage,
+    isAwaited: () => _revealTimer != null,
+    onLooked: _onLooked,
+  );
 
-  /// What the pane last said about the step's record: that it is not open.
-  bool _closed = false;
-  String? _anchor;
+  /// What the pane says about the control and the record of the step.
+  ({bool closed, bool missing, bool twice}) _says = _nothing;
+  static const _nothing = (closed: false, missing: false, twice: false);
+
   bool _showSteps = false;
   // The wizard folded into a small circle the person can move.
   bool _minimized = false;
@@ -76,6 +81,11 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
   void initState() {
     super.initState();
     widget.router?.routerDelegate.addListener(_onPage);
+    ref.listenManual(
+      guideSessionProvider,
+      (_, session) => _onSession(session),
+      fireImmediately: true,
+    );
   }
 
   @override
@@ -84,99 +94,88 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
     if (identical(old.router, widget.router)) return;
     old.router?.routerDelegate.removeListener(_onPage);
     widget.router?.routerDelegate.addListener(_onPage);
+    _onPage();
+  }
+
+  /// The guide changed: its step's control is watched, and nothing of a guide
+  /// that is gone is kept for the next one. The build that shows it follows by
+  /// itself, as build() watches the same session.
+  void _onSession(GuideSessionState session) {
+    final run = session.run;
+    final step = run?.current;
+    final live = run?.state == GuideRunState.running;
+    _watch.follow(live && step != null ? pageCatalogue.controlOf(step) : null);
+    _says = _whatToSay();
+    if (run != null) return;
+    _minimized = false;
+    _bubble = null;
+    _bubbleMenu = false;
+    _showSteps = false;
+    _endReveal();
   }
 
   /// Another page is open: whether the step's record is open is said anew.
   void _onPage() {
     if (ref.read(guideSessionProvider).run == null) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) => _locate());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _watch.look();
+    });
   }
 
   @override
   void dispose() {
     widget.router?.routerDelegate.removeListener(_onPage);
-    _poll?.cancel();
+    _watch.dispose();
     _revealTimer?.cancel();
     super.dispose();
   }
 
-  /// Follows the control while it moves, scrolls or appears: re-located
-  /// a few times a second while the step points at one.
-  void _follow(String? anchor) {
-    if (anchor == _anchor) return;
-    _anchor = anchor;
-    _poll?.cancel();
-    _target = null;
-    _targetSearched = false;
-    if (anchor == null) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) => _locate());
-    _poll = Timer.periodic(const Duration(milliseconds: 500), (_) => _locate());
-  }
-
-  /// Whether the control of the step is on the page more than once.
-  bool _twice = false;
-
-  /// The control of the step, looked for on its own page only.
-  String? get _anchorHere {
+  /// Whether the page of the step is open: its control is looked for there only.
+  bool _isOnPage() {
     final router = widget.router;
     final page = ref.read(guideSessionProvider).run?.current?.destination;
-    final elsewhere = router != null && page != null && !showsGuidePage(router.state, page);
-    return elsewhere ? null : _anchor;
+    return router == null || page == null || showsGuidePage(router.state, page);
   }
 
-  Element? _element() =>
-      switch (_anchorHere) { final anchor? => UiCapture.findControl(anchor), _ => null };
+  /// What is known now of the step's control and record.
+  ({bool closed, bool missing, bool twice}) _whatToSay() => (
+    closed: _recordClosed(ref.read(guideSessionProvider).run?.current),
+    missing: _watch.missing,
+    twice: _watch.several,
+  );
 
-  void _locate() {
+  /// The control was searched for: it is shown if the person asked for it, and
+  /// the pane is built again only when it has something else to say.
+  void _onLooked() {
     if (!mounted) return;
-    final element = _element();
-    final rect = _rectOf(element);
     // Navigation and lazy form construction can finish on different frames.
     // Retry revealing the requested control briefly, then leave the link usable.
-    if (_revealStep == ref.read(guideSessionProvider).run?.current?.id &&
-        (_revealTimer?.isActive ?? false)) {
-      if (element != null) {
-        _revealTimer?.cancel();
-        _revealTimer = null;
-        _showMe();
-      }
-    } else {
-      _revealTimer?.cancel();
-      _revealTimer = null;
-    }
-    final closed = _recordClosed(ref.read(guideSessionProvider).run?.current);
-    final anchor = element == null ? _anchorHere : null;
-    final twice = anchor != null && UiCapture.seesSeveral(anchor);
-    if ((rect, closed, twice, true) != (_target, _closed, _twice, _targetSearched)) {
-      setState(() {
-        _twice = twice;
-        _closed = closed;
-        _target = rect;
-        _targetSearched = true;
-      });
-    }
+    final asked =
+        _revealTimer != null &&
+        _revealStep == ref.read(guideSessionProvider).run?.current?.id;
+    final control = _watch.element;
+    if (!asked || control != null) _endReveal();
+    if (asked && control != null) _showMe(control);
+    final says = _whatToSay();
+    if (says != _says) setState(() => _says = says);
   }
 
-  Rect? _rectOf(Element? e) {
-    final box = e?.renderObject;
-    final layer = context.findRenderObject();
-    if (box is! RenderBox || !box.hasSize || !box.attached) return null;
-    if (layer is! RenderBox || !layer.attached) return null;
-    final origin =
-        box.localToGlobal(Offset.zero) - layer.localToGlobal(Offset.zero);
-    return origin & box.size;
+  /// The step is no longer waited for to be shown.
+  void _endReveal() {
+    _revealTimer?.cancel();
+    _revealTimer = null;
   }
 
-  void _showMe() {
-    final e = _element();
-    if (e == null) return;
+  /// Leads the eye to [control] and scrolls it into view; the ring follows.
+  void _showMe(Element control) {
     setState(() => _attentionRevision++);
-    Scrollable.ensureVisible(
-      e,
-      alignment: 0.3,
-      duration: motionDuration(context, MotionTokens.standard),
+    unawaited(
+      Scrollable.ensureVisible(
+        control,
+        alignment: 0.3,
+        duration: motionDuration(context, MotionTokens.standard),
+      ),
     );
-    WidgetsBinding.instance.addPostFrameCallback((_) => _locate());
   }
 
   /// Whether [step] speaks about a record that is not open.
@@ -202,7 +201,6 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
       return;
     }
     if (step.id != run.current?.id) session.visit(step.id);
-    _follow(pageCatalogue.controlOf(step));
     setState(() {
       _showSteps = false;
       _attentionRevision++;
@@ -221,8 +219,8 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
         here != null &&
         route != null &&
         here.uri.path != '/me' &&
-        _element() != null &&
-        showsGuidePage(here, route);
+        showsGuidePage(here, route) &&
+        _watch.find().length == 1;
     final address = here == null || route == null || controlOnOpenForm
         ? null
         : guideAddressOf(here, route);
@@ -266,7 +264,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
         }
       }
       _revealStep = ref.read(guideSessionProvider).run?.current?.id;
-      _locate();
+      _watch.look();
     });
   }
 
@@ -275,7 +273,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
   String? _entry(GuideRun run, GuideStep? step) {
     if (step == null || widget.router == null) return null;
     final route = guideStepRoute(run.guide.steps, step);
-    return route != null && _recordClosed(step)
+    return route != null && _says.closed
         ? pageCatalogue.entryOf(route)
         : route;
   }
@@ -297,9 +295,9 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
       pausedFor: session.pauseReason?.name,
       canResume: session.canResume,
       blocked: blocked,
-      targetTwice: _twice,
-      targetMissing: _anchor != null && _targetSearched && _target == null,
-      recordClosed: _closed = _recordClosed(step),
+      targetTwice: _says.twice,
+      targetMissing: _says.missing,
+      recordClosed: _says.closed,
       showSteps: _showSteps,
       onToggleSteps: () => setState(() => _showSteps = !_showSteps),
       onShowMe: step == null ? null : () => _openStep(step),
@@ -318,25 +316,13 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
   Widget build(BuildContext context) {
     final session = ref.watch(guideSessionProvider);
     final run = session.run;
-    if (run == null) {
-      _follow(null);
-      _minimized = false;
-      _bubble = null;
-      _bubbleMenu = false;
-      _showSteps = false;
-      _revealTimer?.cancel();
-      _revealTimer = null;
-      return const SizedBox.shrink();
-    }
+    if (run == null) return const SizedBox.shrink();
     // A guide's steps read in the app's words: fetch them (once), and build
     // again when they are there.
     ref.watch(uiLabelsReadyProvider);
     final words = AppGuideWords(context.l10n, session);
-    final step = run.current;
     final live = run.state == GuideRunState.running;
-    _follow(live && step != null ? pageCatalogue.controlOf(step) : null);
     final blocked = ref.watch(helpSlotProvider) == HelpSlot.blocker;
-    final target = _target;
     final ended =
         run.state == GuideRunState.completed ||
         run.state == GuideRunState.stopped;
@@ -350,33 +336,25 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
         // the pane: the guide never hides the app it guides.
         final bottomClearance = 96.0 + MediaQuery.viewInsetsOf(context).bottom;
         const paneEstimate = 280.0;
-        final dockTop =
-            target != null &&
-            target.bottom > box.maxHeight - bottomClearance - paneEstimate;
-        final docked = SafeArea(
-          top: dockTop,
-          bottom: !dockTop,
-          child: Align(
-            alignment: dockTop ? Alignment.topCenter : Alignment.bottomCenter,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                // content-fit: a pane floating over the app it guides, as wide as its step and buttons, never the page
-                maxWidth: 520,
-                maxHeight:
-                    (box.maxHeight -
-                            bottomClearance -
-                            MediaQuery.paddingOf(context).vertical)
-                        .clamp(80, double.infinity),
-              ),
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.sm),
-                  // The layer sits above the navigator: its own Overlay lets
-                  // the pane's tooltips show.
-                  child: Overlay.wrap(
-                    child: pane,
-                  ),
-                ),
+        // Made here and only placed below: while the control moves, the ring
+        // is drawn anew with every frame and the pane is not.
+        final card = ConstrainedBox(
+          constraints: BoxConstraints(
+            // content-fit: a pane floating over the app it guides, as wide as its step and buttons, never the page
+            maxWidth: 520,
+            maxHeight:
+                (box.maxHeight -
+                        bottomClearance -
+                        MediaQuery.paddingOf(context).vertical)
+                    .clamp(80, double.infinity),
+          ),
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.sm),
+              // The layer sits above the navigator: its own Overlay lets
+              // the pane's tooltips show.
+              child: Overlay.wrap(
+                child: pane,
               ),
             ),
           ),
@@ -389,55 +367,73 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
               ),
           box.biggest,
         );
-        return Stack(
-          children: [
-            if (target != null && live && !blocked)
-              Positioned.fill(
-                child: IgnorePointer(
-                  // A new control restarts the pulse and the flash.
-                  child: GuideAttention(
-                    key: ValueKey('$_anchor-$_attentionRevision'),
-                    target: target,
-                    bounds: box.biggest,
-                    motion: MotionSettings.enabledOf(context),
-                  ),
-                ),
+        return ValueListenableBuilder(
+          valueListenable: _watch.place,
+          builder: (context, target, _) {
+            final dockTop =
+                target != null &&
+                target.bottom > box.maxHeight - bottomClearance - paneEstimate;
+            final docked = SafeArea(
+              top: dockTop,
+              bottom: !dockTop,
+              child: Align(
+                alignment: dockTop
+                    ? Alignment.topCenter
+                    : Alignment.bottomCenter,
+                child: card,
               ),
-            if (minimized) ...[
-              GuideBubble(
-                key: const ValueKey('guide-host-bubble-layer'),
-                words: words,
-                position: bubbleAt,
-                bounds: box.biggest,
-                current: guideStepNumber(run),
-                total: run.guide.steps.length,
-                onMove: (p) => setState(() {
-                  _bubble = p;
-                  _bubbleMenu = false;
-                }),
-                onTap: () => setState(() => _bubbleMenu = !_bubbleMenu),
-              ),
-              if (_bubbleMenu)
-                Overlay.wrap(
-                  child: GuideBubbleMenu(
-                    bubble: bubbleAt,
-                    bounds: box.biggest,
-                    actions: guideMenuActions(
-                      pane,
-                      onUnfold: () => setState(() => _minimized = false),
+            );
+            return Stack(
+              children: [
+                if (target != null && live && !blocked)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      // A new control restarts the pulse and the flash.
+                      child: GuideAttention(
+                        key: ValueKey('${_watch.name}-$_attentionRevision'),
+                        target: target,
+                        bounds: box.biggest,
+                        motion: MotionSettings.enabledOf(context),
+                      ),
                     ),
-                    onDismiss: () => setState(() => _bubbleMenu = false),
                   ),
-                ),
-            ] else
-              Positioned(
-                left: 0,
-                right: 0,
-                top: dockTop ? 0 : null,
-                bottom: dockTop ? null : bottomClearance,
-                child: docked,
-              ),
-          ],
+                if (minimized) ...[
+                  GuideBubble(
+                    key: const ValueKey('guide-host-bubble-layer'),
+                    words: words,
+                    position: bubbleAt,
+                    bounds: box.biggest,
+                    current: guideStepNumber(run),
+                    total: run.guide.steps.length,
+                    onMove: (p) => setState(() {
+                      _bubble = p;
+                      _bubbleMenu = false;
+                    }),
+                    onTap: () => setState(() => _bubbleMenu = !_bubbleMenu),
+                  ),
+                  if (_bubbleMenu)
+                    Overlay.wrap(
+                      child: GuideBubbleMenu(
+                        bubble: bubbleAt,
+                        bounds: box.biggest,
+                        actions: guideMenuActions(
+                          pane,
+                          onUnfold: () => setState(() => _minimized = false),
+                        ),
+                        onDismiss: () => setState(() => _bubbleMenu = false),
+                      ),
+                    ),
+                ] else
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: dockTop ? 0 : null,
+                    bottom: dockTop ? null : bottomClearance,
+                    child: docked,
+                  ),
+              ],
+            );
+          },
         );
       },
     );
