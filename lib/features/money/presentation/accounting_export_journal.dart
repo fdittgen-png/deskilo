@@ -6,6 +6,7 @@
 import 'dart:typed_data';
 
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show PostingParty;
 import 'package:flutter/material.dart';
 
 import '../../../core/features/enabled_feature_keys.dart';
@@ -32,7 +33,8 @@ export '../application/generic_journal_export.dart'
 
 /// #3884 -- whether [read] says the books hold entries (or chart accounts)
 /// this build cannot read; if so the person is told how many and nothing is
-/// exported. For the exports that take the books as they are read (DATEV).
+/// exported. For the exports that take the books as they are read (DATEV). No
+/// button: only a newer app reads those entries, and the sentence asks for it.
 bool refuseUnreadableBooks(BuildContext context, GenericJournal? read) {
   if (read is! JournalUnreadable) return false;
   if (context.mounted) {
@@ -42,12 +44,16 @@ bool refuseUnreadableBooks(BuildContext context, GenericJournal? read) {
 }
 
 /// Builds a posted file through [build] (the generic journal, or #2365 the
-/// FEC of a local book) and hands it to [save].
+/// FEC of a local book) and hands it to [save]. A refusal carries the way to
+/// the page that puts it right: [parties] are those of the documents, and
+/// [again] opens the export's own questions once more, where it asked any.
 Future<void> exportGenericJournal(
   BuildContext context,
   Future<GenericJournal> Function() build, {
   required Future<void> Function(String content) save,
   Future<void> Function(Uint8List bytes)? saveBytes,
+  Map<String, PostingParty> parties = const {},
+  VoidCallback? again,
 }) async {
   GenericJournal? journal;
   final read = await runGuarded(
@@ -58,6 +64,12 @@ Future<void> exportGenericJournal(
   );
   if (!read || !context.mounted) return;
   final l10n = context.l10n;
+  final fix = exportFixOf(journal, parties: parties, asked: again != null);
+  void refuse(String why) => AppSnack.error(
+    context,
+    exportRefusalText(context, why, fix: fix, forMakers: journalForMakers(journal)),
+    wayOut: exportWayOut(context, fix, again: again),
+  );
   switch (journal) {
     case JournalFile(:final content):
       await save(content);
@@ -70,14 +82,13 @@ Future<void> exportGenericJournal(
         JournalUnreadable() ||
         JournalNeedsRates() ||
         JournalOpeningRefused():
-      AppSnack.error(context, journalRefusalOf(context, journal)!.why);
+      refuse(journalRefusalOf(context, journal)!.why);
     case JournalRefused(:final blockers):
       String named(FecBlock block) => [
         for (final b in blockers)
           if (b.block == block) b.subject,
       ].join(', ');
-      AppSnack.error(
-        context,
+      refuse(
         blockers.any((b) => b.block == FecBlock.currency)
             ? l10n.fecCurrencyRefused(named(FecBlock.currency))
             : blockers.any((b) => b.block == FecBlock.partyCode)
@@ -85,22 +96,19 @@ Future<void> exportGenericJournal(
             : l10n.journalFecMissingRate(named(FecBlock.missingRate)),
       );
     case JournalSafTRefused(:final gaps):
-      AppSnack.error(
-        context,
+      refuse(
         l10n.journalSafTRefused(
           gaps.map((g) => safTGapText(l10n, g)).join('; '),
         ),
       );
     case JournalSageRefused(:final blockers):
-      AppSnack.error(
-        context,
+      refuse(
         l10n.journalSageRefused(
           blockers.map((b) => l10n.sageBlock(b.block.name, b.subject)).join('; '),
         ),
       );
     case JournalInterchangeRefused(:final problems):
-      AppSnack.error(
-        context,
+      refuse(
         l10n.journalInterchangeRefused(
           problems
               .map((p) => l10n.interchangeBlock(p.block.name, p.subject))
@@ -108,10 +116,9 @@ Future<void> exportGenericJournal(
         ),
       );
     case JournalTaxCodesMissing(:final keys):
-      AppSnack.error(context, l10n.journalSwissTaxCodes(keys.join(', ')));
+      refuse(l10n.journalSwissTaxCodes(keys.join(', ')));
     case JournalContractBroken(:final report):
-      AppSnack.error(
-        context,
+      refuse(
         l10n.fecContractFailed(report.failedRules.map((r) => r.name).join(', ')),
       );
     // A journal not yet written is not a file; never saved as one.

@@ -15578,17 +15578,41 @@ abstract class AppLocalizations {
   /// **'No service can be booked yet.'**
   String get clientServicesNone;
 
+  /// the same notice while the name of the business is not known yet
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off.'**
+  String closedPageFunctionOff(String function);
+
+  /// the same notice while the name of the business is not known yet
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off. Ask the owner.'**
+  String closedPageFunctionOffAskOwner(String function);
+
+  /// the notice on a person's start page after they asked for a page whose function the business switched off
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off in {business}.'**
+  String closedPageFunctionOffIn(String function, String business);
+
+  /// the notice of a switched-off function for a person who may not switch it on
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off in {business}. Ask the owner.'**
+  String closedPageFunctionOffInAskOwner(String function, String business);
+
   /// #4866 the notice on a person's start page after they asked for a page their role does not open
   ///
   /// In en, this message translates to:
   /// **'This page isn\'t open to you.'**
   String get closedPageNotOpen;
 
-  /// #4866 the notice on a person's start page after they asked for a page whose function the business switched off
+  /// the button of that notice for a person who may switch it on: it opens the Features page on that function
   ///
   /// In en, this message translates to:
-  /// **'This function is switched off in this business.'**
-  String get closedPageSwitchedOff;
+  /// **'Switch it on'**
+  String get closedPageSwitchOn;
 
   /// #5119 holiday re-import
   ///
@@ -19159,11 +19183,11 @@ abstract class AppLocalizations {
   /// **'Type the numbers'**
   String get datevProfileNone;
 
-  /// #4532 accounting export profiles: datevProfileNotKept
+  /// After a DATEV export: the numbers the person asked to keep were not kept, and why.
   ///
   /// In en, this message translates to:
-  /// **'The numbers were used for this export but not kept.'**
-  String get datevProfileNotKept;
+  /// **'The numbers were used for this export but not kept. {why}'**
+  String datevProfileNotKept(String why);
 
   /// DATEV export dialog (#2375): include the invoice PDFs, linked from each row
   ///
@@ -19404,6 +19428,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The demo could not be opened. Your workspace is unchanged.'**
   String get demoEntryFailed;
+
+  /// The demo did not start because the browser refuses the page its tab storage, without which a reload would show the live app behind the demo. Says what the person can change.
+  ///
+  /// In en, this message translates to:
+  /// **'The demo could not be opened: this browser does not let the page keep a note that the demo is open. Allow site data for this page, then try again. Your workspace is unchanged.'**
+  String get demoEntryNoStorage;
 
   /// #5218 said while the demo is being opened, after the visitor chose to start it
   ///
@@ -27006,6 +27036,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Denmark: the law requires a registered digital bookkeeping system, and DesKilo is not one. Deliver your invoices to a registered system ({systems}) or hand your accountant the SAF-T DK standard export it makes. No file here meets that duty by itself.'**
   String exportDenmarkRegisteredSystem(String systems);
+
+  /// Button of a refused accounting export: asks the questions of the export again.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the details again'**
+  String get exportFixAgain;
+
+  /// Follows the reason of a refused accounting export when the page that would put it right does not open for the reader, so that no button is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'{why} The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.'**
+  String exportFixClosed(String why);
+
+  /// Button of a refused accounting export: opens the billing customers.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the billing customers'**
+  String get exportFixCustomers;
+
+  /// Follows the reason of a refused accounting export that only the makers of the app can put right, so that no button is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'{why} Nothing you enter in the app changes this. Report it at {url} or write to {email}.'**
+  String exportFixNone(String why, String url, String email);
+
+  /// Button of a refused accounting export: opens the payment instructions, where the bank account is entered.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the payment instructions'**
+  String get exportFixPaymentMethods;
+
+  /// Button of a refused accounting export: opens the purchases, where an exchange rate is recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the purchases'**
+  String get exportFixPurchases;
+
+  /// Button of a refused accounting export: opens the list of suppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the suppliers'**
+  String get exportFixSuppliers;
 
   /// #2373 Accounting export sheet: products of the country (Sage 100 France, Sage 50 Germany) that import one of the offered files, and which one to choose.
   ///

@@ -5622,8 +5622,12 @@
   "clientRecordsNew": "Nouveau dossier",
   "clientRecordsOpen": "Ouvrir les dossiers clients",
   "clientServicesNone": "Aucune prestation ne peut encore être réservée.",
+  "closedPageFunctionOff": "La fonction « {function} » est désactivée.",
+  "closedPageFunctionOffAskOwner": "La fonction « {function} » est désactivée. Demandez au propriétaire.",
+  "closedPageFunctionOffIn": "La fonction « {function} » est désactivée dans {business}.",
+  "closedPageFunctionOffInAskOwner": "La fonction « {function} » est désactivée dans {business}. Demandez au propriétaire.",
   "closedPageNotOpen": "Cette page ne vous est pas ouverte.",
-  "closedPageSwitchedOff": "Cette fonction est désactivée dans cette entreprise.",
+  "closedPageSwitchOn": "Activer",
   "closureDayImportedFrom": "Importé de {source} ({year}, {region}), confirmé pour la dernière fois le {date}",
   "@closureDayImportedFrom": {
     "description": "#5119 holiday re-import",
@@ -6867,7 +6871,7 @@
   "@datevProfileNone": {
     "description": "#4532 accounting export profiles: datevProfileNone"
   },
-  "datevProfileNotKept": "Les numéros ont servi à cet export mais n’ont pas été conservés.",
+  "datevProfileNotKept": "Les numéros ont servi à cet export mais n’ont pas été conservés. {why}",
   "@datevProfileNotKept": {
     "description": "#4532 accounting export profiles: datevProfileNotKept"
   },
@@ -6964,6 +6968,10 @@
   "demoEntryFailed": "La démo n'a pas pu s'ouvrir. Votre espace n'a pas changé.",
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
+  },
+  "demoEntryNoStorage": "La démo n'a pas pu s'ouvrir : ce navigateur n'autorise pas la page à retenir que la démo est ouverte. Autorisez les données de site pour cette page, puis réessayez. Votre espace n'a pas changé.",
+  "@demoEntryNoStorage": {
+    "description": "The demo did not start because the browser refuses the page its tab storage, without which a reload would show the live app behind the demo. Says what the person can change."
   },
   "demoEntryPreparing": "Ouverture de la démo…",
   "demoEntrySignIn": "Se connecter",
@@ -9965,6 +9973,13 @@
   "exportColumnNameX": "X",
   "exportColumnNameY": "Y",
   "exportDenmarkRegisteredSystem": "Danemark : la loi impose un système de comptabilité numérique enregistré, et DesKilo n’en est pas un. Transmettez vos factures à un système enregistré ({systems}) ou remettez à votre comptable l’export standard SAF-T DK qu’il produit. Aucun fichier ici ne remplit cette obligation à lui seul.",
+  "exportFixAgain": "Saisir à nouveau les informations",
+  "exportFixClosed": "{why} La page où cela se saisit vous est fermée : sa fonction est désactivée, ou elle demande un droit que vous n'avez pas.",
+  "exportFixCustomers": "Ouvrir les clients facturés",
+  "exportFixNone": "{why} Aucune saisie dans l'application n'y change rien. Signalez-le sur {url} ou écrivez à {email}.",
+  "exportFixPaymentMethods": "Ouvrir les instructions de paiement",
+  "exportFixPurchases": "Ouvrir les achats",
+  "exportFixSuppliers": "Ouvrir les fournisseurs",
   "exportImportedVia": "{products} {count, plural, =0{importent} one{importe} other{importent}} ce fichier : choisissez « {format} » ci-dessous.",
   "exportLocalBookOnly": "Établi à partir des écritures de votre comptabilité locale : votre comptabilité complète seulement si toutes les opérations de l’entreprise passent par DesKilo.",
   "exportNoCompleteBooks": "Reconstitué à partir des factures et des paiements — DesKilo ne tient pas de comptabilité en partie double, ce ne sont donc pas vos livres complets. Votre comptable le complète.",

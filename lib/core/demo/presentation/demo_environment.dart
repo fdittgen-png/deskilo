@@ -16,6 +16,7 @@ import '../../l10n/context_l10n.dart';
 import '../../theme/app_spacing.dart';
 import '../../time/clock.dart';
 import '../../ui/adaptive/window_class.dart';
+import '../../ui/app_snack.dart';
 import '../demo_persona.dart';
 
 /// What a widget inside the Demo environment can find out about it.
@@ -107,18 +108,8 @@ class DemoControls extends StatefulWidget {
   /// session that ends go first (#3286); the notice of the reset stays, and
   /// on a wide window it is no wider than it needs to be (#4832).
   static void resetWithNotice(BuildContext context, DemoEnvironment env) {
-    final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.maybeOf(context);
-    final wide = WindowClass.ofWidth(MediaQuery.sizeOf(context).width).atLeast(WindowClass.medium);
-    messenger?.clearSnackBars();
     env.onReset();
-    messenger?.showSnackBar(
-      SnackBar(
-        content: Text(l10n.demoSessionResetDone),
-        behavior: wide ? SnackBarBehavior.floating : null,
-        width: wide ? 400 : null,
-      ),
-    );
+    AppSnack.success(context, context.l10n.demoSessionResetDone, replace: true, narrow: true);
   }
 
   @override

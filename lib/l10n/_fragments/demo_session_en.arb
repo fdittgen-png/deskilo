@@ -149,6 +149,10 @@
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
   },
+  "demoEntryNoStorage": "The demo could not be opened: this browser does not let the page keep a note that the demo is open. Allow site data for this page, then try again. Your workspace is unchanged.",
+  "@demoEntryNoStorage": {
+    "description": "The demo did not start because the browser refuses the page its tab storage, without which a reload would show the live app behind the demo. Says what the person can change."
+  },
   "demoProviderPageTitle": "Payment page (demonstration)",
   "@demoProviderPageTitle": {
     "description": "#3961 the Demo stand-in for a payment provider page: demoProviderPageTitle"

@@ -16,6 +16,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_report_definition.dart';
@@ -134,7 +135,7 @@ class BiReportSection extends ConsumerWidget {
     BiSavedView? open,
   ) async {
     final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
+    final page = AppSnack.pageOf(context);
     final cards = query.cards.isEmpty
         ? [
             for (final m in biModules)
@@ -168,9 +169,7 @@ class BiReportSection extends ConsumerWidget {
         error: e,
         stackTrace: st,
       );
-      messenger.showSnackBar(
-        SnackBar(content: Text(biViewFailureText(l10n, e.failure))),
-      );
+      if (page.mounted) AppSnack.error(page, biViewFailureText(l10n, e.failure));
     }
   }
 }

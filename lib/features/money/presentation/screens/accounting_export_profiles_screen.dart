@@ -25,17 +25,7 @@ import '../../domain/accounting_export_profile.dart';
 import '../../providers/accounting_export_profile_providers.dart';
 import '../../providers/bank_statement_providers.dart' show currentWorkspaceProvider;
 import '../../providers/book_profile_providers.dart' show accountingSystemsScopeProvider;
-
-/// What the refusal of a change says.
-String _problemText(AppLocalizations l10n, AccountingExportProfileProblem problem) => switch (problem) {
-  AccountingExportProfileProblem.consultantNumber => l10n.accountingExportProfileConsultantInvalid,
-  AccountingExportProfileProblem.clientNumber => l10n.accountingExportProfileClientInvalid,
-  AccountingExportProfileProblem.accountLength => l10n.accountingExportProfileAccountLengthInvalid,
-  AccountingExportProfileProblem.accountBase => l10n.accountingExportProfileAccountBaseInvalid,
-  AccountingExportProfileProblem.costCentre => l10n.accountingExportProfileCostCentreInvalid,
-  AccountingExportProfileProblem.taken => l10n.accountingExportProfileTaken,
-  AccountingExportProfileProblem.failed => l10n.accountingExportProfileSaveFailed,
-};
+import '../export_profile_words.dart';
 
 class AccountingExportProfilesScreen extends ConsumerWidget {
   const AccountingExportProfilesScreen({super.key});
@@ -78,7 +68,7 @@ const _fCost = 'cost';
 abstract final class _Editor {
   static Future<void> done(BuildContext context, WidgetRef ref, String workspaceId, AccountingExportProfileProblem? problem) async {
     ref.invalidate(accountingExportProfilesProvider(workspaceId));
-    if (problem != null && context.mounted) AppSnack.error(context, _problemText(context.l10n, problem));
+    if (problem != null && context.mounted) AppSnack.error(context, exportProfileProblemText(context.l10n, problem));
   }
 
   static Future<void> open(BuildContext context, WidgetRef ref, String workspaceId, AccountingExportProfile? profile) async {
@@ -115,7 +105,7 @@ abstract final class _Editor {
         onSubmit: () async {
           final problem = await commands.save(workspaceId, id: profile?.id, siteId: issuer, settings: read());
           ref.invalidate(accountingExportProfilesProvider(workspaceId));
-          return problem == null ? null : _problemText(l10n, problem);
+          return problem == null ? null : exportProfileProblemText(l10n, problem);
         },
         builder: (context, refresh) => [
           if (profile == null)
@@ -181,6 +171,11 @@ class _Profiles extends ConsumerWidget {
       error: read.error,
       onRetry: () => ref.invalidate(accountingExportProfilesProvider(workspaceId)),
       keyOf: (p) => p.id,
+      // an issuer may have retired profiles beside the active one: the numbers tell them apart
+      nameOf: (p) => l10n.labelWithValue(
+        issuer(p),
+        l10n.accountingExportProfileSummary(p.settings.consultantNumber, p.settings.clientNumber),
+      ),
       searchText: (p) => '${issuer(p)} ${p.settings.consultantNumber} ${p.settings.clientNumber}',
       onOpen: (p) {
         if (!p.retired) unawaited(_Editor.open(context, ref, workspaceId, p));
