@@ -46027,6 +46027,71 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get salesAtOnce => 'Alles liefern und berechnen';
+
+  @override
+  String salesAtOnceConfirmMissing(String why) {
+    return 'Der Auftrag ist angelegt, aber nicht bestätigt. $why';
+  }
+
+  @override
+  String salesAtOnceDeliveryMissing(String why) {
+    return 'Der Auftrag ist bestätigt, die Lieferung fehlt. $why';
+  }
+
+  @override
+  String get salesAtOnceDifferent => 'Etwas ist anders';
+
+  @override
+  String salesAtOnceDiffers(String now, String said) {
+    return 'Die Rechnung ergäbe $now, nicht $said wie zuvor gesagt. Auftrag und Lieferung stehen, berechnet ist noch nichts: Prüfen Sie die Rechnung, bevor Sie sie ausstellen.';
+  }
+
+  @override
+  String get salesAtOnceDone => 'Geliefert und berechnet.';
+
+  @override
+  String salesAtOnceInvoiceMissing(String why) {
+    return 'Auftrag und Lieferung stehen, die Rechnung fehlt. $why';
+  }
+
+  @override
+  String get salesAtOnceLater =>
+      'Ware ist für einen späteren Tag gewünscht: Bestätigen und liefern Sie den Auftrag von seiner Seite aus.';
+
+  @override
+  String salesAtOnceOfOrder(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines Positionen',
+      one: '$lines Position',
+    );
+    return 'Lieferung von $_temp0 heute ab $place, Rechnung $total';
+  }
+
+  @override
+  String salesAtOnceOfQuote(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines Positionen',
+      one: '$lines Position',
+    );
+    return 'Auftrag, Lieferung von $_temp0 heute ab $place, Rechnung $total';
+  }
+
+  @override
+  String salesAtOnceOrderMissing(String why) {
+    return 'Der Auftrag wurde nicht angelegt. $why';
+  }
+
+  @override
+  String salesAtOnceWithVat(String amount) {
+    return '$amount inkl. USt.';
+  }
+
+  @override
   String get salesGoOnEditing => 'Weiter bearbeiten';
 
   @override

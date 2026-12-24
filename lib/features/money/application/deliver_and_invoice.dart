@@ -7,10 +7,10 @@ import '../../../core/backend/sent_requests.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/ids/request_id.dart';
+import '../domain/all_at_once.dart' show wantedLater;
 import '../domain/customer_order.dart';
 import '../domain/goods_delivery.dart';
 import '../domain/previewed_document.dart';
-import '../domain/quote_conversion.dart';
 import 'customer_order_commands.dart';
 
 /// A part of the run, in the order they are made.
@@ -30,7 +30,7 @@ final class AtOnceDone extends AtOnceAnswer {
 
 /// The run stopped before [missing]; what comes before it stands.
 final class AtOnceStopped extends AtOnceAnswer {
-  const AtOnceStopped(super.orderId, this.missing, {this.outcome, this.facts = const [], this.changed = false});
+  const AtOnceStopped(super.orderId, this.missing, {this.outcome, this.facts = const [], this.changed = false, this.later = false});
 
   final AtOnceStep missing;
 
@@ -42,6 +42,9 @@ final class AtOnceStopped extends AtOnceAnswer {
 
   /// Whether somebody moved the order meanwhile, so that it can no longer go on.
   final bool changed;
+
+  /// Whether goods are wanted on a later day, which only the order says: they are not delivered today.
+  final bool later;
 }
 
 /// The order and the delivery stand, and the invoice would not be the one that was said: it is checked by a person first.
@@ -111,6 +114,10 @@ class DeliverAndInvoice {
       _next = AtOnceStep.confirm;
       final draft = order.draft;
       if (draft == null) return _stopped(null);
+      final day = today();
+      if (draft.lines.any((l) => l.suppliesGoods && wantedLater(l.requestedOn ?? draft.requestedOn, day))) {
+        return AtOnceStopped(_orderId, _next, later: true);
+      }
       final confirmed = await orders.confirm(workspaceId, order.id, revision: draft.revision, version: draft.draftVersion);
       if (confirmed is! CommandDone<OrderConfirmed>) return _stopped(confirmed);
       _next = AtOnceStep.deliver;
@@ -158,7 +165,10 @@ class DeliverAndInvoice {
       final facts = prep.documentOfLines(order.current?.frozen ?? const []).missing;
       return AtOnceStopped(_orderId, _next, facts: facts);
     }
-    if (prep.contextChanged || prep.wouldBeTotalCents != saidTotalCents) return AtOnceDiffers(_orderId, order, prep);
+    if (prep.contextChanged || prep.wouldBeTotalCents != saidTotalCents) {
+      // read again: what was delivered a moment ago is no longer to be delivered
+      return AtOnceDiffers(_orderId, await orders.read(workspaceId, order.id) ?? order, prep);
+    }
     return switch (await orders.invoice(
       workspaceId,
       order.id,

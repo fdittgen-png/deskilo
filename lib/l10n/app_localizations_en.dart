@@ -45561,6 +45561,71 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get salesAtOnce => 'Deliver all and invoice';
+
+  @override
+  String salesAtOnceConfirmMissing(String why) {
+    return 'The order is made, but not confirmed. $why';
+  }
+
+  @override
+  String salesAtOnceDeliveryMissing(String why) {
+    return 'The order is confirmed, the delivery is missing. $why';
+  }
+
+  @override
+  String get salesAtOnceDifferent => 'Something is different';
+
+  @override
+  String salesAtOnceDiffers(String now, String said) {
+    return 'The invoice would come to $now, not to $said as said before. The order and the delivery stand, nothing is invoiced yet: check the invoice before you issue it.';
+  }
+
+  @override
+  String get salesAtOnceDone => 'Delivered and invoiced.';
+
+  @override
+  String salesAtOnceInvoiceMissing(String why) {
+    return 'The order and the delivery stand, the invoice is missing. $why';
+  }
+
+  @override
+  String get salesAtOnceLater =>
+      'Goods are wanted on a later day: confirm and deliver the order from its page.';
+
+  @override
+  String salesAtOnceOfOrder(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lines',
+      one: '$lines line',
+    );
+    return 'Delivery of $_temp0 today from $place, invoice $total';
+  }
+
+  @override
+  String salesAtOnceOfQuote(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lines',
+      one: '$lines line',
+    );
+    return 'Order, delivery of $_temp0 today from $place, invoice $total';
+  }
+
+  @override
+  String salesAtOnceOrderMissing(String why) {
+    return 'The order was not made. $why';
+  }
+
+  @override
+  String salesAtOnceWithVat(String amount) {
+    return '$amount incl. VAT';
+  }
+
+  @override
   String get salesGoOnEditing => 'Go on editing';
 
   @override

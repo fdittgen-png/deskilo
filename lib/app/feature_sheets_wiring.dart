@@ -82,6 +82,7 @@ import 'stock_service_creator.dart';
 /// the widget tests' standard scope).
 final List<Override> featureSheetsFromApp = [
   goodsLeaveFromApp,
+  goodsInStockApp,
   featureSheetsProvider.overrideWithValue({
     FeatureSheet.dataAccess: showAccessSheet,
     FeatureSheet.taxReferenceEditor: (context, ref) =>

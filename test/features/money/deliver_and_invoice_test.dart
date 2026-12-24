@@ -78,6 +78,15 @@ void main() {
     expect((await desk.order(answer.orderId!)).invoice, isNull);
   });
 
+  test('a line wanted on a later day, which only the order says, stops the run before anything is confirmed', () async {
+    desk = AtOnceDesk();
+    await desk.accept(AtOnceDesk.workspaceId, wantedOn: DateTime(2026, 10, 9));
+    final stopped = await desk.run().go() as AtOnceStopped;
+    expect((stopped.missing, stopped.later), (AtOnceStep.confirm, true));
+    expect((await desk.order(stopped.orderId!)).status, OrderStatus.draft);
+    expect(desk.port.made, isEmpty);
+  });
+
   test('an order somebody cancelled meanwhile goes no further', () async {
     final run = desk.run();
     desk.lose('confirm');

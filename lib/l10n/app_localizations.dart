@@ -70883,6 +70883,78 @@ abstract class AppLocalizations {
   /// **'Revision {draft} · draft, not sent. The customer has revision {current}.'**
   String salesAmendedQuote(String draft, String current);
 
+  /// button and title of the sheet that makes everything still missing of order, delivery and invoice in one go
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver all and invoice'**
+  String get salesAtOnce;
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: the order is a draft; why is the server's reason, a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The order is made, but not confirmed. {why}'**
+  String salesAtOnceConfirmMissing(String why);
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: no delivery; why is the server's reason, a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The order is confirmed, the delivery is missing. {why}'**
+  String salesAtOnceDeliveryMissing(String why);
+
+  /// leaves the sheet of the one press for the single steps beside it
+  ///
+  /// In en, this message translates to:
+  /// **'Something is different'**
+  String get salesAtOnceDifferent;
+
+  /// opens the check of the invoice when its total is not the one the one press said
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice would come to {now}, not to {said} as said before. The order and the delivery stand, nothing is invoiced yet: check the invoice before you issue it.'**
+  String salesAtOnceDiffers(String now, String said);
+
+  /// said once order, delivery and invoice stand
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered and invoiced.'**
+  String get salesAtOnceDone;
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: no invoice; why is the server's reason, a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The order and the delivery stand, the invoice is missing. {why}'**
+  String salesAtOnceInvoiceMissing(String why);
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: goods of the order just made are wanted later than today
+  ///
+  /// In en, this message translates to:
+  /// **'Goods are wanted on a later day: confirm and deliver the order from its page.'**
+  String get salesAtOnceLater;
+
+  /// what the one press makes of a confirmed order
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery of {lines, plural, one{{lines} line} other{{lines} lines}} today from {place}, invoice {total}'**
+  String salesAtOnceOfOrder(int lines, String place, String total);
+
+  /// what the one press makes of an accepted quote
+  ///
+  /// In en, this message translates to:
+  /// **'Order, delivery of {lines, plural, one{{lines} line} other{{lines} lines}} today from {place}, invoice {total}'**
+  String salesAtOnceOfQuote(int lines, String place, String total);
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: no order; why is the server's reason, a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The order was not made. {why}'**
+  String salesAtOnceOrderMissing(String why);
+
+  /// an invoice total that holds VAT; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} incl. VAT'**
+  String salesAtOnceWithVat(String amount);
+
   /// button: opens the editor on the draft of an amended quote or order
   ///
   /// In en, this message translates to:

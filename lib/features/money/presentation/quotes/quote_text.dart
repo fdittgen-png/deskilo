@@ -58,6 +58,7 @@ String quoteStepLabel(AppLocalizations l10n, CustomerQuote quote, SalesStep step
   (SalesStep.edit, _) => l10n.salesGoOnEditing,
   (SalesStep.send, final next?) => l10n.quoteSendRevision('${next.revision}'),
   (SalesStep.recordAnswer, _) => l10n.quoteRecordAnswer,
+  (SalesStep.allAtOnce, _) => l10n.salesAtOnce,
   (SalesStep.createOrder, _) => l10n.quoteMakeOrder,
   (SalesStep.openOrder, _) => l10n.quoteOpenOrder,
   (SalesStep.openInvoice, _) => l10n.quoteConvertOpenInvoice,

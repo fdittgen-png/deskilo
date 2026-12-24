@@ -20,5 +20,17 @@
   "quoteDecisionNote": "Note : {note}",
   "salesRevisionTotalPlain": "Révision {revision} : {total}",
   "salesStillToDeliver": "{left} sur {ordered} encore à livrer",
-  "salesLinesStillToDeliver": "{left} lignes sur {ordered} encore à livrer"
+  "salesLinesStillToDeliver": "{left} lignes sur {ordered} encore à livrer",
+  "salesAtOnce": "Tout livrer et facturer",
+  "salesAtOnceOfQuote": "Commande, livraison de {lines, plural, one{{lines} ligne} other{{lines} lignes}} aujourd'hui depuis {place}, facture {total}",
+  "salesAtOnceOfOrder": "Livraison de {lines, plural, one{{lines} ligne} other{{lines} lignes}} aujourd'hui depuis {place}, facture {total}",
+  "salesAtOnceWithVat": "{amount} TTC",
+  "salesAtOnceDifferent": "Quelque chose est différent",
+  "salesAtOnceDone": "Livré et facturé.",
+  "salesAtOnceDiffers": "La facture s'élèverait à {now}, et non à {said} comme annoncé. La commande et la livraison sont faites, rien n'est encore facturé : vérifiez la facture avant de l'émettre.",
+  "salesAtOnceOrderMissing": "La commande n'a pas été créée. {why}",
+  "salesAtOnceConfirmMissing": "La commande est créée, mais pas confirmée. {why}",
+  "salesAtOnceDeliveryMissing": "La commande est confirmée, la livraison manque. {why}",
+  "salesAtOnceInvoiceMissing": "La commande et la livraison sont faites, la facture manque. {why}",
+  "salesAtOnceLater": "Des articles sont souhaités pour un jour ultérieur : confirmez et livrez la commande depuis sa page."
 }

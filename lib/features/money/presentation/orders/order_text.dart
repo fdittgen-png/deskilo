@@ -114,6 +114,7 @@ String orderStepLabel(AppLocalizations l10n, CustomerOrder order, SalesStep step
       (SalesStep.edit, _) => l10n.salesGoOnEditing,
       (SalesStep.confirm, final next?) => l10n.orderConfirmRevision('${next.revision}'),
       (SalesStep.confirm, null) => l10n.orderConfirm,
+      (SalesStep.allAtOnce, _) => l10n.salesAtOnce,
       (SalesStep.deliver, _) => switch (orderStanding(order, deliveriesOn: deliveriesOn)) {
         OrderStanding(countsLines: true, :final left?, :final ordered?) => l10n.orderDeliverLinesLeft(left, ordered),
         OrderStanding(:final left?, :final ordered?) => l10n.orderDeliverLeft(left, ordered),

@@ -20,5 +20,17 @@
   "quoteDecisionNote": "Nota: {note}",
   "salesRevisionTotalPlain": "Revisión {revision}: {total}",
   "salesStillToDeliver": "{left} de {ordered} aún por entregar",
-  "salesLinesStillToDeliver": "{left} de {ordered} líneas aún por entregar"
+  "salesLinesStillToDeliver": "{left} de {ordered} líneas aún por entregar",
+  "salesAtOnce": "Entregar todo y facturar",
+  "salesAtOnceOfQuote": "Pedido, entrega de {lines, plural, one{{lines} línea} other{{lines} líneas}} hoy desde {place}, factura {total}",
+  "salesAtOnceOfOrder": "Entrega de {lines, plural, one{{lines} línea} other{{lines} líneas}} hoy desde {place}, factura {total}",
+  "salesAtOnceWithVat": "{amount} IVA incl.",
+  "salesAtOnceDifferent": "Algo es distinto",
+  "salesAtOnceDone": "Entregado y facturado.",
+  "salesAtOnceDiffers": "La factura sería de {now}, no de {said} como se dijo antes. El pedido y la entrega están hechos, todavía no se ha facturado nada: revise la factura antes de emitirla.",
+  "salesAtOnceOrderMissing": "El pedido no se ha creado. {why}",
+  "salesAtOnceConfirmMissing": "El pedido está creado, pero no confirmado. {why}",
+  "salesAtOnceDeliveryMissing": "El pedido está confirmado, falta la entrega. {why}",
+  "salesAtOnceInvoiceMissing": "El pedido y la entrega están hechos, falta la factura. {why}",
+  "salesAtOnceLater": "Hay artículos solicitados para un día posterior: confirme y entregue el pedido desde su página."
 }

@@ -20,5 +20,17 @@
   "quoteDecisionNote": "Nota: {note}",
   "salesRevisionTotalPlain": "Revisione {revision}: {total}",
   "salesStillToDeliver": "{left} di {ordered} ancora da consegnare",
-  "salesLinesStillToDeliver": "{left} righe su {ordered} ancora da consegnare"
+  "salesLinesStillToDeliver": "{left} righe su {ordered} ancora da consegnare",
+  "salesAtOnce": "Consegnare tutto e fatturare",
+  "salesAtOnceOfQuote": "Ordine, consegna di {lines, plural, one{{lines} riga} other{{lines} righe}} oggi da {place}, fattura {total}",
+  "salesAtOnceOfOrder": "Consegna di {lines, plural, one{{lines} riga} other{{lines} righe}} oggi da {place}, fattura {total}",
+  "salesAtOnceWithVat": "{amount} IVA incl.",
+  "salesAtOnceDifferent": "Qualcosa è diverso",
+  "salesAtOnceDone": "Consegnato e fatturato.",
+  "salesAtOnceDiffers": "La fattura sarebbe di {now}, non di {said} come detto prima. L'ordine e la consegna sono fatti, non è ancora stato fatturato nulla: controlli la fattura prima di emetterla.",
+  "salesAtOnceOrderMissing": "L'ordine non è stato creato. {why}",
+  "salesAtOnceConfirmMissing": "L'ordine è creato, ma non confermato. {why}",
+  "salesAtOnceDeliveryMissing": "L'ordine è confermato, manca la consegna. {why}",
+  "salesAtOnceInvoiceMissing": "L'ordine e la consegna sono fatti, manca la fattura. {why}",
+  "salesAtOnceLater": "Alcuni articoli sono richiesti per un giorno successivo: confermi e consegni l'ordine dalla sua pagina."
 }

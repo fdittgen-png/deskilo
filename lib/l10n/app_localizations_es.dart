@@ -45873,6 +45873,71 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get salesAtOnce => 'Entregar todo y facturar';
+
+  @override
+  String salesAtOnceConfirmMissing(String why) {
+    return 'El pedido está creado, pero no confirmado. $why';
+  }
+
+  @override
+  String salesAtOnceDeliveryMissing(String why) {
+    return 'El pedido está confirmado, falta la entrega. $why';
+  }
+
+  @override
+  String get salesAtOnceDifferent => 'Algo es distinto';
+
+  @override
+  String salesAtOnceDiffers(String now, String said) {
+    return 'La factura sería de $now, no de $said como se dijo antes. El pedido y la entrega están hechos, todavía no se ha facturado nada: revise la factura antes de emitirla.';
+  }
+
+  @override
+  String get salesAtOnceDone => 'Entregado y facturado.';
+
+  @override
+  String salesAtOnceInvoiceMissing(String why) {
+    return 'El pedido y la entrega están hechos, falta la factura. $why';
+  }
+
+  @override
+  String get salesAtOnceLater =>
+      'Hay artículos solicitados para un día posterior: confirme y entregue el pedido desde su página.';
+
+  @override
+  String salesAtOnceOfOrder(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines líneas',
+      one: '$lines línea',
+    );
+    return 'Entrega de $_temp0 hoy desde $place, factura $total';
+  }
+
+  @override
+  String salesAtOnceOfQuote(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines líneas',
+      one: '$lines línea',
+    );
+    return 'Pedido, entrega de $_temp0 hoy desde $place, factura $total';
+  }
+
+  @override
+  String salesAtOnceOrderMissing(String why) {
+    return 'El pedido no se ha creado. $why';
+  }
+
+  @override
+  String salesAtOnceWithVat(String amount) {
+    return '$amount IVA incl.';
+  }
+
+  @override
   String get salesGoOnEditing => 'Seguir editando';
 
   @override

@@ -20,5 +20,17 @@
   "quoteDecisionNote": "Notiz: {note}",
   "salesRevisionTotalPlain": "Revision {revision}: {total}",
   "salesStillToDeliver": "{left} von {ordered} noch zu liefern",
-  "salesLinesStillToDeliver": "{left} von {ordered} Positionen noch zu liefern"
+  "salesLinesStillToDeliver": "{left} von {ordered} Positionen noch zu liefern",
+  "salesAtOnce": "Alles liefern und berechnen",
+  "salesAtOnceOfQuote": "Auftrag, Lieferung von {lines, plural, one{{lines} Position} other{{lines} Positionen}} heute ab {place}, Rechnung {total}",
+  "salesAtOnceOfOrder": "Lieferung von {lines, plural, one{{lines} Position} other{{lines} Positionen}} heute ab {place}, Rechnung {total}",
+  "salesAtOnceWithVat": "{amount} inkl. USt.",
+  "salesAtOnceDifferent": "Etwas ist anders",
+  "salesAtOnceDone": "Geliefert und berechnet.",
+  "salesAtOnceDiffers": "Die Rechnung ergäbe {now}, nicht {said} wie zuvor gesagt. Auftrag und Lieferung stehen, berechnet ist noch nichts: Prüfen Sie die Rechnung, bevor Sie sie ausstellen.",
+  "salesAtOnceOrderMissing": "Der Auftrag wurde nicht angelegt. {why}",
+  "salesAtOnceConfirmMissing": "Der Auftrag ist angelegt, aber nicht bestätigt. {why}",
+  "salesAtOnceDeliveryMissing": "Der Auftrag ist bestätigt, die Lieferung fehlt. {why}",
+  "salesAtOnceInvoiceMissing": "Auftrag und Lieferung stehen, die Rechnung fehlt. {why}",
+  "salesAtOnceLater": "Ware ist für einen späteren Tag gewünscht: Bestätigen und liefern Sie den Auftrag von seiner Seite aus."
 }

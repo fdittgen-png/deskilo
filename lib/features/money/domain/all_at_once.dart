@@ -7,9 +7,6 @@ import 'package:meta/meta.dart';
 
 import 'customer_order.dart';
 import 'customer_quote.dart';
-import 'delivery_destination.dart';
-import 'document_handover.dart';
-import 'goods_delivery.dart';
 
 /// What lies of one item at the place goods leave from, in the unit the stock counts it in.
 typedef PlaceStock = ({String itemId, String? variantId, ExactQuantity quantity, String unit});
@@ -58,7 +55,8 @@ AllAtOnce? allAtOnceOfQuote(CustomerQuote quote, {required bool delivered, requi
     {for (final line in goodsLinesOfQuote(accepted.lines)) line.lineId: line.quantity},
     handover: accepted.header.handover,
     totals: accepted.totals,
-    requestedOn: accepted.header.requestedOn,
+    // a sent quote does not say the day of a single line: the run looks at the order it makes before it confirms it
+    wantedOn: (line) => line.requestedOn ?? accepted.header.requestedOn,
     today: today,
   );
 }
@@ -79,10 +77,13 @@ AllAtOnce? allAtOnceOfOrder(CustomerOrder order, {required DateTime today}) {
     {for (final line in delivery.lines) if (!line.left.isZero) line.lineId: line.left},
     handover: inForce.header.handover,
     totals: inForce.totals,
-    requestedOn: inForce.requestedOn,
+    wantedOn: (line) => inForce.lineDates[line.lineId]?.requestedOn ?? line.requestedOn ?? inForce.requestedOn,
     today: today,
   );
 }
+
+/// Whether [day] is after [today]; no day is none.
+bool wantedLater(DateTime? day, DateTime today) => day != null && day.isAfter(today);
 
 /// The plan for what is [left] of [lines]: null unless every goods line left is known with its item, none is wanted after
 /// [today] and all go to one address.
@@ -91,7 +92,7 @@ AllAtOnce? _allAtOnce(
   Map<String, ExactQuantity> left, {
   required DocumentHandover handover,
   required QuoteTotals? totals,
-  required DateTime? requestedOn,
+  required DateTime? Function(StandaloneLine) wantedOn,
   required DateTime today,
 }) {
   final goods = [
@@ -101,8 +102,7 @@ AllAtOnce? _allAtOnce(
   // a goods line without its identity is not among them, and could not be delivered
   final counted = lines.where((l) => l.suppliesGoods && l.lineId == null).isEmpty && goods.length == left.length;
   if (totals == null || goods.isEmpty || !counted) return null;
-  bool later(DateTime? day) => day != null && day.isAfter(today);
-  if (goods.any((g) => g.line.itemId == null || later(g.line.requestedOn ?? requestedOn))) return null;
+  if (goods.any((g) => g.line.itemId == null || wantedLater(wantedOn(g.line), today))) return null;
   final to = lineDestinations(handover, lines);
   if ({for (final g in goods) to[g.line.lineId]?.place}.length > 1) return null;
   return AllAtOnce._(goods: goods, totals: totals);

@@ -38,11 +38,13 @@ import '../../domain/customer_order.dart' show OrderRefusal;
 import '../../domain/customer_quote.dart';
 import '../../domain/delivery_destination.dart';
 import '../../domain/order_next_step.dart';
+import '../../providers/all_at_once_providers.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../../providers/goods_delivery_providers.dart';
 import '../goods_delivery_section.dart';
+import '../orders/all_at_once_sheet.dart';
 import '../orders/order_text.dart';
 import '../quote_print.dart';
 import '../quotes/quote_conversion_sheet.dart';
@@ -146,6 +148,18 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
     if (outcome case CommandDone(value: final made)) context.go(Routes.moneyOrder(made.orderId));
   }
 
+  /// The one press for order, delivery and invoice; then the order it made is opened, however far it came.
+  Future<void> _allAtOnce(String workspaceId, CustomerQuote quote, AllAtOnceOffer offer) async {
+    final answer = await showAllAtOnce(
+      context,
+      terms: (workspaceId: workspaceId, profileId: quote.current?.paymentTermProfileId, memberId: quote.subjectId),
+      offer: offer,
+      quoteId: quote.id,
+    );
+    // where no order was made the sheet has said why, and the page stands as it was
+    if (answer?.orderId case final id? when mounted) context.go(Routes.moneyOrder(id));
+  }
+
   /// The answer sheet, or the conversion sheet; the quote is read again after
   /// either closes with something done.
   Future<void> _answer(
@@ -230,7 +244,9 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
   /// What the issuer does now, the main action last and the other one beside it, as [quoteSteps] says.
   List<RecordPageAction> _actions(String workspaceId, CustomerQuote quote) {
     final l10n = context.l10n;
-    final steps = quoteSteps(quote, ordersOn: MoneyViewData.gates(ref).salesOrdersOn);
+    final gates = MoneyViewData.gates(ref);
+    final offer = quoteAtOnce(ref, workspaceId, quote, deliveriesOn: gates.goodsDeliveryOn);
+    final steps = quoteSteps(quote, ordersOn: gates.salesOrdersOn, allAtOnce: offer != null);
     RecordPageAction act(SalesStep step, String key, VoidCallback onPressed, {bool writes = true}) => RecordPageAction(
       key: ValueKey(key),
       label: quoteStepLabel(l10n, quote, step),
@@ -246,6 +262,11 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
             step,
             'quote-record-answer',
             () => unawaited(_answer(context, workspaceId, quote, convert: false)),
+          ),
+          SalesStep.allAtOnce => act(
+            step,
+            'quote-all-at-once',
+            () => unawaited(_allAtOnce(workspaceId, quote, offer!)),
           ),
           SalesStep.createOrder => act(step, 'quote-make-order', () => unawaited(_makeOrder(workspaceId, quote))),
           SalesStep.openOrder => act(

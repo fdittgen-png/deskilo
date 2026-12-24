@@ -45958,6 +45958,71 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get salesAtOnce => 'Consegnare tutto e fatturare';
+
+  @override
+  String salesAtOnceConfirmMissing(String why) {
+    return 'L\'ordine è creato, ma non confermato. $why';
+  }
+
+  @override
+  String salesAtOnceDeliveryMissing(String why) {
+    return 'L\'ordine è confermato, manca la consegna. $why';
+  }
+
+  @override
+  String get salesAtOnceDifferent => 'Qualcosa è diverso';
+
+  @override
+  String salesAtOnceDiffers(String now, String said) {
+    return 'La fattura sarebbe di $now, non di $said come detto prima. L\'ordine e la consegna sono fatti, non è ancora stato fatturato nulla: controlli la fattura prima di emetterla.';
+  }
+
+  @override
+  String get salesAtOnceDone => 'Consegnato e fatturato.';
+
+  @override
+  String salesAtOnceInvoiceMissing(String why) {
+    return 'L\'ordine e la consegna sono fatti, manca la fattura. $why';
+  }
+
+  @override
+  String get salesAtOnceLater =>
+      'Alcuni articoli sono richiesti per un giorno successivo: confermi e consegni l\'ordine dalla sua pagina.';
+
+  @override
+  String salesAtOnceOfOrder(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines righe',
+      one: '$lines riga',
+    );
+    return 'Consegna di $_temp0 oggi da $place, fattura $total';
+  }
+
+  @override
+  String salesAtOnceOfQuote(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines righe',
+      one: '$lines riga',
+    );
+    return 'Ordine, consegna di $_temp0 oggi da $place, fattura $total';
+  }
+
+  @override
+  String salesAtOnceOrderMissing(String why) {
+    return 'L\'ordine non è stato creato. $why';
+  }
+
+  @override
+  String salesAtOnceWithVat(String amount) {
+    return '$amount IVA incl.';
+  }
+
+  @override
   String get salesGoOnEditing => 'Continua a modificare';
 
   @override

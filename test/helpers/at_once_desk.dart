@@ -8,7 +8,6 @@ import 'package:deskilo/features/money/application/deliver_and_invoice.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/goods_delivery.dart';
-import 'package:deskilo/features/money/domain/quote_conversion.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' show ClientException;
@@ -84,7 +83,7 @@ class LosingDeliveries implements GoodsDeliveryPort {
   bool lose = false;
 
   /// What the next delivery is refused with.
-  Object? refuse;
+  Exception? refuse;
 
   /// What left of each line.
   Map<String, ExactQuantity> taken(String orderId, String? invoiceId) {
@@ -139,7 +138,7 @@ class AtOnceDesk {
   static const workspaceId = 'w';
 
   /// Three lines of goods, two of one item.
-  static final lines = [
+  static List<StandaloneLine> lines({DateTime? wantedOn}) => [
     for (final (id, item, quantity) in const [('l1', 'mug', '20'), ('l2', 'mug', '5'), ('l3', 'cap', '2')])
       StandaloneLine(
         lineId: id,
@@ -150,6 +149,7 @@ class AtOnceDesk {
         unitPrice: '10',
         supply: 'goods',
         itemId: item,
+        requestedOn: id == 'l3' ? wantedOn : null,
       ),
   ];
 
@@ -164,13 +164,13 @@ class AtOnceDesk {
     return desk;
   }
 
-  /// Sends the quote of [lines] in [workspace] and records that it was accepted.
-  Future<void> accept(String workspace) async {
-    quotes.seedSent(workspace, subjectId: 'c-1', lines: lines, issuedOn: day, validUntil: DateTime(2026, 11, 5));
+  /// Sends the quote of [lines] in [workspace], the last one wanted on [wantedOn], and records that it was accepted.
+  Future<void> accept(String workspace, {DateTime? wantedOn}) async {
+    quotes.seedSent(workspace, subjectId: 'c-1', lines: lines(wantedOn: wantedOn), issuedOn: day, validUntil: DateTime(2026, 11, 5));
     await quotes.recordDecision(
       workspace,
       'quote-1',
-      QuoteDecisionInput(accepted: true, revision: 1, decidedOn: day, source: 'email', evidence: ''),
+      QuoteDecisionInput(accepted: true, revision: 1, decidedOn: day, source: 'email', evidence: 'by mail'),
     );
   }
 

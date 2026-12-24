@@ -46074,6 +46074,71 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get salesAtOnce => 'Tout livrer et facturer';
+
+  @override
+  String salesAtOnceConfirmMissing(String why) {
+    return 'La commande est créée, mais pas confirmée. $why';
+  }
+
+  @override
+  String salesAtOnceDeliveryMissing(String why) {
+    return 'La commande est confirmée, la livraison manque. $why';
+  }
+
+  @override
+  String get salesAtOnceDifferent => 'Quelque chose est différent';
+
+  @override
+  String salesAtOnceDiffers(String now, String said) {
+    return 'La facture s\'élèverait à $now, et non à $said comme annoncé. La commande et la livraison sont faites, rien n\'est encore facturé : vérifiez la facture avant de l\'émettre.';
+  }
+
+  @override
+  String get salesAtOnceDone => 'Livré et facturé.';
+
+  @override
+  String salesAtOnceInvoiceMissing(String why) {
+    return 'La commande et la livraison sont faites, la facture manque. $why';
+  }
+
+  @override
+  String get salesAtOnceLater =>
+      'Des articles sont souhaités pour un jour ultérieur : confirmez et livrez la commande depuis sa page.';
+
+  @override
+  String salesAtOnceOfOrder(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lignes',
+      one: '$lines ligne',
+    );
+    return 'Livraison de $_temp0 aujourd\'hui depuis $place, facture $total';
+  }
+
+  @override
+  String salesAtOnceOfQuote(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lignes',
+      one: '$lines ligne',
+    );
+    return 'Commande, livraison de $_temp0 aujourd\'hui depuis $place, facture $total';
+  }
+
+  @override
+  String salesAtOnceOrderMissing(String why) {
+    return 'La commande n\'a pas été créée. $why';
+  }
+
+  @override
+  String salesAtOnceWithVat(String amount) {
+    return '$amount TTC';
+  }
+
+  @override
   String get salesGoOnEditing => 'Continuer la modification';
 
   @override

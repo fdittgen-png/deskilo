@@ -18,12 +18,13 @@ import 'order_text.dart';
 /// The invoicing sheet of a confirmed order.
 abstract final class OrderInvoicing {
   /// Opens the sheet over [order]; true when the order was invoiced. With [deliveriesOn] its check says what of the goods
-  /// is still to deliver.
+  /// is still to deliver. [said] is what the sheet opens with in place of its usual words.
   static Future<bool> show(
     BuildContext context, {
     required String workspaceId,
     required CustomerOrder order,
     required bool deliveriesOn,
+    String? said,
   }) {
     final frozen = order.current?.frozen ?? const [];
     return showInvoiceFromDocument(
@@ -33,7 +34,7 @@ abstract final class OrderInvoicing {
         terms: (workspaceId: workspaceId, profileId: order.current?.paymentTermProfileId, memberId: order.subjectId),
         words: (l10n) => InvoiceFromDocumentWords(
           title: l10n.orderInvoice,
-          intro: l10n.orderInvoiceIntro,
+          intro: said ?? l10n.orderInvoiceIntro,
           agreed: (amount) => [
             l10n.orderInvoiceConfirmed(amount),
             ?orderStillToDeliver(l10n, order, deliveriesOn: deliveriesOn),

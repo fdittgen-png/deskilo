@@ -32,15 +32,18 @@ import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/record_actions.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../application/customer_order_commands.dart';
+import '../../application/deliver_and_invoice.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/goods_delivery.dart';
 import '../../domain/order_next_step.dart';
+import '../../providers/all_at_once_providers.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../goods_delivery_row.dart' show DeliveryRows;
 import '../goods_delivery_section.dart';
 import '../goods_delivery_sheet.dart';
 import '../order_print.dart' show orderDocumentRevision;
+import '../orders/all_at_once_sheet.dart';
 import '../orders/close_rest_sheet.dart';
 import '../orders/order_advance_card.dart';
 import '../orders/order_dates_parts.dart';
@@ -226,6 +229,18 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
         deliveriesOn: MoneyViewData.gates(ref).goodsDeliveryOn,
       );
 
+  /// The one press that delivers what is left of [order] and invoices it.
+  Future<void> _allAtOnce(String workspaceId, CustomerOrder order, AllAtOnceOffer offer) async {
+    final answer = await showAllAtOnce(
+      context,
+      terms: (workspaceId: workspaceId, profileId: order.current?.paymentTermProfileId, memberId: order.subjectId),
+      offer: offer,
+      orderId: order.id,
+    );
+    if (!mounted) return;
+    setState(() => _said = answer is AtOnceStopped ? atOnceSaid(context, answer) : null);
+  }
+
   /// Opens the delivery over what is left of [order], as the section of its goods does.
   Future<void> _deliver(String workspaceId, CustomerOrder order) {
     final inForce = order.current!;
@@ -259,11 +274,17 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
       beside: true,
       onPressed: rests && step.writes ? null : onPressed,
     );
+    final offer = orderAtOnce(ref, order, deliveriesOn: deliveriesOn);
     return [
-      for (final step in orderSteps(order, deliveriesOn: deliveriesOn).reversed)
+      for (final step in orderSteps(order, deliveriesOn: deliveriesOn, allAtOnce: offer != null).reversed)
         switch (step) {
           SalesStep.edit => act(step, 'order-edit', () => context.go(Routes.moneyOrderEdit(order.id))),
           SalesStep.confirm => act(step, 'order-confirm', () => _confirm(workspaceId, order, order.draft!)),
+          SalesStep.allAtOnce => act(
+            step,
+            'order-all-at-once',
+            () => unawaited(_allAtOnce(workspaceId, order, offer!)),
+          ),
           SalesStep.deliver => act(step, 'order-deliver', () => unawaited(_deliver(workspaceId, order))),
           SalesStep.openInvoice => act(
             step,
