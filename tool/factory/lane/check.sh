@@ -8,7 +8,9 @@
 #     picks and the extras, bundled (tests.sh)     5 the suites of touched packages
 #   6 with SQL: every changed file parses (sql_check.sh); the migrations, the snapshots and the whole pgTAP suite on this
 #     Mac's own database, beside 3 and 4 (db.py; the same SQL is not run twice)
-# 3 and 4 always run to their end, so every red is in one answer. "CHECK GREEN <sha>" is the READY evidence of an item that
+# The source rules come first (rules.py, plain Dart, two to three minutes, beside the analyzer): a red rule or a red analyzer
+# ends the check there, before the long tests; the long tests leave out what the rules have shown green.
+# "CHECK GREEN <sha>" is the READY evidence of an item that
 # gets a merge run of its own (a migration, or WIDE): it needs no lint preview. An item that merges without a merge run
 # still needs preview.sh. Not covered: build_runner output (the codegen gate of the merge run checks it).
 # This Mac runs one long test list at a time. When somebody has that slot or waits for it, or the list is longer than 450
@@ -113,10 +115,27 @@ if [[ "$files" -gt ${CHECK_LOCAL_FILES:-450} ]] || busy; then
   [[ ${#red[@]} -gt 0 ]] && { echo "CHECK RED ${sha:0:10}: [database]; the LINT-PREVIEW above says the rest"; exit 1; }
   echo "CHECK IN CI ${sha:0:10}: everything checked here is green$dbsaid$racesaid; the LINT-PREVIEW above, once green, is the rest of the READY evidence"; exit 6
 fi
-# The analyzer has a slot of its own on this Mac, the tests have theirs: side by side they cost no more than one of them.
+# 24 Dec: since Monday 12 of 15 red checks were red by a source rule, told after 11 minutes. The analyzer and the long tests
+# never fit into the memory together anyway, the analyzer and the rules do: these two first, and nothing long when one is red.
 ( bash "$T/analyze.sh" > "$work/analyze" 2>&1; echo $? > "$work/analyze.exit" ) &
+RULES_CHANGED=$work/changed python3 "$T/rules.py" > "$work/rules" 2>&1; ruled=$?
+grep '^rules:' "$work/rules" | tail -2
+wait $!
+if [[ $ruled == 1 ]]; then red+=("source rules"); grep -v '^rules:' "$work/rules"; fi
+x=$(cat "$work/analyze.exit" 2>/dev/null)
+if [[ $ruled == 1 || ( "$x" != 0 && "$x" != 99 && "$x" != 75 ) ]]; then
+  [[ "$x" == 0 || "$x" == 99 || "$x" == 75 ]] || { red+=("analyze"); tail -20 "$work/analyze"; }
+  suite_said
+  printf 'CHECK RED %s after %s s:' "${sha:0:10}" "$((SECONDS - start))"; printf ' [%s]' "${red[@]}"; echo '; the long tests have not run'; exit 1
+fi
+# What the rules have shown green does not run a second time; without their verdict everything runs, as before.
+whole="test/lint test/i18n"
+if [[ $ruled == 0 ]]; then
+  whole=$(RULES_CHANGED=$work/changed python3 "$T/rules.py" --left | sed -nE 's/^  left to CI: ([^ ]+) .*/\1/p' | while read -r p; do [[ -e "$p" ]] && echo "$p"; done)
+  picks=$(for p in $picks; do case "$p" in (test/lint/*|test/i18n/*|test/lint|test/i18n) ;; (*) echo "$p" ;; esac; done)
+fi
 # shellcheck disable=SC2086 # one word per path
-bash "$T/tests.sh" test/lint test/i18n $picks > "$work/tests" 2>&1; x=$?
+bash "$T/tests.sh" $whole $picks > "$work/tests" 2>&1; x=$?
 # 99 and 75: the memory guard stopped it or had no room. That says nothing about the work.
 none=()
 if [[ $x == 99 || $x == 75 ]]; then none+=("tests"); elif [[ $x != 0 ]]; then red+=("tests"); fi
