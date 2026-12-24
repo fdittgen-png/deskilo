@@ -37,6 +37,12 @@ Future<void> _open(WidgetTester tester, CounterBookPort port, Size size) async {
   await tester.pump(const Duration(milliseconds: 200));
 }
 
+/// What scrolls the receipts themselves: the list of the table, not the filter bar above it.
+Finder _receiptList() => find.descendant(
+  of: find.descendant(of: find.byKey(const ValueKey('counter-receipts')), matching: find.byType(ListView)),
+  matching: find.byType(Scrollable),
+).first;
+
 void main() {
   // phone, tablet, desk
   for (final size in const [Size(390, 800), Size(820, 1180), Size(1440, 900)]) {
@@ -58,7 +64,7 @@ void main() {
         final day = await tester.runAsync(() => runCounterDay(till));
         await _open(tester, till, size);
         expect(find.text(_en.counterSaleWaitingTitle), findsNothing);
-        final list = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).first;
+        final list = _receiptList();
         for (final id in [day!.serviceSale, day.declinedSale, day.recoveredSale, day.correction]) {
           // from the top each time: the receipts are newest first, and a phone shows a few at once
           await tester.drag(list, const Offset(0, 20000));
@@ -72,7 +78,7 @@ void main() {
         // #4576 -- the twenty baskets of the Demo's Saturday morning, listed newest first
         final till = seedDemoSaturday(DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20, drawer: DemoTillDrawer(), clock: () => DateTime.utc(2026, 12, 2, 10)));
         await _open(tester, till, size);
-        final list = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).first;
+        final list = _receiptList();
         for (final n in const [18, 12, 8, 4, 1]) {
           final row = find.byKey(ValueKey('counter-receipt-demo-receipt-saturday-$n'));
           await tester.scrollUntilVisible(row, 300, scrollable: list);
