@@ -4868,6 +4868,28 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String biBankAccountsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cuentas',
+      one: '$count cuenta',
+    );
+    return '$_temp0, traspasos propios excluidos';
+  }
+
+  @override
+  String biBankAccountsAddedIn(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cuentas',
+      one: '$count cuenta',
+    );
+    return '$amount: $_temp0, traspasos propios excluidos';
+  }
+
+  @override
   String biBankCoverage(String account, String first, String last) {
     return '$account: los extractos cubren del $first al $last.';
   }
@@ -4878,7 +4900,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biBankDateBasis =>
-      'Por día de contabilización del banco, por cuenta en su propia moneda.';
+      'Fechado por el día de asiento del banco. Las cuentas de una misma moneda se suman, dos monedas nunca.';
 
   @override
   String get biBankInflowsDefinition =>
@@ -4899,8 +4921,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biBankOutflowsTitle => 'Salidas del banco';
 
   @override
+  String biBankOwnTransferApart(String amount) {
+    return '$amount movidos entre cuentas propias, no contados aquí.';
+  }
+
+  @override
   String get biBankOwnTransfers =>
       'Una transferencia entre dos cuentas propias del espacio aparece en ambas.';
+
+  @override
+  String get biBankPartialSum => 'Parcial: algunos días no tienen extracto';
 
   @override
   String biBankRecordedApart(String amount) {
@@ -4914,7 +4944,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biBankSeveralAccounts =>
-      'Varias cuentas: cada una se muestra por separado. Las cuentas y las monedas nunca se suman.';
+      'Varias cuentas: cada una se muestra por separado. Este servidor aún no dice qué líneas son traspasos entre ellas, por eso no se suman.';
 
   @override
   String biBankUnallocatedBasis(String inAmount, String outAmount) {
@@ -10857,6 +10887,22 @@ class AppLocalizationsEs extends AppLocalizations {
       'Permitir clases públicas para usuarios registrados';
 
   @override
+  String get classesAheadColClass => 'Clase';
+
+  @override
+  String get classesAheadColPlaces => 'Plazas ocupadas';
+
+  @override
+  String get classesAheadColStarts => 'Inicio';
+
+  @override
+  String get classesAheadEmpty =>
+      'No hay ninguna clase prevista en estos días.';
+
+  @override
+  String get classesAheadTitle => 'Clases de los próximos días';
+
+  @override
   String clientClassDates(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -16464,6 +16510,306 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esa imagen es demasiado pesada para una marca que se muestra a 28 píxeles.';
 
   @override
+  String get employeesAdd => 'Añadir una persona';
+
+  @override
+  String get employeesColDue => 'Vencimiento';
+
+  @override
+  String get employeesColSince => 'Desde';
+
+  @override
+  String get employeesGiven => 'Indicada';
+
+  @override
+  String get employeesMissing => 'Falta';
+
+  @override
+  String get employeesNone => 'Nadie tiene aún condiciones de empleo.';
+
+  @override
+  String employeesTotal(String amount) {
+    return '$amount al mes en total';
+  }
+
+  @override
+  String employeesWithoutAmount(String names) {
+    return 'Fuera del total, importe no indicado: $names';
+  }
+
+  @override
+  String employmentAbsenceAskFor(String name) {
+    return 'Pedir una ausencia para $name';
+  }
+
+  @override
+  String employmentAbsenceBackDone(String name) {
+    return 'La ausencia de $name ha terminado.';
+  }
+
+  @override
+  String employmentAbsenceBackFor(String name) {
+    return '$name ha vuelto';
+  }
+
+  @override
+  String get employmentAbsenceBackLead => 'La ausencia termina ahora.';
+
+  @override
+  String employmentAbsenceExtendFor(String name) {
+    return '$name sigue ausente más tiempo';
+  }
+
+  @override
+  String get employmentAbsenceExtendOpenLead =>
+      'La ausencia aún no tiene fin. Indique cuándo volver a revisarla.';
+
+  @override
+  String get employmentAbsenceNone =>
+      'No hay ninguna ausencia vigente ni en espera.';
+
+  @override
+  String employmentAbsenceReportFor(String name) {
+    return 'Comunicar que $name está ausente ahora';
+  }
+
+  @override
+  String employmentAbsenceReported(String name) {
+    return 'La ausencia de $name está comunicada.';
+  }
+
+  @override
+  String employmentAbsenceSeen(String name) {
+    return '$name lo ve en Yo. El motivo lo leen $name y quien decide.';
+  }
+
+  @override
+  String employmentAbsenceWithdrawFor(String name) {
+    return 'Retirar la ausencia de $name';
+  }
+
+  @override
+  String get employmentAbsenceWithdrawLead =>
+      'Estos días ya no cuentan como ausencia.';
+
+  @override
+  String get employmentAccountEdit => 'Indicar la cuenta bancaria';
+
+  @override
+  String get employmentAccountGiven => 'Cuenta bancaria indicada';
+
+  @override
+  String get employmentAccountMissing => 'Falta la cuenta bancaria';
+
+  @override
+  String get employmentAccountSaved => 'La cuenta bancaria está guardada';
+
+  @override
+  String get employmentAccountUnchecked =>
+      'Esta cuenta no ha superado la comprobación. Compárela con lo que indicó la persona.';
+
+  @override
+  String get employmentAdd => 'Añadir condiciones';
+
+  @override
+  String get employmentAmount => 'Importe mensual';
+
+  @override
+  String get employmentAmountHelper =>
+      'Como lo indica la gestoría. Déjelo vacío si no se conoce.';
+
+  @override
+  String get employmentAmountMissing => 'Importe no indicado';
+
+  @override
+  String get employmentBasis => 'Base de pago';
+
+  @override
+  String get employmentBasisHelper => 'Con las palabras de la gestoría';
+
+  @override
+  String employmentBasisIs(String basis) {
+    return 'Base: $basis';
+  }
+
+  @override
+  String get employmentBic => 'BIC';
+
+  @override
+  String get employmentChanged =>
+      'Alguien lo cambió mientras tanto. Se ha vuelto a leer y sus datos se conservan: compárelos y guarde de nuevo.';
+
+  @override
+  String get employmentCorrect => 'Corregir estas condiciones';
+
+  @override
+  String get employmentCurrency => 'Moneda';
+
+  @override
+  String get employmentDayMissing => 'Indique el día';
+
+  @override
+  String get employmentDueDay => 'Día de vencimiento del mes';
+
+  @override
+  String get employmentDueDayWrong => 'Un día del 1 al 31';
+
+  @override
+  String employmentDueOn(int day) {
+    return 'Vence el día $day del mes';
+  }
+
+  @override
+  String get employmentEnd => 'Terminar el empleo';
+
+  @override
+  String get employmentEndLead =>
+      'El historial se conserva. Después de este día la persona ya no está en plantilla.';
+
+  @override
+  String employmentEndTakesBack(String terms) {
+    return 'Esto se retira: $terms';
+  }
+
+  @override
+  String employmentEndsOpen(String day) {
+    return 'Las condiciones actuales terminan el $day.';
+  }
+
+  @override
+  String get employmentHistory => 'Historial';
+
+  @override
+  String employmentHistoryBy(String when, String name) {
+    return 'Escrito el $when por $name';
+  }
+
+  @override
+  String employmentHistoryCarried(String when) {
+    return 'Tomado el $when del interruptor de empleo';
+  }
+
+  @override
+  String get employmentHolder => 'Titular de la cuenta';
+
+  @override
+  String get employmentIbanMissing => 'Indique el IBAN';
+
+  @override
+  String get employmentLastDayHelper => 'Déjelo vacío mientras nadie lo sepa.';
+
+  @override
+  String get employmentLost =>
+      'No llegó respuesta. Guarde de nuevo: no se escribe dos veces.';
+
+  @override
+  String employmentMonthly(String amount) {
+    return '$amount al mes';
+  }
+
+  @override
+  String get employmentNext => 'Próximo cambio';
+
+  @override
+  String employmentNextEnd(String day) {
+    return 'El empleo termina el $day';
+  }
+
+  @override
+  String employmentNextFrom(String day, String terms) {
+    return 'A partir del $day: $terms';
+  }
+
+  @override
+  String get employmentNextNone => 'Ningún cambio previsto';
+
+  @override
+  String get employmentNoAccount => 'Ya no hay cuenta';
+
+  @override
+  String get employmentNotToday => 'Hoy no está en plantilla';
+
+  @override
+  String get employmentNumber => 'Número de empleado';
+
+  @override
+  String employmentNumberIs(String number) {
+    return 'Número de empleado: $number';
+  }
+
+  @override
+  String employmentPeriod(String from, String day) {
+    return '$from, hasta el $day';
+  }
+
+  @override
+  String get employmentRefusedAccount =>
+      'El titular, el IBAN o el BIC es demasiado largo.';
+
+  @override
+  String get employmentRefusedAmount =>
+      'El importe no encaja. Es cero o más, en una moneda.';
+
+  @override
+  String get employmentRefusedClosed => 'Esta página está cerrada para usted.';
+
+  @override
+  String get employmentRefusedDates =>
+      'Los días no encajan: las condiciones tienen un primer día y terminan después.';
+
+  @override
+  String get employmentRefusedDetails =>
+      'La base de pago, el número de empleado o el día de vencimiento no encaja.';
+
+  @override
+  String get employmentRefusedEnd =>
+      'Ninguna condición de esta persona dura más allá de ese día.';
+
+  @override
+  String get employmentRefusedErased =>
+      'Esta persona borró su membresía. No se guarda ninguna cuenta para ella.';
+
+  @override
+  String get employmentRefusedOverlap =>
+      'Estos días se solapan con otras condiciones de la misma persona.';
+
+  @override
+  String get employmentRefusedRequest =>
+      'Esto ya se envió con otros datos. Cierre el formulario, mire el estado actual y empiece de nuevo.';
+
+  @override
+  String get employmentRefusedSwitch =>
+      'Este empleo tiene fechas o un importe. Cámbielo en la página del empleo.';
+
+  @override
+  String get employmentRefusedTerm => 'Estas condiciones ya no existen.';
+
+  @override
+  String get employmentRefusedUnknown => 'No se ha guardado.';
+
+  @override
+  String get employmentSaved => 'El empleo está guardado';
+
+  @override
+  String employmentSince(String day) {
+    return 'Desde el $day';
+  }
+
+  @override
+  String get employmentSinceUnknown => 'Inicio no conocido';
+
+  @override
+  String employmentTakenBack(String terms) {
+    return 'Retirado: $terms';
+  }
+
+  @override
+  String get employmentTitle => 'Empleo';
+
+  @override
+  String get employmentToday => 'Hoy';
+
+  @override
   String get engagementBilledOn => 'Facturado en';
 
   @override
@@ -16844,6 +17190,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get erasureStoreDeviceCaches =>
       'Copias en sus dispositivos — se borran al cerrar sesión en cada uno';
+
+  @override
+  String get erasureStoreEmployeeBankAccount =>
+      'La cuenta bancaria de su sueldo, con todas las anteriores';
+
+  @override
+  String get erasureStoreEmploymentTerms =>
+      'Sus condiciones de empleo, que la empresa conserva';
 
   @override
   String get erasureStoreHeldAnswers =>
@@ -19186,6 +19540,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get featureEinvoiceCustomerDeliveryTitle =>
       'Entrega de facturas al cliente';
+
+  @override
+  String get featureEmployeesDesc =>
+      'Guarda desde cuándo está empleada una persona, con qué condiciones mensuales y en qué cuenta bancaria, con cada cambio. Ver el sueldo es un permiso aparte. Desde aquí no se paga nada.';
+
+  @override
+  String get featureEmployeesTitle => 'Personal empleado';
 
   @override
   String get featureEnvironmentPairs => 'Pares de entornos';
@@ -35690,6 +36051,37 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String overviewClassPlacesAhead(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'próximos $days días',
+      one: 'próximo $days día',
+    );
+    return 'Plazas reservadas, $_temp0';
+  }
+
+  @override
+  String overviewClassPlacesDefinition(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'de los próximos $days días',
+      one: 'del próximo $days día',
+    );
+    return 'Las clases previstas $_temp0, hoy incluido: cuántas de sus plazas están ocupadas. Las clases canceladas y las citas no cuentan.';
+  }
+
+  @override
+  String overviewClassPlacesOf(String taken, String places) {
+    return '$taken de $places';
+  }
+
+  @override
+  String get overviewClassPlacesTitle =>
+      'Plazas reservadas en los próximos días';
+
+  @override
   String overviewCopiedAsReport(String name) {
     return 'Guardado como el informe «$name».';
   }
@@ -35744,7 +36136,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get overviewMembershipsDefinition =>
-      'Las membresías del espacio activas hoy, todos los roles incluidos: membresías, no personas distintas.';
+      'Las personas activas con un plan superior a 0 o una membresía del estudio en curso, cada una contada una vez. Quien está en pausa o se ha ido no cuenta, ni tampoco una membresía que no ha empezado o que ha terminado. El número de personas de al lado incluye a todas las que están activas.';
 
   @override
   String overviewMoveEarlier(String title) {
@@ -35790,6 +36182,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get overviewOverdueTitle => 'Cobros vencidos';
 
   @override
+  String get overviewPassesEnding => 'Bonos que terminan pronto';
+
+  @override
+  String get overviewPassesEndingDefinition =>
+      'Los bonos en curso a los que les quedan pocas clases o pocos días. Un bono agotado, vencido, congelado o que aún no ha empezado no cuenta.';
+
+  @override
+  String overviewPassesEndingRule(int sessions, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions clases',
+      one: '$sessions clase',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días',
+      one: '$days día',
+    );
+    return 'Como máximo $_temp0 o $_temp1 restantes';
+  }
+
+  @override
   String get overviewPendingActions => 'En espera de una decisión';
 
   @override
@@ -35803,6 +36219,17 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: '$count solicitudes esperan una decisión en el espacio.',
       one: '1 solicitud espera una decisión en el espacio.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String overviewPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personas',
+      one: '$count persona',
     );
     return '$_temp0';
   }
@@ -35845,6 +36272,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get overviewPlacesSeats => 'Puestos';
+
+  @override
+  String get overviewReadFailed => 'No se pudo leer';
 
   @override
   String get overviewThisMonth => 'Este mes';
@@ -35958,6 +36388,32 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get partyLinksAskedTitle => 'Profesores y proveedores';
+
+  @override
+  String passesEndingClassesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Quedan $count clases',
+      one: 'Queda $count clase',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get passesEndingColLeft => 'Queda';
+
+  @override
+  String get passesEndingColPass => 'Bono';
+
+  @override
+  String get passesEndingEmpty => 'Ningún bono termina pronto.';
+
+  @override
+  String get passesEndingNoLastDay => 'Sin último día';
+
+  @override
+  String get passesEndingNotCounted => 'No se cuenta por clases';
 
   @override
   String get payBackAccountUnconfirmed =>
@@ -37225,6 +37681,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Proponer o cambiar el acuerdo comercial de un miembro.';
 
   @override
+  String get permAllowsManagePay =>
+      'Registrar, corregir y terminar las condiciones de empleo de todo el personal, y ver y cambiar sus cuentas bancarias.';
+
+  @override
   String get permAllowsManagePrivacy =>
       'Resolver las solicitudes de derechos sobre los datos y ser avisado de un incidente.';
 
@@ -37315,6 +37775,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Consultar el acuerdo comercial de un miembro.';
 
   @override
+  String get permAllowsViewPay =>
+      'Ver las condiciones de empleo de todo el personal, con los importes, y si hay una cuenta bancaria indicada. La cuenta no se muestra.';
+
+  @override
   String get permAllowsViewPersonalData =>
       'Consultar los correos, identidades gestionadas y datos postales de los miembros.';
 
@@ -37400,6 +37864,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permManageNegotiations => 'Gestionar los acuerdos comerciales';
+
+  @override
+  String get permManagePay => 'Gestionar sueldos';
 
   @override
   String get permManagePrivacy =>
@@ -37494,6 +37961,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permViewNegotiations => 'Consultar los acuerdos comerciales';
+
+  @override
+  String get permViewPay => 'Ver sueldos';
 
   @override
   String get permViewPersonalData =>
@@ -43122,6 +43592,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSessionDepositUnsupported =>
       'Esta cita pide un anticipo y aquí no se puede facturar ninguno. Reserve un servicio sin anticipo o consulte a la empresa.';
+
+  @override
+  String get refusalSessionEmployeeWithoutTerms =>
+      'Esta persona no tiene condiciones de empleo vigentes el primer día de la relación';
 
   @override
   String get refusalSessionEngagementDates =>
@@ -53305,6 +53779,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get setupDraftSaving => 'Guardando el borrador…';
 
   @override
+  String get setupEmployeesNoRight =>
+      'Aún no tiene ninguno de los dos derechos. La página del personal se abre en cuanto su rol tenga uno de ellos.';
+
+  @override
+  String get setupEmployeesOpen => 'Abrir el personal empleado';
+
+  @override
+  String get setupEmployeesRoles => 'Abrir los roles';
+
+  @override
   String setupGoalBecause(String milestone) {
     return 'Porque su objetivo es: $milestone.';
   }
@@ -54768,6 +55252,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Enviar facturas por la plataforma de facturación electrónica.';
 
   @override
+  String get setupStepHintEmployees =>
+      'Los propietarios y copropietarios ven y gestionan los sueldos. Decida en la página de roles quién más puede verlos o gestionarlos. Después indique de cada persona desde cuándo está empleada, en qué condiciones y a qué cuenta bancaria.';
+
+  @override
   String get setupStepHintFirstBooking =>
       'Reserve un puesto como lo haría un miembro.';
 
@@ -54933,6 +55421,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setupStepTitleEinvoicing => 'Facturación electrónica';
+
+  @override
+  String get setupStepTitleEmployees =>
+      'Personal empleado y derechos sobre sueldos';
 
   @override
   String get setupStepTitleFirstBooking => 'Una primera reserva';

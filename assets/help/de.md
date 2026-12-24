@@ -509,8 +509,10 @@ Sie öffnen den Raum und möchten zuerst sehen, was auf Sie wartet, dann die Zah
 **Gut zu wissen**
 
 - In einem Geschäft ohne Orte beginnt die Seite mit **Ihr Geschäft**: **Einem Kunden eine Rechnung stellen**, **Angebote**, **Kunden**, **Rechnungen** und **Me**, jeweils nur, wenn die Funktion eingeschaltet ist und Ihre Rolle sie nutzen darf.
-- Sie sehen nur die Zahlen, die Ihre Rolle lesen darf. Eine Zahl, die nicht gelesen werden konnte, zeigt **Nicht verfügbar**, nie null.
-- **Aktive Mitgliedschaften** zählt Mitgliedschaften, nicht Personen. **Überfällige Forderungen** lässt Rechnungen ohne nachgewiesene Fälligkeit oder in der Warteschleife weg und zählt sie getrennt. Beides sind Zahlen von heute: Es wird kein Verlauf aufbewahrt.
+- Sie sehen nur die Zahlen, die Ihre Rolle lesen darf. Eine Zahl, die nicht gelesen werden konnte, sagt es und bietet **Erneut versuchen** an; eine, die der Raum nicht kennen kann, zeigt **Nicht verfügbar**. Keine davon ist je null.
+- **Aktive Mitgliedschaften** zählt die aktiven Personen mit einem Plan über 0 oder einer laufenden Mitgliedschaft des Studios, jede einmal; die Zahl der aktiven Personen steht darunter. **Überfällige Forderungen** lässt Rechnungen ohne nachgewiesene Fälligkeit oder in der Warteschleife weg und zählt sie getrennt. Beides sind Zahlen von heute: Es wird kein Verlauf aufbewahrt.
+- **Eingänge auf der Bank** und **Ausgänge von der Bank** addieren die Konten einer Währung. Bei mehreren Konten bleiben Überträge zwischen Ihren eigenen Konten außen vor, und die Kachel sagt es. Zwei Währungen stehen in zwei Zeilen und werden nie addiert. **Unvollständig** heißt, dass für einige Tage ein Kontoauszug fehlt.
+- **Gebuchte Plätze, nächste 7 Tage** zählt die belegten Plätze der Kurse ab heute, ohne abgesagte Kurse und Termine. **Bald endende Karten** zählt die laufenden Karten, von denen wenige Kurse oder wenige Tage übrig sind; die Kachel sagt, wie viele. Jede öffnet ihre Liste und ist nur da, wenn Ihre Rolle diese Liste öffnen darf und die Funktion eingeschaltet ist.
 - **Anpassen** braucht das Recht, die Zahlen des Raums zu lesen, und den Berichtsdesigner.
 - Der Inhaber schaltet die Seite unter den Funktionen als **Überblick über den Raum** ein. Ist sie aus, bleiben die Aufmerksamkeitsliste und die Analyseseite, wie sie sind.
 
@@ -5417,6 +5419,32 @@ Hat jemand die Akte inzwischen geändert, sagt die Seite das und zeigt sie neu. 
 - Was nach einer Aussonderung bleibt: die Einwilligungen, die Liste, wer eine Akte geöffnet hat, und der Eintrag, dass ausgesondert wurde.
 - Was nicht erfasst ist: Kopien außerhalb von DesKilo, etwa exportierte Dateien und Ausdrucke, und Sicherungen, bis sie ablaufen.
 - Der Betrieb legt seine Fristen fest und steht für sie ein. DesKilo schlägt keine vor.
+
+### Beschäftigung und Beschäftigte
+
+**Zielgruppe:** Inhaber · Administrator:in
+Ist die Funktion „Beschäftigte“ eingeschaltet, steht im Datensatz eines Mitglieds der Abschnitt **Beschäftigung** an der Stelle des Schalters. Er zeigt die Bedingungen von heute, die **nächste Änderung**, den **Verlauf** und ob ein **Bankkonto** angegeben ist. Von hier wird nichts gezahlt oder gebucht, und die App rechnet kein Brutto, kein Netto und keine Steuer: Der Betrag ist der, den das Lohnbüro angibt.
+
+**Wer was liest**
+
+- Du liest deine eigenen Bedingungen und dein eigenes Bankkonto.
+- „Lohn einsehen“ liest die Bedingungen aller und ob ein Konto angegeben ist.
+- „Lohn verwalten“ liest die Bedingungen und die Konten und ändert sie.
+- Ein Inhaber, dessen Rolle keines der beiden Rechte hat, liest nur, ob ein Konto angegeben ist.
+- Sonst hat niemand den Abschnitt.
+
+**Eine Beschäftigung ändern** (mit „Lohn verwalten“)
+
+- **Anstellungsbedingungen hinzufügen** ab einem Tag. Noch offene Bedingungen enden am Tag davor; das Formular sagt es, bevor du speicherst.
+- **Diese Bedingungen berichtigen**, wenn etwas falsch angegeben wurde.
+- **Beschäftigung beenden** mit ihrem letzten Tag. Bedingungen, die später beginnen würden, werden zurückgenommen; das Formular nennt sie.
+- **Bankkonto angeben** oder sagen, dass es keines mehr gibt. Ein Konto, das die Prüfung nicht besteht, bleibt und ist gekennzeichnet.
+
+Der Verlauf behält jede Fassung. Ein Betrag, den niemand angegeben hat, heißt „Betrag nicht angegeben“ und zählt nie als null. Hat jemand anderes die Beschäftigung geändert, während du geschrieben hast, sagt es das Formular, liest neu und behält deine Eingaben.
+
+**Die Seite Beschäftigte** steht im Menü für alle, die eines der beiden Rechte haben. Sie führt für jede Person auf: seit wann, Betrag, Grundlage, Fälligkeitstag, Konto und nächste Änderung, mit einer Summe je Währung. Wer keinen Betrag hat, wird neben der Summe genannt.
+
+**Abwesenheiten** stehen im selben Datensatz für alle, die Mitglieder verwalten dürfen, solange die Abwesenheiten eingeschaltet sind: eine Abwesenheit für diese Person beantragen, sie jetzt abwesend melden und das beenden, wenn sie zurück ist. Die Person sieht es unter Ich. Der Grund steht nicht im Datensatz.
 
 ### Teilnehmerliste
 

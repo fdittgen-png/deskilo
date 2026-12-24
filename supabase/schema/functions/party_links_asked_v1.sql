@@ -14,8 +14,11 @@ begin
     select jsonb_agg(jsonb_build_object('link_id', l.id, 'host', w.name, 'subject_kind', l.subject_kind,
                                         'subject', public.party_link_subject_name(l), 'state', l.state,
                                         'requested_at', l.requested_at, 'decided_at', l.decided_at, 'revoked_at', l.revoked_at)
+                     || case when f.match is null then '{}'::jsonb else jsonb_build_object('match', f.match) end
                      order by l.requested_at desc, l.id)
       from public.party_links l join public.workspaces w on w.id = l.workspace_id
+      left join lateral (select public.business_link_match('customer', p_workspace_id, l.workspace_id) as match
+                          where l.subject_kind = 'supplier' and l.state in ('requested', 'confirmed')) f on true
      where l.target_workspace_id = p_workspace_id), '[]'::jsonb);
 end;
 $function$

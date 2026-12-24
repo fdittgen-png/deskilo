@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../directory/presentation/member_employment_tile.dart';
 import '../../../money/presentation/widgets/consumption_sheet.dart';
 import '../../../money/presentation/widgets/negotiation_card.dart';
@@ -32,6 +34,7 @@ class MemberSheetTiles {
     this.name, {
     required this.isOwner,
     required this.negotiationVisible,
+    this.employeesOn = false,
   });
 
   final BuildContext context;
@@ -41,10 +44,19 @@ class MemberSheetTiles {
   final bool isOwner;
   final bool negotiationVisible;
 
+  /// The employment has a section in the member's record, and the tile here leads to it.
+  final bool employeesOn;
+
   /// The tile of [action].
   Widget of(MemberSheetAction action) {
     final l10n = context.l10n;
     return switch (action) {
+      MemberSheetAction.employment when employeesOn => _sheetAction((
+        'members-action-employment',
+        Icons.work_outline,
+        l10n.employmentTitle,
+        () => openRecord(context, Routes.members, member.id),
+      )),
       MemberSheetAction.employment =>
         MemberEmploymentTile(member: member.id, editable: isOwner),
       MemberSheetAction.negotiation => Row(

@@ -38,6 +38,8 @@ MemberSheetFacts _facts(
   bool notes = false,
   bool reports = false,
   bool canGive = false,
+  bool employees = false,
+  bool seesEmployment = false,
 }) => MemberSheetFacts(
   member: m,
   isOwner: owner,
@@ -52,9 +54,24 @@ MemberSheetFacts _facts(
   notesOn: notes,
   reportsOn: reports,
   rolesOn: roles,
+  employeesOn: employees,
+  seesEmployment: seesEmployment,
 );
 
 void main() {
+  test('with employees on the employment is offered to whoever reads a part of it, off to the owner and oneself', () {
+    bool offered({bool on = false, bool sees = false, bool owner = false, bool self = false, bool kiosk = false}) =>
+        memberSheetActions(
+          _facts(_member().copyWith(isKiosk: kiosk), employees: on, seesEmployment: sees, owner: owner, self: self),
+        ).contains(MemberSheetAction.employment);
+    expect(offered(on: true, sees: true), isTrue);
+    expect(offered(on: true, owner: true), isFalse);
+    expect(offered(on: true, sees: true, kiosk: true), isFalse);
+    expect(offered(owner: true), isTrue);
+    expect(offered(self: true), isTrue);
+    expect(offered(sees: true), isFalse);
+  });
+
   test('a plain viewer sees the always-on rows for an active member', () {
     expect(memberSheetActions(_facts(_member())), [
       MemberSheetAction.negotiation,

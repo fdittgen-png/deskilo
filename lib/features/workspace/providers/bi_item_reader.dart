@@ -10,6 +10,7 @@ import '../domain/bi_query.dart';
 import '../domain/bi_result.dart';
 import '../domain/kpi_contract.dart';
 import '../domain/kpi_items.dart';
+import 'bi_fresh_read.dart';
 import 'bi_providers.dart';
 import 'item_kpi_providers.dart';
 
@@ -88,7 +89,8 @@ Future<BiResult> biItemResult(
 ) async {
   Future<ItemMarginsKpi> watch(BiPeriod p) {
     final m = biMonths(p);
-    return ref.watch(itemMarginsProvider(workspaceId, m.from, m.to).future);
+    final read = itemMarginsProvider(workspaceId, m.from, m.to);
+    return biFreshRead(ref, read, read.future);
   }
 
   // Both watched before the first await (provider_watch_before_await).

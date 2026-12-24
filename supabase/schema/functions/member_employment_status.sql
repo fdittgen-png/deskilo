@@ -13,9 +13,10 @@ begin
  if v_member.id is null or not (coalesce(v_member.user_id=auth.uid(),false) or public.is_owner_of(v_member.workspace_id)) then raise exception 'employment unavailable'; end if;
  if p_employed is not null then
   if not public.is_owner_of(v_member.workspace_id) then raise exception 'owner required'; end if;
+  perform public.employment_switch(v_member.workspace_id, p_member, p_employed);
   insert into public.member_employment(member_id,employed) values(p_member,p_employed)
   on conflict(member_id) do update set employed=excluded.employed;
  end if;
- return coalesce((select employed from public.member_employment where member_id=p_member),false);
+ return public.employment_on(p_member, public.workspace_today(v_member.workspace_id));
 end;
 $function$

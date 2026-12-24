@@ -13,6 +13,7 @@
     "lib/app/calendar/class_edits.dart::showAppDialog>inline": "shown when a class of the draft was changed by somebody else: test/app/calendar/classes_calendar_test.dart reads which one and takes it out",
     "lib/app/calendar/class_how_far.dart::showAppDialog>inline": "asked before a class somebody booked is called off with the Delete key: test/app/calendar/classes_calendar_test.dart leaves it and answers it",
     "lib/app/calendar/class_how_far.dart::showTask>_HowFar": "asked once a class is carried elsewhere: test/app/calendar/classes_calendar_test.dart answers it both ways and leaves it",
-    "lib/app/calendar/class_published.dart::showAppDialog>inline": "shown when publishing left a class as it was, moved people or called a class off: test/app/calendar/classes_calendar_test.dart reads each of the lists"
+    "lib/app/calendar/class_published.dart::showAppDialog>inline": "shown when publishing left a class as it was, moved people or called a class off: test/app/calendar/classes_calendar_test.dart reads each of the lists",
+    "lib/app/desk_members/employees_desk.dart::showChoiceMenu>inline": "the menu of the members is opened by its button and chosen from in test/app/desk_members/employees_desk_test.dart"
   }
 }

@@ -5,6 +5,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../domain/business_link.dart';
 import '../domain/party_link.dart';
 
 class SupabasePartyLinkRepository implements PartyLinkRepository {
@@ -32,6 +33,7 @@ class SupabasePartyLinkRepository implements PartyLinkRepository {
     subject: r.stringOr('subject'),
     state: BillingPartyLinkState.fromWire(r.stringOrNull('state')),
     requestedAt: r.dateTime('requested_at'),
+    match: linkMatchOf(r),
   );
 
   Future<List<T>> _rows<T>(String fn, Map<String, Object?> params, T Function(JsonReader) read) async {
@@ -70,8 +72,18 @@ class SupabasePartyLinkRepository implements PartyLinkRepository {
   }
 
   @override
-  Future<void> decide(String linkId, {required bool accept}) =>
-      _client.rpc<Object?>('decide_party_link_v1', params: {'p_link_id': linkId, 'p_accept': accept});
+  Future<MirrorOutcome> decide(
+    String linkId, {
+    required bool accept,
+    MirrorChoice mirror = const MirrorChoice.none(),
+  }) async {
+    const fn = 'decide_party_link_v1';
+    final answer = await _client.rpc<Object?>(
+      fn,
+      params: {'p_link_id': linkId, 'p_accept': accept, 'p_mirror': mirror.wire},
+    );
+    return mirrorOutcomeOf(JsonReader.of(answer, context: fn));
+  }
 
   @override
   Future<void> revoke(String linkId) => _client.rpc<Object?>('revoke_party_link_v1', params: {'p_link_id': linkId});

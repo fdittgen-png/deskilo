@@ -531,8 +531,10 @@ Vous ouvrez l'espace et voulez voir d'abord ce qui vous attend, puis les chiffre
 **Bon à savoir**
 
 - Dans une activité sans lieux, la page commence par **Votre activité** : **Facturer un client**, **Devis**, **Clients**, **Factures** et **Me**, chacun seulement quand sa fonction est activée et que votre rôle peut l’utiliser.
-- Vous ne voyez que les chiffres que votre rôle peut lire. Un chiffre qui n'a pas pu être lu affiche **Non disponible**, jamais zéro.
-- **Adhésions actives** compte des adhésions, pas des personnes. **Créances échues** laisse de côté les factures sans échéance prouvée ou en attente, et les compte à part. Ce sont des chiffres du jour : aucun historique n'est conservé.
+- Vous ne voyez que les chiffres que votre rôle peut lire. Un chiffre qui n'a pas pu être lu le dit et propose **Réessayer** ; un chiffre que l'espace ne peut pas connaître affiche **Non disponible**. Aucun des deux n'est jamais zéro.
+- **Adhésions actives** compte les personnes actives qui ont une formule supérieure à 0 ou un abonnement du studio en cours, chacune une fois ; le nombre de personnes actives figure en dessous. **Créances échues** laisse de côté les factures sans échéance prouvée ou en attente, et les compte à part. Ce sont des chiffres du jour : aucun historique n'est conservé.
+- **Entrées en banque** et **Sorties de banque** additionnent les comptes d'une même devise. Avec plusieurs comptes, les virements entre vos propres comptes sont exclus, et la tuile le dit. Deux devises figurent sur deux lignes et ne sont jamais additionnées. **Partiel** signifie que certains jours n'ont pas de relevé.
+- **Places réservées, 7 prochains jours** compte les places prises des cours à partir d'aujourd'hui, sans les cours annulés ni les rendez-vous. **Cartes bientôt terminées** compte les cartes en cours auxquelles il reste peu de cours ou peu de jours ; la tuile dit combien. Chacun ouvre sa liste et n'est là que si votre rôle peut ouvrir cette liste et si la fonction est activée.
 - **Personnaliser** demande le droit de lire les chiffres de l'espace et le concepteur de rapports.
 - Le ou la propriétaire active la page sous **Vue d'ensemble de l'espace** parmi les fonctionnalités. Désactivée, la liste d'attention et la page d'analyse restent telles quelles.
 
@@ -5684,6 +5686,33 @@ Si quelqu’un a modifié le dossier entre-temps, la page le dit et le montre à
 - Ce qui reste après une élimination : les consentements, la liste des personnes qui ont ouvert un dossier et la mention que l’élimination a eu lieu.
 - Ce qui n’est pas couvert : les copies hors de DesKilo, comme les fichiers exportés et les impressions, et les sauvegardes jusqu’à leur expiration.
 - L’établissement fixe ses durées et en répond. DesKilo n’en propose aucune.
+
+<!-- anchor: user.members.employment -->
+### Emploi et salariés
+
+**Public:** Propriétaire · Administrateur·rice
+Quand la fonction « Salariés » est activée, la fiche d’un membre a la section **Emploi** à la place de l’interrupteur. Elle montre les conditions d’aujourd’hui, le **prochain changement**, l’**historique** et si un **compte bancaire** est indiqué. Rien n’est payé ni comptabilisé d’ici, et l’application ne calcule ni brut, ni net, ni impôt : le montant est celui qu’indique le bureau de paie.
+
+**Qui lit quoi**
+
+- Vous lisez vos propres conditions et votre propre compte bancaire.
+- « Voir la paie » lit les conditions de tous, et si un compte est indiqué.
+- « Gérer la paie » lit les conditions et les comptes, et les modifie.
+- Un propriétaire dont le rôle n’a aucun des deux droits lit seulement si un compte est indiqué.
+- Personne d’autre n’a la section.
+
+**Modifier un emploi** (avec « Gérer la paie »)
+
+- **Ajouter des conditions** à partir d’un jour. Les conditions encore ouvertes se terminent la veille ; le formulaire le dit avant l’enregistrement.
+- **Corriger ces conditions** quand quelque chose a été mal indiqué.
+- **Mettre fin à l’emploi** à son dernier jour. Les conditions qui commenceraient plus tard sont annulées ; le formulaire les nomme.
+- **Indiquer le compte bancaire**, ou dire qu’il n’y en a plus. Un compte qui ne passe pas le contrôle est conservé et marqué.
+
+L’historique garde chaque version. Un montant que personne n’a donné s’affiche « Montant non indiqué » et ne compte jamais pour zéro. Si quelqu’un d’autre a modifié l’emploi pendant votre saisie, le formulaire le dit, relit les données et garde votre saisie.
+
+**La page Salariés** est dans le menu pour qui détient l’un des deux droits. Elle liste pour chaque personne : depuis quand, le montant, la base, l’échéance, le compte et le prochain changement, avec un total par devise. Qui n’a pas de montant est nommé à côté du total.
+
+**Les absences** figurent sur la même fiche pour qui peut gérer les membres, quand les absences sont activées : demander une absence pour cette personne, la signaler absente maintenant, et y mettre fin à son retour. La personne le voit dans Moi. Le motif n’est pas affiché sur la fiche.
 
 <!-- anchor: user.sessions.roster -->
 ### Liste d'appel

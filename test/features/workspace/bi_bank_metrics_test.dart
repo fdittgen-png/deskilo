@@ -4,7 +4,7 @@
 // account and what is still unexplained, read once per workspace and months
 // from `kpi_bank_movements`, by the bank's booking day. The March fixture of
 // pgTAP 861 shows its four amounts and says its date basis and coverage in
-// words; two accounts are never added, an inexact amount is unknown, and the
+// words; two accounts of a server that does not add them have no sum, an inexact amount is unknown, and the
 // cards exist only with bankImport and the finance rights.
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/workspace/domain/bi_modules.dart';
@@ -103,7 +103,7 @@ void main() {
     );
   });
 
-  test('two accounts are never added: the figure is unknown and each '
+  test('a server that does not add the accounts: the figure is unknown and each '
       'account is its own row, in the order the server gives', () {
     final k = bankMovementsFromJson(
       _row([
@@ -224,18 +224,19 @@ void main() {
       currency: 'EUR',
       periods: [(from: DateTime.utc(2026, 3), to: DateTime.utc(2026, 3, 31))],
       lines: [
-        (booking: march, amount: 50000, left: 0, status: 'matched'),
-        (booking: march, amount: 12000, left: 0, status: 'open'),
-        (booking: march, amount: -8000, left: 0, status: 'reconciled'),
-        (booking: march, amount: -1200, left: 1200, status: 'open'),
-        (booking: march, amount: -8000, left: 8000, status: 'duplicate'),
-        (booking: march, amount: 4000, left: 0, status: 'recorded'),
-        (booking: march, amount: -500, left: 500, status: 'set_aside'),
+        (booking: march, amount: 50000, left: 0, status: 'matched', ownTransfer: false),
+        (booking: march, amount: 12000, left: 0, status: 'open', ownTransfer: false),
+        (booking: march, amount: -8000, left: 0, status: 'reconciled', ownTransfer: false),
+        (booking: march, amount: -1200, left: 1200, status: 'open', ownTransfer: false),
+        (booking: march, amount: -8000, left: 8000, status: 'duplicate', ownTransfer: false),
+        (booking: march, amount: 4000, left: 0, status: 'recorded', ownTransfer: false),
+        (booking: march, amount: -500, left: 500, status: 'set_aside', ownTransfer: false),
         (
           booking: DateTime.utc(2026, 4, 2),
           amount: 3000,
           left: 0,
           status: 'review',
+          ownTransfer: false,
         ),
       ],
       start: DateTime.utc(2026, 3),

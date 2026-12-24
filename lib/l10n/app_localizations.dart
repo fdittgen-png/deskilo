@@ -7200,6 +7200,18 @@ abstract class AppLocalizations {
   /// **'{account}: {amount}'**
   String biBankAccountFigure(String account, String amount);
 
+  /// The accounts of one currency added on a bank figure
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} account} other{{count} accounts}}, own transfers left out'**
+  String biBankAccountsAdded(int count);
+
+  /// The accounts of one currency added on a bank figure; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}: {count, plural, one{{count} account} other{{count} accounts}}, own transfers left out'**
+  String biBankAccountsAddedIn(String amount, int count);
+
   /// #5206 bank figures on the analytics page
   ///
   /// In en, this message translates to:
@@ -7215,7 +7227,7 @@ abstract class AppLocalizations {
   /// #5206 bank figures on the analytics page
   ///
   /// In en, this message translates to:
-  /// **'Dated by the bank\'s booking day, per account in its own currency.'**
+  /// **'Dated by the bank\'s booking day. The accounts of one currency are added, two currencies never.'**
   String get biBankDateBasis;
 
   /// #5206 bank figures on the analytics page
@@ -7248,11 +7260,23 @@ abstract class AppLocalizations {
   /// **'Out of the bank'**
   String get biBankOutflowsTitle;
 
+  /// What went between own accounts, left out of the figure; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} moved between own accounts, not counted here.'**
+  String biBankOwnTransferApart(String amount);
+
   /// #5206 bank figures on the analytics page
   ///
   /// In en, this message translates to:
   /// **'A transfer between two of the space\'s own accounts appears in both.'**
   String get biBankOwnTransfers;
+
+  /// The accounts of one currency added on a bank figure
+  ///
+  /// In en, this message translates to:
+  /// **'Partial: some days have no statement'**
+  String get biBankPartialSum;
 
   /// #5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)
   ///
@@ -7269,7 +7293,7 @@ abstract class AppLocalizations {
   /// #5206 bank figures on the analytics page
   ///
   /// In en, this message translates to:
-  /// **'Several accounts: each is shown on its own. Accounts and currencies are never added together.'**
+  /// **'Several accounts: each is shown on its own. This server does not yet say which lines are transfers between them, so they are not added.'**
   String get biBankSeveralAccounts;
 
   /// #5206 bank figures on the analytics page
@@ -16141,6 +16165,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow public classes for registered users'**
   String get classWorkspacePublic;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get classesAheadColClass;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Places taken'**
+  String get classesAheadColPlaces;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get classesAheadColStarts;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'No class is scheduled in these days.'**
+  String get classesAheadEmpty;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Classes of the coming days'**
+  String get classesAheadTitle;
 
   /// booking for a client: how many coming dates a class has
   ///
@@ -25116,6 +25170,480 @@ abstract class AppLocalizations {
   /// **'That image is too heavy for a mark shown at 28 pixels.'**
   String get emblemTooHeavy;
 
+  /// opens the employment of somebody who has none yet
+  ///
+  /// In en, this message translates to:
+  /// **'Add a person'**
+  String get employeesAdd;
+
+  /// heading of the column of the employees' table that names the day of the month the pay is due
+  ///
+  /// In en, this message translates to:
+  /// **'Due day'**
+  String get employeesColDue;
+
+  /// heading of the column of the employees' table that names the first day of the terms in force
+  ///
+  /// In en, this message translates to:
+  /// **'Since'**
+  String get employeesColSince;
+
+  /// the account is given, in the table
+  ///
+  /// In en, this message translates to:
+  /// **'Given'**
+  String get employeesGiven;
+
+  /// the account is missing, in the table
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get employeesMissing;
+
+  /// the empty table
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has terms of employment yet.'**
+  String get employeesNone;
+
+  /// the monthly amounts of everybody employed today in one currency, added; {amount} arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month in all'**
+  String employeesTotal(String amount);
+
+  /// who has no amount
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the total, amount not given: {names}'**
+  String employeesWithoutAmount(String names);
+
+  /// title of the sheet for somebody else
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for time away for {name}'**
+  String employmentAbsenceAskFor(String name);
+
+  /// said after somebody else's absence was ended
+  ///
+  /// In en, this message translates to:
+  /// **'The absence of {name} is over.'**
+  String employmentAbsenceBackDone(String name);
+
+  /// title of the sheet that ends the absence of somebody else
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is back'**
+  String employmentAbsenceBackFor(String name);
+
+  /// lead of the sheet that ends the absence of somebody else
+  ///
+  /// In en, this message translates to:
+  /// **'The absence ends now.'**
+  String get employmentAbsenceBackLead;
+
+  /// the sheet that makes somebody else's absence longer
+  ///
+  /// In en, this message translates to:
+  /// **'{name} stays away longer'**
+  String employmentAbsenceExtendFor(String name);
+
+  /// the lead of the sheet that moves the next look at somebody else's absence
+  ///
+  /// In en, this message translates to:
+  /// **'The absence has no end yet. Say when to look at it again.'**
+  String get employmentAbsenceExtendOpenLead;
+
+  /// the person has no open absence
+  ///
+  /// In en, this message translates to:
+  /// **'No absence stands or waits.'**
+  String get employmentAbsenceNone;
+
+  /// title of the sheet for somebody else
+  ///
+  /// In en, this message translates to:
+  /// **'Report {name} away now'**
+  String employmentAbsenceReportFor(String name);
+
+  /// said after somebody else was reported away
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is reported away.'**
+  String employmentAbsenceReported(String name);
+
+  /// lead of the sheets for somebody else
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sees this in Me. The reason is read by {name} and by whoever decides.'**
+  String employmentAbsenceSeen(String name);
+
+  /// the sheet that withdraws somebody else's absence
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw the absence of {name}'**
+  String employmentAbsenceWithdrawFor(String name);
+
+  /// the lead of the sheet that withdraws somebody else's absence
+  ///
+  /// In en, this message translates to:
+  /// **'These days no longer count as an absence.'**
+  String get employmentAbsenceWithdrawLead;
+
+  /// button and title: state the account
+  ///
+  /// In en, this message translates to:
+  /// **'State the bank account'**
+  String get employmentAccountEdit;
+
+  /// an account is given
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account given'**
+  String get employmentAccountGiven;
+
+  /// no account is given
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account missing'**
+  String get employmentAccountMissing;
+
+  /// after a change of the account
+  ///
+  /// In en, this message translates to:
+  /// **'The bank account is saved'**
+  String get employmentAccountSaved;
+
+  /// the IBAN check failed
+  ///
+  /// In en, this message translates to:
+  /// **'This account did not pass the check. Compare it with the person\'s own statement.'**
+  String get employmentAccountUnchecked;
+
+  /// button and title: add terms from a day
+  ///
+  /// In en, this message translates to:
+  /// **'Add terms'**
+  String get employmentAdd;
+
+  /// form field and column
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly amount'**
+  String get employmentAmount;
+
+  /// helper of the amount
+  ///
+  /// In en, this message translates to:
+  /// **'As the pay office states it. Leave it empty if it is not known.'**
+  String get employmentAmountHelper;
+
+  /// no amount was stated; it is not zero
+  ///
+  /// In en, this message translates to:
+  /// **'Amount not given'**
+  String get employmentAmountMissing;
+
+  /// form field and column
+  ///
+  /// In en, this message translates to:
+  /// **'Pay basis'**
+  String get employmentBasis;
+
+  /// helper of the basis
+  ///
+  /// In en, this message translates to:
+  /// **'In the words of the pay office'**
+  String get employmentBasisHelper;
+
+  /// the pay basis in the pay office's words
+  ///
+  /// In en, this message translates to:
+  /// **'Basis: {basis}'**
+  String employmentBasisIs(String basis);
+
+  /// form field
+  ///
+  /// In en, this message translates to:
+  /// **'BIC'**
+  String get employmentBic;
+
+  /// refusal: another revision was written
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody changed this in the meantime. It has been read again and your entries are kept: compare them and save again.'**
+  String get employmentChanged;
+
+  /// button and title: correct terms
+  ///
+  /// In en, this message translates to:
+  /// **'Correct these terms'**
+  String get employmentCorrect;
+
+  /// form field
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get employmentCurrency;
+
+  /// a day is required
+  ///
+  /// In en, this message translates to:
+  /// **'State the day'**
+  String get employmentDayMissing;
+
+  /// form field
+  ///
+  /// In en, this message translates to:
+  /// **'Due day of the month'**
+  String get employmentDueDay;
+
+  /// the due day does not fit
+  ///
+  /// In en, this message translates to:
+  /// **'A day from 1 to 31'**
+  String get employmentDueDayWrong;
+
+  /// the day of the month the pay is due [not a count: day]
+  ///
+  /// In en, this message translates to:
+  /// **'Due on day {day} of the month'**
+  String employmentDueOn(int day);
+
+  /// button and title: end the employment
+  ///
+  /// In en, this message translates to:
+  /// **'End the employment'**
+  String get employmentEnd;
+
+  /// lead of the sheet that ends the employment
+  ///
+  /// In en, this message translates to:
+  /// **'The history stays. After this day the person is no longer employed.'**
+  String get employmentEndLead;
+
+  /// terms that would begin after the end
+  ///
+  /// In en, this message translates to:
+  /// **'This is taken back: {terms}'**
+  String employmentEndTakesBack(String terms);
+
+  /// said before new terms are saved; the last day of the open ones
+  ///
+  /// In en, this message translates to:
+  /// **'The terms that run now end on {day}.'**
+  String employmentEndsOpen(String day);
+
+  /// every revision of the terms
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get employmentHistory;
+
+  /// who wrote a revision
+  ///
+  /// In en, this message translates to:
+  /// **'Written on {when} by {name}'**
+  String employmentHistoryBy(String when, String name);
+
+  /// a revision nobody wrote
+  ///
+  /// In en, this message translates to:
+  /// **'Taken over on {when} from the employment switch'**
+  String employmentHistoryCarried(String when);
+
+  /// form field
+  ///
+  /// In en, this message translates to:
+  /// **'Account holder'**
+  String get employmentHolder;
+
+  /// the IBAN is required unless there is no account
+  ///
+  /// In en, this message translates to:
+  /// **'State the IBAN'**
+  String get employmentIbanMissing;
+
+  /// helper of the last day
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty while nobody knows it.'**
+  String get employmentLastDayHelper;
+
+  /// a lost answer
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. Save again: it is not written twice.'**
+  String get employmentLost;
+
+  /// the monthly amount of the terms in force; {amount} arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month'**
+  String employmentMonthly(String amount);
+
+  /// heading and column of the next change
+  ///
+  /// In en, this message translates to:
+  /// **'Next change'**
+  String get employmentNext;
+
+  /// the last day of the employment
+  ///
+  /// In en, this message translates to:
+  /// **'The employment ends on {day}'**
+  String employmentNextEnd(String day);
+
+  /// coming terms
+  ///
+  /// In en, this message translates to:
+  /// **'From {day}: {terms}'**
+  String employmentNextFrom(String day, String terms);
+
+  /// no coming terms and no end
+  ///
+  /// In en, this message translates to:
+  /// **'No change is planned'**
+  String get employmentNextNone;
+
+  /// switch of the account sheet
+  ///
+  /// In en, this message translates to:
+  /// **'There is no account any more'**
+  String get employmentNoAccount;
+
+  /// no terms hold today
+  ///
+  /// In en, this message translates to:
+  /// **'Not employed today'**
+  String get employmentNotToday;
+
+  /// form field
+  ///
+  /// In en, this message translates to:
+  /// **'Employee number'**
+  String get employmentNumber;
+
+  /// the employee number the pay office uses; {number} is a reference, never counted
+  ///
+  /// In en, this message translates to:
+  /// **'Employee number: {number}'**
+  String employmentNumberIs(String number);
+
+  /// a start sentence and the last day of the terms
+  ///
+  /// In en, this message translates to:
+  /// **'{from}, until {day}'**
+  String employmentPeriod(String from, String day);
+
+  /// refusal account_details
+  ///
+  /// In en, this message translates to:
+  /// **'The holder, the IBAN or the BIC is too long.'**
+  String get employmentRefusedAccount;
+
+  /// refusal employment_amount
+  ///
+  /// In en, this message translates to:
+  /// **'The amount does not fit. It is zero or more, in a currency.'**
+  String get employmentRefusedAmount;
+
+  /// refusal DKN01
+  ///
+  /// In en, this message translates to:
+  /// **'This page is closed to you.'**
+  String get employmentRefusedClosed;
+
+  /// refusal employment_dates
+  ///
+  /// In en, this message translates to:
+  /// **'The days do not fit: terms have a first day and end after it.'**
+  String get employmentRefusedDates;
+
+  /// refusal employment_details
+  ///
+  /// In en, this message translates to:
+  /// **'The pay basis, the employee number or the due day does not fit.'**
+  String get employmentRefusedDetails;
+
+  /// refusal employment_nothing_to_end
+  ///
+  /// In en, this message translates to:
+  /// **'No terms of this person last beyond that day.'**
+  String get employmentRefusedEnd;
+
+  /// refusal account_erased
+  ///
+  /// In en, this message translates to:
+  /// **'This person erased their membership. No account is kept for them.'**
+  String get employmentRefusedErased;
+
+  /// refusal employment_overlap
+  ///
+  /// In en, this message translates to:
+  /// **'These days overlap other terms of the same person.'**
+  String get employmentRefusedOverlap;
+
+  /// refusal DKG07, DKG31
+  ///
+  /// In en, this message translates to:
+  /// **'This was already sent with other entries. Close the form, look at the current state and start again.'**
+  String get employmentRefusedRequest;
+
+  /// refusal employment_page
+  ///
+  /// In en, this message translates to:
+  /// **'This employment has dates or an amount. Change it on the employment page.'**
+  String get employmentRefusedSwitch;
+
+  /// refusal employment_term_unknown
+  ///
+  /// In en, this message translates to:
+  /// **'These terms do not exist any more.'**
+  String get employmentRefusedTerm;
+
+  /// a refusal this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'That was not saved.'**
+  String get employmentRefusedUnknown;
+
+  /// after a change of the terms
+  ///
+  /// In en, this message translates to:
+  /// **'The employment is saved'**
+  String get employmentSaved;
+
+  /// since when terms hold
+  ///
+  /// In en, this message translates to:
+  /// **'Since {day}'**
+  String employmentSince(String day);
+
+  /// nobody stated since when
+  ///
+  /// In en, this message translates to:
+  /// **'Start not known'**
+  String get employmentSinceUnknown;
+
+  /// a revision that took terms back
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back: {terms}'**
+  String employmentTakenBack(String terms);
+
+  /// title of the employment section and page
+  ///
+  /// In en, this message translates to:
+  /// **'Employment'**
+  String get employmentTitle;
+
+  /// heading of the terms in force today
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get employmentToday;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
@@ -25757,6 +26285,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copies on your devices — cleared when you sign out of each'**
   String get erasureStoreDeviceCaches;
+
+  /// the erasure preview: removed with the membership
+  ///
+  /// In en, this message translates to:
+  /// **'The bank account your pay goes to, with every earlier one'**
+  String get erasureStoreEmployeeBankAccount;
+
+  /// the erasure preview: kept by the business
+  ///
+  /// In en, this message translates to:
+  /// **'Your terms of employment, which the business keeps'**
+  String get erasureStoreEmploymentTerms;
 
   /// #1915 rights requests: erasureStoreHeldAnswers
   ///
@@ -29622,6 +30162,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'E-invoice delivery to customers'**
   String get featureEinvoiceCustomerDeliveryTitle;
+
+  /// what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps since when somebody is employed, on what monthly terms and to which bank account, with every change. Who sees pay is a right of its own. Nothing is paid from here.'**
+  String get featureEmployeesDesc;
+
+  /// the feature's name: dated employment terms and bank details
+  ///
+  /// In en, this message translates to:
+  /// **'Employees'**
+  String get featureEmployeesTitle;
 
   /// #987/#989 environment pairs: featureEnvironmentPairs
   ///
@@ -55141,6 +55693,30 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{All ({count})} other{All ({count})}}'**
   String overviewAttentionAll(int count);
 
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Places booked, {days, plural, one{next {days} day} other{next {days} days}}'**
+  String overviewClassPlacesAhead(int days);
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'The scheduled classes of {days, plural, one{the next {days} day} other{the next {days} days}}, today included: how many of their places are taken. Cancelled classes and appointments do not count.'**
+  String overviewClassPlacesDefinition(int days);
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'{taken} of {places}'**
+  String overviewClassPlacesOf(String taken, String places);
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Places booked in the coming days'**
+  String get overviewClassPlacesTitle;
+
   /// #2583 C2 overview layout
   ///
   /// In en, this message translates to:
@@ -55240,7 +55816,7 @@ abstract class AppLocalizations {
   /// #2583 the overview's own figures
   ///
   /// In en, this message translates to:
-  /// **'The memberships of the space that are active today, each role included: memberships, not distinct people.'**
+  /// **'The active people with a plan above 0 or a running membership of the studio, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.'**
   String get overviewMembershipsDefinition;
 
   /// #2583 C2 overview layout
@@ -55297,6 +55873,24 @@ abstract class AppLocalizations {
   /// **'Overdue receivables'**
   String get overviewOverdueTitle;
 
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Passes ending soon'**
+  String get overviewPassesEnding;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'The running passes with few classes or few days left. A pass that is used up, over, frozen or not yet begun does not count.'**
+  String get overviewPassesEndingDefinition;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'At most {sessions, plural, one{{sessions} class} other{{sessions} classes}} or {days, plural, one{{days} day} other{{days} days}} left'**
+  String overviewPassesEndingRule(int sessions, int days);
+
   /// #2580 overview figure: what waits on a decision of the space now
   ///
   /// In en, this message translates to:
@@ -55314,6 +55908,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}'**
   String overviewPendingInSpace(int count);
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} person} other{{count} people}}'**
+  String overviewPeople(int count);
 
   /// #2583 C2 overview layout
   ///
@@ -55362,6 +55962,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Seats'**
   String get overviewPlacesSeats;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be read'**
+  String get overviewReadFailed;
 
   /// #2583 the workspace overview
   ///
@@ -55548,6 +56154,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Teachers and suppliers'**
   String get partyLinksAskedTitle;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class left} other{{count} classes left}}'**
+  String passesEndingClassesLeft(int count);
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get passesEndingColLeft;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get passesEndingColPass;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'No pass ends soon.'**
+  String get passesEndingEmpty;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'No last day'**
+  String get passesEndingNoLastDay;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted in classes'**
+  String get passesEndingNotCounted;
 
   /// In the form of a credit note or of paying it back, when another account is signed in or the session is being read
   ///
@@ -57443,6 +58085,12 @@ abstract class AppLocalizations {
   /// **'Propose or change a member\'s commercial agreement.'**
   String get permAllowsManageNegotiations;
 
+  /// one line of what the right allows
+  ///
+  /// In en, this message translates to:
+  /// **'State, correct and end the employment terms of everybody employed, and see and change their bank accounts.'**
+  String get permAllowsManagePay;
+
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
@@ -57580,6 +58228,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read a member\'s commercial agreement.'**
   String get permAllowsViewNegotiations;
+
+  /// one line of what the right allows
+  ///
+  /// In en, this message translates to:
+  /// **'See the employment terms of everybody employed, with the amounts, and whether a bank account is given. It does not show the account.'**
+  String get permAllowsViewPay;
 
   /// #3628 roles at the desk: one line of what the permission allows
   ///
@@ -57742,6 +58396,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Manage commercial agreements'**
   String get permManageNegotiations;
+
+  /// the right to write employment terms and bank accounts
+  ///
+  /// In en, this message translates to:
+  /// **'Manage pay'**
+  String get permManagePay;
 
   /// Shown as the text in roles screen labels (workspace).
   ///
@@ -57928,6 +58588,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View commercial agreements'**
   String get permViewNegotiations;
+
+  /// the right to read employment terms
+  ///
+  /// In en, this message translates to:
+  /// **'See pay'**
+  String get permViewPay;
 
   /// #982 permission catalog: permViewPersonalData
   ///
@@ -66556,6 +67222,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.'**
   String get refusalSessionDepositUnsupported;
+
+  /// a practitioner's engagement as an employee needs employment terms in force on its first day
+  ///
+  /// In en, this message translates to:
+  /// **'This person has no terms of employment on the first day of the engagement'**
+  String get refusalSessionEmployeeWithoutTerms;
 
   /// #4352 practitioner engagements: the server refused an engagement that ends before it starts
   ///
@@ -81723,6 +82395,24 @@ abstract class AppLocalizations {
   /// **'Saving draft…'**
   String get setupDraftSaving;
 
+  /// said in the setup step to a reader without a right over pay
+  ///
+  /// In en, this message translates to:
+  /// **'You hold neither right yet. The page of the employees opens once your role has one of them.'**
+  String get setupEmployeesNoRight;
+
+  /// the button of the setup step to the page of the employees
+  ///
+  /// In en, this message translates to:
+  /// **'Open the employees'**
+  String get setupEmployeesOpen;
+
+  /// the button of the setup step to the page where a role gets a right
+  ///
+  /// In en, this message translates to:
+  /// **'Open the roles'**
+  String get setupEmployeesRoles;
+
   /// #3076 — the check page says which goal decides what stops opening.
   ///
   /// In en, this message translates to:
@@ -84008,6 +84698,12 @@ abstract class AppLocalizations {
   /// **'Sending invoices through the e-invoicing platform.'**
   String get setupStepHintEinvoicing;
 
+  /// setupStepHint: the label for case 'employees'.
+  ///
+  /// In en, this message translates to:
+  /// **'Owners and co-owners see and manage pay. Decide on the roles page who else may see it or manage it. Then state for each person since when they are employed, on what terms and to which bank account.'**
+  String get setupStepHintEmployees;
+
   /// #3485 setupStepHint: the label for case 'first_booking'.
   ///
   /// In en, this message translates to:
@@ -84283,6 +84979,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'E-invoicing'**
   String get setupStepTitleEinvoicing;
+
+  /// setupStepTitle: the label for case 'employees'.
+  ///
+  /// In en, this message translates to:
+  /// **'Employees and pay rights'**
+  String get setupStepTitleEmployees;
 
   /// #3485 setupStepTitle: the label for case 'first_booking'.
   ///

@@ -2216,6 +2216,8 @@
       }
     }
   },
+  "biBankAccountsAdded": "{count, plural, one{{count} cuenta} other{{count} cuentas}}, traspasos propios excluidos",
+  "biBankAccountsAddedIn": "{amount}: {count, plural, one{{count} cuenta} other{{count} cuentas}}, traspasos propios excluidos",
   "biBankCoverage": "{account}: los extractos cubren del {first} al {last}.",
   "@biBankCoverage": {
     "description": "#5206 bank figures on the analytics page",
@@ -2235,7 +2237,7 @@
   "@biBankCoveragePartial": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankDateBasis": "Por día de contabilización del banco, por cuenta en su propia moneda.",
+  "biBankDateBasis": "Fechado por el día de asiento del banco. Las cuentas de una misma moneda se suman, dos monedas nunca.",
   "@biBankDateBasis": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -2259,10 +2261,12 @@
   "@biBankOutflowsTitle": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankOwnTransferApart": "{amount} movidos entre cuentas propias, no contados aquí.",
   "biBankOwnTransfers": "Una transferencia entre dos cuentas propias del espacio aparece en ambas.",
   "@biBankOwnTransfers": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankPartialSum": "Parcial: algunos días no tienen extracto",
   "biBankRecordedApart": "{amount} registrados como pago de un cliente cuya factura falta por indicar, contados aquí.",
   "@biBankRecordedApart": {
     "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
@@ -2281,7 +2285,7 @@
       }
     }
   },
-  "biBankSeveralAccounts": "Varias cuentas: cada una se muestra por separado. Las cuentas y las monedas nunca se suman.",
+  "biBankSeveralAccounts": "Varias cuentas: cada una se muestra por separado. Este servidor aún no dice qué líneas son traspasos entre ellas, por eso no se suman.",
   "@biBankSeveralAccounts": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -5702,6 +5706,11 @@
   "classTeacherConsent": "Ofrecer mis clases a todas las cuentas de Deskilo",
   "classWeekly": "Cada semana desde {day}",
   "classWorkspacePublic": "Permitir clases públicas para usuarios registrados",
+  "classesAheadColClass": "Clase",
+  "classesAheadColPlaces": "Plazas ocupadas",
+  "classesAheadColStarts": "Inicio",
+  "classesAheadEmpty": "No hay ninguna clase prevista en estos días.",
+  "classesAheadTitle": "Clases de los próximos días",
   "clientClassDates": "{count, plural, =0{Ninguna fecha próxima} one{{count} fecha próxima} other{{count} fechas próximas}}",
   "clientClassNoDates": "Esta clase no tiene ninguna fecha próxima.",
   "clientClassTaken": "Plazas ocupadas: {taken} de {capacity}",
@@ -8961,6 +8970,85 @@
   "@emblemTooHeavy": {
     "description": "#1289 emblem: still too heavy after re-encoding"
   },
+  "employeesAdd": "Añadir una persona",
+  "employeesColDue": "Vencimiento",
+  "employeesColSince": "Desde",
+  "employeesGiven": "Indicada",
+  "employeesMissing": "Falta",
+  "employeesNone": "Nadie tiene aún condiciones de empleo.",
+  "employeesTotal": "{amount} al mes en total",
+  "employeesWithoutAmount": "Fuera del total, importe no indicado: {names}",
+  "employmentAbsenceAskFor": "Pedir una ausencia para {name}",
+  "employmentAbsenceBackDone": "La ausencia de {name} ha terminado.",
+  "employmentAbsenceBackFor": "{name} ha vuelto",
+  "employmentAbsenceBackLead": "La ausencia termina ahora.",
+  "employmentAbsenceExtendFor": "{name} sigue ausente más tiempo",
+  "employmentAbsenceExtendOpenLead": "La ausencia aún no tiene fin. Indique cuándo volver a revisarla.",
+  "employmentAbsenceNone": "No hay ninguna ausencia vigente ni en espera.",
+  "employmentAbsenceReportFor": "Comunicar que {name} está ausente ahora",
+  "employmentAbsenceReported": "La ausencia de {name} está comunicada.",
+  "employmentAbsenceSeen": "{name} lo ve en Yo. El motivo lo leen {name} y quien decide.",
+  "employmentAbsenceWithdrawFor": "Retirar la ausencia de {name}",
+  "employmentAbsenceWithdrawLead": "Estos días ya no cuentan como ausencia.",
+  "employmentAccountEdit": "Indicar la cuenta bancaria",
+  "employmentAccountGiven": "Cuenta bancaria indicada",
+  "employmentAccountMissing": "Falta la cuenta bancaria",
+  "employmentAccountSaved": "La cuenta bancaria está guardada",
+  "employmentAccountUnchecked": "Esta cuenta no ha superado la comprobación. Compárela con lo que indicó la persona.",
+  "employmentAdd": "Añadir condiciones",
+  "employmentAmount": "Importe mensual",
+  "employmentAmountHelper": "Como lo indica la gestoría. Déjelo vacío si no se conoce.",
+  "employmentAmountMissing": "Importe no indicado",
+  "employmentBasis": "Base de pago",
+  "employmentBasisHelper": "Con las palabras de la gestoría",
+  "employmentBasisIs": "Base: {basis}",
+  "employmentBic": "BIC",
+  "employmentChanged": "Alguien lo cambió mientras tanto. Se ha vuelto a leer y sus datos se conservan: compárelos y guarde de nuevo.",
+  "employmentCorrect": "Corregir estas condiciones",
+  "employmentCurrency": "Moneda",
+  "employmentDayMissing": "Indique el día",
+  "employmentDueDay": "Día de vencimiento del mes",
+  "employmentDueDayWrong": "Un día del 1 al 31",
+  "employmentDueOn": "Vence el día {day} del mes",
+  "employmentEnd": "Terminar el empleo",
+  "employmentEndLead": "El historial se conserva. Después de este día la persona ya no está en plantilla.",
+  "employmentEndTakesBack": "Esto se retira: {terms}",
+  "employmentEndsOpen": "Las condiciones actuales terminan el {day}.",
+  "employmentHistory": "Historial",
+  "employmentHistoryBy": "Escrito el {when} por {name}",
+  "employmentHistoryCarried": "Tomado el {when} del interruptor de empleo",
+  "employmentHolder": "Titular de la cuenta",
+  "employmentIbanMissing": "Indique el IBAN",
+  "employmentLastDayHelper": "Déjelo vacío mientras nadie lo sepa.",
+  "employmentLost": "No llegó respuesta. Guarde de nuevo: no se escribe dos veces.",
+  "employmentMonthly": "{amount} al mes",
+  "employmentNext": "Próximo cambio",
+  "employmentNextEnd": "El empleo termina el {day}",
+  "employmentNextFrom": "A partir del {day}: {terms}",
+  "employmentNextNone": "Ningún cambio previsto",
+  "employmentNoAccount": "Ya no hay cuenta",
+  "employmentNotToday": "Hoy no está en plantilla",
+  "employmentNumber": "Número de empleado",
+  "employmentNumberIs": "Número de empleado: {number}",
+  "employmentPeriod": "{from}, hasta el {day}",
+  "employmentRefusedAccount": "El titular, el IBAN o el BIC es demasiado largo.",
+  "employmentRefusedAmount": "El importe no encaja. Es cero o más, en una moneda.",
+  "employmentRefusedClosed": "Esta página está cerrada para usted.",
+  "employmentRefusedDates": "Los días no encajan: las condiciones tienen un primer día y terminan después.",
+  "employmentRefusedDetails": "La base de pago, el número de empleado o el día de vencimiento no encaja.",
+  "employmentRefusedEnd": "Ninguna condición de esta persona dura más allá de ese día.",
+  "employmentRefusedErased": "Esta persona borró su membresía. No se guarda ninguna cuenta para ella.",
+  "employmentRefusedOverlap": "Estos días se solapan con otras condiciones de la misma persona.",
+  "employmentRefusedRequest": "Esto ya se envió con otros datos. Cierre el formulario, mire el estado actual y empiece de nuevo.",
+  "employmentRefusedSwitch": "Este empleo tiene fechas o un importe. Cámbielo en la página del empleo.",
+  "employmentRefusedTerm": "Estas condiciones ya no existen.",
+  "employmentRefusedUnknown": "No se ha guardado.",
+  "employmentSaved": "El empleo está guardado",
+  "employmentSince": "Desde el {day}",
+  "employmentSinceUnknown": "Inicio no conocido",
+  "employmentTakenBack": "Retirado: {terms}",
+  "employmentTitle": "Empleo",
+  "employmentToday": "Hoy",
   "engagementBilledOn": "Facturado en",
   "@engagementBilledOn": {
     "description": "service engagements (#4178)"
@@ -9398,6 +9486,8 @@
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"
   },
+  "erasureStoreEmployeeBankAccount": "La cuenta bancaria de su sueldo, con todas las anteriores",
+  "erasureStoreEmploymentTerms": "Sus condiciones de empleo, que la empresa conserva",
   "erasureStoreHeldAnswers": "Respuestas bajo una obligación de conservación documentada por el espacio",
   "@erasureStoreHeldAnswers": {
     "description": "#1915 rights requests: erasureStoreHeldAnswers"
@@ -10566,6 +10656,8 @@
   "@featureEinvoiceCustomerDeliveryTitle": {
     "description": "Features screen: e-invoice customer delivery flag name (#568)"
   },
+  "featureEmployeesDesc": "Guarda desde cuándo está empleada una persona, con qué condiciones mensuales y en qué cuenta bancaria, con cada cambio. Ver el sueldo es un permiso aparte. Desde aquí no se paga nada.",
+  "featureEmployeesTitle": "Personal empleado",
   "featureEnvironmentPairs": "Pares de entornos",
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
@@ -19681,6 +19773,10 @@
   },
   "overviewAllIndicators": "Todos los indicadores",
   "overviewAttentionAll": "{count, plural, one{Todo ({count})} other{Todo ({count})}}",
+  "overviewClassPlacesAhead": "Plazas reservadas, {days, plural, one{próximo {days} día} other{próximos {days} días}}",
+  "overviewClassPlacesDefinition": "Las clases previstas {days, plural, one{del próximo {days} día} other{de los próximos {days} días}}, hoy incluido: cuántas de sus plazas están ocupadas. Las clases canceladas y las citas no cuentan.",
+  "overviewClassPlacesOf": "{taken} de {places}",
+  "overviewClassPlacesTitle": "Plazas reservadas en los próximos días",
   "overviewCopiedAsReport": "Guardado como el informe «{name}».",
   "@overviewCopiedAsReport": {
     "description": "#2583 C2 overview layout",
@@ -19732,7 +19828,7 @@
   "@overviewLayoutSaved": {
     "description": "#2583 C2 overview layout"
   },
-  "overviewMembershipsDefinition": "Las membresías del espacio activas hoy, todos los roles incluidos: membresías, no personas distintas.",
+  "overviewMembershipsDefinition": "Las personas activas con un plan superior a 0 o una membresía del estudio en curso, cada una contada una vez. Quien está en pausa o se ha ido no cuenta, ni tampoco una membresía que no ha empezado o que ha terminado. El número de personas de al lado incluye a todas las que están activas.",
   "overviewMoveEarlier": "Adelantar {title}",
   "@overviewMoveEarlier": {
     "description": "#2583 C2 overview layout",
@@ -19761,9 +19857,13 @@
   "overviewOverdueBasis": "{count, plural, one{1 factura vencida; {unknown} sin vencimiento probado y {held} en suspenso, aparte} other{{count} facturas vencidas; {unknown} sin vencimiento probado y {held} en suspenso, aparte}}",
   "overviewOverdueDefinition": "Lo que los miembros aún deben de facturas emitidas pasado su vencimiento probado, tras abonos, pagos parciales y pérdidas, según las reglas de recordatorio. Una factura sin vencimiento probado, o en suspenso, se cuenta aparte y no entra en el importe.",
   "overviewOverdueTitle": "Cobros vencidos",
+  "overviewPassesEnding": "Bonos que terminan pronto",
+  "overviewPassesEndingDefinition": "Los bonos en curso a los que les quedan pocas clases o pocos días. Un bono agotado, vencido, congelado o que aún no ha empezado no cuenta.",
+  "overviewPassesEndingRule": "Como máximo {sessions, plural, one{{sessions} clase} other{{sessions} clases}} o {days, plural, one{{days} día} other{{days} días}} restantes",
   "overviewPendingActions": "En espera de una decisión",
   "overviewPendingActionsDefinition": "Las solicitudes que los validadores del espacio aún no han decidido y las personas que piden unirse, hoy.",
   "overviewPendingInSpace": "{count, plural, one{1 solicitud espera una decisión en el espacio.} other{{count} solicitudes esperan una decisión en el espacio.}}",
+  "overviewPeople": "{count, plural, one{{count} persona} other{{count} personas}}",
   "overviewPinned": "Sus mosaicos fijados",
   "@overviewPinned": {
     "description": "#2583 C2 overview layout"
@@ -19775,6 +19875,7 @@
   "overviewPlacesPlan": "Plano",
   "overviewPlacesRooms": "Salas de reuniones",
   "overviewPlacesSeats": "Puestos",
+  "overviewReadFailed": "No se pudo leer",
   "overviewThisMonth": "Este mes",
   "overviewTilePosition": "{title}, mosaico {position} de {count}",
   "@overviewTilePosition": {
@@ -19852,6 +19953,12 @@
   "partyLinkShareHours": "Compartir las clases impartidas y sus horas con {business}",
   "partyLinkTitle": "Su propia empresa",
   "partyLinksAskedTitle": "Profesores y proveedores",
+  "passesEndingClassesLeft": "{count, plural, one{Queda {count} clase} other{Quedan {count} clases}}",
+  "passesEndingColLeft": "Queda",
+  "passesEndingColPass": "Bono",
+  "passesEndingEmpty": "Ningún bono termina pronto.",
+  "passesEndingNoLastDay": "Sin último día",
+  "passesEndingNotCounted": "No se cuenta por clases",
   "payBackAccountUnconfirmed": "No se ha enviado nada: no se ha podido confirmar la cuenta que abrió este formulario. Cierre el formulario y ábralo de nuevo.",
   "payBackAction": "Devolver",
   "payBackAmount": "Importe",
@@ -20383,6 +20490,7 @@
   "permAllowsManageLease": "Registrar el arrendamiento del local: sus condiciones, su historial y su fin.",
   "permAllowsManageMembers": "Invitar, pausar y retirar miembros, y cambiar sus suscripciones.",
   "permAllowsManageNegotiations": "Proponer o cambiar el acuerdo comercial de un miembro.",
+  "permAllowsManagePay": "Registrar, corregir y terminar las condiciones de empleo de todo el personal, y ver y cambiar sus cuentas bancarias.",
   "permAllowsManagePrivacy": "Resolver las solicitudes de derechos sobre los datos y ser avisado de un incidente.",
   "permAllowsManagePurchases": "Registrar y vincular las facturas de proveedores del espacio.",
   "permAllowsManageReservations": "Reservar para otros, cancelar, registrar entradas y salidas y bloquear plazas.",
@@ -20406,6 +20514,7 @@
   "permAllowsViewFinances": "Consultar las finanzas del espacio: el libro mayor y la facturación.",
   "permAllowsViewMyMoney": "Ver la propia cuenta, el extracto y las facturas.",
   "permAllowsViewNegotiations": "Consultar el acuerdo comercial de un miembro.",
+  "permAllowsViewPay": "Ver las condiciones de empleo de todo el personal, con los importes, y si hay una cuenta bancaria indicada. La cuenta no se muestra.",
   "permAllowsViewPersonalData": "Consultar los correos, identidades gestionadas y datos postales de los miembros.",
   "permAllowsViewRoster": "Leer quién está inscrito en cada sesión del día y quién vino.",
   "permAllowsViewStock": "Ver las existencias: qué está dónde, sus lotes y sus movimientos.",
@@ -20472,6 +20581,7 @@
     "description": "Permission label (#513)"
   },
   "permManageNegotiations": "Gestionar los acuerdos comerciales",
+  "permManagePay": "Gestionar sueldos",
   "permManagePrivacy": "Gestionar los datos personales y las solicitudes de derechos",
   "permManagePurchases": "Registrar facturas de proveedor",
   "@permManagePurchases": {
@@ -20551,6 +20661,7 @@
     "description": "everyday permission"
   },
   "permViewNegotiations": "Consultar los acuerdos comerciales",
+  "permViewPay": "Ver sueldos",
   "permViewPersonalData": "Consultar los datos personales de los miembros",
   "@permViewPersonalData": {
     "description": "#982 permission catalog: permViewPersonalData"
@@ -23299,6 +23410,7 @@
   "refusalSessionDepositPending": "Ya tiene {n, plural, one{1 cita} other{{n} citas}} con el anticipo sin pagar. Pague un anticipo, o espere a que termine su reserva, para reservar otra.",
   "refusalSessionDepositTooLate": "Esta hora está demasiado cerca para pagar su anticipo antes de que termine la cancelación gratuita. Elija una hora más tarde.",
   "refusalSessionDepositUnsupported": "Esta cita pide un anticipo y aquí no se puede facturar ninguno. Reserve un servicio sin anticipo o consulte a la empresa.",
+  "refusalSessionEmployeeWithoutTerms": "Esta persona no tiene condiciones de empleo vigentes el primer día de la relación",
   "refusalSessionEngagementDates": "Un vínculo termina después de empezar",
   "refusalSessionEngagementFrozen": "Una sesión completada conserva el vínculo bajo el que se impartió",
   "refusalSessionEngagementLink": "Un empleado se vincula a un miembro; un autónomo o una persona cedida, a un proveedor",
@@ -29113,6 +29225,9 @@
   "setupDraftRestored": "Borrador restaurado: estas respuestas aún no se han aplicado.",
   "setupDraftSaved": "Borrador guardado",
   "setupDraftSaving": "Guardando el borrador…",
+  "setupEmployeesNoRight": "Aún no tiene ninguno de los dos derechos. La página del personal se abre en cuanto su rol tenga uno de ellos.",
+  "setupEmployeesOpen": "Abrir el personal empleado",
+  "setupEmployeesRoles": "Abrir los roles",
   "setupGoalBecause": "Porque su objetivo es: {milestone}.",
   "@setupGoalBecause": {
     "description": "#3076 — the check page says which goal decides what stops opening.",
@@ -29578,6 +29693,7 @@
   "setupStepHintClientRecords": "Durante cuánto tiempo tras su última cita un profesional sigue leyendo el expediente de un cliente. Los derechos de leer, escribir y administrar los expedientes se dan en la página de roles.",
   "setupStepHintDocuments": "Su membrete en facturas y cartas.",
   "setupStepHintEinvoicing": "Enviar facturas por la plataforma de facturación electrónica.",
+  "setupStepHintEmployees": "Los propietarios y copropietarios ven y gestionan los sueldos. Decida en la página de roles quién más puede verlos o gestionarlos. Después indique de cada persona desde cuándo está empleada, en qué condiciones y a qué cuenta bancaria.",
   "setupStepHintFirstBooking": "Reserve un puesto como lo haría un miembro.",
   "setupStepHintHours": "Cuándo pueden reservar los miembros: días, horas y cierres.",
   "setupStepHintInvite": "Comparta el código del espacio o envíe invitaciones.",
@@ -29627,6 +29743,7 @@
   "setupStepTitleClientRecords": "Expedientes: plazo de lectura",
   "setupStepTitleDocuments": "Aspecto de las facturas",
   "setupStepTitleEinvoicing": "Facturación electrónica",
+  "setupStepTitleEmployees": "Personal empleado y derechos sobre sueldos",
   "setupStepTitleFirstBooking": "Una primera reserva",
   "setupStepTitleHours": "Horario de apertura",
   "setupStepTitleInvite": "Invitar a miembros",

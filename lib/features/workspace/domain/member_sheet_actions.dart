@@ -49,6 +49,8 @@ class MemberSheetFacts {
     this.notesOn = false,
     this.reportsOn = false,
     this.rolesOn = false,
+    this.employeesOn = false,
+    this.seesEmployment = false,
   });
 
   final Member member;
@@ -70,6 +72,15 @@ class MemberSheetFacts {
   final bool notesOn;
   final bool reportsOn;
   final bool rolesOn;
+
+  /// The business keeps dated terms: the record's section stands in place of the switch.
+  final bool employeesOn;
+
+  /// The viewer reads at least a part of the member's employment.
+  final bool seesEmployment;
+
+  /// Whether the sheet offers the employment: the way to its section, or without dated terms the switch.
+  bool get offersEmployment => employeesOn ? seesEmployment && !member.isKiosk : isOwner || isSelf;
 }
 
 /// The actions offered for [f], in sheet order.
@@ -80,7 +91,7 @@ List<MemberSheetAction> memberSheetActions(MemberSheetFacts f) {
   final kiosk = m.isKiosk;
   final others = !f.isSelf;
   return [
-    if (f.isOwner || f.isSelf) MemberSheetAction.employment,
+    if (f.offersEmployment) MemberSheetAction.employment,
     if (f.reportsOn && !kiosk && active) MemberSheetAction.sendAgreement,
     // #887 -- nobody reads a message to a managed member.
     if (f.notesOn && others && !kiosk && !m.isManaged && active)

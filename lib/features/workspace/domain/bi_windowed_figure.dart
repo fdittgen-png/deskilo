@@ -41,6 +41,8 @@ enum BiWindowedFigure {
   pendingActions('kpi_pending_actions_current', [
     'operations.pending_actions_current',
   ]),
+  classPlaces('kpi_class_places', ['sessions.places_booked_ahead']),
+  passesEnding('kpi_passes_ending', ['sessions.passes_ending']),
   customers('kpi_customer_quality', [
     'customers.payment_behaviour',
     'customers.dunning_load',
@@ -91,7 +93,9 @@ enum BiWindowedFigure {
     costAllocation => costAllocationFromJson(json),
     memberships ||
     overdueReceivables ||
-    pendingActions => overviewFigureFromJson(json),
+    pendingActions ||
+    classPlaces ||
+    passesEnding => overviewFigureFromJson(json),
     customers => customerQualityFromJson(json),
     vendors => vendorQualityFromJson(json),
     sales => salesQualityFromJson(json),

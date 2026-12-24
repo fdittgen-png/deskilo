@@ -10,10 +10,12 @@ import '../../../core/privacy/recording_providers.dart';
 import '../application/billing_access_commands.dart';
 import '../application/billing_customer_commands.dart';
 import '../application/billing_party_link_commands.dart';
+import '../application/business_link_commands.dart';
 import '../application/party_link_commands.dart';
 import '../data/supabase_billing_access_repository.dart';
 import '../data/supabase_billing_customer_repository.dart';
 import '../data/supabase_billing_party_link_repository.dart';
+import '../data/supabase_business_link_repository.dart';
 import '../data/supabase_party_link_repository.dart';
 import '../domain/billing_access.dart';
 import '../domain/billing_customer.dart';
@@ -164,6 +166,28 @@ final partyLinkRepositoryProvider = Provider<PartyLinkRepository>(
 /// Asking, answering and ending a teacher's or a supplier's link.
 final partyLinkCommandProvider = Provider<PartyLinkCommands>(
   (ref) => PartyLinkCommands(ref.watch(partyLinkRepositoryProvider)),
+);
+
+/// What a confirmed link gives: the other business's details, a message to it, and what is rented from it.
+final businessLinkRepositoryProvider = Provider<BusinessLinkRepository>(
+  (ref) => SupabaseBusinessLinkRepository(ref.watch(moneyClientProvider)),
+);
+
+/// Writing to a linked business.
+final businessLinkCommandProvider = Provider<BusinessLinkCommands>(
+  (ref) => BusinessLinkCommands(ref.watch(businessLinkRepositoryProvider)),
+);
+
+/// The details of the business behind a link. No silent retry: a refusal is shown, never read as "no details".
+final businessCardProvider = FutureProvider.autoDispose.family<BusinessCard, String>(
+  (ref, linkId) => ref.watch(businessLinkRepositoryProvider).card(linkId),
+  retry: (_, _) => null,
+);
+
+/// What a business rents from those that hold it as a linked customer.
+final linkedRentalsProvider = FutureProvider.autoDispose.family<List<LinkedRentals>, String>(
+  (ref, workspaceId) => ref.watch(businessLinkRepositoryProvider).rentalsOf(workspaceId),
+  retry: (_, _) => null,
 );
 
 /// The host's links of one kind. No silent retry: a refusal is shown, never read as "no link".

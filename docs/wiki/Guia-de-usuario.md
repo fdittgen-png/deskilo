@@ -531,8 +531,10 @@ Abre el espacio y quiere ver primero lo que le espera, y después las cifras que
 **Conviene saber**
 
 - En un negocio sin lugares, la página empieza por **Su negocio**: **Facturar a un cliente**, **Presupuestos**, **Clientes**, **Facturas** y **Me**, cada uno solo cuando su función está activada y su rol puede usarla.
-- Solo ve las cifras que su rol puede leer. Una cifra que no pudo leerse muestra **No disponible**, nunca cero.
-- **Membresías activas** cuenta membresías, no personas. **Cobros vencidos** deja fuera las facturas sin vencimiento probado o en espera y las cuenta aparte. Ambas son cifras de hoy: no se guarda historial.
+- Solo ve las cifras que su rol puede leer. Una cifra que no se pudo leer lo dice y ofrece **Reintentar**; una que el espacio no puede conocer muestra **No disponible**. Ninguna de las dos es nunca cero.
+- **Membresías activas** cuenta las personas activas con un plan superior a 0 o una membresía del estudio en curso, cada una una vez; el número de personas activas figura debajo. **Cobros vencidos** deja fuera las facturas sin vencimiento probado o en espera y las cuenta aparte. Ambas son cifras de hoy: no se guarda historial.
+- **Entradas en el banco** y **Salidas del banco** suman las cuentas de una misma moneda. Con varias cuentas, los traspasos entre sus propias cuentas quedan fuera, y el mosaico lo dice. Dos monedas figuran en dos líneas y nunca se suman. **Parcial** significa que algunos días no tienen extracto.
+- **Plazas reservadas, próximos 7 días** cuenta las plazas ocupadas de las clases desde hoy, sin las clases canceladas ni las citas. **Bonos que terminan pronto** cuenta los bonos en curso a los que les quedan pocas clases o pocos días; el mosaico dice cuántos. Cada una abre su lista y solo está si su rol puede abrir esa lista y la función está activada.
 - **Personalizar** requiere el derecho a leer las cifras del espacio y el diseñador de informes.
 - El propietario activa la página como **Resumen del espacio** entre las funciones. Desactivada, la lista de atención y la página de análisis siguen como están.
 
@@ -5684,6 +5686,33 @@ Si alguien cambió el expediente entretanto, la página lo dice y lo muestra de 
 - Lo que queda tras una eliminación: los consentimientos, la lista de quién abrió un expediente y la constancia de que se eliminó.
 - Lo que no abarca: las copias fuera de DesKilo, como archivos exportados e impresiones, y las copias de seguridad hasta que caduquen.
 - El negocio fija sus plazos y responde de ellos. DesKilo no propone ninguno.
+
+<!-- anchor: user.members.employment -->
+### Empleo y personal empleado
+
+**Público:** Propietario · Administrador/a
+Con la función «Personal empleado» activada, la ficha de un miembro tiene la sección **Empleo** en lugar del interruptor. Muestra las condiciones de hoy, el **próximo cambio**, el **historial** y si hay una **cuenta bancaria** indicada. Desde aquí no se paga ni se contabiliza nada, y la aplicación no calcula bruto, neto ni impuestos: el importe es el que indica la gestoría.
+
+**Quién lee qué**
+
+- Tú lees tus propias condiciones y tu propia cuenta bancaria.
+- «Ver sueldos» lee las condiciones de todos y si hay una cuenta indicada.
+- «Gestionar sueldos» lee las condiciones y las cuentas, y las cambia.
+- Un propietario cuyo rol no tiene ninguno de los dos derechos lee solo si hay una cuenta indicada.
+- Nadie más tiene la sección.
+
+**Cambiar un empleo** (con «Gestionar sueldos»)
+
+- **Añadir condiciones** a partir de un día. Las que siguen abiertas terminan el día anterior; el formulario lo dice antes de guardar.
+- **Corregir estas condiciones** cuando algo se indicó mal.
+- **Terminar el empleo** en su último día. Las condiciones que empezarían después se retiran; el formulario las nombra.
+- **Indicar la cuenta bancaria**, o decir que ya no hay. Una cuenta que no supera la comprobación se conserva y queda marcada.
+
+El historial conserva cada versión. Un importe que nadie indicó se lee «Importe no indicado» y nunca cuenta como cero. Si otra persona cambió el empleo mientras escribías, el formulario lo dice, lo vuelve a leer y conserva tus datos.
+
+**La página Personal empleado** está en el menú para quien tenga uno de los dos derechos. Muestra de cada persona desde cuándo, el importe, la base, el vencimiento, la cuenta y el próximo cambio, con un total por moneda. Quien no tiene importe aparece nombrado junto al total.
+
+**Las ausencias** están en la misma ficha para quien pueda gestionar miembros, con las ausencias activadas: pedir una ausencia para esta persona, comunicar que está ausente ahora y terminarla cuando vuelva. La persona lo ve en Yo. El motivo no se muestra en la ficha.
 
 <!-- anchor: user.sessions.roster -->
 ### Lista de asistencia

@@ -6,13 +6,16 @@
 // the bank's booking day and classified by where the line stands
 // (`bank_line_status`); this layer names what it returns.
 //
-//   * an account is answered in its own currency and never added to
-//     another account or currency: a figure exists for one account only;
+//   * the accounts of one currency are added; two currencies never are.
+//     Where several accounts are added, the lines set aside as a transfer
+//     between own accounts are left out of both sides; one account alone
+//     keeps every line. The server says which lines those are: an answer
+//     without its sums gives a figure for one account only;
 //   * a duplicate line is no movement; a line set aside and a customer's
 //     payment recorded without its invoice are counted and reported apart;
 //   * a line is unexplained while it is open or to review, for what is left
 //     of it (money out partly mapped to payments counts the rest);
-//   * a transfer between two own accounts is in both of them.
+//   * a transfer between two own accounts is in both accounts' own amounts.
 //
 // Pure Dart: no Flutter, no l10n.
 library;
@@ -25,7 +28,8 @@ export 'kpi_contract.dart';
 
 const _bankTimeBasis =
     'the day the bank booked each statement line, whole months [from, to]; '
-    'per account and currency, never added across them';
+    'the accounts of one currency added without the transfers between them, '
+    'two currencies never';
 
 const _bankPrerequisites = ['imported bank statements'];
 
@@ -108,6 +112,8 @@ class BankAccountMovements {
     required this.setAsideInMinor,
     required this.setAsideOutMinor,
     required this.lines,
+    this.ownTransferInMinor = 0,
+    this.ownTransferOutMinor = 0,
   });
 
   final String account;
@@ -133,14 +139,70 @@ class BankAccountMovements {
   /// The lines counted: a duplicate is none.
   final int lines;
 
+  /// Of the lines set aside, those that only moved between own accounts.
+  final int ownTransferInMinor;
+  final int ownTransferOutMinor;
+
   /// What nobody has explained yet, in and out together.
   int get unexplainedMinor => unexplainedInMinor + unexplainedOutMinor;
 
-  /// The figure [moduleId] shows of this account.
+  /// The figure [moduleId] shows of this account; [added] to others, it is without the transfers between them.
+  int figure(String moduleId, {bool added = false}) => switch (moduleId) {
+    bankInflowsKpiId => inMinor - (added ? ownTransferInMinor : 0),
+    bankOutflowsKpiId => outMinor - (added ? ownTransferOutMinor : 0),
+    _ => unexplainedMinor,
+  };
+}
+
+/// The accounts of one currency, added.
+class BankCurrencySum {
+  const BankCurrencySum({
+    required this.currency,
+    required this.accounts,
+    required this.coversPeriod,
+    required this.ownTransfersLeftOut,
+    required this.inMinor,
+    required this.outMinor,
+    required this.unexplainedInMinor,
+    required this.unexplainedOutMinor,
+  });
+
+  /// The sum of [accounts], all in one currency, by the server's rule: several leave out the transfers between them.
+  factory BankCurrencySum.of(List<BankAccountMovements> accounts) {
+    final several = accounts.length > 1;
+    int sum(int Function(BankAccountMovements a) of) => accounts.fold(0, (s, a) => s + of(a));
+    return BankCurrencySum(
+      currency: accounts.first.currency,
+      accounts: accounts.length,
+      coversPeriod: accounts.every((a) => a.coversPeriod),
+      ownTransfersLeftOut: several,
+      inMinor: sum((a) => a.figure(bankInflowsKpiId, added: several)),
+      outMinor: sum((a) => a.figure(bankOutflowsKpiId, added: several)),
+      unexplainedInMinor: sum((a) => a.unexplainedInMinor),
+      unexplainedOutMinor: sum((a) => a.unexplainedOutMinor),
+    );
+  }
+
+  final String currency;
+
+  /// How many accounts were added.
+  final int accounts;
+
+  /// Whether the statements of every one of them cover every day of the months asked.
+  final bool coversPeriod;
+
+  /// Whether the transfers between own accounts are left out of both sides.
+  final bool ownTransfersLeftOut;
+  final int inMinor;
+  final int outMinor;
+  final int unexplainedInMinor;
+  final int unexplainedOutMinor;
+
+  /// The figure [moduleId] shows of the currency.
   int figure(String moduleId) => switch (moduleId) {
     bankInflowsKpiId => inMinor,
     bankOutflowsKpiId => outMinor,
-    _ => unexplainedMinor,
+    _ => unexplainedInMinor + unexplainedOutMinor,
   };
 }
 
@@ -154,6 +216,7 @@ class BankMovementsKpi {
     required this.quality,
     required this.reasons,
     required this.computedAt,
+    this.sums = const [],
   });
 
   final String fromMonth;
@@ -163,10 +226,12 @@ class BankMovementsKpi {
   final List<String> reasons;
   final DateTime computedAt;
 
-  /// The one account the figure is about; null with none or several, whose
-  /// amounts are never added.
-  BankAccountMovements? get single =>
-      accounts.length == 1 ? accounts.single : null;
+  /// One sum per currency; empty when there is no account, or several and a server that does not add them.
+  final List<BankCurrencySum> sums;
+
+  /// The one sum the figure is about; null with none, or with several
+  /// currencies, which are never added.
+  BankCurrencySum? get single => sums.length == 1 ? sums.single : null;
 }
 
 /// A calendar day, as the bank's statement names it.
@@ -188,6 +253,9 @@ BankAccountMovements? _accountFromJson(Object? raw) {
       'set_aside_out_minor',
     ])
       exactMinor(r.raw(key)),
+    // a server that does not add the accounts does not send these two
+    exactMinor(r.raw('own_transfer_in_minor') ?? 0),
+    exactMinor(r.raw('own_transfer_out_minor') ?? 0),
   ];
   if (amounts.contains(null)) return null;
   final a = amounts.cast<int>();
@@ -204,7 +272,29 @@ BankAccountMovements? _accountFromJson(Object? raw) {
     recordedInMinor: a[4],
     setAsideInMinor: a[5],
     setAsideOutMinor: a[6],
+    ownTransferInMinor: a[7],
+    ownTransferOutMinor: a[8],
     lines: lines,
+  );
+}
+
+/// One sum of the answer; null when an amount cannot travel exactly.
+BankCurrencySum? _sumFromJson(Object? raw) {
+  final r = JsonReader.of(raw, context: 'kpi_bank_movements currency');
+  final amounts = [
+    for (final key in const ['in_minor', 'out_minor', 'unexplained_in_minor', 'unexplained_out_minor'])
+      exactMinor(r.raw(key)),
+  ];
+  if (amounts.contains(null)) return null;
+  return BankCurrencySum(
+    currency: r.string('currency'),
+    accounts: r.integer('accounts'),
+    coversPeriod: r.boolOr('covers_period', fallback: false),
+    ownTransfersLeftOut: r.boolOr('own_transfers_left_out', fallback: false),
+    inMinor: amounts[0]!,
+    outMinor: amounts[1]!,
+    unexplainedInMinor: amounts[2]!,
+    unexplainedOutMinor: amounts[3]!,
   );
 }
 
@@ -213,11 +303,17 @@ BankAccountMovements? _accountFromJson(Object? raw) {
 BankMovementsKpi bankMovementsFromJson(Map<String, Object?> json) {
   final r = JsonReader(json, context: 'kpi_bank_movements');
   final read = [for (final a in r.list('accounts')) _accountFromJson(a)];
-  final inexact = read.contains(null);
+  // Without the server's sums only an account that stands alone has a figure: several would count the transfers
+  // between them.
+  final sums = r.raw('currencies') == null
+      ? [if (read case [final one?]) BankCurrencySum.of([one])]
+      : [for (final s in r.list('currencies')) _sumFromJson(s)];
+  final inexact = read.contains(null) || sums.contains(null);
   return BankMovementsKpi(
     fromMonth: r.stringOr('from'),
     toMonth: r.stringOr('to'),
     accounts: inexact ? const [] : read.cast<BankAccountMovements>(),
+    sums: inexact ? const [] : sums.cast<BankCurrencySum>(),
     quality: {
       for (final q in r.strings('quality'))
         kpiQualityOf(q) ?? KpiQuality.unavailable,
@@ -236,6 +332,7 @@ typedef BankLineFigure = ({
   int amount,
   int left,
   String status,
+  bool ownTransfer,
 });
 
 /// Whether every day of [start, end] lies in one of [periods].
@@ -254,6 +351,19 @@ bool _covers(
     if (!covered(d)) return false;
   }
   return true;
+}
+
+/// What the lines set aside as a transfer between own accounts moved in and out over [start, end].
+({int inMinor, int outMinor}) _ownTransfers(Iterable<BankLineFigure> lines, DateTime start, DateTime end) {
+  final own = [
+    for (final l in lines)
+      if (l.ownTransfer && l.status == 'set_aside' && !_day(l.booking).isBefore(start) && !_day(l.booking).isAfter(end))
+        l.amount,
+  ];
+  return (
+    inMinor: own.where((a) => a > 0).fold(0, (s, a) => s + a),
+    outMinor: own.where((a) => a < 0).fold(0, (s, a) => s - a),
+  );
 }
 
 /// One account over the days [start, end], by the rules of
@@ -299,6 +409,7 @@ BankAccountMovements bankAccountOf({
       if (aside) asideOut -= l.amount;
     }
   }
+  final own = _ownTransfers(lines, start, end);
   DateTime first(DateTime a, DateTime b) => a.isBefore(b) ? a : b;
   DateTime last(DateTime a, DateTime b) => a.isAfter(b) ? a : b;
   return BankAccountMovements(
@@ -314,6 +425,8 @@ BankAccountMovements bankAccountOf({
     recordedInMinor: recIn,
     setAsideInMinor: asideIn,
     setAsideOutMinor: asideOut,
+    ownTransferInMinor: own.inMinor,
+    ownTransferOutMinor: own.outMinor,
     lines: n,
   );
 }
@@ -329,10 +442,14 @@ BankMovementsKpi bankMovementsOver(
 ) {
   final open = toMonth.compareTo(yearMonth(now.year, now.month)) >= 0;
   final none = accounts.isEmpty;
+  final currencies = {for (final a in accounts) a.currency}.toList()..sort();
   return BankMovementsKpi(
     fromMonth: fromMonth,
     toMonth: toMonth,
     accounts: accounts,
+    sums: [
+      for (final c in currencies) BankCurrencySum.of([for (final a in accounts) if (a.currency == c) a]),
+    ],
     quality: {if (none) KpiQuality.unavailable, if (open) KpiQuality.partial},
     reasons: [
       if (none) 'no_statements',
