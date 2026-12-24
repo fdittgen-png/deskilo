@@ -13,6 +13,7 @@ declare
   v_state jsonb;
   v_level int;
   v_recipient text;
+  v_replaced boolean;
   v_intent_id uuid;
   -- A technical bound, not a business value: far beyond any live attempt;
   -- resolve_reminder_email_v1 decides by hand after the same bound.
@@ -63,7 +64,8 @@ begin
   if v_level <> coalesce(p_level, -1) then
     raise exception 'the reminder level changed' using errcode = '40001';
   end if;
-  v_recipient := public.invoice_customer_email(p_invoice_id);
+  select o.address, o.replaced into v_recipient, v_replaced
+    from public.outgoing_recipient(p_workspace_id, public.invoice_customer_email(p_invoice_id)) o;
   if v_recipient is null then
     raise exception 'the customer has no e-mail address on file' using errcode = '22023';
   end if;
@@ -87,8 +89,8 @@ begin
           (v_state ->> 'collectible_cents')::int, v_invoice.currency)
   returning id into v_intent_id;
   insert into public.reminder_email_sends
-    (id, workspace_id, invoice_id, intent_id, level, recipient, language, served_before, actor_member_id)
-  values (p_attempt_id, p_workspace_id, p_invoice_id, v_intent_id, v_level, v_recipient, p_language,
+    (id, workspace_id, invoice_id, intent_id, level, recipient, recipient_replaced, language, served_before, actor_member_id)
+  values (p_attempt_id, p_workspace_id, p_invoice_id, v_intent_id, v_level, v_recipient, v_replaced, p_language,
           (select count(*) from public.invoice_reminders r
             where r.invoice_id = p_invoice_id and r.level = v_level),
           v_actor.id)

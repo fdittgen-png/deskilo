@@ -1277,6 +1277,7 @@ Qualcuno Le ha chiesto di confermare qualcosa e Lei vuole rispondere.
 - Nessuno conferma la propria richiesta: attende un'altra persona, oppure l'eccezione prevista dalla regola. L'unica altra eccezione: un proprietario che è l'unica persona a poter decidere la decide ([regole di convalida](help:user.validation.overview)).
 - La Sua richiesta in attesa dice che cosa è stato proposto e **In attesa di:** con i nomi. Se mostra **Ritira**, può riprenderla finché non è decisa: non cambia nulla e nessuno viene più interpellato. Una prenotazione o una spesa si riprende dove è stata fatta; annullando una prenotazione si ritira anche la sua richiesta.
 - Se Lei è il proprietario e nessun altro può decidere, la richiesta offre **Decidere da sé**, e l'elenco di ciò che La attende la mostra. La decisione viene registrata come presa da soli. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. Appena una seconda persona può decidere, la Sua prossima richiesta la aspetta.
+- Su un lato di prova che non è mai stato reale, il proprietario decide la propria richiesta anche se un'altra persona potrebbe farlo: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - Una prenotazione, un pagamento, un servizio o la rimozione di una registrazione d'uso che Lei inserisce per una persona con un account attende quella persona, anche se è in pausa o se n'è andata. La richiesta lo dice, e Lei può riprenderla.
 - Dopo sette giorni senza risposta, un atto che crea o modifica qualcosa (un amministratore che prenota per Lei, ad esempio) viene confermato automaticamente; un'eliminazione o un addebito scade invece.
 - Una riga può mostrare un avanzamento come « 1/2 convalide » quando la regola ne richiede diverse.
@@ -1530,6 +1531,8 @@ Vuole scrivere a qualcuno di nuovo, o a più persone insieme.
 - Trova le persone che hanno scelto di essere raggiungibili: ciascuna decide sotto **Chi può iniziare una conversazione con me**.
 - In un gruppo, tocchi il suo nome per vedere i membri; un amministratore può aggiungere o rimuovere persone, rinominarlo o consentire di scrivere solo agli amministratori (**Solo gli admin possono scrivere**). Chiunque può **Esci dal gruppo**.
 - Un messaggio lungo è limitato a 4000 caratteri.
+- Uno spazio compare una sola volta. Se Lei ne condivide solo il lato di prova, il suo nome porta il segno **DEV**, come ogni conversazione al suo interno.
+- Chi gestisce i membri legge anche quante persone dello spazio non hanno un account: non ricevono messaggi. **Invitarle** le elenca, **Scrivere un’e-mail** apre il Suo programma di posta con i loro indirizzi in copia nascosta.
 
 **Vedi anche:** [Richieste di messaggio](help:user.collaborate.message-requests)
 
@@ -2822,6 +2825,7 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 - Scelga l'**Ordine di acquisto** della fattura e i suoi importi partono da ciò che la merce accettata lascia da fatturare, tolte le fatture precedenti; finché nulla è accettato, dal totale dell'ordine. Li corregga secondo il documento. In **Confronto con l'ordine**, una riga che fattura più dell'accettato offre **Usa la quantità accettata** mentre registra la fattura.
 - Un'altra persona decide una fattura che Lei ha registrato o inviato: la sua pagina mostra **In attesa di:** e i nomi di chi può.
 - Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
+- Su un lato di prova che non è mai stato reale, il proprietario approva e paga da solo la propria fattura, anche se un'altra persona potrebbe farlo. La pagina dice chi deciderebbe sul lato reale: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
 - Ogni documento mostra separatamente la sua approvazione, il suo saldo (**Non pagato**, **Saldato in parte**, **Saldato**, **Nulla di dovuto**) e il suo stato contabile.
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
@@ -7742,6 +7746,7 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 **Da sapere**
 
 - **Via e-mail** invia la fattura all'e-mail di contatto del cliente, e **Invia di nuovo** la invia ancora una volta. Un'e-mail accettata dal fornitore non prova che sia stata letta.
+- Dal lato di prova la fattura arriva a Lei, non al cliente, e la pagina lo dice prima dell'invio: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - Sospesa, nessun sollecito parte finché non la riattiva.
 - La sostituzione o l'annullamento sono proposti finché niente è abbinato alla fattura, **Stralcia il resto** appena una parte è stata pagata. Una fattura non si modifica mai.
 - Un cliente che dice di aver pagato attende la sua risposta: controlli la banca, poi **Conferma il pagamento** o **Non ricevuto**. Solo chi può deciderlo adesso ha questi pulsanti; gli altri leggono **Attende una seconda approvazione**.
@@ -8291,6 +8296,9 @@ Sta per cambiare prezzi, regole o la piantina e vuole vedere prima l'effetto. Lo
 - L'interruttore **Tipo di spazio** in [Impostazioni](app:/settings) (sotto **Governance**) indica di che tipo è uno spazio. Lo vedono solo i proprietari.
 - Dichiarare uno spazio di produzione fa comparire **Dichiarare questo spazio di produzione?** — il banner scompare e i documenti perdono la filigrana. Le fatture già emesse conservano la filigrana che avevano.
 - Dichiari la produzione solo quando le fatture che escono dallo spazio sono davvero dovute.
+- **Decidere come seconda persona (lato di prova)**: su un lato di prova che non è mai stato reale, il suo proprietario prende le decisioni che attendono una seconda persona: una richiesta, una fattura fornitore, un pagamento, un credito, una nota di credito. La pagina dice chi deciderebbe sul lato reale, e la cronologia riporta che si è deciso da soli sul lato di prova. Uno spazio che è stato reale continua a chiedere alla sua seconda persona, anche dopo il passaggio a prova.
+- Una fattura, un sollecito o un ordine d'acquisto che Lei invia per e-mail dal lato di prova arriva a Lei, mai al cliente o al fornitore. Il suo oggetto comincia con [Test], e la pagina lo dice prima dell'invio. Una notifica dal lato di prova dice all'inizio che è una prova.
+- Sotto l'interruttore **Tipo di spazio**, il lato di prova di una coppia dice che cosa contiene. **Mostrare qui nomi inventati** sostituisce sullo schermo nomi, indirizzi e foto con altri inventati, solo su questo lato; nulla di ciò che è salvato cambia.
 - Quando invita qualcuno, può scegliere se raggiunge anche lo spazio di produzione: **Spazio di prova** o **Spazio di produzione**. In ogni caso la persona entra nello spazio di prova.
 
 **Vedi anche:** [Uno spazio ha due lati](help:user.advanced.environments)

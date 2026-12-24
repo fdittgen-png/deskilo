@@ -229,13 +229,26 @@ export function eventRecipients(
   return chosen;
 }
 
-/** The visible text of [kind] in [locale]: generic, whatever the kind. */
+/** What stands before the line of a notification from a test side. */
+const TEST_SIDE: Record<Locale, string> = {
+  en: "Test: ",
+  fr: "Test\u{a0}: ",
+  de: "Test: ",
+  es: "Prueba: ",
+  it: "Prova: ",
+};
+
+/** The visible text of [kind] in [locale]: generic, whatever the kind. From
+ * a [testSide] it says first that it is one: the same people belong to both
+ * sides, and the line alone would read as real. */
 export function notificationText(
   kind: string,
   locale: Locale,
+  testSide = false,
 ): { title: string; body: string } {
   const bodies = BODIES[locale] ?? BODIES.en;
-  return { title: TITLE, body: bodies[kind] ?? bodies[GENERIC_KIND] };
+  const line = bodies[kind] ?? bodies[GENERIC_KIND];
+  return { title: TITLE, body: testSide ? (TEST_SIDE[locale] ?? TEST_SIDE.en) + line : line };
 }
 
 /** The first supported language among the member's own override, their
@@ -248,21 +261,24 @@ export function recipientLocale(...candidates: (string | null | undefined)[]): L
   return "en";
 }
 
-/** Each recipient's language. A read that fails leaves English: the text is
- * generic either way, and a lost notification is worse than an English one. */
-export async function recipientLocales(
+/** Each recipient's language, and whether the business is a test side. A read
+ * that fails leaves English and no word about the side: the text is generic
+ * either way, and a lost notification is worse than an English one. */
+export async function recipientWording(
   // deno-lint-ignore no-explicit-any
   supabase: any,
   memberIds: string[],
   workspaceId: string,
-): Promise<Map<string, Locale>> {
+): Promise<{ locales: Map<string, Locale>; testSide: boolean }> {
   const out = new Map<string, Locale>();
+  let testSide = false;
   try {
     const { data: ws } = await supabase
       .from("workspaces")
-      .select("default_locale")
+      .select("default_locale, environment")
       .eq("id", workspaceId)
       .maybeSingle();
+    testSide = ws?.environment === "dev";
     const members: { id: string; user_id: string | null; preferred_locale_override: string | null }[] = [];
     for (const ids of chunked([...new Set(memberIds)])) {
       const { data } = await supabase
@@ -295,7 +311,7 @@ export async function recipientLocales(
   } catch {
     // English below.
   }
-  return out;
+  return { locales: out, testSide };
 }
 
 /** #2559 C2 -- what a notification CARRIES: an opaque, qualified reference
@@ -340,9 +356,10 @@ export function buildMessage(input: {
   token: string;
   kind: string;
   locale: Locale;
+  testSide?: boolean;
   reference: NotificationReference | null;
 }): { message: Record<string, unknown> } {
-  const text = notificationText(input.kind, input.locale);
+  const text = notificationText(input.kind, input.locale, input.testSide);
   return {
     message: {
       token: input.token,
@@ -748,7 +765,7 @@ async function deliver(
 
   const token = await cachedAccessToken(sa);
 
-  const locales = await recipientLocales(
+  const { locales, testSide } = await recipientWording(
     supabase,
     endpoints.map((ep) => ep.member_id),
     workspaceId,
@@ -768,6 +785,7 @@ async function deliver(
       token: ep.endpoint.slice(4),
       kind: mentioned.has(ep.member_id) ? "member_mention" : kind,
       locale: locales.get(ep.member_id) ?? "en",
+      testSide,
       reference,
     });
     try {

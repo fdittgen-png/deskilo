@@ -13,7 +13,7 @@ update public.profiles p set display_name = n.name
   from (values ('a1', 'Olga'), ('a2', 'Marc'), ('a4', 'Ben'), ('a5', 'Eva')) n(suffix, name)
  where p.id = ('00000000-0000-4000-8000-0000543964'||n.suffix)::uuid;
 insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,role_permissions,feature_flags) values
- ('00000000-0000-4000-8000-0000543964b1','One owner','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000543964a1','dev','{}',
+ ('00000000-0000-4000-8000-0000543964b1','One owner','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000543964a1','prod','{}',
   '{"moneyTab":true,"services":true,"invoicing":true}');
 delete from public.validation_policies where workspace_id = '00000000-0000-4000-8000-0000543964b1';
 -- Olga owns the business; Ben is paused and Eva has left, both with an account; Dora has none. Marc comes later.

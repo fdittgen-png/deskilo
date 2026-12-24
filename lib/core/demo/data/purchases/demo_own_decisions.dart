@@ -22,6 +22,10 @@ typedef DemoDecisionFacts = ({
   int limitUnits,
   int checkerUnits,
   bool settingsOn,
+  // the business is on its test side now, which its history says
+  bool testSide,
+  // the actor owns a business that only ever was a test side, and takes the second decision there too
+  bool practises,
   DateTime now,
 });
 
@@ -71,9 +75,10 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
     final cents = step.amountCents;
     // the limit is in the business's own currency: a foreign amount is not measured against it
     final measured = step.currency == null || step.currency!.isEmpty || step.currency == functionalCurrency;
-    return cents != null && measured && cents < facts.limitUnits * Currencies.minorPerMajor(functionalCurrency)
-        ? OwnDecisionRule.limit
-        : null;
+    if (cents != null && measured && cents < facts.limitUnits * Currencies.minorPerMajor(functionalCurrency)) {
+      return OwnDecisionRule.limit;
+    }
+    return facts.practises ? OwnDecisionRule.testSide : null;
   }
 
   DecisionWaits _waits(DemoDecisionFacts facts, DemoOwnStep step) {
@@ -83,7 +88,7 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
   }
 
   /// Does [act], a step on what is the actor's own when [step] is given: refused with the server's [message] and who
-  /// can take it, or recorded as [record] when nobody else could.
+  /// can take it, or recorded as [record] when it was taken alone.
   Future<T> decideOwn<T>(
     String workspaceId,
     DemoOwnStep? step, {
@@ -102,7 +107,7 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
         details: jsonEncode({'problem': 'self', 'who': waits.who, 'more': waits.more, 'limit': facts.limitUnits}),
       );
     }
-    final taken = rule == OwnDecisionRule.sole ? record() : null;
+    final taken = rule.recorded ? record() : null;
     final done = act();
     if (taken != null) _record(facts, taken);
     return done;
@@ -119,6 +124,7 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
         currency: r.currency,
         at: facts.now,
         who: facts.people.where((p) => p.id == actor()).firstOrNull?.name ?? '',
+        testSide: facts.testSide,
       ),
     );
     onSoleDecision?.call(actor(), r);
@@ -173,6 +179,7 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
         rule: rule,
         offsetRule: offset == null ? null : _rule(facts, offset),
         waits: rule == null ? _waits(facts, step) : noDecisionWaits,
+        live: rule == OwnDecisionRule.testSide ? _waits(facts, step) : noDecisionWaits,
       ),
     );
   }
@@ -212,11 +219,12 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
       revision: d.revision,
       rule: rule,
       canApprove: can,
-      canReject: !credit && decides && (own == null || rule == OwnDecisionRule.sole),
+      canReject: !credit && decides && (own == null || (rule?.recorded ?? false)),
       maySetLimit: own != null && decides && _maySetLimit(facts!, rights!, credit ? s.currency : ''),
       waits: can || facts == null
           ? noDecisionWaits
           : _waits(facts, (right: _approve, also: null, amountCents: null, currency: null)),
+      live: rule == OwnDecisionRule.testSide ? _waits(facts!, own!) : noDecisionWaits,
       history: history,
     );
   }

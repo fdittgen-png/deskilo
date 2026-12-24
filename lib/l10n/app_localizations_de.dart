@@ -59419,6 +59419,70 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String testSideAction(String action) {
+    return '$action als zweite Person (Testseite)';
+  }
+
+  @override
+  String get testSideDecide => 'Als zweite Person entscheiden (Testseite)';
+
+  @override
+  String get testSideDecidedAlone => 'allein entschieden auf der Testseite';
+
+  @override
+  String testSideEventSoleDecision(String actor, String what, String amount) {
+    return '$actor hat auf der Testseite allein entschieden: $what · $amount';
+  }
+
+  @override
+  String testSideEventSoleDecisionPlain(String actor, String what) {
+    return '$actor hat auf der Testseite allein entschieden: $what';
+  }
+
+  @override
+  String get testSideHistoryTitle => 'Allein entschieden';
+
+  @override
+  String get testSideHoldsNobodyElse =>
+      'Keine Kunden, keine Lieferanten und niemand ohne Konto';
+
+  @override
+  String get testSideHoldsPeople =>
+      'Dieselben Personen mit einem Konto, unter ihrem echten Namen';
+
+  @override
+  String get testSideHoldsSetup =>
+      'Die Einrichtung vom Tag, an dem diese Seite angelegt wurde, mit den Zahlungsangaben auf den Rechnungen';
+
+  @override
+  String get testSideHoldsTitle => 'Was die Testseite enthält';
+
+  @override
+  String get testSideInventedNames => 'Hier erfundene Namen zeigen';
+
+  @override
+  String get testSideInventedNamesFailed =>
+      'Die Namen konnten nicht umgestellt werden. Versuchen Sie es erneut.';
+
+  @override
+  String get testSideInventedNamesHint =>
+      'Drehmodus der Testseite: Namen, Adressen und Fotos auf dem Bildschirm sind erfunden. Gespeichert wird nichts anderes.';
+
+  @override
+  String testSideLiveDecides(String who) {
+    return 'Auf der Live-Seite entscheidet eine andere Person: $who';
+  }
+
+  @override
+  String testSideMailToYou(String name) {
+    return 'Testseite: Das geht an Sie, nicht an $name.';
+  }
+
+  @override
+  String get testSideMailsToYou =>
+      'Testseite: Diese E-Mails gehen an Sie, nicht an die Kunden.';
+
+  @override
   String get themeDark => 'Dunkel';
 
   @override
@@ -64459,6 +64523,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get withdrawalsTitle => 'Widerrufsmitteilungen';
+
+  @override
+  String get withoutAccountInvite => 'Einladen';
+
+  @override
+  String withoutAccountLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Personen haben kein Konto und bekommen hier keine Nachrichten.',
+      one: '1 Person hat kein Konto und bekommt hier keine Nachrichten.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withoutAccountMail => 'E-Mail schreiben';
+
+  @override
+  String get withoutAccountNoAddress =>
+      'Für keine dieser Personen ist eine E-Mail-Adresse hinterlegt.';
 
   @override
   String get wizardBack => 'Zurück';

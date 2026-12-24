@@ -50,11 +50,14 @@ begin
              'network_id', x.network_id,
              'installation_id', split_part(x.network_id, ':', 1),
              'workspace_id', split_part(x.network_id, ':', 2),
-             'permitted_name', x.permitted_name) order by x.network_id collate "C"), '[]'::jsonb)
+             'permitted_name', x.permitted_name,
+             'environment', x.environment) order by x.network_id collate "C"), '[]'::jsonb)
       into v_rows
-      from (select r.network_id, r.permitted_name
+      from (select r.network_id, r.permitted_name, r.environment
               from public.personal_directory_relationships(v_me) r
              where r.fresh
+               -- the test side of a business whose live side I share: the same people, listed once
+               and not r.live_side_listed
                and (p_after_key is null or r.network_id collate "C" > p_after_key collate "C")
                and (v_query = '' or lower(coalesce(r.permitted_name, '')) like v_like escape '\')
              order by r.network_id collate "C"

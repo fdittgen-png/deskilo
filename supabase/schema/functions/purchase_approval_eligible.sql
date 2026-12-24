@@ -6,17 +6,18 @@ CREATE OR REPLACE FUNCTION public.purchase_approval_eligible(p_workspace_id uuid
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  -- whether the member is the only one who can decide is asked once, not for every bill of theirs
+  -- whether the member may decide any bill of their own, being the only one who can or the owner on the test side, is
+  -- asked once, not for every bill of theirs: without an amount the limit of the business is no answer
   with alone as materialized (
-    select coalesce(public.may_decide_own(p_workspace_id, 'approveExpenses', p_member_id) = 'sole', false) as sole)
-  select d.id, d.created_datetime, d.revision, rule.may_approve, not maker.is_maker or alone.sole, totals.gross_cents
+    select public.may_decide_own(p_workspace_id, 'approveExpenses', p_member_id) is not null as any_amount)
+  select d.id, d.created_datetime, d.revision, rule.may_approve, not maker.is_maker or alone.any_amount, totals.gross_cents
     from alone
     cross join public.purchase_documents d
     cross join lateral (select coalesce(sum(l.gross_cents), 0)::bigint as gross_cents
                           from public.purchase_lines l where l.purchase_id = d.id) totals
     cross join lateral (select coalesce(d.submitter_member_id = p_member_id, false)
                                or coalesce(d.submitted_by_member_id = p_member_id, false) as is_maker) maker
-    cross join lateral (select case when not maker.is_maker or alone.sole then true
+    cross join lateral (select case when not maker.is_maker or alone.any_amount then true
                                     else public.may_decide_own(p_workspace_id, 'approveExpenses', p_member_id,
                                                                totals.gross_cents) is not null end as may_approve) rule
    where d.workspace_id = p_workspace_id and d.kind = 'bill' and d.state = 'pending' and rule.may_approve

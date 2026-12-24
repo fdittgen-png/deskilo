@@ -91530,6 +91530,102 @@ abstract class AppLocalizations {
   /// **'Make this template readable by: {audience}?'**
   String templateWidenTitle(String audience);
 
+  /// A decision on one's own on the test side; action is the button's word (Approve, Release)
+  ///
+  /// In en, this message translates to:
+  /// **'{action} as the second person (test side)'**
+  String testSideAction(String action);
+
+  /// Button: the owner decides their own request on the test side
+  ///
+  /// In en, this message translates to:
+  /// **'Decide as the second person (test side)'**
+  String get testSideDecide;
+
+  /// Mark beside a decision in the history of a document
+  ///
+  /// In en, this message translates to:
+  /// **'decided alone on the test side'**
+  String get testSideDecidedAlone;
+
+  /// Line of the event of a decision taken alone on the test side (amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} decided alone on the test side: {what} · {amount}'**
+  String testSideEventSoleDecision(String actor, String what, String amount);
+
+  /// The same line without an amount
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} decided alone on the test side: {what}'**
+  String testSideEventSoleDecisionPlain(String actor, String what);
+
+  /// Heading of the decisions taken alone on a document of the test side
+  ///
+  /// In en, this message translates to:
+  /// **'Decided alone'**
+  String get testSideHistoryTitle;
+
+  /// Third line
+  ///
+  /// In en, this message translates to:
+  /// **'No customers, no suppliers and nobody without an account'**
+  String get testSideHoldsNobodyElse;
+
+  /// Second line
+  ///
+  /// In en, this message translates to:
+  /// **'The same people with an account, under their real names'**
+  String get testSideHoldsPeople;
+
+  /// First line
+  ///
+  /// In en, this message translates to:
+  /// **'The setup as it was on the day this side was made, with the payment details printed on invoices'**
+  String get testSideHoldsSetup;
+
+  /// Heading of what the test side of a business holds
+  ///
+  /// In en, this message translates to:
+  /// **'What the test side holds'**
+  String get testSideHoldsTitle;
+
+  /// Switch: filming mode of the test side
+  ///
+  /// In en, this message translates to:
+  /// **'Show invented names here'**
+  String get testSideInventedNames;
+
+  /// Shown when switching the invented names of the test side failed; the switch goes back.
+  ///
+  /// In en, this message translates to:
+  /// **'The names could not be switched. Try again.'**
+  String get testSideInventedNamesFailed;
+
+  /// Below that switch
+  ///
+  /// In en, this message translates to:
+  /// **'Filming mode of the test side: names, addresses and photos on the screen are invented. Nothing stored changes.'**
+  String get testSideInventedNamesHint;
+
+  /// Who would take the decision on the live side; who is one or more names
+  ///
+  /// In en, this message translates to:
+  /// **'On the live side another person decides: {who}'**
+  String testSideLiveDecides(String who);
+
+  /// One mail from the test side; name is the customer or supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Test side: this goes to you, not to {name}.'**
+  String testSideMailToYou(String name);
+
+  /// Several mails from the test side in one press
+  ///
+  /// In en, this message translates to:
+  /// **'Test side: these e-mails go to you, not to the customers.'**
+  String get testSideMailsToYou;
+
   /// Theme option forcing the dark appearance
   ///
   /// In en, this message translates to:
@@ -99287,6 +99383,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Withdrawal notices'**
   String get withdrawalsTitle;
+
+  /// Button: opens the list of these people
+  ///
+  /// In en, this message translates to:
+  /// **'Invite them'**
+  String get withoutAccountInvite;
+
+  /// People of a business who have no account
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person has no account and gets no messages here.} other{{count} people have no account and get no messages here.}}'**
+  String withoutAccountLine(int count);
+
+  /// Button: opens the person's own mail program with the addresses as blind copies
+  ///
+  /// In en, this message translates to:
+  /// **'Write an e-mail'**
+  String get withoutAccountMail;
+
+  /// Shown instead of an e-mail when none of these people has an address
+  ///
+  /// In en, this message translates to:
+  /// **'None of these people has an e-mail address on file.'**
+  String get withoutAccountNoAddress;
 
   /// Shown as a button or chip label in wizard scaffold (core).
   ///

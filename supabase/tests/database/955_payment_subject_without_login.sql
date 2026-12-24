@@ -50,9 +50,9 @@ $$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
        'paymentsubject' || n || '@example.test', '', now(), now(), now() from generate_series(1, 3) n;
-insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, role_permissions)
-values (pg_temp.u(101), 'Payment subject', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
-        '{"admin": ["viewFinances"], "member": ["makeReservations"]}'::jsonb);
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, role_permissions)
+values (pg_temp.u(101), 'Payment subject', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'prod',
+        '{"admin": ["viewFinances", "accessProd"], "member": ["makeReservations", "accessProd"]}'::jsonb);
 -- 1 the owner; 2 an admin; 3 a member with a login; 204 a member an admin runs, without one
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),

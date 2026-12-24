@@ -113,6 +113,7 @@ class SpaceInquiriesScreen extends ConsumerWidget {
                       ContextThreadScreen(
                         kind: MessageContextKind.inquiryIn,
                         contextId: inquiry.id,
+                        workspaceId: workspaceId,
                         title: inquiry.requesterName,
                         subtitle: l10n.messengerContextInquiryIn(workspaceName),
                       ),
