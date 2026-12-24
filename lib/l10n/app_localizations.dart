@@ -72427,6 +72427,12 @@ abstract class AppLocalizations {
   /// **'Leads the class'**
   String get sessionLeadersLead;
 
+  /// after the name of who leads a class, in a narrow block: how many more people lead it, a plus and the number with no word beside them [not a count: more]
+  ///
+  /// In en, this message translates to:
+  /// **'+{more}'**
+  String sessionLeadersMore(int more);
+
   /// Button: this person one place further down in the list of who leads the class.
   ///
   /// In en, this message translates to:

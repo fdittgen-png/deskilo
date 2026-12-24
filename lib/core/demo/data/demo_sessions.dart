@@ -734,6 +734,9 @@ class DemoSessionBooking implements SessionBookingPort {
   List<MySessionItem> mineOf(String memberId, {required String workspaceId, required String workspaceName}) {
     _seed(memberId);
     final now = _now();
+    final people = demoSessionPractitioners[workspaceId] ?? const <SessionPractitioner>[];
+    List<SessionLeader> leadersOf(BookableSession s) =>
+        demoNamedLeaders(s.id, people, everyone: namesEveryTeacher?.call() ?? false);
     return [
       for (final b in _bookings)
         if (b.memberId == memberId)
@@ -745,7 +748,8 @@ class DemoSessionBooking implements SessionBookingPort {
               sessionId: s.id,
               serviceId: s.id,
               serviceName: s.serviceName,
-              practitionerName: '',
+              practitionerName: leadersOf(s).firstOrNull?.name ?? '',
+              leaders: leadersOf(s),
               roomName: s.roomName,
               startsAt: s.startsAt,
               endsAt: s.endsAt,
@@ -1451,6 +1455,7 @@ class DemoSessionJoinRequests implements SessionJoinRequestPort {
         level: s.level,
         appointment: s.appointment,
         join: mode,
+        leaders: s.leaders,
       ),
     );
     // the Demo's services and business set no way of their own: a session without one is booked

@@ -4934,6 +4934,7 @@ Several people can lead a class together: teachers, who give it, and organisers,
 4. Save.
 
 - People who book read the names in this order, of those who agreed to be named.
+- In the **Week planner** a class shows who leads it and how many more people do, such as **+2**. Point at it to read all the names.
 - An organiser finds the class among their own, reads its roster and checks people in. The note of the class and the records of its clients stay with the teachers.
 - One date can have its own people and places: tap the class in the **Week planner**, change **Teachers and organisers** or **Places**, tap **Add to the draft**, then **Publish**. **Use the teachers and organisers of the timetable** and **Use the places of the timetable** give the date back what the timetable says.
 - To close a date for booking, set its **Places** to the number already booked. Nobody else can book, and whoever asks waits for a place.
@@ -4974,7 +4975,7 @@ You book a place in the business's classes of the coming weeks (8 unless the bus
 
 **Steps**
 
-1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner who has not agreed to be shown reads **Teacher not named**. The days of the next two weeks have a button each, and **Later** shows the classes after them. Once you hold a place, the places left are still shown, with your own place on the line below. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
+1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, who leads it and the places — and on a phone each class is a card. A class that several people lead names all of them who agreed to be shown, the lead first; when nobody did, it reads **Teacher not named**. The days of the next two weeks have a button each, and **Later** shows the classes after them. Once you hold a place, the places left are still shown, with your own place on the line below. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
 2. Tap **Book** for a place, or **Join the waiting list** when the class is full.
 3. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
 

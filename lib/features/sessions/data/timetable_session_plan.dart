@@ -9,6 +9,7 @@ import '../domain/session_change_set.dart';
 import '../domain/session_leaders.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_timetable.dart';
+import 'in_memory_timetable_leaders.dart' show dateLeadersOf;
 
 /// A week: how far a date may be moved into the one drawn.
 const _week = Duration(days: DateTime.daysPerWeek);
@@ -96,6 +97,7 @@ class TimetableSessionPlan implements SessionPlanReader {
             capacity: change?.own?.capacity ?? entry.capacity,
             entryId: entry.id,
             recurrenceDate: o.recurrenceDate,
+            leaders: dateLeadersOf(entry, change, booked: 0).leaders,
             booked: (bookedDates?.call(entry.id) ?? const <DateTime>{}).contains(o.recurrenceDate) ? 1 : 0,
           ),
         );

@@ -31,5 +31,6 @@
   "sessionLeadersLast": "{before} e {last}",
   "sessionLeadersLastBeforeI": "{before} e {last}",
   "sessionLeadersNameTeacher": "{name}, insegnante",
-  "sessionLeadersNameOrganiser": "{name}, organizzatore"
+  "sessionLeadersNameOrganiser": "{name}, organizzatore",
+  "sessionLeadersMore": "+{more}"
 }

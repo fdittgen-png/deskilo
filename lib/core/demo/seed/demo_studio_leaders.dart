@@ -39,6 +39,21 @@ const demoStudioThursdayMat = (startMinute: 12 * 60 + 30, minutes: 45, places: 8
 List<SessionLeader> demoLeadersOfSession(String sessionId) =>
     sessionId == demoStudioLedClassId ? demoStudioThursdayLeaders : const [];
 
+/// Who leads the session [sessionId] by the names of [practitioners], as the server names them: everybody to whoever runs
+/// the services ([everyone]), to a member the lead and who agreed to be shown. Empty for one its practitioner gives alone.
+List<SessionLeader> demoNamedLeaders(
+  String sessionId,
+  Iterable<SessionPractitioner> practitioners, {
+  required bool everyone,
+}) {
+  final people = {for (final p in practitioners) p.id: p};
+  return [
+    for (final (at, l) in demoLeadersOfSession(sessionId).indexed)
+      if (people[l.practitionerId] case final p? when at == 0 || everyone || p.publicConsent)
+        SessionLeader(l.practitionerId, role: l.role, name: p.displayName),
+  ];
+}
+
 /// The start of its next date seen on [today]: the first Thursday after it, on the studio's clock.
 @visibleForTesting
 DateTime demoStudioLedClassStart(DateTime today) {
@@ -65,6 +80,7 @@ BookableSession demoStudioLedClass(DateTime today, {required String service, req
     capacity: demoStudioThursdayMat.places,
     roomName: room,
     practitionerId: demoStudioThursdayLeaders.first.practitionerId,
+    leaders: demoStudioThursdayLeaders,
   );
 }
 

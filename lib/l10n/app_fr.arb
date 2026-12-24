@@ -26020,6 +26020,7 @@
   "sessionLeadersLast": "{before} et {last}",
   "sessionLeadersLastBeforeI": "{before} et {last}",
   "sessionLeadersLead": "Mène le cours",
+  "sessionLeadersMore": "+{more}",
   "sessionLeadersMoveDown": "Descendre {name}",
   "sessionLeadersMoveUp": "Monter {name}",
   "sessionLeadersNameOrganiser": "{name}, organisateur",
