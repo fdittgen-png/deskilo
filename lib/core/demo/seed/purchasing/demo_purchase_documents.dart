@@ -9,14 +9,18 @@ import '../../../time/calendar_days.dart';
 import '../../data/purchase_exchange_rates.dart';
 import 'demo_purchasing_domain.dart';
 
+/// What a line counts: the item it names, how many of it and in which unit.
+typedef DemoGoods = ({String item, double quantity, String unit});
+
 /// One line of a document at a French rate (null: the document did not say), classified as [kind] (#3794;
-/// `unresolved` while nobody has read it).
+/// `unresolved` while nobody has read it). A line that charges ordered goods says which with [goods].
 PurchaseLine demoBought(
   int no,
   String what,
   int gross,
   double? rate, {
   String kind = 'operating',
+  DemoGoods? goods,
 }) {
   final split = rate == null ? null : vatSplit(gross, rate);
   return PurchaseLine(
@@ -28,6 +32,9 @@ PurchaseLine demoBought(
     taxRatePercent: rate,
     recoverableTaxCents: split?.vatCents,
     recognitionKind: kind,
+    serviceId: goods?.item,
+    quantity: goods?.quantity ?? 1,
+    unit: goods?.unit ?? '',
   );
 }
 

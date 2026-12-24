@@ -153,6 +153,7 @@ class OrderEvent {
     this.revision,
     this.reason,
     this.invoiceNumber,
+    this.deliveryId,
   });
 
   /// Reads one event of the history; the keys an event does not carry stay null.
@@ -166,6 +167,7 @@ class OrderEvent {
       revision: r.intOrNull('revision'),
       reason: r.stringOrNull('reason'),
       invoiceNumber: r.stringOrNull('invoice_number'),
+      deliveryId: r.stringOrNull('delivery_id'),
     );
   }
 
@@ -178,6 +180,9 @@ class OrderEvent {
   /// That member's name, as the server read it; null when it knows none.
   final String? actor;
 
+  /// The delivery that was made, or whose carrier was said.
+  final String? deliveryId;
+
   /// The revision a creation, an amendment or a confirmation is about.
   final int? revision;
 
@@ -186,4 +191,89 @@ class OrderEvent {
 
   /// The number of the invoice the order became.
   final String? invoiceNumber;
+}
+
+/// Where a confirmed order stands: how much of its goods left, and what its invoice still asks.
+@immutable
+class OrderStanding {
+  const OrderStanding({
+    required this.payment,
+    this.delivered,
+    this.ordered,
+    this.left,
+    this.countsLines = false,
+    this.allDelivered = true,
+    this.invoice,
+  });
+
+  /// How much left and how much was ordered: pieces of one unit, or whole lines while [countsLines]. Null when the order
+  /// delivers no goods.
+  final String? delivered;
+  final String? ordered;
+
+  /// How much is left to deliver, counted the same way.
+  final String? left;
+
+  /// Whether the goods lie in different units, which are never added up, so that lines are counted.
+  final bool countsLines;
+
+  /// Whether nothing is left to deliver; true for an order that delivers no goods.
+  final bool allDelivered;
+
+  /// The order's invoice; null while it has none.
+  final ({String id, String? number})? invoice;
+
+  /// What was paid of that invoice and what is open.
+  final OrderPayment payment;
+
+  /// Whether the order delivers goods, so that something is said of them.
+  bool get movesGoods => ordered != null;
+
+  /// Whether nothing is left to do: all delivered and the invoice paid.
+  bool get done => allDelivered && invoice != null && payment.state == OrderPaymentState.paid;
+}
+
+/// Where [order] stands, from the server's own figures; null when there is nothing to say of it: it is not confirmed, was
+/// cancelled, takes goods back, or its delivery is in a state this app does not know. With [deliveriesOn] false nothing
+/// is said of goods.
+OrderStanding? orderStanding(CustomerOrder order, {required bool deliveriesOn}) {
+  final stands = order.status == OrderStatus.confirmed || order.status == OrderStatus.invoiced;
+  final delivery = deliveriesOn ? order.delivery : null;
+  if (!stands || !order.movesGoods || delivery?.state == OrderDeliveryState.unknown) return null;
+  final goods = delivery?.lines ?? const <OrderDeliveryLine>[];
+  if (goods.isEmpty) return OrderStanding(payment: order.payment, invoice: order.invoice);
+  final count = countGoods([
+    for (final l in goods) (lineId: l.lineId, ordered: l.ordered, delivered: l.delivered, left: l.left),
+  ], order.current?.lines ?? const []);
+  return OrderStanding(
+    delivered: count.delivered,
+    ordered: count.ordered,
+    left: count.left,
+    countsLines: count.countsLines,
+    allDelivered: order.closed != null || goods.every((l) => l.left.isZero),
+    invoice: order.invoice,
+    payment: order.payment,
+  );
+}
+
+/// How much of the goods of a quote or an order left and how much stays: pieces of one unit, or whole lines while
+/// [countsLines].
+typedef GoodsCount = ({String delivered, String ordered, String left, bool countsLines});
+
+/// Counts [goods], whose units the document's [lines] name: goods in different units are never added up, their lines are
+/// counted.
+GoodsCount countGoods(
+  List<({String lineId, ExactQuantity ordered, ExactQuantity delivered, ExactQuantity left})> goods,
+  Iterable<StandaloneLine> lines,
+) {
+  final units = {for (final line in lines) ?line.lineId: (line.unitCode, line.unitLabel)};
+  // a line whose unit is not known is not added to another
+  final oneUnit = goods.length == 1 || (goods.map((l) => units[l.lineId]).toSet().length == 1 && units[goods.first.lineId] != null);
+  String sum(Iterable<ExactQuantity> parts) => parts.fold(ExactQuantity.zero, (total, part) => total + part).text;
+  return (
+    delivered: oneUnit ? sum(goods.map((l) => l.delivered)) : '${goods.where((l) => l.left.isZero).length}',
+    ordered: oneUnit ? sum(goods.map((l) => l.ordered)) : '${goods.length}',
+    left: oneUnit ? sum(goods.map((l) => l.left)) : '${goods.where((l) => !l.left.isZero).length}',
+    countsLines: !oneUnit,
+  );
 }
