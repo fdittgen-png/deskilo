@@ -793,12 +793,14 @@ PlacePayment _rosterPayment(String person, String currency) => PlacePayment(
 );
 
 /// The prices, in [currency], and the passes behind those places, for whoever walks in or is settled in the Demo.
-InMemoryPlacePayments demoRosterPayments({String currency = _rosterCurrency, Map<String, int>? prices}) =>
-    InMemoryPlacePayments(
+InMemoryPlacePayments demoRosterPayments({String currency = _rosterCurrency}) => InMemoryPlacePayments(
   currency: currency,
-  prices: prices ?? _rosterPrices,
-  passes: {'demo-roster-member-camille': 9, 'demo-roster-member-emma': 5, 'demo-roster-member-max': 4},
+  prices: _rosterPrices,
+  passes: demoRosterPasses,
 );
+
+/// The classes left on the passes of the people on today's rosters.
+const demoRosterPasses = {'demo-roster-member-camille': 9, 'demo-roster-member-emma': 5, 'demo-roster-member-max': 4};
 
 // The rooms Studio Brighton hires out: Emil pays for the ones he uses for his own clients, 18.00 an hour for the Treatment
 // room and 30.00 for Studio A. Last month he hired the Treatment room for three hours, 54.00, and the studio gave him

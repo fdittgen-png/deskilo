@@ -261,6 +261,22 @@ class DemoClassRosters implements RosterCourses {
   }) => courses.settle(workspaceId, requestId: requestId, bookingId: bookingId, how: how);
 }
 
+/// What a place costs in each class of the book, by the prices of the services, and what the people hold.
+class DemoPlacePayments extends InMemoryPlacePayments {
+  DemoPlacePayments(this.book, {required super.currency, required super.prices}) : super(passes: demoRosterPasses);
+
+  final DemoSessionBooking book;
+
+  /// The service of a session: the prices are kept by it.
+  String _serviceOf(String sessionId) => book.sessionOf(sessionId)?.serviceId ?? '';
+
+  @override
+  PlacePayment placeOf(String sessionId, String memberId) => super.placeOf(_serviceOf(sessionId), memberId);
+
+  @override
+  int priceOf(String sessionId) => super.priceOf(_serviceOf(sessionId));
+}
+
 /// The Demo's day of rosters, over the classes as they are when it is read.
 class DemoSessionRoster extends InMemorySessionRoster {
   DemoSessionRoster(

@@ -1829,7 +1829,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
           told.every((e) => e.subjectMemberId == 'member-1' && e.payloadStart != null) &&
           after.map((c) => '${c.raw}:${c.enabled}').join(',') == 'session_booked:true,session_reminder:false' &&
           late.subjectMemberId == 'member-3' &&
-          eventDestination(late) == '/sessions/roster/$demoLateClass' &&
+          eventDestination(late) == '/sessions/roster/${Uri.encodeComponent(demoLateClass)}' &&
           teacher.map((c) => c.kind).contains(SessionNoticeKind.cancelledLate);
     },
   ),

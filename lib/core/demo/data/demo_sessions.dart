@@ -19,7 +19,6 @@
 // taken: Ellie's, given by her accepted request (the Demo counts the others, it does not name them); the requests
 // themselves are kept by DemoSessionJoinRequests, at the end of this file.
 import 'dart:async' show unawaited;
-import 'dart:collection' show MapBase;
 
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRegime, vatRegimeFromWire;
@@ -142,7 +141,10 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
           for (final s in demoSessionRosters(clock()).sessions)
             if (demoSessionRosters(clock()).mine.contains(s.sessionId)) demoTodayClassId(s.sessionId, s.startsAt),
       },
-      payments: demoRosterPayments(currency: currency, prices: _DemoPlacePrices(book, (id) => _demoPriceOf(money(ref), id))),
+      payments: DemoPlacePayments(book, currency: currency, prices: {
+        for (final s in money(ref).services)
+          if (s.session.offeredAs?.wire == 'class') s.id: s.priceCents,
+      }),
       tellsMoney: () => ref.read(myPermissionsProvider).any(
         (p) => p == WorkspacePermission.manageBilling || p == WorkspacePermission.manageServices))
       // a class is one's own for each of its leaders, whether they teach or organise it
@@ -1055,34 +1057,6 @@ class _DemoMySessions extends InMemoryMySessions {
     }
     return super.page(source, query);
   }
-}
-
-/// What a place costs in each class of [book], by session, at the price [priceOf] its service has now.
-class _DemoPlacePrices extends MapBase<String, int> {
-  _DemoPlacePrices(this.book, this.priceOf);
-
-  final DemoSessionBooking book;
-  final int Function(String serviceId) priceOf;
-
-  @override
-  int? operator [](Object? key) => switch (book.sessionOf('$key')) {
-    final s? when priceOf(s.serviceId) > 0 => priceOf(s.serviceId),
-    _ => null,
-  };
-
-  @override
-  Iterable<String> get keys => book.offered.map((s) => s.id);
-
-  static Never _fixed() => throw UnsupportedError('the catalogue sets what a class costs');
-
-  @override
-  void operator []=(String key, int value) => _fixed();
-
-  @override
-  void clear() => _fixed();
-
-  @override
-  int? remove(Object? key) => _fixed();
 }
 
 /// #3634 -- Me's sessions in the Demo, read and acted on: [memberId]'s bookings of the reference business's classes ([workspaceId], whose

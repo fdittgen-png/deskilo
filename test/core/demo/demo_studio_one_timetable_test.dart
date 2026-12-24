@@ -15,6 +15,7 @@ import 'package:deskilo/core/demo/seed/demo_class_bookings.dart';
 import 'package:deskilo/core/demo/seed/demo_course_features.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_leaders.dart';
+import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -157,6 +158,28 @@ void main() {
     final off = demoClassCalledOff(demoDateOf(business.now));
     expect(business.week.timetable.dateChangesOf(off.entryId)[off.date], isA<DateCancelled>());
     expect(mine.map((b) => b.sessionId), contains(off.sessionId));
+  });
+
+  test('every session a notice of the Demo names is one of its classes, at the same time', () async {
+    final business = at(DemoSpaceKey.home);
+    final book = business.week.book;
+    await book.refresh();
+    final told = {
+      for (final e in business.fixture.events.events)
+        if (e.workspaceId == demoFirstSpaceId)
+          if (e.payload['session_id'] case final String id) (e.type, id, e.payload['starts_at'], e.payload['ends_at']),
+    };
+    expect({for (final t in told) t.$1}, containsAll([
+      EventType.sessionBooked, EventType.sessionPlaceOffered, EventType.sessionCalledOff, EventType.sessionCancelledLate,
+      EventType.sessionSubstitute,
+    ]));
+    for (final (type, id, starts, ends) in told) {
+      final s = book.sessionOf(id);
+      expect(s, isNotNull, reason: '$type $id');
+      expect((starts, ends), (s!.startsAt.toIso8601String(), s.endsAt.toIso8601String()), reason: '$type $id');
+      // the one called off is kept for its bookings and no longer offered
+      expect(book.isOffered(id), type != EventType.sessionCalledOff, reason: '$type $id');
+    }
   });
 
   test('a class is under way, with its people, and Advanced inversions is the studio class on request', () async {
