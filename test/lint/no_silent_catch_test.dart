@@ -132,7 +132,7 @@ const _warnWithoutErrorCeiling = <String, int>{
   'features/money': 12,
   'features/profile': 1,
   'features/reservations': 1,
-  'features/task_recorder': 42,
+  'features/task_recorder': 36,
   'features/workspace': 6,
 };
 

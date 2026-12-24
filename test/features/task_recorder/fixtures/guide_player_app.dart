@@ -4,11 +4,11 @@
 // form, so that a test sees what the player notices of a person's work.
 import 'dart:ui' as ui;
 
+import 'package:deskilo/core/observe/task_observer.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_replay.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
-import 'package:deskilo/features/task_recorder/presentation/recorder_seam.dart';
 import 'package:deskilo/features/task_recorder/presentation/widgets/recording_indicator.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -123,9 +123,7 @@ class _PlayerFormState extends ConsumerState<PlayerForm> {
         ),
         FilledButton(
           key: const ValueKey(buttonKey),
-          onPressed: () => recordTaskAttempt(
-            ref,
-            RecorderActions.uiCommand,
+          onPressed: () => taskObserver.attempt(RecorderActions.uiCommand,
             target: formCommand,
           )?.resolve(RecorderOutcomes.commandDone),
           child: const Text('go'),

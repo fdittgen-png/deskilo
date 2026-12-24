@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_hint.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/observe/command_outcome.dart';
+import '../../../../core/observe/task_observer.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -16,11 +18,10 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
-import '../../../task_recorder/domain/action_registry.dart';
-import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../../workspace/domain/member.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/decision_tasks.dart';
 import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
 import '../../providers/event_providers.dart';
@@ -161,13 +162,13 @@ class ValidationSettingsScreen extends ConsumerWidget {
         chainOn: chainOn,
       ),
     );
-    if (result == null) recordTaskStep(ref, RecorderActions.cancelValidationRule);
+    if (result == null) taskObserver.step(EventActions.cancelValidationRule);
     if (result == null || !context.mounted) return;
     // #1884 B — which type's rule (never its approvers), then the result.
-    final attempt = recordTaskAttempt(ref, RecorderActions.saveValidationRule,
+    final attempt = taskObserver.attempt(EventActions.saveValidationRule,
         target: eventType ?? validationDefaultRule);
     try {
-      await observeTaskSetting(attempt,
+      await observeSetting(attempt,
           () => ref.read(eventRepositoryProvider).upsertValidationPolicy(result));
     } on Object catch (e, st) {
       debugPrint('upsert validation policy failed: $e\n$st');

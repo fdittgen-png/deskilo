@@ -7,6 +7,7 @@
 // guessed; switching the feature off pauses and resume rechecks; reduced
 // motion still shows the control; and tips yield while a guide is open.
 import 'package:deskilo/core/help/help_arbiter.dart';
+import 'package:deskilo/core/observe/task_observer.dart';
 import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_runner.dart';
@@ -306,7 +307,7 @@ void main() {
     final c = await _pump(tester);
     c.read(_scope.notifier).set(null);
     expect(_session(c).start(_guide(const [_tapSave])), isFalse);
-    expect(GuideEvents.sink, isNull);
+    expect(taskObserver.followers, isNull);
     await tester.pumpWidget(const SizedBox());
   });
 

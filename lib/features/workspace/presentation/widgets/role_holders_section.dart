@@ -11,17 +11,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/observe/command_outcome.dart';
+import '../../../../core/observe/task_observer.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../../task_recorder/domain/action_registry.dart';
-import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../application/assign_role.dart';
 import '../../domain/member.dart';
 import '../../domain/role_assignment.dart';
 import '../../domain/workspace_role.dart';
+import '../../domain/workspace_tasks.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_roles_providers.dart';
 
@@ -49,7 +50,7 @@ class RoleHoldersSection extends ConsumerWidget {
     required bool assign,
   }) async {
     final l10n = context.l10n;
-    final attempt = recordTaskAttempt(ref, RecorderActions.giveRole,
+    final attempt = taskObserver.attempt(WorkspaceActions.giveRole,
         payload: {'switch_to': assign ? 'on' : 'off'}); // #1884 B
     final ok = await runGuarded(
       context,
@@ -58,7 +59,7 @@ class RoleHoldersSection extends ConsumerWidget {
       errorText: assign
           ? (l10n.roleGiveFailed)
           : (l10n.roleTakeBackFailed),
-      action: () => observeTaskSetting(
+      action: () => observeSetting(
           attempt,
           () => setMemberRole(ref,
               memberId: memberId, roleId: role.id, assign: assign)),

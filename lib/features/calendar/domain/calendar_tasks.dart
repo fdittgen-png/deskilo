@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #1881 B — the calendar's part of the registry: the hub (agenda, week,
+// #1881 B — what a person does in the calendar, as the steps it reports: the hub (agenda, week,
 // month) and the classic month calendar share one surface, so a guide
 // written on one reads on the other where the step exists on both.
 //
@@ -10,9 +10,28 @@
 // a member, an entry, a name or a date. Opening a reservation is not a
 // calendar step: the reservation's own sheet records it (one action, one
 // step, wherever it was opened from).
+// The names are written into kept recordings and guides: one is never changed,
+// and a new one is added here, beside the screens that report it.
+import 'package:deskilo_task_recording/action_catalogue.dart';
 import 'package:meta/meta.dart';
 
-import 'action_registry.dart';
+import '../../../core/booking/reservation_outcomes.dart';
+
+/// The calendar: the hub, or the classic month calendar.
+abstract final class CalendarSurfaces {
+  static const view = 'calendar.view';
+}
+
+/// What a person does there.
+abstract final class CalendarActions {
+  static const switchView = 'calendar.switch_view';
+  static const move = 'calendar.move';
+  static const selectDay = 'calendar.select_day';
+  static const filterKind = 'calendar.filter_kind';
+  static const chooseWhose = 'calendar.choose_whose';
+  static const openItem = 'calendar.open_item';
+  static const cancelReservation = 'calendar.cancel_reservation';
+}
 
 /// The calendar's entry kinds, by their wire names (CalendarKind.wire);
 /// pinned to the enum by test/features/task_recorder/calendar_journey_test.
@@ -38,73 +57,59 @@ const Set<String> calendarKindKeys = {
 /// The filter's own target for "every kind".
 const String calendarAllKinds = 'all';
 
+/// The surfaces, for the app's list of all.
+const List<RecorderSurface> calendarSurfaces = [
+  RecorderSurface(CalendarSurfaces.view),
+];
+
+/// What each action may say of itself and how it can end.
 const List<ActionSpec> calendarActionSpecs = [
   ActionSpec(
-    RecorderActions.calendarSwitchView,
-    surface: RecorderSurfaces.calendar,
+    CalendarActions.switchView,
+    surface: CalendarSurfaces.view,
     kind: ActionKind.select,
     payloadFields: {'view_mode'},
   ),
   ActionSpec(
-    RecorderActions.calendarMove,
-    surface: RecorderSurfaces.calendar,
+    CalendarActions.move,
+    surface: CalendarSurfaces.view,
     kind: ActionKind.select,
     payloadFields: {'direction'},
   ),
   ActionSpec(
-    RecorderActions.calendarSelectDay,
-    surface: RecorderSurfaces.calendar,
+    CalendarActions.selectDay,
+    surface: CalendarSurfaces.view,
     kind: ActionKind.select,
     payloadFields: {'date_relation'},
   ),
   ActionSpec(
-    RecorderActions.calendarFilterKind,
-    surface: RecorderSurfaces.calendar,
+    CalendarActions.filterKind,
+    surface: CalendarSurfaces.view,
     kind: ActionKind.select,
     targets: {...calendarKindKeys, calendarAllKinds},
     payloadFields: {'switch_to'},
   ),
   ActionSpec(
-    RecorderActions.calendarChooseWhose,
-    surface: RecorderSurfaces.calendar,
+    CalendarActions.chooseWhose,
+    surface: CalendarSurfaces.view,
     kind: ActionKind.select,
     payloadFields: {'calendar_of'},
   ),
   ActionSpec(
-    RecorderActions.calendarOpenItem,
-    surface: RecorderSurfaces.calendar,
+    CalendarActions.openItem,
+    surface: CalendarSurfaces.view,
     kind: ActionKind.open,
     payloadFields: {'item_kind'},
   ),
   ActionSpec(
-    RecorderActions.calendarCancelReservation,
-    surface: RecorderSurfaces.calendar,
+    CalendarActions.cancelReservation,
+    surface: CalendarSurfaces.view,
     kind: ActionKind.submit,
     payloadFields: {'repeat'},
     outcomes: {
-      RecorderOutcomes.cancelled,
-      RecorderOutcomes.reservationRefused,
-      RecorderOutcomes.reservationUnknown,
+      ReservationOutcomes.cancelled,
+      ReservationOutcomes.refused,
+      ReservationOutcomes.unknown,
     },
-  ),
-  ActionSpec(
-    RecorderActions.decideEvent,
-    surface: RecorderSurfaces.eventDecisions,
-    kind: ActionKind.submit,
-    payloadFields: {'decision'},
-    outcomes: {
-      RecorderOutcomes.eventDecided,
-      RecorderOutcomes.eventNotConfirmed,
-    },
-  ),
-];
-
-const List<OutcomeSpec> calendarOutcomeSpecs = [
-  OutcomeSpec(RecorderOutcomes.eventDecided, state: ObservationState.confirmed),
-  // The decide path reports a failure as text only, so the recorder
-  // cannot tell a refusal from a lost answer: it claims neither.
-  OutcomeSpec(
-    RecorderOutcomes.eventNotConfirmed,
-    state: ObservationState.outcomeUnknown,
   ),
 ];

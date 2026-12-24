@@ -27,7 +27,6 @@ const Set<String> _component = {
   'plan',
   'profile',
   'reservations',
-  'task_recorder',
   'workspace',
 };
 
@@ -46,7 +45,6 @@ const Set<String> _mutualPairs = {
   'profile <-> reservations',
   'profile <-> workspace',
   'reservations <-> workspace',
-  'task_recorder <-> workspace',
 };
 
 /// Imports against the declared direction (feature_layers.yaml).
@@ -62,7 +60,6 @@ const Map<String, int> _upwardImports = {
   'workspace -> money': 14, // #4766 money's printing door, its settings sheets as feature sheets, the messenger's money records behind a contract
   'workspace -> plan': 25,
   'workspace -> reservations': 9,
-  'workspace -> task_recorder': 9,
 };
 
 /// Imports from `lib/core` into a feature, per core area (the real

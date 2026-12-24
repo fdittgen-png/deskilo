@@ -10,6 +10,7 @@
 //   * anything else: a visible "the recorder cannot describe this" step,
 //     so an uninstrumented screen never passes for covered.
 
+import '../../../core/navigation/routes.dart';
 import '../domain/action_registry.dart';
 import '../domain/coverage_manifest.dart';
 
@@ -47,7 +48,7 @@ final class Unrecorded extends RouteTreatment {
 const String taskRecorderRoute = '/task-recorder';
 
 /// The task wizard: guides, recordings and tools in one place.
-const String taskWizardRoute = '/task-wizard';
+const String taskWizardRoute = Routes.taskWizard;
 
 /// #4057 — the task wizard as a page of the business whose sidebar opened it.
 const String businessTaskWizardRoute = '/business-task-wizard';
