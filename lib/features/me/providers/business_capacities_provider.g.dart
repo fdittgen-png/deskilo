@@ -56,4 +56,4 @@ final class BusinessCapacitiesProvider
 }
 
 String _$businessCapacitiesHash() =>
-    r'20d234f9359d45f15095fe41b1a5369a511f848b';
+    r'06ab7b0501f3cdc528031d28d519c7fd4ca73939';
