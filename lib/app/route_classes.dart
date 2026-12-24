@@ -427,6 +427,8 @@ const List<RouteRule> routeRules = [
     place: 'drawer-bi',
     measure: PageMeasure.work,
   ), // #1923
+  RouteRule('/bi/classes', RouteClass.workspace, place: 'drawer-bi', measure: PageMeasure.work),
+  RouteRule('/bi/passes', RouteClass.workspace, namesRole: true, place: 'drawer-bi', measure: PageMeasure.work),
   RouteRule('/bi/report/:id', RouteClass.workspace, place: 'drawer-bi', measure: PageMeasure.work), // #2580
   RouteRule('/members/client-records/disposal', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.reading),
   RouteRule('/members', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work), // #3618

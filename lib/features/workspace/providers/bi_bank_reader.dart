@@ -11,11 +11,13 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../domain/bi_query.dart';
 import '../domain/bi_result.dart';
 import '../domain/kpi_bank.dart';
+import 'bi_fresh_read.dart';
 import 'bi_providers.dart';
 import 'kpi_providers.dart';
 
-/// #5206 — one bank figure of [k]: the one account's, unknown with none
-/// or several (`several_accounts`), never their sum.
+/// #5206 — one bank figure of [k]: the sum of its one currency, unknown with no
+/// account, with several currencies, or with several accounts on a server
+/// that does not add them (`several_accounts`).
 BiMeasure bankMeasure(
   BankMovementsKpi k,
   String moduleId, {
@@ -32,7 +34,7 @@ BiMeasure bankMeasure(
     quality: {...quality, if (!unknown && figure == 0) KpiQuality.knownZero},
     reasons: [
       ...k.reasons,
-      if (k.accounts.length > 1) 'several_accounts',
+      if (k.accounts.length > 1 && k.sums.isEmpty) 'several_accounts',
       if (!currencyCompatible) 'currency_mix',
     ],
     detail: k,
@@ -41,7 +43,8 @@ BiMeasure bankMeasure(
 
 /// #5206 — one row per account when several share one currency; accounts
 /// in different currencies are named in the card's lines instead, each
-/// with its own currency.
+/// with its own currency. Where their sum leaves out the transfers between
+/// them, so does each row: the rows add up to the total.
 @visibleForTesting
 List<BiRow> bankRows(BankMovementsKpi k, String moduleId) {
   final currencies = {for (final a in k.accounts) a.currency};
@@ -51,7 +54,10 @@ List<BiRow> bankRows(BankMovementsKpi k, String moduleId) {
       BiRow(
         key: a.account,
         label: a.account,
-        current: BiMeasure(numerator: a.figure(moduleId), detail: k),
+        current: BiMeasure(
+          numerator: a.figure(moduleId, added: k.single?.ownTransfersLeftOut ?? false),
+          detail: k,
+        ),
       ),
   ];
 }
@@ -66,7 +72,8 @@ Future<BiResult> biBankResult(
 ) async {
   Future<BankMovementsKpi> watch(BiPeriod p) {
     final m = biMonths(p);
-    return ref.watch(bankMovementsProvider(workspaceId, m.from, m.to).future);
+    final read = bankMovementsProvider(workspaceId, m.from, m.to);
+    return biFreshRead(ref, read, read.future);
   }
 
   // Both watched before the first await (provider_watch_before_await).

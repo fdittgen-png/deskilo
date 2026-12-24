@@ -531,8 +531,10 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
 **Da sapere**
 
 - In un’attività senza luoghi la pagina inizia con **La sua attività**: **Fatturare a un cliente**, **Preventivi**, **Clienti**, **Fatture** e **Me**, ciascuno solo quando la sua funzione è attiva e il suo ruolo può usarla.
-- Vede solo le cifre che il Suo ruolo può leggere. Una cifra che non è stato possibile leggere mostra **Non disponibile**, mai zero.
-- **Iscrizioni attive** conta iscrizioni, non persone. **Crediti scaduti** esclude le fatture senza scadenza provata o in sospeso e le conta a parte. Sono cifre di oggi: non se ne conserva lo storico.
+- Vede solo le cifre che il Suo ruolo può leggere. Una cifra che non è stato possibile leggere lo dice e offre **Riprova**; una che lo spazio non può conoscere mostra **Non disponibile**. Nessuna delle due è mai zero.
+- **Iscrizioni attive** conta le persone attive con un piano superiore a 0 o un abbonamento dello studio in corso, ciascuna una volta; il numero di persone attive è indicato sotto. **Crediti scaduti** esclude le fatture senza scadenza provata o in sospeso e le conta a parte. Sono cifre di oggi: non se ne conserva lo storico.
+- **Entrate in banca** e **Uscite dalla banca** sommano i conti della stessa valuta. Con più conti, i giroconti tra i Suoi conti restano esclusi, e il riquadro lo dice. Due valute stanno su due righe e non si sommano mai. **Parziale** significa che per alcuni giorni manca l'estratto conto.
+- **Posti prenotati, prossimi 7 giorni** conta i posti occupati delle lezioni da oggi, senza le lezioni annullate e gli appuntamenti. **Carnet in scadenza** conta i carnet in corso a cui restano poche lezioni o pochi giorni; il riquadro dice quanti. Ciascuno apre il proprio elenco ed è presente solo se il Suo ruolo può aprire quell'elenco e la funzione è attiva.
 - **Personalizzi** richiede il diritto di leggere le cifre dello spazio e il designer dei report.
 - Il proprietario attiva la pagina come **Panoramica dello spazio** tra le funzioni. Disattivata, l'elenco delle attenzioni e la pagina di analisi restano come sono.
 

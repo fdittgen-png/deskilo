@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show WidgetRef;
 import 'package:meta/meta.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/data/retry.dart' show retryTransient;
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/time/clock.dart';
@@ -29,6 +30,7 @@ import '../domain/kpi_contract.dart';
 import 'bi_bank_reader.dart';
 import 'bi_cost_allocation_reader.dart';
 import 'bi_customer_reader.dart';
+import 'bi_fresh_read.dart';
 import 'bi_item_reader.dart';
 import 'bi_overview_reader.dart';
 import 'bi_purchase_reader.dart';
@@ -44,9 +46,9 @@ part 'bi_providers.g.dart';
 /// The most groups one module asks the server for at once.
 const biGroupBudget = 12;
 
-/// A refused context is final; the rest retries as the KPI reads do.
-Duration? biRetry(int retryCount, Object error) =>
-    error is BiRefused ? null : kpiRetry(retryCount, error);
+/// A module's result and its series are not retried as a whole: the reads under them are ([kpiRetry], [retryTransient]),
+/// and a retry here would ask each of those all over again.
+Duration? biRetry(int retryCount, Object error) => null;
 
 /// Module [moduleId], read under the reader's current rights.
 BiModule _readable(Ref ref, String moduleId) {
@@ -118,7 +120,9 @@ Future<BiResult> biModuleResult(
     ),
     'people.active_memberships_current' ||
     'sales.overdue_receivables' ||
-    'operations.pending_actions_current' => biOverviewResult(
+    'operations.pending_actions_current' ||
+    'sessions.places_booked_ahead' ||
+    'sessions.passes_ending' => biOverviewResult(
       ref,
       workspaceId,
       moduleId,
@@ -287,9 +291,9 @@ Future<List<BiBatchEntry>> _readSeries(
   int count,
   BiBatchRequest Function(String key, BiPeriod period) request,
 ) async {
-  final entries = await ref.watch(biBatchReaderProvider).read(workspaceId, [
-    for (var i = 0; i < count; i++) request('${count - 1 - i}', end.shift(-i)),
-  ]);
+  final batch = ref.watch(biBatchReaderProvider);
+  final asked = [for (var i = 0; i < count; i++) request('${count - 1 - i}', end.shift(-i))];
+  final entries = await retryTransient('bi_query_batch_v1', () => batch.read(workspaceId, asked));
   return entries.reversed.toList();
 }
 
@@ -320,7 +324,8 @@ Future<BiResult> _finance(
 ) async {
   Future<FinanceSummaryKpi> watch(BiPeriod p) {
     final m = biMonths(p);
-    return ref.watch(financeSummaryProvider(workspaceId, m.from, m.to).future);
+    final read = financeSummaryProvider(workspaceId, m.from, m.to);
+    return biFreshRead(ref, read, read.future);
   }
 
   // Both watched before the first await (provider_watch_before_await).
@@ -378,7 +383,7 @@ Future<BiResult> _capacity(
   final keys = <String?>[null, ...?levels?.map((l) => l.id)];
   // One read for the total, every group and the compared period: they come
   // from one snapshot, so the groups cannot contradict their total.
-  final entries = await batch.read(workspaceId, [
+  final asked = [
     for (final (pi, p) in periods.indexed)
       for (final (ki, k) in keys.indexed)
         BiBatchRequest.capacity(
@@ -387,7 +392,9 @@ Future<BiResult> _capacity(
           to: biInterval(p).to,
           levelId: k,
         ),
-  ]);
+  ];
+  // asked here without a provider of its own, so its retries are here too
+  final entries = await retryTransient('bi_query_batch_v1', () => batch.read(workspaceId, asked));
   final measures = [for (final e in entries) _seatOf(e)];
   BiMeasure at(int p, int k) => measures[p * keys.length + k];
   BiRow row(int k, String key, String? label) => BiRow(

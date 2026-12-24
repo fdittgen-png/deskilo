@@ -25,20 +25,16 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/house/house_prices.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
-import '../../../../core/settings/active_settings.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/attention.dart';
-import '../../domain/bi_analysis.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_overview_layout.dart';
 import '../../domain/bi_query.dart';
-import '../../domain/bi_result.dart';
 import '../../domain/bi_saved_view.dart';
 import '../../domain/business_entries.dart';
 import '../../domain/kpi_contract.dart';
@@ -50,9 +46,9 @@ import '../../providers/overview_new_actions.dart';
 import '../../providers/overview_today_cards.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/attention_lines.dart';
-import '../widgets/bi_comparison_label.dart';
 import '../widgets/bi_module_section.dart';
 import '../widgets/business_entries_card.dart';
+import '../widgets/overview_indicator_tile.dart';
 import '../widgets/overview_layout_editor.dart';
 import '../widgets/overview_new_menu.dart';
 import '../widgets/setup_resume_banner.dart';
@@ -328,7 +324,7 @@ class _Grouped extends StatelessWidget {
             minTileWidth: kpiTileMinWidth,
             children: [
               for (final m in inGroup)
-                _IndicatorTile(workspaceId: workspaceId, module: m),
+                OverviewIndicatorTile(workspaceId: workspaceId, module: m),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
@@ -357,7 +353,7 @@ class _Pinned extends StatelessWidget {
             minTileWidth: kpiTileMinWidth,
             children: [
               for (final m in modules)
-                _IndicatorTile(
+                OverviewIndicatorTile(
                   key: ValueKey('overview-pinned-${m.id}'),
                   workspaceId: workspaceId,
                   module: m,
@@ -402,99 +398,5 @@ class _SpacePending extends ConsumerWidget {
         style: Theme.of(context).textTheme.bodySmall,
       ),
     );
-  }
-}
-
-class _IndicatorTile extends ConsumerWidget {
-  const _IndicatorTile({
-    super.key,
-    required this.workspaceId,
-    required this.module,
-  });
-
-  final String workspaceId;
-  final BiModule module;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final locale = Localizations.localeOf(context).toString();
-    final view = biModuleViews[module.id]!;
-    final result = ref.watch(
-      biModuleResultProvider(workspaceId, module.id, const BiQueryContext()),
-    );
-    final value = switch (result) {
-      AsyncData(:final value)
-          when !value.total.current.quality.contains(KpiQuality.unavailable) =>
-        view.value(
-          value.total.current.value(module.aggregation),
-          locale,
-          value.currency,
-        ),
-      // #4414 kept: a tile's figure; the module's page shows the failure
-      AsyncData() || AsyncError() => l10n.overviewUnavailable,
-      _ => '…',
-    };
-    final trend = _trend(context, ref, result.value, view);
-    return KpiTile(
-      key: ValueKey('overview-tile-${module.id}'),
-      tapKey: ValueKey('overview-open-${module.id}'),
-      figureKey: ValueKey('overview-value-${module.id}'),
-      label: view.title(l10n),
-      figure: value,
-      note: l10n.overviewThisMonth,
-      trend: trend?.direction,
-      trendChange: trend?.words,
-      trendPoints: trend?.points ?? const [],
-      // #4924 -- the indicator chosen, asked as the tile asked it (this month):
-      // the page opens on that analysis, not on the whole dashboard.
-      onTap: () => context.push(
-        Uri(
-          path: Routes.bi,
-          queryParameters: const BiQueryContext().copyWith(cards: [module.id]).toQuery(),
-        ).toString(),
-      ),
-    );
-  }
-}
-
-/// #4935 -- how this month compares with the one before, read from the module's own series (the analytics page's, so
-/// one read serves both) and judged as its page judges it (biBasis): the arrow and the words, an estimate while the
-/// month runs; none for a month without a figure or a previous month unfinished or missing (a gap is never a zero). The
-/// finished periods draw the tile's line; a module that compares nothing has neither.
-extension on _IndicatorTile {
-  ({KpiTrendDirection? direction, String? words, List<num?> points})? _trend(
-      BuildContext context, WidgetRef ref, BiResult? result, BiModuleView view) {
-    if (result == null || !module.comparisons.contains(BiComparison.previousPeriod)) return null;
-    final grain = result.period.grain;
-    final length = biSeriesLength(grain, ref.watch(activeSettingsProvider));
-    final series = ref.watch(biModuleSeriesProvider(workspaceId, module.id, grain, result.period, length)).value;
-    if (series == null) return null;
-    final points = [for (final p in series.points) if (p.complete) p.value else null];
-    final interval = biInterval(result.period);
-    final compared = biChangeVsPrevious(
-      series,
-      from: interval.from,
-      to: interval.to,
-      now: ref.read(clockProvider).now(),
-      aggregation: module.aggregation,
-      dateBasis: kpiDefinitionOf(module.id)!.dateBasis,
-    );
-    if (compared == null) return (direction: null, words: null, points: points);
-    final l10n = context.l10n;
-    final locale = Localizations.localeOf(context).toString();
-    final words = biChangeLabel(
-      compared.change,
-      l10n,
-      locale,
-      format: (v) => view.value(v, locale, result.currency),
-    );
-    final direction = switch (directionOf(compared.change)) {
-      BiDirection.up => KpiTrendDirection.up,
-      BiDirection.down => KpiTrendDirection.down,
-      BiDirection.flat || BiDirection.unknown => KpiTrendDirection.flat,
-    };
-    final said = biComparisonLabel(words, l10n, provisional: compared.provisional);
-    return (direction: direction, words: said, points: points);
   }
 }

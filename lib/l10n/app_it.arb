@@ -2216,6 +2216,8 @@
       }
     }
   },
+  "biBankAccountsAdded": "{count, plural, one{{count} conto} other{{count} conti}}, giroconti propri esclusi",
+  "biBankAccountsAddedIn": "{amount}: {count, plural, one{{count} conto} other{{count} conti}}, giroconti propri esclusi",
   "biBankCoverage": "{account}: gli estratti coprono dal {first} al {last}.",
   "@biBankCoverage": {
     "description": "#5206 bank figures on the analytics page",
@@ -2235,7 +2237,7 @@
   "@biBankCoveragePartial": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankDateBasis": "Per giorno di contabilizzazione della banca, per conto nella propria valuta.",
+  "biBankDateBasis": "Datato al giorno di registrazione della banca. I conti della stessa valuta si sommano, due valute mai.",
   "@biBankDateBasis": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -2259,10 +2261,12 @@
   "@biBankOutflowsTitle": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankOwnTransferApart": "{amount} spostati tra conti propri, non contati qui.",
   "biBankOwnTransfers": "Un bonifico tra due conti propri dello spazio compare in entrambi.",
   "@biBankOwnTransfers": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankPartialSum": "Parziale: per alcuni giorni manca l'estratto conto",
   "biBankRecordedApart": "{amount} registrati come pagamento di un cliente la cui fattura è ancora da indicare, contati qui.",
   "@biBankRecordedApart": {
     "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
@@ -2281,7 +2285,7 @@
       }
     }
   },
-  "biBankSeveralAccounts": "Più conti: ciascuno è mostrato a sé. Conti e valute non vengono mai sommati.",
+  "biBankSeveralAccounts": "Più conti: ciascuno è mostrato a parte. Questo server non dice ancora quali righe sono giroconti tra loro, perciò non vengono sommati.",
   "@biBankSeveralAccounts": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -5702,6 +5706,11 @@
   "classTeacherConsent": "Offri i miei corsi a tutti gli account Deskilo",
   "classWeekly": "Ogni settimana da {day}",
   "classWorkspacePublic": "Consenti corsi pubblici per utenti registrati",
+  "classesAheadColClass": "Lezione",
+  "classesAheadColPlaces": "Posti occupati",
+  "classesAheadColStarts": "Inizio",
+  "classesAheadEmpty": "Nessuna lezione è prevista in questi giorni.",
+  "classesAheadTitle": "Lezioni dei prossimi giorni",
   "clientClassDates": "{count, plural, =0{Nessuna data in arrivo} one{{count} data in arrivo} other{{count} date in arrivo}}",
   "clientClassNoDates": "Questa lezione non ha date in arrivo.",
   "clientClassTaken": "Posti occupati: {taken} su {capacity}",
@@ -19763,6 +19772,10 @@
   },
   "overviewAllIndicators": "Tutti gli indicatori",
   "overviewAttentionAll": "{count, plural, one{Tutto ({count})} other{Tutto ({count})}}",
+  "overviewClassPlacesAhead": "Posti prenotati, {days, plural, one{prossimo {days} giorno} other{prossimi {days} giorni}}",
+  "overviewClassPlacesDefinition": "Le lezioni previste {days, plural, one{del prossimo {days} giorno} other{dei prossimi {days} giorni}}, oggi compreso: quanti dei loro posti sono occupati. Le lezioni annullate e gli appuntamenti non contano.",
+  "overviewClassPlacesOf": "{taken} su {places}",
+  "overviewClassPlacesTitle": "Posti prenotati nei prossimi giorni",
   "overviewCopiedAsReport": "Salvato come report «{name}».",
   "@overviewCopiedAsReport": {
     "description": "#2583 C2 overview layout",
@@ -19814,7 +19827,7 @@
   "@overviewLayoutSaved": {
     "description": "#2583 C2 overview layout"
   },
-  "overviewMembershipsDefinition": "Le iscrizioni dello spazio attive oggi, tutti i ruoli inclusi: iscrizioni, non persone distinte.",
+  "overviewMembershipsDefinition": "Le persone attive con un piano superiore a 0 o un abbonamento dello studio in corso, ciascuna contata una volta. Chi è in pausa o se n'è andato non conta, e nemmeno un abbonamento non ancora iniziato o terminato. Il numero di persone accanto comprende tutte quelle attive.",
   "overviewMoveEarlier": "Anticipi {title}",
   "@overviewMoveEarlier": {
     "description": "#2583 C2 overview layout",
@@ -19843,9 +19856,13 @@
   "overviewOverdueBasis": "{count, plural, one{1 fattura scaduta; {unknown} senza scadenza provata e {held} sospese, a parte} other{{count} fatture scadute; {unknown} senza scadenza provata e {held} sospese, a parte}}",
   "overviewOverdueDefinition": "Ciò che i membri devono ancora su fatture emesse oltre la scadenza provata, dopo note di credito, pagamenti parziali e perdite, secondo le regole di sollecito. Una fattura senza scadenza provata, o sospesa, è contata a parte e non rientra nell'importo.",
   "overviewOverdueTitle": "Crediti scaduti",
+  "overviewPassesEnding": "Carnet in scadenza",
+  "overviewPassesEndingDefinition": "I carnet in corso a cui restano poche lezioni o pochi giorni. Un carnet esaurito, scaduto, sospeso o non ancora iniziato non conta.",
+  "overviewPassesEndingRule": "Al massimo {sessions, plural, one{{sessions} lezione} other{{sessions} lezioni}} o {days, plural, one{{days} giorno} other{{days} giorni}} rimasti",
   "overviewPendingActions": "In attesa di una decisione",
   "overviewPendingActionsDefinition": "Le richieste che i validatori dello spazio non hanno ancora deciso e le persone che chiedono di entrare, oggi.",
   "overviewPendingInSpace": "{count, plural, one{1 richiesta attende una decisione nello spazio.} other{{count} richieste attendono una decisione nello spazio.}}",
+  "overviewPeople": "{count, plural, one{{count} persona} other{{count} persone}}",
   "overviewPinned": "I Suoi riquadri fissati",
   "@overviewPinned": {
     "description": "#2583 C2 overview layout"
@@ -19857,6 +19874,7 @@
   "overviewPlacesPlan": "Pianta",
   "overviewPlacesRooms": "Sale riunioni",
   "overviewPlacesSeats": "Posti",
+  "overviewReadFailed": "Lettura non riuscita",
   "overviewThisMonth": "Questo mese",
   "overviewTilePosition": "{title}, riquadro {position} di {count}",
   "@overviewTilePosition": {
@@ -19934,6 +19952,12 @@
   "partyLinkShareHours": "Condividere le lezioni tenute e le loro ore con {business}",
   "partyLinkTitle": "La sua attività",
   "partyLinksAskedTitle": "Insegnanti e fornitori",
+  "passesEndingClassesLeft": "{count, plural, one{{count} lezione rimasta} other{{count} lezioni rimaste}}",
+  "passesEndingColLeft": "Rimane",
+  "passesEndingColPass": "Carnet",
+  "passesEndingEmpty": "Nessun carnet scade a breve.",
+  "passesEndingNoLastDay": "Nessun ultimo giorno",
+  "passesEndingNotCounted": "Non contato in lezioni",
   "payBackAccountUnconfirmed": "Non è stato inviato nulla: non è stato possibile confermare l’account che ha aperto questo modulo. Chiuda il modulo e lo apra di nuovo.",
   "payBackAction": "Rimborsare",
   "payBackAmount": "Importo",

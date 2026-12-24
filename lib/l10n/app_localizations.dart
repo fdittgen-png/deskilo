@@ -7200,6 +7200,18 @@ abstract class AppLocalizations {
   /// **'{account}: {amount}'**
   String biBankAccountFigure(String account, String amount);
 
+  /// The accounts of one currency added on a bank figure
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} account} other{{count} accounts}}, own transfers left out'**
+  String biBankAccountsAdded(int count);
+
+  /// The accounts of one currency added on a bank figure; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}: {count, plural, one{{count} account} other{{count} accounts}}, own transfers left out'**
+  String biBankAccountsAddedIn(String amount, int count);
+
   /// #5206 bank figures on the analytics page
   ///
   /// In en, this message translates to:
@@ -7215,7 +7227,7 @@ abstract class AppLocalizations {
   /// #5206 bank figures on the analytics page
   ///
   /// In en, this message translates to:
-  /// **'Dated by the bank\'s booking day, per account in its own currency.'**
+  /// **'Dated by the bank\'s booking day. The accounts of one currency are added, two currencies never.'**
   String get biBankDateBasis;
 
   /// #5206 bank figures on the analytics page
@@ -7248,11 +7260,23 @@ abstract class AppLocalizations {
   /// **'Out of the bank'**
   String get biBankOutflowsTitle;
 
+  /// What went between own accounts, left out of the figure; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} moved between own accounts, not counted here.'**
+  String biBankOwnTransferApart(String amount);
+
   /// #5206 bank figures on the analytics page
   ///
   /// In en, this message translates to:
   /// **'A transfer between two of the space\'s own accounts appears in both.'**
   String get biBankOwnTransfers;
+
+  /// The accounts of one currency added on a bank figure
+  ///
+  /// In en, this message translates to:
+  /// **'Partial: some days have no statement'**
+  String get biBankPartialSum;
 
   /// #5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)
   ///
@@ -7269,7 +7293,7 @@ abstract class AppLocalizations {
   /// #5206 bank figures on the analytics page
   ///
   /// In en, this message translates to:
-  /// **'Several accounts: each is shown on its own. Accounts and currencies are never added together.'**
+  /// **'Several accounts: each is shown on its own. This server does not yet say which lines are transfers between them, so they are not added.'**
   String get biBankSeveralAccounts;
 
   /// #5206 bank figures on the analytics page
@@ -16141,6 +16165,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow public classes for registered users'**
   String get classWorkspacePublic;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get classesAheadColClass;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Places taken'**
+  String get classesAheadColPlaces;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get classesAheadColStarts;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'No class is scheduled in these days.'**
+  String get classesAheadEmpty;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Classes of the coming days'**
+  String get classesAheadTitle;
 
   /// booking for a client: how many coming dates a class has
   ///
@@ -55633,6 +55687,30 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{All ({count})} other{All ({count})}}'**
   String overviewAttentionAll(int count);
 
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Places booked, {days, plural, one{next {days} day} other{next {days} days}}'**
+  String overviewClassPlacesAhead(int days);
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'The scheduled classes of {days, plural, one{the next {days} day} other{the next {days} days}}, today included: how many of their places are taken. Cancelled classes and appointments do not count.'**
+  String overviewClassPlacesDefinition(int days);
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'{taken} of {places}'**
+  String overviewClassPlacesOf(String taken, String places);
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Places booked in the coming days'**
+  String get overviewClassPlacesTitle;
+
   /// #2583 C2 overview layout
   ///
   /// In en, this message translates to:
@@ -55732,7 +55810,7 @@ abstract class AppLocalizations {
   /// #2583 the overview's own figures
   ///
   /// In en, this message translates to:
-  /// **'The memberships of the space that are active today, each role included: memberships, not distinct people.'**
+  /// **'The active people with a plan above 0 or a running membership of the studio, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.'**
   String get overviewMembershipsDefinition;
 
   /// #2583 C2 overview layout
@@ -55789,6 +55867,24 @@ abstract class AppLocalizations {
   /// **'Overdue receivables'**
   String get overviewOverdueTitle;
 
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Passes ending soon'**
+  String get overviewPassesEnding;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'The running passes with few classes or few days left. A pass that is used up, over, frozen or not yet begun does not count.'**
+  String get overviewPassesEndingDefinition;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'At most {sessions, plural, one{{sessions} class} other{{sessions} classes}} or {days, plural, one{{days} day} other{{days} days}} left'**
+  String overviewPassesEndingRule(int sessions, int days);
+
   /// #2580 overview figure: what waits on a decision of the space now
   ///
   /// In en, this message translates to:
@@ -55806,6 +55902,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}'**
   String overviewPendingInSpace(int count);
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} person} other{{count} people}}'**
+  String overviewPeople(int count);
 
   /// #2583 C2 overview layout
   ///
@@ -55854,6 +55956,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Seats'**
   String get overviewPlacesSeats;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be read'**
+  String get overviewReadFailed;
 
   /// #2583 the workspace overview
   ///
@@ -56040,6 +56148,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Teachers and suppliers'**
   String get partyLinksAskedTitle;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class left} other{{count} classes left}}'**
+  String passesEndingClassesLeft(int count);
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get passesEndingColLeft;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get passesEndingColPass;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'No pass ends soon.'**
+  String get passesEndingEmpty;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'No last day'**
+  String get passesEndingNoLastDay;
+
+  /// The figures on memberships, places and passes, and the lists behind them
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted in classes'**
+  String get passesEndingNotCounted;
 
   /// In the form of a credit note or of paying it back, when another account is signed in or the session is being read
   ///

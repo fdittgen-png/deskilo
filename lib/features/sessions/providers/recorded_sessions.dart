@@ -10,6 +10,7 @@ import '../domain/client_booking.dart';
 import '../domain/my_sessions.dart';
 import '../domain/practitioner_engagements.dart';
 import '../domain/roster_payment.dart';
+import '../domain/session_analysis_lists.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_clients.dart';
 import '../domain/session_desk_customers.dart';
@@ -316,6 +317,23 @@ SessionRoster recordingRoster(SessionRoster r, PractitionerKeys keys) => Session
 /// A client found by name, invented as in the lists of members.
 SessionClient recordingClient(SessionClient c) =>
     SessionClient(memberId: c.memberId, name: recordingName(c.memberId, c.name), lastWithMe: c.lastWithMe);
+
+/// The passes that end soon, their holders invented as in the lists of members.
+PassesEnding recordingPassesEnding(PassesEnding read) => PassesEnding(
+  maxSessions: read.maxSessions,
+  maxDays: read.maxDays,
+  passes: [
+    for (final p in read.passes)
+      PassEnding(
+        entitlementId: p.entitlementId,
+        memberId: p.memberId,
+        name: recordingName(p.memberId, p.name),
+        pass: p.pass,
+        sessionsLeft: p.sessionsLeft,
+        validUntil: p.validUntil,
+      ),
+  ],
+);
 
 /// The desk's customers, invented as in the lists of members.
 DeskCustomers recordingDeskCustomers(DeskCustomers read) => DeskCustomers(
