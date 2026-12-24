@@ -132,6 +132,3 @@ class SetupQuestionGroup extends ConsumerWidget {
     );
   }
 }
-
-/// #4418 -- the groups the setup questions unfold in.
-enum SetupQuestionArea { bookings, money, operations }

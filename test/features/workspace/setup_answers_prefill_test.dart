@@ -6,6 +6,7 @@
 // answer: it keeps the safe level and says which processes stay there.
 import 'package:deskilo/features/workspace/domain/setup_level_change.dart';
 import 'package:deskilo/features/workspace/domain/setup_levels.dart';
+import 'package:deskilo/features/workspace/domain/setup_opening.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_levels_screen.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +41,7 @@ Future<void> _pump(WidgetTester tester, Map<String, dynamic> flags) async {
   await tester.pumpAndSettle();
   for (final (key, child) in [
     ('setup-questions-money', 'setup-question-issue_invoices'),
-    ('setup-questions-operations', 'setup-question-door_tablet'),
+    ('setup-questions-operations', 'setup-question-keep_books'),
     ('setup-choices-advanced', 'setup-level-bookings'),
   ]) {
     if (find.byKey(ValueKey(child)).evaluate().isEmpty) {
@@ -92,29 +93,39 @@ void main() {
     );
   });
 
-  test('the answers a vector of levels stands for', () {
-    final answers = setupAnswersFromLevels({
-      SetupProcess.bookings: 'resources',
-      SetupProcess.community: 'organised',
-      SetupProcess.money: 'invoices',
-      SetupProcess.payments: 'off',
-      SetupProcess.tax: 'vat',
-      SetupProcess.purchases: 'none',
-      SetupProcess.presentation: 'basic',
-    });
-    expect(
-      {
-        for (final q in setupQuestions)
-          if (answers[q]) q,
+  test('the questions open with what the features say, half a level included', () {
+    final opening = setupOpeningOf(
+      saved: null,
+      stored: {
+        WorkspaceFeature.invoicing,
+        WorkspaceFeature.placeBooking,
+        WorkspaceFeature.meetingRooms,
+        WorkspaceFeature.customRoles,
       },
-      {
-        'members_owe_money',
-        'issue_invoices',
-        'vat_registered',
-        'several_rooms_or_sites',
-        'organised',
-      },
+      kinds: null,
     );
+    expect(opening.answers, const SetupAnswers({'issue_invoices', 'books_places', 'several_rooms_or_sites', 'organised'}));
+  });
+
+  testWidgets('a business that sends invoices with half of the level on opens with yes, and nothing to apply', (
+    tester,
+  ) async {
+    final flags = {'moneyTab': true, 'invoicing': true};
+    expect(
+      currentSetupLevels(resolveEnabledFeatures(flags))[SetupProcess.money],
+      isNot('invoices'),
+      reason: 'the level itself is not reached',
+    );
+    await _pump(tester, flags);
+    expect(_on(tester, 'issue_invoices'), isTrue);
+    expect(find.text('Nothing changes: the space already does this.'), findsOneWidget);
+    // no and yes again says what the page opened with: still nothing to change
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byKey(const ValueKey('setup-question-issue_invoices')));
+      await tester.pumpAndSettle();
+    }
+    expect(_on(tester, 'issue_invoices'), isTrue);
+    expect(find.text('Nothing changes: the space already does this.'), findsOneWidget);
   });
 
   testWidgets('a configured space opens with its questions answered', (
@@ -129,7 +140,7 @@ void main() {
       }),
     );
     expect(_on(tester, 'issue_invoices'), isTrue);
-    expect(_on(tester, 'vat_registered'), isTrue);
+    expect(_on(tester, 'vat_registered'), isFalse, reason: 'a feature is no registration: only the regime says it');
     expect(_on(tester, 'several_rooms_or_sites'), isTrue);
     expect(_on(tester, 'keep_books'), isFalse);
     expect(_on(tester, 'pay_online'), isFalse);

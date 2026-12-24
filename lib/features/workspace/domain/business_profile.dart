@@ -7,6 +7,7 @@ import 'package:meta/meta.dart';
 
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/settings/settings.dart';
+import 'known_business_kind.dart';
 
 /// The setting holding the primary kind.
 const String businessKindKey = 'business.kind';
@@ -82,4 +83,12 @@ class BusinessProfile {
 
   /// Whether the business is, among other things, of [code].
   bool isA(String code) => kinds.contains(code);
+}
+
+/// The kinds the business itself said it is, the further ones included; null while it never said one, so its settings
+/// still hold the kind every new business starts from, or when it named one this app does not know yet.
+Set<KnownBusinessKind>? saidBusinessKinds(SettingsSet? settings) {
+  if (settings == null || settings.origins[businessKindKey] != SettingOrigin.workspace) return null;
+  final kinds = BusinessProfile.fromSettings(settings).kinds.map(KnownBusinessKind.fromCode).toSet();
+  return kinds.contains(null) ? null : kinds.nonNulls.toSet();
 }

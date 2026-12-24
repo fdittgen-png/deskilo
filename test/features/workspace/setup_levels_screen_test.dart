@@ -36,7 +36,7 @@ Future<FakeWorkspaceRepository> _pump(WidgetTester tester, {Map<String, bool> fl
   await tester.pumpAndSettle();
   for (final (key, child) in [
     ('setup-questions-money', 'setup-question-issue_invoices'),
-    ('setup-questions-operations', 'setup-question-door_tablet'),
+    ('setup-questions-operations', 'setup-question-keep_books'),
     ('setup-choices-advanced', 'setup-level-bookings'),
   ]) {
     if (find.byKey(ValueKey(child)).evaluate().isEmpty) {
@@ -214,11 +214,9 @@ void main() {
     tester,
   ) async {
     await _pump(tester);
-    await tester.tap(
-      find.byKey(const ValueKey('setup-question-issue_invoices')),
-    );
+    await tester.tap(find.byKey(const ValueKey('setup-question-keep_books')));
     await tester.pumpAndSettle();
-    expect(find.text('Because you issue invoices'), findsOneWidget);
+    expect(find.text('Because you keep accounting books'), findsOneWidget);
   });
 
   // #3283 — a save that cannot land says why and writes nothing; Apply

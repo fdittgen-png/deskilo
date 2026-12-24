@@ -26,6 +26,7 @@ export 'setup_level.dart';
 export 'setup_presets.dart';
 export 'setup_process.dart';
 // The plain questions and the rules that turn them into levels.
+export 'setup_question.dart';
 export 'setup_recommendation.dart';
 
 /// The rules of the app's own level table (`SetupLevelRules(setupLevels)`; tests read a level's rank there).

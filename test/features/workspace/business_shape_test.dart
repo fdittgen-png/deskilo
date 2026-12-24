@@ -5,7 +5,7 @@
 // them off does; the setup questions word themselves from the same value.
 import 'package:deskilo/features/workspace/domain/business_profile.dart';
 import 'package:deskilo/features/workspace/domain/business_shape.dart';
-import 'package:deskilo/features/workspace/domain/setup_recommendation.dart';
+import 'package:deskilo/features/workspace/domain/setup_question.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/setup_question_group.dart';
 import 'package:deskilo/features/workspace/providers/business_kind_providers.dart';

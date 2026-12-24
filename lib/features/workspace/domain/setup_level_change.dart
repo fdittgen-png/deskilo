@@ -167,17 +167,23 @@ class SetupLevelChange {
 }
 
 /// The change from [current] to [chosen], given the RAW stored [stored]
-/// features: only processes whose level differs take part.
+/// features: only processes whose level differs take part, and the [lowered]
+/// ones, which the owner just said no to. A business with half a level on
+/// stands at the level below it, so for it a no would otherwise change nothing
+/// and leave that half on.
 SetupLevelChange planSetupLevels({
   required Set<WorkspaceFeature> stored,
   required SetupLevelVector current,
   required SetupLevelVector chosen,
   String? country,
   Map<String, bool> additions = const {},
+  Set<SetupProcess> lowered = const {},
 }) {
   final changed = {
     for (final MapEntry(key: process, value: level) in chosen.entries)
-      if (current[process] != level) process,
+      if (current[process] != level ||
+          (lowered.contains(process) && setupFeatureDelta({process: level}).off.any(stored.contains)))
+        process,
   };
   final delta = setupFeatureDelta({for (final p in changed) p: chosen[p]!});
   final (:asked, :conflicts) = _additionsInto(

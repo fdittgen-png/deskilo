@@ -26,6 +26,8 @@ class HeldSetupChoices {
     required this.chosen,
     required this.unknown,
     this.additions = const {},
+    this.touched = const {},
+    this.everything = false,
   });
 
   final String userId;
@@ -41,6 +43,12 @@ class HeldSetupChoices {
 
   /// The questions left at "not sure yet".
   final Set<String> unknown;
+
+  /// The questions the owner answered since the page opened.
+  final Set<String> touched;
+
+  /// Whether the owner went back to the recommendation for every process.
+  final bool everything;
 
   /// #3704 -- the additions switched by hand or by a quick start.
   final Map<String, bool> additions;

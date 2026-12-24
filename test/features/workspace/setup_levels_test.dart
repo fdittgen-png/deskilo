@@ -11,6 +11,8 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_process.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/setup_answer_combinations.dart';
+
 void main() {
   final homes = <WorkspaceFeature, List<String>>{};
   for (final MapEntry(key: process, value: levels) in setupLevels.entries) {
@@ -116,19 +118,14 @@ void main() {
   });
 
   test('every answer the owner can give yields a vector without a gap', () {
-    // Twelve questions: 4096 answers.
-    expect(setupQuestions, hasLength(12));
-    for (var bits = 0; bits < 1 << setupQuestions.length; bits++) {
-      final answers = SetupAnswers.fromJson({
-        for (final (i, q) in setupQuestions.indexed) q: bits & (1 << i) != 0,
-      });
+    for (final answers in everySetupAnswers()) {
       final recommended = recommendSetupLevels(answers);
       expect(recommended.keys.toSet(), SetupProcess.values.toSet());
       final vector = {
         for (final MapEntry(:key, :value) in recommended.entries)
           key: value.level,
       };
-      expect(setupVectorGaps(vector), isEmpty, reason: '$bits');
+      expect(setupVectorGaps(vector), isEmpty, reason: '$answers');
       expect(
         vector.entries.every((e) => const SetupLevelRules(setupLevels).rank(e.key, e.value) >= 0),
         isTrue,
