@@ -13,12 +13,19 @@ AS $function$
   select d.id, d.created_datetime, d.revision, rule.may_approve, not maker.is_maker or alone.any_amount, totals.gross_cents
     from alone
     cross join public.purchase_documents d
+    join public.workspaces w on w.id = d.workspace_id
+    left join public.document_exchange_rates x
+      on x.workspace_id = d.workspace_id and x.document_kind = 'purchase' and x.document_id = d.id
+     and x.currency = d.currency and x.functional_currency = w.currency_code
     cross join lateral (select coalesce(sum(l.gross_cents), 0)::bigint as gross_cents
                           from public.purchase_lines l where l.purchase_id = d.id) totals
     cross join lateral (select coalesce(d.submitter_member_id = p_member_id, false)
                                or coalesce(d.submitted_by_member_id = p_member_id, false) as is_maker) maker
     cross join lateral (select case when not maker.is_maker or alone.any_amount then true
+                                    when d.currency <> w.currency_code and x.rate is null then false
                                     else public.may_decide_own(p_workspace_id, 'approveExpenses', p_member_id,
-                                                               totals.gross_cents) is not null end as may_approve) rule
+                                      case when d.currency = w.currency_code then totals.gross_cents
+                                           else public.money_at_rate(totals.gross_cents, d.currency, w.currency_code, x.rate)
+                                      end) is not null end as may_approve) rule
    where d.workspace_id = p_workspace_id and d.kind = 'bill' and d.state = 'pending' and rule.may_approve
 $function$

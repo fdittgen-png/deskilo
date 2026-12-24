@@ -25,7 +25,9 @@ insert into public.purchase_documents (id,workspace_id,kind,state,currency,suppl
 insert into public.purchase_lines (workspace_id,purchase_id,line_no,gross_cents)
 select '00000000-0000-4000-8000-0000000036a3',id,1,50 from public.purchase_documents where id in ('00000000-0000-4000-8000-0000000036b1','00000000-0000-4000-8000-0000000036b2','00000000-0000-4000-8000-0000000036b3','00000000-0000-4000-8000-0000000036b4');
 insert into public.document_exchange_rates (workspace_id,document_kind,document_id,currency,functional_currency,rate,rate_date,source)
-values ('00000000-0000-4000-8000-0000000036a3','purchase','00000000-0000-4000-8000-0000000036b1','CHF','EUR',1.0456789012,'2026-11-02','bank');
+values ('00000000-0000-4000-8000-0000000036a3','purchase','00000000-0000-4000-8000-0000000036b1','CHF','EUR',1.0456789012,'2026-11-02','bank'),
+-- 0.50 CHF at 0.95 are 0.48 EUR: below the limit of 1 EUR set further down
+('00000000-0000-4000-8000-0000000036a3','purchase','00000000-0000-4000-8000-0000000036b4','CHF','EUR',0.95,'2026-11-02','bank');
 update public.purchase_documents set state='pending' where id in ('00000000-0000-4000-8000-0000000036b1','00000000-0000-4000-8000-0000000036b2','00000000-0000-4000-8000-0000000036b3','00000000-0000-4000-8000-0000000036b4');
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000000036a2","role":"authenticated"}',true);
 set local role authenticated;
@@ -70,7 +72,7 @@ reset role;
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000000036a2","role":"authenticated"}',true);
 insert into public.setting_values (scope,workspace_id,key,value) values ('workspace','00000000-0000-4000-8000-0000000036a3','purchase.single_approval_below_units','1');
 set local role authenticated;
-select is(public.purchase_approval_detail_v1('00000000-0000-4000-8000-0000000036a3','00000000-0000-4000-8000-0000000036b4')#>>'{fx,status}','missing','own approval below threshold remains eligible');
+select is(public.purchase_approval_detail_v1('00000000-0000-4000-8000-0000000036a3','00000000-0000-4000-8000-0000000036b4')#>>'{fx,status}','recorded','own approval below threshold remains eligible');
 reset role;
 update public.purchase_documents set state='rejected' where id='00000000-0000-4000-8000-0000000036b2';
 set local role authenticated;

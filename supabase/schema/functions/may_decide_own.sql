@@ -6,8 +6,6 @@ CREATE OR REPLACE FUNCTION public.may_decide_own(p_workspace_id uuid, p_permissi
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-declare
-  v_currency text;
 begin
   if public.mcp_is_delegated()
      or not exists (select 1 from public.members m
@@ -19,10 +17,9 @@ begin
   if not exists (select 1 from public.decision_holders(p_workspace_id, p_permission, p_member_id, p_also)) then
     return 'sole';
   end if;
-  select w.currency_code into v_currency from public.workspaces w where w.id = p_workspace_id;
-  -- no rate is read here, so an amount in another currency says nothing about the limit
-  if coalesce(p_currency, v_currency) = v_currency
-     and p_gross_minor < public.purchase_own_limit_units(p_workspace_id) * power(10, public.currency_minor_digits(v_currency))::bigint then
+  -- an amount said to be in another currency was not converted, so it is not compared
+  if (p_currency is null or p_currency = (select w.currency_code from public.workspaces w where w.id = p_workspace_id))
+     and p_gross_minor < public.workspace_limit_minor(p_workspace_id, 'purchase.single_approval_below_units') then
     return 'limit';
   end if;
   -- somebody else would decide it live; where one only ever practised, the owner takes that second decision too

@@ -45,7 +45,7 @@ begin
   select * into d from public.purchase_documents where id = o.purchase_id and workspace_id = p_workspace_id;
   if d.submitter_member_id = v_me or d.submitted_by_member_id = v_me then
     select coalesce(sum(l.gross_cents), 0)::bigint into v_gross from public.purchase_lines l where l.purchase_id = d.id;
-    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_gross, d.currency);
+    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, public.purchase_amount_functional(d.id, v_gross));
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
         'another person releases a bill you submitted');

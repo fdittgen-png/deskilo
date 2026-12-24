@@ -311,12 +311,12 @@ select pg_temp.setting('purchase.single_approval_below_units', 1000);
 select is(pg_temp.measured(pg_temp.pay(1000)), 'done, DKX11, done', 'a claim: below the amount, foreign with the same number, foreign and alone');
 select is(pg_temp.measured(pg_temp.reverse(current_setting('t.p')::jsonb ->> 'allocation_id')), 'done, DKX11, done', 'the reversal of its payment');
 select is(pg_temp.measured(pg_temp.offset_by('t.i9')), 'done, DKX11, done', 'its offset');
--- a foreign document is approved only with its rate, which is not what this case is about
+-- a foreign document with its rate is compared at it: 7.00 at 1.1 are 7.70 dollars, below the 1,000 of the business
 select pg_temp.business_in('USD');
 select public.purchase_exchange_rate_write(pg_temp.ws(), current_setting('t.c3')::uuid, pg_temp.me(), jsonb_build_object('rate', '1.1', 'rate_date', '2026-05-01',
   'source', (select code from public.exchange_rate_sources where active order by sort_order limit 1)));
 select pg_temp.business_in('EUR');
-select is(pg_temp.measured(pg_temp.apply(current_setting('t.c3'))), 'done, DKX11, done', 'a credit note');
+select is(pg_temp.measured(pg_temp.apply(current_setting('t.c3'))), 'done, done, done', 'a credit note, which has a rate');
 select is(pg_temp.measured(pg_temp.pay_bill(current_setting('t.o1'), 1000)), 'DKX11, DKX11, done',
   'the payment the business wants another person to record: no amount lifts it, being alone does');
 select pg_temp.second('co-owner');
@@ -325,7 +325,7 @@ select pg_temp.business_in('USD');
 select is(pg_temp.own(current_setting('t.claim')), '{"rule": null, "offset_rule": null, "who": ["Marc"], "more": 0}'::jsonb, 'and in another currency that it waits');
 select is((select jsonb_build_object('rule', s -> 'rule', 'may_set_limit', s -> 'may_set_limit')
              from pg_temp.as_user('a1', format('select public.purchase_decision_state_v1(%L, %L)', pg_temp.ws(), current_setting('t.c3'))) s),
-  '{"rule": null, "may_set_limit": false}'::jsonb, 'nor does the page of a foreign credit note offer to change an amount that would not help');
+  '{"rule": "limit", "may_set_limit": true}'::jsonb, 'while the page of the foreign credit note with a rate says that the amount allows it');
 select pg_temp.business_in('EUR');
 select pg_temp.hold(current_setting('t.o1'));
 select is(pg_temp.measured(pg_temp.release(current_setting('t.o1'))), 'done, DKX11, done', 'the release of a held bill');

@@ -45,7 +45,8 @@ begin
   if o.creditor_member_id = v_me then
     -- the amount compared is the whole claim, so that a payment in parts is judged as one; an offset also settles an
     -- invoice, so only a person who holds both rights could do it instead
-    v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents, o.currency, 'issueInvoices');
+    v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me,
+      public.purchase_amount_functional(o.purchase_id, o.amount_cents), p_also => 'issueInvoices');
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'recordOutgoingPayments', v_me,
         'another person must offset your own claim', p_also => 'issueInvoices');

@@ -79,7 +79,8 @@ do $s$ begin
   insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.w(), 'purchase.single_approval_below_units', '100');
 end $s$;
 select is(pg_temp.reads('F-1') #>> '{credit_note_rule,below_cents}', '10000', 'below the limit of the business one applies one''s own');
-select is(pg_temp.reads('F-CHF') #>> '{credit_note_rule,below_cents}', '0', 'the limit says nothing about another currency');
+-- at 1.05: 95.23 CHF are 99.9915 EUR, rounded 99.99 and below; 95.24 CHF are 100.002 EUR, rounded 100.00 and not below
+select is(pg_temp.reads('F-CHF') #>> '{credit_note_rule,below_cents}', '9524', 'in another currency the limit counts at the rate of the bill');
 do $s$ begin
   update public.workspaces set role_permissions = '{"member": ["managePurchases"]}' where id = pg_temp.w();
   perform pg_temp.me(2);
