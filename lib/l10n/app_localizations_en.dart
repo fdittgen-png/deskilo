@@ -21204,6 +21204,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Deliver goods';
 
   @override
+  String get goodsDeliverToday => 'Today';
+
+  @override
+  String goodsDeliverTodayFrom(String place) {
+    return 'Today · from $place';
+  }
+
+  @override
+  String get goodsDeliveredTitle => 'Delivered';
+
+  @override
   String get goodsDeliveriesTitle => 'Deliveries';
 
   @override
@@ -34408,6 +34419,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderConfirm => 'Confirm the order';
 
   @override
+  String orderConfirmRevision(String revision) {
+    return 'Confirm revision $revision';
+  }
+
+  @override
   String get orderContactEmail => 'Contact\'s e-mail';
 
   @override
@@ -34462,6 +34478,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String orderCurrencyLine(String currency) {
     return 'Currency: $currency';
+  }
+
+  @override
+  String orderDeliverLeft(String left, String ordered) {
+    return 'Deliver · $left of $ordered left';
+  }
+
+  @override
+  String orderDeliverLinesLeft(String left, String ordered) {
+    return 'Deliver · $left of $ordered lines left';
   }
 
   @override
@@ -34821,6 +34847,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orderStale =>
       'This draft changed since you opened it. Open it again to see the current one.';
+
+  @override
+  String get orderStandAllDelivered => 'Delivered';
+
+  @override
+  String orderStandDelivered(String delivered, String ordered) {
+    return '$delivered of $ordered delivered';
+  }
+
+  @override
+  String get orderStandDone => 'Done';
+
+  @override
+  String orderStandLinesDelivered(String delivered, String ordered) {
+    return '$delivered of $ordered lines delivered';
+  }
+
+  @override
+  String get orderStandNotInvoiced => 'not invoiced';
+
+  @override
+  String get orderStandNotInvoicedAlone => 'Not invoiced';
+
+  @override
+  String orderStandToPay(String number, String amount) {
+    return '$number, $amount to pay';
+  }
 
   @override
   String get orderStateRefused =>
@@ -40776,6 +40829,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String quoteDecisionNote(String note) {
+    return 'Note: $note';
+  }
+
+  @override
   String get quoteDiscardDraft => 'Discard the draft';
 
   @override
@@ -40907,6 +40965,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quoteSend => 'Send';
+
+  @override
+  String quoteSendRevision(String revision) {
+    return 'Send revision $revision';
+  }
 
   @override
   String get quoteSendSavedBody => 'It goes out with these lines:';
@@ -45658,6 +45721,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sageTaxCode => 'VAT code (T1 / T0 / T9)';
+
+  @override
+  String salesAmendedOrder(String draft, String current) {
+    return 'Revision $draft · draft, not confirmed. Revision $current is in force.';
+  }
+
+  @override
+  String salesAmendedQuote(String draft, String current) {
+    return 'Revision $draft · draft, not sent. The customer has revision $current.';
+  }
+
+  @override
+  String get salesAtOnce => 'Deliver all and invoice';
+
+  @override
+  String salesAtOnceConfirmMissing(String why) {
+    return 'The order is made, but not confirmed. $why';
+  }
+
+  @override
+  String salesAtOnceDeliveryMissing(String why) {
+    return 'The order is confirmed, the delivery is missing. $why';
+  }
+
+  @override
+  String get salesAtOnceDifferent => 'Something is different';
+
+  @override
+  String salesAtOnceDiffers(String now, String said) {
+    return 'The invoice would come to $now, not to $said as said before. The order and the delivery stand, nothing is invoiced yet: check the invoice before you issue it.';
+  }
+
+  @override
+  String get salesAtOnceDone => 'Delivered and invoiced.';
+
+  @override
+  String salesAtOnceInvoiceMissing(String why) {
+    return 'The order and the delivery stand, the invoice is missing. $why';
+  }
+
+  @override
+  String get salesAtOnceLater =>
+      'Goods are wanted on a later day: confirm and deliver the order from its page.';
+
+  @override
+  String salesAtOnceOfOrder(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lines',
+      one: '$lines line',
+    );
+    return 'Delivery of $_temp0 today from $place, invoice $total';
+  }
+
+  @override
+  String salesAtOnceOfQuote(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lines',
+      one: '$lines line',
+    );
+    return 'Order, delivery of $_temp0 today from $place, invoice $total';
+  }
+
+  @override
+  String salesAtOnceOrderMissing(String why) {
+    return 'The order was not made. $why';
+  }
+
+  @override
+  String salesAtOnceWithVat(String amount) {
+    return '$amount incl. VAT';
+  }
+
+  @override
+  String get salesGoOnEditing => 'Go on editing';
+
+  @override
+  String salesLinesStillToDeliver(String left, String ordered) {
+    return '$left of $ordered lines still to deliver';
+  }
+
+  @override
+  String salesNextStepByOthers(String step) {
+    return 'Next step: “$step”. Someone who may issue invoices can do it.';
+  }
+
+  @override
+  String salesRevisionInDraft(String revision) {
+    return 'Revision $revision in draft';
+  }
+
+  @override
+  String salesRevisionTotal(String revision, String total) {
+    return 'Revision $revision: $total incl. VAT';
+  }
+
+  @override
+  String salesRevisionTotalPlain(String revision, String total) {
+    return 'Revision $revision: $total';
+  }
+
+  @override
+  String salesStillToDeliver(String left, String ordered) {
+    return '$left of $ordered still to deliver';
+  }
 
   @override
   String get salesTaxWorksheetCsv => 'Sales tax worksheet (CSV)';

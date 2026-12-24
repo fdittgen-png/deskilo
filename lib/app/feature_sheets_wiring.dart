@@ -75,12 +75,15 @@ import '../features/workspace/providers/setting_services_provider.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'billing_place_tariffs.dart';
 import 'credit_note_switch_on.dart';
+import 'goods_leave_from.dart';
 import 'stock_expiry_print.dart';
 import 'stock_service_creator.dart';
 
 /// Puts the openers in a scope's overrides (main.dart, the demonstration,
 /// the widget tests' standard scope).
 final List<Override> featureSheetsFromApp = [
+  goodsLeaveFromApp,
+  goodsInStockApp,
   featureSheetsProvider.overrideWithValue({
     FeatureSheet.dataAccess: showAccessSheet,
     FeatureSheet.taxReferenceEditor: (context, ref) =>

@@ -21427,6 +21427,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Waren liefern';
 
   @override
+  String get goodsDeliverToday => 'Heute';
+
+  @override
+  String goodsDeliverTodayFrom(String place) {
+    return 'Heute · ab $place';
+  }
+
+  @override
+  String get goodsDeliveredTitle => 'Geliefert';
+
+  @override
   String get goodsDeliveriesTitle => 'Lieferungen';
 
   @override
@@ -34757,6 +34768,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderConfirm => 'Auftrag bestätigen';
 
   @override
+  String orderConfirmRevision(String revision) {
+    return 'Revision $revision bestätigen';
+  }
+
+  @override
   String get orderContactEmail => 'E-Mail des Ansprechpartners';
 
   @override
@@ -34811,6 +34827,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String orderCurrencyLine(String currency) {
     return 'Währung: $currency';
+  }
+
+  @override
+  String orderDeliverLeft(String left, String ordered) {
+    return 'Liefern · noch $left von $ordered';
+  }
+
+  @override
+  String orderDeliverLinesLeft(String left, String ordered) {
+    return 'Liefern · noch $left von $ordered Positionen';
   }
 
   @override
@@ -35170,6 +35196,33 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get orderStale =>
       'Dieser Entwurf hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen zu sehen.';
+
+  @override
+  String get orderStandAllDelivered => 'Geliefert';
+
+  @override
+  String orderStandDelivered(String delivered, String ordered) {
+    return '$delivered von $ordered geliefert';
+  }
+
+  @override
+  String get orderStandDone => 'Erledigt';
+
+  @override
+  String orderStandLinesDelivered(String delivered, String ordered) {
+    return '$delivered von $ordered Positionen geliefert';
+  }
+
+  @override
+  String get orderStandNotInvoiced => 'nicht berechnet';
+
+  @override
+  String get orderStandNotInvoicedAlone => 'Nicht berechnet';
+
+  @override
+  String orderStandToPay(String number, String amount) {
+    return '$number, $amount zu zahlen';
+  }
 
   @override
   String get orderStateRefused =>
@@ -41189,6 +41242,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String quoteDecisionNote(String note) {
+    return 'Notiz: $note';
+  }
+
+  @override
   String get quoteDiscardDraft => 'Entwurf verwerfen';
 
   @override
@@ -41321,6 +41379,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quoteSend => 'Senden';
+
+  @override
+  String quoteSendRevision(String revision) {
+    return 'Revision $revision senden';
+  }
 
   @override
   String get quoteSendSavedBody => 'Es geht mit diesen Positionen hinaus:';
@@ -46124,6 +46187,114 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sageTaxCode => 'Steuerschlüssel (T1 / T0 / T9)';
+
+  @override
+  String salesAmendedOrder(String draft, String current) {
+    return 'Revision $draft · Entwurf, nicht bestätigt. Es gilt Revision $current.';
+  }
+
+  @override
+  String salesAmendedQuote(String draft, String current) {
+    return 'Revision $draft · Entwurf, nicht gesendet. Der Kunde hat Revision $current.';
+  }
+
+  @override
+  String get salesAtOnce => 'Alles liefern und berechnen';
+
+  @override
+  String salesAtOnceConfirmMissing(String why) {
+    return 'Der Auftrag ist angelegt, aber nicht bestätigt. $why';
+  }
+
+  @override
+  String salesAtOnceDeliveryMissing(String why) {
+    return 'Der Auftrag ist bestätigt, die Lieferung fehlt. $why';
+  }
+
+  @override
+  String get salesAtOnceDifferent => 'Etwas ist anders';
+
+  @override
+  String salesAtOnceDiffers(String now, String said) {
+    return 'Die Rechnung ergäbe $now, nicht $said wie zuvor gesagt. Auftrag und Lieferung stehen, berechnet ist noch nichts: Prüfen Sie die Rechnung, bevor Sie sie ausstellen.';
+  }
+
+  @override
+  String get salesAtOnceDone => 'Geliefert und berechnet.';
+
+  @override
+  String salesAtOnceInvoiceMissing(String why) {
+    return 'Auftrag und Lieferung stehen, die Rechnung fehlt. $why';
+  }
+
+  @override
+  String get salesAtOnceLater =>
+      'Ware ist für einen späteren Tag gewünscht: Bestätigen und liefern Sie den Auftrag von seiner Seite aus.';
+
+  @override
+  String salesAtOnceOfOrder(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines Positionen',
+      one: '$lines Position',
+    );
+    return 'Lieferung von $_temp0 heute ab $place, Rechnung $total';
+  }
+
+  @override
+  String salesAtOnceOfQuote(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines Positionen',
+      one: '$lines Position',
+    );
+    return 'Auftrag, Lieferung von $_temp0 heute ab $place, Rechnung $total';
+  }
+
+  @override
+  String salesAtOnceOrderMissing(String why) {
+    return 'Der Auftrag wurde nicht angelegt. $why';
+  }
+
+  @override
+  String salesAtOnceWithVat(String amount) {
+    return '$amount inkl. USt.';
+  }
+
+  @override
+  String get salesGoOnEditing => 'Weiter bearbeiten';
+
+  @override
+  String salesLinesStillToDeliver(String left, String ordered) {
+    return '$left von $ordered Positionen noch zu liefern';
+  }
+
+  @override
+  String salesNextStepByOthers(String step) {
+    return 'Nächster Schritt: „$step“. Das kann, wer Rechnungen ausstellen darf.';
+  }
+
+  @override
+  String salesRevisionInDraft(String revision) {
+    return 'Revision $revision im Entwurf';
+  }
+
+  @override
+  String salesRevisionTotal(String revision, String total) {
+    return 'Revision $revision: $total inkl. MwSt.';
+  }
+
+  @override
+  String salesRevisionTotalPlain(String revision, String total) {
+    return 'Revision $revision: $total';
+  }
+
+  @override
+  String salesStillToDeliver(String left, String ordered) {
+    return '$left von $ordered noch zu liefern';
+  }
 
   @override
   String get salesTaxWorksheetCsv => 'Sales-Tax-Arbeitsblatt (CSV)';
