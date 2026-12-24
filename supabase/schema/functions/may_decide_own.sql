@@ -25,6 +25,11 @@ begin
      and p_gross_minor < public.purchase_own_limit_units(p_workspace_id) * power(10, public.currency_minor_digits(v_currency))::bigint then
     return 'limit';
   end if;
+  -- somebody else would decide it live; where one only ever practised, the owner takes that second decision too
+  if public.practises_alone(p_workspace_id)
+     and exists (select 1 from public.members m where m.id = p_member_id and m.is_owner) then
+    return 'test_side';
+  end if;
   return null;
 end;
 $function$

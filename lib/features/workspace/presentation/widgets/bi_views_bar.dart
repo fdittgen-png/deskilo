@@ -14,6 +14,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/choice_menu.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -152,7 +153,7 @@ class _ViewsMenu {
   String label(BiSavedView v) => '${v.name}${v.isDefault ? ' ★' : ''}';
 
   Future<void> run(Future<void> Function() write) async {
-    final messenger = ScaffoldMessenger.of(context);
+    final page = AppSnack.pageOf(context);
     try {
       await write();
     } on BiViewRefused catch (e, st) {
@@ -162,9 +163,7 @@ class _ViewsMenu {
         error: e,
         stackTrace: st,
       );
-      messenger.showSnackBar(
-        SnackBar(content: Text(biViewFailureText(l10n, e.failure))),
-      );
+      if (page.mounted) AppSnack.error(page, biViewFailureText(l10n, e.failure));
     }
   }
 
@@ -219,27 +218,15 @@ class _ViewsMenu {
         value: () {
           final check = v.check(visibleModules);
           if (check.query == null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(l10n.biViewUnreadable)),
-            );
+            AppSnack.error(context, l10n.biViewUnreadable);
             return;
           }
           onOpen(v, check.query!);
           if (v.withheld > 0) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(l10n.biViewWithheld(v.withheld))),
-            );
+            AppSnack.info(context, l10n.biViewWithheld(v.withheld));
           }
           if (check.incompatibleCards.isNotEmpty) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  l10n.biViewCardsIncompatible(
-                    check.incompatibleCards.length,
-                  ),
-                ),
-              ),
-            );
+            AppSnack.info(context, l10n.biViewCardsIncompatible(check.incompatibleCards.length));
           }
         },
         label: label(v),

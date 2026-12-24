@@ -88,7 +88,7 @@ void main() {
   });
 
   testWidgets('a format that cannot be made says why, stays, and leads to the step that fixes it', (tester) async {
-    BookStep? fixed;
+    ExportFix? fixed;
     var chosen = 0;
     late BuildContext page;
     await tester.pumpWidget(
@@ -116,7 +116,7 @@ void main() {
     await tester.tap(find.byType(ListTile), warnIfMissed: false);
     expect(chosen, 0);
     await tester.tap(find.text(l10n.booksFixAccounts));
-    expect(fixed, BookStep.accounts);
+    expect(fixed, ExportFix.bookAccounts);
     expect(find.byType(AccountingFormatTile), findsOneWidget);
     final left = journalRefusalOf(page, const JournalWithoutIssuer(3, 'INV-1'))!.why;
     expect(left, allOf(contains('3'), contains('INV-1')));

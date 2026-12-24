@@ -6,7 +6,9 @@
 // The CLIENT builds the invoice with the same builder share and download
 // use, in the customer's document language, and posts the bytes, the
 // subject and the text here with that language; this function holds the
-// key and does the sending. It writes no words of its own. The key never
+// key and does the sending. It writes no words of its own but "[Test]"
+// before the subject of a mail from the test side of a business, which the
+// database addressed to its sender. The key never
 // reaches a phone: it lives in Vault and only the service role reads it
 // (`business_mail_key_resolved`).
 //
@@ -37,7 +39,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { type OrderMailResult, sendOrderViaResend } from "../_shared/resend.ts";
 import { logLine } from "../_shared/log.ts";
 import { ok, refuse, refuseDb } from "../_shared/respond.ts";
-import { openMailRequest, outcomeOf } from "../_shared/mail_send.ts";
+import { openMailRequest, outcomeOf, subjectOf } from "../_shared/mail_send.ts";
 import { guard } from "../_shared/serve.ts";
 import { MAIL_BODY_MAX_BYTES } from "../_shared/limits.ts";
 
@@ -192,7 +194,7 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
       sender: c.sender_email,
       senderName: name,
       recipient: attempt.recipient,
-      subject: parsed.subject,
+      subject: subjectOf(begun.data, parsed.subject),
       text: parsed.text,
       pdfBase64: parsed.pdf_base64,
       fileName: parsed.file_name,

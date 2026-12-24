@@ -1090,6 +1090,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it (<a href="#user.validation.overview">validation rules</a>).</li>
 <li>Your own waiting request says what was proposed and <strong>Waiting for:</strong> with the names. Where it shows <strong>Withdraw</strong>, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking or an expense is taken back where you made it; a booking you cancel takes its request with it.</li>
 <li>If you are the owner and nobody else can decide, the request offers <strong>Decide it yourself</strong>, and <strong>What needs you</strong> lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.</li>
+<li>On a test side that was never live, the owner decides their own request even when somebody else could: see <a href="#user.advanced.test-space">What a test space is for</a>.</li>
 <li>A booking, a payment, a service or a removed usage record that you enter for a person with an account waits for that person, also while they are paused or after they left. The request says so, and you can take it back.</li>
 <li>After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.</li>
 <li>A row can show progress such as &quot;1/2 validations&quot; when the rule asks for several.</li>
@@ -1266,6 +1267,8 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>You find people who chose to be reachable: each person decides under <strong>Who can start a conversation with me</strong>.</li>
 <li>In a group, tap its name to see the members; an administrator can add or remove people, rename it or allow only administrators to post (<strong>Only admins can post</strong>). Anyone can <strong>Leave group</strong>.</li>
 <li>A long message is limited to 4000 characters.</li>
+<li>A space is listed once. When you share only its test side, its name carries the mark <strong>DEV</strong>, and so does every conversation inside it.</li>
+<li>Whoever manages the members also reads how many people of the space have no account: they get no messages. <strong>Invite them</strong> lists them, <strong>Write an e-mail</strong> opens your own mail program with their addresses as blind copies.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.collaborate.message-requests">Message requests</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-collaborate-messages-new.en.b8fa17aa9.jpg" alt="Start a conversation or a group"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: Start a conversation or a group">⤢</button></figure><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-collaborate-messages-group.en.b8fa17aa9.jpg" alt="Start a conversation or a group"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: Start a conversation or a group">⤢</button></figure></div></article><article class="section no-media" id="user.collaborate.message-requests" data-roles="all"><header><h3>Message requests <a class="permalink" href="#user.collaborate.message-requests" aria-label="link">#</a></h3><div class="roles"><span class="role role-all">Everyone</span></div></header><div class="body"><p>Someone you did not choose to hear from wrote to you, and you decide what happens.</p>
@@ -2163,6 +2166,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>Choose the <strong>Purchase order</strong> the bill is for and its amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Under <strong>Compared with the order</strong>, a line that charges more than was accepted offers <strong>Take the accepted quantity</strong> while you enter the bill.</li>
 <li>Somebody else decides a bill you captured or sent: its page shows <strong>Waiting for:</strong> and the names of those who can.</li>
 <li>If nobody else can decide, you do: the button says <strong>Approve (you are the only one who can)</strong>. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under <strong>Decided by the only person who could</strong>, and under <strong>Events</strong>. As soon as a second person can decide, the next bill of yours waits for them.</li>
+<li>On a test side that was never live, the owner approves and pays their own bill alone, even when somebody else could. The page says who would decide on the live side: see <a href="#user.advanced.test-space">What a test space is for</a>.</li>
 <li><strong>Allow yourself up to an amount</strong> on a waiting bill opens the setting <strong>Amount below which one person may decide their own bills and reimbursements (currency units)</strong>. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.</li>
 <li>Each document shows its approval, its settlement (<strong>Unpaid</strong>, <strong>Partly settled</strong>, <strong>Settled</strong>, <strong>Nothing owed</strong>) and its accounting state apart.</li>
 <li>Capturing a bill needs <strong>Capture supplier bills</strong>. Deciding one needs <strong>Approve expenses</strong>.</li>
@@ -2178,6 +2182,8 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
+<li><strong>Goods you bought and brought back yourself</strong> need no order beforehand: under <strong>New order</strong> choose the supplier, the items and the quantities, then tap <strong>Already here</strong>. The order is saved and marked as sent, without a mail, and this form opens. Close it and the order waits for its delivery.</li>
+<li>A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. <strong>Last paid</strong> shows the price of the latest bill. When you change the price, <strong>Remember for this supplier</strong> keeps it for the next order once this one is sent.</li>
 <li>What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.</li>
 <li><strong>Put the goods into stock</strong> is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.</li>
 <li><strong>Place for the whole delivery</strong> sends every line to one place. With a single place it is not shown.</li>
@@ -5643,6 +5649,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li><strong>By e-mail</strong> sends the invoice to the customer's contact e-mail, and <strong>Send again</strong> sends it once more. An e-mail the provider accepted is not proof it was read.</li>
+<li>From the test side the invoice goes to you, not to the customer, and the page says so before you send it: see <a href="#user.advanced.test-space">What a test space is for</a>.</li>
 <li>On hold, no reminder goes out until you release it.</li>
 <li>A replacement or a cancellation is offered while nothing is matched to the invoice, <strong>Write off the rest</strong> once part of it was paid. An invoice is never edited.</li>
 <li>A customer who says they paid waits for you: check your bank, then <strong>Confirm payment</strong> or <strong>Not received</strong>. Only a person who may decide it now has these buttons; everybody else reads <strong>Waits for a second approval</strong>.</li>
@@ -5843,7 +5850,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>With the accounting CSV, differences go out only after you tick that you have seen them. If the books changed since the check, run it again. Its result is in the folder as <code>period-check.json</code>.</li>
 <li>Each format says what it claims. &quot;For your accountant to import and review — not a filing&quot; is not a tax return.</li>
 <li>DesKilo keeps no double-entry ledger: the files are rebuilt from invoices and payments, and your accountant completes them.</li>
-<li>A file is blocked until problems in the source are fixed.</li>
+<li>A file is blocked until problems in the source are fixed. The message names what is missing, and its button opens the page where you enter it. When there is no button, the message says why, for example that the page is closed to you.</li>
 <li>Some formats note that DesKilo is not certified software in your country.</li>
 <li>The documents in the year archive are printed with your own invoice template. If the template cannot be read, no archive is saved, and <strong>Try again</strong> starts it once more.</li>
 </ul>
@@ -6029,6 +6036,9 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>The <strong>Workspace type</strong> switch in <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings">Settings</a> (under <strong>Governance</strong>) says which kind a space is. Only owners see it.</li>
 <li>Declaring a space production asks <strong>Declare this workspace production?</strong> — the banner goes away and documents lose their watermark. Invoices already issued keep the watermark they had.</li>
 <li>Declare production only when the invoices leaving the space are really owed.</li>
+<li><strong>Decide as the second person (test side)</strong>: on a test side that was never live, its owner takes the decisions that wait for a second person: a request, a supplier bill, a payment, a claim, a credit note. The page names who would decide on the live side, and the history says it was decided alone on the test side. A space that was live keeps asking its second person, also after it was switched to test.</li>
+<li>An invoice, a reminder or a purchase order you e-mail from the test side goes to you, never to the customer or the supplier. Its subject starts with [Test], and the page says so before you send it. A notification from the test side says at its start that it is a test.</li>
+<li>Under the <strong>Workspace type</strong> switch, the test side of a pair says what it holds. <strong>Show invented names here</strong> replaces the names, addresses and photos on the screen with invented ones, on this side only; nothing stored changes.</li>
 <li>When you invite someone, you can choose whether they also reach the production space: <strong>Test workspace</strong> or <strong>Production workspace</strong>. They join the test space either way.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.advanced.environments">A space has two sides</a></p>

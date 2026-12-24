@@ -933,9 +933,9 @@ class _Refusals extends ClosedPageNotices {
   final held = <RouteRefusal>[];
 
   @override
-  void hold(RouteRefusal reason) {
+  void hold(RouteRefusal reason, {WorkspaceFeature? feature}) {
     held.add(reason);
-    super.hold(reason);
+    super.hold(reason, feature: feature);
   }
 }
 

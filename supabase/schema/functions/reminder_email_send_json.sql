@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.reminder_email_send_json(p_send uuid)
  SET search_path TO 'public'
 AS $function$
   select jsonb_build_object('id', s.id, 'invoice_id', s.invoice_id, 'level', s.level,
-    'state', s.state, 'recipient', s.recipient, 'language', s.language,
+    'state', s.state, 'recipient', s.recipient, 'recipient_replaced', s.recipient_replaced, 'language', s.language,
     'provider_id', s.provider_id, 'reason', s.reason,
     'created_at', s.created_datetime, 'finished_at', s.finished_at)
     from public.reminder_email_sends s where s.id = p_send;

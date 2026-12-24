@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../core/failure/problem_report.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/time_zones.dart';
@@ -18,8 +19,10 @@ import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/personal_theme.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/trace/guarded.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/kit/retry_notice.dart';
 import '../../../core/ui/kit/status_chip.dart';
 import '../../../l10n/app_localizations.dart';
@@ -193,13 +196,13 @@ class _NextBody extends ConsumerWidget {
           await composer.checkIn(c.source, c.id);
           return null;
         } on Object catch (e, st) {
-          // The host's refusal is said in words; My reservations says why.
+          // The host's refusal in words; My reservations keeps it beside the booking.
           TraceLogger.instance.log(TraceLevel.info, 'me', 'a place check-in was refused', error: e, stackTrace: st);
-          return l10n.myReservationsActionFailed;
+          return guardedFailureText(l10n, e, otherwise: causeUnknown(l10n, l10n.myReservationsActionFailed));
         }
       }
       final host = sessions?.slotOf(c.source)?.source;
-      if (host == null) return l10n.myReservationsActionFailed;
+      if (host == null) return causeUnknown(l10n, l10n.myReservationsActionFailed);
       final outcome = await ref.read(mySessionCommandsProvider(host)).checkIn(c.businessId, bookingId: c.id);
       if (outcome is! SessionCommandLost && context.mounted) ref.invalidate(mySessionsComposerProvider(query));
       return _sessionCheckInWords(l10n, outcome);
@@ -376,11 +379,15 @@ class _NextActionState extends State<_NextAction> {
   bool _busy = false;
 
   Future<void> _checkIn() async {
-    final messenger = ScaffoldMessenger.maybeOf(context);
+    final page = AppSnack.pageOf(context);
     final l10n = context.l10n;
     setState(() => _busy = true);
     final refused = await widget.checkIn(widget.commitment);
-    messenger?.showSnackBar(SnackBar(content: Text(refused ?? l10n.myReservationsCheckInDone)));
+    if (page.mounted) {
+      refused == null
+          ? AppSnack.success(page, l10n.myReservationsCheckInDone)
+          : AppSnack.error(page, refused);
+    }
     if (mounted) setState(() => _busy = false);
   }
 
@@ -417,7 +424,7 @@ String _detailsOf(PersonalCommitment c) =>
 /// sessions' words; an answer that never came said as safe to send again (the same request is resent).
 String? _sessionCheckInWords(AppLocalizations l10n, SessionCommandOutcome outcome) => switch (outcome) {
   SessionCommandDone() => null,
-  SessionCommandRefused(:final error) => knownRefusalText(l10n, error) ?? l10n.myReservationsActionFailed,
+  SessionCommandRefused(:final error) => knownRefusalText(l10n, error) ?? causeUnknown(l10n, l10n.myReservationsActionFailed),
   SessionCommandLost() => l10n.sessionRosterLost,
 };
 

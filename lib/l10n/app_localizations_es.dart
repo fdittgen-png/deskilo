@@ -10484,11 +10484,30 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todavía no se puede reservar ningún servicio.';
 
   @override
+  String closedPageFunctionOff(String function) {
+    return 'La función «$function» está desactivada.';
+  }
+
+  @override
+  String closedPageFunctionOffAskOwner(String function) {
+    return 'La función «$function» está desactivada. Pregunte al propietario.';
+  }
+
+  @override
+  String closedPageFunctionOffIn(String function, String business) {
+    return 'La función «$function» está desactivada en $business.';
+  }
+
+  @override
+  String closedPageFunctionOffInAskOwner(String function, String business) {
+    return 'La función «$function» está desactivada en $business. Pregunte al propietario.';
+  }
+
+  @override
   String get closedPageNotOpen => 'Esta página no está abierta para usted.';
 
   @override
-  String get closedPageSwitchedOff =>
-      'Esta función está desactivada en este negocio.';
+  String get closedPageSwitchOn => 'Activar';
 
   @override
   String closureDayImportedFrom(
@@ -12731,8 +12750,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get datevProfileNone => 'Escribir los números';
 
   @override
-  String get datevProfileNotKept =>
-      'Los números se usaron en esta exportación pero no se guardaron.';
+  String datevProfileNotKept(String why) {
+    return 'Los números se usaron en esta exportación pero no se guardaron. $why';
+  }
 
   @override
   String get datevVoucherLinks =>
@@ -12893,6 +12913,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get demoEntryFailed =>
       'No se pudo abrir la demo. Su espacio no ha cambiado.';
+
+  @override
+  String get demoEntryNoStorage =>
+      'No se pudo abrir la demo: este navegador no permite que la página recuerde que la demo está abierta. Permita los datos del sitio para esta página e inténtelo de nuevo. Su espacio no ha cambiado.';
 
   @override
   String get demoEntryPreparing => 'Abriendo la demo…';
@@ -17619,6 +17643,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String exportDenmarkRegisteredSystem(String systems) {
     return 'Dinamarca: la ley exige un sistema de contabilidad digital registrado, y DesKilo no lo es. Envíe sus facturas a un sistema registrado ($systems) o entregue a su asesor la exportación estándar SAF-T DK que este genera. Ningún archivo de aquí cumple esa obligación por sí solo.';
   }
+
+  @override
+  String get exportFixAgain => 'Introducir de nuevo los datos';
+
+  @override
+  String exportFixClosed(String why) {
+    return '$why La página donde se introduce esto está cerrada para usted: su función está desactivada o requiere un derecho que usted no tiene.';
+  }
+
+  @override
+  String get exportFixCustomers => 'Abrir los clientes facturados';
+
+  @override
+  String exportFixNone(String why, String url, String email) {
+    return '$why Nada de lo que introduzca en la aplicación lo cambia. Comuníquelo en $url o escriba a $email.';
+  }
+
+  @override
+  String get exportFixPaymentMethods => 'Abrir las instrucciones de pago';
+
+  @override
+  String get exportFixPurchases => 'Abrir las compras';
+
+  @override
+  String get exportFixSuppliers => 'Abrir los proveedores';
 
   @override
   String exportImportedVia(String products, int count, String format) {
@@ -38884,6 +38933,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseOrderAddLine => 'Añadir una línea';
 
   @override
+  String get purchaseOrderAlreadyHere => 'Ya está aquí';
+
+  @override
   String get purchaseOrderBadEmail =>
       'Una dirección de correo, o déjelo vacío para imprimir';
 
@@ -38949,7 +39001,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseOrderFreeText => 'Texto libre';
 
   @override
+  String get purchaseOrderHereNotSent =>
+      'El pedido está guardado, pero no se marcó como enviado. Márquelo aquí como enviado y registre después la entrega.';
+
+  @override
   String get purchaseOrderItem => 'Artículo del catálogo';
+
+  @override
+  String purchaseOrderLastPaid(String amount, String date) {
+    return 'Último pago: $amount el $date';
+  }
 
   @override
   String purchaseOrderLine(String n) {
@@ -39108,6 +39169,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get purchaseOrderRefused =>
       'El pedido no se modificó. Revise los datos e inténtelo de nuevo.';
+
+  @override
+  String get purchaseOrderRemember => 'Recordar para este proveedor';
+
+  @override
+  String purchaseOrderRememberFailed(String items) {
+    return 'El pedido está enviado. No se pudo recordar el precio de estos artículos para el proveedor: $items. Introdúzcalo en el artículo del proveedor.';
+  }
 
   @override
   String get purchaseOrderRemoveLine => 'Quitar la línea';
@@ -59317,6 +59386,71 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String testSideAction(String action) {
+    return '$action como segunda persona (lado de prueba)';
+  }
+
+  @override
+  String get testSideDecide => 'Decidir como segunda persona (lado de prueba)';
+
+  @override
+  String get testSideDecidedAlone =>
+      'decidido en solitario en el lado de prueba';
+
+  @override
+  String testSideEventSoleDecision(String actor, String what, String amount) {
+    return '$actor decidió en solitario en el lado de prueba: $what · $amount';
+  }
+
+  @override
+  String testSideEventSoleDecisionPlain(String actor, String what) {
+    return '$actor decidió en solitario en el lado de prueba: $what';
+  }
+
+  @override
+  String get testSideHistoryTitle => 'Decidido en solitario';
+
+  @override
+  String get testSideHoldsNobodyElse =>
+      'Ni clientes, ni proveedores, ni personas sin cuenta';
+
+  @override
+  String get testSideHoldsPeople =>
+      'Las mismas personas con cuenta, con su nombre real';
+
+  @override
+  String get testSideHoldsSetup =>
+      'La configuración del día en que se creó este lado, con los datos de pago que se imprimen en las facturas';
+
+  @override
+  String get testSideHoldsTitle => 'Qué contiene el lado de prueba';
+
+  @override
+  String get testSideInventedNames => 'Mostrar aquí nombres inventados';
+
+  @override
+  String get testSideInventedNamesFailed =>
+      'No se pudieron cambiar los nombres. Inténtelo de nuevo.';
+
+  @override
+  String get testSideInventedNamesHint =>
+      'Modo de grabación del lado de prueba: los nombres, direcciones y fotos en pantalla son inventados. Nada de lo guardado cambia.';
+
+  @override
+  String testSideLiveDecides(String who) {
+    return 'En el lado real decide otra persona: $who';
+  }
+
+  @override
+  String testSideMailToYou(String name) {
+    return 'Lado de prueba: esto le llega a usted, no a $name.';
+  }
+
+  @override
+  String get testSideMailsToYou =>
+      'Lado de prueba: estos correos le llegan a usted, no a los clientes.';
+
+  @override
   String get themeDark => 'Oscuro';
 
   @override
@@ -64340,6 +64474,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get withdrawalsTitle => 'Avisos de desistimiento';
+
+  @override
+  String get withoutAccountInvite => 'Invitarlas';
+
+  @override
+  String withoutAccountLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personas no tienen cuenta y no reciben mensajes aquí.',
+      one: '1 persona no tiene cuenta y no recibe mensajes aquí.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withoutAccountMail => 'Escribir un correo';
+
+  @override
+  String get withoutAccountNoAddress =>
+      'Ninguna de estas personas tiene un correo registrado.';
 
   @override
   String get wizardBack => 'Atrás';

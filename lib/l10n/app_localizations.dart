@@ -15590,17 +15590,41 @@ abstract class AppLocalizations {
   /// **'No service can be booked yet.'**
   String get clientServicesNone;
 
+  /// the same notice while the name of the business is not known yet
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off.'**
+  String closedPageFunctionOff(String function);
+
+  /// the same notice while the name of the business is not known yet
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off. Ask the owner.'**
+  String closedPageFunctionOffAskOwner(String function);
+
+  /// the notice on a person's start page after they asked for a page whose function the business switched off
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off in {business}.'**
+  String closedPageFunctionOffIn(String function, String business);
+
+  /// the notice of a switched-off function for a person who may not switch it on
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off in {business}. Ask the owner.'**
+  String closedPageFunctionOffInAskOwner(String function, String business);
+
   /// #4866 the notice on a person's start page after they asked for a page their role does not open
   ///
   /// In en, this message translates to:
   /// **'This page isn\'t open to you.'**
   String get closedPageNotOpen;
 
-  /// #4866 the notice on a person's start page after they asked for a page whose function the business switched off
+  /// the button of that notice for a person who may switch it on: it opens the Features page on that function
   ///
   /// In en, this message translates to:
-  /// **'This function is switched off in this business.'**
-  String get closedPageSwitchedOff;
+  /// **'Switch it on'**
+  String get closedPageSwitchOn;
 
   /// #5119 holiday re-import
   ///
@@ -19171,11 +19195,11 @@ abstract class AppLocalizations {
   /// **'Type the numbers'**
   String get datevProfileNone;
 
-  /// #4532 accounting export profiles: datevProfileNotKept
+  /// After a DATEV export: the numbers the person asked to keep were not kept, and why.
   ///
   /// In en, this message translates to:
-  /// **'The numbers were used for this export but not kept.'**
-  String get datevProfileNotKept;
+  /// **'The numbers were used for this export but not kept. {why}'**
+  String datevProfileNotKept(String why);
 
   /// DATEV export dialog (#2375): include the invoice PDFs, linked from each row
   ///
@@ -19416,6 +19440,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The demo could not be opened. Your workspace is unchanged.'**
   String get demoEntryFailed;
+
+  /// The demo did not start because the browser refuses the page its tab storage, without which a reload would show the live app behind the demo. Says what the person can change.
+  ///
+  /// In en, this message translates to:
+  /// **'The demo could not be opened: this browser does not let the page keep a note that the demo is open. Allow site data for this page, then try again. Your workspace is unchanged.'**
+  String get demoEntryNoStorage;
 
   /// #5218 said while the demo is being opened, after the visitor chose to start it
   ///
@@ -27018,6 +27048,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Denmark: the law requires a registered digital bookkeeping system, and DesKilo is not one. Deliver your invoices to a registered system ({systems}) or hand your accountant the SAF-T DK standard export it makes. No file here meets that duty by itself.'**
   String exportDenmarkRegisteredSystem(String systems);
+
+  /// Button of a refused accounting export: asks the questions of the export again.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the details again'**
+  String get exportFixAgain;
+
+  /// Follows the reason of a refused accounting export when the page that would put it right does not open for the reader, so that no button is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'{why} The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.'**
+  String exportFixClosed(String why);
+
+  /// Button of a refused accounting export: opens the billing customers.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the billing customers'**
+  String get exportFixCustomers;
+
+  /// Follows the reason of a refused accounting export that only the makers of the app can put right, so that no button is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'{why} Nothing you enter in the app changes this. Report it at {url} or write to {email}.'**
+  String exportFixNone(String why, String url, String email);
+
+  /// Button of a refused accounting export: opens the payment instructions, where the bank account is entered.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the payment instructions'**
+  String get exportFixPaymentMethods;
+
+  /// Button of a refused accounting export: opens the purchases, where an exchange rate is recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the purchases'**
+  String get exportFixPurchases;
+
+  /// Button of a refused accounting export: opens the list of suppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the suppliers'**
+  String get exportFixSuppliers;
 
   /// #2373 Accounting export sheet: products of the country (Sage 100 France, Sage 50 Germany) that import one of the offered files, and which one to choose.
   ///
@@ -60063,6 +60135,12 @@ abstract class AppLocalizations {
   /// **'Add a line'**
   String get purchaseOrderAddLine;
 
+  /// Order form: the button beside Save, for goods bought and already here (purchaseOrderAlreadyHere)
+  ///
+  /// In en, this message translates to:
+  /// **'Already here'**
+  String get purchaseOrderAlreadyHere;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
@@ -60159,11 +60237,23 @@ abstract class AppLocalizations {
   /// **'Free text'**
   String get purchaseOrderFreeText;
 
+  /// Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)
+  ///
+  /// In en, this message translates to:
+  /// **'The order is saved, but it was not marked as sent. Mark it as sent here, then record the delivery.'**
+  String get purchaseOrderHereNotSent;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
   /// **'Catalogue item'**
   String get purchaseOrderItem;
+
+  /// Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)
+  ///
+  /// In en, this message translates to:
+  /// **'Last paid {amount} on {date}'**
+  String purchaseOrderLastPaid(String amount, String date);
 
   /// #3307 purchase orders
   ///
@@ -60418,6 +60508,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The order was not changed. Check the entries and try again.'**
   String get purchaseOrderRefused;
+
+  /// Order line: a tick that keeps the new price as the supplier's article (purchaseOrderRemember)
+  ///
+  /// In en, this message translates to:
+  /// **'Remember for this supplier'**
+  String get purchaseOrderRemember;
+
+  /// After an order was sent: the supplier articles that could not be written (purchaseOrderRememberFailed)
+  ///
+  /// In en, this message translates to:
+  /// **'The order is sent. The price of these items could not be remembered for the supplier: {items}. Enter it on the supplier article.'**
+  String purchaseOrderRememberFailed(String items);
 
   /// #3307 purchase orders
   ///
@@ -91650,6 +91752,102 @@ abstract class AppLocalizations {
   /// **'Make this template readable by: {audience}?'**
   String templateWidenTitle(String audience);
 
+  /// A decision on one's own on the test side; action is the button's word (Approve, Release)
+  ///
+  /// In en, this message translates to:
+  /// **'{action} as the second person (test side)'**
+  String testSideAction(String action);
+
+  /// Button: the owner decides their own request on the test side
+  ///
+  /// In en, this message translates to:
+  /// **'Decide as the second person (test side)'**
+  String get testSideDecide;
+
+  /// Mark beside a decision in the history of a document
+  ///
+  /// In en, this message translates to:
+  /// **'decided alone on the test side'**
+  String get testSideDecidedAlone;
+
+  /// Line of the event of a decision taken alone on the test side (amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} decided alone on the test side: {what} · {amount}'**
+  String testSideEventSoleDecision(String actor, String what, String amount);
+
+  /// The same line without an amount
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} decided alone on the test side: {what}'**
+  String testSideEventSoleDecisionPlain(String actor, String what);
+
+  /// Heading of the decisions taken alone on a document of the test side
+  ///
+  /// In en, this message translates to:
+  /// **'Decided alone'**
+  String get testSideHistoryTitle;
+
+  /// Third line
+  ///
+  /// In en, this message translates to:
+  /// **'No customers, no suppliers and nobody without an account'**
+  String get testSideHoldsNobodyElse;
+
+  /// Second line
+  ///
+  /// In en, this message translates to:
+  /// **'The same people with an account, under their real names'**
+  String get testSideHoldsPeople;
+
+  /// First line
+  ///
+  /// In en, this message translates to:
+  /// **'The setup as it was on the day this side was made, with the payment details printed on invoices'**
+  String get testSideHoldsSetup;
+
+  /// Heading of what the test side of a business holds
+  ///
+  /// In en, this message translates to:
+  /// **'What the test side holds'**
+  String get testSideHoldsTitle;
+
+  /// Switch: filming mode of the test side
+  ///
+  /// In en, this message translates to:
+  /// **'Show invented names here'**
+  String get testSideInventedNames;
+
+  /// Shown when switching the invented names of the test side failed; the switch goes back.
+  ///
+  /// In en, this message translates to:
+  /// **'The names could not be switched. Try again.'**
+  String get testSideInventedNamesFailed;
+
+  /// Below that switch
+  ///
+  /// In en, this message translates to:
+  /// **'Filming mode of the test side: names, addresses and photos on the screen are invented. Nothing stored changes.'**
+  String get testSideInventedNamesHint;
+
+  /// Who would take the decision on the live side; who is one or more names
+  ///
+  /// In en, this message translates to:
+  /// **'On the live side another person decides: {who}'**
+  String testSideLiveDecides(String who);
+
+  /// One mail from the test side; name is the customer or supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Test side: this goes to you, not to {name}.'**
+  String testSideMailToYou(String name);
+
+  /// Several mails from the test side in one press
+  ///
+  /// In en, this message translates to:
+  /// **'Test side: these e-mails go to you, not to the customers.'**
+  String get testSideMailsToYou;
+
   /// Theme option forcing the dark appearance
   ///
   /// In en, this message translates to:
@@ -99407,6 +99605,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Withdrawal notices'**
   String get withdrawalsTitle;
+
+  /// Button: opens the list of these people
+  ///
+  /// In en, this message translates to:
+  /// **'Invite them'**
+  String get withoutAccountInvite;
+
+  /// People of a business who have no account
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person has no account and gets no messages here.} other{{count} people have no account and get no messages here.}}'**
+  String withoutAccountLine(int count);
+
+  /// Button: opens the person's own mail program with the addresses as blind copies
+  ///
+  /// In en, this message translates to:
+  /// **'Write an e-mail'**
+  String get withoutAccountMail;
+
+  /// Shown instead of an e-mail when none of these people has an address
+  ///
+  /// In en, this message translates to:
+  /// **'None of these people has an e-mail address on file.'**
+  String get withoutAccountNoAddress;
 
   /// Shown as a button or chip label in wizard scaffold (core).
   ///

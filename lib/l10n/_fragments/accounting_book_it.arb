@@ -114,5 +114,12 @@
   "booksFixAccounts": "Completare i conti",
   "journalBlockedDocuments": "Questi documenti non sono stati registrati: {documents}",
   "journalWithoutIssuer": "{count, plural, one{1 documento non appartiene a nessun indirizzo della sua attività: {first}. Non è stato scritto nulla.} other{{count} documenti non appartengono a nessun indirizzo della sua attività, il primo è {first}. Non è stato scritto nulla.}}",
-  "journalNothingPosted": "{count, plural, one{1 documento dell’anno non è nei conti: nessun file creato.} other{{count} documenti dell’anno non sono nei conti: nessun file creato.}}"
+  "journalNothingPosted": "{count, plural, one{1 documento dell’anno non è nei conti: nessun file creato.} other{{count} documenti dell’anno non sono nei conti: nessun file creato.}}",
+  "exportFixSuppliers": "Aprire i fornitori",
+  "exportFixPurchases": "Aprire gli acquisti",
+  "exportFixCustomers": "Aprire i clienti fatturati",
+  "exportFixPaymentMethods": "Aprire le istruzioni di pagamento",
+  "exportFixAgain": "Inserire di nuovo i dati",
+  "exportFixClosed": "{why} La pagina in cui si inserisce questo dato è chiusa per lei: la sua funzione è disattivata oppure richiede un diritto che lei non ha.",
+  "exportFixNone": "{why} Nessun dato inserito nell'app cambia questo. Lo segnali su {url} o scriva a {email}."
 }

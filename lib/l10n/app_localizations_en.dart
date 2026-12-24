@@ -10417,11 +10417,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clientServicesNone => 'No service can be booked yet.';
 
   @override
+  String closedPageFunctionOff(String function) {
+    return '$function is switched off.';
+  }
+
+  @override
+  String closedPageFunctionOffAskOwner(String function) {
+    return '$function is switched off. Ask the owner.';
+  }
+
+  @override
+  String closedPageFunctionOffIn(String function, String business) {
+    return '$function is switched off in $business.';
+  }
+
+  @override
+  String closedPageFunctionOffInAskOwner(String function, String business) {
+    return '$function is switched off in $business. Ask the owner.';
+  }
+
+  @override
   String get closedPageNotOpen => 'This page isn\'t open to you.';
 
   @override
-  String get closedPageSwitchedOff =>
-      'This function is switched off in this business.';
+  String get closedPageSwitchOn => 'Switch it on';
 
   @override
   String closureDayImportedFrom(
@@ -12658,8 +12677,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get datevProfileNone => 'Type the numbers';
 
   @override
-  String get datevProfileNotKept =>
-      'The numbers were used for this export but not kept.';
+  String datevProfileNotKept(String why) {
+    return 'The numbers were used for this export but not kept. $why';
+  }
 
   @override
   String get datevVoucherLinks =>
@@ -12820,6 +12840,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get demoEntryFailed =>
       'The demo could not be opened. Your workspace is unchanged.';
+
+  @override
+  String get demoEntryNoStorage =>
+      'The demo could not be opened: this browser does not let the page keep a note that the demo is open. Allow site data for this page, then try again. Your workspace is unchanged.';
 
   @override
   String get demoEntryPreparing => 'Opening the demo…';
@@ -17497,6 +17521,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String exportDenmarkRegisteredSystem(String systems) {
     return 'Denmark: the law requires a registered digital bookkeeping system, and DesKilo is not one. Deliver your invoices to a registered system ($systems) or hand your accountant the SAF-T DK standard export it makes. No file here meets that duty by itself.';
   }
+
+  @override
+  String get exportFixAgain => 'Enter the details again';
+
+  @override
+  String exportFixClosed(String why) {
+    return '$why The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.';
+  }
+
+  @override
+  String get exportFixCustomers => 'Open the billing customers';
+
+  @override
+  String exportFixNone(String why, String url, String email) {
+    return '$why Nothing you enter in the app changes this. Report it at $url or write to $email.';
+  }
+
+  @override
+  String get exportFixPaymentMethods => 'Open the payment instructions';
+
+  @override
+  String get exportFixPurchases => 'Open the purchases';
+
+  @override
+  String get exportFixSuppliers => 'Open the suppliers';
 
   @override
   String exportImportedVia(String products, int count, String format) {
@@ -38620,6 +38669,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderAddLine => 'Add a line';
 
   @override
+  String get purchaseOrderAlreadyHere => 'Already here';
+
+  @override
   String get purchaseOrderBadEmail =>
       'One e-mail address, or leave it empty to print';
 
@@ -38685,7 +38737,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderFreeText => 'Free text';
 
   @override
+  String get purchaseOrderHereNotSent =>
+      'The order is saved, but it was not marked as sent. Mark it as sent here, then record the delivery.';
+
+  @override
   String get purchaseOrderItem => 'Catalogue item';
+
+  @override
+  String purchaseOrderLastPaid(String amount, String date) {
+    return 'Last paid $amount on $date';
+  }
 
   @override
   String purchaseOrderLine(String n) {
@@ -38846,6 +38907,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get purchaseOrderRefused =>
       'The order was not changed. Check the entries and try again.';
+
+  @override
+  String get purchaseOrderRemember => 'Remember for this supplier';
+
+  @override
+  String purchaseOrderRememberFailed(String items) {
+    return 'The order is sent. The price of these items could not be remembered for the supplier: $items. Enter it on the supplier article.';
+  }
 
   @override
   String get purchaseOrderRemoveLine => 'Remove the line';
@@ -58874,6 +58943,70 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String testSideAction(String action) {
+    return '$action as the second person (test side)';
+  }
+
+  @override
+  String get testSideDecide => 'Decide as the second person (test side)';
+
+  @override
+  String get testSideDecidedAlone => 'decided alone on the test side';
+
+  @override
+  String testSideEventSoleDecision(String actor, String what, String amount) {
+    return '$actor decided alone on the test side: $what · $amount';
+  }
+
+  @override
+  String testSideEventSoleDecisionPlain(String actor, String what) {
+    return '$actor decided alone on the test side: $what';
+  }
+
+  @override
+  String get testSideHistoryTitle => 'Decided alone';
+
+  @override
+  String get testSideHoldsNobodyElse =>
+      'No customers, no suppliers and nobody without an account';
+
+  @override
+  String get testSideHoldsPeople =>
+      'The same people with an account, under their real names';
+
+  @override
+  String get testSideHoldsSetup =>
+      'The setup as it was on the day this side was made, with the payment details printed on invoices';
+
+  @override
+  String get testSideHoldsTitle => 'What the test side holds';
+
+  @override
+  String get testSideInventedNames => 'Show invented names here';
+
+  @override
+  String get testSideInventedNamesFailed =>
+      'The names could not be switched. Try again.';
+
+  @override
+  String get testSideInventedNamesHint =>
+      'Filming mode of the test side: names, addresses and photos on the screen are invented. Nothing stored changes.';
+
+  @override
+  String testSideLiveDecides(String who) {
+    return 'On the live side another person decides: $who';
+  }
+
+  @override
+  String testSideMailToYou(String name) {
+    return 'Test side: this goes to you, not to $name.';
+  }
+
+  @override
+  String get testSideMailsToYou =>
+      'Test side: these e-mails go to you, not to the customers.';
+
+  @override
   String get themeDark => 'Dark';
 
   @override
@@ -63858,6 +63991,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get withdrawalsTitle => 'Withdrawal notices';
+
+  @override
+  String get withoutAccountInvite => 'Invite them';
+
+  @override
+  String withoutAccountLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people have no account and get no messages here.',
+      one: '1 person has no account and gets no messages here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withoutAccountMail => 'Write an e-mail';
+
+  @override
+  String get withoutAccountNoAddress =>
+      'None of these people has an e-mail address on file.';
 
   @override
   String get wizardBack => 'Back';

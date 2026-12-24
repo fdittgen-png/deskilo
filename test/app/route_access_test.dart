@@ -235,6 +235,32 @@ void main() {
         '/settings',
       );
     });
+
+    test('a closed route names the function that is off: its first, and with '
+        'two ways in that of the way that is asked', () {
+      const access = RouteAccess(
+        features: [
+          WorkspaceFeature.moneyTab,
+          WorkspaceFeature.vatManagement,
+          WorkspaceFeature.vatDeclarations,
+        ],
+        permission: WorkspacePermission.manageBilling,
+        or: RouteAccess(features: [WorkspaceFeature.accountingPeriods]),
+      );
+      final off = _Person(features: {WorkspaceFeature.moneyTab});
+      expect(access.refusalFor(off), RouteRefusal.switchedOff);
+      expect(access.switchedOffFor(off), WorkspaceFeature.vatManagement);
+      expect(
+        access.switchedOffFor(_Person(features: {WorkspaceFeature.accountingPeriods})),
+        isNull,
+        reason: 'the other way is open',
+      );
+      expect(
+        access.switchedOffFor(_Person(features: {...access.features})),
+        isNull,
+        reason: 'closed for a right, not for a function',
+      );
+    });
   });
 }
 

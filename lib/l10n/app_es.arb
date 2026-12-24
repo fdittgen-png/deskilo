@@ -5624,8 +5624,12 @@
   "clientRecordsNew": "Nuevo expediente",
   "clientRecordsOpen": "Abrir los expedientes",
   "clientServicesNone": "Todavía no se puede reservar ningún servicio.",
+  "closedPageFunctionOff": "La función «{function}» está desactivada.",
+  "closedPageFunctionOffAskOwner": "La función «{function}» está desactivada. Pregunte al propietario.",
+  "closedPageFunctionOffIn": "La función «{function}» está desactivada en {business}.",
+  "closedPageFunctionOffInAskOwner": "La función «{function}» está desactivada en {business}. Pregunte al propietario.",
   "closedPageNotOpen": "Esta página no está abierta para usted.",
-  "closedPageSwitchedOff": "Esta función está desactivada en este negocio.",
+  "closedPageSwitchOn": "Activar",
   "closureDayImportedFrom": "Importado de {source} ({year}, {region}), confirmado por última vez el {date}",
   "@closureDayImportedFrom": {
     "description": "#5119 holiday re-import",
@@ -6869,7 +6873,7 @@
   "@datevProfileNone": {
     "description": "#4532 accounting export profiles: datevProfileNone"
   },
-  "datevProfileNotKept": "Los números se usaron en esta exportación pero no se guardaron.",
+  "datevProfileNotKept": "Los números se usaron en esta exportación pero no se guardaron. {why}",
   "@datevProfileNotKept": {
     "description": "#4532 accounting export profiles: datevProfileNotKept"
   },
@@ -6966,6 +6970,10 @@
   "demoEntryFailed": "No se pudo abrir la demo. Su espacio no ha cambiado.",
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
+  },
+  "demoEntryNoStorage": "No se pudo abrir la demo: este navegador no permite que la página recuerde que la demo está abierta. Permita los datos del sitio para esta página e inténtelo de nuevo. Su espacio no ha cambiado.",
+  "@demoEntryNoStorage": {
+    "description": "The demo did not start because the browser refuses the page its tab storage, without which a reload would show the live app behind the demo. Says what the person can change."
   },
   "demoEntryPreparing": "Abriendo la demo…",
   "demoEntrySignIn": "Iniciar sesión",
@@ -9967,6 +9975,13 @@
   "exportColumnNameX": "X",
   "exportColumnNameY": "Y",
   "exportDenmarkRegisteredSystem": "Dinamarca: la ley exige un sistema de contabilidad digital registrado, y DesKilo no lo es. Envíe sus facturas a un sistema registrado ({systems}) o entregue a su asesor la exportación estándar SAF-T DK que este genera. Ningún archivo de aquí cumple esa obligación por sí solo.",
+  "exportFixAgain": "Introducir de nuevo los datos",
+  "exportFixClosed": "{why} La página donde se introduce esto está cerrada para usted: su función está desactivada o requiere un derecho que usted no tiene.",
+  "exportFixCustomers": "Abrir los clientes facturados",
+  "exportFixNone": "{why} Nada de lo que introduzca en la aplicación lo cambia. Comuníquelo en {url} o escriba a {email}.",
+  "exportFixPaymentMethods": "Abrir las instrucciones de pago",
+  "exportFixPurchases": "Abrir las compras",
+  "exportFixSuppliers": "Abrir los proveedores",
   "exportImportedVia": "{products} {count, plural, one{importa} other{importan}} este archivo: elija «{format}» más abajo.",
   "exportLocalBookOnly": "Elaborado a partir de los asientos de su contabilidad local: su contabilidad completa solo si todas las operaciones de la empresa pasan por DesKilo.",
   "exportNoCompleteBooks": "Reconstruido a partir de facturas y pagos — DesKilo no lleva contabilidad por partida doble, así que no son sus libros completos. Su asesor los completa.",
@@ -21168,6 +21183,10 @@
   "purchaseMatchWhole": "Esta factura no se compara con un pedido: {reason}.",
   "purchaseNeedsReview": "Por revisar",
   "purchaseOrderAddLine": "Añadir una línea",
+  "purchaseOrderAlreadyHere": "Ya está aquí",
+  "@purchaseOrderAlreadyHere": {
+    "description": "Order form: the button beside Save, for goods bought and already here (purchaseOrderAlreadyHere)"
+  },
   "purchaseOrderBadEmail": "Una dirección de correo, o déjelo vacío para imprimir",
   "purchaseOrderBadVatRate": "Un tipo de IVA de 0 a 99",
   "purchaseOrderCancel": "Anular el pedido",
@@ -21184,7 +21203,24 @@
   "purchaseOrderEmail": "Dirección de correo para enviarlo",
   "purchaseOrderExpected": "Entrega prevista",
   "purchaseOrderFreeText": "Texto libre",
+  "purchaseOrderHereNotSent": "El pedido está guardado, pero no se marcó como enviado. Márquelo aquí como enviado y registre después la entrega.",
+  "@purchaseOrderHereNotSent": {
+    "description": "Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)"
+  },
   "purchaseOrderItem": "Artículo del catálogo",
+  "purchaseOrderLastPaid": "Último pago: {amount} el {date}",
+  "@purchaseOrderLastPaid": {
+    "description": "Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the price, arrives formatted with its currency"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderLine": "Línea {n}",
   "purchaseOrderLineReceived": "{description}: {received} de {ordered} recibidos",
   "purchaseOrderMailInvalid": "Una dirección de remitente, un nombre sin < > ni comillas y, la primera vez, la clave de API",
@@ -21259,6 +21295,19 @@
     }
   },
   "purchaseOrderRefused": "El pedido no se modificó. Revise los datos e inténtelo de nuevo.",
+  "purchaseOrderRemember": "Recordar para este proveedor",
+  "@purchaseOrderRemember": {
+    "description": "Order line: a tick that keeps the new price as the supplier's article (purchaseOrderRemember)"
+  },
+  "purchaseOrderRememberFailed": "El pedido está enviado. No se pudo recordar el precio de estos artículos para el proveedor: {items}. Introdúzcalo en el artículo del proveedor.",
+  "@purchaseOrderRememberFailed": {
+    "description": "After an order was sent: the supplier articles that could not be written (purchaseOrderRememberFailed)",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderRemoveLine": "Quitar la línea",
   "purchaseOrderSave": "Guardar el borrador",
   "purchaseOrderSendArrived": "Llegó",
@@ -32561,6 +32610,104 @@
   "templateWidenCount": "{count, plural, one{1 ajuste pasa a ser legible, tal como lo contiene ahora la plantilla.} other{{count} ajustes pasan a ser legibles, tal como los contiene ahora la plantilla.}}",
   "templateWidenExcluded": "{count, plural, one{1 tipo de valor nunca sale con ella (datos bancarios, sedes, direcciones…).} other{{count} tipos de valores nunca salen con ella (datos bancarios, sedes, direcciones…).}}",
   "templateWidenTitle": "¿Hacer esta plantilla legible para: {audience}?",
+  "testSideAction": "{action} como segunda persona (lado de prueba)",
+  "@testSideAction": {
+    "description": "A decision on one's own on the test side; action is the button's word (Approve, Release)",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideDecide": "Decidir como segunda persona (lado de prueba)",
+  "@testSideDecide": {
+    "description": "Button: the owner decides their own request on the test side"
+  },
+  "testSideDecidedAlone": "decidido en solitario en el lado de prueba",
+  "@testSideDecidedAlone": {
+    "description": "Mark beside a decision in the history of a document"
+  },
+  "testSideEventSoleDecision": "{actor} decidió en solitario en el lado de prueba: {what} · {amount}",
+  "@testSideEventSoleDecision": {
+    "description": "Line of the event of a decision taken alone on the test side (amount arrives formatted)",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideEventSoleDecisionPlain": "{actor} decidió en solitario en el lado de prueba: {what}",
+  "@testSideEventSoleDecisionPlain": {
+    "description": "The same line without an amount",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideHistoryTitle": "Decidido en solitario",
+  "@testSideHistoryTitle": {
+    "description": "Heading of the decisions taken alone on a document of the test side"
+  },
+  "testSideHoldsNobodyElse": "Ni clientes, ni proveedores, ni personas sin cuenta",
+  "@testSideHoldsNobodyElse": {
+    "description": "Third line"
+  },
+  "testSideHoldsPeople": "Las mismas personas con cuenta, con su nombre real",
+  "@testSideHoldsPeople": {
+    "description": "Second line"
+  },
+  "testSideHoldsSetup": "La configuración del día en que se creó este lado, con los datos de pago que se imprimen en las facturas",
+  "@testSideHoldsSetup": {
+    "description": "First line"
+  },
+  "testSideHoldsTitle": "Qué contiene el lado de prueba",
+  "@testSideHoldsTitle": {
+    "description": "Heading of what the test side of a business holds"
+  },
+  "testSideInventedNames": "Mostrar aquí nombres inventados",
+  "@testSideInventedNames": {
+    "description": "Switch: filming mode of the test side"
+  },
+  "testSideInventedNamesFailed": "No se pudieron cambiar los nombres. Inténtelo de nuevo.",
+  "@testSideInventedNamesFailed": {
+    "description": "Shown when switching the invented names of the test side failed; the switch goes back."
+  },
+  "testSideInventedNamesHint": "Modo de grabación del lado de prueba: los nombres, direcciones y fotos en pantalla son inventados. Nada de lo guardado cambia.",
+  "@testSideInventedNamesHint": {
+    "description": "Below that switch"
+  },
+  "testSideLiveDecides": "En el lado real decide otra persona: {who}",
+  "@testSideLiveDecides": {
+    "description": "Who would take the decision on the live side; who is one or more names",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideMailToYou": "Lado de prueba: esto le llega a usted, no a {name}.",
+  "@testSideMailToYou": {
+    "description": "One mail from the test side; name is the customer or supplier",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideMailsToYou": "Lado de prueba: estos correos le llegan a usted, no a los clientes.",
+  "@testSideMailsToYou": {
+    "description": "Several mails from the test side in one press"
+  },
   "themeDark": "Oscuro",
   "themeLight": "Claro",
   "themeSystem": "Predeterminado del sistema",
@@ -35487,6 +35634,27 @@
   "withdrawalUpdated": "Aviso actualizado.",
   "withdrawalsIntro": "Avisos sobre bonos comprados en línea. Los reembolsos se pagan fuera de la aplicación; indique aquí qué pasó con el dinero.",
   "withdrawalsTitle": "Avisos de desistimiento",
+  "withoutAccountInvite": "Invitarlas",
+  "@withoutAccountInvite": {
+    "description": "Button: opens the list of these people"
+  },
+  "withoutAccountLine": "{count, plural, one{1 persona no tiene cuenta y no recibe mensajes aquí.} other{{count} personas no tienen cuenta y no reciben mensajes aquí.}}",
+  "@withoutAccountLine": {
+    "description": "People of a business who have no account",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withoutAccountMail": "Escribir un correo",
+  "@withoutAccountMail": {
+    "description": "Button: opens the person's own mail program with the addresses as blind copies"
+  },
+  "withoutAccountNoAddress": "Ninguna de estas personas tiene un correo registrado.",
+  "@withoutAccountNoAddress": {
+    "description": "Shown instead of an e-mail when none of these people has an address"
+  },
   "wizardBack": "Atrás",
   "wizardCloseHint": "Un cliente con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.",
   "wizardCloseNone": "Nada que reagrupar, anular o reembolsar.",

@@ -49,6 +49,13 @@ String claimStatusLabel(
 /// Whether the next step on [o] waits for another person because it is a decision on the reader's own.
 bool payableWaits(PurchaseObligation o) => (o.payable || o.releasable) && !o.stepAllowed;
 
+/// Who would take the next step on [o] on the live side, when the reader may only because this is the test side; null
+/// when there is no step or another reason allows it.
+String? payableLiveText(AppLocalizations l10n, PurchaseObligation o, {bool filming = false}) =>
+    o.payable || o.releasable
+    ? liveDecisionText(l10n, o.own?.rule, o.own?.live ?? noDecisionWaits, filming: filming)
+    : null;
+
 /// The To-pay list: what the space still owes for approved purchases, one
 /// group per kind of creditor. A row opens the document behind it.
 class PurchasePayablesView extends ConsumerWidget {
@@ -159,6 +166,7 @@ class PurchasePayablesView extends ConsumerWidget {
                   if (r.purchase.category.isNotEmpty) r.purchase.category,
                   claimStatusLabel(l10n, r.obligation, appFormatOf(context)),
                   if (payableWaits(r.obligation)) decisionWaitingText(l10n, r.obligation.own!.waits, filming: filming),
+                  ?payableLiveText(l10n, r.obligation, filming: filming),
                 ].join(' · '),
               ),
               trailing: Row(

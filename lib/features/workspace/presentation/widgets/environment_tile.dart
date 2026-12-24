@@ -19,7 +19,10 @@ import '../../../../core/ui/open_modal.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
+import 'test_side_contents.dart';
 
+/// Which side the open business is on, for its owner: the switch between live and test, what a test side holds, whether it
+/// shows invented names, and the other side of the pair.
 class WorkspaceEnvironmentTile extends ConsumerWidget {
   const WorkspaceEnvironmentTile({super.key});
 
@@ -51,6 +54,7 @@ class WorkspaceEnvironmentTile extends ConsumerWidget {
             _set(context, ref, workspace, toProduction: toProduction),
       ),
       )),
+      if (workspace.isDevelopment) TestSideContents(workspace: workspace),
       // #987 — the other side of the pair.
       if (pairsOn)
         ListTile(

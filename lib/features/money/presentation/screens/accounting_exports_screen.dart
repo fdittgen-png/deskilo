@@ -88,6 +88,8 @@ class AccountingExportsScreen extends ConsumerWidget {
             ? null
             : () => ref.invalidate(bookPeriodsProvider(workspaceId)),
         keyOf: (e) => e.id,
+        // the same period may have been exported again: the day tells the files apart
+        nameOf: (e) => '${period(e)}, ${e.formatId.toUpperCase()}, ${dates.format(e.exportedAt)}',
         searchText: (e) => e.formatId,
         onOpen: (_) {},
         empty: Center(child: Text(l.bookPeriodsNoExports)),

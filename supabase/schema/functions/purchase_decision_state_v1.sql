@@ -39,7 +39,9 @@ begin
   v_approve := v_open and v_decides and (not v_own or v_rule is not null);
   return jsonb_build_object(
       'purchase_id', d.id, 'revision', d.revision, 'own', v_own, 'rule', v_rule, 'can_approve', v_approve,
-      'can_reject', d.kind = 'bill' and v_open and v_decides and (not v_own or coalesce(v_rule = 'sole', false)),
+      'can_reject', d.kind = 'bill' and v_open and v_decides and (not v_own
+                       -- asked without an amount, as decide_purchase_v1 asks it: no limit lets anybody reject their own
+                       or public.may_decide_own(p_workspace_id, 'approveExpenses', v_me) is not null),
       'limit', public.purchase_own_limit_units(p_workspace_id),
       'may_set_limit', v_open and v_own and v_decides and public.has_permission(p_workspace_id, 'manageBilling')
                        and public.feature_effective(p_workspace_id, 'configurableSettings')
@@ -47,6 +49,10 @@ begin
                        and (d.kind = 'bill' or d.currency = (select w.currency_code from public.workspaces w where w.id = p_workspace_id)),
       'history', public.purchase_sole_decisions(p_workspace_id, d.id))
     || case when v_open and not v_approve then public.decision_waits_for(p_workspace_id, 'approveExpenses', v_me)
-            else '{"who": [], "more": 0}'::jsonb end;
+            else '{"who": [], "more": 0}'::jsonb end
+    -- the test side answers who would decide on the live side: the people there are the same
+    || case when v_rule = 'test_side'
+            then jsonb_build_object('live', public.decision_waits_for(p_workspace_id, 'approveExpenses', v_me))
+            else '{}'::jsonb end;
 end;
 $function$

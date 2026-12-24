@@ -8,6 +8,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../core/ui/app_snack.dart';
 import '../domain/xero_invoice_csv.dart';
+import 'accounting_export_refusals.dart';
 import 'accounting_export_run.dart';
 import 'widgets/xero_invoice_dialog.dart';
 
@@ -31,6 +32,7 @@ extension XeroAccountingExports on AccountingExportRun {
         first.block == XeroInvoiceBlock.accountCode
             ? l10n.xeroInvoiceRefusedAccount
             : l10n.xeroInvoiceRefusedTaxType(first.subject),
+        wayOut: exportWayOut(context, ExportFix.again, again: askAgain),
       );
       return;
     }

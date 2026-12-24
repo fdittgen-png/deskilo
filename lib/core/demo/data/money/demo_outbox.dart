@@ -90,6 +90,10 @@ class DemoOutbox {
     return _fixture.workspaces.memberEmails[invoice.memberId] ?? '';
   }
 
+  /// Where a mail to [address] goes now: from the test side to the signed-in person.
+  String _goesTo(String address) =>
+      _fixture.workspaces.mailGoesTo(demoFirstSpaceId, address, _fixture.activeMemberId);
+
   Invoice? _invoice(String id) =>
       _fixture.money.invoices.where((i) => i.id == id).firstOrNull;
 
@@ -239,7 +243,7 @@ class DemoOutbox {
       attemptId: attemptId,
       invoiceId: invoiceId,
       level: level,
-      recipient: target.recipient,
+      recipient: _goesTo(target.recipient),
     ));
     return _reminderSend(record);
   }
@@ -323,7 +327,7 @@ class DemoOutbox {
           attemptId: attemptId,
           invoiceId: invoiceId,
           level: 0,
-          recipient: target.recipient,
+          recipient: _goesTo(target.recipient),
         ),
         resend: kind == InvoiceMailKind.resend,
       ),

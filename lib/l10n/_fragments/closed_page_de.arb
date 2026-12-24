@@ -1,5 +1,9 @@
 {
   "@@locale": "de",
   "closedPageNotOpen": "Diese Seite ist für Sie nicht geöffnet.",
-  "closedPageSwitchedOff": "Diese Funktion ist in diesem Betrieb ausgeschaltet."
+  "closedPageFunctionOffIn": "Die Funktion „{function}“ ist in {business} ausgeschaltet.",
+  "closedPageFunctionOff": "Die Funktion „{function}“ ist ausgeschaltet.",
+  "closedPageSwitchOn": "Einschalten",
+  "closedPageFunctionOffInAskOwner": "Die Funktion „{function}“ ist in {business} ausgeschaltet. Fragen Sie den Inhaber.",
+  "closedPageFunctionOffAskOwner": "Die Funktion „{function}“ ist ausgeschaltet. Fragen Sie den Inhaber."
 }
