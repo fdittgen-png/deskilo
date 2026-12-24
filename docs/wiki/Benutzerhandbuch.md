@@ -2303,6 +2303,7 @@ Sie möchten wissen, welche Betriebe Sie kennen, in welcher Eigenschaft und seit
 1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me) und scrollen Sie zu **Datenschutz**.
 2. Gehen Sie zu **Betriebe, die mich kennen**. Jeder Betrieb steht dort einmal, mit dem, was Sie für ihn sind: **Mitglied**, **Beitritt angefragt**, **Fachkraft**, **Zugang zu Rechnungen** oder **Gast in einem Kurs**.
 3. Tippen Sie auf einen Betrieb. **Woher er Sie kennt** nennt die Tage jeder Eigenschaft, **Was ihn aus Ihrem Profil erreicht** die Teile, die er lesen kann.
+4. Beenden Sie, was Sie beenden können: **Diesen Ort verlassen** bei einer Mitgliedschaft, **Diesen Zugang beenden** bei einem Zugang zu Rechnungen, **Herausnehmen** bei einem Teil, für den Sie den Betrieb gewählt haben. Die Frage nennt Ihre dort gebuchten Plätze und die offenen Rechnungen oder sagt, dass sie nicht bekannt sind. Bestätigen Sie.
 
 **Gut zu wissen**
 
@@ -2312,6 +2313,10 @@ Sie möchten wissen, welche Betriebe Sie kennen, in welcher Eigenschaft und seit
 - Wenn Sie den Beitritt anfragen, sieht der Betrieb Ihren Namen und Ihr Foto. Ihre E-Mail-Adresse wird mit der Anfrage nicht gezeigt.
 - Als Mitglied sehen alle im Bereich Ihren Namen und Ihr Foto. Ihre WhatsApp-Nummer, Ihr Status und wann Sie zuletzt da waren folgen Ihrer Wahl unter **Wer mich sieht**.
 - Die Administratoren, die Ihnen Rechnungen stellen oder das Mitgliederverzeichnis führen, sehen, was sie zum Abrechnen brauchen: Name, Firma, Adresse, Telefon, E-Mail, USt-IdNr., rechtliche Kennung und bevorzugte Sprache. Ihren Geburtstag sehen, wenn Sie ihn angegeben haben, nur die, die das Mitgliederverzeichnis führen.
+- Wer etwas beendet, storniert keine Buchung und keine Rechnung. Es endet nur bei diesem Betrieb: Ihr Konto und die anderen Eigenschaften bleiben.
+- Einen Einsatz beendet der Betrieb, nicht Sie, und er beantwortet eine Beitrittsanfrage. Wem der Betrieb gehört, der übergibt ihn, bevor er geht.
+- Drei Dinge sind getrennt: Ein Zugang, den Sie hier beenden, endet sofort. Eine Anfrage an einen Betrieb einer anderen Installation ist unterwegs, bis er antwortet. Und der Betrieb behält die Rechnungen und Unterlagen, die er aufbewahren muss.
+- Die Betriebe, zu denen Sie gehören, sehen Ihren Namen und Ihr Foto immer. Die Wahl bei **Name und Foto** gilt für alle anderen.
 
 **Siehe auch:** [Wählen, wer mich sieht](#wählen-wer-mich-sieht)
 
