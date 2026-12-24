@@ -155,6 +155,11 @@ const Map<String, ({int allowed, String reason})> classifiedLiterals = {
     reason: 'demo records: the German space\'s document titles as it '
         'stores them',
   ),
+  'lib/core/demo/seed/demo_second_space_money_seed.dart': (
+    allowed: 1,
+    reason: 'demo records: what the German space calls Bruno\'s half days '
+        'on the invoice it stores, not an application label',
+  ),
   'lib/core/demo/seed/demo_new_york_seed.dart': (
     allowed: 2,
     reason: 'demo records: the title and the line of the product New York '

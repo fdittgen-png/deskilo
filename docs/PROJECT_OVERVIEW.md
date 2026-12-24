@@ -834,7 +834,7 @@ Dispatch (`ref`), PRs touching `windows/**` or the workflow, and `v*` tags. `win
 
 ### `web.yml` — browser build
 
-Dispatch (`ref`, `deploy`) and PRs touching `.github/workflows/web.yml`, `web/**`, `lib/**` or `pubspec.yaml`. Permissions `contents: read`, `pages: write`, `id-token: write`.
+Dispatch (`ref`, `deploy`) and PRs touching `.github/workflows/web.yml`, `web/**`, `lib/**` or `pubspec.yaml`. Permissions `contents: read`, `pages: write`, `id-token: write`; the build job has only `contents: read` and `actions: read`, to fetch the artifacts of the earlier builds.
 
 - Runs on PRs so a change that only breaks the browser (a `dart:io` import reaching web code, a plugin with no web implementation) fails there instead of in front of a user.
 - **Publishing is opt-in.** `deploy=true` puts the app on the public Pages URL with the committed Supabase URL + publishable key baked in — the same pair every store binary ships (RLS is the boundary). Pages must be enabled once in repo Settings → Pages → Source: GitHub Actions.
