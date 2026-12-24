@@ -79,6 +79,11 @@ String? _purchaseControlWords(AppLocalizations l10n, String code, String? detail
     (release: PayableReleaseProblem.self, :final waits, lineNo: _, receiptLine: _) => ownDecisionRefusedText(l10n, waits),
     _ => l10n.refusalPayableRelease,
   },
+  DkCode.dkg11 => switch (purchaseAmountRefusalFromJson(details)) {
+    PurchaseAmountRefusal.aboveCredit => l10n.refusalAboveSupplierCredit,
+    PurchaseAmountRefusal.aboveRemaining => l10n.refusalAboveWhatIsOwed,
+    null => null,
+  },
   DkCode.dkx12 => _receiptLineWords(l10n, purchaseRefusalDetailFromJson(details)),
   // #5203 (1216): a contract the business pays itself, a value of it refused (the detail names the field).
   DkCode.dkx13 => l10n.refusalBusinessContract,

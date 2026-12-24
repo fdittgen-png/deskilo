@@ -20,6 +20,31 @@ enum PayableReleaseProblem {
   other,
 }
 
+/// Which limit the amount of a payment, or of a supplier's credit used for a bill, went over (DKG11's `reason`).
+enum PurchaseAmountRefusal {
+  /// More than the supplier still owes.
+  aboveCredit,
+
+  /// More than what is left to pay.
+  aboveRemaining,
+}
+
+/// [details] (the refusal's JSON detail) read as a [PurchaseAmountRefusal]; null when it says neither.
+PurchaseAmountRefusal? purchaseAmountRefusalFromJson(String? details) {
+  if (details == null) return null;
+  try {
+    return switch (JsonReader.of(jsonDecode(details), context: 'purchase amount refusal').stringOrNull('reason')) {
+      'above_credit' => PurchaseAmountRefusal.aboveCredit,
+      'above_remaining' => PurchaseAmountRefusal.aboveRemaining,
+      _ => null,
+    };
+  } on Object catch (e, st) {
+    // a detail that is not our JSON is no hint: the general words stand
+    TraceLogger.instance.log(TraceLevel.debug, 'money', 'a purchase amount refusal was not read', error: e, stackTrace: st);
+    return null;
+  }
+}
+
 /// A purchase control's refusal detail: the release problem, who can take the decision instead, the receipt line and its
 /// problem; each empty or null when the detail does not say.
 typedef PurchaseRefusalDetail = ({

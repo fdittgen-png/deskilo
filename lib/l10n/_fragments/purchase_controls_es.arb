@@ -1,7 +1,6 @@
 {
   "purchaseOrderReceiveRejectionReason": "Motivo del rechazo",
   "purchaseOrderReceiveRejectionReasonNeeded": "Indique por qué se rechazan estas mercancías",
-  "purchasesClaimHeldVariance": "Retenida: difiere de las mercancías aceptadas ({expected} sin IVA)",
   "purchasesReleaseAction": "Liberar",
   "purchasesReleaseTitle": "Liberar la factura retenida",
   "purchasesReleaseReason": "Por qué puede pagarse",

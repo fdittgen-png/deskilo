@@ -91,7 +91,8 @@ class PurchaseDecisionSection extends ConsumerWidget {
       children: [
         _bar(state),
         if (live != null) Text(live, key: const ValueKey('purchase-live-decides')),
-        if (waits)
+        // the state line of a bill names them already
+        if (waits && detail.summary.kind != PurchaseKind.bill)
           Text(
             decisionWaitingText(l10n, state.waits, filming: ref.watch(recordingPrivacyProvider)),
             key: const ValueKey('purchase-waiting-for'),

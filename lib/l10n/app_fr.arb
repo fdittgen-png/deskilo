@@ -4055,6 +4055,13 @@
   "billServices": "Services consommés",
   "billServicesTotal": "Total des services",
   "billSettled": "Réglé",
+  "billStateColumn": "État",
+  "billStateHeldBecause": "diffère des marchandises acceptées ({expected} HT)",
+  "billStateLeft": "reste {amount}",
+  "billStatePaid": "Payée",
+  "billStatePaidOn": "Payée le {date}",
+  "billStateSettledByCredit": "Réglée par avoir",
+  "billStateSupplierOwes": "le fournisseur doit {amount}",
   "billSubscription": "Abonnement {pct}",
   "billSubscriptionMonth": "Abonnement {month} {pct}",
   "@billSubscriptionMonth": {
@@ -21849,6 +21856,7 @@
   "purchaseTaxNotApproved": "Le document n'est plus approuvé. Sa TVA n'a pas été enregistrée.",
   "purchaseTaxNotQualified": "TVA non qualifiée",
   "purchaseTaxState": "Indiquer la TVA déductible",
+  "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Non vérifié (classé avant les achats)",
   "purchasesAddBill": "Ajouter une facture fournisseur",
   "@purchasesAddBill": {
@@ -21883,7 +21891,6 @@
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
   },
-  "purchasesClaimHeldVariance": "Bloquée : diffère des marchandises acceptées ({expected} HT)",
   "purchasesClaimOpen": "Ouvert · {amount} restant",
   "@purchasesClaimOpen": {
     "description": "#2574 purchase payables",
@@ -21924,7 +21931,7 @@
       }
     }
   },
-  "purchasesCreditRefused": "Il n'a pas été appliqué. Un avoir s'applique à une facture approuvée du même fournisseur dont le reste dû est au moins égal, ou une autre personne doit l'appliquer.",
+  "purchasesCreditRefused": "Il n'a pas été appliqué. Un avoir s'applique à une facture approuvée du même fournisseur et reprend au plus ce qu'elle a facturé ; ou une autre personne doit l'appliquer.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
@@ -22211,11 +22218,13 @@
     "description": "#2574 supplier bills"
   },
   "purchasesReleaseAction": "Débloquer",
+  "purchasesReleaseOwe": "Débloquer et devoir {amount}",
   "purchasesReleaseReason": "Pourquoi elle peut être payée",
   "purchasesReleaseReasonNeeded": "Indiquez pourquoi la facture est débloquée",
   "purchasesReleaseRefused": "La facture n’a pas été débloquée",
   "purchasesReleaseSaved": "Débloquée : la facture peut être payée",
   "purchasesReleaseTitle": "Débloquer la facture bloquée",
+  "purchasesReleaseWhole": "Le montant entier de {amount} est alors dû au fournisseur.",
   "purchasesReleasedBecause": "Débloquée : {reason}",
   "purchasesReversalLine": "Annulation · {amount}",
   "@purchasesReversalLine": {
@@ -22329,7 +22338,7 @@
   "@purchasesTitle": {
     "description": "#2573 purchases"
   },
-  "purchasesToPayIntro": "Ce que l'espace doit encore pour les achats approuvés. La créance d'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu'une facture le reprend. L'enregistrement des paiements et des compensations viendra plus tard.",
+  "purchasesToPayIntro": "Ce que l'espace doit encore pour les achats approuvés. La créance d'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu'une facture le reprend.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },
@@ -22842,6 +22851,8 @@
   "refStatusPaid": "Payée",
   "refStatusRefunded": "Remboursée",
   "refTypeCreditNote": "Avoir",
+  "refusalAboveSupplierCredit": "C'est plus que ce que le fournisseur doit encore. Rien n'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.",
+  "refusalAboveWhatIsOwed": "C'est plus que ce qu'il reste à payer. Rien n'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.",
   "refusalAbsenceAsked": "D’autres jours sont déjà demandés. Attendez d’abord la réponse.",
   "refusalAbsenceAway": "Cette personne est absente à ce moment. Choisissez une autre heure ou une autre personne.",
   "refusalAbsenceBegun": "Cette absence a commencé. Terminez-la en signalant le retour.",
@@ -31775,6 +31786,16 @@
   "supplierCreditNoteUnreadable": "Saisissez un nombre, par exemple 5",
   "supplierCreditNoteWaits": "L'avoir est enregistré comme brouillon. Une autre personne qui approuve les dépenses doit l'imputer.",
   "supplierCreditNoteWaitsWho": "L'avoir est enregistré comme brouillon. Peut l'imputer : {who}.",
+  "supplierCreditOffer": "{supplier} vous doit {amount}",
+  "supplierCreditUse": "L'utiliser pour cette facture",
+  "supplierCreditUseAmount": "Montant à utiliser",
+  "supplierCreditUseFrom": "De l'avoir {reference}",
+  "supplierCreditUseHint": "Le fournisseur vous doit {amount}. Ce que vous utilisez ici règle cette facture sans paiement.",
+  "supplierCreditUseRefused": "L'avoir n'a pas été utilisé. Vérifiez le montant et réessayez ; un nouvel essai envoie la même demande.",
+  "supplierCreditUseThenOwes": "Il reste ensuite {amount} à payer sur cette facture",
+  "supplierCreditUseTitle": "Payer avec l'avoir du fournisseur",
+  "supplierCreditUsedOwes": "{amount} réglés par avoir. {supplier} vous doit encore {left}.",
+  "supplierCreditUsedUp": "{amount} réglés par avoir. Il ne reste rien de ce que {supplier} vous devait.",
   "supplierFieldEdited": "Modifié par vous",
   "@supplierFieldEdited": {
     "description": "#2863 supplier lookup"

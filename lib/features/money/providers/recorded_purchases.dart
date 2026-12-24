@@ -123,6 +123,24 @@ AssetCandidateLine recordingCandidateLine(AssetCandidateLine line, String Functi
 PayableRow recordingPayable(PayableRow row, Map<String, String> keys) =>
     PayableRow(obligation: _recordedObligation(row.obligation, keys), purchase: row.purchase);
 
+/// [credit] with the supplier who owes it invented; its numbers and amounts stay.
+SupplierCredit recordingSupplierCredit(SupplierCredit credit, Map<String, String> keys) => SupplierCredit(
+  purchaseId: credit.purchaseId,
+  reference: credit.reference,
+  billId: credit.billId,
+  currency: credit.currency,
+  appliedCents: credit.appliedCents,
+  creditId: credit.creditId,
+  owedCents: credit.owedCents,
+  leftCents: credit.leftCents,
+  uses: credit.uses,
+  supplierId: credit.supplierId,
+  supplierName: switch (credit.supplierName) {
+    null => null,
+    final name => recordingName(keys[credit.supplierId] ?? credit.supplierId ?? credit.purchaseId, name),
+  },
+);
+
 /// [page] with everybody an amount is owed to invented; where it continues stays.
 SupplierPayablesPage recordingPayablesPage(SupplierPayablesPage page, Map<String, String> keys) =>
     SupplierPayablesPage(rows: [for (final r in page.rows) recordingPayable(r, keys)], next: page.next);

@@ -7139,6 +7139,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billSettled => 'Settled';
 
   @override
+  String get billStateColumn => 'State';
+
+  @override
+  String billStateHeldBecause(String expected) {
+    return 'differs from the goods accepted ($expected before VAT)';
+  }
+
+  @override
+  String billStateLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String get billStatePaid => 'Paid';
+
+  @override
+  String billStatePaidOn(String date) {
+    return 'Paid on $date';
+  }
+
+  @override
+  String get billStateSettledByCredit => 'Settled by credit';
+
+  @override
+  String billStateSupplierOwes(String amount) {
+    return 'the supplier owes $amount';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Subscription $pct';
   }
@@ -39920,6 +39949,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseTaxState => 'State the VAT to deduct';
 
   @override
+  String purchaseTitleNumber(String kind, String number) {
+    return '$kind $number';
+  }
+
+  @override
   String get purchaseUnverified => 'Unverified (filed before purchases)';
 
   @override
@@ -39945,11 +39979,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesClaimHeld => 'On hold';
-
-  @override
-  String purchasesClaimHeldVariance(String expected) {
-    return 'Held: differs from the goods accepted ($expected before VAT)';
-  }
 
   @override
   String purchasesClaimOpen(String amount) {
@@ -39981,7 +40010,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesCreditRefused =>
-      'It was not applied. A credit note goes to an approved bill of the same supplier that still owes at least that much, or another person has to apply it.';
+      'It was not applied. A credit note goes to an approved bill of the same supplier and takes back at most what that bill charged; or another person has to apply it.';
 
   @override
   String get purchasesDecisionRefused =>
@@ -40258,6 +40287,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchasesReleaseAction => 'Release';
 
   @override
+  String purchasesReleaseOwe(String amount) {
+    return 'Release and owe $amount';
+  }
+
+  @override
   String get purchasesReleaseReason => 'Why it may be paid';
 
   @override
@@ -40271,6 +40305,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesReleaseTitle => 'Release the held bill';
+
+  @override
+  String purchasesReleaseWhole(String amount) {
+    return 'The whole amount of $amount is then owed to the supplier.';
+  }
 
   @override
   String purchasesReleasedBecause(String reason) {
@@ -40367,7 +40406,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesToPayIntro =>
-      'What the space still owes for approved purchases. A member\'s claim is the credit their approved receipt already booked; it is applied once an invoice carries it. Recording payments and offsets comes in a later step.';
+      'What the space still owes for approved purchases. A member\'s claim is the credit their approved receipt already booked; it is applied once an invoice carries it.';
 
   @override
   String get purchasesTotal => 'Total';
@@ -41374,6 +41413,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refTypeCreditNote => 'Credit note';
+
+  @override
+  String get refusalAboveSupplierCredit =>
+      'This is more than the supplier owes by now. Nothing was changed. Close this and use the amount the bill then shows.';
+
+  @override
+  String get refusalAboveWhatIsOwed =>
+      'This is more than what is left to pay by now. Nothing was changed. Close this and use the amount the bill then shows.';
 
   @override
   String get refusalAbsenceAsked =>
@@ -57610,6 +57657,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String supplierCreditNoteWaitsWho(String who) {
     return 'It is saved as a draft. $who can apply it.';
+  }
+
+  @override
+  String supplierCreditOffer(String supplier, String amount) {
+    return '$supplier owes you $amount';
+  }
+
+  @override
+  String get supplierCreditUse => 'Use it for this bill';
+
+  @override
+  String get supplierCreditUseAmount => 'Amount to use';
+
+  @override
+  String supplierCreditUseFrom(String reference) {
+    return 'From credit note $reference';
+  }
+
+  @override
+  String supplierCreditUseHint(String amount) {
+    return 'The supplier owes you $amount. What you use here settles this bill without a payment.';
+  }
+
+  @override
+  String get supplierCreditUseRefused =>
+      'The credit was not used. Check the amount and try again; a retry sends the same request.';
+
+  @override
+  String supplierCreditUseThenOwes(String amount) {
+    return 'This bill then owes $amount';
+  }
+
+  @override
+  String get supplierCreditUseTitle => 'Pay with the supplier\'s credit';
+
+  @override
+  String supplierCreditUsedOwes(String amount, String supplier, String left) {
+    return '$amount settled by credit. $supplier still owes you $left.';
+  }
+
+  @override
+  String supplierCreditUsedUp(String amount, String supplier) {
+    return '$amount settled by credit. Nothing is left of what $supplier owed you.';
   }
 
   @override

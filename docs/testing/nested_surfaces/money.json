@@ -142,7 +142,6 @@
     "lib/features/money/presentation/widgets/purchase_receipt_sheet.dart::showTask>_PurchaseReceiptSheet": 1,
     "lib/features/money/presentation/widgets/purchase_release_dialog.dart::showAppDialog>_ReleaseDialog": 1,
     "lib/features/money/presentation/widgets/purchase_reverse_dialog.dart::showAppDialog>_ReverseDialog": 1,
-    "lib/features/money/presentation/widgets/purchases_sheet.dart::showAppSheet>_PurchaseDetailView": 2,
     "lib/features/money/presentation/widgets/rented_room_dialog.dart::showTask>_RentedRoomDialog": 1,
     "lib/features/money/presentation/widgets/report_editor_dialogs.dart::showAppDialog>inline": 2,
     "lib/features/money/presentation/widgets/report_field_picker.dart::showTask>_FieldPickerSheet": 1,

@@ -4055,6 +4055,13 @@
   "billServices": "Bezogene Leistungen",
   "billServicesTotal": "Summe Leistungen",
   "billSettled": "Beglichen",
+  "billStateColumn": "Stand",
+  "billStateHeldBecause": "weicht von der angenommenen Ware ab ({expected} ohne MwSt.)",
+  "billStateLeft": "noch {amount}",
+  "billStatePaid": "Bezahlt",
+  "billStatePaidOn": "Bezahlt am {date}",
+  "billStateSettledByCredit": "Durch Gutschrift ausgeglichen",
+  "billStateSupplierOwes": "der Lieferant schuldet {amount}",
   "billSubscription": "Abo {pct}",
   "billSubscriptionMonth": "Abonnement {month} {pct}",
   "@billSubscriptionMonth": {
@@ -21849,6 +21856,7 @@
   "purchaseTaxNotApproved": "Der Beleg ist nicht mehr genehmigt. Die Vorsteuer wurde nicht gespeichert.",
   "purchaseTaxNotQualified": "Steuer nicht qualifiziert",
   "purchaseTaxState": "Vorsteuer angeben",
+  "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Ungeprüft (vor dem Einkauf abgelegt)",
   "purchasesAddBill": "Lieferantenrechnung hinzufügen",
   "@purchasesAddBill": {
@@ -21883,7 +21891,6 @@
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
   },
-  "purchasesClaimHeldVariance": "Gesperrt: weicht von der angenommenen Ware ab ({expected} netto)",
   "purchasesClaimOpen": "Offen · {amount} verbleibend",
   "@purchasesClaimOpen": {
     "description": "#2574 purchase payables",
@@ -21924,7 +21931,7 @@
       }
     }
   },
-  "purchasesCreditRefused": "Sie wurde nicht angewendet. Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auf der noch mindestens so viel offen ist, oder eine andere Person muss sie anwenden.",
+  "purchasesCreditRefused": "Sie wurde nicht angewendet. Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten und nimmt höchstens zurück, was diese berechnet hat; oder eine andere Person muss sie anwenden.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
@@ -22211,11 +22218,13 @@
     "description": "#2574 supplier bills"
   },
   "purchasesReleaseAction": "Freigeben",
+  "purchasesReleaseOwe": "Freigeben und {amount} schulden",
   "purchasesReleaseReason": "Warum sie bezahlt werden darf",
   "purchasesReleaseReasonNeeded": "Geben Sie an, warum die Rechnung freigegeben wird",
   "purchasesReleaseRefused": "Die Rechnung wurde nicht freigegeben",
   "purchasesReleaseSaved": "Freigegeben: die Rechnung kann bezahlt werden",
   "purchasesReleaseTitle": "Gesperrte Rechnung freigeben",
+  "purchasesReleaseWhole": "Danach ist der ganze Betrag von {amount} dem Lieferanten geschuldet.",
   "purchasesReleasedBecause": "Freigegeben: {reason}",
   "purchasesReversalLine": "Stornierung · {amount}",
   "@purchasesReversalLine": {
@@ -22329,7 +22338,7 @@
   "@purchasesTitle": {
     "description": "#2573 purchases"
   },
-  "purchasesToPayIntro": "Was der Space für genehmigte Einkäufe noch schuldet. Der Anspruch eines Mitglieds ist die Gutschrift, die sein genehmigter Beleg bereits gebucht hat; sie gilt als angewendet, sobald eine Rechnung sie enthält. Zahlungen und Verrechnungen folgen in einem späteren Schritt.",
+  "purchasesToPayIntro": "Was der Space für genehmigte Einkäufe noch schuldet. Der Anspruch eines Mitglieds ist die Gutschrift, die sein genehmigter Beleg bereits gebucht hat; sie gilt als angewendet, sobald eine Rechnung sie enthält.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },
@@ -22842,6 +22851,8 @@
   "refStatusPaid": "Bezahlt",
   "refStatusRefunded": "Erstattet",
   "refTypeCreditNote": "Gutschrift",
+  "refusalAboveSupplierCredit": "Das ist mehr, als der Lieferant inzwischen noch schuldet. Nichts wurde geändert. Schließen Sie dieses Fenster und verwenden Sie den Betrag, den die Rechnung dann zeigt.",
+  "refusalAboveWhatIsOwed": "Das ist mehr, als inzwischen noch zu zahlen ist. Nichts wurde geändert. Schließen Sie dieses Fenster und verwenden Sie den Betrag, den die Rechnung dann zeigt.",
   "refusalAbsenceAsked": "Es sind schon weitere Tage angefragt. Warten Sie zuerst die Antwort ab.",
   "refusalAbsenceAway": "Diese Person ist dann nicht da. Wählen Sie eine andere Zeit oder eine andere Person.",
   "refusalAbsenceBegun": "Diese Abwesenheit hat begonnen. Beenden Sie sie mit der Rückkehr.",
@@ -31775,6 +31786,16 @@
   "supplierCreditNoteUnreadable": "Geben Sie eine Zahl ein, zum Beispiel 5",
   "supplierCreditNoteWaits": "Sie wird als Entwurf gespeichert. Eine andere Person, die Ausgaben genehmigt, muss sie anwenden.",
   "supplierCreditNoteWaitsWho": "Sie wird als Entwurf gespeichert. Anwenden kann sie: {who}.",
+  "supplierCreditOffer": "{supplier} schuldet Ihnen {amount}",
+  "supplierCreditUse": "Für diese Rechnung verwenden",
+  "supplierCreditUseAmount": "Betrag, den Sie verwenden",
+  "supplierCreditUseFrom": "Aus Gutschrift {reference}",
+  "supplierCreditUseHint": "Der Lieferant schuldet Ihnen {amount}. Was Sie hier verwenden, gleicht diese Rechnung ohne Zahlung aus.",
+  "supplierCreditUseRefused": "Das Guthaben wurde nicht verwendet. Prüfen Sie den Betrag und versuchen Sie es erneut; ein neuer Versuch sendet dieselbe Anfrage.",
+  "supplierCreditUseThenOwes": "Danach sind von dieser Rechnung noch {amount} offen",
+  "supplierCreditUseTitle": "Mit dem Guthaben beim Lieferanten bezahlen",
+  "supplierCreditUsedOwes": "{amount} durch Gutschrift ausgeglichen. {supplier} schuldet Ihnen noch {left}.",
+  "supplierCreditUsedUp": "{amount} durch Gutschrift ausgeglichen. Von dem, was {supplier} Ihnen schuldete, ist nichts mehr übrig.",
   "supplierFieldEdited": "Von Ihnen geändert",
   "@supplierFieldEdited": {
     "description": "#2863 supplier lookup"
