@@ -126,6 +126,7 @@
   "user.money.purchases.bill-form": "Remplir une facture fournisseur",
   "user.money.purchases.bill-draft": "Modifier une facture en brouillon",
   "user.money.purchases.delivery": "Enregistrer une livraison",
+  "user.money.purchases.credit-note": "Enregistrer l'avoir d'un fournisseur",
   "user.money.purchases.category": "La catégorie d'une facture fournisseur",
   "user.money.purchases.to-pay": "Ce que l'espace doit : À payer",
   "user.money.purchases.lease": "Le bail des locaux",

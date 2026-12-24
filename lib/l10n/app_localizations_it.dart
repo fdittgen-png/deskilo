@@ -57722,6 +57722,129 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteAmount => 'Importo stornato, IVA inclusa';
+
+  @override
+  String supplierCreditNoteAtMost(String most) {
+    return 'Al massimo $most';
+  }
+
+  @override
+  String supplierCreditNoteBillOwes(String amount) {
+    return 'Resteranno $amount da pagare sulla fattura';
+  }
+
+  @override
+  String get supplierCreditNoteBillPick => 'Quale fattura corregge?';
+
+  @override
+  String supplierCreditNoteBilled(String what) {
+    return 'Sulla fattura: $what';
+  }
+
+  @override
+  String supplierCreditNoteCorrects(String reference) {
+    return 'Corregge la fattura $reference';
+  }
+
+  @override
+  String get supplierCreditNoteDate => 'Data della nota di credito';
+
+  @override
+  String supplierCreditNoteDateBefore(String date) {
+    return 'È precedente alla data della fattura, $date.';
+  }
+
+  @override
+  String supplierCreditNoteForBill(String reference) {
+    return 'Per la fattura $reference';
+  }
+
+  @override
+  String get supplierCreditNoteHint =>
+      'Il fornitore storna una parte di una fattura';
+
+  @override
+  String get supplierCreditNoteLines => 'Che cosa viene stornato';
+
+  @override
+  String get supplierCreditNoteListed => 'Note di credito di questa fattura';
+
+  @override
+  String get supplierCreditNoteNoBills =>
+      'Nessuna fattura approvata da correggere. Una nota di credito indica sempre la fattura che corregge.';
+
+  @override
+  String get supplierCreditNoteNothing =>
+      'Non viene ancora stornato nulla. Lo indichi in almeno una riga.';
+
+  @override
+  String get supplierCreditNoteNothingLeft => 'Già accreditato';
+
+  @override
+  String get supplierCreditNoteNumber => 'Numero della nota di credito';
+
+  @override
+  String get supplierCreditNoteNumberMissing =>
+      'Inserisca il numero stampato sulla nota di credito';
+
+  @override
+  String get supplierCreditNoteOpenBills => 'Fatture aperte e bloccate';
+
+  @override
+  String get supplierCreditNoteOpenDraft =>
+      'Apri la bozza della nota di credito';
+
+  @override
+  String get supplierCreditNoteOtherBill => 'Scegli un\'altra fattura';
+
+  @override
+  String get supplierCreditNotePaidBills => 'Fatture pagate';
+
+  @override
+  String get supplierCreditNoteQuantity => 'Quantità stornata';
+
+  @override
+  String get supplierCreditNoteRecord => 'Registra la nota di credito';
+
+  @override
+  String get supplierCreditNoteRefused =>
+      'La nota di credito non è stata salvata. I dati inseriti sono ancora qui; riprovi.';
+
+  @override
+  String get supplierCreditNoteSaveApply => 'Salva e applica';
+
+  @override
+  String get supplierCreditNoteStateApplied => 'Applicata';
+
+  @override
+  String get supplierCreditNoteStateWaiting => 'Non ancora applicata';
+
+  @override
+  String get supplierCreditNoteStateWithdrawn => 'Ritirata';
+
+  @override
+  String supplierCreditNoteSupplierOwes(String amount) {
+    return 'Il fornitore Le dovrà $amount';
+  }
+
+  @override
+  String get supplierCreditNoteTitle => 'Nota di credito di un fornitore';
+
+  @override
+  String get supplierCreditNoteUnreadable =>
+      'Inserisca un numero, ad esempio 5';
+
+  @override
+  String get supplierCreditNoteWaits =>
+      'Viene salvata come bozza. Deve applicarla un’altra persona che approva le spese.';
+
+  @override
+  String supplierCreditNoteWaitsWho(String who) {
+    return 'Viene salvata come bozza. Può applicarla: $who.';
+  }
+
+  @override
   String get supplierFieldEdited => 'Modificato da Lei';
 
   @override

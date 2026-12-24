@@ -4,7 +4,8 @@
 // the list of steps tells "left out" from "still open" (R24).
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
-import 'package:deskilo/features/task_recorder/presentation/ui_capture.dart';
+import 'package:deskilo/features/task_recorder/presentation/ui_capture/ui_key_names.dart';
+import 'package:deskilo_task_guide_ui/ui_tree.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -49,7 +50,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(MaterialApp(home: _twice(second)));
-      final found = UiCapture.findControl(buttonKey);
+      final found = controlNamed(buttonKey, uiControlNames);
       expect(found, isNotNull);
       expect(
         find.descendant(

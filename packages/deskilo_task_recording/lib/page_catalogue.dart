@@ -21,4 +21,9 @@ abstract interface class PageCatalogue {
 
   /// The page the action [id] is done on, when its surface names one.
   String? pageOfAction(String? id);
+
+  /// The page that can be opened for a step on [page] without knowing more:
+  /// [page] itself, or the list to choose a record from. Null for the page of
+  /// a record of which there is no list.
+  String? entryOf(String page);
 }

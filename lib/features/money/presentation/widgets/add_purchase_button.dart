@@ -23,9 +23,12 @@ import '../../providers/purchase_providers.dart';
 import 'expense_sheet.dart';
 import 'expense_vat_fields.dart';
 import 'purchase_dialogs.dart';
+import 'supplier_credit_note_opener.dart';
 
 /// Who paid what is being entered.
-enum PurchasePayer { me, unpaid, space }
+///
+/// [credit] is no payment: the supplier takes back part of a bill.
+enum PurchasePayer { me, unpaid, space, credit }
 
 class AddPurchaseButton extends ConsumerWidget {
   const AddPurchaseButton({
@@ -56,6 +59,8 @@ class AddPurchaseButton extends ConsumerWidget {
     switch (payer) {
       case PurchasePayer.me:
         await whenExpenseVatRead(context, ref, unopened: null, () => showExpenseSheet(context, ref, currency));
+      case PurchasePayer.credit:
+        if (workspace != null) await recordSupplierCreditNote(context, workspace);
       case PurchasePayer.unpaid || PurchasePayer.space:
         if (workspace == null) return;
         final saved = await showPurchaseBillDialog(context, workspace);
@@ -90,35 +95,44 @@ class _WhoPaid extends StatelessWidget {
           subtitle: Text(s),
           onTap: () => Navigator.of(context).pop(payer),
         );
+    // a low window shows fewer than all the answers at once
     return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ListTile(
-            title: Text(
-              l10n.purchaseEntryWhoPaid,
-              style: Theme.of(context).textTheme.titleMedium,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              title: Text(
+                l10n.purchaseEntryWhoPaid,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
-          ),
-          answer(
-            PurchasePayer.me,
-            Icons.person_outline,
-            l10n.purchaseEntryMe,
-            l10n.purchaseEntryMeHint,
-          ),
-          answer(
-            PurchasePayer.unpaid,
-            Icons.receipt_long_outlined,
-            l10n.purchaseEntryUnpaid,
-            l10n.purchaseEntryUnpaidHint,
-          ),
-          answer(
-            PurchasePayer.space,
-            Icons.account_balance_outlined,
-            l10n.purchaseEntryPaid,
-            l10n.purchaseEntryPaidHint,
-          ),
-        ],
+            answer(
+              PurchasePayer.me,
+              Icons.person_outline,
+              l10n.purchaseEntryMe,
+              l10n.purchaseEntryMeHint,
+            ),
+            answer(
+              PurchasePayer.unpaid,
+              Icons.receipt_long_outlined,
+              l10n.purchaseEntryUnpaid,
+              l10n.purchaseEntryUnpaidHint,
+            ),
+            answer(
+              PurchasePayer.space,
+              Icons.account_balance_outlined,
+              l10n.purchaseEntryPaid,
+              l10n.purchaseEntryPaidHint,
+            ),
+            answer(
+              PurchasePayer.credit,
+              Icons.assignment_return_outlined,
+              l10n.supplierCreditNoteTitle,
+              l10n.supplierCreditNoteHint,
+            ),
+          ],
+        ),
       ),
     );
   }

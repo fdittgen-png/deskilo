@@ -140,6 +140,26 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
       ? (right: _approve, also: null, amountCents: d.grossCents, currency: d.summary.currency)
       : null;
 
+  /// Who may apply a note recorded for the approved bill [d], asked before the note is written; null for every other
+  /// document and for a person who records no bills.
+  Future<CreditNoteRule?> creditNoteRuleOf(String workspaceId, PurchaseDetail d) async {
+    final s = d.summary;
+    if (s.kind != PurchaseKind.bill || s.state != PurchaseState.approved) return null;
+    if (mayCaptureBills?.call(workspaceId) == false) return null;
+    final facts = await decisionFacts?.call(workspaceId);
+    final rights = facts?.people.where((p) => p.id == actor()).firstOrNull?.rights;
+    final decides = mayDecide?.call(workspaceId) != false && (rights == null || rights.contains(_approve));
+    if (facts == null) return CreditNoteRule(decides: decides, anyAmount: decides);
+    final step = (right: _approve, also: null, amountCents: null, currency: s.currency);
+    final ours = s.currency.isEmpty || s.currency == functionalCurrency;
+    return CreditNoteRule(
+      decides: decides,
+      anyAmount: _rule(facts, step) != null,
+      belowCents: ours ? facts.limitUnits * Currencies.minorPerMajor(functionalCurrency) : 0,
+      waits: _waits(facts, step),
+    );
+  }
+
   /// Refuses with [message] when the actor is known and does not hold [right], as the server does before anything else.
   Future<void> requireRight(String workspaceId, String right, String message) async {
     final people = (await decisionFacts?.call(workspaceId))?.people ?? const <DemoDecider>[];

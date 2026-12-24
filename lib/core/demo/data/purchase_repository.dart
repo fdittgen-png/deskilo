@@ -9,6 +9,7 @@ import '../../time/calendar_days.dart';
 import 'purchase_exchange_rates.dart';
 import 'purchase_maker_tracking.dart';
 import 'purchase_receipt_line.dart';
+import 'purchases/demo_credit_note_links.dart';
 import 'purchases/demo_inbox_evidence.dart';
 import 'purchases/demo_own_decisions.dart';
 import 'purchases/demo_purchase_book.dart';
@@ -180,8 +181,9 @@ class FakePurchaseRepository extends DemoPurchaseBook
     String workspaceId,
     String purchaseId,
   ) async {
-    final d = _reads.detail(workspaceId, purchaseId);
-    if (d.obligations.isEmpty) return d;
+    var d = _reads.detail(workspaceId, purchaseId);
+    // who reads only their own documents is told of no other one
+    if (ownOnlyFor?.call() == null) d = demoWithNoteLinks(this, d, rule: await creditNoteRuleOf(workspaceId, d));
     return demoWithObligations(d, [for (final o in d.obligations) await obligationFor(workspaceId, o)]);
   }
 
@@ -489,7 +491,7 @@ class FakePurchaseRepository extends DemoPurchaseBook
     if (added && saved.summary.kind != PurchaseKind.memberReceipt) {
       billMaker[id] = actor();
     }
-    if (draft case PurchaseBillDraft(:final exchangeRate?)) {
+    if (draft case PurchaseBillDraft(:final exchangeRate?) || SupplierCreditNoteDraft(:final exchangeRate?)) {
       rememberRate(saved.summary, exchangeRate);
     }
     return id;
