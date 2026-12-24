@@ -220,19 +220,19 @@ class _LiveIndicatorState extends ConsumerState<_LiveIndicator> {
         (status.state == RecorderState.recording ||
             status.state == RecorderState.paused);
     if (live) _referenceErrorDismissed = false;
-    _capture.localizations = context.l10n;
+    _capture.words.localizations = context.l10n;
     // One shape whether live or not, so starting or stopping a recording
     // never rebuilds the app beneath it from scratch.
     return Listener(
       behavior: HitTestBehavior.translucent,
-      onPointerDown: _capture.onPointerDown,
-      onPointerUp: _capture.onPointerUp,
-      onPointerCancel: _capture.onPointerCancel,
+      onPointerDown: _capture.controls.onPointerDown,
+      onPointerUp: _capture.controls.onPointerUp,
+      onPointerCancel: _capture.controls.onPointerCancel,
       child: Stack(
         children: [
           // A key that presses a control passes here, for the running guide.
           Actions(
-            dispatcher: _capture.guideListener.dispatcher,
+            dispatcher: _capture.controls.guideListener.dispatcher,
             actions: const <Type, Action<Intent>>{},
             child: widget.child,
           ),

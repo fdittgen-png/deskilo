@@ -9,16 +9,16 @@ import '../../domain/registry_ui.dart' show uiUnkeyed;
 import '../../domain/ui_vocabulary.g.dart' show uiKeyPatterns, uiKeys;
 
 /// What the controls of this app are called in a recording and in a guide.
-final ControlNames uiControlNames = ControlNames(exact: uiKeys, patterns: uiKeyPatterns, unnamed: uiUnkeyed);
+final ControlNames uiControlNames = ControlNames(
+  exact: uiKeys,
+  patterns: uiKeyPatterns,
+  unnamed: uiUnkeyed,
+  ownPrefixes: const ['recording-indicator', 'task-recorder', 'task-recording', 'task-workbench', 'guide-'],
+);
 
 /// A key as the recorder may name it: listed, its pattern, or a gap.
 String nameOfUiKey(String? key) => uiControlNames.nameOf(key);
 
-/// The recorder's own controls (its indicator, its workbench, a guide's card): never noted.
-bool isRecorderControlKey(String? key) =>
-    key != null &&
-    (key.startsWith('recording-indicator') ||
-        key.startsWith('task-recorder') ||
-        key.startsWith('task-recording') ||
-        key.startsWith('task-workbench') ||
-        key.startsWith('guide-'));
+/// The recorder's own controls (its indicator, its workbench, a guide's card):
+/// what is done with them is never noted.
+bool isRecorderControlKey(String? key) => uiControlNames.isOwn(key);
