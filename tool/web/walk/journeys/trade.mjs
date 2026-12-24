@@ -37,9 +37,10 @@ async function orderItem(app, t, nth, { name }, quantity) {
 
 /** The goods, whom they are bought from and sold to, and the first order: its goods are in the shop already. */
 async function openShop(owner, t) {
-  await switchOn(owner, t, ['featurePurchaseOrdersTitle', 'featureStockReceivingTitle', 'featurePurchasesTitle',
-    'featureInputVatTitle', 'featureCustomerQuotesTitle', 'featureSalesOrdersTitle', 'featureGoodsDeliveryTitle',
-    'featureVatManagementTitle']);
+  // Ordering brings "Purchases" along, and input VAT brings "VAT management". "Supplies from expenses" puts the suppliers
+  // into the menu.
+  await switchOn(owner, t, ['featurePurchaseOrdersTitle', 'featureSupplyExpensesTitle', 'featureStockReceivingTitle',
+    'featureInputVatTitle', 'featureCustomerQuotesTitle', 'featureSalesOrdersTitle', 'featureGoodsDeliveryTitle']);
   await registerForVat(owner, t);
   await addCustomer(owner, t, { name: CUSTOMER, street: '3 place Saint-Paul', postalCode: '69005', city: 'Lyon' });
   await addSupplier(owner, t, SUPPLIER);
