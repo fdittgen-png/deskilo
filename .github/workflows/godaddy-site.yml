@@ -175,6 +175,25 @@ jobs:
           SOURCE_SHA: ${{ needs.build.outputs.sha }}
         run: bash source/scripts/godaddy_site_smoke_refuses.sh site "$SOURCE_SHA"
 
+      - name: Come back with a browser that keeps scripts, and open the workbench without a network
+        # The runner's own Chrome; a browser is installed only where the image has none.
+        # SITE_SERVER: the server of the package, which this job has beside the source.
+        timeout-minutes: 10
+        env:
+          SITE_SERVER: site/server.js
+        run: |
+          set -euo pipefail
+          npm ci --prefix source/tool/web --ignore-scripts
+          if [ -z "${BROWSER_EXECUTABLE:-}" ]; then
+            browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
+            if [ -n "$browser" ]; then export BROWSER_EXECUTABLE="$browser"; fi
+          fi
+          if [ -z "${BROWSER_EXECUTABLE:-}" ]; then
+            npx --prefix source/tool/web playwright install chromium --with-deps --only-shell
+          fi
+          node --test source/tool/web/two_builds_test.mjs
+          node source/tool/web/task_offline_probe.mjs --site site/public --base /app/
+
       - uses: actions/upload-artifact@v7
         with:
           name: deskilo-site-${{ needs.build.outputs.sha }}

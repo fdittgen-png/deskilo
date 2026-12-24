@@ -37,6 +37,7 @@ void main() {
       'cp build/web/index.html build/web/404.html',
       'dart run tool/task_tool_manifest.dart',
       'node tool/web/task_offline_probe.mjs',
+      'node tool/web/task_offline_probe.mjs --site build/web',
       'node tool/web/first_load_trace.mjs',
       'node tool/web/size_budget_check.mjs',
       'node tool/web/demo_smoke.mjs',
@@ -64,6 +65,8 @@ void main() {
       'node source/tool/site/build_site.mjs --web web --out site/public',
       'bash source/scripts/godaddy_site_smoke.sh',
       'bash source/scripts/godaddy_site_smoke_refuses.sh',
+      'node --test source/tool/web/two_builds_test.mjs',
+      'node source/tool/web/task_offline_probe.mjs --site site/public --base /app/',
       'git push origin',
     ]);
   });
