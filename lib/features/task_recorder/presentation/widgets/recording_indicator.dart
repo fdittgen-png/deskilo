@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #1865 — the persistent, unobtrusive sign that a task is being recorded,
-// with pause/resume and stop in reach on every screen.
+// #1865 — whether the sign that a task is being recorded is there at all. The
+// sign itself, with pause/resume and stop in reach on every screen, comes from
+// the package deskilo_task_guide_ui (RecordingBar).
 //
 // It sits in the MaterialApp builder, above the navigator, so it is on
 // every route. It stays out of the start-up path (#2033/#2043): until the
@@ -20,14 +21,14 @@
 
 import 'dart:async';
 
-import 'package:deskilo_task_recording/task_recording.dart' show RecordingEndReason;
+import 'package:deskilo_task_guide_ui/recording_bar.dart';
+import 'package:deskilo_task_guide_ui/recording_ports.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/observe/task_observer.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../application/app_recorder.dart';
 import '../../application/recorder_listener.dart';
@@ -39,6 +40,7 @@ import '../guide_host/guide_host.dart';
 import '../route_classification.dart';
 import '../ui_capture.dart';
 import '../ui_label_words.dart' show uiLabelsReadyProvider;
+import 'app_recording_words.dart';
 
 /// The app's frame while a recording or a guide may be going on. It is on
 /// every page from the start, so it is also where the recorder listens to
@@ -100,9 +102,11 @@ class _LiveIndicator extends ConsumerStatefulWidget {
   ConsumerState<_LiveIndicator> createState() => _LiveIndicatorState();
 }
 
-class _LiveIndicatorState extends ConsumerState<_LiveIndicator> {
+/// Mounts the capture and the layers over the app, tells the recorder which
+/// page is open, and does what the bar of the recording is asked.
+class _LiveIndicatorState extends ConsumerState<_LiveIndicator>
+    implements RecordingCommands {
   String? _lastPath;
-  bool _referenceErrorDismissed = false;
 
   /// #2142 — the screen on top is protected or the recorder's own: the
   /// generic layer notes nothing there.
@@ -137,6 +141,21 @@ class _LiveIndicatorState extends ConsumerState<_LiveIndicator> {
     widget.router.routerDelegate.removeListener(_onRoute);
     _capture.detach();
     super.dispose();
+  }
+
+  @override
+  void open() => widget.router.push(taskRecorderRoute);
+
+  @override
+  void pause() => ref.read(recorderControllerProvider).pause();
+
+  @override
+  void resume() => ref.read(recorderControllerProvider).resume();
+
+  @override
+  Future<void> stop() async {
+    await ref.read(recorderControllerProvider).stop();
+    if (mounted) ref.invalidate(myRecordingsProvider);
   }
 
   void _onRoute() {
@@ -214,12 +233,6 @@ class _LiveIndicatorState extends ConsumerState<_LiveIndicator> {
   Widget build(BuildContext context) {
     // #3828 -- a running recording names what was tapped in the app's words: fetch them (once) while it runs.
     ref.watch(uiLabelsReadyProvider);
-    final status = ref.watch(recorderStatusProvider).value;
-    final live =
-        status != null &&
-        (status.state == RecorderState.recording ||
-            status.state == RecorderState.paused);
-    if (live) _referenceErrorDismissed = false;
     _capture.words.localizations = context.l10n;
     // One shape whether live or not, so starting or stopping a recording
     // never rebuilds the app beneath it from scratch.
@@ -237,166 +250,15 @@ class _LiveIndicatorState extends ConsumerState<_LiveIndicator> {
             child: widget.child,
           ),
           Positioned.fill(child: GuideHostLayer(router: widget.router)),
-          if (!live &&
-              status?.endReason == RecordingEndReason.referenceMissing &&
-              !_referenceErrorDismissed)
-            Positioned(
-              left: AppSpacing.sm,
-              right: AppSpacing.sm,
-              top: MediaQuery.paddingOf(context).top + AppSpacing.sm,
-              child: Material(
-                key: const ValueKey('recording-reference-error'),
-                elevation: 6,
-                color: Theme.of(context).colorScheme.errorContainer,
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.sm),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          context.l10n
-                                  .taskRecorderEndReferenceMissing,
-                        ),
-                      ),
-                      _PillButton(
-                        key: const ValueKey('recording-reference-error-close'),
-                        label:
-                            context.l10n.guideHostClose,
-                        onTap: () =>
-                            setState(() => _referenceErrorDismissed = true),
-                        icon: Icons.close,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+          Positioned.fill(
+            child: RecordingBar(
+              status: ref.watch(recorderStatusProvider).value,
+              words: AppRecordingWords(context.l10n),
+              commands: this,
             ),
-          if (live)
-            PositionedDirectional(
-              top: MediaQuery.paddingOf(context).top + AppSpacing.xs,
-              end: AppSpacing.sm,
-              child: _Pill(
-                status: status,
-                onOpen: () => widget.router.push(taskRecorderRoute),
-              ),
-            ),
+          ),
         ],
       ),
     );
   }
-}
-
-class _Pill extends ConsumerWidget {
-  const _Pill({required this.status, required this.onOpen});
-
-  final RecorderStatus status;
-  final VoidCallback onOpen;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final scheme = Theme.of(context).colorScheme;
-    final paused = status.state == RecorderState.paused;
-    final controller = ref.read(recorderControllerProvider);
-    final label = paused
-        ? (l10n.memberStatusPaused)
-        : (l10n.taskRecorderIndicator(status.stepCount));
-    return Semantics(
-      container: true,
-      liveRegion: true,
-      label: label,
-      child: Material(
-        key: const ValueKey('recording-indicator'),
-        color: scheme.errorContainer,
-        shape: const StadiumBorder(),
-        elevation: 2,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            InkWell(
-              key: const ValueKey('recording-indicator-task-recorder-recording'),
-              customBorder: const StadiumBorder(),
-              onTap: onOpen,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 48),
-                child: Padding(
-                  padding: AppSpacing.mdH,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        paused ? Icons.pause_circle : Icons.fiber_manual_record,
-                        color: scheme.error,
-                        size: 16,
-                      ),
-                      const SizedBox(width: AppSpacing.xs),
-                      ExcludeSemantics(
-                        child: Text(
-                          paused
-                              ? label
-                              : (l10n.taskRecorderRecording),
-                          style: TextStyle(color: scheme.onErrorContainer),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            // Above the navigator there is no Overlay for a Tooltip, so
-            // the two controls carry their names as semantics instead.
-            _PillButton(
-              key: const ValueKey('recording-indicator-pause'),
-              label: paused
-                  ? (l10n.taskRecorderResume)
-                  : (l10n.taskRecorderPause),
-              icon: paused ? Icons.play_arrow : Icons.pause,
-              onTap: paused ? controller.resume : controller.pause,
-            ),
-            _PillButton(
-              key: const ValueKey('recording-indicator-stop'),
-              label: l10n.taskRecorderStop,
-              icon: Icons.stop,
-              onTap: () async {
-                await controller.stop();
-                ref.invalidate(myRecordingsProvider);
-              },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _PillButton extends StatelessWidget {
-  const _PillButton({
-    super.key,
-    required this.label,
-    required this.icon,
-    required this.onTap,
-  });
-
-  final String label;
-  final IconData icon;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: label,
-    excludeSemantics: true,
-    child: InkWell(
-      key: const ValueKey('recording-indicator-ink-well'),
-      customBorder: const CircleBorder(),
-      onTap: onTap,
-      child: SizedBox.square(
-        dimension: 48,
-        child: Icon(
-          icon,
-          color: Theme.of(context).colorScheme.onErrorContainer,
-        ),
-      ),
-    ),
-  );
 }

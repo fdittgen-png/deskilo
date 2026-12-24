@@ -159,18 +159,24 @@ class HeardFollower implements ControlFollower {
 
 /// The shop on the screen, with the capture over it.
 class CapturedShop {
+  /// The shop, whose recorder stands on [initialPage] when it begins.
+  CapturedShop({this.initialPage = '/store'});
+
+  /// The page the recorder knows at first; null when nobody told it one.
+  final String? initialPage;
+
   /// The page that is open.
   final page = InventedNavigator().page;
 
   /// What the recorder keeps.
-  final recorder = RecorderController(
+  late final recorder = RecorderController(
     sink: const _NoDisk(),
     platform: RecordingPlatform.unknown,
     registry: _registry,
     pages: const InventedPages(),
     clock: () => 0,
     dedupeWindowMs: -1,
-    initialPage: '/store',
+    initialPage: initialPage,
   );
 
   /// What went wrong without the shop noticing.
