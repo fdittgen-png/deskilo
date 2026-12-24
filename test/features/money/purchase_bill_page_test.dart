@@ -2,8 +2,12 @@
 //
 // The page of a supplier's bill: one title, one state with its next step, one way out, on a phone and on a desk.
 import 'package:deskilo/features/money/domain/purchase.dart';
+import 'package:deskilo/features/money/presentation/purchase_order_stock_seam.dart';
+import 'package:deskilo/features/money/presentation/widgets/purchase_detail_view.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchases_sheet.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'purchase_bill_form_kit.dart';
@@ -14,14 +18,27 @@ String _state(WidgetTester tester) =>
     tester.widget<Text>(find.descendant(of: billField('purchase-state'), matching: find.byType(Text)).first).data!;
 
 /// The page of the bill 'bill-1' over [purchases], for a person who holds the rights [held].
-Future<void> _pump(WidgetTester tester, NotePurchases purchases, {Size size = const Size(1440, 900), Set<String> held = const {}}) =>
+Future<void> _pump(WidgetTester tester, NotePurchases purchases, {
+  Size size = const Size(1440, 900),
+  Set<String> held = const {},
+  BillOrders? orders,
+  List<Override> overrides = const [],
+}) =>
     pumpBill(
       tester,
       PurchaseRecord(workspaceId: 'ws', purchaseId: 'bill-1', held: held),
       purchases: purchases,
-      orders: noteOrders(),
+      orders: orders ?? noteOrders(),
       size: size,
+      overrides: overrides,
     );
+
+/// A stock that shows its block for whatever document it is asked about.
+class _Goods extends Fake implements PurchaseOrderStockSeam {
+  @override
+  Widget? goodsOfDocument(BuildContext context, WidgetRef ref, {required String workspaceId, required String kind, required String id}) =>
+      const Text('goods', key: ValueKey('goods'));
+}
 
 void main() {
   const all = {'managePurchases', 'approveExpenses', 'recordOutgoingPayments'};
@@ -72,6 +89,16 @@ void main() {
     expect(billField('purchase-claim-pay-owed-bill-1'), findsNothing);
   });
 
+  testWidgets('goods put away stand only on a bill with an order or a stock item', (tester) async {
+    final seam = [purchaseOrderStockSeamProvider.overrideWithValue(_Goods())];
+    await _pump(tester, NotePurchases([noteBill('bill-1')]), overrides: seam);
+    expect(billField('goods'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    const cleaning = PurchaseLine(lineNo: 1, description: 'Cleaning', grossCents: 79343, recognitionKind: 'operating');
+    await _pump(tester, NotePurchases([noteBill('bill-1', lines: const [cleaning])]), orders: BillOrders(const []), overrides: seam);
+    expect(billField('goods'), findsNothing);
+  });
+
   testWidgets('opened over the list on a phone it covers it: one title and one close button', (tester) async {
     await pumpBill(
       tester,
@@ -88,7 +115,7 @@ void main() {
     );
     await tapBill(tester, 'open-list');
     await tapBill(tester, 'payable-owed-bill-1');
-    expect(find.text(title), findsOneWidget);
+    expect(find.descendant(of: find.byType(PurchaseDetailView), matching: find.text(title)), findsOneWidget);
     expect(billField('sheet-close').hitTestable(), findsOneWidget);
     expect(find.text('Purchases').hitTestable(), findsNothing);
     expect(tester.getTopLeft(find.byType(BottomSheet).last).dy, 0);

@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -13,6 +14,7 @@ import '../../../../core/ui/loading_view.dart';
 import '../../domain/purchase.dart';
 import '../../domain/purchase_approval_reads.dart';
 import '../../domain/purchase_status.dart';
+import '../../providers/purchase_order_providers.dart';
 import '../../providers/purchase_providers.dart';
 import '../purchase_order_stock_seam.dart';
 import 'purchase_approval_evidence.dart';
@@ -89,10 +91,101 @@ class PurchaseDetailView extends ConsumerWidget {
       ? () => recordSupplierCreditNote(context, workspaceId, billId: purchaseId)
       : null;
 
+  /// Whether goods can have been put away against [detail]: it charges an order, or a line of it is for the stock.
+  bool _hasGoods(WidgetRef ref, PurchaseDetail detail) {
+    if (detail.summary.kind != PurchaseKind.bill) return false;
+    if (detail.lines.any((l) => l.serviceId != null || l.purpose == PurchasePurpose.stock)) return true;
+    if (!featureOn(ref.watch(enabledFeatureKeysProvider), purchaseOrdersKey, byDefault: false)) return false;
+    return ref.watch(billMatchProvider((workspaceId: workspaceId, purchaseId: purchaseId, currency: detail.summary.currency))).value?.of != null; // empty-ok: an unread order adds nothing here, its own section says so
+  }
+
+  /// The claims told below the lines. What a held bill waits for stands with its state: it is told here only once
+  /// something was paid or credited on it.
+  List<PurchaseObligation> _claimsBelow(PurchaseDetail detail) => [
+    for (final o in detail.obligations)
+      if (detail.summary.kind != PurchaseKind.bill || !o.releasable || o.allocations.isNotEmpty) o,
+  ];
+
+  /// The supplier of [detail], its reference, its category and its due day, as far as they do not stand at the top.
+  List<Widget> _facts(BuildContext context, PurchaseDetail detail) {
+    final l10n = context.l10n;
+    final s = detail.summary;
+    final isBill = s.kind == PurchaseKind.bill;
+    final supplier = detail.supplierName == null
+        ? l10n.purchasesNoSupplier
+        : '${detail.supplierNumber} · ${detail.supplierName}';
+    return [
+      Text(l10n.labelWithValue(l10n.purchasesSupplier, supplier)),
+      // a bill's number and its due day while it is to pay stand at the top already
+      if (s.reference.isNotEmpty && !isBill)
+        Text(l10n.labelWithValue(l10n.purchasesReference, s.reference)),
+      PurchaseCategoryDetail(workspaceId: workspaceId, detail: detail, canCapture: canCapture),
+      if (detail.dueOn != null && !(isBill && billStateOf(s, detail.obligations).kind == BillStateKind.toPay))
+        Text(
+          l10n.purchasesDueOn(
+            appFormatOf(context).dates(DateShape.date).format(detail.dueOn!),
+          ),
+        ),
+    ];
+  }
+
+  /// What [detail] charges line by line, and its total.
+  List<Widget> _lines(BuildContext context, PurchaseDetail detail) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final money = appFormatOf(context).moneyIn(detail.summary.currency);
+    return [
+      Text(l10n.purchasesLines, style: theme.textTheme.titleSmall),
+      for (final line in detail.lines)
+        ListTile(
+          key: ValueKey('purchase-line-${line.lineNo}'),
+          contentPadding: EdgeInsets.zero,
+          title: Text(line.description),
+          subtitle: Text(
+            [
+              if (line.taxStated)
+                money.formatMinor(line.taxCents!)
+              else
+                l10n.purchasesTaxNotStated,
+              // #2573 — what it is for and where its cost belongs.
+              purchasePurposeLabel(l10n, line.purpose),
+              if (line.placeName.isNotEmpty) line.placeName,
+            ].join(' · '),
+          ),
+          trailing: Text(money.formatMinor(line.grossCents)),
+        ),
+      Text(
+        l10n.labelWithValue(l10n.purchasesTotal, money.formatMinor(detail.grossCents)),
+        key: const ValueKey('purchase-total'),
+      ),
+    ];
+  }
+
+  /// The received invoice or the expense behind [detail].
+  List<Widget> _evidence(BuildContext context, PurchaseDetail detail) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return [
+      if (detail.sources.isNotEmpty) ...[
+        const SizedBox(height: AppSpacing.lg),
+        Text(l10n.purchasesEvidence, style: theme.textTheme.titleSmall),
+        for (final src in detail.sources)
+          ListTile(
+            key: ValueKey('purchase-source-${src.id}'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              src.fromInbox
+                  ? l10n.purchasesSourceInbox(src.reference)
+                  : l10n.purchasesSourceExpense,
+            ),
+          ),
+      ],
+    ];
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final detail = approval?.detail ?? shownPurchaseDetail(ref, workspaceId, purchaseId);
     if (detail == null) {
       return _DetailBody(
@@ -101,16 +194,8 @@ class PurchaseDetailView extends ConsumerWidget {
       );
     }
     final s = detail.summary;
-    final money = appFormatOf(context).moneyIn(s.currency);
-    final supplier = detail.supplierName == null
-        ? l10n.purchasesNoSupplier
-        : '${detail.supplierNumber} · ${detail.supplierName}';
     final isBill = s.kind == PurchaseKind.bill;
-    // What a held bill waits for stands with its state; below are only its payments and credit notes.
-    final claims = [
-      for (final o in detail.obligations)
-        if (!isBill || !o.releasable || o.allocations.isNotEmpty) o,
-    ];
+    final claims = _claimsBelow(detail);
     final onCredit = _creditOf(context, detail);
     return _DetailBody(
       title: titled ? purchaseTitle(l10n, detail) : null,
@@ -136,43 +221,12 @@ class PurchaseDetailView extends ConsumerWidget {
         PurchaseBankLinesSection(workspaceId: workspaceId, purchaseId: purchaseId), // #5201
         PurchaseRecurringOffer(workspaceId: workspaceId, detail: detail), // #5203 -- this comes back every month
         // #4173 — the goods put away against this bill's order, each opening its movement.
-        ?ref.watch(purchaseOrderStockSeamProvider)?.goodsOfDocument(context, ref, workspaceId: workspaceId, kind: 'bill', id: purchaseId),
+        if (_hasGoods(ref, detail))
+          ?ref.watch(purchaseOrderStockSeamProvider)?.goodsOfDocument(context, ref, workspaceId: workspaceId, kind: 'bill', id: purchaseId),
         const SizedBox(height: AppSpacing.sm),
-        Text(l10n.labelWithValue(l10n.purchasesSupplier, supplier)),
-        // a bill's number and its due day while it is to pay stand at the top already
-        if (s.reference.isNotEmpty && !isBill)
-          Text(l10n.labelWithValue(l10n.purchasesReference, s.reference)),
-        PurchaseCategoryDetail(workspaceId: workspaceId, detail: detail, canCapture: canCapture),
-        if (detail.dueOn != null && !(isBill && billStateOf(s, detail.obligations).kind == BillStateKind.toPay))
-          Text(
-            l10n.purchasesDueOn(
-              appFormatOf(context).dates(DateShape.date).format(detail.dueOn!),
-            ),
-          ),
+        ..._facts(context, detail),
         const SizedBox(height: AppSpacing.lg),
-        Text(l10n.purchasesLines, style: theme.textTheme.titleSmall),
-        for (final line in detail.lines)
-          ListTile(
-            key: ValueKey('purchase-line-${line.lineNo}'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(line.description),
-            subtitle: Text(
-              [
-                if (line.taxStated)
-                  money.formatMinor(line.taxCents!)
-                else
-                  l10n.purchasesTaxNotStated,
-                // #2573 — what it is for and where its cost belongs.
-                purchasePurposeLabel(l10n, line.purpose),
-                if (line.placeName.isNotEmpty) line.placeName,
-              ].join(' · '),
-            ),
-            trailing: Text(money.formatMinor(line.grossCents)),
-          ),
-        Text(
-          l10n.labelWithValue(l10n.purchasesTotal, money.formatMinor(detail.grossCents)),
-          key: const ValueKey('purchase-total'),
-        ),
+        ..._lines(context, detail),
         // Another currency than the space's: the rate the books read it at.
         if (approval == null)
           PurchaseExchangeRateTile(
@@ -205,20 +259,7 @@ class PurchaseDetailView extends ConsumerWidget {
               label: Text(l10n.purchaseLinkInbox),
             ),
           ),
-        if (detail.sources.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.lg),
-          Text(l10n.purchasesEvidence, style: theme.textTheme.titleSmall),
-          for (final src in detail.sources)
-            ListTile(
-              key: ValueKey('purchase-source-${src.id}'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(
-                src.fromInbox
-                    ? l10n.purchasesSourceInbox(src.reference)
-                    : l10n.purchasesSourceExpense,
-              ),
-            ),
-        ],
+        ..._evidence(context, detail),
       ],
     );
   }
