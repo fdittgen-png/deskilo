@@ -2,10 +2,11 @@
 -- #4735 M2: the person's calendar address. Made, it is shown once and kept as its hash only; its feed shows the busy
 -- times by default, each called by the person's word and nothing else, and the full dates when the person asks; a new
 -- address replaces the old one, which no longer answers, and a removed one answers nothing; a text that is not an
--- address, the stored hash itself and nothing at all answer nothing. A person manages only their own address; an
+-- address, the stored hash itself and nothing at all answer nothing. A project's days are days without an hour: named in the
+-- full feed, absent from the busy one, where only its work at an hour shows, by the person's word. A person manages only their own address; an
 -- assistant, an anonymous caller and a member cannot read a feed. Rolled back.
 begin;
-select plan(20);
+select plan(25);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -73,6 +74,40 @@ select is((select string_agg(i ->> 'title' || '@' || (i ->> 'business'), ',' ord
              from jsonb_array_elements(
                public.me_calendar_feed_read_v1((select token from feed_tokens where name = 'first')) -> 'items') i),
           'Desk 4@Feed home,expense.submitted@Feed home', 'full: every date with its title and business');
+
+-- ── the days and the work of a project ───────────────────────────────────
+do $seed$
+declare v_ws uuid; v_m uuid; v_d date := (now() at time zone 'Europe/Paris')::date;
+begin
+  update public.workspaces set feature_flags = feature_flags || '{"standaloneInvoicing": true}' where name = 'Feed home' returning id into v_ws;
+  select id into v_m from public.members where workspace_id = v_ws;
+  insert into public.freelance_projects (id, workspace_id, customer, title, category, starts, ends)
+  values ('00000000-0000-4000-8000-0000047351b1', v_ws, v_m, 'Fair booth', 'Design', v_d + 2, v_d + 4);
+  insert into public.project_entries (id, workspace_id, project, kind, label, day, at_time, minutes)
+  values (gen_random_uuid(), v_ws, '00000000-0000-4000-8000-0000047351b1', 'Event', 'Kick-off', v_d + 3,
+          (v_d + 3 + time '14:00') at time zone 'Europe/Paris', 90);
+end $seed$;
+create function pg_temp.feed() returns jsonb language sql as $f$
+  select public.me_calendar_feed_read_v1((select token from feed_tokens where name = 'first')) -> 'items'
+$f$;
+select is((select string_agg(concat_ws('|', i ->> 'title', (i ->> 'day')::date - (now() at time zone 'Europe/Paris')::date, i ->> 'all_day',
+                                       coalesce(i ->> 'end', 'no end'), i ->> 'number'), ',' order by i ->> 'day')
+             from jsonb_array_elements(pg_temp.feed()) i where i ->> 'title' = 'Fair booth'),
+          'Fair booth|2|true|no end,Fair booth|4|true|no end', 'full: the first and the last day of a project, as dates');
+select is((select count(distinct i ->> 'uid') from jsonb_array_elements(pg_temp.feed()) i where i ->> 'title' in ('Fair booth', 'Kick-off')),
+          3::bigint, 'each with a uid of its own');
+select pg_temp.act('a1');
+set local role authenticated;
+do $$ begin perform public.me_calendar_feed_set_v1('busy'); end $$;
+reset role;
+select is((select jsonb_agg(i - 'uid' - 'start' - 'end') from jsonb_array_elements(pg_temp.feed()) i),
+          '[{"title": "Occupé"}, {"title": "Occupé"}]'::jsonb,
+          'busy: the booking and the work at an hour, by the person''s word; a day without an hour takes no time');
+select is(position('Fair' in pg_temp.feed()::text) + position('Kick' in pg_temp.feed()::text), 0, 'and no title of a project');
+set local role authenticated;
+do $$ begin perform public.me_calendar_feed_set_v1('full'); end $$;
+reset role;
+select is(jsonb_array_length(pg_temp.feed()), 5, 'full again: every date');
 
 -- ── addresses that answer nothing ────────────────────────────────────────
 select is(public.me_calendar_feed_read_v1(

@@ -6,7 +6,8 @@
 # instance bundle 6, guides and help 5, dependency map 2) and 7 the code-health baseline. Each one cost a CI run, a fix and
 # a second CI run; this takes about a minute.
 # Exit: 0 nothing was stale; 1 files were rebuilt: review and commit them; 2 a generator failed; 3 a check refuses the tree.
-# Left out on purpose: build_runner (minutes; the codegen gate in CI checks it) and record_applied_migrations (it would
+# A provider whose body alone changed gets its new hash here (provider_hash.dart); one that needs build_runner is named.
+# Left out on purpose: build_runner itself (3 GB; the codegen gate in CI checks it) and record_applied_migrations (it would
 # record a migration that was never applied).
 # EDIT RULE: never rewrite this file in place; write a copy, check it with bash -n, and mv it over this file.
 set -u
@@ -39,12 +40,23 @@ while read -r gen; do
   # shellcheck disable=SC2086 -- the command comes from the project's own list
   $gen >"$log" 2>&1 </dev/null || { echo "regen: '$gen' failed:" >&2; tail -8 "$log" >&2; rm -f "$log"; exit 2; }
 done <<<"$gens"
+# 24 Dec: a provider whose body alone changed needs nothing but its hash anew: 93 of the 132 generated provider files that
+# changed within a month differed in nothing else, and build_runner books 3 GB for it. provider_hash.dart made all 93 the same.
+build=""
+if grep -E '^(lib|packages)/.*[.]dart$' <<<"$changed" | grep -v '[.]g[.]dart$' | while read -r p; do [[ -e "$p" ]] && echo "$p"; done | xargs grep -lE '^@[rR]iverpod' 2>/dev/null | grep -q .; then
+  dart --packages=.dart_tool/package_config.json "$(dirname "$0")/provider_hash.dart" "$mb" --write >"$log" 2>&1 </dev/null
+  build=$(grep '^needs build_runner' "$log")
+fi
 after=$(snapshot)
 status=0
 if [[ "$before" != "$after" ]]; then
   status=1
   echo "regen: these generated files were stale and are rebuilt now; review and commit them:"
   git diff --stat=140 "$before" "$after" | head -30
+fi
+if [[ -n "$build" ]]; then
+  echo "regen: these providers changed in more than their body; run: python3 ~/.claude/lane-tools/ram.py run build_runner 3000 -- dart run build_runner build"
+  echo "$build" | head -20; status=3
 fi
 # The registry rows are printed, not written: their place is the migration that adds the feature.
 if grep -q '^lib/features/workspace/domain/workspace_feature.dart$' <<<"$changed"; then

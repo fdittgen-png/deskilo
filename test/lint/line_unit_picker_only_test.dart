@@ -10,8 +10,12 @@ import 'lint_sources.dart';
 const _rule = 'lib/features/money/providers/line_unit_offer.dart';
 const _picker = 'lib/features/money/presentation/widgets/line_unit_picker.dart';
 
-/// The files that declare the providers: they are not readers.
-const _declares = {'lib/features/money/providers/pickable_units_provider.dart'};
+/// The files that name the providers and read nothing from them: the one that declares them, and the one that says which
+/// reads to repeat after a supplier's article was saved.
+const _declares = {
+  'lib/features/money/providers/pickable_units_provider.dart',
+  'lib/features/money/providers/realtime_invalidations.dart',
+};
 
 final _reads = RegExp(r'\b(pickableUnitsProvider|itemOrderUnitsProvider)\b');
 /// The words a line's unit field carries: a dropdown labelled with one of them is a line's own unit list.

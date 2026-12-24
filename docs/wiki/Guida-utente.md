@@ -395,6 +395,8 @@ Un solo calendario riunisce le date di tutte le attività a cui è collegato: le
 4. Restringa con **Attività** (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**.
 5. Tocchi una data. In un'attività di cui è membro, questa si apre. Una fattura o un sollecito di un'altra attività si apre in **Le mie finanze**, come l'ha ricevuto.
 
+Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Lezione che organizza**. In un'attività di cui può leggere i progetti compaiono anche le loro date: il lavoro con un orario a quell'ora, l'altro lavoro e il primo e l'ultimo giorno di un progetto in cima alla giornata, come **Tutto il giorno**, **Primo giorno** o **Ultimo giorno**. Ognuna indica il titolo e l'attività, mai un importo o un cliente. **Progetti** restringe il calendario a queste date, e aprirne una porta al progetto nella sua attività. L'indirizzo del suo calendario trasmette questi giorni come date senza orario, e li omette finché mostra solo quando è occupato.
+
 Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i gruppi stanno a sinistra, la settimana, il mese o l'agenda occupano il centro, e il giorno scelto è elencato a destra. Faccia clic su una data per vederla lì con la sua attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì. I tasti T (oggi), ← e → (il periodo precedente e quello successivo), W (settimana) e M (mese) funzionano in questa pagina.
 
 **Il Suo calendario altrove.** Il pulsante di download in alto salva le date sullo schermo come file di calendario (.ics) che Outlook, Calendario Apple o Google Calendar importano, ogni data per intero. Per tenere aggiornato un altro calendario, tocchi **Si abboni da un altro calendario** e **Crea il mio indirizzo**: mostra **Solo orari occupati** (quando è impegnato, con la parola «Occupato», e nient'altro), a meno che non scelga **Ogni data per intero**. L'indirizzo viene mostrato una sola volta: **Copia l'indirizzo** e lo aggiunga come abbonamento nell'altro calendario. Segue ciò che cambia qui. **Nuovo indirizzo** lo sostituisce (quello attuale smette di funzionare) e **Rimuovi l'indirizzo** lo chiude. Passare un indirizzo in uso a tutti i dettagli, crearne uno nuovo o rimuoverlo chiede prima conferma, dicendo cosa cambia.
@@ -479,6 +481,7 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 - Le destinazioni vanno e vengono con le funzioni attivate dal proprietario e con il suo ruolo. Un semplice membro non vede nessuno dei gruppi di amministrazione.
 - Il menu e la barra iniziano con le vostre attività principali, nell'ordine in cui lavora il vostro ruolo: un membro inizia con **Prenota**, poi il **Calendario** e i corsi; lo staff inizia con il **Calendario**, poi **Prenota**, i corsi e la cassa; i titolari iniziano con la panoramica. Dove il menu mostra anche **Lezioni e appuntamenti**, i corsi da prenotare si chiamano **Prenota una lezione**: la pagina porta questo nome ed è la prima pagina del gruppo, quindi il suo percorso si legge **Lezioni e appuntamenti › Prenota una lezione**. Con **Attività principale per prima** attivata, l'azienda sceglie nelle impostazioni quale viene per prima per il suo staff e per i suoi membri.
+- Un'attività si apre sulla prima di queste attività principali, da qualunque parte Lei entri: da **Me**, da **Le mie attività**, dopo averla creata o avervi aderito, o all'avvio dell'app. Chi gestisce un'attività con la panoramica attivata inizia dalla panoramica; senza, dalla successiva attività principale disponibile. Un link che Lei apre ha la precedenza, e così l'ultima pagina lasciata su questo dispositivo.
 - Se il suo spazio ha attivato gli Eventi, **Eventi** in alto a destra (l'icona del vassoio con un conteggio) raccoglie ciò che è successo e ciò che attende la sua decisione; quando il Calendario contiene gli avvisi, usi la sua vista **Avvisi**. **Scansiona un codice spazio** e **Modifica spazio** compaiono nella schermata Prenota quando può usarli.
 - In una finestra larga, il menu resta aperto come barra laterale. Una finestra stretta o un testo ingrandito usano il menu ☰.
 - Nelle app per telefoni e computer, lo [Stile di navigazione](#stile-di-navigazione) nelle Impostazioni le permette di scegliere la classica barra in basso con il pulsante rotondo **Prenota**. Faccia scorrere quella barra verso il basso per una vista a schermo intero; verso l'alto, o con una pressione lunga sul pulsante **Prenota**, per riportarla. Un browser usa sempre il menu.
@@ -508,7 +511,7 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
 
 **Da sapere**
 
-- Un’attività senza luoghi si apre su **La sua attività**: **Fatturare a un cliente**, **Preventivi**, **Clienti**, **Fatture** e **Me**, ciascuno solo quando la sua funzione è attiva e il suo ruolo può usarla.
+- In un’attività senza luoghi la pagina inizia con **La sua attività**: **Fatturare a un cliente**, **Preventivi**, **Clienti**, **Fatture** e **Me**, ciascuno solo quando la sua funzione è attiva e il suo ruolo può usarla.
 - Vede solo le cifre che il Suo ruolo può leggere. Una cifra che non è stato possibile leggere mostra **Non disponibile**, mai zero.
 - **Iscrizioni attive** conta iscrizioni, non persone. **Crediti scaduti** esclude le fatture senza scadenza provata o in sospeso e le conta a parte. Sono cifre di oggi: non se ne conserva lo storico.
 - **Personalizzi** richiede il diritto di leggere le cifre dello spazio e il designer dei report.
@@ -4887,7 +4890,8 @@ Vuole attivare o disattivare una singola funzionalità.
 - Attivi una funzionalità e ne compare ogni parte: la scheda, il pulsante, il link. La disattivi e non ne resta nulla, nemmeno un link salvato.
 - Una funzionalità che ne richiede un'altra sta sotto di essa con **Richiede** e indica *In attesa della funzione qui sopra* finché quella principale è disattivata. La sua scelta viene conservata.
 - Attivare una funzionalità può attivare anche ciò che le serve. L'app la avvisa.
-- Una funzionalità non ancora verificata come stabile chiede prima una conferma: può cambiare e ha limiti noti.
+- Una funzionalità in **Alfa** chiede prima una conferma: può cambiare e ha limiti noti. Una funzionalità **Beta** porta un piccolo segno e si attiva subito.
+- Per attivarne più di una in una volta, tocchi **Attiva insieme**, le spunti e tocchi **Attiva**. Si attivano tutte in un passo, con ciò di cui hanno bisogno, oppure nessuna.
 - Ciò che è già stato fatto resta com'è. Una fattura emessa mentre una funzionalità era attiva conserva ciò che riporta.
 
 **Vedi anche:** [Attivare o disattivare interi processi](#attivare-o-disattivare-interi-processi)
@@ -4905,19 +4909,19 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
 2. Tocchi **Che tipo di attività è?**, scelga un tipo e, se l’attività è più cose, spunti altri tipi sotto (facoltativo).
-3. Legga cosa **Attiva** e **Disattiva** e tocchi **Salva**.
+3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**.
 
 **Da sapere**
 
 - Ogni tipo ha ciò che serve al primo giorno: servizi con categorie e prezzi, **Clienti fatturati**, fatture del mese e **Fatture singole**, **Note di credito sulle fatture**, **Gestione IVA**, **Acquisti** e **Scorte dalle spese**. **Studio**, **Ambulatorio**, **Salone** e **Impresa di servizi** hanno anche il pagamento online, i messaggi e una pagina pubblica.
 - Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](#lezioni)) e, con **Appuntamenti**, un’ora libera ([Appuntamenti](#prenota-un-appuntamento)); può anche prenotare per un cliente ([Prenotare per un cliente](#prenotare-per-un-cliente)). Con **Carnet di sessioni**, vende carnet, prove e sessioni singole con la loro fattura ([Carnet e abbonamenti](#carnet-e-abbonamenti)).
-- Un tipo senza posti disattiva tutto ciò che riguarda i posti — sedute, planimetria, chiosco, sale. **Mostra tutto** elenca ogni funzione.
+- Un tipo senza posti disattiva tutto ciò che riguarda i posti — sedute, planimetria, chiosco, sale. Ciò che resta figura sotto **Resta attivo**.
 - Nulla cambia prima di **Salva**; **Annulla** lascia tutto com’è. Scegliere un tipo più tardi propone di nuovo e non cambia mai nulla in silenzio.
 - Una funzione non ancora stabile si attiva solo se la spunta; altrimenti la attivi più tardi in **Funzioni**.
 - Il coworking propone i suoi posti, e disattivare i posti non cancella nulla: li riattivi e planimetria e prenotazioni tornano.
 
 - **Libero professionista** è per una persona che vende servizi ai clienti: tiene disattivati i luoghi e attiva la fatturazione, i clienti di fatturazione, i preventivi e gli acquisti, mai un fornitore, i messaggi o una pagina pubblica.
-- **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista o negozio di quartiere: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
+- **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
 - Me indica il tipo che ciascuna delle sue attività ha scelto, accanto al paese e alla valuta.
 
 **Vedi anche:** [Funzioni](#attivare-o-disattivare-interi-processi)
@@ -5184,6 +5188,7 @@ Più persone possono guidare insieme una lezione: insegnanti, che la danno, e or
 4. Salvi.
 
 - Chi prenota legge i nomi in quest'ordine, quelli di chi ha accettato di essere nominato.
+- Nella **Pianificazione settimanale** una lezione mostra chi la conduce e quante altre persone lo fanno, per esempio **+2**. La indichi per leggere tutti i nomi.
 - Un organizzatore trova la lezione tra le proprie, legge l'elenco presenze e registra gli arrivi. La nota della lezione e le schede dei clienti restano agli insegnanti.
 - Una data può avere persone e posti propri: tocchi la lezione nella **Pianificazione settimanale**, cambi **Insegnanti e organizzatori** o **Posti**, tocchi **Aggiungi alla bozza**, poi **Pubblica**. **Usa gli insegnanti e gli organizzatori dell’orario** e **Usa i posti dell’orario** ridanno alla data ciò che dice l'orario.
 - Per chiudere una data alle prenotazioni, metta in **Posti** il numero di quelli già prenotati. Nessun altro può prenotare, e chi lo chiede attende un posto.
@@ -5226,7 +5231,7 @@ Prenota un posto nelle lezioni delle prossime settimane (8, se l'attività non i
 
 **Passaggi**
 
-1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Se un professionista non ha accettato di essere mostrato, si legge **Professionista non indicato**. I giorni delle prossime due settimane hanno un pulsante ciascuno, e **Più tardi** mostra le lezioni successive. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
+1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, chi lo conduce e i posti — e su un telefono ogni corso è una scheda. Una lezione condotta da più persone nomina tutte quelle che hanno accettato di essere mostrate, prima la responsabile; se nessuna ha accettato, si legge **Professionista non indicato**. I giorni delle prossime due settimane hanno un pulsante ciascuno, e **Più tardi** mostra le lezioni successive. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
 2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
 3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
 
@@ -9134,7 +9139,7 @@ Vuole catturare ciò che fa, perché diventi un documento o una guida.
 
 **Da sapere**
 
-- Una registrazione dura fino a 500 passaggi o 30 minuti e viene eliminata dal dispositivo dopo 30 giorni. Un file esportato resta dove l'ha salvato.
+- Una registrazione dura fino a 500 passaggi o 30 minuti e viene eliminata dal dispositivo dopo 30 giorni. Un file esportato resta dove l'ha salvato. Viene eliminata al successivo avvio dell’app, non mentre guarda l’elenco. Una registrazione illeggibile resta nell’elenco finché non la elimina.
 - Ogni passaggio indica la schermata, l'azione e ciò che l'app ha risposto, come **Prenotato** o **Rifiutato**.
 - Accesso, pagamento, messaggi e altre schermate protette lasciano soltanto un segnaposto.
 - Se passa a un altro account o a un altro spazio, la registrazione termina.
@@ -9248,11 +9253,13 @@ Una guida si legge male, oppure un passaggio rimanda alla pagina sbagliata. La c
 1. Nella [Procedura guidata delle attività](https://fdittgen-png.github.io/deskilo/#/task-wizard), tocchi **Modifica** accanto alla Sua guida.
 2. Su un passaggio, tocchi **Scrivi il testo** e digiti il Suo testo.
 3. Sotto **Destinazione del passaggio**, scelga la pagina a cui il passaggio si riferisce. Tocchi **Apri ed evidenzia** per verificare.
-4. Attivi **Il lettore può saltarlo** per un passaggio facoltativo.
-5. Tocchi **Salva le modifiche**.
+4. Con i pulsanti di un passaggio può spostarlo su o giù, aggiungere una nota sotto, unirlo al passaggio successivo o eliminarlo. In **Se viene rifiutato** scriva che cosa fare in quel caso. **Annulla** ripristina l’ultima modifica.
+5. Attivi **Il lettore può saltarlo** per un passaggio facoltativo.
+6. Tocchi **Salva le modifiche**.
 
 **Da sapere**
 
+- Uscendo con modifiche viene prima chiesta conferma. Avviare la guida o mostrare un passaggio conserva le modifiche: l'[Assistente attività](https://fdittgen-png.github.io/deskilo/#/task-wizard) le elenca in **Non ancora salvata**. Chiudendo l’app si perdono; le salvi alla fine.
 - Un passaggio contrassegnato **Un'istruzione ancora da scrivere** richiede le Sue parole. **Un passaggio che il registratore non sa descrivere** ed **Esegua questo passaggio da sé** li esegue il lettore.
 - I passaggi su schermate protette, come il pagamento, chiedono al lettore di eseguirli da solo.
 - Non può far attendere a una guida un esito che la sua azione non ha; quella parte è fissa.

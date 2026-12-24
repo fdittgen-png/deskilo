@@ -15,6 +15,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
+import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
@@ -75,7 +76,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   final _item = ValueNotifier<PurchaseItemEntry>((itemId: null, quantity: '', unit: ''));
   BillAccounting _booked = (purpose: 'unresolved', place: null, categoryId: null);
   PurchaseCurrencyChoice _money = (currency: null, rate: null);
-  DateRead _invoiceDate = (date: null, problem: null);
+  late DateRead _invoiceDate = (date: ref.read(clockProvider).now(), problem: null);
   DateRead _dueDate = (date: null, problem: null);
   bool _invalid = false;
 
@@ -138,7 +139,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
         format.readAmount(_tax.text, currency: _currency, allowNegative: false);
     final taxMinor = tax.minor;
     return [
-      if (_invoiceDate.problem != null) _Problem.invoiceDate,
+      if (_invoiceDate.problem != null || _invoiceDate.date == null) _Problem.invoiceDate,
       // Another currency than the space's is captured with its rate.
       if (_money.currency != null && _money.rate == null) _Problem.fxRate,
       if (gross == null || gross <= 0) _Problem.gross,
@@ -379,7 +380,8 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
               AppDateField(
                 key: const ValueKey('purchase-invoice-date'),
                 fieldKey: 'invoiceDate',
-                label: optional(l10n.purchasesInvoiceDate),
+                label: l10n.purchasesInvoiceDate,
+                isRequired: true,
                 value: _invoiceDate.date,
                 pickerHelpText: l10n.purchasesPickDate,
                 showProblem: _invalid,

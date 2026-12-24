@@ -504,7 +504,8 @@ Vous voulez activer ou désactiver une seule fonctionnalité.
 - Activez une fonctionnalité et toutes ses parties apparaissent : l'onglet, le bouton, le lien. Désactivez-la et il n'en reste rien, pas même un lien enregistré.
 - Une fonctionnalité qui en nécessite une autre se place sous elle avec **Nécessite** et indique **En attente de la fonction au-dessus** tant que la fonctionnalité parente est désactivée. Son propre choix est conservé.
 - Activer une fonctionnalité peut aussi activer ce dont elle a besoin. L'application vous le dit.
-- Une fonctionnalité pas encore validée comme stable vous demande d'abord de confirmer : elle peut changer et a des limites connues.
+- Une fonctionnalité en **Alpha** vous demande d’abord de confirmer : elle peut changer et a des limites connues. Une fonctionnalité **Bêta** porte une petite marque et s’active aussitôt.
+- Pour en activer plusieurs d’un coup, touchez **Activer ensemble**, cochez-les et touchez **Activer**. Toutes s’activent en une étape, avec ce dont elles ont besoin, ou aucune.
 - Ce qui est déjà fait reste fait. Une facture émise pendant qu'une fonctionnalité était activée garde son contenu.
 
 **Voir aussi:** [Activer ou désactiver des processus entiers](help:user.features.processes)
@@ -522,19 +523,19 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 1. Ouvrez [Espace](app:/workspace-settings).
 2. Touchez **Quel genre d’activité est-ce ?**, choisissez un genre et, si l’activité est plusieurs choses, cochez d’autres genres en dessous (facultatif).
-3. Lisez ce qu’il **Active** et **Désactive**, puis touchez **Enregistrer**.
+3. Lisez les listes **S’active** et **Se désactive**, décochez ce que vous ne voulez pas, puis touchez **Utiliser cela**.
 
 **Bon à savoir**
 
 - Chaque genre reçoit ce qu’il faut pour son premier jour : les prestations avec leurs catégories et leurs prix, **Clients facturés**, les factures du mois et **Factures ponctuelles**, **Avoirs sur factures**, **Gestion de la TVA**, **Achats** et **Fournitures via les dépenses**. **Studio**, **Cabinet**, **Salon** et **Entreprise de services** reçoivent aussi le paiement en ligne, les messages et une page publique.
 - Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](help:user.sessions.booking)) et, avec **Rendez-vous**, une heure libre ([Rendez-vous](help:user.sessions.appointments)) ; vous pouvez aussi réserver pour un client ([Réserver pour un client](help:user.sessions.book-for-client)). Avec **Cartes de séances**, vous vendez les cartes, les essais et les séances uniques avec leur facture ([Cartes et abonnements](help:user.sessions.products)).
-- Un genre sans places désactive tout ce qui concerne les places — sièges, plan, borne, salles. **Tout afficher** liste chaque fonction.
+- Un genre sans places désactive tout ce qui concerne les places — sièges, plan, borne, salles. Ce qui reste figure sous **Reste activé**.
 - Rien ne change avant **Enregistrer** ; **Annuler** laisse tout tel quel. Choisir un genre plus tard propose à nouveau et ne change jamais rien en silence.
 - Une fonction pas encore stable n’est activée que si vous la cochez ; sinon activez-la plus tard dans **Fonctions**.
 - Le coworking propose ses places, et désactiver les places ne supprime rien : réactivez-les et le plan et les réservations reviennent.
 
 - **Indépendant** est pour une personne seule qui vend des services à des clients : il garde les lieux désactivés et active la facturation, les clients de facturation, les devis et les achats, jamais un prestataire, des messages ni une page publique.
-- **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste ou supérette : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse ; les puces RFID sont offertes, jamais proposées.
+- **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse ; les puces RFID sont offertes, jamais proposées.
 - Me nomme le type que chacune de vos activités a choisi, à côté de son pays et de sa devise.
 
 **Voir aussi:** [Fonctions](help:user.features.processes)
@@ -801,6 +802,7 @@ Plusieurs personnes peuvent mener un cours ensemble : des enseignants, qui le do
 4. Enregistrez.
 
 - Les personnes qui réservent lisent les noms dans cet ordre, ceux des personnes qui ont accepté d'être nommées.
+- Dans le **Planning de la semaine**, un cours montre qui le dirige et combien d'autres personnes l'animent, par exemple **+2**. Pointez-le pour lire tous les noms.
 - Un organisateur trouve le cours parmi les siens, lit sa liste d'appel et pointe les arrivées. La note du cours et les fiches des clients restent aux enseignants.
 - Une date peut avoir ses propres personnes et ses propres places : touchez le cours dans le **Planning de la semaine**, changez **Enseignants et organisateurs** ou **Nombre de places**, touchez **Ajouter au brouillon**, puis **Publier**. **Reprendre les enseignants et organisateurs du planning** et **Reprendre les places du planning** rendent à la date ce que dit l'emploi du temps.
 - Pour fermer une date à la réservation, mettez son **Nombre de places** au nombre déjà réservé. Personne d'autre ne peut réserver, et qui le demande attend une place.
@@ -843,7 +845,7 @@ Vous réservez une place dans les cours des prochaines semaines (8, sauf si l'en
 
 **Étapes**
 
-1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente. Sur un ordinateur, ils forment un tableau — le jour, l'heure, le cours, la salle, l'intervenant et les places —, et sur un téléphone chaque cours est une carte. Si un intervenant n'a pas accepté d'être nommé, vous lisez **Intervenant non communiqué**. Les jours des deux prochaines semaines ont chacun leur bouton, et **Plus tard** montre les cours suivants. Une fois votre place prise, les places restantes restent affichées, avec votre propre place sur la ligne en dessous. Un cours payant affiche son prix avec sa TVA, ou **Couvert par votre carte** quand quelque chose que vous possédez le paie ; un cours gratuit ne dit rien sur l'argent.
+1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente. Sur un ordinateur, ils forment un tableau — le jour, l'heure, le cours, la salle, qui l'anime et les places —, et sur un téléphone chaque cours est une carte. Un cours animé par plusieurs personnes nomme toutes celles qui ont accepté d'être nommées, la personne responsable en premier ; si aucune ne l'a accepté, vous lisez **Intervenant non communiqué**. Les jours des deux prochaines semaines ont chacun leur bouton, et **Plus tard** montre les cours suivants. Une fois votre place prise, les places restantes restent affichées, avec votre propre place sur la ligne en dessous. Un cours payant affiche son prix avec sa TVA, ou **Couvert par votre carte** quand quelque chose que vous possédez le paie ; un cours gratuit ne dit rien sur l'argent.
 2. Touchez **Réserver** pour une place, ou **Liste d'attente** quand le cours est complet.
 3. Pour rendre une place, touchez **Annuler la réservation** ; sur la liste d'attente, **Quitter la liste**.
 

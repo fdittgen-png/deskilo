@@ -24,7 +24,6 @@ import '../../features/workspace/domain/businesses_summary.dart';
 import '../../features/workspace/providers/active_workspace_providers.dart';
 import '../../features/workspace/providers/businesses_summary_providers.dart';
 import '../../l10n/app_localizations.dart';
-import '../route_classes.dart' show kDefaultHome;
 import 'business_decisions.dart';
 
 /// The width a card takes in the grid.
@@ -123,7 +122,7 @@ class _BusinessCard extends ConsumerWidget {
     return Card(
       key: ValueKey('business-${row.workspaceId}'),
       child: InkWell(
-        onTap: () => _open(context, ref, kDefaultHome),
+        onTap: () => _open(context, ref, kHomeAddress),
         child: Padding(
           padding: AppSpacing.lgAll,
           child: Column(

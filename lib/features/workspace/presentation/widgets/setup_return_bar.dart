@@ -12,6 +12,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/task_surface.dart' show taskShown;
 import 'setup_next_step_button.dart';
 
 part 'setup_return_bar.g.dart';
@@ -48,6 +49,12 @@ class SetupReturnBar extends ConsumerStatefulWidget {
 class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
   late bool _onGuide = _guideOnTop();
   late String? _routeStep = _stepOnTop();
+
+  /// Whether a task is open over the page.
+  bool _taskOpen = taskShown.value;
+
+  /// Follows [taskShown].
+  void _taskChanged() => setState(() => _taskOpen = taskShown.value);
 
   /// #2912 — the TOP route's own location, never the reported one: that
   /// is the route under a push, /reserve when the guide was pushed over
@@ -86,6 +93,7 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
   @override
   void initState() {
     super.initState();
+    taskShown.addListener(_taskChanged);
     widget.router.routerDelegate.addListener(_routed);
   }
 
@@ -102,6 +110,7 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
 
   @override
   void dispose() {
+    taskShown.removeListener(_taskChanged);
     widget.router.routerDelegate.removeListener(_routed);
     super.dispose();
   }
@@ -115,7 +124,8 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
     return Column(
       children: [
         Expanded(child: widget.child),
-        if ((pending || _routeStep != null) && !_onGuide)
+        // the bar stands outside the navigator, so no task's barrier covers it: while one is open the bar is away
+        if ((pending || _routeStep != null) && !_onGuide && !_taskOpen)
           Material(
             key: const ValueKey('setup-return-bar'),
             color: Theme.of(context).colorScheme.secondaryContainer,

@@ -89,7 +89,10 @@ Future<Uint8List> buildLayoutPdf({
   String watermark = '',
   String signatureLabel = '',
   String signature = '',
+  List<pw.Widget> leadingBody = const [],
   List<pw.Widget> additionalBody = const [],
+  // the file the pages go into, when it is more than a title and pages
+  pw.Document Function()? newDocument,
   // #2360 — a page after the document's own (the Swiss QR-bill).
   pw.Page? lastPage,
 }) => doc.buildLayoutPdf(
@@ -105,7 +108,9 @@ Future<Uint8List> buildLayoutPdf({
   watermark: watermark,
   signatureLabel: signatureLabel,
   signature: signature,
+  leadingBody: leadingBody,
   additionalBody: additionalBody,
+  newDocument: newDocument,
   lastPage: lastPage,
   markup: (source, images) =>
       doc.reportBlockWidgets(parseReportMarkup(source), images: images),

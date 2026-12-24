@@ -2,6 +2,8 @@
 //
 // #4718 -- the purchases' pure rules, as the server states them: a claim of the demo space, an obligation restated
 // after a settlement, a document in another state, a supplier's payable once a bill is approved, a reversal.
+import 'dart:convert';
+
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
@@ -128,11 +130,12 @@ PurchaseDetail _restated(
   );
 }
 
-/// [d] as its detail reads, with the [obligations] it gave rise to.
+/// [d] as its detail reads, with the [obligations] it gave rise to and what the books take from it ([booking]).
 PurchaseDetail demoWithObligations(
   PurchaseDetail d,
-  List<PurchaseObligation> obligations,
-) => PurchaseDetail(
+  List<PurchaseObligation> obligations, {
+  PurchaseBooking booking = const PurchaseBooking(),
+}) => PurchaseDetail(
   summary: d.summary,
   revision: d.revision,
   lines: d.lines,
@@ -141,6 +144,7 @@ PurchaseDetail demoWithObligations(
   supplierName: d.supplierName,
   supplierNumber: d.supplierNumber,
   dueOn: d.dueOn,
+  booking: booking,
 );
 
 /// What the approved bill [bill] owes its supplier [supplierId] in [currency], [paid] of it through [payments].
@@ -200,6 +204,23 @@ List<SettlementAllocation> demoReversed(
 
 /// #4968 -- a refusal of the Demo's purchases, coded as the server codes it.
 PostgrestException demoRefused(String code, String message) => PostgrestException(message: message, code: code);
+
+/// Refuses the supplier's document [d] whose tax is more than a cent off a line's rate, naming the line, as the server
+/// does when a bill is sent or a credit note is set against its bill.
+void demoRefuseTaxOffRate(PurchaseDetail d) {
+  for (final (n, l) in d.lines.indexed) {
+    if (l.taxRatePercent case final rate? when purchaseTaxOffRate(l.grossCents, rate, l.taxCents ?? 0)) {
+      throw demoFieldRefused('lines[$n].tax_cents', 'not_the_rate', 'the tax of a line does not follow from its rate');
+    }
+  }
+}
+
+/// The refusal of [field] for [reason], with the server's code and detail for a named field.
+PostgrestException demoFieldRefused(String field, String reason, String message) => PostgrestException(
+  message: message,
+  code: DkCode.dkg11,
+  details: jsonEncode({'field': field, 'reason': reason}),
+);
 
 /// Refuses a [draft] whose own kind is a supplier bill or credit note when the actor [mayCapture] none, as
 /// `save_purchase_draft_v1` does with its bare raise (P0001) before it looks for the document the draft names: a new

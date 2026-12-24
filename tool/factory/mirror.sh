@@ -12,7 +12,7 @@ copy() { # <installed name> <name here>
   else { echo "$licence"; cat "$from/$1"; } > "$to/$2"; fi
 }
 for f in analyze.sh anchor_check.py check.sh contract_merge.py db.py export_look.py since_green.py first_tests.txt lane_map.txt lane_map_picks.py merge_int.sh \
-  red.py regen.sh rules.py rules_first.txt rules_seconds.txt snapshot_check.py sql_check.sh sql_parse_check.py tests.sh tool_picks.py word_picks.py; do
+  red.py regen.sh rules.py rules_first.txt rules_seconds.txt snapshot_check.py sql_check.sh sql_parse_check.py tests.sh tool_picks.py word_picks.py provider_hash.dart; do
   copy "$f" "$f"
 done
 copy preview_parts.sh preview.sh

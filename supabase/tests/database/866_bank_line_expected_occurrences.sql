@@ -182,7 +182,7 @@ update public.workspaces set feature_flags = feature_flags || '{"scheduledExpens
 
 -- ── a debit a bill was recorded from ────────────────────────────────────
 select ok(pg_temp.as_json(pg_temp.u(1), format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)',
-    current_setting('t.a'), pg_temp.rq(10), jsonb_build_object('kind', 'bill',
+    current_setting('t.a'), pg_temp.rq(10), jsonb_build_object('kind', 'bill', 'original_date', public.workspace_today(current_setting('t.a')::uuid),
       'supplier_id', '00000000-0000-4000-8000-0000866000a2', 'original_reference', 'TEL-JAN', 'payer_kind', 'unpaid',
       'source_bank_line_id', (pg_temp.line(pg_temp.u(1), 7) ->> 'id'),
       'lines', jsonb_build_array(jsonb_build_object('description', 'Telephone of January', 'gross_cents', 3500,
@@ -196,7 +196,7 @@ declare
   v_id text;
 begin
   v_id := pg_temp.as_json(pg_temp.u(1), format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)',
-    current_setting('t.a'), pg_temp.rq(11), jsonb_build_object('kind', 'bill',
+    current_setting('t.a'), pg_temp.rq(11), jsonb_build_object('kind', 'bill', 'original_date', public.workspace_today(current_setting('t.a')::uuid),
       'supplier_id', '00000000-0000-4000-8000-0000866000a1', 'original_reference', 'LOY-2026-01', 'payer_kind', 'unpaid',
       'lines', jsonb_build_array(jsonb_build_object('description', 'Rent of January', 'gross_cents', 115000,
         'net_cents', 95833, 'tax_cents', 19167, 'tax_rate_percent', 20)))::text)) ->> 'purchase_id';

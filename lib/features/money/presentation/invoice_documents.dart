@@ -6,9 +6,10 @@
 // shows a notice; everything here returns a document or a fact about
 // one.
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:deskilo_document_model/paper.dart';
-import 'package:deskilo_document_pdf/layout_pdf.dart' show NamedDrawing;
+import 'package:deskilo_document_pdf/named_drawing.dart' show NamedDrawing;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
@@ -30,6 +31,7 @@ import '../../plan/providers/accessory_providers.dart';
 import '../../plan/providers/floor_plan_providers.dart';
 import '../domain/invoice_line_text.dart';
 import '../domain/invoice_pdf.dart';
+import '../domain/invoice_pdf_sheet.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_data.dart';
@@ -284,17 +286,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     l10n: l10n,
     localeName: localeName,
   );
-  // A proforma is named after what it covers — it has no number to be
-  // filed under, and must never sit in a folder looking like the invoice.
-  final stem = proforma
-      ? safeFileSlug(
-          l10n.invoicePdfProformaNamed(
-            invoice.number.isEmpty
-                ? '${invoice.clientName} $periodLabel'
-                : invoice.number,
-          ),
-        )
-      : safeFileSlug(invoice.number);
+  final stem = _invoiceFileStem(invoice, proforma: proforma, periodLabel: periodLabel, l10n: l10n);
   final layoutXml = invoiceLayoutXmlOf(invoice, options, template, features, l10n);
   // #3852 — the paper frozen at issue; an invoice issued before it, A4.
   final paper = Paper.fromWire(invoice.paper) ?? Paper.a4;
@@ -316,38 +308,13 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     proforma: proforma,
     font: _asset,
   );
-  if (layoutXml != null) {
-    final bytes = await tryLayoutPdf(
-      layoutXml: layoutXml,
-      data: withOwnerTexts(reportData, template.texts),
-      what: invoice.number.isEmpty ? stem : invoice.number,
-      print: LayoutPrint(
-        documentTitle: strings.titleLine(invoice.number),
-        pageLabel: strings.page,
-        watermark: invoiceWatermark(
-          strings,
-          proforma: proforma,
-          voided: invoice.isVoided,
-          copy: options.copy,
-        ),
-        signatureLabel: strings.signature,
-        signature: proforma ? '' : invoice.signature,
-        lastPage: qrPage,
-        additionalBody: [if (code != null) NamedDrawing(paymentCodeName, code)],
-        paper: paper,
-        // #3853 — an issued invoice is dated by its issue, a proforma by now
-        datedAt: proforma ? null : invoice.issuedAt,
-      ),
-      font: _asset,
-      image: options.reportImage,
-    );
-    if (bytes != null) return (bytes: bytes, fileName: '$stem.pdf');
-  }
-  final report = renderReportBands(bands: bands, data: withOwnerTexts(reportData, template.texts));
-  final reportImages = await reportImagesOf(report, options.reportImage);
   final association = InvoiceLegal.fromJson(workspace?.invoiceLegal ?? const {}).isAssociation;
   final words = reportStringsOf(l10n, formatLocale: formatLocale);
-  final bytes = await buildInvoicePdf(InvoicePdfRequest(
+  final baseFont = await _asset('assets/fonts/Roboto-Regular.ttf');
+  final boldFont = await _asset('assets/fonts/Roboto-Bold.ttf');
+  // What the paper says of the invoice, before any design: the layout and the
+  // bands both print into the file and between the legal parts made from it.
+  InvoicePdfRequest printedWith(InvoiceReport? report, [Map<String, Uint8List> reportImages = const {}]) => InvoicePdfRequest(
     qrBillPage: qrPage,
     paymentCode: code,
     addressWindow: invoiceAddressWindowOf(options, features),
@@ -373,11 +340,57 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     facturXml: options.facturXml,
     colorProfile: options.colorProfile,
     report: report,
-    baseFont: await _asset('assets/fonts/Roboto-Regular.ttf'),
-    boldFont: await _asset('assets/fonts/Roboto-Bold.ttf'),
-  ));
+    baseFont: baseFont,
+    boldFont: boldFont,
+  );
+  if (layoutXml != null) {
+    final request = printedWith(null);
+    final sheet = InvoiceSheet.primary(request, pw.ThemeData.withFont(base: baseFont, bold: boldFont));
+    final bytes = await tryLayoutPdf(
+      layoutXml: layoutXml,
+      data: withOwnerTexts(reportData, template.texts),
+      what: invoice.number.isEmpty ? stem : invoice.number,
+      print: LayoutPrint(
+        documentTitle: strings.titleLine(invoice.number),
+        pageLabel: strings.page,
+        watermark: invoiceWatermark(
+          strings,
+          proforma: proforma,
+          voided: invoice.isVoided,
+          copy: options.copy,
+        ),
+        signatureLabel: strings.signature,
+        signature: proforma ? '' : invoice.signature,
+        lastPage: qrPage,
+        newDocument: () => invoicePdfDocument(request),
+        leadingBody: sheet.legalBefore,
+        additionalBody: [if (code != null) NamedDrawing(paymentCodeName, code), ...sheet.legalAfter],
+        paper: paper,
+        // #3853 — an issued invoice is dated by its issue, a proforma by now
+        datedAt: proforma ? null : invoice.issuedAt,
+      ),
+      font: _asset,
+      image: options.reportImage,
+    );
+    if (bytes != null) return (bytes: bytes, fileName: '$stem.pdf');
+  }
+  final report = renderReportBands(bands: bands, data: withOwnerTexts(reportData, template.texts));
+  final bytes = await buildInvoicePdf(printedWith(report, await reportImagesOf(report, options.reportImage)));
   return (bytes: bytes, fileName: '$stem.pdf');
 }
+
+/// The name of an invoice's file, without its ending. A proforma is named after what it covers — it has no number to be
+/// filed under, and must never sit in a folder looking like the invoice.
+String _invoiceFileStem(
+  Invoice invoice, {
+  required bool proforma,
+  required String periodLabel,
+  required AppLocalizations l10n,
+}) =>
+    safeFileSlug(!proforma
+        ? invoice.number
+        : l10n.invoicePdfProformaNamed(
+            invoice.number.isEmpty ? '${invoice.clientName} $periodLabel' : invoice.number));
 
 /// FACTUR-X: one PDF that carries the EN 16931 invoice inside it (as CII,
 /// the syntax the format mandates). A human opens it and sees the invoice;

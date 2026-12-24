@@ -5,5 +5,9 @@
   "featuresColState": "An oder aus",
   "featuresColDepends": "Hängt ab von",
   "featureSwitchOffTitle": "{feature} ausschalten?",
-  "featureSwitchOffWaits": "Diese bleiben eingeschaltet, warten aber, bis sie wieder an ist: {features}."
+  "featureSwitchOffWaits": "Diese bleiben eingeschaltet, warten aber, bis sie wieder an ist: {features}.",
+  "featuresTogetherTitle": "Zusammen einschalten",
+  "featuresTogetherIntro": "Kreuzen Sie die Funktionen an, die Sie möchten. Was sie brauchen, kommt mit.",
+  "featuresTogetherNone": "Alle Funktionen, die dieser Betrieb nutzen kann, sind an.",
+  "featuresTogetherFind": "Funktion suchen"
 }

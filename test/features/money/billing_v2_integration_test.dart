@@ -3,24 +3,21 @@
 // Billing v2 integration coverage (#134, epic #121): edge matrices and
 // end-to-end-through-fakes flows that tie the money and events surfaces
 // together — regressions any single-widget test would miss.
-import 'dart:io';
-import 'dart:typed_data';
-
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/realtime/realtime_providers.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
-import 'package:deskilo/features/money/domain/bill_pdf.dart';
 import 'package:deskilo/features/money/domain/bill_sections.dart';
 import 'package:deskilo/features/money/domain/fee_band.dart';
 import 'package:deskilo/features/money/domain/statement.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:pdf/widgets.dart' as pw;
 
+import '../../helpers/bill_report.dart';
 import '../../helpers/demo_money.dart';
 import '../../helpers/fake_event_repository.dart';
 import '../../helpers/fake_realtime_sync.dart';
@@ -160,34 +157,6 @@ List<LedgerEntry> crossSurfaceLedger(String period) => [
         period: period,
       ),
     ];
-
-const pdfStrings = BillPdfStrings(
-  title: 'Monthly bill',
-  subscription: 'Subscription 50%',
-  entitlement: '24 of 22 half-days billed (22 days open)',
-  overage: '2 extra half-days',
-  accessorySupplements: 'Accessory supplements',
-  services: 'Consumed services',
-  servicesTotal: 'Services total',
-  serviceFallback: 'Service',
-  packages: 'Day packages',
-  openPositions: 'Open positions',
-  pendingBadge: 'pending validation',
-  paymentsCredits: 'Payments & credits',
-  paymentFallback: 'Payment',
-  expenseFallback: 'Expense reimbursement',
-  adjustmentFallback: 'Adjustment',
-  eventPayment: 'Payment',
-  eventExpense: 'Expense',
-  eventAdjustment: 'Adjustment',
-  balance: 'Balance',
-  settled: 'Settled',
-  outstanding: 'Outstanding',
-);
-
-pw.Font ttf(String path) => pw.Font.ttf(
-      ByteData.sublistView(File(path).readAsBytesSync()),
-    );
 
 void main() {
   group('band selection — inclusive-upper (fromPct, toPct] edges', () {
@@ -558,19 +527,10 @@ void main() {
       );
       expect(sections.creditEntries, hasLength(3));
 
-      final base = ttf('assets/fonts/Roboto-Regular.ttf');
-      final bold = ttf('assets/fonts/Roboto-Bold.ttf');
       for (final locale in ['en', 'de', 'fr', 'es', 'it']) {
-        final bytes = await buildBillPdf(BillDocument(statement: maximal,
-          sections: sections,
-          currencyCode: 'EUR',
-          workspaceName: 'Test Space',
-          memberName: 'Flo',
-          periodLabel: 'July 2026',
-          strings: pdfStrings,
-          locale: locale),
-          baseFont: base,
-          boldFont: bold);
+        final l10n = lookupAppLocalizations(Locale(locale));
+        final data = billDataOf(maximal, sections: sections, l10n: l10n);
+        final bytes = await billPdfOf(billReportOf(data, l10n: l10n));
         expect(bytes, isNotEmpty, reason: 'empty PDF for $locale');
         expect(String.fromCharCodes(bytes.sublist(0, 5)), '%PDF-',
             reason: 'bad header for $locale');
@@ -614,20 +574,8 @@ void main() {
       expect(sections.servicesTotalCents, 380);
       expect(sections.creditEntries, hasLength(1));
 
-      final bytes = await buildBillPdf(BillDocument(statement: statement(
-          includedHalfDays: 22,
-          openDays: 22,
-          usedHalfDays: 20,
-        ),
-        sections: sections,
-        currencyCode: 'EUR',
-        workspaceName: 'Test Space',
-        memberName: 'Flo',
-        periodLabel: 'July 2026',
-        strings: pdfStrings,
-        locale: 'en'),
-        baseFont: ttf('assets/fonts/Roboto-Regular.ttf'),
-        boldFont: ttf('assets/fonts/Roboto-Bold.ttf'));
+      final data = billDataOf(statement(includedHalfDays: 22, openDays: 22, usedHalfDays: 20), sections: sections);
+      final bytes = await billPdfOf(billReportOf(data));
       expect(String.fromCharCodes(bytes.sublist(0, 5)), '%PDF-');
     });
   });

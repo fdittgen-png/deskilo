@@ -4,9 +4,19 @@
 // lib/app/realtime_invalidations.dart.
 import '../../../core/realtime/invalidation_map.dart' show kResyncSignal;
 import '../../../core/realtime/invalidation_registry.dart';
+import 'billing_customer_providers.dart';
+import 'customer_order_providers.dart';
+import 'customer_quote_providers.dart';
+import 'goods_delivery_providers.dart';
 import 'money_providers.dart';
 import 'month_bills_provider.dart';
+import 'pickable_units_provider.dart';
 import 'purchase_approval_provider.dart';
+import 'purchase_order_providers.dart';
+import 'purchase_providers.dart';
+import 'supplier_balance_provider.dart';
+import 'supplier_item_terms_provider.dart';
+import 'supplier_providers.dart';
 import 'use_catalogue_providers.dart';
 
 final moneyInvalidations = [
@@ -55,4 +65,47 @@ final moneyInvalidations = [
     const ['workspaces'],
     [invoicePdfTemplateProvider, dunningRulesProvider],
   ),
+  // The tables below are not on the change feed: they serve this app's own writes (savedTo).
+  InvalidationContribution(const ['suppliers'], [suppliersProvider, supplierReviewsProvider, supplierBankHistoryProvider]),
+  // What a supplier asks for an item and the units it is bought in stand in its articles.
+  InvalidationContribution(const ['supplier_item_mappings'], [supplierItemTermsProvider, itemOrderUnitsProvider]),
+  // A bill changes what is owed, what waits for a decision and what an order has been billed.
+  InvalidationContribution(
+    const ['purchase_documents'],
+    [
+      purchasesProvider,
+      purchaseDetailProvider,
+      purchaseApprovalPageProvider,
+      purchaseApprovalDetailProvider,
+      purchaseDecisionProvider,
+      supplierBalancesProvider,
+      supplierPayablesPageProvider,
+    ],
+  ),
+  InvalidationContribution(
+    const ['purchase_documents', 'purchase_orders'],
+    [orderBillsProvider, billMatchProvider],
+  ),
+  InvalidationContribution(
+    const ['purchase_orders'],
+    [purchaseOrdersProvider, purchaseOrderReceiptsProvider, purchaseOrderSendsProvider],
+  ),
+  InvalidationContribution(const ['customer_quotes'], [customerQuotesProvider, customerQuoteProvider]),
+  // A delivery moves its order: the order, the list and what is left to deliver change together.
+  InvalidationContribution(
+    const ['customer_orders', 'goods_deliveries'],
+    [
+      customerOrdersProvider,
+      businessOrdersProvider,
+      orderBacklogProvider,
+      customerOrderProvider,
+      customerOrderHistoryProvider,
+    ],
+  ),
+  InvalidationContribution(const ['goods_deliveries'], [goodsDeliveriesProvider]),
+  InvalidationContribution(
+    const ['billing_customers'],
+    [billingCustomersProvider, billingCustomersWithOneTimeProvider, billingCustomersAsSentProvider],
+  ),
+  InvalidationContribution(const ['invoice_matches'], [invoiceMatchesProvider]),
 ];

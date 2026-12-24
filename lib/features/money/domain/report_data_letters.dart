@@ -20,8 +20,10 @@ import 'invoice_balance.dart';
 import 'invoice_client_block.dart';
 import 'invoice_issuer_country.dart';
 import 'invoice_line_text.dart';
+import 'period_label.dart';
 import 'report_data.dart';
 import 'report_data_balance.dart';
+import 'report_data_bill.dart';
 import 'report_facts.dart';
 import 'seller_address.dart';
 
@@ -29,73 +31,38 @@ import 'seller_address.dart';
 /// report lines — subscription, overage, supplements, services,
 /// packages and credits, with the balance as the total. Zero rows are
 /// skipped so the document reads like the bill.
+///
+/// With a [bill] the services and the day packages of the month stand in rows of their own. The server takes them off
+/// `credits_cents` (the function member_statement), so they are added back to what was paid: the charges less the
+/// payments are then the balance, and what the document says was paid is what the member paid.
 Map<String, Object?> statementReportData(
   ReportStrings strings,
   StatementFacts facts, {
   required TaxReferenceSet reference,
+  BillFacts? bill,
 }) {
   final StatementFacts(:statement, :workspaceName, :memberName, :periodLabel, :currencyCode, :workspace) = facts;
   final currency = documentMoneyFormat(currencyCode, locale: strings.formatLocale);
-  // #870 — the seller kind decides what the recurring position is
-  // called; it must read the same here as on the invoice itself.
-  final association = InvoiceLegal.fromJson(
-    workspace?.invoiceLegal ?? const {},
-  ).isAssociation;
-  final lines = <Map<String, Object?>>[
-    if (statement.feeCents > 0)
-      {
-        'label': subscriptionLabel(
-          strings,
-          statement.subscriptionPct,
-          association: association,
-        ),
-        'amount': currency.formatMinor(statement.feeCents),
-        'negative': false,
-      },
-    if (statement.overageCents > 0)
-      {
-        'label': strings.overage(statement.extraHalfDays),
-        'amount': currency.formatMinor(statement.overageCents),
-        'negative': false,
-      },
-    if (statement.accessorySupplementCents > 0)
-      {
-        'label': strings.accessorySupplements,
-        'amount': currency.formatMinor(statement.accessorySupplementCents),
-        'negative': false,
-      },
-    if (statement.levelSupplementCents > 0)
-      {
-        'label': strings.levelReservations,
-        'amount': currency.formatMinor(statement.levelSupplementCents),
-        'negative': false,
-      },
-    if (statement.officeSupplementCents > 0)
-      {
-        'label': strings.officeReservations,
-        'amount': currency.formatMinor(statement.officeSupplementCents),
-        'negative': false,
-      },
-    if (statement.deskSupplementCents > 0)
-      {
-        'label': strings.deskReservations,
-        'amount': currency.formatMinor(statement.deskSupplementCents),
-        'negative': false,
-      },
-    if (statement.creditsCents != 0)
-      {
-        'label': strings.paymentsCredits,
-        'amount': currency.formatMinor(statement.creditsCents),
-        'negative': statement.creditsCents > 0,
-      },
-  ];
+  final dates = DateFormat.yMMMd(strings.documentDateLocale);
+  final printedAt = facts.printedAt;
+  final servicesCents = bill?.sections.servicesTotalCents ?? 0;
+  final packagesCents = bill?.sections.packagesTotalCents ?? 0;
+  final chargesCents = statement.feeCents +
+      statement.overageCents +
+      statement.accessorySupplementCents +
+      statement.levelSupplementCents +
+      statement.officeSupplementCents +
+      statement.deskSupplementCents +
+      servicesCents +
+      packagesCents;
+  final paymentsCents = statement.creditsCents + servicesCents + packagesCents;
   return <String, Object?>{
     'workspace': workspaceName,
     'workspace_address': sellerAddressOf(workspace: workspace),
     'member': memberName,
     'number': '',
     'period': periodLabel,
-    'issued': periodLabel,
+    'issued': printedAt == null ? periodLabel : dates.format(printedAt),
     'issued_by': workspaceName,
     'replaces': '',
     // #4892 — once an invoice covers the month, what it still owes (#4851).
@@ -103,19 +70,67 @@ Map<String, Object?> statementReportData(
         monthBalanceCents(statement.balanceCents, facts.settlement).abs()),
     // #4957 -- paid and credited of every document the balance counts.
     ...invoiceBalanceData(strings, currencyCode, switch (facts.settlement) { final s? => monthBalanceOf(s), null => null }),
-    'net_total': currency.formatMinor(statement.feeCents + statement.overageCents),
+    'net_total': currency.formatMinor(chargesCents),
     'vat_total': currency.formatMinor(0),
-    'charges': currency.formatMinor(statement.feeCents + statement.overageCents),
-    'payments': currency.formatMinor(statement.creditsCents),
+    'charges': currency.formatMinor(chargesCents),
+    'payments': currency.formatMinor(paymentsCents),
     'voided': false,
     'proforma': false,
     'copy': false,
     'has_vat': false,
-    'lines': lines,
+    'lines': _statementLines(strings, facts, currency, bill, paymentsCents: paymentsCents),
     'vat': const <Map<String, Object?>>[],
+    if (bill != null) ...billReportData(bill, facts, currency: currency, dates: dates),
     // #4522 -- the member's conditions: their own texts, the profile in force.
     ...legalMentionData(strings, workspace, reference: reference, memberTerms: facts.memberTerms),
   };
+}
+
+/// The rows of a statement: each charge of the month, then what was paid. Each says its amount with its sign too
+/// (`signed`), and whether the [bill] lists what it stands for (`listed`), so a design prints one or the other.
+List<Map<String, Object?>> _statementLines(
+  ReportStrings strings,
+  StatementFacts facts,
+  MoneyFormat currency,
+  BillFacts? bill, {
+  required int paymentsCents,
+}) {
+  final statement = facts.statement;
+  Map<String, Object?> row(String label, int cents, {bool credit = false, bool listed = false}) => {
+        'label': label,
+        'amount': currency.formatMinor(cents),
+        'negative': credit && cents > 0,
+        'signed': billAmount(currency, cents, credit: credit),
+        'listed': listed,
+      };
+  // #870 — the seller kind decides what the recurring position is
+  // called; it must read the same here as on the invoice itself.
+  final association = InvoiceLegal.fromJson(facts.workspace?.invoiceLegal ?? const {}).isAssociation;
+  return [
+    if (statement.feeCents > 0)
+      row(
+        subscriptionLabel(
+          strings,
+          statement.subscriptionPct,
+          association: association,
+          // #1000 — a bill's position names its month too.
+          month: bill == null ? '' : monthNameOf(strings.localeName, statement.period),
+        ),
+        statement.feeCents,
+      ),
+    if (statement.overageCents > 0) row(strings.overage(statement.extraHalfDays), statement.overageCents),
+    if (statement.accessorySupplementCents > 0) row(strings.accessorySupplements, statement.accessorySupplementCents),
+    if (statement.levelSupplementCents > 0) row(strings.levelReservations, statement.levelSupplementCents),
+    if (statement.officeSupplementCents > 0) row(strings.officeReservations, statement.officeSupplementCents),
+    if (statement.deskSupplementCents > 0) row(strings.deskReservations, statement.deskSupplementCents),
+    if (bill != null) ...[
+      if (bill.sections.servicesTotalCents != 0)
+        row(bill.words.services, bill.sections.servicesTotalCents, listed: true),
+      if (bill.sections.packagesTotalCents != 0)
+        row(bill.words.packages, bill.sections.packagesTotalCents, listed: true),
+    ],
+    if (paymentsCents != 0) row(strings.paymentsCredits, paymentsCents, credit: true, listed: bill != null),
+  ];
 }
 
 /// The FINANCIAL AGREEMENT data model (#494): every standing price that

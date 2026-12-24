@@ -4844,7 +4844,9 @@
   "businessExampleSeveralRoomsOrSites": "Zum Beispiel: ein offener Bereich, zwei Besprechungsräume und eine zweite Adresse in der Stadt.",
   "businessExampleTracksPurchases": "Zum Beispiel: die Miete, die Reinigung und die Kaffeemaschine, die Sie für den Bereich kaufen.",
   "businessExampleVatRegistered": "Zum Beispiel: Ihre Rechnungen weisen Umsatzsteuer aus, und Sie geben Umsatzsteuererklärungen ab.",
-  "businessKindAndMore": "{count, plural, one{{list} und 1 weitere} other{{list} und {count} weitere}}",
+  "businessKindBetaOnce": "Diese Funktionen sind in der Beta: Sagen Sie uns, wenn etwas nicht stimmt.",
+  "businessKindBrings": "Auch angekreuzt, weil {feature} es braucht: {features}",
+  "businessKindComesOn": "Kommt dazu",
   "businessKindConsentLater": "Sie können sie später unter Funktionen einschalten.",
   "businessKindConsentTitle": "Noch nicht stabil — nur eingeschaltet, wenn Sie es ankreuzen",
   "businessKindDescCoworking": "Mitglieder buchen Plätze, Tische und Räume auf einem Raumplan.",
@@ -4854,12 +4856,17 @@
   "businessKindDescService": "Jedes andere Unternehmen, das seine Leistungen verkauft.",
   "businessKindDescShop": "Ware, die eingekauft, gelagert und verkauft wird: ein Feinkostladen, eine Bäckerei, eine Metzgerei, ein Blumenladen oder ein Späti.",
   "businessKindDescStudio": "Kurse und Unterricht: Yoga, Tanz, Musik, Kunst.",
+  "businessKindFallsWith": "Ohne {feature} nicht eingeschaltet: {features}",
   "businessKindFlagsMoved": "Nichts wurde gespeichert: Die Funktionen haben sich geändert, seit Sie dies geöffnet haben. Sehen Sie sich die Auswahl erneut an und bestätigen Sie sie.",
   "@businessKindFlagsMoved": {
     "description": "#3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved"
   },
+  "businessKindGoesOff": "Fällt weg",
+  "businessKindGoesWith": "Fällt zusammen mit {feature} weg: {features}",
   "businessKindHidesNeverDeletes": "Eine Funktion auszuschalten blendet sie aus; nichts wird gelöscht, und wieder eingeschaltet zeigt sie alles wie zuvor.",
+  "businessKindInvoicesWait": "Rechnungen warten, bis diese App den nationalen Kanal nutzen kann ({country}).",
   "businessKindKeepPlaces": "{floors, plural, one{Platzbuchung behalten: die Etage und ihre Buchungen bleiben, wie sie sind} other{Platzbuchung behalten: die {floors} Etagen und ihre Buchungen bleiben, wie sie sind}}",
+  "businessKindListAnd": "{list} und {last}",
   "businessKindMoreTitle": "Es ist auch … (optional)",
   "businessKindNameCoworking": "Coworking-Space",
   "businessKindNameFreelancer": "Freiberufler:in",
@@ -4868,15 +4875,16 @@
   "businessKindNameService": "Dienstleistungsunternehmen",
   "businessKindNameShop": "Laden",
   "businessKindNameStudio": "Studio",
-  "businessKindNoBookingYet": "Die Buchung von Kursen und Terminen ist nicht Teil dieser Version. Heute erhalten Sie: Ihre Leistungen mit Preisen, Rechnungen, Online-Zahlung, Nachrichten und Ihre öffentliche Seite.",
   "businessKindNoChange": "Die Funktionen bleiben, wie sie sind.",
-  "businessKindPlacesOff": "{count, plural, one{alles rund um Plätze — Sitzplätze, Raumplan, Kiosk, Räume (1 Funktion)} other{alles rund um Plätze — Sitzplätze, Raumplan, Kiosk, Räume ({count} Funktionen)}}",
+  "businessKindNoTill": "Für dieses Land gibt es noch keine Kasse: {country}.",
   "businessKindProfileChanged": "Diese Art von Unternehmen wurde während Ihrer Auswahl aktualisiert. Schließen Sie dieses Fenster und öffnen Sie es erneut, um zu prüfen, was sie jetzt vorschlägt.",
   "businessKindSavedFlagsRefused": "Die Art wurde gespeichert, ihre Funktionen aber nicht geändert: Sie haben sich inzwischen geändert. Prüfen Sie sie unter Funktionen.",
-  "businessKindShowAll": "Alle anzeigen",
-  "businessKindSwitchesOff": "Schaltet aus: {features}",
-  "businessKindSwitchesOn": "Schaltet ein: {features}",
+  "businessKindShopTypeNotSaved": "Die Art des Betriebs ist gespeichert. Die Art des Ladens nicht: Ihr Server ist älter als diese App. Wählen Sie sie noch einmal, sobald der Server aktualisiert ist.",
+  "businessKindStaysOn": "Bleibt an",
+  "businessKindStaysWith": "Bleibt zusammen mit {feature} an: {features}",
   "businessKindTitle": "Was für ein Unternehmen ist es?",
+  "businessKindUse": "Das nehmen",
+  "businessKindWorksHere": "{count, plural, one{Das geht hier: {features}.} other{Das geht hier: {features}.}}",
   "businessLinkAlreadyDecided": "Diese Anfrage wurde bereits beantwortet. Die Liste zeigt den Stand.",
   "businessLinkAskedLine": "{seller} · sein Kunde „{customer}“",
   "businessLinkAskedOn": "Angefragt am {date}",
@@ -5261,6 +5269,8 @@
     }
   },
   "calendarSessionInRoom": "{name} · {room}",
+  "calendarSessionYouOrganise": "Sie organisieren ihn",
+  "calendarSessionYouTeach": "Sie geben ihn",
   "calendarShowOnPlan": "Auf dem Plan anzeigen",
   "calendarTimelineAllEmpty": "Auf keiner Etage gibt es an diesem Tag Reservierungen.",
   "calendarTimelineEmpty": "Keine Reservierungen auf dieser Etage an diesem Tag.",
@@ -9441,6 +9451,7 @@
       }
     }
   },
+  "eventPurchaseTaxQualified": "{actor} hat die Umsatzsteuer der Rechnung {reference} angegeben",
   "eventQuotaRequested": "{actor} beantragt {halfDays, plural, one{1 zusätzlichen halben Tag} other{{halfDays} zusätzliche halbe Tage}} für {period}",
   "eventReject": "Ablehnen",
   "eventRejectedBy": "Abgelehnt von {name} · {when}",
@@ -9615,6 +9626,7 @@
   },
   "eventTypePriceNegotiation": "Preisverhandlung",
   "eventTypePrivacyIncident": "Datenschutzvorfall",
+  "eventTypePurchaseTaxQualified": "Umsatzsteuer einer Rechnung angegeben",
   "eventTypeQuota": "Zusätzliche halbe Tage",
   "eventTypeRefund": "Erstattung",
   "@eventTypeRefund": {
@@ -11223,6 +11235,10 @@
   "featuresNoMatch": "Keine Funktion passt dazu.",
   "featuresSearchLabel": "Funktionen durchsuchen",
   "featuresTitle": "Funktionen",
+  "featuresTogetherFind": "Funktion suchen",
+  "featuresTogetherIntro": "Kreuzen Sie die Funktionen an, die Sie möchten. Was sie brauchen, kommt mit.",
+  "featuresTogetherNone": "Alle Funktionen, die dieser Betrieb nutzen kann, sind an.",
+  "featuresTogetherTitle": "Zusammen einschalten",
   "featuresViewProcesses": "Prozesse",
   "featuresViewSwitches": "Schalter",
   "fecAccountCustomers": "Kunden",
@@ -12067,9 +12083,27 @@
   "guideActionSelectDate": "den Tag wählen",
   "guideActionSelectPeriod": "den Zeitraum wählen",
   "guideActionSelectResource": "einen Platz auf dem Plan oder in der Liste wählen",
+  "guideAdviceAdd": "Rat hinzufügen",
+  "guideAdviceDelete": "Rat löschen",
+  "guideAdviceDeleted": "Rat gelöscht.",
+  "guideAdviceEdit": "Rat bearbeiten",
+  "guideAdviceTitle": "Wenn es abgelehnt wird",
   "guideBookingRefusedRecovery": "Die Buchung wurde abgelehnt (Platz belegt oder eine Regel verbietet es). Wählen Sie einen anderen Platz oder Zeitraum und bestätigen Sie erneut.",
   "guideBuiltinBooking": "Einen Platz buchen",
   "guideBuiltinBookingIntro": "Diese Anleitung zeigt, wie Sie einen Platz buchen: Tag und Zeitraum wählen, einen Platz auswählen, dann bestätigen. Nichts wird gebucht, bevor Sie bestätigen.",
+  "guideDraftContinue": "Weiter bearbeiten",
+  "guideDraftOpen": "Noch nicht gespeichert: {name}",
+  "guideEditAddNote": "Notiz darunter hinzufügen",
+  "guideEditDelete": "Schritt löschen",
+  "guideEditDeleted": "Schritt gelöscht.",
+  "guideEditFull": "Eine Anleitung fasst höchstens {max, plural, one{{max} Schritt} other{{max} Schritte}}. Löschen Sie zuerst einen.",
+  "guideEditJoin": "Mit dem nächsten Schritt verbinden",
+  "guideEditJoined": "Schritte verbunden.",
+  "guideEditMoveDown": "Nach unten",
+  "guideEditMoveUp": "Nach oben",
+  "guideEditMoved": "Schritt verschoben.",
+  "guideEditNoteAdded": "Notiz hinzugefügt.",
+  "guideEditTooLong": "Zusammen ist der Text länger als {max, plural, one{{max} Zeichen} other{{max} Zeichen}}. Kürzen Sie zuerst einen der Schritte.",
   "guideHostBack": "Zurück",
   "guideHostBlocked": "Klären Sie zuerst die Meldung auf dem Bildschirm; die Anleitung wartet.",
   "guideHostClose": "Schließen",
@@ -12171,8 +12205,10 @@
   "guideHostTapControl": "Tippen Sie auf das hervorgehobene Bedienelement.",
   "guideHostTapLabel": "Tippen Sie auf „{label}“.",
   "guideHostTitle": "Geführte Aufgabe",
+  "guideHostTwice": "Das steht mehrfach auf der Seite. Wählen Sie das gemeinte.",
   "guideHostUncertain": "Die Antwort kam nicht an. Prüfen Sie, ob es geklappt hat, bevor Sie es erneut versuchen.",
   "guideHostWaiting": "Auf das Ergebnis wird gewartet …",
+  "guidePageUnnamed": "eine andere Seite",
   "guideRecordKind": "{kind, select, bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} other{Eintrag}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
@@ -12182,6 +12218,10 @@
       }
     }
   },
+  "guideSecondBody": "„{running}“ ist nicht beendet. Welche Anleitung läuft weiter?",
+  "guideSecondKeep": "Mit „{name}“ fortfahren",
+  "guideSecondStart": "„{name}“ starten",
+  "guideSecondTitle": "Eine andere Anleitung läuft",
   "guideStart": "Anleitung starten",
   "guideStartNotRunnable": "Diese Anleitung enthält Schritte, die diese App-Version nicht kennt; sie kann gelesen, aber nicht befolgt werden.",
   "guideStartRefused": "Diese Anleitung kann hier nicht starten: Melden Sie sich an und schalten Sie den Aufgabenrekorder in diesem Workspace ein.",
@@ -17296,6 +17336,7 @@
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
   },
+  "meCalendarAllDay": "Ganztägig",
   "meCalendarBusinessFilter": "Unternehmen",
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
@@ -17358,6 +17399,7 @@
     "description": "#4735 an item's kind"
   },
   "meCalendarKindMeeting": "Besprechung",
+  "meCalendarKindOrganising": "Kurs, den Sie organisieren",
   "meCalendarKindReminder": "Mahnung erhalten",
   "@meCalendarKindReminder": {
     "description": "#4735 an item's kind"
@@ -20470,9 +20512,9 @@
   "preferencesScopeHint": "Sprache, Darstellung und regionale Formate. Aus: meine Standardwerte bearbeiten.",
   "preferencesUseDefaults": "Meine Standardwerte verwenden",
   "preferencesWorkspaceOnly": "Nur für diesen Arbeitsbereich",
-  "priceGrossHint": "Bruttopreis — was das Mitglied zahlt; die USt steckt darin.",
+  "priceGrossHint": "Preis inkl. USt",
   "@priceGrossHint": {
-    "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
+    "description": "Helper under a price field of a business that charges VAT: the price typed there includes it. A business without VAT shows no helper."
   },
   "priceUnitDays": "{count, plural, one{{count} Tag} other{{count} Tage}}",
   "priceUnitFlat": "{count, plural, one{{count} Pauschale} other{{count} Pauschalen}}",
@@ -23488,6 +23530,18 @@
   "@reportFieldMeaningAccountHolder": {
     "description": "#966 report guide: meaning of account_holder"
   },
+  "reportFieldMeaningBalanceAmount": "Der Saldo mit Vorzeichen: unter null ist noch zu zahlen (Monatsrechnung)",
+  "@reportFieldMeaningBalanceAmount": {
+    "description": "Report guide: meaning of balance_amount"
+  },
+  "reportFieldMeaningBalanceNote": "Was der Saldo nicht enthält, solange ein Dokument auf Prüfung wartet (Monatsrechnung)",
+  "@reportFieldMeaningBalanceNote": {
+    "description": "Report guide: meaning of balance_note"
+  },
+  "reportFieldMeaningBalanceState": "Wie der Saldo steht: beglichen, offen oder ungeprüft (Monatsrechnung)",
+  "@reportFieldMeaningBalanceState": {
+    "description": "Report guide: meaning of balance_state"
+  },
   "reportFieldMeaningBankAccount": "Die Kontonummer",
   "@reportFieldMeaningBankAccount": {
     "description": "#966 report guide: meaning of bank_account"
@@ -23569,6 +23623,10 @@
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"
   },
+  "reportFieldMeaningEntitlement": "Die verbrauchten Halbtage von denen, die der Monat enthält (Monatsrechnung)",
+  "@reportFieldMeaningEntitlement": {
+    "description": "Report guide: meaning of entitlement"
+  },
   "reportFieldMeaningEscompte": "Der Hinweis zum Skonto",
   "@reportFieldMeaningEscompte": {
     "description": "#966 report guide: meaning of escompte"
@@ -23590,6 +23648,10 @@
     "description": "#966 report guide: meaning of insurance"
   },
   "reportFieldMeaningInvoiceReference": "Die eigene Zahlungsreferenz der Rechnung, bei der Ausstellung festgelegt",
+  "reportFieldMeaningInvoicedSeparately": "Posten auf einer eigenen Rechnung, mit deren Nummer; in keiner Summe des Monats",
+  "@reportFieldMeaningInvoicedSeparately": {
+    "description": "Report guide: meaning of invoiced_separately"
+  },
   "reportFieldMeaningIssued": "Das Ausstellungsdatum",
   "@reportFieldMeaningIssued": {
     "description": "#966 report guide: meaning of issued"
@@ -23618,6 +23680,14 @@
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
   },
+  "reportFieldMeaningOpenPositions": "Was noch auf Bestätigung wartet, jeweils mit seinem Betrag (Monatsrechnung)",
+  "@reportFieldMeaningOpenPositions": {
+    "description": "Report guide: meaning of open_positions"
+  },
+  "reportFieldMeaningPackages": "Die im Monat gekauften Tagespakete, jedes mit seinem Betrag (Monatsrechnung)",
+  "@reportFieldMeaningPackages": {
+    "description": "Report guide: meaning of packages"
+  },
   "reportFieldMeaningPaidSoFar": "Was bisher bezahlt wurde, sobald etwas bezahlt ist",
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
@@ -23637,6 +23707,10 @@
   "reportFieldMeaningPayments": "Bereits erhaltene Zahlungen",
   "@reportFieldMeaningPayments": {
     "description": "#966 report guide: meaning of payments"
+  },
+  "reportFieldMeaningPaymentsCredits": "Jede Zahlung und Gutschrift des Monats mit Datum und Betrag (Monatsrechnung)",
+  "@reportFieldMeaningPaymentsCredits": {
+    "description": "Report guide: meaning of payments_credits"
   },
   "reportFieldMeaningPendingExpensesTotal": "Noch freizugebende Ausgaben",
   "@reportFieldMeaningPendingExpensesTotal": {
@@ -23737,6 +23811,14 @@
   "reportFieldMeaningSellerVatId": "Die USt-IdNr. des Verkäufers",
   "@reportFieldMeaningSellerVatId": {
     "description": "#966 report guide: meaning of seller_vat_id"
+  },
+  "reportFieldMeaningServices": "Die Leistungen des Monats, jede mit ihrem Betrag (Monatsrechnung)",
+  "@reportFieldMeaningServices": {
+    "description": "Report guide: meaning of services"
+  },
+  "reportFieldMeaningServicesTotal": "Was die Leistungen des Monats zusammen kosten (Monatsrechnung)",
+  "@reportFieldMeaningServicesTotal": {
+    "description": "Report guide: meaning of services_total"
   },
   "reportFieldMeaningSiteAddress": "Die Adresse des Dokument-Standorts",
   "@reportFieldMeaningSiteAddress": {
@@ -25995,6 +26077,7 @@
   "sessionLeadersLast": "{before} und {last}",
   "sessionLeadersLastBeforeI": "{before} und {last}",
   "sessionLeadersLead": "Leitet den Kurs",
+  "sessionLeadersMore": "+{more}",
   "sessionLeadersMoveDown": "{name} nach unten",
   "sessionLeadersMoveUp": "{name} nach oben",
   "sessionLeadersNameOrganiser": "{name}, Organisation",
@@ -26055,6 +26138,7 @@
   "sessionPlannerBookedMove": "Mit den Gebuchten verlegen",
   "sessionPlannerBookedMovedBody": "Mit den Gebuchten verlegt, die ihren Platz behalten:",
   "sessionPlannerBookedNotNotified": "Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet.",
+  "sessionPlannerBookedNotNotifiedClients": "Die Kundschaft wird nicht benachrichtigt: Die Hinweise sind ausgeschaltet.",
   "sessionPlannerBookedQuestion": "Jemand hat diesen Kurs gebucht. Was wird aus der Buchung?",
   "sessionPlannerBookedTitle": "Die gebuchten Kurse",
   "sessionPlannerCancelDate": "Diesen Termin absagen",
@@ -26849,7 +26933,7 @@
   },
   "settingHintBusinessKind": "Was das Geschäft ist: ein Coworking-Space, ein Studio, eine Praxis, ein Salon oder ein anderes Dienstleistungsgeschäft. Sie schlägt die Funktionen und Begriffe vor, die es braucht; ein Coworking-Space bleibt, wie er war.",
   "settingHintBusinessMoreKinds": "Weitere Arten, die das Geschäft neben der Hauptart ist, falls zutreffend.",
-  "settingHintBusinessShopType": "Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen oder Späti. Es ändert die Wörter und Beispiele der App, nie ihr Verhalten.",
+  "settingHintBusinessShopType": "Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen, Späti, Großhandel oder ein anderer Laden. Es ändert die Wörter und Beispiele der App, nie ihr Verhalten.",
   "settingHintCalendarRangeDays": "Von der Plattform festgelegt: der längste Zeitraum, den eine Kalenderabfrage anfordern darf. Er begrenzt die Abfrage.",
   "@settingHintCalendarRangeDays": {
     "description": "#2487 settings: Setting hint."
@@ -28481,6 +28565,8 @@
   "shopTypeCornerShop": "Späti",
   "shopTypeFlorist": "Blumenladen",
   "shopTypeGrocery": "Lebensmittelgeschäft",
+  "shopTypeOther": "Anderer Laden",
+  "shopTypeWholesale": "Großhandel",
   "shortcutClose": "Schließen",
   "shortcutDeclineItem": "Einladung ablehnen",
   "shortcutDoItem": "Tun, worum der Eintrag bittet",
@@ -28616,7 +28702,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} requestAccepted{Eigene Anfrage angenommen} requestDeclined{Eigene Anfrage abgelehnt} other{Entschieden}}",
+  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} billTaxStated{Umsatzsteuer einer Rechnung angegeben} requestAccepted{Eigene Anfrage angenommen} requestDeclined{Eigene Anfrage abgelehnt} other{Entschieden}}",
   "spaceAlreadyCheckedInHere": "Sie sind hier bereits eingecheckt. Wählen Sie « Auschecken », um den Platz freizugeben.",
   "spaceBackToMe": "Zurück zu Ich",
   "spaceBlockedByYou": "Sie halten diesen Bereich für diesen Zeitraum bereits.",
@@ -32070,6 +32156,7 @@
   "@taskWizardGuideName": {
     "description": "Task wizard: taskWizardGuideName"
   },
+  "taskWizardGuideNotDeleted": "Die Anleitung konnte nicht gelöscht werden.",
   "taskWizardGuideNotSaved": "Die Anleitung konnte nicht gespeichert werden.",
   "@taskWizardGuideNotSaved": {
     "description": "Task wizard: taskWizardGuideNotSaved"
@@ -32114,6 +32201,9 @@
   "@taskWizardUnavailable": {
     "description": "Task wizard: taskWizardUnavailable"
   },
+  "taskWizardUnreadableGuide": "Eine nicht lesbare Anleitung",
+  "taskWizardUnreadableGuideBody": "Eine neuere Version der App kann sie vielleicht noch lesen. Gelöscht lässt sie sich nicht zurückholen.",
+  "taskWizardUnreadableGuideHint": "Sie kann aus einer neueren Version der App stammen. Sie bleibt, bis Sie sie löschen.",
   "taskWorkbenchAccepted": "Akzeptiert: .json und .deskilo-task.zip, bis {megabytes} MB.",
   "taskWorkbenchChoose": "Aufgabendatei wählen",
   "taskWorkbenchClaim": "Die Datei gibt an {key}: {value}",

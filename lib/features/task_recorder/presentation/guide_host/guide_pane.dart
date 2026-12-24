@@ -8,6 +8,7 @@ class _Pane extends ConsumerWidget {
     required this.run,
     required this.blocked,
     required this.targetMissing,
+    required this.targetTwice,
     required this.recordClosed,
     required this.showSteps,
     required this.onToggleSteps,
@@ -21,6 +22,9 @@ class _Pane extends ConsumerWidget {
   final GuideRun run;
   final bool blocked;
   final bool targetMissing;
+
+  /// The person sees more than one control of the step's name.
+  final bool targetTwice;
 
   /// The step speaks about a record that is not open.
   final bool recordClosed;
@@ -85,15 +89,19 @@ class _Pane extends ConsumerWidget {
         if (run.uncertain)
           _Notice('guide-host-uncertain', l10n.guideHostUncertain),
         if (waiting) _Notice('guide-host-waiting', l10n.guideHostWaiting),
-        if (recordClosed && !waiting && step?.destination != null)
-          _Notice(
-            'guide-host-open-record',
-            guideOpenRecordText(l10n, step!.destination!),
-          )
-        else if (targetMissing && !waiting)
-          _Notice('guide-host-not-on-screen', l10n.guideHostNotOnScreen),
+        if (!waiting) ?_pointing(l10n, step?.destination),
       ],
     ];
+  }
+
+  /// Why nothing on the page is pointed at, or null when something is.
+  Widget? _pointing(AppLocalizations l10n, String? page) {
+    if (recordClosed && page != null) {
+      return _Notice('guide-host-open-record', guideOpenRecordText(l10n, page));
+    }
+    if (targetTwice) return _Notice('guide-host-twice', l10n.guideHostTwice);
+    if (!targetMissing) return null;
+    return _Notice('guide-host-not-on-screen', l10n.guideHostNotOnScreen);
   }
 
   /// The page that the button of [step] opens: its own, or the list to
@@ -351,6 +359,16 @@ class _StepList extends StatelessWidget {
   final GuideRun run;
   final ValueChanged<GuideStep>? onOpen;
 
+  /// One sign for each state, so none is told from another by words alone.
+  static IconData _statusIcon(GuideStepStatus status) => switch (status) {
+    GuideStepStatus.pending => Icons.radio_button_unchecked,
+    GuideStepStatus.waiting => Icons.hourglass_empty,
+    GuideStepStatus.done => Icons.check_circle_outline,
+    GuideStepStatus.acknowledged => Icons.task_alt,
+    GuideStepStatus.skipped => Icons.remove_circle_outline,
+    GuideStepStatus.passed => Icons.fast_forward_outlined,
+  };
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -395,11 +413,11 @@ class _StepList extends StatelessWidget {
               ),
               trailing: Tooltip(
                 message: status(run.statusOf(s.id)),
+                // The icon carries the name; said once is enough.
+                excludeFromSemantics: true,
                 child: Icon(
-                  run.statusOf(s.id) == GuideStepStatus.done ||
-                          run.statusOf(s.id) == GuideStepStatus.acknowledged
-                      ? Icons.check_circle_outline
-                      : Icons.open_in_new,
+                  _statusIcon(run.statusOf(s.id)),
+                  semanticLabel: status(run.statusOf(s.id)),
                 ),
               ),
             ),

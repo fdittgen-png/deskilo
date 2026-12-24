@@ -210,9 +210,9 @@
   "@billingNewPackage": {
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
-  "priceGrossHint": "Precio bruto — lo que paga el miembro; el IVA está dentro.",
+  "priceGrossHint": "Precio, IVA incluido",
   "@priceGrossHint": {
-    "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
+    "description": "Helper under a price field of a business that charges VAT: the price typed there includes it. A business without VAT shows no helper."
   },
   "vatShareAmount": "IVA incl. {amount}",
   "@vatShareAmount": {

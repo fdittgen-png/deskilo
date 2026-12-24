@@ -67,7 +67,23 @@ LetterStrings _letterStringsOf(AppLocalizations l10n, {bool salesTax = false}) =
       credited: l10n.billInvoiceCredited,
       remaining: l10n.billInvoiceRemaining,
       paymentReference: l10n.invoicePdfPaymentReference,
+      memberNumber: l10n.memberNumberLabel,
     );
+
+/// The line under the title of a letter whose body is the bands': the member, the period and the day it is dated, each
+/// only where the document has it. A [reminder] is dated by itself: `issued` is the day of its invoice.
+String _underTitle({required bool reminder}) {
+  final day = reminder ? 'reminder_date' : 'issued';
+  return '{{ member }}'
+      '{% if period != "" %}{% if member != "" %} · {% endif %}{{ period }}{% endif %}'
+      '{% if $day != "" %}{% if member != "" or period != "" %} · {% endif %}{{ $day }}{% endif %}';
+}
+
+/// The footer of the bands without the lines the footer of the letter says on every page.
+String _withoutLetterFooter(String footer) => footer
+    .split('\n')
+    .where((line) => !line.contains('{{ insurance }}') && !line.contains('{{ special_mentions }}'))
+    .join('\n');
 
 /// [resolveLayoutXml] with the app's words and the owner's BANDS
 /// counted as a design: a kind the owner customised keeps rendering
@@ -96,19 +112,21 @@ String? resolveLayoutXmlFor({
     countryCode: countryCode,
   );
   if (resolved == null || template.layoutFor(kindId) != null ||
-      kind == null || kind.document.isInvoiceDocument) {
+      kind == null || letterHasOwnBody(kindId)) {
     return resolved;
   }
-  // Use the complete kind-specific content, including reminder wording,
-  // pending payments and usage detail, in the standard postal frame.
+  // The letter is a frame for the other kinds: use the complete content of
+  // the bands, including reminder wording, pending payments and usage
+  // detail, in the standard postal frame. The header of the bands stays
+  // out, so the line under the title says whom and when.
   final bands = defaultBandsForDoc(kindId, l10n ?? englishL10n);
   final label = reportKindLabel(l10n ?? englishL10n, kind);
   // an order is headed by its own kind, as its bands are
   final heading = kind.document == ReportDocument.order ? orderHeading(label) : label;
   final content = '## $heading\n'
-      '{{ member }} · {{ period }}\n'
+      '${_underTitle(reminder: kind.isReminder)}\n'
       '${kind.document == ReportDocument.status ? '{{ status_from }} → {{ status_to }}' : ''}'
-      '\n\n${bands.body}\n\n${bands.footer}';
+      '\n\n${bands.body}\n\n${_withoutLetterFooter(bands.footer)}';
   final body = content.replaceAll('&', '&amp;')
       .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   return resolved.replaceFirst(

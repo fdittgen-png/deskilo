@@ -40,7 +40,8 @@ Future<void> _open(WidgetTester tester, Size size, {Set<WorkspacePermission>? he
         webShellProvider.overrideWithValue(true),
         stockQueriesProvider.overrideWithValue(DemoStockQueries(DemoStockLedger('ws-1', stockConfig))),
         stockConfigCommandsProvider.overrideWithValue(stockConfig),
-        if (held != null) myPermissionsProvider.overrideWithValue(held),
+        // like every member they may book a place, so the app opens on the plan, where the menu is
+        if (held != null) myPermissionsProvider.overrideWithValue({WorkspacePermission.makeReservations, ...held}),
       ],
       child: const DeskiloApp(),
     ),

@@ -25,7 +25,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
-import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
@@ -45,6 +44,7 @@ import '../../workspace/providers/workspace_providers.dart'
 import '../domain/class_filter.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_join_requests.dart';
+import '../domain/session_leaders.dart';
 import '../domain/studio_pages.dart';
 import '../providers/class_price_providers.dart';
 import '../providers/session_booking_providers.dart';
@@ -55,8 +55,10 @@ import 'class_day_chips.dart';
 import 'class_price_words.dart';
 import 'column_samples.dart';
 import 'session_booking_act.dart';
+import 'session_booking_tile.dart';
 import 'session_course_strip.dart';
 import 'session_join_request_acts.dart';
+import 'session_leader_words.dart';
 import 'session_notices_dialog.dart';
 
 /// The booking page's address: the day to show and the session to bring forward.
@@ -167,7 +169,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
 
   /// How each class of [sessions] is joined for this person, by id: whether it is asked for, and their latest request.
   /// A request not yet read only hides "waiting": the server refuses a second one in words.
-  Map<String, _Join> _joinOf(List<BookableSession> sessions) {
+  Map<String, ClassJoin> _joinOf(List<BookableSession> sessions) {
     final on = ref.watch(sessionRequestsOnProvider);
     if (!on) return const {};
     final business = ref.watch(sessionJoinSettingsProvider(workspaceId)).business;
@@ -181,20 +183,35 @@ class _SessionsState extends ConsumerState<_Sessions> {
     };
   }
 
+  /// Who leads [s] by the names of [teachers] this person may see, joined in words with the lead first; null when nobody
+  /// is named.
+  String? _ledBy(BookableSession s, Map<String, String> teachers) {
+    final names = leaderNamesBy(teachers, s.leaders, practitionerId: s.practitionerId);
+    return names.isEmpty ? null : leaderNamesJoined(context.l10n, names);
+  }
+
   /// #3634 -- the table's chips: a service, a teacher (only one named) or a level narrows the classes, each group offered
-  /// when the classes carry two of it; the choices are theirs (the same ones as the class directory's).
+  /// when the classes carry two of it; the choices are theirs (the same ones as the class directory's). A class with
+  /// several teachers is found by each of them.
   static List<RecordChip<BookableSession>> _chipsOf(List<BookableSession> sessions, Map<String, String> teachers) {
     String serviceKey(BookableSession s) => s.serviceId.isEmpty ? s.serviceName : s.serviceId;
     final groups = [
-      ('service', classFilterChoices(sessions, (s) => (key: serviceKey(s), label: s.serviceName)), serviceKey),
-      ('practitioner', classFilterChoices(sessions, (s) => (key: s.practitionerId, label: teachers[s.practitionerId] ?? '')),
-          (BookableSession s) => s.practitionerId),
-      ('level', classFilterChoices(sessions, (s) => (key: s.level, label: s.level)), (BookableSession s) => s.level),
+      (
+        'service',
+        classFilterChoices(sessions, (s) => (key: serviceKey(s), label: s.serviceName)),
+        (BookableSession s) => [serviceKey(s)],
+      ),
+      (
+        'practitioner',
+        classFilterChoicesOfEach(sessions, (s) => [for (final id in s.teacherIds) (key: id, label: teachers[id] ?? '')]),
+        (BookableSession s) => s.teacherIds,
+      ),
+      ('level', classFilterChoices(sessions, (s) => (key: s.level, label: s.level)), (BookableSession s) => [s.level]),
     ];
     return [
-      for (final (id, choices, keyOf) in groups)
+      for (final (id, choices, keysOf) in groups)
         if (choices.length > 1)
-          for (final c in choices) RecordChip(id: '$id-${c.key}', label: c.label, keeps: (s) => keyOf(s) == c.key),
+          for (final c in choices) RecordChip(id: '$id-${c.key}', label: c.label, keeps: (s) => keysOf(s).contains(c.key)),
     ];
   }
 
@@ -203,7 +220,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
     List<BookableSession> sessions,
     Map<String, MySessionBooking> mine,
     Map<String, String> teachers,
-    Map<String, _Join> joins,
+    Map<String, ClassJoin> joins,
   ) {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
@@ -230,7 +247,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
       mine: mine[s.id],
       workspaceId: workspaceId,
       memberId: memberId,
-      teacher: teachers[s.practitionerId],
+      teacher: _ledBy(s, teachers),
       onRequest: joins[s.id]?.onRequest ?? false,
       request: joins[s.id]?.request,
     );
@@ -275,23 +292,23 @@ class _SessionsState extends ConsumerState<_Sessions> {
               s.serviceName,
               s.roomName,
               s.level,
-              ?teachers[s.practitionerId],
+              ?_ledBy(s, teachers),
             ].join(' '),
             // a class has no page of its own: its act is in its row
             onOpen: (s) => context.go(Routes.calendarSessionsOn(dateOf(s))),
             empty: Text(weeks == null ? '' : l10n.sessionBookingNone(weeks), key: const ValueKey('session-booking-none')),
             cardBuilder: (context, s) =>
-                _SessionTile(
+                SessionBookingTile(
                   session: s,
                   mine: mine[s.id],
-                  teacher: teachers[s.practitionerId],
+                  teacher: _ledBy(s, teachers),
                   join: joins[s.id],
                   price: priceOf(s),
                 ),
             // #4951 -- the act outside the card's merged words: its own button, naming its class
             cardAction: (_, s) => act(s),
             // #4951 -- at the desk a row takes no focus of its own (#3891): the keyboard reaches its act in the row's menu
-            rowActions: (s) => [_rowAct(context, s, mine[s.id], teachers[s.practitionerId], joins[s.id])],
+            rowActions: (s) => [_rowAct(context, s, mine[s.id], _ledBy(s, teachers), joins[s.id])],
             columns: _columns(context, sessions, mine, teachers, joins, (act: act, priceOf: priceOf)),
           ),
         ),
@@ -306,7 +323,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
     List<BookableSession> sessions,
     Map<String, MySessionBooking> mine,
     Map<String, String> teachers,
-    Map<String, _Join> joins,
+    Map<String, ClassJoin> joins,
     ({Widget Function(BookableSession s) act, String? Function(BookableSession s) priceOf}) row,
   ) {
     final l10n = context.l10n;
@@ -354,13 +371,22 @@ class _SessionsState extends ConsumerState<_Sessions> {
             label: l10n.sessionTimetablePractitioner,
             flex: 2,
             shownFrom: WindowClass.expanded,
-            sample: widestSample([...teachers.values, twoLineSample(l10n.sessionBookingTeacherNotNamed)]),
-            cell: (context, s) => switch (teachers[s.practitionerId]) {
-              final String name when name.isNotEmpty => Text(
-                name,
-                key: ValueKey('session-teacher-${s.id}'),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+            // several leaders take two lines, one name a single one as before
+            sample: widestSample([
+              ...teachers.values,
+              for (final s in sessions) if (s.leaders.length > 1) twoLineSample(_ledBy(s, teachers) ?? ''),
+              twoLineSample(l10n.sessionBookingTeacherNotNamed),
+            ]),
+            cell: (context, s) => switch (_ledBy(s, teachers)) {
+              final String names => Tooltip(
+                message: names,
+                excludeFromSemantics: true,
+                child: Text(
+                  names,
+                  key: ValueKey('session-teacher-${s.id}'),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
               _ => Text(
                 l10n.sessionBookingTeacherNotNamed,
@@ -394,7 +420,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
   }
 
   /// #4816 -- the places a class has left, said whatever the person holds; their own place on the line under it.
-  static Widget _placesCell(BuildContext context, BookableSession s, MySessionBooking? mine, _Join? join) => Column(
+  static Widget _placesCell(BuildContext context, BookableSession s, MySessionBooking? mine, ClassJoin? join) => Column(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -432,7 +458,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
     BookableSession s,
     MySessionBooking? mine,
     String? teacher,
-    _Join? join,
+    ClassJoin? join,
   ) {
     final kind = SessionActKind.of(s, mine, onRequest: join?.onRequest ?? false, request: join?.request);
     final spoken = sessionSpokenName(businessClockFormatOf(context), s, teacher);
@@ -445,48 +471,6 @@ class _SessionsState extends ConsumerState<_Sessions> {
         SessionActs(context, ref, workspaceId: workspaceId, memberId: memberId)
             .run(kind, s, mine, spoken, request: join?.request),
       ),
-    );
-  }
-}
-
-/// How a class is joined for the person: asked for ([onRequest]) or booked, and their latest request for it.
-typedef _Join = ({bool onRequest, JoinRequest? request});
-
-/// A class as a card on a phone: what, when, where and with whom, and where it stands for the person. Its act follows the
-/// card (the table's cardAction): a wide one (leave the waiting list) never squeezes the words.
-class _SessionTile extends StatelessWidget {
-  const _SessionTile({required this.session, required this.mine, this.teacher, this.join, this.price});
-
-  final BookableSession session;
-  final MySessionBooking? mine;
-  final String? teacher;
-
-  /// How the class is joined, where it is joined on request.
-  final _Join? join;
-
-  /// What the class costs or that it is covered; null when there is nothing to say.
-  final String? price;
-
-  @override
-  Widget build(BuildContext context) {
-    final format = businessClockFormatOf(context);
-    final named = (teacher ?? '').isEmpty ? context.l10n.sessionBookingTeacherNotNamed : teacher;
-    final where = [if (session.roomName.isNotEmpty) session.roomName, named].join(' · ');
-    return ListTile(
-      key: ValueKey('session-${session.id}'),
-      contentPadding: EdgeInsets.zero,
-      title: Text(session.serviceName),
-      subtitle: Text(
-        [
-          format.datesAndTime(DateShape.weekdayDate, session.startsAt),
-          where,
-          ?price,
-          sessionPlacesText(context.l10n, session),
-          if (join?.onRequest ?? false) context.l10n.sessionRequestOnRequest,
-          ?sessionMineText(context, session, mine, request: join?.request),
-        ].join('\n'),
-      ),
-      isThreeLine: true,
     );
   }
 }

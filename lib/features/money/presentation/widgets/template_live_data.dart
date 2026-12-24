@@ -60,6 +60,9 @@ Map<String, Object?>? _liveReportData(
       final me = ref.read(myMemberProvider).value;
       final names = ref.read(memberNamesProvider).requireValue;
       if (statement == null || workspace == null) return null;
+      // the bill's own lists, as its export prints them
+      final bill = me == null ? null : billFactsOf(ref, context.l10n, statement, memberId: me.id, nowPeriod: period);
+      if (bill == null) return null;
       return statementReportData(
         reportStringsFor(context),
         StatementFacts(
@@ -70,8 +73,10 @@ Map<String, Object?>? _liveReportData(
           currencyCode: workspace.currencyCode,
           workspace: workspace,
           memberTerms: me == null ? null : memberTermsFor(ref, me.id),
+          printedAt: now,
         ),
         reference: reference,
+        bill: bill,
       );
     case ReportDocument.agreement:
       final me = ref.read(myMemberProvider).value;

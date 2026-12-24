@@ -158,8 +158,12 @@ select is(pg_temp.run_as(1, 'select count(*)::text from public.events where type
   'nobody reads it but the person told');
 select ok((select count(*) = 1 from public.session_room_hires where reservation_id = pg_temp.rid(1) and superseded_at is null and amount_minor = 8642),
   'the reservation has its price');
-select is((select count(*)::int from public.session_notices n where n.room_reservation_id is not null and to_jsonb(n)::text ~ '8642|4321|amount|price|currency')
-  + (select count(*)::int from public.events e where e.type in ('session_room_reserved', 'session_room_moved') and e.payload::text ~ '8642|4321|amount|price|currency'),
+-- ids and times are taken out first: their digits are chance, and could spell the price
+create or replace function pg_temp.names_a_price(p jsonb) returns boolean language sql immutable as $f$
+  select regexp_replace(p::text, '[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}|\d{4}-\d\d-\d\d[T ][0-9:.]+', '', 'g') ~ '8642|4321|amount|price|currency'
+$f$;
+select is((select count(*)::int from public.session_notices n where n.room_reservation_id is not null and pg_temp.names_a_price(to_jsonb(n)))
+  + (select count(*)::int from public.events e where e.type in ('session_room_reserved', 'session_room_moved') and pg_temp.names_a_price(e.payload)),
   0, 'and neither the notice nor the entry holds it');
 select is((pg_temp.run_as(2, format('select public.session_room_hire_v1(%L, %L)::text', pg_temp.u(101), pg_temp.rid(1)))::jsonb
     -> 'prices' -> 0 ->> 'amount_minor'), '8642', 'Emil reads it from the reservation, under his own right');

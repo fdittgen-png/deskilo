@@ -43,7 +43,7 @@ import 'session_course_sheet.dart';
 import 'session_course_strip.dart' show joinedCourseOf;
 import 'session_join_request_acts.dart';
 
-/// The class [session] in words a screen reader says with each act: its name, day, time, room and [teacher].
+/// The class [session] in words a screen reader says with each act: its name, day, time, room and [teacher], who leads it.
 String sessionSpokenName(AppFormat format, BookableSession session, String? teacher) => [
   session.serviceName,
   format.dates(DateShape.weekdayDate).format(format.wall(session.startsAt)),
@@ -268,7 +268,7 @@ class SessionBookingAct extends ConsumerStatefulWidget {
   final String workspaceId;
   final String memberId;
 
-  /// The teacher's name when they agreed to be shown: part of what the act says it acts on.
+  /// The names of who leads the class, as far as this person may see them: part of what the act says it acts on.
   final String? teacher;
 
   @override

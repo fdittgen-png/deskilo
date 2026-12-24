@@ -182,7 +182,30 @@ Map<String, Object?> sampleReportData(AppLocalizations l10n) => {
       'special_mentions': '',
       ..._sampleBook,
       ..._sampleTill,
+      ..._sampleBill,
     };
+
+/// What the sample of a month's bill lists.
+const _sampleBill = <String, Object?>{
+  'entitlement': '8 / 10',
+  'services': [
+    {'label': 'Café ×2', 'amount': '−4,00 €'},
+  ],
+  'services_total': '−4,00 €',
+  'packages': [
+    {'label': '5 × 1/2', 'amount': '−45,00 €'},
+  ],
+  'open_positions': [
+    {'label': 'Café ×1', 'amount': '−2,00 €'},
+  ],
+  'payments_credits': [
+    {'label': 'SEPA (3 sept. 2026)', 'amount': '+150,00 €'},
+  ],
+  'invoiced_separately': <Map<String, Object?>>[],
+  'balance_state': '',
+  'balance_amount': '',
+  'balance_note': '',
+};
 
 /// The general ledger's sample: one account, its heading and its total.
 const _sampleBook = <String, Object?>{

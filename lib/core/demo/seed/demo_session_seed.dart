@@ -268,6 +268,27 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
       revision: 2,
     ),
   ],
+  // Studio Brighton's own, in its currency: what its desk sells and grants
+  demoStudioSpaceId: [
+    SessionProduct(
+      id: 'demo-studio-product-ten',
+      kind: SessionProductKind.sessionPass,
+      name: DemoNames.of(DemoName.tenClassCard),
+      sessions: 10,
+      validityDays: 180,
+      priceMinor: 12000,
+      currency: 'GBP',
+    ),
+    SessionProduct(
+      id: 'demo-studio-product-trial',
+      kind: SessionProductKind.trial,
+      name: DemoNames.of(DemoName.trialClass),
+      sessions: 1,
+      validityDays: 30,
+      priceMinor: 1500,
+      currency: 'GBP',
+    ),
+  ],
 };
 
 /// #3635 -- the rosters of the reference business on [now]'s day: a class under way whose roster holds each state once
@@ -412,6 +433,56 @@ SessionHoldings demoSessionHoldings(DateTime today) {
   );
 }
 
+/// What [memberId] holds on [today] when the Demo starts. The clients on the rosters hold what the desk's table says of
+/// them and what paid their places there; the studio's other customers, those made at the desk ([made]) among them, hold
+/// nothing yet; everybody else holds what the Demo's person does ([demoSessionHoldings]).
+List<HeldEntitlement> demoHeldBy(String memberId, DateTime today, {bool made = false}) {
+  if (made || memberId.startsWith('brighton-customer-')) return const [];
+  if (!memberId.startsWith(_rosterMember)) return demoSessionHoldings(today).entitlements;
+  DateTime day(int offset) => DateTime(today.year, today.month, today.day + offset);
+  // a use of today paid the place on the roster, the earlier ones a class a week each
+  List<HeldUse> uses(String person, int count, {bool placed = false}) => [
+    if (placed) HeldUse(id: '$_rosterUse$person', day: today),
+    for (var i = placed ? 1 : 0; i < count; i++) HeldUse(id: '$_rosterUse$person-$i', day: day(-7 * (i + 1))),
+  ];
+  HeldEntitlement ten(String person, {required int left, required int ends, HeldState state = HeldState.active,
+      bool placed = false, List<HeldFreeze> freezes = const []}) => HeldEntitlement(
+    id: 'demo-held-ten-$person', kind: SessionProductKind.sessionPass, name: DemoNames.of(DemoName.tenClassCard),
+    state: state, validFrom: day(ends - 179), validUntil: day(ends), sessions: 10, sessionsLeft: left,
+    freezes: freezes, uses: uses(person, 10 - left, placed: placed),
+  );
+  return switch (memberId.substring(_rosterMember.length)) {
+    'camille' => [ten('camille', left: 9, ends: 157, placed: true)],
+    'hugo' => [
+      HeldEntitlement(id: 'demo-held-membership-hugo', kind: SessionProductKind.membership,
+          name: 'Deux cours par semaine', state: HeldState.active, validFrom: DateTime(today.year, today.month),
+          validUntil: DateTime(today.year, today.month + 1, 0), quotaPeriod: SessionQuotaPeriod.week, quota: 2,
+          uses: uses('hugo', 1, placed: true), usedOn: [today]),
+    ],
+    'louis' => [
+      HeldEntitlement(id: 'demo-held-trial-louis', kind: SessionProductKind.trial,
+          name: DemoNames.of(DemoName.trialClass), state: HeldState.active, validFrom: day(-10), validUntil: day(19),
+          sessions: 1, sessionsLeft: 0, uses: uses('louis', 1, placed: true)),
+      ten('louis', left: 10, ends: 179, state: HeldState.pending),
+    ],
+    'nina' => [ten('nina', left: 3, ends: 60, freezes: [HeldFreeze(from: day(-2), to: day(4))])],
+    'emma' => [ten('emma', left: 5, ends: 90)],
+    'max' => [ten('max', left: 4, ends: 75, placed: true)],
+    _ => const [],
+  };
+}
+
+/// How the ids of the people on the Demo's rosters start, and those of the uses that paid for their classes.
+const _rosterMember = 'demo-roster-member-', _rosterUse = 'demo-use-';
+
+/// The session of today's rosters each use paid for, by the use's id: what paid the places of [demoSessionRosters].
+const demoRosterUses = {
+  '${_rosterUse}camille': 'demo-roster-session-yoga',
+  '${_rosterUse}hugo': 'demo-roster-session-yoga',
+  '${_rosterUse}louis': 'demo-roster-session-pilates',
+  '${_rosterUse}max': 'demo-roster-session-stretch',
+};
+
 /// A free time with the practitioner's place in the fixed order and the rooms free for it.
 typedef _Free = ({FreeTime time, int rank, List<String?> rooms});
 /// What an appointment of the Demo occupies: its practitioner, its room (none online) and its range, buffers included.
@@ -435,6 +506,12 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
       restate: (b, wire) => _book.restate(b, SessionBookingState.of(wire)));
 
   final Map<String, ReassignedAppointment> _reassigned = {};
+
+  /// The members [practitionerId] has an appointment with in the business [ws].
+  Future<Set<String>> clientsOf(String ws, String practitionerId) async {
+    await _services(ws);
+    return {for (final h in _held) if (h.practitionerId == practitionerId) h.memberId};
+  }
 
   /// Studio Brighton's appointments, booked once, the first time its services are read.
   Future<void>? _brighton;
@@ -652,16 +729,19 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
   static Exception _refused(Map<String, Object> detail) => demoSessionRefusal(DkCode.dko08, jsonEncode(detail));
 }
 
-/// The desk's customers of the reference studio on the Demo's day [now], in the desk's scope (the Demo keeps the studio).
-/// [made] are the clients made at the desk since, [rosters] the classes they are checked in to, and [sold] what each was
-/// sold or granted since.
+/// The desk's customers of the reference studio on the Demo's day [now]: in the desk's scope, or the people [own] names
+/// for a practitioner, without a figure.
+/// [made] are the clients made at the desk since, [rosters] the classes they are checked in to, and [sold] what each holds.
 DeskCustomersPort demoDeskCustomersPort(DateTime now, {
   List<SessionClient> Function()? made,
   Iterable<SessionRoster> Function()? rosters,
   List<DeskHolding> Function(String memberId)? sold,
-}) => InMemoryDeskCustomers(DeskCustomers(
-    scope: DeskCustomerScope.all, customers: demoDeskCustomers(now, DeskCustomer.new, DeskHolding.new)),
-    made: made, rosters: rosters, sold: sold);
+  Future<({Map<String, String> people, bool Function(String sessionId) teaches})?> Function(String workspaceId)? own,
+}) => InMemoryDeskCustomers(DeskCustomers(scope: DeskCustomerScope.all, customers: demoDeskCustomers(now, ({
+      required memberId, required name, lastVisit, lateCancellations, noShows,
+    }) => DeskCustomer(memberId: memberId, name: name, lastVisit: lastVisit, holdings: const [],
+        lateCancellations: lateCancellations, noShows: noShows))),
+    made: made, rosters: rosters, sold: sold, own: own);
 
 // What the classes on the Demo's rosters of today cost and what paid their places, so the desk has something to settle:
 // in the class under way Camille's pass paid and Jade owes the class; the no-show is covered by a membership. In Barre
@@ -713,9 +793,12 @@ PlacePayment _rosterPayment(String person, String currency) => PlacePayment(
   },
 );
 
-/// The prices, in [currency], and the passes behind those places, for whoever walks in or is settled in the Demo.
-InMemoryPlacePayments demoRosterPayments({String currency = _rosterCurrency}) => InMemoryPlacePayments(
+/// The prices, in [currency], and the passes behind those places, for whoever walks in or is settled in the Demo; the
+/// passes are those [held] keeps, where the desk's store is there.
+InMemoryPlacePayments demoRosterPayments({String currency = _rosterCurrency, InMemorySessionDeskTasks? held}) =>
+    InMemoryPlacePayments(
   currency: currency,
+  held: held,
   prices: _rosterPrices,
   passes: {'demo-roster-member-camille': 9, 'demo-roster-member-emma': 5, 'demo-roster-member-max': 4},
 );

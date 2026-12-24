@@ -2,8 +2,6 @@
 //
 // How a page says who leads a class: the names joined as the reader's language joins them, the sentence of a class card,
 // and one line for each leader with their role where staff read it.
-import 'package:meta/meta.dart' show visibleForTesting;
-
 import '../../../l10n/app_localizations.dart';
 import '../domain/session_leaders.dart';
 import '../domain/session_timetable.dart' show TimetableEntry;
@@ -13,7 +11,6 @@ import '../domain/session_timetable.dart' show TimetableEntry;
 final _beginsWithI = RegExp(r'^(h?[iíì]|y)(?![aeouáéó])', caseSensitive: false);
 
 /// [names] as one list: "A", "A and B", "A, B and C"; empty for nobody.
-@visibleForTesting
 String leaderNamesJoined(AppLocalizations l10n, Iterable<String> names) {
   final all = names.toList();
   if (all.length < 2) return all.firstOrNull ?? '';
@@ -51,10 +48,5 @@ bool _said(String words) => words.isNotEmpty;
 
 /// Who gives [entry] of the timetable, by the [names] of the business's practitioners: its leaders where they were read
 /// with it, else its practitioner alone. Empty while their names are not known.
-String timetableLeaderNames(AppLocalizations l10n, TimetableEntry entry, Map<String, String> names) => leaderNamesJoined(
-  l10n,
-  [
-    for (final id in entry.leaders.isEmpty ? [entry.practitionerId] : entry.leaders.map((l) => l.practitionerId))
-      ?names[id],
-  ],
-);
+String timetableLeaderNames(AppLocalizations l10n, TimetableEntry entry, Map<String, String> names) =>
+    leaderNamesJoined(l10n, leaderNamesBy(names, entry.leaders, practitionerId: entry.practitionerId));

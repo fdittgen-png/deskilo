@@ -26,8 +26,8 @@ const _mayShow = <String, String>{
 
 /// The ceiling per area, measured on 23 Dec 2026 (it only falls).
 const _ceilings = <String, int>{
-  // AppSnack itself (2), the messenger ScopedMessenger builds, and the Demo's
-  // bar clearing what was said to the viewpoint before.
+  // AppSnack itself (3, with the one that takes notices away) and the
+  // messenger ScopedMessenger builds.
   'lib/core': 4,
   // The shell's own clearing of the app's messenger (snack_scope, the
   // entry into a business).
