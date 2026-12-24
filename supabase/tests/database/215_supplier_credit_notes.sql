@@ -8,7 +8,7 @@
 --   partly paid bill (793.43 billed, 97.59 credited)
 -- NOT RUN here: two sessions racing the last of a payable.
 begin;
-select plan(38);
+select plan(43);
 
 
 create function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
@@ -270,6 +270,36 @@ select is(concat_ws('/', current_setting('t.r')::jsonb #>> '{obligation,state}',
   'E: the note of 97.59 ends the hold and 695.84 is owed');
 select is((select string_agg(concat_ws('/', e.payload ->> 'reference', e.payload ->> 'credit_reference', e.payload ->> 'amount_cents'), ',') from public.events e
             where e.workspace_id = current_setting('t.a')::uuid and e.type = 'purchase_hold_ended'), 'H-1/AV-H/9759', 'E: one event says that the note ended the hold');
+
+select is((select concat_ws('/', coalesce(released_by_member_id::text, 'nobody'), coalesce(released_at::text, 'never'), release_reason) from pg_temp.ob(current_setting('t.held'))), 'nobody/never/',
+  'E: nobody released it, the comparison ended the hold');
+
+-- the owner captured both bills; the admin captures the notes and the owner applies them
+insert into public.purchase_orders (id, workspace_id, year, number, supplier_id, state, currency, created_by_member_id)
+select ('00000000-0000-4000-8000-0000257600c' || n)::uuid, current_setting('t.a')::uuid, 2026, 10 + n, '00000000-0000-4000-8000-0000257600a1', 'draft', 'EUR', pg_temp.mem(1, 't.a') from generate_series(2, 3) n;
+insert into public.purchase_order_lines (workspace_id, order_id, line_no, description, quantity, unit_price_cents, received_quantity)
+select current_setting('t.a')::uuid, ('00000000-0000-4000-8000-0000257600c' || n)::uuid, 1, 'Coffee', 1, 65957, 1 from generate_series(2, 3) n;
+update public.purchase_orders set state = 'sent', sent_at = now(), sent_via = 'print' where id in ('00000000-0000-4000-8000-0000257600c2', '00000000-0000-4000-8000-0000257600c3');
+-- a note whose capturer is the admin, set by the table's owner because the admin of this fixture captures no bills
+create function pg_temp.by_admin(p_ref text, p_net int, p_tax int, p_bill text, p_req int) returns text language plpgsql as $$
+declare v text;
+begin
+  v := pg_temp.draft(pg_temp.goods(p_ref, p_net, p_tax, p_bill), p_req);
+  update public.purchase_documents set submitter_member_id = pg_temp.mem(4, 't.a') where id = v::uuid;
+  return v;
+end;
+$$;
+select set_config('t.h2', pg_temp.billed('H-2', 180, '00000000-0000-4000-8000-0000257600c2'), true);
+select set_config('t.h3', pg_temp.billed('H-3', 185, '00000000-0000-4000-8000-0000257600c3'), true);
+select is((pg_temp.ob(current_setting('t.h2'))).state || '/' || (pg_temp.ob(current_setting('t.h3'))).state, 'held/held', 'E: two more bills of the owner are held');
+select set_config('t.r', pg_temp.apply(pg_temp.u(1), pg_temp.by_admin('AV-H2', 9250, 509, current_setting('t.h2'), 190), 1, 191)::text, true);
+select is(concat_ws('/', current_setting('t.r')::jsonb #>> '{obligation,state}', current_setting('t.r')::jsonb ->> 'hold_ended'), 'open/true',
+  'E: who captured the bill applies another person''s note, and the hold ends when the amounts agree');
+select set_config('t.r', pg_temp.apply(pg_temp.u(1), pg_temp.by_admin('AV-H3', 5000, 275, current_setting('t.h3'), 192), 1, 193)::text, true);
+select is(concat_ws('/', current_setting('t.r')::jsonb #>> '{obligation,state}', current_setting('t.r')::jsonb ->> 'hold_ended'), 'held/false', 'E: it stays when they do not agree');
+select ok(pg_temp.as_json(pg_temp.u(1), format('select public.release_purchase_hold_v1(%L, %L, %s, ''agreed by phone'', %L)', current_setting('t.a'),
+  (pg_temp.ob(current_setting('t.h3'))).id, (pg_temp.ob(current_setting('t.h3'))).revision, pg_temp.rq(194)))::text like '%another person releases a bill you submitted%',
+  'E: and that person still does not release it');
 
 select set_config('t.paid', pg_temp.billed('P-1', 120), true);
 select is(pg_temp.paysup(pg_temp.u(1), (pg_temp.ob(current_setting('t.paid'))).id::text, 79343, 1, 125) #>> '{obligation,remaining_cents}', '0', 'E: a second bill is paid in full');

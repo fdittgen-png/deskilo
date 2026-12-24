@@ -109,16 +109,15 @@ begin
     returning id into v_owed;
   end if;
   if o.state = 'held' and o.hold_reason = 'variance' then
-    -- one comparison of an order's bills at a time, as when a bill is approved
+    -- No second person is asked here: nobody releases the hold, the comparison ends it, and a bill that agrees like this
+    -- would never have been held. Who applied the note was checked above. The release fields stay empty; the event names
+    -- the note. One comparison of an order's bills at a time, as when a bill is approved.
     perform 1 from public.purchase_orders where id = b.purchase_order_id and workspace_id = p_workspace_id for update;
     select x.agrees, x.expected_cents into v_agrees, v_expected from public.purchase_variance(b.id) x;
     v_ended := coalesce(v_agrees, false);
     update public.purchase_obligations
        set hold_expected_cents = coalesce(v_expected, hold_expected_cents),
-           state = case when v_ended then 'open' else state end,
-           release_reason = case when v_ended then d.original_reference else release_reason end,
-           released_by_member_id = case when v_ended then v_me else released_by_member_id end,
-           released_at = case when v_ended then now() else released_at end
+           state = case when v_ended then 'open' else state end
      where id = o.id;
   end if;
   update public.purchase_obligations set revision = revision + 1 where id = o.id;
