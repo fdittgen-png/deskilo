@@ -10,6 +10,7 @@ import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchases_sheet.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -19,6 +20,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
+
+import 'purchase_bill_form_kit.dart';
 
 class _Recording extends FakePurchaseRepository {
   PurchaseDraft? saved;
@@ -63,6 +66,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          vatRatesProvider.overrideWith((ref) async => billRates),
           purchaseRepositoryProvider.overrideWithValue(repo),
           suppliersProvider.overrideWith(
             (ref, ws) async => const [
