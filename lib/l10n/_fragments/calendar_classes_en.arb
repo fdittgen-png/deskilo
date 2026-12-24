@@ -1,0 +1,151 @@
+{
+  "@@locale": "en",
+  "classDateRoster": "Roster ({booked}/{places})",
+  "@classDateRoster": {
+    "description": "calendar: button in the form of one date of a class: to its roster; in brackets the places booked of all its places [not a count: booked, places]",
+    "placeholders": {
+      "booked": {
+        "type": "int"
+      },
+      "places": {
+        "type": "int"
+      }
+    }
+  },
+  "classOnce": "Only {day}",
+  "@classOnce": {
+    "description": "calendar: button: change one date of a weekly class; day names the date",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "classWeekly": "Every week from {day}",
+  "@classWeekly": {
+    "description": "calendar: button: change a weekly class from a date on; day names the date",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "classBookedMove": "{count, plural, one{1 person booked it and moves along.} other{{count} people booked it and move along.}}",
+  "@classBookedMove": {
+    "description": "calendar: before a class is moved: how many people booked it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classBookedStay": "Dates that are already booked stay as they are.",
+  "@classBookedStay": {
+    "description": "calendar: before a weekly class goes to another weekday"
+  },
+  "classCancelTitle": "Cancel {service} on {day}?",
+  "@classCancelTitle": {
+    "description": "calendar: question before a class with bookings is called off",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "classCancelBooked": "{count, plural, one{1 person booked it and gets back what they paid.} other{{count} people booked it and get back what they paid.}}",
+  "@classCancelBooked": {
+    "description": "calendar: before a class is called off: how many people booked it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classDraftReview": "Review",
+  "@classDraftReview": {
+    "description": "calendar: button: look at the changes of the draft before they are published"
+  },
+  "classChangeUntil": "{service}, {day} {time}: last on {date}",
+  "@classChangeUntil": {
+    "description": "calendar: a change of the draft: a weekly class that ends",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "classChangeFrom": "{service}: {day} {time} from {date}",
+  "@classChangeFrom": {
+    "description": "calendar: a change of the draft: a weekly class changed from a date on",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "classNotGiven": "Not carried out, because the room is taken then:",
+  "@classNotGiven": {
+    "description": "calendar: after publishing: the dates the server could not change"
+  },
+  "classChangeEnded": "{service}, {day} {time}: no longer given",
+  "@classChangeEnded": {
+    "description": "calendar: a change of the draft: a weekly class that is taken off the timetable",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "classNotGivenTitle": "Some dates were not changed",
+  "@classNotGivenTitle": {
+    "description": "calendar: title after publishing, when only dates are named that the server could not change"
+  },
+  "classFrom": "from {date}",
+  "@classFrom": {
+    "description": "calendar: a weekly class that has not begun, beside its name",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "classPlacesWeekly": "The number of places for every week is changed on the timetable.",
+  "@classPlacesWeekly": {
+    "description": "calendar: in the form of one date, once the change is for every week: where the number of places is changed"
+  },
+  "refusalSessionFromChangesMore": "From a date on, a class can change its time, its room and who gives it. Change the rest on the timetable.",
+  "@refusalSessionFromChangesMore": {
+    "description": "calendar: a change of a weekly class from a date on that also changes something a single date cannot keep, such as its length"
+  },
+  "classNotPublished": "Not published yet",
+  "@classNotPublished": {
+    "description": "calendar: on a class of the calendar that so far stands in the draft alone: nobody sees it before Publish"
+  }
+}

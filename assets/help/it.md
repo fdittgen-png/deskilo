@@ -373,20 +373,20 @@ Un solo calendario riunisce le date di tutte le attività a cui è collegato: le
 **Passi**
 
 1. In Io, apra il menu e scelga **Calendario** (anche in **Avanzate** in Io › Io).
-2. Scelga la settimana, il mese o l'agenda, e si sposti con le frecce o **Oggi**.
-3. Tocchi un giorno per leggerne le date. Ognuna nomina la sua attività, nel colore di questa.
+2. Scelga **Giorno**, **3 giorni**, **Settimana** o **Mese**, come **Calendario** o come **Elenco**, e si sposti con le frecce o **Oggi**.
+3. Ogni data nomina la sua attività, nel colore di questa. Una riunione a cui non ha ancora risposto porta **Non ancora confermato**, una annullata **Annullato**.
 4. Restringa con **Attività** (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**.
-5. Tocchi una data. In un'attività di cui è membro, questa si apre. Una fattura o un sollecito di un'altra attività si apre in **Le mie finanze**, come l'ha ricevuto.
+5. Tocchi una data per leggerne l'attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì: nella sua attività, oppure in **Le mie finanze** quando gliel'ha inviata un'altra attività.
 
 Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Lezione che organizza**. In un'attività di cui può leggere i progetti compaiono anche le loro date: il lavoro con un orario a quell'ora, l'altro lavoro e il primo e l'ultimo giorno di un progetto in cima alla giornata, come **Tutto il giorno**, **Primo giorno** o **Ultimo giorno**. Ognuna indica il titolo e l'attività, mai un importo o un cliente. **Progetti** restringe il calendario a queste date, e aprirne una porta al progetto nella sua attività. L'indirizzo del suo calendario trasmette questi giorni come date senza orario, e li omette finché mostra solo quando è occupato.
 
-Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i gruppi stanno a sinistra, la settimana, il mese o l'agenda occupano il centro, e il giorno scelto è elencato a destra. Faccia clic su una data per vederla lì con la sua attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì. I tasti T (oggi), ← e → (il periodo precedente e quello successivo), W (settimana) e M (mese) funzionano in questa pagina.
+**Spostare una riunione.** Trascini una riunione che organizza sulla sua nuova ora, oppure ne tiri la fine; a ogni invitato viene chiesto di nuovo. Sul telefono la tenga premuta finché si solleva, poi la sposti. Ogni altra data si sposta nella sua attività. Con la tastiera, T va a oggi, D, W e M scelgono giorno, settimana e mese, A l'elenco; le frecce vanno da una data all'altra e Invio ne apre una.
 
 **Il Suo calendario altrove.** Il pulsante di download in alto salva le date sullo schermo come file di calendario (.ics) che Outlook, Calendario Apple o Google Calendar importano, ogni data per intero. Per tenere aggiornato un altro calendario, tocchi **Si abboni da un altro calendario** e **Crea il mio indirizzo**: mostra **Solo orari occupati** (quando è impegnato, con la parola «Occupato», e nient'altro), a meno che non scelga **Ogni data per intero**. L'indirizzo viene mostrato una sola volta: **Copia l'indirizzo** e lo aggiunga come abbonamento nell'altro calendario. Segue ciò che cambia qui. **Nuovo indirizzo** lo sostituisce (quello attuale smette di funzionare) e **Rimuovi l'indirizzo** lo chiude. Passare un indirizzo in uso a tutti i dettagli, crearne uno nuovo o rimuoverlo chiede prima conferma, dicendo cosa cambia.
 
 **Riunioni.** Per incontrare persone al di fuori di qualsiasi attività, tocchi **Nuova riunione** (l'icona delle persone in alto): indichi **Che cosa**, il **Giorno**, l'**Inizio** e la **Fine**, **Dove** o un **Link per partecipare** (un indirizzo che inizia con https://), una **Nota**, e **Inviti persone**. Può invitare le persone con cui condivide un'attività e che lo consentono. La riunione entra nel calendario di ogni ospite, che la apre e sceglie **Accetti** o **Rifiuti**; una riunione rifiutata lascia il suo calendario. Apra una riunione che organizza per vedere la risposta di ogni ospite, poi **Modifichi la riunione** (un nuovo orario chiede di nuovo a ogni ospite) o **La annulli**: resta nel calendario di ogni ospite, segnata **Annullata**, finché l'ospite non la rifiuta. Un ospite vede gli altri ospiti di cui può vedere il nome, e solo il numero degli altri. Il Suo indirizzo di abbonamento porta le riunioni che organizza o che ha accettato. Una riunione oltre la mezzanotte o di più giorni termina il giorno scelto in **Termina il**, al massimo una settimana dopo.
 
-**Lezioni.** In Io › **Scopri**, **Lezioni** elenca i corsi che può prenotare. Li restringa con **Corso**, **Professionista** e **Livello** (un filtro compare quando c’è una scelta). **Prenotare** prenota subito il suo posto; la conferma nomina l’attività, l’orario nel fuso orario di quell’attività e fino a quando la cancellazione è gratuita, e **Aggiungi al mio calendario** salva il corso come file di calendario. Un corso prenotato mantiene **Aggiungi al mio calendario** nell’elenco; un posto in lista d’attesa non lo ha. **Annullare la prenotazione** dice prima quale corso, in quale attività e quando.
+**Lezioni.** In Io › **Scopri**, **Lezioni** mostra i corsi che può prenotare, una settimana alla volta, come **Elenco** o come **Calendario**. **Filtri** li restringe a un corso, un professionista o un livello, quando c’è una scelta. **Prenotare** prenota subito il Suo posto; la conferma nomina l’attività, l’orario nel fuso orario di quell’attività e fino a quando la cancellazione è gratuita, e **Aggiungi al mio calendario** salva il corso come file di calendario. Tocchi un corso per leggerne tutto e per salvarlo di nuovo. **Annullare la prenotazione** dice prima quale corso, in quale attività e quando.
 
 **Le sue lezioni nel suo elenco.** In **I miei dati** › **Prenotazioni**, le sue lezioni stanno sotto le prenotazioni dei posti, in **Lezioni**, con le stesse schede **In arrivo**, **Passate** e **Annullate**, lo stesso periodo e lo stesso filtro per attività. Ogni lezione mostra giorno e orario nel fuso orario della sua attività, chi la tiene, dove, e a che punto è lei: prenotata (con fino a quando la cancellazione è gratuita), il suo numero in lista d’attesa, un posto tenuto per lei fino a un’ora, **Frequentata** o **Persa**. **Annullare la prenotazione**, **Rinuncia** e **Prendi il posto** agiscono nell’attività da cui la lezione è stata letta, dopo aver detto quale corso, in quale attività e quando; **Tenere il posto** non cambia nulla. Se l’attività rifiuta, la lezione dice perché con **Riprova**; se la risposta non è arrivata, **Invia di nuovo** invia la stessa richiesta, mai una seconda prenotazione. Un’attività le cui lezioni non sono state lette lo dice con **Riprova**. Con un lettore di schermo, ogni pulsante nomina la sua lezione, il giorno, l’orario e l’attività.
 
@@ -588,7 +588,8 @@ In questo capitolo:
 - [Modificare o annullare una prenotazione](help:user.reserve.change)
 - [Quando una prenotazione è in attesa di conferma](help:user.reserve.awaiting)
 - [La scheda Calendario](help:user.reserve.calendar)
-- [Agenda, Settimana e Mese nel Calendario](help:user.reserve.calendar-views)
+- [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
+- [Spostare o prolungare una prenotazione nel Calendario](help:user.reserve.calendar-move)
 - [Le decisioni che la aspettano nel Calendario](help:user.reserve.calendar-decisions)
 - [Filtrare il Calendario](help:user.reserve.calendar-filters)
 - [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file)
@@ -948,7 +949,7 @@ Vuole sapere perché un giorno non può essere prenotato. Il suo spazio è chius
 1. Scelga il giorno in [Prenota](app:/reserve). Un giorno chiuso mostra un banner, **Chiuso in questo giorno**.
 2. Tocchi la scorciatoia nel banner, che indica « Mostra » e il successivo giorno di apertura, per andarci.
 3. In **Mese**, i giorni chiusi indicano **Chiuso**; in **Settimana** sono in grigio con un segno; in **Giorno** sono contrassegnati come chiusi, sotto la voce di legenda **Giorno chiuso**.
-4. Nel Calendario, i giorni chiusi sono barrati e l'elenco del giorno indica **Chiuso** con il motivo quando il proprietario ne ha dato uno.
+4. Nel Calendario, i giorni chiusi sono ombreggiati e un giorno che il proprietario ha chiuso per un motivo lo indica.
 
 **Da sapere**
 
@@ -1017,7 +1018,7 @@ I suoi piani sono cambiati. Può spostare una prenotazione, accorciarla, prolung
 **Passaggi**
 
 1. Apra la prenotazione: la tocchi nella vista **Giorno** o **Settimana**, nel Calendario, oppure tocchi **Dettagli** nel messaggio che segue una prenotazione.
-2. Per una prenotazione non ancora iniziata, tocchi **Modifica orario** per scegliere un altro periodo, oppure **Annulla prenotazione** per eliminarla.
+2. Per una prenotazione non ancora iniziata, tocchi **Modifica orario** per scegliere un altro periodo, oppure **Annulla prenotazione** per eliminarla. Nel Calendario può anche [trascinarla sul nuovo orario](help:user.reserve.calendar-move).
    Una prenotazione di un posto offre anche **Cambia posto**: tocchi un posto libero sulla pianta e la prenotazione vi viene spostata in un solo passaggio, con il suo orario. Non si annulla nulla, quindi il posto che aveva non va perso lungo la strada.
 3. Per una prenotazione ripetuta, scelga **Annulla questa occorrenza** o **Annulla questa e le successive**.
 4. Per una prenotazione in cui ha fatto il check-in, **Restare più a lungo** e **Terminare prima** compaiono quando le regole dello spazio consentono una fine più tarda o più precoce. L'inizio non si sposta.
@@ -1042,8 +1043,8 @@ Una prenotazione o una richiesta indica **in attesa di conferma**. Non significa
 
 **Passaggi**
 
-1. Guardi che cosa è in attesa: il Calendario lo elenca con le parole **in attesa di conferma**, e una decisione che Le è destinata sta in cima. La prenotazione stessa mostra **In attesa di una decisione** nel Calendario, nelle Sue prenotazioni e nella pagina del membro.
-2. Se spetta a Lei decidere, tocchi **Accetta** o la croce nel Calendario.
+1. Guardi che cosa è in attesa: il Calendario lo elenca con le parole **in attesa di conferma**, e una decisione che Le è destinata sta in **Avvisi**. La prenotazione stessa mostra **In attesa di una decisione** nel Calendario, nelle Sue prenotazioni e nella pagina del membro.
+2. Se spetta a Lei decidere, tocchi lì **Accetta** o la croce.
 3. Se sta aspettando qualcun altro, non Le serve fare nulla; la risposta arriva come notifica e nel Calendario.
 
 Che cosa attende una conferma:
@@ -1063,68 +1064,91 @@ Che cosa attende una conferma:
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Vuole tutto ciò che ha una data in un unico posto: le sue prenotazioni, i check-in, gli avvisi, i messaggi, i pagamenti in scadenza. La scheda Calendario li elenca per giorno e ogni riga apre la propria origine.
+Vuole tutto ciò che ha una data in un unico posto: le Sue prenotazioni, le lezioni, gli avvisi, i messaggi, i pagamenti in scadenza. Il Calendario mostra ogni cosa nel suo giorno e alla sua ora, e ogni voce apre la propria origine.
 
 ![](assets/help/images/user-reserve-calendar.it.b8fa17aa9.jpg)
 
 **Passaggi**
 
-1. Apra [Calendario](app:/calendar). Si apre su **Agenda**: i prossimi 30 giorni, raggruppati sotto **Oggi**, **Domani** e i nomi dei giorni.
-2. Usi le frecce per avanzare di 30 giorni alla volta, oppure tocchi la data per un selettore di giorno. Il pulsante in alto a destra la riporta a **Oggi**.
-3. Tocchi una riga per aprirla: una prenotazione apre i suoi dettagli, un messaggio la sua conversazione, una fattura la sua scheda.
-4. Restringa l'elenco con i chip sottostanti, come descritto in [Filtrare il Calendario](help:user.reserve.calendar-filters).
+1. Apra [Calendario](app:/calendar). **Il mio calendario** contiene le Sue date; **Posti** mostra chi ha quale posto. Chi pianifica i corsi ha anche **Corsi**.
+2. Si sposti con le frecce, oppure scorra di lato sul telefono. **Oggi** La riporta al giorno di oggi.
+3. Tocchi una voce per aprirla: una prenotazione apre i suoi dettagli, un messaggio la sua conversazione, una fattura la sua scheda.
+4. Per prenotare, tocchi un orario libero in **Posti**: **Nuova prenotazione** si apre con il posto e l'ora.
 
 **Da sapere**
 
-- Le prenotazioni compaiono per tutti nello spazio, perché la piantina mostra l'occupazione a tutti. I messaggi e il denaro restano privati per Lei e per le persone che le regole dello spazio autorizzano.
-- Un membro con il permesso sulle finanze o sui membri può passare l'elenco a un altro membro con il chip **Io**. Ciò che il server non consente appare bloccato, non come un giorno vuoto.
-- Se emette fatture dalle Vendite, ogni giorno termina con una sezione **Progetti**: il lavoro di progetto che porta una data e un'ora, come il tempo registrato. Si presenta come la riga di un corso e apre il suo progetto. Il lavoro senza ora, e il progetto stesso, restano fuori dal Calendario, Nel Calendario di un altro membro la sezione mostra il lavoro che quel membro ha registrato, previsto o svolto. Scelga **Progetti** nei filtri, accanto a **Lezioni**, per mostrarla o nasconderla.
-- Se il suo spazio mantiene il calendario più semplice, scelga un giorno o un intervallo di giorni invece delle tre viste.
+- Tutti nello spazio vedono le prenotazioni in **Posti**, perché la piantina mostra l'occupazione a tutti. I messaggi e il denaro restano privati per Lei e per le persone che le regole dello spazio autorizzano.
+- Con il permesso sulle finanze o sui membri apre il calendario di un altro membro in **Filtri**. Ciò che il server non consente è nominato sopra i giorni e non sembra mai un giorno vuoto.
+- Se emette fatture dalle Vendite, il lavoro di progetto con una data e un'ora, come il tempo registrato, sta nel Calendario e apre il suo progetto. Il lavoro senza ora, e il progetto stesso, ne restano fuori.
+- Il Suo spazio può limitare il Calendario alle prenotazioni oppure a un elenco.
 
-**Vedi anche:** [Agenda, Settimana e Mese nel Calendario](help:user.reserve.calendar-views) · [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file)
+**Vedi anche:** [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views) · [Spostare o prolungare una prenotazione nel Calendario](help:user.reserve.calendar-move) · [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file)
 
-### Agenda, Settimana e Mese nel Calendario
+### Giorno, settimana, mese ed elenco nel Calendario
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Vuole vedere una settimana o un mese a colpo d'occhio. Il Calendario offre tre modi di guardare.
+Vuole vedere un giorno, una settimana o un mese a colpo d'occhio, oppure leggerli come elenco.
 
 ![](assets/help/images/user-reserve-calendar-views.it.b8fa17aa9.jpg)
 
 **Passaggi**
 
-1. Scelga **Agenda**, **Settimana** o **Mese** nella barra in alto. Il quarto pulsante, **Avvisi**, mostra i suoi avvisi quando il suo spazio li offre.
-2. In **Settimana**, tocchi uno dei sette giorni per leggerne l'elenco sotto.
-3. In **Mese**, tocchi un giorno nella griglia. Sotto ogni giorno fino a tre puntini mostrano che cosa contiene: prenotazioni e presenze, avvisi e messaggi, denaro. Oggi è cerchiato.
-4. I giorni chiusi sono in grigio e barrati.
+1. Scelga **Giorno**, **3 giorni**, **Settimana** o **Mese** sopra i giorni. Dove c'è poco spazio, le scelte stanno dietro il pulsante **Vista**.
+2. Scelga la forma: **Calendario** mette le voci sulle loro ore, **Elenco** le mette una sotto l'altra e, in **Posti**, **Per posto** dà una riga a ogni posto.
+3. In **Mese**, tocchi un giorno: sul telefono le sue voci stanno sotto il mese, sul computer si apre il giorno.
+4. I giorni e gli orari di chiusura sono ombreggiati; un giorno chiuso per un motivo lo indica.
 
 **Da sapere**
 
-- In **Mese** l'elenco sotto mostra solo il giorno selezionato; in **Settimana** elenca l'intera settimana.
-- Le frecce avanzano di una settimana o di un mese, secondo la vista.
+- Le voci della stessa ora stanno una accanto all'altra. Quando un giorno ne contiene più di quante ce ne stiano, un numero dice quante; lo tocchi per vederle tutte.
 - Il Calendario mostra anche la data di scadenza di un pagamento e ogni spesa programmata in scadenza.
+- Con la tastiera: T va a oggi, D, W e M scelgono giorno, settimana e mese, A l'elenco. Le frecce vanno da una voce all'altra e Invio ne apre una.
+- Tenga premuto Ctrl e giri la rotellina del mouse per ingrandire o ridurre le ore.
 
 **Vedi anche:** [La scheda Calendario](help:user.reserve.calendar) · [Giorni di chiusura e festivi](help:user.reserve.closed-days)
+
+### Spostare o prolungare una prenotazione nel Calendario
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+I Suoi piani sono cambiati. Prenda la prenotazione nel Calendario e la metta dove deve stare; nel frattempo non viene annullato nulla.
+
+**Passaggi**
+
+1. Apra [Calendario](app:/calendar) e mostri i giorni che Le servono.
+2. Trascini la prenotazione sul nuovo giorno o sulla nuova ora. Sul telefono la tenga premuta finché si solleva, poi la sposti.
+3. Per allungarla o accorciarla, ne tiri la fine.
+4. Per un altro posto, scelga **Per posto** in **Posti** e trascini la prenotazione sulla riga di quel posto.
+5. Un messaggio conferma il nuovo orario. **Annulla** rimette la prenotazione al suo posto.
+
+**Da sapere**
+
+- Mentre la tiene, il Calendario dice se va bene. Se il posto è occupato o lo spazio è chiuso, non cambia nulla.
+- Lei sposta le Sue prenotazioni. Chi ha il diritto di gestire le prenotazioni sposta quelle di tutti; l'app chiede prima, perché il membro viene avvisato.
+- Una prenotazione già iniziata mantiene l'inizio e il posto. Quella in attesa di una decisione e quella in affitto restano come sono.
+- Con la tastiera: la barra spaziatrice prende la prenotazione, le frecce la portano, con Maiusc solo la fine, la barra spaziatrice la posa ed Esc la rimette a posto.
+
+**Vedi anche:** [Modificare o annullare una prenotazione](help:user.reserve.change) · [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
 
 ### Le decisioni che la aspettano nel Calendario
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Le è stato chiesto di confermare qualcosa. Quando qualcosa richiede la sua risposta, viene fissato in cima al Calendario, sotto **Da decidere**.
+Le è stato chiesto di confermare qualcosa. Il numero su **Avvisi** nel Calendario dice quante decisioni La aspettano.
 
 ![](assets/help/images/user-reserve-calendar-decisions.it.b8fa17aa9.jpg)
 
 **Passaggi**
 
-1. Apra [Calendario](app:/calendar). Ogni decisione in attesa è una scheda con un breve testo e la data di invio.
+1. Apra [Calendario](app:/calendar) e scelga **Avvisi**. Ogni decisione in attesa è una scheda con un breve testo e la data di invio.
 2. Legga la scheda. Può mostrare quante convalide ha, per esempio 1/2 convalide.
 3. Tocchi **Accetta** per approvare, oppure la croce per rifiutare.
-4. Apra la vista **Avvisi** per vedere l'intero elenco con la sua cronologia.
 
 **Da sapere**
 
-- Il pulsante **Avvisi** nella barra mostra quante decisioni la aspettano.
-- Una volta data la risposta, la decisione lascia la cima e compare nell'elenco con il suo esito.
+- Una volta data la risposta, la decisione resta nell'elenco con il suo esito.
+- Se il Suo Calendario non ha **Avvisi**, le decisioni stanno sopra **Il mio calendario**, sotto **Da decidere**.
 
 **Vedi anche:** [Quando una prenotazione è in attesa di conferma](help:user.reserve.awaiting) · [Regole di convalida](help:user.validation.overview)
 
@@ -1132,46 +1156,44 @@ Le è stato chiesto di confermare qualcosa. Quando qualcosa richiede la sua risp
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-L'elenco è lungo e Lei cerca solo prenotazioni. I chip sotto la barra lo restringono.
+Cerca solo prenotazioni, oppure una sola sala. **Filtri** mostra ciò che Le serve e lascia fuori il resto.
 
 ![](assets/help/images/user-reserve-calendar-filters.it.b8fa17aa9.jpg)
 
 **Passaggi**
 
-1. Tocchi **Le mie prenotazioni** per tenere solo le Sue prenotazioni. Lo tocchi di nuovo per vedere tutto.
-2. Oppure scelga chip come **Prenotazioni**, **Presenze** e **Check-out**; **Tutti** mostra ogni tipo.
-3. Per annullare le sue scelte, tocchi **Reimposta filtri**, il pulsante a forma di imbuto.
-4. Una riga sopra i chip ripete ciò che vede, per esempio Io · Prenotazioni.
+1. Apra **Il mio calendario**, **Posti** o **Corsi** e tocchi **Filtri**.
+2. In **Il mio calendario** scelga uno o più tipi, come **Prenotazioni**, **Lezioni** o **Scadenze**; **Tutti** mostra ogni tipo. In **Posti** scelga il livello, il tipo di posto, il membro o lo stato; in **Corsi** la lezione, il professionista o la sala.
+3. Ciò che ha scelto sta sopra i giorni. Tocchi la sua croce per toglierlo.
 
 **Da sapere**
 
-- Più chip possono essere attivi insieme.
-- I chip offerti dipendono da ciò che il suo spazio ha attivato, per esempio le convalide.
-- Con le lezioni attive, il chip **Lezioni** mostra le lezioni che hai prenotato o attendi, con sala e orario; chi organizza le lezioni vede anche tutte quelle in programma. Una lezione apre l'elenco delle lezioni, o il calendario per chi le organizza.
+- I tipi offerti dipendono da ciò che il Suo spazio ha attivato, per esempio le convalide.
+- Con le lezioni attive, **Lezioni** mostra le lezioni che ha prenotato, che attende o che tiene, con sala e orario. Ne tocchi una per aprirla.
+- Un link alla pagina apre gli stessi giorni nella stessa vista.
 
-**Vedi anche:** [La scheda Calendario](help:user.reserve.calendar) · [Agenda, Settimana e Mese nel Calendario](help:user.reserve.calendar-views)
+**Vedi anche:** [La scheda Calendario](help:user.reserve.calendar) · [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
 
 ### Salvare una prenotazione nel proprio calendario
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Vuole una prenotazione nel calendario del suo telefono o del suo computer. L'app scrive un file di calendario standard che Google, Outlook, Apple e altri importano.
+Vuole una prenotazione, o tutto ciò che è sullo schermo, nel calendario del Suo telefono o del Suo computer. L'app scrive un file di calendario standard che Google, Outlook, Apple e altri importano.
 
 ![](assets/help/images/user-reserve-calendar-file.it.b8fa17aa9.jpg)
 
 **Passaggi**
 
-1. Apra una delle sue prenotazioni, nella vista **Giorno**, nella vista **Settimana** o nel Calendario.
-2. Tocchi **Salva file calendario**.
-3. Legga l'anteprima: l'**Evento**, **Quando**, **Luogo**, **Stato** e il nome del **File**. Apra **Contenuto del file** per leggere il file stesso.
-4. Tocchi **Salva**. L'app salva il file, di solito nella cartella dei download, e le dice dove; lo apra con il suo calendario.
+1. Per una prenotazione, la apra e tocchi **Salva file calendario**. Legga l'anteprima: l'**Evento**, **Quando**, **Luogo**, **Stato** e il nome del **File**. Apra **Contenuto del file** per leggere il file stesso.
+2. Tocchi **Salva**. L'app salva il file, di solito nella cartella dei download, e Le dice dove; lo apra con il Suo calendario.
+3. Per tutto ciò che è sullo schermo, apra il [Calendario](app:/calendar), scelga i giorni e i filtri e tocchi **Salva come file di calendario** nel menu sopra i giorni.
 
 **Da sapere**
 
-- Il file contiene l'orario, il posto, il nome dello spazio di lavoro e se la prenotazione è confermata o annullata. Nessun importo, nessun nome, nessun indirizzo e-mail.
-- È un'istantanea: se la prenotazione cambia più tardi, un file già salvato non cambia.
+- Il file di una prenotazione contiene l'orario, il posto, il nome dello spazio di lavoro e se la prenotazione è confermata o annullata. Nessun importo, nessun nome, nessun indirizzo e-mail. Il file del Calendario dice ciò che dice lo schermo, nomi e importi compresi.
+- È un'istantanea: se una prenotazione cambia più tardi, un file già salvato non cambia.
 - Se la prenotazione è cambiata tra l'anteprima e **Salva**, non viene scritto nulla e l'anteprima si aggiorna.
-- Il suo proprietario può disattivare questa funzione.
+- Il Suo proprietario può disattivare questa funzione.
 
 **Vedi anche:** [Modificare o annullare una prenotazione](help:user.reserve.change) · [La scheda Calendario](help:user.reserve.calendar)
 
@@ -5073,23 +5095,16 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 
 **Da sapere**
 
-- Su uno schermo largo l'orario è la settimana come tabellone: una colonna per giorno con le sue lezioni in ordine di ora. Un tocco su una lezione la apre; **Aggiungi** in fondo a un giorno aggiunge una lezione quel giorno, che inizia quando finisce l'ultima o, in un giorno vuoto, quando inizia la giornata di lavoro dell'attività (il suo orario di lavoro). Le settimane di anticipo e i giorni di chiusura sono sopra il tabellone. Su un telefono è l'elenco per giorno.
+- L'orario è una settimana che vale per tutte. Lo mostri come calendario, **Per sala**, **Per professionista** o come **Elenco**. Un tocco su una lezione la apre, un tocco su un orario libero vi aggiunge una lezione. Le settimane di anticipo e i giorni di chiusura stanno sopra.
+- Trascini una lezione su un altro giorno o un'altra ora, ne tiri la fine, oppure la trascini su un'altra sala o un altro professionista. Viene salvata subito per tutte le date future, e **Annulla** la riporta com'era. Una lezione di una sola data sta nel Calendario, sotto **Corsi**.
 - Nessuna sessione si crea in un giorno di chiusura o festivo; una lezione del sabato o della domenica si crea come le altre.
 - Tocca la riga in alto che dice con quante settimane di anticipo, poi **Settimane di anticipo**, per cambiare con quante settimane di anticipo si creano le sessioni; ogni ora si aggiungono le successive.
 - Un professionista o una sala già occupati a quell'ora vengono rifiutati, e il messaggio dice il giorno.
 - **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
-- Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è.
-- Su uno schermo ampio, **Pianificazione settimanale** in **Lezioni e appuntamenti** mostra le sessioni della settimana con le **Sale delle sessioni** o i **Professionisti** in colonna e le ore verso il basso; le frecce e **Oggi** cambiano settimana. Se la Sua attività prenota anche dei posti, **Posti** e **Corsi** in alto nel **Calendario** passano dall'uno all'altro.
-- Con **Corsi** nel **Calendario**, **Avvisi** si trova accanto alle viste e conta ciò che attende la Sua decisione, quando il Suo spazio offre gli avvisi. Prendono il posto delle sessioni; scelga una vista per tornare al giorno in cui era.
-- Nella **Pianificazione settimanale**, **Progetti** accanto a **Professionisti** mostra il lavoro di progetto datato al posto delle lezioni, una colonna al giorno, ogni lavoro come la riga di una lezione; un tocco apre il suo progetto. È offerto a chi emette fatture dalle Vendite.
-- Nella **Pianificazione settimanale**, un clic su un orario libero (o N) aggiunge un nuovo corso, un corso trascinato su un altro giorno, un'altra ora o un'altra colonna sposta quella data, e un tocco su un corso lo sposta, gli assegna un'altra sala o un altro professionista, o annulla quella data. Ogni modifica va nella **Bozza** accanto alla settimana, dove può essere tolta; nulla raggiunge l'orario o chi prenota prima di **Pubblica**, che applica tutte le modifiche o nessuna. Quando una modifica non può più essere applicata (il corso è cambiato nel frattempo, una sala o un professionista è occupato), la bozza resta com'era e la pianificazione indica quella modifica, perché Lei possa toglierla o tornare alla bozza.
-- Dopo **Pubblica**, una data che qualcuno aveva prenotato mantiene l’orario, la sala e il professionista di prima, così nessuna prenotazione si sposta a sua insaputa. La pianificazione elenca allora queste date sotto **Date prenotate lasciate com’erano**, ciascuna con il suo corso, il giorno e l’ora; modificale una alla volta se devono cambiare anche loro.
-- Quando una modifica della bozza tocca una lezione che qualcuno ha prenotato, chiede sotto la sua riga nella **Bozza** (e nel modulo di quella data): **Lasciare la lezione com’era**, **Spostarla con le persone iscritte** o **Annullarla per le persone iscritte**. La risposta resta con la modifica e si applica a **Pubblica**, con il resto o per niente. Spostare lascia a ciascuno il suo posto e lo avvisa una volta, nel suo account e con una notifica; annullare libera le persone, restituisce ciò che ha pagato il loro posto (la lezione torna sul loro carnet) e avvisa ciascuna una volta. Un **Pubblica** ripetuto non avvisa nessuno due volte e non rimborsa nessuno due volte. Una data tolta dall’orario si lascia o si annulla, mai si sposta. Le due risposte funzionano sempre. Con gli **Avvisi di sessione** disattivati, lo spostamento o l’annullamento si applica comunque e nessuno viene avvisato: l’elenco dopo **Pubblica**, che nomina le lezioni lasciate, spostate e annullate, indica allora **I membri non vengono avvisati: gli avvisi sono disattivati.**
-- Su un telefono, la **Pianificazione settimanale** mostra un giorno come elenco; le frecce portano al giorno prima o dopo. Un tocco su una lezione apre le stesse scelte (un'altra ora, sala o professionista, un altro giorno della sua settimana, o quella data annullata), che vanno nella bozza; **Pubblica** si trova sotto l'elenco. Le nuove lezioni e la copia di una settimana si fanno alla scrivania.
-- **Copia la settimana scorsa** aggiunge alla bozza ogni lezione della settimana precedente che l'orario non riporta da sé (una lezione di una sola data), all'ora e nella sala in cui si è svolta; ogni copia indica la lezione da cui proviene, e una lezione già copiata in quel giorno non viene copiata di nuovo. Le lezioni settimanali restano fuori: tornano da sole.
+- Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è. **Ritirati** elenca queste lezioni, per ripristinarle.
 - Quando pianifica una lezione che tiene Lei e non ha ancora accettato di essere mostrato, il modulo della lezione lo chiede una volta: **Mostrare il mio nome ai clienti**. Solo Lei può accettare.
 
-**Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
+**Vedi anche:** [Pianificare le lezioni nel Calendario](help:user.sessions.planner) · [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
 
 #### Un corso nell'orario
 
@@ -5117,12 +5132,34 @@ Più persone possono guidare insieme una lezione: insegnanti, che la danno, e or
 4. Salvi.
 
 - Chi prenota legge i nomi in quest'ordine, quelli di chi ha accettato di essere nominato.
-- Nella **Pianificazione settimanale** una lezione mostra chi la conduce e quante altre persone lo fanno, per esempio **+2**. La indichi per leggere tutti i nomi.
+- Nel Calendario, sotto **Corsi**, una lezione nomina tutti quelli che la conducono, prima la persona responsabile.
 - Un organizzatore trova la lezione tra le proprie, legge l'elenco presenze e registra gli arrivi. La nota della lezione e le schede dei clienti restano agli insegnanti.
-- Una data può avere persone e posti propri: tocchi la lezione nella **Pianificazione settimanale**, cambi **Insegnanti e organizzatori** o **Posti**, tocchi **Aggiungi alla bozza**, poi **Pubblica**. **Usa gli insegnanti e gli organizzatori dell’orario** e **Usa i posti dell’orario** ridanno alla data ciò che dice l'orario.
+- Una data può avere persone e posti propri: tocchi la lezione nel Calendario, sotto **Corsi**, cambi **Insegnanti e organizzatori** o **Posti**, tocchi **Aggiungi alla bozza**, poi **Pubblica**. **Usa gli insegnanti e gli organizzatori dell’orario** e **Usa i posti dell’orario** ridanno alla data ciò che dice l'orario.
 - Per chiudere una data alle prenotazioni, metta in **Posti** il numero di quelli già prenotati. Nessun altro può prenotare, e chi lo chiede attende un posto.
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Elenco presenze](help:user.sessions.roster)
+
+### Pianificare le lezioni nel Calendario
+
+**Destinatari:** Amministratore · Proprietario
+
+Una settimana non è come le altre: manca un insegnante, una sala è occupata, si aggiunge una lezione. La cambi nel Calendario; chi prenota non vede nulla finché Lei non pubblica.
+
+**Passaggi**
+
+1. Apra il [Calendario](app:/calendar) e scelga **Corsi**. Mostri i giorni come calendario, **Per sala**, **Per professionista** o come **Elenco**.
+2. Trascini una lezione sul nuovo giorno, sulla nuova ora, sulla nuova sala o sul nuovo professionista. Il Calendario chiede se cambia solo questa data o ogni settimana a partire da essa.
+3. Tocchi un orario libero, oppure **Nuovo corso**, per aggiungerne una. Tocchi una lezione per cambiarne le persone o i posti in quella data, oppure per scegliere **Annulla questa data**.
+4. Ogni modifica sta nella bozza, sotto i giorni. Tocchi **Rivedi** per leggere le modifiche o toglierne una, poi **Pubblica**.
+
+**Da sapere**
+
+- Chi ha prenotato la data che Lei sposta segue la lezione e viene avvisato una volta, a meno che gli **Avvisi di sessione** siano disattivati. In **Rivedi** può scegliere altrimenti: **Lasciare la lezione com’era**, **Spostarla con le persone iscritte** o **Annullarla per le persone iscritte**, che restituisce ciò che ha pagato il loro posto. Una modifica per ogni settimana lascia come sono le date già prenotate.
+- **Pubblica** applica tutte le modifiche o nessuna: se una non va più bene, la bozza resta e la nomina. Dopo, un elenco nomina le lezioni prenotate che sono rimaste, spostate o annullate, e ogni data che non è stata modificata perché la sua sala è occupata.
+- **Copia la settimana scorsa** aggiunge ogni lezione della settimana precedente che l'orario non riporta da sé. Una lezione già copiata non viene copiata di nuovo.
+- **Per progetto** dà a ogni progetto una riga con il suo lavoro datato; un tocco apre il progetto. È offerto a chi emette fatture dalle Vendite.
+
+**Vedi anche:** [Orario](help:user.sessions.timetable) · [Prenotare una sala](help:user.sessions.reserve-room) · [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
 
 ### Carnet e abbonamenti
 
@@ -5158,14 +5195,16 @@ Prenota un posto nelle lezioni delle prossime settimane (8, se l'attività non i
 
 **Passaggi**
 
-1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, chi lo conduce e i posti — e su un telefono ogni corso è una scheda. Una lezione condotta da più persone nomina tutte quelle che hanno accettato di essere mostrate, prima la responsabile; se nessuna ha accettato, si legge **Professionista non indicato**. I giorni delle prossime due settimane hanno un pulsante ciascuno, e **Più tardi** mostra le lezioni successive. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
-2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
-3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
+1. Apra **Lezioni**. Le prossime lezioni stanno in un elenco per giorno; scelga **Settimana** o **Mese** e **Calendario** per vederle sulle loro ore. Ognuna nomina la sua sala, chi la conduce e quanti posti restano o quante persone attendono. Una lezione condotta da più persone nomina tutte quelle che hanno accettato di essere mostrate, prima la responsabile; se nessuna ha accettato, si legge **Professionista non indicato**. **Filtri** restringe l'elenco a una lezione, un professionista o un livello. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
+2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo. Il messaggio che segue offre **Annulla** finché restituire il posto non costa nulla.
+3. Per venire in un'altra data, tocchi la lezione, poi **Cambia data**, poi **Scegli questa** accanto alla data che vuole.
+4. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
 
 **Da sapere**
 
 - Se nulla di ciò che possiede paga la lezione, la prenotazione viene rifiutata e il messaggio dice quanto costa. Finché l'attività vende un carnet per quella lezione, **Acquista questo posto** compare accanto al messaggio. Se non è stato possibile leggere i prezzi, la pagina lo dice e non ne mostra nessuno; può prenotare comunque.
 - Quando si libera un posto, lo prende la prima persona in attesa. Se prima bisogna pagare, il posto le è tenuto per un po': **Prendere il posto** lo prenota; trascorso quel tempo, passa alla persona successiva.
+- **Cambia data** porta a un'altra data della stessa lezione che ha ancora un posto e porta con sé ciò che l'ha pagata. Il Suo posto resta Suo finché non lo è il nuovo. È offerto finché l'annullamento è gratuito.
 - Un annullamento dopo il termine dell'attività è tardivo: le viene chiesto prima, e secondo la regola dell'attività la sessione usata può restare consumata. Una prenotazione mantiene la regola con cui è stata fatta.
 - Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
 - **Annullare la prenotazione** e **Lasciare la lista** chiedono prima e indicano la lezione; **Tenere il posto** non cambia nulla.
@@ -5381,6 +5420,32 @@ Se qualcuno ha modificato la scheda nel frattempo, la pagina lo dice e la mostra
 - Che cosa non è compreso: le copie fuori da DesKilo, come i file esportati e le stampe, e i backup finché non scadono.
 - L’attività fissa i suoi termini e ne risponde. DesKilo non ne propone.
 
+### Impiego e dipendenti
+
+**Destinatari:** Proprietario · Amministratore
+Con la funzione «Dipendenti» attiva, la scheda di un membro ha la sezione **Impiego** al posto dell’interruttore. Mostra le condizioni di oggi, la **prossima modifica**, la **cronologia** e se è indicato un **conto bancario**. Da qui non si paga né si contabilizza nulla, e l’app non calcola lordo, netto o imposte: l’importo è quello indicato dall’ufficio paghe.
+
+**Chi legge che cosa**
+
+- Tu leggi le tue condizioni e il tuo conto bancario.
+- «Vedere le paghe» legge le condizioni di tutti e se è indicato un conto.
+- «Gestire le paghe» legge le condizioni e i conti, e li modifica.
+- Un proprietario il cui ruolo non ha nessuno dei due diritti legge solo se è indicato un conto.
+- Nessun altro ha la sezione.
+
+**Modificare un impiego** (con «Gestire le paghe»)
+
+- **Aggiungi condizioni** da un giorno. Quelle ancora aperte terminano il giorno prima; il modulo lo dice prima di salvare.
+- **Correggi queste condizioni** quando qualcosa è stato indicato male.
+- **Termina l’impiego** nel suo ultimo giorno. Le condizioni che inizierebbero dopo vengono ritirate; il modulo le nomina.
+- **Indica il conto bancario**, o di’ che non c’è più. Un conto che non supera il controllo resta ed è contrassegnato.
+
+La cronologia conserva ogni versione. Un importo che nessuno ha indicato si legge «Importo non indicato» e non conta mai come zero. Se qualcun altro ha modificato l’impiego mentre scrivevi, il modulo lo dice, rilegge e conserva i tuoi dati.
+
+**La pagina Dipendenti** è nel menu per chi ha uno dei due diritti. Elenca per ogni persona da quando, l’importo, la base, la scadenza, il conto e la prossima modifica, con un totale per valuta. Chi non ha un importo è nominato accanto al totale.
+
+**Le assenze** stanno sulla stessa scheda per chi può gestire i membri, con le assenze attive: chiedere un’assenza per questa persona, segnalarla assente ora e terminarla al ritorno. La persona lo vede in Io. Il motivo non è mostrato sulla scheda.
+
 ### Elenco presenze
 
 **Destinatari:** Amministratore · Proprietario
@@ -5419,10 +5484,10 @@ Un professionista tiene una sala per un certo tempo, e nessun altro vi riceve un
 
 **Passaggi**
 
-1. Apra **Elenco presenze** o la **Pianificazione settimanale**, vada al giorno e tocchi **Prenota una sala**.
+1. Apra **Elenco presenze**, oppure **Corsi** nel [Calendario](app:/calendar), vada al giorno e tocchi **Prenota una sala**.
 2. Dica a cosa serve la sala: **Sessioni dell’attività** o **Clienti propri del professionista**. Nulla è scelto al posto suo. Chi gestisce i servizi sceglie anche il professionista, oppure **Pulizia o manutenzione** per bloccare la sala senza nessuno.
 3. Imposti il giorno e gli orari. Sono elencate tutte le sale: quelle libere si possono scegliere, le altre sono in grigio con il motivo (che cosa occupa la sala e fino a quando, o una regola dell'attività).
-4. Scelga una sala e tocchi **Prenota**. Compare quel giorno sotto **Sale prenotate**, nella **Pianificazione settimanale** e, per il professionista, sotto **Le mie sale questa settimana** in **Le mie**.
+4. Scelga una sala e tocchi **Prenota**. Compare quel giorno sotto **Sale prenotate**, nel Calendario sotto **Corsi** e, per il professionista, sotto **Le mie sale questa settimana** in **Le mie**.
 5. Tocchi una prenotazione per aprirla. **Sposta la prenotazione** le dà un'altra sala, un altro giorno o un'altra ora; **Annulla la prenotazione** libera la sala.
 6. In una prenotazione per le sessioni dell'attività, chi pianifica tocca **Pianifica una lezione qui**: il modulo si apre con sala, giorno, ora e professionista già compilati.
 
@@ -5512,7 +5577,7 @@ Il personale prenota per qualsiasi cliente una lezione in arrivo, o un appuntame
 - Una prenotazione che fa per un cliente, a cui il cliente non ha partecipato né l'ha confermata, non Le apre alcuna scheda cliente.
 - Gli orari liberi, l'acconto e gli **Orari liberi successivi** seguono le stesse regole di un appuntamento che una persona prenota per sé.
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione.
-- Al banco, su una finestra grande, tocchi un appuntamento futuro e poi **Riassegna** per affidarlo a un altro professionista alla stessa ora: scelga il **Professionista** tra quelli che offrono il servizio, mantenga la sala o ne scelga un'altra libera dello stesso tipo in **Sala**, e tocchi **Riassegna**. Il cliente mantiene la stessa prenotazione.
+- Al banco, su una finestra grande, tocchi un appuntamento futuro e poi **Riassegna** per affidarlo a un altro professionista alla stessa ora: scelga il **Professionista** tra quelli che offrono il servizio, mantenga la sala o ne scelga un'altra libera dello stesso tipo in **Sala**, e tocchi **Riassegna**. Il cliente mantiene la stessa prenotazione. Può anche trascinare l'appuntamento sulla riga dell'altro professionista.
 - Riassegnare richiede **Gestire le prenotazioni degli altri** o **Gestire servizi e pacchetti**. Il server rifiuta un professionista che non offre il servizio, che non lavora o non è libero a quell'ora (indica il suo prossimo orario libero), e una sala che non è libera; quando rifiuta, non cambia nulla.
 
 ### Clienti
@@ -5832,6 +5897,27 @@ Vuole che chiunque si unisca inizi con lo stesso abbonamento e con la stessa reg
 - L'abbonamento di un singolo membro si imposta in seguito, nella pagina del membro.
 
 **Vedi anche:** [L'abbonamento di un membro](help:user.members.subscription)
+
+### Impostare i calendari
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Uno studio pianifica a passi di cinque minuti, un ufficio prenota mezze giornate. Dica una volta come appaiono i calendari della Sua attività e quando chiedono. Vale per il Calendario, l'orario, gli appuntamenti e le lezioni da prenotare.
+
+**Passaggi**
+
+1. Apra [Spazio di lavoro](app:/workspace-settings), tocchi **Valori delle impostazioni** e vada a **Calendario**.
+2. Scelga le **Ore mostrate** e i **Giorni di una settimana**, e con che cosa si apre il Calendario: **Prima vista al computer** e **Prima vista sul telefono**.
+3. Imposti **Passo di spostamento** e **Durata di una nuova voce** sui minuti con cui lavora la Sua attività.
+4. In **Cosa rappresenta un colore** scelga se un colore indica la lezione, la persona o la sala.
+
+**Da sapere**
+
+- **Chiedere prima di spostare** parte da **Quando riguarda altri**: la Sua prenotazione si sposta subito, quella di un'altra persona dopo una domanda. **Annulla** riporta indietro uno spostamento.
+- Con **Modificare le voci sul calendario stesso** disattivato, una voce si apre per essere modificata e nulla si sposta a mano.
+- **Spazio per ogni ora** può mostrare più ore in una volta. Al computer, Ctrl e la rotella del mouse ingrandiscono o riducono le ore solo per Lei.
+
+**Vedi anche:** [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views) · [Orario](help:user.sessions.timetable)
 
 ### Terminologia
 

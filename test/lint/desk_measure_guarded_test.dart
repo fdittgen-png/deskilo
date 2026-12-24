@@ -18,6 +18,8 @@ import 'lint_sources.dart';
 /// Measured routes no desk guard opens yet, each with the issue that will
 /// guard it (or why it never draws a page of its own).
 const _notGuardedYet = <String, String>{
+  '/members/employees': '#3856 the employees and their pay: the walk\'s business keeps none, so the router sends it away; employees_desk_test renders it at 390, 1024 and 1440; joins the guards when that business keeps employees',
+  '/members/employees/:id': '#3856 one employee beside the list: employees_desk_test renders it at 390, 1024 and 1440; joins the guards with the list',
   '/money/catalogue': '#4718 a read-only list by kind: use_catalogue_test renders it at phone and desk widths; joins the guards with P2b',
   '/businesses': '#4621 a card per business: businesses_summary_page_test renders it at phone and desk widths',
   '/app-update': '#3726 a notice with one way out, shown only when the installation refuses this app: test/app/app_floor_gate_test.dart draws it; it needs an installation floor above the app to open in a desk guard',
@@ -35,7 +37,7 @@ const _notGuardedYet = <String, String>{
   '/absences/sessions': '#5110 the sessions without a teacher; a form column; member_absence_test renders it at 390 and 1440',
   '/absences/:absenceId': '#5110 one absence; a form column; member_absence_test renders it at 390 and 1440',
   '/sessions/roster/:sessionId': '#3635 a list of people with their actions: session_roster_screen_test renders it at phone and tablet widths, and beside its day at the desk',
-  '/sessions/appointment/client': '#4356 a form: session_clients_screen_test renders it at phone and desk widths; joins the guards with the sessions guard',
+  '/sessions/appointment/client': '#4356 a board with a panel beside it, a form on a phone: appointment_desk_test and session_clients_screen_test render it at phone and desk widths; joins the guards with the sessions guard',
   '/sessions/held': '#3633 a list: session_holdings_screen_test renders it at desk width and on a phone; joins the guards with the sessions guard (S2)',
   '/settings/devices': '#4466 a form: its widget tests measure it at phone and desk widths; joins the guards with the till guard',
   // A record at its address under a guarded list.

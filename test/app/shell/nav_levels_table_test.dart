@@ -39,6 +39,7 @@ const _keysBefore = <String>{
   'drawer-bi',
   'drawer-reports-templates',
   'drawer-members',
+  'drawer-employees',
   'drawer-roles',
   'drawer-nfc-config',
   'drawer-invoices',
@@ -341,6 +342,12 @@ void main() {
             {WorkspacePermission.manageMembers},
             'people',
             ['members'],
+          ),
+          (
+            'who sees the pay only: the employees, without the members',
+            {WorkspacePermission.viewPay},
+            'people',
+            ['employees'],
           ),
           (
             'who configures payments only: the setup entries, directly',

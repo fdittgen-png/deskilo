@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.role_default_permissions(p_role text)
  SET search_path TO 'public'
 AS $function$
   select case p_role
-    when 'co_owner' then public.role_permission_catalog() || array['viewPay']
+    when 'co_owner' then public.role_permission_catalog()
     when 'admin' then array[
       'manageMembers','manageDocuments','manageServices','approveExpenses',
       'viewFinances','viewNegotiations','manageNegotiations','paymentTermsEdit',

@@ -19,7 +19,7 @@
   "featureLess": "Weniger",
   "featuresTitle": "Funktionen",
   "featureCalendarTab": "Kalender-Tab",
-  "featureCalendarTabDesc": "Monatsübersicht über Buchungen und Schließtage.",
+  "featureCalendarTabDesc": "Buchungen und Schließtage nach Stunden, nach Platz oder als Liste.",
   "featureEventsTab": "Ereignis-Tab",
   "featureEventsTabDesc": "Aktivitätsverlauf und ausstehende Bestätigungen.",
   "featureMoneyTab": "Abrechnung und Saldo",
@@ -141,7 +141,7 @@
   "@featureCalendarHubTitle": {
     "description": "#718/#719"
   },
-  "featureCalendarHubDesc": "Der Kalender zeigt alles Datierte — Buchungen, Check-ins, Meldungen, Nachrichten, Rechnungen, Zahlungen, Verbrauch, Erinnerungen — für einen Tag oder Zeitraum, jede Zeile öffnet ihre Quelle. Aus: nur Reservierungen.",
+  "featureCalendarHubDesc": "Mein Kalender zeigt alles Datierte — Buchungen, Check-ins, Meldungen, Nachrichten, Rechnungen, Zahlungen, Verbrauch, Erinnerungen — jeder Eintrag öffnet seine Quelle. Aus: nur Buchungen.",
   "@featureCalendarHubDesc": {
     "description": "#718/#719"
   },
@@ -191,7 +191,7 @@
   "featureBookingGateTitle": "Buchungsprüfung",
   "featureBookingGateDesc": "Jede Buchungsfläche — Plan, Tages-, Wochen- und Monatsansicht, Buchungsblatt, Kiosk, QR- oder NFC-Scan — prüft die Verfügbarkeitsparameter, bevor sie ein Zeitfenster anbietet, und nennt den Grund, wenn sie es nicht kann; geschlossene Tage erscheinen in jeder Ansicht geschlossen, eine Legende benennt die Platzzustände, und Admins dürfen Mitglieder auschecken, wo die Regel es erlaubt.",
   "featureCalendarViewsTitle": "Kalenderansichten",
-  "featureCalendarViewsDesc": "Der Kalender-Tab als Agenda, Woche und Monat: Tagesmarker nach Art, geschlossene Tage als geschlossen, Kopfzeilen Heute / Morgen, Zahlungsfälligkeiten und geplante Ausgaben im Feed. Aus: der schlichte Tag-oder-Zeitraum-Wähler über dem Feed.",
+  "featureCalendarViewsDesc": "Mein Kalender als Tag, Woche, Monat oder Liste: Schließtage als geschlossen gezeigt, Zahlungsfälligkeiten und geplante Ausgaben unter den Einträgen. Aus: nur die Liste.",
   "featureMessagesHubTitle": "Nachrichten, überarbeitet",
   "featureMessagesHubDesc": "Eine Posteingangsleiste (Alle / Ungelesen / Archiviert und Suche), anheften, stumm, archivieren und als ungelesen markieren auf einem Thread, die Unterhaltung als ganze Seite mit Datumstrennern, ein Anhängen-Menü und ein behaltener Entwurf im Editor, eine Person mit einem Tipp geöffnet. Aus: der Posteingang mit zwei Leisten und der Thread als Blatt.",
   "featureReportDesignerTitle": "Berichtsdesigner",

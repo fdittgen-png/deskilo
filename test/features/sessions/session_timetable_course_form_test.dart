@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
@@ -19,6 +20,7 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
@@ -115,6 +117,8 @@ Future<(_Refusing, ({String course, String yoga}))> _pump(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(
+          // the day before the course begins
+          clock: FixedClock(DateTime.utc(2026, 3, 2, 9)),
           money: money,
           sessionTimetable: timetable,
           sessionResources: InMemorySessionResources(
@@ -153,7 +157,7 @@ Future<(_Refusing, ({String course, String yoga}))> _pump(
 
 /// Opens the sheet of a new entry and chooses the course, Ana and the room.
 Future<void> _new(WidgetTester tester, String course) async {
-  await _tap(tester, 'add');
+  await pressBoardTool(tester, 'new');
   await _tap(tester, 'service-$course');
   await _tap(tester, 'practitioner-ana');
   await _tap(tester, 'room-room-1');
@@ -164,7 +168,7 @@ void main() {
     'a course is put on the timetable with its title and its sessions, at the price of its service',
     (tester) async {
       final (timetable, ids) = await _pump(tester);
-      await _tap(tester, 'add');
+      await pressBoardTool(tester, 'new');
       await _tap(tester, 'service-${ids.yoga}');
       expect(
         _key('course-title'),
@@ -224,13 +228,16 @@ void main() {
     (tester) async {
       final (timetable, _) = await _pump(
         tester,
+        // the whole day in sight, to half past eight in the evening
+        size: const Size(1440, 1300),
         held: const TimetableCourse(
           title: 'Breathing in winter',
           occurrences: 6,
           priceMinor: 7500,
         ),
       );
-      await _tap(tester, 'entry-e1');
+      await tester.tap(boardItem('e1'));
+      await tester.pumpAndSettle();
       expect(_written(tester, 'course-title'), 'Breathing in winter');
       expect(_written(tester, 'course-occurrences'), '6');
       expect(_written(tester, 'course-price'), startsWith('75'));

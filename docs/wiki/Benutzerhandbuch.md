@@ -390,20 +390,20 @@ Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind
 **Schritte**
 
 1. Öffnen Sie in Ich das Menü und wählen Sie **Kalender** (auch unter **Erweitert** in Ich › Ich).
-2. Wählen Sie Woche, Monat oder Agenda und blättern Sie mit den Pfeilen oder **Heute**.
-3. Tippen Sie auf einen Tag, um seine Termine zu lesen. Jeder nennt sein Unternehmen, in dessen Farbe.
+2. Wählen Sie **Tag**, **3 Tage**, **Woche** oder **Monat**, als **Kalender** oder als **Liste**, und blättern Sie mit den Pfeilen oder **Heute**.
+3. Jeder Termin nennt sein Unternehmen, in dessen Farbe. Eine Besprechung, auf die Sie noch nicht geantwortet haben, trägt **Noch nicht bestätigt**, eine abgesagte **Abgesagt**.
 4. Grenzen Sie mit **Unternehmen** (oder **Alle Unternehmen**) und mit **Buchungen & Anwesenheit**, **Hinweise & Nachrichten** oder **Finanzen** ein.
-5. Tippen Sie auf einen Termin. In einem Unternehmen, dem Sie angehören, öffnet sich dieses. Eine Rechnung oder Mahnung eines anderen Unternehmens öffnet sich in **Meine Finanzen**, so wie Sie sie erhalten haben.
+5. Tippen Sie auf einen Termin, um sein Unternehmen, seine Uhrzeit und bei einem erhaltenen Dokument Nummer und Betrag zu lesen, und öffnen Sie ihn von dort: in seinem Unternehmen, oder in **Meine Finanzen**, wenn ein anderes Unternehmen ihn Ihnen gesendet hat.
 
 Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Kurs, den Sie organisieren**. In einem Unternehmen, dessen Projekte Sie lesen dürfen, stehen auch deren Termine: Arbeit mit Uhrzeit zu dieser Uhrzeit, andere Arbeit sowie der erste und der letzte Tag eines Projekts als **Ganztägig**, **Erster Tag** oder **Letzter Tag** oben am Tag. Jeder nennt den Titel und das Unternehmen, nie einen Betrag oder einen Kunden. **Projekte** grenzt den Kalender darauf ein, und ein geöffneter Termin führt zum Projekt in seinem Unternehmen. Ihre Kalenderadresse gibt solche Tage als Datum ohne Uhrzeit weiter und lässt sie weg, solange sie nur zeigt, wann Sie beschäftigt sind.
 
-Auf einem großen Bildschirm (ein Tablet quer oder ein Computer) stehen die Unternehmen und die Gruppen links, Woche, Monat oder Agenda füllen die Mitte, und der gewählte Tag steht rechts. Klicken Sie auf einen Termin, um ihn dort mit seinem Unternehmen, seiner Uhrzeit und bei einem erhaltenen Dokument seiner Nummer und seinem Betrag zu sehen, und öffnen Sie ihn von dort. Die Tasten T (heute), ← und → (voriger und nächster Zeitraum), W (Woche) und M (Monat) wirken auf dieser Seite.
+**Eine Besprechung verschieben.** Ziehen Sie eine Besprechung, die Sie organisieren, auf ihre neue Zeit, oder ziehen Sie an ihrem Ende; jeder Gast wird erneut gefragt. Auf dem Smartphone halten Sie sie, bis sie sich löst, und bewegen sie dann. Jeder andere Termin wird in seinem Unternehmen verschoben. Mit der Tastatur geht T zu heute, D, W und M wählen Tag, Woche und Monat, A die Liste; die Pfeiltasten gehen von Termin zu Termin, und die Eingabetaste öffnet einen.
 
 **Ihr Kalender anderswo.** Die Download-Schaltfläche oben speichert die angezeigten Termine als Kalenderdatei (.ics), die Outlook, Apple Kalender oder Google Kalender importieren, jeden Termin vollständig. Um stattdessen einen anderen Kalender aktuell zu halten, tippen Sie auf **Aus einem anderen Kalender abonnieren** und **Meine Adresse erstellen**: Sie zeigt **Nur belegte Zeiten** (wann Sie belegt sind, als „Belegt“, und sonst nichts), außer Sie wählen **Jeder Termin vollständig**. Die Adresse wird nur einmal gezeigt: **Adresse kopieren** und als Abonnement in Ihrem anderen Kalender hinzufügen. Sie folgt dem, was sich hier ändert. **Neue Adresse** ersetzt sie (die aktuelle funktioniert nicht mehr), und **Adresse entfernen** beendet sie. Eine Adresse im Gebrauch auf alle Details umzustellen, eine neue Adresse zu erstellen oder sie zu entfernen, fragt jeweils zuerst nach und sagt, was sich ändert.
 
 **Besprechungen.** Um Personen außerhalb eines Unternehmens zu treffen, tippen Sie auf **Neue Besprechung** (das Personensymbol oben): Geben Sie **Was**, den **Tag**, **Beginn** und **Ende**, **Wo** oder einen **Link zum Teilnehmen** (eine Adresse, die mit https:// beginnt), eine **Notiz** an und **Personen einladen**. Sie können die Personen einladen, mit denen Sie ein Unternehmen teilen und die es erlauben. Die Besprechung erscheint im Kalender jedes Gastes, der sie öffnet, um **Zusagen** oder **Ablehnen** zu wählen; eine abgelehnte Besprechung verlässt seinen Kalender. Öffnen Sie eine Besprechung, die Sie organisieren, um die Antwort jedes Gastes zu sehen, um die **Besprechung ändern** (eine neue Zeit fragt jeden Gast erneut) oder um **Absagen**: Sie bleibt im Kalender jedes Gastes, als **Abgesagt** markiert, bis der Gast sie ablehnt. Ein Gast sieht die anderen Gäste, deren Namen er sehen darf, und von den übrigen nur die Anzahl. Ihre Abonnement-Adresse enthält die Besprechungen, die Sie organisieren oder zugesagt haben. Eine Besprechung über Mitternacht oder mehrere Tage endet an dem Tag, den Sie unter **Endet am** wählen, höchstens eine Woche später.
 
-**Kurse.** In Ich › **Entdecken** listet **Kurse** die Kurse, die Sie buchen können. Grenzen Sie sie mit **Kurs**, **Fachkraft** und **Stufe** ein (ein Filter erscheint, wenn es eine Auswahl gibt). **Buchen** bucht Ihren Platz sofort; die Bestätigung nennt den Betrieb, die Uhrzeit in der Zeitzone dieses Betriebs und bis wann die Stornierung kostenlos ist, und **Zu meinem Kalender hinzufügen** speichert den Kurs als Kalenderdatei. Ein gebuchter Kurs behält **Zu meinem Kalender hinzufügen** in der Liste; ein Platz auf der Warteliste hat keinen. **Buchung stornieren** sagt zuerst, welcher Kurs, in welchem Betrieb und wann.
+**Kurse.** In Ich › **Entdecken** zeigt **Kurse** die Kurse, die Sie buchen können, eine Woche nach der anderen, als **Liste** oder als **Kalender**. **Filter** grenzt sie auf einen Kurs, eine Fachkraft oder eine Stufe ein, wenn es eine Auswahl gibt. **Buchen** bucht Ihren Platz sofort; die Bestätigung nennt den Betrieb, die Uhrzeit in der Zeitzone dieses Betriebs und bis wann die Stornierung kostenlos ist, und **Zu meinem Kalender hinzufügen** speichert den Kurs als Kalenderdatei. Tippen Sie auf einen Kurs, um alles über ihn zu lesen und ihn erneut zu speichern. **Buchung stornieren** sagt zuerst, welcher Kurs, in welchem Betrieb und wann.
 
 **Ihre Kurse in Ihrer Liste.** Unter **Meine Daten** › **Buchungen** stehen Ihre Kurse unter Ihren Platzbuchungen, in **Kurse**, mit denselben Reitern **Anstehend**, **Vergangen** und **Storniert**, demselben Zeitraum und demselben Filter nach Betrieb. Jeder Kurs zeigt Tag und Uhrzeit in der Zeitzone seines Betriebs, wer ihn gibt, wo, und wo Sie stehen: gebucht (mit dem Ende der kostenlosen Stornierung), Ihre Nummer auf der Warteliste, ein für Sie bis zu einer Uhrzeit gehaltener Platz, **Teilgenommen** oder **Verpasst**. **Buchung stornieren**, **Verzichten** und **Platz nehmen** wirken in dem Betrieb, aus dem der Kurs gelesen wurde, nachdem gesagt wurde, welcher Kurs, in welchem Betrieb und wann; **Platz behalten** ändert nichts. Lehnt der Betrieb ab, sagt der Kurs warum, mit **Erneut versuchen**; kam die Antwort nicht an, sendet **Erneut senden** dieselbe Anfrage, nie eine zweite Buchung. Ein Betrieb, dessen Kurse nicht gelesen werden konnten, sagt es mit **Erneut versuchen**. Mit einem Bildschirmleser nennt jede Schaltfläche ihren Kurs, Tag, Uhrzeit und Betrieb.
 
@@ -613,7 +613,8 @@ In diesem Kapitel:
 - [Eine Buchung ändern oder stornieren](#eine-buchung-ändern-oder-stornieren)
 - [Wenn eine Buchung auf Bestätigung wartet](#wenn-eine-buchung-auf-bestätigung-wartet)
 - [Der Kalender-Tab](#der-kalender-tab)
-- [Agenda, Woche und Monat im Kalender](#agenda-woche-und-monat-im-kalender)
+- [Tag, Woche, Monat und Liste im Kalender](#tag-woche-monat-und-liste-im-kalender)
+- [Eine Buchung im Kalender verschieben oder verlängern](#eine-buchung-im-kalender-verschieben-oder-verlängern)
 - [Entscheidungen, die im Kalender auf Sie warten](#entscheidungen-die-im-kalender-auf-sie-warten)
 - [Den Kalender filtern](#den-kalender-filtern)
 - [Eine Buchung im eigenen Kalender speichern](#eine-buchung-im-eigenen-kalender-speichern)
@@ -988,7 +989,7 @@ Sie möchten wissen, warum ein Tag nicht buchbar ist. Ihr Space ist an manchen W
 1. Wählen Sie den Tag in [Reservieren](https://fdittgen-png.github.io/deskilo/#/reserve). Ein geschlossener Tag zeigt ein Banner, **An diesem Tag geschlossen**.
 2. Tippen Sie auf die Abkürzung im Banner, die „Anzeigen“ und den nächsten offenen Tag nennt, um dorthin zu springen.
 3. In **Monat** zeigen geschlossene Tage **Zu**; in **Woche** sind sie grau mit einem Zeichen; in **Tag** sind sie als geschlossen markiert, unter dem Legendeneintrag **Geschlossen**.
-4. Im Kalender sind geschlossene Tage durchgestrichen, und die Liste des Tages nennt **Geschlossen** mit dem Grund, wenn der Inhaber einen angegeben hat.
+4. Im Kalender sind geschlossene Tage schattiert, und ein Tag, den der Inhaber aus einem Grund geschlossen hat, nennt ihn.
 
 **Gut zu wissen**
 
@@ -1060,7 +1061,7 @@ Ihre Pläne haben sich geändert. Sie können eine Buchung verschieben, verkürz
 **Schritte**
 
 1. Öffnen Sie die Buchung: Tippen Sie in der Ansicht **Tag** oder **Woche** darauf, im Kalender, oder tippen Sie auf **Details** in der Meldung, die auf eine Buchung folgt.
-2. Bei einer Buchung, die noch nicht begonnen hat, tippen Sie auf **Zeit ändern**, um einen anderen Zeitraum zu wählen, oder auf **Reservierung stornieren**, um sie zu entfernen.
+2. Bei einer Buchung, die noch nicht begonnen hat, tippen Sie auf **Zeit ändern**, um einen anderen Zeitraum zu wählen, oder auf **Reservierung stornieren**, um sie zu entfernen. Im Kalender können Sie sie auch [auf ihre neue Zeit ziehen](#eine-buchung-im-kalender-verschieben-oder-verlängern).
    Eine Platzbuchung bietet außerdem **Platz ändern**: Tippen Sie auf dem Plan auf einen freien Platz, und die Buchung wird in einem Schritt dorthin verlegt, mit ihrer Zeit. Nichts wird storniert, Ihr bisheriger Platz geht unterwegs also nicht verloren.
 3. Wählen Sie bei einer wiederkehrenden Buchung **Diesen Termin stornieren** oder **Diesen und folgende stornieren**.
 4. Bei einer Buchung, in die Sie eingecheckt sind, erscheinen **Länger bleiben** und **Früher beenden**, wenn die Regeln des Spaces ein späteres oder früheres Ende erlauben. Der Beginn verschiebt sich nicht.
@@ -1086,8 +1087,8 @@ Eine Buchung oder Anfrage lautet **wartet auf Bestätigung**. Das heißt nicht, 
 
 **Schritte**
 
-1. Sehen Sie nach, was wartet: Der Kalender listet es mit den Worten **wartet auf Bestätigung**, und eine an Sie gerichtete Entscheidung steht ganz oben. Die Buchung selbst zeigt **Wartet auf eine Entscheidung** im Kalender, in Ihren Buchungen und auf der Seite des Mitglieds.
-2. Ist es Ihre Entscheidung, tippen Sie im Kalender auf **Annehmen** oder auf das Kreuz.
+1. Sehen Sie nach, was wartet: Der Kalender listet es mit den Worten **wartet auf Bestätigung**, und eine an Sie gerichtete Entscheidung steht unter **Hinweise**. Die Buchung selbst zeigt **Wartet auf eine Entscheidung** im Kalender, in Ihren Buchungen und auf der Seite des Mitglieds.
+2. Ist es Ihre Entscheidung, tippen Sie dort auf **Annehmen** oder auf das Kreuz.
 3. Warten Sie auf jemand anderen, ist von Ihnen nichts nötig; die Antwort kommt als Benachrichtigung und im Kalender.
 
 Was auf eine Bestätigung wartet:
@@ -1108,70 +1109,94 @@ Was auf eine Bestätigung wartet:
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Check-ins, Hinweise, Nachrichten, fällige Zahlungen. Der Kalender-Tab listet es nach Tag, und jede Zeile öffnet ihre Quelle.
+Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Nachrichten, fällige Zahlungen. Der Kalender zeigt alles an seinem Tag und zu seiner Uhrzeit, und jeder Eintrag öffnet seine Quelle.
 
 <p><img src="images/user-reserve-calendar.de.b8fa17aa9.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar). Er öffnet sich auf der **Agenda**: die nächsten 30 Tage, gruppiert unter **Heute**, **Morgen** und den Tagesnamen.
-2. Springen Sie mit den Pfeilen jeweils 30 Tage weiter oder tippen Sie auf das Datum für eine Tagesauswahl. Die Schaltfläche oben rechts bringt Sie zurück zu **Heute**.
-3. Tippen Sie auf eine Zeile, um sie zu öffnen: Eine Buchung öffnet ihre Details, eine Nachricht ihre Unterhaltung, eine Rechnung ihr Blatt.
-4. Grenzen Sie die Liste mit den Chips darunter ein, wie unter [Den Kalender filtern](#den-kalender-filtern) beschrieben.
+1. Öffnen Sie [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar). **Mein Kalender** enthält Ihre eigenen Termine; **Plätze** zeigt, wer welchen Platz hat. Wer die Kurse plant, hat außerdem **Kurse**.
+2. Blättern Sie mit den Pfeilen, oder wischen Sie auf dem Smartphone seitwärts. **Heute** bringt Sie zurück.
+3. Tippen Sie auf einen Eintrag, um ihn zu öffnen: Eine Buchung öffnet ihre Details, eine Nachricht ihre Unterhaltung, eine Rechnung ihr Blatt.
+4. Zum Buchen tippen Sie in **Plätze** auf freie Zeit: **Neue Buchung** öffnet sich mit dem Platz und der Uhrzeit.
 
 **Gut zu wissen**
 
-- Buchungen erscheinen für alle im Space, weil der Plan allen die Belegung zeigt. Nachrichten und Geld bleiben privat für Sie und für die Personen, die die Regeln des Spaces zulassen.
-- Ein Mitglied mit der Finanz- oder Mitgliederberechtigung kann die Liste mit dem Chip **Ich** auf ein anderes Mitglied umstellen. Was der Server nicht erlaubt, erscheint als gesperrt, nicht als leerer Tag.
-- Stellen Sie Rechnungen im Verkauf aus, endet jeder Tag mit einem Abschnitt **Projekte**: die Projektarbeit mit Datum und Uhrzeit, etwa erfasste Zeit. Sie sieht aus wie eine Kurszeile und öffnet ihr Projekt. Arbeit ohne Uhrzeit und das Projekt selbst stehen nicht im Kalender, Im Kalender eines anderen Mitglieds zeigt der Abschnitt die Arbeit, die dieses Mitglied erfasst hat, geplant oder geleistet. Wählen Sie **Projekte** in den Filtern, neben **Kurse**, um ihn ein- oder auszublenden.
-- Behält Ihr Space den einfacheren Kalender, wählen Sie statt der drei Ansichten einen Tag oder einen Tagesbereich.
+- Die Buchungen in **Plätze** sehen alle im Space, weil der Plan allen die Belegung zeigt. Nachrichten und Geld bleiben privat für Sie und für die Personen, die die Regeln des Spaces zulassen.
+- Mit der Finanz- oder Mitgliederberechtigung öffnen Sie in **Filter** den Kalender eines anderen Mitglieds. Was der Server nicht erlaubt, wird über den Tagen genannt und sieht nie wie ein leerer Tag aus.
+- Stellen Sie Rechnungen im Verkauf aus, steht Projektarbeit mit Datum und Uhrzeit, etwa erfasste Zeit, im Kalender und öffnet ihr Projekt. Arbeit ohne Uhrzeit und das Projekt selbst stehen nicht darin.
+- Ihr Space kann den Kalender auf Buchungen oder auf eine Liste beschränken.
 
-**Siehe auch:** [Agenda, Woche und Monat im Kalender](#agenda-woche-und-monat-im-kalender) · [Eine Buchung im eigenen Kalender speichern](#eine-buchung-im-eigenen-kalender-speichern)
+**Siehe auch:** [Tag, Woche, Monat und Liste im Kalender](#tag-woche-monat-und-liste-im-kalender) · [Eine Buchung im Kalender verschieben oder verlängern](#eine-buchung-im-kalender-verschieben-oder-verlängern) · [Eine Buchung im eigenen Kalender speichern](#eine-buchung-im-eigenen-kalender-speichern)
 
 <!-- anchor: user.reserve.calendar-views -->
-### Agenda, Woche und Monat im Kalender
+### Tag, Woche, Monat und Liste im Kalender
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie möchten eine Woche oder einen Monat auf einen Blick sehen. Der Kalender bietet drei Arten, hinzuschauen.
+Sie möchten einen Tag, eine Woche oder einen Monat auf einen Blick sehen oder als Liste lesen.
 
 <p><img src="images/user-reserve-calendar-views.de.b8fa17aa9.jpg" width="280"></p>
 
 **Schritte**
 
-1. Wählen Sie in der Leiste oben **Agenda**, **Woche** oder **Monat**. Die vierte Schaltfläche, **Hinweise**, zeigt Ihre Hinweise, wenn Ihr Space sie anbietet.
-2. Tippen Sie in **Woche** auf einen der sieben Tage, um seine Liste darunter zu lesen.
-3. Tippen Sie in **Monat** auf einen Tag im Raster. Unter jedem Tag zeigen bis zu drei Punkte, was er enthält: Buchungen und Anwesenheit, Hinweise und Nachrichten, Geld. Heute ist eingekreist.
-4. Geschlossene Tage sind grau und durchgestrichen.
+1. Wählen Sie über den Tagen **Tag**, **3 Tage**, **Woche** oder **Monat**. Ist wenig Platz, steht die Auswahl hinter der Schaltfläche **Ansicht**.
+2. Wählen Sie die Form: **Kalender** setzt die Einträge auf ihre Stunden, **Liste** stellt sie untereinander, und in **Plätze** gibt **Nach Platz** jedem Platz eine Zeile.
+3. Tippen Sie in **Monat** auf einen Tag: Auf dem Smartphone stehen seine Einträge unter dem Monat, am Computer öffnet sich der Tag.
+4. Geschlossene Tage und Stunden sind schattiert; ein aus einem Grund geschlossener Tag nennt ihn.
 
 **Gut zu wissen**
 
-- In **Monat** zeigt die Liste darunter nur den gewählten Tag; in **Woche** listet sie die ganze Woche.
-- Die Pfeile springen je nach Ansicht um eine Woche oder einen Monat.
+- Einträge zur selben Stunde stehen nebeneinander. Enthält ein Tag mehr, als hineinpasst, sagt eine Zahl, wie viele; tippen Sie darauf, um alle zu sehen.
 - Der Kalender zeigt auch das Fälligkeitsdatum einer Zahlung und jede geplante Ausgabe, die fällig wird.
+- Mit der Tastatur: T geht zu heute, D, W und M wählen Tag, Woche und Monat, A die Liste. Die Pfeiltasten gehen von Eintrag zu Eintrag, und die Eingabetaste öffnet einen.
+- Halten Sie Strg gedrückt und drehen Sie das Mausrad, um die Stunden höher oder niedriger zu machen.
 
 **Siehe auch:** [Der Kalender-Tab](#der-kalender-tab) · [Schließtage und Feiertage](#schließtage-und-feiertage)
+
+<!-- anchor: user.reserve.calendar-move -->
+### Eine Buchung im Kalender verschieben oder verlängern
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Ihre Pläne haben sich geändert. Nehmen Sie die Buchung im Kalender und setzen Sie sie dorthin, wo sie hingehört; storniert wird dabei nichts.
+
+**Schritte**
+
+1. Öffnen Sie [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar) und zeigen Sie die Tage, die Sie brauchen.
+2. Ziehen Sie die Buchung auf ihren neuen Tag oder ihre neue Uhrzeit. Auf dem Smartphone halten Sie sie, bis sie sich löst, und bewegen sie dann.
+3. Um sie zu verlängern oder zu kürzen, ziehen Sie an ihrem Ende.
+4. Für einen anderen Platz wählen Sie in **Plätze** die Form **Nach Platz** und ziehen die Buchung in die Zeile dieses Platzes.
+5. Eine Meldung bestätigt die neue Zeit. **Rückgängig** setzt die Buchung zurück.
+
+**Gut zu wissen**
+
+- Solange Sie sie halten, sagt der Kalender, ob sie passt. Ist der Platz vergeben oder der Space geschlossen, ändert sich nichts.
+- Sie verschieben Ihre eigenen Buchungen. Wer Reservierungen verwalten darf, verschiebt die aller Mitglieder; die App fragt vorher, weil das Mitglied informiert wird.
+- Eine Buchung, die begonnen hat, behält ihren Beginn und ihren Platz. Eine, die auf eine Entscheidung wartet, und eine gemietete bleiben, wie sie sind.
+- Mit der Tastatur: Die Leertaste nimmt die Buchung, die Pfeiltasten tragen sie, mit der Umschalttaste nur ihr Ende, die Leertaste setzt sie ab, und Esc setzt sie zurück.
+
+**Siehe auch:** [Eine Buchung ändern oder stornieren](#eine-buchung-ändern-oder-stornieren) · [Tag, Woche, Monat und Liste im Kalender](#tag-woche-monat-und-liste-im-kalender)
 
 <!-- anchor: user.reserve.calendar-decisions -->
 ### Entscheidungen, die im Kalender auf Sie warten
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie wurden gebeten, etwas zu bestätigen. Braucht etwas Ihre Antwort, steht es oben im Kalender, unter **Zu entscheiden**.
+Sie wurden gebeten, etwas zu bestätigen. Die Zahl an **Hinweise** im Kalender sagt, wie viele Entscheidungen auf Sie warten.
 
 <p><img src="images/user-reserve-calendar-decisions.de.b8fa17aa9.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar). Jede wartende Entscheidung ist eine Karte mit einem kurzen Text und dem Datum, an dem sie gesendet wurde.
+1. Öffnen Sie [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar) und wählen Sie **Hinweise**. Jede wartende Entscheidung ist eine Karte mit einem kurzen Text und dem Datum, an dem sie gesendet wurde.
 2. Lesen Sie die Karte. Sie kann zeigen, wie viele Validierungen sie hat, zum Beispiel 1/2 Validierungen.
 3. Tippen Sie auf **Annehmen**, um zuzustimmen, oder auf das Kreuz, um abzulehnen.
-4. Öffnen Sie die Ansicht **Hinweise**, um die ganze Liste mit ihrem Verlauf zu sehen.
 
 **Gut zu wissen**
 
-- Die Schaltfläche **Hinweise** in der Leiste zeigt, wie viele Entscheidungen auf Sie warten.
-- Haben Sie geantwortet, verlässt die Entscheidung die Spitze und erscheint mit ihrem Ergebnis in der Liste.
+- Haben Sie geantwortet, bleibt die Entscheidung mit ihrem Ergebnis in der Liste.
+- Hat Ihr Kalender keine **Hinweise**, stehen die Entscheidungen über **Mein Kalender**, unter **Zu entscheiden**.
 
 **Siehe auch:** [Wenn eine Buchung auf Bestätigung wartet](#wenn-eine-buchung-auf-bestätigung-wartet) · [Validierungsregeln](#validierungsregeln-bereich-für-bereich)
 
@@ -1180,45 +1205,43 @@ Sie wurden gebeten, etwas zu bestätigen. Braucht etwas Ihre Antwort, steht es o
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Die Liste ist lang, und Sie suchen nur Buchungen. Die Chips unter der Leiste grenzen sie ein.
+Sie suchen nur Buchungen oder nur einen Raum. **Filter** zeigt, was Sie brauchen, und lässt den Rest weg.
 
 <p><img src="images/user-reserve-calendar-filters.de.b8fa17aa9.jpg" width="280"></p>
 
 **Schritte**
 
-1. Tippen Sie auf **Meine Buchungen**, um nur Ihre eigenen Buchungen zu behalten. Tippen Sie erneut darauf, um alles zu sehen.
-2. Oder wählen Sie Chips wie **Buchungen**, **Check-ins** und **Check-outs**; **Alle** zeigt jede Art.
-3. Um Ihre Auswahl rückgängig zu machen, tippen Sie auf **Filter zurücksetzen**, die Trichter-Schaltfläche.
-4. Eine Zeile über den Chips wiederholt, was Sie sehen, zum Beispiel Ich · Buchungen.
+1. Öffnen Sie **Mein Kalender**, **Plätze** oder **Kurse** und tippen Sie auf **Filter**.
+2. Wählen Sie in **Mein Kalender** eine oder mehrere Arten, etwa **Buchungen**, **Kurse** oder **Fällige Zahlungen**; **Alle** zeigt jede Art. In **Plätze** wählen Sie die Ebene, die Art des Platzes, das Mitglied oder den Status, in **Kurse** den Kurs, die Fachkraft oder den Raum.
+3. Was Sie gewählt haben, steht über den Tagen. Tippen Sie auf das Kreuz daran, um es wieder wegzunehmen.
 
 **Gut zu wissen**
 
-- Mehrere Chips können gleichzeitig aktiv sein.
-- Welche Chips angeboten werden, hängt davon ab, was Ihr Space eingeschaltet hat, zum Beispiel Validierungen.
-- Sind Kurse eingeschaltet, zeigt der Chip **Kurse** die Kurse, die Sie gebucht haben oder auf die Sie warten, mit Raum und Uhrzeit; wer die Kurse leitet, sieht auch jeden geplanten Kurs. Ein Kurs öffnet die Kursliste oder, für die Kursleitung, den Stundenplan.
+- Welche Arten angeboten werden, hängt davon ab, was Ihr Space eingeschaltet hat, zum Beispiel Validierungen.
+- Sind Kurse eingeschaltet, zeigt **Kurse** die Kurse, die Sie gebucht haben, auf die Sie warten oder die Sie leiten, mit Raum und Uhrzeit. Tippen Sie auf einen, um ihn zu öffnen.
+- Ein Link auf die Seite öffnet dieselben Tage in derselben Ansicht.
 
-**Siehe auch:** [Der Kalender-Tab](#der-kalender-tab) · [Agenda, Woche und Monat im Kalender](#agenda-woche-und-monat-im-kalender)
+**Siehe auch:** [Der Kalender-Tab](#der-kalender-tab) · [Tag, Woche, Monat und Liste im Kalender](#tag-woche-monat-und-liste-im-kalender)
 
 <!-- anchor: user.reserve.calendar-file -->
 ### Eine Buchung im eigenen Kalender speichern
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie möchten eine Buchung im Kalender Ihres Smartphones oder Computers haben. Die App schreibt eine Standard-Kalenderdatei, die Google, Outlook, Apple und andere importieren.
+Sie möchten eine Buchung, oder alles auf dem Bildschirm, im Kalender Ihres Smartphones oder Computers haben. Die App schreibt eine Standard-Kalenderdatei, die Google, Outlook, Apple und andere importieren.
 
 <p><img src="images/user-reserve-calendar-file.de.b8fa17aa9.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie eine Ihrer eigenen Buchungen, in der Ansicht **Tag**, der Ansicht **Woche** oder im Kalender.
-2. Tippen Sie auf **Kalenderdatei speichern**.
-3. Lesen Sie die Vorschau: den **Termin**, **Wann**, **Ort**, **Status** und den Namen der **Datei**. Öffnen Sie **Dateiinhalt**, um die Datei selbst zu lesen.
-4. Tippen Sie auf **Speichern**. Die App speichert die Datei, meist in Ihrem Download-Ordner, und sagt Ihnen, wo; öffnen Sie sie mit Ihrem Kalender.
+1. Für eine Buchung öffnen Sie sie und tippen auf **Kalenderdatei speichern**. Lesen Sie die Vorschau: den **Termin**, **Wann**, **Ort**, **Status** und den Namen der **Datei**. Öffnen Sie **Dateiinhalt**, um die Datei selbst zu lesen.
+2. Tippen Sie auf **Speichern**. Die App speichert die Datei, meist in Ihrem Download-Ordner, und sagt Ihnen, wo; öffnen Sie sie mit Ihrem Kalender.
+3. Für alles auf dem Bildschirm öffnen Sie den [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar), wählen die Tage und die Filter und tippen im Menü über den Tagen auf **Als Kalenderdatei speichern**.
 
 **Gut zu wissen**
 
-- Die Datei enthält die Zeit, den Ort, den Namen des Workspace und ob die Buchung bestätigt oder storniert ist. Keinen Betrag, keinen Namen, keine E-Mail-Adresse.
-- Sie ist eine Momentaufnahme: Ändert sich die Buchung später, ändert sich eine bereits gespeicherte Datei nicht.
+- Die Datei einer Buchung enthält die Zeit, den Ort, den Namen des Workspace und ob die Buchung bestätigt oder storniert ist. Keinen Betrag, keinen Namen, keine E-Mail-Adresse. Die Datei des Kalenders sagt, was der Bildschirm sagt, auch Namen und Beträge.
+- Sie ist eine Momentaufnahme: Ändert sich eine Buchung später, ändert sich eine bereits gespeicherte Datei nicht.
 - Hat sich die Buchung zwischen der Vorschau und **Speichern** geändert, wird nichts geschrieben, und die Vorschau aktualisiert sich.
 - Ihr Inhaber kann diese Funktion ausschalten.
 
@@ -5326,23 +5349,16 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 
 **Gut zu wissen**
 
-- Auf einem breiten Bildschirm ist der Stundenplan die Woche als Tafel: eine Spalte je Tag mit ihren Kursen nach Uhrzeit. Ein Tippen auf einen Kurs öffnet ihn; **Hinzufügen** am Ende eines Tages fügt an diesem Tag einen Kurs hinzu, der beginnt, wenn der letzte endet, an einem leeren Tag zu Beginn des Arbeitstags des Unternehmens (seine Arbeitszeiten). Die Wochen im Voraus und die Schließtage stehen über der Tafel. Auf einem Telefon ist es die Liste nach Tagen.
+- Der Stundenplan ist eine Woche, die für jede Woche steht. Zeigen Sie ihn als Kalender, **Nach Raum**, **Nach Fachkraft** oder als **Liste**. Ein Tippen auf einen Kurs öffnet ihn, ein Tippen auf freie Zeit fügt dort einen Kurs hinzu. Die Wochen im Voraus und die Schließtage stehen darüber.
+- Ziehen Sie einen Kurs auf einen anderen Tag oder eine andere Uhrzeit, ziehen Sie an seinem Ende oder ziehen Sie ihn zu einem anderen Raum oder einer anderen Fachkraft. Das wird sofort für alle kommenden Termine gespeichert, und **Rückgängig** nimmt es zurück. Ein Kurs mit nur einem Termin steht im Kalender unter **Kurse**.
 - An einem Schließtag oder Feiertag wird keine Sitzung angelegt; ein Kurs am Samstag oder Sonntag wird wie jeder andere angelegt.
 - Tippen Sie oben auf die Zeile mit den Wochen im Voraus, dann auf **Wochen im Voraus**, um zu ändern, wie viele Wochen im Voraus Sitzungen angelegt werden; jede Stunde kommen die nächsten hinzu.
 - Eine Fachkraft oder ein Raum, die zu der Zeit schon belegt sind, werden abgelehnt, und die Meldung nennt den Tag.
 - **Wenn an dem Tag die Uhr umgestellt wird** entscheidet über eine Uhrzeit, die die Umstellung überspringt oder wiederholt: **Zeit vor der Umstellung** oder **Zeit nach der Umstellung**.
-- Wird ein Eintrag außer Betrieb genommen, entfallen seine Sitzungen ohne Buchung; eine gebuchte Sitzung bleibt, wie sie ist.
-- Auf einem breiten Bildschirm zeigt **Wochenplanung** unter **Kurse und Termine** die Kurse der Woche mit den **Kursräumen** oder den **Fachkräften** als Spalten und den Stunden nach unten; die Pfeile und **Heute** wechseln die Woche. Ein Betrieb, der auch Plätze bucht, wechselt oben im **Kalender** mit **Plätze** und **Kurse** zwischen beiden.
-- Mit **Kurse** im **Kalender** steht **Hinweise** neben den Ansichten und zählt, was auf Ihre Entscheidung wartet, wenn Ihr Space Hinweise anbietet. Sie erscheinen anstelle der Kurse; wählen Sie eine Ansicht, um zu dem Tag zurückzukehren, an dem Sie waren.
-- In der **Wochenplanung** zeigt **Projekte** neben **Fachkräfte** statt der Kurse die datierte Projektarbeit, eine Spalte pro Tag, jede Arbeit als Kurszeile; ein Tippen öffnet ihr Projekt. Angeboten wird es allen, die im Verkauf Rechnungen ausstellt.
-- In der **Wochenplanung** fügt ein Klick auf eine freie Zeit (oder N) einen neuen Kurs hinzu, ein auf einen anderen Tag, eine andere Stunde oder Spalte gezogener Kurs verschiebt diesen Termin, und ein Tippen auf einen Kurs verschiebt ihn, gibt ihm einen anderen Raum oder eine andere Fachkraft oder sagt diesen Termin ab. Jede Änderung kommt in den **Entwurf** neben der Woche, wo Sie sie wieder entfernen können; nichts erreicht den Stundenplan oder die Buchenden vor **Veröffentlichen**, das alle Änderungen anwendet oder keine. Lässt sich eine Änderung nicht mehr anwenden (der Kurs wurde inzwischen geändert, ein Raum oder eine Fachkraft ist belegt), bleibt der Entwurf, wie er war, und die Planung nennt diese Änderung, damit Sie sie entfernen oder zum Entwurf zurückkehren können.
-- Nach **Veröffentlichen** behält ein Termin, den jemand gebucht hatte, seine alte Uhrzeit, seinen Raum und seine Fachkraft, damit sich keine Buchung unbemerkt verschiebt. Die Planung listet diese Termine dann unter **Gebuchte Termine unverändert**, jeweils mit Kurs, Tag und Uhrzeit; ändern Sie sie einzeln, wenn sie sich auch ändern sollen.
-- Berührt eine Änderung im Entwurf einen Kurs, den jemand gebucht hat, fragt sie unter ihrer Zeile im **Entwurf** (und im Formular dieses Termins): **Kurs unverändert lassen**, **Mit den Gebuchten verlegen** oder **Für die Gebuchten absagen**. Die Antwort bleibt bei der Änderung und wird beim **Veröffentlichen** angewandt, mit allem anderen oder gar nicht. Verlegen behält jedem seinen Platz und benachrichtigt ihn einmal, im Konto und per Push; Absagen gibt die Gebuchten frei, erstattet, was ihren Platz bezahlt hat (der Kurs kommt auf ihre Karte zurück), und benachrichtigt jede Person einmal. Ein wiederholtes **Veröffentlichen** benachrichtigt niemanden zweimal und erstattet niemandem zweimal. Ein aus dem Stundenplan genommener Termin wird beibehalten oder abgesagt, nie verlegt. Beide Antworten funktionieren immer. Sind die **Hinweise zu Einheiten** ausgeschaltet, wird das Verlegen oder Absagen trotzdem angewandt und niemand benachrichtigt: Die Liste nach dem **Veröffentlichen**, die die unveränderten, verlegten und abgesagten Kurse nennt, sagt dann **Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet.**
-- Auf einem Telefon zeigt die **Wochenplanung** einen Tag als Liste; die Pfeile führen zum Tag davor oder danach. Ein Tippen auf einen Kurs öffnet dieselben Möglichkeiten (eine andere Stunde, ein anderer Raum oder eine andere Fachkraft, ein anderer Tag seiner Woche oder dieser Termin abgesagt), die in den Entwurf kommen; **Veröffentlichen** steht unter der Liste. Neue Kurse und das Kopieren einer Woche erledigen Sie am Schreibtisch.
-- **Letzte Woche kopieren** fügt dem Entwurf jeden Kurs der Vorwoche hinzu, den der Stundenplan nicht von selbst wiederbringt (einen Kurs nur an einem Datum), zur Stunde und im Raum, in dem er stattfand; jede Kopie nennt den Kurs, von dem sie stammt, und ein bereits auf diesen Tag kopierter Kurs wird nicht noch einmal kopiert. Die wöchentlichen Kurse bleiben außen vor: sie kommen von selbst wieder.
+- Wird ein Eintrag außer Betrieb genommen, entfallen seine Sitzungen ohne Buchung; eine gebuchte Sitzung bleibt, wie sie ist. **Ausgemustert** listet solche Kurse, um sie zurückzuholen.
 - Planen Sie einen Kurs, den Sie selbst geben, und haben Sie Ihrer Nennung noch nicht zugestimmt, fragt das Kursformular einmal: **Meinen Namen den Kunden zeigen**. Nur Sie selbst können zustimmen.
 
-**Siehe auch:** [Fachkräfte](#fachkräfte) · [Kursräume](#kursräume)
+**Siehe auch:** [Kurse im Kalender planen](#kurse-im-kalender-planen) · [Fachkräfte](#fachkräfte) · [Kursräume](#kursräume)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### Eine Kursreihe im Stundenplan
@@ -5372,12 +5388,35 @@ Einen Kurs können mehrere Personen gemeinsam leiten: Lehrende, die ihn geben, u
 4. Speichern Sie.
 
 - Wer bucht, liest die Namen in dieser Reihenfolge, von allen, die ihrer Nennung zugestimmt haben.
-- In der **Wochenplanung** zeigt ein Kurs, wer ihn leitet und wie viele weitere Personen es sind, etwa **+2**. Zeigen Sie darauf, um alle Namen zu lesen.
+- Im Kalender unter **Kurse** nennt ein Kurs alle, die ihn leiten, die leitende Person zuerst.
 - Wer organisiert, findet den Kurs unter den eigenen, liest die Teilnehmerliste und checkt die Personen ein. Die Notiz zum Kurs und die Akten der Kundschaft bleiben bei den Lehrenden.
-- Ein einzelner Termin kann eigene Personen und Plätze haben: Tippen Sie in der **Wochenplanung** auf den Kurs, ändern Sie **Lehrende und Organisierende** oder **Plätze**, tippen Sie auf **Zum Entwurf hinzufügen** und dann auf **Veröffentlichen**. **Lehrende und Organisierende des Stundenplans übernehmen** und **Plätze des Stundenplans übernehmen** geben dem Termin zurück, was der Stundenplan sagt.
+- Ein einzelner Termin kann eigene Personen und Plätze haben: Tippen Sie im Kalender unter **Kurse** auf den Kurs, ändern Sie **Lehrende und Organisierende** oder **Plätze**, tippen Sie auf **Zum Entwurf hinzufügen** und dann auf **Veröffentlichen**. **Lehrende und Organisierende des Stundenplans übernehmen** und **Plätze des Stundenplans übernehmen** geben dem Termin zurück, was der Stundenplan sagt.
 - Um einen Termin für Buchungen zu schließen, setzen Sie seine **Plätze** auf die Zahl der schon gebuchten. Niemand kann mehr buchen, und wer anfragt, wartet auf einen Platz.
 
 **Siehe auch:** [Fachkräfte](#fachkräfte) · [Teilnehmerliste](#teilnehmerliste)
+
+<!-- anchor: user.sessions.planner -->
+### Kurse im Kalender planen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Woche ist nicht wie die anderen: Eine Lehrkraft fehlt, ein Raum ist belegt, ein Kurs kommt dazu. Ändern Sie sie im Kalender; wer bucht, sieht nichts davon, bis Sie veröffentlichen.
+
+**Schritte**
+
+1. Öffnen Sie den [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar) und wählen Sie **Kurse**. Zeigen Sie die Tage als Kalender, **Nach Raum**, **Nach Fachkraft** oder als **Liste**.
+2. Ziehen Sie einen Kurs auf seinen neuen Tag, seine neue Uhrzeit, seinen neuen Raum oder seine neue Fachkraft. Der Kalender fragt, ob sich nur dieser Termin ändert oder jede Woche ab ihm.
+3. Tippen Sie auf freie Zeit oder auf **Neuer Kurs**, um einen hinzuzufügen. Tippen Sie auf einen Kurs, um seine Personen oder Plätze an diesem Termin zu ändern oder **Diesen Termin absagen** zu wählen.
+4. Jede Änderung steht im Entwurf unter den Tagen. Tippen Sie auf **Prüfen**, um die Änderungen zu lesen oder eine herauszunehmen, und dann auf **Veröffentlichen**.
+
+**Gut zu wissen**
+
+- Wer den Termin gebucht hat, den Sie verlegen, zieht mit um und wird einmal informiert, außer die **Hinweise zu Einheiten** sind ausgeschaltet. Unter **Prüfen** können Sie es anders wählen: **Kurs unverändert lassen**, **Mit den Gebuchten verlegen** oder **Für die Gebuchten absagen**, was zurückgibt, womit der Platz bezahlt wurde. Eine Änderung für jede Woche lässt gebuchte Termine, wie sie sind.
+- **Veröffentlichen** wendet alle Änderungen an oder keine: Passt eine nicht mehr, bleibt der Entwurf und nennt sie. Danach nennt eine Liste die gebuchten Kurse, die geblieben, verlegt oder abgesagt sind, und jeden Termin, der nicht geändert wurde, weil sein Raum belegt ist.
+- **Letzte Woche kopieren** fügt jeden Kurs der Vorwoche hinzu, den der Stundenplan nicht von selbst wiederbringt. Ein schon kopierter Kurs wird nicht noch einmal kopiert.
+- **Nach Projekt** gibt jedem Projekt eine Zeile mit seiner datierten Arbeit; ein Tippen öffnet das Projekt. Angeboten wird es, wer Rechnungen im Verkauf ausstellt.
+
+**Siehe auch:** [Stundenplan](#stundenplan) · [Einen Raum reservieren](#raum-reservieren) · [Tag, Woche, Monat und Liste im Kalender](#tag-woche-monat-und-liste-im-kalender)
 
 <!-- anchor: user.sessions.products -->
 ### Karten und Mitgliedschaften
@@ -5415,14 +5454,16 @@ Sie buchen einen Platz in den Kursen der kommenden Wochen (8, wenn das Unternehm
 
 **Schritte**
 
-1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Leitung und Plätze —, am Telefon ist jeder Kurs eine Karte. Leiten mehrere Personen einen Kurs, stehen dort alle, die ihrer Nennung zugestimmt haben, die leitende Person zuerst; hat niemand zugestimmt, steht dort **Fachkraft nicht genannt**. Die Tage der nächsten zwei Wochen haben je eine Taste, und **Später** zeigt die Kurse danach. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter. Ein Kurs mit Preis zeigt ihn mit der MwSt., oder **Von Ihrer Karte abgedeckt**, wenn etwas, das Sie besitzen, ihn bezahlt; ein kostenloser Kurs sagt nichts über Geld.
-2. Tippen Sie auf **Buchen** für einen Platz oder auf **Auf die Warteliste**, wenn der Kurs voll ist.
-3. Um einen Platz zurückzugeben, tippen Sie auf **Buchung stornieren**; auf der Warteliste auf **Liste verlassen**.
+1. Öffnen Sie **Kurse**. Die kommenden Kurse stehen als Liste nach Tagen; wählen Sie **Woche** oder **Monat** und **Kalender**, um sie auf ihren Stunden zu sehen. Jeder nennt seinen Raum, wer ihn leitet und wie viele Plätze frei sind oder wie viele Personen warten. Leiten mehrere Personen einen Kurs, stehen dort alle, die ihrer Nennung zugestimmt haben, die leitende Person zuerst; hat niemand zugestimmt, steht dort **Fachkraft nicht genannt**. **Filter** grenzt die Liste auf einen Kurs, eine Fachkraft oder eine Stufe ein. Ein Kurs mit Preis zeigt ihn mit der MwSt., oder **Von Ihrer Karte abgedeckt**, wenn etwas, das Sie besitzen, ihn bezahlt; ein kostenloser Kurs sagt nichts über Geld.
+2. Tippen Sie auf **Buchen** für einen Platz oder auf **Auf die Warteliste**, wenn der Kurs voll ist. Die Meldung danach bietet **Rückgängig** an, solange die Rückgabe des Platzes nichts kostet.
+3. Um stattdessen an einem anderen Termin zu kommen, tippen Sie auf den Kurs, dann auf **Termin wechseln** und beim gewünschten Termin auf **Hierhin wechseln**.
+4. Um einen Platz zurückzugeben, tippen Sie auf **Buchung stornieren**; auf der Warteliste auf **Liste verlassen**.
 
 **Gut zu wissen**
 
 - Bezahlt nichts, was Sie besitzen, den Kurs, wird die Buchung abgelehnt und die Meldung nennt den Preis des Kurses. Solange der Betrieb eine Karte dafür verkauft, steht **Diesen Platz kaufen** neben der Meldung. Konnten die Preise nicht gelesen werden, sagt die Seite das und zeigt keinen; buchen können Sie trotzdem.
 - Wird ein Platz frei, nimmt ihn die erste wartende Person. Muss zuerst bezahlt werden, wird der Platz eine Weile für sie gehalten: **Platz nehmen** bucht ihn; danach geht er an die nächste Person.
+- **Termin wechseln** führt zu einem anderen Termin desselben Kurses, der noch einen Platz hat, und nimmt mit, womit bezahlt wurde. Ihr Platz bleibt Ihrer, bis der neue es ist. Angeboten wird es, solange das Stornieren kostenlos ist.
 - Eine Stornierung nach der Frist des Unternehmens ist verspätet: Sie werden zuerst gefragt, und nach der Regel des Unternehmens kann die genutzte Sitzung verbraucht bleiben. Eine Buchung behält die Regel, unter der sie gemacht wurde.
 - Kommt die Antwort nicht an, ist **Erneut senden** sicher: nichts wird doppelt gebucht.
 - **Buchung stornieren** und **Liste verlassen** fragen zuerst und nennen den Kurs; **Platz behalten** ändert nichts.
@@ -5646,6 +5687,33 @@ Hat jemand die Akte inzwischen geändert, sagt die Seite das und zeigt sie neu. 
 - Was nicht erfasst ist: Kopien außerhalb von DesKilo, etwa exportierte Dateien und Ausdrucke, und Sicherungen, bis sie ablaufen.
 - Der Betrieb legt seine Fristen fest und steht für sie ein. DesKilo schlägt keine vor.
 
+<!-- anchor: user.members.employment -->
+### Beschäftigung und Beschäftigte
+
+**Zielgruppe:** Inhaber · Administrator:in
+Ist die Funktion „Beschäftigte“ eingeschaltet, steht im Datensatz eines Mitglieds der Abschnitt **Beschäftigung** an der Stelle des Schalters. Er zeigt die Bedingungen von heute, die **nächste Änderung**, den **Verlauf** und ob ein **Bankkonto** angegeben ist. Von hier wird nichts gezahlt oder gebucht, und die App rechnet kein Brutto, kein Netto und keine Steuer: Der Betrag ist der, den das Lohnbüro angibt.
+
+**Wer was liest**
+
+- Du liest deine eigenen Bedingungen und dein eigenes Bankkonto.
+- „Lohn einsehen“ liest die Bedingungen aller und ob ein Konto angegeben ist.
+- „Lohn verwalten“ liest die Bedingungen und die Konten und ändert sie.
+- Ein Inhaber, dessen Rolle keines der beiden Rechte hat, liest nur, ob ein Konto angegeben ist.
+- Sonst hat niemand den Abschnitt.
+
+**Eine Beschäftigung ändern** (mit „Lohn verwalten“)
+
+- **Anstellungsbedingungen hinzufügen** ab einem Tag. Noch offene Bedingungen enden am Tag davor; das Formular sagt es, bevor du speicherst.
+- **Diese Bedingungen berichtigen**, wenn etwas falsch angegeben wurde.
+- **Beschäftigung beenden** mit ihrem letzten Tag. Bedingungen, die später beginnen würden, werden zurückgenommen; das Formular nennt sie.
+- **Bankkonto angeben** oder sagen, dass es keines mehr gibt. Ein Konto, das die Prüfung nicht besteht, bleibt und ist gekennzeichnet.
+
+Der Verlauf behält jede Fassung. Ein Betrag, den niemand angegeben hat, heißt „Betrag nicht angegeben“ und zählt nie als null. Hat jemand anderes die Beschäftigung geändert, während du geschrieben hast, sagt es das Formular, liest neu und behält deine Eingaben.
+
+**Die Seite Beschäftigte** steht im Menü für alle, die eines der beiden Rechte haben. Sie führt für jede Person auf: seit wann, Betrag, Grundlage, Fälligkeitstag, Konto und nächste Änderung, mit einer Summe je Währung. Wer keinen Betrag hat, wird neben der Summe genannt.
+
+**Abwesenheiten** stehen im selben Datensatz für alle, die Mitglieder verwalten dürfen, solange die Abwesenheiten eingeschaltet sind: eine Abwesenheit für diese Person beantragen, sie jetzt abwesend melden und das beenden, wenn sie zurück ist. Die Person sieht es unter Ich. Der Grund steht nicht im Datensatz.
+
 <!-- anchor: user.sessions.roster -->
 ### Teilnehmerliste
 
@@ -5686,10 +5754,10 @@ Eine Fachkraft hält einen Raum für eine Zeit, und niemand sonst erhält dort e
 
 **Schritte**
 
-1. Öffnen Sie **Teilnehmerliste** oder die **Wochenplanung**, gehen Sie zum Tag und tippen Sie auf **Raum reservieren**.
+1. Öffnen Sie **Teilnehmerliste** oder im [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar) **Kurse**, gehen Sie zum Tag und tippen Sie auf **Raum reservieren**.
 2. Sagen Sie, wofür der Raum ist: **Einheiten des Betriebs** oder **Eigene Kunden der Fachkraft**. Nichts ist für Sie vorgewählt. Wer die Leistungen verwaltet, wählt auch die Fachkraft, oder **Reinigung oder Wartung**, um den Raum für niemanden zu sperren.
 3. Stellen Sie Tag und Zeiten ein. Alle Räume stehen in der Liste: Freie lassen sich wählen, die anderen sind grau und nennen den Grund (was den Raum belegt und bis wann, oder eine Regel des Betriebs).
-4. Wählen Sie einen Raum und tippen Sie auf **Reservieren**. Er steht dann an diesem Tag unter **Reservierte Räume**, in der **Wochenplanung** und für die Fachkraft unter **Meine Räume diese Woche** in **Meine**.
+4. Wählen Sie einen Raum und tippen Sie auf **Reservieren**. Er steht dann an diesem Tag unter **Reservierte Räume**, im Kalender unter **Kurse** und für die Fachkraft unter **Meine Räume diese Woche** in **Meine**.
 5. Tippen Sie auf eine Reservierung, um sie zu öffnen. **Reservierung verschieben** gibt ihr einen anderen Raum, Tag oder eine andere Zeit; **Reservierung stornieren** gibt den Raum frei.
 6. In einer Reservierung für die Einheiten des Betriebs tippt die Planung auf **Hier einen Kurs planen**: Das Formular öffnet sich mit Raum, Tag, Zeit und Fachkraft.
 
@@ -5782,7 +5850,7 @@ Das Team bucht jeden Kunden in einen kommenden Kurs oder einen Termin mit jedem 
 - Eine Buchung, die Sie für einen Kunden anlegen und die der Kunde weder wahrgenommen noch bestätigt hat, öffnet Ihnen keine Kundenakte.
 - Die freien Zeiten, die Anzahlung und die **Nächste freie Zeiten** folgen denselben Regeln wie ein Termin, den eine Person für sich selbst bucht.
 - Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft.
-- Am Empfang, auf einem großen Fenster, tippen Sie auf einen kommenden Termin und dann auf **Neu zuweisen**, um ihn zur selben Zeit einem anderen Behandler zu geben: Wählen Sie den **Behandler** unter denen, die den Service anbieten, behalten Sie den Raum oder wählen Sie unter **Raum** einen anderen freien derselben Art, und tippen Sie auf **Neu zuweisen**. Der Kunde behält dieselbe Buchung.
+- Am Empfang, auf einem großen Fenster, tippen Sie auf einen kommenden Termin und dann auf **Neu zuweisen**, um ihn zur selben Zeit einem anderen Behandler zu geben: Wählen Sie den **Behandler** unter denen, die den Service anbieten, behalten Sie den Raum oder wählen Sie unter **Raum** einen anderen freien derselben Art, und tippen Sie auf **Neu zuweisen**. Der Kunde behält dieselbe Buchung. Sie können den Termin auch in die Zeile der anderen Fachkraft ziehen.
 - Neu zuweisen erfordert **Reservierungen anderer verwalten** oder **Services & Pakete verwalten**. Der Server lehnt einen Behandler ab, der den Service nicht anbietet, der zu dieser Zeit nicht arbeitet oder nicht frei ist (er nennt seine nächste freie Zeit), und einen Raum, der dann nicht frei ist; bei einer Ablehnung ändert sich nichts.
 
 <!-- anchor: user.sessions.customers -->
@@ -6115,6 +6183,28 @@ Sie möchten, dass alle, die beitreten, mit demselben Abonnement und derselben R
 - Das eigene Abonnement eines Mitglieds legen Sie später auf dessen Seite fest.
 
 **Siehe auch:** [Das Abonnement eines Mitglieds](#das-abo-eines-mitglieds)
+
+<!-- anchor: user.workspace.settings.calendar -->
+### Die Kalender einrichten
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Ein Studio plant in Schritten von fünf Minuten, ein Büro bucht halbe Tage. Sagen Sie einmal, wie die Kalender Ihres Unternehmens aussehen und wann sie fragen. Das gilt für den Kalender, den Stundenplan, die Termine und die Kurse zum Buchen.
+
+**Schritte**
+
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), tippen Sie auf **Einstellungswerte** und gehen Sie zu **Kalender**.
+2. Wählen Sie **Gezeigte Stunden** und **Tage einer Woche** und womit sich der Kalender öffnet: **Erste Ansicht am Computer** und **Erste Ansicht am Telefon**.
+3. Stellen Sie **Schritt beim Verschieben** und **Dauer eines neuen Eintrags** auf die Minuten, in denen Ihr Unternehmen arbeitet.
+4. Unter **Wofür eine Farbe steht** wählen Sie, ob eine Farbe den Kurs, die Person oder den Raum bedeutet.
+
+**Gut zu wissen**
+
+- **Vor dem Verschieben fragen** steht zu Beginn auf **Wenn es andere betrifft**: Ihre eigene Buchung verschiebt sich sofort, die Buchung einer anderen Person nach einer Rückfrage. **Rückgängig** nimmt eine Verschiebung zurück.
+- Ist **Einträge direkt im Kalender ändern** ausgeschaltet, wird ein Eintrag zum Ändern geöffnet, und nichts lässt sich von Hand verschieben.
+- **Platz für jede Stunde** kann mehr vom Tag auf einmal zeigen. Am Computer machen Strg und das Mausrad die Stunden für Sie selbst größer oder kleiner.
+
+**Siehe auch:** [Tag, Woche, Monat und Liste im Kalender](#tag-woche-monat-und-liste-im-kalender) · [Stundenplan](#stundenplan)
 
 <!-- anchor: user.workspace.settings.wording -->
 ### Wortwahl

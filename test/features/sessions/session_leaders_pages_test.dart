@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The pages that name who leads a class: the answers read with their leaders, or with the practitioner alone from a server
-// that knows none; the names joined as each language joins them; the class card and its teacher filter; the public list,
+// that knows none; the names joined as each language joins them; the class to book and its teacher filter; the public list,
 // which may leave out the lead; the roster and the day with each one's role; and what a leader is offered: an organiser has
 // the class in their own day and may ask for a substitute, and is offered neither its note nor a client's record, which a
 // teacher beside the lead is.
@@ -13,13 +13,16 @@ import 'package:deskilo/core/help/help_anchors.dart';
 import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/members/data/in_memory_client_records.dart';
 import 'package:deskilo/features/members/domain/client_record.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_note.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_substitute.dart';
 import 'package:deskilo/features/sessions/domain/class_feed_from_json.dart';
+import 'package:deskilo/features/sessions/domain/session_plan.dart' show PlanColumnSource;
 import 'package:deskilo/features/sessions/presentation/class_booked_dialog.dart';
 import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
+import 'package:deskilo/features/sessions/presentation/class_rows.dart';
 import 'package:deskilo/features/sessions/presentation/session_leader_words.dart';
 import 'package:deskilo/features/sessions/presentation/session_leaders_field.dart';
 import 'package:deskilo/features/sessions/providers/session_note_providers.dart';
@@ -35,6 +38,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -141,11 +145,26 @@ class _Book implements SessionBookingPort {
 Future<void> _openDirectory(WidgetTester tester, List<ClassListing> items, {Size size = const Size(1200, 900)}) async {
   await pumpApp(
     tester,
-    const Scaffold(body: ClassDirectoryButton()),
-    overrides: [...formatPinOverrides(), classDirectoryProvider.overrideWith((ref, _) => _Directory(items))],
+    const ClassDirectoryPanel(),
+    overrides: [
+      ...formatPinOverrides(),
+      clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 10, 9))),
+      classDirectoryProvider.overrideWith((ref, _) => _Directory(items)),
+    ],
     size: size,
   );
-  await tester.tap(_key('discover-classes'));
+  await tester.pumpAndSettle();
+}
+
+/// Narrows the classes to those of [teacher].
+Future<void> _ofTeacher(WidgetTester tester, String teacher) async {
+  await pressBoardTool(tester, 'filters');
+  await tester.tap(_key('board-choice-practitioner'));
+  await tester.pumpAndSettle();
+  expect(find.text('Zoé'), findsNothing, reason: 'an organiser is no teacher');
+  await tester.tap(find.text(teacher).last);
+  await tester.pumpAndSettle();
+  await tester.tap(_key('board-filters-close'));
   await tester.pumpAndSettle();
 }
 
@@ -247,22 +266,22 @@ void main() {
     });
   });
 
-  test('a class of the timetable names its leaders where they were read with it, else its practitioner', () {
-    const names = {'p-ana': 'Ana', 'p-tom': 'Tom', 'p-zoe': 'Zoé'};
-    TimetableEntry entry(List<SessionLeader> leaders) => TimetableEntry(
-      id: 'e1',
-      serviceId: 's1',
-      practitionerId: 'p-ana',
-      weekday: DateTime.monday,
-      startMinute: 600,
-      durationMinutes: 60,
-      capacity: 8,
-      validFrom: DateTime(2026, 12),
-      leaders: leaders,
-    );
-    expect(timetableLeaderNames(_words('en'), entry(_all), names), 'Ana, Tom and Zoé');
-    expect(timetableLeaderNames(_words('en'), entry(const []), names), 'Ana');
-    expect(timetableLeaderNames(_words('en'), entry(_all), const {}), isEmpty);
+  test('a class on a board names its leaders where they were read with it, else its practitioner; in a teacher\'s row only '
+      'the others', () {
+    const practitioners = [
+      SessionPractitioner(id: 'p-ana', displayName: 'Ana'),
+      SessionPractitioner(id: 'p-tom', displayName: 'Tom'),
+      SessionPractitioner(id: 'p-zoe', displayName: 'Zoé'),
+    ];
+    String said(List<SessionLeader> leaders, {PlanColumnSource? rows, List<SessionPractitioner> known = practitioners}) =>
+        classLeaders(_words('en'), rows, practitioners: known, leaders: leaders, practitionerId: 'p-ana');
+    expect(said(_all), 'Ana, Tom and Zoé');
+    expect(said(_all, rows: PlanColumnSource.rooms), 'Ana, Tom and Zoé');
+    expect(said(const []), 'Ana');
+    expect(said(_all, known: const []), isEmpty);
+    expect(said(_all, rows: PlanColumnSource.practitioners), 'with Tom and Zoé');
+    expect(said(const [_ana], rows: PlanColumnSource.practitioners), isEmpty);
+    expect(said(const [], rows: PlanColumnSource.practitioners), isEmpty);
   });
 
   testWidgets('the confirmation of a booking names everybody the class is with', (tester) async {
@@ -273,7 +292,7 @@ void main() {
     expect(find.text('with Ana, Tom and Zoé'), findsOneWidget);
   });
 
-  group('the class card', () {
+  group('the class to book', () {
     testWidgets('names one, two or three, and nobody where the server names nobody', (tester) async {
       await _openDirectory(tester, [
         _listing(const [], id: 'c0'),
@@ -281,12 +300,12 @@ void main() {
         _listing(const [_ana, _tom], id: 'c2', teacher: 'Ana', practitioner: 'p-ana'),
         _listing(_all, id: 'c3', teacher: 'Ana', practitioner: 'p-ana'),
       ]);
-      Finder on(String id, String words) => find.descendant(of: _key('published-class-$id'), matching: find.text(words));
-      expect(find.descendant(of: _key('published-class-c0'), matching: find.textContaining('with ')), findsNothing);
-      expect(on('c1', 'with Ana'), findsOneWidget);
-      expect(on('c2', 'with Ana and Tom'), findsOneWidget);
-      await tester.scrollUntilVisible(_key('published-class-c3'), 200, scrollable: find.byType(Scrollable).last);
-      expect(on('c3', 'with Ana, Tom and Zoé'), findsOneWidget);
+      Finder on(String id, String words) =>
+          find.descendant(of: _key(id), matching: find.textContaining(words, findRichText: true));
+      expect(on('c0', 'Teacher not named, Studio Lumière'), findsOneWidget);
+      expect(on('c1', 'Ana, Studio Lumière'), findsOneWidget);
+      expect(on('c2', 'Ana and Tom, Studio Lumière'), findsOneWidget);
+      expect(on('c3', 'Ana, Tom and Zoé, Studio Lumière'), findsOneWidget);
     });
 
     testWidgets('the teacher filter finds a class under each teacher named, not under its organiser', (tester) async {
@@ -294,15 +313,12 @@ void main() {
         _listing(_all, id: 'c3', teacher: 'Ana', practitioner: 'p-ana'),
         _listing(const [_ana], id: 'c1', teacher: 'Ana', practitioner: 'p-ana'),
       ]);
-      expect(_key('class-filter-practitioner-p-zoe'), findsNothing);
-      await tester.tap(_key('class-filter-practitioner-p-tom'));
-      await tester.pumpAndSettle();
-      expect(_key('published-class-c3'), findsOneWidget);
-      expect(_key('published-class-c1'), findsNothing);
-      await tester.tap(_key('class-filter-practitioner-p-ana'));
-      await tester.pumpAndSettle();
-      expect(_key('published-class-c3'), findsOneWidget);
-      expect(_key('published-class-c1'), findsOneWidget);
+      await _ofTeacher(tester, 'Tom');
+      expect(_key('c3'), findsOneWidget);
+      expect(_key('c1'), findsNothing);
+      await _ofTeacher(tester, 'Ana');
+      expect(_key('c3'), findsOneWidget);
+      expect(_key('c1'), findsOneWidget);
     });
 
     testWidgets('three long names fit a phone 390 wide with large text', (tester) async {

@@ -5,8 +5,10 @@
 // first branch (shell_routes.dart), so the bar and the menu stay around them.
 // Each asks the sessions; router.dart composes the list.
 import 'package:go_router/go_router.dart';
+import 'package:schedule_board/schedule_board.dart' show Day;
 
 import '../../core/navigation/routes.dart';
+import '../../core/ui/board/board_zones.dart' show BoardDay;
 import '../../features/members/presentation/widgets/member_money_card.dart';
 import '../../features/sessions/domain/studio_pages.dart' show mayReadDeskCustomers;
 import '../../features/sessions/presentation/absence_screen.dart';
@@ -26,8 +28,6 @@ import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../catalogue_editors.dart';
 import '../desk_appointments/book_for_client_page.dart';
-import '../desk_planner/desk_planner.dart';
-import '../resource_agenda/resource_agenda.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 
@@ -55,7 +55,7 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
     redirect: env.guard(
       const RouteAccess(permission: WorkspacePermission.manageServices, features: [WorkspaceFeature.sessions]),
     ),
-    builder: (context, state) => const SessionTimetableScreen(agenda: compactResourceAgendaFor),
+    builder: (context, state) => const SessionTimetableScreen(),
   ),
   // #3633 -- the passes and memberships the business sells
   GoRoute(
@@ -112,7 +112,7 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
     path: Routes.sessionRoster,
     redirect: env.guard(const RouteAccess(permission: WorkspacePermission.viewRoster, features: [WorkspaceFeature.sessions])),
     builder: (context, state) => SessionRosterDayScreen(
-      initialDay: plannerDayOf(state.uri.queryParameters[SessionRosterDayScreen.dayQuery]),
+      initialDay: Day.tryParse(state.uri.queryParameters[SessionRosterDayScreen.dayQuery])?.date,
       mine: bool.tryParse(state.uri.queryParameters[SessionRosterDayScreen.mineQuery] ?? ''),
     ),
   ),
@@ -172,7 +172,7 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
     redirect: env.guard(const RouteAccess(permission: WorkspacePermission.viewRoster, features: [WorkspaceFeature.sessions])),
     builder: (context, state) => SessionRosterOnePage(
       sessionId: state.pathParameters[_sessionIdParam] ?? '',
-      day: plannerDayOf(state.uri.queryParameters[SessionRosterDayScreen.dayQuery]),
+      day: Day.tryParse(state.uri.queryParameters[SessionRosterDayScreen.dayQuery])?.date,
       mine: bool.tryParse(state.uri.queryParameters[SessionRosterDayScreen.mineQuery] ?? ''),
     ),
   ),

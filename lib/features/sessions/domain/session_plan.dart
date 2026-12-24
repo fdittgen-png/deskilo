@@ -59,9 +59,8 @@ class PlannedSession {
   /// session stands in the column of its lead only: a move or an edit acts on it once.
   final List<SessionLeader> leaders;
 
-  /// The names of its leaders by [names], the lead first.
-  List<String> leaderNamesIn(Map<String, String> names) =>
-      leaderNamesBy(names, leaders, practitionerId: practitionerId);
+  /// Everybody who leads it: each of them is taken while it runs.
+  Set<String> get leaderIds => {practitionerId, for (final leader in leaders) leader.practitionerId};
 
   /// The timetable entry that made it and the date it recurs on (1074); null for a session made by hand. A change to
   /// one session is a change to this date of this entry.
@@ -109,21 +108,14 @@ class PlanColumn {
   bool get online => id == null;
 }
 
-/// The column [session] stands in, by [source].
-String? planColumnIdOf(PlanColumnSource source, PlannedSession session) => switch (source) {
-  PlanColumnSource.rooms => session.roomId,
-  PlanColumnSource.practitioners => session.practitionerId,
-};
-
-/// The columns of a week by [source]: the rooms or the practitioners in use, by name, and a retired one only while a
-/// session of [sessions] still names it; for rooms, the online column last when a session has no room.
+/// The columns of a week by [source]: the rooms or the practitioners in use, by name, and a retired one only while a class
+/// still names it. [named] are the columns the classes stand in, null for one given online, whose column comes last.
 List<PlanColumn> planColumnsOf(
   PlanColumnSource source, {
   required List<SessionRoom> rooms,
   required List<SessionPractitioner> practitioners,
-  required List<PlannedSession> sessions,
+  required Set<String?> named,
 }) {
-  final named = {for (final s in sessions) planColumnIdOf(source, s)};
   final resources = switch (source) {
     PlanColumnSource.rooms => [
       for (final r in rooms) (id: r.id, name: r.name, retired: r.retired),

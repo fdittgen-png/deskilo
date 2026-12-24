@@ -103,7 +103,7 @@ Future<ProviderContainer> _pump(WidgetTester tester, ClassPricePort prices,
     locale: locale,
     overrides: [
       ...standardTestOverrides(workspace: repository, sessionBooking: book, classPrices: prices),
-      enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+      enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy)),
       currentWorkspaceProvider.overrideWith((ref) async => workspace.copyWith(id: ref.watch(_business))),
       if (shop != null) classDirectoryProvider.overrideWith((ref, _) => shop),
     ],
@@ -112,14 +112,16 @@ Future<ProviderContainer> _pump(WidgetTester tester, ClassPricePort prices,
   return ProviderScope.containerOf(tester.element(find.byType(SessionBookingScreen)));
 }
 
-/// Everything the class [id] says on the page, whether it is a card or a row.
-String _said(WidgetTester tester, String id, {String part = 'price'}) {
-  final card = _key('session-demo-session-$id');
-  final where = card.evaluate().isEmpty ? _key('session-$part-demo-session-$id') : card;
-  return [
-    for (final t in tester.widgetList<Text>(find.descendant(of: where, matching: find.byType(Text), matchRoot: true)))
-      t.data ?? '',
-  ].join('\n');
+/// Everything the class [id] says in the list.
+String _said(WidgetTester tester, String id) => [
+  for (final text in tester.widgetList<Text>(find.descendant(of: _key('demo-session-$id'), matching: find.byType(Text))))
+    text.data ?? '',
+].join('\n');
+
+/// Shows the day after the one on the page.
+Future<void> _nextDay(WidgetTester tester) async {
+  await tester.tap(find.byTooltip('Next'));
+  await tester.pumpAndSettle();
 }
 
 Future<void> _tap(WidgetTester tester, String key) async {
@@ -135,6 +137,7 @@ void main() {
       expect(_said(tester, 'yoga-1'), contains('€18.00 incl. VAT 20%'));
       expect(_said(tester, 'pilates-1'), contains('Covered by your pass'));
       expect(_said(tester, 'pilates-1'), isNot(contains('€')), reason: 'a covered class costs nothing more');
+      if (find.byKey(const ValueKey('demo-session-barre-2')).evaluate().isEmpty) await _nextDay(tester);
       expect(_said(tester, 'barre-2'), contains('€18.00 incl. VAT'));
       expect(_said(tester, 'barre-2'), isNot(contains('%')), reason: 'a rate not known is not invented');
       expect(_said(tester, 'yoga-2'), isNot(anyOf(contains('€'), contains('Covered'), contains('VAT'))));
@@ -176,7 +179,7 @@ void main() {
     expect(_said(tester, 'yoga-1'), contains('€18.00'));
     container.read(_business.notifier).choose('ws-2');
     await tester.pumpAndSettle();
-    expect(_key('session-demo-session-yoga-1'), findsOneWidget, reason: 'the classes of the new business are listed');
+    expect(_key('demo-session-yoga-1'), findsOneWidget, reason: 'the classes of the new business are listed');
     expect(find.textContaining('€'), findsNothing);
     expect(find.textContaining('Covered'), findsNothing);
     other.complete(const {});

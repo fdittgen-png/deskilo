@@ -7,6 +7,7 @@
 import 'package:deskilo/app/theme.dart';
 import 'package:deskilo/core/theme/contrast.dart';
 import 'package:deskilo/core/theme/contrast_audit.dart';
+import 'package:deskilo/core/theme/entity_hues.dart';
 import 'package:deskilo/core/theme/personal_theme.dart';
 import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
 import 'package:flutter/material.dart';
@@ -33,11 +34,11 @@ void main() {
   }
 
   test('a business keeps its hue: the index is a stable function of its id', () {
-    expect(MeTokens.sourceIndexOf('ws-1'), MeTokens.sourceIndexOf('ws-1'));
-    expect(MeTokens.sourceIndexOf(''), 0);
-    final indexes = {for (var i = 0; i < 64; i++) MeTokens.sourceIndexOf('workspace-$i')};
+    expect(EntityHues.indexOf('ws-1'), EntityHues.indexOf('ws-1'));
+    expect(EntityHues.indexOf(''), 0);
+    final indexes = {for (var i = 0; i < 64; i++) EntityHues.indexOf('workspace-$i')};
     expect(indexes, hasLength(8), reason: 'the hash spreads ids over every hue');
-    expect(MeTokens.light.sourceHueOf('ws-1'), MeTokens.light.sourceHues[MeTokens.sourceIndexOf('ws-1')]);
+    expect(MeTokens.light.sourceHueOf('ws-1'), MeTokens.light.sourceHues[EntityHues.indexOf('ws-1')]);
   });
 
   group('the Me layer theme', () {

@@ -113,6 +113,7 @@ String _bookingWords(AppLocalizations l10n, String? details) {
   return courseBookingWords(l10n, reason, details) ??
       _purchaseWords(l10n, reason, details) ??
       _reassignWords(l10n, reason) ??
+      _moveWords(l10n, reason) ??
       _requestWords(l10n, reason, details) ??
       _placeWords(l10n, reason, details);
 }
@@ -145,6 +146,16 @@ String? _reassignWords(AppLocalizations l10n, SessionBookingRefusal reason) => s
   SessionBookingRefusal.notDelivered => l10n.refusalSessionNotDelivered,
   SessionBookingRefusal.practitionerBusy => l10n.refusalSessionPractitionerBusy,
   SessionBookingRefusal.noRoom => l10n.refusalSessionNoRoom,
+  _ => null,
+};
+
+/// A booking not given another time or date: it is none that moves, it is too late for it, the date is one of another
+/// class, or the place is invoiced; null for any other reason.
+String? _moveWords(AppLocalizations l10n, SessionBookingRefusal reason) => switch (reason) {
+  SessionBookingRefusal.notMovable => l10n.refusalSessionAppointmentNotMovable,
+  SessionBookingRefusal.tooLate => l10n.refusalSessionAppointmentTooLate,
+  SessionBookingRefusal.otherClass => l10n.refusalSessionOtherClass,
+  SessionBookingRefusal.placeInvoiced => l10n.refusalSessionPlaceInvoiced,
   _ => null,
 };
 
@@ -197,13 +208,11 @@ String _placeWords(AppLocalizations l10n, SessionBookingRefusal reason, String? 
     int.tryParse(RegExp(r'"max":\s*(\d+)').firstMatch(details ?? '')?.group(1) ?? '') ??
         SettingDefaults.sessionsAppointmentMaxUnpaidDeposits,
   ),
-  SessionBookingRefusal.notMovable => l10n.refusalSessionAppointmentNotMovable,
-  SessionBookingRefusal.tooLate => l10n.refusalSessionAppointmentTooLate,
   SessionBookingRefusal.ownOnly => l10n.refusalSessionOwnOnly,
   SessionBookingRefusal.clientName => l10n.refusalSessionClientName,
   SessionBookingRefusal.compensation => l10n.refusalSessionCompensation,
   SessionBookingRefusal.notBookable => l10n.refusalSessionBookingNotBookable,
-  // a reason this app does not know; the purchase, request and reassignment reasons are answered above
+  // a reason this app does not know; the purchase, request, reassignment and move reasons are answered above
   _ => causeUnknown(l10n, l10n.sessionRosterFailed),
 };
 
@@ -249,18 +258,34 @@ String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _appointmentNotTimetabled => l10n.refusalSessionAppointmentNotTimetabled,
   _courseSeriesRequired => l10n.refusalSessionCourseSeriesRequired,
   _sharedRoomPending => l10n.refusalSessionSharedRoomPending,
-  _notARecurrence => l10n.refusalSessionNotARecurrence,
   _closedDay => l10n.refusalSessionClosedDay,
   _alreadyCopied => l10n.refusalSessionAlreadyCopied,
   _bookedUnknown => l10n.refusalSessionBookedUnknown,
+  _ => _engagementWords(l10n, details) ??
+      courseRuleWords(l10n, details) ??
+      _dateWords(l10n, details) ??
+      l10n.refusalSessionRule,
+};
+
+/// Why the engagement of a practitioner is refused, or null for another rule.
+String? _engagementWords(AppLocalizations l10n, String? details) => switch (details) {
   _memberNotEmployee => l10n.refusalSessionNotAnEmployee,
+  _employeeWithoutTerms => l10n.refusalSessionEmployeeWithoutTerms,
   _supplierElsewhere => l10n.refusalSessionSupplierElsewhere,
   _engagementOverlap => l10n.refusalSessionEngagementOverlap,
   _engagementLink => l10n.refusalSessionEngagementLink,
   _engagementDates => l10n.refusalSessionEngagementDates,
   _engagementNotInForce => l10n.refusalSessionEngagementNotInForce,
   _engagementFrozen => l10n.refusalSessionEngagementFrozen,
-  _ => courseRuleWords(l10n, details) ?? l10n.refusalSessionRule,
+  _ => null,
+};
+
+/// A change of one date, or of every week from it, refused: it is no date of the class, or the change is more than the
+/// dates before can stay without; null for any other rule.
+String? _dateWords(AppLocalizations l10n, String? details) => switch (details) {
+  _notARecurrence => l10n.refusalSessionNotARecurrence,
+  _fromChangesMore => l10n.refusalSessionFromChangesMore,
+  _ => null,
 };
 
 /// The reason a refusal's detail names (`{"reason": "..."}`, 1073), or null.
@@ -297,6 +322,8 @@ const _appointmentNotTimetabled = 'appointment_not_timetabled';
 const _courseSeriesRequired = 'course_series_required';
 const _sharedRoomPending = 'shared_room_pending';
 const _notARecurrence = 'not_a_recurrence';
+// a class changed from a date on in more than a single date can keep
+const _fromChangesMore = 'from_changes_more';
 const _closedDay = 'closed_day';
 // #3636 -- and 1095: a session copied into a date it was already copied into
 const _alreadyCopied = 'already_copied';
@@ -305,6 +332,8 @@ const _bookedMoveRemoved = 'booked_move_removed';
 const _bookedUnknown = 'booked_unknown';
 // #4352 -- and 1184: a practitioner's engagement refused, the detail naming why
 const _memberNotEmployee = 'member_not_employee';
+// and with the employees feature on: no terms of employment in force on the engagement's first day
+const _employeeWithoutTerms = 'employee_without_terms';
 const _supplierElsewhere = 'supplier_elsewhere';
 const _engagementOverlap = 'engagement_overlap';
 const _engagementLink = 'engagement_link';

@@ -176,10 +176,6 @@ class WorkspaceCalendar {
     return closures.any((c) => c.isoDay == iso);
   }
 
-  /// Whether [date] is a day the workspace opens on and not a closure.
-  bool isOpenOn(DateTime date) =>
-      openWeekdays.contains(date.weekday) && !isClosedOn(date);
-
   @override
   bool operator ==(Object other) =>
       other is WorkspaceCalendar && other.revision == revision;

@@ -19,6 +19,6 @@
   "appointmentMoveTo": "Déplacer au {when}",
   "appointmentMoved": "Votre rendez-vous a été déplacé. Son acompte et son prix le suivent.",
   "meCommitmentKindAppointment": "Rendez-vous",
-  "refusalSessionAppointmentNotMovable": "Seul un rendez-vous à venir peut être déplacé.",
-  "refusalSessionAppointmentTooLate": "L’annulation gratuite est terminée : ce rendez-vous ne peut plus être déplacé."
+  "refusalSessionAppointmentNotMovable": "Seule une réservation à venir peut être déplacée.",
+  "refusalSessionAppointmentTooLate": "L’annulation gratuite est terminée : cette réservation ne peut plus être déplacée."
 }

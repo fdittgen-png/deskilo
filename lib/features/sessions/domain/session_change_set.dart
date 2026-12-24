@@ -119,19 +119,23 @@ sealed class PlanChange {
   Map<String, Object?> toItem();
 }
 
-/// An entry made ([entryId] null) or changed whole from [expectedRevision].
+/// An entry made ([entryId] null) or changed from [expectedRevision].
 final class EntryPlanned extends PlanChange {
-  const EntryPlanned(this.entry, {this.entryId, this.expectedRevision, super.booked})
-    : assert((entryId == null) == (expectedRevision == null), 'a changed entry names the revision it was read at');
+  const EntryPlanned(this.entry, {this.entryId, this.expectedRevision, this.from, super.booked})
+    : assert((entryId == null) == (expectedRevision == null), 'a changed entry names the revision it was read at'),
+      assert(from == null || entryId != null, 'only an entry that is there has dates before the change');
 
   final TimetableEntryDraft entry;
   @override
   final String? entryId;
   final int? expectedRevision;
 
+  /// The first date the change is for: those before stay what they are. Null for all to come. On the same weekday only.
+  final DateTime? from;
+
   @override
   PlanChange withBooked(BookedAnswer answer) =>
-      EntryPlanned(entry, entryId: entryId, expectedRevision: expectedRevision, booked: answer);
+      EntryPlanned(entry, entryId: entryId, expectedRevision: expectedRevision, from: from, booked: answer);
 
   @override
   bool get removes => entry.retired;
@@ -142,6 +146,7 @@ final class EntryPlanned extends PlanChange {
     'entry_id': entryId,
     'expected_revision': expectedRevision,
     'entry': entry.toPayload(),
+    if (from case final from?) 'from': isoDay(from),
     ..._bookedItem,
   };
 }
@@ -242,8 +247,12 @@ class PublishRefusal {
 /// A booked session a publication left as it was (1131): its time, room and practitioner stay the old ones.
 typedef KeptSession = ({String sessionId, DateTime startsAt, String serviceId});
 
-/// What a publication did: how many changes it applied, and the booked sessions it kept as they were, moved with their
-/// people and called off for them (1167), each in the order they start.
+/// A date a publication could not make so, its room being booked as a place or reserved then: the class and the day. It is
+/// not given, or stays as it was.
+typedef DateNotGiven = ({String serviceId, DateTime day});
+
+/// What a publication did: how many changes it applied, the booked sessions it kept as they were, moved with their
+/// people and called off for them (1167), each in the order they start, and the dates it could not make so.
 @immutable
 class PlanPublished {
   const PlanPublished({
@@ -251,10 +260,12 @@ class PlanPublished {
     this.kept = const [],
     this.moved = const [],
     this.calledOff = const [],
+    this.notGiven = const [],
     this.notified = true,
   });
 
-  /// session_change_set_publish's answer; a server before 1167 names no moved or called-off session.
+  /// session_change_set_publish's answer; a server before 1167 names no moved or called-off session, and an older one
+  /// than this app no date it could not make so.
   factory PlanPublished.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'session_change_set_publish');
     List<KeptSession> listed(String key) => [
@@ -266,6 +277,10 @@ class PlanPublished {
       kept: listed('kept'),
       moved: listed('moved'),
       calledOff: listed('called_off'),
+      notGiven: [
+        for (final date in r.list('not_given').map((d) => JsonReader.of(d, context: 'session_change_set_publish.not_given')))
+          (serviceId: date.string('service_id'), day: DateTime.parse(date.string('day'))),
+      ],
       notified: r.boolOr('notified', fallback: true),
     );
   }
@@ -274,6 +289,7 @@ class PlanPublished {
   final List<KeptSession> kept;
   final List<KeptSession> moved;
   final List<KeptSession> calledOff;
+  final List<DateNotGiven> notGiven;
 
   /// #3636 -- whether the people moved or called off were told: not while the session notices are off (13 Dec).
   final bool notified;

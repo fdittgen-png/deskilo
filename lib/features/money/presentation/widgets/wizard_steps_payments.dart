@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/kit/filled_sign_button.dart';
 import '../../../events/domain/workspace_event.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -105,9 +106,9 @@ class WizardPaymentsStep extends ConsumerWidget {
                         onPressed: () =>
                             _decide(context, ref, event, accept: false),
                       ),
-                      IconButton.filled(
+                      FilledSignButton(
                         key: ValueKey('wizard-payment-accept-${event.id}'),
-                        icon: const Icon(Icons.check),
+                        icon: Icons.check,
                         tooltip: l10n.wizardPaymentAccept,
                         onPressed: () =>
                             _decide(context, ref, event, accept: true),

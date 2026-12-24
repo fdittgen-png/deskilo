@@ -23,24 +23,6 @@ const _heightShare = 0.25;
 /// What the courses of a person are read by.
 typedef _CoursesOf = ({String workspaceId, String? memberId});
 
-/// The course of [session] the person [memberId] is in; null for a class of its own, or while the courses are not read.
-SessionCourse? joinedCourseOf(
-  WidgetRef ref, {
-  required String workspaceId,
-  required String memberId,
-  required BookableSession session,
-}) {
-  final id = session.courseSeriesId;
-  if (id == null) return null;
-  return ref
-      .read(
-        sessionCoursesProvider((workspaceId: workspaceId, memberId: memberId)),
-      )
-      .settled
-      ?.where((c) => c.id == id && c.joined)
-      .firstOrNull;
-}
-
 /// The courses among [sessions] the person is in, whose places are [mine] by session.
 class SessionCourseStrip extends ConsumerWidget {
   const SessionCourseStrip({

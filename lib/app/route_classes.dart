@@ -373,7 +373,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/sessions/customers', RouteClass.workspace, namesRole: true, place: 'drawer-session-customers', measure: PageMeasure.work), // the studio's customers table
   RouteRule('/sessions/held', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.work), // #3633; #4836 opened from Classes; #4794 its cards side by side
   RouteRule('/sessions/appointment', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.form), // #3637 opened from Classes
-  RouteRule('/sessions/appointment/client', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.form), // #4356 opened from Roster
+  RouteRule('/sessions/appointment/client', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.work), // #4356 opened from Roster; at the desk a board with a panel beside it
   RouteRule('/money/payment-term-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4522; #4795 a records page
   RouteRule('/money/catalogue', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4718
   RouteRule('/money/supplier-contact-roles', RouteClass.workspace, namesRole: true, place: 'drawer-suppliers', measure: PageMeasure.work), // #4518; #4795 a records page
@@ -433,6 +433,8 @@ const List<RouteRule> routeRules = [
   RouteRule('/members/client-records/disposal', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.reading),
   RouteRule('/members', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work), // #3618
   RouteRule('/members/plans', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work), // #3618; #3943: before '/members/:id', which would take 'plans'
+  RouteRule('/members/employees', RouteClass.workspace, namesRole: true, place: 'drawer-employees', measure: PageMeasure.work),
+  RouteRule('/members/employees/:id', RouteClass.workspace, namesRole: true, place: 'drawer-employees', measure: PageMeasure.work),
   RouteRule('/members/plans/:id', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work), // #3618
   RouteRule('/members/:id', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work), // #3618
   RouteRule('/editor', RouteClass.workspace, place: 'drawer-setup-guide', measure: PageMeasure.work),

@@ -19,6 +19,7 @@ import '../../features/workspace/presentation/screens/members_screen.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../client_record_disposal_link.dart';
 import '../client_record_disposal_page.dart';
+import '../desk_members/employees_desk.dart';
 import '../desk_members/first_plan_field.dart';
 import '../desk_members/member_record.dart';
 import '../desk_members/members_desk.dart';
@@ -98,6 +99,18 @@ List<RouteBase> membersRoutes(RouteEnv env) {
         ),
       ),
       builder: (context, state) => const ClientRecordDisposalPage(),
+    ),
+    // The employees and one of them, before the members' own ':id' for the same reason.
+    GoRoute(
+      path: Routes.membersEmployees,
+      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.employees])),
+      builder: (context, state) => const EmployeesScreen(),
+      routes: [
+        GoRoute(
+          path: ':id',
+          pageBuilder: (context, state) => recordPage(context, state, (id) => EmployeeRecord(memberId: id)),
+        ),
+      ],
     ),
     // #3618 — the plans: the fee bands with their members, a plan beside
     // the table on a large window, a page otherwise. Before '/members', so

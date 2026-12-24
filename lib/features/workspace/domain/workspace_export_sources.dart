@@ -403,6 +403,8 @@ const List<ExportSource> workspaceExportSources = [
   // auditClientRecords; a record, its notes, consents and assignments are handed over by client_record_export_v1
   ExportSource.everyColumn('client_record_holds'), ExportSource.everyColumn('client_record_exports'),
   ExportSource.everyColumn('client_record_disposals'),
+  // the terms and the bank accounts of the employed, for whoever holds managePay
+  ExportSource.everyColumn('employment_terms'), ExportSource.everyColumn('employee_bank_revisions'),
   // #4178 — the engagements of the services ordered, their steps and the invoice
   // lines that billed a direct commitment.
   ExportSource.everyColumn('service_fulfilments'),

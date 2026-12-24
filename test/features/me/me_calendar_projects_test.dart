@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The projects and the classes led on the person's own calendar: an all-day item stands at the head of its own day
+// The projects and the classes led on the person's own calendar: an all-day item stands above the hours of its own day
 // whatever clock its business keeps, a project has its chip and opens in its business, a class says whether the person
 // teaches or organises it, and the file and the Demo say the same.
 import 'dart:convert';
+import 'dart:ui' show Tristate;
 
 import 'package:deskilo/app/me_dates_wiring.dart';
 import 'package:deskilo/core/calendar/class_role.dart';
@@ -12,10 +13,10 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/me/data/supabase_me_calendar_repository.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
-import 'package:deskilo/features/me/domain/me_calendar_feed.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_screen.dart';
 import 'package:deskilo/features/me/providers/me_calendar_providers.dart';
 import 'package:deskilo/features/projects/domain/project.dart';
@@ -28,6 +29,7 @@ import 'package:http/http.dart' show Response;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/demo_classes.dart';
 import '../../helpers/pump_app.dart';
 
@@ -98,8 +100,8 @@ class _Calendar implements MeCalendarRepository {
 
 final _all = [_yoga, _kickOff, _posters, _retreat, _first, _sundayBefore];
 
-/// Shows the calendar in a window of [size]; answers the records opened, by kind and id.
-Future<List<String>> _pump(WidgetTester tester, Size size) async {
+/// Shows the calendar in a window of [size]; answers the records opened, by kind and id. A file saved lands in [saved].
+Future<List<String>> _pump(WidgetTester tester, Size size, {Map<String, Uint8List>? saved}) async {
   final opened = <String>[];
   await pumpApp(
     tester,
@@ -120,15 +122,18 @@ Future<List<String>> _pump(WidgetTester tester, Size size) async {
     overrides: [
       clockProvider.overrideWithValue(FixedClock(_now)),
       meCalendarRepositoryProvider.overrideWithValue(_Calendar(_all)),
+      fileDeliveryModeProvider.overrideWithValue(FileDeliveryMode.direct),
+      typedFileSaverProvider.overrideWithValue(({required bytes, required fileName}) async {
+        saved?[fileName] = bytes;
+        return SavedFile(fileName);
+      }),
     ],
   );
   await tester.pumpAndSettle();
   return opened;
 }
 
-Finder _row(MeCalendarItem i) => find.byKey(ValueKey('me-calendar-item-${i.key}'));
-Finder _deskChip(MeCalendarItem i) => find.byKey(ValueKey('me-calendar-desk-item-${i.key}'));
-Finder _words(Finder of, String words) => find.descendant(of: of, matching: find.textContaining(words));
+Finder _entry(MeCalendarItem i) => boardEntry(i.title);
 
 void main() {
   test('all-day items come first on their own day, page by page, and a day outside the period is left out', () async {
@@ -168,65 +173,70 @@ void main() {
     expect((items[2].allDay, items[2].role), (false, null), reason: 'an answer without the new keys is read too');
   });
 
-  test('the calendar file writes an all-day item as its own date', () {
-    final text = meCalendarFileText([_first, _kickOff], now: _now, titleOf: (i) => i.title, dayOf: (d) => d);
+  testWidgets('the calendar file writes an all-day item as its own date', (tester) async {
+    final saved = <String, Uint8List>{};
+    await _pump(tester, _phone, saved: saved);
+    await tester.tap(find.byKey(const ValueKey('me-calendar-download')));
+    await tester.pumpAndSettle();
+    final text = utf8.decode(saved.values.single);
     expect(text, contains('DTSTART;VALUE=DATE:20260513'));
     expect(text, contains('DTEND;VALUE=DATE:20260514'));
-    expect('VALUE=DATE'.allMatches(text).length, 2, reason: 'work at an hour keeps its hour');
+    expect('VALUE=DATE'.allMatches(text).length, 4, reason: 'two all day; work and classes at an hour keep their hour');
   });
 
-  testWidgets('on the phone the all-day items stand at the head of the day, and each says what it is', (tester) async {
+  testWidgets('on the phone the all-day items stand above the hours of the day, and each says what it is', (tester) async {
     await _pump(tester, _phone);
-    final tops = [for (final i in [_first, _posters, _kickOff, _yoga, _retreat]) tester.getTopLeft(_row(i)).dy];
+    final tops = [for (final i in [_kickOff, _yoga, _retreat]) tester.getTopLeft(_entry(i)).dy];
     expect(tops, [...tops]..sort());
-    expect(_words(_row(_posters), 'All day · Studio · Project'), findsOneWidget);
-    expect(_words(_row(_first), 'First day · Studio · Project'), findsOneWidget);
-    expect(_words(_row(_yoga), 'Class you teach'), findsOneWidget);
-    expect(_words(_row(_retreat), 'Class you organise'), findsOneWidget);
-    expect(_row(_sundayBefore), findsNothing);
+    for (final allDay in [_first, _posters]) {
+      expect(tester.getTopLeft(_entry(allDay)).dy, lessThan(tops.first));
+    }
+    expect(boardEntryWords(tester, 'Posters'), allOf(contains('All day'), contains('Studio, Project')));
+    expect(boardEntryWords(tester, 'Fair'), contains('First day, Studio, Project'));
+    expect(boardEntryWords(tester, 'Yoga'), contains('Loft, Class you teach'));
+    expect(boardEntryWords(tester, 'Retreat'), contains('Loft, Class you organise'));
+    expect(_entry(_sundayBefore), findsNothing);
   });
 
   for (final size in [_phone, _desk]) {
     testWidgets('the project chip leaves the projects, and no other chip does, at $size', (tester) async {
-      final row = size == _phone ? _row : _deskChip;
       await _pump(tester, size);
+      await tester.ensureVisible(find.byKey(const ValueKey('me-calendar-group-projects')));
       await tester.tap(find.byKey(const ValueKey('me-calendar-group-projects')));
       await tester.pumpAndSettle();
-      expect(row(_first), findsWidgets);
-      expect(row(_kickOff), findsWidgets);
-      expect(row(_yoga), findsNothing);
+      expect(_entry(_first), findsWidgets);
+      expect(_entry(_kickOff), findsWidgets);
+      expect(_entry(_yoga), findsNothing);
+      await tester.ensureVisible(find.byKey(const ValueKey('me-calendar-group-bookings')));
       await tester.tap(find.byKey(const ValueKey('me-calendar-group-bookings')));
       await tester.pumpAndSettle();
-      expect(row(_first), findsNothing);
-      expect(row(_yoga), findsWidgets);
+      expect(_entry(_first), findsNothing);
+      expect(_entry(_yoga), findsWidgets);
     });
 
     testWidgets('an all-day item is read out with its day and opens its project, at $size', (tester) async {
       final opened = await _pump(tester, size);
-      expect(find.bySemanticsLabel(RegExp(r'May 13.*First day, Fair, Project, Studio')), findsWidgets);
-      if (size == _phone) {
-        await tester.tap(_row(_first));
-      } else {
-        await tester.tap(_deskChip(_first).first);
-        await tester.pumpAndSettle();
-        expect(find.textContaining('· First day'), findsOneWidget, reason: 'the pane says the day, not an hour');
-        await tester.tap(find.byKey(const ValueKey('me-calendar-date-open')));
-      }
+      expect(boardEntryWords(tester, 'Fair'), matches(RegExp('May 13.*First day, Studio, Project')));
+      await tester.tap(_entry(_first).first);
+      await tester.pumpAndSettle();
+      expect(find.textContaining(', First day'), findsOneWidget, reason: 'the details say the day, not an hour');
+      await tester.tap(find.byKey(const ValueKey('me-calendar-peek-open')));
       await tester.pumpAndSettle();
       expect(opened, ['project p-1 in ws-1']);
     });
   }
 
-  testWidgets('the keyboard reaches an all-day item on the desk and picks it', (tester) async {
+  testWidgets('the keyboard reaches an all-day item on the desk and opens it', (tester) async {
     await _pump(tester, _desk);
-    final chip = _deskChip(_first).first;
-    for (var n = 0; n < 60 && !Focus.of(tester.element(find.descendant(of: chip, matching: find.byType(Row)).first)).hasPrimaryFocus; n++) {
+    // one stop of Tab for what stands above the hours: it begins at the first of its entries
+    for (var n = 0; n < 40 && tester.getSemantics(_entry(_first).first).flagsCollection.isFocused != Tristate.isTrue; n++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
     }
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
-    expect(find.byKey(ValueKey('me-calendar-date-pane-${_first.key}')), findsOneWidget);
+    final details = find.byKey(const ValueKey('me-calendar-peek'));
+    expect(find.descendant(of: details, matching: find.text('Fair')), findsOneWidget);
   });
 
   test('a project book gives its work and its two days, by title, and an open-ended one its first day', () {
