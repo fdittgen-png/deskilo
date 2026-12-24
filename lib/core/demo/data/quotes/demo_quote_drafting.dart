@@ -61,6 +61,7 @@ class DemoQuoteDrafting {
       stored: rev.lines,
       document: _priced(workspaceId, q, on),
     );
+    final variantsOpen = await demoVariantsOpen(_b.linePrices, workspaceId, lines);
     rev
       ..issuedOn = on
       ..header = header
@@ -68,7 +69,8 @@ class DemoQuoteDrafting {
       ..buyerReference = input.buyerReference
       ..purchaseOrder = input.purchaseOrder
       ..notes = input.notes
-      ..lines = lines;
+      ..lines = lines
+      ..variantsOpen = variantsOpen;
     if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
     if (quoteId == null) {
       _b.of(workspaceId).add(q);
@@ -79,7 +81,7 @@ class DemoQuoteDrafting {
       quoteId: q.id,
       revision: rev.revision,
       version: rev.version,
-      missing: demoLinesMissing(rev.lines),
+      missing: demoLinesMissing(rev.lines, variantsOpen: rev.variantsOpen),
     );
   }
 
@@ -142,7 +144,7 @@ class DemoQuoteDrafting {
     if (rev.version != version) {
       throw const QuoteRefusal(QuoteRefusalKind.stale);
     }
-    final missing = demoLinesMissing(rev.lines);
+    final missing = demoLinesMissing(rev.lines, variantsOpen: rev.variantsOpen);
     if (missing.isNotEmpty) throw QuoteRefusal(QuoteRefusalKind.incomplete, missing: missing);
     // as the server: a configured price that moved since the draft was saved is seen before it is offered
     final moved = await demoPricesMoved(_b.linePrices, rev.lines, document: _priced(workspaceId, q, rev.issuedOn));

@@ -495,12 +495,14 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       stored: rev.lines,
       document: _priced(workspaceId, o, rev, on: on, currency: input.header?.currency, discount: discount),
     );
+    final variantsOpen = await demoVariantsOpen(linePrices, workspaceId, priced);
     rev
       ..orderedOn = on
       ..requestedOn = wanted
       ..buyerReference = input.buyerReference
       ..notes = input.notes
       ..lines = priced
+      ..variantsOpen = variantsOpen
       // as the server: a line keeps the quote line it came from by its identity
       ..keepOrigins();
     if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
@@ -514,7 +516,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     } else {
       rev.version++;
     }
-    final missing = demoLinesMissing(rev.lines);
+    final missing = demoLinesMissing(rev.lines, variantsOpen: rev.variantsOpen);
     return OrderSaved(orderId: o.id, revision: rev.revision, version: rev.version, missing: missing);
   }
 
@@ -583,7 +585,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       throw const OrderRefusal(OrderRefusalKind.state);
     }
     if (rev.version != version) throw const OrderRefusal(OrderRefusalKind.stale);
-    final missing = demoLinesMissing(rev.lines);
+    final missing = demoLinesMissing(rev.lines, variantsOpen: rev.variantsOpen);
     if (missing.isNotEmpty) throw OrderRefusal(OrderRefusalKind.incomplete, missing: missing);
     // as the server: a configured price that moved since the draft was saved is seen before it is binding
     final discount = demoOrderDiscount(o, rev.header, most: discountMost());

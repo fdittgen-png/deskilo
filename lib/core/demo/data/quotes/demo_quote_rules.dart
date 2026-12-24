@@ -56,7 +56,7 @@ CustomerQuote demoQuoteView(
           'payment_term_profile_id': r.termsProfileId,
           'header': r.header.toWire(),
           'tax_place_warning': demoTaxPlaceWarning(r.header.toWire(), r.lines),
-          'missing': r.sent ? const <String>[] : demoLinesMissing(r.lines),
+          'missing': r.sent ? const <String>[] : demoLinesMissing(r.lines, variantsOpen: r.variantsOpen),
           'line_prices': demoLinePricesJson(r.lines),
           'line_addresses': demoLineAddressesJson(r.lines),
         },
@@ -95,14 +95,16 @@ List<StandaloneLine> demoQuoteLinesDated(List<StandaloneLine> lines, QuoteHeader
   return dated;
 }
 
-/// The parts [lines] of a draft lack, by the server's names; `lines` when there is none.
-List<String> demoLinesMissing(List<StandaloneLine> lines) => [
+/// The parts [lines] of a draft lack, by the server's names; `lines` when there is none. [variantsOpen] are the identities
+/// of the lines whose variant is still to be chosen.
+List<String> demoLinesMissing(List<StandaloneLine> lines, {required Set<String> variantsOpen}) => [
   if (lines.isEmpty) 'lines',
   for (final (i, l) in lines.indexed) ...[
     if (l.description.isEmpty) 'line_${i + 1}_description',
     if (l.quantity.isEmpty) 'line_${i + 1}_quantity',
     if (l.unitPrice.isEmpty) 'line_${i + 1}_unit_price',
     if (l.supply == 'goods' && l.itemId == null) 'line_${i + 1}_item',
+    if (l.variantId == null && variantsOpen.contains(l.lineId)) 'line_${i + 1}_variant',
     if (l.unitCode.isEmpty) 'line_${i + 1}_unit',
   ],
 ];

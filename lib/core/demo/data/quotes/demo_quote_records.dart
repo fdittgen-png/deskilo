@@ -41,6 +41,9 @@ class DemoQuoteRevision {
   DateTime issuedOn;
   DateTime validUntil;
   List<StandaloneLine> lines;
+
+  /// The identities of the lines whose variant was still to be chosen when the draft was last saved.
+  Set<String> variantsOpen = const {};
   String notes;
   String buyerReference = '';
   String purchaseOrder = '';

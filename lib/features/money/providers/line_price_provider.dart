@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Where the editors of a quote and an order ask for a line's configured price.
+// Where the editors of a quote, an order and an invoice ask for a line's configured price: always the server, which
+// knows what is agreed with the customer.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/trace/trace_logger.dart';
