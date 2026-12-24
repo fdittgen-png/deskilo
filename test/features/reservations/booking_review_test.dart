@@ -27,6 +27,12 @@ class _CountedReads extends FakeReservationRepository {
   }
 }
 
+/// Taps the free seat of the plan, which opens the booking sheet for it.
+Future<void> _openSheet(WidgetTester tester) async {
+  await tester.tapAt(seatCenter(tester));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   // #3066 — the invariant: the Reserve button stays inside the screen, with
   // the rating collapsed, on a desktop window and on a phone.
@@ -34,8 +40,7 @@ void main() {
     testWidgets('the confirm button is visible at ${size.width.toInt()}x'
         '${size.height.toInt()}', (tester) async {
       await pumpHub(tester, size: size);
-      await tester.tapAt(seatCenter(tester));
-      await tester.pumpAndSettle();
+      await _openSheet(tester);
       final confirm = find.byKey(const ValueKey('booking-confirm'));
       expect(confirm, findsOneWidget);
       expect(tester.getRect(confirm).bottom, lessThanOrEqualTo(size.height));
@@ -90,8 +95,7 @@ void main() {
           ));
       },
     );
-    await tester.tapAt(seatCenter(tester));
-    await tester.pumpAndSettle();
+    await _openSheet(tester);
     final member = find.byKey(const ValueKey('booking-for-member'));
     await tester.ensureVisible(member);
     await tester.tap(member);
@@ -134,16 +138,14 @@ void main() {
     final repo = _CountedReads();
     await pumpHub(tester, repo: repo, money: month(included: 46, used: 12));
     final read = repo.reads;
-    await tester.tapAt(seatCenter(tester));
-    await tester.pumpAndSettle();
+    await _openSheet(tester);
     expect(find.text('Within the plan: 13 of 46 half-days used'), findsOneWidget);
     expect(repo.reads, read);
   });
 
   testWidgets('From moved to 18:00 keeps the hour that was chosen', (tester) async {
     await pumpHub(tester, size: const Size(390, 1600), granularity: BookingGranularity.flexible);
-    await tester.tapAt(seatCenter(tester));
-    await tester.pumpAndSettle();
+    await _openSheet(tester);
     BookingTimeTile tile(String which) => tester.widget(find.byKey(ValueKey('booking-$which-tile')));
     Future<void> pick(String which, int hour) async {
       tile(which).onPicked(TimeOfDay(hour: hour, minute: 0));
@@ -160,8 +162,7 @@ void main() {
     'real seat entry names its context before feedback and keeps confirm visible',
     (tester) async {
       await pumpHub(tester, size: const Size(360, 640), money: month(included: 46, used: 12));
-      await tester.tapAt(seatCenter(tester));
-      await tester.pumpAndSettle();
+      await _openSheet(tester);
       final resource = find.byKey(const ValueKey('booking-review-resource'));
       final text = tester.widget<Text>(resource).data!;
       expect(text, contains('Ground floor'));
