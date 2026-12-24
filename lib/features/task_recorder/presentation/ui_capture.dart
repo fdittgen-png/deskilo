@@ -1,428 +1,132 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2142 — the generic layer's capture: what the person does on ANY
-// screen, read passively and only while a recording is live.
-//
-//   * a tap: the innermost control that handles taps under the pointer,
-//     named by its nearest string key from the generated vocabulary (or
-//     the key's pattern), labelled by the first of the app's OWN words it
-//     shows; never coordinates, never text that is not an app message;
-//   * a field left: the text field that lost focus, named the same way,
-//     labelled by its decoration; its value is never read;
-//   * a guarded command: an attempt before runGuarded's action and its
-//     real result after (core/trace/guarded.dart, through core/observe/);
-//   * a window (dialog, sheet, menu) pushed or popped on the root
-//     navigator.
-//
-// A screen's own seam wins: a tap whose handler recorded a step itself,
-// and a command a seam already attempted, are not noted twice. On a
-// protected screen nothing is noted (its one excluded marker stands),
-// and the recorder's own controls are never noted. Every call is
-// guarded: the capture can fail, the app never does.
-//
-// A running guide hears the same resolved names (the observer's
-// followers), recording or not: the guide follows what this layer already
-// understands, and writes nothing anywhere.
-import 'dart:async';
-
-import 'package:deskilo_task_guide_ui/ui_tree.dart';
-import 'package:deskilo_task_recording/step_values.dart';
-import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+// The capture of this app: what a person does on any screen, noted while a
+// recording is live or a guide is followed. How it is read off the screen is
+// in the package deskilo_task_guide_ui (ControlCapture); here it is told what
+// this app calls things, and it hears of commands and windows through the
+// app's one observer.
+import 'package:deskilo_task_guide_ui/capture_ports.dart';
+import 'package:deskilo_task_guide_ui/control_capture.dart';
 
 import '../../../core/observe/command_outcome.dart';
 import '../../../core/observe/task_observer.dart';
-import '../../../core/trace/trace_logger.dart';
-import '../../../core/ui/kit/page_title.dart';
-import '../../../l10n/app_localizations.dart';
 import '../application/app_recorder.dart';
 import '../domain/action_registry.dart';
 import '../domain/safe_payload.dart' show meTabField;
-import 'guided_command.dart';
-import 'toggle_capture.dart';
-import 'ui_capture/guide_listener.dart';
-import 'ui_capture/typed_text.dart';
+import 'ui_capture/app_control_words.dart';
 import 'ui_capture/ui_key_names.dart';
-import 'ui_label_words.dart';
-export 'ui_capture_observer.dart' show RecorderWindowObserver;
 
 /// The live capture, while the recorder's indicator is mounted.
 class UiCapture with TaskListener {
-  UiCapture({required this.controller, required this.protectedNow});
+  /// A capture for the recorder [controller] answers with, silent while
+  /// [protectedNow].
+  UiCapture({
+    required RecorderController Function() controller,
+    required bool Function() protectedNow,
+  }) {
+    controls = ControlCapture(
+      controller: controller,
+      follower: _followerNow,
+      protectedNow: protectedNow,
+      actions: _actions,
+      names: uiControlNames,
+      words: words,
+      log: const RecorderTaskLog(),
+    );
+  }
 
-  /// The text typed on the pages of the app and not saved yet.
-  final TypedText typedText = TypedText();
-
-  /// Tells a running guide of controls and fields, in its own way.
-  late final GuideListener guideListener = GuideListener(
-    protectedNow: protectedNow,
+  /// What the app's registry calls each thing a person can do anywhere.
+  static const _actions = CaptureActions(
+    openScreen: RecorderActions.uiOpenScreen,
+    tap: RecorderActions.uiTap,
+    commitField: RecorderActions.uiCommitField,
+    command: RecorderActions.uiCommand,
+    openWindow: RecorderActions.uiOpenWindow,
+    closeWindow: RecorderActions.uiCloseWindow,
   );
 
-  /// The recorder, read when something happens (never kept warm).
-  final RecorderController Function() controller;
+  /// The app's words in the language of the person.
+  final AppControlWords words = AppControlWords();
 
-  /// Whether the screen on top is protected or the recorder's own.
-  final bool Function() protectedNow;
+  /// What reads the controls, and is told of each pointer.
+  late final ControlCapture controls;
 
   /// Ends the listening that [attach] began.
   void Function()? _stopListening;
 
-  AppLocalizations? _l10n;
-  Map<String, String>? _labelIndex;
-  final Map<int, (Offset, Duration, String?)> _downs = {};
-  FocusNode? _focused;
-  String? _focusedPage;
+  /// A key as the recorder may name it: listed, its pattern, or a gap.
+  static String nameOfKey(String? key) => nameOfUiKey(key);
 
-  bool get _recording => controller().state == RecorderState.recording;
-
-  /// Who follows each control and page now: the running guide.
-  static TaskAudience? get _guide => taskObserver.followers;
-
-  bool get _listening => _guide != null || _recording;
-
-  /// The language labels are matched in; the index is rebuilt on change.
-  AppLocalizations? get localizations => _l10n;
-
-  set localizations(AppLocalizations l10n) {
-    if (identical(l10n, _l10n)) return;
-    _l10n = l10n;
-    _labelIndex = null;
+  /// Who follows each control and page now, as the capture tells them.
+  static ControlFollower? _followerNow() {
+    final followers = taskObserver.followers;
+    return followers == null ? null : _ObservedFollower(followers);
   }
-
-  @override
-  bool get holdsUnsavedText => typedText.unsaved;
 
   /// Starts noting.
   void attach() {
     _stopListening = taskObserver.listen(this);
-    FocusManager.instance.addListener(_onFocus);
-    // The app is only just being built around this: look after the frame.
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => typedText.focused(FocusManager.instance.primaryFocus),
-    );
-    guideListener.attach();
+    controls.attach();
   }
 
   /// Stops noting.
   void detach() {
     _stopListening?.call();
     _stopListening = null;
-    FocusManager.instance.removeListener(_onFocus);
-    guideListener.detach();
+    controls.detach();
   }
 
-  // ── names ───────────────────────────────────────────────────────────
-
-  /// The app message [text] is, by key; null for anything else.
-  String? labelKeyOf(String? text) {
-    final l10n = _l10n;
-    if (text == null || l10n == null || !uiLabelsLoaded) return null;
-    final index = _labelIndex ??= () {
-      final out = <String, String>{};
-      for (final key in uiLabelKeys) {
-        final words = uiLabel(l10n, key);
-        if (words != null && words.trim().isNotEmpty) {
-          out.putIfAbsent(words.trim(), () => key);
-        }
-      }
-      return out;
-    }();
-    return index[text.trim()];
-  }
-
-  /// A key as the recorder may name it: listed, its pattern, or a gap.
-  static String nameOfKey(String? key) => nameOfUiKey(key);
-
-  // ── taps ────────────────────────────────────────────────────────────
-
-  void onPointerDown(PointerDownEvent e) => _downs[e.pointer] = (
-    e.position,
-    e.timeStamp,
-    _recording ? controller().currentPage : null,
+  /// A screen was opened: its route [pattern], and which tab of Me it is.
+  void screenOpened(String pattern, {String? meTab}) => controls.screenOpened(
+    pattern,
+    page: pattern == '/me' && meTab != null ? '/me?tab=$meTab' : null,
+    payload: {meTabField: ?meTab},
   );
 
-  void onPointerCancel(PointerCancelEvent e) => _downs.remove(e.pointer);
-
-  void onPointerUp(PointerUpEvent e) {
-    final down = _downs.remove(e.pointer);
-    if (down == null) return;
-    try {
-      if ((e.position - down.$1).distance > kTouchSlop ||
-          e.timeStamp - down.$2 > kLongPressTimeout ||
-          !_listening ||
-          protectedNow()) {
-        return;
-      }
-      final hit = HitTestResult();
-      WidgetsBinding.instance.hitTestInView(hit, e.position, e.viewId);
-      guideListener.onPointer(hit);
-      if (!_recording) return;
-      final tap = _resolveTap(hit);
-      if (tap == null) return;
-      final c = controller();
-      final before = c.status.stepCount;
-      // After the tap's own handlers ran: a seam that noted the tap
-      // itself wins, and nothing is noted twice.
-      scheduleMicrotask(() {
-        if (c.status.stepCount != before) return;
-        final toggle = c.capturesValues ? tap.element : null;
-        if (toggle == null || toggleStateOf(toggle) == null) {
-          c.record(
-            RecorderActions.uiTap,
-            target: tap.target,
-            page: down.$3,
-            payload: {'label': ?tap.label},
-          );
-          return;
-        }
-        // A switch, a checkbox or a chip: its new state is known once the
-        // frame that applies the tap has been built.
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          try {
-            if (c.status.stepCount != before) return;
-            final on = toggle.mounted ? toggleStateOf(toggle) : null;
-            c.record(
-              RecorderActions.uiTap,
-              target: tap.target,
-              page: down.$3,
-              payload: {'label': ?tap.label},
-              values: on == null
-                  ? StepValues.none
-                  : StepValues.of({'checked': on}),
-            );
-          } on Object catch (err, st) {
-            TraceLogger.instance.warn(
-              'recorder',
-              'tap not noted',
-              stackTrace: st,
-            );
-          }
-        });
-      });
-    } on Object catch (err, st) {
-      TraceLogger.instance.warn('recorder', 'tap not noted', stackTrace: st);
-    }
-  }
-
-  /// The control a recording notes for the pointer over [result].
-  ({String target, String? label, Element? element})? _resolveTap(
-    HitTestResult result,
-  ) {
-    // A switch, a checkbox or a chip has no tap detector of its own that
-    // this finds; while a recording captures values their tap is noted too,
-    // because their new state is exactly such a value.
-    final element =
-        tappedElement(result) ??
-        (controller().capturesValues
-            ? toggleElementAt(result)
-            : null);
-    if (element == null) return null;
-    final keyed = keyedAncestor(element);
-    final key = keyed?.key;
-    if (isRecorderControlKey(key)) return null;
-    return (
-      target: nameOfKey(key),
-      label: _labelWithin(keyed?.element ?? element) ?? _labelAbove(element),
-      element: element,
-    );
-  }
-
-  /// The first app message shown inside [root].
-  String? _labelWithin(Element root) {
-    String? label;
-    var seen = 0;
-    walkElements((e) {
-      label ??= labelKeyOf(textOfWidget(e.widget));
-      return label == null && ++seen < 400;
-    }, from: root);
-    return label;
-  }
-
-  /// A tooltip or semantics label just above [from] (an icon button's).
-  String? _labelAbove(Element from) {
-    String? label;
-    var steps = 0;
-    from.visitAncestorElements((e) {
-      label = labelKeyOf(textOfWidget(e.widget));
-      return label == null && ++steps < 12;
-    });
-    return label;
-  }
-
-  // ── fields ──────────────────────────────────────────────────────────
-
-  void _onFocus() {
-    try {
-      final left = _focused;
-      final page = _focusedPage;
-      _focusedPage = _recording ? controller().currentPage : null;
-      _focused = FocusManager.instance.primaryFocus;
-      typedText.focused(_focused);
-      final context = left?.context;
-      if (identical(left, _focused) || context == null || !context.mounted) {
-        return;
-      }
-      if (!_listening || protectedNow()) return;
-      final field = context.findAncestorWidgetOfExactType<EditableText>();
-      if (field == null) return;
-      final element = context as Element;
-      if (left != null) guideListener.onFieldLeft(left, element);
-      if (!_recording) return;
-      final keyed = keyedAncestor(element, control: false);
-      if (isRecorderControlKey(keyed?.key)) return;
-      final decoration = context
-          .findAncestorWidgetOfExactType<TextField>()
-          ?.decoration;
-      final label =
-          labelKeyOf(decoration?.labelText) ?? labelKeyOf(decoration?.hintText);
-      final c = controller();
-      // What was typed — only when the person started this recording to
-      // capture values, and never for a field that hides what is typed or
-      // that holds a secret, a payment or a personal contact (step_values).
-      var values = StepValues.none;
-      if (c.capturesValues) {
-        final key = keyed?.key;
-        values = StepValues.of({
-          'value': valueOfField(
-            field.controller.text,
-            obscure: field.obscureText,
-            hints: field.autofillHints ?? const [],
-            numeric: field.keyboardType.index == TextInputType.number.index,
-            key: key,
-            label: decoration?.labelText ?? decoration?.hintText,
-          ),
-        });
-      }
-      c.record(
-        RecorderActions.uiCommitField,
-        target: nameOfKey(keyed?.key),
-        page: page,
-        payload: {'label': ?label},
-        values: values,
-      );
-    } on Object catch (err, st) {
-      TraceLogger.instance.warn('recorder', 'field not noted', stackTrace: st);
-    }
-  }
-
-  // ── screens and windows ─────────────────────────────────────────────
-
-  /// A screen was opened: its route pattern and, after the frame that
-  /// shows it, the app message its bar carries.
-  void screenOpened(String pattern, {String? meTab}) {
-    if (!_listening) return;
-    _guide?.step(RecorderActions.uiOpenScreen, target: pattern);
-    if (!_recording) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      try {
-        controller().record(
-          RecorderActions.uiOpenScreen,
-          target: pattern,
-          page: pattern == '/me' && meTab != null ? '/me?tab=$meTab' : null,
-          payload: {'label': ?_visibleTitle(), meTabField: ?meTab},
-        );
-      } on Object catch (err, st) {
-        TraceLogger.instance.warn(
-          'recorder',
-          'screen not noted',
-          stackTrace: st,
-        );
-      }
-    });
-  }
-
-  String? _visibleTitle() {
-    String? label;
-    var seen = 0;
-    walkElements((e) {
-      final w = e.widget;
-      if (w is AppBar && w.title != null) {
-        final route = ModalRoute.of(e);
-        if (route == null || route.isCurrent) {
-          label ??= labelKeyOf(pageNameOf(w.title));
-        }
-      }
-      return label == null && ++seen < 20000;
-    }, skip: (w) => w is TickerMode && !w.enabled);
-    return label;
-  }
+  @override
+  bool get holdsUnsavedText => controls.typedText.unsaved;
 
   @override
-  void windowChanged({required bool opened}) {
-    try {
-      if (!_listening || protectedNow()) return;
-      final action = opened
-          ? RecorderActions.uiOpenWindow
-          : RecorderActions.uiCloseWindow;
-      _guide?.step(action);
-      if (!_recording) return;
-      controller().record(action);
-    } on Object catch (err, st) {
-      TraceLogger.instance.warn('recorder', 'window not noted', stackTrace: st);
-    }
-  }
-
-  // ── guarded commands ────────────────────────────────────────────────
+  void windowChanged({required bool opened}) =>
+      controls.windowChanged(opened: opened);
 
   @override
-  Object? started(String domain, String message) {
-    try {
-      final target = uiCommandMessages.contains(message) ? message : null;
-      // #1867 — a guide hears the attempt and, later, its real result.
-      final guide = protectedNow() ? null : _guide;
-      final told = guide?.attempt(RecorderActions.uiCommand, target: target);
-      final c = controller();
-      final OperationToken? token =
-          c.state != RecorderState.recording ||
-              protectedNow() ||
-              c.awaitingOutcome
-          ? null
-          : c.attempt(RecorderActions.uiCommand, target: target);
-      if (guide == null) return token;
-      return GuidedCommand(told, token);
-    } on Object catch (err, st) {
-      TraceLogger.instance.warn(
-        'recorder',
-        'command not noted',
-        stackTrace: st,
-      );
-      return null;
-    }
-  }
+  Object? started(String domain, String message) => controls.commandStarted(
+    uiCommandMessages.contains(message) ? message : null,
+  );
 
   @override
   void ended(Object token, {Object? error, bool pending = false}) {
-    try {
-      if (error == null) typedText.saved();
-      final OperationToken? recorded;
-      TaskAttempt? told;
-      switch (token) {
-        case GuidedCommand(told: final attempt, token: final t):
-          told = attempt;
-          recorded = t;
-        case OperationToken():
-          recorded = token;
-        default:
-          return;
-      }
-      final ({String outcome, Map<String, Object?> payload}) o;
-      if (pending) {
-        o = (outcome: RecorderOutcomes.commandPending, payload: const {});
-      } else if (error != null) {
-        o = errorObservation(
-          error,
-          refused: RecorderOutcomes.commandRefused,
-          unknown: RecorderOutcomes.commandUnknown,
-        );
-      } else {
-        o = (outcome: RecorderOutcomes.commandDone, payload: const {});
-      }
-      told?.resolve(o.outcome);
-      if (recorded != null) {
-        controller().outcome(recorded, o.outcome, payload: o.payload);
-      }
-    } on Object catch (err, st) {
-      TraceLogger.instance.warn('recorder', 'result not noted', stackTrace: st);
+    if (error == null) controls.typedText.saved();
+    final Observation came;
+    if (pending) {
+      came = (outcome: RecorderOutcomes.commandPending, payload: const {});
+    } else if (error != null) {
+      came = errorObservation(
+        error,
+        refused: RecorderOutcomes.commandRefused,
+        unknown: RecorderOutcomes.commandUnknown,
+      );
+    } else {
+      came = (outcome: RecorderOutcomes.commandDone, payload: const {});
     }
+    controls.commandEnded(token, came.outcome, payload: came.payload);
   }
+}
+
+/// Passes what the capture tells on to those who follow through the app's
+/// observer.
+class _ObservedFollower implements ControlFollower {
+  /// Speaks to [_audience], who followed when the control was used.
+  const _ObservedFollower(this._audience);
+
+  final TaskAudience _audience;
+
+  @override
+  void step(String action, {String? target}) =>
+      _audience.step(action, target: target);
+
+  @override
+  void Function(String outcome)? attempt(String action, {String? target}) =>
+      _audience.attempt(action, target: target)?.resolve;
 }

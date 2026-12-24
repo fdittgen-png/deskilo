@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/standalone_invoice.dart' show DocumentTerms;
 import '../standalone/document_composer.dart' show CommercialDocumentDraft;
+import '../standalone/line_asks.dart';
 import '../standalone/numbered_lines.dart';
 
 /// What the editor holds: the fields of the working draft, the quote and draft
@@ -81,6 +82,7 @@ class QuoteEditorForm extends ChangeNotifier {
     doc.replaceLines(draft.lines);
     // #4996 -- the lines read in the order of their numbers; a line without one is numbered
     if (doc.numberStep case final step?) doc.startNumbering(step);
+    doc.takeMissing(draft.missing, draft.lines);
   }
 
   /// The draft as the server takes it; [namesTerms] while the business keeps payment-term profiles (#4712).

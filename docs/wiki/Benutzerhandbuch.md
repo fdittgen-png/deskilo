@@ -416,6 +416,25 @@ Auf einem großen Bildschirm (ein Tablet quer oder ein Computer) stehen die Unte
 
 **Siehe auch:** [Ihre Spaces ordnen](#ihre-spaces-ordnen)
 
+<!-- anchor: user.sessions.absences -->
+### Abwesenheit
+
+**Zielgruppe:** Mitglied
+
+**Schritte**
+
+1. Öffnen Sie in **Ich** den **Kalender** und tippen Sie oben auf **Abwesenheit**. Wer Kurse gibt, findet dasselbe in der Woche der Anwesenheitsseite.
+2. Tippen Sie auf **Abwesenheit anfragen**, wählen Sie die Tage oder den Vormittag oder Nachmittag eines Tages und einen Grund. Senden Sie die Anfrage.
+3. Wenn Sie jetzt nicht kommen können, tippen Sie auf **Melden, dass ich ab jetzt fehle**. Das gilt sofort und hat kein Ende, bis Sie auf **Ich bin zurück** tippen.
+4. Lesen Sie, wo jede Anfrage steht. **Länger wegbleiben** fragt weitere Tage an, **Zurückziehen** nimmt zurück, was noch nicht begonnen hat.
+
+**Gut zu wissen**
+
+- Eine Anfrage, die niemand beantwortet hat, ist nicht genehmigt. Die Seite sagt das.
+- Den Grund lesen nur Sie und wer entscheidet. Alle anderen, die planen, sehen das Wort „abwesend“.
+- Eine Abwesenheit ändert von selbst keinen Kurs. Wer plant, findet die Termine ohne Lehrkraft unter **Was Sie erledigen müssen** und öffnet dort die Liste.
+- Wer entscheidet, wird bei den Freigaben unter **Abwesenheit eines Mitglieds** festgelegt.
+
 <!-- anchor: user.sessions.my-fees -->
 ### Meine Honorare
 
@@ -2292,22 +2311,31 @@ Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, 
 **Siehe auch:** [Öffentliches Profil](#ein-öffentliches-profil-veröffentlichen) · [Wer meine Daten sehen kann](#datenschutz-wer-meine-daten-sehen-kann)
 
 <!-- anchor: user.privacy.business-sees -->
-### Was ein Betrieb sieht, dem Sie beitreten
+### Sehen, welche Betriebe mich kennen
 
 **Zielgruppe:** Alle
 
-Sie möchten wissen, was ein Betrieb über Sie erfährt, wenn Sie den Beitritt anfragen, und sobald Sie Mitglied sind.
+Sie möchten wissen, welche Betriebe Sie kennen, in welcher Eigenschaft und seit wann, und welche Teile Ihres Profils sie erreichen.
 
 **Schritte**
 
 1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me) und scrollen Sie zu **Datenschutz**.
-2. Tippen Sie auf **Was ein Betrieb sieht, dem Sie beitreten**.
+2. Gehen Sie zu **Betriebe, die mich kennen**. Jeder Betrieb steht dort einmal, mit dem, was Sie für ihn sind: **Mitglied**, **Beitritt angefragt**, **Fachkraft**, **Zugang zu Rechnungen** oder **Gast in einem Kurs**.
+3. Tippen Sie auf einen Betrieb. **Woher er Sie kennt** nennt die Tage jeder Eigenschaft, **Was ihn aus Ihrem Profil erreicht** die Teile, die er lesen kann.
+4. Beenden Sie, was Sie beenden können: **Diesen Ort verlassen** bei einer Mitgliedschaft, **Diesen Zugang beenden** bei einem Zugang zu Rechnungen, **Herausnehmen** bei einem Teil, für den Sie den Betrieb gewählt haben. Die Frage nennt Ihre dort gebuchten Plätze und die offenen Rechnungen oder sagt, dass sie nicht bekannt sind. Bestätigen Sie.
 
 **Gut zu wissen**
 
+- Was beendet ist, bleibt in der Liste, mit dem Tag, an dem es endete. Hat der Betrieb keinen Tag festgehalten, sagt die Liste das.
+- Die Teile folgen Ihrer Wahl unter **Wer mich sieht**: Ändern Sie etwas, ändert sich die Liste mit.
+- Die Liste gilt für diese Installation. Eine Buchung, die Sie als Gast ohne Anmeldung gemacht haben, steht nicht darin, und andere Installationen, die Sie verbunden haben, antworten für sich selbst.
 - Wenn Sie den Beitritt anfragen, sieht der Betrieb Ihren Namen und Ihr Foto. Ihre E-Mail-Adresse wird mit der Anfrage nicht gezeigt.
 - Als Mitglied sehen alle im Bereich Ihren Namen und Ihr Foto. Ihre WhatsApp-Nummer, Ihr Status und wann Sie zuletzt da waren folgen Ihrer Wahl unter **Wer mich sieht**.
 - Die Administratoren, die Ihnen Rechnungen stellen oder das Mitgliederverzeichnis führen, sehen, was sie zum Abrechnen brauchen: Name, Firma, Adresse, Telefon, E-Mail, USt-IdNr., rechtliche Kennung und bevorzugte Sprache. Ihren Geburtstag sehen, wenn Sie ihn angegeben haben, nur die, die das Mitgliederverzeichnis führen.
+- Wer etwas beendet, storniert keine Buchung und keine Rechnung. Es endet nur bei diesem Betrieb: Ihr Konto und die anderen Eigenschaften bleiben.
+- Einen Einsatz beendet der Betrieb, nicht Sie, und er beantwortet eine Beitrittsanfrage. Wem der Betrieb gehört, der übergibt ihn, bevor er geht.
+- Drei Dinge sind getrennt: Ein Zugang, den Sie hier beenden, endet sofort. Eine Anfrage an einen Betrieb einer anderen Installation ist unterwegs, bis er antwortet. Und der Betrieb behält die Rechnungen und Unterlagen, die er aufbewahren muss.
+- Die Betriebe, zu denen Sie gehören, sehen Ihren Namen und Ihr Foto immer. Die Wahl bei **Name und Foto** gilt für alle anderen.
 
 **Siehe auch:** [Wählen, wer mich sieht](#wählen-wer-mich-sieht)
 
@@ -2961,11 +2989,44 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 - Kann sonst niemand entscheiden, tun Sie es: Auf der Schaltfläche steht **Genehmigen (nur Sie können das)**. Wer eingeladen, aber noch nicht beigetreten ist, ein pausiertes Mitglied und ein Mitglied ohne Anmeldung zählen nicht. Die Entscheidung bleibt auf der Seite der Rechnung unter **Entschieden von der einzigen Person, die es konnte** und in den Ereignissen. Sobald eine zweite Person entscheiden kann, wartet Ihre nächste Rechnung auf sie.
 - Auf einer Testseite, die nie echt war, genehmigt und bezahlt der Inhaber die eigene Rechnung allein, auch wenn jemand anderes es könnte. Die Seite sagt, wer auf der echten Seite entscheiden würde: siehe [Wofür ein Testspace da ist](#wofür-ein-testspace-da-ist).
 - **Sich selbst bis zu einem Betrag erlauben** auf einer wartenden Rechnung öffnet die Einstellung **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Darunter entscheiden Sie über eigene Rechnungen, Gutschriften und Erstattungen, wenn Sie das Recht haben. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen braucht immer eine andere Person, außer Sie sind die einzige.
+- Ein Wort sagt, wo die Rechnung steht, auf ihrer Seite und in der Liste: siehe [Wo eine Lieferantenrechnung steht](#wo-eine-lieferantenrechnung-steht).
 - Eine Rechnung, die mehr berechnet als die angenommene Ware, ist nach der Genehmigung **Gesperrt**. Berichtigt der Lieferant sie, tippen Sie auf ihrer Seite auf **Gutschrift erfassen**: siehe [Die Gutschrift eines Lieferanten erfassen](#die-gutschrift-eines-lieferanten-erfassen).
-- Jeder Beleg zeigt seine Genehmigung, seine Begleichung (**Unbezahlt**, **Teilweise beglichen**, **Beglichen**, **Nichts geschuldet**) und seinen Buchhaltungsstand getrennt.
 - Eine Rechnung zu erfassen braucht **Lieferantenrechnungen erfassen**. Über sie zu entscheiden braucht **Ausgaben genehmigen**.
 
 **Siehe auch:** [Was der Raum schuldet: Zu zahlen](#was-der-raum-schuldet-zu-zahlen) · [Lieferantensalden](#lieferantensalden)
+
+<!-- anchor: user.money.purchases.bill-state -->
+### Wo eine Lieferantenrechnung steht
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie möchten auf einen Blick sehen, worauf eine Lieferantenrechnung wartet, und den nächsten Schritt tun.
+
+**Schritte**
+
+1. Öffnen Sie [Einkauf](https://fdittgen-png.github.io/deskilo/#/money/purchases) und tippen Sie auf **Einkäufe**. Die Spalte **Stand** sagt, wo jede Rechnung steht; auf dem Telefon steht es auf der Karte der Rechnung.
+2. Tippen Sie auf die Rechnung. Die erste Zeile ihrer Seite nennt denselben Stand, darunter den nächsten Schritt.
+3. Tun Sie, was der Stand verlangt, wie in der Tabelle.
+
+| Stand | Was er bedeutet | Was zu tun ist |
+|---|---|---|
+| **Entwurf** | Die Rechnung ist noch nicht eingereicht. | Tippen Sie auf **Bearbeiten**, um sie zu korrigieren, dann auf **Zur Genehmigung einreichen**. |
+| **Wartet auf Genehmigung** | Eine andere Person entscheidet. Die Seite nennt, wer es kann. | Wer es kann, tippt auf **Genehmigen** oder **Ablehnen**. |
+| **Gesperrt** | Die Rechnung weicht von der angenommenen Ware ab, und nichts wird bezahlt, bis Sie entscheiden. | Tippen Sie auf die Schaltfläche, die mit **Freigeben und** beginnt, und nennen Sie den Grund: Danach ist der ganze Betrag geschuldet. Oder tippen Sie auf **Gutschrift erfassen**. |
+| **Zu zahlen** | Sie lesen, was noch offen ist und wann es fällig ist. | Tippen Sie auf **Zahlung erfassen**. |
+| **Bezahlt** | Nichts ist mehr offen. Sie lesen den Tag der letzten Zahlung. | Nichts. |
+| **Durch Gutschrift ausgeglichen** | Nichts ist mehr offen, und eine Gutschrift hat den Rest ausgeglichen. | Nichts. Was der Lieferant Ihnen noch schuldet, kann seine nächste Rechnung bezahlen. |
+
+**Wenn der Lieferant Ihnen Geld schuldet.** Eine Gutschrift kann mehr zurücknehmen, als von ihrer Rechnung noch offen war. Die nächste Rechnung dieses Lieferanten im Stand **Zu zahlen** sagt es dann, zum Beispiel „Atelier Plume schuldet Ihnen 97,59 €“. Tippen Sie auf **Für diese Rechnung verwenden**, prüfen Sie den Betrag und bestätigen Sie. Die Seite sagt, was von der Rechnung danach noch offen ist und was der Lieferant Ihnen noch schuldet.
+
+**Gut zu wissen**
+
+- Nichts wird ausgeglichen, bevor Sie bestätigen, und Sie können auch nur einen Teil des Guthabens verwenden. Von mehreren Guthaben wird das älteste zuerst angeboten, eines nach dem anderen. Ein Guthaben bezahlt Rechnungen in seiner eigenen Währung.
+- Eine teilweise bezahlte Rechnung bleibt **Zu zahlen** und sagt, was noch offen ist.
+- Ein versehentlich verwendetes Guthaben nehmen Sie wie eine Zahlung zurück, mit **Stornieren**.
+- Eine Rechnung freizugeben braucht **Ausgaben genehmigen**, eine Gutschrift zu erfassen **Lieferantenrechnungen erfassen**, und zu zahlen oder ein Guthaben zu verwenden **Zahlungen an Mitglieder erfassen**.
+
+**Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](#eine-lieferantenrechnung-von-der-erfassung-bis-zur-genehmigung) · [Was der Raum schuldet: Zu zahlen](#was-der-raum-schuldet-zu-zahlen)
 
 <!-- anchor: user.money.purchases.bill-form -->
 ### Eine Lieferantenrechnung ausfüllen
@@ -3116,7 +3177,7 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 - Erfassen Sie nur Geld, das tatsächlich gezahlt wurde. Die Zahlung wird von Ihnen gemeldet; die Bank bestätigt sie nicht.
 - Eine falsche Zahlung wird nie gelöscht. Tippen Sie auf **Stornieren** und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden.
 - Eine Verrechnung lässt Umsatz und Umsatzsteuer der Rechnung unverändert; nur ihre Zahlung wird erklärt.
-- Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auch für eine gesperrte oder bezahlte, und nimmt nie mehr zurück, als die Rechnung berechnet hat. Was über den offenen Betrag hinausgeht, schuldet der Lieferant Ihnen. Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung wird nicht daran gemessen.
+- Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auch für eine gesperrte oder bezahlte, und nimmt nie mehr zurück, als die Rechnung berechnet hat. Was über den offenen Betrag hinausgeht, schuldet der Lieferant Ihnen: siehe [Wo eine Lieferantenrechnung steht](#wo-eine-lieferantenrechnung-steht). Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung wird nicht daran gemessen.
 - In den Einstellungen des Raums bedeutet **Zahlungen, die eine zweite Person erfasst, ab (Währungseinheiten)**: Eine Zahlung ab diesem Betrag kann nicht von der Person erfasst werden, die die bezahlte Rechnung genehmigt hat. 0 schaltet die Regel aus. Kann nur die genehmigende Person Zahlungen erfassen, erfasst sie sie selbst, und das bleibt in den Ereignissen.
 - Eine Zahlung zu erfassen braucht **Zahlungen an Mitglieder erfassen**; eine Verrechnung braucht **Rechnungen ausstellen & Zahlungen zuordnen**.
 
@@ -3562,7 +3623,7 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 - Ein anderer Kunde oder ein anderes Leistungsdatum bringt den Preis, der dafür gilt. Ein eingetippter Preis bleibt, ebenso der Preis eines gespeicherten Entwurfs. Konnte ein Preis nicht gelesen werden, steht das unter dem Preis.
 - Der MwSt.-Satz zeigt immer seine Zahl und woher er kommt: vom Artikel, von der Leistung oder als üblicher Satz des Betriebs. Ein Betrieb ohne MwSt. sieht keinen Satz, nur den geltenden Grund.
 - Die Liste **Einheit** enthält die Einheiten Ihres Betriebs und dazu Stunde, Tag, Woche, Monat, Jahr und Pauschale. Eine neue Zeile beginnt mit Stück.
-- Der mit einem Kunden vereinbarte Preis wird gelesen, wenn der Betrieb Angebote oder Aufträge nutzt; sonst nimmt die Zeile den Listenpreis.
+- Der mit einem Kunden vereinbarte Preis gilt auch auf einer Rechnung, auch wenn der Betrieb weder Angebote noch Aufträge nutzt. Kann der Preis nicht gelesen werden, bleibt ein von Ihnen eingegebener Preis stehen, und die Position sagt **Der hinterlegte Preis konnte nicht gelesen werden. Versuchen Sie es erneut.**; kein anderer Preis tritt an seine Stelle.
 - Dasselbe Kundenfeld steht auf einem Angebot und auf einem Auftrag. Wer als **Kunde ohne Namen** aufgeführt ist, hat noch keinen Namen: Wählen Sie ihn, und sein Datensatz öffnet sich, damit Sie ihn eintragen können.
 - Die Rechnung hat keinen Abrechnungsmonat: Eine zweite, eigene Rechnung desselben Kunden im selben Monat ist eine eigene Rechnung, und die Monatsrechnung, falls vorhanden, bleibt unberührt.
 - Beträge und Steuer berechnet immer der Server, nie der Bildschirm; der Preis steht in der Währung des Betriebs.
@@ -3677,6 +3738,8 @@ Der Kunde kauft wieder ein und ist einverstanden, den Betrag einer Gutschrift f�
 
 Wählen Sie **Neues Angebot**, den Kunden, die Daten und fügen Sie die Positionen hinzu. **Entwurf speichern** behält ihn; **Senden** friert diese Revision ein, nimmt die nächste Referenz der Angebotsreihe und berechnet die Beträge aus Ihren eigenen Steuereinstellungen. Ein Entwurf zeigt keine Beträge: Sie entstehen erst beim Senden. Ein gesendetes Angebot ändert sich nie: **Ändern** erzeugt eine weitere Revision, **Angebot stornieren** zieht es zurück. Ein Angebot nach seinem Datum gilt als abgelaufen. Ein Angebot berechnet, bucht und bezahlt nichts; die Rechnung zu einem angenommenen kommt danach.
 
+**Ein Entwurf darf unfertig warten.** **Entwurf speichern** behält auch ein Angebot, in dessen Positionen noch ein Text, ein Artikel, eine Variante, eine Menge, ein Preis oder eine Einheit fehlt. Nichts wird für Sie eingesetzt: Ein Preis, den Sie weglassen, bleibt leer, er ist nicht 0, und ein Artikel, dessen Varianten eigene Preise haben, hat keinen Preis, bis Sie die Variante wählen. Anstelle der Summe steht dann **Summe, sobald jede Position einen Preis hat**. Die Seite nennt die erste Position, in der etwas fehlt, und sagt, was dort zu tun ist; **Zum Feld** führt Sie hin. **Senden** sendet nichts, solange etwas fehlt, weder im Editor noch auf der eigenen Seite des Angebots; dort öffnet **Zum Feld** den Editor an diesem Feld.
+
 Möchte der Kunde die Ware bis zu einem bestimmten Tag, setzen Sie **Gewünscht bis**. Dieser Tag gilt dann für jede Position: Jede zeigt ihn gesperrt an, bis Sie ihn leeren und den Positionen eigene Tage geben. Er darf nicht vor dem Datum des Angebots liegen. Ein Auftrag aus dem Angebot übernimmt den Tag, sofern er nicht schon vorbei ist.
 
 **Woher der Preis einer Position kommt.** Eine Position, die einen Artikel oder eine Leistung Ihres Katalogs verkauft, nimmt den hinterlegten Preis für den Kunden und das Datum des Dokuments und sagt unter der Position, woher er kommt. Ein mit diesem Kunden für den Artikel vereinbarter Preis geht vor (**Verhandelter Preis**). Sonst gilt der niedrigere Preis aus der heutigen Aktion (**Aktionspreis**), oder ohne Aktion dem **Listenpreis**, und dem Listenpreis abzüglich des mit dem Kunden vereinbarten Prozentsatzes (**Verhandelter Rabatt**). Der Listenpreis und gegebenenfalls der Prozentsatz stehen daneben. Tippen Sie auf die Herkunft des Preises, um den verwendeten Preis, den ersetzten Listenpreis und den ersten Tag der Vereinbarung mit dem Kunden zu sehen. Geben Sie einen anderen Preis ein, steht dort **Preis von Hand eingegeben**: Er bleibt, auch wenn Sie die Menge ändern, bis Sie **Hinterlegten Preis übernehmen** wählen. Sind **Preisverhandlungen** oder **Aktionen** ausgeschaltet, zählt dieser Teil nicht. Hat sich ein hinterlegter Preis seit dem Speichern des Entwurfs geändert, wird das Senden des Angebots mit beiden Preisen abgelehnt: Öffnen und speichern Sie den Entwurf, um die neuen zu übernehmen, prüfen Sie sie und senden Sie ihn dann.
@@ -3697,6 +3760,8 @@ Bei einem gesendeten Angebot öffnet **PDF teilen** das Angebot als Dokument: ei
 Öffnen Sie **Verkauf & Zahlungseingang** und dann **Kundenaufträge**. Hier halten Sie fest, was ein Rechnungskunde bestellt hat (per Telefon, per E-Mail oder an der Theke), bevor Sie liefern und in Rechnung stellen. Die Funktion ist aus, bis Sie sie unter **Funktionen** einschalten; sie braucht die Rechnungskunden.
 
 Wählen Sie **Neuer Auftrag**, den Kunden, **Bestellt am** und, wenn der Kunde einen Tag genannt hat, **Gewünscht bis**, die **Referenz des Kunden**, falls er eine angegeben hat, und die Positionen. **Entwurf speichern** behält ihn; **Auftrag bestätigen** friert diese Revision ein, nimmt die nächste Nummer der Auftragsreihe (zu Beginn ORD- und das Jahr) und berechnet die Beträge nach Ihren eigenen Steuereinstellungen. Ein Entwurf zeigt keine Beträge: Sie entstehen erst mit der Bestätigung. Die Preise seiner Positionen funktionieren wie bei [einem Angebot](#angebote), nach dem Kunden des Auftrags und **Bestellt am**, und werden beim Bestätigen ebenso geprüft; eine Position aus einem angenommenen Angebot behält den angebotenen Preis.
+
+Ein Auftrag darf unfertig warten wie ein Angebot: **Entwurf speichern** behält ihn, die Seite nennt, was fehlt, **Zum Feld** führt hin, und **Auftrag bestätigen** bestätigt nichts, bis jede Position vollständig ist.
 
 Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ändern** eine weitere Revision zum Bearbeiten und Bestätigen, **Entwurf verwerfen** gibt eine Revision auf, die Sie nicht mehr wollen (ein nie bestätigter Auftrag verschwindet mit ihr), und **Auftrag stornieren** zieht einen bestätigten Auftrag zurück, mit dem Grund, den Sie angeben. Ein bestätigter Auftrag wird nie gelöscht. Jede Position behält den Preis, zu dem sie bestätigt wurde, auch wenn Sie Menge, Tag oder Text ändern. Nur eine neue Position oder eine, deren Artikel, Variante oder Einheit Sie ändern, nimmt den hinterlegten Preis des Tages. Soll eine unveränderte Position den Preis des Tages erhalten, wählen Sie unter ihrem Preis **Hinterlegten Preis übernehmen**.
 

@@ -11,6 +11,7 @@ import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/ui/kit/search_field.dart';
+import 'kit/me_menu.dart';
 
 /// Search, sort and a new group, on one line.
 class MeSpacesToolbar extends StatelessWidget {
@@ -73,15 +74,15 @@ class MeSpacesSortMenu extends StatelessWidget {
       SpaceSort.rating => l10n.meSortRating,
       SpaceSort.alphabet => l10n.meSortAlphabet,
     };
-    return PopupMenuButton<SpaceSort>(
+    return MeMenuButton<SpaceSort>(
       key: const ValueKey('me-spaces-sort'),
+      title: l10n.meSortTooltip,
       tooltip: l10n.meSortTooltip,
-      icon: const Icon(Icons.sort),
-      style: IconButton.styleFrom(side: BorderSide.none),
+      icon: Icons.sort,
       onSelected: onSort,
-      itemBuilder: (_) => [
+      entries: [
         for (final s in SpaceSort.values)
-          CheckedPopupMenuItem(
+          MeMenuEntry(
             key: ValueKey('me-spaces-sort-${s.wire}'),
             value: s,
             checked: s == sort,
@@ -182,20 +183,20 @@ class MeGroupHeader extends StatelessWidget {
               child: Text(l10n.organisationOverviewTitle),
             ),
           if (own)
-            PopupMenuButton<_GroupAction>(
+            MeMenuButton<_GroupAction>(
               key: ValueKey('me-group-menu-$id'),
-              style: IconButton.styleFrom(side: BorderSide.none),
+              title: title,
               onSelected: (v) => switch (v) {
                 _GroupAction.rename => onRename(),
                 _GroupAction.delete => onDelete(),
               },
-              itemBuilder: (_) => [
-                PopupMenuItem(
+              entries: [
+                MeMenuEntry(
                   key: ValueKey('me-group-rename-$id'),
                   value: _GroupAction.rename,
                   child: Text(l10n.meGroupRename),
                 ),
-                PopupMenuItem(
+                MeMenuEntry(
                   key: ValueKey('me-group-delete-$id'),
                   value: _GroupAction.delete,
                   child: Text(l10n.meGroupDelete),

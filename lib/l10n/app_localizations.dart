@@ -230,6 +230,366 @@ abstract class AppLocalizations {
   /// **'Version {version}'**
   String aboutVersion(String version);
 
+  /// more days asked for beside the approved end
+  ///
+  /// In en, this message translates to:
+  /// **'Also asked for, until {day}: not answered yet'**
+  String absenceAlsoAsked(String day);
+
+  /// button and title: ask for time away
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for time away'**
+  String get absenceAsk;
+
+  /// what asking does
+  ///
+  /// In en, this message translates to:
+  /// **'{business} decides. Until there is an answer, nothing changes.'**
+  String absenceAskLead(String business);
+
+  /// after the request was sent
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was sent. It waits for an answer.'**
+  String get absenceAsked;
+
+  /// whose business the person is away from
+  ///
+  /// In en, this message translates to:
+  /// **'Your time away at {business}'**
+  String absenceAt(String business);
+
+  /// the one word for a person who is not available
+  ///
+  /// In en, this message translates to:
+  /// **'away'**
+  String get absenceAway;
+
+  /// button and title: the person is back
+  ///
+  /// In en, this message translates to:
+  /// **'I am back'**
+  String get absenceBack;
+
+  /// after returning
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back. The absence is over.'**
+  String get absenceBackDone;
+
+  /// what returning does
+  ///
+  /// In en, this message translates to:
+  /// **'The absence ends now. Classes given to somebody else stay with them.'**
+  String get absenceBackLead;
+
+  /// how many people are booked
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nobody booked} one{1 person booked} other{{count} people booked}}'**
+  String absenceBooked(int count);
+
+  /// a date is missing or before the first
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day that is not before the first.'**
+  String get absenceDayMissing;
+
+  /// whoever decides opens the sessions before the answer
+  ///
+  /// In en, this message translates to:
+  /// **'See the sessions concerned'**
+  String get absenceDecideFirst;
+
+  /// button and title: more days
+  ///
+  /// In en, this message translates to:
+  /// **'Stay away longer'**
+  String get absenceExtend;
+
+  /// what asking for more days does
+  ///
+  /// In en, this message translates to:
+  /// **'The approved end stays as it is until there is an answer.'**
+  String get absenceExtendLead;
+
+  /// a reported absence: only the day somebody looks again moves
+  ///
+  /// In en, this message translates to:
+  /// **'Your absence has no end yet. Say when to look at it again.'**
+  String get absenceExtendOpenLead;
+
+  /// after more days were asked for, or the next look was moved
+  ///
+  /// In en, this message translates to:
+  /// **'It is saved.'**
+  String get absenceExtended;
+
+  /// who reads the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Only you and whoever decides read it.'**
+  String get absenceKindHelper;
+
+  /// the choice of the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get absenceKindLabel;
+
+  /// a reason
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get absenceKindLeave;
+
+  /// no reason chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason.'**
+  String get absenceKindMissing;
+
+  /// a reason
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get absenceKindOther;
+
+  /// a reason
+  ///
+  /// In en, this message translates to:
+  /// **'Sick'**
+  String get absenceKindSick;
+
+  /// the answer did not arrive
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. Send it again: it is never saved twice.'**
+  String get absenceLost;
+
+  /// Heading of a person's own absences
+  ///
+  /// In en, this message translates to:
+  /// **'Time away'**
+  String get absenceMine;
+
+  /// nobody is left to teach
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is left to teach it.'**
+  String get absenceNoTeacher;
+
+  /// no absence to show
+  ///
+  /// In en, this message translates to:
+  /// **'You have not asked for time away.'**
+  String get absenceNone;
+
+  /// the list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Every session has a teacher.'**
+  String get absenceOpenNone;
+
+  /// page title: the sessions without a teacher
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions without a teacher'**
+  String get absenceOpenTitle;
+
+  /// another teacher remains
+  ///
+  /// In en, this message translates to:
+  /// **'Another teacher is there.'**
+  String get absenceOtherTeacher;
+
+  /// how much of the day
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoon'**
+  String get absencePartAfternoon;
+
+  /// how much of the day
+  ///
+  /// In en, this message translates to:
+  /// **'Whole day'**
+  String get absencePartDay;
+
+  /// how much of the day
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get absencePartMorning;
+
+  /// opens the people of a session, where an appointment is moved or called off
+  ///
+  /// In en, this message translates to:
+  /// **'People booked'**
+  String get absencePeople;
+
+  /// who is away, in the list of sessions without a teacher
+  ///
+  /// In en, this message translates to:
+  /// **'{person} · away'**
+  String absencePersonAway(String person);
+
+  /// opens the planner on the day of a class
+  ///
+  /// In en, this message translates to:
+  /// **'Replace, move or call off'**
+  String get absencePlanner;
+
+  /// the reason, to the person and to whoever decides
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {kind}'**
+  String absenceReason(String kind);
+
+  /// an act on an appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Give to somebody else'**
+  String get absenceReassign;
+
+  /// button and title: report an urgent absence
+  ///
+  /// In en, this message translates to:
+  /// **'Report that I am away now'**
+  String get absenceReport;
+
+  /// what reporting does
+  ///
+  /// In en, this message translates to:
+  /// **'You are away from now on, until you say that you are back. {business} sees it at once.'**
+  String absenceReportLead(String business);
+
+  /// reports the absence
+  ///
+  /// In en, this message translates to:
+  /// **'Report it'**
+  String get absenceReportSend;
+
+  /// after the report
+  ///
+  /// In en, this message translates to:
+  /// **'Your absence is reported.'**
+  String get absenceReported;
+
+  /// the day of the next look
+  ///
+  /// In en, this message translates to:
+  /// **'Next look on {day}'**
+  String absenceReviewOn(String day);
+
+  /// sends the request
+  ///
+  /// In en, this message translates to:
+  /// **'Send the request'**
+  String get absenceSend;
+
+  /// heading of the sessions an absence touches
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions concerned'**
+  String get absenceSessions;
+
+  /// an absence changes no session
+  ///
+  /// In en, this message translates to:
+  /// **'None of them changes by itself. Decide for each one.'**
+  String get absenceSessionsLead;
+
+  /// no session is touched
+  ///
+  /// In en, this message translates to:
+  /// **'No session is concerned.'**
+  String get absenceSessionsNone;
+
+  /// an absence without an end
+  ///
+  /// In en, this message translates to:
+  /// **'Since {when}'**
+  String absenceSince(String when);
+
+  /// the days of a person, to a screen reader
+  ///
+  /// In en, this message translates to:
+  /// **'{person}, {away}: {days}'**
+  String absenceSpoken(String person, String away, String days);
+
+  /// where a request stands
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get absenceStateApproved;
+
+  /// where a request stands
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get absenceStateDeclined;
+
+  /// an absence that is over
+  ///
+  /// In en, this message translates to:
+  /// **'Over'**
+  String get absenceStateEnded;
+
+  /// reported and running
+  ///
+  /// In en, this message translates to:
+  /// **'Reported, no end yet'**
+  String get absenceStateInForce;
+
+  /// where a request stands
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for an answer'**
+  String get absenceStateRequested;
+
+  /// nobody answered in time
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered, so it does not stand'**
+  String get absenceStateUnanswered;
+
+  /// where a request stands
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get absenceStateWithdrawn;
+
+  /// a date field: the new last day, or the day of the next look
+  ///
+  /// In en, this message translates to:
+  /// **'Until'**
+  String get absenceUntilDay;
+
+  /// heading of the people away in a week
+  ///
+  /// In en, this message translates to:
+  /// **'Who is away this week'**
+  String get absenceWeek;
+
+  /// button and title: take the request back
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get absenceWithdraw;
+
+  /// what withdrawing does
+  ///
+  /// In en, this message translates to:
+  /// **'You are no longer away on these days.'**
+  String get absenceWithdrawLead;
+
+  /// after withdrawing
+  ///
+  /// In en, this message translates to:
+  /// **'It is withdrawn.'**
+  String get absenceWithdrawn;
+
   /// Shown as a title in access sheet (calendar), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -3282,6 +3642,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Look at 1 settlement report kept for review} other{Look at {count} settlement reports kept for review}}'**
   String attentionReviewSettlements(int count);
+
+  /// What needs you: one entry for all of them
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 session has no teacher after an absence} other{{count} sessions have no teacher after an absence}}'**
+  String attentionSessionsWithoutTeacher(int count);
 
   /// #2332: attentionSetUp
   ///
@@ -10305,6 +10671,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settled'**
   String get billSettled;
+
+  /// The column of the purchases list that says where a bill stands
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get billStateColumn;
+
+  /// Why a bill is on hold, after the word On hold; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'differs from the goods accepted ({expected} before VAT)'**
+  String billStateHeldBecause(String expected);
+
+  /// What is left of a partly paid bill; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String billStateLeft(String amount);
+
+  /// The state of a paid supplier bill
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get billStatePaid;
+
+  /// The state of a paid supplier bill with the day of its last payment; the date arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {date}'**
+  String billStatePaidOn(String date);
+
+  /// The state of a supplier bill whose rest a credit note took
+  ///
+  /// In en, this message translates to:
+  /// **'Settled by credit'**
+  String get billStateSettledByCredit;
+
+  /// What the supplier owes after a credit note took more than was left, after the state; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'the supplier owes {amount}'**
+  String billStateSupplierOwes(String amount);
 
   /// Bill section header (#132): the member's percentage; the band fee renders as the trailing amount. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).
   ///
@@ -22440,6 +22848,24 @@ abstract class AppLocalizations {
   /// **'{first} · {second}'**
   String dotPair(String first, String second);
 
+  /// a quote or order draft was saved unfinished
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved. Still missing in line {line}: {what}.'**
+  String draftSavedMissing(String line, String what);
+
+  /// button that leads to the first empty field
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the field'**
+  String get draftShowMissing;
+
+  /// in place of the total of an unfinished draft
+  ///
+  /// In en, this message translates to:
+  /// **'Total once every line has a price'**
+  String get draftTotalOpen;
+
   /// #4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file
   ///
   /// In en, this message translates to:
@@ -33507,7 +33933,7 @@ abstract class AppLocalizations {
   /// A guide step on the page of one record, while none is open; the kind comes from the page.
   ///
   /// In en, this message translates to:
-  /// **'Open the {kind, select, bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
+  /// **'Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
   String guideHostOpenRecord(String kind);
 
   /// #1867 live guide host
@@ -33675,7 +34101,7 @@ abstract class AppLocalizations {
   /// The page of one record, named after the kind of record it shows.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
+  /// **'{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
   String guideRecordKind(String kind);
 
   /// The guides and their editor: guideSecondBody
@@ -44462,6 +44888,42 @@ abstract class AppLocalizations {
   /// **'{line} goes to {address}'**
   String lineAddressLine(String line, String address);
 
+  /// under an empty item
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an item'**
+  String get lineAskItem;
+
+  /// under an empty price
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price'**
+  String get lineAskPrice;
+
+  /// under an empty quantity
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity'**
+  String get lineAskQuantity;
+
+  /// under an empty line text
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a text'**
+  String get lineAskText;
+
+  /// under an empty unit
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a unit'**
+  String get lineAskUnit;
+
+  /// under an empty variant
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a variant'**
+  String get lineAskVariant;
+
   /// #5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now
   ///
   /// In en, this message translates to:
@@ -47108,35 +47570,17 @@ abstract class AppLocalizations {
   /// **'Could not save your address. Please try again.'**
   String get meAddressSaveFailed;
 
+  /// Who sees me, at Name and photo: whom the choice does not concern
+  ///
+  /// In en, this message translates to:
+  /// **'The businesses you belong to always see your name and photo. This choice is for everybody else.'**
+  String get meAudienceAlways;
+
   /// The person's avatar in the Me dock and header, which opens the menu with the account, my data and help (#4921).
   ///
   /// In en, this message translates to:
   /// **'Your account'**
   String get meAvatarMenu;
-
-  /// #3594 what the administrators who invoice or keep the member records see
-  ///
-  /// In en, this message translates to:
-  /// **'Its administrators who invoice you or keep its member records: your name, company, address, phone, e-mail, VAT number, legal id and preferred language, which they need to invoice you, and your birthday if you gave it, for those who keep the member records.'**
-  String get meBusinessSeesAdmins;
-
-  /// #3594 what a business sees when the person asks to join
-  ///
-  /// In en, this message translates to:
-  /// **'When you ask to join: your name and photo.'**
-  String get meBusinessSeesAsk;
-
-  /// #3594 what the members of a space see
-  ///
-  /// In en, this message translates to:
-  /// **'Once you are a member, everyone there: your name and photo. Your WhatsApp number, your status and when you were last seen only as you choose under Who sees me.'**
-  String get meBusinessSeesSpace;
-
-  /// #3594 Me › Privacy: the card that says what a business a person joins can see
-  ///
-  /// In en, this message translates to:
-  /// **'What a business you join can see'**
-  String get meBusinessSeesTitle;
 
   /// #4735 the business filter, nothing chosen
   ///
@@ -47624,6 +48068,36 @@ abstract class AppLocalizations {
   /// **'Hey there'**
   String get meDockHelloNoName;
 
+  /// The act that ends an access to invoices
+  ///
+  /// In en, this message translates to:
+  /// **'End this access'**
+  String get meEndBillingAction;
+
+  /// What ending an access to invoices does
+  ///
+  /// In en, this message translates to:
+  /// **'You no longer read these invoices here. The business keeps them and can invite you again.'**
+  String get meEndBillingBody;
+
+  /// After ending an access to invoices
+  ///
+  /// In en, this message translates to:
+  /// **'Your invoice access at {name} is ended.'**
+  String meEndBillingDone(String name);
+
+  /// Ending an access to invoices failed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not end the invoice access. Please try again.'**
+  String get meEndBillingFailed;
+
+  /// The question before ending an access to invoices
+  ///
+  /// In en, this message translates to:
+  /// **'End your invoice access at {name}?'**
+  String meEndBillingTitle(String name);
+
   /// The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)
   ///
   /// In en, this message translates to:
@@ -47833,6 +48307,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On this device. Off, only keys with Ctrl (⌘ on a Mac) answer, such as Ctrl+K.'**
   String get meKeysSwitchDetail;
+
+  /// In a row: a capacity that begins later
+  ///
+  /// In en, this message translates to:
+  /// **'{capacity}, not begun yet'**
+  String meKnownAhead(String capacity);
+
+  /// Detail heading: the capacities
+  ///
+  /// In en, this message translates to:
+  /// **'How it knows you'**
+  String get meKnownAs;
+
+  /// A capacity still to begin
+  ///
+  /// In en, this message translates to:
+  /// **'Begins on {since}'**
+  String meKnownBegins(String since);
+
+  /// A capacity: reading the invoices made out to one of its customers
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice access'**
+  String get meKnownBilling;
+
+  /// The detail of a business: the parts whose chosen places name it
+  ///
+  /// In en, this message translates to:
+  /// **'You chose this business for'**
+  String get meKnownChosenFor;
+
+  /// Shown when the person connected other installations
+  ///
+  /// In en, this message translates to:
+  /// **'The other installations you connected answer for themselves: what a business there knows of you is not known here.'**
+  String get meKnownElsewhere;
+
+  /// A capacity that ended, without its first day
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {until}'**
+  String meKnownEnded(String until);
+
+  /// A capacity that ended, with both days
+  ///
+  /// In en, this message translates to:
+  /// **'From {since}, ended on {until}'**
+  String meKnownEndedFrom(String since, String until);
+
+  /// A capacity that ended on a day the business did not record
+  ///
+  /// In en, this message translates to:
+  /// **'Ended; the day is not recorded'**
+  String get meKnownEndedNoDay;
+
+  /// What an act in the detail of a business ends
+  ///
+  /// In en, this message translates to:
+  /// **'What you end here ends at this business only. Your account and the other ways it knows you stay as they are.'**
+  String get meKnownEndsHere;
+
+  /// An engagement has no act for the person
+  ///
+  /// In en, this message translates to:
+  /// **'The business ends this engagement, not you.'**
+  String get meKnownEngagementEnds;
+
+  /// A capacity: a guest of one of its classes
+  ///
+  /// In en, this message translates to:
+  /// **'Class guest'**
+  String get meKnownGuest;
+
+  /// What the list leaves out: a booking made without an account
+  ///
+  /// In en, this message translates to:
+  /// **'A booking you made as a guest without signing in is not in this list.'**
+  String get meKnownGuests;
+
+  /// What the list shows
+  ///
+  /// In en, this message translates to:
+  /// **'Each business of this installation that knows you, in what capacity, and which parts of your profile reach it.'**
+  String get meKnownIntro;
+
+  /// Documents the business keeps by its own duty
+  ///
+  /// In en, this message translates to:
+  /// **'The business keeps its invoices and the other documents it has a duty to keep.'**
+  String get meKnownKeeps;
+
+  /// A capacity: a member of the business
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get meKnownMember;
+
+  /// The detail of a business that is no longer in the list
+  ///
+  /// In en, this message translates to:
+  /// **'It holds no capacity for you now.'**
+  String get meKnownNoCapacity;
+
+  /// A capacity that holds without a recorded first day
+  ///
+  /// In en, this message translates to:
+  /// **'The first day is not recorded'**
+  String get meKnownNoDay;
+
+  /// Detail: nothing of the profile reaches the business
+  ///
+  /// In en, this message translates to:
+  /// **'No part of your profile reaches it.'**
+  String get meKnownNoParts;
+
+  /// The list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No business of this installation knows you yet.'**
+  String get meKnownNone;
+
+  /// A request to a business of another installation has no answer yet
+  ///
+  /// In en, this message translates to:
+  /// **'A request you sent to a business of another installation is still on its way. Nothing you end here takes it back.'**
+  String get meKnownOnTheWay;
+
+  /// A capacity of a newer server
+  ///
+  /// In en, this message translates to:
+  /// **'Another capacity'**
+  String get meKnownOther;
+
+  /// Detail: a part of the profile a newer server names
+  ///
+  /// In en, this message translates to:
+  /// **'A part this version of the app has no name for'**
+  String get meKnownOtherPart;
+
+  /// In a row: a capacity that ended
+  ///
+  /// In en, this message translates to:
+  /// **'{capacity}, ended'**
+  String meKnownOver(String capacity);
+
+  /// Detail heading: the parts of the profile that reach the business
+  ///
+  /// In en, this message translates to:
+  /// **'What reaches it from your profile'**
+  String get meKnownParts;
+
+  /// A capacity: somebody who gives sessions there
+  ///
+  /// In en, this message translates to:
+  /// **'Practitioner'**
+  String get meKnownPractitioner;
+
+  /// A capacity: a request to join the business
+  ///
+  /// In en, this message translates to:
+  /// **'Asked to join'**
+  String get meKnownRequest;
+
+  /// A request to join has no act here
+  ///
+  /// In en, this message translates to:
+  /// **'Your request waits for the answer of the business.'**
+  String get meKnownRequestWaits;
+
+  /// A capacity that holds, with its first day
+  ///
+  /// In en, this message translates to:
+  /// **'Since {since}'**
+  String meKnownSince(String since);
+
+  /// A capacity that holds, with its first day and the day it ends
+  ///
+  /// In en, this message translates to:
+  /// **'Since {since}, until {until}'**
+  String meKnownSinceUntil(String since, String until);
+
+  /// What a business sees of a request to join, and its administrators of a member
+  ///
+  /// In en, this message translates to:
+  /// **'When you ask to join, a business sees your name and photo. Once you are a member, its administrators who invoice you or keep its member records also see the details they need: company, address, phone, e-mail, VAT number, legal id, preferred language, and your birthday if you gave it.'**
+  String get meKnownTerms;
+
+  /// Me, Who sees me: the title of the list of businesses that know the person
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses that know me'**
+  String get meKnownTitle;
+
+  /// A capacity that holds, with the day it ends
+  ///
+  /// In en, this message translates to:
+  /// **'Until {until}'**
+  String meKnownUntil(String until);
 
   /// Menu item and confirm button: leave this space.
   ///
@@ -48296,6 +48968,42 @@ abstract class AppLocalizations {
   /// **'You have no places yet'**
   String get meNoSpaceTitle;
 
+  /// Before an act: the invoices still owed at the business
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No open invoice.} one{1 open invoice.} other{{count} open invoices.}}'**
+  String meOpenInvoices(int count);
+
+  /// Before an act: the invoices could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Whether invoices are open there is not known.'**
+  String get meOpenInvoicesUnknown;
+
+  /// Before an act: the booked places still to come at the business, up to a day
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No booked place until {date}.} one{1 booked place until {date}.} other{{count} booked places until {date}.}}'**
+  String meOpenPlaces(int count, String date);
+
+  /// Before an act: the business holds more bookings than were read
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{At least 1 booked place until {date}.} other{At least {count} booked places until {date}.}}'**
+  String meOpenPlacesMore(int count, String date);
+
+  /// Before an act: the bookings could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Whether you have booked places there is not known.'**
+  String get meOpenPlacesUnknown;
+
+  /// Before an act: it cancels neither bookings nor invoices
+  ///
+  /// In en, this message translates to:
+  /// **'This cancels no booking and no invoice: what is open stays open.'**
+  String get meOpenStays;
+
   /// #2554 Overview: my request to join a space is undecided
   ///
   /// In en, this message translates to:
@@ -48703,6 +49411,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today'**
   String get meTabToday;
+
+  /// The act that takes a business out of the chosen places of a part
+  ///
+  /// In en, this message translates to:
+  /// **'Take out'**
+  String get meTakeOutAction;
+
+  /// What taking a business out does
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is then no longer one of the places you chose for this part.'**
+  String meTakeOutBody(String name);
+
+  /// The business is the only chosen place of the part
+  ///
+  /// In en, this message translates to:
+  /// **'It is the only place you chose: after this, your choice for this part is “Nobody”.'**
+  String get meTakeOutLast;
+
+  /// The question before taking a business out of the chosen places of a part
+  ///
+  /// In en, this message translates to:
+  /// **'Take {name} out of “{part}”?'**
+  String meTakeOutTitle(String name, String part);
 
   /// Me, a business card: label of a test business (#3555: the development banner keeps uxTestSpace)
   ///
@@ -53053,6 +53785,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You may not do this with orders in this business.'**
   String get orderNotAllowedAction;
+
+  /// an unfinished order was not confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed. Still missing in line {line}: {what}.'**
+  String orderNotConfirmedMissing(String line, String what);
 
   /// the switch of the order editor that replaces the customer picker by the customer's name and address, and the line on an order's page whose customer was made by the order
   ///
@@ -61391,6 +62129,12 @@ abstract class AppLocalizations {
   /// **'State the VAT to deduct'**
   String get purchaseTaxState;
 
+  /// The title of a purchase document: what it is and its number; the number arrives as the reference the supplier gave it
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} {number}'**
+  String purchaseTitleNumber(String kind, String number);
+
   /// #2577 the three status chips of a purchase document
   ///
   /// In en, this message translates to:
@@ -61439,12 +62183,6 @@ abstract class AppLocalizations {
   /// **'On hold'**
   String get purchasesClaimHeld;
 
-  /// #4968 purchase controls
-  ///
-  /// In en, this message translates to:
-  /// **'Held: differs from the goods accepted ({expected} before VAT)'**
-  String purchasesClaimHeldVariance(String expected);
-
   /// #2574 purchase payables
   ///
   /// In en, this message translates to:
@@ -61490,7 +62228,7 @@ abstract class AppLocalizations {
   /// #2574 supplier credit notes
   ///
   /// In en, this message translates to:
-  /// **'It was not applied. A credit note goes to an approved bill of the same supplier that still owes at least that much, or another person has to apply it.'**
+  /// **'It was not applied. A credit note goes to an approved bill of the same supplier and takes back at most what that bill charged; or another person has to apply it.'**
   String get purchasesCreditRefused;
 
   /// #2574 supplier bills
@@ -61979,6 +62717,12 @@ abstract class AppLocalizations {
   /// **'Release'**
   String get purchasesReleaseAction;
 
+  /// The button that releases a held bill, with what is then owed; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Release and owe {amount}'**
+  String purchasesReleaseOwe(String amount);
+
   /// #4968 purchase controls
   ///
   /// In en, this message translates to:
@@ -62008,6 +62752,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Release the held bill'**
   String get purchasesReleaseTitle;
+
+  /// What releasing a held bill means, in the dialog; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The whole amount of {amount} is then owed to the supplier.'**
+  String purchasesReleaseWhole(String amount);
 
   /// #4968 purchase controls
   ///
@@ -62180,7 +62930,7 @@ abstract class AppLocalizations {
   /// #2574 purchase payables
   ///
   /// In en, this message translates to:
-  /// **'What the space still owes for approved purchases. A member\'s claim is the credit their approved receipt already booked; it is applied once an invoice carries it. Recording payments and offsets comes in a later step.'**
+  /// **'What the space still owes for approved purchases. A member\'s claim is the credit their approved receipt already booked; it is applied once an invoice carries it.'**
   String get purchasesToPayIntro;
 
   /// #2573 purchases
@@ -62902,6 +63652,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The quote was not changed.'**
   String get quoteNotChanged;
+
+  /// an unfinished quote was not sent
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Still missing in line {line}: {what}.'**
+  String quoteNotSentMissing(String line, String what);
 
   /// sales orders: an order made from an accepted quote (#4623 SO2)
   ///
@@ -63832,6 +64588,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Credit note'**
   String get refTypeCreditNote;
+
+  /// The server refuses to use more than what is left of a supplier's credit
+  ///
+  /// In en, this message translates to:
+  /// **'This is more than the supplier owes by now. Nothing was changed. Close this and use the amount the bill then shows.'**
+  String get refusalAboveSupplierCredit;
+
+  /// The server refuses a payment or a credit above what is left to pay
+  ///
+  /// In en, this message translates to:
+  /// **'This is more than what is left to pay by now. Nothing was changed. Close this and use the amount the bill then shows.'**
+  String get refusalAboveWhatIsOwed;
 
   /// an absence refused: Asked
   ///
@@ -88589,6 +89357,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It is saved as a draft. {who} can apply it.'**
   String supplierCreditNoteWaitsWho(String who);
+
+  /// On a supplier bill to pay: what the supplier owes the business from a credit note; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{supplier} owes you {amount}'**
+  String supplierCreditOffer(String supplier, String amount);
+
+  /// The button that pays a supplier bill with what the supplier owes
+  ///
+  /// In en, this message translates to:
+  /// **'Use it for this bill'**
+  String get supplierCreditUse;
+
+  /// The field for the amount of the supplier's credit to use
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to use'**
+  String get supplierCreditUseAmount;
+
+  /// Which credit note of the supplier the credit comes from, by the supplier's number
+  ///
+  /// In en, this message translates to:
+  /// **'From credit note {reference}'**
+  String supplierCreditUseFrom(String reference);
+
+  /// What using a supplier's credit means, in the dialog; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier owes you {amount}. What you use here settles this bill without a payment.'**
+  String supplierCreditUseHint(String amount);
+
+  /// The supplier's credit could not be used for the bill
+  ///
+  /// In en, this message translates to:
+  /// **'The credit was not used. Check the amount and try again; a retry sends the same request.'**
+  String get supplierCreditUseRefused;
+
+  /// What is left of the bill once the typed amount is used; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'This bill then owes {amount}'**
+  String supplierCreditUseThenOwes(String amount);
+
+  /// The title of the dialog that pays a supplier bill with what the supplier owes
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with the supplier\'s credit'**
+  String get supplierCreditUseTitle;
+
+  /// Said once a supplier's credit settled a part or all of a bill and something is left of it; the amounts arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} settled by credit. {supplier} still owes you {left}.'**
+  String supplierCreditUsedOwes(String amount, String supplier, String left);
+
+  /// Said once a supplier's credit settled a part or all of a bill and nothing is left of it; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} settled by credit. Nothing is left of what {supplier} owed you.'**
+  String supplierCreditUsedUp(String amount, String supplier);
 
   /// #2863 supplier lookup
   ///

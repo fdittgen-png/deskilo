@@ -1,0 +1,12 @@
+{
+  "purchaseTitleNumber": "{kind} {number}",
+  "billStateColumn": "État",
+  "billStateHeldBecause": "diffère des marchandises acceptées ({expected} HT)",
+  "billStateLeft": "reste {amount}",
+  "billStatePaid": "Payée",
+  "billStatePaidOn": "Payée le {date}",
+  "billStateSettledByCredit": "Réglée par avoir",
+  "billStateSupplierOwes": "le fournisseur doit {amount}",
+  "purchasesReleaseOwe": "Débloquer et devoir {amount}",
+  "purchasesReleaseWhole": "Le montant entier de {amount} est alors dû au fournisseur."
+}

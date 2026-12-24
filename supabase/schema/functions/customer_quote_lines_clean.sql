@@ -16,8 +16,7 @@ begin
   if p_lines is null or jsonb_typeof(p_lines) <> 'array' then
     raise exception 'a quote needs its lines' using errcode = 'DKQ06', detail = 'lines';
   end if;
-  if jsonb_array_length(p_lines) = 0 then v_missing := v_missing || 'lines'; end if;
-  if jsonb_array_length(p_lines) > 100 then v_missing := v_missing || 'lines_too_many'; end if;
+  if jsonb_array_length(p_lines) > 100 then v_missing := v_missing || 'lines_too_many'::text; end if;
   if cardinality(v_missing) = 0 then
     for v_one in select e from jsonb_array_elements(p_lines) e loop
       v_idx := v_idx + 1;

@@ -11,6 +11,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
+import 'package:deskilo/features/task_recorder/providers/recorder_alive.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

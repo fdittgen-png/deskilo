@@ -10,6 +10,14 @@ begin
   -- either document's writer may ask; without sales orders the quotes' own switch decides
   if public.feature_effective(p_workspace_id, 'salesOrders') then
     perform public.customer_order_actor(p_workspace_id);
+  elsif public.feature_effective(p_workspace_id, 'customerQuotes') is not true
+        and public.feature_effective(p_workspace_id, 'standaloneInvoicing') then
+    -- a business that writes invoices only: whoever may issue them, by the rule the invoice's own save uses
+    if auth.uid() is null then raise exception 'only the issuer of the business prices an invoice line' using errcode = 'DKN01'; end if;
+    if public.mcp_is_delegated() then
+      raise exception 'invoice lines are priced in the app, not by an assistant' using errcode = 'DKQ07';
+    end if;
+    perform public.issuing_member(p_workspace_id);
   else
     perform public.customer_quote_actor(p_workspace_id);
   end if;

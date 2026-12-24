@@ -10,7 +10,7 @@ import 'customer_order_header.dart';
 /// A saved or amended draft: its order, revision, the version to edit next and the currency the server kept.
 @immutable
 class OrderSaved {
-  const OrderSaved({required this.orderId, required this.revision, required this.version, this.currency});
+  const OrderSaved({required this.orderId, required this.revision, required this.version, this.currency, this.missing = const []});
 
   /// Reads the answer of a save or an amendment; an older server names no currency.
   factory OrderSaved.fromJson(Object? json) {
@@ -20,8 +20,12 @@ class OrderSaved {
       revision: r.integer('revision'),
       version: r.integer('version'),
       currency: r.stringOrNull(CustomerOrderHeader.currencyKey),
+      missing: r.strings('missing'),
     );
   }
+
+  /// What the saved draft still lacks, by the server's names.
+  final List<String> missing;
 
   final String orderId;
   final int revision;

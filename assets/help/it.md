@@ -399,6 +399,24 @@ Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i 
 
 **Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise)
 
+### Assenze
+
+**Destinatari:** Membro
+
+**Passaggi**
+
+1. In **Io**, apra il **Calendario** e tocchi **Assenze** in alto. Chi tiene lezioni trova lo stesso nella settimana della pagina delle presenze.
+2. Tocchi **Chiedere un’assenza**, scelga i giorni, o la mattina o il pomeriggio di un giorno, e un motivo. Invii la richiesta.
+3. Se ora non può venire, tocchi **Segnalare che sono assente da ora**. Vale subito e non ha fine finché non tocca **Sono tornato**.
+4. Legga a che punto è ogni richiesta. **Prolungare l’assenza** chiede altri giorni, **Ritirare** annulla ciò che non è iniziato.
+
+**Da sapere**
+
+- Una richiesta senza risposta non è approvata. La pagina lo dice.
+- Il motivo lo leggono solo lei e chi decide. Le altre persone che pianificano vedono la parola «assente».
+- Un’assenza non cambia nessuna lezione da sola. Chi pianifica trova le sessioni senza insegnante tra ciò che lo attende e apre l’elenco da lì.
+- Chi decide si imposta nelle approvazioni, alla voce **Assenza di un membro**.
+
 ### I miei compensi
 
 **Destinatari:** Membro
@@ -2197,22 +2215,31 @@ Vuole decidere, voce per voce, chi vede il suo nome, la sua biografia, i suoi re
 
 **Vedi anche:** [Profilo pubblico](help:user.privacy.public-profile) · [Chi può vedere i miei dati](help:user.privacy.visibility)
 
-### Cosa vede un'attività a cui si unisce
+### Vedere quali attività mi conoscono
 
 **Destinatari:** Tutti
 
-Vuole sapere cosa apprende di lei un'attività quando chiede di unirsi e una volta socio.
+Vuole sapere quali attività la conoscono, a quale titolo e da quando, e quali parti del suo profilo arrivano loro.
 
 **Passaggi**
 
 1. Apra [Io](app:/me?tab=me) e scorra fino a **Privacy**.
-2. Tocchi **Cosa vede un'attività a cui si unisce**.
+2. Vada a **Attività che mi conoscono**. Ogni attività vi compare una volta, con ciò che lei è per essa: **Membro**, **Richiesta di adesione**, **Professionista**, **Accesso alle fatture** o **Ospite di un corso**.
+3. Tocchi un'attività. **Come la conosce** indica i giorni di ogni titolo, **Che cosa le arriva dal suo profilo** le parti che può leggere.
+4. Termini ciò che dipende da lei: **Lascia questo posto** per un'adesione, **Termina questo accesso** per un accesso alle fatture, **Togli** per una parte per cui ha scelto l'attività. La domanda indica i posti che ha prenotato lì e le fatture aperte, o dice che non si conoscono. Confermi.
 
 **Da sapere**
 
+- Ciò che è terminato resta nell'elenco, con il giorno in cui è terminato. Se l'attività non ha registrato il giorno, l'elenco lo dice.
+- Le parti seguono le sue scelte in **Chi mi vede**: ne cambi una, e l'elenco cambia con essa.
+- L'elenco riguarda questa installazione. Una prenotazione fatta come ospite senza accedere non vi compare, e le altre installazioni che ha collegato rispondono per sé.
 - Quando chiede di unirsi, l'attività vede il suo nome e la sua foto. Il suo indirizzo e-mail non accompagna la richiesta.
 - Una volta socio, tutti nello spazio vedono il suo nome e la sua foto. Il suo numero WhatsApp, il suo stato e quando è stato presente l'ultima volta seguono le sue scelte in **Chi mi vede**.
 - Gli amministratori che le fatturano o tengono il registro dei soci vedono ciò che serve per fatturarle: nome, società, indirizzo, telefono, e-mail, partita IVA, identificativo legale e lingua preferita. Il suo compleanno, se lo ha indicato, lo vede solo chi tiene il registro dei soci.
+- Terminare qualcosa non annulla né prenotazioni né fatture. Termina solo in questa attività: il suo account e gli altri titoli restano.
+- Una collaborazione la termina l'attività, non lei, ed è l'attività a rispondere a una richiesta di adesione. Il proprietario cede l'attività prima di uscire.
+- Tre cose sono distinte: un accesso che termina qui finisce subito; una richiesta a un'attività di un'altra installazione è in viaggio finché questa non risponde; e l'attività conserva le fatture e i documenti che ha il dovere di conservare.
+- Le attività di cui fa parte vedono sempre il suo nome e la sua foto. La scelta in **Nome e foto** vale per tutti gli altri.
 
 **Vedi anche:** [Scegliere chi mi vede](help:user.privacy.audiences)
 
@@ -2832,11 +2859,43 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 - Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
 - Su un lato di prova che non è mai stato reale, il proprietario approva e paga da solo la propria fattura, anche se un'altra persona potrebbe farlo. La pagina dice chi deciderebbe sul lato reale: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
+- Una parola dice a che punto è la fattura, sulla sua pagina e nella lista: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state).
 - Una fattura che addebita più della merce accettata è **In sospeso** una volta approvata. Quando il fornitore la corregge, tocchi **Registra la nota di credito** nella sua pagina: veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
-- Ogni documento mostra separatamente la sua approvazione, il suo saldo (**Non pagato**, **Saldato in parte**, **Saldato**, **Nulla di dovuto**) e il suo stato contabile.
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](help:user.money.purchases.to-pay) · [Saldi dei fornitori](help:user.money.suppliers.balance)
+
+### A che punto è una fattura fornitore
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole vedere a colpo d'occhio che cosa attende una fattura fornitore e fare il passo successivo.
+
+**Passaggi**
+
+1. Apra [Acquisti](app:/money/purchases) e tocchi **Acquisti**. La colonna **Stato** dice a che punto è ogni fattura; su un telefono lo stato è sulla scheda della fattura.
+2. Tocchi la fattura. La prima riga della sua pagina dice lo stesso stato, con il passo successivo sotto.
+3. Faccia ciò che lo stato richiede, come indica la tabella.
+
+| Stato | Che cosa significa | Che cosa fare |
+|---|---|---|
+| **Bozza** | La fattura non è ancora stata inviata. | Tocchi **Modifica** per correggerla, poi **Invia all'approvazione**. |
+| **In attesa di approvazione** | Decide un'altra persona. La pagina nomina chi può. | Chi può tocca **Approva** o **Rifiuta**. |
+| **In sospeso** | La fattura differisce dalla merce accettata, e nulla viene pagato finché Lei non decide. | Tocchi il pulsante che inizia con **Sbloccare e dovere** e indichi il motivo: è poi dovuto l'intero importo. Oppure tocchi **Registra la nota di credito**. |
+| **Da pagare** | Legge quanto resta e quando scade. | Tocchi **Registra pagamento**. |
+| **Pagata** | Non resta nulla. Legge il giorno dell'ultimo pagamento. | Nulla. |
+| **Saldata con nota di credito** | Non resta nulla, e una nota di credito ha saldato il resto. | Nulla. Ciò che il fornitore Le deve ancora può pagare la sua prossima fattura. |
+
+**Quando il fornitore Le deve denaro.** Una nota di credito può riprendere più di quanto restava della sua fattura. La prossima fattura di quel fornitore nello stato **Da pagare** lo dice, per esempio «Atelier Plume Le deve 97,59 €». Tocchi **Usarlo per questa fattura**, controlli l'importo e confermi. La pagina dice quanto resta poi da pagare e quanto il fornitore Le deve ancora.
+
+**Da sapere**
+
+- Nulla viene saldato prima della Sua conferma, e può usare anche solo una parte del credito. Di più crediti viene proposto prima il più vecchio, uno alla volta. Un credito paga fatture nella propria valuta.
+- Una fattura pagata in parte resta **Da pagare** e dice quanto resta.
+- Un credito usato per errore si riprende come un pagamento, con **Storna**.
+- Sbloccare una fattura richiede **Approvare le spese**, registrare una nota di credito **Registrare le fatture dei fornitori**, e pagare o usare un credito **Registrare i pagamenti ai soci**.
+
+**Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills) · [Ciò che lo spazio deve: Da pagare](help:user.money.purchases.to-pay)
 
 ### Compilare una fattura fornitore
 
@@ -2981,7 +3040,7 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
 - Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
-- Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche bloccata o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore. La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
+- Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
 - Nelle impostazioni dello spazio, **Pagamenti registrati da una seconda persona a partire da (unità monetarie)** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
 - Registrare un pagamento richiede **Registrare i pagamenti ai soci**; una compensazione richiede **Emettere fatture e riconciliare pagamenti**.
 
@@ -3409,7 +3468,7 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 - Un altro cliente o un’altra data della prestazione porta il prezzo che vale per loro. Un prezzo digitato resta, come il prezzo di una bozza salvata. Se un prezzo non è stato letto, è detto sotto il prezzo.
 - L’aliquota IVA mostra sempre la sua cifra e l’origine: l’articolo, il servizio o l’aliquota abituale dell’azienda. Un’azienda che non applica l’IVA non vede alcuna aliquota, solo il motivo in vigore.
 - L’elenco **Unità** contiene le unità della sua azienda e, insieme, ora, giorno, settimana, mese, anno e forfait. Una nuova riga parte dal pezzo.
-- Il prezzo concordato con un cliente è letto se l’azienda usa preventivi o ordini; altrimenti la riga prende il prezzo di listino.
+- Il prezzo concordato con un cliente vale anche su una fattura, anche se l’azienda non usa né preventivi né ordini. Se il prezzo non può essere letto, un prezzo digitato resta, e la riga dice **Impossibile leggere il prezzo configurato. Riprovare.**; nessun altro prezzo prende il suo posto.
 - Lo stesso campo cliente si trova su un preventivo e su un ordine. Un **Cliente senza nome** non ha ancora un nome: lo scelga e si apre la sua scheda, dove può inserirlo.
 - La fattura non ha un mese di fatturazione: una seconda fattura distinta dello stesso cliente nello stesso mese è una fattura a sé, e la fattura mensile, se c'è, resta intatta.
 - Importi e imposta li calcola sempre il server, mai presi dalla schermata; il prezzo è nella valuta dell'attività.
@@ -3519,6 +3578,8 @@ Aprire **Vendite e incassi** e poi **Preventivi**. Qui si fa un'offerta a un cli
 
 Scegliere **Nuovo preventivo**, il cliente, le date e aggiungere le righe. **Salva bozza** la conserva; **Invia** congela quella revisione, prende il riferimento successivo della serie dei preventivi e calcola gli importi in base alle impostazioni fiscali proprie. Una bozza non mostra importi: esistono solo dopo l'invio. Un preventivo inviato non cambia mai: **Modifica** crea un'altra revisione e **Annulla il preventivo** lo ritira. Un'offerta oltre la sua data risulta scaduta. Un preventivo non fattura, non registra e non incassa nulla; la fatturazione di uno accettato viene dopo.
 
+**Una bozza può attendere incompleta.** **Salva bozza** conserva anche un preventivo alle cui righe manca ancora un testo, un articolo, una variante, una quantità, un prezzo o un'unità. Nulla viene inserito al Suo posto: un prezzo tralasciato resta vuoto, non è 0, e un articolo le cui varianti hanno prezzi propri non ha prezzo finché non si sceglie la variante. Al posto del totale il preventivo indica allora **Totale appena ogni riga ha un prezzo**. La pagina nomina la prima riga a cui manca qualcosa e dice che cosa fare; **Vai al campo** porta fin lì. **Invia** non invia nulla finché manca una parte, né nell'editor né nella pagina del preventivo, dove **Vai al campo** apre l'editor su quel campo.
+
 Se il cliente vuole gli articoli entro un certo giorno, indicare **Desiderato entro il**. Quel giorno vale allora per ogni riga: ciascuna lo mostra, bloccato, finché non lo si cancella per dare alle righe i loro giorni. Non può precedere la data del preventivo. Un ordine fatto dal preventivo riprende quel giorno, a meno che sia già passato.
 
 **Da dove viene il prezzo di una riga.** Una riga che vende un articolo o un servizio del catalogo prende il suo prezzo configurato, per il cliente e la data del documento, e indica sotto la riga da dove viene. Un prezzo concordato con quel cliente per l'articolo viene per primo (**Prezzo negoziato**). Altrimenti è il più basso tra la promozione del giorno (**Prezzo promozionale**), o il **Prezzo di listino** senza promozione, e il prezzo di listino meno la percentuale concordata con il cliente (**Sconto negoziato**). Il prezzo di listino, e la percentuale se c'è, stanno accanto. Toccare l'origine del prezzo per vedere il prezzo applicato, il prezzo di listino che sostituisce e il primo giorno dell'accordo con il cliente. Inserendo un altro prezzo la riga mostra **Prezzo inserito a mano**: resta, anche cambiando la quantità, finché non si sceglie **Usa il prezzo configurato**. Con **Negoziazioni di prezzo** o **Promozioni** disattivate, quella parte non conta. Se un prezzo configurato è cambiato da quando la bozza è stata salvata, l'invio del preventivo è rifiutato con entrambi i prezzi: aprire la bozza e salvarla per riprendere i nuovi, controllarli e poi inviarla.
@@ -3538,6 +3599,8 @@ Su un preventivo inviato, **Condividi il PDF** apre l’offerta come documento: 
 Aprire **Vendite e incassi** e poi **Ordini clienti**. Qui si annota ciò che un cliente fatturato ha ordinato (per telefono, per e-mail o al banco) prima di consegnarlo e fatturarlo. La funzione è disattivata finché non la si attiva in **Funzionalità**; richiede i clienti fatturati.
 
 Scegliere **Nuovo ordine**, il cliente, **Ordinato il** e, se il cliente ha chiesto un giorno, **Desiderato entro il**, il **Riferimento del cliente** se ne ha dato uno, e le righe. **Salva bozza** la conserva; **Conferma l'ordine** congela quella revisione, prende il numero successivo della serie degli ordini (ORD- e l'anno, per cominciare) e calcola gli importi secondo le proprie impostazioni fiscali. Una bozza non mostra importi: esistono solo una volta confermato l'ordine. I prezzi delle sue righe funzionano come su [un preventivo](help:user.money.quotes), secondo il cliente dell'ordine e **Ordinato il**, e sono controllati allo stesso modo alla conferma; una riga che viene da un preventivo accettato mantiene il prezzo offerto.
+
+Un ordine può attendere incompleto come un preventivo: **Salva bozza** lo conserva, la pagina nomina ciò che manca, **Vai al campo** porta fin lì, e **Conferma l'ordine** non conferma nulla finché ogni riga non è completa.
 
 Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'altra revisione da modificare e confermare, **Scarta la bozza** abbandona una revisione che non si vuole più (un ordine mai confermato sparisce con essa) e **Annulla l'ordine** ritira un ordine confermato, con il motivo indicato. Un ordine confermato non viene mai cancellato. Ogni riga mantiene il prezzo a cui è stata confermata, anche cambiando la quantità, il giorno o il testo. Solo una riga nuova, o una di cui si cambia l'articolo, la variante o l'unità, prende il prezzo configurato del giorno. Per dare a una riga mantenuta il prezzo del giorno, scegliere **Usa il prezzo configurato** sotto il suo prezzo.
 

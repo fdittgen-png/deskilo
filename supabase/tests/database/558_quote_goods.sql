@@ -70,7 +70,8 @@ select ok(pg_temp.run_as(1, format('select public.stock_move_v1(%L, %L, %L::json
   'receipt')) like '{%', 'fixture: 5 mugs at MAIN');
 
 -- ── the quote ──
-select is(pg_temp.save(jsonb_build_array(pg_temp.goods(null))), 'ERR DKQ06 line_1_item', 'a goods line of a quote names its item');
+select is(pg_temp.save(jsonb_build_array(pg_temp.goods(null)))::jsonb -> 'missing', '["line_1_item"]'::jsonb,
+  'a goods line of a quote names its item: a draft without it is saved and says so');
 select set_config('q.a', pg_temp.save(jsonb_build_array(pg_temp.goods(pg_temp.u(401)))), false);
 select set_config('q.id', current_setting('q.a')::jsonb ->> 'quote_id', false);
 select is((select lines -> 0 ->> 'supply' || '|' || (lines -> 0 ->> 'item_id') from public.customer_quote_revisions

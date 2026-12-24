@@ -607,8 +607,6 @@
 
       "lib/features/reservations/presentation/widgets/booking_controls.dart": 1,
 
-      "lib/features/task_recorder/presentation/widgets/recording_indicator.dart": 2,
-
       "lib/features/workspace/presentation/widgets/setup_choices_bar.dart": 1
     },
     "rawAlpha": {

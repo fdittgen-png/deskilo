@@ -44,6 +44,28 @@ abstract interface class DemoPriceSources {
   Future<DemoSoldAs?> soldAs(String workspaceId, String itemId, {required String unit, String? variantId});
 }
 
+/// What the Demo knows of the variants an item is sold in, beside the prices of its lines.
+abstract interface class DemoVariantChoices {
+  /// The own price of each variant of [itemId] still sold, null for one at the item's price; empty for an item with none.
+  Future<List<int?>> variantPrices(String workspaceId, String itemId);
+}
+
+/// The prices of the variants [line] may still choose from, as [prices] knows them; empty once one is chosen, for a line
+/// of no item, and where nothing is known of variants.
+Future<List<int?>> _openVariants(LinePriceReader? prices, String workspaceId, StandaloneLine line) async =>
+    switch ((prices, line.itemId)) {
+      (final DemoVariantChoices choices, final item?) when line.isGoods && line.variantId == null =>
+        await choices.variantPrices(workspaceId, item),
+      _ => const [],
+    };
+
+/// The identities of those of [lines] whose item has variants and none is chosen: a draft may wait with them, and they
+/// are named as missing.
+Future<Set<String>> demoVariantsOpen(LinePriceReader? prices, String workspaceId, List<StandaloneLine> lines) async => {
+  for (final line in lines)
+    if ((await _openVariants(prices, workspaceId, line)).isNotEmpty) ?line.lineId,
+};
+
 /// Answers the configured price of a line as `order_line_price_v1` does.
 class DemoLinePrices implements LinePriceReader {
   const DemoLinePrices(this._sources);
@@ -252,6 +274,11 @@ Future<List<StandaloneLine>> demoLinesPriced(
       out.add(line.withPrice(LinePrice.none));
     } else if (source == LinePriceSource.manual) {
       out.add(line.withPrice(LinePrice.manual));
+    } else if (line.isGoods &&
+        (line.unitCode.isEmpty ||
+            (await _openVariants(prices, document.workspaceId, line)).any((cents) => cents != null))) {
+      // the unit or the variant decides the price: while it is open there is none, and one nobody typed is not kept
+      out.add(line.copyWith(unitPrice: '').withPrice(LinePrice.none));
     } else if (accepted != null) {
       out.add(line.withPrice(accepted));
     } else {

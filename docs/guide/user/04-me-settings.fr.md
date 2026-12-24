@@ -527,22 +527,31 @@ Vous voulez décider, élément par élément, qui voit votre nom, votre présen
 **Voir aussi:** [Profil public](help:user.privacy.public-profile) · [Qui peut voir mes données](help:user.privacy.visibility)
 
 <!-- anchor: user.privacy.business-sees -->
-### Ce que voit une entreprise que vous rejoignez
+### Voir quelles entreprises me connaissent
 
 **Public:** Tout le monde
 
-Vous voulez savoir ce qu'une entreprise apprend de vous quand vous demandez à la rejoindre, et une fois membre.
+Vous voulez savoir quelles entreprises vous connaissent, à quel titre et depuis quand, et quelles parties de votre profil leur parviennent.
 
 **Étapes**
 
 1. Ouvrez [Moi](app:/me?tab=me) et faites défiler jusqu'à **Confidentialité**.
-2. Touchez **Ce que voit une entreprise que vous rejoignez**.
+2. Allez à **Entreprises qui me connaissent**. Chaque entreprise y figure une fois, avec ce que vous êtes pour elle : **Membre**, **Demande à rejoindre**, **Intervenant**, **Accès aux factures** ou **Invité d’un cours**.
+3. Touchez une entreprise. **À quel titre elle vous connaît** donne les jours de chaque titre, **Ce qui lui parvient de votre profil** les parties qu'elle peut lire.
+4. Mettez fin à ce qui dépend de vous : **Quitter ce lieu** pour une adhésion, **Mettre fin à cet accès** pour un accès aux factures, **Retirer** pour une partie dont vous avez choisi l'entreprise. La question indique les places que vous y avez réservées et les factures ouvertes, ou dit qu'on ne les connaît pas. Confirmez.
 
 **Bon à savoir**
 
+- Ce qui est terminé reste dans la liste, avec le jour de la fin. Si l'entreprise n'a pas enregistré le jour, la liste le dit.
+- Les parties suivent vos choix dans **Qui me voit** : changez-en un, et la liste change avec lui.
+- La liste concerne cette installation. Une réservation faite en tant qu'invité sans vous connecter n'y figure pas, et les autres installations que vous avez connectées répondent pour elles-mêmes.
 - Quand vous demandez à la rejoindre, l'entreprise voit votre nom et votre photo. Votre adresse e-mail n'accompagne pas la demande.
 - Une fois membre, tout le monde dans l'espace voit votre nom et votre photo. Votre numéro WhatsApp, votre statut et votre dernière présence suivent vos choix dans **Qui me voit**.
 - Les administrateurs qui vous facturent ou tiennent le registre des membres voient ce dont ils ont besoin pour vous facturer : nom, société, adresse, téléphone, e-mail, numéro de TVA, identifiant légal et langue préférée. Votre date d'anniversaire, si vous l'avez indiquée, n'est vue que par ceux qui tiennent le registre des membres.
+- Mettre fin à quelque chose n'annule ni réservation ni facture. Cela ne vaut que pour cette entreprise : votre compte et les autres titres restent.
+- C'est l'entreprise qui met fin à un engagement, pas vous, et c'est elle qui répond à une demande d'adhésion. Le propriétaire transmet l'entreprise avant de partir.
+- Trois choses sont distinctes : un accès que vous arrêtez ici prend fin aussitôt ; une demande à une entreprise d'une autre installation reste en chemin jusqu'à sa réponse ; et l'entreprise conserve les factures et documents qu'elle a l'obligation de garder.
+- Les entreprises dont vous faites partie voient toujours votre nom et votre photo. Le choix à **Nom et photo** concerne toutes les autres personnes.
 
 **Voir aussi:** [Choisir qui me voit](help:user.privacy.audiences)
 

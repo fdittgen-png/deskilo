@@ -1,0 +1,14 @@
+{
+  "supplierCreditOffer": "{supplier} schuldet Ihnen {amount}",
+  "supplierCreditUse": "Für diese Rechnung verwenden",
+  "supplierCreditUseTitle": "Mit dem Guthaben beim Lieferanten bezahlen",
+  "supplierCreditUseHint": "Der Lieferant schuldet Ihnen {amount}. Was Sie hier verwenden, gleicht diese Rechnung ohne Zahlung aus.",
+  "supplierCreditUseFrom": "Aus Gutschrift {reference}",
+  "supplierCreditUseAmount": "Betrag, den Sie verwenden",
+  "supplierCreditUseThenOwes": "Danach sind von dieser Rechnung noch {amount} offen",
+  "supplierCreditUseRefused": "Das Guthaben wurde nicht verwendet. Prüfen Sie den Betrag und versuchen Sie es erneut; ein neuer Versuch sendet dieselbe Anfrage.",
+  "supplierCreditUsedOwes": "{amount} durch Gutschrift ausgeglichen. {supplier} schuldet Ihnen noch {left}.",
+  "supplierCreditUsedUp": "{amount} durch Gutschrift ausgeglichen. Von dem, was {supplier} Ihnen schuldete, ist nichts mehr übrig.",
+  "refusalAboveSupplierCredit": "Das ist mehr, als der Lieferant inzwischen noch schuldet. Nichts wurde geändert. Schließen Sie dieses Fenster und verwenden Sie den Betrag, den die Rechnung dann zeigt.",
+  "refusalAboveWhatIsOwed": "Das ist mehr, als inzwischen noch zu zahlen ist. Nichts wurde geändert. Schließen Sie dieses Fenster und verwenden Sie den Betrag, den die Rechnung dann zeigt."
+}

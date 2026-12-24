@@ -1,18 +1,288 @@
 {
-  "meBusinessSeesTitle": "Was ein Betrieb sieht, dem Sie beitreten",
-  "@meBusinessSeesTitle": {
-    "description": "#3594 Me › Privacy: the card that says what a business a person joins can see"
+  "meKnownTitle": "Betriebe, die mich kennen",
+  "@meKnownTitle": {
+    "description": "Me, Who sees me: the title of the list of businesses that know the person"
   },
-  "meBusinessSeesAsk": "Wenn Sie den Beitritt anfragen: Ihren Namen und Ihr Foto.",
-  "@meBusinessSeesAsk": {
-    "description": "#3594 what a business sees when the person asks to join"
+  "meKnownIntro": "Jeder Betrieb dieser Installation, der Sie kennt, in welcher Eigenschaft, und welche Teile Ihres Profils ihn erreichen.",
+  "@meKnownIntro": {
+    "description": "What the list shows"
   },
-  "meBusinessSeesSpace": "Als Mitglied alle dort: Ihren Namen und Ihr Foto. Ihre WhatsApp-Nummer, Ihren Status und wann Sie zuletzt da waren nur so, wie Sie es unter Wer mich sieht wählen.",
-  "@meBusinessSeesSpace": {
-    "description": "#3594 what the members of a space see"
+  "meKnownNone": "Noch kennt Sie kein Betrieb dieser Installation.",
+  "@meKnownNone": {
+    "description": "The list is empty"
   },
-  "meBusinessSeesAdmins": "Seine Administratoren, die Ihnen Rechnungen stellen oder das Mitgliederverzeichnis führen: Ihren Namen, Ihre Firma, Adresse, Telefonnummer, E-Mail, USt-IdNr., rechtliche Kennung und bevorzugte Sprache, die sie zum Abrechnen brauchen, und Ihren Geburtstag, wenn Sie ihn angegeben haben, für die, die das Mitgliederverzeichnis führen.",
-  "@meBusinessSeesAdmins": {
-    "description": "#3594 what the administrators who invoice or keep the member records see"
+  "meKnownGuests": "Eine Buchung, die Sie als Gast ohne Anmeldung gemacht haben, steht nicht in dieser Liste.",
+  "@meKnownGuests": {
+    "description": "What the list leaves out: a booking made without an account"
+  },
+  "meKnownElsewhere": "Die anderen Installationen, die Sie verbunden haben, antworten für sich selbst: Was ein Betrieb dort über Sie weiß, ist hier nicht bekannt.",
+  "@meKnownElsewhere": {
+    "description": "Shown when the person connected other installations"
+  },
+  "meKnownTerms": "Wenn Sie den Beitritt anfragen, sieht ein Betrieb Ihren Namen und Ihr Foto. Sind Sie Mitglied, sehen die Administratoren, die Ihnen Rechnungen stellen oder das Mitgliederverzeichnis führen, auch die Angaben, die sie brauchen: Firma, Adresse, Telefon, E-Mail, USt-IdNr., rechtliche Kennung, bevorzugte Sprache und Ihren Geburtstag, wenn Sie ihn angegeben haben.",
+  "@meKnownTerms": {
+    "description": "What a business sees of a request to join, and its administrators of a member"
+  },
+  "meKnownMember": "Mitglied",
+  "@meKnownMember": {
+    "description": "A capacity: a member of the business"
+  },
+  "meKnownRequest": "Beitritt angefragt",
+  "@meKnownRequest": {
+    "description": "A capacity: a request to join the business"
+  },
+  "meKnownPractitioner": "Fachkraft",
+  "@meKnownPractitioner": {
+    "description": "A capacity: somebody who gives sessions there"
+  },
+  "meKnownBilling": "Zugang zu Rechnungen",
+  "@meKnownBilling": {
+    "description": "A capacity: reading the invoices made out to one of its customers"
+  },
+  "meKnownGuest": "Gast in einem Kurs",
+  "@meKnownGuest": {
+    "description": "A capacity: a guest of one of its classes"
+  },
+  "meKnownOther": "Eine andere Eigenschaft",
+  "@meKnownOther": {
+    "description": "A capacity of a newer server"
+  },
+  "meKnownAhead": "{capacity}, noch nicht begonnen",
+  "@meKnownAhead": {
+    "description": "In a row: a capacity that begins later",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownOver": "{capacity}, beendet",
+  "@meKnownOver": {
+    "description": "In a row: a capacity that ended",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownSince": "Seit {since}",
+  "@meKnownSince": {
+    "description": "A capacity that holds, with its first day",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownSinceUntil": "Seit {since}, bis {until}",
+  "@meKnownSinceUntil": {
+    "description": "A capacity that holds, with its first day and the day it ends",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownUntil": "Bis {until}",
+  "@meKnownUntil": {
+    "description": "A capacity that holds, with the day it ends",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownNoDay": "Der erste Tag ist nicht festgehalten",
+  "@meKnownNoDay": {
+    "description": "A capacity that holds without a recorded first day"
+  },
+  "meKnownBegins": "Beginnt am {since}",
+  "@meKnownBegins": {
+    "description": "A capacity still to begin",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEnded": "Beendet am {until}",
+  "@meKnownEnded": {
+    "description": "A capacity that ended, without its first day",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedFrom": "Ab {since}, beendet am {until}",
+  "@meKnownEndedFrom": {
+    "description": "A capacity that ended, with both days",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedNoDay": "Beendet; der Tag ist nicht festgehalten",
+  "@meKnownEndedNoDay": {
+    "description": "A capacity that ended on a day the business did not record"
+  },
+  "meKnownAs": "Woher er Sie kennt",
+  "@meKnownAs": {
+    "description": "Detail heading: the capacities"
+  },
+  "meKnownParts": "Was ihn aus Ihrem Profil erreicht",
+  "@meKnownParts": {
+    "description": "Detail heading: the parts of the profile that reach the business"
+  },
+  "meKnownNoParts": "Kein Teil Ihres Profils erreicht ihn.",
+  "@meKnownNoParts": {
+    "description": "Detail: nothing of the profile reaches the business"
+  },
+  "meKnownOtherPart": "Ein Teil, für den diese Version der App keinen Namen hat",
+  "@meKnownOtherPart": {
+    "description": "Detail: a part of the profile a newer server names"
+  },
+  "meOpenPlaces": "{count, plural, =0{Kein gebuchter Platz bis {date}.} one{1 gebuchter Platz bis {date}.} other{{count} gebuchte Plätze bis {date}.}}",
+  "@meOpenPlaces": {
+    "description": "Before an act: the booked places still to come at the business, up to a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesMore": "{count, plural, one{Mindestens 1 gebuchter Platz bis {date}.} other{Mindestens {count} gebuchte Plätze bis {date}.}}",
+  "@meOpenPlacesMore": {
+    "description": "Before an act: the business holds more bookings than were read",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesUnknown": "Ob Sie dort gebuchte Plätze haben, ist nicht bekannt.",
+  "@meOpenPlacesUnknown": {
+    "description": "Before an act: the bookings could not be read"
+  },
+  "meOpenInvoices": "{count, plural, =0{Keine offene Rechnung.} one{1 offene Rechnung.} other{{count} offene Rechnungen.}}",
+  "@meOpenInvoices": {
+    "description": "Before an act: the invoices still owed at the business",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meOpenInvoicesUnknown": "Ob dort Rechnungen offen sind, ist nicht bekannt.",
+  "@meOpenInvoicesUnknown": {
+    "description": "Before an act: the invoices could not be read"
+  },
+  "meOpenStays": "Das storniert keine Buchung und keine Rechnung: Was offen ist, bleibt offen.",
+  "@meOpenStays": {
+    "description": "Before an act: it cancels neither bookings nor invoices"
+  },
+  "meEndBillingAction": "Diesen Zugang beenden",
+  "@meEndBillingAction": {
+    "description": "The act that ends an access to invoices"
+  },
+  "meEndBillingTitle": "Ihren Rechnungszugang bei {name} beenden?",
+  "@meEndBillingTitle": {
+    "description": "The question before ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meEndBillingBody": "Sie lesen diese Rechnungen hier nicht mehr. Der Betrieb behält sie und kann Sie wieder einladen.",
+  "@meEndBillingBody": {
+    "description": "What ending an access to invoices does"
+  },
+  "meEndBillingDone": "Ihr Rechnungszugang bei {name} ist beendet.",
+  "@meEndBillingDone": {
+    "description": "After ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meEndBillingFailed": "Der Rechnungszugang konnte nicht beendet werden. Bitte versuchen Sie es erneut.",
+  "@meEndBillingFailed": {
+    "description": "Ending an access to invoices failed"
+  },
+  "meTakeOutAction": "Herausnehmen",
+  "@meTakeOutAction": {
+    "description": "The act that takes a business out of the chosen places of a part"
+  },
+  "meTakeOutTitle": "{name} aus „{part}“ herausnehmen?",
+  "@meTakeOutTitle": {
+    "description": "The question before taking a business out of the chosen places of a part",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutBody": "{name} ist dann keiner der Orte mehr, die Sie für diesen Teil gewählt haben.",
+  "@meTakeOutBody": {
+    "description": "What taking a business out does",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutLast": "Es ist der einzige Ort, den Sie gewählt haben: Danach steht die Wahl für diesen Teil auf „Niemand“.",
+  "@meTakeOutLast": {
+    "description": "The business is the only chosen place of the part"
+  },
+  "meKnownChosenFor": "Sie haben diesen Betrieb gewählt für",
+  "@meKnownChosenFor": {
+    "description": "The detail of a business: the parts whose chosen places name it"
+  },
+  "meKnownEngagementEnds": "Der Betrieb beendet diesen Einsatz, nicht Sie.",
+  "@meKnownEngagementEnds": {
+    "description": "An engagement has no act for the person"
+  },
+  "meKnownRequestWaits": "Ihre Anfrage wartet auf die Antwort des Betriebs.",
+  "@meKnownRequestWaits": {
+    "description": "A request to join has no act here"
+  },
+  "meKnownEndsHere": "Was Sie hier beenden, endet nur bei diesem Betrieb. Ihr Konto und alles andere, wodurch er Sie kennt, bleiben, wie sie sind.",
+  "@meKnownEndsHere": {
+    "description": "What an act in the detail of a business ends"
+  },
+  "meKnownKeeps": "Der Betrieb behält seine Rechnungen und die anderen Unterlagen, die er aufbewahren muss.",
+  "@meKnownKeeps": {
+    "description": "Documents the business keeps by its own duty"
+  },
+  "meKnownOnTheWay": "Eine Anfrage, die Sie an einen Betrieb einer anderen Installation gesendet haben, ist noch unterwegs. Nichts, was Sie hier beenden, nimmt sie zurück.",
+  "@meKnownOnTheWay": {
+    "description": "A request to a business of another installation has no answer yet"
+  },
+  "meAudienceAlways": "Die Betriebe, zu denen Sie gehören, sehen Ihren Namen und Ihr Foto immer. Diese Wahl gilt für alle anderen.",
+  "@meAudienceAlways": {
+    "description": "Who sees me, at Name and photo: whom the choice does not concern"
+  },
+  "meKnownNoCapacity": "Er kennt Sie derzeit in keiner Eigenschaft.",
+  "@meKnownNoCapacity": {
+    "description": "The detail of a business that is no longer in the list"
   }
 }

@@ -78,6 +78,221 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String absenceAlsoAsked(String day) {
+    return 'Zusätzlich angefragt, bis $day: noch nicht beantwortet';
+  }
+
+  @override
+  String get absenceAsk => 'Abwesenheit anfragen';
+
+  @override
+  String absenceAskLead(String business) {
+    return '$business entscheidet. Bis zur Antwort ändert sich nichts.';
+  }
+
+  @override
+  String get absenceAsked =>
+      'Ihre Anfrage wurde gesendet. Sie wartet auf eine Antwort.';
+
+  @override
+  String absenceAt(String business) {
+    return 'Ihre Abwesenheit bei $business';
+  }
+
+  @override
+  String get absenceAway => 'abwesend';
+
+  @override
+  String get absenceBack => 'Ich bin zurück';
+
+  @override
+  String get absenceBackDone =>
+      'Willkommen zurück. Die Abwesenheit ist beendet.';
+
+  @override
+  String get absenceBackLead =>
+      'Die Abwesenheit endet jetzt. Kurse, die jemand übernommen hat, bleiben dort.';
+
+  @override
+  String absenceBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Personen gebucht',
+      one: '1 Person gebucht',
+      zero: 'Niemand gebucht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceDayMissing =>
+      'Wählen Sie einen Tag, der nicht vor dem ersten liegt.';
+
+  @override
+  String get absenceDecideFirst => 'Betroffene Termine ansehen';
+
+  @override
+  String get absenceExtend => 'Länger wegbleiben';
+
+  @override
+  String get absenceExtendLead =>
+      'Das genehmigte Ende bleibt, bis es eine Antwort gibt.';
+
+  @override
+  String get absenceExtendOpenLead =>
+      'Ihre Abwesenheit hat noch kein Ende. Sagen Sie, wann wieder nachgesehen wird.';
+
+  @override
+  String get absenceExtended => 'Es ist gespeichert.';
+
+  @override
+  String get absenceKindHelper => 'Nur Sie und wer entscheidet lesen ihn.';
+
+  @override
+  String get absenceKindLabel => 'Grund';
+
+  @override
+  String get absenceKindLeave => 'Urlaub';
+
+  @override
+  String get absenceKindMissing => 'Wählen Sie einen Grund.';
+
+  @override
+  String get absenceKindOther => 'Anderes';
+
+  @override
+  String get absenceKindSick => 'Krank';
+
+  @override
+  String get absenceLost =>
+      'Es kam keine Antwort. Senden Sie erneut: Es wird nie doppelt gespeichert.';
+
+  @override
+  String get absenceMine => 'Abwesenheit';
+
+  @override
+  String get absenceNoTeacher => 'Niemand ist mehr da, der unterrichtet.';
+
+  @override
+  String get absenceNone => 'Sie haben keine Abwesenheit angefragt.';
+
+  @override
+  String get absenceOpenNone => 'Jeder Termin hat eine Lehrkraft.';
+
+  @override
+  String get absenceOpenTitle => 'Termine ohne Lehrkraft';
+
+  @override
+  String get absenceOtherTeacher => 'Eine andere Lehrkraft ist da.';
+
+  @override
+  String get absencePartAfternoon => 'Nachmittag';
+
+  @override
+  String get absencePartDay => 'Ganzer Tag';
+
+  @override
+  String get absencePartMorning => 'Vormittag';
+
+  @override
+  String get absencePeople => 'Gebuchte Personen';
+
+  @override
+  String absencePersonAway(String person) {
+    return '$person · abwesend';
+  }
+
+  @override
+  String get absencePlanner => 'Ersetzen, verschieben oder absagen';
+
+  @override
+  String absenceReason(String kind) {
+    return 'Grund: $kind';
+  }
+
+  @override
+  String get absenceReassign => 'Jemand anderem geben';
+
+  @override
+  String get absenceReport => 'Melden, dass ich ab jetzt fehle';
+
+  @override
+  String absenceReportLead(String business) {
+    return 'Sie fehlen ab jetzt, bis Sie sich zurückmelden. $business sieht es sofort.';
+  }
+
+  @override
+  String get absenceReportSend => 'Melden';
+
+  @override
+  String get absenceReported => 'Ihre Abwesenheit ist gemeldet.';
+
+  @override
+  String absenceReviewOn(String day) {
+    return 'Nächster Blick am $day';
+  }
+
+  @override
+  String get absenceSend => 'Anfrage senden';
+
+  @override
+  String get absenceSessions => 'Betroffene Termine';
+
+  @override
+  String get absenceSessionsLead =>
+      'Keiner ändert sich von selbst. Entscheiden Sie für jeden.';
+
+  @override
+  String get absenceSessionsNone => 'Kein Termin ist betroffen.';
+
+  @override
+  String absenceSince(String when) {
+    return 'Seit $when';
+  }
+
+  @override
+  String absenceSpoken(String person, String away, String days) {
+    return '$person, $away: $days';
+  }
+
+  @override
+  String get absenceStateApproved => 'Genehmigt';
+
+  @override
+  String get absenceStateDeclined => 'Abgelehnt';
+
+  @override
+  String get absenceStateEnded => 'Beendet';
+
+  @override
+  String get absenceStateInForce => 'Gemeldet, noch ohne Ende';
+
+  @override
+  String get absenceStateRequested => 'Wartet auf eine Antwort';
+
+  @override
+  String get absenceStateUnanswered => 'Nicht beantwortet, gilt also nicht';
+
+  @override
+  String get absenceStateWithdrawn => 'Zurückgezogen';
+
+  @override
+  String get absenceUntilDay => 'Bis';
+
+  @override
+  String get absenceWeek => 'Wer diese Woche fehlt';
+
+  @override
+  String get absenceWithdraw => 'Zurückziehen';
+
+  @override
+  String get absenceWithdrawLead => 'Sie fehlen an diesen Tagen nicht mehr.';
+
+  @override
+  String get absenceWithdrawn => 'Es ist zurückgezogen.';
+
+  @override
   String get accessKindNegotiations => 'Preisverhandlungen';
 
   @override
@@ -2225,6 +2440,17 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$count zur Prüfung zurückgehaltene Abrechnungen ansehen',
       one: '1 zur Prüfung zurückgehaltene Abrechnung ansehen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSessionsWithoutTeacher(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Termine sind nach einer Abwesenheit ohne Lehrkraft',
+      one: '1 Termin ist nach einer Abwesenheit ohne Lehrkraft',
     );
     return '$_temp0';
   }
@@ -6984,6 +7210,35 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get billSettled => 'Beglichen';
+
+  @override
+  String get billStateColumn => 'Stand';
+
+  @override
+  String billStateHeldBecause(String expected) {
+    return 'weicht von der angenommenen Ware ab ($expected ohne MwSt.)';
+  }
+
+  @override
+  String billStateLeft(String amount) {
+    return 'noch $amount';
+  }
+
+  @override
+  String get billStatePaid => 'Bezahlt';
+
+  @override
+  String billStatePaidOn(String date) {
+    return 'Bezahlt am $date';
+  }
+
+  @override
+  String get billStateSettledByCredit => 'Durch Gutschrift ausgeglichen';
+
+  @override
+  String billStateSupplierOwes(String amount) {
+    return 'der Lieferant schuldet $amount';
+  }
 
   @override
   String billSubscription(String pct) {
@@ -14898,6 +15153,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String draftSavedMissing(String line, String what) {
+    return 'Entwurf gespeichert. In Position $line fehlt noch etwas: $what.';
+  }
+
+  @override
+  String get draftShowMissing => 'Zum Feld';
+
+  @override
+  String get draftTotalOpen => 'Summe, sobald jede Position einen Preis hat';
+
+  @override
   String get dsfinvkAttach => 'Export des TSE-Anbieters beifügen';
 
   @override
@@ -21727,6 +21993,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String guideHostOpenRecord(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'absence': 'Öffnen Sie die gemeinte Abwesenheit.',
       'bill': 'Öffnen Sie die gemeinte Rechnung.',
       'booking': 'Öffnen Sie die gemeinte Buchung.',
       'conversation': 'Öffnen Sie die gemeinte Unterhaltung.',
@@ -21858,6 +22125,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String guideRecordKind(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'absence': 'Abwesenheit',
       'bill': 'Rechnung',
       'booking': 'Buchung',
       'conversation': 'Unterhaltung',
@@ -29098,6 +29366,24 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get lineAskItem => 'Wählen Sie einen Artikel';
+
+  @override
+  String get lineAskPrice => 'Geben Sie einen Preis ein';
+
+  @override
+  String get lineAskQuantity => 'Geben Sie eine Menge ein';
+
+  @override
+  String get lineAskText => 'Geben Sie einen Text ein';
+
+  @override
+  String get lineAskUnit => 'Wählen Sie eine Einheit';
+
+  @override
+  String get lineAskVariant => 'Wählen Sie eine Variante';
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Aus Angebot $quote, Position $line';
   }
@@ -30712,22 +30998,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihre Adresse konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.';
 
   @override
+  String get meAudienceAlways =>
+      'Die Betriebe, zu denen Sie gehören, sehen Ihren Namen und Ihr Foto immer. Diese Wahl gilt für alle anderen.';
+
+  @override
   String get meAvatarMenu => 'Ihr Konto';
-
-  @override
-  String get meBusinessSeesAdmins =>
-      'Seine Administratoren, die Ihnen Rechnungen stellen oder das Mitgliederverzeichnis führen: Ihren Namen, Ihre Firma, Adresse, Telefonnummer, E-Mail, USt-IdNr., rechtliche Kennung und bevorzugte Sprache, die sie zum Abrechnen brauchen, und Ihren Geburtstag, wenn Sie ihn angegeben haben, für die, die das Mitgliederverzeichnis führen.';
-
-  @override
-  String get meBusinessSeesAsk =>
-      'Wenn Sie den Beitritt anfragen: Ihren Namen und Ihr Foto.';
-
-  @override
-  String get meBusinessSeesSpace =>
-      'Als Mitglied alle dort: Ihren Namen und Ihr Foto. Ihre WhatsApp-Nummer, Ihren Status und wann Sie zuletzt da waren nur so, wie Sie es unter Wer mich sieht wählen.';
-
-  @override
-  String get meBusinessSeesTitle => 'Was ein Betrieb sieht, dem Sie beitreten';
 
   @override
   String get meCalendarAllBusinesses => 'Alle Unternehmen';
@@ -31031,6 +31306,27 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meDockHelloNoName => 'Hey!';
 
   @override
+  String get meEndBillingAction => 'Diesen Zugang beenden';
+
+  @override
+  String get meEndBillingBody =>
+      'Sie lesen diese Rechnungen hier nicht mehr. Der Betrieb behält sie und kann Sie wieder einladen.';
+
+  @override
+  String meEndBillingDone(String name) {
+    return 'Ihr Rechnungszugang bei $name ist beendet.';
+  }
+
+  @override
+  String get meEndBillingFailed =>
+      'Der Rechnungszugang konnte nicht beendet werden. Bitte versuchen Sie es erneut.';
+
+  @override
+  String meEndBillingTitle(String name) {
+    return 'Ihren Rechnungszugang bei $name beenden?';
+  }
+
+  @override
   String get meFinanceGlanceOwed => 'Zu zahlen:';
 
   @override
@@ -31144,6 +31440,131 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get meKeysSwitchDetail =>
       'Auf diesem Gerät. Aus: Nur Tasten mit Strg (⌘ auf dem Mac) reagieren, etwa Strg+K.';
+
+  @override
+  String meKnownAhead(String capacity) {
+    return '$capacity, noch nicht begonnen';
+  }
+
+  @override
+  String get meKnownAs => 'Woher er Sie kennt';
+
+  @override
+  String meKnownBegins(String since) {
+    return 'Beginnt am $since';
+  }
+
+  @override
+  String get meKnownBilling => 'Zugang zu Rechnungen';
+
+  @override
+  String get meKnownChosenFor => 'Sie haben diesen Betrieb gewählt für';
+
+  @override
+  String get meKnownElsewhere =>
+      'Die anderen Installationen, die Sie verbunden haben, antworten für sich selbst: Was ein Betrieb dort über Sie weiß, ist hier nicht bekannt.';
+
+  @override
+  String meKnownEnded(String until) {
+    return 'Beendet am $until';
+  }
+
+  @override
+  String meKnownEndedFrom(String since, String until) {
+    return 'Ab $since, beendet am $until';
+  }
+
+  @override
+  String get meKnownEndedNoDay => 'Beendet; der Tag ist nicht festgehalten';
+
+  @override
+  String get meKnownEndsHere =>
+      'Was Sie hier beenden, endet nur bei diesem Betrieb. Ihr Konto und alles andere, wodurch er Sie kennt, bleiben, wie sie sind.';
+
+  @override
+  String get meKnownEngagementEnds =>
+      'Der Betrieb beendet diesen Einsatz, nicht Sie.';
+
+  @override
+  String get meKnownGuest => 'Gast in einem Kurs';
+
+  @override
+  String get meKnownGuests =>
+      'Eine Buchung, die Sie als Gast ohne Anmeldung gemacht haben, steht nicht in dieser Liste.';
+
+  @override
+  String get meKnownIntro =>
+      'Jeder Betrieb dieser Installation, der Sie kennt, in welcher Eigenschaft, und welche Teile Ihres Profils ihn erreichen.';
+
+  @override
+  String get meKnownKeeps =>
+      'Der Betrieb behält seine Rechnungen und die anderen Unterlagen, die er aufbewahren muss.';
+
+  @override
+  String get meKnownMember => 'Mitglied';
+
+  @override
+  String get meKnownNoCapacity => 'Er kennt Sie derzeit in keiner Eigenschaft.';
+
+  @override
+  String get meKnownNoDay => 'Der erste Tag ist nicht festgehalten';
+
+  @override
+  String get meKnownNoParts => 'Kein Teil Ihres Profils erreicht ihn.';
+
+  @override
+  String get meKnownNone => 'Noch kennt Sie kein Betrieb dieser Installation.';
+
+  @override
+  String get meKnownOnTheWay =>
+      'Eine Anfrage, die Sie an einen Betrieb einer anderen Installation gesendet haben, ist noch unterwegs. Nichts, was Sie hier beenden, nimmt sie zurück.';
+
+  @override
+  String get meKnownOther => 'Eine andere Eigenschaft';
+
+  @override
+  String get meKnownOtherPart =>
+      'Ein Teil, für den diese Version der App keinen Namen hat';
+
+  @override
+  String meKnownOver(String capacity) {
+    return '$capacity, beendet';
+  }
+
+  @override
+  String get meKnownParts => 'Was ihn aus Ihrem Profil erreicht';
+
+  @override
+  String get meKnownPractitioner => 'Fachkraft';
+
+  @override
+  String get meKnownRequest => 'Beitritt angefragt';
+
+  @override
+  String get meKnownRequestWaits =>
+      'Ihre Anfrage wartet auf die Antwort des Betriebs.';
+
+  @override
+  String meKnownSince(String since) {
+    return 'Seit $since';
+  }
+
+  @override
+  String meKnownSinceUntil(String since, String until) {
+    return 'Seit $since, bis $until';
+  }
+
+  @override
+  String get meKnownTerms =>
+      'Wenn Sie den Beitritt anfragen, sieht ein Betrieb Ihren Namen und Ihr Foto. Sind Sie Mitglied, sehen die Administratoren, die Ihnen Rechnungen stellen oder das Mitgliederverzeichnis führen, auch die Angaben, die sie brauchen: Firma, Adresse, Telefon, E-Mail, USt-IdNr., rechtliche Kennung, bevorzugte Sprache und Ihren Geburtstag, wenn Sie ihn angegeben haben.';
+
+  @override
+  String get meKnownTitle => 'Betriebe, die mich kennen';
+
+  @override
+  String meKnownUntil(String until) {
+    return 'Bis $until';
+  }
 
   @override
   String get meLeaveAction => 'Diesen Ort verlassen';
@@ -31452,6 +31873,53 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meNoSpaceTitle => 'Sie haben noch keine Orte';
 
   @override
+  String meOpenInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offene Rechnungen.',
+      one: '1 offene Rechnung.',
+      zero: 'Keine offene Rechnung.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get meOpenInvoicesUnknown =>
+      'Ob dort Rechnungen offen sind, ist nicht bekannt.';
+
+  @override
+  String meOpenPlaces(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gebuchte Plätze bis $date.',
+      one: '1 gebuchter Platz bis $date.',
+      zero: 'Kein gebuchter Platz bis $date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meOpenPlacesMore(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mindestens $count gebuchte Plätze bis $date.',
+      one: 'Mindestens 1 gebuchter Platz bis $date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get meOpenPlacesUnknown =>
+      'Ob Sie dort gebuchte Plätze haben, ist nicht bekannt.';
+
+  @override
+  String get meOpenStays =>
+      'Das storniert keine Buchung und keine Rechnung: Was offen ist, bleibt offen.';
+
+  @override
   String meOverviewAttentionApplication(String name) {
     return 'Ihre Anfrage, $name beizutreten, ist offen.';
   }
@@ -31709,6 +32177,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meTabToday => 'Heute';
+
+  @override
+  String get meTakeOutAction => 'Herausnehmen';
+
+  @override
+  String meTakeOutBody(String name) {
+    return '$name ist dann keiner der Orte mehr, die Sie für diesen Teil gewählt haben.';
+  }
+
+  @override
+  String get meTakeOutLast =>
+      'Es ist der einzige Ort, den Sie gewählt haben: Danach steht die Wahl für diesen Teil auf „Niemand“.';
+
+  @override
+  String meTakeOutTitle(String name, String part) {
+    return '$name aus „$part“ herausnehmen?';
+  }
 
   @override
   String get meTestBusiness => 'Testbetrieb';
@@ -34449,6 +34934,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get orderNotAllowedAction =>
       'Sie dürfen das mit Aufträgen in diesem Unternehmen nicht tun.';
+
+  @override
+  String orderNotConfirmedMissing(String line, String what) {
+    return 'Nicht bestätigt. In Position $line fehlt noch etwas: $what.';
+  }
 
   @override
   String get orderOneTimeCustomer => 'Einmalkunde';
@@ -39865,6 +40355,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseTaxState => 'Vorsteuer angeben';
 
   @override
+  String purchaseTitleNumber(String kind, String number) {
+    return '$kind $number';
+  }
+
+  @override
   String get purchaseUnverified => 'Ungeprüft (vor dem Einkauf abgelegt)';
 
   @override
@@ -39890,11 +40385,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesClaimHeld => 'Gesperrt';
-
-  @override
-  String purchasesClaimHeldVariance(String expected) {
-    return 'Gesperrt: weicht von der angenommenen Ware ab ($expected netto)';
-  }
 
   @override
   String purchasesClaimOpen(String amount) {
@@ -39926,7 +40416,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesCreditRefused =>
-      'Sie wurde nicht angewendet. Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auf der noch mindestens so viel offen ist, oder eine andere Person muss sie anwenden.';
+      'Sie wurde nicht angewendet. Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten und nimmt höchstens zurück, was diese berechnet hat; oder eine andere Person muss sie anwenden.';
 
   @override
   String get purchasesDecisionRefused =>
@@ -40203,6 +40693,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchasesReleaseAction => 'Freigeben';
 
   @override
+  String purchasesReleaseOwe(String amount) {
+    return 'Freigeben und $amount schulden';
+  }
+
+  @override
   String get purchasesReleaseReason => 'Warum sie bezahlt werden darf';
 
   @override
@@ -40218,6 +40713,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesReleaseTitle => 'Gesperrte Rechnung freigeben';
+
+  @override
+  String purchasesReleaseWhole(String amount) {
+    return 'Danach ist der ganze Betrag von $amount dem Lieferanten geschuldet.';
+  }
 
   @override
   String purchasesReleasedBecause(String reason) {
@@ -40315,7 +40815,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesToPayIntro =>
-      'Was der Space für genehmigte Einkäufe noch schuldet. Der Anspruch eines Mitglieds ist die Gutschrift, die sein genehmigter Beleg bereits gebucht hat; sie gilt als angewendet, sobald eine Rechnung sie enthält. Zahlungen und Verrechnungen folgen in einem späteren Schritt.';
+      'Was der Space für genehmigte Einkäufe noch schuldet. Der Anspruch eines Mitglieds ist die Gutschrift, die sein genehmigter Beleg bereits gebucht hat; sie gilt als angewendet, sobald eine Rechnung sie enthält.';
 
   @override
   String get purchasesTotal => 'Gesamt';
@@ -40724,6 +41224,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quoteNotChanged => 'Das Angebot wurde nicht geändert.';
+
+  @override
+  String quoteNotSentMissing(String line, String what) {
+    return 'Nicht gesendet. In Position $line fehlt noch etwas: $what.';
+  }
 
   @override
   String get quoteOpenOrder => 'Auftrag öffnen';
@@ -41331,6 +41836,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refTypeCreditNote => 'Gutschrift';
+
+  @override
+  String get refusalAboveSupplierCredit =>
+      'Das ist mehr, als der Lieferant inzwischen noch schuldet. Nichts wurde geändert. Schließen Sie dieses Fenster und verwenden Sie den Betrag, den die Rechnung dann zeigt.';
+
+  @override
+  String get refusalAboveWhatIsOwed =>
+      'Das ist mehr, als inzwischen noch zu zahlen ist. Nichts wurde geändert. Schließen Sie dieses Fenster und verwenden Sie den Betrag, den die Rechnung dann zeigt.';
 
   @override
   String get refusalAbsenceAsked =>
@@ -57734,6 +58247,50 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String supplierCreditNoteWaitsWho(String who) {
     return 'Sie wird als Entwurf gespeichert. Anwenden kann sie: $who.';
+  }
+
+  @override
+  String supplierCreditOffer(String supplier, String amount) {
+    return '$supplier schuldet Ihnen $amount';
+  }
+
+  @override
+  String get supplierCreditUse => 'Für diese Rechnung verwenden';
+
+  @override
+  String get supplierCreditUseAmount => 'Betrag, den Sie verwenden';
+
+  @override
+  String supplierCreditUseFrom(String reference) {
+    return 'Aus Gutschrift $reference';
+  }
+
+  @override
+  String supplierCreditUseHint(String amount) {
+    return 'Der Lieferant schuldet Ihnen $amount. Was Sie hier verwenden, gleicht diese Rechnung ohne Zahlung aus.';
+  }
+
+  @override
+  String get supplierCreditUseRefused =>
+      'Das Guthaben wurde nicht verwendet. Prüfen Sie den Betrag und versuchen Sie es erneut; ein neuer Versuch sendet dieselbe Anfrage.';
+
+  @override
+  String supplierCreditUseThenOwes(String amount) {
+    return 'Danach sind von dieser Rechnung noch $amount offen';
+  }
+
+  @override
+  String get supplierCreditUseTitle =>
+      'Mit dem Guthaben beim Lieferanten bezahlen';
+
+  @override
+  String supplierCreditUsedOwes(String amount, String supplier, String left) {
+    return '$amount durch Gutschrift ausgeglichen. $supplier schuldet Ihnen noch $left.';
+  }
+
+  @override
+  String supplierCreditUsedUp(String amount, String supplier) {
+    return '$amount durch Gutschrift ausgeglichen. Von dem, was $supplier Ihnen schuldete, ist nichts mehr übrig.';
   }
 
   @override

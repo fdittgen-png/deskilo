@@ -34,6 +34,19 @@ String? _textIn(WidgetTester tester, String target) {
 }
 
 void main() {
+  test("the recorder's own controls are told by how their keys begin", () {
+    final names = ControlNames(
+      exact: {'save'},
+      patterns: [],
+      unnamed: 'no-name',
+      ownPrefixes: ['guide-'],
+    );
+    expect(names.isOwn('guide-next'), isTrue);
+    expect(names.isOwn('save'), isFalse);
+    expect(names.isOwn(null), isFalse);
+    expect(_names.isOwn('guide-next'), isFalse);
+  });
+
   test('a key is its own name, its longest pattern, or has no name', () {
     expect(_names.nameOf('save'), 'save');
     expect(_names.nameOf('row-all'), 'row-all');

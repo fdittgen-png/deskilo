@@ -31,13 +31,6 @@ class ItemOrderUnits {
 /// or nothing wired): the business's units then. The composition root wires it (the money feature never imports the stock).
 final itemOrderUnitsProvider = FutureProvider.autoDispose.family<ItemOrderUnits?, _ItemUnitsKey>((ref, key) async => null, name: 'itemOrderUnitsProvider');
 
-/// One unit of one item of one business.
-typedef _ItemUnitKey = ({String workspaceId, String itemId, String unit});
-
-/// #4479 -- the price of ONE [unit] of an item, in minor units (its own price, else the item's price times its factor), or null when none is
-/// defined. The composition root wires it from the stock's rule (`unitPriceCents`); with nothing wired no price is offered.
-final itemUnitPriceProvider = FutureProvider.autoDispose.family<int?, _ItemUnitKey>((ref, key) async => null);
-
 /// #4516 -- makes the conversion "1 [unit] = [factorNum]/[factorDen] of the item's own unit" an authored conversion of [itemId] (the stock's
 /// own save of an item's units), so a line may be sold in [unit]. True when it was saved. The composition root wires it (the money feature
 /// never imports the stock); with nothing wired a unit the item cannot convert to is not offered.

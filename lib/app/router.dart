@@ -2,6 +2,7 @@
 
 import 'dart:async' show scheduleMicrotask;
 
+import 'package:deskilo_task_guide_ui/window_observer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderListenableSelect;
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -11,12 +12,11 @@ import '../core/backend/schema_version.dart';
 import '../core/demo/demo_reload_marker.dart';
 import '../core/demo/demo_reload_marker_provider.dart';
 import '../core/navigation/routes.dart' show kHomeAddress;
+import '../core/observe/task_observer.dart' show taskObserver;
 import '../core/trace/trace_place.dart';
 import '../features/auth/providers/auth_providers.dart';
 import '../features/kiosk/providers/kiosk_mode.dart';
 import '../features/profile/providers/profile_providers.dart';
-import '../features/task_recorder/presentation/ui_capture.dart'
-    show RecorderWindowObserver;
 import '../features/workspace/providers/workspace_providers.dart';
 import '../features/workspace/providers/workspace_schema_providers.dart';
 import 'entry_intents.dart';
@@ -147,7 +147,7 @@ GoRouter router(Ref ref) {
     // closed; does nothing while none is live.
     // #3603 — and the desk, which rests its navigation while a window
     // is open over the page.
-    observers: [RecorderWindowObserver(), ref.read(deskModalObserverProvider)],
+    observers: [WindowObserver(taskObserver.windowChanged), ref.read(deskModalObserverProvider)],
     // #1650 — the rules live in route_policy.dart as a pure function over
     // facts; this closure only collects the facts and asks. Building them
     // reads; nothing here writes.

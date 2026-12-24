@@ -1,0 +1,14 @@
+{
+  "@@locale": "es",
+  "lineAskText": "Introduzca un texto",
+  "lineAskItem": "Elija un artículo",
+  "lineAskVariant": "Elija una variante",
+  "lineAskQuantity": "Introduzca una cantidad",
+  "lineAskPrice": "Introduzca un precio",
+  "lineAskUnit": "Elija una unidad",
+  "draftSavedMissing": "Borrador guardado. Aún falta algo en la línea {line}: {what}.",
+  "quoteNotSentMissing": "No enviado. Aún falta algo en la línea {line}: {what}.",
+  "orderNotConfirmedMissing": "No confirmado. Aún falta algo en la línea {line}: {what}.",
+  "draftShowMissing": "Ir al campo",
+  "draftTotalOpen": "Total cuando cada línea tenga un precio"
+}

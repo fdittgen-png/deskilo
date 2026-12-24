@@ -27,6 +27,7 @@ import '../../workspace/providers/my_business_kind_providers.dart';
 import '../../workspace/providers/organisation_providers.dart';
 import '../application/me_spaces_layout.dart';
 import '../providers/space_prefs_provider.dart';
+import 'ending_acts.dart';
 import 'kit/me_tokens.dart';
 import 'me_other_houses.dart';
 import 'me_space_card.dart';
@@ -246,7 +247,11 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
               id: space.id,
               label: _leaveLabel(l10n, space, member, group.length),
               enabled: !(member?.isOwner ?? false),
-              onLeave: () => confirmLeaveSpace(context, ref, space, member),
+              onLeave: () => EndingActs(ref).leave(context,
+                id: space.id,
+                name: space.name,
+                isOwner: member?.isOwner ?? false,
+              ),
             ),
         ],
         onUp: housed || prefs.moved(groupKeys, key, -1) == null

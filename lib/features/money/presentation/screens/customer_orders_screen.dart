@@ -276,6 +276,7 @@ class _OrdersTable extends StatelessWidget {
     String wanted(CustomerOrder o) => day(o.shown?.requestedOn);
     String amount(CustomerOrder o) => switch (o.shown?.totals) {
       final totals? => quoteAmount(context, totals),
+      null when o.shown?.missing.isNotEmpty ?? false => l10n.draftTotalOpen,
       null => '',
     };
     return RecordsTable<CustomerOrder>(

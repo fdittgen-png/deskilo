@@ -246,8 +246,21 @@ Back, Resume, Stop).
 
 ## The generic layer (#2142)
 
-On every screen that is neither protected nor the recorder's own,
-`presentation/ui_capture.dart` notes, while a recording is live:
+On every screen that is neither protected nor the recorder's own, the app notes
+the steps below while a recording is live. How they are read off the screen is in
+`packages/deskilo_task_guide_ui` (`ControlCapture`); `presentation/ui_capture.dart`
+gives it the app's names, words, actions, recorder and log, and reports commands and
+windows to it from the app's one observer. The bar with pause, resume and stop is
+the package's `RecordingBar`; which page is protected,
+`presentation/widgets/recording_indicator.dart` decides. That live layer comes over
+the app when the recorder is opened or a guide starts (`presentation/recorder_gate.dart`) and
+stays until the app ends.
+
+In a browser the whole recorder is a download of its own, fetched at that moment.
+`presentation/recorder_gate.dart` is the one file that fetches it. What the app may
+reach without it is a short list in
+`test/features/task_recorder/recorder_gate_test.dart`; its test follows the imports
+from `lib/main.dart` and names the way to any other file of the recorder.
 
 | Step | Named by | Never |
 |---|---|---|

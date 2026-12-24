@@ -47,6 +47,66 @@
       }
     }
   },
+  "absenceAlsoAsked": "Zusätzlich angefragt, bis {day}: noch nicht beantwortet",
+  "absenceAsk": "Abwesenheit anfragen",
+  "absenceAskLead": "{business} entscheidet. Bis zur Antwort ändert sich nichts.",
+  "absenceAsked": "Ihre Anfrage wurde gesendet. Sie wartet auf eine Antwort.",
+  "absenceAt": "Ihre Abwesenheit bei {business}",
+  "absenceAway": "abwesend",
+  "absenceBack": "Ich bin zurück",
+  "absenceBackDone": "Willkommen zurück. Die Abwesenheit ist beendet.",
+  "absenceBackLead": "Die Abwesenheit endet jetzt. Kurse, die jemand übernommen hat, bleiben dort.",
+  "absenceBooked": "{count, plural, =0{Niemand gebucht} one{1 Person gebucht} other{{count} Personen gebucht}}",
+  "absenceDayMissing": "Wählen Sie einen Tag, der nicht vor dem ersten liegt.",
+  "absenceDecideFirst": "Betroffene Termine ansehen",
+  "absenceExtend": "Länger wegbleiben",
+  "absenceExtendLead": "Das genehmigte Ende bleibt, bis es eine Antwort gibt.",
+  "absenceExtendOpenLead": "Ihre Abwesenheit hat noch kein Ende. Sagen Sie, wann wieder nachgesehen wird.",
+  "absenceExtended": "Es ist gespeichert.",
+  "absenceKindHelper": "Nur Sie und wer entscheidet lesen ihn.",
+  "absenceKindLabel": "Grund",
+  "absenceKindLeave": "Urlaub",
+  "absenceKindMissing": "Wählen Sie einen Grund.",
+  "absenceKindOther": "Anderes",
+  "absenceKindSick": "Krank",
+  "absenceLost": "Es kam keine Antwort. Senden Sie erneut: Es wird nie doppelt gespeichert.",
+  "absenceMine": "Abwesenheit",
+  "absenceNoTeacher": "Niemand ist mehr da, der unterrichtet.",
+  "absenceNone": "Sie haben keine Abwesenheit angefragt.",
+  "absenceOpenNone": "Jeder Termin hat eine Lehrkraft.",
+  "absenceOpenTitle": "Termine ohne Lehrkraft",
+  "absenceOtherTeacher": "Eine andere Lehrkraft ist da.",
+  "absencePartAfternoon": "Nachmittag",
+  "absencePartDay": "Ganzer Tag",
+  "absencePartMorning": "Vormittag",
+  "absencePeople": "Gebuchte Personen",
+  "absencePersonAway": "{person} · abwesend",
+  "absencePlanner": "Ersetzen, verschieben oder absagen",
+  "absenceReason": "Grund: {kind}",
+  "absenceReassign": "Jemand anderem geben",
+  "absenceReport": "Melden, dass ich ab jetzt fehle",
+  "absenceReportLead": "Sie fehlen ab jetzt, bis Sie sich zurückmelden. {business} sieht es sofort.",
+  "absenceReportSend": "Melden",
+  "absenceReported": "Ihre Abwesenheit ist gemeldet.",
+  "absenceReviewOn": "Nächster Blick am {day}",
+  "absenceSend": "Anfrage senden",
+  "absenceSessions": "Betroffene Termine",
+  "absenceSessionsLead": "Keiner ändert sich von selbst. Entscheiden Sie für jeden.",
+  "absenceSessionsNone": "Kein Termin ist betroffen.",
+  "absenceSince": "Seit {when}",
+  "absenceSpoken": "{person}, {away}: {days}",
+  "absenceStateApproved": "Genehmigt",
+  "absenceStateDeclined": "Abgelehnt",
+  "absenceStateEnded": "Beendet",
+  "absenceStateInForce": "Gemeldet, noch ohne Ende",
+  "absenceStateRequested": "Wartet auf eine Antwort",
+  "absenceStateUnanswered": "Nicht beantwortet, gilt also nicht",
+  "absenceStateWithdrawn": "Zurückgezogen",
+  "absenceUntilDay": "Bis",
+  "absenceWeek": "Wer diese Woche fehlt",
+  "absenceWithdraw": "Zurückziehen",
+  "absenceWithdrawLead": "Sie fehlen an diesen Tagen nicht mehr.",
+  "absenceWithdrawn": "Es ist zurückgezogen.",
   "accessKindNegotiations": "Preisverhandlungen",
   "accessKindProfile": "Ihr Profil",
   "@accessKindProfile": {
@@ -1019,6 +1079,7 @@
   "@attentionReviewSettlements": {
     "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review"
   },
+  "attentionSessionsWithoutTeacher": "{count, plural, one{1 Termin ist nach einer Abwesenheit ohne Lehrkraft} other{{count} Termine sind nach einer Abwesenheit ohne Lehrkraft}}",
   "attentionSetUp": "Einzurichten: {area}",
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
@@ -3994,6 +4055,13 @@
   "billServices": "Bezogene Leistungen",
   "billServicesTotal": "Summe Leistungen",
   "billSettled": "Beglichen",
+  "billStateColumn": "Stand",
+  "billStateHeldBecause": "weicht von der angenommenen Ware ab ({expected} ohne MwSt.)",
+  "billStateLeft": "noch {amount}",
+  "billStatePaid": "Bezahlt",
+  "billStatePaidOn": "Bezahlt am {date}",
+  "billStateSettledByCredit": "Durch Gutschrift ausgeglichen",
+  "billStateSupplierOwes": "der Lieferant schuldet {amount}",
   "billSubscription": "Abo {pct}",
   "billSubscriptionMonth": "Abonnement {month} {pct}",
   "@billSubscriptionMonth": {
@@ -7970,6 +8038,9 @@
     "description": "Workspace document library (#500)"
   },
   "dotPair": "{first} · {second}",
+  "draftSavedMissing": "Entwurf gespeichert. In Position {line} fehlt noch etwas: {what}.",
+  "draftShowMissing": "Zum Feld",
+  "draftTotalOpen": "Summe, sobald jede Position einen Preis hat",
   "dsfinvkAttach": "Export des TSE-Anbieters beifügen",
   "@dsfinvkAttach": {
     "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
@@ -12182,7 +12253,7 @@
   },
   "guideHostNotOnScreen": "Öffnen Sie die Seite des Schritts und folgen Sie den vorherigen Schritten, um dieses Bedienelement anzuzeigen.",
   "guideHostOpenLabel": "Öffnen Sie „{label}“.",
-  "guideHostOpenRecord": "{kind, select, bill{Öffnen Sie die gemeinte Rechnung.} booking{Öffnen Sie die gemeinte Buchung.} conversation{Öffnen Sie die gemeinte Unterhaltung.} count{Öffnen Sie die gemeinte Zählung.} customer{Öffnen Sie den gemeinten Kunden.} engagement{Öffnen Sie den gemeinten Auftrag.} invoice{Öffnen Sie die gemeinte Rechnung.} item{Öffnen Sie den gemeinten Artikel.} level{Öffnen Sie die gemeinte Etage.} member{Öffnen Sie das gemeinte Mitglied.} movement{Öffnen Sie die gemeinte Bewegung.} order{Öffnen Sie die gemeinte Bestellung.} organisation{Öffnen Sie die gemeinte Organisation.} place{Öffnen Sie den gemeinten Platz.} plan{Öffnen Sie den gemeinten Tarif.} project{Öffnen Sie das gemeinte Projekt.} purchaseOrder{Öffnen Sie die gemeinte Bestellung.} quote{Öffnen Sie das gemeinte Angebot.} report{Öffnen Sie den gemeinten Bericht.} request{Öffnen Sie die gemeinte Anfrage.} session{Öffnen Sie den gemeinten Termin.} step{Öffnen Sie den gemeinten Schritt.} supplier{Öffnen Sie den gemeinten Lieferanten.} till{Öffnen Sie die gemeinte Kasse.} vatReturn{Öffnen Sie die gemeinte Umsatzsteuererklärung.} other{Öffnen Sie den gemeinten Eintrag.}}",
+  "guideHostOpenRecord": "{kind, select, absence{Öffnen Sie die gemeinte Abwesenheit.} bill{Öffnen Sie die gemeinte Rechnung.} booking{Öffnen Sie die gemeinte Buchung.} conversation{Öffnen Sie die gemeinte Unterhaltung.} count{Öffnen Sie die gemeinte Zählung.} customer{Öffnen Sie den gemeinten Kunden.} engagement{Öffnen Sie den gemeinten Auftrag.} invoice{Öffnen Sie die gemeinte Rechnung.} item{Öffnen Sie den gemeinten Artikel.} level{Öffnen Sie die gemeinte Etage.} member{Öffnen Sie das gemeinte Mitglied.} movement{Öffnen Sie die gemeinte Bewegung.} order{Öffnen Sie die gemeinte Bestellung.} organisation{Öffnen Sie die gemeinte Organisation.} place{Öffnen Sie den gemeinten Platz.} plan{Öffnen Sie den gemeinten Tarif.} project{Öffnen Sie das gemeinte Projekt.} purchaseOrder{Öffnen Sie die gemeinte Bestellung.} quote{Öffnen Sie das gemeinte Angebot.} report{Öffnen Sie den gemeinten Bericht.} request{Öffnen Sie die gemeinte Anfrage.} session{Öffnen Sie den gemeinten Termin.} step{Öffnen Sie den gemeinten Schritt.} supplier{Öffnen Sie den gemeinten Lieferanten.} till{Öffnen Sie die gemeinte Kasse.} vatReturn{Öffnen Sie die gemeinte Umsatzsteuererklärung.} other{Öffnen Sie den gemeinten Eintrag.}}",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -12248,7 +12319,7 @@
   "guideHostUncertain": "Die Antwort kam nicht an. Prüfen Sie, ob es geklappt hat, bevor Sie es erneut versuchen.",
   "guideHostWaiting": "Auf das Ergebnis wird gewartet …",
   "guidePageUnnamed": "eine andere Seite",
-  "guideRecordKind": "{kind, select, bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} other{Eintrag}}",
+  "guideRecordKind": "{kind, select, absence{Abwesenheit} bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} other{Eintrag}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -16589,6 +16660,12 @@
   "lineAddressAsDocument": "Wie das ganze Dokument",
   "lineAddressField": "Lieferadresse dieser Zeile",
   "lineAddressLine": "{line} geht an {address}",
+  "lineAskItem": "Wählen Sie einen Artikel",
+  "lineAskPrice": "Geben Sie einen Preis ein",
+  "lineAskQuantity": "Geben Sie eine Menge ein",
+  "lineAskText": "Geben Sie einen Text ein",
+  "lineAskUnit": "Wählen Sie eine Einheit",
+  "lineAskVariant": "Wählen Sie eine Variante",
   "lineFromQuote": "Aus Angebot {quote}, Position {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -17354,23 +17431,11 @@
   "meAccountInMe": "Mein Konto ist unter Ich",
   "meAccountInMeBody": "Foto, Sprache, Design und Anmeldungen gehören Ihnen – in jedem Space.",
   "meAddressSaveFailed": "Ihre Adresse konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+  "meAudienceAlways": "Die Betriebe, zu denen Sie gehören, sehen Ihren Namen und Ihr Foto immer. Diese Wahl gilt für alle anderen.",
+  "@meAudienceAlways": {
+    "description": "Who sees me, at Name and photo: whom the choice does not concern"
+  },
   "meAvatarMenu": "Ihr Konto",
-  "meBusinessSeesAdmins": "Seine Administratoren, die Ihnen Rechnungen stellen oder das Mitgliederverzeichnis führen: Ihren Namen, Ihre Firma, Adresse, Telefonnummer, E-Mail, USt-IdNr., rechtliche Kennung und bevorzugte Sprache, die sie zum Abrechnen brauchen, und Ihren Geburtstag, wenn Sie ihn angegeben haben, für die, die das Mitgliederverzeichnis führen.",
-  "@meBusinessSeesAdmins": {
-    "description": "#3594 what the administrators who invoice or keep the member records see"
-  },
-  "meBusinessSeesAsk": "Wenn Sie den Beitritt anfragen: Ihren Namen und Ihr Foto.",
-  "@meBusinessSeesAsk": {
-    "description": "#3594 what a business sees when the person asks to join"
-  },
-  "meBusinessSeesSpace": "Als Mitglied alle dort: Ihren Namen und Ihr Foto. Ihre WhatsApp-Nummer, Ihren Status und wann Sie zuletzt da waren nur so, wie Sie es unter Wer mich sieht wählen.",
-  "@meBusinessSeesSpace": {
-    "description": "#3594 what the members of a space see"
-  },
-  "meBusinessSeesTitle": "Was ein Betrieb sieht, dem Sie beitreten",
-  "@meBusinessSeesTitle": {
-    "description": "#3594 Me › Privacy: the card that says what a business a person joins can see"
-  },
   "meCalendarAllBusinesses": "Alle Unternehmen",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
@@ -17496,6 +17561,36 @@
   "meDemoSessionBadgeHint": "Sie erkunden einen Demonstrationsbetrieb. Nichts davon verlässt dieses Gerät.",
   "meDockHello": "Hey {name}",
   "meDockHelloNoName": "Hey!",
+  "meEndBillingAction": "Diesen Zugang beenden",
+  "@meEndBillingAction": {
+    "description": "The act that ends an access to invoices"
+  },
+  "meEndBillingBody": "Sie lesen diese Rechnungen hier nicht mehr. Der Betrieb behält sie und kann Sie wieder einladen.",
+  "@meEndBillingBody": {
+    "description": "What ending an access to invoices does"
+  },
+  "meEndBillingDone": "Ihr Rechnungszugang bei {name} ist beendet.",
+  "@meEndBillingDone": {
+    "description": "After ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meEndBillingFailed": "Der Rechnungszugang konnte nicht beendet werden. Bitte versuchen Sie es erneut.",
+  "@meEndBillingFailed": {
+    "description": "Ending an access to invoices failed"
+  },
+  "meEndBillingTitle": "Ihren Rechnungszugang bei {name} beenden?",
+  "@meEndBillingTitle": {
+    "description": "The question before ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meFinanceGlanceOwed": "Zu zahlen:",
   "@meFinanceGlanceOwed": {
     "description": "The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)"
@@ -17534,6 +17629,184 @@
   "meJoinSpace": "Mit Code beitreten",
   "meKeysSwitch": "Einzeltasten-Kürzel",
   "meKeysSwitchDetail": "Auf diesem Gerät. Aus: Nur Tasten mit Strg (⌘ auf dem Mac) reagieren, etwa Strg+K.",
+  "meKnownAhead": "{capacity}, noch nicht begonnen",
+  "@meKnownAhead": {
+    "description": "In a row: a capacity that begins later",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownAs": "Woher er Sie kennt",
+  "@meKnownAs": {
+    "description": "Detail heading: the capacities"
+  },
+  "meKnownBegins": "Beginnt am {since}",
+  "@meKnownBegins": {
+    "description": "A capacity still to begin",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownBilling": "Zugang zu Rechnungen",
+  "@meKnownBilling": {
+    "description": "A capacity: reading the invoices made out to one of its customers"
+  },
+  "meKnownChosenFor": "Sie haben diesen Betrieb gewählt für",
+  "@meKnownChosenFor": {
+    "description": "The detail of a business: the parts whose chosen places name it"
+  },
+  "meKnownElsewhere": "Die anderen Installationen, die Sie verbunden haben, antworten für sich selbst: Was ein Betrieb dort über Sie weiß, ist hier nicht bekannt.",
+  "@meKnownElsewhere": {
+    "description": "Shown when the person connected other installations"
+  },
+  "meKnownEnded": "Beendet am {until}",
+  "@meKnownEnded": {
+    "description": "A capacity that ended, without its first day",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedFrom": "Ab {since}, beendet am {until}",
+  "@meKnownEndedFrom": {
+    "description": "A capacity that ended, with both days",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedNoDay": "Beendet; der Tag ist nicht festgehalten",
+  "@meKnownEndedNoDay": {
+    "description": "A capacity that ended on a day the business did not record"
+  },
+  "meKnownEndsHere": "Was Sie hier beenden, endet nur bei diesem Betrieb. Ihr Konto und alles andere, wodurch er Sie kennt, bleiben, wie sie sind.",
+  "@meKnownEndsHere": {
+    "description": "What an act in the detail of a business ends"
+  },
+  "meKnownEngagementEnds": "Der Betrieb beendet diesen Einsatz, nicht Sie.",
+  "@meKnownEngagementEnds": {
+    "description": "An engagement has no act for the person"
+  },
+  "meKnownGuest": "Gast in einem Kurs",
+  "@meKnownGuest": {
+    "description": "A capacity: a guest of one of its classes"
+  },
+  "meKnownGuests": "Eine Buchung, die Sie als Gast ohne Anmeldung gemacht haben, steht nicht in dieser Liste.",
+  "@meKnownGuests": {
+    "description": "What the list leaves out: a booking made without an account"
+  },
+  "meKnownIntro": "Jeder Betrieb dieser Installation, der Sie kennt, in welcher Eigenschaft, und welche Teile Ihres Profils ihn erreichen.",
+  "@meKnownIntro": {
+    "description": "What the list shows"
+  },
+  "meKnownKeeps": "Der Betrieb behält seine Rechnungen und die anderen Unterlagen, die er aufbewahren muss.",
+  "@meKnownKeeps": {
+    "description": "Documents the business keeps by its own duty"
+  },
+  "meKnownMember": "Mitglied",
+  "@meKnownMember": {
+    "description": "A capacity: a member of the business"
+  },
+  "meKnownNoCapacity": "Er kennt Sie derzeit in keiner Eigenschaft.",
+  "@meKnownNoCapacity": {
+    "description": "The detail of a business that is no longer in the list"
+  },
+  "meKnownNoDay": "Der erste Tag ist nicht festgehalten",
+  "@meKnownNoDay": {
+    "description": "A capacity that holds without a recorded first day"
+  },
+  "meKnownNoParts": "Kein Teil Ihres Profils erreicht ihn.",
+  "@meKnownNoParts": {
+    "description": "Detail: nothing of the profile reaches the business"
+  },
+  "meKnownNone": "Noch kennt Sie kein Betrieb dieser Installation.",
+  "@meKnownNone": {
+    "description": "The list is empty"
+  },
+  "meKnownOnTheWay": "Eine Anfrage, die Sie an einen Betrieb einer anderen Installation gesendet haben, ist noch unterwegs. Nichts, was Sie hier beenden, nimmt sie zurück.",
+  "@meKnownOnTheWay": {
+    "description": "A request to a business of another installation has no answer yet"
+  },
+  "meKnownOther": "Eine andere Eigenschaft",
+  "@meKnownOther": {
+    "description": "A capacity of a newer server"
+  },
+  "meKnownOtherPart": "Ein Teil, für den diese Version der App keinen Namen hat",
+  "@meKnownOtherPart": {
+    "description": "Detail: a part of the profile a newer server names"
+  },
+  "meKnownOver": "{capacity}, beendet",
+  "@meKnownOver": {
+    "description": "In a row: a capacity that ended",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownParts": "Was ihn aus Ihrem Profil erreicht",
+  "@meKnownParts": {
+    "description": "Detail heading: the parts of the profile that reach the business"
+  },
+  "meKnownPractitioner": "Fachkraft",
+  "@meKnownPractitioner": {
+    "description": "A capacity: somebody who gives sessions there"
+  },
+  "meKnownRequest": "Beitritt angefragt",
+  "@meKnownRequest": {
+    "description": "A capacity: a request to join the business"
+  },
+  "meKnownRequestWaits": "Ihre Anfrage wartet auf die Antwort des Betriebs.",
+  "@meKnownRequestWaits": {
+    "description": "A request to join has no act here"
+  },
+  "meKnownSince": "Seit {since}",
+  "@meKnownSince": {
+    "description": "A capacity that holds, with its first day",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownSinceUntil": "Seit {since}, bis {until}",
+  "@meKnownSinceUntil": {
+    "description": "A capacity that holds, with its first day and the day it ends",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownTerms": "Wenn Sie den Beitritt anfragen, sieht ein Betrieb Ihren Namen und Ihr Foto. Sind Sie Mitglied, sehen die Administratoren, die Ihnen Rechnungen stellen oder das Mitgliederverzeichnis führen, auch die Angaben, die sie brauchen: Firma, Adresse, Telefon, E-Mail, USt-IdNr., rechtliche Kennung, bevorzugte Sprache und Ihren Geburtstag, wenn Sie ihn angegeben haben.",
+  "@meKnownTerms": {
+    "description": "What a business sees of a request to join, and its administrators of a member"
+  },
+  "meKnownTitle": "Betriebe, die mich kennen",
+  "@meKnownTitle": {
+    "description": "Me, Who sees me: the title of the list of businesses that know the person"
+  },
+  "meKnownUntil": "Bis {until}",
+  "@meKnownUntil": {
+    "description": "A capacity that holds, with the day it ends",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
   "meLeaveAction": "Diesen Ort verlassen",
   "meLeaveBody": "Sie sind dann kein Mitglied mehr. Ihre Buchungen, Rechnungen und Nachrichten bleiben beim Betrieb. Um auch Ihre Daten zu löschen, nutzen Sie Datenschutz.",
   "meLeaveDone": "Sie haben {name} verlassen.",
@@ -17618,6 +17891,51 @@
   "meNextNothingWeek": "Diese Woche ist nichts gebucht.",
   "meNoSpaceBody": "Finden Sie einen in Ihrer Nähe, treten Sie mit einem Einladungscode bei oder gründen Sie Ihren eigenen.",
   "meNoSpaceTitle": "Sie haben noch keine Orte",
+  "meOpenInvoices": "{count, plural, =0{Keine offene Rechnung.} one{1 offene Rechnung.} other{{count} offene Rechnungen.}}",
+  "@meOpenInvoices": {
+    "description": "Before an act: the invoices still owed at the business",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meOpenInvoicesUnknown": "Ob dort Rechnungen offen sind, ist nicht bekannt.",
+  "@meOpenInvoicesUnknown": {
+    "description": "Before an act: the invoices could not be read"
+  },
+  "meOpenPlaces": "{count, plural, =0{Kein gebuchter Platz bis {date}.} one{1 gebuchter Platz bis {date}.} other{{count} gebuchte Plätze bis {date}.}}",
+  "@meOpenPlaces": {
+    "description": "Before an act: the booked places still to come at the business, up to a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesMore": "{count, plural, one{Mindestens 1 gebuchter Platz bis {date}.} other{Mindestens {count} gebuchte Plätze bis {date}.}}",
+  "@meOpenPlacesMore": {
+    "description": "Before an act: the business holds more bookings than were read",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesUnknown": "Ob Sie dort gebuchte Plätze haben, ist nicht bekannt.",
+  "@meOpenPlacesUnknown": {
+    "description": "Before an act: the bookings could not be read"
+  },
+  "meOpenStays": "Das storniert keine Buchung und keine Rechnung: Was offen ist, bleibt offen.",
+  "@meOpenStays": {
+    "description": "Before an act: it cancels neither bookings nor invoices"
+  },
   "meOverviewAttentionApplication": "Ihre Anfrage, {name} beizutreten, ist offen.",
   "meOverviewAttentionApplicationsUnavailable": "Ihre Anfragen konnten nicht gelesen werden.",
   "meOverviewAttentionConversation": "{count, plural, one{1 ungelesene Nachricht} other{{count} ungelesene Nachrichten}}",
@@ -17686,6 +18004,35 @@
   "meTabMe": "Ich",
   "meTabSpacesShort": "Orte",
   "meTabToday": "Heute",
+  "meTakeOutAction": "Herausnehmen",
+  "@meTakeOutAction": {
+    "description": "The act that takes a business out of the chosen places of a part"
+  },
+  "meTakeOutBody": "{name} ist dann keiner der Orte mehr, die Sie für diesen Teil gewählt haben.",
+  "@meTakeOutBody": {
+    "description": "What taking a business out does",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutLast": "Es ist der einzige Ort, den Sie gewählt haben: Danach steht die Wahl für diesen Teil auf „Niemand“.",
+  "@meTakeOutLast": {
+    "description": "The business is the only chosen place of the part"
+  },
+  "meTakeOutTitle": "{name} aus „{part}“ herausnehmen?",
+  "@meTakeOutTitle": {
+    "description": "The question before taking a business out of the chosen places of a part",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "part": {
+        "type": "String"
+      }
+    }
+  },
   "meTestBusiness": "Testbetrieb",
   "meTestBusinessHint": "Testbetrieb: Buchungen und Rechnungen zum Ausprobieren",
   "meThreadShared": "Gemeinsam",
@@ -19056,6 +19403,7 @@
   "orderNoCustomers": "Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.",
   "orderNoInvoiceYet": "Ein bestätigter Auftrag ist keine Rechnung: Nichts ist geschuldet oder gebucht, bevor er in Rechnung gestellt wird.",
   "orderNotAllowedAction": "Sie dürfen das mit Aufträgen in diesem Unternehmen nicht tun.",
+  "orderNotConfirmedMissing": "Nicht bestätigt. In Position {line} fehlt noch etwas: {what}.",
   "orderOneTimeCustomer": "Einmalkunde",
   "orderOneTimeCustomerHelper": "Geben Sie den Kunden im Auftrag ein. Er erscheint nicht in der Kundenliste, bis Sie ihn behalten.",
   "orderOneTimeFact": "den Einmalkunden, der einen Namen oder eine Firma braucht",
@@ -21508,6 +21856,7 @@
   "purchaseTaxNotApproved": "Der Beleg ist nicht mehr genehmigt. Die Vorsteuer wurde nicht gespeichert.",
   "purchaseTaxNotQualified": "Steuer nicht qualifiziert",
   "purchaseTaxState": "Vorsteuer angeben",
+  "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Ungeprüft (vor dem Einkauf abgelegt)",
   "purchasesAddBill": "Lieferantenrechnung hinzufügen",
   "@purchasesAddBill": {
@@ -21542,7 +21891,6 @@
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
   },
-  "purchasesClaimHeldVariance": "Gesperrt: weicht von der angenommenen Ware ab ({expected} netto)",
   "purchasesClaimOpen": "Offen · {amount} verbleibend",
   "@purchasesClaimOpen": {
     "description": "#2574 purchase payables",
@@ -21583,7 +21931,7 @@
       }
     }
   },
-  "purchasesCreditRefused": "Sie wurde nicht angewendet. Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auf der noch mindestens so viel offen ist, oder eine andere Person muss sie anwenden.",
+  "purchasesCreditRefused": "Sie wurde nicht angewendet. Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten und nimmt höchstens zurück, was diese berechnet hat; oder eine andere Person muss sie anwenden.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
@@ -21870,11 +22218,13 @@
     "description": "#2574 supplier bills"
   },
   "purchasesReleaseAction": "Freigeben",
+  "purchasesReleaseOwe": "Freigeben und {amount} schulden",
   "purchasesReleaseReason": "Warum sie bezahlt werden darf",
   "purchasesReleaseReasonNeeded": "Geben Sie an, warum die Rechnung freigegeben wird",
   "purchasesReleaseRefused": "Die Rechnung wurde nicht freigegeben",
   "purchasesReleaseSaved": "Freigegeben: die Rechnung kann bezahlt werden",
   "purchasesReleaseTitle": "Gesperrte Rechnung freigeben",
+  "purchasesReleaseWhole": "Danach ist der ganze Betrag von {amount} dem Lieferanten geschuldet.",
   "purchasesReleasedBecause": "Freigegeben: {reason}",
   "purchasesReversalLine": "Stornierung · {amount}",
   "@purchasesReversalLine": {
@@ -21988,7 +22338,7 @@
   "@purchasesTitle": {
     "description": "#2573 purchases"
   },
-  "purchasesToPayIntro": "Was der Space für genehmigte Einkäufe noch schuldet. Der Anspruch eines Mitglieds ist die Gutschrift, die sein genehmigter Beleg bereits gebucht hat; sie gilt als angewendet, sobald eine Rechnung sie enthält. Zahlungen und Verrechnungen folgen in einem späteren Schritt.",
+  "purchasesToPayIntro": "Was der Space für genehmigte Einkäufe noch schuldet. Der Anspruch eines Mitglieds ist die Gutschrift, die sein genehmigter Beleg bereits gebucht hat; sie gilt als angewendet, sobald eine Rechnung sie enthält.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },
@@ -22273,6 +22623,7 @@
   "quoteNoCustomers": "Legen Sie zuerst einen Rechnungskunden an: ein Angebot gilt einem solchen.",
   "quoteNotAllowedAction": "Sie dürfen das mit Angeboten in diesem Unternehmen nicht tun.",
   "quoteNotChanged": "Das Angebot wurde nicht geändert.",
+  "quoteNotSentMissing": "Nicht gesendet. In Position {line} fehlt noch etwas: {what}.",
   "quoteOpenOrder": "Auftrag öffnen",
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
@@ -22500,6 +22851,8 @@
   "refStatusPaid": "Bezahlt",
   "refStatusRefunded": "Erstattet",
   "refTypeCreditNote": "Gutschrift",
+  "refusalAboveSupplierCredit": "Das ist mehr, als der Lieferant inzwischen noch schuldet. Nichts wurde geändert. Schließen Sie dieses Fenster und verwenden Sie den Betrag, den die Rechnung dann zeigt.",
+  "refusalAboveWhatIsOwed": "Das ist mehr, als inzwischen noch zu zahlen ist. Nichts wurde geändert. Schließen Sie dieses Fenster und verwenden Sie den Betrag, den die Rechnung dann zeigt.",
   "refusalAbsenceAsked": "Es sind schon weitere Tage angefragt. Warten Sie zuerst die Antwort ab.",
   "refusalAbsenceAway": "Diese Person ist dann nicht da. Wählen Sie eine andere Zeit oder eine andere Person.",
   "refusalAbsenceBegun": "Diese Abwesenheit hat begonnen. Beenden Sie sie mit der Rückkehr.",
@@ -31427,6 +31780,16 @@
   "supplierCreditNoteUnreadable": "Geben Sie eine Zahl ein, zum Beispiel 5",
   "supplierCreditNoteWaits": "Sie wird als Entwurf gespeichert. Eine andere Person, die Ausgaben genehmigt, muss sie anwenden.",
   "supplierCreditNoteWaitsWho": "Sie wird als Entwurf gespeichert. Anwenden kann sie: {who}.",
+  "supplierCreditOffer": "{supplier} schuldet Ihnen {amount}",
+  "supplierCreditUse": "Für diese Rechnung verwenden",
+  "supplierCreditUseAmount": "Betrag, den Sie verwenden",
+  "supplierCreditUseFrom": "Aus Gutschrift {reference}",
+  "supplierCreditUseHint": "Der Lieferant schuldet Ihnen {amount}. Was Sie hier verwenden, gleicht diese Rechnung ohne Zahlung aus.",
+  "supplierCreditUseRefused": "Das Guthaben wurde nicht verwendet. Prüfen Sie den Betrag und versuchen Sie es erneut; ein neuer Versuch sendet dieselbe Anfrage.",
+  "supplierCreditUseThenOwes": "Danach sind von dieser Rechnung noch {amount} offen",
+  "supplierCreditUseTitle": "Mit dem Guthaben beim Lieferanten bezahlen",
+  "supplierCreditUsedOwes": "{amount} durch Gutschrift ausgeglichen. {supplier} schuldet Ihnen noch {left}.",
+  "supplierCreditUsedUp": "{amount} durch Gutschrift ausgeglichen. Von dem, was {supplier} Ihnen schuldete, ist nichts mehr übrig.",
   "supplierFieldEdited": "Von Ihnen geändert",
   "@supplierFieldEdited": {
     "description": "#2863 supplier lookup"

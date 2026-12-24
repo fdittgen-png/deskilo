@@ -416,6 +416,25 @@ Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entrep
 
 **Voir aussi :** [Mettre de l'ordre dans vos espaces](#mettre-de-lordre-dans-vos-espaces)
 
+<!-- anchor: user.sessions.absences -->
+### Absences
+
+**Public:** Membre
+
+**Étapes**
+
+1. Dans **Moi**, ouvrez le **Calendrier** et touchez **Absences** en haut. Qui donne des cours trouve la même chose dans la semaine de la page des présences.
+2. Touchez **Demander une absence**, choisissez les jours, ou le matin ou l’après-midi d’un jour, et un motif. Envoyez.
+3. Si vous ne pouvez pas venir, touchez **Signaler que je suis absent**. Cela vaut aussitôt, sans fin, jusqu’à ce que vous touchiez **Je suis de retour**.
+4. Lisez où en est chaque demande. **Prolonger l’absence** demande d’autres jours, **Retirer** reprend ce qui n’a pas commencé.
+
+**Bon à savoir**
+
+- Une demande sans réponse n’est pas approuvée. La page le dit.
+- Seuls vous et la personne qui décide lisez le motif. Les autres personnes qui planifient voient le mot « absent ».
+- Une absence ne change aucun cours d’elle-même. Qui planifie trouve les séances sans professeur dans ce qui l’attend et ouvre la liste de là.
+- Qui décide se règle dans les validations, sous **Absence d’un membre**.
+
 <!-- anchor: user.sessions.my-fees -->
 ### Mes honoraires
 
@@ -2292,22 +2311,31 @@ Vous voulez décider, élément par élément, qui voit votre nom, votre présen
 **Voir aussi:** [Profil public](#publier-un-profil-public) · [Qui peut voir mes données](#confidentialité--qui-peut-voir-mes-données)
 
 <!-- anchor: user.privacy.business-sees -->
-### Ce que voit une entreprise que vous rejoignez
+### Voir quelles entreprises me connaissent
 
 **Public:** Tout le monde
 
-Vous voulez savoir ce qu'une entreprise apprend de vous quand vous demandez à la rejoindre, et une fois membre.
+Vous voulez savoir quelles entreprises vous connaissent, à quel titre et depuis quand, et quelles parties de votre profil leur parviennent.
 
 **Étapes**
 
 1. Ouvrez [Moi](https://fdittgen-png.github.io/deskilo/#/me?tab=me) et faites défiler jusqu'à **Confidentialité**.
-2. Touchez **Ce que voit une entreprise que vous rejoignez**.
+2. Allez à **Entreprises qui me connaissent**. Chaque entreprise y figure une fois, avec ce que vous êtes pour elle : **Membre**, **Demande à rejoindre**, **Intervenant**, **Accès aux factures** ou **Invité d’un cours**.
+3. Touchez une entreprise. **À quel titre elle vous connaît** donne les jours de chaque titre, **Ce qui lui parvient de votre profil** les parties qu'elle peut lire.
+4. Mettez fin à ce qui dépend de vous : **Quitter ce lieu** pour une adhésion, **Mettre fin à cet accès** pour un accès aux factures, **Retirer** pour une partie dont vous avez choisi l'entreprise. La question indique les places que vous y avez réservées et les factures ouvertes, ou dit qu'on ne les connaît pas. Confirmez.
 
 **Bon à savoir**
 
+- Ce qui est terminé reste dans la liste, avec le jour de la fin. Si l'entreprise n'a pas enregistré le jour, la liste le dit.
+- Les parties suivent vos choix dans **Qui me voit** : changez-en un, et la liste change avec lui.
+- La liste concerne cette installation. Une réservation faite en tant qu'invité sans vous connecter n'y figure pas, et les autres installations que vous avez connectées répondent pour elles-mêmes.
 - Quand vous demandez à la rejoindre, l'entreprise voit votre nom et votre photo. Votre adresse e-mail n'accompagne pas la demande.
 - Une fois membre, tout le monde dans l'espace voit votre nom et votre photo. Votre numéro WhatsApp, votre statut et votre dernière présence suivent vos choix dans **Qui me voit**.
 - Les administrateurs qui vous facturent ou tiennent le registre des membres voient ce dont ils ont besoin pour vous facturer : nom, société, adresse, téléphone, e-mail, numéro de TVA, identifiant légal et langue préférée. Votre date d'anniversaire, si vous l'avez indiquée, n'est vue que par ceux qui tiennent le registre des membres.
+- Mettre fin à quelque chose n'annule ni réservation ni facture. Cela ne vaut que pour cette entreprise : votre compte et les autres titres restent.
+- C'est l'entreprise qui met fin à un engagement, pas vous, et c'est elle qui répond à une demande d'adhésion. Le propriétaire transmet l'entreprise avant de partir.
+- Trois choses sont distinctes : un accès que vous arrêtez ici prend fin aussitôt ; une demande à une entreprise d'une autre installation reste en chemin jusqu'à sa réponse ; et l'entreprise conserve les factures et documents qu'elle a l'obligation de garder.
+- Les entreprises dont vous faites partie voient toujours votre nom et votre photo. Le choix à **Nom et photo** concerne toutes les autres personnes.
 
 **Voir aussi:** [Choisir qui me voit](#choisir-qui-me-voit)
 
@@ -2961,11 +2989,44 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 - Si personne d'autre ne peut décider, c'est vous : le bouton indique **Approuver (vous êtes la seule personne à pouvoir le faire)**. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. La décision reste sur la page de la facture, sous **Décidé par la seule personne qui le pouvait**, et dans les événements. Dès qu'une deuxième personne peut décider, votre prochaine facture l'attend.
 - Sur un côté test qui n'a jamais été réel, le propriétaire approuve et paie seul sa propre facture, même si une autre personne le pouvait. La page dit qui déciderait du côté réel : voir [À quoi sert un espace de test](#à-quoi-sert-un-espace-de-test).
 - **Vous l'autoriser jusqu'à un montant**, sur une facture en attente, ouvre le réglage **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. En dessous, vous décidez de vos propres factures, avoirs et remboursements, si vous en avez le droit. 0 conserve la règle selon laquelle une autre personne décide. Refuser la vôtre demande toujours une autre personne, sauf si vous êtes la seule.
+- Un mot dit où en est la facture, sur sa page et dans la liste : voir [Où en est une facture fournisseur](#où-en-est-une-facture-fournisseur).
 - Une facture qui demande plus que les marchandises acceptées est **En attente** une fois approuvée. Quand le fournisseur la corrige, touchez **Enregistrer l'avoir** sur sa page : voir [Enregistrer l'avoir d'un fournisseur](#enregistrer-lavoir-dun-fournisseur).
-- Chaque pièce montre à part son approbation, son règlement (**Non réglé**, **Réglé en partie**, **Réglé**, **Rien de dû**) et son état comptable.
 - Saisir une facture demande **Saisir les factures fournisseur**. La décider demande **Approuver les dépenses**.
 
 **Voir aussi:** [Ce que l'espace doit : À payer](#ce-que-lespace-doit--à-payer) · [Soldes des fournisseurs](#soldes-des-fournisseurs)
+
+<!-- anchor: user.money.purchases.bill-state -->
+### Où en est une facture fournisseur
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez voir d'un coup d'œil ce qu'attend une facture fournisseur, et faire l'étape suivante.
+
+**Étapes**
+
+1. Ouvrez [Achats](https://fdittgen-png.github.io/deskilo/#/money/purchases) et touchez **Achats**. La colonne **État** dit où en est chaque facture ; sur un téléphone, l'état est sur la carte de la facture.
+2. Touchez la facture. La première ligne de sa page dit le même état, avec l'étape suivante en dessous.
+3. Faites ce que demande l'état, comme l'indique le tableau.
+
+| État | Ce qu'il signifie | Ce qu'il faut faire |
+|---|---|---|
+| **Brouillon** | La facture n'est pas encore envoyée. | Touchez **Modifier** pour la corriger, puis **Envoyer pour approbation**. |
+| **En attente d'approbation** | Une autre personne décide. La page nomme qui le peut. | Qui le peut touche **Approuver** ou **Refuser**. |
+| **En attente** | La facture diffère des marchandises acceptées, et rien n'est payé tant que vous n'avez pas décidé. | Touchez le bouton qui commence par **Débloquer et devoir** et donnez la raison : le montant entier est alors dû. Ou touchez **Enregistrer l'avoir**. |
+| **À payer** | Vous lisez ce qu'il reste et l'échéance. | Touchez **Enregistrer le paiement**. |
+| **Payée** | Il ne reste rien. Vous lisez le jour du dernier paiement. | Rien. |
+| **Réglée par avoir** | Il ne reste rien, et un avoir a réglé le reste. | Rien. Ce que le fournisseur vous doit encore peut payer sa prochaine facture. |
+
+**Quand le fournisseur vous doit de l'argent.** Un avoir peut reprendre plus que ce qu'il restait de sa facture. La prochaine facture de ce fournisseur à l'état **À payer** le dit alors, par exemple « Atelier Plume vous doit 97,59 € ». Touchez **L'utiliser pour cette facture**, vérifiez le montant et confirmez. La page dit ce qu'il reste ensuite à payer, et ce que le fournisseur vous doit encore.
+
+**Bon à savoir**
+
+- Rien n'est réglé avant votre confirmation, et vous pouvez n'utiliser qu'une partie de l'avoir. De plusieurs avoirs, le plus ancien est proposé d'abord, un à la fois. Un avoir paie les factures dans sa propre devise.
+- Une facture payée en partie reste **À payer** et dit ce qu'il reste.
+- Un avoir utilisé par erreur se reprend comme un paiement, avec **Annuler**.
+- Débloquer une facture demande **Approuver les dépenses**, enregistrer un avoir **Saisir les factures fournisseur**, et payer ou utiliser un avoir **Enregistrer les paiements aux membres**.
+
+**Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](#une-facture-fournisseur-de-la-saisie-à-lapprobation) · [Ce que l'espace doit : À payer](#ce-que-lespace-doit--à-payer)
 
 <!-- anchor: user.money.purchases.bill-form -->
 ### Remplir une facture fournisseur
@@ -3116,7 +3177,7 @@ Vous voulez voir ce que l'espace doit encore, et enregistrer ce qui a été pay�
 - N'enregistrez que de l'argent réellement versé. Le paiement est déclaré par vous ; il n'est pas confirmé par la banque.
 - Un paiement erroné n'est jamais supprimé. Touchez **Annuler** et donnez la raison. Un paiement déjà appliqué à une facture ne peut pas être annulé.
 - Une compensation garde les ventes et la TVA de la facture ; seul son paiement est expliqué.
-- Un avoir s'applique à une facture approuvée du même fournisseur, même bloquée ou payée, et ne reprend jamais plus que ce qu'elle a facturé. Ce qui dépasse le montant ouvert, le fournisseur vous le doit. Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise n'y est pas comparé.
+- Un avoir s'applique à une facture approuvée du même fournisseur, même en attente ou payée, et ne reprend jamais plus que ce qu'elle a facturé. Ce qui dépasse le montant ouvert, le fournisseur vous le doit: voir [Où en est une facture fournisseur](#où-en-est-une-facture-fournisseur). Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise n'y est pas comparé.
 - Dans les paramètres de l'espace, **Paiements enregistrés par une seconde personne à partir de (unités monétaires)** signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. 0 désactive la règle. Si la personne qui a approuvé est la seule à pouvoir enregistrer des paiements, elle l'enregistre, et cela reste dans les événements.
 - Enregistrer un paiement demande **Enregistrer les paiements aux membres** ; une compensation demande **Émettre les factures et rapprocher les paiements**.
 
@@ -3562,7 +3623,7 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 - Un autre client ou une autre date de prestation apporte le prix qui vaut pour eux. Un prix que vous avez saisi reste, tout comme le prix d’un brouillon enregistré. Un prix qui n’a pas pu être lu est signalé sous le prix.
 - Le taux de TVA montre toujours son chiffre et son origine : l’article, le service ou le taux habituel de l’entreprise. Une entreprise qui ne facture pas de TVA ne voit aucun taux, seulement le motif en vigueur.
 - La liste **Unité** contient les unités de votre entreprise et, avec elles, heure, jour, semaine, mois, année et forfait. Une nouvelle ligne commence à la pièce.
-- Le prix convenu avec un client est lu si l’entreprise utilise les devis ou les commandes ; sinon la ligne prend le prix catalogue.
+- Le prix convenu avec un client vaut aussi sur une facture, même si l’entreprise n’utilise ni devis ni commandes. Si le prix ne peut pas être lu, un prix que vous avez saisi reste, et la ligne indique **Le prix configuré n'a pas pu être lu. Réessayez.** ; aucun autre prix ne prend sa place.
 - Le même champ client figure sur un devis et sur une commande. Un **Client sans nom** n'a pas encore de nom : choisissez-le, et sa fiche s'ouvre pour que vous puissiez le saisir.
 - La facture n'a pas de mois de facturation : une seconde facture distincte du même client le même mois est sa propre facture, et la facture mensuelle, s'il y en a une, reste intacte.
 - Les montants et la taxe sont toujours calculés par le serveur, jamais repris de l'écran ; le prix est dans la devise de l'établissement.
@@ -3677,6 +3738,8 @@ Ouvrez **Ventes et encaissements** puis **Devis**. C'est ici que vous faites une
 
 Choisissez **Nouveau devis**, le client, les dates et ajoutez les lignes. **Enregistrer le brouillon** le garde ; **Envoyer** fige cette révision, prend la référence suivante de la série des devis et calcule les montants d'après vos propres réglages fiscaux. Un brouillon n'affiche aucun montant : ils n'existent qu'une fois le devis envoyé. Un devis envoyé ne change jamais : **Modifier** crée une autre révision et **Annuler le devis** le retire. Une offre dont la date est passée est lue comme expirée. Un devis ne facture, ne comptabilise et n'encaisse rien ; la facturation d'un devis accepté vient ensuite.
 
+**Un brouillon peut attendre inachevé.** **Enregistrer le brouillon** garde aussi un devis dont les lignes n'ont pas encore de texte, d'article, de variante, de quantité, de prix ou d'unité. Rien n'est rempli à votre place : un prix que vous laissez de côté reste vide, il n'est pas de 0, et un article dont les variantes ont leurs propres prix n'a pas de prix tant que vous n'avez pas choisi la variante. À la place du total, le devis indique alors **Total dès que chaque ligne a un prix**. La page nomme la première ligne à laquelle il manque quelque chose et dit quoi y faire ; **Aller au champ** vous y conduit. **Envoyer** n'envoie rien tant qu'il manque une partie, ni dans l'éditeur ni sur la page du devis, où **Aller au champ** ouvre l'éditeur sur ce champ.
+
 Si le client veut les articles pour un jour précis, indiquez **Souhaitée pour le**. Ce jour vaut alors pour chaque ligne : chacune l'affiche, verrouillé, jusqu'à ce que vous l'effaciez pour donner aux lignes leurs propres jours. Il ne peut pas précéder la date du devis. Une commande faite du devis reprend ce jour, sauf s'il est déjà passé.
 
 **D'où vient le prix d'une ligne.** Une ligne qui vend un article ou une prestation de votre catalogue prend son prix configuré, pour le client et la date du document, et indique sous la ligne d'où il vient. Un prix convenu avec ce client pour l'article passe en premier (**Prix négocié**). Sinon, c'est le plus bas entre la promotion du jour (**Prix promotionnel**), ou le **Prix catalogue** sans promotion, et le prix catalogue moins le pourcentage convenu avec le client (**Remise négociée**). Le prix catalogue, et le pourcentage s'il y en a un, figurent à côté. Touchez l'origine du prix pour voir le prix appliqué, le prix catalogue qu'il remplace et le premier jour de l'accord avec le client. Saisissez un autre prix et la ligne affiche **Prix saisi à la main** : il reste, même quand vous changez la quantité, jusqu'à ce que vous choisissiez **Reprendre le prix configuré**. Quand **Négociations tarifaires** ou **Promotions** est désactivé, cette partie ne compte pas. Si un prix configuré a changé depuis l'enregistrement du brouillon, l'envoi du devis est refusé avec les deux prix : ouvrez le brouillon et enregistrez-le pour reprendre les nouveaux, vérifiez-les, puis envoyez-le.
@@ -3697,6 +3760,8 @@ Sur un devis envoyé, **Partager le PDF** ouvre l’offre comme un document : un
 Ouvrez **Ventes et encaissements** puis **Commandes clients**. C'est ici que vous notez ce qu'un client facturé a commandé (par téléphone, par e-mail ou au comptoir) avant de le livrer et de le facturer. La fonction est désactivée tant que vous ne l'activez pas dans **Fonctionnalités** ; elle a besoin des clients facturés.
 
 Choisissez **Nouvelle commande**, le client, la date **Commandée le** et, si le client a demandé un jour, **Souhaitée pour le**, la **Référence du client** s'il en a donné une, puis les lignes. **Enregistrer le brouillon** la garde ; **Confirmer la commande** fige cette révision, prend le numéro suivant de la série des commandes (ORD- et l'année, pour commencer) et calcule les montants selon vos propres réglages fiscaux. Un brouillon n'affiche aucun montant : ils n'existent qu'une fois la commande confirmée. Les prix de ses lignes fonctionnent comme sur [un devis](#devis), selon le client de la commande et **Commandée le**, et sont vérifiés de la même façon à la confirmation ; une ligne issue d'un devis accepté garde le prix du devis.
+
+Une commande peut attendre inachevée comme un devis : **Enregistrer le brouillon** la garde, la page nomme ce qui manque, **Aller au champ** y conduit, et **Confirmer la commande** ne confirme rien tant que chaque ligne n'est pas complète.
 
 Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouvre une autre révision à modifier et confirmer, **Supprimer le brouillon** abandonne une révision dont vous ne voulez plus (une commande jamais confirmée disparaît avec elle) et **Annuler la commande** retire une commande confirmée, avec le motif que vous donnez. Une commande confirmée n'est jamais supprimée. Chaque ligne garde le prix auquel elle a été confirmée, même quand vous changez sa quantité, son jour ou son texte. Seule une nouvelle ligne, ou une ligne dont vous changez l'article, la variante ou l'unité, prend le prix configuré du jour. Pour donner le prix du jour à une ligne conservée, choisissez **Reprendre le prix configuré** sous son prix.
 

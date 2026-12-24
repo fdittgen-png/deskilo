@@ -415,6 +415,7 @@ void main() {
   const doors = {
     'lib/core/demo/data/till': (name: 'demo_till_domain.dart', allowed: domainOnly),
     'lib/core/demo/data/reservations': (name: 'demo_reservations_domain.dart', allowed: domainOnly),
+    'lib/core/demo/data/me': (name: 'demo_me_domain.dart', allowed: domainOnly),
     'lib/core/demo/data/messenger': (name: 'demo_messenger_domain.dart', allowed: domainOnly),
     'lib/core/demo/data/quotes': (name: 'demo_quotes_domain.dart', allowed: domainOnly),
     'lib/core/demo/data/money/standalone': (name: 'demo_standalone_domain.dart', allowed: domainOnly),

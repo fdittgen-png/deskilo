@@ -28,13 +28,14 @@ class RecorderController extends core.RecorderController {
   }) : super(
          registry: recorderRegistry,
          pages: pageCatalogue,
-         log: const _TraceTaskLog(),
+         log: const RecorderTaskLog(),
        );
 }
 
-/// Writes what the recorder notes to the app's trace.
-class _TraceTaskLog implements TaskLog {
-  const _TraceTaskLog();
+/// Writes what the recorder and its capture note to the app's trace.
+class RecorderTaskLog implements TaskLog {
+  /// The one trace of the app.
+  const RecorderTaskLog();
 
   @override
   void warn(String message, {Object? error, StackTrace? stackTrace}) =>
@@ -56,9 +57,3 @@ core.RecorderScope recorderScopeOf({
 }) => core.RecorderScope(
   cacheDigest('task-recorder-scope-v2', [backendUrl, userId], 32),
 );
-
-/// The account part alone: names the private store's namespace.
-String recorderAccountNamespace({
-  required String backendUrl,
-  required String userId,
-}) => cacheDigest('task-recorder-account-v1', [backendUrl, userId], 32);

@@ -22,9 +22,9 @@ void main() {
 
   test("the recorder's own controls are never noted", () {
     for (final key in ['recording-indicator', 'task-recorder-stop', 'task-recording-x', 'task-workbench', 'guide-next']) {
-      expect(isRecorderControlKey(key), isTrue, reason: key);
+      expect(uiControlNames.isOwn(key), isTrue, reason: key);
     }
-    expect(isRecorderControlKey('booking-confirm'), isFalse);
-    expect(isRecorderControlKey(null), isFalse);
+    expect(uiControlNames.isOwn('booking-confirm'), isFalse);
+    expect(uiControlNames.isOwn(null), isFalse);
   });
 }

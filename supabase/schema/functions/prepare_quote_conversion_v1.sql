@@ -19,6 +19,10 @@ begin
   if exists (select 1 from public.customer_quote_conversions c where c.quote_id = v_q.id) then
     raise exception 'this quote was already converted' using errcode = 'DKQ03';
   end if;
+  if v_q.status = 'draft' then
+    perform public.document_lines_complete(p_workspace_id, (select r.lines from public.customer_quote_revisions r
+                                             where r.quote_id = v_q.id and r.status = 'draft'));
+  end if;
   if v_q.status <> 'accepted' then
     raise exception 'only an accepted quote is converted' using errcode = 'DKQ03';
   end if;

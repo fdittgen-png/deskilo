@@ -13,7 +13,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
-import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
@@ -28,7 +27,6 @@ import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/customer_quote.dart';
-import '../../domain/standalone_invoice.dart' show StandaloneLine;
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../quotes/quote_text.dart';
@@ -163,17 +161,7 @@ class _QuotesTable extends StatelessWidget {
       final day? => quoteDate(context, day),
       null => '',
     };
-    // #4817 -- a draft has no total until it is sent: its row says what its lines come to before VAT (the row's text,
-    // never a sum's)
-    String amount(CustomerQuote q) => switch (q.shown?.totals) {
-      final totals? => quoteAmount(context, totals),
-      null => switch ([for (final line in q.draft?.lines ?? const <StandaloneLine>[]) quoteLineNetMinor(line, appFormatOf(context).currencyCode)]) {
-        final nets when nets.isNotEmpty && !nets.contains(null) => l10n.quoteNetSoFar(
-          appFormatOf(context).money(nets.fold<int>(0, (a, b) => a + b!), currency: appFormatOf(context).currencyCode),
-        ),
-        _ => '',
-      },
-    };
+    String amount(CustomerQuote q) => quoteRowAmount(context, q);
     bool stands(CustomerQuote q, QuoteStatus status) =>
         q.status == status && !(q.expired && status == QuoteStatus.sent);
     return RecordsTable<CustomerQuote>(
