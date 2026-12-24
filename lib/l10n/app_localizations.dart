@@ -47108,6 +47108,12 @@ abstract class AppLocalizations {
   /// **'Could not save your address. Please try again.'**
   String get meAddressSaveFailed;
 
+  /// Who sees me, at Name and photo: whom the choice does not concern
+  ///
+  /// In en, this message translates to:
+  /// **'The businesses you belong to always see your name and photo. This choice is for everybody else.'**
+  String get meAudienceAlways;
+
   /// The person's avatar in the Me dock and header, which opens the menu with the account, my data and help (#4921).
   ///
   /// In en, this message translates to:
@@ -47600,6 +47606,36 @@ abstract class AppLocalizations {
   /// **'Hey there'**
   String get meDockHelloNoName;
 
+  /// The act that ends an access to invoices
+  ///
+  /// In en, this message translates to:
+  /// **'End this access'**
+  String get meEndBillingAction;
+
+  /// What ending an access to invoices does
+  ///
+  /// In en, this message translates to:
+  /// **'You no longer read these invoices here. The business keeps them and can invite you again.'**
+  String get meEndBillingBody;
+
+  /// After ending an access to invoices
+  ///
+  /// In en, this message translates to:
+  /// **'Your invoice access at {name} is ended.'**
+  String meEndBillingDone(String name);
+
+  /// Ending an access to invoices failed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not end the invoice access. Please try again.'**
+  String get meEndBillingFailed;
+
+  /// The question before ending an access to invoices
+  ///
+  /// In en, this message translates to:
+  /// **'End your invoice access at {name}?'**
+  String meEndBillingTitle(String name);
+
   /// The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)
   ///
   /// In en, this message translates to:
@@ -47834,6 +47870,12 @@ abstract class AppLocalizations {
   /// **'Invoice access'**
   String get meKnownBilling;
 
+  /// The detail of a business: the parts whose chosen places name it
+  ///
+  /// In en, this message translates to:
+  /// **'You chose this business for'**
+  String get meKnownChosenFor;
+
   /// Shown when the person connected other installations
   ///
   /// In en, this message translates to:
@@ -47858,6 +47900,18 @@ abstract class AppLocalizations {
   /// **'Ended; the day is not recorded'**
   String get meKnownEndedNoDay;
 
+  /// What an act in the detail of a business ends
+  ///
+  /// In en, this message translates to:
+  /// **'What you end here ends at this business only. Your account and the other ways it knows you stay as they are.'**
+  String get meKnownEndsHere;
+
+  /// An engagement has no act for the person
+  ///
+  /// In en, this message translates to:
+  /// **'The business ends this engagement, not you.'**
+  String get meKnownEngagementEnds;
+
   /// A capacity: a guest of one of its classes
   ///
   /// In en, this message translates to:
@@ -47876,11 +47930,23 @@ abstract class AppLocalizations {
   /// **'Each business of this installation that knows you, in what capacity, and which parts of your profile reach it.'**
   String get meKnownIntro;
 
+  /// Documents the business keeps by its own duty
+  ///
+  /// In en, this message translates to:
+  /// **'The business keeps its invoices and the other documents it has a duty to keep.'**
+  String get meKnownKeeps;
+
   /// A capacity: a member of the business
   ///
   /// In en, this message translates to:
   /// **'Member'**
   String get meKnownMember;
+
+  /// The detail of a business that is no longer in the list
+  ///
+  /// In en, this message translates to:
+  /// **'It holds no capacity for you now.'**
+  String get meKnownNoCapacity;
 
   /// A capacity that holds without a recorded first day
   ///
@@ -47899,6 +47965,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No business of this installation knows you yet.'**
   String get meKnownNone;
+
+  /// A request to a business of another installation has no answer yet
+  ///
+  /// In en, this message translates to:
+  /// **'A request you sent to a business of another installation is still on its way. Nothing you end here takes it back.'**
+  String get meKnownOnTheWay;
 
   /// A capacity of a newer server
   ///
@@ -47935,6 +48007,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Asked to join'**
   String get meKnownRequest;
+
+  /// A request to join has no act here
+  ///
+  /// In en, this message translates to:
+  /// **'Your request waits for the answer of the business.'**
+  String get meKnownRequestWaits;
 
   /// A capacity that holds, with its first day
   ///
@@ -48428,6 +48506,42 @@ abstract class AppLocalizations {
   /// **'You have no places yet'**
   String get meNoSpaceTitle;
 
+  /// Before an act: the invoices still owed at the business
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No open invoice.} =1{1 open invoice.} other{{count} open invoices.}}'**
+  String meOpenInvoices(int count);
+
+  /// Before an act: the invoices could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Whether invoices are open there is not known.'**
+  String get meOpenInvoicesUnknown;
+
+  /// Before an act: the booked places still to come at the business, up to a day
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No booked place until {date}.} =1{1 booked place until {date}.} other{{count} booked places until {date}.}}'**
+  String meOpenPlaces(int count, String date);
+
+  /// Before an act: the business holds more bookings than were read
+  ///
+  /// In en, this message translates to:
+  /// **'At least {count} booked places until {date}.'**
+  String meOpenPlacesMore(int count, String date);
+
+  /// Before an act: the bookings could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Whether you have booked places there is not known.'**
+  String get meOpenPlacesUnknown;
+
+  /// Before an act: it cancels neither bookings nor invoices
+  ///
+  /// In en, this message translates to:
+  /// **'This cancels no booking and no invoice: what is open stays open.'**
+  String get meOpenStays;
+
   /// #2554 Overview: my request to join a space is undecided
   ///
   /// In en, this message translates to:
@@ -48835,6 +48949,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today'**
   String get meTabToday;
+
+  /// The act that takes a business out of the chosen places of a part
+  ///
+  /// In en, this message translates to:
+  /// **'Take out'**
+  String get meTakeOutAction;
+
+  /// What taking a business out does
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is then no longer one of the places you chose for this part.'**
+  String meTakeOutBody(String name);
+
+  /// The business is the only chosen place of the part
+  ///
+  /// In en, this message translates to:
+  /// **'It is the only place you chose: after this, nobody but you sees this part.'**
+  String get meTakeOutLast;
+
+  /// The question before taking a business out of the chosen places of a part
+  ///
+  /// In en, this message translates to:
+  /// **'Take {name} out of “{part}”?'**
+  String meTakeOutTitle(String name, String part);
 
   /// Me, a business card: label of a test business (#3555: the development banner keeps uxTestSpace)
   ///

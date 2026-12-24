@@ -16,17 +16,12 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/trace/guarded.dart';
 import '../../../core/ui/adaptive/window_class.dart';
-import '../../../core/ui/app_snack.dart';
-import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/member.dart';
 import '../../workspace/domain/workspace.dart';
 import '../../workspace/presentation/member_labels.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/space_pairs.dart';
-import '../providers/me_providers.dart';
 import '../providers/space_attention_provider.dart';
 import '../providers/space_prefs_provider.dart';
 
@@ -293,61 +288,6 @@ class _SpaceButtonLabel extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Asks, then leaves [space]; owners must hand it over first.
-Future<void> confirmLeaveSpace(
-  BuildContext context,
-  WidgetRef ref,
-  Workspace space,
-  Member? member,
-) async {
-  final l10n = context.l10n;
-  // #3683 -- the container outlives this page: the lists are refreshed
-  // whether or not the page is still there once the server has answered.
-  final container = ProviderScope.containerOf(context);
-  final confirmed = await showAppDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(l10n.meLeaveTitle(space.name)),
-      content: Text(
-        l10n.meLeaveBody,
-      ),
-      actions: [
-        TextButton(
-          key: const ValueKey('me-leave-cancel'),
-          onPressed: () => Navigator.of(dialogContext).pop(false),
-          child: Text(l10n.commonCancel),
-        ),
-        FilledButton(
-          key: const ValueKey('me-leave-confirm'),
-          onPressed: () => Navigator.of(dialogContext).pop(true),
-          child: Text(l10n.meLeaveAction),
-        ),
-      ],
-    ),
-  );
-  if (confirmed != true || !context.mounted) return;
-  final ok = await runGuarded(
-    context,
-    domain: 'me',
-    message: 'leave space failed',
-    errorText:
-        l10n.meLeaveFailed,
-    action: () => ref
-        .read(meActionsProvider)
-        .leave(space.id, isOwner: member?.isOwner ?? false),
-  );
-  if (!ok) return;
-  container
-    ..invalidate(myWorkspacesProvider)
-    ..invalidate(myMembershipsProvider)
-    ..invalidate(personalWorkspaceRefsProvider);
-  if (!context.mounted) return;
-  AppSnack.success(
-    context,
-    l10n.meLeaveDone(space.name),
-  );
 }
 
 /// The buttons of one business on Me's home (#4131): side by side while every

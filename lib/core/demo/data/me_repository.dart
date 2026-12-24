@@ -163,8 +163,12 @@ class FakeMeRepository implements MeRepository, WorkspaceAccessRepository {
             audienceFields: r.audienceFields,
           ),
       ],
+      billingSources: billingSources?.call() ?? named.billingSources,
     );
   }
+
+  /// The accesses to invoices that stand, read at each call; null keeps what [workspaceRefs] names.
+  List<BillingAccessSource> Function()? billingSources;
 
   PersonalWorkspaceRefs _named() =>
       workspaceRefs ??
@@ -210,7 +214,11 @@ class FakeMeRepository implements MeRepository, WorkspaceAccessRepository {
   Future<void> leaveSpace(String workspaceId) async {
     if (failure != null) throw failure!;
     left.add(workspaceId);
+    onLeave?.call(workspaceId);
   }
+
+  /// Told of each space left: the Demo keeps it for the person it is looked through.
+  void Function(String workspaceId)? onLeave;
 
   /// The businesses that know my account, with what each holds and without the parts of the profile, which
   /// [businessCapacities] works out. Null derives them: a membership in every space of my account.

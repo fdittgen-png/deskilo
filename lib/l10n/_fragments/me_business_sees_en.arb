@@ -148,5 +148,141 @@
   "meKnownOtherPart": "A part this version of the app has no name for",
   "@meKnownOtherPart": {
     "description": "Detail: a part of the profile a newer server names"
+  },
+  "meOpenPlaces": "{count, plural, =0{No booked place until {date}.} =1{1 booked place until {date}.} other{{count} booked places until {date}.}}",
+  "@meOpenPlaces": {
+    "description": "Before an act: the booked places still to come at the business, up to a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesMore": "At least {count} booked places until {date}.",
+  "@meOpenPlacesMore": {
+    "description": "Before an act: the business holds more bookings than were read",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesUnknown": "Whether you have booked places there is not known.",
+  "@meOpenPlacesUnknown": {
+    "description": "Before an act: the bookings could not be read"
+  },
+  "meOpenInvoices": "{count, plural, =0{No open invoice.} =1{1 open invoice.} other{{count} open invoices.}}",
+  "@meOpenInvoices": {
+    "description": "Before an act: the invoices still owed at the business",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meOpenInvoicesUnknown": "Whether invoices are open there is not known.",
+  "@meOpenInvoicesUnknown": {
+    "description": "Before an act: the invoices could not be read"
+  },
+  "meOpenStays": "This cancels no booking and no invoice: what is open stays open.",
+  "@meOpenStays": {
+    "description": "Before an act: it cancels neither bookings nor invoices"
+  },
+  "meEndBillingAction": "End this access",
+  "@meEndBillingAction": {
+    "description": "The act that ends an access to invoices"
+  },
+  "meEndBillingTitle": "End your invoice access at {name}?",
+  "@meEndBillingTitle": {
+    "description": "The question before ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meEndBillingBody": "You no longer read these invoices here. The business keeps them and can invite you again.",
+  "@meEndBillingBody": {
+    "description": "What ending an access to invoices does"
+  },
+  "meEndBillingDone": "Your invoice access at {name} is ended.",
+  "@meEndBillingDone": {
+    "description": "After ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meEndBillingFailed": "Could not end the invoice access. Please try again.",
+  "@meEndBillingFailed": {
+    "description": "Ending an access to invoices failed"
+  },
+  "meTakeOutAction": "Take out",
+  "@meTakeOutAction": {
+    "description": "The act that takes a business out of the chosen places of a part"
+  },
+  "meTakeOutTitle": "Take {name} out of “{part}”?",
+  "@meTakeOutTitle": {
+    "description": "The question before taking a business out of the chosen places of a part",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutBody": "{name} is then no longer one of the places you chose for this part.",
+  "@meTakeOutBody": {
+    "description": "What taking a business out does",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutLast": "It is the only place you chose: after this, nobody but you sees this part.",
+  "@meTakeOutLast": {
+    "description": "The business is the only chosen place of the part"
+  },
+  "meKnownChosenFor": "You chose this business for",
+  "@meKnownChosenFor": {
+    "description": "The detail of a business: the parts whose chosen places name it"
+  },
+  "meKnownEngagementEnds": "The business ends this engagement, not you.",
+  "@meKnownEngagementEnds": {
+    "description": "An engagement has no act for the person"
+  },
+  "meKnownRequestWaits": "Your request waits for the answer of the business.",
+  "@meKnownRequestWaits": {
+    "description": "A request to join has no act here"
+  },
+  "meKnownEndsHere": "What you end here ends at this business only. Your account and the other ways it knows you stay as they are.",
+  "@meKnownEndsHere": {
+    "description": "What an act in the detail of a business ends"
+  },
+  "meKnownKeeps": "The business keeps its invoices and the other documents it has a duty to keep.",
+  "@meKnownKeeps": {
+    "description": "Documents the business keeps by its own duty"
+  },
+  "meKnownOnTheWay": "A request you sent to a business of another installation is still on its way. Nothing you end here takes it back.",
+  "@meKnownOnTheWay": {
+    "description": "A request to a business of another installation has no answer yet"
+  },
+  "meAudienceAlways": "The businesses you belong to always see your name and photo. This choice is for everybody else.",
+  "@meAudienceAlways": {
+    "description": "Who sees me, at Name and photo: whom the choice does not concern"
+  },
+  "meKnownNoCapacity": "It holds no capacity for you now.",
+  "@meKnownNoCapacity": {
+    "description": "The detail of a business that is no longer in the list"
   }
 }

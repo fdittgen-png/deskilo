@@ -7,10 +7,13 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/me/domain/business_capacities.dart';
 import 'package:deskilo/features/me/domain/visibility.dart';
 import 'package:deskilo/features/me/providers/business_capacities_provider.dart';
+import 'package:deskilo/features/me/providers/me_providers.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -66,5 +69,30 @@ void main() {
     // reading invoices is not being a member: nothing of the profile goes there
     expect(read.singleWhere((b) => b.name == 'Kessler Conseil').parts, isEmpty);
     expect(fixture.builtSpaces, {DemoSpaceKey.home});
+  });
+
+  test('each act is answered from what the Demo holds, and touches only its own capacity', () async {
+    final fixture = DemoFixture.build()..becomePersona(DemoPersona.owner);
+    final container = ProviderContainer(overrides: [...demoOverrides(fixture)]);
+    addTearDown(container.dispose);
+    container.listen(authStateProvider, (_, _) {});
+    await container.read(authStateProvider.future);
+    // held, as the open page holds it, so a read is not dropped while it runs
+    container.listen(businessCapacitiesProvider, (_, _) {});
+    Future<List<KnowingBusiness>> read() => container.refresh(businessCapacitiesProvider.future);
+    final home = (await read()).firstWhere((b) => b.name == 'Atelier du Marché' && !b.testSide).workspaceId;
+
+    final refs = await container.refresh(personalWorkspaceRefsProvider.future);
+    final grant = refs.billingSources.singleWhere((g) => g.workspaceId == home);
+    final ended = await container.read(personalBillingAccessCommandProvider).revoke(grant.grantId);
+    expect(ended, isA<CommandDone<void>>());
+    expect(_of(await read(), 'Atelier du Marché'), ['member holds', 'billing ended']);
+    expect(_of(await read(), 'Kessler Conseil'), ['billing holds']);
+
+    await container.read(meActionsProvider).leave(home, isOwner: false);
+    expect(_of(await read(), 'Atelier du Marché'), ['member ended', 'billing ended']);
+    // the next person looked through left nothing
+    fixture.becomePersona(DemoPersona.member);
+    expect(_of(await read(), 'Atelier du Marché'), ['member holds']);
   });
 }

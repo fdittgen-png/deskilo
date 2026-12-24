@@ -148,5 +148,141 @@
   "meKnownOtherPart": "Una parte per cui questa versione dell’app non ha un nome",
   "@meKnownOtherPart": {
     "description": "Detail: a part of the profile a newer server names"
+  },
+  "meOpenPlaces": "{count, plural, =0{Nessun posto prenotato fino al {date}.} =1{1 posto prenotato fino al {date}.} other{{count} posti prenotati fino al {date}.}}",
+  "@meOpenPlaces": {
+    "description": "Before an act: the booked places still to come at the business, up to a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesMore": "Almeno {count} posti prenotati fino al {date}.",
+  "@meOpenPlacesMore": {
+    "description": "Before an act: the business holds more bookings than were read",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesUnknown": "Non si sa se ha posti prenotati lì.",
+  "@meOpenPlacesUnknown": {
+    "description": "Before an act: the bookings could not be read"
+  },
+  "meOpenInvoices": "{count, plural, =0{Nessuna fattura aperta.} =1{1 fattura aperta.} other{{count} fatture aperte.}}",
+  "@meOpenInvoices": {
+    "description": "Before an act: the invoices still owed at the business",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meOpenInvoicesUnknown": "Non si sa se ci sono fatture aperte lì.",
+  "@meOpenInvoicesUnknown": {
+    "description": "Before an act: the invoices could not be read"
+  },
+  "meOpenStays": "Questo non annulla né prenotazioni né fatture: ciò che è aperto resta aperto.",
+  "@meOpenStays": {
+    "description": "Before an act: it cancels neither bookings nor invoices"
+  },
+  "meEndBillingAction": "Termina questo accesso",
+  "@meEndBillingAction": {
+    "description": "The act that ends an access to invoices"
+  },
+  "meEndBillingTitle": "Terminare il suo accesso alle fatture di {name}?",
+  "@meEndBillingTitle": {
+    "description": "The question before ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meEndBillingBody": "Non legge più queste fatture qui. L’attività le conserva e può invitarla di nuovo.",
+  "@meEndBillingBody": {
+    "description": "What ending an access to invoices does"
+  },
+  "meEndBillingDone": "Il suo accesso alle fatture di {name} è terminato.",
+  "@meEndBillingDone": {
+    "description": "After ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meEndBillingFailed": "Impossibile terminare l’accesso alle fatture. Riprovi.",
+  "@meEndBillingFailed": {
+    "description": "Ending an access to invoices failed"
+  },
+  "meTakeOutAction": "Togli",
+  "@meTakeOutAction": {
+    "description": "The act that takes a business out of the chosen places of a part"
+  },
+  "meTakeOutTitle": "Togliere {name} da «{part}»?",
+  "@meTakeOutTitle": {
+    "description": "The question before taking a business out of the chosen places of a part",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutBody": "{name} non è più uno dei posti che ha scelto per questa parte.",
+  "@meTakeOutBody": {
+    "description": "What taking a business out does",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutLast": "È l’unico posto che ha scelto: dopo, nessuno tranne lei vede questa parte.",
+  "@meTakeOutLast": {
+    "description": "The business is the only chosen place of the part"
+  },
+  "meKnownChosenFor": "Ha scelto questa attività per",
+  "@meKnownChosenFor": {
+    "description": "The detail of a business: the parts whose chosen places name it"
+  },
+  "meKnownEngagementEnds": "È l’attività a terminare questa collaborazione, non lei.",
+  "@meKnownEngagementEnds": {
+    "description": "An engagement has no act for the person"
+  },
+  "meKnownRequestWaits": "La sua richiesta attende la risposta dell’attività.",
+  "@meKnownRequestWaits": {
+    "description": "A request to join has no act here"
+  },
+  "meKnownEndsHere": "Ciò che termina qui termina solo in questa attività. Il suo account e gli altri modi in cui la conosce restano come sono.",
+  "@meKnownEndsHere": {
+    "description": "What an act in the detail of a business ends"
+  },
+  "meKnownKeeps": "L’attività conserva le sue fatture e gli altri documenti che ha il dovere di conservare.",
+  "@meKnownKeeps": {
+    "description": "Documents the business keeps by its own duty"
+  },
+  "meKnownOnTheWay": "Una richiesta che ha inviato a un’attività di un’altra installazione è ancora in viaggio. Nulla di ciò che termina qui la ritira.",
+  "@meKnownOnTheWay": {
+    "description": "A request to a business of another installation has no answer yet"
+  },
+  "meAudienceAlways": "Le attività di cui fa parte vedono sempre il suo nome e la sua foto. Questa scelta vale per tutti gli altri.",
+  "@meAudienceAlways": {
+    "description": "Who sees me, at Name and photo: whom the choice does not concern"
+  },
+  "meKnownNoCapacity": "Al momento non la conosce a nessun titolo.",
+  "@meKnownNoCapacity": {
+    "description": "The detail of a business that is no longer in the list"
   }
 }

@@ -30605,6 +30605,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo guardar su dirección. Inténtelo de nuevo.';
 
   @override
+  String get meAudienceAlways =>
+      'Los negocios a los que pertenece siempre ven su nombre y su foto. Esta elección es para todos los demás.';
+
+  @override
   String get meAvatarMenu => 'Su cuenta';
 
   @override
@@ -30908,6 +30912,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meDockHelloNoName => '¡Hola!';
 
   @override
+  String get meEndBillingAction => 'Terminar este acceso';
+
+  @override
+  String get meEndBillingBody =>
+      'Ya no lee estas facturas aquí. El negocio las conserva y puede volver a invitarle.';
+
+  @override
+  String meEndBillingDone(String name) {
+    return 'Su acceso a las facturas de $name ha terminado.';
+  }
+
+  @override
+  String get meEndBillingFailed =>
+      'No se pudo terminar el acceso a las facturas. Inténtelo de nuevo.';
+
+  @override
+  String meEndBillingTitle(String name) {
+    return '¿Terminar su acceso a las facturas de $name?';
+  }
+
+  @override
   String get meFinanceGlanceOwed => 'A pagar:';
 
   @override
@@ -31039,6 +31064,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meKnownBilling => 'Acceso a facturas';
 
   @override
+  String get meKnownChosenFor => 'Eligió este negocio para';
+
+  @override
   String get meKnownElsewhere =>
       'Las otras instalaciones que conectó responden por sí mismas: lo que un negocio de allí sabe de usted no se conoce aquí.';
 
@@ -31056,6 +31084,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meKnownEndedNoDay => 'Terminó; el día no consta';
 
   @override
+  String get meKnownEndsHere =>
+      'Lo que termina aquí termina solo en este negocio. Su cuenta y las demás formas en que le conoce siguen igual.';
+
+  @override
+  String get meKnownEngagementEnds =>
+      'El negocio termina esta colaboración, no usted.';
+
+  @override
   String get meKnownGuest => 'Invitado en una clase';
 
   @override
@@ -31067,7 +31103,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cada negocio de esta instalación que le conoce, en qué calidad y qué partes de su perfil le llegan.';
 
   @override
+  String get meKnownKeeps =>
+      'El negocio conserva sus facturas y los demás documentos que está obligado a guardar.';
+
+  @override
   String get meKnownMember => 'Miembro';
+
+  @override
+  String get meKnownNoCapacity => 'Ahora no le conoce en ninguna calidad.';
 
   @override
   String get meKnownNoDay => 'El primer día no consta';
@@ -31078,6 +31121,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get meKnownNone =>
       'Ningún negocio de esta instalación le conoce todavía.';
+
+  @override
+  String get meKnownOnTheWay =>
+      'Una solicitud que envió a un negocio de otra instalación sigue en camino. Nada de lo que termina aquí la retira.';
 
   @override
   String get meKnownOther => 'Otra calidad';
@@ -31099,6 +31146,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meKnownRequest => 'Solicitud para unirse';
+
+  @override
+  String get meKnownRequestWaits =>
+      'Su solicitud espera la respuesta del negocio.';
 
   @override
   String meKnownSince(String since) {
@@ -31426,6 +31477,47 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meNoSpaceTitle => 'Aún no tiene ningún lugar';
 
   @override
+  String meOpenInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facturas pendientes.',
+      one: '1 factura pendiente.',
+      zero: 'Ninguna factura pendiente.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get meOpenInvoicesUnknown =>
+      'No se sabe si hay facturas pendientes allí.';
+
+  @override
+  String meOpenPlaces(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lugares reservados hasta el $date.',
+      one: '1 lugar reservado hasta el $date.',
+      zero: 'Ningún lugar reservado hasta el $date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meOpenPlacesMore(int count, String date) {
+    return 'Al menos $count lugares reservados hasta el $date.';
+  }
+
+  @override
+  String get meOpenPlacesUnknown =>
+      'No se sabe si tiene lugares reservados allí.';
+
+  @override
+  String get meOpenStays =>
+      'Esto no cancela ninguna reserva ni factura: lo que está pendiente sigue pendiente.';
+
+  @override
   String meOverviewAttentionApplication(String name) {
     return 'Su solicitud para unirse a $name está pendiente.';
   }
@@ -31682,6 +31774,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meTabToday => 'Hoy';
+
+  @override
+  String get meTakeOutAction => 'Quitar';
+
+  @override
+  String meTakeOutBody(String name) {
+    return '$name deja de ser uno de los lugares que eligió para esta parte.';
+  }
+
+  @override
+  String get meTakeOutLast =>
+      'Es el único lugar que eligió: después, nadie más que usted ve esta parte.';
+
+  @override
+  String meTakeOutTitle(String name, String part) {
+    return '¿Quitar $name de «$part»?';
+  }
 
   @override
   String get meTestBusiness => 'Negocio de prueba';

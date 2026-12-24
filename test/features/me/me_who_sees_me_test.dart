@@ -6,13 +6,24 @@
 // here.
 import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/backend/connected_installations.dart';
+import 'package:deskilo/core/demo/data/account_activity_repository.dart';
+import 'package:deskilo/core/demo/data/fake_billing_access.dart';
 import 'package:deskilo/features/me/domain/business_capacities.dart';
+import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
 import 'package:deskilo/features/me/domain/visibility.dart';
+import 'package:deskilo/features/me/providers/me_providers.dart' show myReservationsSourcesFromMe;
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
+import 'package:deskilo/features/money/domain/finance_overview.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/reservations/domain/my_reservations.dart';
+import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/no_my_sessions.dart';
 import 'me_app.dart';
 
 Finder _key(String key) => find.byKey(ValueKey(key));
@@ -37,14 +48,20 @@ Future<void> _pump(
   FakeMeRepository me,
   Size size, {
   List<ConnectedInstallation> connected = const [],
+  FakeAccountActivityRepository? activity,
+  List<Override> also = const [],
+  bool owner = false,
 }) async {
+  final workspace = FakeWorkspaceRepository(workspaces: []);
+  workspace.myMember = workspace.myMember.copyWith(isOwner: owner);
   final router = await pumpMeApp(
     tester,
-    workspace: FakeWorkspaceRepository(workspaces: []),
+    workspace: workspace,
     me: me,
     size: size,
     connectedSources: connected,
-    extraOverrides: [personalShellEnabledProvider.overrideWithValue(true)],
+    accountActivity: activity,
+    extraOverrides: [personalShellEnabledProvider.overrideWithValue(true), ...also],
   );
   await goTo(tester, router, '/me/account');
 }
@@ -109,6 +126,144 @@ List<String> _detail(WidgetTester tester) => [
   ))
     ?text.data,
 ];
+
+/// The bookings of the account: one place at the Atelier tomorrow, or a read that fails.
+class _Booked implements MyReservationsRepository {
+  bool failing = false;
+
+  /// What was asked for, by name: an act must never write a booking.
+  final List<String> writes = [];
+
+  @override
+  Future<MyReservationsLimits> limits() async => const MyReservationsLimits(
+    windowDays: 7,
+    maxDays: 60,
+    concurrency: 4,
+    timeout: Duration(seconds: 12),
+  );
+
+  @override
+  Future<MyReservationsPage> page(MyReservationsSource source, MyReservationsQuery query) async {
+    if (failing) throw StateError('down');
+    final start = DateTime(kTestNow.year, kTestNow.month, kTestNow.day + 1, 9);
+    return MyReservationsPage(
+      source: source.installationId,
+      items: [
+        MyReservationItem(
+          id: 'b1',
+          workspaceId: 'ws-1',
+          workspaceName: 'Atelier',
+          placeKind: MyReservationPlaceKind.seat,
+          placeId: 'seat-1',
+          placeLabel: 'A1',
+          startsAt: start,
+          endsAt: start.add(const Duration(hours: 4)),
+          status: ReservationStatus.reserved,
+          checkedInAt: null,
+          checkedOutAt: null,
+        ),
+      ],
+      next: null,
+      hasMore: false,
+    );
+  }
+
+  @override
+  Object? noSuchMethod(Invocation invocation) {
+    writes.add('${invocation.memberName}');
+    throw StateError('an act touched a booking');
+  }
+}
+
+/// Ana at the Atelier in three capacities, member, teacher and reader of a customer's invoices, with a booked place and
+/// an open invoice there. Each act changes the store its command writes, and the list is worked out from the stores.
+class _Atelier {
+  _Atelier() {
+    grants.seedAccepted('ws-1', 'customer-1', 'AAAA');
+    me
+      ..billingSources = (() => [
+        for (final (:workspaceId, :grant) in grants.acceptedBy('user-1'))
+          if (grant.revokedAt == null) BillingAccessSource(grantId: grant.id, workspaceId: workspaceId),
+      ])
+      ..knowingBusinesses = () => [
+        KnowingBusiness(
+          workspaceId: 'ws-1',
+          name: 'Atelier',
+          capacities: [
+            _capacity(BusinessCapacityKind.member, DateTime(2025), over: me.left.contains('ws-1')),
+            _capacity(BusinessCapacityKind.practitioner, DateTime(2025, 6)),
+            for (final (workspaceId: _, :grant) in grants.acceptedBy('user-1'))
+              _capacity(BusinessCapacityKind.billing, DateTime(2026, 3), over: grant.revokedAt != null),
+          ],
+        ),
+      ];
+  }
+
+  final FakeMeRepository me = _me();
+  final _Booked booked = _Booked();
+  final FakeBillingAccessRepository grants = FakeBillingAccessRepository(
+    customerOf: (_, _) => null,
+    workspaceNameOf: (_) => 'Atelier',
+    clock: () => kTestNow,
+    account: 'user-1',
+  );
+  final FakeAccountActivityRepository activity = FakeAccountActivityRepository(
+    derive: () => FinanceOverview(
+      invoices: [
+        FinanceInvoice(
+          id: 'inv-1',
+          workspaceId: 'ws-1',
+          workspaceName: 'Atelier',
+          number: 'F-1',
+          issuedAt: DateTime.utc(2026),
+          totalCents: 5000,
+          paidCents: 0,
+          currency: 'EUR',
+          state: FinanceState.open,
+        ),
+      ],
+    ),
+  );
+
+  /// One capacity since [since]; [over] once its act was done.
+  static BusinessCapacity _capacity(BusinessCapacityKind kind, DateTime since, {bool over = false}) => BusinessCapacity(
+    kind,
+    over ? BusinessCapacityState.ended : BusinessCapacityState.holds,
+    since: since,
+    until: over ? DateTime(2026, 9, 9) : null,
+  );
+
+  /// Whether a grant of the account stands.
+  bool get readsInvoices => grants.heldGrants.isNotEmpty;
+
+  /// Opens the page and the detail of the Atelier.
+  Future<void> open(WidgetTester tester, Size size, {bool owner = false}) async {
+    await _pump(
+      tester,
+      me,
+      size,
+      activity: activity,
+      owner: owner,
+      also: [
+        noMySessions,
+        myReservationsSourcesFromMe,
+        myReservationsRepositoryProvider.overrideWithValue(booked),
+        personalBillingAccessRepositoryProvider.overrideWithValue(grants),
+      ],
+    );
+    await _open(tester, 'ws-1');
+  }
+}
+
+/// Taps [key] in the peek or its question, and waits for what follows to stand.
+Future<void> _act(WidgetTester tester, String key) async {
+  await tester.ensureVisible(_key(key));
+  await tester.pump();
+  await tester.tap(_key(key));
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
 
 /// Another installation the account is connected to.
 ConnectedInstallation _elsewhere() => const ConnectedInstallation(
@@ -406,5 +561,179 @@ void main() {
       _detail(tester),
       contains('A part this version of the app has no name for'),
     );
+  });
+
+  for (final (size, width) in [(_phone, '390'), (_desk, '1440')]) {
+    testWidgets(
+      'at $width: ending the invoice access names what is open, cancels neither, and leaves the rest',
+      (tester) async {
+        final atelier = _Atelier();
+        await atelier.open(tester, size);
+
+        await _act(tester, 'known-business-end-billing-0');
+        expect(find.textContaining('1 booked place until'), findsOneWidget);
+        expect(find.text('1 open invoice.'), findsOneWidget);
+        expect(_key('me-open-stays'), findsOneWidget);
+        await _act(tester, 'me-end-billing-cancel');
+        expect(atelier.readsInvoices, isTrue, reason: 'cancelling ends nothing');
+
+        await _act(tester, 'known-business-end-billing-0');
+        await _act(tester, 'me-end-billing-confirm');
+        expect(atelier.readsInvoices, isFalse);
+        expect(_detail(tester), contains('From Mar 1, 2026, ended on Sep 9, 2026'));
+        expect(_detail(tester), containsAll(['Since Jan 1, 2025', 'Since Jun 1, 2025']));
+        expect(_key('known-business-end-billing-0'), findsNothing);
+        expect(atelier.me.left, isEmpty);
+        expect(atelier.me.visibilityWrites, 0);
+        expect(atelier.booked.writes, isEmpty);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'at $width: leaving the membership from the detail asks the question of the spaces list and leaves the rest',
+      (tester) async {
+        final atelier = _Atelier();
+        await atelier.open(tester, size);
+        await _act(tester, 'known-business-leave');
+        expect(find.text('Leave Atelier?'), findsOneWidget);
+        expect(find.textContaining('1 booked place until'), findsOneWidget);
+        expect(find.text('1 open invoice.'), findsOneWidget);
+        await _act(tester, 'me-leave-confirm');
+        expect(atelier.me.left, ['ws-1']);
+        expect(_detail(tester), contains('From Jan 1, 2025, ended on Sep 9, 2026'));
+        expect(_detail(tester), containsAll(['Since Jun 1, 2025', 'Since Mar 1, 2026']));
+        expect(atelier.readsInvoices, isTrue);
+        expect(atelier.booked.writes, isEmpty);
+      },
+    );
+
+    testWidgets(
+      'at $width: the business is taken out of the chosen places of one part, the others stay',
+      (tester) async {
+        final atelier = _Atelier();
+        final me = atelier.me;
+        me.spaceLabels['ws-2'] = 'Loft';
+        final both = FieldAudience(VisibilityAudience.chosenSpaces, {me.refOf('ws-1'), me.refOf('ws-2')});
+        me.accounts['user-1']!.visibility = MyVisibility.defaults
+            .withField(VisibilityField.about, both)
+            .withField(VisibilityField.presence, both);
+        await atelier.open(tester, size);
+        expect(_detail(tester), contains('Profession and bio'));
+
+        await _act(tester, 'known-business-take-out-about');
+        expect(find.textContaining('1 booked place until'), findsOneWidget);
+        await _act(tester, 'me-take-out-confirm');
+        final saved = me.accounts['user-1']!.visibility;
+        expect(saved.of(VisibilityField.about).workspaces, {me.refOf('ws-2')});
+        expect(saved.of(VisibilityField.about).audience, VisibilityAudience.chosenSpaces);
+        expect(saved.of(VisibilityField.presence).workspaces, both.workspaces);
+        expect(_key('known-business-take-out-about'), findsNothing);
+        expect(_key('known-business-take-out-presence'), findsOneWidget);
+        expect(me.left, isEmpty);
+        expect(atelier.readsInvoices, isTrue);
+      },
+    );
+  }
+
+  testWidgets('the only chosen place taken out: nobody is left, and the question says so', (tester) async {
+    final atelier = _Atelier();
+    final me = atelier.me;
+    me.accounts['user-1']!.visibility = MyVisibility.defaults.withField(
+      VisibilityField.about,
+      FieldAudience(VisibilityAudience.chosenSpaces, {me.refOf('ws-1')}),
+    );
+    await atelier.open(tester, _phone);
+    await _act(tester, 'known-business-take-out-about');
+    expect(find.textContaining('nobody but you sees this part'), findsOneWidget);
+    await _act(tester, 'me-take-out-confirm');
+    expect(me.accounts['user-1']!.visibility.of(VisibilityField.about).audience, VisibilityAudience.nobody);
+  });
+
+  testWidgets('an act that fails says so, keeps the capacity, and can be done again', (tester) async {
+    final atelier = _Atelier();
+    await atelier.open(tester, _phone);
+    await _act(tester, 'known-business-end-billing-0');
+    atelier.grants.failNext = Exception('no answer');
+    await _act(tester, 'me-end-billing-confirm');
+    expect(find.text('Could not end the invoice access. Please try again.').hitTestable(), findsOneWidget);
+    expect(atelier.readsInvoices, isTrue);
+    expect(_detail(tester), contains('Since Mar 1, 2026'));
+    await _act(tester, 'known-business-end-billing-0');
+    await _act(tester, 'me-end-billing-confirm');
+    expect(atelier.readsInvoices, isFalse);
+  });
+
+  testWidgets('bookings and invoices that cannot be read are not known, never none', (tester) async {
+    final atelier = _Atelier();
+    atelier.booked.failing = true;
+    atelier.activity.unavailable = true;
+    await atelier.open(tester, _phone);
+    await _act(tester, 'known-business-leave');
+    expect(find.text('Whether you have booked places there is not known.'), findsOneWidget);
+    expect(find.text('Whether invoices are open there is not known.'), findsOneWidget);
+    expect(find.textContaining('No booked place'), findsNothing);
+    expect(find.textContaining('No open invoice'), findsNothing);
+  });
+
+  testWidgets('an owner hands the business over first: no way out is offered', (tester) async {
+    final atelier = _Atelier();
+    await atelier.open(tester, _phone, owner: true);
+    expect(_detail(tester), contains('Owners hand the business over before leaving'));
+    expect(_key('known-business-leave'), findsNothing);
+    expect(_key('known-business-end-billing-0'), findsOneWidget);
+  });
+
+  testWidgets('a request to another installation still on its way is told apart from what ends here', (tester) async {
+    final me = _known()
+      ..workspaceRefs = const PersonalWorkspaceRefs(
+        homeInstallationId: 'home',
+        refs: [
+          PersonalWorkspaceRef(
+            networkId: 'other:ws-7',
+            hostedHere: false,
+            freshness: RefFreshness.verified,
+            status: RefStatus.pending,
+          ),
+        ],
+      );
+    await _pump(tester, me, _phone);
+    expect(_key('known-businesses-on-the-way'), findsOneWidget);
+    await _open(tester, 'ws-1');
+    expect(_key('known-business-ends-here'), findsOneWidget);
+    expect(_key('known-business-keeps'), findsOneWidget);
+  });
+
+  testWidgets('an engagement and a waiting request carry no act and say who ends them', (tester) async {
+    final me = _me()
+      ..knowingBusinesses = () => const [
+        KnowingBusiness(
+          workspaceId: 'ws-1',
+          name: 'Atelier',
+          capacities: [
+            BusinessCapacity(BusinessCapacityKind.request, BusinessCapacityState.holds),
+            BusinessCapacity(BusinessCapacityKind.practitioner, BusinessCapacityState.holds),
+          ],
+        ),
+      ];
+    await _pump(tester, me, _phone);
+    await _open(tester, 'ws-1');
+    expect(_detail(tester), contains('The business ends this engagement, not you.'));
+    expect(_detail(tester), contains('Your request waits for the answer of the business.'));
+    expect(_key('known-business-leave'), findsNothing);
+  });
+
+  testWidgets('Name and photo says who always sees them, and only that part does', (tester) async {
+    await _pump(tester, _me(), _phone);
+    expect(
+      find.descendant(
+        of: _key('visibility-field-identity'),
+        matching: find.text(
+          'The businesses you belong to always see your name and photo. This choice is for everybody else.',
+        ),
+      ),
+      findsOneWidget,
+    );
+    expect(_key('me-audience-always'), findsOneWidget);
   });
 }
