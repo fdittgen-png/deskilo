@@ -21,7 +21,6 @@ import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/plan/providers/plan_focus_controller.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/reservations/providers/reservation_providers.dart';
-import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
