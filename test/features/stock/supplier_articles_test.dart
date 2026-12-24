@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What a supplier takes for an article: its price before VAT is always there, in the currency of the supplier's orders.
+// What a supplier takes for an article: its price before VAT is always there, in the currency of the supplier's orders;
+// the list says it in one line; and an article that is not bought any more is stopped and used again, and overwrites nothing.
 import 'dart:async';
 
 import 'package:deskilo/features/money/data/in_memory_supplier_contact_repository.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart';
+import 'package:deskilo/features/stock/domain/stock_config.dart';
+import 'package:deskilo/features/stock/domain/stock_drafts.dart';
+import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,6 +38,26 @@ Future<void> _new(WidgetTester tester, {required String supplier, required Strin
   await chooseSupplier(tester, supplier);
   await typeArticle(tester, 'stock-mapping-article', 'AP-204');
   if (price.isNotEmpty) await typeArticle(tester, 'stock-mapping-price', price);
+}
+
+/// Gives the mugs' article a price and a day, as somebody else would: past what the page has sent.
+Future<void> _price215(RecordedArticles config) async {
+  final m = await config.kept('demo-map-1');
+  await config.saveMapping(
+    'ws-1',
+    mapping: SupplierMappingDraft(
+      supplierId: m.supplierId,
+      itemId: m.itemId,
+      articleRef: m.articleRef,
+      purchaseUnit: m.purchaseUnit,
+      active: true,
+      terms: const MappingTerms(netPriceCents: 21500, priceCurrency: 'EUR', leadDays: 1),
+    ),
+    requestId: 'somebody-else',
+    mappingId: m.id,
+    expectedRevision: m.revision,
+  );
+  config.sent.clear();
 }
 
 void main() {
@@ -83,7 +107,7 @@ void main() {
       await _new(tester, supplier: 'Textiles Nord', price: '');
       await tapArticle(tester, 'stock-mapping-save');
       expect(_price(config), (null, null));
-      expect((await config.mappings('ws-1')).last.terms.priceCurrency, isNull);
+      expect((await config.mappings('ws-1')).singleWhere((m) => m.articleRef == 'AP-204').terms.priceCurrency, isNull);
     });
 
     testWidgets('names the unit the article is bought in, and follows it', (tester) async {
@@ -102,6 +126,141 @@ void main() {
       for (final key in ['stock-mapping-price', 'stock-mapping-other-currency']) {
         expect(tester.getSize(find.byKey(ValueKey(key))).height, greaterThanOrEqualTo(48), reason: key);
       }
+    });
+  });
+
+  group('the list', () {
+    testWidgets('says supplier, reference, price and days, and leaves out what is not known', (tester) async {
+      final config = RecordedArticles();
+      await openArticles(tester, config);
+      expect(find.text('Textiles Nord · MUG-BOX-6'), findsOneWidget);
+      await _new(tester, supplier: 'Café Import', price: '215');
+      await typeArticle(tester, 'stock-mapping-lead-days', '5');
+      await tapArticle(tester, 'stock-mapping-save');
+      expect(find.text('Café Import · AP-204 · €215.00 per piece · 5 days'), findsOneWidget);
+    });
+
+    for (final (locale, words) in [
+      ('en', 'per box · 1 day'),
+      ('de', 'je box · 1 Tag'),
+      ('fr', 'par box · 1 jour'),
+      ('es', 'por box · 1 día'),
+      ('it', 'per box · 1 giorno'),
+    ]) {
+      testWidgets('reads right in $locale on a phone with letters twice as large', (tester) async {
+        final config = RecordedArticles();
+        await _price215(config);
+        await openArticles(tester, config, locale: Locale(locale), textScale: 2);
+        expect(find.text('Textiles Nord · MUG-BOX-6 · €215.00 $words'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        expect(tester.getSize(find.byKey(const ValueKey('stock-mapping-stop-demo-map-1'))).height, greaterThanOrEqualTo(48));
+      });
+    }
+  });
+
+  group('the title', () {
+    testWidgets('names the item, and its supplier once it is chosen', (tester) async {
+      await openArticles(tester, RecordedArticles());
+      await tapArticle(tester, 'stock-mapping-add');
+      expect(find.text(_en.stockMappingNewFor('Mugs')), findsOneWidget);
+      await chooseSupplier(tester, 'Textiles Nord');
+      expect(find.text('Mugs at Textiles Nord'), findsOneWidget);
+    });
+
+    testWidgets('of an article there is names the item and its supplier', (tester) async {
+      await openArticles(tester, RecordedArticles());
+      await tapArticle(tester, 'stock-mapping-demo-map-1');
+      expect(find.text('Mugs at Textiles Nord'), findsOneWidget);
+    });
+  });
+
+  group('an article that is not used any more', () {
+    const stop = 'stock-mapping-stop-demo-map-1';
+    const again = 'stock-mapping-again-demo-map-1';
+
+    testWidgets('is stopped without a question, proposes nothing, and Undo uses it again', (tester) async {
+      final config = RecordedArticles();
+      await openArticles(tester, config);
+      await tapArticle(tester, stop);
+      expect(config.sent.single.body, {'active': false});
+      expect((config.sent.single.id, config.sent.single.revision), ('demo-map-1', 1));
+      expect(find.text(_en.stockMappingNoLongerUsed), findsOneWidget);
+      expect(find.text(_en.stockMappingStopped('MUG-BOX-6')), findsOneWidget);
+      expect(await config.termsFor('ws-1', supplierId: 'demo-supplier-1', itemId: 'demo-item-mugs'), isNull);
+      await tapArticle(tester, 'stock-mapping-undo');
+      expect(config.sent.last.body, {'active': true});
+      expect(config.sent.last.revision, 2);
+      expect(find.text(_en.stockMappingNoLongerUsed), findsNothing);
+      expect(await config.termsFor('ws-1', supplierId: 'demo-supplier-1', itemId: 'demo-item-mugs'), isNotNull);
+    });
+
+    testWidgets('keeps everything else, and is used again from "No longer used"', (tester) async {
+      final config = RecordedArticles();
+      await _price215(config);
+      await openArticles(tester, config);
+      await tapArticle(tester, stop);
+      expect(find.text(_en.stockMappingNoneInUse), findsOneWidget);
+      expect(find.text(_en.stockMappingNone), findsNothing);
+      final stopped = await config.kept('demo-map-1');
+      expect((stopped.active, stopped.terms.netPriceCents, stopped.purchaseUnit), (false, 21500, 'box'));
+      await tapArticle(tester, again);
+      expect((await config.kept('demo-map-1')).active, isTrue);
+      expect(find.text(_en.stockMappingUsedAgain('MUG-BOX-6')), findsOneWidget);
+      expect(find.byKey(const ValueKey(stop)), findsOneWidget);
+    });
+
+    testWidgets('stays stopped when its form is saved', (tester) async {
+      final config = RecordedArticles();
+      await openArticles(tester, config);
+      await tapArticle(tester, stop);
+      await tapArticle(tester, 'stock-mapping-demo-map-1');
+      await typeArticle(tester, 'stock-mapping-article', 'MUG-6');
+      await tapArticle(tester, 'stock-mapping-save');
+      expect(config.sent.last.body.containsKey('active'), isFalse);
+      final kept = await config.kept('demo-map-1');
+      expect((kept.articleRef, kept.active), ('MUG-6', false));
+    });
+
+    testWidgets('that the server refuses to stop stays in use, and the page says why', (tester) async {
+      final config = RecordedArticles()..refuseWith = const StockConfigRefused('request', StockRefusal.malformed);
+      await openArticles(tester, config);
+      await tapArticle(tester, stop);
+      expect(find.text(_en.stockReasonMalformed), findsOneWidget);
+      expect(find.byKey(const ValueKey(stop)), findsOneWidget);
+      expect(find.text(_en.stockMappingNoLongerUsed), findsNothing);
+      await tapArticle(tester, stop);
+      expect((await config.kept('demo-map-1')).active, isFalse, reason: 'the second try goes through');
+      expect(find.text(_en.stockReasonMalformed), findsNothing);
+    });
+
+    testWidgets('whose answer was lost stands as the server keeps it, and the page says the answer is missing', (tester) async {
+      final config = RecordedArticles()..loseAnswer = true;
+      await openArticles(tester, config);
+      await tapArticle(tester, stop);
+      expect(find.text(_en.failureServerNoAnswer), findsOneWidget);
+      expect(find.text(_en.stockMappingNoLongerUsed), findsOneWidget);
+      expect(find.byKey(const ValueKey(again)), findsOneWidget);
+    });
+
+    testWidgets('that somebody else has changed is read again, and nothing is overwritten', (tester) async {
+      final config = RecordedArticles();
+      await openArticles(tester, config);
+      await _price215(config);
+      await tapArticle(tester, stop);
+      expect(find.text(_en.stockMappingChangedMeanwhile), findsOneWidget);
+      final kept = await config.kept('demo-map-1');
+      expect((kept.active, kept.terms.netPriceCents), (true, 21500));
+      expect(find.text('Textiles Nord · MUG-BOX-6 · €215.00 per box · 1 day'), findsOneWidget);
+    });
+
+    testWidgets('and a form saved over a change of somebody else says so and overwrites nothing', (tester) async {
+      final config = RecordedArticles();
+      await openArticles(tester, config);
+      await tapArticle(tester, 'stock-mapping-demo-map-1');
+      await _price215(config);
+      await tapArticle(tester, 'stock-mapping-save');
+      expect(find.text(_en.stockMappingChangedMeanwhile), findsOneWidget);
+      expect((await config.kept('demo-map-1')).terms.netPriceCents, 21500);
     });
   });
 }

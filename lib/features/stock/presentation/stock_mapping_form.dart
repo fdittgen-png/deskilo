@@ -28,7 +28,7 @@ import '../domain/stock_config_commands.dart';
 import '../domain/stock_drafts.dart';
 import '../domain/stock_variants.dart';
 import '../providers/stock_providers.dart' show stockConfigCommandsProvider;
-import 'stock_config_text.dart';
+import 'stock_mapping_text.dart';
 import 'stock_place_text.dart' show stockUnitWord;
 import 'stock_quantity_field.dart';
 
@@ -37,20 +37,22 @@ import 'stock_quantity_field.dart';
 Future<void> showStockMappingForm(
   BuildContext context, {
   required String workspaceId,
+  required String itemName,
   required StockMappingsRead data,
   required SupplierItemMapping? mapping,
   required AppFormat format,
 }) => showTask<bool>(
   context,
   size: TaskSize.standard,
-  builder: (_) => _MappingForm(workspaceId: workspaceId, data: data, mapping: mapping, format: format),
+  builder: (_) => _MappingForm(workspaceId: workspaceId, itemName: itemName, data: data, mapping: mapping, format: format),
 );
 
 /// The form while it is open: it follows the supplier that is chosen.
 class _MappingForm extends ConsumerStatefulWidget {
-  const _MappingForm({required this.workspaceId, required this.data, required this.mapping, required this.format});
+  const _MappingForm({required this.workspaceId, required this.itemName, required this.data, required this.mapping, required this.format});
 
   final String workspaceId;
+  final String itemName;
   final StockMappingsRead data;
   final SupplierItemMapping? mapping;
   final AppFormat format;
@@ -92,8 +94,9 @@ class _MappingFormState extends ConsumerState<_MappingForm> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final supplier = stockMappingSupplierName(widget.data, _draft.supplier);
     return AppFormSheet(
-      title: l10n.stockMappingsEdit,
+      title: supplier == null ? l10n.stockMappingNewFor(widget.itemName) : l10n.stockMappingAt(widget.itemName, supplier),
       submitLabel: l10n.stockEditSave,
       submitKey: const ValueKey('stock-mapping-save'),
       onDispose: _draft.dispose,
@@ -175,8 +178,8 @@ class _MappingDraft {
     if (_currencyKnown) _priceCurrency = _currencyCode!;
   }
 
-  /// The unit the article is bought in: its own, else its item's group's, else the item's.
-  String get boughtIn => unit ?? data.inheritedUnit ?? data.item.inventoryUnit;
+  /// The unit the article is bought in, as chosen now.
+  String get boughtIn => stockMappingBoughtIn(data, unit);
 
   /// One per editor: a retry of the same save answers once.
   final String requestId = newRequestId();
@@ -227,9 +230,10 @@ class _MappingDraft {
     if (lead.text.trim().isNotEmpty && int.tryParse(lead.text.trim()) == null) 'lead_days': l10n.stockReasonMalformed,
   };
 
-  /// Saves the article and reads again what [saves] names; null once it is done, else the sentence for the form.
+  /// Saves the article and reads again what [saves] names; null once it is done, else the sentence for the form. Whether
+  /// the article is used is said of a new one only: one that was stopped stays stopped when its form is saved.
   Future<String?> save(AppLocalizations l10n, StockConfigCommands commands, String workspaceId, SavedTables saves) async {
-    return guardSave(
+    final problem = await guardSave(
       saves: saves,
       domain: 'stock',
       message: 'a supplier article was not saved',
@@ -243,7 +247,7 @@ class _MappingDraft {
             variantId: variant,
             articleRef: article.text.trim(),
             purchaseUnit: unit,
-            active: true,
+            active: mapping == null ? true : null,
             terms: terms(),
           ),
           requestId: requestId,
@@ -251,8 +255,11 @@ class _MappingDraft {
           expectedRevision: mapping?.revision,
         );
       },
-      problem: (e) => stockProblemText(l10n, e),
+      problem: (e) => stockMappingProblemText(l10n, e),
     );
+    // not saved, or not known: the list behind the form shows what the server holds
+    if (problem != null) unawaited(saves.refresh());
+    return problem;
   }
 
   /// What an article without a unit of its own is bought in: its item's group's unit, else the item's own.

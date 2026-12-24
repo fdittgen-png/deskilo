@@ -334,6 +334,12 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       id: 'demo-map-1', revision: 1, supplierId: 'demo-supplier-1', itemId: 'demo-item-mugs',
       variantId: null, articleRef: 'MUG-BOX-6', purchaseUnit: 'box', active: true,
     ),
+    // the article the reorder proposals order the beans from
+    'demo-map-beans': const SupplierItemMapping(
+      id: 'demo-map-beans', revision: 1, supplierId: 'demo-supplier-2', itemId: 'demo-item-beans',
+      variantId: null, articleRef: 'BEANS-5KG', purchaseUnit: null, active: true,
+      terms: MappingTerms(netPriceCents: 1650, priceCurrency: 'EUR', orderMultiple: 5, leadDays: 3),
+    ),
   };
 
   @override
@@ -470,13 +476,15 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     final itemId = body['item_id'] as String? ?? old?.itemId;
     final ref = (body['article_ref'] as String? ?? old?.articleRef ?? '').trim();
     final unit = body.containsKey('purchase_unit') ? body['purchase_unit'] as String? : old?.purchaseUnit;
+    // as the server: what is left out keeps its stored value
+    final terms = mapping.onlyUse ? old?.terms ?? const MappingTerms() : mapping.terms;
     final refused = supplierMappingRefusal(
       supplierKnown: supplier != null && (await suppliers(workspaceId)).any((s) => s.id == supplier),
       item: itemId == null ? null : _items[itemId],
       articleRef: ref,
       purchaseUnit: unit,
       refTaken: _mappings.values.any((m) => m.supplierId == supplier && m.articleRef == ref && m.id != mappingId),
-      terms: mapping.terms,
+      terms: terms,
     );
     if (refused != null) throw refused;
     final id = mappingId ?? 'demo-map-${_next++}';
@@ -484,7 +492,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     _mappings[id] = SupplierItemMapping(
       id: id, revision: revision, supplierId: supplier!, itemId: itemId!,
       variantId: body.containsKey('variant_id') ? body['variant_id'] as String? : old?.variantId,
-      articleRef: ref, purchaseUnit: unit, active: body['active'] as bool? ?? true, terms: mapping.terms,
+      articleRef: ref, purchaseUnit: unit, active: body['active'] as bool? ?? old?.active ?? true, terms: terms,
     );
     return (id: id, revision: revision, replayed: false);
   }

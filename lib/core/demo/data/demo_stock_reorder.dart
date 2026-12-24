@@ -116,10 +116,21 @@ class DemoStockReorder implements StockReorder {
     ),
   };
 
-  /// Who the preferred article of [itemId] is bought from: whoever the business last ordered the item from, so a draft
-  /// goes to one of its own suppliers; null when no article is preferred.
-  ({String id, String name})? _supplierOf(String itemId) {
-    final article = _preferred[itemId];
+  /// The preferred articles that are still used, by their item: as the server, one that was stopped proposes nothing.
+  Future<Map<String, _Article>> _used() async {
+    final stopped = {
+      for (final m in await _config.mappings(_workspaceId))
+        if (!m.active) (m.supplierId, m.articleRef),
+    };
+    return {
+      for (final MapEntry(key: itemId, value: article) in _preferred.entries)
+        if (!stopped.contains((article.supplierId, article.ref))) itemId: article,
+    };
+  }
+
+  /// Who [article] of [itemId] is bought from: whoever the business last ordered the item from, so a draft goes to one of
+  /// its own suppliers; null when no article is preferred.
+  ({String id, String name})? _supplierOf(String itemId, _Article? article) {
     if (article == null) return null;
     return _orders?.lastSupplierOf(itemId) ?? (id: article.supplierId, name: article.supplierName);
   }
@@ -226,8 +237,10 @@ class DemoStockReorder implements StockReorder {
     final groups = <String, List<ReplenishmentLine>>{};
     final names = <String, String>{};
     final gaps = <ReplenishmentGap>[];
+    final used = await _used();
     for (final r in rows) {
-      final (article, supplier) = (_preferred[r.itemId], _supplierOf(r.itemId));
+      final article = used[r.itemId];
+      final supplier = _supplierOf(r.itemId, article);
       if (article == null || supplier == null) {
         gaps.add(
           ReplenishmentGap(
@@ -284,7 +297,8 @@ class DemoStockReorder implements StockReorder {
     if (workspaceId != _workspaceId || lines.isEmpty) {
       throw const StockConfigRefused('lines', StockRefusal.malformed);
     }
-    final known = lines.every((l) => _supplierOf(l.itemId)?.id == supplierId);
+    final used = await _used();
+    final known = lines.every((l) => _supplierOf(l.itemId, used[l.itemId])?.id == supplierId);
     if (!known) throw const StockConfigRefused('lines', StockRefusal.mappingUnknown);
     final orders = _orders;
     if (orders == null) {
@@ -296,7 +310,7 @@ class DemoStockReorder implements StockReorder {
     var (without, lead) = (0, 0);
     final drafted = <DemoReplenishedLine>[];
     for (final l in lines) {
-      final article = _preferred[l.itemId]!;
+      final article = used[l.itemId]!;
       // a price in another currency than the order's is never read as an amount of it
       final priced = article.currency == orders.currency;
       if (!priced) without++;
