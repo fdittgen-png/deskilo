@@ -282,7 +282,7 @@ Vende merce o tiene un magazzino e vuole sapere dove trovare articoli, posizioni
 
 | # | Faccia questo | Dove si trova dopo |
 |---|---|---|
-| 1 | Attivi **Magazzino: articoli, posizioni, consegne, spostamenti** (sotto **Servizi**). | Nel menu compare un gruppo **Magazzino**: Magazzino, Movimenti, Trasferimenti e Articoli subito, Posizioni e Impostazioni del magazzino sotto **Configurazione**. |
+| 1 | Attivi **Magazzino: articoli, posizioni, consegne, spostamenti** (sotto **Servizi**). | Nel menu compare un gruppo **Magazzino**: Magazzino (con la scheda Movimenti), Trasferimenti e Articoli subito, Posizioni e Impostazioni del magazzino sotto **Configurazione**. |
 | 2 | Aggiunga la sua prima posizione: **Magazzino → Configurazione → Posizioni → Aggiungi una posizione** (per esempio il magazzino principale, poi gli scaffali al suo interno). | **Magazzino → Configurazione → Posizioni** |
 | 3 | Aggiunga il suo primo articolo: **Magazzino → Articoli → Aggiungi un articolo**. Un articolo è un servizio che tiene in magazzino: lo scelga e le sue impostazioni di magazzino si aprono con l’impostazione già attiva (unità, unità di confezione, codici). Aggiunga prima il servizio in **Servizi** se non esiste. | **Magazzino → Articoli** |
 | 4 | Attivi **Acquisti** e **Ordinare ai fornitori** per ordinare merce, poi **Ricezione a magazzino** per sistemare una consegna dal suo ordine. | **Acquisti e fornitori → Ordini**, poi **Registra la consegna** |

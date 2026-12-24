@@ -3862,12 +3862,13 @@ Se un passaggio viene rifiutato perché il servizio è cambiato nel frattempo, v
 
 Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò che riguarda articoli e giacenze si raggiunge lì, e solo lì si imposta. Le sue pagine di ogni giorno stanno direttamente sotto il suo nome; **Report** riunisce il valore del magazzino e il rapporto di scadenza, e **Configurazione** le ubicazioni, le unità di movimentazione, i gruppi di articoli e le impostazioni del magazzino.
 
-- **Magazzino** mostra ciò che è disponibile per articolo, variante, lotto e ubicazione, con la quantità esatta.
-- **Movimenti** è il registro di ogni movimento; apritene uno per vedere cosa si è mosso, come memorizzato e come inserito.
+- **Magazzino** mostra ciò che è disponibile per articolo, variante, lotto e ubicazione, con la quantità esatta. La pagina ha due schede, **Disponibile** e **Movimenti**. **Movimenti** è il registro di ogni movimento; ne apra uno per vedere cosa si è mosso, come memorizzato e come inserito.
 - **Trasferimenti** mostra la merce in viaggio tra due sedi; da qui si sposta la merce, si riceve ciò che è arrivato e si preleva merce.
 - **Articoli** è il registro degli articoli: le impostazioni di magazzino di ciascuno, le sue varianti e i suoi articoli del fornitore.
 - **Ubicazioni** raccoglie i siti, le zone, gli scaffali e i contenitori con i loro indirizzi.
 - **Impostazioni del magazzino** tiene ogni parametro del magazzino in una pagina: le funzioni del magazzino con i loro interruttori e le regole del magazzino. Un'impostazione del magazzino trovata altrove rimanda qui. Ogni regola la cambia chi ha il suo diritto (la maggior parte **Modificare le impostazioni dello spazio**, le regole di conteggio e di scadenza **Movimentare la merce in entrata e in uscita**); una regola che non può cambiare mostra il suo valore e dice quale diritto la cambia.
+
+**Quando non c’è ancora nulla in magazzino.** Senza una posizione o senza un articolo, la pagina **Magazzino** offre **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo**. Con entrambi dice *Non c’è ancora nulla in magazzino.* e offre due modi per cominciare. **Inserisci ciò che è sui suoi scaffali** apre un nuovo conteggio di magazzino: scelga l’articolo e la posizione, scriva quanto c’è e lo registri. Una volta applicato il conteggio, la merce è in magazzino. Un articolo tenuto per lotti o con varianti entra invece con una consegna. **Nuovo ordine di acquisto** ordina merce a un fornitore. Ogni pulsante compare solo dove la sua funzione è attiva (*Conteggi di magazzino*, *Ordinare ai fornitori*) e il Suo ruolo lo consente. La scheda **Movimenti**, vuota, dice *Qui comparirà ogni consegna, trasferimento, vendita e correzione della sua merce.*
 
 **Spostare merce.** In **Trasferimenti**, **Spostare merce** porta un articolo da un luogo a un altro. Due luoghi della stessa sede spostano la merce subito; luoghi di sedi diverse la caricano «in viaggio», dove resta, visibile in **Trasferimenti**, finché l'altra sede non la riceve. **Ricevere** su un carico ne prende tutto o una parte su un luogo della sede di destinazione; ciò che si lascia da parte resta in viaggio. Una quantità è esatta come la si digita, e una richiesta di più di quanto disponibile viene rifiutata per intero: nulla si sposta.
 
@@ -3919,11 +3920,12 @@ I **punti di riordino** (sotto le due liste) rendono basso un articolo. Ognuno m
 
 Lei vuole un’unica lista che dica, per ogni articolo e variante, che cos’è, quanto costa e a quanto si vende, dove va e quanto ce n’è.
 
-Apra **Magazzino → Articoli**. Ogni articolo mostra il suo nome, poi il suo prezzo, ciò che è disponibile e la sua ubicazione abituale, e un contrassegno quando all’articolo manca qualcosa: *Scorta bassa*, *Senza prezzo* o *Senza ubicazione*. Su un telefono ogni articolo è una scheda; su un tablet tenuto in orizzontale o su un computer gli articoli formano una tabella con le colonne **Nome**, **Prezzo**, **Disponibile**, **Ubicazione abituale**, **Gruppo** e **Stato**, ordinata con un clic su **Nome**, **Prezzo** o **Disponibile**. Apra un articolo per vedere e modificare tutto ([La pagina di un articolo](#la-pagina-di-un-articolo)), oppure agisca dalla lista ([Agire su un articolo dalla lista](#agire-su-un-articolo-dalla-lista)).
+Apra **Magazzino → Articoli**. Ogni articolo mostra il suo nome, il suo prezzo, ciò che è disponibile e la sua ubicazione abituale, e un contrassegno quando all’articolo manca qualcosa: *Scorta bassa* o *Senza prezzo*. Su un telefono ogni articolo è una scheda; su un tablet tenuto in orizzontale o su un computer gli articoli formano una tabella con le colonne **Nome**, **Prezzo IVA inclusa**, **IVA**, **Disponibile**, **Ubicazione abituale**, **Gruppo** e **Stato**, ordinata con un clic su **Nome**, **Prezzo IVA inclusa** o **Disponibile**. Un’attività che non applica l’IVA vede **Prezzo** e nessuna colonna **IVA**. Un solo clic su un articolo lo apre, per vedere e modificare tutto ([La pagina di un articolo](#la-pagina-di-un-articolo)); può anche agire dalla lista ([Agire su un articolo dalla lista](#agire-su-un-articolo-dalla-lista)).
 
-- **Filtri** per un’ubicazione per vedere ciò che vi è sistemato e nelle ubicazioni sottostanti, oppure scelga il chip *Senza ubicazione abituale* per vedere ciò che ne ha ancora bisogno.
+- **Filtri** per un’ubicazione per vedere ciò che vi è sistemato e nelle ubicazioni sottostanti, oppure scelga il chip *Senza ubicazione abituale* per vedere ciò che non ne ha. Il chip compare solo finché ha più di una posizione, come il *Nessuna ubicazione abituale* in grigio su un articolo: non è un avviso.
 - **Cerchi** per nome, codice a barre o indirizzo. Digitare o scansionare un codice a barre nella ricerca e confermare apre quell’articolo.
 - Le liste lunghe si caricano a pagine: scelga *Mostra altri*.
+- Finché non c’è alcun articolo, la pagina dice *Nessun articolo per ora. Aggiunga ciò che vende o tiene in magazzino.* e offre **Aggiungi un articolo**.
 - L’ultimo costo noto compare sulla pagina dell’articolo solo se il suo ruolo può vedere le finanze o gestire gli acquisti; altrimenti dice *costo non mostrato*. Un costo che nessuna consegna ha ancora dato resta *costo sconosciuto*, mai zero.
 
 <!-- anchor: user.money.stock.actions -->
@@ -3934,13 +3936,13 @@ Apra **Magazzino → Articoli**. Ogni articolo mostra il suo nome, poi il suo pr
 Lei vuole cambiare una cosa di un articolo — il prezzo, l’ubicazione, il gruppo — senza aprirne la pagina.
 
 - **Su un telefono**, ogni scheda termina con una fila di chip, ciascuno un’icona e una parola: **Modifica** (nome, prezzo e IVA), **Ubicazione**, **Gruppo**, **Tag**, **Impostazioni**, **Varianti** e **Fornitori**. Faccia scorrere la fila di lato quando non ci sta. Un chip apre lo stesso editor della pagina dell’articolo; tocchi la scheda stessa per aprire la pagina.
-- **Su un tablet tenuto in orizzontale o su un computer**, faccia clic su una riga per selezionarla: viene evidenziata e spuntata. La barra sopra la tabella nomina allora l’articolo e offre **Modifica nome, prezzo e IVA**, **Ubicazione**, **Gruppo**, **Tag**, **Impostazioni del magazzino**, **Varianti**, **Articoli del fornitore** e **Apri**. Le frecce spostano la selezione; Invio o un doppio clic apre l’articolo accanto alla lista; **Annulla la selezione** lo rilascia.
-- Senza selezione, la barra dice *Selezioni un articolo per agire su di esso* e offre **Aggiungi un articolo**. La ricerca, l’ubicazione e *Senza ubicazione abituale* stanno alla sua sinistra.
+- **Su un tablet tenuto in orizzontale o su un computer**, spunti la casella all’inizio di una riga. La barra sopra la tabella nomina allora l’articolo e offre **Modifica l’articolo**, **Ubicazione**, **Gruppo**, **Tag**, **Impostazioni del magazzino**, **Varianti**, **Articoli del fornitore** e **Apri**. La casella sceglie soltanto l’articolo per la barra; un clic in qualsiasi altro punto della riga apre l’articolo accanto alla lista. Le frecce scorrono le righe, Spazio ne spunta una e Invio la apre; **Annulla la selezione** toglie la spunta. Le stesse azioni sono nel menu di ogni riga: faccia clic sui suoi tre puntini, o con il tasto destro sulla riga.
+- Senza nulla di spuntato, la barra dice *Spunti un articolo per agire su di esso* e offre **Aggiungi un articolo**. La ricerca, l’ubicazione e *Senza ubicazione abituale* stanno alla sua sinistra.
 
 **Da sapere**
 
-- Viene offerto solo ciò che il Suo ruolo consente: su un telefono gli altri chip non compaiono, quindi chi può solo vedere il magazzino non ne ha nessuno; su un computer sono in grigio. **Modifica nome, prezzo e IVA** richiede il diritto di gestire i servizi, il resto quello di gestire il magazzino.
-- Dopo un salvataggio la lista rilegge l’articolo: la riga resta selezionata e mostra i nuovi valori.
+- Viene offerto solo ciò che il Suo ruolo consente: su un telefono e nel menu di una riga le altre azioni non compaiono, quindi chi può solo vedere il magazzino non ne ha nessuna; nella barra, su un computer, sono in grigio. **Modifica l’articolo** richiede il diritto di gestire i servizi o quello di gestire il magazzino, il resto quello di gestire il magazzino.
+- Dopo un salvataggio la lista rilegge l’articolo: la riga resta spuntata e mostra i nuovi valori.
 - **Gruppo** e **Tag** compaiono dove l’attività usa i gruppi di articoli e i tag.
 
 **Vedi anche:** [Il registro degli articoli](#il-registro-degli-articoli) · [La pagina di un articolo](#la-pagina-di-un-articolo)
@@ -3952,9 +3954,9 @@ Lei vuole cambiare una cosa di un articolo — il prezzo, l’ubicazione, il gru
 
 Lei vuole tutto ciò che riguarda un articolo in un solo posto, e modificare ogni parte dove la legge.
 
-Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: si apre come una pagina a sé. Su un tablet tenuto in orizzontale o su un computer, faccia doppio clic sulla sua riga, prema Invio su di essa o scelga **Apri**: si apre accanto alla lista, che conserva la sua ricerca, i suoi filtri e la sua selezione. Ogni parte della pagina ha la sua azione, che porta il nome di ciò che modifica:
+Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: si apre come una pagina a sé. Su un tablet tenuto in orizzontale o su un computer, faccia clic sulla sua riga o prema Invio su di essa: si apre accanto alla lista, che conserva la sua ricerca, i suoi filtri e la spunta. L’indirizzo nomina l’articolo aperto: un collegamento o un ricaricamento apre lo stesso, e tornare indietro lo chiude. Ogni parte della pagina ha la sua azione, che porta il nome di ciò che modifica:
 
-- **Panoramica**: il prezzo, l’IVA, l’unità, il codice a barre e l’ultimo costo noto. **Modifica nome, prezzo e IVA** apre il modulo **Modifica l’articolo**.
+- **Panoramica**: il prezzo, l’IVA, l’unità, il codice a barre e l’ultimo costo noto. **Modifica l’articolo** apre il modulo con lo stesso nome.
 - **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. **Modifica unità, codici e tracciamento** apre le impostazioni di magazzino dell’articolo.
 - **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** lo sposta e mostra da dove viene ogni impostazione; **Modifica i tag** associa o ritira i suoi tag.
 - **Varianti**: le varianti in vendita, con i loro prezzi. **Modifica le varianti** ne aggiunge o le cambia.
@@ -3970,7 +3972,7 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 
 **Da sapere**
 
-- **Modifica nome, prezzo e IVA** richiede il diritto di gestire i servizi; ogni altra azione quello di gestire il magazzino. Chi può solo vedere il magazzino legge la panoramica, il magazzino e le varianti, senza alcuna azione.
+- **Modifica l’articolo** richiede il diritto di gestire i servizi o quello di gestire il magazzino; ogni altra azione quello di gestire il magazzino. Chi può solo vedere il magazzino legge la panoramica, il magazzino e le varianti, senza alcuna azione.
 - **Unità di vendita** e **Unità di acquisto**, nell'editor dell'articolo, sono le unità in cui parte una riga. Lasciate vuote, seguono il gruppo dell'articolo in tempo reale: il campo indica *Gruppo: <unità>*. Quella scelta è dell'articolo, e **Usi quella del gruppo** la restituisce. L'unità di giacenza è fissa quando la giacenza si è già mossa in essa.
 - I contrassegni in cima alla pagina dicono che cosa manca ancora all’articolo.
 - Dopo un salvataggio la pagina mostra subito il nuovo valore, e così la lista.
