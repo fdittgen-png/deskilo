@@ -111,7 +111,7 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) {
       'people',
       labels.uxNavPeople,
       Icons.group_outlined,
-      operations: ['drawer-members'],
+      operations: ['drawer-members', 'drawer-employees'],
       setup: ['drawer-roles', 'drawer-nfc-config'],
     ),
     // #4620 -- the classes and appointments: what is booked and given, then what the staff set up.

@@ -8,6 +8,7 @@ import '../domain/bi_query.dart';
 import '../domain/bi_result.dart';
 import '../domain/kpi_contract.dart';
 import '../domain/kpi_overview.dart';
+import 'bi_fresh_read.dart';
 import 'bi_providers.dart';
 import 'overview_kpi_providers.dart';
 
@@ -32,9 +33,8 @@ Future<BiResult> biOverviewResult(
 ) async {
   Future<OverviewFigure> watch(BiPeriod p) {
     final m = biMonths(p);
-    return ref.watch(
-      overviewFigureProvider(workspaceId, moduleId, m.from, m.to).future,
-    );
+    final read = overviewFigureProvider(workspaceId, moduleId, m.from, m.to);
+    return biFreshRead(ref, read, read.future);
   }
 
   // Both watched before the first await (provider_watch_before_await).

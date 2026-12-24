@@ -509,8 +509,10 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
 **Da sapere**
 
 - In un’attività senza luoghi la pagina inizia con **La sua attività**: **Fatturare a un cliente**, **Preventivi**, **Clienti**, **Fatture** e **Me**, ciascuno solo quando la sua funzione è attiva e il suo ruolo può usarla.
-- Vede solo le cifre che il Suo ruolo può leggere. Una cifra che non è stato possibile leggere mostra **Non disponibile**, mai zero.
-- **Iscrizioni attive** conta iscrizioni, non persone. **Crediti scaduti** esclude le fatture senza scadenza provata o in sospeso e le conta a parte. Sono cifre di oggi: non se ne conserva lo storico.
+- Vede solo le cifre che il Suo ruolo può leggere. Una cifra che non è stato possibile leggere lo dice e offre **Riprova**; una che lo spazio non può conoscere mostra **Non disponibile**. Nessuna delle due è mai zero.
+- **Iscrizioni attive** conta le persone attive con un piano superiore a 0 o un abbonamento dello studio in corso, ciascuna una volta; il numero di persone attive è indicato sotto. **Crediti scaduti** esclude le fatture senza scadenza provata o in sospeso e le conta a parte. Sono cifre di oggi: non se ne conserva lo storico.
+- **Entrate in banca** e **Uscite dalla banca** sommano i conti della stessa valuta. Con più conti, i giroconti tra i Suoi conti restano esclusi, e il riquadro lo dice. Due valute stanno su due righe e non si sommano mai. **Parziale** significa che per alcuni giorni manca l'estratto conto.
+- **Posti prenotati, prossimi 7 giorni** conta i posti occupati delle lezioni da oggi, senza le lezioni annullate e gli appuntamenti. **Carnet in scadenza** conta i carnet in corso a cui restano poche lezioni o pochi giorni; il riquadro dice quanti. Ciascuno apre il proprio elenco ed è presente solo se il Suo ruolo può aprire quell'elenco e la funzione è attiva.
 - **Personalizzi** richiede il diritto di leggere le cifre dello spazio e il designer dei report.
 - Il proprietario attiva la pagina come **Panoramica dello spazio** tra le funzioni. Disattivata, l'elenco delle attenzioni e la pagina di analisi restano come sono.
 
@@ -5417,6 +5419,32 @@ Se qualcuno ha modificato la scheda nel frattempo, la pagina lo dice e la mostra
 - Che cosa resta dopo un’eliminazione: i consensi, l’elenco di chi ha aperto una scheda e la nota che l’eliminazione è avvenuta.
 - Che cosa non è compreso: le copie fuori da DesKilo, come i file esportati e le stampe, e i backup finché non scadono.
 - L’attività fissa i suoi termini e ne risponde. DesKilo non ne propone.
+
+### Impiego e dipendenti
+
+**Destinatari:** Proprietario · Amministratore
+Con la funzione «Dipendenti» attiva, la scheda di un membro ha la sezione **Impiego** al posto dell’interruttore. Mostra le condizioni di oggi, la **prossima modifica**, la **cronologia** e se è indicato un **conto bancario**. Da qui non si paga né si contabilizza nulla, e l’app non calcola lordo, netto o imposte: l’importo è quello indicato dall’ufficio paghe.
+
+**Chi legge che cosa**
+
+- Tu leggi le tue condizioni e il tuo conto bancario.
+- «Vedere le paghe» legge le condizioni di tutti e se è indicato un conto.
+- «Gestire le paghe» legge le condizioni e i conti, e li modifica.
+- Un proprietario il cui ruolo non ha nessuno dei due diritti legge solo se è indicato un conto.
+- Nessun altro ha la sezione.
+
+**Modificare un impiego** (con «Gestire le paghe»)
+
+- **Aggiungi condizioni** da un giorno. Quelle ancora aperte terminano il giorno prima; il modulo lo dice prima di salvare.
+- **Correggi queste condizioni** quando qualcosa è stato indicato male.
+- **Termina l’impiego** nel suo ultimo giorno. Le condizioni che inizierebbero dopo vengono ritirate; il modulo le nomina.
+- **Indica il conto bancario**, o di’ che non c’è più. Un conto che non supera il controllo resta ed è contrassegnato.
+
+La cronologia conserva ogni versione. Un importo che nessuno ha indicato si legge «Importo non indicato» e non conta mai come zero. Se qualcun altro ha modificato l’impiego mentre scrivevi, il modulo lo dice, rilegge e conserva i tuoi dati.
+
+**La pagina Dipendenti** è nel menu per chi ha uno dei due diritti. Elenca per ogni persona da quando, l’importo, la base, la scadenza, il conto e la prossima modifica, con un totale per valuta. Chi non ha un importo è nominato accanto al totale.
+
+**Le assenze** stanno sulla stessa scheda per chi può gestire i membri, con le assenze attive: chiedere un’assenza per questa persona, segnalarla assente ora e terminarla al ritorno. La persona lo vede in Io. Il motivo non è mostrato sulla scheda.
 
 ### Elenco presenze
 

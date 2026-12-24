@@ -5,6 +5,7 @@
 // are; installed by main.dart before the first screen, and by the tests'
 // own configuration (test/flutter_test_config.dart).
 import '../features/mcp/presentation/national_channel_refusal_words.dart';
+import '../features/members/presentation/employment_words.dart' show registerEmploymentRefusals;
 import '../features/money/presentation/goods_delivery_refusal_words.dart';
 import '../features/money/presentation/money_refusal_words.dart';
 import '../features/money/presentation/till_commissioning_refusal_words.dart';
@@ -21,6 +22,8 @@ void registerFeatureRefusals() {
   registerTillCommissioningRefusals();
   registerStockRefusals();
   registerAppAvailabilityRefusals();
+  // before the sessions, whose words cover the whole code the two share
+  registerEmploymentRefusals();
   registerSessionRefusals();
   registerNationalChannelRefusals();
 }

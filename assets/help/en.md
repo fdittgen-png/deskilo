@@ -509,8 +509,10 @@ You open the space and want to see first what needs you, then the figures you ma
 **Good to know**
 
 - In a business without places, the page begins with **Your business**: **Invoice a customer**, **Quotes**, **Customers**, **Invoices** and **Me**, each only when its feature is on and your role may use it.
-- You see only the figures your role may read. A figure that could not be read shows **Not available**, never zero.
-- **Active memberships** counts memberships, not people. **Overdue receivables** leaves out invoices with no proven due date or on hold and counts them apart. Both are today's figures: no history is kept.
+- You see only the figures your role may read. A figure that could not be read says so and offers **Try again**; one the business cannot know shows **Not available**. Neither is ever zero.
+- **Active memberships** counts the active people with a plan above 0 or a running membership of the studio, each once; the number of active people stands under it. **Overdue receivables** leaves out invoices with no proven due date or on hold and counts them apart. Both are today's figures: no history is kept.
+- **Into the bank** and **Out of the bank** add the accounts of one currency. With several accounts, transfers between your own accounts are left out, and the tile says so. Two currencies stand on two lines and are never added. **Partial** means that some days have no statement.
+- **Places booked, next 7 days** counts the places taken of the classes from today on, without cancelled classes and appointments. **Passes ending soon** counts the running passes with few classes or few days left; the tile says how many. Each opens its list, and each is there only when your role may open that list and the feature is on.
 - **Customize** needs the right to read the workspace figures and the report designer.
 - The owner switches the page on as **Workspace overview** among the features. Off, the attention list and the analytics page stay as they are.
 
@@ -5417,6 +5419,32 @@ If somebody changed the record in the meantime, the page says so and shows it an
 - What stays after a disposal: the consents, the list of who opened a record, and the entry that the disposal was done.
 - What is not covered: copies outside DesKilo, such as exported files and printouts, and backups until they run out.
 - The business sets its periods and answers for them. DesKilo suggests none.
+
+### Employment and employees
+
+**Audience:** Owner · Administrator
+While the feature "Employees" is on, a member's record has the section **Employment** in place of the switch "Employed by this workspace". It shows the terms that hold today, the **next change**, the **history** and whether a **bank account** is given. Nothing is paid or booked from here, and the app works out no gross, net or tax: the amount is what the pay office states.
+
+**Who reads what**
+
+- You read your own terms and your own bank account.
+- "See pay" reads everybody's terms, and whether an account is given.
+- "Manage pay" reads the terms and the accounts, and changes them.
+- An owner whose role holds neither right reads only whether an account is given.
+- Nobody else has the section.
+
+**Change an employment** (with "Manage pay")
+
+- **Add terms** from a day. Terms that are still open end the day before; the form says so before you save.
+- **Correct these terms** when something was stated wrongly.
+- **End the employment** on its last day. Terms that would begin later are taken back; the form names them.
+- **State the bank account**, or say that there is none any more. An account that does not pass the check is kept and marked.
+
+The history keeps every version. An amount nobody gave reads "Amount not given" and is never counted as zero. If somebody else changed the employment while you were typing, the form says so, reads it again and keeps your entries.
+
+**The page Employees** stands in the menu for whoever holds one of the two rights. It lists since when, the amount, the basis, the due day, the account and the next change of each person, with a total for each currency. Whoever has no amount is named beside the total.
+
+**Absences** stand on the same record for whoever holds the right to manage members, while absences are on: ask for time away for this person, report them away now, and end it when they are back. The person sees it in Me. The reason is not shown on the record.
 
 ### Roster
 

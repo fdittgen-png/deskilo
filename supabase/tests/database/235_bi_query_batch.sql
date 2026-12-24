@@ -5,7 +5,7 @@
 -- batch. Real roles, readbacks. From B15: the eleven functions answered whole
 -- over whole months, each as the function called alone and under its rights.
 begin;
-select plan(33);
+select plan(35);
 create function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
 begin
   perform set_config('request.jwt.claims', jsonb_build_object(
@@ -152,7 +152,9 @@ insert into windowed values
  ('items.vendor_margin', 'kpi_item_margins'),
  ('cash.bank_inflows', 'kpi_bank_movements'),
  ('cash.bank_outflows', 'kpi_bank_movements'),
- ('cash.bank_unallocated', 'kpi_bank_movements');
+ ('cash.bank_unallocated', 'kpi_bank_movements'),
+ ('sessions.places_booked_ahead', 'kpi_class_places'),
+ ('sessions.passes_ending', 'kpi_passes_ending');
 create function pg_temp.win(p_metric text, p_fn text) returns jsonb language sql as $$
   select jsonb_build_object('request_key', p_metric, 'metric_id', p_metric, 'function', p_fn,
                             'from_month', '2026-08', 'to_month', '2026-09');
@@ -173,7 +175,7 @@ $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 -- Every feature the figures need; the plain member of A may now read the analytics, not the finances.
 update public.workspaces
-   set feature_flags = feature_flags || '{"moneyTab": true, "purchases": true, "purchaseAnalytics": true, "supplyExpenses": true, "inputVat": true, "workspaceOverview": true, "bankImport": true}',
+   set feature_flags = feature_flags || '{"moneyTab": true, "purchases": true, "purchaseAnalytics": true, "supplyExpenses": true, "inputVat": true, "workspaceOverview": true, "bankImport": true, "sessions": true, "sessionPasses": true}',
        role_permissions = coalesce(role_permissions, '{}'::jsonb) || '{"member": ["viewAnalytics"]}'
  where id = current_setting('t.a')::uuid;
 
@@ -188,7 +190,7 @@ select is(
   (select count(*)::int from jsonb_array_elements(
      pg_temp.batch(pg_temp.u(1), (select jsonb_agg(pg_temp.win(metric, fn)) from windowed)) -> 'results') x
     where (x ->> 'ok')::boolean and x ? 'metric_version'),
-  33, 'B26 every metric of the eleven functions is answered, with its descriptor');
+  35, 'B26 every metric of the thirteen functions is answered, with its descriptor');
 select is(
   (select string_agg(metric, ', ' order by metric) from windowed w
     where public.kpi_registry() #> array[w.metric, 'permissions'] ? 'viewFinances'
@@ -203,7 +205,7 @@ select is(
 select is(
   (select count(*)::int from windowed
     where pg_temp.outcome(pg_temp.u(3), jsonb_build_array(pg_temp.win(metric, fn))) = '42501'),
-  33, 'B29 the owner of another business is refused every one of them');
+  35, 'B29 the owner of another business is refused every one of them');
 select is(
   (select string_agg(x ->> 'code', ',') from jsonb_array_elements(pg_temp.batch(pg_temp.u(1), jsonb_build_array(
      pg_temp.win('purchases.operating_costs', 'kpi_costs_summary') - 'function',

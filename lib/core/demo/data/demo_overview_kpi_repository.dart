@@ -4,8 +4,10 @@
 // space's members, requests and invoices with the server's rules:
 //
 //   * people.active_memberships_current (`kpi_memberships_current`, 0536):
-//     the memberships of the space whose status is active, each role
-//     included;
+//     the active people with a plan above 0 or a running membership,
+//     each once, and the active people beside them;
+//   * sessions.places_booked_ahead and sessions.passes_ending, counted from
+//     the two lists of the Demo's classes (`DemoSessionAnalysis`);
 //   * operations.pending_actions_current (`kpi_pending_actions_current`,
 //     0598): the requests whose status is still pending plus the people
 //     whose membership is still pending, the whole space's, not one
@@ -27,7 +29,9 @@ import '../../../features/workspace/domain/kpi_contract.dart';
 import '../../../features/workspace/domain/kpi_overview.dart';
 import '../../../features/workspace/domain/member.dart';
 import '../demo_clock.dart';
+import '../seed/demo_course_features.dart' show ClassAhead;
 import 'demo_money.dart';
+import 'demo_session_analysis.dart';
 import 'event_repository.dart';
 import 'workspace_repository.dart';
 
@@ -134,7 +138,11 @@ class DemoOverviewKpiRepository implements OverviewKpiRepository {
     required this.money,
     required this.now,
     this.timezoneOf,
+    this.analysis,
   });
+
+  /// What the business's classes, passes and memberships are read from; null in a space asked for nothing of them.
+  final DemoSessionAnalysis? analysis;
 
   /// The space's record and its memberships.
   final FakeWorkspaceRepository workspaces;
@@ -165,10 +173,9 @@ class DemoOverviewKpiRepository implements OverviewKpiRepository {
     ];
     int count(bool Function(Member) where) => members.where(where).length;
     return switch (kpiId) {
-      'people.active_memberships_current' => _count(
-        count((m) => m.status == MemberStatus.active),
-        current,
-      ),
+      activeMembershipsKpiId => await _memberships(workspaceId, members, current),
+      classPlacesKpiId => await _classPlaces(workspaceId, current),
+      passesEndingKpiId => await _passesEnding(workspaceId, current),
       'operations.pending_actions_current' => _count(
         events.events
                 .where(
@@ -185,7 +192,42 @@ class DemoOverviewKpiRepository implements OverviewKpiRepository {
     };
   }
 
-  OverviewFigure _count(int n, bool current) => OverviewFigure(
+  /// The active people with a plan above 0 or a running membership, each once, and the active people beside them.
+  Future<OverviewFigure> _memberships(String workspaceId, List<Member> members, bool current) async {
+    final holders = await analysis?.membershipHolders(workspaceId) ?? const <String>{};
+    final people = [for (final m in members) if (m.status == MemberStatus.active && !m.isKiosk) m];
+    final n = people.where((m) => m.subscriptionPct > 0 || holders.contains(m.id)).length;
+    return _count(n, current, people: people.length);
+  }
+
+  /// The places taken of the classes of the coming days.
+  Future<OverviewFigure> _classPlaces(String workspaceId, bool current) async {
+    final ahead = await _analysis.classesAhead(workspaceId);
+    int sum(int Function(ClassAhead c) of) => ahead.classes.fold(0, (s, c) => s + of(c));
+    return _count(sum((c) => c.taken), current, ahead: (places: sum((c) => c.places), days: ahead.days));
+  }
+
+  /// The passes with few classes or few days left.
+  Future<OverviewFigure> _passesEnding(String workspaceId, bool current) async {
+    final ending = await _analysis.passesEnding(workspaceId);
+    return _count(ending.passes.length, current, ending: (sessions: ending.maxSessions, days: ending.maxDays));
+  }
+
+  DemoSessionAnalysis get _analysis =>
+      analysis ?? (throw const KpiUnavailable('no classes are read here'));
+
+  OverviewFigure _count(
+    int n,
+    bool current, {
+    int? people,
+    ({int places, int days})? ahead,
+    ({int sessions, int days})? ending,
+  }) => OverviewFigure(
+    people: people,
+    places: ahead?.places,
+    days: ahead?.days,
+    maxSessions: ending?.sessions,
+    maxDays: ending?.days,
     value: n,
     count: n,
     currency: '',

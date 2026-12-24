@@ -97,7 +97,7 @@
   "@biBankCoveragePartial": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankSeveralAccounts": "Several accounts: each is shown on its own. Accounts and currencies are never added together.",
+  "biBankSeveralAccounts": "Several accounts: each is shown on its own. This server does not yet say which lines are transfers between them, so they are not added.",
   "@biBankSeveralAccounts": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -121,8 +121,42 @@
   "@biBankOwnTransfers": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankDateBasis": "Dated by the bank's booking day, per account in its own currency.",
+  "biBankDateBasis": "Dated by the bank's booking day. The accounts of one currency are added, two currencies never.",
   "@biBankDateBasis": {
     "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankAccountsAdded": "{count, plural, one{{count} account} other{{count} accounts}}, own transfers left out",
+  "@biBankAccountsAdded": {
+    "description": "The accounts of one currency added on a bank figure",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biBankAccountsAddedIn": "{amount}: {count, plural, one{{count} account} other{{count} accounts}}, own transfers left out",
+  "@biBankAccountsAddedIn": {
+    "description": "The accounts of one currency added on a bank figure; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biBankOwnTransferApart": "{amount} moved between own accounts, not counted here.",
+  "@biBankOwnTransferApart": {
+    "description": "What went between own accounts, left out of the figure; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankPartialSum": "Partial: some days have no statement",
+  "@biBankPartialSum": {
+    "description": "The accounts of one currency added on a bank figure"
   }
 }

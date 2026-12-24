@@ -316,9 +316,10 @@ void main() {
     final stops = await _tabStops(tester);
     final from = stops.indexOf('drawer-group-people-false');
     expect(from, isNonNegative, reason: '$stops');
-    expect(stops.sublist(from, from + 3), [
+    expect(stops.sublist(from, from + 4), [
       'drawer-group-people-false',
       'drawer-members',
+      'drawer-employees',
       'drawer-group-people-setup-false',
     ]);
   });

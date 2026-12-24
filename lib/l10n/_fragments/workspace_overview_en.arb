@@ -74,7 +74,7 @@
   "@overviewOverdueDefinition": {
     "description": "#2583 the overview's own figures"
   },
-  "overviewMembershipsDefinition": "The memberships of the space that are active today, each role included: memberships, not distinct people.",
+  "overviewMembershipsDefinition": "The active people with a plan above 0 or a running membership of the studio, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.",
   "@overviewMembershipsDefinition": {
     "description": "#2583 the overview's own figures"
   },
@@ -143,9 +143,15 @@
   "@overviewPlacesLine": {
     "description": "#4935 Places in use now: one line per kind of place; kind is a counted kind word (Seats, Meeting rooms), used and bookable are counts",
     "placeholders": {
-      "kind": {"type": "String"},
-      "used": {"type": "int"},
-      "bookable": {"type": "int"}
+      "kind": {
+        "type": "String"
+      },
+      "used": {
+        "type": "int"
+      },
+      "bookable": {
+        "type": "int"
+      }
     }
   },
   "overviewPlacesNone": "The plan has no places to book.",
@@ -159,5 +165,121 @@
   "overviewNewBooking": "New booking",
   "@overviewNewBooking": {
     "description": "#4935 a line of the Overview's New menu: opens Reserve to book a place"
+  },
+  "overviewPeople": "{count, plural, one{{count} person} other{{count} people}}",
+  "@overviewPeople": {
+    "description": "The figures on memberships, places and passes, and the lists behind them",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewClassPlacesTitle": "Places booked in the coming days",
+  "@overviewClassPlacesTitle": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "overviewClassPlacesAhead": "Places booked, {days, plural, one{next {days} day} other{next {days} days}}",
+  "@overviewClassPlacesAhead": {
+    "description": "The figures on memberships, places and passes, and the lists behind them",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewClassPlacesOf": "{taken} of {places}",
+  "@overviewClassPlacesOf": {
+    "description": "The figures on memberships, places and passes, and the lists behind them",
+    "placeholders": {
+      "taken": {
+        "type": "String"
+      },
+      "places": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewClassPlacesDefinition": "The scheduled classes of {days, plural, one{the next {days} day} other{the next {days} days}}, today included: how many of their places are taken. Cancelled classes and appointments do not count.",
+  "@overviewClassPlacesDefinition": {
+    "description": "The figures on memberships, places and passes, and the lists behind them",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewPassesEnding": "Passes ending soon",
+  "@overviewPassesEnding": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "overviewPassesEndingRule": "At most {sessions, plural, one{{sessions} class} other{{sessions} classes}} or {days, plural, one{{days} day} other{{days} days}} left",
+  "@overviewPassesEndingRule": {
+    "description": "The figures on memberships, places and passes, and the lists behind them",
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewPassesEndingDefinition": "The running passes with few classes or few days left. A pass that is used up, over, frozen or not yet begun does not count.",
+  "@overviewPassesEndingDefinition": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "overviewReadFailed": "Could not be read",
+  "@overviewReadFailed": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "classesAheadTitle": "Classes of the coming days",
+  "@classesAheadTitle": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "classesAheadColStarts": "Starts",
+  "@classesAheadColStarts": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "classesAheadColClass": "Class",
+  "@classesAheadColClass": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "classesAheadColPlaces": "Places taken",
+  "@classesAheadColPlaces": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "classesAheadEmpty": "No class is scheduled in these days.",
+  "@classesAheadEmpty": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "passesEndingColPass": "Pass",
+  "@passesEndingColPass": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "passesEndingColLeft": "Left",
+  "@passesEndingColLeft": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "passesEndingClassesLeft": "{count, plural, one{{count} class left} other{{count} classes left}}",
+  "@passesEndingClassesLeft": {
+    "description": "The figures on memberships, places and passes, and the lists behind them",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passesEndingNotCounted": "Not counted in classes",
+  "@passesEndingNotCounted": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "passesEndingNoLastDay": "No last day",
+  "@passesEndingNoLastDay": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "passesEndingEmpty": "No pass ends soon.",
+  "@passesEndingEmpty": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
   }
 }

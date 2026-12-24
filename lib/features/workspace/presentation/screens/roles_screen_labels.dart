@@ -111,13 +111,15 @@ String _laterLabel(AppLocalizations l10n, WorkspacePermission permission) =>
         _ => _clientRecordLabel(l10n, permission),
       };
 
-/// #4182 — the client records' four rights.
+/// The rights on what is kept of one person: their client record, and their pay.
 String _clientRecordLabel(AppLocalizations l10n, WorkspacePermission permission) => switch (permission) {
       WorkspacePermission.readClientRecords => l10n.permReadClientRecords,
       WorkspacePermission.writeClientRecords => l10n.permWriteClientRecords,
       WorkspacePermission.recordClientConsent => l10n.permRecordClientConsent,
       WorkspacePermission.administerClientRecords => l10n.permAdministerClientRecords,
       WorkspacePermission.auditClientRecords => l10n.permAuditClientRecords,
+      WorkspacePermission.viewPay => l10n.permViewPay,
+      WorkspacePermission.managePay => l10n.permManagePay,
       _ => permission.name,
     };
 
@@ -177,6 +179,8 @@ final Map<WorkspacePermission, String Function(AppLocalizations)> _allows = {
   WorkspacePermission.bookOwnAppointments: (l10n) => l10n.permAllowsBookOwnAppointments,
   WorkspacePermission.reserveRooms: (l10n) => l10n.permAllowsReserveRooms,
   WorkspacePermission.auditClientRecords: (l10n) => l10n.permAllowsAuditClientRecords,
+  WorkspacePermission.viewPay: (l10n) => l10n.permAllowsViewPay,
+  WorkspacePermission.managePay: (l10n) => l10n.permAllowsManagePay,
 };
 
 /// The line of what [permission] allows.
