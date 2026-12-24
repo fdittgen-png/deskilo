@@ -325,10 +325,7 @@ void main() {
               !p.contains('features/workspace/presentation/') &&
               // #1851 — the opt-in gate reads maturity to ASK for
               // consent before a switch is written; it opens nothing.
-              !p.endsWith('domain/feature_operation.dart') &&
-              // Switching credit notes on from an invoice hands the ledger
-              // to that same question for consent; it opens nothing.
-              !p.endsWith('app/credit_note_switch_on.dart'),
+              !p.endsWith('domain/feature_operation.dart'),
         )
         .toList();
     expect(readers, isEmpty);

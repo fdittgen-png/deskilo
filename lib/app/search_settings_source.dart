@@ -17,7 +17,6 @@ import '../core/ui/app_snack.dart';
 import '../core/ui/form_sheet.dart';
 import '../features/money/providers/till_providers.dart' show counterSettingsNotFor;
 import '../features/search/domain/search_result.dart';
-import '../features/workspace/domain/feature_lifecycle.dart';
 import '../features/workspace/domain/setting_place.dart';
 import '../features/workspace/domain/setting_service.dart';
 import '../features/workspace/domain/workspace.dart';
@@ -296,7 +295,6 @@ Future<bool> _singleValuesOn(BuildContext context, WidgetRef ref, SettingDefinit
     enabled: raw,
     feature: feature,
     value: true,
-    assessments: featureAssessments,
   );
   // What the business has stored decides, not what was asked for: the switch says itself when it was refused.
   final now = await ref.read(currentWorkspaceProvider.future);
