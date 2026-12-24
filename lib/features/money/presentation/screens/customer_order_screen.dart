@@ -22,6 +22,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -105,15 +106,13 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     hint: context.l10n.orderRestHintSales,
     maxLength: TextLimits.salesOrderCancelReason,
     close: (_, reason, requestId) async {
+      final saves = SavedTables(ref, const ['customer_orders']);
       final outcome = await ref
           .read(customerOrderCommandProvider)
           .closeRest(workspaceId, order.id, revision: revision, reason: reason, requestId: requestId);
+      // the form closes over an order that already says so; a refusal may mean that the order changed
+      await saves.readAgain();
       if (!mounted) return null;
-      ref
-        ..invalidate(customerOrdersProvider(workspaceId))
-        ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: widget.orderId)))
-        ..invalidate(customerOrderHistoryProvider((workspaceId: workspaceId, orderId: widget.orderId)))
-        ..invalidate(orderBacklogProvider(workspaceId));
       return switch (outcome) {
         CommandDone() => null,
         CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)) =>
