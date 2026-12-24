@@ -17,7 +17,7 @@ begin
   return coalesce((
     select jsonb_agg(jsonb_build_object(
              'session_id', s.id, 'starts_at', s.starts_at, 'ends_at', s.ends_at, 'state', s.state,
-             'service', sv.name, 'practitioner', p.display_name, 'room', r.name, 'capacity', s.capacity,
+             'service', sv.name, 'practitioner', p.display_name, 'leaders', public.session_leaders_json(s.id), 'room', r.name, 'capacity', s.capacity,
              'booked', (select count(*) from public.session_bookings b
                          where b.session_id = s.id and b.state in ('booked', 'held', 'attended', 'no_show')),
              'attended', (select count(*) from public.session_bookings b
@@ -29,6 +29,6 @@ begin
       left join public.session_rooms r on r.id = s.room_id
      where s.workspace_id = p_workspace_id and s.state in ('scheduled', 'completed')
        and s.starts_at < p_to and s.ends_at > p_from
-       and (not coalesce(p_mine, true) or p.member_id = v_me)), '[]'::jsonb);
+       and (not coalesce(p_mine, true) or public.session_leads(s.id, v_me))), '[]'::jsonb);
 end;
 $function$

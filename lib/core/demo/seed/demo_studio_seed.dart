@@ -32,6 +32,8 @@ DemoBusinessRow demoStudioSpace() => demoBusinessRow((
 ), {
   ...demoKindProfile('studio'),
   'sessionRoomHire': true, // Emil pays for the rooms he uses for his own clients
+  'purchases': true, // what the studio owes, his fees among it
+  'sessionFreelanceFees': true, // Emil and Dalia earn a fee under their contracts
 });
 
 /// Ada owns the studio, and one regular comes to its classes; #3642 brings Bruno in as a customer. #4352: Dalia, who

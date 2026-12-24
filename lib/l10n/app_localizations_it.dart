@@ -33053,6 +33053,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get myReservationsView => 'Visualizza';
 
   @override
+  String get mySessionFeesIntro =>
+      'I rendiconti confermati delle sessioni che ha tenuto, a partire dal mese più recente.';
+
+  @override
+  String get mySessionFeesNone =>
+      'Nessun rendiconto dei suoi compensi è stato ancora confermato.';
+
+  @override
+  String get mySessionFeesTitle => 'I miei compensi';
+
+  @override
   String mySessionsSourceFailed(String source) {
     return 'Non è stato possibile leggere le lezioni di $source.';
   }
@@ -34902,6 +34913,28 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get payBackWayCredit => 'Tenere come credito per la prossima fattura';
+
+  @override
+  String get payCodeCopied => 'Dati di pagamento copiati';
+
+  @override
+  String get payCodeCopy => 'Copia i dati di pagamento';
+
+  @override
+  String payCodeDetails(
+    String name,
+    String account,
+    String amount,
+    String number,
+  ) {
+    return 'Beneficiario: $name\nConto: $account\nImporto: $amount\nRiferimento: $number';
+  }
+
+  @override
+  String get payCodeScan => 'Scansioni con l’app della Sua banca';
+
+  @override
+  String get payCodeShow => 'Mostra il codice per l’app della Sua banca';
 
   @override
   String get payConfigConfigured => 'Configurato';
@@ -41394,6 +41427,49 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa attività vende i suoi abbonamenti solo ai suoi clienti.';
 
   @override
+  String get refusalSessionLeadTeacher =>
+      'Un corso è guidato da un insegnante. Metta un insegnante al primo posto.';
+
+  @override
+  String get refusalSessionLeaderAppointment =>
+      'Un appuntamento è dato da una sola persona.';
+
+  @override
+  String get refusalSessionLeaderNotActive =>
+      'Una delle persone nominate non è attiva qui. Scelga qualcun altro.';
+
+  @override
+  String get refusalSessionLeaderService =>
+      'Uno degli insegnanti non offre questo servizio. Glielo aggiunga, oppure lo nomini organizzatore.';
+
+  @override
+  String get refusalSessionLeaderTaken =>
+      'Una delle persone che guidano questo corso è già occupata a quell’ora.';
+
+  @override
+  String get refusalSessionLeaderTwice =>
+      'Una persona è nominata due volte. Nomini una sola volta chi guida il corso.';
+
+  @override
+  String get refusalSessionLeaderUnknown =>
+      'Questa persona non insegna in questa lezione.';
+
+  @override
+  String get refusalSessionLeadersFrozen =>
+      'Questa lezione è terminata. Chi l’ha guidata non cambia più.';
+
+  @override
+  String refusalSessionLeadersTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Qui possono guidare un corso al massimo $count persone.',
+      one: 'Qui una sola persona può guidare un corso.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get refusalSessionMemberLink =>
       'Un professionista si collega a un membro dalla scheda del membro.';
 
@@ -41427,6 +41503,18 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionOwnOnly =>
       'Lei può prenotare solo i propri appuntamenti.';
+
+  @override
+  String refusalSessionPlacesBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'In quella data sono già prenotati $count posti. Ne indichi almeno altrettanti.',
+      one: 'In quella data è già prenotato un posto. Indichi almeno un posto.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get refusalSessionPractitionerBusy =>
@@ -46149,6 +46237,435 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionEngagementsTitle => 'Rapporti di lavoro';
 
   @override
+  String get sessionFeeAddAdjustment => 'Aggiungi una rettifica';
+
+  @override
+  String get sessionFeeAdjustment => 'Rettifica';
+
+  @override
+  String get sessionFeeAdjustmentHelper => 'Con il segno meno viene detratto.';
+
+  @override
+  String get sessionFeeAmount => 'Importo';
+
+  @override
+  String get sessionFeeAmountMissing => 'Inserisca un importo diverso da zero.';
+
+  @override
+  String sessionFeeAttendance(int attended, int booked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      attended,
+      locale: localeName,
+      other: '$attended presenti',
+      one: '$attended presente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      booked,
+      locale: localeName,
+      other: '$booked iscritti',
+      one: '$booked iscritto',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get sessionFeeBasisHour => 'All’ora';
+
+  @override
+  String get sessionFeeBasisSession => 'Per sessione';
+
+  @override
+  String get sessionFeeBillAgain => 'Crea di nuovo il documento';
+
+  @override
+  String sessionFeeBillEvidence(String number) {
+    return 'La fattura $number del fornitore è allegata.';
+  }
+
+  @override
+  String sessionFeeBillGenerated(String amount) {
+    return 'Con un documento di $amount creato dall’azienda. È una sua registrazione, non una fattura dell’insegnante.';
+  }
+
+  @override
+  String sessionFeeBillInvoice(String number, String amount) {
+    return 'Con la fattura $number del fornitore, di $amount.';
+  }
+
+  @override
+  String get sessionFeeBillNoNumber => 'Fattura senza numero';
+
+  @override
+  String get sessionFeeBillOpen => 'Apri il documento';
+
+  @override
+  String get sessionFeeBillRejectedAwaits =>
+      'La fattura è stata respinta o ritirata. Ne colleghi un’altra.';
+
+  @override
+  String get sessionFeeBillTitle => 'Come è dovuto';
+
+  @override
+  String get sessionFeeCalledOff => 'Annullata';
+
+  @override
+  String get sessionFeeChange => 'Modifica il compenso';
+
+  @override
+  String get sessionFeeConfirm => 'Conferma il rendiconto';
+
+  @override
+  String sessionFeeConfirmAwaits(String amount) {
+    return 'Non si crea alcun documento. $amount sono dovuti quando la fattura del fornitore è collegata.';
+  }
+
+  @override
+  String get sessionFeeConfirmFinal =>
+      'Dopo le righe non cambiano più e ogni insegnante legge le proprie.';
+
+  @override
+  String sessionFeeConfirmLinked(String amount) {
+    return 'La fattura collegata di $amount è il documento dovuto. Non se ne crea un altro.';
+  }
+
+  @override
+  String sessionFeeConfirmMakesBill(String amount) {
+    return 'Si crea un documento di $amount. Una seconda persona lo approva e solo allora è dovuto.';
+  }
+
+  @override
+  String get sessionFeeConfirmNothing =>
+      'Nulla è dovuto, quindi non si crea alcun documento.';
+
+  @override
+  String sessionFeeConfirmOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessioni restano aperte e vanno nel prossimo rendiconto.',
+      one: '1 sessione resta aperta e va nel prossimo rendiconto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionFeeConfirmRunning(String day) {
+    return 'Il mese non è finito: si può confermare dal $day.';
+  }
+
+  @override
+  String get sessionFeeConfirmTitle =>
+      'Confermare questo rendiconto dei compensi?';
+
+  @override
+  String get sessionFeeCorrect => 'Correggi una sessione precedente';
+
+  @override
+  String get sessionFeeCorrectFee => 'Compenso corretto';
+
+  @override
+  String get sessionFeeCorrectFeeMissing =>
+      'Inserisca il compenso, zero o più.';
+
+  @override
+  String get sessionFeeCorrectHint =>
+      'Il rendiconto confermato resta com’è. L’importo mancante o in eccesso compare in questo.';
+
+  @override
+  String get sessionFeeCorrectSession => 'Sessione';
+
+  @override
+  String get sessionFeeCorrectSessionMissing => 'Scelga la sessione.';
+
+  @override
+  String sessionFeeCorrection(String day) {
+    return 'Correzione del $day';
+  }
+
+  @override
+  String sessionFeeDifferenceAccept(String amount) {
+    return 'Accetta $amount';
+  }
+
+  @override
+  String sessionFeeDifferenceAccepted(String amount) {
+    return 'Differenza accettata rispetto al rendiconto: $amount';
+  }
+
+  @override
+  String get sessionFeeDifferenceAmount => 'Differenza';
+
+  @override
+  String get sessionFeeDifferenceBack => 'Torna indietro';
+
+  @override
+  String get sessionFeeDifferenceHint =>
+      'Se la accetta, è dovuta la fattura. Altrimenti non cambia nulla.';
+
+  @override
+  String get sessionFeeDifferenceInvoice => 'Fattura';
+
+  @override
+  String sessionFeeDifferenceOpen(
+    String invoice,
+    String statement,
+    String difference,
+  ) {
+    return 'La fattura collegata è di $invoice, il rendiconto di $statement: una differenza di $difference che nessuno ha accettato.';
+  }
+
+  @override
+  String get sessionFeeDifferenceStatement => 'Rendiconto';
+
+  @override
+  String get sessionFeeDifferenceTitle => 'Gli importi differiscono';
+
+  @override
+  String get sessionFeeDifferenceWays =>
+      'Corregga il documento finché non è approvato, oppure riporti la differenza nel prossimo rendiconto come rettifica.';
+
+  @override
+  String get sessionFeeEnd => 'Termina il compenso';
+
+  @override
+  String sessionFeeEndHint(String day) {
+    return 'Un rendiconto confermato ha usato questo compenso fino al $day. Può terminarlo e fissarne un altro da allora in poi.';
+  }
+
+  @override
+  String get sessionFeeEveryService => 'Tutti i servizi';
+
+  @override
+  String sessionFeeFrom(String day) {
+    return 'dal $day';
+  }
+
+  @override
+  String sessionFeeFromTo(String from, String until) {
+    return 'dal $from al $until';
+  }
+
+  @override
+  String get sessionFeeLabel => 'Motivo';
+
+  @override
+  String get sessionFeeLabelMissing => 'Indichi il motivo.';
+
+  @override
+  String get sessionFeeLastDayHint =>
+      'Lasci vuoto finché il compenso resta valido.';
+
+  @override
+  String sessionFeeLateCancelled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count disdette tardive',
+      one: '1 disdetta tardiva',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionFeeLink => 'Collega la fattura del fornitore';
+
+  @override
+  String get sessionFeeLinkNone =>
+      'Nessuna fattura di questo fornitore è disponibile. La registri prima negli acquisti.';
+
+  @override
+  String get sessionFeeLinkTitle => 'Quale fattura riguarda questi compensi?';
+
+  @override
+  String sessionFeeMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String sessionFeeMoved(String before, String after) {
+    return 'Il rendiconto è cambiato da quando l’ha letto. Il totale era $before e ora è $after. Lo controlli e riprovi.';
+  }
+
+  @override
+  String sessionFeeMovedAdded(String line) {
+    return 'Nuovo: $line';
+  }
+
+  @override
+  String sessionFeeMovedChanged(String line) {
+    return 'Modificato: $line';
+  }
+
+  @override
+  String sessionFeeMovedGone(String line) {
+    return 'Rimosso: $line';
+  }
+
+  @override
+  String get sessionFeeMovedShort =>
+      'Il rendiconto è cambiato. Lo controlli e riprovi.';
+
+  @override
+  String sessionFeeNoneYet(String month) {
+    return 'Non c’è ancora un rendiconto per $month. Elenca ogni sessione tenuta dagli insegnanti, con il relativo compenso.';
+  }
+
+  @override
+  String get sessionFeeOpenRoster => 'Apri le presenze';
+
+  @override
+  String get sessionFeeOpenTeachers => 'Apri gli insegnanti';
+
+  @override
+  String sessionFeePerHour(String amount) {
+    return '$amount all’ora';
+  }
+
+  @override
+  String sessionFeePerSession(String amount) {
+    return '$amount per sessione';
+  }
+
+  @override
+  String get sessionFeePropose => 'Prepara il rendiconto';
+
+  @override
+  String get sessionFeeRuleEnd =>
+      'L’ultimo giorno non precede il primo né un giorno già rendicontato.';
+
+  @override
+  String get sessionFeeRuleStart => 'Scelga il primo giorno.';
+
+  @override
+  String get sessionFeeRulesNone =>
+      'Nessun compenso è fissato. Fino ad allora le sessioni restano da definire nel rendiconto.';
+
+  @override
+  String get sessionFeeRulesTitle => 'Compenso';
+
+  @override
+  String get sessionFeeSet => 'Fissa un compenso';
+
+  @override
+  String get sessionFeeSettleAttendance => 'Le presenze non sono chiuse.';
+
+  @override
+  String get sessionFeeSettleEngagement =>
+      'Manca l’incarico con cui è stata tenuta.';
+
+  @override
+  String sessionFeeSettleGivenAs(String kind) {
+    return 'Tenuta come: $kind';
+  }
+
+  @override
+  String get sessionFeeSettleHint =>
+      'Non sono ancora in questo rendiconto. Le definisca ora o le lasci al prossimo.';
+
+  @override
+  String get sessionFeeSettleNoChoice =>
+      'Nessun incarico di questo insegnante copre quel giorno. Ne aggiunga uno nella sua scheda.';
+
+  @override
+  String get sessionFeeSettleOther =>
+      'Manca qualcosa che questa versione dell’app non sa indicare. Aggiorni l’app.';
+
+  @override
+  String get sessionFeeSettleRule =>
+      'Nessun compenso è fissato per quel giorno.';
+
+  @override
+  String get sessionFeeSettleStaff => 'Lo definisce chi gestisce le sessioni.';
+
+  @override
+  String get sessionFeeSettleTitle => 'Sessioni da definire';
+
+  @override
+  String get sessionFeeStandingApproved => 'Confermato, documento approvato';
+
+  @override
+  String get sessionFeeStandingAwaiting => 'Confermato, fattura attesa';
+
+  @override
+  String get sessionFeeStandingNone => 'Ancora nessun rendiconto';
+
+  @override
+  String get sessionFeeStandingNothingOwed => 'Confermato, nulla da pagare';
+
+  @override
+  String get sessionFeeStandingProposed => 'Proposto';
+
+  @override
+  String get sessionFeeStandingRejected => 'Confermato, documento respinto';
+
+  @override
+  String get sessionFeeStandingToApprove =>
+      'Confermato, documento da approvare';
+
+  @override
+  String sessionFeeStatementTitle(String supplier, String month) {
+    return '$supplier · $month';
+  }
+
+  @override
+  String get sessionFeeSupplierLines => 'Senza un insegnante preciso';
+
+  @override
+  String get sessionFeeTakeBack => 'Ritira';
+
+  @override
+  String get sessionFeeTeacher => 'Insegnante';
+
+  @override
+  String get sessionFeeUnanswered =>
+      'Nessuna risposta. Riprovi: nulla viene eseguito due volte.';
+
+  @override
+  String sessionFeeUnlinked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count fatture di questo fornitore non appartengono ad alcun rendiconto. Se una riguarda questi compensi, la colleghi prima, per non doverli due volte.',
+      one: '1 fattura di questo fornitore non appartiene ad alcun rendiconto. Se riguarda questi compensi, la colleghi prima, per non doverli due volte.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionFeeUnlinkedUnread =>
+      'Non è stato possibile leggere le fatture di questo fornitore. Verifichi negli acquisti che nessuna riguardi questi compensi, per non doverli due volte.';
+
+  @override
+  String get sessionFeeUpdate => 'Aggiorna';
+
+  @override
+  String get sessionFeesEmpty =>
+      'Nessun insegnante è ancora incaricato tramite un fornitore. Lo indichi nella scheda dell’insegnante, dove si dice come lavora per Lei.';
+
+  @override
+  String get sessionFeesIntro =>
+      'Quanto l’azienda deve ai suoi insegnanti autonomi per un mese: un rendiconto per fornitore.';
+
+  @override
+  String get sessionFeesNextMonth => 'Mese successivo';
+
+  @override
+  String get sessionFeesPreviousMonth => 'Mese precedente';
+
+  @override
+  String get sessionFeesState => 'Stato';
+
+  @override
+  String get sessionFeesTeachers => 'Insegnanti';
+
+  @override
+  String get sessionFeesTitle => 'Rendiconti dei compensi';
+
+  @override
+  String get sessionFeesToSettleColumn => 'Da definire';
+
+  @override
   String sessionHeldEnded(String date) {
     return 'Terminato il $date';
   }
@@ -48502,6 +49019,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'credit: la sessione usata resta consumata; nothing: viene restituita.';
 
   @override
+  String get settingHintSessionsMaxLeaders =>
+      'Insegnanti e organizzatori insieme. Con 1, l’insegnante è solo.';
+
+  @override
   String get settingHintSessionsMaxPlacesPerPerson =>
       'Quante lezioni future una persona può tenere insieme. 0 non fissa limiti.';
 
@@ -49246,6 +49767,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSessionsLateCancelCost =>
       'Lezioni: costo di un annullamento tardivo';
+
+  @override
+  String get settingLabelSessionsMaxLeaders =>
+      'Responsabili per corso al massimo';
 
   @override
   String get settingLabelSessionsMaxPlacesPerPerson =>

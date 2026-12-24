@@ -397,6 +397,22 @@ On a wide screen (a tablet on its side or a computer), the businesses and the gr
 
 **See also:** [Keep your spaces in order](help:user.me.organise)
 
+### My fees
+
+**Audience:** Member
+
+A freelance teacher reads here what their sessions of a month earned them, as soon as the business has confirmed the statement.
+
+**Steps**
+
+1. In **Me**, open the **Calendar** and tap **My fees** at the top. The button is there once a statement with your sessions is confirmed.
+2. Read each month, the latest first: every session with its day, service, minutes, attendance, rate and fee, and the total. A session called off stands at 0. Adjustments and corrections stand with what they are for.
+
+**Good to know**
+
+- You read your own lines only: nothing of another teacher, and nothing of the business's figures.
+- If something is wrong, tell the business. A confirmed month does not change: the correction stands on the next statement.
+
 ### Profiles: one account, several spaces
 
 **Audience:** Everyone
@@ -2519,6 +2535,7 @@ You want to find an invoice, see whether it is paid and get its PDF.
 
 - The statuses are **Open**, **Awaiting validation**, **Paid**, **Partially paid**, **Partially paid · remainder cancelled** and **Refunded**. An open invoice says when it is due or how many days it is overdue, and how many reminders you have received. On the due day itself it says **Due today**; it is overdue from the day after.
 - Tap the payment icon on an open invoice to go to **Payments**.
+- An open invoice in euros can be paid by bank transfer without typing: tap **Copy payment details**, or scan the code with your bank app. The code is also on the invoice and on a reminder, and asks for what is still to pay.
 - If the list is empty, the workspace has not invoiced you yet; it invoices a month once it closes.
 - Invoices cannot be edited. A wrong invoice is marked **Erroneous** and replaced by a new one, and the erroneous one leaves your list. When invoices are regrouped into one, the regrouped invoice replaces them in your list.
 - A line invoiced by the hour, the day or a weight (for example *1.5 h at 90 EUR*, or *0.75 kg at 12.5 EUR per 10 kg*) shows under its label the exact quantity, its unit and the price it was entered at, as the PDF prints them; its amount is the one fixed when the invoice was issued. A line recorded by a newer version of the app is shown as written and says it cannot be used here: update the app to work with it.
@@ -5255,6 +5272,31 @@ The people who come to your sessions, as a table: what each holds and until when
 - A practitioner with **See the rosters of classes**, **Check people in to classes** or **Book appointments for my clients** sees their own clients only, with the last visit with them. They see nothing of what a client holds, no late cancellation and no no-show.
 - The **Open** column and the **With an open amount** chip are there only for whoever holds **View workspace finances** or **Issue invoices & match payments**. Each currency stands on its own line; amounts in two currencies are never added.
 - A missing product is made from the sale with **New pass or membership**, if you may manage the services. A sale writes an invoice: while invoices to customers are switched off, it is refused and says so. If the connection drops, tap **Sell a pass** again: it is sold once.
+
+### Fee statements
+
+**Audience:** Owner · Administrator with the permission
+
+A fee is what a freelance teacher earns for a session or an hour. One statement per supplier and month gathers the sessions they gave, says what you owe for them, and makes sure you owe it once.
+
+**Steps**
+
+1. Open the teacher from **Practitioners**. Under an engagement that names a supplier, tap **Set a fee** and choose **Per session** or **Per hour**, the amount and the first day, for every service or for one. The fee in force on the day of a session counts.
+2. Open **Fee statements** from the menu, choose the month and the supplier, and tap **Make the statement**. Each session is one line with its day, service, minutes, attendance, rate and fee; a session called off stands at 0. **Bring up to date** reads the sessions and the fees again.
+3. Look at **Sessions to settle**: a session without an engagement, without a fee or with its attendance still open is listed there, with the button that leads to what is missing. Settle it, or leave it for the next statement.
+4. Tap **Add an adjustment** for an amount beside the sessions, such as travel. A minus sign takes it off.
+5. Once the month is over, tap **Confirm the statement**. The question says what will be owed. After that the lines no longer change, and each teacher reads their own.
+6. When the supplier's invoice comes, enter it under **Purchases**, then tap **Link the supplier’s invoice** on the statement. You can link it before or after confirming.
+
+**Good to know**
+
+- What confirming does is set in **Teachers’ fees: when a statement is confirmed**: a bill is made at once, or none is made and the supplier's invoice is awaited. A bill made here is your own record, not the teacher's invoice; it states no tax, and is owed only once a second person approved it.
+- An invoice linked before the bill is approved takes its place. One linked after the approval is filed with it, and must be of the same amount and state no tax. Either way the fees are owed once.
+- **The amounts differ**: if the invoice is of another amount, you see both and the difference. Accept it, and the invoice is what is owed; go back, and nothing changes. If a linked invoice is changed later, the statement shows the difference: correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.
+- If the bill was rejected, nothing is owed by it: tap **Make the bill again**, or link another invoice.
+- A confirmed month stays as it is. On the next statement, tap **Correct an earlier session**, choose the session and enter the right fee: only the amount missing, or paid too much, is added there.
+- An employee gets no fee and no statement. A fee that paid a confirmed session can be ended, not changed.
+- DesKilo does not pay the teacher, does not issue the teacher's invoice and withholds no tax.
 
 ### Privacy records
 

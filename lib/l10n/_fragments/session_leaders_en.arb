@@ -1,0 +1,61 @@
+{
+  "@@locale": "en",
+  "settingLabelSessionsMaxLeaders": "Leaders of one class at most",
+  "@settingLabelSessionsMaxLeaders": {
+    "description": "the name of the setting sessions.max_leaders"
+  },
+  "settingHintSessionsMaxLeaders": "Teachers and organisers together. With 1, the teacher leads alone.",
+  "@settingHintSessionsMaxLeaders": {
+    "description": "what the setting sessions.max_leaders does"
+  },
+  "refusalSessionLeadTeacher": "A class is led by a teacher. Put a teacher first.",
+  "@refusalSessionLeadTeacher": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeadTeacher"
+  },
+  "refusalSessionLeaderTwice": "Someone is named twice. Name everyone who leads the class once.",
+  "@refusalSessionLeaderTwice": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderTwice"
+  },
+  "refusalSessionLeadersTooMany": "{count, plural, one{One person leads a class here at most.} other{At most {count} people lead a class here.}}",
+  "@refusalSessionLeadersTooMany": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeadersTooMany",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "refusalSessionLeaderNotActive": "One of the people named is not an active practitioner here. Choose someone else.",
+  "@refusalSessionLeaderNotActive": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderNotActive"
+  },
+  "refusalSessionLeaderService": "One of the teachers does not give this service. Add the service to them, or make them an organiser.",
+  "@refusalSessionLeaderService": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderService"
+  },
+  "refusalSessionLeaderUnknown": "This person does not teach this session.",
+  "@refusalSessionLeaderUnknown": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderUnknown"
+  },
+  "refusalSessionLeaderAppointment": "An appointment is given by one person.",
+  "@refusalSessionLeaderAppointment": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderAppointment"
+  },
+  "refusalSessionLeadersFrozen": "This session is over. Who led it stays as it is.",
+  "@refusalSessionLeadersFrozen": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeadersFrozen"
+  },
+  "refusalSessionLeaderTaken": "One of the people who lead this class is already taken at that time.",
+  "@refusalSessionLeaderTaken": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderTaken"
+  },
+  "refusalSessionPlacesBooked": "{count, plural, one{One place is already booked on that date. Set at least one place.} other{{count} places are already booked on that date. Set at least that many.}}",
+  "@refusalSessionPlacesBooked": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionPlacesBooked",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

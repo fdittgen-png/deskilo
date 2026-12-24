@@ -330,6 +330,7 @@ class InvoiceDocumentFlow {
         workspace: workspace,
         // #4892 — a copy says what is still owed; the original is as issued.
         balance: copy ? invoiceBalanceFor(ref, invoice) : null,
+        owed: owedNow(ref, invoice),
       ),
     );
     return (pdf: Uint8List.fromList(made.bytes), xml: xml);

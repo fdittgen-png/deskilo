@@ -28,6 +28,7 @@ import '../domain/practitioner_engagements.dart';
 import '../providers/session_providers.dart';
 import 'practitioner_engagement_dialog.dart';
 import 'practitioner_engagement_words.dart';
+import 'practitioner_fee_rules.dart';
 
 /// What the sheet holds of the engagements while it is open: those it ends and those it adds. The sheet reads [changes]
 /// when it saves.
@@ -141,7 +142,7 @@ class PractitionerEngagementsFields extends ConsumerWidget {
             l10n.sessionEngagementNotStated,
             key: const ValueKey('practitioner-engagements-not-stated'),
           ),
-        for (final e in stated)
+        for (final e in stated) ...[
           _HeldEngagement(
             key: ValueKey('practitioner-engagement-${e.id}'),
             engagement: e,
@@ -150,6 +151,15 @@ class PractitionerEngagementsFields extends ConsumerWidget {
             today: today,
             refresh: refresh,
           ),
+          PractitionerFeeRules(
+            workspaceId: workspaceId,
+            engagement: e,
+            services: [
+              for (final id in e.serviceIds.isEmpty ? given : e.serviceIds)
+                if (names[id] case final name?) (id, name),
+            ]..sort((a, b) => compareNames(a.$2, b.$2)),
+          ),
+        ],
         for (final (i, a) in draft._added.indexed)
           _EngagementLine(
             key: ValueKey('practitioner-engagement-added-$i'),

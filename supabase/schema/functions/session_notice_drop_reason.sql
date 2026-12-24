@@ -28,7 +28,8 @@ begin
   select * into v_b from public.session_bookings b where b.workspace_id = p_n.workspace_id and b.id = p_n.booking_id;
   if p_n.kind in ('session_booked_late', 'session_cancelled_late', 'session_below_minimum')
      and not exists (select 1 from public.session_practitioners p
-                      where p.workspace_id = p_n.workspace_id and p.id = v_s.practitioner_id
+                      join public.session_leaders l on l.practitioner_id = p.id and l.session_id = v_s.id
+                      where p.workspace_id = p_n.workspace_id
                         and p.member_id = p_n.member_id and p.retired_at is null) then
     return 'no_recipient';
   end if;

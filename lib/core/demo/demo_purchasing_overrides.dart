@@ -4,7 +4,6 @@ import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_balance_provider.dart';
-import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
@@ -16,6 +15,8 @@ import 'data/supplier_balance_repository.dart';
 import 'demo_space_ids.dart' show demoFreelancerSpaceId;
 import 'demo_space_pick.dart';
 import 'routing/demo_decision_facts.dart';
+import 'routing/demo_routing_features.dart'
+    show InMemorySupplierContacts, supplierContactRepositoryProvider, supplierRepositoryProvider;
 import 'seed/demo_purchase_seed.dart';
 
 /// The space whose approvals are asked for; Leipzig has none to give.

@@ -223,7 +223,7 @@ $linesTable
         </table>
       </column>
     </columns>
-    {% if has_vat %}
+    {% if payment_code == true %}<columns><column>{% endif %}{% if has_vat %}
     <spacer size="4mm"/>
     <table>
       <col w="30%"/><col w="35%" align="right"/><col w="35%" align="right"/>
@@ -231,7 +231,7 @@ $linesTable
       {% for v in vat %}<row><cell>{{ v.rate }}</cell><cell>{{ v.net }}</cell><cell>{{ v.amount }}</cell></row>{% endfor %}
     </table>
     {% endif %}
-$mentions''',
+$mentions{% if payment_code == true %}</column><column><spacer size="4mm"/><image name="payment_code"/></column></columns>{% endif %}''',
     'statement' => '''
     <text style="heading">$title — {{ period }}</text>
     <text style="small">$issuedOn {{ issued }}</text>

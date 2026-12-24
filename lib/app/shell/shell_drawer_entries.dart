@@ -11,6 +11,7 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/l10n/lexicon.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/shortcuts/shortcut_scope.dart';
+import '../../features/sessions/domain/studio_pages.dart' show feePageFeatures, mayManageFees;
 import '../../features/task_recorder/presentation/route_classification.dart'
     show businessTaskWizardRoute;
 import '../../features/workspace/domain/workspace_feature.dart';
@@ -196,6 +197,11 @@ class DrawerEntries {
         DrawerEntry('drawer-suppliers', Icons.storefront_outlined,
             l10n.bookRoleSuppliers, () => go('/money/suppliers'),
             route: '/money/suppliers'),
+      // what the freelance teachers earn, beside the suppliers it is owed to
+      if (feePageFeatures.every(features.contains) && mayManageFees(permissions))
+        DrawerEntry('drawer-fee-statements', Icons.request_quote_outlined, l10n.sessionFeesTitle,
+            () => go(Routes.moneyFeeStatements),
+            route: Routes.moneyFeeStatements),
       ..._purchaseOrders(),
       // #3070 — the documents waiting for a decision; the drawer badges it.
       if (features.contains(WorkspaceFeature.purchases) &&
