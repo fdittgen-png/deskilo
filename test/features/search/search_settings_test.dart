@@ -1,0 +1,233 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The search finds one value of the business and changes it where the person is: for whoever may change it, in the
+// language of the screen, also while single values are switched off; and it finds a function with its state and
+// switches it.
+import 'package:deskilo/app/app.dart';
+import 'package:deskilo/app/router.dart';
+import 'package:deskilo/core/demo/data/settings_repository.dart';
+import 'package:deskilo/core/settings/settings.dart';
+import 'package:deskilo/features/search/presentation/search_palette.dart';
+import 'package:deskilo/features/search/providers/search_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/settings_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/mock_providers.dart';
+
+/// The amount below which one person may approve a bill.
+const _approve = 'purchase.single_approval_below_units';
+
+/// A value of the whole platform.
+const _platform = 'trace.reports_per_hour';
+
+/// The two definitions as the registry holds them.
+final _definitions = [
+  SettingDefinition(
+    key: _approve,
+    type: SettingType.integer,
+    defaultValue: 0,
+    min: 0,
+    max: 100000,
+    unit: 'currency units',
+    group: 'billing',
+    scopes: const {SettingScope.workspace},
+    editPermission: 'manageBilling',
+  ),
+  SettingDefinition(
+    key: _platform,
+    type: SettingType.integer,
+    defaultValue: 30,
+    min: 1,
+    max: 500,
+    group: 'limits',
+    scopes: const {SettingScope.platform},
+    editPermission: 'workspaceSettings',
+  ),
+];
+
+/// The functions whose state a test chooses.
+const _switched = {
+  WorkspaceFeature.configurableSettings,
+  WorkspaceFeature.invoicing,
+  WorkspaceFeature.invoiceCreditNotes,
+};
+
+/// The widget with the value key [key].
+Finder _k(String key) => find.byKey(ValueKey(key));
+
+/// What a test looks at after the app is up.
+typedef _App = ({ProviderContainer c, FakeSettingsRepository settings, FakeWorkspaceRepository workspace});
+
+/// Starts the app in a business with the functions [on], for a person with the rights [rights] (the owner's when null).
+Future<_App> _pump(
+  WidgetTester tester, {
+  Set<WorkspaceFeature> on = const {WorkspaceFeature.configurableSettings},
+  Set<WorkspacePermission>? rights,
+  bool operator = false,
+  Locale? locale,
+}) async {
+  tester.view.physicalSize = const Size(1440, 900);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  if (locale != null) {
+    tester.platformDispatcher.localesTestValue = [locale];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+  }
+  final settings = FakeSettingsRepository(_definitions);
+  final workspace = FakeWorkspaceRepository.withWorkspace(
+    // said either way: what nobody chose is on in a test
+    featureFlags: {for (final f in _switched) f.name: on.contains(f)},
+  )..platformOwner = operator;
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        ...standardTestOverrides(workspace: workspace),
+        settingsRepositoryProvider.overrideWithValue(settings),
+        myPermissionsProvider.overrideWithValue(rights ?? WorkspacePermission.values.toSet()),
+        searchScopeProvider.overrideWithValue(
+          (account: 'u1', server: 'https://dev', workspace: 'ws-1'),
+        ),
+      ],
+      child: const DeskiloApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  final c = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+  return (c: c, settings: settings, workspace: workspace);
+}
+
+/// Opens the search and types [text].
+Future<void> _find(WidgetTester tester, String text) async {
+  await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+  await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
+  await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+  await tester.pumpAndSettle();
+  await tester.enterText(_k('search-field'), text);
+  await tester.pump(searchDebounce);
+  await tester.pumpAndSettle();
+}
+
+/// Taps the widget [key] and waits for what it opens.
+Future<void> _tap(WidgetTester tester, String key) async {
+  await tester.ensureVisible(_k(key));
+  await tester.tap(_k(key));
+  await tester.pumpAndSettle();
+}
+
+/// The texts of the result [id], its name first.
+List<String> _said(WidgetTester tester, String id) => [
+  for (final t in tester.widgetList<Text>(
+    find.descendant(of: _k('search-result-$id'), matching: find.byType(Text)),
+  ))
+    t.data ?? '',
+];
+
+/// Where the app is.
+String _path(_App app) => app.c.read(routerProvider).routeInformationProvider.value.uri.path;
+
+void main() {
+  testWidgets('"approve" finds the setting with its value and its group for the owner', (tester) async {
+    await _pump(tester);
+    await _find(tester, 'approve below');
+    final said = _said(tester, 'setting:$_approve');
+    expect(said.first, contains('one person may decide'));
+    expect(said.last, startsWith('0 currency units · '));
+  });
+
+  testWidgets('a member finds nothing for "approve"', (tester) async {
+    await _pump(tester, rights: defaultPermissionsFor(PermissionRole.member));
+    await _find(tester, 'approve below');
+    expect(_k('search-result-setting:$_approve'), findsNothing);
+  });
+
+  testWidgets('a value of the platform is found by its operator only', (tester) async {
+    await _pump(tester);
+    await _find(tester, 'per hour');
+    expect(_k('search-result-setting:$_platform'), findsNothing);
+  });
+
+  testWidgets('the operator changes a value of the platform', (tester) async {
+    final app = await _pump(tester, operator: true, on: const {});
+    await _find(tester, 'per hour');
+    await _tap(tester, 'search-result-setting:$_platform');
+    await tester.enterText(_k('setting-value'), '40');
+    await _tap(tester, 'setting-save');
+    final written = app.settings.writes.single;
+    expect((written.workspaceId, written.key, written.value), (null, _platform, 40));
+  });
+
+  testWidgets('the value is changed from the search without leaving the page; a refusal stays at the field', (tester) async {
+    final app = await _pump(tester);
+    final before = _path(app);
+    await _find(tester, 'approve');
+    await _tap(tester, 'search-result-setting:$_approve');
+    // the bounds are said, and a value outside them is refused where it was typed
+    expect(find.textContaining('Between 0 and 100000'), findsOneWidget);
+    await tester.enterText(_k('setting-value'), '999999');
+    await _tap(tester, 'setting-save');
+    expect(app.settings.writes, isEmpty);
+    expect(_k('setting-value'), findsOneWidget);
+    await tester.enterText(_k('setting-value'), '250');
+    await _tap(tester, 'setting-save');
+    expect(app.settings.writes.single.value, 250);
+    expect(_k('setting-value'), findsNothing);
+    expect(find.textContaining('Saved: '), findsOneWidget);
+    expect(find.textContaining('250 currency units'), findsOneWidget);
+    expect(_path(app), before);
+    // found again, also among the recent ones, it says the new value
+    await _find(tester, '');
+    expect(_said(tester, 'setting:$_approve').last, startsWith('250 currency units · '));
+  });
+
+  testWidgets('"Use the standard value" fills the field; only Save writes', (tester) async {
+    final app = await _pump(tester);
+    await _find(tester, 'approve');
+    await _tap(tester, 'search-result-setting:$_approve');
+    await tester.enterText(_k('setting-value'), '250');
+    await _tap(tester, 'setting-standard');
+    expect(app.settings.writes, isEmpty);
+    await _tap(tester, 'setting-save');
+    expect(app.settings.writes.single.value, 0);
+  });
+
+  testWidgets('while single values are switched off the task switches them on and goes on to the value', (tester) async {
+    final app = await _pump(tester, on: const {});
+    await _find(tester, 'approve');
+    await _tap(tester, 'search-result-setting:$_approve');
+    expect(find.text('Changing single values is switched off'), findsOneWidget);
+    expect(_k('setting-value'), findsNothing);
+    await _tap(tester, 'setting-switch-on');
+    // the function is one that asks before it is tried
+    if (_k('feature-opt-in-confirm').evaluate().isNotEmpty) {
+      await _tap(tester, 'feature-opt-in-confirm');
+    }
+    expect(app.c.read(enabledFeaturesSyncProvider), contains(WorkspaceFeature.configurableSettings));
+    await tester.enterText(_k('setting-value'), '90');
+    await _tap(tester, 'setting-save');
+    expect(app.settings.writes.single.value, 90);
+  });
+
+  testWidgets('who may change the value but not switch functions is told who can', (tester) async {
+    await _pump(tester, on: const {}, rights: const {WorkspacePermission.manageBilling});
+    await _find(tester, 'approve');
+    await _tap(tester, 'search-result-setting:$_approve');
+    expect(_k('setting-switch-on'), findsNothing);
+    expect(_k('setting-switched-off-who'), findsOneWidget);
+  });
+
+  testWidgets('a German screen finds it by German words', (tester) async {
+    await _pump(tester, locale: const Locale('de'));
+    await _find(tester, 'genehmigen');
+    expect(_k('search-result-setting:$_approve'), findsOneWidget);
+    await tester.enterText(_k('search-field'), 'approve');
+    await tester.pump(searchDebounce);
+    await tester.pumpAndSettle();
+    expect(_k('search-result-setting:$_approve'), findsNothing);
+  });
+}

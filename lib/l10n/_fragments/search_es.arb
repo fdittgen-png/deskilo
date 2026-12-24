@@ -10,5 +10,34 @@
   "searchRecordUnreadable": "Este registro no se puede abrir: no existe o no puede leerlo.",
   "searchFieldName": "Buscar ({shortcut})",
   "searchKindBookingToday": "Reserva de hoy",
-  "searchKindGuide": "Guía"
+  "searchKindGuide": "Guía",
+  "searchSettingWhere": "{value} · {group}",
+  "@searchSettingWhere": {
+    "description": "a found setting: its value, then its group",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingSaved": "Guardado: {what}",
+  "@searchSettingSaved": {
+    "description": "a value changed from the search was saved: its name and new value",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "searchFunctionOn": "activada",
+  "@searchFunctionOn": {
+    "description": "a found function: it is switched on"
+  },
+  "searchFunctionOff": "desactivada",
+  "@searchFunctionOff": {
+    "description": "a found function: it is switched off"
+  }
 }

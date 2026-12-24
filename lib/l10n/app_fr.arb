@@ -26285,6 +26285,14 @@
   "searchActionInvite": "Inviter un membre",
   "searchActionNewPurchase": "Nouvel achat",
   "searchFieldName": "Rechercher ({shortcut})",
+  "searchFunctionOff": "désactivée",
+  "@searchFunctionOff": {
+    "description": "a found function: it is switched off"
+  },
+  "searchFunctionOn": "activée",
+  "@searchFunctionOn": {
+    "description": "a found function: it is switched on"
+  },
   "searchHint": "Une page, une action, un membre, une facture…",
   "searchKindAction": "Action",
   "searchKindBookingToday": "Réservation du jour",
@@ -26294,6 +26302,27 @@
   "searchNothing": "Rien trouvé pour « {query} ».",
   "searchRecent": "Récents",
   "searchRecordUnreadable": "Cette fiche ne peut pas être ouverte : elle n'existe pas ou vous ne pouvez pas la lire.",
+  "searchSettingSaved": "Enregistré : {what}",
+  "@searchSettingSaved": {
+    "description": "a value changed from the search was saved: its name and new value",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingWhere": "{value} · {group}",
+  "@searchSettingWhere": {
+    "description": "a found setting: its value, then its group",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
   "searchTextClear": "Effacer le texte",
   "seatDayAhead": "À venir",
   "@seatDayAhead": {
@@ -28697,6 +28726,23 @@
   "settingServiceGone": "Le service choisi n’est plus proposé. Choisissez-en un autre.",
   "settingServiceNone": "Aucun service choisi",
   "settingServicePick": "Choisir un service",
+  "settingSwitchOnAndChange": "Activer et modifier",
+  "@settingSwitchOnAndChange": {
+    "description": "button: switches the function on and goes on to the value"
+  },
+  "settingSwitchedOff": "La modification de valeurs isolées est désactivée",
+  "@settingSwitchedOff": {
+    "description": "one setting opened while the function that changes single values is off"
+  },
+  "settingSwitchedOffWho": "Le propriétaire de l’entreprise peut l’activer, ou une personne ayant le droit « {right} ».",
+  "@settingSwitchedOffWho": {
+    "description": "who can switch the changing of single values on; right = the name of the right",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingUnitAttempts": "essais",
   "@settingUnitAttempts": {
     "description": "#2485 settings: Unit."
@@ -28771,6 +28817,22 @@
   "settingUnitYears": "années",
   "@settingUnitYears": {
     "description": "#2571 retention settings"
+  },
+  "settingUseStandard": "Utiliser la valeur standard",
+  "@settingUseStandard": {
+    "description": "button in the sheet of one setting: puts the standard value into the field"
+  },
+  "settingValueWithUnit": "{value} {unit}",
+  "@settingValueWithUnit": {
+    "description": "a setting's value with its unit",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "settingVersionLine": "{value} {unit} · à partir du {from}",
   "@settingVersionLine": {

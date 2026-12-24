@@ -72927,6 +72927,18 @@ abstract class AppLocalizations {
   /// **'Search ({shortcut})'**
   String searchFieldName(String shortcut);
 
+  /// a found function: it is switched off
+  ///
+  /// In en, this message translates to:
+  /// **'off'**
+  String get searchFunctionOff;
+
+  /// a found function: it is switched on
+  ///
+  /// In en, this message translates to:
+  /// **'on'**
+  String get searchFunctionOn;
+
   /// #3610 search (Ctrl/Cmd+K): searchHint
   ///
   /// In en, this message translates to:
@@ -72980,6 +72992,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This record cannot be opened: it does not exist or you may not read it.'**
   String get searchRecordUnreadable;
+
+  /// a value changed from the search was saved: its name and new value
+  ///
+  /// In en, this message translates to:
+  /// **'Saved: {what}'**
+  String searchSettingSaved(String what);
+
+  /// a found setting: its value, then its group
+  ///
+  /// In en, this message translates to:
+  /// **'{value} · {group}'**
+  String searchSettingWhere(String value, String group);
 
   /// a records table or a search field
   ///
@@ -80367,6 +80391,24 @@ abstract class AppLocalizations {
   /// **'Choose a service'**
   String get settingServicePick;
 
+  /// button: switches the function on and goes on to the value
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on and change'**
+  String get settingSwitchOnAndChange;
+
+  /// one setting opened while the function that changes single values is off
+  ///
+  /// In en, this message translates to:
+  /// **'Changing single values is switched off'**
+  String get settingSwitchedOff;
+
+  /// who can switch the changing of single values on; right = the name of the right
+  ///
+  /// In en, this message translates to:
+  /// **'The owner of the business can switch it on, or a person with the right “{right}”.'**
+  String settingSwitchedOffWho(String right);
+
   /// #2485 settings: Unit.
   ///
   /// In en, this message translates to:
@@ -80528,6 +80570,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'years'**
   String get settingUnitYears;
+
+  /// button in the sheet of one setting: puts the standard value into the field
+  ///
+  /// In en, this message translates to:
+  /// **'Use the standard value'**
+  String get settingUseStandard;
+
+  /// a setting's value with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'{value} {unit}'**
+  String settingValueWithUnit(String value, String unit);
 
   /// #2484 settings: A history line.
   ///

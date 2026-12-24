@@ -62008,6 +62008,14 @@
       }
     }
   },
+  "searchFunctionOff": "off",
+  "@searchFunctionOff": {
+    "description": "a found function: it is switched off"
+  },
+  "searchFunctionOn": "on",
+  "@searchFunctionOn": {
+    "description": "a found function: it is switched on"
+  },
   "searchHint": "A page, an action, a member, an invoice…",
   "@searchHint": {
     "description": "#3610 search (Ctrl/Cmd+K): searchHint"
@@ -62048,6 +62056,27 @@
   "searchRecordUnreadable": "This record cannot be opened: it does not exist or you may not read it.",
   "@searchRecordUnreadable": {
     "description": "#3610 search (Ctrl/Cmd+K): searchRecordUnreadable"
+  },
+  "searchSettingSaved": "Saved: {what}",
+  "@searchSettingSaved": {
+    "description": "a value changed from the search was saved: its name and new value",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingWhere": "{value} · {group}",
+  "@searchSettingWhere": {
+    "description": "a found setting: its value, then its group",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
   },
   "searchTextClear": "Clear the text",
   "@searchTextClear": {
@@ -68226,6 +68255,23 @@
   "@settingServicePick": {
     "description": "a setting that names a service: the field to pick it"
   },
+  "settingSwitchOnAndChange": "Switch on and change",
+  "@settingSwitchOnAndChange": {
+    "description": "button: switches the function on and goes on to the value"
+  },
+  "settingSwitchedOff": "Changing single values is switched off",
+  "@settingSwitchedOff": {
+    "description": "one setting opened while the function that changes single values is off"
+  },
+  "settingSwitchedOffWho": "The owner of the business can switch it on, or a person with the right “{right}”.",
+  "@settingSwitchedOffWho": {
+    "description": "who can switch the changing of single values on; right = the name of the right",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingUnitAttempts": "attempts",
   "@settingUnitAttempts": {
     "description": "#2485 settings: Unit."
@@ -68333,6 +68379,22 @@
   "settingUnitYears": "years",
   "@settingUnitYears": {
     "description": "#2571 retention settings"
+  },
+  "settingUseStandard": "Use the standard value",
+  "@settingUseStandard": {
+    "description": "button in the sheet of one setting: puts the standard value into the field"
+  },
+  "settingValueWithUnit": "{value} {unit}",
+  "@settingValueWithUnit": {
+    "description": "a setting's value with its unit",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "settingVersionLine": "{value} {unit} · from {from}",
   "@settingVersionLine": {

@@ -10,5 +10,34 @@
   "searchRecordUnreadable": "Cette fiche ne peut pas être ouverte : elle n'existe pas ou vous ne pouvez pas la lire.",
   "searchFieldName": "Rechercher ({shortcut})",
   "searchKindBookingToday": "Réservation du jour",
-  "searchKindGuide": "Guide"
+  "searchKindGuide": "Guide",
+  "searchSettingWhere": "{value} · {group}",
+  "@searchSettingWhere": {
+    "description": "a found setting: its value, then its group",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingSaved": "Enregistré : {what}",
+  "@searchSettingSaved": {
+    "description": "a value changed from the search was saved: its name and new value",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "searchFunctionOn": "activée",
+  "@searchFunctionOn": {
+    "description": "a found function: it is switched on"
+  },
+  "searchFunctionOff": "désactivée",
+  "@searchFunctionOff": {
+    "description": "a found function: it is switched off"
+  }
 }

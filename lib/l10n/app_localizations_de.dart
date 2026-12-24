@@ -47546,6 +47546,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get searchFunctionOff => 'aus';
+
+  @override
+  String get searchFunctionOn => 'an';
+
+  @override
   String get searchHint =>
       'Eine Seite, eine Aktion, ein Mitglied, eine Rechnung…';
 
@@ -47575,6 +47581,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchRecordUnreadable =>
       'Dieser Eintrag lässt sich nicht öffnen: Es gibt ihn nicht, oder Sie dürfen ihn nicht lesen.';
+
+  @override
+  String searchSettingSaved(String what) {
+    return 'Gespeichert: $what';
+  }
+
+  @override
+  String searchSettingWhere(String value, String group) {
+    return '$value · $group';
+  }
 
   @override
   String get searchTextClear => 'Text löschen';
@@ -52518,6 +52534,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingServicePick => 'Leistung wählen';
 
   @override
+  String get settingSwitchOnAndChange => 'Einschalten und ändern';
+
+  @override
+  String get settingSwitchedOff =>
+      'Das Ändern einzelner Werte ist ausgeschaltet';
+
+  @override
+  String settingSwitchedOffWho(String right) {
+    return 'Einschalten kann es der Inhaber des Unternehmens oder eine Person mit dem Recht „$right“.';
+  }
+
+  @override
   String get settingUnitAttempts => 'Versuche';
 
   @override
@@ -52597,6 +52625,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingUnitYears => 'Jahre';
+
+  @override
+  String get settingUseStandard => 'Standardwert einsetzen';
+
+  @override
+  String settingValueWithUnit(String value, String unit) {
+    return '$value $unit';
+  }
 
   @override
   String settingVersionLine(String value, String unit, String from) {

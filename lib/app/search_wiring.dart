@@ -6,7 +6,8 @@
 // offered), three actions, and one record source per kind (members,
 // invoices by number, customers, suppliers; #4936 places and today's
 // bookings, search_place_sources.dart; #4834 the guide,
-// search_guide_source.dart) on the repositories that exist.
+// search_guide_source.dart) on the repositories that exist, and the values
+// and functions this person may change (search_settings_source.dart).
 // Each is asked whether the person may use it every time the search window
 // builds; a record is opened at its address, through the route's own guard
 // and the page's own read.
@@ -29,6 +30,7 @@ import '../features/workspace/providers/workspace_providers.dart';
 import 'create_actions.dart';
 import 'search_guide_source.dart';
 import 'search_place_sources.dart';
+import 'search_settings_source.dart';
 import 'shell/desk_frame.dart';
 import 'shell/shell_drawer_entries.dart';
 import 'shell/shell_menu.dart';
@@ -83,7 +85,10 @@ SearchOffers _searchOffers(
     ..._pages(context, ref, router),
     ..._actions(context, ref, later: later, appRef: appRef),
   ],
-  sources: _sources(context, ref),
+  sources: [
+    ..._sources(context, ref),
+    ...taskSearchSources(context, ref, (later: later, appRef: appRef)),
+  ],
 );
 
 /// The pages of the business's navigation, as the sidebar offers them.
