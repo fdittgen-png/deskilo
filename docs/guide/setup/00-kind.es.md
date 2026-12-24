@@ -31,7 +31,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings), o dé el primer paso de la guía de configuración.
+1. Abra [Espacio](app:/workspace-settings?section=business), o dé el primer paso de la guía de configuración.
 2. Pulse **¿Qué tipo de negocio es?** y elija un tipo. Si el negocio es varias cosas, marque otros tipos en **También es… (opcional)**.
 3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Después pulse **Usar esto**.
 

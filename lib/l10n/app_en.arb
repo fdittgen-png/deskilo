@@ -86902,6 +86902,10 @@
   "@uxWorkspaceAppearance": {
     "description": "Shown as the title in workspace settings parameters (workspace)."
   },
+  "uxWorkspaceBusiness": "Business",
+  "@uxWorkspaceBusiness": {
+    "description": "Title of the first section of the workspace settings: the kind of business, its links with others and its public page."
+  },
   "uxWorkspaceCommunity": "Community & invitations",
   "@uxWorkspaceCommunity": {
     "description": "Shown as the title in workspace settings parameters (workspace)."

@@ -102731,6 +102731,12 @@ abstract class AppLocalizations {
   /// **'Appearance & wording'**
   String get uxWorkspaceAppearance;
 
+  /// Title of the first section of the workspace settings: the kind of business, its links with others and its public page.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get uxWorkspaceBusiness;
+
   /// Shown as the title in workspace settings parameters (workspace).
   ///
   /// In en, this message translates to:

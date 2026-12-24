@@ -1,10 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3072 — the workspace configuration is ONE form with ONE Save: it asks
-// before it is left with edits that were never saved (and only then), and
-// its section index shows the section the reader is in.
-import 'dart:async';
-
+// before it is left with edits that were never saved, and only then. A step
+// from a section back to the list of the sections is no leaving.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -15,25 +13,31 @@ import '../../helpers/workspace_settings_groups.dart';
 const _save = Key('workspaceSettingsSave');
 const _dialog = ValueKey('unsaved-changes-dialog');
 
+/// Lets a section change, a dialog or a page move finish: fixed frames, as none of them runs longer.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 4; i++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
+
+/// Leaves the page as the system's back does: from a section to the list, from the list out of the page.
 Future<void> _back(WidgetTester tester) async {
-  unawaited(Navigator.of(tester.element(find.byKey(_save))).maybePop());
-  await tester.pumpAndSettle();
+  if (find.byKey(const ValueKey('workspace-section-back')).evaluate().isNotEmpty) {
+    await tester.binding.handlePopRoute();
+    await _settle(tester);
+  }
+  await tester.binding.handlePopRoute();
+  await _settle(tester);
 }
 
 Future<void> _typeInGroup(WidgetTester tester) async {
   await toggleWorkspaceSettingsGroup(tester, 'community');
   final field = find.byKey(const Key('workspaceSettingsWhatsappGroup'));
   await tester.ensureVisible(field);
-  await tester.pumpAndSettle();
+  await _settle(tester);
   await tester.enterText(field, 'https://chat.whatsapp.com/abc');
   await tester.pump();
 }
-
-bool _selected(WidgetTester tester, String id) => tester
-    .widget<TextButton>(find.byKey(ValueKey('workspace-section-$id')))
-    .style!
-    .backgroundColor !=
-    null;
 
 void main() {
   testWidgets('a clean configuration leaves without a question', (tester) async {
@@ -50,11 +54,12 @@ void main() {
     await _back(tester);
     expect(find.byKey(_dialog), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
-    await tester.pumpAndSettle();
+    await _settle(tester);
+    await openWorkspaceSettingsGroups(tester, ids: const ['community']);
     expect(find.text('https://chat.whatsapp.com/abc'), findsOneWidget);
     await _back(tester);
     await tester.tap(find.byKey(const ValueKey('unsaved-changes-discard')));
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(find.byKey(_save), findsNothing);
   });
 
@@ -62,23 +67,30 @@ void main() {
     await pumpWorkspaceSettings(tester, expand: false);
     await _typeInGroup(tester);
     await tester.tap(find.byKey(_save));
-    await tester.pumpAndSettle();
+    await _settle(tester);
     await _back(tester);
     expect(find.byKey(_dialog), findsNothing);
     expect(find.byKey(_save), findsNothing);
   });
 
-  testWidgets('the section index marks the section in view as the form '
-      'scrolls', (tester) async {
+  testWidgets('from a section Back leads to the list, asks nothing and keeps '
+      'what was typed; the list asks', (tester) async {
     await pumpWorkspaceSettings(tester,
-        expand: false, size: const Size(800, 600));
-    expect(_selected(tester, 'general'), isTrue);
-    expect(_selected(tester, 'danger'), isFalse);
-
-    await tester.drag(
-        find.byType(SingleChildScrollView).first, const Offset(0, -4000));
-    await tester.pumpAndSettle();
-    expect(_selected(tester, 'danger'), isTrue);
-    expect(_selected(tester, 'general'), isFalse);
+        expand: false, size: const Size(390, 900));
+    await _typeInGroup(tester);
+    await tester.binding.handlePopRoute();
+    await _settle(tester);
+    expect(find.byKey(_dialog), findsNothing);
+    expect(find.byKey(const ValueKey('workspace-sections')), findsOneWidget);
+    expect(find.byKey(_save), findsOneWidget,
+        reason: 'something is unsaved, so Save is there on the list too');
+    await tester.tap(find.byKey(const ValueKey('workspace-section-community')));
+    await _settle(tester);
+    expect(find.text('https://chat.whatsapp.com/abc'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('workspace-section-back')));
+    await _settle(tester);
+    await tester.binding.handlePopRoute();
+    await _settle(tester);
+    expect(find.byKey(_dialog), findsOneWidget);
   });
 }

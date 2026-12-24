@@ -46,6 +46,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Workspace'));
     await tester.pumpAndSettle();
+    await _tap(tester, 'workspace-section-business');
     await _tap(tester, 'workspace-settings-organisation');
     await _tap(tester, 'organisation-add-house');
 

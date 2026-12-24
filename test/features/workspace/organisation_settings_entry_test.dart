@@ -16,6 +16,7 @@ void main() {
         'entry is ${on ? 'offered' : 'gone'}', (tester) async {
       await pumpWorkspaceSettings(
         tester,
+        section: 'business',
         repository: FakeWorkspaceRepository.withWorkspace(
           featureFlags: {'organisation': on},
         ),

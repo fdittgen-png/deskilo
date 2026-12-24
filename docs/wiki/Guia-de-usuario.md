@@ -5132,7 +5132,7 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 **Pasos**
 
-1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
+1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), sección **Negocio**.
 2. Toque **¿Qué tipo de negocio es?**, elija un tipo y, si el negocio es varias cosas, marque otros tipos debajo (opcional).
 3. Lea las listas **Se activa** y **Se desactiva**, desmarque lo que no quiera y pulse **Usar esto**.
 
@@ -5156,14 +5156,14 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 **Público:** Propietario · Administrador/a con el permiso
 
-Usted quiere que el espacio sepa dónde está establecido. **Espacio** se abre en **Datos generales**.
+Usted quiere que el espacio sepa dónde está establecido. **Espacio** muestra la lista de sus secciones: en un ordenador, la lista queda junto a la sección que está leyendo; en un teléfono, primero viene la lista y una sección se abre en su lugar.
 
 <p><img src="images/user-workspace-settings--country.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
-2. En **Datos generales**, elija el **País**.
+1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sección **Datos generales**.
+2. Elija el **País**.
 3. Toque **Guardar** al pie.
 
 **Conviene saber**
@@ -5185,7 +5185,7 @@ Usted quiere que los precios y los días se cuenten como los cuenta su espacio.
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), bajo **Datos generales**, elija la **Moneda**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), bajo **Datos generales**, elija la **Moneda**.
 2. Busque la **Zona horaria** y elíjala.
 3. Toque **Guardar**.
 
@@ -5207,7 +5207,7 @@ Usted quiere que las invitaciones y los documentos hablen el idioma de su comuni
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), bajo **Datos generales**, abra **Idioma del espacio**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), bajo **Datos generales**, abra **Idioma del espacio**.
 2. Elija un idioma, o **Idioma de la app del remitente**.
 3. Toque **Guardar**.
 
@@ -5229,7 +5229,7 @@ Usted quiere que sus facturas y cartas se impriman en el papel que usa su país.
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), bajo **Datos generales**, abra **Papel de los documentos**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), bajo **Datos generales**, abra **Papel de los documentos**.
 2. Mantenga el papel habitual de su país, o elija otro que este permita.
 3. Toque **Guardar**.
 
@@ -5253,7 +5253,7 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Datos maestros**, o elija **Datos maestros** en **Configurar el espacio** del menú.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), abra **Datos maestros**, o elija **Datos maestros** en **Configurar el espacio** del menú.
 2. Escriba en **Buscar** para dejar solo las tarjetas cuyo nombre coincide.
 3. Pulse una tarjeta y edite sus registros en la pantalla que abre.
 
@@ -6068,7 +6068,7 @@ Su negocio tiene sedes en el extranjero, en otro país o en otra moneda. Cada un
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Organización**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), en **Negocio**, abra **Organización**.
 2. Si el negocio aún no está en ninguna organización, toque **Hacer de este negocio la sede de una organización** y dele un nombre.
 3. Toque **Añadir uno de mis negocios** para hacer de otro negocio del que es propietario una casa de la organización.
 4. Toque **Sacar de la organización** junto a una casa para que vuelva a ser un negocio independiente.
@@ -6123,7 +6123,7 @@ Usted quiere su dirección postal en el papel que envía el espacio.
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), bajo **Datos generales**, rellene **Dirección del espacio**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), bajo **Datos generales**, rellene **Dirección del espacio**.
 2. Toque **Guardar**.
 
 **Conviene saber**
@@ -6144,7 +6144,7 @@ Usted quiere que los miembros encuentren el grupo de WhatsApp de su comunidad.
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Comunidad e invitaciones**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community), abra **Comunidad e invitaciones**.
 2. Pegue el enlace de invitación del grupo en **Enlace del grupo de WhatsApp**.
 3. Toque **Guardar**.
 
@@ -6166,7 +6166,7 @@ Usted quiere que las invitaciones suenen como usted, en cada idioma que use.
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Comunidad e invitaciones**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community), abra **Comunidad e invitaciones**.
 2. En **Idioma del mensaje**, elija el idioma del texto que está editando.
 3. Escriba el texto. Toque una etiqueta como {firstName} o {inviteLink} para insertarla donde está el cursor.
 4. Toque **Guardar**.
@@ -6190,7 +6190,7 @@ Usted quiere que todos los que se unan empiecen con la misma suscripción y la m
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Nuevos miembros**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=membership), abra **Nuevos miembros**.
 2. Fije el porcentaje de **Suscripción** con los botones de menos y más.
 3. Elija **Bloqueado al agotarse**, **Pago por uso** o **Debe comprar un paquete**.
 4. Toque **Guardar**.
@@ -6237,7 +6237,7 @@ Usted quiere que la app use sus palabras: otro nombre para un asiento, para un e
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Apariencia y textos** y toque **Vocabulario**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), abra **Apariencia y textos** y toque **Vocabulario**.
 2. Encuentre una palabra con **Buscar una palabra**, o toque **Solo modificados** para ver lo que ha renombrado.
 3. Toque el lápiz que hay a su lado y escriba su palabra, para cada idioma.
 
@@ -6261,7 +6261,7 @@ Usted quiere que la app vista su color. Elija uno y la app deriva de él sus tem
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Apariencia y textos** y toque **Colores**. La fila está ahí mientras **Colores del espacio** esté activada en las funciones.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), abra **Apariencia y textos** y toque **Colores**. La fila está ahí mientras **Colores del espacio** esté activada en las funciones.
 2. Toque uno de los colores, o escriba un código como #0F766E en **Color**.
 3. Compruebe **Cómo se ve**, en **Claro** y **Oscuro**.
 4. Toque **Guardar**. **Colores del producto** quita los suyos.
@@ -6329,7 +6329,7 @@ Usted dibujó el plano sobre una fotografía y quiere que la sala se transparent
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), abra **Apariencia y textos**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), abra **Apariencia y textos**.
 2. Arrastre el control deslizante de **Transparencia de mesas**. El valor se muestra como *Opacidad*.
 3. Toque **Guardar**.
 
@@ -6353,7 +6353,7 @@ Seleccione **Equipamiento** y **Accesibilidad** solo para datos que pueda confir
 
 **Pasos**
 
-1. Abra [Página pública del espacio](https://fdittgen-png.github.io/deskilo/#/settings/public-page), o tóquela en la parte superior de **Espacio**.
+1. Abra [Página pública del espacio](https://fdittgen-png.github.io/deskilo/#/settings/public-page), o tóquela en **Espacio**, en **Negocio**.
 2. Active **Visible en el directorio público**.
 3. Elija el tipo de anfitrión y complete **Descripción**, **Dirección pública**, **Correo público**, **Teléfono público** y **Sitio web**.
 4. Toque **Guardar y ver la vista externa**.
@@ -6616,7 +6616,7 @@ Usted quiere un archivo con el plano y los ajustes, para guardarlo como copia de
 
 **Pasos**
 
-1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings) y vaya a **Plantillas y datos**.
+1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools) y vaya a **Plantillas y datos**.
 2. Toque **Exportar el espacio (XML)**.
 
 **Conviene saber**
@@ -6636,7 +6636,7 @@ Usted quiere aplicar a un espacio un archivo exportado.
 
 **Pasos**
 
-1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), bajo **Plantillas y datos**, toque **Importar el espacio (XML)**.
+1. En [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools), bajo **Plantillas y datos**, toque **Importar el espacio (XML)**.
 2. Elija el archivo y lea la vista previa: plantas, oficinas, mesas, asientos y configuración.
 3. Toque **Sustituir e importar**.
 
@@ -7215,7 +7215,7 @@ Quiere elegir cuándo salen las dos facturas automáticas: la suscripción antes
 
 **Pasos**
 
-1. Abra [Espacio de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings) y el grupo **Pagos y facturación**.
+1. Abra [Espacio de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) y el grupo **Pagos y facturación**.
 2. Pulse **Calendario de facturación**.
 3. Bajo **Suscripción, por adelantado**, active o desactive **Emitir automáticamente** y elija **Días antes de que empiece el mes**. La línea de debajo le indica la fecha resultante.
 4. Bajo **El mes recién terminado**, active o desactive **Emitir automáticamente**. Active **También cuando no hay nada que pagar** para enviar un documento a cero.
@@ -7490,7 +7490,7 @@ Quiere que sus facturas le nombren correctamente: quién es, cómo está registr
 
 **Pasos**
 
-1. Abra [Espacio de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+1. Abra [Espacio de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Trabaje de arriba abajo: primero el régimen de IVA, después los identificadores, la dirección y las **Menciones de facturación**.
 3. Pulse **Guardar**: el botón sigue visible bajo la página y se ofrece en cuanto algo cambia. En una ventana ancha, el nombre de cada sección está junto a sus campos.
 

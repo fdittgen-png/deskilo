@@ -66281,6 +66281,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uxWorkspaceAppearance => 'Appearance & wording';
 
   @override
+  String get uxWorkspaceBusiness => 'Business';
+
+  @override
   String get uxWorkspaceCommunity => 'Community & invitations';
 
   @override
