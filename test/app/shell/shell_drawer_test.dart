@@ -269,14 +269,16 @@ void main() {
         ..assignments['role-d'] = ['member-1'];
       await _pump(tester, web: true, workspace: workspace, roles: roles);
       await tester.tap(find.byTooltip('Open navigation menu'));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
       // A group without an entry draws nothing, its heading included.
       expect(find.descendant(of: menuGroup('reporting'), matching: find.byType(Text)),
           offered ? findsWidgets : findsNothing);
       if (!offered) return;
       await _reveal(tester, 'drawer-reports-templates');
       await tester.tap(find.byKey(const ValueKey('drawer-reports-templates')));
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
       expect(find.byKey(const ValueKey('reports-templates')), findsOneWidget);
     });
   }
