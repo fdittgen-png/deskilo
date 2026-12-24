@@ -206,7 +206,7 @@ select ok(pg_temp.read(4, 'session_desk_customers_v1')::jsonb -> 'customers' @> 
 select is(pg_temp.teachers(4), 'Ana,Ben*,Cleo', 'the desk reads every teacher and who did not agree to be shown');
 select is(pg_temp.teachers(5), 'Ana,Cleo', 'a member reads only those who agreed');
 
--- ── who leads a class (1336): Ana leads the last one, Ben teaches it too, Cleo organises it ──
+-- ── who leads a class (1337): Ana leads the last one, Ben teaches it too, Cleo organises it ──
 insert into public.session_leaders (workspace_id, session_id, practitioner_id, role, position)
 select pg_temp.u(101), pg_temp.u(705), pg_temp.u(l.who), l.role, l.place
   from (values (502, 'teacher', 1), (503, 'organiser', 2)) l(who, role, place);

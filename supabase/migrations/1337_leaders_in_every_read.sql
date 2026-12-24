@@ -140,4 +140,4 @@ $function$;
 revoke execute on function public.my_sessions_page_v1(timestamptz, timestamptz, uuid, text, timestamptz, uuid) from public, anon;
 revoke execute on function public.session_book_for_client_options_v2(uuid) from public, anon;
 
-select public.set_deskilo_schema_version(1336);
+select public.set_deskilo_schema_version(1337);
