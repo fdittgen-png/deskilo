@@ -79,18 +79,20 @@ export function verdictOf({ expectedToFail, failsAt }, failure) {
 
 /**
  * The end of a journey as it is printed and kept: verdictOf its first failure, the step with what was expected and
- * seen, and what the measures of its forms add (sizesVerdict): a fault of size that no open issue names turns it red
- * as well, however far the journey came.
+ * seen, and what the measures of its forms (sizesVerdict) and the cost of its tasks (turnsVerdict) add: a fault of size
+ * that no open issue names turns it red as well, however far the journey came, and so does a task that costs more or
+ * less than written.
  */
-export function endOf(journey, failures, sizes, forms) {
+export function endOf(journey, failures, sizes, forms, turns = { tasks: [], faults: [] }) {
   const verdict = verdictOf(journey, failures[0] ?? null);
-  const wrong = sizes.faults.length + sizes.over.length;
+  const wrong = [[sizes.faults.length + sizes.over.length, ' of size'], [turns.faults.length, ' of the cost of a task']]
+    .filter(([count]) => count).map(([count, what]) => count + what);
   const { step = '', expected = '', seen = '' } = failures[0] ?? {};
   return {
     ...verdict,
-    ...(wrong ? { red: true, word: 'FAIL', note: [verdict.note, wrong + ' of size'].filter(Boolean).join('; ') } : {}),
-    // red for its steps, whatever the sizes say: the table tells the two apart
-    stepsRed: verdict.red, issue: journey.expectedToFail ?? null, step, expected, seen, sizes, forms,
+    ...(wrong.length ? { red: true, word: 'FAIL', note: [verdict.note, ...wrong].filter(Boolean).join('; ') } : {}),
+    // red for its steps, whatever the sizes and the costs say: the table tells them apart
+    stepsRed: verdict.red, issue: journey.expectedToFail ?? null, step, expected, seen, sizes, forms, turns,
     later: failures.slice(1).map((f) => f.text),
   };
 }
