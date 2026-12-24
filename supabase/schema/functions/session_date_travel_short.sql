@@ -11,7 +11,7 @@ AS $function$
       from (select * from public.session_date_placed(e, (select t from public.session_timetable_exceptions t
                                                           where t.entry_id = e.id and t.recurrence_date = p_day), p_day)
             except select * from public.session_date_placed(e, p_before, p_day)) n
-      join public.session_practitioners p on p.id = n.practitioner_id and p.travel_minutes > 0
-     where not isempty(public.session_practitioner_elsewhere(e.workspace_id, p.id,
-             tstzrange(lower(n.span) - make_interval(mins => p.travel_minutes), upper(n.span) + make_interval(mins => p.travel_minutes), '[)'))))
+      join public.session_practitioner_travel w on w.practitioner_id = n.practitioner_id
+     where not isempty(public.session_practitioner_elsewhere(e.workspace_id, w.practitioner_id,
+             tstzrange(lower(n.span) - make_interval(mins => w.minutes), upper(n.span) + make_interval(mins => w.minutes), '[)'))))
 $function$

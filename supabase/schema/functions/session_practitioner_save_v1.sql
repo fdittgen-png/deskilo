@@ -23,14 +23,12 @@ begin
     raise exception 'the engagements are a list' using errcode = 'DKO01', detail = 'engagements_shape';
   end if;
   if p_id is null then
-    insert into public.session_practitioners (workspace_id, display_name, public_lines, travel_minutes)
-    values (p_workspace_id, btrim(p_display_name), btrim(coalesce(p_public_lines, '')), coalesce(p_travel_minutes, 0))
+    insert into public.session_practitioners (workspace_id, display_name, public_lines)
+    values (p_workspace_id, btrim(p_display_name), btrim(coalesce(p_public_lines, '')))
     returning id into v_id;
   else
     update public.session_practitioners
-       set display_name = btrim(p_display_name), public_lines = btrim(coalesce(p_public_lines, '')),
-           -- an app that does not know the minutes sends none and leaves them
-           travel_minutes = coalesce(p_travel_minutes, travel_minutes)
+       set display_name = btrim(p_display_name), public_lines = btrim(coalesce(p_public_lines, ''))
      where id = p_id and workspace_id = p_workspace_id
        and (p_expected_revision is null or revision = p_expected_revision)
     returning id into v_id;
@@ -42,6 +40,15 @@ begin
     if v_id is null then
       raise exception 'not a practitioner of this business' using errcode = 'DKO01', detail = 'practitioner_unknown';
     end if;
+  end if;
+  -- an app that does not know the minutes sends none and leaves them; no minutes is no row. The practitioner's own row is
+  -- written above in every case, so its revision moves on for a change of the minutes alone too
+  if p_travel_minutes = 0 then
+    delete from public.session_practitioner_travel where workspace_id = p_workspace_id and practitioner_id = v_id;
+  elsif p_travel_minutes is not null then
+    insert into public.session_practitioner_travel (practitioner_id, workspace_id, minutes)
+    values (v_id, p_workspace_id, p_travel_minutes)
+    on conflict (practitioner_id) do update set minutes = excluded.minutes;
   end if;
   -- the services and the week are written whole: what the sheet holds is what the practitioner keeps
   delete from public.session_practitioner_services where workspace_id = p_workspace_id and practitioner_id = v_id;

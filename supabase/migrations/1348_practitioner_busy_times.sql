@@ -12,7 +12,8 @@
 --     practitioner_busy_times answers them for a day. Nothing is stored: a part switched off is empty at the next question.
 --   * session_practitioner_away answers them beside the absences, so the times offered and the refusal of a date follow.
 --     session_practitioner_absent is the part about absences alone.
---   * "travel_minutes" of a practitioner: a shorter way to a time taken elsewhere is said to the planner (DKO02, travel_short),
+--   * The minutes a practitioner needs between two places are a row of session_practitioner_travel, read by whoever manages the
+--     services; session_practitioner_save_v1 writes it. A shorter way to a time taken elsewhere is said to the planner (DKO02, travel_short),
 --     who may send the change again with "travel_reason". No customer is refused for it and no time is hidden.
 
 -- ── the part of "Who sees me" ─────────────────────────────────────────────────────────────────────────
@@ -179,9 +180,23 @@ end;
 $function$;
 
 -- ── the way between two places ────────────────────────────────────────────────────────────────────────
--- audience: all row readers -- a planning figure of the business, which names no other place
-alter table public.session_practitioners add column travel_minutes integer not null default 0
-  constraint session_practitioners_travel_minutes check (travel_minutes between 0 and 240);
+-- The minutes a practitioner needs between two places: a row of their own, read by whoever manages the services. No row
+-- means no minutes.
+create table public.session_practitioner_travel (
+  practitioner_id uuid primary key,
+  workspace_id uuid not null references public.workspaces (id) on delete cascade,
+  minutes integer not null constraint session_practitioner_travel_minutes check (minutes between 1 and 240),
+  foreign key (workspace_id, practitioner_id) references public.session_practitioners (workspace_id, id) on delete cascade
+);
+select public.ensure_system_columns('session_practitioner_travel');
+create trigger session_practitioner_travel_rules before insert or update or delete on public.session_practitioner_travel
+  for each row execute function public.session_model_rules();
+select public.ensure_table_guards('public.session_practitioner_travel', array['manageServices'], array['manageServices']);
+
+-- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
+insert into public.export_tables (table_name, required_permission) values
+('session_practitioner_travel', 'manageServices');
+-- END EXPORT TABLE ROWS
 
 -- Whether somebody a change put onto a date has less than their minutes to a time taken elsewhere, before it or after it.
 create function public.session_date_travel_short(e public.session_timetable_entries, p_before public.session_timetable_exceptions, p_day date)
@@ -191,9 +206,9 @@ returns boolean language sql stable security definer set search_path = public as
       from (select * from public.session_date_placed(e, (select t from public.session_timetable_exceptions t
                                                           where t.entry_id = e.id and t.recurrence_date = p_day), p_day)
             except select * from public.session_date_placed(e, p_before, p_day)) n
-      join public.session_practitioners p on p.id = n.practitioner_id and p.travel_minutes > 0
-     where not isempty(public.session_practitioner_elsewhere(e.workspace_id, p.id,
-             tstzrange(lower(n.span) - make_interval(mins => p.travel_minutes), upper(n.span) + make_interval(mins => p.travel_minutes), '[)'))))
+      join public.session_practitioner_travel w on w.practitioner_id = n.practitioner_id
+     where not isempty(public.session_practitioner_elsewhere(e.workspace_id, w.practitioner_id,
+             tstzrange(lower(n.span) - make_interval(mins => w.minutes), upper(n.span) + make_interval(mins => w.minutes), '[)'))))
 $fn$;
 revoke execute on function public.session_date_travel_short(public.session_timetable_entries, public.session_timetable_exceptions, date)
   from public, anon, authenticated;
@@ -306,7 +321,7 @@ $function$;
 
 -- The practitioner is saved with the minutes; the other lines are as they were.
 drop function if exists public.session_practitioner_save_v1(uuid, uuid, text, text, uuid[], jsonb, int, jsonb);
--- restates 1260: 5 of 94 lines change
+-- restates 1260: 9 of 101 lines change
 CREATE OR REPLACE FUNCTION public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer DEFAULT NULL::integer, p_engagements jsonb DEFAULT NULL::jsonb, p_travel_minutes integer DEFAULT NULL::integer)
  RETURNS uuid
  LANGUAGE plpgsql
@@ -330,14 +345,12 @@ begin
     raise exception 'the engagements are a list' using errcode = 'DKO01', detail = 'engagements_shape';
   end if;
   if p_id is null then
-    insert into public.session_practitioners (workspace_id, display_name, public_lines, travel_minutes)
-    values (p_workspace_id, btrim(p_display_name), btrim(coalesce(p_public_lines, '')), coalesce(p_travel_minutes, 0))
+    insert into public.session_practitioners (workspace_id, display_name, public_lines)
+    values (p_workspace_id, btrim(p_display_name), btrim(coalesce(p_public_lines, '')))
     returning id into v_id;
   else
     update public.session_practitioners
-       set display_name = btrim(p_display_name), public_lines = btrim(coalesce(p_public_lines, '')),
-           -- an app that does not know the minutes sends none and leaves them
-           travel_minutes = coalesce(p_travel_minutes, travel_minutes)
+       set display_name = btrim(p_display_name), public_lines = btrim(coalesce(p_public_lines, ''))
      where id = p_id and workspace_id = p_workspace_id
        and (p_expected_revision is null or revision = p_expected_revision)
     returning id into v_id;
@@ -349,6 +362,15 @@ begin
     if v_id is null then
       raise exception 'not a practitioner of this business' using errcode = 'DKO01', detail = 'practitioner_unknown';
     end if;
+  end if;
+  -- an app that does not know the minutes sends none and leaves them; no minutes is no row. The practitioner's own row is
+  -- written above in every case, so its revision moves on for a change of the minutes alone too
+  if p_travel_minutes = 0 then
+    delete from public.session_practitioner_travel where workspace_id = p_workspace_id and practitioner_id = v_id;
+  elsif p_travel_minutes is not null then
+    insert into public.session_practitioner_travel (practitioner_id, workspace_id, minutes)
+    values (v_id, p_workspace_id, p_travel_minutes)
+    on conflict (practitioner_id) do update set minutes = excluded.minutes;
   end if;
   -- the services and the week are written whole: what the sheet holds is what the practitioner keeps
   delete from public.session_practitioner_services where workspace_id = p_workspace_id and practitioner_id = v_id;

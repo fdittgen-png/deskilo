@@ -6,7 +6,7 @@
 --     absence; what lists the classes of an absence stays with the absence.
 --   * A way between two places that is too short is said to the planner, who goes on with a reason. Rolled back.
 begin;
-select plan(84);
+select plan(94);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00051710' || lpad(n::text, 4, '0'))::uuid;
@@ -275,15 +275,40 @@ select is(pg_temp.short(pg_temp.publish('second')), 'ERR DKO02 practitioner_away
 select is(split_part(pg_temp.publish('second'), '|', 3), 'item:1 ' || pg_temp.d('monday')::text, 'it names the change and the day it was moved to, as for an absence');
 
 -- ── the way between two places ─────────────────────────────────────────────────────────────────────────────────────
-select is((select travel_minutes from public.session_practitioners where id = pg_temp.u(501)), 0, 'no minutes are needed unless said');
+-- the minutes as person n reads them
+create function pg_temp.minutes(n int) returns text language sql as $f$
+  select pg_temp.run_as(n, format('select string_agg(minutes::text, '','') from public.session_practitioner_travel where practitioner_id = %L', pg_temp.u(501)))
+$f$;
+create function pg_temp.revision() returns int language sql as $f$ select revision from public.session_practitioners where id = pg_temp.u(501) $f$;
+select is(pg_temp.minutes(1), 'null', 'no minutes are needed unless said: there is no row');
 select is(pg_temp.change(pg_temp.d('monday') + 21, pg_temp.moved(pg_temp.d('monday'), '11:00')), 'true', 'without them a class may begin as another ends');
 create function pg_temp.save(p_more text) returns text language sql as $f$
   select pg_temp.run_as(1, format('select (public.session_practitioner_save_v1(%L, %L, ''Dalia'', '''', array[%L, %L]::uuid[], %L::jsonb%s) is not null)::text', pg_temp.u(101), pg_temp.u(501),
     pg_temp.u(301), pg_temp.u(302), (select jsonb_agg(jsonb_build_object('weekday', d, 'starts', '08:00', 'ends', '19:00')) from generate_series(1, 7) d), p_more))
 $f$;
-select is(pg_temp.save(', p_travel_minutes => 45'), 'true', 'the planner says 45 minutes');
+do $$ begin perform set_config('t.revision', pg_temp.revision()::text, true); end $$;
+select is(pg_temp.save(format(', p_travel_minutes => 45, p_expected_revision => %s', current_setting('t.revision'))), 'true', 'the planner says 45 minutes');
+select ok(pg_temp.revision() > current_setting('t.revision')::int, 'a change of the minutes alone moves the practitioner''s revision on');
+select is(pg_temp.short(pg_temp.save(format(', p_travel_minutes => 30, p_expected_revision => %s', current_setting('t.revision')))), 'ERR DKO05 practitioner_changed',
+          'and one written over an older reading is refused');
 select is(pg_temp.save(''), 'true', 'an app that does not know the setting saves the practitioner');
-select is((select travel_minutes from public.session_practitioners where id = pg_temp.u(501)), 45, 'and leaves it as it was');
+select is(pg_temp.minutes(1), '45', 'and leaves it as it was, for whoever manages the services to read');
+select is(pg_temp.minutes(2), 'null', 'a member without that right reads no row');
+select is(pg_temp.run_as(2, format('with w as (update public.session_practitioner_travel set minutes = 5 where practitioner_id = %L returning 1) select count(*)::text from w', pg_temp.u(501))), '0',
+          'and changes none');
+select is(pg_temp.short(pg_temp.run_as(2, format('insert into public.session_practitioner_travel (practitioner_id, workspace_id, minutes) values (%L, %L, 5) returning 1', pg_temp.u(503), pg_temp.u(101)))), 'ERR 42501',
+          'and adds none');
+-- the export of the business, as a person who may export: with the table only where they may read it
+do $$ begin update public.workspaces set role_permissions = '{"member": ["makeReservations", "viewRoster", "exportData"]}' where id = pg_temp.u(101); end $$;
+create function pg_temp.exports(n int) returns text language sql as $f$
+  select pg_temp.run_as(n, format('select count(*) || '' '' || count(*) filter (where e ->> ''table'' = ''session_practitioner_travel'') from jsonb_array_elements(public.export_workspace_records(%L)) e', pg_temp.u(101)))
+$f$;
+select matches(pg_temp.exports(1), '^[1-9][0-9]* 1$', 'the export carries the table for whoever manages the services');
+select matches(pg_temp.exports(2), '^[1-9][0-9]* 0$', 'and leaves it out for who may export and does not manage them');
+do $$ begin update public.workspaces set role_permissions = '{"member": ["makeReservations", "viewRoster"]}' where id = pg_temp.u(101); end $$;
+select is(pg_temp.save(', p_travel_minutes => 0'), 'true', 'no minutes any more');
+select is((select count(*)::int from public.session_practitioner_travel), 0, 'leaves no row');
+select is(pg_temp.short(pg_temp.save(', p_travel_minutes => -1')) like 'ERR 23514%', true, 'less than none is refused');
 select is(pg_temp.short(pg_temp.save(', p_travel_minutes => 241')) like 'ERR 23514%', true, 'more than 240 are refused');
 select is(pg_temp.save(', p_travel_minutes => 240'), 'true', '240 are not');
 select is(pg_temp.save(', p_travel_minutes => 45'), 'true', '45 again');

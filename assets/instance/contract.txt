@@ -3572,10 +3572,15 @@ constraint session_practitioner_services.session_practitioner_services_workspace
 constraint session_practitioner_services.session_practitioner_services_workspace_id_service_id_fkey FOREIGN KEY (workspace_id, service_id) REFERENCES services(workspace_id, id) ON DELETE CASCADE
 constraint session_practitioner_services.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_practitioner_services.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_practitioner_travel.session_practitioner_travel_minutes CHECK (((minutes >= 1) AND (minutes <= 240)))
+constraint session_practitioner_travel.session_practitioner_travel_pkey PRIMARY KEY (practitioner_id)
+constraint session_practitioner_travel.session_practitioner_travel_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_practitioner_travel.session_practitioner_travel_workspace_id_practitioner_id_fkey FOREIGN KEY (workspace_id, practitioner_id) REFERENCES session_practitioners(workspace_id, id) ON DELETE CASCADE
+constraint session_practitioner_travel.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_practitioner_travel.system_company_present CHECK ((company_id IS NOT NULL))
 constraint session_practitioners.session_practitioners_display_name_check CHECK (((char_length(btrim(display_name)) >= 1) AND (char_length(btrim(display_name)) <= 80)))
 constraint session_practitioners.session_practitioners_pkey PRIMARY KEY (id)
 constraint session_practitioners.session_practitioners_public_lines_check CHECK ((char_length(public_lines) <= 500))
-constraint session_practitioners.session_practitioners_travel_minutes CHECK (((travel_minutes >= 0) AND (travel_minutes <= 240)))
 constraint session_practitioners.session_practitioners_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint session_practitioners.session_practitioners_workspace_id_id_key UNIQUE (workspace_id, id)
 constraint session_practitioners.session_practitioners_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE SET NULL (member_id)
@@ -6800,7 +6805,7 @@ routine public.session_course_series_save(p_workspace_id uuid, p_service_id uuid
 routine public.session_courses_v1(p_workspace_id uuid, p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:af8e6bbcecfa
 routine public.session_date_placed(e session_timetable_entries, x session_timetable_exceptions, p_day date) -> TABLE(practitioner_id uuid, span tstzrange) | function | definer | stable | exec:service_role | body:f20991ab8f8f
 routine public.session_date_present(e session_timetable_entries, p_before session_timetable_exceptions, p_day date) -> void | function | definer | stable | exec:service_role | body:64b2621e8e5d
-routine public.session_date_travel_short(e session_timetable_entries, p_before session_timetable_exceptions, p_day date) -> boolean | function | definer | stable | exec:service_role | body:0429212b73ed
+routine public.session_date_travel_short(e session_timetable_entries, p_before session_timetable_exceptions, p_day date) -> boolean | function | definer | stable | exec:service_role | body:4026fc282206
 routine public.session_deposit_compensation_issue(p_deposit session_deposits, p_actor members, p_amount bigint) -> uuid | function | definer | volatile | exec:service_role | body:e837fe304757
 routine public.session_deposit_conclude(p_deposit uuid, p_kept boolean) -> text | function | definer | volatile | exec:service_role | body:8fd9e1efa092
 routine public.session_deposit_holds_tick() -> jsonb | function | definer | volatile | exec:service_role | body:ed48488796a2
@@ -6963,7 +6968,7 @@ routine public.session_practitioner_engagements_v1(p_workspace_id uuid, p_practi
 routine public.session_practitioner_notice(p_s sessions, p_booking_id uuid, p_kind text, p_occasion text) -> void | function | definer | volatile | exec:service_role | body:63a3192c85cc
 routine public.session_practitioner_open(p_workspace_id uuid, p_practitioner_id uuid, p_day date, p_less_away boolean) -> tstzmultirange | function | definer | stable | exec:service_role | body:5cf9601c8b0a
 routine public.session_practitioner_opened_by(p_workspace_id uuid, p_practitioner_id uuid) -> uuid | function | definer | stable | exec:service_role | body:b5e12034a8c3
-routine public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer, p_engagements jsonb, p_travel_minutes integer) -> uuid | function | invoker | volatile | exec:authenticated,service_role | body:cf0aef2e21c8
+routine public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer, p_engagements jsonb, p_travel_minutes integer) -> uuid | function | invoker | volatile | exec:authenticated,service_role | body:6a81bb0492c7
 routine public.session_practitioner_services_rule() -> trigger | function | invoker | volatile | exec:service_role | body:42b44f7bfe89
 routine public.session_practitioner_taken(p_workspace_id uuid, p_practitioner_id uuid, p_span tstzrange, p_except uuid) -> boolean | function | definer | stable | exec:service_role | body:9f353d153330
 routine public.session_practitioner_works(p_workspace_id uuid, p_practitioner_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> boolean | function | definer | stable | exec:service_role | body:1be1f70d7f7e
@@ -8412,6 +8417,8 @@ trigger session_practitioner_hours.zz_system_columns_stamp CREATE TRIGGER zz_sys
 trigger session_practitioner_services.session_practitioner_services_offered CREATE TRIGGER session_practitioner_services_offered BEFORE INSERT OR UPDATE ON public.session_practitioner_services FOR EACH ROW EXECUTE FUNCTION session_practitioner_services_rule()
 trigger session_practitioner_services.session_practitioner_services_rules CREATE TRIGGER session_practitioner_services_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioner_services FOR EACH ROW EXECUTE FUNCTION session_model_rules()
 trigger session_practitioner_services.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioner_services FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_practitioner_travel.session_practitioner_travel_rules CREATE TRIGGER session_practitioner_travel_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioner_travel FOR EACH ROW EXECUTE FUNCTION session_model_rules()
+trigger session_practitioner_travel.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioner_travel FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_practitioners.session_practitioners_account CREATE TRIGGER session_practitioners_account BEFORE INSERT OR UPDATE ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION session_practitioners_account()
 trigger session_practitioners.session_practitioners_consent CREATE TRIGGER session_practitioners_consent BEFORE INSERT OR UPDATE ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION session_practitioners_consent_rule()
 trigger session_practitioners.session_practitioners_first_account CREATE TRIGGER session_practitioners_first_account AFTER UPDATE OF member_id ON public.session_practitioners FOR EACH ROW WHEN (((new.member_id IS NOT NULL) AND (NOT old.had_account))) EXECUTE FUNCTION session_practitioners_first_account()
