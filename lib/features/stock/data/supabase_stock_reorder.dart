@@ -83,7 +83,13 @@ class SupabaseStockReorder implements StockReorder {
         'p_supplier_id': supplierId,
         'p_lines': [
           for (final l in lines)
-            {'item_id': l.itemId, 'variant_id': l.variantId, 'quantity': l.quantity.text},
+            {
+              'item_id': l.itemId,
+              'variant_id': l.variantId,
+              'quantity': l.quantity.text,
+              // only when one was chosen: the call stays the one an older server answers
+              'mapping_id': ?l.mappingId,
+            },
         ],
       },
     );

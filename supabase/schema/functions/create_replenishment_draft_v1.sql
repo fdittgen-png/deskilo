@@ -13,6 +13,7 @@ declare
   i int := 0;
   v_item uuid;
   v_variant uuid;
+  v_mapping uuid;
   v_m public.supplier_item_mappings;
   v_name text;
   v_unit text;
@@ -42,12 +43,16 @@ begin
     i := i + 1;
     v_item := public.stock_config_uuid(e, 'item_id', format('lines[%s].item_id', i - 1));
     v_variant := public.stock_config_uuid(e, 'variant_id', format('lines[%s].variant_id', i - 1));
+    v_mapping := public.stock_config_uuid(e, 'mapping_id', format('lines[%s].mapping_id', i - 1));
     if coalesce(e ->> 'quantity', '') !~ '^[0-9]{1,12}(\.[0-9]{1,6})?$' or (e ->> 'quantity')::numeric <= 0 then
       perform public.stock_config_refuse(format('lines[%s].quantity', i - 1), 'quantity_invalid');
     end if;
+    -- the article that was chosen, or the preferred one when none is named
     select mm.* into v_m from public.supplier_item_mappings mm
-     where mm.workspace_id = p_workspace_id and mm.supplier_id = p_supplier_id and mm.item_id = v_item
-       and mm.preferred and mm.active and (mm.variant_id is null or mm.variant_id is not distinct from v_variant)
+     where mm.workspace_id = p_workspace_id and mm.supplier_id = p_supplier_id and mm.item_id = v_item and mm.active
+       and case when v_mapping is null
+                then mm.preferred and (mm.variant_id is null or mm.variant_id is not distinct from v_variant)
+                else mm.id = v_mapping and (mm.variant_id is null or v_variant is null or mm.variant_id = v_variant) end
      order by (mm.variant_id is not null) desc limit 1;
     if v_m.id is null then
       perform public.stock_config_refuse(format('lines[%s]', i - 1), 'mapping_unknown');

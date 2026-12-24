@@ -9,6 +9,8 @@
 // Atelier du Marché's telephone order is seeded beside the space's orders (demo_space_orders.dart).
 // #4623 -- an accepted quote becomes one order (fromQuote, [quoteOf]); a confirmed order is invoiced once, its quote
 // converted ([quoteInvoiced]); its lines in force are what the Demo delivers (linesInForce).
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+
 import '../../codes/dk_code.dart';
 import '../../failure/app_failure.dart';
 import '../../time/calendar_days.dart';
@@ -18,6 +20,7 @@ import 'demo_document_handover.dart';
 import 'demo_line_prices.dart';
 import 'demo_order_delivery.dart';
 import 'demo_order_rest.dart';
+import 'demo_order_supply.dart';
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_dates.dart';
 import 'fake_customer_order_rows.dart';
@@ -179,6 +182,42 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
         final o? => _delivery(o),
         null => null,
       };
+
+  /// What the goods of an order lack, from the business's own stock; unset, the business keeps none.
+  DemoSupplyOf? supplyOf;
+
+  @override
+  Future<OrderSupply?> supply(String workspaceId, String orderId) async {
+    _check('supply');
+    if (deliveriesSeeded case final seeded?) await seeded;
+    // an order of another business is refused as the server refuses it
+    final o = _of(workspaceId).byId(orderId) ?? (throw const OrderRefusal(OrderRefusalKind.notAllowed));
+    final needs = _needsOf(o);
+    return needs.isEmpty ? null : supplyOf?.call(o.id, needs, promised: o.status != OrderStatus.draft);
+  }
+
+  /// The goods lines of [o] with what is left to deliver of each: of the draft while it was never confirmed, else of
+  /// the revision in force; none of a return and of an order that was cancelled or closed.
+  List<DemoGoodsNeed> _needsOf(DemoOrderRow o) {
+    if (o.status == OrderStatus.cancelled || o.closed != null || o.kind.type == OrderType.returnOrder) return const [];
+    final draft = o.status == OrderStatus.draft;
+    final revision = draft ? o.revisions.last : o.revisions.lastWhere((r) => r.confirmed && !r.superseded);
+    final left = {for (final l in _delivery(o)?.lines ?? const <OrderDeliveryLine>[]) l.lineId: l.left};
+    return [
+      for (final l in revision.lines)
+        // a line of a draft may still wait for its quantity
+        if (l.supply == 'goods')
+          if (ExactQuantity.tryParse(l.quantity).value case final ordered?)
+            (
+              lineId: l.lineId ?? '',
+              itemId: l.itemId,
+              variantId: l.variantId,
+              unit: l.unitCode,
+              left: !draft && _settled(o) ? ExactQuantity.zero : left[l.lineId] ?? ordered,
+              wantedOn: l.requestedOn ?? revision.requestedOn,
+            ),
+    ];
+  }
 
   @override
   Future<List<OrderBacklogLine>> backlog(String workspaceId) async {

@@ -35861,6 +35861,242 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderStatusOpen => 'Offen';
 
   @override
+  String orderSupplyAgainstEarlier(int count, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return '$price, $_temp0 früher';
+  }
+
+  @override
+  String orderSupplyAgainstLater(int count, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return '$price, $_temp0 später';
+  }
+
+  @override
+  String orderSupplyAgainstSameDay(String price) {
+    return '$price, am selben Tag';
+  }
+
+  @override
+  String get orderSupplyArrivalUnknown => 'Ankunft unbekannt';
+
+  @override
+  String orderSupplyArrives(String day) {
+    return 'Kommt am $day';
+  }
+
+  @override
+  String orderSupplyArrivesEarly(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return 'Kommt am $day, $_temp0 vor dem gewünschten Tag';
+  }
+
+  @override
+  String orderSupplyArrivesLate(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return 'Kommt am $day, $_temp0 zu spät';
+  }
+
+  @override
+  String orderSupplyArrivesOnTime(String day) {
+    return 'Kommt am $day, am gewünschten Tag';
+  }
+
+  @override
+  String orderSupplyBuys(String quantity, String total) {
+    return '$quantity für $total';
+  }
+
+  @override
+  String orderSupplyBuysUnpriced(String quantity) {
+    return '$quantity, kein Preis hinterlegt';
+  }
+
+  @override
+  String orderSupplyDraftsCreated(int count, String numbers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Bestellentwürfe $numbers erstellt. Es wurde nichts bestellt oder gesendet.',
+      one:
+          'Bestellentwurf $numbers erstellt. Es wurde nichts bestellt oder gesendet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderSupplyInDrafts(int count, String quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$quantity stehen schon in einem Bestellentwurf.',
+      one: '$quantity steht schon in einem Bestellentwurf.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderSupplyLess(String amount) {
+    return '$amount weniger';
+  }
+
+  @override
+  String orderSupplyMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Bestellentwürfe erstellen',
+      one: 'Bestellentwurf erstellen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderSupplyMore(String amount) {
+    return '$amount mehr';
+  }
+
+  @override
+  String orderSupplyNeeded(String needed, String left) {
+    return '$needed von $left fehlen noch';
+  }
+
+  @override
+  String orderSupplyNeededStock(String needed, String left, String stock) {
+    return '$needed von $left fehlen noch: $stock im Lager';
+  }
+
+  @override
+  String orderSupplyNeededStockWay(
+    int count,
+    String needed,
+    String left,
+    String stock,
+    String way,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way unterwegs',
+      one: '$way unterwegs',
+    );
+    return '$needed von $left fehlen noch: $stock im Lager, $_temp0';
+  }
+
+  @override
+  String orderSupplyNeededStockWayDay(
+    int count,
+    String needed,
+    String left,
+    String stock,
+    String way,
+    String day,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way unterwegs',
+      one: '$way unterwegs',
+    );
+    return '$needed von $left fehlen noch: $stock im Lager, $_temp0, die ersten am $day';
+  }
+
+  @override
+  String orderSupplyNeededWay(
+    int count,
+    String needed,
+    String left,
+    String way,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way unterwegs',
+      one: '$way unterwegs',
+    );
+    return '$needed von $left fehlen noch: $_temp0';
+  }
+
+  @override
+  String orderSupplyNeededWayDay(
+    int count,
+    String needed,
+    String left,
+    String way,
+    String day,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way unterwegs',
+      one: '$way unterwegs',
+    );
+    return '$needed von $left fehlen noch: $_temp0, die ersten am $day';
+  }
+
+  @override
+  String get orderSupplyNoItem =>
+      'Für diese Zeile ist noch kein Artikel gewählt, deshalb lässt sich nicht ausrechnen, was fehlt.';
+
+  @override
+  String get orderSupplyNoSupplier =>
+      'Für diesen Artikel ist kein Lieferant hinterlegt.';
+
+  @override
+  String orderSupplyNotMade(String supplier, String why) {
+    return 'Für $supplier wurde kein Bestellentwurf erstellt: $why';
+  }
+
+  @override
+  String get orderSupplyNotRead =>
+      'Was noch fehlt, konnte nicht gelesen werden.';
+
+  @override
+  String orderSupplyNoticeWith(String created, String unpriced) {
+    return '$created $unpriced.';
+  }
+
+  @override
+  String get orderSupplyOpenDraft => 'Entwurf öffnen';
+
+  @override
+  String get orderSupplyOpenItem => 'Artikel öffnen';
+
+  @override
+  String get orderSupplyOpenOrders => 'Bestellungen öffnen';
+
+  @override
+  String get orderSupplySamePrice => 'Gleicher Preis';
+
+  @override
+  String get orderSupplyTitle => 'Fehlt noch';
+
+  @override
+  String get orderSupplyUnread =>
+      'Der Bestand dieses Artikels wird in einer anderen Einheit gezählt, deshalb lässt sich nicht ausrechnen, was fehlt.';
+
+  @override
   String get orderTypeAll => 'Alle Arten';
 
   @override

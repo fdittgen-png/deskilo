@@ -208,6 +208,24 @@ list that says something wins; nothing said anywhere is allowed.
 | The backlog is one row per line of a confirmed or invoiced order with something left | `order_backlog_v1` |
 | `delivery_charges` is accepted at the same levels and used by nothing yet | `sales_policies_valid` |
 
+## What is still needed
+
+An order says per goods line what it still needs, before and after it is confirmed. Asking reserves nothing and writes
+nothing, and confirming stays possible whatever the answer.
+
+| Rule | Where |
+|---|---|
+| What is left to deliver of a line is what is there, what is on its way and what is still needed, together. Of a draft every goods line is left whole | `order_supply_v1` |
+| There is what the real places of the business hold, all of them, after the promises to other confirmed and invoiced orders. Goods at a supplier, at a customer, on the road or lost are not there | `order_supply_v1`, `stock_real_site` |
+| On its way is what is left of the purchase orders that were sent, after what the other orders still take of it where the shelf does not cover them, with the earliest day one of them names. A purchase draft brings nothing yet | `order_supply_v1`, `stock_outlook` |
+| What purchase drafts hold of the needed goods is a part of what is still needed and told beside it, shared by the lines in their order and never more than is needed. A draft line in a unit that cannot be converted adds nothing. When exactly one draft holds something of the order, the answer names it | `order_supply_v1`, `stock_outlook` |
+| Two lines of one item share what is there and on its way, in the order of the lines. Stock is counted per item, also for a line that names a variant | `order_supply_v1` |
+| The figures are in the item's stock unit. When a unit of the item cannot be converted, on the order, on another order or on a purchase order that was sent, only what is left is told, in the unit of the line | `order_supply_v1` |
+| A return order, an order that was cancelled or whose rest was closed, an order without goods and a business without stock management answer nothing | `order_supply_v1` |
+| Whoever reads orders and may see the stock, manage it or buy may ask; anyone else, and anyone who names an order of another business, is refused | `order_supply_v1` (DKN01) |
+| Whoever may buy also reads the offers for what is needed and stands in no purchase draft yet: every active article of an active supplier, with the quantity after its minimum and multiple, its price in its own currency, and the day it would arrive against the day wanted. What is unknown is told as unknown | `order_supply_offers` |
+| The purchase draft takes the article that was chosen, or the preferred one when none is named | `create_replenishment_draft_v1` (DKG11) |
+
 ## Evidence
 
 - `supabase/tests/database/872_order_status_transitions.sql`: the whole transition table.
@@ -284,3 +302,6 @@ list that says something wins; nothing said anywhere is allowed.
   method, and the Demo's invoice of an order.
 - `packages/deskilo_invoice_model/test/payment_means_test.dart`: the code of each method in both formats and every
   profile, and the document without a method byte for byte as before.
+- `supabase/tests/database/991_order_supply.sql`: what is there, on its way and needed, the offers, who may ask, and the
+  purchase draft from the article that was chosen.
+- `test/features/money/order_supply_read_test.dart`: the answer as the app reads it, and the Demo's.
