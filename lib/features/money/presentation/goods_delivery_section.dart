@@ -68,7 +68,6 @@ class GoodsDeliverySection extends ConsumerWidget {
   /// Whether the person may say who carries a delivery: the order's right.
   final bool canTrack;
 
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final goods = lines;
