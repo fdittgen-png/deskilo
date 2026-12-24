@@ -3210,7 +3210,7 @@
     {
       "name": "deskilo_list_setup_levels",
       "title": "The setup levels",
-      "description": "The levels each process can be set to (bookings, community, money, payments, tax, purchases, presentation, operations, assistant), lowest first, with the features each level adds and the level of another process it needs; the three quick starts (essentiel, standard, complet); the additions beside the levels (`additions`: each with its process, the level it needs and its features); the space's current level of each process (`current`) and the state of each addition (`current_additions`: on, off, or partial, kept as it is until switched). Read only: deskilo_preview_setup_levels says what a choice would switch on and off.",
+      "description": "The levels each process can be set to (bookings, community, money, payments, tax, purchases, presentation, operations, assistant), lowest first, with the features each level adds and the level of another process it needs; the three quick starts (essentiel, standard, complet); the additions beside the levels (`additions`: each with its process, the level it needs, a feature that stands in for that level where there is one (`or_feature`), and its features; `for_places`: only for a business that books places); the space's current level of each process (`current`) and the state of each addition (`current_additions`: on, off, or partial, kept as it is until switched). Read only: deskilo_preview_setup_levels says what a choice would switch on and off.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
