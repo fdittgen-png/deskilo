@@ -6950,6 +6950,7 @@ routine public.session_mark_attendance_v1(p_workspace_id uuid, p_request_id uuid
 routine public.session_may_act_for(p_workspace_id uuid, p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:b5bd6d131dae
 routine public.session_may_leave_open(p_workspace_id uuid, p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:5d4257883061
 routine public.session_model_rules() -> trigger | function | invoker | volatile | exec:service_role | body:9761e4831044
+routine public.session_move_booking_v1(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid, p_session_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8d8d46962742
 routine public.session_my_day_core(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_mine boolean) -> jsonb | function | definer | stable | exec:service_role | body:3cc4e70e1314
 routine public.session_my_day_v1(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_mine boolean) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6a5d89aca454
 routine public.session_next_free_times(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_after timestamp with time zone, p_n integer) -> jsonb | function | definer | stable | exec:service_role | body:4df330e9eefd
