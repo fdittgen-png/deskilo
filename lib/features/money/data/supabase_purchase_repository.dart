@@ -28,7 +28,7 @@ class SupabasePurchaseRepository implements PurchaseRepository {
           .select(
             'id, kind, state, category, original_reference, currency, '
             'received_on, original_date, legacy_qualification, supplier_id, category_id, '
-            'purchase_lines(gross_cents, net_cents, tax_cents, tax_rate_percent, recoverable_tax_cents), '
+            'purchase_lines(gross_cents, net_cents, tax_cents, tax_rate_percent, recoverable_tax_cents, recognition_kind), '
             'purchase_sources(id)',
           )
           .eq('workspace_id', workspaceId)

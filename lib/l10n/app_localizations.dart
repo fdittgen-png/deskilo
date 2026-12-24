@@ -10672,6 +10672,48 @@ abstract class AppLocalizations {
   /// **'Settled'**
   String get billSettled;
 
+  /// The column of the purchases list that says where a bill stands
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get billStateColumn;
+
+  /// Why a bill is on hold, after the word On hold; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'differs from the goods accepted ({expected} before VAT)'**
+  String billStateHeldBecause(String expected);
+
+  /// What is left of a partly paid bill; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String billStateLeft(String amount);
+
+  /// The state of a paid supplier bill
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get billStatePaid;
+
+  /// The state of a paid supplier bill with the day of its last payment; the date arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {date}'**
+  String billStatePaidOn(String date);
+
+  /// The state of a supplier bill whose rest a credit note took
+  ///
+  /// In en, this message translates to:
+  /// **'Settled by credit'**
+  String get billStateSettledByCredit;
+
+  /// What the supplier owes after a credit note took more than was left, after the state; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'the supplier owes {amount}'**
+  String billStateSupplierOwes(String amount);
+
   /// Bill section header (#132): the member's percentage; the band fee renders as the trailing amount. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).
   ///
   /// In en, this message translates to:
@@ -61949,6 +61991,12 @@ abstract class AppLocalizations {
   /// **'State the VAT to deduct'**
   String get purchaseTaxState;
 
+  /// The title of a purchase document: what it is and its number; the number arrives as the reference the supplier gave it
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} {number}'**
+  String purchaseTitleNumber(String kind, String number);
+
   /// #2577 the three status chips of a purchase document
   ///
   /// In en, this message translates to:
@@ -61997,12 +62045,6 @@ abstract class AppLocalizations {
   /// **'On hold'**
   String get purchasesClaimHeld;
 
-  /// #4968 purchase controls
-  ///
-  /// In en, this message translates to:
-  /// **'Held: differs from the goods accepted ({expected} before VAT)'**
-  String purchasesClaimHeldVariance(String expected);
-
   /// #2574 purchase payables
   ///
   /// In en, this message translates to:
@@ -62048,7 +62090,7 @@ abstract class AppLocalizations {
   /// #2574 supplier credit notes
   ///
   /// In en, this message translates to:
-  /// **'It was not applied. A credit note goes to an approved bill of the same supplier that still owes at least that much, or another person has to apply it.'**
+  /// **'It was not applied. A credit note goes to an approved bill of the same supplier and takes back at most what that bill charged; or another person has to apply it.'**
   String get purchasesCreditRefused;
 
   /// #2574 supplier bills
@@ -62537,6 +62579,12 @@ abstract class AppLocalizations {
   /// **'Release'**
   String get purchasesReleaseAction;
 
+  /// The button that releases a held bill, with what is then owed; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Release and owe {amount}'**
+  String purchasesReleaseOwe(String amount);
+
   /// #4968 purchase controls
   ///
   /// In en, this message translates to:
@@ -62566,6 +62614,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Release the held bill'**
   String get purchasesReleaseTitle;
+
+  /// What releasing a held bill means, in the dialog; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The whole amount of {amount} is then owed to the supplier.'**
+  String purchasesReleaseWhole(String amount);
 
   /// #4968 purchase controls
   ///
@@ -62738,7 +62792,7 @@ abstract class AppLocalizations {
   /// #2574 purchase payables
   ///
   /// In en, this message translates to:
-  /// **'What the space still owes for approved purchases. A member\'s claim is the credit their approved receipt already booked; it is applied once an invoice carries it. Recording payments and offsets comes in a later step.'**
+  /// **'What the space still owes for approved purchases. A member\'s claim is the credit their approved receipt already booked; it is applied once an invoice carries it.'**
   String get purchasesToPayIntro;
 
   /// #2573 purchases
@@ -64396,6 +64450,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Credit note'**
   String get refTypeCreditNote;
+
+  /// The server refuses to use more than what is left of a supplier's credit
+  ///
+  /// In en, this message translates to:
+  /// **'This is more than the supplier owes by now. Nothing was changed. Close this and use the amount the bill then shows.'**
+  String get refusalAboveSupplierCredit;
+
+  /// The server refuses a payment or a credit above what is left to pay
+  ///
+  /// In en, this message translates to:
+  /// **'This is more than what is left to pay by now. Nothing was changed. Close this and use the amount the bill then shows.'**
+  String get refusalAboveWhatIsOwed;
 
   /// an absence refused: Asked
   ///
@@ -89153,6 +89219,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It is saved as a draft. {who} can apply it.'**
   String supplierCreditNoteWaitsWho(String who);
+
+  /// On a supplier bill to pay: what the supplier owes the business from a credit note; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{supplier} owes you {amount}'**
+  String supplierCreditOffer(String supplier, String amount);
+
+  /// The button that pays a supplier bill with what the supplier owes
+  ///
+  /// In en, this message translates to:
+  /// **'Use it for this bill'**
+  String get supplierCreditUse;
+
+  /// The field for the amount of the supplier's credit to use
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to use'**
+  String get supplierCreditUseAmount;
+
+  /// Which credit note of the supplier the credit comes from, by the supplier's number
+  ///
+  /// In en, this message translates to:
+  /// **'From credit note {reference}'**
+  String supplierCreditUseFrom(String reference);
+
+  /// What using a supplier's credit means, in the dialog; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier owes you {amount}. What you use here settles this bill without a payment.'**
+  String supplierCreditUseHint(String amount);
+
+  /// The supplier's credit could not be used for the bill
+  ///
+  /// In en, this message translates to:
+  /// **'The credit was not used. Check the amount and try again; a retry sends the same request.'**
+  String get supplierCreditUseRefused;
+
+  /// What is left of the bill once the typed amount is used; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'This bill then owes {amount}'**
+  String supplierCreditUseThenOwes(String amount);
+
+  /// The title of the dialog that pays a supplier bill with what the supplier owes
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with the supplier\'s credit'**
+  String get supplierCreditUseTitle;
+
+  /// Said once a supplier's credit settled a part or all of a bill and something is left of it; the amounts arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} settled by credit. {supplier} still owes you {left}.'**
+  String supplierCreditUsedOwes(String amount, String supplier, String left);
+
+  /// Said once a supplier's credit settled a part or all of a bill and nothing is left of it; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} settled by credit. Nothing is left of what {supplier} owed you.'**
+  String supplierCreditUsedUp(String amount, String supplier);
 
   /// #2863 supplier lookup
   ///

@@ -123,6 +123,31 @@ class PurchaseCommands {
     return _repository.recordReimbursement(workspaceId, command);
   }
 
+  /// Settles [amountCents] of [claim] with [credit], which its supplier owes. Null, nothing sent, when the bill is not to be
+  /// paid, the credit is not its supplier's in its currency, or the amount is more than either has left. A refusal propagates.
+  Future<PurchaseObligation?> useCredit(
+    String workspaceId,
+    PurchaseObligation claim,
+    SupplierCredit credit, {
+    required int amountCents,
+    required String requestId,
+  }) async {
+    final fits = usableSupplierCredits([credit], supplierId: claim.creditorId, currency: claim.currency).isNotEmpty;
+    if (!claim.payable || !fits || amountCents <= 0 || amountCents > claim.remainingCents || amountCents > credit.leftCents) {
+      return null;
+    }
+    return _repository.useSupplierCredit(
+      workspaceId,
+      SupplierCreditCommand(
+        creditId: credit.creditId!,
+        obligationId: claim.id,
+        revision: claim.revision,
+        amountCents: amountCents,
+        requestId: requestId,
+      ),
+    );
+  }
+
   /// Reverses one recorded payment of [claim] for [reason].
   Future<PurchaseObligation?> reverse(
     String workspaceId,

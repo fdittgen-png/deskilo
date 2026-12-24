@@ -32,7 +32,7 @@
   "@purchasesKindBill": {
     "description": "#2573 purchases"
   },
-  "purchasesKindCreditNote": "Nota de crédito",
+  "purchasesKindCreditNote": "Abono",
   "@purchasesKindCreditNote": {
     "description": "#2573 purchases"
   },

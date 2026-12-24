@@ -7222,6 +7222,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billSettled => 'Réglé';
 
   @override
+  String get billStateColumn => 'État';
+
+  @override
+  String billStateHeldBecause(String expected) {
+    return 'diffère des marchandises acceptées ($expected HT)';
+  }
+
+  @override
+  String billStateLeft(String amount) {
+    return 'reste $amount';
+  }
+
+  @override
+  String get billStatePaid => 'Payée';
+
+  @override
+  String billStatePaidOn(String date) {
+    return 'Payée le $date';
+  }
+
+  @override
+  String get billStateSettledByCredit => 'Réglée par avoir';
+
+  @override
+  String billStateSupplierOwes(String amount) {
+    return 'le fournisseur doit $amount';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Abonnement $pct';
   }
@@ -40257,6 +40286,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseTaxState => 'Indiquer la TVA déductible';
 
   @override
+  String purchaseTitleNumber(String kind, String number) {
+    return '$kind $number';
+  }
+
+  @override
   String get purchaseUnverified => 'Non vérifié (classé avant les achats)';
 
   @override
@@ -40282,11 +40316,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesClaimHeld => 'En attente';
-
-  @override
-  String purchasesClaimHeldVariance(String expected) {
-    return 'Bloquée : diffère des marchandises acceptées ($expected HT)';
-  }
 
   @override
   String purchasesClaimOpen(String amount) {
@@ -40318,7 +40347,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesCreditRefused =>
-      'Il n\'a pas été appliqué. Un avoir s\'applique à une facture approuvée du même fournisseur dont le reste dû est au moins égal, ou une autre personne doit l\'appliquer.';
+      'Il n\'a pas été appliqué. Un avoir s\'applique à une facture approuvée du même fournisseur et reprend au plus ce qu\'elle a facturé ; ou une autre personne doit l\'appliquer.';
 
   @override
   String get purchasesDecisionRefused =>
@@ -40595,6 +40624,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchasesReleaseAction => 'Débloquer';
 
   @override
+  String purchasesReleaseOwe(String amount) {
+    return 'Débloquer et devoir $amount';
+  }
+
+  @override
   String get purchasesReleaseReason => 'Pourquoi elle peut être payée';
 
   @override
@@ -40609,6 +40643,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesReleaseTitle => 'Débloquer la facture bloquée';
+
+  @override
+  String purchasesReleaseWhole(String amount) {
+    return 'Le montant entier de $amount est alors dû au fournisseur.';
+  }
 
   @override
   String purchasesReleasedBecause(String reason) {
@@ -40706,7 +40745,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesToPayIntro =>
-      'Ce que l\'espace doit encore pour les achats approuvés. La créance d\'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu\'une facture le reprend. L\'enregistrement des paiements et des compensations viendra plus tard.';
+      'Ce que l\'espace doit encore pour les achats approuvés. La créance d\'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu\'une facture le reprend.';
 
   @override
   String get purchasesTotal => 'Total';
@@ -41727,6 +41766,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refTypeCreditNote => 'Avoir';
+
+  @override
+  String get refusalAboveSupplierCredit =>
+      'C\'est plus que ce que le fournisseur doit encore. Rien n\'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.';
+
+  @override
+  String get refusalAboveWhatIsOwed =>
+      'C\'est plus que ce qu\'il reste à payer. Rien n\'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.';
 
   @override
   String get refusalAbsenceAsked =>
@@ -58162,6 +58209,49 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String supplierCreditNoteWaitsWho(String who) {
     return 'L\'avoir est enregistré comme brouillon. Peut l\'imputer : $who.';
+  }
+
+  @override
+  String supplierCreditOffer(String supplier, String amount) {
+    return '$supplier vous doit $amount';
+  }
+
+  @override
+  String get supplierCreditUse => 'L\'utiliser pour cette facture';
+
+  @override
+  String get supplierCreditUseAmount => 'Montant à utiliser';
+
+  @override
+  String supplierCreditUseFrom(String reference) {
+    return 'De l\'avoir $reference';
+  }
+
+  @override
+  String supplierCreditUseHint(String amount) {
+    return 'Le fournisseur vous doit $amount. Ce que vous utilisez ici règle cette facture sans paiement.';
+  }
+
+  @override
+  String get supplierCreditUseRefused =>
+      'L\'avoir n\'a pas été utilisé. Vérifiez le montant et réessayez ; un nouvel essai envoie la même demande.';
+
+  @override
+  String supplierCreditUseThenOwes(String amount) {
+    return 'Il reste ensuite $amount à payer sur cette facture';
+  }
+
+  @override
+  String get supplierCreditUseTitle => 'Payer avec l\'avoir du fournisseur';
+
+  @override
+  String supplierCreditUsedOwes(String amount, String supplier, String left) {
+    return '$amount réglés par avoir. $supplier vous doit encore $left.';
+  }
+
+  @override
+  String supplierCreditUsedUp(String amount, String supplier) {
+    return '$amount réglés par avoir. Il ne reste rien de ce que $supplier vous devait.';
   }
 
   @override

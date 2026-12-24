@@ -29,9 +29,11 @@ import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
+import '../../domain/purchase_status.dart';
 import '../../providers/credit_providers.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
+import '../widgets/purchase_bill_state.dart';
 import '../widgets/purchase_category_filter.dart';
 import '../widgets/purchase_labels.dart';
 import '../widgets/purchase_tax_button.dart';
@@ -44,9 +46,19 @@ const String _purchasesPath = '/money/purchases';
 const String purchaseDocPath = '/money/purchases/doc';
 
 /// One row: the document, its supplier's name (empty when it has none or the
-/// name is not known) and what is still open of it (null while the payables
-/// are not read).
-typedef _Row = ({PurchaseSummary doc, String supplier, int? open});
+/// name is not known), what is still open of it (null before its approval and
+/// while the payables are not read) and where it stands.
+typedef _Row = ({PurchaseSummary doc, String supplier, int? open, BillState state});
+
+/// What [doc] is filed under: its category, or what it is for where it names none.
+String _categoryText(AppLocalizations l, PurchaseSummary doc) => switch (doc.purpose) {
+  final purpose? when doc.category.isEmpty => purchasePurposeLabel(l, purpose),
+  _ => doc.category,
+};
+
+/// Where the document of [r] stands, in the words of its page.
+Widget _stateMark(AppLocalizations l, _Row r) =>
+    BillStateMark(kind: r.state.kind, text: billStateWord(l, r.state, doc: r.doc), maxLines: 1);
 
 /// How the suppliers' list was read, which says why a name may be missing
 /// (#4067).
@@ -141,18 +153,22 @@ class _PurchasesDeskState extends ConsumerState<PurchasesDesk> {
               const <Supplier>[])
         s.id: s.name,
     };
-    final open = <String, int>{};
+    final claims = <String, List<PurchaseObligation>>{};
     for (final p in payables ?? const <PayableRow>[]) {
-      final id = p.obligation.purchaseId;
-      open[id] = (open[id] ?? 0) + p.obligation.remainingCents;
+      claims.putIfAbsent(p.obligation.purchaseId, () => []).add(p.obligation);
     }
+    // nothing is open before the approval, whatever the document lists
+    int? open(PurchaseSummary d) => payables == null || d.state != PurchaseState.approved
+        ? null
+        : (claims[d.id] ?? const []).fold<int>(0, (sum, o) => sum + o.remainingCents);
     final category = purchaseCategoryShown(ref, workspaceId, _category);
     final rows = <_Row>[
       for (final d in purchasesInCategory(purchases.value ?? const <PurchaseSummary>[], category)) // empty-ok: the table shows loading or failed while it is not read
         (
           doc: d,
           supplier: suppliers[d.supplierId] ?? '',
-          open: payables == null ? null : open[d.id] ?? 0,
+          open: open(d),
+          state: billStateOf(d, claims[d.id]),
         ),
     ];
     return Column(
@@ -259,6 +275,44 @@ class _PurchasesTable extends StatelessWidget {
           ],
         );
 
+  /// The filters above the table: what is open, this month's, and what has no receipt.
+  List<RecordChip<_Row>> _chips(AppLocalizations l) => [
+    RecordChip(
+      id: 'open',
+      label: l.invoicingFilterOpen,
+      keeps: (r) => (r.open ?? 0) > 0,
+    ),
+    RecordChip(
+      id: 'month',
+      label: l.overviewThisMonth,
+      keeps: (r) =>
+          r.doc.dated != null &&
+          r.doc.dated!.year == today.year &&
+          r.doc.dated!.month == today.month,
+    ),
+    RecordChip(
+      id: 'no-receipt',
+      label: l.purchasesWithoutReceipt,
+      keeps: (r) => r.doc.receipts == 0,
+    ),
+  ];
+
+  /// The card of [r] on a phone: its supplier, what it is filed under, where it stands and its [amount].
+  Widget _card(BuildContext context, _Row r, String amount) {
+    final l = context.l10n;
+    return ListTile(
+      title: _supplierText(context, l, r, suppliersRead),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (_categoryText(l, r.doc) case final said when said.isNotEmpty) Text(said),
+          _stateMark(l, r),
+        ],
+      ),
+      trailing: Text(amount),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -275,7 +329,7 @@ class _PurchasesTable extends StatelessWidget {
       error: error,
       onRetry: onRetry,
       keyOf: (r) => r.doc.id,
-      searchText: (r) => '${r.supplier} ${r.doc.category} ${r.doc.reference}',
+      searchText: (r) => '${r.supplier} ${_categoryText(l, r.doc)} ${r.doc.reference}',
       onOpen: (r) => onOpen(r.doc.id),
       nameOf: (r) => r.doc.reference.isEmpty ? r.supplier : r.doc.reference,
       rowActions: (r) => [
@@ -289,26 +343,7 @@ class _PurchasesTable extends StatelessWidget {
       ],
       empty: Center(child: Text(l.purchasesEmpty)),
       initialQuery: const RecordsQuery(sortColumn: 'date', ascending: false),
-      chips: [
-        RecordChip(
-          id: 'open',
-          label: l.invoicingFilterOpen,
-          keeps: (r) => (r.open ?? 0) > 0,
-        ),
-        RecordChip(
-          id: 'month',
-          label: l.overviewThisMonth,
-          keeps: (r) =>
-              r.doc.dated != null &&
-              r.doc.dated!.year == today.year &&
-              r.doc.dated!.month == today.month,
-        ),
-        RecordChip(
-          id: 'no-receipt',
-          label: l.purchasesWithoutReceipt,
-          keeps: (r) => r.doc.receipts == 0,
-        ),
-      ],
+      chips: _chips(l),
       amountOf: (r) => (currency: r.doc.currency, minor: r.doc.grossCents),
       formatAmount: (c, m) => format.moneyIn(c).formatMinor(m),
       columns: [
@@ -334,8 +369,16 @@ class _PurchasesTable extends StatelessWidget {
           label: l.servicesCategory,
           staysBeside: false,
           flex: 3,
-          sortKey: (r) => r.doc.category.toLowerCase(),
-          cell: (_, r) => Text(r.doc.category, overflow: TextOverflow.ellipsis),
+          sortKey: (r) => _categoryText(l, r.doc).toLowerCase(),
+          cell: (_, r) => Text(_categoryText(l, r.doc), overflow: TextOverflow.ellipsis),
+        ),
+        RecordColumn(
+          id: 'state',
+          label: l.billStateColumn,
+          staysBeside: false,
+          flex: 4,
+          sortKey: (r) => billStateWord(l, r.state, doc: r.doc).toLowerCase(),
+          cell: (_, r) => _stateMark(l, r),
         ),
         RecordColumn(
           id: 'number',
@@ -397,11 +440,7 @@ class _PurchasesTable extends StatelessWidget {
                 ),
         ),
       ],
-      cardBuilder: (context, r) => ListTile(
-        title: _supplierText(context, l, r, suppliersRead),
-        subtitle: Text(r.doc.category),
-        trailing: Text(figure(r, r.doc.grossCents)),
-      ),
+      cardBuilder: (context, r) => _card(context, r, figure(r, r.doc.grossCents)),
       cardAction: (_, r) => r.doc.taxMissing
           ? PurchaseTaxButton(workspaceId: workspaceId, purchaseId: r.doc.id, approved: r.doc.state == PurchaseState.approved)
           : const SizedBox.shrink(),
