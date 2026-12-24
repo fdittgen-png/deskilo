@@ -406,13 +406,16 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
                       for (var c = 0; c < columns.length; c++) ...[
                         if (c > 0) _splitHandle(columns, c),
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.stretch,
-                            children: [
-                              for (final index in columns[c])
-                                _lineWidget(index),
-                            ],
+                          // Tab walks one column to its end before the next: led by the places alone it passes a line
+                          // over where the lines of two columns stand at almost the same height.
+                          child: FocusTraversalGroup(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (final index in columns[c])
+                                  _lineWidget(index),
+                              ],
+                            ),
                           ),
                         ),
                       ],
