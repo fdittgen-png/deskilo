@@ -5,8 +5,6 @@
 // against its payable: it is what the stock's trace follows from a delivery to its bill and its payment, and from the
 // bill back to the goods; nothing here is a provider's acceptance or a bank reconciliation. The bill of the order that
 // arrived in part stands held (demo_purchase_bills_seed.dart), because it charges the bags that were rejected too.
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-
 import '../../../features/money/domain/purchase_order.dart';
 import '../../time/calendar_days.dart';
 import '../data/purchase_order_repository.dart';
