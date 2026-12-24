@@ -178,6 +178,16 @@ final _meanings = <ReportPlaceholder, String Function(AppLocalizations)>{
   ReportPlaceholder.receiptCustomer: (l) => l.reportFieldMeaningReceiptCustomer,
   ReportPlaceholder.receiptSeller: (l) => l.reportFieldMeaningReceiptSeller,
   ReportPlaceholder.receiptTaxSplit: (l) => l.reportFieldMeaningReceiptTaxSplit,
+  ReportPlaceholder.entitlement: (l) => l.reportFieldMeaningEntitlement,
+  ReportPlaceholder.services: (l) => l.reportFieldMeaningServices,
+  ReportPlaceholder.servicesTotal: (l) => l.reportFieldMeaningServicesTotal,
+  ReportPlaceholder.packages: (l) => l.reportFieldMeaningPackages,
+  ReportPlaceholder.openPositions: (l) => l.reportFieldMeaningOpenPositions,
+  ReportPlaceholder.paymentsCredits: (l) => l.reportFieldMeaningPaymentsCredits,
+  ReportPlaceholder.invoicedSeparately: (l) => l.reportFieldMeaningInvoicedSeparately,
+  ReportPlaceholder.balanceState: (l) => l.reportFieldMeaningBalanceState,
+  ReportPlaceholder.balanceAmount: (l) => l.reportFieldMeaningBalanceAmount,
+  ReportPlaceholder.balanceNote: (l) => l.reportFieldMeaningBalanceNote,
 };
 
 /// What a field inserts: a token, or for a loop the scaffold that iterates
@@ -210,6 +220,12 @@ const _loopMarkup = <ReportPlaceholder, String>{
       '{% for rule in tax_rules %}{{ rule.line }}\n{% endfor %}',
   ReportPlaceholder.receiptTaxSplit:
       '{% for t in receipt_tax_split %}{{ t.label }} | {{ t.amount }}{% endfor %}',
+  ReportPlaceholder.services: '{% for row in services %}{{ row.label }} | {{ row.amount }}{% endfor %}',
+  ReportPlaceholder.packages: '{% for row in packages %}{{ row.label }} | {{ row.amount }}{% endfor %}',
+  ReportPlaceholder.openPositions: '{% for row in open_positions %}{{ row.label }} | {{ row.amount }}{% endfor %}',
+  ReportPlaceholder.paymentsCredits: '{% for row in payments_credits %}{{ row.label }} | {{ row.amount }}{% endfor %}',
+  ReportPlaceholder.invoicedSeparately:
+      '{% for row in invoiced_separately %}{{ row.label }} | {{ row.amount }}{% endfor %}',
 };
 
 class _FieldPickerSheet extends StatefulWidget {

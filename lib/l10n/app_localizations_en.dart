@@ -42860,6 +42860,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportFieldMeaningAccountHolder => 'The account holder';
 
   @override
+  String get reportFieldMeaningBalanceAmount =>
+      'The balance with its sign: below zero is what is still to pay (monthly bill)';
+
+  @override
+  String get reportFieldMeaningBalanceNote =>
+      'What the balance does not include while a document awaits verification (monthly bill)';
+
+  @override
+  String get reportFieldMeaningBalanceState =>
+      'How the balance stands: settled, outstanding, or not verified (monthly bill)';
+
+  @override
   String get reportFieldMeaningBankAccount => 'The account number';
 
   @override
@@ -42942,6 +42954,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportFieldMeaningDueDate => 'The settlement date';
 
   @override
+  String get reportFieldMeaningEntitlement =>
+      'The half-days used of those the month includes (monthly bill)';
+
+  @override
   String get reportFieldMeaningEscompte => 'The early-payment discount mention';
 
   @override
@@ -42960,6 +42976,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportFieldMeaningInvoiceReference =>
       'The invoice\'s own payment reference, fixed when it was issued';
+
+  @override
+  String get reportFieldMeaningInvoicedSeparately =>
+      'Charges on an invoice of their own, with its number; in no total of the month';
 
   @override
   String get reportFieldMeaningIssued => 'The issue date';
@@ -42984,6 +43004,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportFieldMeaningNumber => 'The document\'s number';
 
   @override
+  String get reportFieldMeaningOpenPositions =>
+      'What still awaits validation, each with its amount (monthly bill)';
+
+  @override
+  String get reportFieldMeaningPackages =>
+      'The day packages bought in the month, each with its amount (monthly bill)';
+
+  @override
   String get reportFieldMeaningPaidSoFar =>
       'What was paid so far, once something was paid';
 
@@ -43000,6 +43028,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPayments => 'Payments already received';
+
+  @override
+  String get reportFieldMeaningPaymentsCredits =>
+      'Each payment and credit of the month, with its date and amount (monthly bill)';
 
   @override
   String get reportFieldMeaningPendingExpensesTotal =>
@@ -43106,6 +43138,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningSellerVatId => 'The seller\'s VAT number';
+
+  @override
+  String get reportFieldMeaningServices =>
+      'The month\'s services, each with its amount (monthly bill)';
+
+  @override
+  String get reportFieldMeaningServicesTotal =>
+      'What the month\'s services cost together (monthly bill)';
 
   @override
   String get reportFieldMeaningSiteAddress => 'The document site\'s address';
