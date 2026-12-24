@@ -9,6 +9,7 @@
 // Pure Dart: no Flutter, no l10n.
 library;
 
+import '../../../core/codes/decision_waits.dart';
 import 'purchase.dart';
 
 /// Where the document stands as a document.
@@ -100,4 +101,115 @@ PurchaseStatus purchaseStatusOf(PurchaseDetail detail) {
     settlement: settlement,
     qualification: qualification,
   );
+}
+
+/// Where a supplier's bill stands, as one word.
+enum BillStateKind {
+  draft,
+  waiting,
+  onHold,
+  toPay,
+  paid,
+
+  /// Nothing is left, and a credit note took the last of it.
+  settledByCredit,
+
+  /// Approved, while what it made the space owe is not known to the reader.
+  approved,
+  rejected,
+  cancelled,
+
+  /// A state this app does not know.
+  unknown,
+
+  /// A credit note, or the receipt of something a member paid: it has words of its own.
+  otherDocument,
+}
+
+/// The one state of a supplier's bill with what its next step needs. What the server did not say is null, never guessed.
+class BillState {
+  const BillState(
+    this.kind, {
+    this.waits,
+    this.leftCents,
+    this.partly = false,
+    this.dueOn,
+    this.paidOn,
+    this.expectedCents,
+    this.supplierOwesCents = 0,
+  });
+
+  final BillStateKind kind;
+
+  /// Who can approve a waiting bill; null when nobody asked the server.
+  final DecisionWaits? waits;
+
+  /// What is left to pay; null before the approval and once nothing is owed.
+  final int? leftCents;
+
+  /// Whether a part of a bill to pay is settled already.
+  final bool partly;
+
+  /// The day a bill to pay is due.
+  final DateTime? dueOn;
+
+  /// The day of the last payment of a paid bill.
+  final DateTime? paidOn;
+
+  /// What the accepted goods came to, on a bill held because it differs from them.
+  final int? expectedCents;
+
+  /// What the supplier still owes because the credit notes took more than was left.
+  final int supplierOwesCents;
+}
+
+/// The one state of [bill], for its page, the list and the supplier's page. [claims] is what it made the space owe; null
+/// while that is not read. [waits] names who can approve it, where the server was asked.
+BillState billStateOf(PurchaseSummary bill, List<PurchaseObligation>? claims, {DateTime? dueOn, DecisionWaits? waits}) {
+  if (bill.kind != PurchaseKind.bill) return const BillState(BillStateKind.otherDocument);
+  return switch (bill.state) {
+    PurchaseState.draft => const BillState(BillStateKind.draft),
+    PurchaseState.pending => BillState(BillStateKind.waiting, waits: waits),
+    PurchaseState.rejected => const BillState(BillStateKind.rejected),
+    PurchaseState.cancelled => const BillState(BillStateKind.cancelled),
+    PurchaseState.unknown => const BillState(BillStateKind.unknown),
+    PurchaseState.approved => _owedState([
+      for (final c in claims ?? const <PurchaseObligation>[])
+        if (c.state != ObligationState.cancelled) c,
+    ], dueOn),
+  };
+}
+
+/// The state of an approved bill that made the space owe [claims].
+BillState _owedState(List<PurchaseObligation> claims, DateTime? dueOn) {
+  if (claims.isEmpty) return const BillState(BillStateKind.approved);
+  final left = claims.fold<int>(0, (sum, c) => sum + c.remainingCents);
+  for (final c in claims) {
+    if (c.state == ObligationState.held) {
+      return BillState(BillStateKind.onHold, leftCents: left, expectedCents: c.hold.expectedCents);
+    }
+  }
+  if (left > 0) {
+    return BillState(
+      BillStateKind.toPay,
+      leftCents: left,
+      partly: left < claims.fold<int>(0, (sum, c) => sum + c.amountCents),
+      dueOn: dueOn ?? claims.map((c) => c.dueOn).nonNulls.firstOrNull,
+    );
+  }
+  // A payment taken back and the entry that took it back settle nothing.
+  final standing = [
+    for (final c in claims)
+      for (final a in c.allocations)
+        if (!a.isReversal && !a.reversed) a,
+  ];
+  final notes = [for (final c in claims) ...c.creditNotes];
+  if (notes.any((n) => n.owedCents > 0) || (standing.isNotEmpty && standing.last.isCredit)) {
+    return BillState(BillStateKind.settledByCredit, supplierOwesCents: notes.fold(0, (sum, n) => sum + n.leftCents));
+  }
+  final days = [
+    for (final a in standing)
+      if (!a.isCredit) ?a.paidOn,
+  ]..sort();
+  return BillState(BillStateKind.paid, paidOn: days.lastOrNull);
 }
