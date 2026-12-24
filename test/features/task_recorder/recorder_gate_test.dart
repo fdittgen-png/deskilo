@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The recorder is a separate download on the web: whoever never opens it never
-// fetches it. This file shows what a person sees while it is fetched, when that
-// fails, and after, and that a device without a recording fetches nothing at
-// the start.
+// fetches it. This file holds the rule that keeps it out of the first download,
+// and shows what a person sees while it is fetched, when that fails, and after,
+// and that a device without a recording fetches nothing at the start.
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show File;
 
 import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/session/session_source.dart';
@@ -34,6 +35,94 @@ import '../../helpers/memory_recorder_log_backend.dart';
 import '../../helpers/pump_app.dart';
 import 'fixtures/guide_player_app.dart';
 import 'fixtures/recording_fixtures.dart';
+
+/// What the app may reach of the recorder before it is fetched, and why.
+const _light = {
+  'lib/features/task_recorder/presentation/recorder_gate.dart':
+      'the one door: it fetches the rest',
+  'lib/features/task_recorder/presentation/recorder_addresses.dart':
+      'the router and the menus need the addresses',
+  'lib/features/task_recorder/providers/recorder_alive.dart':
+      'one flag: whether the live layer is needed',
+  'lib/features/task_recorder/data/recorder_log.dart':
+      'what a storage of recordings can do, for the light question',
+  'lib/features/task_recorder/data/recorder_log_backends.dart':
+      'the storages, asked at the start whether they hold anything',
+  'lib/features/task_recorder/providers/recordings_on_device.dart':
+      'the light question whether this device keeps recordings',
+  'lib/features/task_recorder/presentation/recorder_page.dart':
+      'names the pages that another page opens',
+  'lib/features/task_recorder/presentation/recorder_pages.dart':
+      'the addresses of those pages, for the router',
+  'lib/features/task_recorder/presentation/recorder_target_vocabulary.dart':
+      'the contract by which the app hands over the words of an event',
+  'packages/deskilo_task_recording/lib/action_catalogue.dart':
+      'the features name their own steps with it',
+  'packages/deskilo_task_recording/lib/safe_payload.dart':
+      'the fields of a named step, part of the catalogue',
+  'packages/deskilo_task_recording/lib/step_values.dart':
+      'the values a feature reports',
+  'packages/deskilo_task_guide_ui/lib/window_observer.dart':
+      'the navigator says when a window opens',
+};
+
+/// The imports, exports and parts of a file that are loaded with it; those
+/// behind `deferred as` are not.
+final _directive = RegExp(
+  r'''^(?:import|export|part)\s+(?!of\b)([^;]*);''',
+  multiLine: true,
+);
+
+/// The file `uri` names in `from`, or null for one outside this repository.
+String? _fileOf(String from, String uri) {
+  for (final (prefix, folder) in const [
+    ('package:deskilo/', 'lib/'),
+    ('package:deskilo_task_recording/', 'packages/deskilo_task_recording/lib/'),
+    ('package:deskilo_task_guide_ui/', 'packages/deskilo_task_guide_ui/lib/'),
+  ]) {
+    if (uri.startsWith(prefix)) return '$folder${uri.substring(prefix.length)}';
+  }
+  if (uri.contains(':')) return null;
+  return Uri.parse(from).resolve(uri).path;
+}
+
+/// Every file reached from `start` with the first download, each with the
+/// file that led to it.
+Map<String, String?> _firstDownload(String start) {
+  final cameFrom = <String, String?>{start: null};
+  final open = [start];
+  while (open.isNotEmpty) {
+    final path = open.removeLast();
+    final file = File(path);
+    if (!file.existsSync()) continue;
+    for (final directive in _directive.allMatches(file.readAsStringSync())) {
+      final words = directive.group(1)!;
+      if (words.contains(' deferred as ')) continue;
+      // Every branch of a conditional import counts: one of them is the web's.
+      for (final uri in RegExp("'([^']+)'").allMatches(words)) {
+        final next = _fileOf(path, uri.group(1)!);
+        if (next == null || cameFrom.containsKey(next)) continue;
+        cameFrom[next] = path;
+        open.add(next);
+      }
+    }
+  }
+  return cameFrom;
+}
+
+/// The way from the start of the app to `path`, one file under the other.
+String _wayTo(Map<String, String?> cameFrom, String path) {
+  final way = <String>[];
+  for (String? at = path; at != null; at = cameFrom[at]) {
+    way.insert(0, at);
+  }
+  return way.join('\n    -> ');
+}
+
+/// Whether `path` belongs to the recorder or to one of its two packages.
+bool _ofRecorder(String path) =>
+    path.startsWith('lib/features/task_recorder/') ||
+    path.startsWith('packages/deskilo_task_');
 
 /// A library that is not there yet and is fetched by [load].
 List<Override> _fetchedBy(Future<void> Function() load) => [
@@ -72,6 +161,25 @@ class _Account extends Notifier<String?> {
 final _accountProvider = NotifierProvider<_Account, String?>(_Account.new);
 
 void main() {
+  test('the first download holds of the recorder only its light files', () {
+    final reached = _firstDownload('lib/main.dart');
+    expect(reached, contains('lib/app/app.dart'), reason: 'the way is followed');
+    final heavy = [
+      for (final path in reached.keys)
+        if (_ofRecorder(path) && !_light.containsKey(path)) path,
+    ]..sort();
+    expect(
+      heavy,
+      isEmpty,
+      reason: heavy.map((path) => _wayTo(reached, path)).take(3).join('\n\n'),
+    );
+    expect(
+      _light.keys.where((path) => !reached.containsKey(path)),
+      isEmpty,
+      reason: 'a file nobody reaches any more leaves the list',
+    );
+  });
+
   /// The warnings of the recorder in the trace, the newest first.
   Iterable<String> warnings() => TraceLogger.instance.entries
       .where((e) => e.area == 'recorder')

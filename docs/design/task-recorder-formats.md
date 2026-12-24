@@ -256,6 +256,12 @@ the package's `RecordingBar`; which page is protected,
 the app when the recorder is opened or a guide starts (`presentation/recorder_gate.dart`) and
 stays until the app ends.
 
+In a browser the whole recorder is a download of its own, fetched at that moment.
+`presentation/recorder_gate.dart` is the one file that fetches it. What the app may
+reach without it is a short list in
+`test/features/task_recorder/recorder_gate_test.dart`; its test follows the imports
+from `lib/main.dart` and names the way to any other file of the recorder.
+
 | Step | Named by | Never |
 |---|---|---|
 | `ui.open_screen` | the route PATTERN (`/member/:memberId`), and its bar's title when that is one of the app's messages | the path, an id, a query |
