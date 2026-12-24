@@ -53,7 +53,7 @@ flowchart LR
 4. A migration and its pgTAP files run on the development machine's own database while they are written (`db.py`, seconds), which also writes the contract, policies and function files to commit. No session runs SQL on a hosted database.
 5. The session that wrote the brief reads the whole difference once.
 6. When the item is done, merge the newest int, read what came in with it that touches the item's pages, and run **one** check on the result:
-   - an item with a migration, or one with more than 500 picked test files (*wide*): `check.sh` on the development machine, about six minutes. When the machine is busy, the command sends its tests to CI itself (`CHECK IN CI`) and names the run, whose green answer is the same evidence;
+   - an item with a migration, or one with more than 500 picked test files (*wide*): `check.sh` on the development machine, six to nine minutes. The source rules and the analyzer come first, and a red one ends it after three to five. When the machine is busy, the command sends its tests to CI itself (`CHECK IN CI`) and names the run, whose green answer is the same evidence;
    - every other item: `preview.sh`, the cheap looks here and then one run in CI.
 7. A red answer names everything it found; `red.py RUN` shows each failure of a run with its cause in one answer. Fix all of it, then ask once more. Exit 75 (no memory free), exit 99 (stopped by the guard) and a cancelled run are no verdict: run again, repair nothing.
 8. READY is a push to `refs/ready/<branch>` with a note: what it does, the evidence (`CHECK GREEN <sha>`, with `database green here` for a migration, or the lint preview's run id), Closes or Refs. A finished check is not repeated because int has moved since; the merge run decides.
