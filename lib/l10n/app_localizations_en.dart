@@ -41702,6 +41702,137 @@ class AppLocalizationsEn extends AppLocalizations {
       'This version of the app cannot tell what would be done. It cannot be chosen here.';
 
   @override
+  String get recordHoldInPlace =>
+      'This hold was already in place. Nothing was added.';
+
+  @override
+  String get recordHoldNotReached =>
+      'The answer did not come. Send it again: it counts only once.';
+
+  @override
+  String get recordHoldOnBusiness => 'All client records of the business';
+
+  @override
+  String get recordHoldOnOther => 'Something this app does not know yet';
+
+  @override
+  String get recordHoldPlace => 'Place a hold';
+
+  @override
+  String get recordHoldPlaceBusiness => 'Place a hold on all records';
+
+  @override
+  String get recordHoldPlaceBusinessSays =>
+      'While this hold stands, nothing of any client is disposed of, whatever is due.';
+
+  @override
+  String get recordHoldPlaceSays =>
+      'This record is not disposed of while the hold stands.';
+
+  @override
+  String recordHoldPlacedBy(String name, String day) {
+    return 'Placed by $name on $day';
+  }
+
+  @override
+  String recordHoldPlacedByNobody(String day) {
+    return 'Placed on $day by somebody whose name is no longer known';
+  }
+
+  @override
+  String get recordHoldRecordGone =>
+      'There is nothing left to hold: the record was disposed of in the meantime.';
+
+  @override
+  String get recordHoldRelease => 'Release the hold';
+
+  @override
+  String get recordHoldReleaseSays =>
+      'The release disposes of nothing. A record that is due and that no hold keeps can then be chosen for disposal.';
+
+  @override
+  String get recordHoldReleased => 'This hold was released already.';
+
+  @override
+  String get recordHoldWhy => 'Why it is kept';
+
+  @override
+  String get recordHoldWhyGone => 'No hold keeps this record any more.';
+
+  @override
+  String get recordHoldWhyTitle => 'What keeps this record';
+
+  @override
+  String get recordHoldsIntro =>
+      'A hold keeps a client record from being disposed of until somebody releases it. Whoever administers the client records sees the holds.';
+
+  @override
+  String get recordHoldsMore => 'Show more holds';
+
+  @override
+  String get recordHoldsNone => 'No hold is in place.';
+
+  @override
+  String get recordHoldsOldServer =>
+      'Holds and the naming of a policy are not offered here: the server of the business has to be updated first.';
+
+  @override
+  String get recordHoldsTitle => 'Holds in place';
+
+  @override
+  String get recordPolicyChanged =>
+      'Somebody changed this record in the meantime, so no policy was named. The page now shows it as it is.';
+
+  @override
+  String get recordPolicyEndAnonymise => 'At the end it is made anonymous';
+
+  @override
+  String get recordPolicyEndArchive => 'At the end it is archived';
+
+  @override
+  String get recordPolicyEndErase => 'At the end it is erased';
+
+  @override
+  String get recordPolicyErasing =>
+      'This record goes with the erased membership of its client: no policy is named for it.';
+
+  @override
+  String recordPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Keeps a record for $months months',
+      one: 'Keeps a record for $months month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordPolicyName => 'Name a policy';
+
+  @override
+  String get recordPolicyNeeded => 'Choose a policy.';
+
+  @override
+  String get recordPolicyNone =>
+      'No policy in force keeps records of this kind.';
+
+  @override
+  String get recordPolicyNoneOpen => 'Open the retention policies';
+
+  @override
+  String get recordPolicyNoneWho =>
+      'Whoever may change the settings of the business sets the retention policies.';
+
+  @override
+  String get recordPolicyRefused =>
+      'This policy no longer keeps records of this kind. Choose another one.';
+
+  @override
+  String get recordPolicySays =>
+      'Naming a policy disposes of nothing. From then on the policy says when the record is due.';
+
+  @override
   String get recordedPaymentsColMatched => 'Matched on';
 
   @override

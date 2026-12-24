@@ -177,7 +177,7 @@ void main() {
     expect(asked.last['p_after'], key);
   });
 
-  test('no assistant reads the list or exports a record: no operation is named for it and none asks the server for it', () {
+  test('no assistant reads the list, exports a record, holds one or names its policy: no operation is named for it and none asks the server for it', () {
     expect(mcpOperations.keys.where((o) => o.contains('client_record')), isEmpty);
     final sources = [
       for (final folder in const ['lib/core/mcp', 'lib/core/webmcp', 'supabase/functions/deskilo-mcp', 'supabase/functions/_shared'])
@@ -187,7 +187,7 @@ void main() {
     expect(sources, isNotEmpty);
     expect([
       for (final f in sources)
-        if (f.readAsStringSync().contains(RegExp('client_record_(export|reads)'))) f.path,
+        if (f.readAsStringSync().contains(RegExp('client_record_(export|reads|hold|policies|update)'))) f.path,
     ], isEmpty);
   });
 }

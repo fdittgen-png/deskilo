@@ -41994,6 +41994,139 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta versión de la aplicación no sabe decir qué se haría. No se puede elegir aquí.';
 
   @override
+  String get recordHoldInPlace =>
+      'Esta retención ya estaba vigente. No se ha añadido nada.';
+
+  @override
+  String get recordHoldNotReached =>
+      'La respuesta no llegó. Envíelo de nuevo: solo cuenta una vez.';
+
+  @override
+  String get recordHoldOnBusiness =>
+      'Todos los expedientes de clientes del negocio';
+
+  @override
+  String get recordHoldOnOther => 'Algo que esta aplicación aún no conoce';
+
+  @override
+  String get recordHoldPlace => 'Poner una retención';
+
+  @override
+  String get recordHoldPlaceBusiness => 'Retener todos los expedientes';
+
+  @override
+  String get recordHoldPlaceBusinessSays =>
+      'Mientras esta retención esté vigente, no se elimina nada de ningún cliente, aunque haya vencido.';
+
+  @override
+  String get recordHoldPlaceSays =>
+      'Este expediente no se elimina mientras la retención esté vigente.';
+
+  @override
+  String recordHoldPlacedBy(String name, String day) {
+    return 'Puesta por $name el $day';
+  }
+
+  @override
+  String recordHoldPlacedByNobody(String day) {
+    return 'Puesta el $day por alguien cuyo nombre ya no se conoce';
+  }
+
+  @override
+  String get recordHoldRecordGone =>
+      'Ya no hay nada que retener: el expediente se eliminó entretanto.';
+
+  @override
+  String get recordHoldRelease => 'Levantar la retención';
+
+  @override
+  String get recordHoldReleaseSays =>
+      'Levantarla no elimina nada. Un expediente vencido que ninguna retención conserva puede elegirse después para su eliminación.';
+
+  @override
+  String get recordHoldReleased => 'Esta retención ya se levantó.';
+
+  @override
+  String get recordHoldWhy => 'Por qué se conserva';
+
+  @override
+  String get recordHoldWhyGone =>
+      'Ninguna retención conserva ya este expediente.';
+
+  @override
+  String get recordHoldWhyTitle => 'Qué conserva este expediente';
+
+  @override
+  String get recordHoldsIntro =>
+      'Una retención impide eliminar un expediente de cliente hasta que alguien la levante. Quien administra los expedientes de clientes ve las retenciones.';
+
+  @override
+  String get recordHoldsMore => 'Mostrar más retenciones';
+
+  @override
+  String get recordHoldsNone => 'No hay ninguna retención vigente.';
+
+  @override
+  String get recordHoldsOldServer =>
+      'Las retenciones y la asignación de una política no se ofrecen aquí: primero hay que actualizar el servidor del negocio.';
+
+  @override
+  String get recordHoldsTitle => 'Retenciones vigentes';
+
+  @override
+  String get recordPolicyChanged =>
+      'Alguien cambió este expediente entretanto, así que no se asignó ninguna política. La página lo muestra ahora como está.';
+
+  @override
+  String get recordPolicyEndAnonymise => 'Al final se hace anónimo';
+
+  @override
+  String get recordPolicyEndArchive => 'Al final se archiva';
+
+  @override
+  String get recordPolicyEndErase => 'Al final se borra';
+
+  @override
+  String get recordPolicyErasing =>
+      'Este expediente se va con la membresía borrada de su cliente: no se le asigna ninguna política.';
+
+  @override
+  String recordPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Conserva un expediente $months meses',
+      one: 'Conserva un expediente $months mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordPolicyName => 'Asignar una política';
+
+  @override
+  String get recordPolicyNeeded => 'Elija una política.';
+
+  @override
+  String get recordPolicyNone =>
+      'Ninguna política vigente conserva expedientes de este tipo.';
+
+  @override
+  String get recordPolicyNoneOpen => 'Abrir las políticas de retención';
+
+  @override
+  String get recordPolicyNoneWho =>
+      'Quien puede cambiar los ajustes del negocio define las políticas de retención.';
+
+  @override
+  String get recordPolicyRefused =>
+      'Esta política ya no conserva expedientes de este tipo. Elija otra.';
+
+  @override
+  String get recordPolicySays =>
+      'Asignar una política no elimina nada. Desde entonces, la política dice cuándo vence el expediente.';
+
+  @override
   String get recordedPaymentsColMatched => 'Conciliado el';
 
   @override

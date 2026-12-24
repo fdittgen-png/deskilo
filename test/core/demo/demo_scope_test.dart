@@ -307,6 +307,7 @@ const Set<String> demoOverriddenProviders = {
   'retentionHoldRepositoryProvider', // #2571
   'clientRecordRepositoryProvider', // #4182
   'clientRecordDisposalRepositoryProvider',
+  'clientRecordHoldsRepositoryProvider',
   'bankStatementRepositoryProvider', // #2380
   'invoiceOriginalRepositoryProvider', // #3853
   'salesTaxRepositoryProvider', // #2362

@@ -130,7 +130,7 @@ void main() {
               l10n: AppLocalizations.of(context)!,
               perms: WorkspacePermission.values.toSet(),
               features: features,
-              facts: (canAdminister: true, isOwner: true, hasTwin: false, masterData: false),
+              facts: (canAdminister: true, isOwner: true, hasTwin: false, masterData: false, members: null),
             );
             return const SizedBox();
           },
