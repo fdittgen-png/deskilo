@@ -39780,7 +39780,45 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseSettlementUnpaid => 'Unbezahlt';
 
   @override
+  String get purchaseTaxAlreadySent =>
+      'Dies wurde schon mit anderen Zahlen gesendet. Schließen Sie die Seite und öffnen Sie sie erneut, um zu sehen, was gespeichert wurde.';
+
+  @override
+  String get purchaseTaxDate => 'Datum auf dem Beleg';
+
+  @override
+  String get purchaseTaxDateNeeded =>
+      'Geben Sie das Datum auf dem Beleg ein, nicht nach heute.';
+
+  @override
+  String get purchaseTaxFieldRefused =>
+      'Die Vorsteuer wurde nicht gespeichert. Prüfen Sie das Datum sowie Satz, Steuer und Anteil jeder Zeile.';
+
+  @override
+  String get purchaseTaxGrossStays =>
+      'Der Betrag des Belegs ändert sich nicht. Nur seine Vorsteuer wird angegeben.';
+
+  @override
+  String get purchaseTaxMissing =>
+      'Vorsteuer nicht angegeben. Wer Ausgaben genehmigt, kann sie angeben.';
+
+  @override
+  String get purchaseTaxMissingOpen =>
+      'Vorsteuer nicht angegeben. Sie kann angegeben werden, sobald der Beleg genehmigt ist.';
+
+  @override
+  String get purchaseTaxNoRight =>
+      'Sie dürfen die Vorsteuer dieses Belegs nicht angeben. Wer Ausgaben genehmigt, kann es.';
+
+  @override
+  String get purchaseTaxNotApproved =>
+      'Der Beleg ist nicht mehr genehmigt. Die Vorsteuer wurde nicht gespeichert.';
+
+  @override
   String get purchaseTaxNotQualified => 'Steuer nicht qualifiziert';
+
+  @override
+  String get purchaseTaxState => 'Vorsteuer angeben';
 
   @override
   String get purchaseUnverified => 'Ungeprüft (vor dem Einkauf abgelegt)';
@@ -64163,6 +64201,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get vatExigibilityTitle => 'Entstehung der Umsatzsteuer';
 
   @override
+  String get vatFileAnyway => 'Trotzdem abgeben';
+
+  @override
   String get vatFilingFactsNotRecorded =>
       'Diese Erklärung wurde abgegeben, bevor ihre Angaben gespeichert wurden: Bestätigen Sie sie für diese Datei.';
 
@@ -64251,6 +64292,47 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get vatKeptRate =>
       'Ein Satz, den eine Rechnung oder eine Leistung noch nutzt, bleibt erhalten und wird deaktiviert.';
+
+  @override
+  String vatLeftOutCount(int count, String tax) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen fehlen in dieser Meldung: Vorsteuer $tax',
+      one: '$count Rechnung fehlt in dieser Meldung: Vorsteuer $tax',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vatLeftOutReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'input_vat_off':
+          'Der Vorsteuerabzug ist für diesen Betrieb ausgeschaltet.',
+      'no_rate': 'Es ist kein Steuersatz angegeben.',
+      'no_share': 'Der abziehbare Anteil ist nicht angegeben.',
+      'tax_not_rate': 'Die Steuer passt nicht zum Steuersatz.',
+      'no_exchange_rate': 'Der Wechselkurs fehlt.',
+      'no_date': 'Der Beleg hat kein Datum.',
+      'other': 'Die Vorsteuer ist nicht angegeben.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String vatLeftOutUndated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen ohne Datum zählen am Tag ihrer Genehmigung',
+      one: '$count Rechnung ohne Datum zählt am Tag ihrer Genehmigung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vatLeftOutUnread =>
+      'Ob Rechnungen in dieser Meldung fehlen, konnte nicht gelesen werden.';
 
   @override
   String get vatNeedsDefault => 'Genau einen Satz als Standard markieren.';

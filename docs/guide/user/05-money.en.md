@@ -472,7 +472,7 @@ You have the supplier's paper in front of you and want to record what it charges
 **Good to know**
 
 - **What the app proposes.** The VAT rate, the deductible share and the purpose come from the order, the item, this supplier's last bill or the category. What you choose yourself stays, even when you change something else afterwards. For a supplier abroad only the order or an earlier bill proposes a rate; otherwise choose it yourself.
-- **What is deducted.** The sentence under a line names its rate, its VAT and how much of that VAT is deductible. A bill whose line has no VAT rate deducts nothing until its VAT is stated.
+- **What is deducted.** The sentence under a line names its rate, its VAT and how much of that VAT is deductible. A bill whose line has no VAT rate deducts nothing until its VAT is stated: see [Bills missing from the VAT return](help:user.money.vat.left-out).
 - **More about this line** also holds the **Tax included**, for a paper that differs by a cent, the **Description**, the **Item bought** with its quantity and unit, and **Where the cost belongs**. The last two are there when the business uses them.
 - **The order.** The amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Lines you typed before stay beside those of the order: remove what would be charged twice. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity**.
 - **The due date** is worked out from the invoice date and the payment term of the supplier, or else the usual term of the business. A day you enter yourself stays.

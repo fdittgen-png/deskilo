@@ -39642,7 +39642,45 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseSettlementUnpaid => 'Sin pagar';
 
   @override
+  String get purchaseTaxAlreadySent =>
+      'Esto ya se envió con otros importes. Cierre la página y vuelva a abrirla para ver lo que se guardó.';
+
+  @override
+  String get purchaseTaxDate => 'Fecha del documento';
+
+  @override
+  String get purchaseTaxDateNeeded =>
+      'Introduzca la fecha del documento, no posterior a hoy.';
+
+  @override
+  String get purchaseTaxFieldRefused =>
+      'El IVA no se ha guardado. Compruebe la fecha, y el tipo, el IVA y la parte de cada línea.';
+
+  @override
+  String get purchaseTaxGrossStays =>
+      'El importe del documento no cambia. Solo se indica su IVA.';
+
+  @override
+  String get purchaseTaxMissing =>
+      'IVA deducible sin indicar. Puede indicarlo quien aprueba los gastos.';
+
+  @override
+  String get purchaseTaxMissingOpen =>
+      'IVA deducible sin indicar. Se podrá indicar cuando el documento esté aprobado.';
+
+  @override
+  String get purchaseTaxNoRight =>
+      'Usted no puede indicar el IVA de este documento. Puede hacerlo quien aprueba los gastos.';
+
+  @override
+  String get purchaseTaxNotApproved =>
+      'El documento ya no está aprobado. Su IVA no se ha guardado.';
+
+  @override
   String get purchaseTaxNotQualified => 'Impuesto no cualificado';
+
+  @override
+  String get purchaseTaxState => 'Indicar el IVA deducible';
 
   @override
   String get purchaseUnverified =>
@@ -63948,6 +63986,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get vatExigibilityTitle => 'Devengo del IVA';
 
   @override
+  String get vatFileAnyway => 'Presentar de todos modos';
+
+  @override
   String get vatFilingFactsNotRecorded =>
       'Esta declaración se presentó antes de que se guardaran sus datos: confírmelos para este fichero.';
 
@@ -64035,6 +64076,46 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get vatKeptRate =>
       'Un tipo que todavía usa una factura o un servicio se conserva, desactivado.';
+
+  @override
+  String vatLeftOutCount(int count, String tax) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facturas no están en esta declaración: IVA $tax',
+      one: '$count factura no está en esta declaración: IVA $tax',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vatLeftOutReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'input_vat_off': 'La deducción del IVA está desactivada en esta empresa.',
+      'no_rate': 'No se ha indicado el tipo de IVA.',
+      'no_share': 'No se ha indicado la parte deducible.',
+      'tax_not_rate': 'El IVA no corresponde a su tipo.',
+      'no_exchange_rate': 'Falta el tipo de cambio.',
+      'no_date': 'El documento no tiene fecha.',
+      'other': 'No se ha indicado el IVA.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String vatLeftOutUndated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facturas sin fecha cuentan el día de su aprobación',
+      one: '$count factura sin fecha cuenta el día de su aprobación',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vatLeftOutUnread =>
+      'No se ha podido leer si faltan facturas en esta declaración.';
 
   @override
   String get vatNeedsDefault =>

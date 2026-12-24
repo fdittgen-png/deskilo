@@ -373,7 +373,7 @@ class _PurchaseDetailView extends ConsumerWidget {
       children: [
         const SizedBox(height: AppSpacing.sm),
         // #2577 — approval, settlement and qualification, apart.
-        PurchaseStatusChips(detail: detail),
+        PurchaseStatusChips(workspaceId: workspaceId, detail: detail),
         if (s.state == PurchaseState.draft &&
             s.kind != PurchaseKind.memberReceipt)
           Text(l10n.purchasesDraftNote),
