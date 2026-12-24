@@ -97,5 +97,6 @@
   "purchaseBillEditTitle": "Editar la factura del proveedor",
   "purchaseBillChanged": "Alguien ha cambiado este borrador entretanto. No se ha guardado nada y sus datos siguen aquí.",
   "purchaseBillLoadAgain": "Volver a cargar y descartar mis datos",
-  "purchaseBillDateMissing": "Esta factura todavía no tiene fecha. Necesita la fecha que figura en el papel antes de poder enviarse."
+  "purchaseBillDateMissing": "Esta factura todavía no tiene fecha. Necesita la fecha que figura en el papel antes de poder enviarse.",
+  "purchaseBillReadFailed": "No se ha podido leer el borrador. No se ha cambiado nada; inténtelo de nuevo."
 }

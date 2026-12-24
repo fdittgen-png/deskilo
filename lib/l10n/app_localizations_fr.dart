@@ -38936,6 +38936,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La commande que cette facture règle : ses montants sont repris et restent modifiables';
 
   @override
+  String get purchaseBillReadFailed =>
+      'Le brouillon n\'a pas pu être lu. Rien n\'a été modifié ; réessayez.';
+
+  @override
   String get purchaseBillSectionAccounting => 'Comptabilité';
 
   @override

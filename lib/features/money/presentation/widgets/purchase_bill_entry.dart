@@ -7,39 +7,22 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/saved_bill.dart';
 import '../../domain/bank/bank_records.dart' show BankBillProposal;
 import '../../domain/purchase.dart';
 import '../../domain/purchase_bill_due.dart';
 import '../../domain/purchase_order.dart';
 import '../../providers/credit_providers.dart';
-import '../../providers/purchase_order_providers.dart';
-import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
 import 'purchase_bill_lines.dart';
 import 'purchase_bill_problems.dart';
 import 'purchase_bill_start.dart';
 import 'purchase_exchange_rate.dart';
 import 'supplier_order_defaults.dart';
-
-/// A draft bill as it is opened to be changed: what it says, and the order it charges.
-typedef SavedBill = ({PurchaseBillDraft draft, String? orderId});
-
-/// Reads what the page of the draft [bill] does not hold: its order and its exchange rate. A failed read is thrown: a form
-/// without them would save the bill without them.
-Future<SavedBill> readSavedBill(WidgetRef ref, String workspaceId, PurchaseDetail bill) async {
-  final id = bill.summary.id;
-  final space = ref.read(spaceCurrencyProvider) ?? '';
-  final ordersOn = featureOn(ref.read(enabledFeatureKeysProvider), purchaseOrdersKey, byDefault: false);
-  final orderId = ordersOn ? await ref.read(purchaseOrderRepositoryProvider).billOrderId(workspaceId, id) : null;
-  final currency = bill.summary.currency;
-  final rate = currency.isEmpty || currency == space ? null : await ref.read(purchaseRepositoryProvider).fetchExchangeRate(workspaceId, id);
-  return (draft: PurchaseBillDraft.ofDetail(bill, businessCurrency: space, exchangeRate: rate?.entry), orderId: orderId);
-}
 
 /// The entries of the form. Tells its listeners when a choice changes what the page shows.
 class PurchaseBillEntry extends ChangeNotifier {

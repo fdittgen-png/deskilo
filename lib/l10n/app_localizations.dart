@@ -59860,6 +59860,12 @@ abstract class AppLocalizations {
   /// **'The order this bill charges: its amounts are taken and stay editable'**
   String get purchaseBillOrderHint;
 
+  /// A saved draft bill could not be read to be edited or loaded again.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft could not be read. Nothing was changed; try again.'**
+  String get purchaseBillReadFailed;
+
   /// #4065 — a heading of the supplier-bill form.
   ///
   /// In en, this message translates to:

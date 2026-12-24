@@ -50923,6 +50923,10 @@
   "@purchaseBillOrderHint": {
     "description": "#3307 goods receipts"
   },
+  "purchaseBillReadFailed": "The draft could not be read. Nothing was changed; try again.",
+  "@purchaseBillReadFailed": {
+    "description": "A saved draft bill could not be read to be edited or loaded again."
+  },
   "purchaseBillSectionAccounting": "Accounting",
   "@purchaseBillSectionAccounting": {
     "description": "#4065 — a heading of the supplier-bill form."

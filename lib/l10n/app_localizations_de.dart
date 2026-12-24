@@ -38886,6 +38886,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Bestellung, die diese Rechnung abrechnet: ihre Beträge werden übernommen und bleiben änderbar';
 
   @override
+  String get purchaseBillReadFailed =>
+      'Der Entwurf konnte nicht gelesen werden. Es wurde nichts geändert; versuchen Sie es noch einmal.';
+
+  @override
   String get purchaseBillSectionAccounting => 'Buchhaltung';
 
   @override

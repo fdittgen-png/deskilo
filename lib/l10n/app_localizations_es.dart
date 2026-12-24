@@ -38754,6 +38754,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'El pedido que cobra esta factura: sus importes se toman y siguen editables';
 
   @override
+  String get purchaseBillReadFailed =>
+      'No se ha podido leer el borrador. No se ha cambiado nada; inténtelo de nuevo.';
+
+  @override
   String get purchaseBillSectionAccounting => 'Contabilidad';
 
   @override

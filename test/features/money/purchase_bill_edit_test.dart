@@ -2,6 +2,7 @@
 //
 // A draft bill is opened again: the form holds everything it says, and saves it over its revision.
 import 'package:deskilo/features/money/domain/purchase.dart';
+import 'package:deskilo/features/money/presentation/widgets/purchase_bill_date_missing.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_decision_bar.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:flutter/material.dart';
@@ -94,7 +95,7 @@ void main() {
     testWidgets('at ${size.width.toInt()} px a draft without a date is not sent, and gets its date in the form', (tester) async {
       final (purchases, id) = await _page(tester, _draft(), size: size);
       await tapBill(tester, 'purchase-submit');
-      expect(billField('purchase-date-missing'), findsOneWidget);
+      expect(find.byType(PurchaseBillDateMissing), findsOneWidget);
       await tapBill(tester, 'purchase-date-missing-edit');
       await tapBill(tester, 'purchase-save');
       expect(billField('purchase-problem-invoiceDate'), findsOneWidget);

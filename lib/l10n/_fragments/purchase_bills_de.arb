@@ -97,5 +97,6 @@
   "purchaseBillEditTitle": "Lieferantenrechnung bearbeiten",
   "purchaseBillChanged": "Dieser Entwurf wurde inzwischen von jemandem geändert. Es wurde nichts gespeichert, und Ihre Eingaben sind noch da.",
   "purchaseBillLoadAgain": "Neu laden und meine Eingaben verwerfen",
-  "purchaseBillDateMissing": "Diese Rechnung hat noch kein Datum. Sie braucht das Datum, das auf dem Papier steht, bevor sie gesendet werden kann."
+  "purchaseBillDateMissing": "Diese Rechnung hat noch kein Datum. Sie braucht das Datum, das auf dem Papier steht, bevor sie gesendet werden kann.",
+  "purchaseBillReadFailed": "Der Entwurf konnte nicht gelesen werden. Es wurde nichts geändert; versuchen Sie es noch einmal."
 }

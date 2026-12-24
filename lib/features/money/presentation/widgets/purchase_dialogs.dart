@@ -19,8 +19,10 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/purchase_order_commands.dart';
+import '../../application/saved_bill.dart';
 import '../../domain/bank/bank_records.dart' show BankBillProposal;
 import '../../domain/purchase.dart';
 import '../../domain/purchase_order.dart';
@@ -44,20 +46,14 @@ import 'purchase_line_match_section.dart';
 /// same entries sends the same request id, so it never saves twice.
 /// #5201 -- [proposal]: a bank debit's amount, day, text, supplier and line; never a reference or a tax.
 /// [order]: the purchase order the bill charges, chosen with its supplier from the start.
-Future<bool?> showPurchaseBillDialog(BuildContext context, String workspaceId, {BankBillProposal? proposal, PurchaseOrder? order}) =>
+/// [saved]: a draft to be changed and saved over its revision; true also once it was found to be sent or decided meanwhile, so
+/// that its page is read again.
+Future<bool?> showPurchaseBillDialog(BuildContext context, String workspaceId, {BankBillProposal? proposal, PurchaseOrder? order, SavedBill? saved}) =>
     showTask<bool>(
       context,
       size: TaskSize.wide,
-      builder: (_) => _BillDialog(workspaceId: workspaceId, proposal: proposal, order: order),
+      builder: (_) => _BillDialog(workspaceId: workspaceId, proposal: proposal, order: order, saved: saved),
     );
-
-/// Opens the draft bill [saved] in the same form, to be saved over its revision. True once the server has it, or once the
-/// draft was found to be sent or decided meanwhile: the page then shows it anew.
-Future<bool?> showPurchaseBillEdit(BuildContext context, String workspaceId, SavedBill saved) => showTask<bool>(
-  context,
-  size: TaskSize.wide,
-  builder: (_) => _BillDialog(workspaceId: workspaceId, saved: saved),
-);
 
 class _BillDialog extends ConsumerStatefulWidget {
   const _BillDialog({required this.workspaceId, this.proposal, this.order, this.saved});
@@ -193,7 +189,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       context,
       domain: 'money',
       message: 'the draft bill was not loaded again',
-      errorText: context.l10n.workspaceGenericError,
+      errorText: context.l10n.purchaseBillReadFailed,
       action: () async {
         final bill = await ref.refresh(purchaseDetailProvider((workspaceId: widget.workspaceId, purchaseId: id)).future);
         if (bill.summary.state == PurchaseState.draft && mounted) fresh = await readSavedBill(ref, widget.workspaceId, bill);
@@ -402,11 +398,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                   mainAxisSize: MainAxisSize.min,
                   spacing: AppSpacing.sm,
                   children: [
-                    const SizedBox.square(
-                      key: ValueKey('purchase-save-working'),
-                      dimension: AppSpacing.md,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    ),
+                    const ProgressMark(key: ValueKey('purchase-save-working')),
                     Flexible(child: Text(l10n.purchasesSave)),
                   ],
                 )

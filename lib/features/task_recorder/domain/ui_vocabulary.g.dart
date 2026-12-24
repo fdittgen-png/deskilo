@@ -18159,6 +18159,7 @@ const Set<String> uiLabelKeys = {
   'purchaseBillNoOrder',
   'purchaseBillOrder',
   'purchaseBillOrderHint',
+  'purchaseBillReadFailed',
   'purchaseBillSectionAccounting',
   'purchaseBillSectionAmount',
   'purchaseBillSectionDescription',

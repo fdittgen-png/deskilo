@@ -38835,6 +38835,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'L’ordine che questa fattura addebita: i suoi importi vengono ripresi e restano modificabili';
 
   @override
+  String get purchaseBillReadFailed =>
+      'Non è stato possibile leggere la bozza. Non è stato modificato nulla; riprovi.';
+
+  @override
   String get purchaseBillSectionAccounting => 'Contabilità';
 
   @override

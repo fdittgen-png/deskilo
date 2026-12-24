@@ -21156,6 +21156,7 @@
   "purchaseBillOptional": "{label} (optional)",
   "purchaseBillOrder": "Bestellung",
   "purchaseBillOrderHint": "Die Bestellung, die diese Rechnung abrechnet: ihre Beträge werden übernommen und bleiben änderbar",
+  "purchaseBillReadFailed": "Der Entwurf konnte nicht gelesen werden. Es wurde nichts geändert; versuchen Sie es noch einmal.",
   "purchaseBillSectionAccounting": "Buchhaltung",
   "purchaseBillSectionAmount": "Betrag und Steuer",
   "purchaseBillSectionDescription": "Beschreibung und Artikel",

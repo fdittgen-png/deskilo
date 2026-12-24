@@ -1567,6 +1567,7 @@ Map<String, _Getter> _part2() => {
   'projectsScheduleEvent': (l) => l.projectsScheduleEvent,
   'provenanceProductDefault': (l) => l.provenanceProductDefault,
   'purchaseApprovalEvidenceUnavailable': (l) => l.purchaseApprovalEvidenceUnavailable,
+  'purchaseBillReadFailed': (l) => l.purchaseBillReadFailed,
   'purchaseBillSectionAmount': (l) => l.purchaseBillSectionAmount,
   'purchaseMatchReadFailed': (l) => l.purchaseMatchReadFailed,
   'purchaseOrderSupplier': (l) => l.purchaseOrderSupplier,

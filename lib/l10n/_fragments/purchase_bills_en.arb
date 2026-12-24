@@ -109,5 +109,9 @@
   "purchaseBillDateMissing": "This bill has no date yet. It needs the date that stands on the paper before it can be sent.",
   "@purchaseBillDateMissing": {
     "description": "Said when a draft bill without a date is sent for approval; a button Edit stands beside it."
+  },
+  "purchaseBillReadFailed": "The draft could not be read. Nothing was changed; try again.",
+  "@purchaseBillReadFailed": {
+    "description": "A saved draft bill could not be read to be edited or loaded again."
   }
 }

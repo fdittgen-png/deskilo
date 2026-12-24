@@ -21156,6 +21156,7 @@
   "purchaseBillOptional": "{label} (opcional)",
   "purchaseBillOrder": "Pedido de compra",
   "purchaseBillOrderHint": "El pedido que cobra esta factura: sus importes se toman y siguen editables",
+  "purchaseBillReadFailed": "No se ha podido leer el borrador. No se ha cambiado nada; inténtelo de nuevo.",
   "purchaseBillSectionAccounting": "Contabilidad",
   "purchaseBillSectionAmount": "Importe e impuesto",
   "purchaseBillSectionDescription": "Descripción y artículo",

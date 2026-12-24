@@ -38491,6 +38491,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The order this bill charges: its amounts are taken and stay editable';
 
   @override
+  String get purchaseBillReadFailed =>
+      'The draft could not be read. Nothing was changed; try again.';
+
+  @override
   String get purchaseBillSectionAccounting => 'Accounting';
 
   @override

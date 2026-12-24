@@ -2,10 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/codes/dk_code.dart';
-import '../../../../core/data/app_failure_from.dart';
-import '../../../../core/data/server_error.dart';
-import '../../../../core/failure/app_failure.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
@@ -16,12 +12,13 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../application/purchase_bill_match.dart';
+import '../../application/saved_bill.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_approval_provider.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../../providers/purchase_providers.dart';
 import '../own_decision_words.dart';
-import 'purchase_bill_entry.dart';
+import 'purchase_bill_date_missing.dart';
 import 'purchase_dialogs.dart';
 
 /// What can be done to a supplier bill from its detail: send a captured
@@ -66,12 +63,12 @@ class PurchaseDecisionBar extends ConsumerWidget {
       context,
       domain: 'money',
       message: 'the draft bill was not opened',
-      errorText: context.l10n.workspaceGenericError,
+      errorText: context.l10n.purchaseBillReadFailed,
       action: () async => saved = await readSavedBill(ref, workspaceId, detail),
     );
     final draft = saved;
     if (!ok || draft == null || !context.mounted) return;
-    if (await showPurchaseBillEdit(context, workspaceId, draft) != true || !context.mounted) return;
+    if (await showPurchaseBillDialog(context, workspaceId, saved: draft) != true || !context.mounted) return;
     _refresh(ref);
     ref
       ..invalidate(billMatchProvider)
@@ -82,33 +79,10 @@ class PurchaseDecisionBar extends ConsumerWidget {
   Future<void> _askDate(BuildContext context, WidgetRef ref) async {
     final edit = await showAppDialog<bool>(
       context: context,
-      builder: (dialog) => AlertDialog(
-        scrollable: true,
-        content: Text(dialog.l10n.purchaseBillDateMissing, key: const ValueKey('purchase-date-missing')),
-        actions: [
-          TextButton(
-            key: const ValueKey('purchase-date-missing-cancel'),
-            onPressed: () => Navigator.of(dialog).pop(false),
-            child: Text(MaterialLocalizations.of(dialog).cancelButtonLabel),
-          ),
-          FilledButton(
-            key: const ValueKey('purchase-date-missing-edit'),
-            onPressed: () => Navigator.of(dialog).pop(true),
-            child: Text(dialog.l10n.taskWizardEdit),
-          ),
-        ],
-      ),
+      builder: (_) => const PurchaseBillDateMissing(),
     );
     if (edit == true && context.mounted) await _edit(context, ref);
   }
-
-  /// Whether [error] refuses the bill because its date is missing.
-  static bool _refusesDate(Object error) =>
-      serverErrorCode(error) == DkCode.dkg11 &&
-      switch (appFailureFrom(error)) {
-        Refusal(:final details?) => details.contains('original_date'),
-        _ => false,
-      };
 
   /// Sends the draft for approval; one without a date is refused with the way to give it.
   Future<void> _submit(BuildContext context, WidgetRef ref) async {
@@ -124,7 +98,7 @@ class PurchaseDecisionBar extends ConsumerWidget {
               .read(purchaseCommandProvider)
               .submit(workspaceId, detail, newRequestId());
         } on Object catch (e, st) {
-          if (!_refusesDate(e)) rethrow;
+          if (!refusesUndatedBill(e)) rethrow;
           TraceLogger.instance.warn('money', 'a bill without a date was not sent', error: e, stackTrace: st);
           undated = true;
         }
