@@ -78,221 +78,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String absenceAlsoAsked(String day) {
-    return 'Prolongation demandée jusqu’au $day : pas encore de réponse';
-  }
-
-  @override
-  String get absenceAsk => 'Demander une absence';
-
-  @override
-  String absenceAskLead(String business) {
-    return '$business décide. Rien ne change avant la réponse.';
-  }
-
-  @override
-  String get absenceAsked =>
-      'Votre demande est envoyée. Elle attend une réponse.';
-
-  @override
-  String absenceAt(String business) {
-    return 'Vos absences chez $business';
-  }
-
-  @override
-  String get absenceAway => 'absent';
-
-  @override
-  String get absenceBack => 'Je suis de retour';
-
-  @override
-  String get absenceBackDone => 'Bon retour. L’absence est terminée.';
-
-  @override
-  String get absenceBackLead =>
-      'L’absence se termine maintenant. Les cours confiés à quelqu’un d’autre lui restent.';
-
-  @override
-  String absenceBooked(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count personnes inscrites',
-      one: '$count personne inscrite',
-      zero: 'Personne d’inscrit',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get absenceDayMissing =>
-      'Choisissez un jour qui ne précède pas le premier.';
-
-  @override
-  String get absenceDecideFirst => 'Voir les séances concernées';
-
-  @override
-  String get absenceExtend => 'Prolonger l’absence';
-
-  @override
-  String get absenceExtendLead =>
-      'La fin approuvée reste valable jusqu’à la réponse.';
-
-  @override
-  String get absenceExtendOpenLead =>
-      'Votre absence n’a pas encore de fin. Dites quand refaire le point.';
-
-  @override
-  String get absenceExtended => 'C’est enregistré.';
-
-  @override
-  String get absenceKindHelper =>
-      'Seuls vous et la personne qui décide le lisez.';
-
-  @override
-  String get absenceKindLabel => 'Motif';
-
-  @override
-  String get absenceKindLeave => 'Congé';
-
-  @override
-  String get absenceKindMissing => 'Choisissez un motif.';
-
-  @override
-  String get absenceKindOther => 'Autre';
-
-  @override
-  String get absenceKindSick => 'Maladie';
-
-  @override
-  String get absenceLost =>
-      'Aucune réponse. Renvoyez : rien n’est enregistré deux fois.';
-
-  @override
-  String get absenceMine => 'Absences';
-
-  @override
-  String get absenceNoTeacher => 'Il n’y a plus personne pour l’assurer.';
-
-  @override
-  String get absenceNone => 'Vous n’avez demandé aucune absence.';
-
-  @override
-  String get absenceOpenNone => 'Chaque séance a un professeur.';
-
-  @override
-  String get absenceOpenTitle => 'Séances sans professeur';
-
-  @override
-  String get absenceOtherTeacher => 'Un autre professeur est présent.';
-
-  @override
-  String get absencePartAfternoon => 'Après-midi';
-
-  @override
-  String get absencePartDay => 'Journée';
-
-  @override
-  String get absencePartMorning => 'Matin';
-
-  @override
-  String get absencePeople => 'Personnes inscrites';
-
-  @override
-  String absencePersonAway(String person) {
-    return '$person · absent';
-  }
-
-  @override
-  String get absencePlanner => 'Remplacer, déplacer ou annuler';
-
-  @override
-  String absenceReason(String kind) {
-    return 'Motif : $kind';
-  }
-
-  @override
-  String get absenceReassign => 'Confier à quelqu’un d’autre';
-
-  @override
-  String get absenceReport => 'Signaler que je suis absent';
-
-  @override
-  String absenceReportLead(String business) {
-    return 'Vous êtes absent dès maintenant, jusqu’à votre retour. $business le voit aussitôt.';
-  }
-
-  @override
-  String get absenceReportSend => 'Signaler';
-
-  @override
-  String get absenceReported => 'Votre absence est signalée.';
-
-  @override
-  String absenceReviewOn(String day) {
-    return 'Prochain point le $day';
-  }
-
-  @override
-  String get absenceSend => 'Envoyer la demande';
-
-  @override
-  String get absenceSessions => 'Séances concernées';
-
-  @override
-  String get absenceSessionsLead =>
-      'Aucune ne change d’elle-même. Décidez pour chacune.';
-
-  @override
-  String get absenceSessionsNone => 'Aucune séance n’est concernée.';
-
-  @override
-  String absenceSince(String when) {
-    return 'Depuis $when';
-  }
-
-  @override
-  String absenceSpoken(String person, String away, String days) {
-    return '$person, $away : $days';
-  }
-
-  @override
-  String get absenceStateApproved => 'Approuvée';
-
-  @override
-  String get absenceStateDeclined => 'Refusée';
-
-  @override
-  String get absenceStateEnded => 'Terminée';
-
-  @override
-  String get absenceStateInForce => 'Signalée, sans fin connue';
-
-  @override
-  String get absenceStateRequested => 'En attente d’une réponse';
-
-  @override
-  String get absenceStateUnanswered => 'Sans réponse, donc sans effet';
-
-  @override
-  String get absenceStateWithdrawn => 'Retirée';
-
-  @override
-  String get absenceUntilDay => 'Jusqu’au';
-
-  @override
-  String get absenceWeek => 'Qui est absent cette semaine';
-
-  @override
-  String get absenceWithdraw => 'Retirer';
-
-  @override
-  String get absenceWithdrawLead => 'Vous n’êtes plus absent ces jours-là.';
-
-  @override
-  String get absenceWithdrawn => 'C’est retiré.';
-
-  @override
   String get accessKindNegotiations => 'Négociations tarifaires';
 
   @override
@@ -2446,17 +2231,6 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Examiner $count relevés de règlement mis en attente',
       one: 'Examiner $count relevé de règlement mis en attente',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String attentionSessionsWithoutTeacher(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count séances sont sans professeur après une absence',
-      one: '$count séance est sans professeur après une absence',
     );
     return '$_temp0';
   }
@@ -7222,35 +6996,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billSettled => 'Réglé';
 
   @override
-  String get billStateColumn => 'État';
-
-  @override
-  String billStateHeldBecause(String expected) {
-    return 'diffère des marchandises acceptées ($expected HT)';
-  }
-
-  @override
-  String billStateLeft(String amount) {
-    return 'reste $amount';
-  }
-
-  @override
-  String get billStatePaid => 'Payée';
-
-  @override
-  String billStatePaidOn(String date) {
-    return 'Payée le $date';
-  }
-
-  @override
-  String get billStateSettledByCredit => 'Réglée par avoir';
-
-  @override
-  String billStateSupplierOwes(String amount) {
-    return 'le fournisseur doit $amount';
-  }
-
-  @override
   String billSubscription(String pct) {
     return 'Abonnement $pct';
   }
@@ -10805,53 +10550,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Quelqu’un l’a modifié depuis que vous l’avez ouvert. Rouvrez-le pour voir sa modification.';
 
   @override
-  String get clientRecordExportKept =>
-      'Le motif est conservé avec l’export, et le client peut le lire dans l’export de ses propres données.';
-
-  @override
-  String get clientRecordExportNotDelivered =>
-      'Le fichier n’a été ni enregistré ni transmis. Exportez à nouveau pour l’obtenir : cela reste un seul export.';
-
-  @override
-  String get clientRecordExportNotReached =>
-      'Aucun fichier n’a été créé : la réponse n’est pas arrivée. Exportez à nouveau : cela reste un seul export.';
-
-  @override
-  String get clientRecordExportOpen => 'Exporter le dossier pour le client';
-
-  @override
-  String get clientRecordExportReason => 'Motif';
-
-  @override
-  String get clientRecordExportReasonRequired =>
-      'Indiquez le motif, en 500 caractères au plus.';
-
-  @override
-  String get clientRecordGroundAdministrator =>
-      'en tant qu’administration des dossiers';
-
-  @override
-  String get clientRecordGroundAppointmentUpcoming => 'un rendez-vous à venir';
-
-  @override
-  String get clientRecordGroundAppointmentWindow => 'un rendez-vous passé';
-
-  @override
-  String get clientRecordGroundAssignment => 'affecté au client';
-
-  @override
-  String get clientRecordGroundAuthor => 'en tant qu’auteur';
-
-  @override
-  String get clientRecordGroundConsentStaff => 'enregistre les consentements';
-
-  @override
-  String get clientRecordGroundSubject => 'le client lui-même';
-
-  @override
-  String get clientRecordGroundUnknown => 'un autre motif';
-
-  @override
   String get clientRecordNotReached =>
       'Pas enregistré : la réponse n’est pas arrivée. Enregistrez à nouveau : rien n’est jamais enregistré deux fois.';
 
@@ -10880,58 +10578,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get clientRecordPurposeRequired =>
       'Dites à quoi il sert, en 200 caractères au plus.';
-
-  @override
-  String get clientRecordReadKindConsents => 'A ouvert les consentements';
-
-  @override
-  String get clientRecordReadKindExport =>
-      'A exporté le dossier pour le client';
-
-  @override
-  String get clientRecordReadKindRecord => 'A ouvert un dossier';
-
-  @override
-  String get clientRecordReadKindRecords => 'A ouvert la liste des dossiers';
-
-  @override
-  String get clientRecordReadKindUnknown => 'Une autre lecture';
-
-  @override
-  String clientRecordReadRevisions(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count versions de notes',
-      one: '$count version de note',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get clientRecordReaderErased =>
-      'Une personne dont le compte a été effacé';
-
-  @override
-  String get clientRecordReadsClientUnnamed => 'Un client';
-
-  @override
-  String get clientRecordReadsHint =>
-      'Personnes, dates et motifs ; jamais le contenu d’un dossier.';
-
-  @override
-  String get clientRecordReadsMore => 'Afficher les lectures plus anciennes';
-
-  @override
-  String get clientRecordReadsNone => 'Personne n’a encore rien lu.';
-
-  @override
-  String clientRecordReadsOfReader(String name) {
-    return 'Ce que $name a lu';
-  }
-
-  @override
-  String get clientRecordReadsOpen => 'Qui a lu le dossier de ce client';
 
   @override
   String get clientRecordReviewNeeded => 'Conservé sans politique : à revoir';
@@ -15272,17 +14918,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String draftSavedMissing(String line, String what) {
-    return 'Brouillon enregistré. Il manque encore à la ligne $line : $what.';
-  }
-
-  @override
-  String get draftShowMissing => 'Aller au champ';
-
-  @override
-  String get draftTotalOpen => 'Total dès que chaque ligne a un prix';
-
-  @override
   String get dsfinvkAttach => 'Joindre l\'export du fournisseur de la TSE';
 
   @override
@@ -16727,10 +16362,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get erasureStoreBackups =>
       'Sauvegardes de l\'exploitant — expirent selon leur rotation';
-
-  @override
-  String get erasureStoreClientRecords =>
-      'L’espace conserve ce qu’il doit conserver par obligation propre';
 
   @override
   String get erasureStoreDeviceCaches =>
@@ -21559,17 +21190,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Livrer des marchandises';
 
   @override
-  String get goodsDeliverToday => 'Aujourd’hui';
-
-  @override
-  String goodsDeliverTodayFrom(String place) {
-    return 'Aujourd’hui · depuis $place';
-  }
-
-  @override
-  String get goodsDeliveredTitle => 'Livré';
-
-  @override
   String get goodsDeliveriesTitle => 'Livraisons';
 
   @override
@@ -22138,7 +21758,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String guideHostOpenRecord(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'absence': 'Ouvrez l’absence voulue.',
       'bill': 'Ouvrez la facture voulue.',
       'booking': 'Ouvrez la réservation voulue.',
       'conversation': 'Ouvrez la conversation voulue.',
@@ -22268,7 +21887,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String guideRecordKind(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'absence': 'Absence',
       'bill': 'Facture',
       'booking': 'Réservation',
       'conversation': 'Conversation',
@@ -29509,29 +29127,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get lineAskItem => 'Choisissez un article';
-
-  @override
-  String get lineAskPrice => 'Saisissez un prix';
-
-  @override
-  String get lineAskQuantity => 'Saisissez une quantité';
-
-  @override
-  String get lineAskText => 'Saisissez un texte';
-
-  @override
-  String get lineAskUnit => 'Choisissez une unité';
-
-  @override
-  String get lineAskVariant => 'Choisissez une variante';
-
-  @override
-  String lineBaseQuantity(String quantity) {
-    return 'Le prix vaut pour $quantity unités';
-  }
-
-  @override
   String lineFromQuote(String quote, String line) {
     return 'Du devis $quote, ligne $line';
   }
@@ -29539,20 +29134,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String lineFromQuoteOnly(String quote) {
     return 'Du devis $quote';
-  }
-
-  @override
-  String get lineLess => 'Fermer les détails de cette ligne';
-
-  @override
-  String get lineMore => 'Plus sur cette ligne';
-
-  @override
-  String get lineMoreParts => 'Livraison partielle';
-
-  @override
-  String lineMoreSet(String what) {
-    return 'Plus sur cette ligne. Renseigné : $what';
   }
 
   @override
@@ -29679,15 +29260,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get linePricesUnchecked =>
       'Brouillon enregistré, mais ses prix n\'ont pas pu être relus. Enregistrez-le de nouveau avant de continuer.';
-
-  @override
-  String lineServiceUnitNotOffered(String unit) {
-    return 'Le service se vend en « $unit », une unité que votre entreprise ne propose pas. La ligne compte des pièces.';
-  }
-
-  @override
-  String get lineServiceUnread =>
-      'La prestation est enregistrée. La liste des prestations n’a pas pu être relue : choisissez la prestation plus tard dans la ligne.';
 
   @override
   String get lineUnitAddConversion => 'Ajouter une conversion…';
@@ -31177,11 +30749,23 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible d\'enregistrer votre adresse. Veuillez réessayer.';
 
   @override
-  String get meAudienceAlways =>
-      'Les entreprises dont vous faites partie voient toujours votre nom et votre photo. Ce choix concerne toutes les autres personnes.';
+  String get meAvatarMenu => 'Votre compte';
 
   @override
-  String get meAvatarMenu => 'Votre compte';
+  String get meBusinessSeesAdmins =>
+      'Ses administrateurs qui vous facturent ou tiennent le registre des membres : votre nom, votre société, votre adresse, votre téléphone, votre e-mail, votre numéro de TVA, votre identifiant légal et votre langue préférée, dont ils ont besoin pour vous facturer, et votre date d’anniversaire si vous l’avez indiquée, pour ceux qui tiennent le registre des membres.';
+
+  @override
+  String get meBusinessSeesAsk =>
+      'Quand vous demandez à la rejoindre : votre nom et votre photo.';
+
+  @override
+  String get meBusinessSeesSpace =>
+      'Une fois membre, tout le monde sur place : votre nom et votre photo. Votre numéro WhatsApp, votre statut et votre dernière présence seulement selon vos choix dans Qui me voit.';
+
+  @override
+  String get meBusinessSeesTitle =>
+      'Ce que voit une entreprise que vous rejoignez';
 
   @override
   String get meCalendarAllBusinesses => 'Toutes les entreprises';
@@ -31486,27 +31070,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meDockHelloNoName => 'Salut !';
 
   @override
-  String get meEndBillingAction => 'Mettre fin à cet accès';
-
-  @override
-  String get meEndBillingBody =>
-      'Vous ne lisez plus ces factures ici. L’entreprise les conserve et peut vous inviter à nouveau.';
-
-  @override
-  String meEndBillingDone(String name) {
-    return 'Votre accès aux factures chez $name a pris fin.';
-  }
-
-  @override
-  String get meEndBillingFailed =>
-      'Impossible de mettre fin à l’accès aux factures. Veuillez réessayer.';
-
-  @override
-  String meEndBillingTitle(String name) {
-    return 'Mettre fin à votre accès aux factures chez $name ?';
-  }
-
-  @override
   String get meFinanceGlanceOwed => 'À payer :';
 
   @override
@@ -31621,133 +31184,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Sur cet appareil. Désactivés, seules les touches avec Ctrl (⌘ sur Mac) répondent, comme Ctrl+K.';
 
   @override
-  String meKnownAhead(String capacity) {
-    return '$capacity, pas encore commencé';
-  }
-
-  @override
-  String get meKnownAs => 'À quel titre elle vous connaît';
-
-  @override
-  String meKnownBegins(String since) {
-    return 'Commence le $since';
-  }
-
-  @override
-  String get meKnownBilling => 'Accès aux factures';
-
-  @override
-  String get meKnownChosenFor => 'Vous avez choisi cette entreprise pour';
-
-  @override
-  String get meKnownElsewhere =>
-      'Les autres installations que vous avez connectées répondent pour elles-mêmes : ce qu’une entreprise y sait de vous n’est pas connu ici.';
-
-  @override
-  String meKnownEnded(String until) {
-    return 'Terminé le $until';
-  }
-
-  @override
-  String meKnownEndedFrom(String since, String until) {
-    return 'À partir du $since, terminé le $until';
-  }
-
-  @override
-  String get meKnownEndedNoDay => 'Terminé ; le jour n’est pas enregistré';
-
-  @override
-  String get meKnownEndsHere =>
-      'Ce que vous arrêtez ici ne s’arrête que dans cette entreprise. Votre compte et les autres raisons pour lesquelles elle vous connaît restent inchangés.';
-
-  @override
-  String get meKnownEngagementEnds =>
-      'C’est l’entreprise qui met fin à cet engagement, pas vous.';
-
-  @override
-  String get meKnownGuest => 'Invité d’un cours';
-
-  @override
-  String get meKnownGuests =>
-      'Une réservation faite en tant qu’invité sans vous connecter n’est pas dans cette liste.';
-
-  @override
-  String get meKnownIntro =>
-      'Chaque entreprise de cette installation qui vous connaît, à quel titre, et les parties de votre profil qui lui parviennent.';
-
-  @override
-  String get meKnownKeeps =>
-      'L’entreprise conserve ses factures et les autres documents qu’elle a l’obligation de garder.';
-
-  @override
-  String get meKnownMember => 'Membre';
-
-  @override
-  String get meKnownNoCapacity =>
-      'Elle ne vous connaît actuellement à aucun titre.';
-
-  @override
-  String get meKnownNoDay => 'Le premier jour n’est pas enregistré';
-
-  @override
-  String get meKnownNoParts => 'Aucune partie de votre profil ne lui parvient.';
-
-  @override
-  String get meKnownNone =>
-      'Aucune entreprise de cette installation ne vous connaît encore.';
-
-  @override
-  String get meKnownOnTheWay =>
-      'Une demande envoyée à une entreprise d’une autre installation est encore en chemin. Rien de ce que vous arrêtez ici ne la retire.';
-
-  @override
-  String get meKnownOther => 'Un autre titre';
-
-  @override
-  String get meKnownOtherPart =>
-      'Une partie que cette version de l’application ne sait pas nommer';
-
-  @override
-  String meKnownOver(String capacity) {
-    return '$capacity, terminé';
-  }
-
-  @override
-  String get meKnownParts => 'Ce qui lui parvient de votre profil';
-
-  @override
-  String get meKnownPractitioner => 'Intervenant';
-
-  @override
-  String get meKnownRequest => 'Demande à rejoindre';
-
-  @override
-  String get meKnownRequestWaits =>
-      'Votre demande attend la réponse de l’entreprise.';
-
-  @override
-  String meKnownSince(String since) {
-    return 'Depuis le $since';
-  }
-
-  @override
-  String meKnownSinceUntil(String since, String until) {
-    return 'Depuis le $since, jusqu’au $until';
-  }
-
-  @override
-  String get meKnownTerms =>
-      'Quand vous demandez à la rejoindre, une entreprise voit votre nom et votre photo. Une fois membre, ses administrateurs qui vous facturent ou tiennent le registre des membres voient aussi les données dont ils ont besoin : société, adresse, téléphone, e-mail, numéro de TVA, identifiant légal, langue préférée, et votre date d’anniversaire si vous l’avez indiquée.';
-
-  @override
-  String get meKnownTitle => 'Entreprises qui me connaissent';
-
-  @override
-  String meKnownUntil(String until) {
-    return 'Jusqu’au $until';
-  }
-
-  @override
   String get meLeaveAction => 'Quitter ce lieu';
 
   @override
@@ -31771,10 +31207,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String meLeaveSide(String side) {
     return 'Quitter $side';
   }
-
-  @override
-  String get meLeaveTeacher =>
-      'Si vous y enseignez, votre fiche d’enseignant reste chez l’entreprise et n’est plus liée à vous.';
 
   @override
   String meLeaveTitle(String name) {
@@ -32058,53 +31490,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meNoSpaceTitle => 'Vous n\'avez encore aucun lieu';
 
   @override
-  String meOpenInvoices(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count factures ouvertes.',
-      one: '1 facture ouverte.',
-      zero: 'Aucune facture ouverte.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get meOpenInvoicesUnknown =>
-      'On ne sait pas si des factures y sont ouvertes.';
-
-  @override
-  String meOpenPlaces(int count, String date) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count places réservées jusqu’au $date.',
-      one: '1 place réservée jusqu’au $date.',
-      zero: 'Aucune place réservée jusqu’au $date.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String meOpenPlacesMore(int count, String date) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Au moins $count places réservées jusqu’au $date.',
-      one: 'Au moins $count place réservée jusqu’au $date.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get meOpenPlacesUnknown =>
-      'On ne sait pas si vous y avez des places réservées.';
-
-  @override
-  String get meOpenStays =>
-      'Cela n’annule ni réservation ni facture : ce qui est ouvert le reste.';
-
-  @override
   String meOverviewAttentionApplication(String name) {
     return 'Votre demande pour rejoindre $name est en attente.';
   }
@@ -32363,23 +31748,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get meTabToday => 'Aujourd\'hui';
-
-  @override
-  String get meTakeOutAction => 'Retirer';
-
-  @override
-  String meTakeOutBody(String name) {
-    return '$name ne fait alors plus partie des lieux que vous avez choisis pour cette partie.';
-  }
-
-  @override
-  String get meTakeOutLast =>
-      'C’est le seul lieu que vous avez choisi : ensuite, votre choix pour cette partie est « Personne ».';
-
-  @override
-  String meTakeOutTitle(String name, String part) {
-    return 'Retirer $name de « $part » ?';
-  }
 
   @override
   String get meTestBusiness => 'Entreprise de test';
@@ -34908,11 +34276,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderConfirm => 'Confirmer la commande';
 
   @override
-  String orderConfirmRevision(String revision) {
-    return 'Confirmer la révision $revision';
-  }
-
-  @override
   String get orderContactEmail => 'E-mail du contact';
 
   @override
@@ -34967,16 +34330,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String orderCurrencyLine(String currency) {
     return 'Devise : $currency';
-  }
-
-  @override
-  String orderDeliverLeft(String left, String ordered) {
-    return 'Livrer · reste $left sur $ordered';
-  }
-
-  @override
-  String orderDeliverLinesLeft(String left, String ordered) {
-    return 'Livrer · reste $left lignes sur $ordered';
   }
 
   @override
@@ -35126,9 +34479,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Fixé par la date de la commande : effacez-la pour donner à chaque ligne la sienne';
 
   @override
-  String get orderMoreAbout => 'Plus sur cette commande';
-
-  @override
   String get orderNoCustomers =>
       'Ajoutez d\'abord un client facturé : une commande est prise auprès de l\'un d\'eux.';
 
@@ -35139,11 +34489,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderNotAllowedAction =>
       'Vous ne pouvez pas faire cela avec les commandes de cette entreprise.';
-
-  @override
-  String orderNotConfirmedMissing(String line, String what) {
-    return 'Non confirmée. Il manque encore à la ligne $line : $what.';
-  }
 
   @override
   String get orderOneTimeCustomer => 'Client occasionnel';
@@ -35212,17 +34557,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderProjectNone =>
       'Le carnet de projets ne contient encore aucun projet.';
-
-  @override
-  String get orderProjectNotFor => 'Pour aucun projet';
-
-  @override
-  String get orderProjectProposed =>
-      'Le seul projet en cours de ce client. Choisissez « Pour aucun projet » si la commande n’en concerne aucun.';
-
-  @override
-  String get orderProjectUnread =>
-      'Les projets n’ont pas pu être lus : aucun n’est proposé.';
 
   @override
   String get orderRestClose => 'Solder le reste';
@@ -35340,33 +34674,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderStale =>
       'Ce brouillon a changé depuis que vous l\'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.';
-
-  @override
-  String get orderStandAllDelivered => 'Livré';
-
-  @override
-  String orderStandDelivered(String delivered, String ordered) {
-    return '$delivered sur $ordered livrés';
-  }
-
-  @override
-  String get orderStandDone => 'Terminé';
-
-  @override
-  String orderStandLinesDelivered(String delivered, String ordered) {
-    return '$delivered lignes sur $ordered livrées';
-  }
-
-  @override
-  String get orderStandNotInvoiced => 'non facturé';
-
-  @override
-  String get orderStandNotInvoicedAlone => 'Non facturé';
-
-  @override
-  String orderStandToPay(String number, String amount) {
-    return '$number, $amount à payer';
-  }
 
   @override
   String get orderStateRefused =>
@@ -37149,10 +36456,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Approuver l\'ajustement proposé par un inventaire.';
 
   @override
-  String get permAllowsAuditClientRecords =>
-      'Voir qui a lu le dossier d\'un client, quand, à quel titre et quelles versions. N\'ouvre aucun dossier ni aucune note.';
-
-  @override
   String get permAllowsBookOwnAppointments =>
       'Réserver un rendez-vous pour un client avec soi-même comme praticien, et retrouver ses clients par leur nom. Aucun solde ni dossier client n\'est affiché.';
 
@@ -37344,9 +36647,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get permApproveStockAdjustments =>
       'Approuver les ajustements de stock';
-
-  @override
-  String get permAuditClientRecords => 'Voir qui a lu les dossiers clients';
 
   @override
   String get permBookOwnAppointments =>
@@ -40607,11 +39907,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseTaxState => 'Indiquer la TVA déductible';
 
   @override
-  String purchaseTitleNumber(String kind, String number) {
-    return '$kind $number';
-  }
-
-  @override
   String get purchaseUnverified => 'Non vérifié (classé avant les achats)';
 
   @override
@@ -40637,6 +39932,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesClaimHeld => 'En attente';
+
+  @override
+  String purchasesClaimHeldVariance(String expected) {
+    return 'Bloquée : diffère des marchandises acceptées ($expected HT)';
+  }
 
   @override
   String purchasesClaimOpen(String amount) {
@@ -40668,7 +39968,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesCreditRefused =>
-      'Il n\'a pas été appliqué. Un avoir s\'applique à une facture approuvée du même fournisseur et reprend au plus ce qu\'elle a facturé ; ou une autre personne doit l\'appliquer.';
+      'Il n\'a pas été appliqué. Un avoir s\'applique à une facture approuvée du même fournisseur dont le reste dû est au moins égal, ou une autre personne doit l\'appliquer.';
 
   @override
   String get purchasesDecisionRefused =>
@@ -40945,11 +40245,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchasesReleaseAction => 'Débloquer';
 
   @override
-  String purchasesReleaseOwe(String amount) {
-    return 'Débloquer et devoir $amount';
-  }
-
-  @override
   String get purchasesReleaseReason => 'Pourquoi elle peut être payée';
 
   @override
@@ -40964,11 +40259,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesReleaseTitle => 'Débloquer la facture bloquée';
-
-  @override
-  String purchasesReleaseWhole(String amount) {
-    return 'Le montant entier de $amount est alors dû au fournisseur.';
-  }
 
   @override
   String purchasesReleasedBecause(String reason) {
@@ -41066,7 +40356,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesToPayIntro =>
-      'Ce que l\'espace doit encore pour les achats approuvés. La créance d\'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu\'une facture le reprend.';
+      'Ce que l\'espace doit encore pour les achats approuvés. La créance d\'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu\'une facture le reprend. L\'enregistrement des paiements et des compensations viendra plus tard.';
 
   @override
   String get purchasesTotal => 'Total';
@@ -41385,11 +40675,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String quoteDecisionNote(String note) {
-    return 'Note : $note';
-  }
-
-  @override
   String get quoteDiscardDraft => 'Supprimer le brouillon';
 
   @override
@@ -41484,11 +40769,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quoteNotChanged => 'Le devis n\'a pas été modifié.';
 
   @override
-  String quoteNotSentMissing(String line, String what) {
-    return 'Non envoyé. Il manque encore à la ligne $line : $what.';
-  }
-
-  @override
   String get quoteOpenOrder => 'Ouvrir la commande';
 
   @override
@@ -41522,11 +40802,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quoteSend => 'Envoyer';
-
-  @override
-  String quoteSendRevision(String revision) {
-    return 'Envoyer la révision $revision';
-  }
 
   @override
   String get quoteSendSavedBody => 'Il part avec ces lignes :';
@@ -41823,359 +41098,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recapEmpty => 'Rien n\'a été autoliquidé sur cette période.';
 
   @override
-  String recordDisposalAhead(String day) {
-    return 'Ceci n’est qu’un aperçu au $day. Rien ne peut être éliminé d’ici.';
-  }
-
-  @override
-  String get recordDisposalAskAgain => 'Redemander';
-
-  @override
-  String recordDisposalChooseAll(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Choisir les $count dossiers qui peuvent partir',
-      one: 'Choisir le dossier ($count) qui peut partir',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String recordDisposalConfirmAnonymise(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count dossiers sont rendus anonymes.',
-      one: '$count dossier est rendu anonyme.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String recordDisposalConfirmArchive(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count dossiers sont archivés.',
-      one: '$count dossier est archivé.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String recordDisposalConfirmErase(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count dossiers sont effacés.',
-      one: '$count dossier est effacé.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get recordDisposalConfirmFinal =>
-      'Rendre anonyme et effacer sont sans retour.';
-
-  @override
-  String get recordDisposalConfirmLeaves =>
-      'D’un dossier rendu anonyme, il reste son type, la politique sous laquelle il était conservé et le jour de création du dossier.';
-
-  @override
-  String get recordDisposalConfirmStays =>
-      'Restent : les consentements, la liste de qui a lu les dossiers, et le fait que cela a été fait.';
-
-  @override
-  String recordDisposalConfirmTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Éliminer $count dossiers clients ?',
-      one: 'Éliminer $count dossier client ?',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get recordDisposalDay => 'Échus le';
-
-  @override
-  String get recordDisposalDayHelper =>
-      'Aujourd’hui, ou un jour ultérieur pour voir la suite.';
-
-  @override
-  String get recordDisposalDayRefused =>
-      'Ce jour est passé. Choisissez aujourd’hui ou un jour ultérieur.';
-
-  @override
-  String get recordDisposalDoneAnonymise => 'Rendu anonyme';
-
-  @override
-  String get recordDisposalDoneArchive => 'Archivé';
-
-  @override
-  String get recordDisposalDoneErase => 'Effacé';
-
-  @override
-  String get recordDisposalDoneOther =>
-      'Fait, d’une façon que cette version de l’application ne connaît pas';
-
-  @override
-  String recordDisposalDue(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Échus : $count dossiers',
-      one: 'Échu : $count dossier',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String recordDisposalDueFrom(String day) {
-    return 'Échu à partir du $day';
-  }
-
-  @override
-  String get recordDisposalDueNone =>
-      'Aucun dossier client n’est échu ce jour-là.';
-
-  @override
-  String recordDisposalDueSince(String day) {
-    return 'Échu depuis le $day';
-  }
-
-  @override
-  String get recordDisposalErasedMember =>
-      'Échu parce que le client a effacé son adhésion';
-
-  @override
-  String get recordDisposalFailed =>
-      'Échec : le dossier est resté tel qu’il était';
-
-  @override
-  String get recordDisposalHeld => 'Une conservation imposée garde ce dossier';
-
-  @override
-  String get recordDisposalIntro =>
-      'Vous voyez ici les dossiers clients arrivés au terme de leur politique de conservation. Rien ne part tout seul : vous choisissez, puis vous confirmez.';
-
-  @override
-  String recordDisposalKindOrdinary(String day) {
-    return 'Dossier ordinaire, créé le $day';
-  }
-
-  @override
-  String recordDisposalKindOther(String day) {
-    return 'Dossier créé le $day';
-  }
-
-  @override
-  String recordDisposalKindSensitive(String day) {
-    return 'Dossier sensible, créé le $day';
-  }
-
-  @override
-  String get recordDisposalLeftChanged =>
-      'Laissé tel quel : il a été modifié depuis';
-
-  @override
-  String get recordDisposalLeftGone => 'Rien fait : le dossier n’était plus là';
-
-  @override
-  String get recordDisposalLeftHeld =>
-      'Laissé tel quel : une conservation imposée le garde';
-
-  @override
-  String get recordDisposalLeftNotDue => 'Laissé tel quel : il n’est pas échu';
-
-  @override
-  String get recordDisposalLeftOther =>
-      'Laissé tel quel, pour une raison que cette version de l’application ne connaît pas';
-
-  @override
-  String get recordDisposalLeftReview =>
-      'Laissé tel quel : il est maintenant à revoir';
-
-  @override
-  String get recordDisposalLink =>
-      'Dossiers clients arrivés au terme de leur politique';
-
-  @override
-  String get recordDisposalNoName => 'Client sans nom';
-
-  @override
-  String get recordDisposalNoPeriod => 'Sa politique n’indique aucune durée.';
-
-  @override
-  String get recordDisposalNoPolicy => 'Il n’est placé sous aucune politique.';
-
-  @override
-  String get recordDisposalNotCovered =>
-      'Les copies hors de DesKilo et les sauvegardes ne sont pas concernées.';
-
-  @override
-  String get recordDisposalNotDone =>
-      'Rien n’a été éliminé. Regardez de nouveau la liste, puis réessayez.';
-
-  @override
-  String get recordDisposalNotDoneClosed =>
-      'Cette page vous est fermée. Rien n’a été éliminé.';
-
-  @override
-  String get recordDisposalOpen =>
-      'La réponse n’est pas arrivée. On ne sait pas encore si les dossiers ont été éliminés. Redemandez : rien n’est fait deux fois.';
-
-  @override
-  String get recordDisposalOpenClosed =>
-      'Cette page vous est désormais fermée. La réponse sur l’élimination des dossiers n’est pas arrivée.';
-
-  @override
-  String get recordDisposalOpenRow => 'Pas encore connu';
-
-  @override
-  String recordDisposalOutcome(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Ce que sont devenus les $count dossiers',
-      one: 'Ce qu’est devenu $count dossier',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String recordDisposalPolicy(String name, int version) {
-    return 'Politique : $name, version $version';
-  }
-
-  @override
-  String get recordDisposalPolicyChanged =>
-      'Sa politique a une version plus récente que celle que porte le dossier.';
-
-  @override
-  String get recordDisposalPolicyNotInForce =>
-      'Sa politique n’est pas encore en vigueur ce jour-là.';
-
-  @override
-  String get recordDisposalPolicyRetired => 'Sa politique est retirée.';
-
-  @override
-  String recordDisposalReview(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'À revoir : $count dossiers',
-      one: 'À revoir : $count dossier',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get recordDisposalReviewIntro =>
-      'Aucune politique n’élimine ces dossiers en l’état. Ils restent tels quels.';
-
-  @override
-  String get recordDisposalReviewNone => 'Aucun dossier client n’est à revoir.';
-
-  @override
-  String get recordDisposalReviewOther =>
-      'Quelqu’un doit le regarder. Cette version de l’application ne connaît pas la raison.';
-
-  @override
-  String recordDisposalRun(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Éliminer $count dossiers',
-      one: 'Éliminer $count dossier',
-      zero: 'Choisissez d’abord des dossiers',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get recordDisposalRunning =>
-      'Les dossiers choisis sont en cours d’élimination…';
-
-  @override
-  String get recordDisposalSeeDue => 'Voir ce qui est échu maintenant';
-
-  @override
-  String recordDisposalShown(int shown, int total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      shown,
-      locale: localeName,
-      other: '$shown affichés',
-      one: '$shown affiché',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '$total',
-      one: '$total',
-    );
-    return '$_temp0 sur $_temp1.';
-  }
-
-  @override
-  String get recordDisposalTitle => 'Éliminer des dossiers clients';
-
-  @override
-  String get recordDisposalToday => 'Revenir à aujourd’hui';
-
-  @override
-  String recordDisposalTotalUntold(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count dossiers ne sont pas dans la réponse.',
-      one: '$count dossier n’est pas dans la réponse.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String recordDisposalTotals(int done, int left, int failed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      done,
-      locale: localeName,
-      other: '$done dossiers',
-      one: '$done dossier',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      left,
-      locale: localeName,
-      other: '$left dossiers',
-      one: '$left dossier',
-    );
-    String _temp2 = intl.Intl.pluralLogic(
-      failed,
-      locale: localeName,
-      other: '$failed dossiers',
-      one: '$failed dossier',
-    );
-    return 'Faits : $_temp0. Laissés tels quels : $_temp1. En échec : $_temp2.';
-  }
-
-  @override
-  String get recordDisposalUntold => 'La réponse ne mentionne pas ce dossier';
-
-  @override
-  String get recordDisposalWillAnonymise => 'Sera rendu anonyme';
-
-  @override
-  String get recordDisposalWillArchive => 'Sera archivé';
-
-  @override
-  String get recordDisposalWillErase => 'Sera effacé';
-
-  @override
-  String get recordDisposalWillOther =>
-      'Cette version de l’application ne sait pas dire ce qui serait fait. Il ne peut pas être choisi ici.';
-
-  @override
   String get recordedPaymentsColMatched => 'Rapproché le';
 
   @override
@@ -42450,14 +41372,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refTypeCreditNote => 'Avoir';
-
-  @override
-  String get refusalAboveSupplierCredit =>
-      'C\'est plus que ce que le fournisseur doit encore. Rien n\'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.';
-
-  @override
-  String get refusalAboveWhatIsOwed =>
-      'C\'est plus que ce qu\'il reste à payer. Rien n\'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.';
 
   @override
   String get refusalAbsenceAsked =>
@@ -44474,24 +43388,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les déclarations de TVA de chaque période, préparées à partir des factures émises.';
 
   @override
-  String reportDesignCannotPrint(
-    String document,
-    String language,
-    String cause,
-  ) {
-    return 'Non enregistré. $document ($language) ne peut pas être imprimé. $cause';
-  }
-
-  @override
-  String reportDesignCauseIn(String place, String cause) {
-    return '$place : $cause';
-  }
-
-  @override
-  String get reportDesignCauseUnknown =>
-      'Ce modèle ne permet pas de composer la page.';
-
-  @override
   String get reportDesignEmpty => 'Bande vide — ajoutez un élément ci-dessous.';
 
   @override
@@ -44545,10 +43441,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Maquette importée. Enregistrez pour la conserver.';
 
   @override
-  String get reportDesignNotSaved =>
-      'Non enregistré. Vos modifications sont toujours ouvertes ici. Réessayez.';
-
-  @override
   String get reportDesignNoticeEmptied =>
       'Toutes les bandes sont vides. Le document s’imprime comme s’il n’avait pas de modèle propre.';
 
@@ -44573,16 +43465,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ceci est le modèle standard. Votre première modification en fait le vôtre.';
 
   @override
-  String get reportDesignPlaceBody => 'Corps';
-
-  @override
-  String get reportDesignPlaceFooter => 'Pied de page';
-
-  @override
-  String get reportDesignPlaceHeader => 'En-tête';
-
-  @override
-  String get reportDesignPlaceStrip => 'Bandeau de la page 2';
+  String reportDesignerBandFault(String band, String reason) {
+    return '$band : $reason';
+  }
 
   @override
   String get reportDesignerDesign => 'Conception';
@@ -44647,6 +43532,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportDesignerReplaceTitle =>
       'Remplacer la mise en page actuelle ?';
+
+  @override
+  String get reportDesignerStripLabel => 'Bandeau en haut de la page 2';
 
   @override
   String get reportDesignerUndo => 'Annuler';
@@ -45290,11 +44178,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportImageUpload => 'Téléverser une image';
-
-  @override
-  String reportImageUploadForbidden(String right) {
-    return 'L\'image n\'a pas été enregistrée. Il faut pour cela le droit « $right » ; un propriétaire de l\'espace peut l\'accorder dans Gestion des rôles.';
-  }
 
   @override
   String reportImagesBringFailed(String names) {
@@ -46844,114 +45727,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sageTaxCode => 'Code TVA (T1 / T0 / T9)';
-
-  @override
-  String salesAmendedOrder(String draft, String current) {
-    return 'Révision $draft · brouillon, non confirmé. La révision $current est en vigueur.';
-  }
-
-  @override
-  String salesAmendedQuote(String draft, String current) {
-    return 'Révision $draft · brouillon, non envoyé. Le client a la révision $current.';
-  }
-
-  @override
-  String get salesAtOnce => 'Tout livrer et facturer';
-
-  @override
-  String salesAtOnceConfirmMissing(String why) {
-    return 'La commande est créée, mais pas confirmée. $why';
-  }
-
-  @override
-  String salesAtOnceDeliveryMissing(String why) {
-    return 'La commande est confirmée, la livraison manque. $why';
-  }
-
-  @override
-  String get salesAtOnceDifferent => 'Quelque chose est différent';
-
-  @override
-  String salesAtOnceDiffers(String now, String said) {
-    return 'La facture s\'élèverait à $now, et non à $said comme annoncé. La commande et la livraison sont faites, rien n\'est encore facturé : vérifiez la facture avant de l\'émettre.';
-  }
-
-  @override
-  String get salesAtOnceDone => 'Livré et facturé.';
-
-  @override
-  String salesAtOnceInvoiceMissing(String why) {
-    return 'La commande et la livraison sont faites, la facture manque. $why';
-  }
-
-  @override
-  String get salesAtOnceLater =>
-      'Des articles sont souhaités pour un jour ultérieur : confirmez et livrez la commande depuis sa page.';
-
-  @override
-  String salesAtOnceOfOrder(int lines, String place, String total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      lines,
-      locale: localeName,
-      other: '$lines lignes',
-      one: '$lines ligne',
-    );
-    return 'Livraison de $_temp0 aujourd\'hui depuis $place, facture $total';
-  }
-
-  @override
-  String salesAtOnceOfQuote(int lines, String place, String total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      lines,
-      locale: localeName,
-      other: '$lines lignes',
-      one: '$lines ligne',
-    );
-    return 'Commande, livraison de $_temp0 aujourd\'hui depuis $place, facture $total';
-  }
-
-  @override
-  String salesAtOnceOrderMissing(String why) {
-    return 'La commande n\'a pas été créée. $why';
-  }
-
-  @override
-  String salesAtOnceWithVat(String amount) {
-    return '$amount TTC';
-  }
-
-  @override
-  String get salesGoOnEditing => 'Continuer la modification';
-
-  @override
-  String salesLinesStillToDeliver(String left, String ordered) {
-    return '$left lignes sur $ordered encore à livrer';
-  }
-
-  @override
-  String salesNextStepByOthers(String step) {
-    return 'Étape suivante : « $step ». Une personne autorisée à émettre des factures peut le faire.';
-  }
-
-  @override
-  String salesRevisionInDraft(String revision) {
-    return 'Révision $revision en brouillon';
-  }
-
-  @override
-  String salesRevisionTotal(String revision, String total) {
-    return 'Révision $revision : $total TTC';
-  }
-
-  @override
-  String salesRevisionTotalPlain(String revision, String total) {
-    return 'Révision $revision : $total';
-  }
-
-  @override
-  String salesStillToDeliver(String left, String ordered) {
-    return '$left sur $ordered encore à livrer';
-  }
 
   @override
   String get salesTaxWorksheetCsv => 'Feuille de taxe de vente (CSV)';
@@ -49251,16 +48026,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionPlannerTitle => 'Planning de la semaine';
 
   @override
-  String get sessionPlannerTravelGoOn => 'Continuer avec ce motif';
-
-  @override
-  String get sessionPlannerTravelShort =>
-      'Le temps pour venir est plus court que les minutes prévues pour cette personne. Continuez avec un motif, ou modifiez le cours.';
-
-  @override
-  String get sessionPlannerTravelTitle => 'Peu de temps pour venir';
-
-  @override
   String get sessionPractitionerAdd => 'Ajouter un intervenant';
 
   @override
@@ -49306,19 +48071,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionPractitionerServices => 'Prestations assurées';
-
-  @override
-  String get sessionPractitionerTravel =>
-      'Minutes nécessaires entre deux lieux';
-
-  @override
-  String get sessionPractitionerTravelHint =>
-      'Si un cours laisse moins de temps pour venir d’un autre lieu, un motif est demandé à la planification. 0 ne demande rien.';
-
-  @override
-  String sessionPractitionerTravelRange(int max) {
-    return 'Saisissez de 0 à $max minutes.';
-  }
 
   @override
   String get sessionPractitionersEmpty => 'Aucun intervenant pour l\'instant.';
@@ -56941,27 +55693,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockMappingArticle => 'Référence de l’article';
 
   @override
-  String stockMappingAt(String item, String supplier) {
-    return '$item chez $supplier';
-  }
-
-  @override
-  String get stockMappingChangedMeanwhile =>
-      'Quelqu’un d’autre a modifié cet article entre-temps. Rien n’a été écrasé. La liste le montre tel qu’il est maintenant.';
-
-  @override
-  String stockMappingDays(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days jours',
-      one: '$days jour',
-      zero: 'le jour même',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get stockMappingDescription => 'Description d\'achat';
 
   @override
@@ -56974,14 +55705,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockMappingMultiple => 'Multiple de commande';
 
   @override
-  String stockMappingNewFor(String item) {
-    return 'Nouvel article fournisseur pour $item';
-  }
-
-  @override
-  String get stockMappingNoLongerUsed => 'Plus utilisés';
-
-  @override
   String get stockMappingNoVariant => 'Sans variante';
 
   @override
@@ -56989,32 +55712,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucun article fournisseur n’est encore associé.';
 
   @override
-  String get stockMappingNoneInUse =>
-      'Aucun article fournisseur n’est utilisé.';
-
-  @override
-  String get stockMappingOtherCurrency => 'Autre devise';
-
-  @override
-  String stockMappingPrice(String unit) {
-    return 'Prix hors TVA par $unit';
-  }
+  String get stockMappingPrice => 'Prix net par unité d\'achat';
 
   @override
   String get stockMappingPriceCurrency => 'Devise du prix';
-
-  @override
-  String stockMappingPriceOf(String price, String unit) {
-    return '$price par $unit';
-  }
-
-  @override
-  String get stockMappingStop => 'Ne plus utiliser cet article';
-
-  @override
-  String stockMappingStopped(String article) {
-    return '$article n’est plus utilisé. Son prix n’est plus proposé.';
-  }
 
   @override
   String get stockMappingSupplier => 'Fournisseur de l’article';
@@ -57036,18 +55737,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cet article a une unité propre. Choisissez « Du groupe de l\'article » pour suivre de nouveau le groupe.';
 
   @override
-  String get stockMappingUseAgain => 'Utiliser de nouveau cet article';
-
-  @override
-  String get stockMappingUseUnchanged => 'Rien n’a été modifié.';
-
-  @override
-  String stockMappingUsedAgain(String article) {
-    return '$article est de nouveau utilisé.';
-  }
-
-  @override
   String get stockMappingVariant => 'Variante';
+
+  @override
+  String get stockMappingsEdit => 'Articles fournisseur';
 
   @override
   String stockMappingsTitle(String item) {
@@ -57644,10 +56337,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockReasonPointTwice =>
       'Cet article a déjà un seuil sur ce site.';
-
-  @override
-  String get stockReasonPreferredTwice =>
-      'Un autre article fournisseur de cet article est déjà le préféré. Cessez d’abord de l’utiliser.';
 
   @override
   String get stockReasonPriceInvalid => 'Un prix est nul ou positif.';
@@ -59126,171 +57815,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String supplierContactsTitle(String supplier) {
     return 'Contacts de $supplier';
-  }
-
-  @override
-  String get supplierCreditNoteAmount => 'Montant repris, TVA comprise';
-
-  @override
-  String supplierCreditNoteAtMost(String most) {
-    return 'Au plus $most';
-  }
-
-  @override
-  String supplierCreditNoteBillOwes(String amount) {
-    return 'Il restera $amount à payer sur la facture';
-  }
-
-  @override
-  String get supplierCreditNoteBillPick => 'Quelle facture corrige-t-il ?';
-
-  @override
-  String supplierCreditNoteBilled(String what) {
-    return 'Sur la facture : $what';
-  }
-
-  @override
-  String supplierCreditNoteCorrects(String reference) {
-    return 'Corrige la facture $reference';
-  }
-
-  @override
-  String get supplierCreditNoteDate => 'Date de l\'avoir';
-
-  @override
-  String supplierCreditNoteDateBefore(String date) {
-    return 'C\'est avant la date de la facture, $date.';
-  }
-
-  @override
-  String supplierCreditNoteForBill(String reference) {
-    return 'Pour la facture $reference';
-  }
-
-  @override
-  String get supplierCreditNoteHint =>
-      'Le fournisseur annule une partie d\'une facture';
-
-  @override
-  String get supplierCreditNoteLines => 'Ce qui est repris';
-
-  @override
-  String get supplierCreditNoteListed => 'Avoirs de cette facture';
-
-  @override
-  String get supplierCreditNoteNoBills =>
-      'Aucune facture approuvée à corriger. Un avoir nomme toujours la facture qu\'il corrige.';
-
-  @override
-  String get supplierCreditNoteNothing =>
-      'Rien n\'est encore repris. Indiquez-le sur au moins une ligne.';
-
-  @override
-  String get supplierCreditNoteNothingLeft => 'Déjà crédité';
-
-  @override
-  String get supplierCreditNoteNumber => 'Numéro de l\'avoir';
-
-  @override
-  String get supplierCreditNoteNumberMissing =>
-      'Saisissez le numéro imprimé sur l\'avoir';
-
-  @override
-  String get supplierCreditNoteOpenBills => 'Factures ouvertes et bloquées';
-
-  @override
-  String get supplierCreditNoteOpenDraft => 'Ouvrir le brouillon de l\'avoir';
-
-  @override
-  String get supplierCreditNoteOtherBill => 'Choisir une autre facture';
-
-  @override
-  String get supplierCreditNotePaidBills => 'Factures payées';
-
-  @override
-  String get supplierCreditNoteQuantity => 'Quantité reprise';
-
-  @override
-  String get supplierCreditNoteRecord => 'Enregistrer l\'avoir';
-
-  @override
-  String get supplierCreditNoteRefused =>
-      'L\'avoir n\'a pas été enregistré. Vos saisies sont toujours là ; réessayez.';
-
-  @override
-  String get supplierCreditNoteSaveApply => 'Enregistrer et imputer';
-
-  @override
-  String get supplierCreditNoteStateApplied => 'Imputé';
-
-  @override
-  String get supplierCreditNoteStateWaiting => 'Pas encore imputé';
-
-  @override
-  String get supplierCreditNoteStateWithdrawn => 'Retiré';
-
-  @override
-  String supplierCreditNoteSupplierOwes(String amount) {
-    return 'Le fournisseur vous devra $amount';
-  }
-
-  @override
-  String get supplierCreditNoteTitle => 'Avoir d\'un fournisseur';
-
-  @override
-  String get supplierCreditNoteUnreadable =>
-      'Saisissez un nombre, par exemple 5';
-
-  @override
-  String get supplierCreditNoteWaits =>
-      'L\'avoir est enregistré comme brouillon. Une autre personne qui approuve les dépenses doit l\'imputer.';
-
-  @override
-  String supplierCreditNoteWaitsWho(String who) {
-    return 'L\'avoir est enregistré comme brouillon. Peut l\'imputer : $who.';
-  }
-
-  @override
-  String supplierCreditOffer(String supplier, String amount) {
-    return '$supplier vous doit $amount';
-  }
-
-  @override
-  String get supplierCreditUse => 'L\'utiliser pour cette facture';
-
-  @override
-  String get supplierCreditUseAmount => 'Montant à utiliser';
-
-  @override
-  String supplierCreditUseFrom(String reference) {
-    return 'De l\'avoir $reference';
-  }
-
-  @override
-  String supplierCreditUseHint(String amount) {
-    return 'Le fournisseur vous doit $amount. Ce que vous utilisez ici règle cette facture sans paiement.';
-  }
-
-  @override
-  String get supplierCreditUseRefused =>
-      'L\'avoir n\'a pas été utilisé. Vérifiez le montant et réessayez ; un nouvel essai envoie la même demande.';
-
-  @override
-  String supplierCreditUseThenOwes(String amount) {
-    return 'Il reste ensuite $amount à payer sur cette facture';
-  }
-
-  @override
-  String get supplierCreditUseTitle => 'Payer avec l\'avoir du fournisseur';
-
-  @override
-  String supplierCreditUsedOwes(String amount, String supplier, String left) {
-    return '$amount réglés par avoir. $supplier vous doit encore $left.';
-  }
-
-  @override
-  String supplierCreditUsedUp(String amount, String supplier) {
-    return '$amount réglés par avoir. Il ne reste rien de ce que $supplier vous devait.';
   }
 
   @override
@@ -66418,13 +64942,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get visibilityBio => 'Quelques mots sur vous';
-
-  @override
-  String get visibilityBusyTimes => 'Mes heures prises';
-
-  @override
-  String get visibilityBusyTimesNote =>
-      'Pour un établissement où vous enseignez : quand vous êtes pris dans un autre établissement de ce serveur. Il apprend le début et la fin, rien d’autre, et planifie autour. Un établissement d’un autre serveur reçoit la réponse « non connu », jamais « libre ».';
 
   @override
   String visibilityChosenCount(int count) {

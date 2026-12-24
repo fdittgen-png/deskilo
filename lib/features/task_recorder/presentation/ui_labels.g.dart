@@ -1648,6 +1648,7 @@ Map<String, _Getter> _part2() => {
   'reportCoaTitle': (l) => l.reportCoaTitle,
   'reportDesignErrorTakesNoLayout': (l) => l.reportDesignErrorTakesNoLayout,
   'reportDesignerReplaceBody': (l) => l.reportDesignerReplaceBody,
+  'reportDesignerStripLabel': (l) => l.reportDesignerStripLabel,
   'reportEditorVisual': (l) => l.reportEditorVisual,
   'reportFieldMeaningPendingPaymentsTotal': (l) => l.reportFieldMeaningPendingPaymentsTotal,
   'reportFieldMeaningStatusFrom': (l) => l.reportFieldMeaningStatusFrom,

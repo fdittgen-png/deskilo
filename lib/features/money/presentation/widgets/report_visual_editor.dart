@@ -9,13 +9,14 @@ import '../../../../core/ui/edge_fade_scroll.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/choice_menu.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/invoice_pdf_template.dart';
+import 'report_line_drag.dart';
 import 'report_page_style.dart';
 import 'report_visual_editor_actions.dart';
 import 'report_visual_line.dart';
 
 export 'report_visual_line.dart' show ReportLineKind, ReportVisualLine;
-
 
 
 /// The DESIGN band editor (#498) — a real WYSIWYG surface in the
@@ -154,14 +155,14 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
               key: ValueKey('${widget.bandKey}-up-$index'),
               icon: const Icon(Icons.arrow_upward, size: 16),
               constraints: target,
-              onPressed: () => visualMove(index, -1),
+              onPressed: visualCanMove(index, -1) ? () => visualMove(index, -1) : null,
             ),
             IconButton(
               tooltip: l10n.spaceMoveDown,
               key: ValueKey('${widget.bandKey}-down-$index'),
               icon: const Icon(Icons.arrow_downward, size: 16),
               constraints: target,
-              onPressed: () => visualMove(index, 1),
+              onPressed: visualCanMove(index, 1) ? () => visualMove(index, 1) : null,
             ),
             // #822 — insert a TYPED element below.
             visualKindMenu(
@@ -185,6 +186,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
               ChoiceMenuButton<String>(
                 key: ValueKey('${widget.bandKey}-moveto-$index'),
                 tooltip: l10n.reportDesignerMoveTo,
+                enabled: visualCanLeave(index),
                 onSelected: (band) => visualSendTo(index, band),
                 choices: () => [
                   for (final entry in widget.bandChoices.entries)
@@ -227,51 +229,62 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
     );
   }
 
-  /// #822 — a line is a DRAG SOURCE (long-press) and a DROP TARGET: the
-  /// dragged element lands before the one it is dropped on. A thin
-  /// primary line above the target shows where.
-  Widget _draggable(int index, Widget child) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    return DragTarget<int>(
-      key: ValueKey('${widget.bandKey}-drop-$index'),
-      onWillAcceptWithDetails: (d) => d.data != index,
-      onAcceptWithDetails: (d) => visualMoveBefore(d.data, index),
-      builder: (context, candidates, _) => DecoratedBox(
-        decoration: candidates.isEmpty
-            ? const BoxDecoration()
-            : BoxDecoration(
-                border: Border(
-                    top: BorderSide(
-                        color: theme.colorScheme.primary, width: 2))),
-        child: LongPressDraggable<int>(
-          data: index,
-          axis: Axis.vertical,
-          feedback: Material(
-            color: Colors.transparent,
-            child: Opacity(
-              opacity: .85,
-              child: Container(
-                width: ReportPage.widthOf(widget.paper) - ReportPage.margins.horizontal,
-                color: ReportPage.paper,
-                padding: const EdgeInsets.all(AppSpacing.xxs),
-                child: visualStyledContent(visualLines[index]),
+  /// A line is lifted by a long press and is a place to drop: the line dropped on it lands before it.
+  Widget _draggable(int index, Widget child) => ReportLineDropPlace(
+        key: ValueKey('${widget.bandKey}-drop-$index'),
+        accepts: (drag) => visualCanDrop(drag, index),
+        onDrop: (drag) => visualDrop(drag, index),
+        child: ReportLineDragSource(
+          drag: (band: widget.bandKey, index: index, from: this),
+          width: ReportPage.widthOf(widget.paper) - ReportPage.margins.horizontal,
+          feedback: visualStyledContent(visualLines[index]),
+          child: child,
+        ),
+      );
+
+  /// The end of the band, which is all there is of an empty one: the button that adds a line, and the place to drop behind
+  /// the last line.
+  Widget _bandEnd(AppLocalizations l10n) => ReportLineDropPlace(
+        key: ValueKey('${widget.bandKey}-drop-end'),
+        accepts: (drag) => visualCanDrop(drag, visualLines.length),
+        onDrop: (drag) => visualDrop(drag, visualLines.length),
+        last: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (visualLines.isEmpty)
+              Text(
+                l10n.reportDesignEmpty,
+                style:
+                    const TextStyle(fontSize: 9, color: ReportPage.chrome),
+              ),
+            Align(
+              alignment: Alignment.centerLeft,
+              // #822 — the band's own insert palette: a TYPED element at
+              // the end, not always a text line to retype.
+              child: visualKindMenu(
+                key: ValueKey('${widget.bandKey}-add'),
+                tooltip: l10n.reportDesignerInsert,
+                onSelected: (kind) => visualMutate(() {
+                  visualAdopt(visualEdit.insertBelow(
+                      visualLines.length - 1, ReportVisualLine(kind, '')));
+                  visualEditController.text = '';
+                }),
+                child: TextButton.icon(
+                  icon: const Icon(Icons.add, size: 18),
+                  label: Text(l10n.reportVisualAddLine),
+                  style: TextButton.styleFrom(
+                    foregroundColor: ReportPage.chrome,
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  // The menu opens from the surrounding button.
+                  onPressed: null,
+                ),
               ),
             ),
-          ),
-          childWhenDragging: Opacity(opacity: .3, child: child),
-          child: Tooltip(
-            message: l10n.reportDesignerDrag,
-            waitDuration: _hoverHint,
-            // Hover only: a long-press tooltip would win the long press
-            // the drag needs.
-            triggerMode: TooltipTriggerMode.manual,
-            child: child,
-          ),
+          ],
         ),
-      ),
-    );
-  }
+      );
 
   Widget _lineWidget(int index) {
     if (index == visualEditing) return _editor(index);
@@ -375,12 +388,6 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
             ),
             ),
           ),
-        if (visualLines.isEmpty)
-          Text(
-            l10n.reportDesignEmpty,
-            style:
-                const TextStyle(fontSize: 9, color: ReportPage.chrome),
-          ),
         for (final segment in segments)
           switch (segment) {
             ReportLineSegment(:final index) => _lineWidget(index),
@@ -416,30 +423,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
                 ],
               ),
           },
-        Align(
-          alignment: Alignment.centerLeft,
-          // #822 — the band's own insert palette: a TYPED element at
-          // the end, not always a text line to retype.
-          child: visualKindMenu(
-            key: ValueKey('${widget.bandKey}-add'),
-            tooltip: l10n.reportDesignerInsert,
-            onSelected: (kind) => visualMutate(() {
-              visualAdopt(visualEdit.insertBelow(
-                  visualLines.length - 1, ReportVisualLine(kind, '')));
-              visualEditController.text = '';
-            }),
-            child: TextButton.icon(
-              icon: const Icon(Icons.add, size: 18),
-              label: Text(l10n.reportVisualAddLine),
-              style: TextButton.styleFrom(
-                foregroundColor: ReportPage.chrome,
-                visualDensity: VisualDensity.compact,
-              ),
-              // The menu opens from the surrounding button.
-              onPressed: null,
-            ),
-          ),
-        ),
+        _bandEnd(l10n),
       ],
     );
   }
@@ -477,6 +461,3 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
     );
   }
 }
-
-/// How long the pointer rests on a field before the drag hint shows.
-const Duration _hoverHint = Duration(seconds: 1);

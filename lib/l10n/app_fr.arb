@@ -47,66 +47,6 @@
       }
     }
   },
-  "absenceAlsoAsked": "Prolongation demandée jusqu’au {day} : pas encore de réponse",
-  "absenceAsk": "Demander une absence",
-  "absenceAskLead": "{business} décide. Rien ne change avant la réponse.",
-  "absenceAsked": "Votre demande est envoyée. Elle attend une réponse.",
-  "absenceAt": "Vos absences chez {business}",
-  "absenceAway": "absent",
-  "absenceBack": "Je suis de retour",
-  "absenceBackDone": "Bon retour. L’absence est terminée.",
-  "absenceBackLead": "L’absence se termine maintenant. Les cours confiés à quelqu’un d’autre lui restent.",
-  "absenceBooked": "{count, plural, =0{Personne d’inscrit} one{{count} personne inscrite} other{{count} personnes inscrites}}",
-  "absenceDayMissing": "Choisissez un jour qui ne précède pas le premier.",
-  "absenceDecideFirst": "Voir les séances concernées",
-  "absenceExtend": "Prolonger l’absence",
-  "absenceExtendLead": "La fin approuvée reste valable jusqu’à la réponse.",
-  "absenceExtendOpenLead": "Votre absence n’a pas encore de fin. Dites quand refaire le point.",
-  "absenceExtended": "C’est enregistré.",
-  "absenceKindHelper": "Seuls vous et la personne qui décide le lisez.",
-  "absenceKindLabel": "Motif",
-  "absenceKindLeave": "Congé",
-  "absenceKindMissing": "Choisissez un motif.",
-  "absenceKindOther": "Autre",
-  "absenceKindSick": "Maladie",
-  "absenceLost": "Aucune réponse. Renvoyez : rien n’est enregistré deux fois.",
-  "absenceMine": "Absences",
-  "absenceNoTeacher": "Il n’y a plus personne pour l’assurer.",
-  "absenceNone": "Vous n’avez demandé aucune absence.",
-  "absenceOpenNone": "Chaque séance a un professeur.",
-  "absenceOpenTitle": "Séances sans professeur",
-  "absenceOtherTeacher": "Un autre professeur est présent.",
-  "absencePartAfternoon": "Après-midi",
-  "absencePartDay": "Journée",
-  "absencePartMorning": "Matin",
-  "absencePeople": "Personnes inscrites",
-  "absencePersonAway": "{person} · absent",
-  "absencePlanner": "Remplacer, déplacer ou annuler",
-  "absenceReason": "Motif : {kind}",
-  "absenceReassign": "Confier à quelqu’un d’autre",
-  "absenceReport": "Signaler que je suis absent",
-  "absenceReportLead": "Vous êtes absent dès maintenant, jusqu’à votre retour. {business} le voit aussitôt.",
-  "absenceReportSend": "Signaler",
-  "absenceReported": "Votre absence est signalée.",
-  "absenceReviewOn": "Prochain point le {day}",
-  "absenceSend": "Envoyer la demande",
-  "absenceSessions": "Séances concernées",
-  "absenceSessionsLead": "Aucune ne change d’elle-même. Décidez pour chacune.",
-  "absenceSessionsNone": "Aucune séance n’est concernée.",
-  "absenceSince": "Depuis {when}",
-  "absenceSpoken": "{person}, {away} : {days}",
-  "absenceStateApproved": "Approuvée",
-  "absenceStateDeclined": "Refusée",
-  "absenceStateEnded": "Terminée",
-  "absenceStateInForce": "Signalée, sans fin connue",
-  "absenceStateRequested": "En attente d’une réponse",
-  "absenceStateUnanswered": "Sans réponse, donc sans effet",
-  "absenceStateWithdrawn": "Retirée",
-  "absenceUntilDay": "Jusqu’au",
-  "absenceWeek": "Qui est absent cette semaine",
-  "absenceWithdraw": "Retirer",
-  "absenceWithdrawLead": "Vous n’êtes plus absent ces jours-là.",
-  "absenceWithdrawn": "C’est retiré.",
   "accessKindNegotiations": "Négociations tarifaires",
   "accessKindProfile": "votre fiche",
   "@accessKindProfile": {
@@ -1079,7 +1019,6 @@
   "@attentionReviewSettlements": {
     "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review"
   },
-  "attentionSessionsWithoutTeacher": "{count, plural, one{{count} séance est sans professeur après une absence} other{{count} séances sont sans professeur après une absence}}",
   "attentionSetUp": "À configurer : {area}",
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
@@ -4055,13 +3994,6 @@
   "billServices": "Services consommés",
   "billServicesTotal": "Total des services",
   "billSettled": "Réglé",
-  "billStateColumn": "État",
-  "billStateHeldBecause": "diffère des marchandises acceptées ({expected} HT)",
-  "billStateLeft": "reste {amount}",
-  "billStatePaid": "Payée",
-  "billStatePaidOn": "Payée le {date}",
-  "billStateSettledByCredit": "Réglée par avoir",
-  "billStateSupplierOwes": "le fournisseur doit {amount}",
   "billSubscription": "Abonnement {pct}",
   "billSubscriptionMonth": "Abonnement {month} {pct}",
   "@billSubscriptionMonth": {
@@ -5694,20 +5626,6 @@
   "clientRecordArchived": "Archivé",
   "clientRecordArchivedRefusal": "Ce dossier est archivé et ne prend plus de note.",
   "clientRecordChanged": "Quelqu’un l’a modifié depuis que vous l’avez ouvert. Rouvrez-le pour voir sa modification.",
-  "clientRecordExportKept": "Le motif est conservé avec l’export, et le client peut le lire dans l’export de ses propres données.",
-  "clientRecordExportNotDelivered": "Le fichier n’a été ni enregistré ni transmis. Exportez à nouveau pour l’obtenir : cela reste un seul export.",
-  "clientRecordExportNotReached": "Aucun fichier n’a été créé : la réponse n’est pas arrivée. Exportez à nouveau : cela reste un seul export.",
-  "clientRecordExportOpen": "Exporter le dossier pour le client",
-  "clientRecordExportReason": "Motif",
-  "clientRecordExportReasonRequired": "Indiquez le motif, en 500 caractères au plus.",
-  "clientRecordGroundAdministrator": "en tant qu’administration des dossiers",
-  "clientRecordGroundAppointmentUpcoming": "un rendez-vous à venir",
-  "clientRecordGroundAppointmentWindow": "un rendez-vous passé",
-  "clientRecordGroundAssignment": "affecté au client",
-  "clientRecordGroundAuthor": "en tant qu’auteur",
-  "clientRecordGroundConsentStaff": "enregistre les consentements",
-  "clientRecordGroundSubject": "le client lui-même",
-  "clientRecordGroundUnknown": "un autre motif",
   "clientRecordNotReached": "Pas enregistré : la réponse n’est pas arrivée. Enregistrez à nouveau : rien n’est jamais enregistré deux fois.",
   "clientRecordNoteBody": "Texte de la note",
   "clientRecordNoteEdit": "Corriger la note",
@@ -5717,19 +5635,6 @@
   "clientRecordPolicyRequired": "Une note sensible se garde dans un dossier sensible, sous sa politique de conservation.",
   "clientRecordPurpose": "Finalité",
   "clientRecordPurposeRequired": "Dites à quoi il sert, en 200 caractères au plus.",
-  "clientRecordReadKindConsents": "A ouvert les consentements",
-  "clientRecordReadKindExport": "A exporté le dossier pour le client",
-  "clientRecordReadKindRecord": "A ouvert un dossier",
-  "clientRecordReadKindRecords": "A ouvert la liste des dossiers",
-  "clientRecordReadKindUnknown": "Une autre lecture",
-  "clientRecordReadRevisions": "{count, plural, one{{count} version de note} other{{count} versions de notes}}",
-  "clientRecordReaderErased": "Une personne dont le compte a été effacé",
-  "clientRecordReadsClientUnnamed": "Un client",
-  "clientRecordReadsHint": "Personnes, dates et motifs ; jamais le contenu d’un dossier.",
-  "clientRecordReadsMore": "Afficher les lectures plus anciennes",
-  "clientRecordReadsNone": "Personne n’a encore rien lu.",
-  "clientRecordReadsOfReader": "Ce que {name} a lu",
-  "clientRecordReadsOpen": "Qui a lu le dossier de ce client",
   "clientRecordReviewNeeded": "Conservé sans politique : à revoir",
   "clientRecordSensitive": "Sensible",
   "clientRecordsClosed": "Cette page vous est fermée.",
@@ -8065,9 +7970,6 @@
     "description": "Workspace document library (#500)"
   },
   "dotPair": "{first} · {second}",
-  "draftSavedMissing": "Brouillon enregistré. Il manque encore à la ligne {line} : {what}.",
-  "draftShowMissing": "Aller au champ",
-  "draftTotalOpen": "Total dès que chaque ligne a un prix",
   "dsfinvkAttach": "Joindre l'export du fournisseur de la TSE",
   "@dsfinvkAttach": {
     "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
@@ -9364,7 +9266,6 @@
   "@erasureStoreBackups": {
     "description": "#1915 rights requests: erasureStoreBackups"
   },
-  "erasureStoreClientRecords": "L’espace conserve ce qu’il doit conserver par obligation propre",
   "erasureStoreDeviceCaches": "Copies sur vos appareils — effacées à la déconnexion de chacun",
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"
@@ -12029,9 +11930,6 @@
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
-  "goodsDeliverToday": "Aujourd’hui",
-  "goodsDeliverTodayFrom": "Aujourd’hui · depuis {place}",
-  "goodsDeliveredTitle": "Livré",
   "goodsDeliveriesTitle": "Livraisons",
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -12284,7 +12182,7 @@
   },
   "guideHostNotOnScreen": "Ouvrez la page de l’étape, puis suivez les étapes précédentes pour afficher ce contrôle.",
   "guideHostOpenLabel": "Ouvrez « {label} ».",
-  "guideHostOpenRecord": "{kind, select, absence{Ouvrez l’absence voulue.} bill{Ouvrez la facture voulue.} booking{Ouvrez la réservation voulue.} conversation{Ouvrez la conversation voulue.} count{Ouvrez le comptage voulu.} customer{Ouvrez le client voulu.} engagement{Ouvrez la prestation voulue.} invoice{Ouvrez la facture voulue.} item{Ouvrez l’article voulu.} level{Ouvrez l’étage voulu.} member{Ouvrez le membre voulu.} movement{Ouvrez le mouvement voulu.} order{Ouvrez la commande voulue.} organisation{Ouvrez l’organisation voulue.} place{Ouvrez la place voulue.} plan{Ouvrez la formule voulue.} project{Ouvrez le projet voulu.} purchaseOrder{Ouvrez le bon de commande voulu.} quote{Ouvrez le devis voulu.} report{Ouvrez le rapport voulu.} request{Ouvrez la demande voulue.} session{Ouvrez la séance voulue.} step{Ouvrez l’étape voulue.} supplier{Ouvrez le fournisseur voulu.} till{Ouvrez la caisse voulue.} vatReturn{Ouvrez la déclaration de TVA voulue.} other{Ouvrez l’élément voulu.}}",
+  "guideHostOpenRecord": "{kind, select, bill{Ouvrez la facture voulue.} booking{Ouvrez la réservation voulue.} conversation{Ouvrez la conversation voulue.} count{Ouvrez le comptage voulu.} customer{Ouvrez le client voulu.} engagement{Ouvrez la prestation voulue.} invoice{Ouvrez la facture voulue.} item{Ouvrez l’article voulu.} level{Ouvrez l’étage voulu.} member{Ouvrez le membre voulu.} movement{Ouvrez le mouvement voulu.} order{Ouvrez la commande voulue.} organisation{Ouvrez l’organisation voulue.} place{Ouvrez la place voulue.} plan{Ouvrez la formule voulue.} project{Ouvrez le projet voulu.} purchaseOrder{Ouvrez le bon de commande voulu.} quote{Ouvrez le devis voulu.} report{Ouvrez le rapport voulu.} request{Ouvrez la demande voulue.} session{Ouvrez la séance voulue.} step{Ouvrez l’étape voulue.} supplier{Ouvrez le fournisseur voulu.} till{Ouvrez la caisse voulue.} vatReturn{Ouvrez la déclaration de TVA voulue.} other{Ouvrez l’élément voulu.}}",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -12350,7 +12248,7 @@
   "guideHostUncertain": "La réponse n'est pas arrivée. Vérifiez si l'action a eu lieu avant de réessayer.",
   "guideHostWaiting": "En attente du résultat…",
   "guidePageUnnamed": "une autre page",
-  "guideRecordKind": "{kind, select, absence{Absence} bill{Facture} booking{Réservation} conversation{Conversation} count{Comptage} customer{Client} engagement{Prestation} invoice{Facture} item{Article} level{Étage} member{Membre} movement{Mouvement} order{Commande} organisation{Organisation} place{Place} plan{Formule} project{Projet} purchaseOrder{Bon de commande} quote{Devis} report{Rapport} request{Demande} session{Séance} step{Étape} supplier{Fournisseur} till{Caisse} vatReturn{Déclaration de TVA} other{Élément}}",
+  "guideRecordKind": "{kind, select, bill{Facture} booking{Réservation} conversation{Conversation} count{Comptage} customer{Client} engagement{Prestation} invoice{Facture} item{Article} level{Étage} member{Membre} movement{Mouvement} order{Commande} organisation{Organisation} place{Place} plan{Formule} project{Projet} purchaseOrder{Bon de commande} quote{Devis} report{Rapport} request{Demande} session{Séance} step{Étape} supplier{Fournisseur} till{Caisse} vatReturn{Déclaration de TVA} other{Élément}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -16690,13 +16588,6 @@
   "lineAddressAsDocument": "Comme tout le document",
   "lineAddressField": "Adresse de livraison de cette ligne",
   "lineAddressLine": "{line} va à {address}",
-  "lineAskItem": "Choisissez un article",
-  "lineAskPrice": "Saisissez un prix",
-  "lineAskQuantity": "Saisissez une quantité",
-  "lineAskText": "Saisissez un texte",
-  "lineAskUnit": "Choisissez une unité",
-  "lineAskVariant": "Choisissez une variante",
-  "lineBaseQuantity": "Le prix vaut pour {quantity} unités",
   "lineFromQuote": "Du devis {quote}, ligne {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -16718,10 +16609,6 @@
       }
     }
   },
-  "lineLess": "Fermer les détails de cette ligne",
-  "lineMore": "Plus sur cette ligne",
-  "lineMoreParts": "Livraison partielle",
-  "lineMoreSet": "Plus sur cette ligne. Renseigné : {what}",
   "lineNumberFix": "Corrigez d'abord les numéros de ligne",
   "@lineNumberFix": {
     "description": "#4996 a save refused while a line number is refused"
@@ -16929,16 +16816,6 @@
   "@linePricesUnchecked": {
     "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
   },
-  "lineServiceUnitNotOffered": "Le service se vend en « {unit} », une unité que votre entreprise ne propose pas. La ligne compte des pièces.",
-  "@lineServiceUnitNotOffered": {
-    "description": "Under the unit of a line whose service is sold in a unit the business does not offer",
-    "placeholders": {
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "lineServiceUnread": "La prestation est enregistrée. La liste des prestations n’a pas pu être relue : choisissez la prestation plus tard dans la ligne.",
   "lineUnitAddConversion": "Ajouter une conversion…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"
@@ -17476,11 +17353,23 @@
   "meAccountInMe": "Mon compte est dans Moi",
   "meAccountInMeBody": "Photo, langue, thème et connexions sont à vous, dans chaque espace.",
   "meAddressSaveFailed": "Impossible d'enregistrer votre adresse. Veuillez réessayer.",
-  "meAudienceAlways": "Les entreprises dont vous faites partie voient toujours votre nom et votre photo. Ce choix concerne toutes les autres personnes.",
-  "@meAudienceAlways": {
-    "description": "Who sees me, at Name and photo: whom the choice does not concern"
-  },
   "meAvatarMenu": "Votre compte",
+  "meBusinessSeesAdmins": "Ses administrateurs qui vous facturent ou tiennent le registre des membres : votre nom, votre société, votre adresse, votre téléphone, votre e-mail, votre numéro de TVA, votre identifiant légal et votre langue préférée, dont ils ont besoin pour vous facturer, et votre date d’anniversaire si vous l’avez indiquée, pour ceux qui tiennent le registre des membres.",
+  "@meBusinessSeesAdmins": {
+    "description": "#3594 what the administrators who invoice or keep the member records see"
+  },
+  "meBusinessSeesAsk": "Quand vous demandez à la rejoindre : votre nom et votre photo.",
+  "@meBusinessSeesAsk": {
+    "description": "#3594 what a business sees when the person asks to join"
+  },
+  "meBusinessSeesSpace": "Une fois membre, tout le monde sur place : votre nom et votre photo. Votre numéro WhatsApp, votre statut et votre dernière présence seulement selon vos choix dans Qui me voit.",
+  "@meBusinessSeesSpace": {
+    "description": "#3594 what the members of a space see"
+  },
+  "meBusinessSeesTitle": "Ce que voit une entreprise que vous rejoignez",
+  "@meBusinessSeesTitle": {
+    "description": "#3594 Me › Privacy: the card that says what a business a person joins can see"
+  },
   "meCalendarAllBusinesses": "Toutes les entreprises",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
@@ -17606,36 +17495,6 @@
   "meDemoSessionBadgeHint": "Vous explorez une entreprise de démonstration. Rien ici ne quitte cet appareil.",
   "meDockHello": "Salut {name}",
   "meDockHelloNoName": "Salut !",
-  "meEndBillingAction": "Mettre fin à cet accès",
-  "@meEndBillingAction": {
-    "description": "The act that ends an access to invoices"
-  },
-  "meEndBillingBody": "Vous ne lisez plus ces factures ici. L’entreprise les conserve et peut vous inviter à nouveau.",
-  "@meEndBillingBody": {
-    "description": "What ending an access to invoices does"
-  },
-  "meEndBillingDone": "Votre accès aux factures chez {name} a pris fin.",
-  "@meEndBillingDone": {
-    "description": "After ending an access to invoices",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "meEndBillingFailed": "Impossible de mettre fin à l’accès aux factures. Veuillez réessayer.",
-  "@meEndBillingFailed": {
-    "description": "Ending an access to invoices failed"
-  },
-  "meEndBillingTitle": "Mettre fin à votre accès aux factures chez {name} ?",
-  "@meEndBillingTitle": {
-    "description": "The question before ending an access to invoices",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "meFinanceGlanceOwed": "À payer :",
   "@meFinanceGlanceOwed": {
     "description": "The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)"
@@ -17674,184 +17533,6 @@
   "meJoinSpace": "Rejoindre avec un code",
   "meKeysSwitch": "Raccourcis à une touche",
   "meKeysSwitchDetail": "Sur cet appareil. Désactivés, seules les touches avec Ctrl (⌘ sur Mac) répondent, comme Ctrl+K.",
-  "meKnownAhead": "{capacity}, pas encore commencé",
-  "@meKnownAhead": {
-    "description": "In a row: a capacity that begins later",
-    "placeholders": {
-      "capacity": {
-        "type": "String"
-      }
-    }
-  },
-  "meKnownAs": "À quel titre elle vous connaît",
-  "@meKnownAs": {
-    "description": "Detail heading: the capacities"
-  },
-  "meKnownBegins": "Commence le {since}",
-  "@meKnownBegins": {
-    "description": "A capacity still to begin",
-    "placeholders": {
-      "since": {
-        "type": "String"
-      }
-    }
-  },
-  "meKnownBilling": "Accès aux factures",
-  "@meKnownBilling": {
-    "description": "A capacity: reading the invoices made out to one of its customers"
-  },
-  "meKnownChosenFor": "Vous avez choisi cette entreprise pour",
-  "@meKnownChosenFor": {
-    "description": "The detail of a business: the parts whose chosen places name it"
-  },
-  "meKnownElsewhere": "Les autres installations que vous avez connectées répondent pour elles-mêmes : ce qu’une entreprise y sait de vous n’est pas connu ici.",
-  "@meKnownElsewhere": {
-    "description": "Shown when the person connected other installations"
-  },
-  "meKnownEnded": "Terminé le {until}",
-  "@meKnownEnded": {
-    "description": "A capacity that ended, without its first day",
-    "placeholders": {
-      "until": {
-        "type": "String"
-      }
-    }
-  },
-  "meKnownEndedFrom": "À partir du {since}, terminé le {until}",
-  "@meKnownEndedFrom": {
-    "description": "A capacity that ended, with both days",
-    "placeholders": {
-      "since": {
-        "type": "String"
-      },
-      "until": {
-        "type": "String"
-      }
-    }
-  },
-  "meKnownEndedNoDay": "Terminé ; le jour n’est pas enregistré",
-  "@meKnownEndedNoDay": {
-    "description": "A capacity that ended on a day the business did not record"
-  },
-  "meKnownEndsHere": "Ce que vous arrêtez ici ne s’arrête que dans cette entreprise. Votre compte et les autres raisons pour lesquelles elle vous connaît restent inchangés.",
-  "@meKnownEndsHere": {
-    "description": "What an act in the detail of a business ends"
-  },
-  "meKnownEngagementEnds": "C’est l’entreprise qui met fin à cet engagement, pas vous.",
-  "@meKnownEngagementEnds": {
-    "description": "An engagement has no act for the person"
-  },
-  "meKnownGuest": "Invité d’un cours",
-  "@meKnownGuest": {
-    "description": "A capacity: a guest of one of its classes"
-  },
-  "meKnownGuests": "Une réservation faite en tant qu’invité sans vous connecter n’est pas dans cette liste.",
-  "@meKnownGuests": {
-    "description": "What the list leaves out: a booking made without an account"
-  },
-  "meKnownIntro": "Chaque entreprise de cette installation qui vous connaît, à quel titre, et les parties de votre profil qui lui parviennent.",
-  "@meKnownIntro": {
-    "description": "What the list shows"
-  },
-  "meKnownKeeps": "L’entreprise conserve ses factures et les autres documents qu’elle a l’obligation de garder.",
-  "@meKnownKeeps": {
-    "description": "Documents the business keeps by its own duty"
-  },
-  "meKnownMember": "Membre",
-  "@meKnownMember": {
-    "description": "A capacity: a member of the business"
-  },
-  "meKnownNoCapacity": "Elle ne vous connaît actuellement à aucun titre.",
-  "@meKnownNoCapacity": {
-    "description": "The detail of a business that is no longer in the list"
-  },
-  "meKnownNoDay": "Le premier jour n’est pas enregistré",
-  "@meKnownNoDay": {
-    "description": "A capacity that holds without a recorded first day"
-  },
-  "meKnownNoParts": "Aucune partie de votre profil ne lui parvient.",
-  "@meKnownNoParts": {
-    "description": "Detail: nothing of the profile reaches the business"
-  },
-  "meKnownNone": "Aucune entreprise de cette installation ne vous connaît encore.",
-  "@meKnownNone": {
-    "description": "The list is empty"
-  },
-  "meKnownOnTheWay": "Une demande envoyée à une entreprise d’une autre installation est encore en chemin. Rien de ce que vous arrêtez ici ne la retire.",
-  "@meKnownOnTheWay": {
-    "description": "A request to a business of another installation has no answer yet"
-  },
-  "meKnownOther": "Un autre titre",
-  "@meKnownOther": {
-    "description": "A capacity of a newer server"
-  },
-  "meKnownOtherPart": "Une partie que cette version de l’application ne sait pas nommer",
-  "@meKnownOtherPart": {
-    "description": "Detail: a part of the profile a newer server names"
-  },
-  "meKnownOver": "{capacity}, terminé",
-  "@meKnownOver": {
-    "description": "In a row: a capacity that ended",
-    "placeholders": {
-      "capacity": {
-        "type": "String"
-      }
-    }
-  },
-  "meKnownParts": "Ce qui lui parvient de votre profil",
-  "@meKnownParts": {
-    "description": "Detail heading: the parts of the profile that reach the business"
-  },
-  "meKnownPractitioner": "Intervenant",
-  "@meKnownPractitioner": {
-    "description": "A capacity: somebody who gives sessions there"
-  },
-  "meKnownRequest": "Demande à rejoindre",
-  "@meKnownRequest": {
-    "description": "A capacity: a request to join the business"
-  },
-  "meKnownRequestWaits": "Votre demande attend la réponse de l’entreprise.",
-  "@meKnownRequestWaits": {
-    "description": "A request to join has no act here"
-  },
-  "meKnownSince": "Depuis le {since}",
-  "@meKnownSince": {
-    "description": "A capacity that holds, with its first day",
-    "placeholders": {
-      "since": {
-        "type": "String"
-      }
-    }
-  },
-  "meKnownSinceUntil": "Depuis le {since}, jusqu’au {until}",
-  "@meKnownSinceUntil": {
-    "description": "A capacity that holds, with its first day and the day it ends",
-    "placeholders": {
-      "since": {
-        "type": "String"
-      },
-      "until": {
-        "type": "String"
-      }
-    }
-  },
-  "meKnownTerms": "Quand vous demandez à la rejoindre, une entreprise voit votre nom et votre photo. Une fois membre, ses administrateurs qui vous facturent ou tiennent le registre des membres voient aussi les données dont ils ont besoin : société, adresse, téléphone, e-mail, numéro de TVA, identifiant légal, langue préférée, et votre date d’anniversaire si vous l’avez indiquée.",
-  "@meKnownTerms": {
-    "description": "What a business sees of a request to join, and its administrators of a member"
-  },
-  "meKnownTitle": "Entreprises qui me connaissent",
-  "@meKnownTitle": {
-    "description": "Me, Who sees me: the title of the list of businesses that know the person"
-  },
-  "meKnownUntil": "Jusqu’au {until}",
-  "@meKnownUntil": {
-    "description": "A capacity that holds, with the day it ends",
-    "placeholders": {
-      "until": {
-        "type": "String"
-      }
-    }
-  },
   "meLeaveAction": "Quitter ce lieu",
   "meLeaveBody": "Vous cessez d'être membre. Vos réservations, factures et messages restent chez l'entreprise. Pour effacer aussi vos données, passez par Confidentialité.",
   "meLeaveDone": "Vous avez quitté {name}.",
@@ -17864,10 +17545,6 @@
         "type": "String"
       }
     }
-  },
-  "meLeaveTeacher": "Si vous y enseignez, votre fiche d’enseignant reste chez l’entreprise et n’est plus liée à vous.",
-  "@meLeaveTeacher": {
-    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
   },
   "meLeaveTitle": "Quitter {name} ?",
   "meLinkedOpen": "Ouvrir sur {host}",
@@ -17940,51 +17617,6 @@
   "meNextNothingWeek": "Rien de réservé cette semaine.",
   "meNoSpaceBody": "Trouvez-en un près de chez vous, rejoignez-en un avec un code d'invitation ou créez le vôtre.",
   "meNoSpaceTitle": "Vous n'avez encore aucun lieu",
-  "meOpenInvoices": "{count, plural, =0{Aucune facture ouverte.} one{1 facture ouverte.} other{{count} factures ouvertes.}}",
-  "@meOpenInvoices": {
-    "description": "Before an act: the invoices still owed at the business",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "meOpenInvoicesUnknown": "On ne sait pas si des factures y sont ouvertes.",
-  "@meOpenInvoicesUnknown": {
-    "description": "Before an act: the invoices could not be read"
-  },
-  "meOpenPlaces": "{count, plural, =0{Aucune place réservée jusqu’au {date}.} one{1 place réservée jusqu’au {date}.} other{{count} places réservées jusqu’au {date}.}}",
-  "@meOpenPlaces": {
-    "description": "Before an act: the booked places still to come at the business, up to a day",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "meOpenPlacesMore": "{count, plural, one{Au moins {count} place réservée jusqu’au {date}.} other{Au moins {count} places réservées jusqu’au {date}.}}",
-  "@meOpenPlacesMore": {
-    "description": "Before an act: the business holds more bookings than were read",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "meOpenPlacesUnknown": "On ne sait pas si vous y avez des places réservées.",
-  "@meOpenPlacesUnknown": {
-    "description": "Before an act: the bookings could not be read"
-  },
-  "meOpenStays": "Cela n’annule ni réservation ni facture : ce qui est ouvert le reste.",
-  "@meOpenStays": {
-    "description": "Before an act: it cancels neither bookings nor invoices"
-  },
   "meOverviewAttentionApplication": "Votre demande pour rejoindre {name} est en attente.",
   "meOverviewAttentionApplicationsUnavailable": "Vos demandes n'ont pas pu être lues.",
   "meOverviewAttentionConversation": "{count, plural, one{{count} message non lu} other{{count} messages non lus}}",
@@ -18053,35 +17685,6 @@
   "meTabMe": "Moi",
   "meTabSpacesShort": "Lieux",
   "meTabToday": "Aujourd'hui",
-  "meTakeOutAction": "Retirer",
-  "@meTakeOutAction": {
-    "description": "The act that takes a business out of the chosen places of a part"
-  },
-  "meTakeOutBody": "{name} ne fait alors plus partie des lieux que vous avez choisis pour cette partie.",
-  "@meTakeOutBody": {
-    "description": "What taking a business out does",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "meTakeOutLast": "C’est le seul lieu que vous avez choisi : ensuite, votre choix pour cette partie est « Personne ».",
-  "@meTakeOutLast": {
-    "description": "The business is the only chosen place of the part"
-  },
-  "meTakeOutTitle": "Retirer {name} de « {part} » ?",
-  "@meTakeOutTitle": {
-    "description": "The question before taking a business out of the chosen places of a part",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "part": {
-        "type": "String"
-      }
-    }
-  },
   "meTestBusiness": "Entreprise de test",
   "meTestBusinessHint": "Entreprise de test : réservations et factures d’essai",
   "meThreadShared": "En commun",
@@ -19315,7 +18918,6 @@
   "orderCancelReason": "Pourquoi est-elle annulée ? (facultatif)",
   "orderCancelledBecause": "Annulée : {reason}",
   "orderConfirm": "Confirmer la commande",
-  "orderConfirmRevision": "Confirmer la révision {revision}",
   "orderContactEmail": "E-mail du contact",
   "orderContactFact": "le contact, qui a un nom et est un contact de ce client ou une personne saisie",
   "orderContactField": "Interlocuteur",
@@ -19331,8 +18933,6 @@
   "orderCurrencyField": "Devise",
   "orderCurrencyHelper": "Tous les prix de la commande sont dans cette devise. Elle est fixée dès que la commande est confirmée.",
   "orderCurrencyLine": "Devise : {currency}",
-  "orderDeliverLeft": "Livrer · reste {left} sur {ordered}",
-  "orderDeliverLinesLeft": "Livrer · reste {left} lignes sur {ordered}",
   "orderDeliveryColumn": "Livraison",
   "orderDeliveryComplete": "Livrée",
   "orderDeliveryPartial": "Livrée en partie",
@@ -19452,11 +19052,9 @@
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
-  "orderMoreAbout": "Plus sur cette commande",
   "orderNoCustomers": "Ajoutez d'abord un client facturé : une commande est prise auprès de l'un d'eux.",
   "orderNoInvoiceYet": "Une commande confirmée n'est pas une facture : rien n'est dû ni comptabilisé avant sa facturation.",
   "orderNotAllowedAction": "Vous ne pouvez pas faire cela avec les commandes de cette entreprise.",
-  "orderNotConfirmedMissing": "Non confirmée. Il manque encore à la ligne {line} : {what}.",
   "orderOneTimeCustomer": "Client occasionnel",
   "orderOneTimeCustomerHelper": "Saisissez le client sur la commande. Il reste hors de la liste des clients tant que vous ne le gardez pas.",
   "orderOneTimeFact": "le client occasionnel, qui a besoin d'un nom ou d'une société",
@@ -19474,9 +19072,6 @@
   "orderPaymentVoid": "Facture annulée",
   "orderProjectLine": "Projet : {title}",
   "orderProjectNone": "Le carnet de projets ne contient encore aucun projet.",
-  "orderProjectNotFor": "Pour aucun projet",
-  "orderProjectProposed": "Le seul projet en cours de ce client. Choisissez « Pour aucun projet » si la commande n’en concerne aucun.",
-  "orderProjectUnread": "Les projets n’ont pas pu être lus : aucun n’est proposé.",
   "orderRestClose": "Solder le reste",
   "orderRestClosed": "Soldée",
   "orderRestClosedBecause": "Reste soldé : {reason}",
@@ -19542,13 +19137,6 @@
     }
   },
   "orderStale": "Ce brouillon a changé depuis que vous l'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.",
-  "orderStandAllDelivered": "Livré",
-  "orderStandDelivered": "{delivered} sur {ordered} livrés",
-  "orderStandDone": "Terminé",
-  "orderStandLinesDelivered": "{delivered} lignes sur {ordered} livrées",
-  "orderStandNotInvoiced": "non facturé",
-  "orderStandNotInvoicedAlone": "Non facturé",
-  "orderStandToPay": "{number}, {amount} à payer",
   "orderStateRefused": "La commande n'est plus dans un état qui le permet. Ouvrez-la à nouveau.",
   "orderStatusCancelled": "Annulée",
   "orderStatusChangeOpen": "Confirmée · modification en cours",
@@ -20338,7 +19926,6 @@
   "permAllowsApproveCounterDiscounts": "Accorder à une ligne de caisse une remise au-delà de la limite de l'entreprise, ou l'approuver pour un autre caissier avec son code PIN.",
   "permAllowsApproveExpenses": "Approuver les dépenses soumises par les membres.",
   "permAllowsApproveStockAdjustments": "Approuver l'ajustement proposé par un inventaire.",
-  "permAllowsAuditClientRecords": "Voir qui a lu le dossier d'un client, quand, à quel titre et quelles versions. N'ouvre aucun dossier ni aucune note.",
   "permAllowsBookOwnAppointments": "Réserver un rendez-vous pour un client avec soi-même comme praticien, et retrouver ses clients par leur nom. Aucun solde ni dossier client n'est affiché.",
   "permAllowsCheckInSessions": "Pointer une personne à une séance et marquer qui n'est pas venu, jusqu'à la clôture des présences.",
   "permAllowsConfigureTill": "Créer, publier, copier et réinitialiser la disposition d'une caisse : ses touches, pages et outils. Les caissiers utilisent la disposition publiée sans ce droit.",
@@ -20391,7 +19978,6 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Approuver les ajustements de stock",
-  "permAuditClientRecords": "Voir qui a lu les dossiers clients",
   "permBookOwnAppointments": "Réserver des rendez-vous pour mes clients",
   "permCheckInSessions": "Pointer les présences aux cours",
   "permConfigureTill": "Disposer les caisses",
@@ -21921,7 +21507,6 @@
   "purchaseTaxNotApproved": "Le document n'est plus approuvé. Sa TVA n'a pas été enregistrée.",
   "purchaseTaxNotQualified": "TVA non qualifiée",
   "purchaseTaxState": "Indiquer la TVA déductible",
-  "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Non vérifié (classé avant les achats)",
   "purchasesAddBill": "Ajouter une facture fournisseur",
   "@purchasesAddBill": {
@@ -21956,6 +21541,7 @@
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
   },
+  "purchasesClaimHeldVariance": "Bloquée : diffère des marchandises acceptées ({expected} HT)",
   "purchasesClaimOpen": "Ouvert · {amount} restant",
   "@purchasesClaimOpen": {
     "description": "#2574 purchase payables",
@@ -21996,7 +21582,7 @@
       }
     }
   },
-  "purchasesCreditRefused": "Il n'a pas été appliqué. Un avoir s'applique à une facture approuvée du même fournisseur et reprend au plus ce qu'elle a facturé ; ou une autre personne doit l'appliquer.",
+  "purchasesCreditRefused": "Il n'a pas été appliqué. Un avoir s'applique à une facture approuvée du même fournisseur dont le reste dû est au moins égal, ou une autre personne doit l'appliquer.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
@@ -22283,13 +21869,11 @@
     "description": "#2574 supplier bills"
   },
   "purchasesReleaseAction": "Débloquer",
-  "purchasesReleaseOwe": "Débloquer et devoir {amount}",
   "purchasesReleaseReason": "Pourquoi elle peut être payée",
   "purchasesReleaseReasonNeeded": "Indiquez pourquoi la facture est débloquée",
   "purchasesReleaseRefused": "La facture n’a pas été débloquée",
   "purchasesReleaseSaved": "Débloquée : la facture peut être payée",
   "purchasesReleaseTitle": "Débloquer la facture bloquée",
-  "purchasesReleaseWhole": "Le montant entier de {amount} est alors dû au fournisseur.",
   "purchasesReleasedBecause": "Débloquée : {reason}",
   "purchasesReversalLine": "Annulation · {amount}",
   "@purchasesReversalLine": {
@@ -22403,7 +21987,7 @@
   "@purchasesTitle": {
     "description": "#2573 purchases"
   },
-  "purchasesToPayIntro": "Ce que l'espace doit encore pour les achats approuvés. La créance d'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu'une facture le reprend.",
+  "purchasesToPayIntro": "Ce que l'espace doit encore pour les achats approuvés. La créance d'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu'une facture le reprend. L'enregistrement des paiements et des compensations viendra plus tard.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },
@@ -22656,7 +22240,6 @@
   "quoteConvertReviewed": "J'ai revu cette facture",
   "quoteConvertWouldBe": "La facture serait de {amount}",
   "quoteDecisionByIssuer": "Enregistré par vous, comme émetteur : {source}, le {date}. C'est votre trace de la réponse, pas la signature du client.",
-  "quoteDecisionNote": "Note : {note}",
   "quoteDiscardDraft": "Supprimer le brouillon",
   "quoteDraftSaved": "Brouillon enregistré.",
   "quoteEditDraft": "Modifier le brouillon",
@@ -22689,7 +22272,6 @@
   "quoteNoCustomers": "Ajoutez d'abord un client facturé : un devis lui est destiné.",
   "quoteNotAllowedAction": "Vous ne pouvez pas faire cela avec les devis de cette activité.",
   "quoteNotChanged": "Le devis n'a pas été modifié.",
-  "quoteNotSentMissing": "Non envoyé. Il manque encore à la ligne {line} : {what}.",
   "quoteOpenOrder": "Ouvrir la commande",
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
@@ -22702,7 +22284,6 @@
   "quoteRevisionsTitle": "Révisions",
   "quoteSaveDraft": "Enregistrer le brouillon",
   "quoteSend": "Envoyer",
-  "quoteSendRevision": "Envoyer la révision {revision}",
   "quoteSendSavedBody": "Il part avec ces lignes :",
   "quoteSendSavedTitle": "Envoyer le devis tel qu’enregistré en dernier ?",
   "quoteSentAs": "Envoyé sous la référence {reference}. Cette révision ne change jamais.",
@@ -22828,72 +22409,6 @@
     }
   },
   "recapEmpty": "Rien n'a été autoliquidé sur cette période.",
-  "recordDisposalAhead": "Ceci n’est qu’un aperçu au {day}. Rien ne peut être éliminé d’ici.",
-  "recordDisposalAskAgain": "Redemander",
-  "recordDisposalChooseAll": "{count, plural, one{Choisir le dossier ({count}) qui peut partir} other{Choisir les {count} dossiers qui peuvent partir}}",
-  "recordDisposalConfirmAnonymise": "{count, plural, one{{count} dossier est rendu anonyme.} other{{count} dossiers sont rendus anonymes.}}",
-  "recordDisposalConfirmArchive": "{count, plural, one{{count} dossier est archivé.} other{{count} dossiers sont archivés.}}",
-  "recordDisposalConfirmErase": "{count, plural, one{{count} dossier est effacé.} other{{count} dossiers sont effacés.}}",
-  "recordDisposalConfirmFinal": "Rendre anonyme et effacer sont sans retour.",
-  "recordDisposalConfirmLeaves": "D’un dossier rendu anonyme, il reste son type, la politique sous laquelle il était conservé et le jour de création du dossier.",
-  "recordDisposalConfirmStays": "Restent : les consentements, la liste de qui a lu les dossiers, et le fait que cela a été fait.",
-  "recordDisposalConfirmTitle": "{count, plural, one{Éliminer {count} dossier client ?} other{Éliminer {count} dossiers clients ?}}",
-  "recordDisposalDay": "Échus le",
-  "recordDisposalDayHelper": "Aujourd’hui, ou un jour ultérieur pour voir la suite.",
-  "recordDisposalDayRefused": "Ce jour est passé. Choisissez aujourd’hui ou un jour ultérieur.",
-  "recordDisposalDoneAnonymise": "Rendu anonyme",
-  "recordDisposalDoneArchive": "Archivé",
-  "recordDisposalDoneErase": "Effacé",
-  "recordDisposalDoneOther": "Fait, d’une façon que cette version de l’application ne connaît pas",
-  "recordDisposalDue": "{count, plural, one{Échu : {count} dossier} other{Échus : {count} dossiers}}",
-  "recordDisposalDueFrom": "Échu à partir du {day}",
-  "recordDisposalDueNone": "Aucun dossier client n’est échu ce jour-là.",
-  "recordDisposalDueSince": "Échu depuis le {day}",
-  "recordDisposalErasedMember": "Échu parce que le client a effacé son adhésion",
-  "recordDisposalFailed": "Échec : le dossier est resté tel qu’il était",
-  "recordDisposalHeld": "Une conservation imposée garde ce dossier",
-  "recordDisposalIntro": "Vous voyez ici les dossiers clients arrivés au terme de leur politique de conservation. Rien ne part tout seul : vous choisissez, puis vous confirmez.",
-  "recordDisposalKindOrdinary": "Dossier ordinaire, créé le {day}",
-  "recordDisposalKindOther": "Dossier créé le {day}",
-  "recordDisposalKindSensitive": "Dossier sensible, créé le {day}",
-  "recordDisposalLeftChanged": "Laissé tel quel : il a été modifié depuis",
-  "recordDisposalLeftGone": "Rien fait : le dossier n’était plus là",
-  "recordDisposalLeftHeld": "Laissé tel quel : une conservation imposée le garde",
-  "recordDisposalLeftNotDue": "Laissé tel quel : il n’est pas échu",
-  "recordDisposalLeftOther": "Laissé tel quel, pour une raison que cette version de l’application ne connaît pas",
-  "recordDisposalLeftReview": "Laissé tel quel : il est maintenant à revoir",
-  "recordDisposalLink": "Dossiers clients arrivés au terme de leur politique",
-  "recordDisposalNoName": "Client sans nom",
-  "recordDisposalNoPeriod": "Sa politique n’indique aucune durée.",
-  "recordDisposalNoPolicy": "Il n’est placé sous aucune politique.",
-  "recordDisposalNotCovered": "Les copies hors de DesKilo et les sauvegardes ne sont pas concernées.",
-  "recordDisposalNotDone": "Rien n’a été éliminé. Regardez de nouveau la liste, puis réessayez.",
-  "recordDisposalNotDoneClosed": "Cette page vous est fermée. Rien n’a été éliminé.",
-  "recordDisposalOpen": "La réponse n’est pas arrivée. On ne sait pas encore si les dossiers ont été éliminés. Redemandez : rien n’est fait deux fois.",
-  "recordDisposalOpenClosed": "Cette page vous est désormais fermée. La réponse sur l’élimination des dossiers n’est pas arrivée.",
-  "recordDisposalOpenRow": "Pas encore connu",
-  "recordDisposalOutcome": "{count, plural, one{Ce qu’est devenu {count} dossier} other{Ce que sont devenus les {count} dossiers}}",
-  "recordDisposalPolicy": "Politique : {name}, version {version}",
-  "recordDisposalPolicyChanged": "Sa politique a une version plus récente que celle que porte le dossier.",
-  "recordDisposalPolicyNotInForce": "Sa politique n’est pas encore en vigueur ce jour-là.",
-  "recordDisposalPolicyRetired": "Sa politique est retirée.",
-  "recordDisposalReview": "{count, plural, one{À revoir : {count} dossier} other{À revoir : {count} dossiers}}",
-  "recordDisposalReviewIntro": "Aucune politique n’élimine ces dossiers en l’état. Ils restent tels quels.",
-  "recordDisposalReviewNone": "Aucun dossier client n’est à revoir.",
-  "recordDisposalReviewOther": "Quelqu’un doit le regarder. Cette version de l’application ne connaît pas la raison.",
-  "recordDisposalRun": "{count, plural, =0{Choisissez d’abord des dossiers} one{Éliminer {count} dossier} other{Éliminer {count} dossiers}}",
-  "recordDisposalRunning": "Les dossiers choisis sont en cours d’élimination…",
-  "recordDisposalSeeDue": "Voir ce qui est échu maintenant",
-  "recordDisposalShown": "{shown, plural, one{{shown} affiché} other{{shown} affichés}} sur {total, plural, one{{total}} other{{total}}}.",
-  "recordDisposalTitle": "Éliminer des dossiers clients",
-  "recordDisposalToday": "Revenir à aujourd’hui",
-  "recordDisposalTotalUntold": "{count, plural, one{{count} dossier n’est pas dans la réponse.} other{{count} dossiers ne sont pas dans la réponse.}}",
-  "recordDisposalTotals": "Faits : {done, plural, one{{done} dossier} other{{done} dossiers}}. Laissés tels quels : {left, plural, one{{left} dossier} other{{left} dossiers}}. En échec : {failed, plural, one{{failed} dossier} other{{failed} dossiers}}.",
-  "recordDisposalUntold": "La réponse ne mentionne pas ce dossier",
-  "recordDisposalWillAnonymise": "Sera rendu anonyme",
-  "recordDisposalWillArchive": "Sera archivé",
-  "recordDisposalWillErase": "Sera effacé",
-  "recordDisposalWillOther": "Cette version de l’application ne sait pas dire ce qui serait fait. Il ne peut pas être choisi ici.",
   "recordedPaymentsColMatched": "Rapproché le",
   "recordedPaymentsEmpty": "Aucun paiement n'a été rapproché d'une facture sur cette période.",
   "recordedPaymentsMore": "Afficher d'autres paiements",
@@ -22984,8 +22499,6 @@
   "refStatusPaid": "Payée",
   "refStatusRefunded": "Remboursée",
   "refTypeCreditNote": "Avoir",
-  "refusalAboveSupplierCredit": "C'est plus que ce que le fournisseur doit encore. Rien n'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.",
-  "refusalAboveWhatIsOwed": "C'est plus que ce qu'il reste à payer. Rien n'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.",
   "refusalAbsenceAsked": "D’autres jours sont déjà demandés. Attendez d’abord la réponse.",
   "refusalAbsenceAway": "Cette personne est absente à ce moment. Choisissez une autre heure ou une autre personne.",
   "refusalAbsenceBegun": "Cette absence a commencé. Terminez-la en signalant le retour.",
@@ -23938,37 +23451,6 @@
   "reportCoversOverview": "Ce qui vous attend, puis les chiffres que vous pouvez lire.",
   "reportCoversRegister": "Chaque facture sur une ligne : date, nom, montant et statut.",
   "reportCoversVat": "Les déclarations de TVA de chaque période, préparées à partir des factures émises.",
-  "reportDesignCannotPrint": "Non enregistré. {document} ({language}) ne peut pas être imprimé. {cause}",
-  "@reportDesignCannotPrint": {
-    "description": "Refusal of Save in the report editor: {document} is the document, {language} the language of its design, {cause} the sentence that names the place and the reason",
-    "placeholders": {
-      "document": {
-        "type": "String"
-      },
-      "language": {
-        "type": "String"
-      },
-      "cause": {
-        "type": "String"
-      }
-    }
-  },
-  "reportDesignCauseIn": "{place} : {cause}",
-  "@reportDesignCauseIn": {
-    "description": "Where a band of a design is at fault: {place} is the band, {cause} the reason as a sentence",
-    "placeholders": {
-      "place": {
-        "type": "String"
-      },
-      "cause": {
-        "type": "String"
-      }
-    }
-  },
-  "reportDesignCauseUnknown": "Ce modèle ne permet pas de composer la page.",
-  "@reportDesignCauseUnknown": {
-    "description": "Reason why a design cannot be printed when no place in it is known"
-  },
   "reportDesignEmpty": "Bande vide — ajoutez un élément ci-dessous.",
   "@reportDesignEmpty": {
     "description": "True WYSIWYG design surface (#498)"
@@ -24000,10 +23482,6 @@
   "reportDesignFileTypeLabel": "JSON",
   "reportDesignImport": "Importer une maquette",
   "reportDesignImported": "Maquette importée. Enregistrez pour la conserver.",
-  "reportDesignNotSaved": "Non enregistré. Vos modifications sont toujours ouvertes ici. Réessayez.",
-  "@reportDesignNotSaved": {
-    "description": "Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page"
-  },
   "reportDesignNoticeEmptied": "Toutes les bandes sont vides. Le document s’imprime comme s’il n’avait pas de modèle propre.",
   "@reportDesignNoticeEmptied": {
     "description": "Report editor, when every band of the open document was emptied"
@@ -24028,22 +23506,7 @@
   "@reportDesignNoticeStandard": {
     "description": "Report editor, above a document nobody has designed yet"
   },
-  "reportDesignPlaceBody": "Corps",
-  "@reportDesignPlaceBody": {
-    "description": "The body band, as the place of a fault in a design"
-  },
-  "reportDesignPlaceFooter": "Pied de page",
-  "@reportDesignPlaceFooter": {
-    "description": "The footer band, as the place of a fault in a design"
-  },
-  "reportDesignPlaceHeader": "En-tête",
-  "@reportDesignPlaceHeader": {
-    "description": "The header band, as the place of a fault in a design"
-  },
-  "reportDesignPlaceStrip": "Bandeau de la page 2",
-  "@reportDesignPlaceStrip": {
-    "description": "The strip at the top of every page after the first, as the place of a fault in a design"
-  },
+  "reportDesignerBandFault": "{band} : {reason}",
   "reportDesignerDesign": "Conception",
   "@reportDesignerDesign": {
     "description": "Report page designer: the editable-fields mode (#548)"
@@ -24081,6 +23544,7 @@
   "reportDesignerReplace": "Remplacer",
   "reportDesignerReplaceBody": "Les bandes de ce document sont remplacées. Annuler les restaure.",
   "reportDesignerReplaceTitle": "Remplacer la mise en page actuelle ?",
+  "reportDesignerStripLabel": "Bandeau en haut de la page 2",
   "reportDesignerUndo": "Annuler",
   "reportDesignerZoom": "Zoom",
   "@reportDesignerZoom": {
@@ -24757,17 +24221,6 @@
   "reportImageUpload": "Téléverser une image",
   "@reportImageUpload": {
     "description": "Report WYSIWYG editor + image library (#488)"
-  },
-  "reportImageUploadForbidden": "L'image n'a pas été enregistrée. Il faut pour cela le droit « {right} » ; un propriétaire de l'espace peut l'accorder dans Gestion des rôles.",
-  "@reportImageUploadForbidden": {
-    "description": "Notice when the server refuses to store a picture of the image library of the reports.",
-    "placeholders": {
-      "right": {
-        "type": "String",
-        "example": "Design the documents",
-        "description": "The name of the right that is missing, as the page of the roles shows it (permDesignDocuments)."
-      }
-    }
   },
   "reportImagesBringFailed": "Ces images n’ont pas été modifiées et restent enregistrées comme avant : {names}",
   "reportImagesBringToPrint": "Amener à la taille d’impression",
@@ -26044,27 +25497,6 @@
   "@sageTaxCode": {
     "description": "#669 - accounting export formats"
   },
-  "salesAmendedOrder": "Révision {draft} · brouillon, non confirmé. La révision {current} est en vigueur.",
-  "salesAmendedQuote": "Révision {draft} · brouillon, non envoyé. Le client a la révision {current}.",
-  "salesAtOnce": "Tout livrer et facturer",
-  "salesAtOnceConfirmMissing": "La commande est créée, mais pas confirmée. {why}",
-  "salesAtOnceDeliveryMissing": "La commande est confirmée, la livraison manque. {why}",
-  "salesAtOnceDifferent": "Quelque chose est différent",
-  "salesAtOnceDiffers": "La facture s'élèverait à {now}, et non à {said} comme annoncé. La commande et la livraison sont faites, rien n'est encore facturé : vérifiez la facture avant de l'émettre.",
-  "salesAtOnceDone": "Livré et facturé.",
-  "salesAtOnceInvoiceMissing": "La commande et la livraison sont faites, la facture manque. {why}",
-  "salesAtOnceLater": "Des articles sont souhaités pour un jour ultérieur : confirmez et livrez la commande depuis sa page.",
-  "salesAtOnceOfOrder": "Livraison de {lines, plural, one{{lines} ligne} other{{lines} lignes}} aujourd'hui depuis {place}, facture {total}",
-  "salesAtOnceOfQuote": "Commande, livraison de {lines, plural, one{{lines} ligne} other{{lines} lignes}} aujourd'hui depuis {place}, facture {total}",
-  "salesAtOnceOrderMissing": "La commande n'a pas été créée. {why}",
-  "salesAtOnceWithVat": "{amount} TTC",
-  "salesGoOnEditing": "Continuer la modification",
-  "salesLinesStillToDeliver": "{left} lignes sur {ordered} encore à livrer",
-  "salesNextStepByOthers": "Étape suivante : « {step} ». Une personne autorisée à émettre des factures peut le faire.",
-  "salesRevisionInDraft": "Révision {revision} en brouillon",
-  "salesRevisionTotal": "Révision {revision} : {total} TTC",
-  "salesRevisionTotalPlain": "Révision {revision} : {total}",
-  "salesStillToDeliver": "{left} sur {ordered} encore à livrer",
   "salesTaxWorksheetCsv": "Feuille de taxe de vente (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"
@@ -27045,9 +26477,6 @@
   "sessionPlannerRoomBooked": "Salle réservée",
   "sessionPlannerSessionTitle": "{service} le {date}",
   "sessionPlannerTitle": "Planning de la semaine",
-  "sessionPlannerTravelGoOn": "Continuer avec ce motif",
-  "sessionPlannerTravelShort": "Le temps pour venir est plus court que les minutes prévues pour cette personne. Continuez avec un motif, ou modifiez le cours.",
-  "sessionPlannerTravelTitle": "Peu de temps pour venir",
   "sessionPractitionerAdd": "Ajouter un intervenant",
   "sessionPractitionerEdit": "Modifier l'intervenant",
   "sessionPractitionerMemberTaken": "Ce membre est déjà intervenant du studio.",
@@ -27059,9 +26488,6 @@
   "sessionPractitionerPublicLinesHint": "Affichées sur la page publique seulement après leur propre accord.",
   "sessionPractitionerServiceCount": "{count, plural, =0{Aucune prestation} one{{count} prestation} other{{count} prestations}}",
   "sessionPractitionerServices": "Prestations assurées",
-  "sessionPractitionerTravel": "Minutes nécessaires entre deux lieux",
-  "sessionPractitionerTravelHint": "Si un cours laisse moins de temps pour venir d’un autre lieu, un motif est demandé à la planification. 0 ne demande rien.",
-  "sessionPractitionerTravelRange": "Saisissez de 0 à {max} minutes.",
   "sessionPractitionersEmpty": "Aucun intervenant pour l'instant.",
   "sessionPractitionersSubtitle": "Qui donne les séances, et quelles prestations chacun assure.",
   "sessionPractitionersTitle": "Intervenants",
@@ -30781,31 +30207,6 @@
   "@stockMappingArticle": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockMappingAt": "{item} chez {supplier}",
-  "@stockMappingAt": {
-    "description": "the title of the form of one supplier article: the item and who sells it",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      },
-      "supplier": {
-        "type": "String"
-      }
-    }
-  },
-  "stockMappingChangedMeanwhile": "Quelqu’un d’autre a modifié cet article entre-temps. Rien n’a été écrasé. La liste le montre tel qu’il est maintenant.",
-  "@stockMappingChangedMeanwhile": {
-    "description": "said when somebody else changed a supplier article before it was stopped, used again or saved"
-  },
-  "stockMappingDays": "{days, plural, =0{le jour même} one{{days} jour} other{{days} jours}}",
-  "@stockMappingDays": {
-    "description": "the days a supplier takes for an article, in the list",
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
   "stockMappingDescription": "Description d'achat",
   "@stockMappingDescription": {
     "description": "#4521 supplier item purchasing terms: stockMappingDescription"
@@ -30822,19 +30223,6 @@
   "@stockMappingMultiple": {
     "description": "#4521 supplier item purchasing terms: stockMappingMultiple"
   },
-  "stockMappingNewFor": "Nouvel article fournisseur pour {item}",
-  "@stockMappingNewFor": {
-    "description": "the title of the form of a new supplier article before its supplier is chosen",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
-  },
-  "stockMappingNoLongerUsed": "Plus utilisés",
-  "@stockMappingNoLongerUsed": {
-    "description": "the heading over the supplier articles that were stopped"
-  },
   "stockMappingNoVariant": "Sans variante",
   "@stockMappingNoVariant": {
     "description": "#4169 the stock editors: a label or message"
@@ -30843,51 +30231,13 @@
   "@stockMappingNone": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockMappingNoneInUse": "Aucun article fournisseur n’est utilisé.",
-  "@stockMappingNoneInUse": {
-    "description": "said where every supplier article of an item was stopped"
-  },
-  "stockMappingOtherCurrency": "Autre devise",
-  "@stockMappingOtherCurrency": {
-    "description": "the small button under the price of a supplier article that opens the choice of another currency"
-  },
-  "stockMappingPrice": "Prix hors TVA par {unit}",
+  "stockMappingPrice": "Prix net par unité d'achat",
   "@stockMappingPrice": {
-    "description": "the price of a supplier article, before VAT, for one of the unit it is bought in",
-    "placeholders": {
-      "unit": {
-        "type": "String"
-      }
-    }
+    "description": "#4521 supplier item purchasing terms: stockMappingPrice"
   },
   "stockMappingPriceCurrency": "Devise du prix",
   "@stockMappingPriceCurrency": {
     "description": "#4521 supplier item purchasing terms: stockMappingPriceCurrency"
-  },
-  "stockMappingPriceOf": "{price} par {unit}",
-  "@stockMappingPriceOf": {
-    "description": "the price of a supplier article in the list, before VAT, for one of the unit it is bought in: €215.00 per piece",
-    "placeholders": {
-      "price": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "stockMappingStop": "Ne plus utiliser cet article",
-  "@stockMappingStop": {
-    "description": "the button under a supplier article that is not to be bought any more"
-  },
-  "stockMappingStopped": "{article} n’est plus utilisé. Son prix n’est plus proposé.",
-  "@stockMappingStopped": {
-    "description": "said after a supplier article was stopped, beside Undo",
-    "placeholders": {
-      "article": {
-        "type": "String"
-      }
-    }
   },
   "stockMappingSupplier": "Fournisseur de l’article",
   "@stockMappingSupplier": {
@@ -30914,25 +30264,12 @@
   "@stockMappingUnitOwnHelp": {
     "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitOwnHelp)"
   },
-  "stockMappingUseAgain": "Utiliser de nouveau cet article",
-  "@stockMappingUseAgain": {
-    "description": "the button under a stopped supplier article that puts it back in use"
-  },
-  "stockMappingUseUnchanged": "Rien n’a été modifié.",
-  "@stockMappingUseUnchanged": {
-    "description": "what did not happen when a supplier article could not be stopped or used again"
-  },
-  "stockMappingUsedAgain": "{article} est de nouveau utilisé.",
-  "@stockMappingUsedAgain": {
-    "description": "said after a stopped supplier article was put back in use",
-    "placeholders": {
-      "article": {
-        "type": "String"
-      }
-    }
-  },
   "stockMappingVariant": "Variante",
   "@stockMappingVariant": {
+    "description": "#4169 the stock editors: a label or message"
+  },
+  "stockMappingsEdit": "Articles fournisseur",
+  "@stockMappingsEdit": {
     "description": "#4169 the stock editors: a label or message"
   },
   "stockMappingsTitle": "Articles fournisseur de {item}",
@@ -31422,10 +30759,6 @@
   },
   "stockReasonPointFixed": "L’article, la variante et le site d’un seuil ne se changent pas : créez-en un autre.",
   "stockReasonPointTwice": "Cet article a déjà un seuil sur ce site.",
-  "stockReasonPreferredTwice": "Un autre article fournisseur de cet article est déjà le préféré. Cessez d’abord de l’utiliser.",
-  "@stockReasonPreferredTwice": {
-    "description": "the server refused a supplier article because another one of the item is the preferred one"
-  },
   "stockReasonPriceInvalid": "Un prix est nul ou positif.",
   "@stockReasonPriceInvalid": {
     "description": "#4169 the stock editors: a text under a field the server refused"
@@ -32239,49 +31572,6 @@
       }
     }
   },
-  "supplierCreditNoteAmount": "Montant repris, TVA comprise",
-  "supplierCreditNoteAtMost": "Au plus {most}",
-  "supplierCreditNoteBillOwes": "Il restera {amount} à payer sur la facture",
-  "supplierCreditNoteBillPick": "Quelle facture corrige-t-il ?",
-  "supplierCreditNoteBilled": "Sur la facture : {what}",
-  "supplierCreditNoteCorrects": "Corrige la facture {reference}",
-  "supplierCreditNoteDate": "Date de l'avoir",
-  "supplierCreditNoteDateBefore": "C'est avant la date de la facture, {date}.",
-  "supplierCreditNoteForBill": "Pour la facture {reference}",
-  "supplierCreditNoteHint": "Le fournisseur annule une partie d'une facture",
-  "supplierCreditNoteLines": "Ce qui est repris",
-  "supplierCreditNoteListed": "Avoirs de cette facture",
-  "supplierCreditNoteNoBills": "Aucune facture approuvée à corriger. Un avoir nomme toujours la facture qu'il corrige.",
-  "supplierCreditNoteNothing": "Rien n'est encore repris. Indiquez-le sur au moins une ligne.",
-  "supplierCreditNoteNothingLeft": "Déjà crédité",
-  "supplierCreditNoteNumber": "Numéro de l'avoir",
-  "supplierCreditNoteNumberMissing": "Saisissez le numéro imprimé sur l'avoir",
-  "supplierCreditNoteOpenBills": "Factures ouvertes et bloquées",
-  "supplierCreditNoteOpenDraft": "Ouvrir le brouillon de l'avoir",
-  "supplierCreditNoteOtherBill": "Choisir une autre facture",
-  "supplierCreditNotePaidBills": "Factures payées",
-  "supplierCreditNoteQuantity": "Quantité reprise",
-  "supplierCreditNoteRecord": "Enregistrer l'avoir",
-  "supplierCreditNoteRefused": "L'avoir n'a pas été enregistré. Vos saisies sont toujours là ; réessayez.",
-  "supplierCreditNoteSaveApply": "Enregistrer et imputer",
-  "supplierCreditNoteStateApplied": "Imputé",
-  "supplierCreditNoteStateWaiting": "Pas encore imputé",
-  "supplierCreditNoteStateWithdrawn": "Retiré",
-  "supplierCreditNoteSupplierOwes": "Le fournisseur vous devra {amount}",
-  "supplierCreditNoteTitle": "Avoir d'un fournisseur",
-  "supplierCreditNoteUnreadable": "Saisissez un nombre, par exemple 5",
-  "supplierCreditNoteWaits": "L'avoir est enregistré comme brouillon. Une autre personne qui approuve les dépenses doit l'imputer.",
-  "supplierCreditNoteWaitsWho": "L'avoir est enregistré comme brouillon. Peut l'imputer : {who}.",
-  "supplierCreditOffer": "{supplier} vous doit {amount}",
-  "supplierCreditUse": "L'utiliser pour cette facture",
-  "supplierCreditUseAmount": "Montant à utiliser",
-  "supplierCreditUseFrom": "De l'avoir {reference}",
-  "supplierCreditUseHint": "Le fournisseur vous doit {amount}. Ce que vous utilisez ici règle cette facture sans paiement.",
-  "supplierCreditUseRefused": "L'avoir n'a pas été utilisé. Vérifiez le montant et réessayez ; un nouvel essai envoie la même demande.",
-  "supplierCreditUseThenOwes": "Il reste ensuite {amount} à payer sur cette facture",
-  "supplierCreditUseTitle": "Payer avec l'avoir du fournisseur",
-  "supplierCreditUsedOwes": "{amount} réglés par avoir. {supplier} vous doit encore {left}.",
-  "supplierCreditUsedUp": "{amount} réglés par avoir. Il ne reste rien de ce que {supplier} vous devait.",
   "supplierFieldEdited": "Modifié par vous",
   "@supplierFieldEdited": {
     "description": "#2863 supplier lookup"
@@ -36539,8 +35829,6 @@
   "visibilityAskPublic": "Mon profil public est-il publié ?",
   "visibilityAskWrite": "Qui peut m’écrire ?",
   "visibilityBio": "Quelques mots sur vous",
-  "visibilityBusyTimes": "Mes heures prises",
-  "visibilityBusyTimesNote": "Pour un établissement où vous enseignez : quand vous êtes pris dans un autre établissement de ce serveur. Il apprend le début et la fin, rien d’autre, et planifie autour. Un établissement d’un autre serveur reçoit la réponse « non connu », jamais « libre ».",
   "visibilityChosenCount": "{count, plural, one{Membres d'{count} lieu choisi} other{Membres de {count} lieux choisis}}",
   "visibilityChosenSpaces": "Membres de lieux choisis",
   "visibilityConflictKeep": "Garder le réglage enregistré",

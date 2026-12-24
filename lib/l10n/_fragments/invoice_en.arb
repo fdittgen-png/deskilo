@@ -2715,5 +2715,21 @@
   "invoiceStatusUnverified": "Awaiting verification",
   "@invoiceStatusUnverified": {
     "description": "#4959: an invoice matched under a settlement this app does not know: neither paid nor an amount owed"
+  },
+  "reportDesignerStripLabel": "Strip at the top of page 2",
+  "@reportDesignerStripLabel": {
+    "description": "The name of the strip that opens page 2 and the later pages of a report, in the message about a mistake in a design. The designer names the header, the body and the footer by their own labels."
+  },
+  "reportDesignerBandFault": "{band}: {reason}",
+  "@reportDesignerBandFault": {
+    "description": "Which part of a report design has a mistake and what the template engine says about it, inside reportDesignerError. Placeholders: {band} (String), the label of the part; {reason} (String), an English message of the engine.",
+    "placeholders": {
+      "band": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
   }
 }
