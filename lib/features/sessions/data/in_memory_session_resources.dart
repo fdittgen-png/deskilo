@@ -127,6 +127,7 @@ class InMemorySessionResources implements SessionResourceRepository {
       publicConsent: before != null && before.publicConsent && before.displayName == name &&
           before.publicLines == draft.publicLines.trim(),
       linkedToMember: before?.linkedToMember ?? false,
+      memberId: before?.memberId,
       serviceIds: {...draft.serviceIds},
       hours: PractitionerHours.sortedWeekly(draft.hours),
       exceptions: PractitionerHours.sortedExceptions(draft.exceptions),
@@ -147,21 +148,7 @@ class InMemorySessionResources implements SessionResourceRepository {
     final all = _practitioners[workspaceId] ?? [];
     final at = all.indexWhere((p) => p.id == id);
     if (at < 0) return;
-    final p = all[at];
-    all[at] = SessionPractitioner(
-      id: p.id,
-      displayName: p.displayName,
-      publicLines: p.publicLines,
-      publicConsent: true,
-      linkedToMember: p.linkedToMember,
-      memberId: p.memberId,
-      serviceIds: p.serviceIds,
-      hours: p.hours,
-      exceptions: p.exceptions,
-      travelMinutes: p.travelMinutes,
-      retired: p.retired,
-      revision: p.revision + 1,
-    );
+    all[at] = all[at].kept(publicConsent: true);
   }
 
   @override
@@ -169,19 +156,52 @@ class InMemorySessionResources implements SessionResourceRepository {
     final all = _practitioners[workspaceId] ?? [];
     final at = all.indexWhere((p) => p.id == id);
     if (at < 0) return;
-    final p = all[at];
-    all[at] = SessionPractitioner(
-      id: p.id,
-      displayName: p.displayName,
-      publicLines: p.publicLines,
-      publicConsent: p.publicConsent,
-      linkedToMember: p.linkedToMember,
-      serviceIds: p.serviceIds,
-      hours: p.hours,
-      exceptions: p.exceptions,
-      travelMinutes: p.travelMinutes,
-      retired: retiredAt != null,
-      revision: p.revision + 1,
-    );
+    all[at] = all[at].kept(retired: retiredAt != null);
   }
+
+  /// The practitioners of [workspaceId] as they are now: what is answered brings them back.
+  void Function() keptPractitioners(String workspaceId) {
+    final held = [...?_practitioners[workspaceId]];
+    return () => _practitioners[workspaceId] = held;
+  }
+
+  /// The practitioner in use who is linked to the member [memberId]; null when there is none.
+  String? practitionerIdOf(String workspaceId, String memberId) =>
+      _practitioners[workspaceId]?.where((p) => !p.retired && p.memberId == memberId).firstOrNull?.id;
+
+  /// Makes the member [memberId] a practitioner under [name], linked to them and without a consent, and answers the id.
+  String addPractitionerOf(String workspaceId, {required String? memberId, required String name}) {
+    final id = '$workspaceId-practitioner-${_next++}';
+    _practitioners.putIfAbsent(workspaceId, () => []).add(
+      SessionPractitioner(id: id, displayName: name, memberId: memberId, linkedToMember: memberId != null),
+    );
+    return id;
+  }
+
+  /// Has the practitioner [id] give [serviceId] from now on, beside what they gave before; false when there is no such one.
+  bool givesService(String workspaceId, String id, String serviceId) {
+    final all = _practitioners[workspaceId] ?? [];
+    final at = all.indexWhere((p) => p.id == id);
+    if (at < 0) return false;
+    if (!all[at].serviceIds.contains(serviceId)) all[at] = all[at].kept(serviceIds: {...all[at].serviceIds, serviceId});
+    return true;
+  }
+}
+
+/// A practitioner after one change, everything else as it was, one revision on.
+extension on SessionPractitioner {
+  SessionPractitioner kept({bool? publicConsent, bool? retired, Set<String>? serviceIds}) => SessionPractitioner(
+    id: id,
+    displayName: displayName,
+    publicLines: publicLines,
+    publicConsent: publicConsent ?? this.publicConsent,
+    linkedToMember: linkedToMember,
+    memberId: memberId,
+    serviceIds: serviceIds ?? this.serviceIds,
+    hours: hours,
+    exceptions: exceptions,
+    travelMinutes: travelMinutes,
+    retired: retired ?? this.retired,
+    revision: revision + 1,
+  );
 }

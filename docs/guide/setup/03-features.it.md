@@ -358,7 +358,7 @@ Sta per cambiare una funzionalità e vuole vedere l’effetto prima che esista.
 
 Una funzionalità è trattenuta quando l’ha scelta, ma qualcosa di cui ha bisogno è disattivato. Il suo interruttore resta attivo, ed è per questo che è facile non accorgersene: la schermata dice che la funzionalità è attiva, e l’app non la offre. La scheda indica quante funzionalità sono trattenute («… attive ma attendono un prerequisito disattivato») e quale prerequisito attendono, e Lei lo sistema nella schermata [Funzionalità](app:/features) stessa. [Che cosa richiede la Sua attenzione](help:user.collaborate.attention) mostra la stessa cosa con una riga per ogni prerequisito disattivato.
 
-Altre cose che una funzionalità può attendere non si trovano in questa schermata. Una funzionalità può essere attiva e pienamente consentita mentre mancano i suoi dati: la sua identità legale, una sede, un fornitore di pagamenti. Compaiono in **Configurazione di questo spazio**, in cima alle impostazioni dello spazio: l’identità legale, con **Fatture** attiva, come **L'identità legale e l'indirizzo dello spazio**, il resto sotto **Dati richiesti dalle funzioni (identità, banca, piattaforme)** di lavoro.
+Altre cose che una funzionalità può attendere non si trovano in questa schermata. Una funzionalità può essere attiva e pienamente consentita mentre mancano i suoi dati: la sua identità legale, una sede, un fornitore di pagamenti. Compaiono in **Configurazione di questo spazio**, nelle impostazioni dello spazio, sotto **Attività**: l’identità legale, con **Fatture** attiva, come **L'identità legale e l'indirizzo dello spazio**, il resto sotto **Dati richiesti dalle funzioni (identità, banca, piattaforme)**.
 
 **Da sapere**
 

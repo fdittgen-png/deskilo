@@ -555,13 +555,13 @@ void main() {
     expect(find.byType(ReadFailureBanner), findsNothing);
   });
 
-  testWidgets('a class online has a row of its own by room, and no single date goes there', (tester) async {
+  testWidgets('a class without a room has a row of its own by room, and no single date goes there', (tester) async {
     final studio = await _pump(
       tester,
       query: '?board=sessions&view=day&day=2026-05-19&mode=resources',
       pilatesRoom: null,
     );
-    await carry(tester, boardItem(_yoga19), _between(tester, 'Studio', 'Online'));
+    await carry(tester, boardItem(_yoga19), _between(tester, 'Studio', 'No room yet'));
     expect(find.text('Choose a room.'), findsOneWidget);
     expect(await _draft(studio), isEmpty);
   });

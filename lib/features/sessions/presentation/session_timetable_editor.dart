@@ -4,6 +4,8 @@
 // the day and the time, the duration and the places, the first and the last day, and what the session does on a day the
 // clock changes. Saved from the revision read; what the server refused is said in its own words, with the day a clash falls
 // on. And the sheet of how many weeks ahead the sessions are made.
+import 'dart:convert' show jsonEncode;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,20 +13,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/app_format.dart' show DateShape;
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
+import '../../../core/ids/request_id.dart' show SameIntent;
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/providers/business_day_provider.dart';
+import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../application/session_timetable_commands.dart';
 import '../domain/session_leader_refusal.dart';
 import '../domain/session_timetable.dart';
+import '../domain/timetable_field_refusal.dart';
 import '../providers/session_course_providers.dart' show sessionCoursesProvider;
 import '../providers/session_providers.dart';
 import 'session_timetable_booked_note.dart';
 import 'session_timetable_course_fields.dart';
 import 'session_timetable_fields.dart';
+import 'session_timetable_new_class.dart';
 
 /// Where a new weekly class was drawn: its day and hour, its length where it was drawn and not tapped, and the room or the
 /// teacher in whose row.
@@ -48,6 +54,9 @@ abstract final class TimetableEditor {
   }) {
     ref
       ..invalidate(sessionTimetableProvider(workspaceId))
+      // a class may have made its service and its teacher
+      ..invalidate(allServicesProvider)
+      ..invalidate(sessionPractitionersProvider(workspaceId))
       // a course is read with its title, its dates and its price as they are now
       ..invalidate(sessionCoursesProvider);
     if (context.mounted) {
@@ -92,8 +101,27 @@ abstract final class TimetableEditor {
     if (SessionLeaderRefusal.of(refusal?.details) case final leaders?
         when leaders.reason != SessionLeaderRefusalReason.placesBooked)
       // with the day a leader is taken elsewhere
-      'practitioner': _refusalWords(l10n, refusal),
+      'practitioner': _refusalWords(l10n, refusal)
+    else
+      ?TimetableFieldRefusal.of(refusal?.details)?.fieldKey: _refusalWords(l10n, refusal),
   };
+
+  /// Saves what the sheet says: a new class with its days in one write, or the entry [held] alone. [intent] keeps the
+  /// request of a form that is sent again unchanged.
+  static Future<TimetableOutcome> _send(
+    WidgetRef ref,
+    String workspaceId,
+    TimetableSheetDraft draft,
+    FormControllers fields,
+    TimetableEntry? held,
+    SameIntent intent,
+  ) {
+    final commands = ref.read(sessionTimetableCommandsProvider);
+    if (draft.firstClass(fields) case final first?) {
+      return commands.saveFirstClass(workspaceId, first, requestId: intent.idFor(jsonEncode(first.toPayload())));
+    }
+    return commands.saveEntry(workspaceId, draft.build(fields), id: held?.id, revision: held?.revision);
+  }
 
   /// Saves the entry [id] as [draft], over its [revision]: carried elsewhere, made longer, retired or brought back. What
   /// was not saved says why not in words.
@@ -174,10 +202,13 @@ abstract final class TimetableEditor {
     final today = ref.read(businessDayProvider);
     final format = appFormatOf(context);
     final course = TimetableCourseDraft.on(context, ref);
-    final draft = TimetableSheetDraft.of(held, today, dayStartMinute: timetableDayStart(ref), course: course);
+    final draft = TimetableSheetDraft.of(held, today, dayStartMinute: timetableDayStart(ref), course: course, newClass: NewClassDraft.on(context, ref));
+    final intent = SameIntent();
     if (held == null && at != null) {
       draft
-        ..weekday = at.weekday
+        ..weekdays = {at.weekday}
+        // a span drawn says its day; a tap and the button only propose one
+        ..dayProposed = at.minutes == null
         ..startMinute = at.startMinute
         ..roomId = at.roomId
         ..practitionerId = at.practitionerId ?? '';
@@ -185,6 +216,8 @@ abstract final class TimetableEditor {
     final fields = FormControllers({
       'entryDuration': '${held?.durationMinutes ?? at?.minutes ?? ''}',
       'entryCapacity': held == null ? '' : '${held.capacity}',
+      NewClassDraft.nameKey: '',
+      NewClassDraft.priceKey: '',
       ...course.texts(held?.course),
     });
     final first = weekStartOf(format);
@@ -213,14 +246,7 @@ abstract final class TimetableEditor {
               await ref.read(sessionEntryLeadersProvider((workspaceId: workspaceId, entryId: held.id, on: null)).future),
             );
           }
-          final outcome = await ref
-              .read(sessionTimetableCommandsProvider)
-              .saveEntry(
-                workspaceId,
-                draft.build(fields),
-                id: held?.id,
-                revision: held?.revision,
-              );
+          final outcome = await _send(ref, workspaceId, draft, fields, held, intent);
           if (outcome.saved case final saved?) {
             done = saved;
             return null;

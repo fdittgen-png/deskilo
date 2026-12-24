@@ -51,7 +51,7 @@ Quiere que sus facturas le nombren correctamente: quién es, cómo está registr
 
 **Pasos**
 
-1. Abra [Espacio de coworking](app:/workspace-settings) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](app:/legal-identity).
+1. Abra [Espacio de coworking](app:/workspace-settings?section=payments) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](app:/legal-identity).
 2. Trabaje de arriba abajo: primero el régimen de IVA, después los identificadores, la dirección y las **Menciones de facturación**.
 3. Pulse **Guardar**: el botón sigue visible bajo la página y se ofrece en cuanto algo cambia. En una ventana ancha, el nombre de cada sección está junto a sus campos.
 

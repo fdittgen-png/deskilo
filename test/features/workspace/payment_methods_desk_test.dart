@@ -14,7 +14,7 @@ Finder _key(String k) => find.byKey(ValueKey(k));
 Finder _field(String k) => find.byKey(Key(k));
 
 Future<void> _open(WidgetTester tester, Size size) async {
-  await pumpWorkspaceSettings(tester, size: size);
+  await pumpWorkspaceSettings(tester, section: 'payments', size: size);
   final entry = _field('workspaceSettingsPaymentMethods');
   await tester.ensureVisible(entry);
   await tester.tap(entry);

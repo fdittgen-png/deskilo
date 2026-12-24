@@ -345,11 +345,25 @@ void main() {
   });
 
   group('the form', () {
-    testWidgets('with no class offered, it says where to offer one', (tester) async {
+    testWidgets('with no class offered, the fields of a new one are open', (tester) async {
       await _pump(tester, classes: const []);
       expect(_key('session-timetable-none'), findsOneWidget);
       await pressBoardTool(tester, 'new');
-      expect(_key('session-timetable-no-classes'), findsOneWidget);
+      expect(_key('session-timetable-new-class'), findsOneWidget);
+    });
+
+    testWidgets('the clock is asked behind More only, and nobody without hours is outside them', (tester) async {
+      final (timetable, ids) = await _pump(tester);
+      await pressBoardTool(tester, 'new');
+      await _choose(tester, ids.first);
+      await _tap(tester, _key('session-timetable-room-room-1'));
+      expect(_key('session-timetable-outside-hours'), findsNothing, reason: 'Ana has no weekly hours recorded');
+      expect(_key('session-timetable-dst'), findsNothing);
+      expect(find.descendant(of: _key('session-timetable-starts'), matching: find.text('Start time')), findsOneWidget);
+      await _tap(tester, _key('session-timetable-more'));
+      await _tap(tester, _key('session-timetable-dst-later'));
+      await _tap(tester, _key('session-timetable-save'));
+      expect((await timetable.entries('ws-1')).single.dstPolicy.name, 'later');
     });
 
     testWidgets('a class is put on the week, and the page says how many sessions it made', (tester) async {

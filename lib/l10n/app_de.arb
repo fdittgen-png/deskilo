@@ -23352,6 +23352,10 @@
   "@refusalChoiceInUse": {
     "description": "#4498 a choice an answer holds"
   },
+  "refusalClassMalformed": "Der Kurs konnte nicht gelesen werden. Laden Sie die App neu und speichern Sie noch einmal.",
+  "refusalClassOwnNameMissing": "Ihr Konto hat noch keinen Namen. Tragen Sie ihn in Ihrem Profil ein und speichern Sie noch einmal.",
+  "refusalClassTeacherUnknown": "Diese Person gibt hier keine Kurse mehr. Wählen Sie jemand anderen.",
+  "refusalClassWeekdays": "Wählen Sie jeden Wochentag nur einmal.",
   "refusalCounterCashEntry": "Diese Bargeldbuchung wird nicht angenommen: Der Grund steht nicht auf der Liste, der Betrag liegt über Ihrer Grenze, oder die Zahlen ergeben nicht den Betrag.",
   "refusalCounterChanged": "Dieser Beleg hat sich inzwischen geändert: Öffnen Sie ihn erneut.",
   "refusalCounterCorrectionBeyond": "Eine Korrektur kann nicht über das hinausgehen, was von der ursprünglichen Zeile übrig ist.",
@@ -27124,6 +27128,8 @@
   "sessionBusinessCancelSubmit": "Buchung stornieren",
   "sessionBusinessCancelTitle": "Diese Buchung im Namen des Betriebs stornieren",
   "sessionBusinessCancelUnreadable": "Was diese Stornierung erstattet, konnte nicht gelesen werden. Bitte versuchen Sie es erneut.",
+  "sessionClassName": "Name des Kurses",
+  "sessionClassNew": "Neuer Kurs",
   "sessionClientChange": "Ändern",
   "sessionClientChosen": "Kunde: {name}",
   "sessionClientLastWithMe": "Zuletzt bei Ihnen: {date}",
@@ -27421,6 +27427,7 @@
     "description": "button: the week before"
   },
   "sessionNameRequired": "Geben Sie einen Namen ein.",
+  "sessionNoRoomYet": "Noch kein Raum",
   "sessionNoteEdit": "Notiz bearbeiten",
   "sessionNoteField": "Notiz",
   "sessionNoteHelper": "Nur Organisatorisches: der Raum, das Material, was Sie für diese Einheit wissen sollten. Gesundheit oder Falldetails einer Kundin oder eines Kunden gehören in die Kundenakte. Lassen Sie das Feld leer, um die Notiz zu entfernen.",
@@ -28002,6 +28009,8 @@
   "sessionTeacherNameShown": "Kunden sehen jetzt Ihren Namen.",
   "sessionTeacherShowName": "Meinen Namen den Kunden zeigen",
   "sessionTeacherShowNameNote": "Bis dahin lesen Kunden, dass die Fachkraft nicht genannt ist.",
+  "sessionTeacherYou": "Sie ({name})",
+  "sessionTeacherYouAlone": "Sie",
   "sessionTimetableAdd": "Kurs zur Woche hinzufügen",
   "sessionTimetableAddShort": "Hinzufügen",
   "sessionTimetableBookedKept": "{count, plural, one{1 gebuchter Termin in der Zukunft behält Zeit und Raum.} other{{count} gebuchte Termine in der Zukunft behalten Zeit und Raum.}}",
@@ -28016,6 +28025,7 @@
   "sessionTimetableCapacity": "Plätze",
   "sessionTimetableCapacityAboveRoom": "{capacity, plural, one{Der Raum fasst 1 Person} other{Der Raum fasst {capacity} Personen}}: nicht mehr Plätze als das.",
   "sessionTimetableCapacityRange": "Plätze von 1 bis {max}.",
+  "sessionTimetableChooseDay": "Wählen Sie mindestens einen Tag.",
   "sessionTimetableChoosePractitioner": "Wählen Sie eine Fachkraft.",
   "sessionTimetableChooseRoom": "Wählen Sie einen Raum.",
   "sessionTimetableChooseService": "Wählen Sie einen Kurs.",
@@ -28050,6 +28060,7 @@
       }
     }
   },
+  "sessionTimetableStartTime": "Beginn",
   "sessionTimetableStarts": "Beginnt um {time}",
   "sessionTimetableTitle": "Stundenplan",
   "sessionTimetableUntil": "Letzter Tag (optional)",
@@ -35901,6 +35912,7 @@
   "uxTestSpace": "Testbereich",
   "uxTestSpaceHint": "Testbereich: Buchungen und Rechnungen zum Ausprobieren",
   "uxWorkspaceAppearance": "Darstellung und Bezeichnungen",
+  "uxWorkspaceBusiness": "Betrieb",
   "uxWorkspaceCommunity": "Gemeinschaft und Einladungen",
   "uxWorkspaceGeneral": "Allgemeine Angaben",
   "uxWorkspaceTime": "Ortszeit des Arbeitsbereichs",

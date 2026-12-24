@@ -9,6 +9,7 @@ import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart' show fetchAllPages;
 import '../../../core/data/server_error.dart' show serverErrorCode;
 import '../../../core/trace/trace_logger.dart';
+import '../domain/first_class.dart';
 import '../domain/session_leaders.dart';
 import '../domain/session_timetable.dart';
 import 'supabase_session_booking.dart' show sessionBookingsTable, sessionsTable;
@@ -56,6 +57,15 @@ class SupabaseSessionTimetable implements SessionTimetableRepository {
       },
     );
     return TimetableSaved.fromJson((answer as Map).cast<String, Object?>());
+  }
+
+  @override
+  Future<TimetableSaved> saveFirstClass(String workspaceId, FirstClass draft, {required String requestId}) async {
+    final answer = await _client.rpc<Object?>(
+      'session_first_class_v1',
+      params: {'p_workspace_id': workspaceId, 'p_request_id': requestId, 'p_class': draft.toPayload()},
+    );
+    return firstClassSaved((answer as Map).cast<String, Object?>());
   }
 
   @override

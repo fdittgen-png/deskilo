@@ -4,15 +4,11 @@
 // suppliers, the items of its stock and its projects, each by its number or name and by the customer or the supplier it
 // is for. Each kind is offered where its function is on and to whoever its page opens for, and names people as the list
 // page of that kind does: under an invented name while the app is filmed.
-import 'dart:async';
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 
 import '../core/l10n/context_l10n.dart';
 import '../core/navigation/routes.dart';
-import '../core/trace/trace_logger.dart';
 import '../features/money/domain/billing_customer.dart';
 import '../features/money/presentation/orders/order_text.dart' show orderTypeLabel;
 import '../features/money/presentation/quotes/quote_text.dart' show quoteCustomerNames;
@@ -27,6 +23,7 @@ import '../features/stock/providers/stock_providers.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/providers/workspace_providers.dart';
+import 'search_reads.dart';
 
 /// Where an order to a supplier opens, before its id.
 const _purchaseOrders = '/money/purchase-orders/order';
@@ -52,7 +49,7 @@ List<SearchSource> recordSearchSources(BuildContext context, WidgetRef ref) {
     if (on(WorkspaceFeature.customerQuotes) && sales)
       source('quote', () async {
         final names = _customerNames(ref, workspaceId, quoteCustomerNames);
-        final quotes = await _answer(ref, customerQuotesProvider(workspaceId).future);
+        final quotes = await searchRead(ref, customerQuotesProvider(workspaceId).future);
         final customers = await names;
         return quotes.map(
           (q) => (
@@ -67,7 +64,7 @@ List<SearchSource> recordSearchSources(BuildContext context, WidgetRef ref) {
     if (on(WorkspaceFeature.salesOrders) && sales)
       source('order', () async {
         final names = _customerNames(ref, workspaceId, quoteCustomerNames);
-        final list = await _answer(ref, businessOrdersProvider(workspaceId).future);
+        final list = await searchRead(ref, businessOrdersProvider(workspaceId).future);
         final customers = await names;
         return list.orders.map(
           (o) => (
@@ -83,7 +80,7 @@ List<SearchSource> recordSearchSources(BuildContext context, WidgetRef ref) {
         on(WorkspaceFeature.purchaseOrders) &&
         may(const {WorkspacePermission.viewFinances, WorkspacePermission.managePurchases}))
       source('purchase-order', () async {
-        final orders = await _answer(ref, purchaseOrdersProvider(workspaceId).future);
+        final orders = await searchRead(ref, purchaseOrdersProvider(workspaceId).future);
         return orders.map(
           (o) => (
             id: o.id,
@@ -97,7 +94,7 @@ List<SearchSource> recordSearchSources(BuildContext context, WidgetRef ref) {
     if (on(WorkspaceFeature.stockManagement) &&
         may(const {WorkspacePermission.viewStock, WorkspacePermission.manageStock}))
       source('item', () async {
-        final items = await _answer(ref, stockItemsProvider(workspaceId).future);
+        final items = await searchRead(ref, stockItemsProvider(workspaceId).future);
         // the search keeps the first few: an item switched off stays findable, after those in use
         return [...items.where((i) => i.active), ...items.where((i) => !i.active)].map(
           (i) => (
@@ -112,7 +109,7 @@ List<SearchSource> recordSearchSources(BuildContext context, WidgetRef ref) {
     if (on(WorkspaceFeature.standaloneInvoicing) && may(const {WorkspacePermission.issueInvoices}))
       source('project', () async {
         final names = _customerNames(ref, workspaceId, projectCustomerNames);
-        final book = await _answer(ref, projectBookProvider(workspaceId).future);
+        final book = await searchRead(ref, projectBookProvider(workspaceId).future);
         final customers = await names;
         return book.projects.map(
           (p) => (
@@ -127,29 +124,19 @@ List<SearchSource> recordSearchSources(BuildContext context, WidgetRef ref) {
   ];
 }
 
-/// The answer of the read [future]. It is listened to until it is there: a page under the search window that shows the
-/// same list sleeps, and a list that only sleeping pages listen to is not read to its end.
-Future<T> _answer<T>(WidgetRef ref, ProviderListenable<Future<T>> future) async {
-  final reading = ref.listenManual(future, (_, _) {});
-  try {
-    return await reading.read();
-  } finally {
-    reading.close();
-  }
-}
-
 /// The customers' names by subject, as [named] takes them from the list. Customers that cannot be read leave the papers
 /// without a name, as their list pages do: a quote is still found by its number.
 Future<Map<String, String>> _customerNames(
   WidgetRef ref,
   String workspaceId,
   Map<String, String> Function(List<BillingParty>) named,
-) => _answer(ref, billingCustomersProvider(workspaceId).future).then(
-  named,
-  onError: (Object e, StackTrace st) {
-    TraceLogger.instance.warn('search', 'the customers behind the papers were not read', error: e, stackTrace: st);
-    return const <String, String>{};
-  },
+) async => named(
+  await searchReadOr(
+    ref,
+    billingCustomersProvider(workspaceId).future,
+    without: const <BillingParty>[],
+    trace: 'the customers behind the papers were not read',
+  ),
 );
 
 /// One kind of record, found by its number or name and by whom it is for.

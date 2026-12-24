@@ -2,6 +2,8 @@
 //
 // The timetable entry as its sheet holds it while it is open (session_timetable_fields.dart shows it), and the problems it
 // names before saving, by field.
+import 'dart:math' show min;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/time/work_hours.dart';
@@ -9,11 +11,14 @@ import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/service_item.dart';
 import '../../workspace/providers/workspace_providers.dart' show readyWorkspaceContextProvider;
+import '../domain/first_class.dart';
 import '../domain/session_leaders.dart';
-import '../domain/session_resources.dart' show SessionPractitioner;
+import '../domain/session_resources.dart' show SessionPractitioner, SessionRoom;
 import '../domain/session_timetable.dart';
+import 'class_rows.dart' show noRoomRow;
 import 'session_leader_refusal_words.dart';
 import 'session_timetable_course_fields.dart';
+import 'session_timetable_new_class.dart';
 
 /// #4803 -- when the business's working day starts, in minutes after midnight: where a new entry starts.
 int timetableDayStart(WidgetRef ref) =>
@@ -22,12 +27,13 @@ int timetableDayStart(WidgetRef ref) =>
 /// The entry as the timetable's sheet holds it while it is open.
 class TimetableSheetDraft {
   /// #4803 -- a new entry starts on [today]'s weekday at [dayStartMinute], when the business's working day starts.
-  TimetableSheetDraft.of(TimetableEntry? held, DateTime today, {required int dayStartMinute, required this.course})
+  TimetableSheetDraft.of(TimetableEntry? held, DateTime today, {required int dayStartMinute, required this.course, this.newClass})
     : serviceId = held?.serviceId ?? '',
       leaders = [if (held != null) SessionLeader(held.practitionerId)],
       roomId = held?.roomId,
       roomNeeded = held == null || held.roomId != null,
-      weekday = held?.weekday ?? today.weekday,
+      withoutRoom = held != null && held.roomId == null,
+      weekdays = {held?.weekday ?? today.weekday},
       startMinute = held?.startMinute ?? dayStartMinute,
       validFrom = held?.validFrom ?? today,
       validUntil = held?.validUntil,
@@ -38,7 +44,17 @@ class TimetableSheetDraft {
 
   /// The course part of the sheet.
   final TimetableCourseDraft course;
+
+  /// The class part of the sheet, for a class still to be made; null in a form that saves an entry alone, which offers
+  /// neither a new class nor the person themselves nor several days.
+  final NewClassDraft? newClass;
+
+  /// Whether the sheet makes the class as well.
+  bool get makesClass => serviceId == newClassId;
   String serviceId;
+
+  /// Whether the choices a business leaves open were made for the person already.
+  bool preselected = false;
 
   /// Who leads the class, in order; the entry's practitioner alone until [readLeaders].
   List<SessionLeader> leaders;
@@ -82,9 +98,59 @@ class TimetableSheetDraft {
   String? roomId;
   bool roomNeeded;
 
+  /// "No room yet" is chosen.
+  bool withoutRoom;
+
+  /// The room chosen as its choice says it, "No room yet" among them; '' while none is.
+  String get roomChoice => roomId ?? (withoutRoom ? noRoomRow : '');
+  set roomChoice(String choice) {
+    withoutRoom = choice == noRoomRow;
+    roomId = withoutRoom ? null : choice;
+  }
+
   /// #4804 -- the chosen room's capacity, read with the rooms; null while unknown.
   int? roomCapacity;
-  int weekday;
+
+  /// A number of places was typed: it stays, whatever room is chosen after it.
+  bool placesTyped = false;
+
+  /// The places last proposed for a new class.
+  int placesProposed = NewClassDefaults.places;
+
+  /// "New class" chosen: its fields open, and a duration not typed yet says what a new class starts from.
+  void chooseNewClass(FormControllers fields) {
+    if (fields.text('entryDuration').isEmpty) fields['entryDuration'].text = '${NewClassDefaults.durationMinutes}';
+    serviceId = newClassId;
+    roomNeeded = true;
+  }
+
+  /// Until a number is typed a new class has the places it starts from, or as many as the room chosen among [rooms] holds
+  /// when it holds fewer.
+  void proposePlaces(FormControllers fields, List<SessionRoom> rooms) {
+    if (!makesClass || placesTyped) return;
+    final holds = rooms.where((r) => r.id == roomId).firstOrNull?.capacity;
+    placesProposed = holds == null ? NewClassDefaults.places : min(NewClassDefaults.places, holds);
+    fields['entryCapacity'].text = '$placesProposed';
+  }
+
+  /// The days of the week it is given on: one for an entry that exists and for a course, any number for a new class.
+  Set<int> weekdays;
+
+  /// The day was proposed and not chosen: the first tap on another one takes its place.
+  bool dayProposed = true;
+  int get weekday => weekdays.isEmpty ? 0 : weekdays.reduce((a, b) => a < b ? a : b);
+  bool get severalDays => newClass != null && heldId == null && !course.given;
+
+  /// Takes a tap on [day].
+  void tapDay(int day) {
+    if (!severalDays || dayProposed) {
+      weekdays = {day};
+    } else {
+      weekdays = weekdays.contains(day) ? ({...weekdays}..remove(day)) : {...weekdays, day};
+    }
+    dayProposed = false;
+  }
+
   int startMinute;
   DateTime validFrom;
   DateTime? validUntil;
@@ -100,9 +166,14 @@ class TimetableSheetDraft {
 
   /// Reads what [service], the one chosen, says of a course: that it is offered as one, and what it costs. An entry that
   /// has a course keeps its fields, however the service is offered since.
-  void readService(ServiceItem? service) => course
-    ..given = service?.session.offeredAs == ServiceOffer.course || _courseSeriesId != null
-    ..servicePriceMinor = service?.priceCents ?? 0;
+  void readService(ServiceItem? service) {
+    course
+      ..given = service?.session.offeredAs == ServiceOffer.course || _courseSeriesId != null
+      ..servicePriceMinor = service?.priceCents ?? 0;
+    // an entry on site that has no room yet may get one
+    if (heldId != null && service != null && service.session.delivery != ServiceDelivery.online) roomNeeded = true;
+    if (!severalDays && weekdays.length > 1) weekdays = {weekday};
+  }
 
   void readFrom(DateRead read) {
     fromProblem = read.problem;
@@ -118,7 +189,7 @@ class TimetableSheetDraft {
   /// What the form names before saving, by field.
   FieldErrors problems(FormControllers fields, AppLocalizations l10n) {
     final made = build(fields);
-    final problems = timetableProblems(made, roomNeeded: roomNeeded, roomCapacity: roomCapacity);
+    final problems = timetableProblems(made, roomNeeded: roomNeeded && !withoutRoom, roomCapacity: roomCapacity);
     return {
       if (fromProblem case final p?)
         'from': dateInputProblemText(l10n, p)
@@ -127,6 +198,8 @@ class TimetableSheetDraft {
       if (untilProblem case final p?) 'until': dateInputProblemText(l10n, p),
       if (problems.contains(TimetableProblem.serviceMissing))
         'service': l10n.sessionTimetableChooseService,
+      if (makesClass) ...?newClass?.problems(fields, l10n),
+      if (weekdays.isEmpty) 'weekdays': l10n.sessionTimetableChooseDay,
       ...course.problems(fields, l10n),
       if (problems.contains(TimetableProblem.practitionerMissing))
         'practitioner': l10n.sessionTimetableChoosePractitioner
@@ -149,6 +222,18 @@ class TimetableSheetDraft {
         ),
     };
   }
+
+  /// The class with its days where the sheet makes more than one entry of a class and a teacher that exist; null where the
+  /// entry is saved alone.
+  FirstClass? firstClass(FormControllers fields) =>
+      newClass != null &&
+          heldId == null &&
+          (makesClass || weekdays.length > 1 || someoneGivesItAnew(leaders, asRead ?? const [], serviceId))
+      ? FirstClass(made: makesClass ? newClass?.build(fields) : null, entry: build(fields), weekdays: weekdays)
+      : null;
+
+  /// The practitioners as the server has them, without what the sheet offers beside them.
+  List<SessionPractitioner>? asRead;
 
   TimetableEntryDraft build(FormControllers fields) => TimetableEntryDraft(
     serviceId: serviceId,

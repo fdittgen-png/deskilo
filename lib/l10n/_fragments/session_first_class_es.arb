@@ -1,0 +1,12 @@
+{
+  "sessionNoRoomYet": "Aún sin sala",
+  "sessionClassNew": "Clase nueva",
+  "sessionClassName": "Nombre de la clase",
+  "sessionTeacherYou": "Usted ({name})",
+  "sessionTeacherYouAlone": "Usted",
+  "sessionTimetableChooseDay": "Elija al menos un día.",
+  "refusalClassMalformed": "No se pudo leer la clase. Recargue la aplicación y guarde de nuevo.",
+  "refusalClassWeekdays": "Elija cada día de la semana una sola vez.",
+  "refusalClassTeacherUnknown": "Esta persona ya no da clases aquí. Elija a otra.",
+  "refusalClassOwnNameMissing": "Su cuenta aún no tiene nombre. Indíquelo en su perfil y guarde de nuevo."
+}

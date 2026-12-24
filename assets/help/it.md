@@ -4894,7 +4894,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings).
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=business), sezione **Attività**.
 2. Tocchi **Che tipo di attività è?**, scelga un tipo e, se l’attività è più cose, spunti altri tipi sotto (facoltativo).
 3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**.
 
@@ -4917,14 +4917,14 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
-Vuole che lo spazio sappia dove ha sede. **Spazio di lavoro** si apre su **Informazioni generali**.
+Vuole che lo spazio sappia dove ha sede. **Spazio di lavoro** mostra l'elenco delle sue sezioni: su un computer l'elenco resta accanto alla sezione che sta leggendo; su un telefono viene prima l'elenco e una sezione si apre al suo posto.
 
 ![](assets/help/images/user-workspace-settings--country.it.b8fa17aa9.jpg)
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings).
-2. Sotto **Informazioni generali**, scelga il **Paese**.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=general), sezione **Informazioni generali**.
+2. Scelga il **Paese**.
 3. Tocchi **Salva** in basso.
 
 **Da sapere**
@@ -4945,7 +4945,7 @@ Vuole che i prezzi e i giorni siano contati come li conta il suo spazio.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), sotto **Informazioni generali**, scelga la **Valuta**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=general), sotto **Informazioni generali**, scelga la **Valuta**.
 2. Cerchi il **Fuso orario** e lo scelga.
 3. Tocchi **Salva**.
 
@@ -4966,7 +4966,7 @@ Vuole che gli inviti e i documenti parlino la lingua della sua comunità.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), sotto **Informazioni generali**, apra **Lingua dello spazio**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=general), sotto **Informazioni generali**, apra **Lingua dello spazio**.
 2. Scelga una lingua, oppure **Lingua dell'app del mittente**.
 3. Tocchi **Salva**.
 
@@ -4987,7 +4987,7 @@ Vuole che le sue fatture e lettere siano stampate sulla carta che usa il suo pae
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), sotto **Informazioni generali**, apra **Carta dei documenti**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=general), sotto **Informazioni generali**, apra **Carta dei documenti**.
 2. Mantenga la carta abituale del suo paese, oppure ne scelga un'altra che questo consente.
 3. Tocchi **Salva**.
 
@@ -5010,7 +5010,7 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Dati anagrafici**, oppure scelga **Dati anagrafici** sotto **Configurare lo spazio** nel menu.
+1. In [Spazio di lavoro](app:/workspace-settings?section=appearance), apra **Dati anagrafici**, oppure scelga **Dati anagrafici** sotto **Configurare lo spazio** nel menu.
 2. Scriva in **Cerca** per tenere solo le schede il cui nome corrisponde.
 3. Tocchi una scheda e modifichi i suoi record nella schermata che apre.
 
@@ -5110,7 +5110,7 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 **Passaggi**
 
 1. Apri **Dati anagrafici** e tocca **Orario**.
-2. Tocca **Aggiungi una lezione alla settimana**, scegli la **Lezione**, gli **Insegnanti e organizzatori** (o il **Professionista**, quando una sola persona guida ogni lezione), la **Sala** e il **Giorno**, e l'ora.
+2. Tocca **Aggiungi una lezione alla settimana**, scegli la **Lezione** o **Nuova lezione** (vedi [La prima lezione](help:user.sessions.timetable.first)), gli **Insegnanti e organizzatori** (o il **Professionista**, quando una sola persona guida ogni lezione), la **Sala** o **Ancora senza sala**, e il **Giorno**. Imposta l'**Ora di inizio**.
 3. Controlla **Durata in minuti** e **Posti** (presi dalla lezione) e il **Primo giorno**, poi salva: la pagina dice quante sessioni sono state create.
 
 **Da sapere**
@@ -5120,11 +5120,27 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 - Nessuna sessione si crea in un giorno di chiusura o festivo; una lezione del sabato o della domenica si crea come le altre.
 - Tocca la riga in alto che dice con quante settimane di anticipo, poi **Settimane di anticipo**, per cambiare con quante settimane di anticipo si creano le sessioni; ogni ora si aggiungono le successive.
 - Un professionista o una sala già occupati a quell'ora vengono rifiutati, e il messaggio dice il giorno.
-- **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
+- Sotto **Altro**, **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
 - Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è. **Ritirati** elenca queste lezioni, per ripristinarle.
 - Quando pianifica una lezione che tiene Lei e non ha ancora accettato di essere mostrato, il modulo della lezione lo chiede una volta: **Mostrare il mio nome ai clienti**. Solo Lei può accettare.
 
 **Vedi anche:** [Pianificare le lezioni nel Calendario](help:user.sessions.planner) · [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
+
+#### La prima lezione
+
+Uno studio che non ha ancora lezioni, insegnanti o sale mette la sua prima lezione nell'orario con un solo modulo.
+
+1. In **Orario** tocchi **Aggiungi una lezione alla settimana**. **Nuova lezione**, **Lei** e **Ancora senza sala** sono già scelti.
+2. Compili il **Nome della lezione** e il suo **Prezzo**. Sotto il prezzo sta quanto paga un cliente.
+3. Tocchi ogni **Giorno** in cui si tiene la lezione e imposti l'**Ora di inizio**.
+4. Controlli **Durata in minuti** (60) e **Posti** (12, o quanti ne contiene la sala se sono meno), poi tocchi **Salva**.
+
+- Più giorni si salvano in una volta, tutti alla stessa ora. Poi ogni giorno sta da solo nell'orario: lo apra per modificare solo quel giorno.
+- La lezione fa allora parte dei Suoi **Servizi**, e chi la tiene dei Suoi **Professionisti**. **Lei** collega il Suo account; i clienti leggono il Suo nome solo quando Lei accetta.
+- Con **Ancora senza sala** la lezione si può prenotare: l'orario e il Calendario lo dicono, e i clienti non leggono alcun luogo. La apra più tardi e scelga la **Sala**.
+- Se un giorno non si può salvare, perché l'insegnante o la sala è già occupata, non si salva nulla e il modulo conserva ciò che ha scritto.
+
+**Vedi anche:** [Offerto come sessione](help:user.money.services.session) · [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
 
 #### Un corso nell'orario
 
@@ -5787,7 +5803,7 @@ La Sua attività ha sedi all'estero, in un altro paese o in un'altra valuta. Ogn
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Organizzazione**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=business), sotto **Attività**, apra **Organizzazione**.
 2. Se l'attività non fa ancora parte di alcuna organizzazione, tocchi **Rendere questa attività la sede di un’organizzazione** e le dia un nome.
 3. Tocchi **Aggiungere una delle mie attività** per rendere un'altra attività di cui è titolare una casa dell'organizzazione.
 4. Tocchi **Togliere dall’organizzazione** accanto a una casa per renderla di nuovo un'attività indipendente.
@@ -5840,7 +5856,7 @@ Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), sotto **Informazioni generali**, compili **Indirizzo dello spazio**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=general), sotto **Informazioni generali**, compili **Indirizzo dello spazio**.
 2. Tocchi **Salva**.
 
 **Da sapere**
@@ -5860,7 +5876,7 @@ Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Comunità e inviti**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=community), apra **Comunità e inviti**.
 2. Incolli il link d'invito del gruppo in **Link del gruppo WhatsApp**.
 3. Tocchi **Salva**.
 
@@ -5881,7 +5897,7 @@ Vuole che gli inviti suonino come Lei, in ogni lingua che usa.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Comunità e inviti**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=community), apra **Comunità e inviti**.
 2. Sotto **Lingua del messaggio**, scelga di quale lingua sta modificando il testo.
 3. Scriva il testo. Tocchi un tag come {firstName} o {inviteLink} per inserirlo dove si trova il cursore.
 4. Tocchi **Salva**.
@@ -5904,7 +5920,7 @@ Vuole che chiunque si unisca inizi con lo stesso abbonamento e con la stessa reg
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Nuovi membri**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=membership), apra **Nuovi membri**.
 2. Imposti la percentuale di **Abbonamento** con i pulsanti meno e più.
 3. Scelga **Bloccato una volta esaurito**, **Paga a consumo** o **Deve acquistare un pacchetto**.
 4. Tocchi **Salva**.
@@ -5949,7 +5965,7 @@ Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sul
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Aspetto e diciture** e tocchi **Terminologia**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=appearance), apra **Aspetto e diciture** e tocchi **Terminologia**.
 2. Trovi una parola con **Cerca una parola**, oppure tocchi **Solo modificati** per vedere ciò che ha rinominato.
 3. Tocchi la matita accanto e digiti la sua parola, per ogni lingua.
 
@@ -5972,7 +5988,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Aspetto e diciture** e tocchi **Colori**. La riga è presente finché **Colori dello spazio** è attivo nelle funzionalità.
+1. In [Spazio di lavoro](app:/workspace-settings?section=appearance), apra **Aspetto e diciture** e tocchi **Colori**. La riga è presente finché **Colori dello spazio** è attivo nelle funzionalità.
 2. Tocchi uno dei colori, oppure digiti un codice come #0F766E in **Colore**.
 3. Controlli **Come appare**, in **Chiaro** e in **Scuro**.
 4. Tocchi **Salva**. **Colori del prodotto** rimuove i suoi.
@@ -6037,7 +6053,7 @@ Ha disegnato la piantina sopra una fotografia e vuole che la stanza si veda attr
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Aspetto e diciture**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=appearance), apra **Aspetto e diciture**.
 2. Trascini il cursore **Trasparenza dei tavoli**. Il valore è mostrato come *Opacità*.
 3. Tocchi **Salva**.
 
@@ -6060,7 +6076,7 @@ Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi conf
 
 **Passaggi**
 
-1. Apra [Pagina pubblica dello spazio](app:/settings/public-page), oppure la tocchi in alto in **Spazio di lavoro**.
+1. Apra [Pagina pubblica dello spazio](app:/settings/public-page), oppure la tocchi in **Spazio di lavoro**, sotto **Attività**.
 2. Attivi **Visibile nella directory pubblica**.
 3. Scelga il tipo di ospite e compili **Descrizione**, **Indirizzo pubblico**, **Email pubblica**, **Telefono pubblico** e **Sito web**.
 4. Tocchi **Salva e mostra la vista esterna**.
@@ -6310,7 +6326,7 @@ Vuole un file con la piantina e le impostazioni, da conservare come copia di sic
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings) e vada a **Modelli e dati**.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=tools) e vada a **Modelli e dati**.
 2. Tocchi **Esporta lo spazio (XML)**.
 
 **Da sapere**
@@ -6329,7 +6345,7 @@ Vuole applicare a uno spazio un file esportato.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), sotto **Modelli e dati**, tocchi **Importa lo spazio (XML)**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=tools), sotto **Modelli e dati**, tocchi **Importa lo spazio (XML)**.
 2. Scelga il file e legga l'anteprima: piani, uffici, scrivanie, posti e configurazione.
 3. Tocchi **Sostituisci e importa**.
 
@@ -6875,7 +6891,7 @@ Vuole scegliere quando partono le due fatture automatiche: l'abbonamento prima d
 
 **Passaggi**
 
-1. Apra [Spazio di coworking](app:/workspace-settings) e il gruppo **Pagamenti e fatturazione**.
+1. Apra [Spazio di coworking](app:/workspace-settings?section=payments) e il gruppo **Pagamenti e fatturazione**.
 2. Tocchi **Calendario di fatturazione**.
 3. Sotto **Abbonamento, in anticipo**, attivi o disattivi **Emetti automaticamente** e scelga i **Giorni prima dell’inizio del mese**. La riga sotto indica la data risultante.
 4. Sotto **Il mese appena concluso**, attivi o disattivi **Emetti automaticamente**. Attivi **Anche quando non c’è nulla da pagare** per inviare un documento a zero.
@@ -7128,7 +7144,7 @@ Vuole che le Sue fatture La indichino correttamente: chi è, come è registrato 
 
 **Passaggi**
 
-1. Apra [Spazio di coworking](app:/workspace-settings) e tocchi **Identità legale e fatturazione elettronica**, oppure vada direttamente a [Identità legale e fatturazione elettronica](app:/legal-identity).
+1. Apra [Spazio di coworking](app:/workspace-settings?section=payments) e tocchi **Identità legale e fatturazione elettronica**, oppure vada direttamente a [Identità legale e fatturazione elettronica](app:/legal-identity).
 2. Proceda dall'alto: prima il regime IVA, poi gli identificativi, l'indirizzo e le **Menzioni di fatturazione**.
 3. Tocchi **Salva**: il pulsante resta visibile sotto la pagina ed è offerto appena qualcosa cambia. In una finestra ampia, il nome di ogni sezione sta accanto ai suoi campi.
 
@@ -9453,7 +9469,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings), oppure faccia il primo passo della guida alla configurazione.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=business), oppure faccia il primo passo della guida alla configurazione.
 2. Tocchi **Che tipo di attività è?** e scelga un tipo. Se l’attività è più cose insieme, spunti altri tipi sotto **È anche… (facoltativo)**.
 3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Poi tocchi **Usa questo**.
 
@@ -9748,7 +9764,7 @@ Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings) e vada su **Informazioni generali**.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=general) e vada su **Informazioni generali**.
 2. Scelga il **Paese**; la **Valuta** e il **Fuso orario** lo seguono e può correggerli. Per Atelier du Marché: Francia, EUR, Europe/Paris.
 3. Scelga la **Lingua dello spazio**, poi tocchi **Salva**.
 
@@ -9852,7 +9868,7 @@ Vuole una prova che lo spazio sia pronto, prima di invitare qualcuno. Lo dicono 
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings): la scheda **Configurazione di questo spazio** elenca ogni area con il suo stato e il passo successivo.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=business): la scheda **Configurazione di questo spazio** elenca ogni area con il suo stato e il passo successivo.
 2. Apra [Prenota](app:/reserve). I proprietari e gli amministratori con il permesso di configurazione vedono la scheda *Primi passi nel suo spazio*. Se manca qualcosa, riporta «Prima che qualcuno possa prenotare qui», con **Completa la configurazione**.
 3. Prenoti lei stesso un posto come prova, poi lo annulli.
 
@@ -10213,7 +10229,7 @@ Sta per cambiare una funzionalità e vuole vedere l’effetto prima che esista.
 
 Una funzionalità è trattenuta quando l’ha scelta, ma qualcosa di cui ha bisogno è disattivato. Il suo interruttore resta attivo, ed è per questo che è facile non accorgersene: la schermata dice che la funzionalità è attiva, e l’app non la offre. La scheda indica quante funzionalità sono trattenute («… attive ma attendono un prerequisito disattivato») e quale prerequisito attendono, e Lei lo sistema nella schermata [Funzionalità](app:/features) stessa. [Che cosa richiede la Sua attenzione](help:user.collaborate.attention) mostra la stessa cosa con una riga per ogni prerequisito disattivato.
 
-Altre cose che una funzionalità può attendere non si trovano in questa schermata. Una funzionalità può essere attiva e pienamente consentita mentre mancano i suoi dati: la sua identità legale, una sede, un fornitore di pagamenti. Compaiono in **Configurazione di questo spazio**, in cima alle impostazioni dello spazio: l’identità legale, con **Fatture** attiva, come **L'identità legale e l'indirizzo dello spazio**, il resto sotto **Dati richiesti dalle funzioni (identità, banca, piattaforme)** di lavoro.
+Altre cose che una funzionalità può attendere non si trovano in questa schermata. Una funzionalità può essere attiva e pienamente consentita mentre mancano i suoi dati: la sua identità legale, una sede, un fornitore di pagamenti. Compaiono in **Configurazione di questo spazio**, nelle impostazioni dello spazio, sotto **Attività**: l’identità legale, con **Fatture** attiva, come **L'identità legale e l'indirizzo dello spazio**, il resto sotto **Dati richiesti dalle funzioni (identità, banca, piattaforme)**.
 
 **Da sapere**
 
@@ -10570,7 +10586,7 @@ Vuole un invito che suoni come il suo spazio, nella lingua di chi lo riceve. Ogn
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings) e vada su **Comunità e inviti**.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=community) e vada su **Comunità e inviti**.
 2. Sotto **Lingua del messaggio** scelga la lingua per cui scrive. La riga si apre sulla lingua del suo spazio.
 3. Scriva il testo. Tocchi un segnaposto per inserirlo dove si trova il cursore. Il limite è di 2000 caratteri.
 4. Ripeta per ogni lingua usata dai suoi membri, poi tocchi **Salva**.
@@ -10710,7 +10726,7 @@ Vuole essere certo che ogni richiesta per cui crea una regola possa ricevere una
 
 1. Apra [Regole di convalida](app:/validation) e legga ogni scheda personalizzata: «Tutti gli admin — qualsiasi 2» significa due persone.
 2. Apra [Membri e piani](app:/members). Conti i proprietari e gli amministratori attivi. Le persone in pausa o uscite non contano.
-3. Apra **Configurazione di questo spazio** in [Spazio di lavoro](app:/workspace-settings). L’area **Ruoli e chi convalida le richieste** dice «Una regola richiede più validatori di quanti ne abbia questo spazio» quando ne conta troppo pochi. L’area diventa allora obbligatoria, qualunque sia il tipo di richiesta, e [Che cosa richiede la Sua attenzione](help:user.collaborate.attention) la segnala.
+3. Apra **Configurazione di questo spazio** in [Spazio di lavoro](app:/workspace-settings?section=business). L’area **Ruoli e chi convalida le richieste** dice «Una regola richiede più validatori di quanti ne abbia questo spazio» quando ne conta troppo pochi. L’area diventa allora obbligatoria, qualunque sia il tipo di richiesta, e [Che cosa richiede la Sua attenzione](help:user.collaborate.attention) la segnala.
 4. Apra [Eventi](app:/events). **Da decidere** mostra ciò che attende, e una riga mostra «1/2 validazioni».
 
 **Da sapere**
@@ -11551,14 +11567,14 @@ Vuole sapere quali Suoi errori l'app Le segnalerà e dove lo farà, così da gua
 |---|---|---|
 | Una funzione che ne richiede un'altra | Una funzione non può funzionare senza quella di cui ha bisogno. Attivare una funzione attiva la sua funzione madre e indica che cosa si è attivato. Spegnere una funzione madre trattiene le sue figlie e conserva la loro scelta. | **Funzionalità**: il flusso di attivazione con la sua anteprima, **Richiede** e **In attesa della funzione qui sopra** |
 | Un processo trattenuto | Una funzione attiva che attende qualcosa che è spento. | **Funzionalità**, vista **Processi**: lo stato **Richiede attenzione** e il suo filtro |
-| L'elenco di prontezza | Una riga per ogni area dello spazio, con il suo stato, chi agisce e dove impostarla. Aree: **Giorni di apertura, fuso orario e valuta**, **Posti prenotabili sulla planimetria**, **Piani di iscrizione e tariffe**, **Invitare i primi membri**, **Come pagano i membri**, **Ruoli e chi convalida le richieste**, **Esportazione e ripristino**, **Cosa possono fare i membri**, **Dati richiesti dalle funzioni (identità, banca, piattaforme)**, **Una prima prenotazione** e, quando serve, **L'identità legale e l'indirizzo dello spazio** (solo con **Fatture** attiva), **Server e versione del database** e **Accesso degli assistenti (facoltativo)** (quest'ultima solo con l'interfaccia MCP attiva). | **Configurazione di questo spazio**, in cima a [Spazio](app:/workspace-settings) |
+| L'elenco di prontezza | Una riga per ogni area dello spazio, con il suo stato, chi agisce e dove impostarla. Aree: **Giorni di apertura, fuso orario e valuta**, **Posti prenotabili sulla planimetria**, **Piani di iscrizione e tariffe**, **Invitare i primi membri**, **Come pagano i membri**, **Ruoli e chi convalida le richieste**, **Esportazione e ripristino**, **Cosa possono fare i membri**, **Dati richiesti dalle funzioni (identità, banca, piattaforme)**, **Una prima prenotazione** e, quando serve, **L'identità legale e l'indirizzo dello spazio** (solo con **Fatture** attiva), **Server e versione del database** e **Accesso degli assistenti (facoltativo)** (quest'ultima solo con l'interfaccia MCP attiva). | **Configurazione di questo spazio**, in cima a [Spazio](app:/workspace-settings?section=business) |
 | La riga che blocca una prima prenotazione | Le aree che l'elenco segna **Necessario per una prima prenotazione**: un fuso orario, una valuta, un giorno della settimana aperto, un posto, membri che possiedono **Prenotare e usare le prenotazioni** (un nuovo spazio non concede loro nulla) e, quando una regola di convalida di qualsiasi tipo chiede più convalidatori di quanti ce ne siano, quei convalidatori. Il resto è facoltativo e si può mettere da parte con **Più avanti**. | **Prima che qualcuno possa prenotare qui**, nella scheda Primi passi di [Prenota](app:/reserve) |
 | La riga che blocca una prima fattura | Con **Fatture** attiva, l'identità legale e l'indirizzo dello spazio. Senza di essi non si può emettere alcuna fattura, quindi l'area non si può mettere da parte. | **Configurazione di questo spazio**: l'area **L'identità legale e l'indirizzo dello spazio**, segnata **Necessario prima di fatturare**; finché è il passo successivo, il titolo della scheda dice «Prima di fatturare: …» |
 | Ciò che le Sue funzioni richiedono ancora in locale | Dati bancari, un fornitore di pagamenti online, un account di fatturazione elettronica, una sede. L'identità legale non compare qui: con **Fatture** attiva è un'area a sé (sopra). | La stessa scheda, area **Dati richiesti dalle funzioni (identità, banca, piattaforme)**, con **Configura** e **Consigliato** |
 | La protezione delle fatture | Una fattura viene rifiutata finché non è completa: l'indirizzo dello spazio, la sua partita IVA, un paese per cui l'app emette fatture, una base giuridica per un'esenzione, nome, indirizzo e partita IVA del membro quando si applica l'inversione contabile, un'aliquota IVA in vigore, una spiegazione per ogni riga fatturata allo 0 %. Le fatture transfrontaliere, con inversione contabile, di esportazione ed esenti vengono rifiutate: le emetta fuori dall'app. | **Completi questi dati prima dell'emissione**, con l'elenco delle voci mancanti |
 | La protezione dei pagamenti online | Con **Pagamenti online** spento, il server rifiuta un nuovo pagamento online. Uno già aperto si conclude comunque. | Le schermate dei pagamenti (la riga della funzione non riporta alcuna nota in proposito) |
 | La protezione delle convalide | **Validazioni richieste** in numero superiore alle persone disponibili, per qualsiasi tipo di richiesta. | **Validatori idonei insufficienti.** nell'editor della regola; «Una regola richiede più validatori di quanti ne abbia questo spazio» nell'elenco di prontezza, dove **Ruoli e chi convalida le richieste** diventa allora obbligatoria |
-| Il blocco di valuta e paese | Quando lo spazio ha emesso un documento o registrato denaro, il server rifiuta qualsiasi cambio di **Valuta** o **Paese**, dal modulo delle impostazioni, da un'importazione o da qualsiasi altro punto. Il fuso orario non è bloccato. | «La valuta e il paese sono fissati non appena lo spazio ha emesso un documento o registrato denaro. Non è stato salvato nulla.» quando salva [Spazio](app:/workspace-settings) |
+| Il blocco di valuta e paese | Quando lo spazio ha emesso un documento o registrato denaro, il server rifiuta qualsiasi cambio di **Valuta** o **Paese**, dal modulo delle impostazioni, da un'importazione o da qualsiasi altro punto. Il fuso orario non è bloccato. | «La valuta e il paese sono fissati non appena lo spazio ha emesso un documento o registrato denaro. Non è stato salvato nulla.» quando salva [Spazio](app:/workspace-settings?section=general) |
 | La posta del proprietario | Ciò che resta da configurare: una riga «Da configurare: …» per ogni area obbligatoria dell'elenco di prontezza che non è pronta, e una riga «… funzioni attivate attendono «…»» per ogni funzione spenta che ne trattiene altre. | [Che cosa richiede la Sua attenzione](help:user.collaborate.attention); un tocco apre la schermata in cui si configura, oppure **Funzionalità** |
 | La protezione delle serie di numerazione | Un azzeramento più frequente della data stampata nel numero viene rifiutato. | [Serie di numerazione](app:/settings/number-sequences), al salvataggio |
 | Il controllo di maturità | Una funzione valutata **Alfa** o **Beta**. | Una conferma prima di attivarla e un contrassegno su ogni interruttore |
@@ -11611,7 +11627,7 @@ Vuole una prova, non una sensazione, prima di aprire. Trentuno controlli, in tre
 
 | # | Controllo | Dove | Com'è quando va bene |
 |---|---|---|---|
-| 1 | Paese, valuta, fuso orario | [Spazio](app:/workspace-settings), **Informazioni generali** | Atelier du Marché: Francia, EUR, Europe/Paris, impostati prima del primo documento o pagamento, dopo il quale la valuta e il paese sono bloccati |
+| 1 | Paese, valuta, fuso orario | [Spazio](app:/workspace-settings?section=general), **Informazioni generali** | Atelier du Marché: Francia, EUR, Europe/Paris, impostati prima del primo documento o pagamento, dopo il quale la valuta e il paese sono bloccati |
 | 2 | Lingua dello spazio | Stessa schermata | La lingua in cui sono scritti i Suoi inviti |
 | 3 | Giorni e orari di apertura | [Disponibilità](app:/availability) | I giorni in cui apre sono spuntati; gli orari corrispondono al giorno |
 | 4 | Giorni di chiusura | Disponibilità, giorni di chiusura | Festività e chiusure dei prossimi mesi sono inserite, prima della prima fine mese |
@@ -11951,7 +11967,7 @@ Le decisioni che incontrerà hanno dei nomi. Ecco che cosa significa ciascuno in
 | Azzeramento della numerazione | Con quale frequenza il numero di fattura riparte da capo. Non può essere più frequente della data stampata sulla fattura. |
 | Coppia di ambienti | Un lato di prova e un lato reale di uno stesso spazio. |
 | Modello | Una configurazione salvata (planimetria, regole, tariffe, ruoli) che può applicare a un nuovo spazio. Non porta mai con sé identità né dati di pagamento. |
-| Prontezza | La lista di controllo in cima alle impostazioni dello spazio che dice che cosa manca prima che le persone possano prenotare, e prima della prima fattura. |
+| Prontezza | La lista di controllo nelle impostazioni dello spazio, sotto **Attività**, che dice che cosa manca prima che le persone possano prenotare, e prima della prima fattura. |
 | Trattenuta | Una funzione attiva che attende un'altra funzione spenta. |
 | Chiosco | Uno schermo condiviso alla porta dove i membri fanno check-in e check-out. |
 | Badge | Una tessera o un tag che un membro mostra per fare check-in a un chiosco. |
@@ -11992,7 +12008,7 @@ L'intera configurazione su una pagina. *Reversibile* Le dice se può cambiare id
 
 | Passo | Dove nell'app | Quanto tempo | Reversibile? |
 |---|---|---|---|
-| 1. Paese, valuta, fuso orario, lingua | [Impostazioni dello spazio](app:/workspace-settings) | 5 minuti | Sì, fino al primo documento o pagamento; poi la valuta e il paese sono bloccati |
+| 1. Paese, valuta, fuso orario, lingua | [Impostazioni dello spazio](app:/workspace-settings?section=general) | 5 minuti | Sì, fino al primo documento o pagamento; poi la valuta e il paese sono bloccati |
 | 2. Planimetria | [Editor dello spazio](app:/editor) | 30 minuti | Sì, fino alla prima prenotazione; poi si modifica un oggetto alla volta |
 | 3. Regole di apertura | Disponibilità | 10 minuti | Sì |
 | 4. Funzionalità | [Funzionalità](app:/features) | 10 minuti | Sì. Spegnere ferma il nuovo utilizzo e non cancella nulla |

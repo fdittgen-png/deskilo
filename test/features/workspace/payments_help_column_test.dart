@@ -19,6 +19,7 @@ void main() {
           (tester) async {
         await pumpWorkspaceSettings(
           tester,
+          section: 'payments',
           size: Size(width, 6000),
           deviceLocale: Locale(locale),
           repository: FakeWorkspaceRepository.withWorkspace(featureFlags: {

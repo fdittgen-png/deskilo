@@ -30,7 +30,7 @@ Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings) e vada su **Informazioni generali**.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=general) e vada su **Informazioni generali**.
 2. Scelga il **Paese**; la **Valuta** e il **Fuso orario** lo seguono e può correggerli. Per Atelier du Marché: Francia, EUR, Europe/Paris.
 3. Scelga la **Lingua dello spazio**, poi tocchi **Salva**.
 
@@ -138,7 +138,7 @@ Vuole una prova che lo spazio sia pronto, prima di invitare qualcuno. Lo dicono 
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings): la scheda **Configurazione di questo spazio** elenca ogni area con il suo stato e il passo successivo.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=business): la scheda **Configurazione di questo spazio** elenca ogni area con il suo stato e il passo successivo.
 2. Apra [Prenota](app:/reserve). I proprietari e gli amministratori con il permesso di configurazione vedono la scheda *Primi passi nel suo spazio*. Se manca qualcosa, riporta «Prima che qualcuno possa prenotare qui», con **Completa la configurazione**.
 3. Prenoti lei stesso un posto come prova, poi lo annulli.
 

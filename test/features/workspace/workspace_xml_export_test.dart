@@ -68,7 +68,7 @@ Future<void> pumpWorkspaceSettings(
   await showWorkspaceSettings(tester);
   await tester.tap(find.text('Workspace'));
   await tester.pumpAndSettle();
-  await openWorkspaceSettingsGroups(tester);
+  await openWorkspaceSettingsGroups(tester, ids: const ['tools']);
 }
 
 void main() {

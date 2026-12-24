@@ -3787,6 +3787,12 @@ constraint session_subscriptions.session_subscriptions_workspace_id_product_id_f
 constraint session_subscriptions.session_subscriptions_workspace_id_request_id_key UNIQUE (workspace_id, request_id)
 constraint session_subscriptions.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_subscriptions.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_teacher_placements.session_teacher_placements_pkey PRIMARY KEY (session_id, practitioner_id)
+constraint session_teacher_placements.session_teacher_placements_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_teacher_placements.session_teacher_placements_workspace_id_practitioner_id_fkey FOREIGN KEY (workspace_id, practitioner_id) REFERENCES session_practitioners(workspace_id, id)
+constraint session_teacher_placements.session_teacher_placements_workspace_id_session_id_fkey FOREIGN KEY (workspace_id, session_id) REFERENCES sessions(workspace_id, id) ON DELETE CASCADE
+constraint session_teacher_placements.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_teacher_placements.system_company_present CHECK ((company_id IS NOT NULL))
 constraint session_timetable_entries.session_timetable_entries_ahead_failure_check CHECK ((char_length(ahead_failure) <= 200))
 constraint session_timetable_entries.session_timetable_entries_buffer_after_minutes_check CHECK (((buffer_after_minutes >= 0) AND (buffer_after_minutes <= 240)))
 constraint session_timetable_entries.session_timetable_entries_buffer_before_minutes_check CHECK (((buffer_before_minutes >= 0) AND (buffer_before_minutes <= 240)))
@@ -5098,7 +5104,7 @@ routine public.clear_setup_step_acknowledgement(p_workspace_id uuid, p_step text
 routine public.client_consent_given(p_workspace_id uuid, p_member_id uuid, p_purpose text, p_document_version text) -> boolean | function | definer | stable | exec:service_role | body:7e5a447fc2d3
 routine public.client_consent_record_v1(p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_purpose text, p_document_version text, p_decision text, p_expected_version integer, p_evidence text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:121d3786829e
 routine public.client_consents_of_v1(p_workspace_id uuid, p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e4cdf13bb400
-routine public.client_record_access(p_workspace_id uuid, p_member_id uuid, p_category text, p_author_member_id uuid) -> text | function | definer | stable | exec:service_role | body:71633a6a5bc7
+routine public.client_record_access(p_workspace_id uuid, p_member_id uuid, p_category text, p_author_member_id uuid) -> text | function | definer | stable | exec:service_role | body:ba4432d83f8a
 routine public.client_record_anonymised_stamp() -> trigger | function | invoker | volatile | exec:service_role | body:bac3c69117f2
 routine public.client_record_assign_v1(p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_assignee_member_id uuid, p_ended boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d8fd485639e3
 routine public.client_record_closed() -> void | function | invoker | immutable | exec:service_role | body:7970c2a7dbb5
@@ -6698,7 +6704,7 @@ routine public.request_withdrawable(p_type text, p_payload jsonb) -> boolean | f
 routine public.require_class_figure(p_workspace_id uuid, p_kpi text) -> void | function | definer | stable | exec:service_role | body:2bb48eea6100
 routine public.require_database_reviewer(p_provision boolean) -> uuid | function | definer | stable | exec:service_role | body:5c81f19c2258
 routine public.require_overview_functions(p_workspace_id uuid, p_functions text[]) -> void | function | definer | stable | exec:service_role | body:f42225e0f207
-routine public.reschedule_appointment_once(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid, p_practitioner_id uuid, p_starts_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4918f89c3672
+routine public.reschedule_appointment_once(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid, p_practitioner_id uuid, p_starts_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1a56b6f16418
 routine public.reservation_charge_by_itself(p_charge reservation_charges) -> boolean | function | definer | stable | exec:service_role | body:388a939a9876
 routine public.reservation_charge_counts(p_charge reservation_charges) -> boolean | function | definer | stable | exec:service_role | body:1b1e718d4276
 routine public.reservation_charge_had_own_invoice(p_charge reservation_charges) -> boolean | function | definer | stable | exec:service_role | body:9bfba974d2c6
@@ -7009,6 +7015,7 @@ routine public.session_fee_statement_propose_v1(p_workspace_id uuid, p_supplier_
 routine public.session_fee_statements_guard() -> trigger | function | definer | volatile | exec:service_role | body:8e7dad008691
 routine public.session_fee_statements_v1(p_workspace_id uuid, p_day date, p_supplier_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:cf6ff7bc2040
 routine public.session_fee_total(p_statement_id uuid) -> bigint | function | definer | stable | exec:service_role | body:daed3183b068
+routine public.session_first_class_v1(p_workspace_id uuid, p_request_id uuid, p_class jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:851e82b664ba
 routine public.session_free_times_core(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_day date) -> TABLE(practitioner_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone, rank integer) | function | definer | stable | exec:service_role | body:dbedbc4a3c3d
 routine public.session_free_times_v1(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_day date) -> TABLE(practitioner_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:df2f6064f5d6
 routine public.session_generate(p_entry_id uuid, p_until date, p_booked text) -> jsonb | function | definer | volatile | exec:service_role | body:44798ff402fc
@@ -7096,6 +7103,7 @@ routine public.session_practitioner_engagements_linked() -> trigger | function |
 routine public.session_practitioner_engagements_rule() -> trigger | function | invoker | volatile | exec:service_role | body:9a1337884278
 routine public.session_practitioner_engagements_v1(p_workspace_id uuid, p_practitioner_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2525ab2e8684
 routine public.session_practitioner_notice(p_s sessions, p_booking_id uuid, p_kind text, p_occasion text) -> void | function | definer | volatile | exec:service_role | body:63a3192c85cc
+routine public.session_practitioner_of_caller(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:e1fdb4d2a74a
 routine public.session_practitioner_open(p_workspace_id uuid, p_practitioner_id uuid, p_day date, p_less_away boolean) -> tstzmultirange | function | definer | stable | exec:service_role | body:5cf9601c8b0a
 routine public.session_practitioner_opened_by(p_workspace_id uuid, p_practitioner_id uuid) -> uuid | function | definer | stable | exec:service_role | body:b5e12034a8c3
 routine public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer, p_engagements jsonb, p_travel_minutes integer) -> uuid | function | invoker | volatile | exec:authenticated,service_role | body:6a81bb0492c7
@@ -7176,6 +7184,8 @@ routine public.session_subscription_change_v1(p_workspace_id uuid, p_request_id 
 routine public.session_subscription_open_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_start date, p_policy text, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bd3b7f36cc56
 routine public.session_subscriptions_bill_due(p_workspace_id uuid) -> integer | function | definer | volatile | exec:authenticated,service_role | body:06221f711da2
 routine public.session_substitute_request_v1(p_workspace_id uuid, p_session_id uuid, p_request_id uuid, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d7538b013590
+routine public.session_teacher_moved(p_from_booking_id uuid, p_to_session_id uuid) -> void | function | definer | volatile | exec:service_role | body:99a91eda9d3c
+routine public.session_teacher_placed() -> trigger | function | definer | volatile | exec:service_role | body:356ea4f95567
 routine public.session_teachers_v1(p_workspace_id uuid) -> TABLE(practitioner_id uuid, name text, agreed boolean) | function | definer | stable | exec:authenticated,service_role | body:c1f548ea4fa7
 routine public.session_timetable_guard(p_workspace_id uuid) -> void | function | invoker | stable | exec:service_role | body:2b08b98bb991
 routine public.session_timetable_lock(p_workspace_id uuid) -> void | function | definer | volatile | exec:service_role | body:19bacd535fc1
@@ -7192,7 +7202,7 @@ routine public.session_withdrawals_v1(p_workspace_id uuid) -> jsonb | function |
 routine public.sessions_engagement() -> trigger | function | definer | volatile | exec:service_role | body:66a2f05ae591
 routine public.sessions_follow_service_price() -> trigger | function | definer | volatile | exec:service_role | body:298b3a23c6e2
 routine public.sessions_notices() -> trigger | function | definer | volatile | exec:service_role | body:15b9dd88259b
-routine public.sessions_rules() -> trigger | function | invoker | volatile | exec:service_role | body:f66791f52a28
+routine public.sessions_rules() -> trigger | function | invoker | volatile | exec:service_role | body:62b52d83041f
 routine public.set_account_group_admin(p_group uuid, p_user uuid, p_admin boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:05f3d09fb508
 routine public.set_account_group_meta(p_group uuid, p_title text, p_description text, p_announce_only boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:39e68f6fc324
 routine public.set_accounting_credentials(p_connection_id uuid, p_secrets jsonb, p_patch jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:be713559c0be
@@ -8534,6 +8544,7 @@ trigger session_fee_statements.zz_system_columns_stamp CREATE TRIGGER zz_system_
 trigger session_join_requests.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_join_requests FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_leaders.session_leaders_rules CREATE TRIGGER session_leaders_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_leaders FOR EACH ROW EXECUTE FUNCTION session_leaders_rules()
 trigger session_leaders.session_leaders_stand CREATE CONSTRAINT TRIGGER session_leaders_stand AFTER INSERT OR DELETE OR UPDATE ON public.session_leaders DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION session_leaders_stand()
+trigger session_leaders.session_teacher_placed CREATE TRIGGER session_teacher_placed AFTER INSERT OR DELETE OR UPDATE ON public.session_leaders FOR EACH ROW EXECUTE FUNCTION session_teacher_placed()
 trigger session_leaders.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_leaders FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_notes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_notes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_notice_attempts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_notice_attempts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -8587,6 +8598,7 @@ trigger session_subscription_periods.session_subscription_periods_rules CREATE T
 trigger session_subscription_periods.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_subscription_periods FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_subscriptions.session_subscriptions_rules CREATE TRIGGER session_subscriptions_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_subscriptions FOR EACH ROW EXECUTE FUNCTION session_entitlement_rules()
 trigger session_subscriptions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_subscriptions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_teacher_placements.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_teacher_placements FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_timetable_entries.session_entry_lead_kept CREATE TRIGGER session_entry_lead_kept AFTER INSERT ON public.session_timetable_entries FOR EACH ROW EXECUTE FUNCTION session_entry_lead_kept()
 trigger session_timetable_entries.session_entry_lead_kept_on_update CREATE TRIGGER session_entry_lead_kept_on_update AFTER UPDATE ON public.session_timetable_entries FOR EACH ROW WHEN ((old.practitioner_id IS DISTINCT FROM new.practitioner_id)) EXECUTE FUNCTION session_entry_lead_kept()
 trigger session_timetable_entries.session_entry_room_capacity CREATE TRIGGER session_entry_room_capacity BEFORE INSERT OR UPDATE ON public.session_timetable_entries FOR EACH ROW EXECUTE FUNCTION session_entry_room_capacity()

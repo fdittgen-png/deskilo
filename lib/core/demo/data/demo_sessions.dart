@@ -47,7 +47,8 @@ import '../routing/demo_routing_features.dart'
         invoicesProvider,
         memberNamesProvider,
         myMemberProvider,
-        myPermissionsProvider;
+        myPermissionsProvider,
+        myProfileProvider;
 import '../seed/demo_class_bookings.dart';
 import '../seed/demo_course_features.dart';
 import '../seed/demo_pass_invoice.dart';
@@ -281,12 +282,31 @@ InMemorySessionTimetable _demoTimetable(Ref ref, DemoMoney money, tz.Location Fu
     ..practitioners = ((ws) => ref.read(sessionResourceRepositoryProvider).practitioners(ws))
     // the most the sheets offer, so the Demo refuses what they do not
     ..maxLeaders = ((ws) => ref.read(sessionMaxLeadersProvider(ws)))
+    ..firstClass = switch (ref.watch(sessionResourceRepositoryProvider)) {
+      final InMemorySessionResources people => _demoFirstClass(ref, money, people),
+      _ => null,
+    }
     ..isCourse = ((ws, id) async => money.services.any((s) => s.id == id && s.session.offeredAs?.wire == 'course'))
     ..onCourseSaved = (ws, entry) async {
       final closed = {for (final c in await ref.read(closureDaysProvider.future)) c.day};
       week.book.courses!.follow(ws, entry, zone(), closed: closed);
     };
 }
+
+/// The first class of the business whose money is [money], written by whoever looks: its service stands among the others, and
+/// its teacher among [people], linked to the visitor's own member where they give it themselves.
+InMemoryFirstClass _demoFirstClass(Ref ref, DemoMoney money, InMemorySessionResources people) => InMemoryFirstClass(
+  terms: money.commercialTerms,
+  vatRates: () => money.vatRates,
+  dropService: (id) => money.services.removeWhere((s) => s.id == id),
+  resources: people,
+  caller: () async => (
+    memberId: (await ref.read(myMemberProvider.future))?.id,
+    name: (await ref.read(myProfileProvider.future))?.displayName ?? '',
+    allowed: ref.read(myPermissionsProvider).contains(WorkspacePermission.manageServices) &&
+        ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions),
+  ),
+);
 
 /// The desk's customers, what it sells and grants them, and what each person holds.
 List<Override> _demoDeskOverrides(DemoMoney Function(Ref ref) money) => [
