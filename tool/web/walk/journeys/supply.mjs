@@ -62,8 +62,8 @@ async function openShop(seller, t) {
   });
   const typeItem = async (app, item) => {
     await open(app, [t('permModuleStock')], t('stockItemsTitle'));
+    // The business has no service that could become an item, so there is nothing to choose: the form opens at once.
     await app.tap(t('stockItemAddButton'));
-    await app.tap(t('stockItemNewOption'));
     await app.fill(t('stockItemNewName'), item.name);
     await app.fill(t('stockItemFormPriceVat', { currency: 'EUR' }), item.list);
   };
