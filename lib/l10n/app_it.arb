@@ -30488,6 +30488,31 @@
   "@stockMappingArticle": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockMappingAt": "{item} da {supplier}",
+  "@stockMappingAt": {
+    "description": "the title of the form of one supplier article: the item and who sells it",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingChangedMeanwhile": "Nel frattempo qualcun altro ha modificato questo articolo. Nulla è stato sovrascritto. L’elenco lo mostra com’è adesso.",
+  "@stockMappingChangedMeanwhile": {
+    "description": "said when somebody else changed a supplier article before it was stopped, used again or saved"
+  },
+  "stockMappingDays": "{days, plural, =0{in giornata} one{{days} giorno} other{{days} giorni}}",
+  "@stockMappingDays": {
+    "description": "the days a supplier takes for an article, in the list",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "stockMappingDescription": "Descrizione di acquisto",
   "@stockMappingDescription": {
     "description": "#4521 supplier item purchasing terms: stockMappingDescription"
@@ -30504,6 +30529,19 @@
   "@stockMappingMultiple": {
     "description": "#4521 supplier item purchasing terms: stockMappingMultiple"
   },
+  "stockMappingNewFor": "Nuovo articolo del fornitore per {item}",
+  "@stockMappingNewFor": {
+    "description": "the title of the form of a new supplier article before its supplier is chosen",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingNoLongerUsed": "Non più usati",
+  "@stockMappingNoLongerUsed": {
+    "description": "the heading over the supplier articles that were stopped"
+  },
   "stockMappingNoVariant": "Senza variante",
   "@stockMappingNoVariant": {
     "description": "#4169 the stock editors: a label or message"
@@ -30512,13 +30550,51 @@
   "@stockMappingNone": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockMappingPrice": "Prezzo netto per unità di acquisto",
+  "stockMappingNoneInUse": "Nessun articolo del fornitore è in uso.",
+  "@stockMappingNoneInUse": {
+    "description": "said where every supplier article of an item was stopped"
+  },
+  "stockMappingOtherCurrency": "Altra valuta",
+  "@stockMappingOtherCurrency": {
+    "description": "the small button under the price of a supplier article that opens the choice of another currency"
+  },
+  "stockMappingPrice": "Prezzo senza IVA per {unit}",
   "@stockMappingPrice": {
-    "description": "#4521 supplier item purchasing terms: stockMappingPrice"
+    "description": "the price of a supplier article, before VAT, for one of the unit it is bought in",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "stockMappingPriceCurrency": "Valuta del prezzo",
   "@stockMappingPriceCurrency": {
     "description": "#4521 supplier item purchasing terms: stockMappingPriceCurrency"
+  },
+  "stockMappingPriceOf": "{price} per {unit}",
+  "@stockMappingPriceOf": {
+    "description": "the price of a supplier article in the list, before VAT, for one of the unit it is bought in: €215.00 per piece",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingStop": "Non usare più questo articolo",
+  "@stockMappingStop": {
+    "description": "the button under a supplier article that is not to be bought any more"
+  },
+  "stockMappingStopped": "{article} non è più usato. Il suo prezzo non viene più proposto.",
+  "@stockMappingStopped": {
+    "description": "said after a supplier article was stopped, beside Undo",
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
   },
   "stockMappingSupplier": "Fornitore dell’articolo",
   "@stockMappingSupplier": {
@@ -30545,12 +30621,25 @@
   "@stockMappingUnitOwnHelp": {
     "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitOwnHelp)"
   },
+  "stockMappingUseAgain": "Usare di nuovo questo articolo",
+  "@stockMappingUseAgain": {
+    "description": "the button under a stopped supplier article that puts it back in use"
+  },
+  "stockMappingUseUnchanged": "Nulla è stato modificato.",
+  "@stockMappingUseUnchanged": {
+    "description": "what did not happen when a supplier article could not be stopped or used again"
+  },
+  "stockMappingUsedAgain": "{article} è di nuovo in uso.",
+  "@stockMappingUsedAgain": {
+    "description": "said after a stopped supplier article was put back in use",
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
+  },
   "stockMappingVariant": "Variante",
   "@stockMappingVariant": {
-    "description": "#4169 the stock editors: a label or message"
-  },
-  "stockMappingsEdit": "Articoli del fornitore",
-  "@stockMappingsEdit": {
     "description": "#4169 the stock editors: a label or message"
   },
   "stockMappingsTitle": "Articoli del fornitore di {item}",
@@ -31040,6 +31129,10 @@
   },
   "stockReasonPointFixed": "Articolo, variante e sede di un punto di riordino non si cambiano: ne crei un altro.",
   "stockReasonPointTwice": "Questo articolo ha già un punto di riordino in questa sede.",
+  "stockReasonPreferredTwice": "Un altro articolo del fornitore di questo articolo è già quello preferito. Smetta prima di usare quello.",
+  "@stockReasonPreferredTwice": {
+    "description": "the server refused a supplier article because another one of the item is the preferred one"
+  },
   "stockReasonPriceInvalid": "Un prezzo è zero o più.",
   "@stockReasonPriceInvalid": {
     "description": "#4169 the stock editors: a text under a field the server refused"

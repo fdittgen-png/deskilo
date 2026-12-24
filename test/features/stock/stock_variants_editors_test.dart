@@ -127,7 +127,7 @@ void main() {
         for (final attempt in [1, 2]) {
           await tester.tap(find.byKey(const ValueKey('stock-mapping-add')));
           await _settle(tester);
-          await _choose(tester, 'stock-mapping-supplier', 'Textiles Nord');
+          await _choose(tester, 'stock-mapping-supplier', 'Atelier Lumi');
           await tester.enterText(find.byKey(const ValueKey('stock-mapping-article')), 'TX-100');
           await tester.ensureVisible(find.byKey(const ValueKey('stock-mapping-save')));
           await tester.tap(find.byKey(const ValueKey('stock-mapping-save')));
@@ -148,9 +148,12 @@ void main() {
         await tapItemAction(tester, 'stock-edit-mappings-$_itemId');
         await tester.tap(find.byKey(const ValueKey('stock-mapping-add')));
         await _settle(tester);
-        await _choose(tester, 'stock-mapping-supplier', 'Textiles Nord');
+        await _choose(tester, 'stock-mapping-supplier', 'Atelier Lumi');
         await tester.enterText(find.byKey(const ValueKey('stock-mapping-article')), 'TX-200');
         await tester.enterText(find.byKey(const ValueKey('stock-mapping-description')), 'Cotton shirt, box of 10');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-mapping-other-currency')));
+        await tester.tap(find.byKey(const ValueKey('stock-mapping-other-currency')));
+        await _settle(tester);
         await tester.enterText(find.byKey(const ValueKey('stock-mapping-currency')), 'CHF');
         await _settle(tester);
         await tester.enterText(find.byKey(const ValueKey('stock-mapping-price')), '18.50');
@@ -182,7 +185,7 @@ void main() {
       throwsA(isA<StockConfigStale>()),
     );
     await expectLater(
-      config.saveMapping('ws-1', mapping: const SupplierMappingDraft(supplierId: 'demo-supplier-1', itemId: 'demo-item-shirt', articleRef: 'A', purchaseUnit: 'box', active: true), requestId: 'r'),
+      config.saveMapping('ws-1', mapping: const SupplierMappingDraft(supplierId: 'demo-supplier-lumi', itemId: 'demo-item-shirt', articleRef: 'A', purchaseUnit: 'box', active: true), requestId: 'r'),
       throwsA(isA<StockConfigRefused>().having((e) => e.reason, 'reason', StockRefusal.unitNotOfItem)),
     );
     await expectLater(

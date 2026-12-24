@@ -56304,6 +56304,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockMappingArticle => 'Riferimento dell’articolo';
 
   @override
+  String stockMappingAt(String item, String supplier) {
+    return '$item da $supplier';
+  }
+
+  @override
+  String get stockMappingChangedMeanwhile =>
+      'Nel frattempo qualcun altro ha modificato questo articolo. Nulla è stato sovrascritto. L’elenco lo mostra com’è adesso.';
+
+  @override
+  String stockMappingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days giorni',
+      one: '$days giorno',
+      zero: 'in giornata',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stockMappingDescription => 'Descrizione di acquisto';
 
   @override
@@ -56316,6 +56337,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockMappingMultiple => 'Multiplo d\'ordine';
 
   @override
+  String stockMappingNewFor(String item) {
+    return 'Nuovo articolo del fornitore per $item';
+  }
+
+  @override
+  String get stockMappingNoLongerUsed => 'Non più usati';
+
+  @override
   String get stockMappingNoVariant => 'Senza variante';
 
   @override
@@ -56323,10 +56352,31 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessun articolo del fornitore è ancora associato.';
 
   @override
-  String get stockMappingPrice => 'Prezzo netto per unità di acquisto';
+  String get stockMappingNoneInUse => 'Nessun articolo del fornitore è in uso.';
+
+  @override
+  String get stockMappingOtherCurrency => 'Altra valuta';
+
+  @override
+  String stockMappingPrice(String unit) {
+    return 'Prezzo senza IVA per $unit';
+  }
 
   @override
   String get stockMappingPriceCurrency => 'Valuta del prezzo';
+
+  @override
+  String stockMappingPriceOf(String price, String unit) {
+    return '$price per $unit';
+  }
+
+  @override
+  String get stockMappingStop => 'Non usare più questo articolo';
+
+  @override
+  String stockMappingStopped(String article) {
+    return '$article non è più usato. Il suo prezzo non viene più proposto.';
+  }
 
   @override
   String get stockMappingSupplier => 'Fornitore dell’articolo';
@@ -56348,10 +56398,18 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo articolo ha un\'unità propria. Scelga «Dal gruppo dell\'articolo» per seguire di nuovo il gruppo.';
 
   @override
-  String get stockMappingVariant => 'Variante';
+  String get stockMappingUseAgain => 'Usare di nuovo questo articolo';
 
   @override
-  String get stockMappingsEdit => 'Articoli del fornitore';
+  String get stockMappingUseUnchanged => 'Nulla è stato modificato.';
+
+  @override
+  String stockMappingUsedAgain(String article) {
+    return '$article è di nuovo in uso.';
+  }
+
+  @override
+  String get stockMappingVariant => 'Variante';
 
   @override
   String stockMappingsTitle(String item) {
@@ -56947,6 +57005,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get stockReasonPointTwice =>
       'Questo articolo ha già un punto di riordino in questa sede.';
+
+  @override
+  String get stockReasonPreferredTwice =>
+      'Un altro articolo del fornitore di questo articolo è già quello preferito. Smetta prima di usare quello.';
 
   @override
   String get stockReasonPriceInvalid => 'Un prezzo è zero o più.';

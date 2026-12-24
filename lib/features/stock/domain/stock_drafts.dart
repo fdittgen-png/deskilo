@@ -50,31 +50,49 @@ class SupplierMappingDraft {
     required this.supplierId,
     required this.itemId,
     required this.articleRef,
-    required this.active,
+    this.active,
     this.variantId,
     this.purchaseUnit,
     this.terms = const MappingTerms(),
-  });
+  }) : onlyUse = false;
+
+  /// Only whether the article is used: everything else keeps its stored value.
+  const SupplierMappingDraft.use({required bool this.active})
+    : supplierId = null,
+      itemId = null,
+      articleRef = null,
+      variantId = null,
+      purchaseUnit = null,
+      terms = const MappingTerms(),
+      onlyUse = true;
 
   final String? supplierId;
-  final String itemId;
+  final String? itemId;
   final String? variantId;
-  final String articleRef;
+  final String? articleRef;
   final String? purchaseUnit;
-  final bool active;
+
+  /// Whether the article is used; null keeps what is stored (a new article is used).
+  final bool? active;
+
+  /// Whether nothing but [active] is sent.
+  final bool onlyUse;
 
   /// #4521 -- the purchasing terms of the article.
   final MappingTerms terms;
 
-  Map<String, Object?> toJson() => {
-    'supplier_id': supplierId,
-    'item_id': itemId,
-    'variant_id': variantId,
-    'article_ref': articleRef,
-    'purchase_unit': purchaseUnit,
-    'active': active,
-    ...terms.toJson(),
-  };
+  /// What the save command is sent; a key that is left out keeps its stored value.
+  Map<String, Object?> toJson() => onlyUse
+      ? {'active': active}
+      : {
+          'supplier_id': supplierId,
+          'item_id': itemId,
+          'variant_id': variantId,
+          'article_ref': articleRef,
+          'purchase_unit': purchaseUnit,
+          'active': ?active,
+          ...terms.toJson(),
+        };
 }
 
 /// #4402 -- a NEW item as it is made from the Stock page, in one command (`create_stock_item_v1`): the service
