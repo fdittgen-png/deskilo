@@ -60,3 +60,11 @@ void demoRecordSoleDecision(Ref ref, String actorId, DemoSoleRecord record) {
     });
   }
 }
+
+/// Leaves in the activity log of the open business that a credit note [actorId] applied ended the hold on its bill, with
+/// the bill and the note [payload] names.
+void demoRecordHoldEnded(Ref ref, String actorId, Map<String, Object?> payload) {
+  if (ref.read(eventRepositoryProvider) case final FakeEventRepository log) {
+    log.recordPurchaseHoldEnded(actorId, payload);
+  }
+}

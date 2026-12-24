@@ -18,6 +18,7 @@ import 'dart:typed_data';
 import 'package:deskilo_document_model/layout_model.dart';
 import 'package:deskilo_document_model/layout_units.dart';
 import 'package:deskilo_document_model/layout_xml.dart';
+import 'package:deskilo_document_model/markup_guard.dart';
 import 'package:deskilo_document_pdf/deskilo_document_pdf.dart' as doc;
 import 'package:liquify/liquify.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -30,7 +31,7 @@ export 'package:deskilo_document_pdf/deskilo_document_pdf.dart'
 
 /// The Liquid pass, then the XML parse — the same order the bands use.
 ///
-/// String VALUES are XML-escaped before Liquid sees them, so a member
+/// String VALUES are guarded and XML-escaped before Liquid sees them, so a member
 /// called "Smith & Sons" cannot turn the document into something that
 /// is no longer XML. The template itself is never escaped: it IS the
 /// XML. Placeholders are seeded first (#875), so an absent one is empty
@@ -39,38 +40,25 @@ LayoutDocument renderLayoutDocument(
   String xml,
   Map<String, Object?> data,
 ) {
-  final seeded = <String, Object?>{
+  final seeded = mapReportTexts({
     ...InvoicePdfTemplate.placeholderDefaults,
     ...data,
-  };
+  }, (value) => _escaped(guardMarkup(value)), wording: _escaped)! as Map<String, Object?>;
   final String rendered;
   try {
-    rendered =
-        Template.parse(xml, data: Map.of(_xmlEscaped(seeded))).render();
+    rendered = Template.parse(xml, data: seeded).render();
   } catch (e, st) {
     throw LayoutException(LayoutError.liquid, '$e', cause: e, stackTrace: st);
   }
   return parseLayoutXml(rendered);
 }
 
-Map<String, Object?> _xmlEscaped(Map<String, Object?> data) =>
-    {for (final e in data.entries) e.key: _escapeValue(e.value)};
-
-Object? _escapeValue(Object? v) => switch (v) {
-      // #880 — the owner's texts are values too.
-      final OwnerTexts t => t.mapValues((s) => _escapeValue(s)! as String),
-      final String s => s
-          .replaceAll('&', '&amp;')
-          .replaceAll('<', '&lt;')
-          .replaceAll('>', '&gt;')
-          .replaceAll('"', '&quot;'),
-      final List<dynamic> l => [for (final x in l) _escapeValue(x)],
-      final Map<dynamic, dynamic> m => {
-          for (final e in m.entries) '${e.key}': _escapeValue(e.value),
-        },
-      _ => v,
-    };
-
+/// [text] as the text of an element or of a quoted attribute.
+String _escaped(String text) => text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
 
 /// Renders [document] to pages of its paper (#3852).
 ///

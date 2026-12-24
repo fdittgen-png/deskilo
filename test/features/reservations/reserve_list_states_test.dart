@@ -98,7 +98,7 @@ void main() {
   });
 
   testWidgets('a refresh keeps the list with a thin progress line; a failed '
-      'refresh keeps it under the failure', (tester) async {
+      'refresh keeps it under the failure, a refused one shows the refusal alone', (tester) async {
     final plans = _Plans();
     await pumpHub(tester, floorPlans: plans);
     await _toList(tester);
@@ -113,10 +113,18 @@ void main() {
     expect(find.byKey(_refreshing), findsOneWidget);
     expect(find.byKey(_skeleton), findsNothing);
 
-    plans.failure = const PostgrestException(message: 'gone', code: PgCode.insufficientPrivilege);
+    plans.failure = const SocketException('offline');
     plans.hold!.complete();
     await _retriesRunOut(tester);
     expect(find.byKey(_list), findsOneWidget);
+    expect(find.text(_en.readStateOffline), findsOneWidget);
+
+    plans
+      ..hold = null
+      ..failure = const PostgrestException(message: 'gone', code: PgCode.insufficientPrivilege);
+    await tester.tap(find.descendant(of: find.byKey(_banner), matching: find.text(_en.commonRetry)));
+    await _retriesRunOut(tester);
+    expect(find.byKey(_list), findsNothing);
     expect(find.byKey(_banner), findsOneWidget);
     expect(find.text(_en.readStateDenied), findsOneWidget);
   });

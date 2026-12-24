@@ -3,6 +3,7 @@
 // #3636 (studio S7) -- the planner's read model: a session row as the server writes it, the columns a week is drawn in
 // (the rooms or the practitioners, a retired one only while a session names it, the online column for rooms), and the
 // Demo's week made from its timetable as the server makes it.
+import 'package:deskilo/core/demo/data/demo_money.dart' show demoStudioClassId;
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart' show workspaceLocationOf;
 import 'package:deskilo/features/sessions/data/in_memory_session_timetable.dart';
@@ -104,12 +105,15 @@ void main() {
         entries: demoSessionTimetable(today),
       ),
       location: () => paris,
-      serviceName: (ws, id) async => 'Yoga',
+      serviceName: (ws, id) async => id == demoStudioClassId ? 'Yoga' : id,
     );
     // the week of Monday 7 December
     final from = tz.TZDateTime(paris, 2026, 12, 7);
     final to = tz.TZDateTime(paris, 2026, 12, 14);
-    final week = await plan.sessions('ws-1', from: from, to: to);
+    final all = await plan.sessions('ws-1', from: from, to: to);
+    // beside Yoga: Yoga flow four times, Pilates five and Barre three
+    expect(all, hasLength(2 + 4 + 5 + 3));
+    final week = [for (final s in all) if (s.serviceName == 'Yoga') s];
     expect(week, hasLength(2));
     final walls = [for (final s in week) tz.TZDateTime.from(s.startsAt, paris)];
     expect([for (final w in walls) (w.weekday, w.hour, w.minute)], [(2, 9, 30), (4, 18, 30)]);

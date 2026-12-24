@@ -56,6 +56,9 @@ class _Tax implements TaxReportingRepository {
 /// The reads the decision classes use, and nothing else answers.
 class _Reads implements InvoiceQueries {
   @override
+  Future<Invoice?> fetchInvoice(String workspaceId, String invoiceId) async => null;
+
+  @override
   Future<ReceiptDay?> creditReceiptDay({required String workspaceId, required String creditLedgerId}) async => null;
 
   @override

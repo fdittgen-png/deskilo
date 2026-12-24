@@ -17,7 +17,8 @@ import 'demo_purchases_domain.dart';
 String demoCreditAllocationId(String purchaseId) => 'demo-credit-$purchaseId';
 
 /// What the books take from [d], held in [b] and owed as [owed]: a bill is settled by what was paid or credited on it, a
-/// credit note by the bill it was set against.
+/// credit note on the day it was applied, by the bill it was set against and by what the supplier owes for the rest. A
+/// later use of that settles the later bill only.
 PurchaseBooking demoBookingOf(DemoPurchaseBook b, PurchaseDetail d, List<PurchaseObligation> owed) {
   final credit = [
     if (d.summary.kind == PurchaseKind.creditNote)
@@ -25,17 +26,22 @@ PurchaseBooking demoBookingOf(DemoPurchaseBook b, PurchaseDetail d, List<Purchas
         for (final a in r.obligation.allocations)
           if (a.id == demoCreditAllocationId(d.summary.id)) a,
   ];
+  final owedHere = [
+    for (final c in b.owedCredits)
+      if (c.noteId == d.summary.id) c,
+  ];
   final supplier = d.summary.supplierId;
   final country = (supplier == null ? null : b.supplierCountry?.call(supplier)) ?? '';
   final rule = vatTaxPointPolicy(country.trim().isEmpty ? b.country : country, reference: demoTaxReference()).standard;
   return PurchaseBooking(
     bookedOn: d.summary.originalDate ?? d.summary.receivedOn ?? b.approvedOn[d.summary.id],
     serviceTaxWaits: d.summary.kind != PurchaseKind.memberReceipt && rule == VatTaxPointRule.receipt,
-    creditApplied: credit.isNotEmpty,
+    creditApplied: credit.isNotEmpty || owedHere.isNotEmpty,
     settlements: [
       for (final a in [...credit, for (final o in owed) ...o.allocations])
         if (a.paidOn case final day? when a.amountCents > 0 && !a.isReversal && !a.reversed)
           (day: DateTime(day.year, day.month, day.day), amountCents: a.amountCents),
+      for (final c in owedHere) (day: c.day, amountCents: c.amountCents),
     ],
   );
 }

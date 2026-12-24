@@ -72,6 +72,22 @@
     }
   },
   "eventTypeSoleDecision": "Decided alone",
+  "eventTypePurchaseHoldEnded": "Hold on a bill ended",
+  "@eventTypePurchaseHoldEnded": {
+    "description": "Name of the event: a credit note ended the hold on a bill"
+  },
+  "eventPurchaseHoldEnded": "Credit note {credit} ended the hold on bill {bill}.",
+  "@eventPurchaseHoldEnded": {
+    "description": "History line: the number of the credit note and of the bill",
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      },
+      "bill": {
+        "type": "String"
+      }
+    }
+  },
   "eventTypePurchaseTaxQualified": "VAT of a bill stated",
   "@eventTypePurchaseTaxQualified": {
     "description": "The name of a kind of entry in the activity log: somebody stated the VAT of an approved supplier's bill afterwards."

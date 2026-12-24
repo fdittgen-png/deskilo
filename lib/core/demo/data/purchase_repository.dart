@@ -5,7 +5,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show FxRate;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
-import '../../settings/setting_defaults.g.dart';
 import '../../time/calendar_days.dart';
 import 'purchase_exchange_rates.dart';
 import 'purchase_maker_tracking.dart';
@@ -17,12 +16,12 @@ import 'purchases/demo_purchase_documents.dart';
 import 'purchases/demo_purchase_reads.dart';
 import 'purchases/demo_purchase_rules.dart';
 import 'purchases/demo_purchase_settlements.dart';
+import 'purchases/demo_purchase_variance.dart';
 import 'purchases/demo_purchases_domain.dart';
+import 'purchases/demo_supplier_credits.dart';
 
 export 'purchases/demo_own_decisions.dart' show DemoDecider, DemoDecisionFacts, DemoSoleRecord;
-
-/// #4968 -- the order a Demo bill charges: its id, what its accepted goods come to, and its currency.
-typedef DemoBillOrder = ({String orderId, int acceptedCents, String currency});
+export 'purchases/demo_purchase_variance.dart' show DemoBillOrder;
 
 /// Purchase documents in memory. The server derives the totals and files a
 /// member's expense as a receipt through the same bridge; the demo only keeps
@@ -37,7 +36,8 @@ class FakePurchaseRepository extends DemoPurchaseBook
         DemoPurchasePlaces,
         DemoPurchaseExchangeRates,
         DemoPurchaseMakerTracking,
-        DemoOwnDecisions
+        DemoOwnDecisions,
+        DemoPurchaseVariance
     implements PurchaseRepository {
   FakePurchaseRepository({
     super.actor,
@@ -130,6 +130,7 @@ class FakePurchaseRepository extends DemoPurchaseBook
   late final _reads = DemoPurchaseReads(this);
   late final _documents = DemoPurchaseDocuments(this);
   late final _settlements = DemoPurchaseSettlements(this);
+  late final _credits = DemoSupplierCredits(this);
 
   /// A document the demo space already holds (a bill captured, a receipt
   /// awaiting approval or refused).
@@ -203,9 +204,9 @@ class FakePurchaseRepository extends DemoPurchaseBook
     required PurchaseObligation Function() act,
   }) async {
     final i = row(obligationId);
-    if (i < 0 || settled.containsKey(requestId)) return act();
+    if (i < 0 || settled.containsKey(requestId)) return demoAsRead(this, act());
     final o = payables[i].obligation;
-    return decideOwn(
+    final done = await decideOwn(
       workspaceId,
       await step(o),
       message: decision.refusal,
@@ -218,6 +219,7 @@ class FakePurchaseRepository extends DemoPurchaseBook
       ),
       act: act,
     );
+    return demoAsRead(this, done);
   }
 
   @override
@@ -291,7 +293,7 @@ class FakePurchaseRepository extends DemoPurchaseBook
         final state = _documents.decide(purchaseId, revision, approve: approve);
         if (approve) {
           billDecider[purchaseId] = actor();
-          _holdOnVariance(purchaseId);
+          holdOnVariance(purchaseId);
         }
         return state;
       },
@@ -307,59 +309,52 @@ class FakePurchaseRepository extends DemoPurchaseBook
     reference: d.summary.reference,
   );
 
-  /// #4968 -- the Demo's `purchase.variance_tolerance_percent`.
-  int varianceTolerancePercent = SettingDefaults.purchaseVarianceTolerancePercent;
-
-  /// #4968 -- the order a bill charges, with what its accepted goods come to and its currency; null for a bill that
-  /// charges none. The Demo space wires it to its purchase orders.
-  DemoBillOrder? Function(String purchaseId)? orderOfBill;
-
-  /// #4968 -- as the server's purchase_variance_hold: the payable of the bill [purchaseId], just approved, stands held
-  /// when its net differs from what the order's accepted goods leave to charge beyond the tolerance.
-  void _holdOnVariance(String purchaseId) {
-    final order = orderOfBill?.call(purchaseId);
-    final i = doc(purchaseId);
-    if (order == null || i < 0 || payables.isEmpty) return;
-    int netOf(PurchaseDetail d) => d.lines.fold(
-      0,
-      (sum, l) => sum + lineNetCents(netCents: l.netCents, grossCents: l.grossCents, taxCents: l.taxCents),
-    );
-    final billedBefore = held
-        .where(
-          (d) =>
-              d.summary.id != purchaseId &&
-              d.summary.kind == PurchaseKind.bill &&
-              d.summary.state == PurchaseState.approved &&
-              orderOfBill?.call(d.summary.id)?.orderId == order.orderId,
-        )
-        .fold(0, (sum, d) => sum + netOf(d));
-    final expected = expectedPayableCents(acceptedCents: order.acceptedCents, billedBeforeCents: billedBefore);
-    final bill = held[i];
-    final hold = varianceHeld(
-      billedNetCents: netOf(bill),
-      expectedCents: expected,
-      tolerancePercent: varianceTolerancePercent,
-      sameCurrency: bill.summary.currency.isEmpty || bill.summary.currency == order.currency,
-    );
-    if (hold) store(0, demoHeld(payables.first.obligation, expected));
-  }
-
+  /// Applies the note [purchaseId]; what it is refused for before the rule on one's own is asked first, as on the server.
   @override
   Future<PurchaseState> applyCreditNote(
     String workspaceId,
     String purchaseId,
     int revision,
     String requestId,
-  ) {
-    final i = doc(purchaseId);
+  ) async {
+    requireDemoDecisionAccess(workspaceId);
+    if (requests[requestId] == purchaseId) return PurchaseState.approved;
+    final note = _credits.draftNote(purchaseId, revision);
     return decideOwn(
       workspaceId,
-      i < 0 ? null : creditStep(held[i]),
+      creditStep(note),
       message: 'another person must apply a credit note you captured',
-      record: () => recordOf(held[i], SoleDecisionKind.creditApplied),
-      act: () => _settlements.applyCreditNote(purchaseId, revision),
+      record: () => recordOf(note, SoleDecisionKind.creditApplied),
+      act: () => _credits.apply(purchaseId, revision, requestId),
     );
   }
+
+  /// Uses what a supplier owes, by the rule on who pays a bill they approved; recorded when it was decided alone.
+  @override
+  Future<PurchaseObligation> useSupplierCredit(String workspaceId, SupplierCreditCommand command) async {
+    await requireRight(workspaceId, 'recordOutgoingPayments', "using a supplier's credit is not available");
+    if (settled[command.requestId] case final replay?) return demoAsRead(this, replay);
+    final o = _credits.usablePayable(command);
+    final done = await decideOwn(
+      workspaceId,
+      await supplierPaymentStep(workspaceId, o),
+      message: 'another person than the approver settles a payable this size',
+      record: () => (
+        what: SoleDecisionKind.creditApplied,
+        amountCents: command.amountCents,
+        currency: o.currency,
+        purchaseId: o.purchaseId,
+        reference: payables[row(o.id)].purchase.reference,
+      ),
+      act: () => _credits.use(command),
+    );
+    return demoAsRead(this, done);
+  }
+
+  /// What the suppliers owe, for the space these documents belong to.
+  @override
+  Future<List<SupplierCredit>> fetchSupplierCredits(String workspaceId) async =>
+      holds(workspaceId) ? _credits.list() : const [];
 
   @override
   Future<PurchaseObligation> reverseAllocation(

@@ -21987,6 +21987,18 @@
       }
     }
   },
+  "eventPurchaseHoldEnded": "Credit note {credit} ended the hold on bill {bill}.",
+  "@eventPurchaseHoldEnded": {
+    "description": "History line: the number of the credit note and of the bill",
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      },
+      "bill": {
+        "type": "String"
+      }
+    }
+  },
   "eventPurchaseTaxQualified": "{actor} stated the VAT of bill {reference}",
   "@eventPurchaseTaxQualified": {
     "description": "A line of the activity log: somebody stated the VAT of an approved supplier's bill afterwards. reference is the bill's own number.",
@@ -22591,6 +22603,10 @@
   "eventTypePrivacyIncident": "Privacy incident",
   "@eventTypePrivacyIncident": {
     "description": "Shown as the text in event labels (events)."
+  },
+  "eventTypePurchaseHoldEnded": "Hold on a bill ended",
+  "@eventTypePurchaseHoldEnded": {
+    "description": "Name of the event: a credit note ended the hold on a bill"
   },
   "eventTypePurchaseTaxQualified": "VAT of a bill stated",
   "@eventTypePurchaseTaxQualified": {
@@ -23827,6 +23843,10 @@
   "exportSheetNamePurchaseOrders": "Purchase orders",
   "@exportSheetNamePurchaseOrders": {
     "description": "#3485 exportSheetName: the label for case 'purchase_orders'."
+  },
+  "exportSheetNamePurchaseSupplierCredits": "Owed by suppliers",
+  "@exportSheetNamePurchaseSupplierCredits": {
+    "description": "exportSheetName: the label for case 'purchase_supplier_credits'."
   },
   "exportSheetNameQuotaExtensions": "Quota extensions",
   "@exportSheetNameQuotaExtensions": {

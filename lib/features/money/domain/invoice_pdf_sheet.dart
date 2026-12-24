@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:typed_data';
 
+import 'package:deskilo_document_pdf/page_flow.dart';
 import 'package:deskilo_document_pdf/paper_format.dart';
 import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:deskilo_document_pdf/report_block_widgets.dart';
@@ -261,20 +262,27 @@ class InvoiceSheet {
 
   /// Adds this invoice's sheet to [doc].
   void addTo(pw.Document doc) {
+    final pageTheme = _pageTheme();
+    final flow = PageFlow.on(pageTheme);
     doc.addPage(
       pw.MultiPage(
-        pageTheme: _pageTheme(),
+        pageTheme: pageTheme,
+        maxPages: endlessPages,
         // #872 — the letterhead is page furniture, not flow: page one
         // carries it (and reserves the envelope window under it), every
         // later page carries the short strip that says which document
         // this is instead of repeating an address block nobody rereads.
-        header: _header,
+        header: (context) {
+          flow.turn(context);
+          return _header(context);
+        },
         // #872 — and the footer is pinned to EVERY page, so the terms,
         // the account to pay into and the page number are on whichever
         // sheet the reader is holding.
         footer: (context) => reportPageFooter(context,
             content: footerWidgets, pageLabel: strings.page),
-        build: _body,
+        build: (context) => flow.fit(context, _body(context),
+            head: [_continuationHeader()], foot: [..._footerWidgets(), pageNumberBand()]),
       ),
     );
   }

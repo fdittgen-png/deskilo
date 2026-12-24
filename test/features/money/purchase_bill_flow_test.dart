@@ -66,6 +66,7 @@ PurchaseDetail _credit({String id = 'c1'}) => PurchaseDetail(
     reference: 'AV-1',
     currency: 'EUR',
     grossCents: 2400,
+    supplierId: 'sup-1',
   ),
   revision: 1,
   lines: const [
@@ -74,6 +75,7 @@ PurchaseDetail _credit({String id = 'c1'}) => PurchaseDetail(
   sources: const [],
   supplierName: 'Net & Clair',
   supplierNumber: '2',
+  originalDocumentId: 'b3',
 );
 
 void main() {

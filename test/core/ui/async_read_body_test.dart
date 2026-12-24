@@ -6,6 +6,9 @@
 // content — an empty one included — and a refresh that failed keeps the
 // content under the failure. A failed read is never drawn as the content of
 // an empty answer.
+import 'dart:async';
+
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/ui/async_read_body.dart';
 import 'package:deskilo/core/ui/loading_view.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -13,6 +16,7 @@ import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 final _en = AppLocalizationsEn();
 
@@ -211,4 +215,53 @@ void main() {
       });
     });
   }
+
+  testWidgets('a refused read leaves nothing of before; an ended login or a lost connection keeps it', (tester) async {
+    Exception? failure;
+    var reads = 0;
+    final read = FutureProvider<List<String>>((ref) async {
+      if (failure case final error?) throw error;
+      return ['answer ${++reads}'];
+    }, retry: (_, _) => null);
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Consumer(
+              builder: (context, ref, _) => AsyncReadBody(
+                value: ref.watch(read),
+                onRetry: () => ref.invalidate(read),
+                data: (texts) => Text(texts.single),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold)));
+    Future<void> again(Exception? error) async {
+      failure = error;
+      container.invalidate(read);
+      await tester.pumpAndSettle();
+    }
+
+    final banner = find.byKey(const ValueKey('read-failure'));
+    for (final kept in [const PostgrestException(message: 'JWT expired', code: PgCode.pgrstJwtExpired), TimeoutException('no answer')]) {
+      await again(kept);
+      expect(find.text('answer 1'), findsOneWidget);
+      expect(banner, findsOneWidget);
+    }
+    await again(const PostgrestException(message: 'no', code: PgCode.insufficientPrivilege));
+    expect(find.text('answer 1'), findsNothing);
+    expect(banner, findsOneWidget);
+    // no connection after it: what was refused does not come back
+    await again(TimeoutException('no answer'));
+    expect(find.text('answer 1'), findsNothing);
+    await again(null);
+    expect(find.text('answer 2'), findsOneWidget);
+    expect(banner, findsNothing);
+  });
 }

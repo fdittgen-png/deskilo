@@ -188,6 +188,44 @@ void main() {
     expect(records.single.what.wire, 'bill_tax_stated');
   });
 
+  test('the return takes the tax of a credit note back once, also when its bill was paid and a later bill used it', () async {
+    /// A document of the supplier with the figures of the server's fixture; a note names the bill B.
+    PurchaseDetail doc(String id, PurchaseLine line, {bool note = false}) => PurchaseDetail(
+      summary: PurchaseSummary(
+        id: id,
+        kind: note ? PurchaseKind.creditNote : PurchaseKind.bill,
+        state: PurchaseState.draft,
+        category: '',
+        reference: id,
+        currency: 'EUR',
+        grossCents: line.grossCents,
+        originalDate: _day,
+        supplierId: 's',
+      ),
+      revision: 1,
+      lines: [line],
+      sources: const [],
+      originalDocumentId: note ? 'B' : null,
+    );
+    purchases
+      ..addApprovedBill(doc('LATER', billLine(79343, 4136, 5.5, 4136)), 's')
+      ..addApprovedBill(doc('B', billLine(79343, 4136, 5.5, 4136)), 's', payments: [
+        SettlementAllocation(
+          id: 'paid', isReversal: false, amountCents: 75000, method: 'cash', reference: '', paidOn: _day),
+      ])
+      ..add(doc('N', billLine(9759, 509, 5.5, 509), note: true));
+    await purchases.applyCreditNote(_ws, 'N', 1, 'a');
+    expect(await theReturn(), startsWith('[${2 * 4136 - 509}]'));
+    final credit = (await purchases.fetchSupplierCredits(_ws)).single;
+    expect(credit.leftCents, 5416);
+    await purchases.useSupplierCredit(
+      _ws,
+      SupplierCreditCommand(
+        creditId: credit.creditId!, obligationId: 'demo-payable-LATER', revision: 1, amountCents: 5416, requestId: 'u'),
+    );
+    expect(await theReturn(), startsWith('[${2 * 4136 - 509}]'));
+  });
+
   test('the list names each bill the return leaves out, and why', () async {
     purchases.held.addAll([
       supplierBill('OK', _day, [billLine(12000, 2000, 20, 2000)]),

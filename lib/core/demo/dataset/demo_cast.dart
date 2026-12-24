@@ -8,6 +8,7 @@ import 'package:meta/meta.dart';
 import '../data/fixture_clock.dart';
 import '../data/profile_repository.dart';
 import '../data/workspace_repository.dart';
+import '../seed/demo_class_bookings.dart' show demoClassRegulars;
 import '../seed/demo_rights_seed.dart';
 import '../seed/demo_session_facts.dart' show demoRosterMemberNames;
 import 'demo_dataset_domain.dart';
@@ -206,6 +207,7 @@ void _seedDemoPeopleAs(FakeWorkspaceRepository workspaces, DemoPerson me) {
         MapEntry(person.memberId, person.name),
       // the studio's roster people are named too: the door tablet greets the one it checks in by this name
       ...demoRosterMemberNames.entries,
+      ...demoClassRegulars.entries,
     ]);
   workspaces.memberEmails
     ..clear()
