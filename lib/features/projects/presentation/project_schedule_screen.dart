@@ -192,7 +192,7 @@ class _ProjectScheduleScreenState extends ConsumerState<ProjectScheduleScreen> {
           };
     if (asked == null) return const Declined();
     final (:back, :refused) = await _file(ref, _key!, asked);
-    if (way != null && back != null) _standing.filed(asked, back);
+    if (back != null) _standing.filed(asked, back, step: way != null);
     return back == null ? Refused(words: refused) : Applied(undo: _wayBack(change.inverse, back));
   }
 

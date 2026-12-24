@@ -104,14 +104,15 @@ class ScheduleWays {
     return way.on(revision);
   }
 
-  /// Remembers that the step [way] was filed; [back] is what takes it back.
-  void filed(ScheduleChange way, ScheduleChange back) {
-    final was = way.after?.task, now = back.before?.task.revision;
-    final before = was?.revision;
-    if (was == null || before == null || now == null) return;
+  /// Remembers that [change] was filed; [back] is what takes it back. Only a [step] back or forth brought the task back as it
+  /// was once.
+  void filed(ScheduleChange change, ScheduleChange back, {required bool step}) {
+    final was = change.after?.task, now = back.before?.task.revision;
+    if (was == null || now == null) return;
     // a task that was taken out begins at 1 again: that number is the newest now, whatever it stood for before
     _now.remove((was.id, now));
-    if (before != now) _now[(was.id, before)] = now;
+    final before = was.revision;
+    if (step && before != null && before != now) _now[(was.id, before)] = now;
   }
 }
 

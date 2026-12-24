@@ -175,7 +175,7 @@ void main() {
       // files [way] at [revision]; what it was made on, and what takes it back
       (int?, ScheduleChange) step(ScheduleChange way, int revision) {
         final now = ways.current(way), back = now.backFrom(revision);
-        ways.filed(now, back);
+        ways.filed(now, back, step: true);
         return (now.before?.task.revision, back);
       }
 
@@ -185,6 +185,17 @@ void main() {
       final (againFirst, _) = step(forthFirst, 6);
       final (againSecond, _) = step(forthSecond, 7);
       expect((againFirst, againSecond), (5, 6));
+    });
+
+    test('a number the task has again, after it was taken out, stands for what it is now', () {
+      final ways = ScheduleWays();
+      // the task was at 2, was changed to 3 and taken back at 4: what it was at 2 is 4 now
+      final second = change(3, 4, 2).backFrom(3);
+      ways.filed(second, second.backFrom(4), step: true);
+      // taken out and brought back it begins at 1, and the next change is number 2 again
+      final next = change(3, 5, 1);
+      ways.filed(next, next.backFrom(2), step: false);
+      expect(ways.current(next.backFrom(2)).before?.task.revision, 2);
     });
 
     test('a step over a task that was not brought back names the revision it knew', () {
