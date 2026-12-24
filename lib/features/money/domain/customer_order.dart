@@ -292,6 +292,11 @@ class CustomerOrder {
   /// What the order delivered and what is left, line by line; null when it delivers no goods.
   final OrderDelivery? delivery;
 
+  /// Goods are left to deliver, by the server's figures and in a state this app knows.
+  bool get somethingLeft =>
+      movesGoods && closed == null && delivery != null && delivery!.state != OrderDeliveryState.unknown &&
+      delivery!.lines.any((l) => !l.left.isZero);
+
   /// The header of the working draft with the order's kind in it, so a save
   /// sends the kind the order has unless the issuer changes it.
   CustomerOrderHeader get draftHeader => (draft?.header ?? const CustomerOrderHeader()).withKind(

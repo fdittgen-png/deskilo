@@ -4,6 +4,7 @@
 // line still to deliver; a quantity above what is left is said under its field and nothing is sent; a delivery within
 // it is sent once and the section reads again; a line delivered in full says so; the server's refusal is worded. At 390
 // and 1440.
+import 'package:deskilo/app/goods_leave_from.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/money/domain/customer_address.dart' show CustomerAddressDraft;
 import 'package:deskilo/features/money/domain/document_handover.dart' show HandoverAddress;
@@ -78,6 +79,7 @@ Future<void> _pump(
   Size size, {
   bool canDeliver = true,
   Map<String, HandoverAddress> destinations = const {},
+  String? place,
 }) => pumpApp(
   tester,
   Scaffold(
@@ -94,8 +96,11 @@ Future<void> _pump(
   ),
   size: size,
   overrides: [
-    ...standardTestOverrides(),
+    // the test says the place itself
+    for (final o in standardTestOverrides())
+      if (!identical(o, goodsLeaveFromApp)) o,
     goodsDeliveryPortProvider.overrideWithValue(port),
+    goodsLeaveFromProvider.overrideWithValue(place),
   ],
 );
 
@@ -109,6 +114,29 @@ Future<void> _frames(WidgetTester tester) async {
 void main() {
   for (final size in const [Size(390, 844), Size(1440, 900)]) {
     group('at ${size.width.toInt()}', () {
+      for (final (place, said) in const [('Site B › Shop', 'Today · from Site B › Shop'), (null, 'Today')]) {
+        testWidgets('the sheet starts with the day and the place the goods leave from: $place', (tester) async {
+          await _pump(tester, _FakePort(), size, place: place);
+          await _frames(tester);
+          await tester.tap(find.byKey(const ValueKey('goods-deliver')));
+          await _frames(tester);
+          expect(tester.widget<Text>(find.byKey(const ValueKey('goods-deliver-when-where'))).data, said);
+        });
+      }
+
+      testWidgets('with nothing left the section is called Delivered', (tester) async {
+        final port = _FakePort();
+        await _pump(tester, port, size);
+        await _frames(tester);
+        expect(find.text(_en.goodsToDeliverTitle), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('goods-deliver')));
+        await _frames(tester);
+        await tester.tap(find.byKey(const ValueKey('goods-deliver-submit')));
+        await _frames(tester);
+        expect(find.text('Delivered'), findsOneWidget);
+        expect(find.text(_en.goodsToDeliverTitle), findsNothing);
+      });
+
       testWidgets('to two addresses, the second delivery stopped: never that nothing was saved', (tester) async {
         final port = _FakePort()..stopsAfter = 1;
         await _pump(tester, port, size, destinations: const {

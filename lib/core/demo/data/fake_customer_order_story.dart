@@ -20,17 +20,22 @@ class DemoOrderStory {
 
   /// Notes that [kind] (an order event kind, by its name) happened to [orderId] now, with what that kind carries and
   /// the person [by] who did it, when the Demo knows them.
-  void note(String orderId, Enum kind, {int? revision, String? reason, String? invoiceNumber, DemoOrderActor? by}) {
-    _byOrder.putIfAbsent(orderId, () => []).add({
-      'kind': kind.name,
-      'at': _clock().toUtc().toIso8601String(),
-      'member_id': ?by?.memberId,
-      'actor': ?by?.name,
-      'revision': ?revision,
-      'reason': ?reason,
-      'invoice_number': ?invoiceNumber,
-    });
-  }
+  void note(String orderId, Enum kind, {int? revision, String? reason, String? invoiceNumber, DemoOrderActor? by}) =>
+      _add(orderId, kind, _clock(), {
+        'member_id': ?by?.memberId,
+        'actor': ?by?.name,
+        'revision': ?revision,
+        'reason': ?reason,
+        'invoice_number': ?invoiceNumber,
+      });
+
+  /// Notes that the delivery [id] of [orderId] was made or its carrier said ([kind]), [at] a moment or now.
+  void noteDelivery(String orderId, Enum kind, String id, {DateTime? at}) =>
+      _add(orderId, kind, at ?? _clock(), {'delivery_id': id});
+
+  /// Keeps one event of [orderId] with the [facts] its kind carries.
+  void _add(String orderId, Enum kind, DateTime at, Map<String, Object?> facts) =>
+      _byOrder.putIfAbsent(orderId, () => []).add({'kind': kind.name, 'at': at.toUtc().toIso8601String(), ...facts});
 
   /// The page of at most [limit] events of [orderId] before the cursor [before] (the newest without one), newest first,
   /// as the server answers it; no event for an order this story never saw. The Demo's cursor is the place of the page's

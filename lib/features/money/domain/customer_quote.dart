@@ -54,6 +54,9 @@ class QuoteTotals {
   /// The VAT per rate and category; empty when the server named none.
   final List<InvoiceVatTotal> vatTotals;
 
+  /// Whether there is VAT in the total: not for a business that charges none, nor where the server named none.
+  bool get hasVat => vatTotals.any((t) => t.vatCents != 0);
+
   /// The total without its VAT.
   int get netCents => vatTotals.fold(totalCents, (left, t) => left - t.vatCents);
 }

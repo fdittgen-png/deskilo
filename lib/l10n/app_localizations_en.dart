@@ -21300,6 +21300,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Deliver goods';
 
   @override
+  String get goodsDeliverToday => 'Today';
+
+  @override
+  String goodsDeliverTodayFrom(String place) {
+    return 'Today · from $place';
+  }
+
+  @override
+  String get goodsDeliveredTitle => 'Delivered';
+
+  @override
   String get goodsDeliveriesTitle => 'Deliveries';
 
   @override
@@ -34504,6 +34515,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderConfirm => 'Confirm the order';
 
   @override
+  String orderConfirmRevision(String revision) {
+    return 'Confirm revision $revision';
+  }
+
+  @override
   String get orderContactEmail => 'Contact\'s e-mail';
 
   @override
@@ -34558,6 +34574,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String orderCurrencyLine(String currency) {
     return 'Currency: $currency';
+  }
+
+  @override
+  String orderDeliverLeft(String left, String ordered) {
+    return 'Deliver · $left of $ordered left';
+  }
+
+  @override
+  String orderDeliverLinesLeft(String left, String ordered) {
+    return 'Deliver · $left of $ordered lines left';
   }
 
   @override
@@ -34917,6 +34943,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orderStale =>
       'This draft changed since you opened it. Open it again to see the current one.';
+
+  @override
+  String get orderStandAllDelivered => 'Delivered';
+
+  @override
+  String orderStandDelivered(String delivered, String ordered) {
+    return '$delivered of $ordered delivered';
+  }
+
+  @override
+  String get orderStandDone => 'Done';
+
+  @override
+  String orderStandLinesDelivered(String delivered, String ordered) {
+    return '$delivered of $ordered lines delivered';
+  }
+
+  @override
+  String get orderStandNotInvoiced => 'not invoiced';
+
+  @override
+  String get orderStandNotInvoicedAlone => 'Not invoiced';
+
+  @override
+  String orderStandToPay(String number, String amount) {
+    return '$number, $amount to pay';
+  }
 
   @override
   String get orderStateRefused =>
@@ -40872,6 +40925,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String quoteDecisionNote(String note) {
+    return 'Note: $note';
+  }
+
+  @override
   String get quoteDiscardDraft => 'Discard the draft';
 
   @override
@@ -41003,6 +41061,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quoteSend => 'Send';
+
+  @override
+  String quoteSendRevision(String revision) {
+    return 'Send revision $revision';
+  }
 
   @override
   String get quoteSendSavedBody => 'It goes out with these lines:';
@@ -46234,6 +46297,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sageTaxCode => 'VAT code (T1 / T0 / T9)';
+
+  @override
+  String salesAmendedOrder(String draft, String current) {
+    return 'Revision $draft · draft, not confirmed. Revision $current is in force.';
+  }
+
+  @override
+  String salesAmendedQuote(String draft, String current) {
+    return 'Revision $draft · draft, not sent. The customer has revision $current.';
+  }
+
+  @override
+  String get salesAtOnce => 'Deliver all and invoice';
+
+  @override
+  String salesAtOnceConfirmMissing(String why) {
+    return 'The order is made, but not confirmed. $why';
+  }
+
+  @override
+  String salesAtOnceDeliveryMissing(String why) {
+    return 'The order is confirmed, the delivery is missing. $why';
+  }
+
+  @override
+  String get salesAtOnceDifferent => 'Something is different';
+
+  @override
+  String salesAtOnceDiffers(String now, String said) {
+    return 'The invoice would come to $now, not to $said as said before. The order and the delivery stand, nothing is invoiced yet: check the invoice before you issue it.';
+  }
+
+  @override
+  String get salesAtOnceDone => 'Delivered and invoiced.';
+
+  @override
+  String salesAtOnceInvoiceMissing(String why) {
+    return 'The order and the delivery stand, the invoice is missing. $why';
+  }
+
+  @override
+  String get salesAtOnceLater =>
+      'Goods are wanted on a later day: confirm and deliver the order from its page.';
+
+  @override
+  String salesAtOnceOfOrder(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lines',
+      one: '$lines line',
+    );
+    return 'Delivery of $_temp0 today from $place, invoice $total';
+  }
+
+  @override
+  String salesAtOnceOfQuote(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lines',
+      one: '$lines line',
+    );
+    return 'Order, delivery of $_temp0 today from $place, invoice $total';
+  }
+
+  @override
+  String salesAtOnceOrderMissing(String why) {
+    return 'The order was not made. $why';
+  }
+
+  @override
+  String salesAtOnceWithVat(String amount) {
+    return '$amount incl. VAT';
+  }
+
+  @override
+  String get salesGoOnEditing => 'Go on editing';
+
+  @override
+  String salesLinesStillToDeliver(String left, String ordered) {
+    return '$left of $ordered lines still to deliver';
+  }
+
+  @override
+  String salesNextStepByOthers(String step) {
+    return 'Next step: “$step”. Someone who may issue invoices can do it.';
+  }
+
+  @override
+  String salesRevisionInDraft(String revision) {
+    return 'Revision $revision in draft';
+  }
+
+  @override
+  String salesRevisionTotal(String revision, String total) {
+    return 'Revision $revision: $total incl. VAT';
+  }
+
+  @override
+  String salesRevisionTotalPlain(String revision, String total) {
+    return 'Revision $revision: $total';
+  }
+
+  @override
+  String salesStillToDeliver(String left, String ordered) {
+    return '$left of $ordered still to deliver';
+  }
 
   @override
   String get salesTaxWorksheetCsv => 'Sales tax worksheet (CSV)';
@@ -56075,6 +56246,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockMappingArticle => 'Article reference';
 
   @override
+  String stockMappingAt(String item, String supplier) {
+    return '$item at $supplier';
+  }
+
+  @override
+  String get stockMappingChangedMeanwhile =>
+      'Somebody else has changed this article in the meantime. Nothing was overwritten. The list shows it as it is now.';
+
+  @override
+  String stockMappingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '$days day',
+      zero: 'same day',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stockMappingDescription => 'Purchase description';
 
   @override
@@ -56087,16 +56279,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockMappingMultiple => 'Order multiple';
 
   @override
+  String stockMappingNewFor(String item) {
+    return 'New supplier article for $item';
+  }
+
+  @override
+  String get stockMappingNoLongerUsed => 'No longer used';
+
+  @override
   String get stockMappingNoVariant => 'No variant';
 
   @override
   String get stockMappingNone => 'No supplier article is mapped yet.';
 
   @override
-  String get stockMappingPrice => 'Net price per purchase unit';
+  String get stockMappingNoneInUse => 'No supplier article is in use.';
+
+  @override
+  String get stockMappingOtherCurrency => 'Other currency';
+
+  @override
+  String stockMappingPrice(String unit) {
+    return 'Price before VAT per $unit';
+  }
 
   @override
   String get stockMappingPriceCurrency => 'Currency of the price';
+
+  @override
+  String stockMappingPriceOf(String price, String unit) {
+    return '$price per $unit';
+  }
+
+  @override
+  String get stockMappingStop => 'Stop using this article';
+
+  @override
+  String stockMappingStopped(String article) {
+    return '$article is no longer used. Its price is not proposed any more.';
+  }
 
   @override
   String get stockMappingSupplier => 'Supplier of the article';
@@ -56118,10 +56339,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'This article has a unit of its own. Choose \"From the item\'s group\" to follow the group again.';
 
   @override
-  String get stockMappingVariant => 'Variant';
+  String get stockMappingUseAgain => 'Use this article again';
 
   @override
-  String get stockMappingsEdit => 'Supplier articles';
+  String get stockMappingUseUnchanged => 'Nothing was changed.';
+
+  @override
+  String stockMappingUsedAgain(String article) {
+    return '$article is used again.';
+  }
+
+  @override
+  String get stockMappingVariant => 'Variant';
 
   @override
   String stockMappingsTitle(String item) {
@@ -56705,6 +56934,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stockReasonPointTwice =>
       'This item already has a reorder point at this site.';
+
+  @override
+  String get stockReasonPreferredTwice =>
+      'Another supplier article of this item is the preferred one. Stop using that one first.';
 
   @override
   String get stockReasonPriceInvalid => 'A price is zero or more.';

@@ -154,7 +154,8 @@ String _reasonText(AppLocalizations l10n, StockRefusal reason) => switch (reason
   StockRefusal.vatRateUnknown => l10n.stockReasonGroupVatRateUnknown,
   StockRefusal.wrongSite => l10n.stockReasonWrongSite,
   // no words of their own yet: the generic refusal of what was entered
-  StockRefusal.oneSubject || StockRefusal.preferredTwice || StockRefusal.tagsOff => l10n.stockReasonOther,
+  StockRefusal.preferredTwice => l10n.stockReasonPreferredTwice,
+  StockRefusal.oneSubject || StockRefusal.tagsOff => l10n.stockReasonOther,
   StockRefusal.unknown || StockRefusal.other => causeUnknown(l10n, l10n.failureNothingSaved),
 };
 

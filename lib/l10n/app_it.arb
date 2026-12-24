@@ -12029,6 +12029,9 @@
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverToday": "Oggi",
+  "goodsDeliverTodayFrom": "Oggi · da {place}",
+  "goodsDeliveredTitle": "Consegnato",
   "goodsDeliveriesTitle": "Consegne",
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -19313,6 +19316,7 @@
   "orderCancelReason": "Perché viene annullato? (facoltativo)",
   "orderCancelledBecause": "Annullato: {reason}",
   "orderConfirm": "Conferma l'ordine",
+  "orderConfirmRevision": "Conferma la revisione {revision}",
   "orderContactEmail": "E-mail del referente",
   "orderContactFact": "il referente, che ha un nome ed è un contatto di questo cliente o una persona inserita",
   "orderContactField": "Referente",
@@ -19328,6 +19332,8 @@
   "orderCurrencyField": "Valuta",
   "orderCurrencyHelper": "Tutti i prezzi dell'ordine sono in questa valuta. È fissata una volta confermato l'ordine.",
   "orderCurrencyLine": "Valuta: {currency}",
+  "orderDeliverLeft": "Consegna · restano {left} di {ordered}",
+  "orderDeliverLinesLeft": "Consegna · restano {left} righe di {ordered}",
   "orderDeliveryColumn": "Consegna",
   "orderDeliveryComplete": "Consegnato",
   "orderDeliveryPartial": "Consegnato in parte",
@@ -19537,6 +19543,13 @@
     }
   },
   "orderStale": "Questa bozza è cambiata da quando l'ha aperta. La apra di nuovo per vedere quella attuale.",
+  "orderStandAllDelivered": "Consegnato",
+  "orderStandDelivered": "{delivered} di {ordered} consegnati",
+  "orderStandDone": "Concluso",
+  "orderStandLinesDelivered": "{delivered} righe di {ordered} consegnate",
+  "orderStandNotInvoiced": "non fatturato",
+  "orderStandNotInvoicedAlone": "Non fatturato",
+  "orderStandToPay": "{number}, {amount} da pagare",
   "orderStateRefused": "L'ordine non è più in uno stato che lo consenta. Apritelo di nuovo.",
   "orderStatusCancelled": "Annullato",
   "orderStatusChangeOpen": "Confermato · modifica aperta",
@@ -22644,6 +22657,7 @@
   "quoteConvertReviewed": "Ho rivisto questa fattura",
   "quoteConvertWouldBe": "La fattura sarebbe di {amount}",
   "quoteDecisionByIssuer": "Registrato da lei, come emittente: {source}, il {date}. È l'annotazione della risposta, non la firma del cliente.",
+  "quoteDecisionNote": "Nota: {note}",
   "quoteDiscardDraft": "Scarta la bozza",
   "quoteDraftSaved": "Bozza salvata.",
   "quoteEditDraft": "Modifica la bozza",
@@ -22689,6 +22703,7 @@
   "quoteRevisionsTitle": "Revisioni",
   "quoteSaveDraft": "Salva bozza",
   "quoteSend": "Invia",
+  "quoteSendRevision": "Invia la revisione {revision}",
   "quoteSendSavedBody": "Parte con queste righe:",
   "quoteSendSavedTitle": "Inviare il preventivo come salvato l’ultima volta?",
   "quoteSentAs": "Inviato come {reference}. Questa revisione non cambia mai.",
@@ -25826,6 +25841,27 @@
   "@sageTaxCode": {
     "description": "#669 - accounting export formats"
   },
+  "salesAmendedOrder": "Revisione {draft} · bozza, non confermata. È in vigore la revisione {current}.",
+  "salesAmendedQuote": "Revisione {draft} · bozza, non inviata. Il cliente ha la revisione {current}.",
+  "salesAtOnce": "Consegnare tutto e fatturare",
+  "salesAtOnceConfirmMissing": "L'ordine è creato, ma non confermato. {why}",
+  "salesAtOnceDeliveryMissing": "L'ordine è confermato, manca la consegna. {why}",
+  "salesAtOnceDifferent": "Qualcosa è diverso",
+  "salesAtOnceDiffers": "La fattura sarebbe di {now}, non di {said} come detto prima. L'ordine e la consegna sono fatti, non è ancora stato fatturato nulla: controlli la fattura prima di emetterla.",
+  "salesAtOnceDone": "Consegnato e fatturato.",
+  "salesAtOnceInvoiceMissing": "L'ordine e la consegna sono fatti, manca la fattura. {why}",
+  "salesAtOnceLater": "Alcuni articoli sono richiesti per un giorno successivo: confermi e consegni l'ordine dalla sua pagina.",
+  "salesAtOnceOfOrder": "Consegna di {lines, plural, one{{lines} riga} other{{lines} righe}} oggi da {place}, fattura {total}",
+  "salesAtOnceOfQuote": "Ordine, consegna di {lines, plural, one{{lines} riga} other{{lines} righe}} oggi da {place}, fattura {total}",
+  "salesAtOnceOrderMissing": "L'ordine non è stato creato. {why}",
+  "salesAtOnceWithVat": "{amount} IVA incl.",
+  "salesGoOnEditing": "Continua a modificare",
+  "salesLinesStillToDeliver": "{left} righe su {ordered} ancora da consegnare",
+  "salesNextStepByOthers": "Prossimo passo: «{step}». Può farlo chi è autorizzato a emettere fatture.",
+  "salesRevisionInDraft": "Revisione {revision} in bozza",
+  "salesRevisionTotal": "Revisione {revision}: {total} IVA inclusa",
+  "salesRevisionTotalPlain": "Revisione {revision}: {total}",
+  "salesStillToDeliver": "{left} di {ordered} ancora da consegnare",
   "salesTaxWorksheetCsv": "Foglio della sales tax (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"
@@ -30542,6 +30578,31 @@
   "@stockMappingArticle": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockMappingAt": "{item} da {supplier}",
+  "@stockMappingAt": {
+    "description": "the title of the form of one supplier article: the item and who sells it",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingChangedMeanwhile": "Nel frattempo qualcun altro ha modificato questo articolo. Nulla è stato sovrascritto. L’elenco lo mostra com’è adesso.",
+  "@stockMappingChangedMeanwhile": {
+    "description": "said when somebody else changed a supplier article before it was stopped, used again or saved"
+  },
+  "stockMappingDays": "{days, plural, =0{in giornata} one{{days} giorno} other{{days} giorni}}",
+  "@stockMappingDays": {
+    "description": "the days a supplier takes for an article, in the list",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "stockMappingDescription": "Descrizione di acquisto",
   "@stockMappingDescription": {
     "description": "#4521 supplier item purchasing terms: stockMappingDescription"
@@ -30558,6 +30619,19 @@
   "@stockMappingMultiple": {
     "description": "#4521 supplier item purchasing terms: stockMappingMultiple"
   },
+  "stockMappingNewFor": "Nuovo articolo del fornitore per {item}",
+  "@stockMappingNewFor": {
+    "description": "the title of the form of a new supplier article before its supplier is chosen",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingNoLongerUsed": "Non più usati",
+  "@stockMappingNoLongerUsed": {
+    "description": "the heading over the supplier articles that were stopped"
+  },
   "stockMappingNoVariant": "Senza variante",
   "@stockMappingNoVariant": {
     "description": "#4169 the stock editors: a label or message"
@@ -30566,13 +30640,51 @@
   "@stockMappingNone": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockMappingPrice": "Prezzo netto per unità di acquisto",
+  "stockMappingNoneInUse": "Nessun articolo del fornitore è in uso.",
+  "@stockMappingNoneInUse": {
+    "description": "said where every supplier article of an item was stopped"
+  },
+  "stockMappingOtherCurrency": "Altra valuta",
+  "@stockMappingOtherCurrency": {
+    "description": "the small button under the price of a supplier article that opens the choice of another currency"
+  },
+  "stockMappingPrice": "Prezzo senza IVA per {unit}",
   "@stockMappingPrice": {
-    "description": "#4521 supplier item purchasing terms: stockMappingPrice"
+    "description": "the price of a supplier article, before VAT, for one of the unit it is bought in",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "stockMappingPriceCurrency": "Valuta del prezzo",
   "@stockMappingPriceCurrency": {
     "description": "#4521 supplier item purchasing terms: stockMappingPriceCurrency"
+  },
+  "stockMappingPriceOf": "{price} per {unit}",
+  "@stockMappingPriceOf": {
+    "description": "the price of a supplier article in the list, before VAT, for one of the unit it is bought in: €215.00 per piece",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingStop": "Non usare più questo articolo",
+  "@stockMappingStop": {
+    "description": "the button under a supplier article that is not to be bought any more"
+  },
+  "stockMappingStopped": "{article} non è più usato. Il suo prezzo non viene più proposto.",
+  "@stockMappingStopped": {
+    "description": "said after a supplier article was stopped, beside Undo",
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
   },
   "stockMappingSupplier": "Fornitore dell’articolo",
   "@stockMappingSupplier": {
@@ -30599,12 +30711,25 @@
   "@stockMappingUnitOwnHelp": {
     "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitOwnHelp)"
   },
+  "stockMappingUseAgain": "Usare di nuovo questo articolo",
+  "@stockMappingUseAgain": {
+    "description": "the button under a stopped supplier article that puts it back in use"
+  },
+  "stockMappingUseUnchanged": "Nulla è stato modificato.",
+  "@stockMappingUseUnchanged": {
+    "description": "what did not happen when a supplier article could not be stopped or used again"
+  },
+  "stockMappingUsedAgain": "{article} è di nuovo in uso.",
+  "@stockMappingUsedAgain": {
+    "description": "said after a stopped supplier article was put back in use",
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
+  },
   "stockMappingVariant": "Variante",
   "@stockMappingVariant": {
-    "description": "#4169 the stock editors: a label or message"
-  },
-  "stockMappingsEdit": "Articoli del fornitore",
-  "@stockMappingsEdit": {
     "description": "#4169 the stock editors: a label or message"
   },
   "stockMappingsTitle": "Articoli del fornitore di {item}",
@@ -31094,6 +31219,10 @@
   },
   "stockReasonPointFixed": "Articolo, variante e sede di un punto di riordino non si cambiano: ne crei un altro.",
   "stockReasonPointTwice": "Questo articolo ha già un punto di riordino in questa sede.",
+  "stockReasonPreferredTwice": "Un altro articolo del fornitore di questo articolo è già quello preferito. Smetta prima di usare quello.",
+  "@stockReasonPreferredTwice": {
+    "description": "the server refused a supplier article because another one of the item is the preferred one"
+  },
   "stockReasonPriceInvalid": "Un prezzo è zero o più.",
   "@stockReasonPriceInvalid": {
     "description": "#4169 the stock editors: a text under a field the server refused"

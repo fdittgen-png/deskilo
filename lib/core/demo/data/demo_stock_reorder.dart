@@ -60,9 +60,9 @@ typedef _Article = ({
   String supplierName,
   String ref,
   String unit,
-  int priceCents,
-  String currency,
-  ExactQuantity multiple,
+  int? priceCents,
+  String? currency,
+  ExactQuantity? multiple,
   int leadDays,
 });
 
@@ -108,18 +108,31 @@ class DemoStockReorder implements StockReorder {
   };
   int _next = 1;
 
-  /// The preferred article of an item, by its id.
-  static final _preferred = <String, _Article>{
-    'demo-item-beans': (
-      supplierId: 'demo-supplier-2', supplierName: 'Café Import', ref: 'BEANS-5KG', unit: 'kg',
-      priceCents: 1650, currency: 'EUR', multiple: ExactQuantity.parse('5'), leadDays: 3,
-    ),
-  };
+  /// The articles that are preferred, by their ids. Everything else about them is said once, where the articles are kept.
+  static const _preferred = {'demo-map-beans'};
 
-  /// Who the preferred article of [itemId] is bought from: whoever the business last ordered the item from, so a draft
-  /// goes to one of its own suppliers; null when no article is preferred.
-  ({String id, String name})? _supplierOf(String itemId) {
-    final article = _preferred[itemId];
+  /// The preferred articles that are used, by their item: as the server, one that was stopped proposes nothing.
+  Future<Map<String, _Article>> _used() async {
+    final names = {for (final s in await _config.suppliers(_workspaceId)) s.id: s.name};
+    return {
+      for (final m in await _config.mappings(_workspaceId))
+        if (m.active && _preferred.contains(m.id))
+          m.itemId: (
+            supplierId: m.supplierId,
+            supplierName: names[m.supplierId] ?? '',
+            ref: m.articleRef,
+            unit: m.purchaseUnit ?? (await _config.item(_workspaceId, m.itemId))?.inventoryUnit ?? '',
+            priceCents: m.terms.netPriceCents,
+            currency: m.terms.priceCurrency,
+            multiple: m.terms.orderMultiple == null ? null : ExactQuantity.parse('${m.terms.orderMultiple}'),
+            leadDays: m.terms.leadDays ?? 0,
+          ),
+    };
+  }
+
+  /// Who [article] of [itemId] is bought from: whoever the business last ordered the item from, so a draft goes to one of
+  /// its own suppliers; null when no article is preferred.
+  ({String id, String name})? _supplierOf(String itemId, _Article? article) {
     if (article == null) return null;
     return _orders?.lastSupplierOf(itemId) ?? (id: article.supplierId, name: article.supplierName);
   }
@@ -226,8 +239,10 @@ class DemoStockReorder implements StockReorder {
     final groups = <String, List<ReplenishmentLine>>{};
     final names = <String, String>{};
     final gaps = <ReplenishmentGap>[];
+    final used = await _used();
     for (final r in rows) {
-      final (article, supplier) = (_preferred[r.itemId], _supplierOf(r.itemId));
+      final article = used[r.itemId];
+      final supplier = _supplierOf(r.itemId, article);
       if (article == null || supplier == null) {
         gaps.add(
           ReplenishmentGap(
@@ -284,7 +299,8 @@ class DemoStockReorder implements StockReorder {
     if (workspaceId != _workspaceId || lines.isEmpty) {
       throw const StockConfigRefused('lines', StockRefusal.malformed);
     }
-    final known = lines.every((l) => _supplierOf(l.itemId)?.id == supplierId);
+    final used = await _used();
+    final known = lines.every((l) => _supplierOf(l.itemId, used[l.itemId])?.id == supplierId);
     if (!known) throw const StockConfigRefused('lines', StockRefusal.mappingUnknown);
     final orders = _orders;
     if (orders == null) {
@@ -296,17 +312,18 @@ class DemoStockReorder implements StockReorder {
     var (without, lead) = (0, 0);
     final drafted = <DemoReplenishedLine>[];
     for (final l in lines) {
-      final article = _preferred[l.itemId]!;
+      final article = used[l.itemId]!;
+      final (:priceCents, :multiple) = (priceCents: article.priceCents, multiple: article.multiple);
       // a price in another currency than the order's is never read as an amount of it
-      final priced = article.currency == orders.currency;
+      final priced = priceCents != null && article.currency == orders.currency;
       if (!priced) without++;
       if (article.leadDays > lead) lead = article.leadDays;
       drafted.add((
         itemId: l.itemId,
         description: '${article.ref} ${l.itemName}',
         unit: article.unit,
-        quantity: _wholeMultiple(l.quantity, article.multiple),
-        unitPriceCents: priced ? article.priceCents : 0,
+        quantity: multiple == null ? l.quantity : _wholeMultiple(l.quantity, multiple),
+        unitPriceCents: priced ? priceCents : 0,
       ));
     }
     final saved = await orders.saveReplenishment(
