@@ -2798,6 +2798,7 @@ Sie haben etwas für den Raum gekauft, oder ein Lieferant hat eine Rechnung gesc
    - **Ich habe selbst bezahlt**: Das Ausgabenformular öffnet sich. Nach der Genehmigung schuldet der Raum Ihnen den Betrag.
    - **Noch nicht bezahlt**: eine Lieferantenrechnung, die der Raum noch bezahlen muss.
    - **Der Raum hat schon bezahlt**: Erfassen Sie die Rechnung. Nach der Genehmigung erfassen Sie ihre Zahlung unter **Zu zahlen**.
+   - **Gutschrift eines Lieferanten**: Der Lieferant nimmt einen Teil einer Rechnung zurück. Siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 4. Füllen Sie das Formular aus, das sich öffnet, und speichern Sie es.
 
 **Gut zu wissen**
@@ -2831,6 +2832,7 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 - Kann sonst niemand entscheiden, tun Sie es: Auf der Schaltfläche steht **Genehmigen (nur Sie können das)**. Wer eingeladen, aber noch nicht beigetreten ist, ein pausiertes Mitglied und ein Mitglied ohne Anmeldung zählen nicht. Die Entscheidung bleibt auf der Seite der Rechnung unter **Entschieden von der einzigen Person, die es konnte** und in den Ereignissen. Sobald eine zweite Person entscheiden kann, wartet Ihre nächste Rechnung auf sie.
 - Auf einer Testseite, die nie echt war, genehmigt und bezahlt der Inhaber die eigene Rechnung allein, auch wenn jemand anderes es könnte. Die Seite sagt, wer auf der echten Seite entscheiden würde: siehe [Wofür ein Testspace da ist](help:user.advanced.test-space).
 - **Sich selbst bis zu einem Betrag erlauben** auf einer wartenden Rechnung öffnet die Einstellung **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Darunter entscheiden Sie über eigene Rechnungen, Gutschriften und Erstattungen, wenn Sie das Recht haben. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen braucht immer eine andere Person, außer Sie sind die einzige.
+- Eine Rechnung, die mehr berechnet als die angenommene Ware, ist nach der Genehmigung **Gesperrt**. Berichtigt der Lieferant sie, tippen Sie auf ihrer Seite auf **Gutschrift erfassen**: siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 - Jeder Beleg zeigt seine Genehmigung, seine Begleichung (**Unbezahlt**, **Teilweise beglichen**, **Beglichen**, **Nichts geschuldet**) und seinen Buchhaltungsstand getrennt.
 - Eine Rechnung zu erfassen braucht **Lieferantenrechnungen erfassen**. Über sie zu entscheiden braucht **Ausgaben genehmigen**.
 
@@ -2912,8 +2914,32 @@ Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekomme
 - Die Seite der Bestellung zeigt jeden Artikel einmal: was bestellt, erhalten, abgelehnt und im Lager ist, den Preis und die Summe vor MwSt. Tippen Sie auf die Menge im Lager, um zu sehen, wohin die Ware ging.
 - Ein Entwurf hat noch keine Nummer. Er nennt den Tag, an dem er begonnen wurde, seine Zeilen und seine Summe, damit Sie zwei Entwürfe unterscheiden.
 - Sobald Ware angenommen ist und keine Rechnung die Bestellung nennt, öffnet **Lieferantenrechnung erfassen** die Rechnung mit Lieferant und Bestellung.
+- Hat der Lieferant abgelehnte Ware berechnet? Sobald diese Rechnung genehmigt ist, zeigt die Bestellung **Gutschrift erfassen**: siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 
 **Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills)
+
+### Die Gutschrift eines Lieferanten erfassen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein Lieferant nimmt einen Teil einer Rechnung zurück, zum Beispiel für abgelehnte Ware, und der geschuldete Betrag soll wieder stimmen.
+
+**Schritte**
+
+1. Beginnen Sie dort, wo Sie sind. Tippen Sie auf der Seite einer gesperrten Rechnung, oder der Bestellung, deren abgelehnte Ware berechnet wurde, auf **Gutschrift erfassen**. Für jede andere genehmigte Rechnung tippen Sie in **Einkäufe** auf **Einkauf / Ausgabe hinzufügen**, wählen **Gutschrift eines Lieferanten**, dann unter **Lieferant** den Lieferanten und unter **Welche Rechnung berichtigt sie?** die Rechnung.
+2. Geben Sie die **Nummer der Gutschrift** ein und prüfen Sie das **Datum der Gutschrift**: Beides steht auf dem Papier.
+3. Vergleichen Sie **Was zurückgenommen wird** mit dem Papier. Ware, die berechnet, aber nicht angenommen wurde, ist schon eingetragen; jede andere Zeile beginnt bei nichts. Korrigieren Sie das Feld **Zurückgenommene Menge** oder, bei einer Zeile ohne Menge, das Feld **Zurückgenommener Betrag mit MwSt.**
+4. Lesen Sie die letzte Zeile. Sie sagt, was auf der Rechnung danach noch offen ist, oder was der Lieferant Ihnen danach schuldet.
+5. Tippen Sie auf **Speichern und anwenden**. Die Gutschrift zählt sofort, und ihre Seite öffnet sich. Um sie später anzuwenden, tippen Sie auf **Entwurf speichern**.
+
+**Gut zu wissen**
+
+- **Sie dürfen sie nicht selbst anwenden?** Dann gibt es nur **Entwurf speichern**, und das Formular sagt, wer sie anwenden kann. Diese Person öffnet den Entwurf in **Einkäufe** und tippt auf **Auf die Rechnung anwenden**. Erfassen braucht **Lieferantenrechnungen erfassen**, Anwenden braucht **Ausgaben genehmigen**.
+- **Eine gesperrte Rechnung** wird von selbst frei, sobald das, was sie noch berechnet, zur angenommenen Ware passt.
+- **Eine bezahlte Rechnung** bleibt bezahlt: Der Lieferant schuldet Ihnen, was die Gutschrift zurücknimmt. Kommt das Geld, wählen Sie bei dieser Bewegung die Gutschrift: siehe [Bankbewegungen zuordnen](help:user.money.bank.lines).
+- **Rechnung und Gutschriften nennen einander.** Die Rechnung führt sie unter **Gutschriften zu dieser Rechnung** auf, jede als **Angewendet**, **Noch nicht angewendet** oder **Zurückgezogen**; die Gutschrift nennt die Rechnung, die sie korrigiert. Tippen Sie darauf, um sie zu öffnen. Solange ein Entwurf schon alle abgelehnte Ware zurücknimmt, zeigt die Bestellung stattdessen **Entwurf der Gutschrift öffnen**.
+
+**Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills) · [Eine Lieferung erfassen](help:user.money.purchases.delivery)
 
 ### Die Kategorie einer Lieferantenrechnung
 
@@ -2948,14 +2974,14 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 2. Lesen Sie **Lieferanten geschuldet** für genehmigte Rechnungen und **Den Mitgliedern geschuldet** für die Erstattungen genehmigter Belege.
 3. Tippen Sie in einer Zeile auf **Zahlung erfassen**. Geben Sie den **Gezahlter Betrag**, das Datum (**Bezahlt am**), die **Zahlungsart** und, wenn Sie möchten, eine **Referenz (optional)** ein.
 4. Für ein Mitglied, das dem Raum ebenfalls Geld schuldet, tippen Sie stattdessen auf **Mit einer Rechnung verrechnen**. Wählen Sie die **Rechnung**: Die Forderung begleicht diese offene Rechnung, statt ausgezahlt zu werden.
-5. Um eine Lieferantengutschrift anzuwenden, tippen Sie bei der Gutschrift auf **Auf die Rechnung anwenden**.
+5. Um eine Lieferantengutschrift anzuwenden, tippen Sie bei der Gutschrift auf **Auf die Rechnung anwenden**. Wie Sie eine eingeben: siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 
 **Gut zu wissen**
 
 - Erfassen Sie nur Geld, das tatsächlich gezahlt wurde. Die Zahlung wird von Ihnen gemeldet; die Bank bestätigt sie nicht.
 - Eine falsche Zahlung wird nie gelöscht. Tippen Sie auf **Stornieren** und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden.
 - Eine Verrechnung lässt Umsatz und Umsatzsteuer der Rechnung unverändert; nur ihre Zahlung wird erklärt.
-- Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, die noch mindestens diesen Betrag schuldet. Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung wird nicht daran gemessen.
+- Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auch für eine gesperrte oder bezahlte, und nimmt nie mehr zurück, als die Rechnung berechnet hat. Was über den offenen Betrag hinausgeht, schuldet der Lieferant Ihnen. Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung wird nicht daran gemessen.
 - In den Einstellungen des Raums bedeutet **Zahlungen, die eine zweite Person erfasst, ab (Währungseinheiten)**: Eine Zahlung ab diesem Betrag kann nicht von der Person erfasst werden, die die bezahlte Rechnung genehmigt hat. 0 schaltet die Regel aus. Kann nur die genehmigende Person Zahlungen erfassen, erfasst sie sie selbst, und das bleibt in den Ereignissen.
 - Eine Zahlung zu erfassen braucht **Zahlungen an Mitglieder erfassen**; eine Verrechnung braucht **Rechnungen ausstellen & Zahlungen zuordnen**.
 
@@ -3120,6 +3146,8 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 10. Geldausgang, der eine erstattete Gutschrift zurückbezahlt hat: Tippen Sie auf die Bewegung, wählen Sie die Gutschrift unter **Erstattungen auf Gutschriften** und tippen Sie auf die Schaltfläche, die den Betrag nennt. Eine in mehreren Teilen erstattete Gutschrift steht für jeden Teil einmal in der Liste: Jede Bewegung bezahlt einen Teil zurück, und DesKilo zeigt, was noch zu erstatten ist.
 11. Ein Übertrag zwischen eigenen Konten: Tippen Sie auf die Bewegung, die ein Konto verlassen hat. **Ein Übertrag zwischen eigenen Konten?** schlägt die Bewegungen Ihrer anderen Konten über denselben Betrag innerhalb der Tage des Zuordnungsfensters vor, die Überweisungen der Bank zuerst, die erste gewählt. Tippen Sie auf **Paaren** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
 12. Zurückgekommenes Geld: Tippen Sie auf die eingehende Bewegung. **Eine zurückgekommene Zahlung?** schlägt die Zahlungen vom selben Konto über denselben Betrag vor, den nächsten Tag zuerst, und kommt zuerst, wenn der Text der Bank eine zurückgegebene Lastschrift nennt. Füllen Sie **Warum sie zurückkam** aus und tippen Sie auf **Rückkehr bestätigen** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
+13. Geldeingang, mit dem ein Lieferant Geld zurückzahlt: Tippen Sie auf die Bewegung. **Zahlt ein Lieferant Geld zurück?** zeigt, was Ihre Lieferanten aus Gutschriften noch schulden, die des Zahlenden zuerst, jede mit ihrem Betrag: *Erstattung von Fibre Nord, Gutschrift GS-7*. Tippen Sie auf die Gutschrift, die zurückgezahlt wird, und die Bewegung ist zugeordnet, oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen. In einem breiten Fenster stehen dieselben Gutschriften neben der Bewegung, über den Rechnungen.
+14. Geldausgang für eine Rechnung, die noch nicht bezahlt werden kann: Tippen Sie auf die Bewegung. DesKilo nennt die Rechnung dieses Lieferanten über denselben Betrag und sagt, warum sie wartet, etwa *FN-9, 49,90 €, ist angehalten: sie weicht von der angenommenen Ware ab*. Tippen Sie auf **Rechnung öffnen**, um sie zu lesen. Geben Sie sie im [Einkauf](app:/money/purchases) frei, genehmigen oder vervollständigen Sie sie dort und bestätigen Sie dann hier die Zahlung. **Lieferantenrechnung erfassen** ist für eine Rechnung, die Sie noch nicht erfasst haben.
 
 **Gut zu wissen**
 
@@ -3141,6 +3169,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 - Eine Rechnung oder Erstattung, deren Nummer im Text der Bank steht, ist beim Öffnen der Bewegung schon gewählt: Prüfen Sie den Betrag, bevor Sie bestätigen. Passt nur der Betrag, steht **Vorgeschlagen** dabei, und Sie wählen selbst.
 - Auch die Bewegung einer Erstattung trägt nichts Neues ein: Die Erstattung ist auf der Gutschrift schon erfasst, und sie oder einer ihrer Teile muss über diesen Betrag bestätigt sein. Die Rücknahme öffnet die Bewegung mit einem Grund wieder; die Erstattung bleibt.
 - Eine Rechnung bezahlen oder diese Zahlung zurücknehmen erfordert **Zahlungen an Mitglieder erfassen**; einen Geldeingang zuordnen oder als Zahlung eines Kunden erfassen erfordert **Rechnungen ausstellen & Zahlungen zuordnen**.
+- Die Erstattung eines Lieferanten nimmt den kleineren Betrag: was von der Bewegung oder was von der Gutschrift übrig ist. Eine größere Bewegung bleibt mit dem Rest offen, für eine andere Gutschrift desselben Lieferanten. Kosten und Umsatzsteuer werden nicht gebucht: Das hat die Gutschrift schon getan. Zum Zurücknehmen tippen Sie auf die Bewegung, auf **Erstattung rückgängig machen**, falls ein Teil noch offen ist, und nennen den Grund: Der Lieferant schuldet den Betrag wieder. In einem abgeschlossenen Buchungszeitraum geht beides nicht. Beides erfordert **Zahlungen an Mitglieder erfassen**.
 
 ### Katalog der Mitgliedschaften und Karten
 
@@ -11053,7 +11082,7 @@ Ein Dokument ist eine Seite aus mehreren Streifen, in der App **Bänder** genann
 | Bildbibliothek | Ein Logo, ein Stempel oder eine Unterschrift, die in mehreren Layouts verwendet werden | Sie haben ein Logo |
 | Layout-Austausch | Ein Layout wird in eine Datei geschrieben und wieder eingelesen | Eine Person oder ein Werkzeug außerhalb der App bearbeitet es |
 
-Zwei Tatsachen bewahren Sie vor Überraschungen. Der Briefstandard druckt den Empfänger im Fenster rechts für einen französischen Space und links für einen deutschen, sofern Sie das nicht ändern. Und ein Layout, das sich nicht darstellen lässt, blockiert nie ein Dokument: Dann übernimmt das eingebaute Layout.
+Zwei Tatsachen bewahren Sie vor Überraschungen. Der Briefstandard druckt den Empfänger im Fenster rechts für einen französischen Space und links für einen deutschen, sofern Sie das nicht ändern. Und ein Layout, das sich nicht darstellen lässt, blockiert nie ein Dokument: Dann übernimmt das eingebaute Layout. War es Ihr eigenes Layout, sagt die App es Ihnen; den Grund und die Stelle im Layout nennt das Protokoll auf dem Bildschirm [Entwickler](app:/developer).
 
 > **Achtung** Die Formulierungen in einem Layout sind keine Rechtsberatung. Aussehen und Übersetzung allein stellen weder rechtliche Konformität her noch erfüllen sie eine Pflicht zur elektronischen Rechnung. Was eine Rechnung enthalten muss, legen Sie unter [Ihre rechtliche Identität](help:user.money.legal.identity) fest; Ihr Steuerberater bestätigt es.
 

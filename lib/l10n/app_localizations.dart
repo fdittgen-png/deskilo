@@ -5532,17 +5532,35 @@ abstract class AppLocalizations {
   /// **'Map its movements'**
   String get bankNoticeMap;
 
+  /// Money out: the bill of the payee and the amount is a draft. number is the reference of the bill, amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{number}, {amount}, is still a draft'**
+  String bankOutBillDraft(String number, String amount);
+
   /// #5136 4a Money-out dialog: a bill's due day.
   ///
   /// In en, this message translates to:
   /// **'due {day}'**
   String bankOutBillDue(String day);
 
+  /// Money out: the bill of the payee and the amount is on hold. number is the reference of the bill, amount arrives formatted, reason is bankOutHoldVariance or bankOutHoldOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{number}, {amount}, is on hold: {reason}'**
+  String bankOutBillHeld(String number, String amount, String reason);
+
   /// #5136 4a Money-out dialog: what remains of a bill, after its reference and due day; {amount} arrives formatted in the line's currency.
   ///
   /// In en, this message translates to:
   /// **'{what} · {amount} left'**
   String bankOutBillLeft(String what, String amount);
+
+  /// Money out: the bill of the payee and the amount is not approved yet. number is the reference of the bill, amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{number}, {amount}, waits for approval'**
+  String bankOutBillWaits(String number, String amount);
 
   /// #5136 4a Money-out dialog heading: the open bills it may pay.
   ///
@@ -5627,6 +5645,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{what} of {month}'**
   String bankOutExpectedPeriod(String what, String month);
+
+  /// Reason of a hold inside bankOutBillHeld that has no words of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'the reason is on the bill'**
+  String get bankOutHoldOther;
+
+  /// Reason of a hold inside bankOutBillHeld: the bill and the accepted goods differ.
+  ///
+  /// In en, this message translates to:
+  /// **'it differs from the goods accepted'**
+  String get bankOutHoldVariance;
 
   /// #2380 Reconcile dialog: no recorded payment of this amount.
   ///
@@ -6498,6 +6528,30 @@ abstract class AppLocalizations {
   /// **'Bank statements'**
   String get bankStatementsTitle;
 
+  /// Offer and status of money in: a supplier pays back what is left of a credit note. supplier is the name, number the reference of the credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund of {supplier}, credit note {number}'**
+  String bankSupplierRefund(String supplier, String number);
+
+  /// Body of the dialog that offers to match money in to a supplier credit.
+  ///
+  /// In en, this message translates to:
+  /// **'A supplier owes the business money from a credit note. Matched, the movement settles what the supplier owes; it books no cost and no VAT.'**
+  String get bankSupplierRefundBody;
+
+  /// Title of the dialog that offers to match money in to a supplier credit.
+  ///
+  /// In en, this message translates to:
+  /// **'Money a supplier pays back?'**
+  String get bankSupplierRefundTitle;
+
+  /// Button: take back the refunds a movement carries.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the refund'**
+  String get bankSupplierRefundUndo;
+
   /// #5136 4a Undo dialog text: what taking back a customer's payment does.
   ///
   /// In en, this message translates to:
@@ -6587,6 +6641,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Also reverse the payment of the bill: the bill is open again'**
   String get bankUndoReverseBill;
+
+  /// Body of the undo dialog for a supplier refund, above the reason field.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is open again and the supplier owes the amount again. The undoing stays on record.'**
+  String get bankUndoSupplierRefundBody;
 
   /// #2380 Undo dialog: the title, asking to undo a reconciliation of money out.
   ///
@@ -27504,6 +27564,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Owed by suppliers'**
   String get exportSheetNamePurchaseSupplierCredits;
+
+  /// exportSheetName: the label for case 'purchase_supplier_refunds'.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds from suppliers'**
+  String get exportSheetNamePurchaseSupplierRefunds;
 
   /// #3485 exportSheetName: the label for case 'quota_extensions'.
   ///
@@ -65477,11 +65543,23 @@ abstract class AppLocalizations {
   /// **'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.'**
   String get refusalSupplierContact;
 
+  /// Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.'**
+  String get refusalSupplierCreditUsedUp;
+
   /// #4968 purchase controls
   ///
   /// In en, this message translates to:
   /// **'This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.'**
   String get refusalSupplierReferenceTaken;
+
+  /// Refusal DKB08 of a supplier refund: the value day of the movement lies inside a closed period of the books.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.'**
+  String get refusalSupplierRefundClosedPeriod;
 
   /// #4932 till commissioning
   ///
@@ -66454,6 +66532,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Member badges'**
   String get reportBadgesTitle;
+
+  /// The same notice to someone who may not design: a fact about the business, without a button.
+  ///
+  /// In en, this message translates to:
+  /// **'The business\'s own design could not be printed; another one was used.'**
+  String get reportBusinessDesignNotPrinted;
 
   /// #671 - report document text (reportCoaAccounts)
   ///
@@ -68008,6 +68092,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A table row, one cell per |'**
   String get reportMarkupTable;
+
+  /// Button of the notice reportOwnDesignNotPrinted: opens the page where reports are designed (reportEditorTitle).
+  ///
+  /// In en, this message translates to:
+  /// **'Open the report editor'**
+  String get reportOpenEditor;
+
+  /// Notice after a document was made, to someone who may design: the business's own report design was refused and another design printed in its place.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own design could not be printed; another one was used.'**
+  String get reportOwnDesignNotPrinted;
 
   /// #955/#956 audit follow-ups: reportPaymentsPeriodTotal
   ///
@@ -88295,6 +88391,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contacts of {supplier}'**
   String supplierContactsTitle(String supplier);
+
+  /// Field of a line of a credit note that has no quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount taken back, with VAT'**
+  String get supplierCreditNoteAmount;
+
+  /// Refuses more than what is left of a line of the bill.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {most}'**
+  String supplierCreditNoteAtMost(String most);
+
+  /// Under the total of a credit note for an unpaid bill; the amount arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill then owes {amount}'**
+  String supplierCreditNoteBillOwes(String amount);
+
+  /// Heading over the bills a credit note can name.
+  ///
+  /// In en, this message translates to:
+  /// **'Which bill does it correct?'**
+  String get supplierCreditNoteBillPick;
+
+  /// Quantity and amount the bill charges for a line.
+  ///
+  /// In en, this message translates to:
+  /// **'On the bill: {what}'**
+  String supplierCreditNoteBilled(String what);
+
+  /// On a credit note: the bill it names; leads to that bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrects bill {reference}'**
+  String supplierCreditNoteCorrects(String reference);
+
+  /// Field for the date printed on the credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of the credit note'**
+  String get supplierCreditNoteDate;
+
+  /// Said under the date of a credit note that is earlier than its bill; it may be saved all the same.
+  ///
+  /// In en, this message translates to:
+  /// **'This is before the date of the bill, {date}.'**
+  String supplierCreditNoteDateBefore(String date);
+
+  /// The bill a credit note corrects.
+  ///
+  /// In en, this message translates to:
+  /// **'For bill {reference}'**
+  String supplierCreditNoteForBill(String reference);
+
+  /// Under the entry of a supplier's credit note in Add purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes back part of a bill'**
+  String get supplierCreditNoteHint;
+
+  /// Heading over the lines of a credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'What is taken back'**
+  String get supplierCreditNoteLines;
+
+  /// Heading on a bill, above the credit notes that name it.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit notes of this bill'**
+  String get supplierCreditNoteListed;
+
+  /// Said in the form of a credit note when there is no bill to choose.
+  ///
+  /// In en, this message translates to:
+  /// **'No approved bill to correct. A credit note always names the bill it corrects.'**
+  String get supplierCreditNoteNoBills;
+
+  /// Refuses a credit note whose lines are all at zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is taken back yet. Enter it on at least one line.'**
+  String get supplierCreditNoteNothing;
+
+  /// In place of the field of a line that earlier credit notes took back whole.
+  ///
+  /// In en, this message translates to:
+  /// **'Already credited'**
+  String get supplierCreditNoteNothingLeft;
+
+  /// Field for the number printed on the credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of the credit note'**
+  String get supplierCreditNoteNumber;
+
+  /// Under the empty number field of a credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the number printed on the credit note'**
+  String get supplierCreditNoteNumberMissing;
+
+  /// Heading over the unpaid bills a credit note can name.
+  ///
+  /// In en, this message translates to:
+  /// **'Open and held bills'**
+  String get supplierCreditNoteOpenBills;
+
+  /// Button on an order whose rejected goods a draft credit note already takes back.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the draft credit note'**
+  String get supplierCreditNoteOpenDraft;
+
+  /// Button beside the chosen bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another bill'**
+  String get supplierCreditNoteOtherBill;
+
+  /// Heading over the paid bills a credit note can name.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid bills'**
+  String get supplierCreditNotePaidBills;
+
+  /// Field of one line of a credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity taken back'**
+  String get supplierCreditNoteQuantity;
+
+  /// Button on a supplier's bill and on an order whose rejected goods were billed.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the credit note'**
+  String get supplierCreditNoteRecord;
+
+  /// A credit note was refused by the server; the form stays open.
+  ///
+  /// In en, this message translates to:
+  /// **'The credit note was not saved. Your entries are still here; try again.'**
+  String get supplierCreditNoteRefused;
+
+  /// Button: saves the credit note and sets it against its bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and apply'**
+  String get supplierCreditNoteSaveApply;
+
+  /// State of a credit note listed on its bill: set against it.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied'**
+  String get supplierCreditNoteStateApplied;
+
+  /// State of a credit note listed on its bill: only a draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Not applied yet'**
+  String get supplierCreditNoteStateWaiting;
+
+  /// State of a credit note listed on its bill: given up.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get supplierCreditNoteStateWithdrawn;
+
+  /// Under the total of a credit note that goes beyond what the bill still owes; the amount arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier then owes you {amount}'**
+  String supplierCreditNoteSupplierOwes(String amount);
+
+  /// Title of the form that records a supplier's credit note, and its entry in Add purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note of a supplier'**
+  String get supplierCreditNoteTitle;
+
+  /// Refuses a quantity that cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number, for example 5'**
+  String get supplierCreditNoteUnreadable;
+
+  /// As supplierCreditNoteWaitsWho, when nobody can be named.
+  ///
+  /// In en, this message translates to:
+  /// **'It is saved as a draft. Another person who approves expenses has to apply it.'**
+  String get supplierCreditNoteWaits;
+
+  /// Under the credit note form of a person who may not apply it; who names the people who can.
+  ///
+  /// In en, this message translates to:
+  /// **'It is saved as a draft. {who} can apply it.'**
+  String supplierCreditNoteWaitsWho(String who);
 
   /// #2863 supplier lookup
   ///

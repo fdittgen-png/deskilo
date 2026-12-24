@@ -2926,6 +2926,7 @@ Vous avez acheté quelque chose pour l'espace, ou un fournisseur a envoyé une f
    - **J'ai payé moi-même** : le formulaire de dépense s'ouvre. Une fois la dépense approuvée, l'espace vous la doit.
    - **Pas encore payé** : une facture fournisseur que l'espace doit encore payer.
    - **L'espace a déjà payé** : saisissez la facture. Une fois approuvée, enregistrez son paiement depuis **À payer**.
+   - **Avoir d'un fournisseur** : le fournisseur reprend une partie d'une facture. Voir [Enregistrer l'avoir d'un fournisseur](#enregistrer-lavoir-dun-fournisseur).
 4. Remplissez le formulaire qui s'ouvre et enregistrez-le.
 
 **Bon à savoir**
@@ -2960,6 +2961,7 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 - Si personne d'autre ne peut décider, c'est vous : le bouton indique **Approuver (vous êtes la seule personne à pouvoir le faire)**. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. La décision reste sur la page de la facture, sous **Décidé par la seule personne qui le pouvait**, et dans les événements. Dès qu'une deuxième personne peut décider, votre prochaine facture l'attend.
 - Sur un côté test qui n'a jamais été réel, le propriétaire approuve et paie seul sa propre facture, même si une autre personne le pouvait. La page dit qui déciderait du côté réel : voir [À quoi sert un espace de test](#à-quoi-sert-un-espace-de-test).
 - **Vous l'autoriser jusqu'à un montant**, sur une facture en attente, ouvre le réglage **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. En dessous, vous décidez de vos propres factures, avoirs et remboursements, si vous en avez le droit. 0 conserve la règle selon laquelle une autre personne décide. Refuser la vôtre demande toujours une autre personne, sauf si vous êtes la seule.
+- Une facture qui demande plus que les marchandises acceptées est **En attente** une fois approuvée. Quand le fournisseur la corrige, touchez **Enregistrer l'avoir** sur sa page : voir [Enregistrer l'avoir d'un fournisseur](#enregistrer-lavoir-dun-fournisseur).
 - Chaque pièce montre à part son approbation, son règlement (**Non réglé**, **Réglé en partie**, **Réglé**, **Rien de dû**) et son état comptable.
 - Saisir une facture demande **Saisir les factures fournisseur**. La décider demande **Approuver les dépenses**.
 
@@ -3044,8 +3046,33 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 - La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.
 - Un brouillon n’a pas encore de numéro. Il indique le jour où il a été commencé, ses lignes et son total, pour distinguer deux brouillons.
 - Dès que des marchandises sont acceptées et qu’aucune facture ne nomme la commande, **Saisir la facture du fournisseur** ouvre la facture avec le fournisseur et la commande choisis.
+- Le fournisseur a facturé des marchandises refusées ? Une fois cette facture approuvée, la commande montre **Enregistrer l'avoir** : voir [Enregistrer l'avoir d'un fournisseur](#enregistrer-lavoir-dun-fournisseur).
 
 **Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](#une-facture-fournisseur-de-la-saisie-à-lapprobation)
+
+<!-- anchor: user.money.purchases.credit-note -->
+### Enregistrer l'avoir d'un fournisseur
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un fournisseur reprend une partie d'une facture, par exemple des marchandises que vous avez refusées, et vous voulez que ce qui est dû soit de nouveau juste.
+
+**Étapes**
+
+1. Partez de là où vous êtes. Sur la page d'une facture bloquée, ou de la commande dont les marchandises refusées ont été facturées, touchez **Enregistrer l'avoir**. Pour toute autre facture approuvée, touchez **Ajouter un achat / une dépense** dans **Achats**, choisissez **Avoir d'un fournisseur**, puis le **Fournisseur** et la facture sous **Quelle facture corrige-t-il ?**.
+2. Saisissez le **Numéro de l'avoir** et vérifiez la **Date de l'avoir** : les deux figurent sur le papier.
+3. Comparez **Ce qui est repris** avec le papier. Les marchandises facturées mais non acceptées sont déjà remplies ; toute autre ligne part de zéro. Corrigez la **Quantité reprise** ou, sur une ligne sans quantité, le **Montant repris, TVA comprise**.
+4. Lisez la dernière ligne. Elle dit ce qu'il restera à payer sur la facture, ou ce que le fournisseur vous devra.
+5. Touchez **Enregistrer et imputer**. L'avoir compte aussitôt et sa page s'ouvre. Pour l'imputer plus tard, touchez **Enregistrer le brouillon**.
+
+**Bon à savoir**
+
+- **Vous ne pouvez pas l'imputer vous-même ?** Alors seul **Enregistrer le brouillon** est là, et le formulaire dit qui peut l'imputer. Cette personne ouvre le brouillon dans **Achats** et touche **Appliquer à sa facture**. Enregistrer l'avoir demande **Saisir les factures fournisseur**, l'imputer demande **Approuver les dépenses**.
+- **Une facture bloquée** se débloque d'elle-même dès que ce qu'elle facture encore correspond aux marchandises acceptées.
+- **Une facture payée** reste payée : le fournisseur vous doit ce que l'avoir reprend. Quand l'argent arrive, choisissez l'avoir sur ce mouvement : voir [Affecter les mouvements bancaires](#affecter-les-mouvements-bancaires).
+- **La facture et ses avoirs se nomment l'un l'autre.** La facture les liste sous **Avoirs de cette facture**, chacun comme **Imputé**, **Pas encore imputé** ou **Retiré** ; l'avoir nomme la facture qu'il corrige. Touchez l'un pour l'ouvrir. Tant qu'un brouillon reprend déjà toutes les marchandises refusées, la commande montre **Ouvrir le brouillon de l'avoir** à la place.
+
+**Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](#une-facture-fournisseur-de-la-saisie-à-lapprobation) · [Enregistrer une livraison](#enregistrer-une-livraison)
 
 <!-- anchor: user.money.purchases.category -->
 ### La catégorie d'une facture fournisseur
@@ -3082,14 +3109,14 @@ Vous voulez voir ce que l'espace doit encore, et enregistrer ce qui a été pay�
 2. Lisez **Dû aux fournisseurs** pour les factures approuvées et **Dû aux membres** pour les remboursements des justificatifs approuvés.
 3. Touchez **Enregistrer le paiement** sur une ligne. Saisissez le **Montant versé**, la date (**Payé le**), le **Mode de paiement** et, si vous le souhaitez, une **Référence (facultatif)**.
 4. Pour un membre qui doit aussi de l'argent à l'espace, touchez plutôt **Compenser avec une facture**. Choisissez la **Facture** : la créance règle cette facture ouverte au lieu d'être versée.
-5. Pour appliquer un avoir fournisseur, touchez **Appliquer à sa facture** sur l'avoir.
+5. Pour appliquer un avoir fournisseur, touchez **Appliquer à sa facture** sur l'avoir. Pour en saisir un, voir [Enregistrer l'avoir d'un fournisseur](#enregistrer-lavoir-dun-fournisseur).
 
 **Bon à savoir**
 
 - N'enregistrez que de l'argent réellement versé. Le paiement est déclaré par vous ; il n'est pas confirmé par la banque.
 - Un paiement erroné n'est jamais supprimé. Touchez **Annuler** et donnez la raison. Un paiement déjà appliqué à une facture ne peut pas être annulé.
 - Une compensation garde les ventes et la TVA de la facture ; seul son paiement est expliqué.
-- Un avoir s'applique à une facture approuvée du même fournisseur qui doit encore au moins ce montant. Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise n'y est pas comparé.
+- Un avoir s'applique à une facture approuvée du même fournisseur, même bloquée ou payée, et ne reprend jamais plus que ce qu'elle a facturé. Ce qui dépasse le montant ouvert, le fournisseur vous le doit. Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise n'y est pas comparé.
 - Dans les paramètres de l'espace, **Paiements enregistrés par une seconde personne à partir de (unités monétaires)** signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. 0 désactive la règle. Si la personne qui a approuvé est la seule à pouvoir enregistrer des paiements, elle l'enregistre, et cela reste dans les événements.
 - Enregistrer un paiement demande **Enregistrer les paiements aux membres** ; une compensation demande **Émettre les factures et rapprocher les paiements**.
 
@@ -3261,6 +3288,8 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 10. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez le bouton qui nomme le montant. Un avoir remboursé en plusieurs parts figure une fois pour chaque part : chaque mouvement rembourse une part, et DesKilo montre ce qui reste à rembourser.
 11. Un virement entre vos propres comptes : touchez le mouvement qui a quitté un compte. **Un virement entre vos propres comptes ?** propose les mouvements de vos autres comptes du même montant dans les jours de la fenêtre de rapprochement, les virements de la banque d'abord, le premier choisi. Touchez **Les apparier**, ou **Décider autrement** pour passer aux autres choix.
 12. De l'argent revenu : touchez le mouvement entrant. **Un paiement revenu ?** propose les paiements sortis du même compte du même montant, le jour le plus proche d'abord, et vient en premier quand le libellé de la banque indique un prélèvement retourné. Remplissez **Pourquoi il est revenu** et touchez **Confirmer le retour**, ou **Décider autrement** pour passer aux autres choix.
+13. Argent reçu qu'un fournisseur vous rembourse : touchez le mouvement. **Un fournisseur vous rembourse ?** liste ce que vos fournisseurs doivent encore à la suite de leurs avoirs, ceux du payeur d'abord, chacun avec son montant : *Remboursement de Fibre Nord, avoir GS-7*. Touchez celui qui est remboursé et le mouvement est rapproché, ou **Décider autrement** pour passer aux autres choix. Dans une fenêtre large, les mêmes avoirs figurent à côté du mouvement, au-dessus des factures.
+14. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](https://fdittgen-png.github.io/deskilo/#/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
 
 **Bon à savoir**
 
@@ -3282,6 +3311,7 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 - Une facture ou un remboursement dont le numéro figure dans le libellé de la banque est déjà choisi à l'ouverture du mouvement : vérifiez le montant avant de confirmer. Si seul le montant correspond, la mention **Proposé** l'indique et le choix vous revient.
 - Le mouvement d'un remboursement n'enregistre rien de nouveau non plus : le remboursement est déjà enregistré sur l'avoir, et lui-même, ou l'une de ses parts, doit être confirmé pour ce montant. L'annulation rouvre le mouvement avec une raison ; le remboursement reste.
 - Payer une facture ou annuler ce paiement demande **Enregistrer les paiements aux membres** ; rapprocher l'argent reçu ou enregistrer le paiement d'un client demande **Émettre les factures et rapprocher les paiements**.
+- Le remboursement d'un fournisseur prend le plus petit des deux montants : ce qui reste du mouvement ou ce qui reste de l'avoir. Un mouvement plus grand reste ouvert avec le reste, pour un autre avoir du même fournisseur. Aucune charge ni TVA n'est comptabilisée : l'avoir l'a déjà fait. Pour revenir en arrière, touchez le mouvement, puis **Annuler le remboursement** si une partie est encore ouverte, et dites pourquoi : le fournisseur doit de nouveau le montant. Dans une période comptable clôturée, ni l'un ni l'autre n'est possible. Les deux demandent **Enregistrer les paiements aux membres**.
 
 <!-- anchor: user.money.use.catalogue -->
 ### Catalogue des abonnements et carnets

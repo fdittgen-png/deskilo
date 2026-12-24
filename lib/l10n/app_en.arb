@@ -4741,6 +4741,18 @@
   "@bankNoticeMap": {
     "description": "#5136 Button under the confirmation of an import: opens the movements of the statement just imported, to map them."
   },
+  "bankOutBillDraft": "{number}, {amount}, is still a draft",
+  "@bankOutBillDraft": {
+    "description": "Money out: the bill of the payee and the amount is a draft. number is the reference of the bill, amount arrives formatted.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutBillDue": "due {day}",
   "@bankOutBillDue": {
     "description": "#5136 4a Money-out dialog: a bill's due day.",
@@ -4750,11 +4762,38 @@
       }
     }
   },
+  "bankOutBillHeld": "{number}, {amount}, is on hold: {reason}",
+  "@bankOutBillHeld": {
+    "description": "Money out: the bill of the payee and the amount is on hold. number is the reference of the bill, amount arrives formatted, reason is bankOutHoldVariance or bankOutHoldOther.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutBillLeft": "{what} · {amount} left",
   "@bankOutBillLeft": {
     "description": "#5136 4a Money-out dialog: what remains of a bill, after its reference and due day; {amount} arrives formatted in the line's currency.",
     "placeholders": {
       "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutBillWaits": "{number}, {amount}, waits for approval",
+  "@bankOutBillWaits": {
+    "description": "Money out: the bill of the payee and the amount is not approved yet. number is the reference of the bill, amount arrives formatted.",
+    "placeholders": {
+      "number": {
         "type": "String"
       },
       "amount": {
@@ -4890,6 +4929,14 @@
         "type": "String"
       }
     }
+  },
+  "bankOutHoldOther": "the reason is on the bill",
+  "@bankOutHoldOther": {
+    "description": "Reason of a hold inside bankOutBillHeld that has no words of its own."
+  },
+  "bankOutHoldVariance": "it differs from the goods accepted",
+  "@bankOutHoldVariance": {
+    "description": "Reason of a hold inside bankOutBillHeld: the bill and the accepted goods differ."
   },
   "bankOutNone": "No payment of this amount is recorded as made.",
   "@bankOutNone": {
@@ -5687,6 +5734,30 @@
   "@bankStatementsTitle": {
     "description": "#2380 Money: the bank statements button and sheet title."
   },
+  "bankSupplierRefund": "Refund of {supplier}, credit note {number}",
+  "@bankSupplierRefund": {
+    "description": "Offer and status of money in: a supplier pays back what is left of a credit note. supplier is the name, number the reference of the credit note.",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankSupplierRefundBody": "A supplier owes the business money from a credit note. Matched, the movement settles what the supplier owes; it books no cost and no VAT.",
+  "@bankSupplierRefundBody": {
+    "description": "Body of the dialog that offers to match money in to a supplier credit."
+  },
+  "bankSupplierRefundTitle": "Money a supplier pays back?",
+  "@bankSupplierRefundTitle": {
+    "description": "Title of the dialog that offers to match money in to a supplier credit."
+  },
+  "bankSupplierRefundUndo": "Undo the refund",
+  "@bankSupplierRefundUndo": {
+    "description": "Button: take back the refunds a movement carries."
+  },
   "bankTakeBackBody": "The payment is reversed on the customer's account by a correction and the movement is open again. Why it was taken back stays on record.",
   "@bankTakeBackBody": {
     "description": "#5136 4a Undo dialog text: what taking back a customer's payment does."
@@ -5770,6 +5841,10 @@
   "bankUndoReverseBill": "Also reverse the payment of the bill: the bill is open again",
   "@bankUndoReverseBill": {
     "description": "#5136 4a Undo dialog switch: also reverse the payment of the bill the movement paid."
+  },
+  "bankUndoSupplierRefundBody": "The movement is open again and the supplier owes the amount again. The undoing stays on record.",
+  "@bankUndoSupplierRefundBody": {
+    "description": "Body of the undo dialog for a supplier refund, above the reason field."
   },
   "bankUndoTitle": "Undo this reconciliation?",
   "@bankUndoTitle": {
@@ -23864,6 +23939,10 @@
   "exportSheetNamePurchaseSupplierCredits": "Owed by suppliers",
   "@exportSheetNamePurchaseSupplierCredits": {
     "description": "exportSheetName: the label for case 'purchase_supplier_credits'."
+  },
+  "exportSheetNamePurchaseSupplierRefunds": "Refunds from suppliers",
+  "@exportSheetNamePurchaseSupplierRefunds": {
+    "description": "exportSheetName: the label for case 'purchase_supplier_refunds'."
   },
   "exportSheetNameQuotaExtensions": "Quota extensions",
   "@exportSheetNameQuotaExtensions": {
@@ -55583,9 +55662,17 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditUsedUp": "Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.",
+  "@refusalSupplierCreditUsedUp": {
+    "description": "Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left."
+  },
   "refusalSupplierReferenceTaken": "This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.",
   "@refusalSupplierReferenceTaken": {
     "description": "#4968 purchase controls"
+  },
+  "refusalSupplierRefundClosedPeriod": "This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.",
+  "@refusalSupplierRefundClosedPeriod": {
+    "description": "Refusal DKB08 of a supplier refund: the value day of the movement lies inside a closed period of the books."
   },
   "refusalTillEnforceByCommand": "Only the owner turns the enforcement on, from the till's commissioning.",
   "@refusalTillEnforceByCommand": {
@@ -56388,6 +56475,10 @@
   "reportBadgesTitle": "Member badges",
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
+  },
+  "reportBusinessDesignNotPrinted": "The business's own design could not be printed; another one was used.",
+  "@reportBusinessDesignNotPrinted": {
+    "description": "The same notice to someone who may not design: a fact about the business, without a button."
   },
   "reportCoaAccounts": "Suggested accounts",
   "@reportCoaAccounts": {
@@ -57482,6 +57573,14 @@
   "reportMarkupTable": "A table row, one cell per |",
   "@reportMarkupTable": {
     "description": "#966 report guide: reportMarkupTable"
+  },
+  "reportOpenEditor": "Open the report editor",
+  "@reportOpenEditor": {
+    "description": "Button of the notice reportOwnDesignNotPrinted: opens the page where reports are designed (reportEditorTitle)."
+  },
+  "reportOwnDesignNotPrinted": "Your own design could not be printed; another one was used.",
+  "@reportOwnDesignNotPrinted": {
+    "description": "Notice after a document was made, to someone who may design: the business's own report design was refused and another design printed in its place."
   },
   "reportPaymentsPeriodTotal": "Payments this period",
   "@reportPaymentsPeriodTotal": {
@@ -74474,6 +74573,178 @@
     "description": "#4518 supplier contacts: supplierContactsTitle",
     "placeholders": {
       "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteAmount": "Amount taken back, with VAT",
+  "@supplierCreditNoteAmount": {
+    "description": "Field of a line of a credit note that has no quantity."
+  },
+  "supplierCreditNoteAtMost": "At most {most}",
+  "@supplierCreditNoteAtMost": {
+    "description": "Refuses more than what is left of a line of the bill.",
+    "placeholders": {
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteBillOwes": "The bill then owes {amount}",
+  "@supplierCreditNoteBillOwes": {
+    "description": "Under the total of a credit note for an unpaid bill; the amount arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteBillPick": "Which bill does it correct?",
+  "@supplierCreditNoteBillPick": {
+    "description": "Heading over the bills a credit note can name."
+  },
+  "supplierCreditNoteBilled": "On the bill: {what}",
+  "@supplierCreditNoteBilled": {
+    "description": "Quantity and amount the bill charges for a line.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteCorrects": "Corrects bill {reference}",
+  "@supplierCreditNoteCorrects": {
+    "description": "On a credit note: the bill it names; leads to that bill.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteDate": "Date of the credit note",
+  "@supplierCreditNoteDate": {
+    "description": "Field for the date printed on the credit note."
+  },
+  "supplierCreditNoteDateBefore": "This is before the date of the bill, {date}.",
+  "@supplierCreditNoteDateBefore": {
+    "description": "Said under the date of a credit note that is earlier than its bill; it may be saved all the same.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteForBill": "For bill {reference}",
+  "@supplierCreditNoteForBill": {
+    "description": "The bill a credit note corrects.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteHint": "The supplier takes back part of a bill",
+  "@supplierCreditNoteHint": {
+    "description": "Under the entry of a supplier's credit note in Add purchase."
+  },
+  "supplierCreditNoteLines": "What is taken back",
+  "@supplierCreditNoteLines": {
+    "description": "Heading over the lines of a credit note."
+  },
+  "supplierCreditNoteListed": "Credit notes of this bill",
+  "@supplierCreditNoteListed": {
+    "description": "Heading on a bill, above the credit notes that name it."
+  },
+  "supplierCreditNoteNoBills": "No approved bill to correct. A credit note always names the bill it corrects.",
+  "@supplierCreditNoteNoBills": {
+    "description": "Said in the form of a credit note when there is no bill to choose."
+  },
+  "supplierCreditNoteNothing": "Nothing is taken back yet. Enter it on at least one line.",
+  "@supplierCreditNoteNothing": {
+    "description": "Refuses a credit note whose lines are all at zero."
+  },
+  "supplierCreditNoteNothingLeft": "Already credited",
+  "@supplierCreditNoteNothingLeft": {
+    "description": "In place of the field of a line that earlier credit notes took back whole."
+  },
+  "supplierCreditNoteNumber": "Number of the credit note",
+  "@supplierCreditNoteNumber": {
+    "description": "Field for the number printed on the credit note."
+  },
+  "supplierCreditNoteNumberMissing": "Enter the number printed on the credit note",
+  "@supplierCreditNoteNumberMissing": {
+    "description": "Under the empty number field of a credit note."
+  },
+  "supplierCreditNoteOpenBills": "Open and held bills",
+  "@supplierCreditNoteOpenBills": {
+    "description": "Heading over the unpaid bills a credit note can name."
+  },
+  "supplierCreditNoteOpenDraft": "Open the draft credit note",
+  "@supplierCreditNoteOpenDraft": {
+    "description": "Button on an order whose rejected goods a draft credit note already takes back."
+  },
+  "supplierCreditNoteOtherBill": "Choose another bill",
+  "@supplierCreditNoteOtherBill": {
+    "description": "Button beside the chosen bill."
+  },
+  "supplierCreditNotePaidBills": "Paid bills",
+  "@supplierCreditNotePaidBills": {
+    "description": "Heading over the paid bills a credit note can name."
+  },
+  "supplierCreditNoteQuantity": "Quantity taken back",
+  "@supplierCreditNoteQuantity": {
+    "description": "Field of one line of a credit note."
+  },
+  "supplierCreditNoteRecord": "Record the credit note",
+  "@supplierCreditNoteRecord": {
+    "description": "Button on a supplier's bill and on an order whose rejected goods were billed."
+  },
+  "supplierCreditNoteRefused": "The credit note was not saved. Your entries are still here; try again.",
+  "@supplierCreditNoteRefused": {
+    "description": "A credit note was refused by the server; the form stays open."
+  },
+  "supplierCreditNoteSaveApply": "Save and apply",
+  "@supplierCreditNoteSaveApply": {
+    "description": "Button: saves the credit note and sets it against its bill."
+  },
+  "supplierCreditNoteStateApplied": "Applied",
+  "@supplierCreditNoteStateApplied": {
+    "description": "State of a credit note listed on its bill: set against it."
+  },
+  "supplierCreditNoteStateWaiting": "Not applied yet",
+  "@supplierCreditNoteStateWaiting": {
+    "description": "State of a credit note listed on its bill: only a draft."
+  },
+  "supplierCreditNoteStateWithdrawn": "Withdrawn",
+  "@supplierCreditNoteStateWithdrawn": {
+    "description": "State of a credit note listed on its bill: given up."
+  },
+  "supplierCreditNoteSupplierOwes": "The supplier then owes you {amount}",
+  "@supplierCreditNoteSupplierOwes": {
+    "description": "Under the total of a credit note that goes beyond what the bill still owes; the amount arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteTitle": "Credit note of a supplier",
+  "@supplierCreditNoteTitle": {
+    "description": "Title of the form that records a supplier's credit note, and its entry in Add purchase."
+  },
+  "supplierCreditNoteUnreadable": "Enter a number, for example 5",
+  "@supplierCreditNoteUnreadable": {
+    "description": "Refuses a quantity that cannot be read."
+  },
+  "supplierCreditNoteWaits": "It is saved as a draft. Another person who approves expenses has to apply it.",
+  "@supplierCreditNoteWaits": {
+    "description": "As supplierCreditNoteWaitsWho, when nobody can be named."
+  },
+  "supplierCreditNoteWaitsWho": "It is saved as a draft. {who} can apply it.",
+  "@supplierCreditNoteWaitsWho": {
+    "description": "Under the credit note form of a person who may not apply it; who names the people who can.",
+    "placeholders": {
+      "who": {
         "type": "String"
       }
     }

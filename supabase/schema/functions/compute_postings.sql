@@ -418,6 +418,25 @@ begin
       end if;
     end loop;
 
+    -- ── money a supplier paid back for a credit note, and its taking-back ──
+    -- Cost and tax were booked with the note: the money only settles what the supplier owed for it.
+    for pay in
+      select r.amount_cents as amount, pd.id, pd.original_reference, pd.currency, r.received_on as paid_on, bl.reference
+        from public.purchase_supplier_refunds r
+        join public.purchase_supplier_credits c on c.id = r.supplier_credit_id
+        join public.purchase_documents pd on pd.id = c.credit_document_id
+        join public.bank_statement_lines bl on bl.id = r.line_id
+       where r.workspace_id = p_workspace_id and pd.state = 'approved' and r.received_on between p_from and p_to
+       order by r.received_on, r.created_datetime, r.original_refund_id is not null, r.id
+    loop
+      v_postings := array_append(v_postings, (public.posting_entry('bank', 'supplier_refund',
+        pay.paid_on, pay.id, pay.original_reference, pay.currency,
+        public.posting_line(p_issuer_site_id, 'bank', null, pay.paid_on, pay.amount, true)
+        || public.posting_line(p_issuer_site_id, 'suppliers', null, pay.paid_on, pay.amount, false)) -> 0)
+        || jsonb_build_object('value_date', pay.paid_on)
+        || case when pay.reference <> '' then jsonb_build_object('bank_reference', pay.reference) else '{}'::jsonb end);
+    end loop;
+
     -- ── the tax of bought services released as the bill is settled ──────
     -- One entry per settlement day and rate group, in the currency of the
     -- business, with the number of the settlement it follows.
@@ -493,7 +512,7 @@ begin
   for v_entry in select x.p from unnest(v_postings) with ordinality x(p, n) order by x.n loop
     if v_entry.p ->> 'currency' = v_space
        or v_entry.p ->> 'kind' not in ('supplier_bill', 'supplier_credit_note', 'member_receipt',
-                                 'supplier_payment', 'reimbursement') then
+                                 'supplier_payment', 'supplier_refund', 'reimbursement') then
       v_converted := array_append(v_converted, v_entry.p);
       continue;
     end if;

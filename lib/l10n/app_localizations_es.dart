@@ -3756,13 +3756,28 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankNoticeMap => 'Asignar sus movimientos';
 
   @override
+  String bankOutBillDraft(String number, String amount) {
+    return '$number, $amount, todavía es un borrador';
+  }
+
+  @override
   String bankOutBillDue(String day) {
     return 'vence el $day';
   }
 
   @override
+  String bankOutBillHeld(String number, String amount, String reason) {
+    return '$number, $amount, está retenida: $reason';
+  }
+
+  @override
   String bankOutBillLeft(String what, String amount) {
     return '$what · quedan $amount';
+  }
+
+  @override
+  String bankOutBillWaits(String number, String amount) {
+    return '$number, $amount, espera aprobación';
   }
 
   @override
@@ -3828,6 +3843,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String bankOutExpectedPeriod(String what, String month) {
     return '$what de $month';
   }
+
+  @override
+  String get bankOutHoldOther => 'el motivo figura en la factura';
+
+  @override
+  String get bankOutHoldVariance => 'difiere de la mercancía aceptada';
 
   @override
   String get bankOutNone =>
@@ -4417,6 +4438,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankStatementsTitle => 'Extractos bancarios';
 
   @override
+  String bankSupplierRefund(String supplier, String number) {
+    return 'Reembolso de $supplier, nota de crédito $number';
+  }
+
+  @override
+  String get bankSupplierRefundBody =>
+      'Un proveedor debe dinero a la empresa por una nota de crédito. Si usted concilia el movimiento, salda lo que debe el proveedor; no se registra ningún gasto ni IVA.';
+
+  @override
+  String get bankSupplierRefundTitle => '¿Le devuelve dinero un proveedor?';
+
+  @override
+  String get bankSupplierRefundUndo => 'Deshacer el reembolso';
+
+  @override
   String get bankTakeBackBody =>
       'El pago se anula en la cuenta del cliente con una corrección y el movimiento vuelve a estar abierto. El motivo queda registrado.';
 
@@ -4479,6 +4515,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get bankUndoReverseBill =>
       'Anular también el pago de la factura: la factura vuelve a estar abierta';
+
+  @override
+  String get bankUndoSupplierRefundBody =>
+      'El movimiento vuelve a estar abierto y el proveedor vuelve a deber el importe. La anulación queda registrada.';
 
   @override
   String get bankUndoTitle => '¿Deshacer esta conciliación?';
@@ -17897,6 +17937,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get exportSheetNamePurchaseSupplierCredits =>
       'Adeudado por proveedores';
+
+  @override
+  String get exportSheetNamePurchaseSupplierRefunds =>
+      'Reembolsos de proveedores';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Ampliaciones de cuota';
@@ -42424,8 +42468,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se puede guardar este contacto de proveedor: compruebe su nombre, su rol y su correo electrónico, o pida al propietario que recupere un rol retirado.';
 
   @override
+  String get refusalSupplierCreditUsedUp =>
+      'No queda nada de esta nota de crédito: una factura u otro movimiento la ha utilizado entretanto. No se cambió nada.';
+
+  @override
   String get refusalSupplierReferenceTaken =>
       'Este número de factura ya está registrado para este proveedor, aunque esa factura se haya anulado o abonado.';
+
+  @override
+  String get refusalSupplierRefundClosedPeriod =>
+      'Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con la nota de crédito. No se cambió nada; solo el propietario puede reabrir el periodo.';
 
   @override
   String get refusalTillEnforceByCommand =>
@@ -43097,6 +43149,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportBadgesTitle => 'Credenciales de los miembros';
+
+  @override
+  String get reportBusinessDesignNotPrinted =>
+      'El diseño propio de la empresa no se pudo imprimir; se usó otro.';
 
   @override
   String get reportCoaAccounts => 'Cuentas sugeridas';
@@ -43997,6 +44053,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportMarkupTable => 'Una fila de tabla, una celda por |';
+
+  @override
+  String get reportOpenEditor => 'Abrir el editor de informes';
+
+  @override
+  String get reportOwnDesignNotPrinted =>
+      'Su propio diseño no se pudo imprimir; se usó otro.';
 
   @override
   String get reportPaymentsPeriodTotal => 'Pagos del periodo';
@@ -57368,6 +57431,128 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String supplierContactsTitle(String supplier) {
     return 'Contactos de $supplier';
+  }
+
+  @override
+  String get supplierCreditNoteAmount => 'Importe devuelto, con IVA';
+
+  @override
+  String supplierCreditNoteAtMost(String most) {
+    return 'Como máximo $most';
+  }
+
+  @override
+  String supplierCreditNoteBillOwes(String amount) {
+    return 'Quedarán $amount por pagar de la factura';
+  }
+
+  @override
+  String get supplierCreditNoteBillPick => '¿Qué factura corrige?';
+
+  @override
+  String supplierCreditNoteBilled(String what) {
+    return 'En la factura: $what';
+  }
+
+  @override
+  String supplierCreditNoteCorrects(String reference) {
+    return 'Corrige la factura $reference';
+  }
+
+  @override
+  String get supplierCreditNoteDate => 'Fecha del abono';
+
+  @override
+  String supplierCreditNoteDateBefore(String date) {
+    return 'Es anterior a la fecha de la factura, $date.';
+  }
+
+  @override
+  String supplierCreditNoteForBill(String reference) {
+    return 'Para la factura $reference';
+  }
+
+  @override
+  String get supplierCreditNoteHint =>
+      'El proveedor anula parte de una factura';
+
+  @override
+  String get supplierCreditNoteLines => 'Lo que se devuelve';
+
+  @override
+  String get supplierCreditNoteListed => 'Abonos de esta factura';
+
+  @override
+  String get supplierCreditNoteNoBills =>
+      'No hay ninguna factura aprobada que corregir. Un abono siempre nombra la factura que corrige.';
+
+  @override
+  String get supplierCreditNoteNothing =>
+      'Todavía no se devuelve nada. Indíquelo al menos en una línea.';
+
+  @override
+  String get supplierCreditNoteNothingLeft => 'Ya abonado';
+
+  @override
+  String get supplierCreditNoteNumber => 'Número del abono';
+
+  @override
+  String get supplierCreditNoteNumberMissing =>
+      'Introduzca el número impreso en el abono';
+
+  @override
+  String get supplierCreditNoteOpenBills => 'Facturas abiertas y retenidas';
+
+  @override
+  String get supplierCreditNoteOpenDraft => 'Abrir el borrador del abono';
+
+  @override
+  String get supplierCreditNoteOtherBill => 'Elegir otra factura';
+
+  @override
+  String get supplierCreditNotePaidBills => 'Facturas pagadas';
+
+  @override
+  String get supplierCreditNoteQuantity => 'Cantidad devuelta';
+
+  @override
+  String get supplierCreditNoteRecord => 'Registrar el abono';
+
+  @override
+  String get supplierCreditNoteRefused =>
+      'El abono no se guardó. Sus datos siguen aquí; inténtelo de nuevo.';
+
+  @override
+  String get supplierCreditNoteSaveApply => 'Guardar y aplicar';
+
+  @override
+  String get supplierCreditNoteStateApplied => 'Aplicado';
+
+  @override
+  String get supplierCreditNoteStateWaiting => 'Aún no aplicado';
+
+  @override
+  String get supplierCreditNoteStateWithdrawn => 'Retirado';
+
+  @override
+  String supplierCreditNoteSupplierOwes(String amount) {
+    return 'El proveedor le deberá $amount';
+  }
+
+  @override
+  String get supplierCreditNoteTitle => 'Abono de un proveedor';
+
+  @override
+  String get supplierCreditNoteUnreadable =>
+      'Introduzca un número, por ejemplo 5';
+
+  @override
+  String get supplierCreditNoteWaits =>
+      'Se guarda como borrador. Otra persona que apruebe gastos debe aplicarlo.';
+
+  @override
+  String supplierCreditNoteWaitsWho(String who) {
+    return 'Se guarda como borrador. Puede aplicarlo: $who.';
   }
 
   @override

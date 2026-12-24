@@ -27,6 +27,7 @@ class PurchaseClaimsSection extends ConsumerWidget {
     required this.claims,
     required this.canPay,
     this.canRelease = false,
+    this.onCredit,
     super.key,
   });
 
@@ -36,6 +37,9 @@ class PurchaseClaimsSection extends ConsumerWidget {
 
   /// The signed-in person holds approveExpenses; the server decides again.
   final bool canRelease;
+
+  /// Records the credit note of a held bill; null for whoever may record none.
+  final VoidCallback? onCredit;
 
   Future<void> _release(BuildContext context, WidgetRef ref, PurchaseObligation claim) async {
     final done = await showReleaseDialog(context, workspaceId, claim);
@@ -92,6 +96,16 @@ class PurchaseClaimsSection extends ConsumerWidget {
             onPressed: () => _release(context, ref, o),
             icon: const Icon(Icons.lock_open_outlined),
             label: Text(ownActionLabel(l10n, l10n.purchasesReleaseAction, o.own?.rule)),
+          ),
+        ),
+      if (onCredit case final record? when o.releasable && o.creditorKind == CreditorKind.supplier)
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton.icon(
+            key: ValueKey('purchase-claim-credit-${o.id}'),
+            onPressed: record,
+            icon: const Icon(Icons.assignment_return_outlined),
+            label: Text(l10n.supplierCreditNoteRecord),
           ),
         ),
     ];

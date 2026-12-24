@@ -3767,13 +3767,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankNoticeMap => 'Bewegungen zuordnen';
 
   @override
+  String bankOutBillDraft(String number, String amount) {
+    return '$number, $amount, ist noch ein Entwurf';
+  }
+
+  @override
   String bankOutBillDue(String day) {
     return 'fällig am $day';
   }
 
   @override
+  String bankOutBillHeld(String number, String amount, String reason) {
+    return '$number, $amount, ist angehalten: $reason';
+  }
+
+  @override
   String bankOutBillLeft(String what, String amount) {
     return '$what · $amount offen';
+  }
+
+  @override
+  String bankOutBillWaits(String number, String amount) {
+    return '$number, $amount, wartet auf Genehmigung';
   }
 
   @override
@@ -3839,6 +3854,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String bankOutExpectedPeriod(String what, String month) {
     return '$what für $month';
   }
+
+  @override
+  String get bankOutHoldOther => 'der Grund steht auf der Rechnung';
+
+  @override
+  String get bankOutHoldVariance => 'sie weicht von der angenommenen Ware ab';
 
   @override
   String get bankOutNone =>
@@ -4431,6 +4452,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankStatementsTitle => 'Kontoauszüge';
 
   @override
+  String bankSupplierRefund(String supplier, String number) {
+    return 'Erstattung von $supplier, Gutschrift $number';
+  }
+
+  @override
+  String get bankSupplierRefundBody =>
+      'Ein Lieferant schuldet dem Unternehmen Geld aus einer Gutschrift. Ordnen Sie die Bewegung zu, gleicht sie aus, was der Lieferant schuldet; Kosten und Umsatzsteuer werden nicht gebucht.';
+
+  @override
+  String get bankSupplierRefundTitle => 'Zahlt ein Lieferant Geld zurück?';
+
+  @override
+  String get bankSupplierRefundUndo => 'Erstattung rückgängig machen';
+
+  @override
   String get bankTakeBackBody =>
       'Die Zahlung wird auf dem Konto des Kunden durch eine Korrektur aufgehoben und die Bewegung ist wieder offen. Der Grund bleibt festgehalten.';
 
@@ -4493,6 +4529,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bankUndoReverseBill =>
       'Auch die Zahlung der Rechnung aufheben: Die Rechnung ist wieder offen';
+
+  @override
+  String get bankUndoSupplierRefundBody =>
+      'Die Bewegung ist wieder offen, und der Lieferant schuldet den Betrag wieder. Das Rückgängigmachen bleibt festgehalten.';
 
   @override
   String get bankUndoTitle => 'Diesen Abgleich rückgängig machen?';
@@ -17970,6 +18010,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get exportSheetNamePurchaseSupplierCredits =>
       'Von Lieferanten geschuldet';
+
+  @override
+  String get exportSheetNamePurchaseSupplierRefunds =>
+      'Rückzahlungen von Lieferanten';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Kontingenterweiterungen';
@@ -42570,8 +42614,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Lieferantenkontakt kann nicht gespeichert werden: Prüfen Sie Name, Rolle und E-Mail, oder bitten Sie den Inhaber, eine stillgelegte Rolle wieder zu aktivieren.';
 
   @override
+  String get refusalSupplierCreditUsedUp =>
+      'Von dieser Gutschrift ist nichts mehr übrig: Eine Rechnung oder eine andere Bewegung hat sie inzwischen aufgebraucht. Nichts wurde geändert.';
+
+  @override
   String get refusalSupplierReferenceTaken =>
       'Diese Rechnungsnummer ist für diesen Lieferanten bereits erfasst, auch wenn jene Rechnung storniert oder gutgeschrieben wurde.';
+
+  @override
+  String get refusalSupplierRefundClosedPeriod =>
+      'Diese Bewegung liegt in einem abgeschlossenen Buchungszeitraum und kann der Gutschrift nicht zugeordnet werden. Nichts wurde geändert; nur der Inhaber kann den Zeitraum wieder öffnen.';
 
   @override
   String get refusalTillEnforceByCommand =>
@@ -43248,6 +43300,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportBadgesTitle => 'Mitglieder-Badges';
+
+  @override
+  String get reportBusinessDesignNotPrinted =>
+      'Das eigene Layout des Unternehmens konnte nicht gedruckt werden; ein anderes wurde verwendet.';
 
   @override
   String get reportCoaAccounts => 'Vorgeschlagene Konten';
@@ -44152,6 +44208,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportMarkupTable => 'Eine Tabellenzeile, eine Zelle je |';
+
+  @override
+  String get reportOpenEditor => 'Berichtseditor öffnen';
+
+  @override
+  String get reportOwnDesignNotPrinted =>
+      'Ihr eigenes Layout konnte nicht gedruckt werden; ein anderes wurde verwendet.';
 
   @override
   String get reportPaymentsPeriodTotal => 'Zahlungen im Zeitraum';
@@ -57549,6 +57612,128 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String supplierContactsTitle(String supplier) {
     return 'Kontakte von $supplier';
+  }
+
+  @override
+  String get supplierCreditNoteAmount => 'Zurückgenommener Betrag mit MwSt.';
+
+  @override
+  String supplierCreditNoteAtMost(String most) {
+    return 'Höchstens $most';
+  }
+
+  @override
+  String supplierCreditNoteBillOwes(String amount) {
+    return 'Die Rechnung ist danach noch mit $amount offen';
+  }
+
+  @override
+  String get supplierCreditNoteBillPick => 'Welche Rechnung berichtigt sie?';
+
+  @override
+  String supplierCreditNoteBilled(String what) {
+    return 'Auf der Rechnung: $what';
+  }
+
+  @override
+  String supplierCreditNoteCorrects(String reference) {
+    return 'Korrigiert die Rechnung $reference';
+  }
+
+  @override
+  String get supplierCreditNoteDate => 'Datum der Gutschrift';
+
+  @override
+  String supplierCreditNoteDateBefore(String date) {
+    return 'Das ist vor dem Datum der Rechnung, $date.';
+  }
+
+  @override
+  String supplierCreditNoteForBill(String reference) {
+    return 'Zur Rechnung $reference';
+  }
+
+  @override
+  String get supplierCreditNoteHint =>
+      'Der Lieferant nimmt einen Teil einer Rechnung zurück';
+
+  @override
+  String get supplierCreditNoteLines => 'Was zurückgenommen wird';
+
+  @override
+  String get supplierCreditNoteListed => 'Gutschriften zu dieser Rechnung';
+
+  @override
+  String get supplierCreditNoteNoBills =>
+      'Keine freigegebene Rechnung zum Berichtigen. Eine Gutschrift nennt immer die Rechnung, die sie berichtigt.';
+
+  @override
+  String get supplierCreditNoteNothing =>
+      'Noch nichts wird zurückgenommen. Geben Sie es in mindestens einer Zeile ein.';
+
+  @override
+  String get supplierCreditNoteNothingLeft => 'Bereits gutgeschrieben';
+
+  @override
+  String get supplierCreditNoteNumber => 'Nummer der Gutschrift';
+
+  @override
+  String get supplierCreditNoteNumberMissing =>
+      'Geben Sie die Nummer ein, die auf der Gutschrift steht';
+
+  @override
+  String get supplierCreditNoteOpenBills => 'Offene und angehaltene Rechnungen';
+
+  @override
+  String get supplierCreditNoteOpenDraft => 'Entwurf der Gutschrift öffnen';
+
+  @override
+  String get supplierCreditNoteOtherBill => 'Andere Rechnung wählen';
+
+  @override
+  String get supplierCreditNotePaidBills => 'Bezahlte Rechnungen';
+
+  @override
+  String get supplierCreditNoteQuantity => 'Zurückgenommene Menge';
+
+  @override
+  String get supplierCreditNoteRecord => 'Gutschrift erfassen';
+
+  @override
+  String get supplierCreditNoteRefused =>
+      'Die Gutschrift wurde nicht gespeichert. Ihre Eingaben sind noch da; versuchen Sie es erneut.';
+
+  @override
+  String get supplierCreditNoteSaveApply => 'Speichern und anwenden';
+
+  @override
+  String get supplierCreditNoteStateApplied => 'Angewendet';
+
+  @override
+  String get supplierCreditNoteStateWaiting => 'Noch nicht angewendet';
+
+  @override
+  String get supplierCreditNoteStateWithdrawn => 'Zurückgezogen';
+
+  @override
+  String supplierCreditNoteSupplierOwes(String amount) {
+    return 'Der Lieferant schuldet Ihnen danach $amount';
+  }
+
+  @override
+  String get supplierCreditNoteTitle => 'Gutschrift eines Lieferanten';
+
+  @override
+  String get supplierCreditNoteUnreadable =>
+      'Geben Sie eine Zahl ein, zum Beispiel 5';
+
+  @override
+  String get supplierCreditNoteWaits =>
+      'Sie wird als Entwurf gespeichert. Eine andere Person, die Ausgaben genehmigt, muss sie anwenden.';
+
+  @override
+  String supplierCreditNoteWaitsWho(String who) {
+    return 'Sie wird als Entwurf gespeichert. Anwenden kann sie: $who.';
   }
 
   @override

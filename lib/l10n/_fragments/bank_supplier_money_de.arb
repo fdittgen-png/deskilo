@@ -1,0 +1,15 @@
+{
+  "@@locale": "de",
+  "bankSupplierRefund": "Erstattung von {supplier}, Gutschrift {number}",
+  "bankSupplierRefundTitle": "Zahlt ein Lieferant Geld zurück?",
+  "bankSupplierRefundBody": "Ein Lieferant schuldet dem Unternehmen Geld aus einer Gutschrift. Ordnen Sie die Bewegung zu, gleicht sie aus, was der Lieferant schuldet; Kosten und Umsatzsteuer werden nicht gebucht.",
+  "bankSupplierRefundUndo": "Erstattung rückgängig machen",
+  "bankUndoSupplierRefundBody": "Die Bewegung ist wieder offen, und der Lieferant schuldet den Betrag wieder. Das Rückgängigmachen bleibt festgehalten.",
+  "bankOutBillHeld": "{number}, {amount}, ist angehalten: {reason}",
+  "bankOutBillWaits": "{number}, {amount}, wartet auf Genehmigung",
+  "bankOutBillDraft": "{number}, {amount}, ist noch ein Entwurf",
+  "bankOutHoldVariance": "sie weicht von der angenommenen Ware ab",
+  "bankOutHoldOther": "der Grund steht auf der Rechnung",
+  "refusalSupplierCreditUsedUp": "Von dieser Gutschrift ist nichts mehr übrig: Eine Rechnung oder eine andere Bewegung hat sie inzwischen aufgebraucht. Nichts wurde geändert.",
+  "refusalSupplierRefundClosedPeriod": "Diese Bewegung liegt in einem abgeschlossenen Buchungszeitraum und kann der Gutschrift nicht zugeordnet werden. Nichts wurde geändert; nur der Inhaber kann den Zeitraum wieder öffnen."
+}

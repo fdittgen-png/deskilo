@@ -283,7 +283,7 @@ mixin DemoBankLinePairs on DemoBankLineCloses {
   /// Open and carrying nothing, or set aside alone as a transfer between own accounts.
   bool _alone(StoredBankLine l) =>
       l.pairedLine == null &&
-      ((l.status == BankLineStatus.open && l.payments.isEmpty) ||
+      ((l.status == BankLineStatus.open && l.payments.isEmpty && l.supplierMoney.refunds.isEmpty) ||
           (l.status == BankLineStatus.setAside &&
               l.setAside?.kind == BankSetAsideKind.ownTransfer));
 

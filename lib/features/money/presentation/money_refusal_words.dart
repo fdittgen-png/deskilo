@@ -6,12 +6,29 @@
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/bank/supplier_refund_refusal_from_json.dart';
 import '../domain/purchase_match.dart';
 import '../domain/purchase_refusal_from_json.dart';
 import 'own_decision_words.dart';
 
-/// Registers the bank's and the accounting connection's words.
-void registerMoneyRefusals() => FeatureRefusals.register(_moneyWords);
+/// Registers the bank's and the accounting connection's words; those of a supplier's refund come first, as they say more
+/// of a code the bank's other decisions share.
+void registerMoneyRefusals() {
+  FeatureRefusals.register(_supplierRefundWords);
+  FeatureRefusals.register(_moneyWords);
+}
+
+/// What stopped a supplier's refund on a bank movement; null for every other refusal of the same codes.
+String? _supplierRefundWords(AppLocalizations l10n, String code, String? details) => switch (code) {
+  DkCode.dkb02 || DkCode.dkb08 => switch (supplierRefundRefusalFromJson(details)) {
+    SupplierRefundRefusal.nothingLeft => l10n.refusalSupplierCreditUsedUp,
+    SupplierRefundRefusal.reasonMissing => l10n.bankUnmatchReasonRequired,
+    // the refund has the day of the bank: no other day can be chosen for it
+    SupplierRefundRefusal.closedPeriod => l10n.refusalSupplierRefundClosedPeriod,
+    null => null,
+  },
+  _ => null,
+};
 
 String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
     switch (code) {

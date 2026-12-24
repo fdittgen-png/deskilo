@@ -2798,6 +2798,7 @@ Ha comprato qualcosa per lo spazio, o un fornitore ha mandato una fattura, e vuo
    - **Ho pagato io**: si apre il modulo della spesa. Una volta approvata, lo spazio Le deve l'importo.
    - **Non ancora pagato**: una fattura fornitore che lo spazio deve ancora pagare.
    - **Lo spazio ha già pagato**: registri la fattura. Una volta approvata, registri il suo pagamento da **Da pagare**.
+   - **Nota di credito di un fornitore**: il fornitore storna una parte di una fattura. Veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 4. Compili il modulo che si apre e lo salvi.
 
 **Da sapere**
@@ -2831,6 +2832,7 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 - Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
 - Su un lato di prova che non è mai stato reale, il proprietario approva e paga da solo la propria fattura, anche se un'altra persona potrebbe farlo. La pagina dice chi deciderebbe sul lato reale: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
+- Una fattura che addebita più della merce accettata è **In sospeso** una volta approvata. Quando il fornitore la corregge, tocchi **Registra la nota di credito** nella sua pagina: veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 - Ogni documento mostra separatamente la sua approvazione, il suo saldo (**Non pagato**, **Saldato in parte**, **Saldato**, **Nulla di dovuto**) e il suo stato contabile.
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
 
@@ -2912,8 +2914,32 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 - La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.
 - Una bozza non ha ancora un numero. Indica il giorno in cui è stata iniziata, le righe e il totale, per distinguere due bozze.
 - Quando della merce è stata accettata e nessuna fattura nomina l’ordine, **Registrare la fattura del fornitore** apre la fattura con il fornitore e l’ordine scelti.
+- Il fornitore ha fatturato merce rifiutata? Una volta approvata quella fattura, l’ordine mostra **Registra la nota di credito**: veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 
 **Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills)
+
+### Registrare la nota di credito di un fornitore
+
+**Destinatari:** Amministratore · Proprietario
+
+Un fornitore storna una parte di una fattura, per esempio per merce che Lei ha rifiutato, e Lei vuole che il dovuto sia di nuovo giusto.
+
+**Passaggi**
+
+1. Cominci da dove si trova. Nella pagina di una fattura bloccata, o dell'ordine la cui merce rifiutata è stata fatturata, tocchi **Registra la nota di credito**. Per ogni altra fattura approvata, tocchi **Aggiungi acquisto / spesa** in **Acquisti**, scelga **Nota di credito di un fornitore**, poi il **Fornitore** e la fattura sotto **Quale fattura corregge?**.
+2. Inserisca il **Numero della nota di credito** e controlli la **Data della nota di credito**: entrambi sono sul documento.
+3. Confronti **Che cosa viene stornato** con il documento. La merce fatturata ma non accettata è già compilata; ogni altra riga parte da niente. Corregga la **Quantità stornata** oppure, su una riga senza quantità, l'**Importo stornato, IVA inclusa**.
+4. Legga l'ultima riga. Dice quanto resterà da pagare sulla fattura, o quanto il fornitore Le dovrà.
+5. Tocchi **Salva e applica**. La nota di credito conta subito e si apre la sua pagina. Per applicarla più tardi, tocchi **Salva bozza**.
+
+**Da sapere**
+
+- **Non può applicarla Lei?** Allora c'è solo **Salva bozza**, e il modulo dice chi può applicarla. Quella persona apre la bozza in **Acquisti** e tocca **Applica alla sua fattura**. Registrarla richiede **Registrare le fatture dei fornitori**, applicarla richiede **Approvare le spese**.
+- **Una fattura bloccata** si sblocca da sola appena ciò che addebita ancora corrisponde alla merce accettata.
+- **Una fattura pagata** resta pagata: il fornitore Le deve ciò che la nota di credito storna. Quando arriva il denaro, scelga la nota di credito su quel movimento: veda [Assegnare i movimenti bancari](help:user.money.bank.lines).
+- **La fattura e le sue note di credito si nominano a vicenda.** La fattura le elenca sotto **Note di credito di questa fattura**, ciascuna come **Applicata**, **Non ancora applicata** o **Ritirata**; la nota di credito nomina la fattura che corregge. Ne tocchi una per aprirla. Finché una bozza storna già tutta la merce rifiutata, l'ordine mostra invece **Apri la bozza della nota di credito**.
+
+**Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills) · [Registrare una consegna](help:user.money.purchases.delivery)
 
 ### La categoria di una fattura fornitore
 
@@ -2948,14 +2974,14 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 2. Legga **Dovuto ai fornitori** per le fatture approvate e **Dovuto ai soci** per i rimborsi delle ricevute approvate.
 3. Tocchi **Registra pagamento** su una riga. Inserisca l'**Importo pagato**, la data (**Pagato il**), il **Metodo** e, se vuole, un **Riferimento (facoltativo)**.
 4. Per un socio che deve anche denaro allo spazio, tocchi invece **Compensa con una fattura**. Scelga la **Fattura**: il credito salda quella fattura aperta invece di essere pagato.
-5. Per applicare una nota di credito del fornitore, tocchi **Applica alla sua fattura** sulla nota di credito.
+5. Per applicare una nota di credito del fornitore, tocchi **Applica alla sua fattura** sulla nota di credito. Per inserirne una, veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 
 **Da sapere**
 
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
 - Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
-- Una nota di credito si applica a una fattura approvata dello stesso fornitore che deve ancora almeno quell'importo. La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
+- Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche bloccata o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore. La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
 - Nelle impostazioni dello spazio, **Pagamenti registrati da una seconda persona a partire da (unità monetarie)** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
 - Registrare un pagamento richiede **Registrare i pagamenti ai soci**; una compensazione richiede **Emettere fatture e riconciliare pagamenti**.
 
@@ -3120,6 +3146,8 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 10. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate il pulsante che indica l'importo. Una nota di credito rimborsata in più parti compare una volta per ogni parte: ogni movimento rimborsa una parte, e DesKilo mostra quanto resta da rimborsare.
 11. Un giroconto tra i vostri conti: toccate il movimento che ha lasciato un conto. **Un giroconto tra i Suoi conti?** propone i movimenti degli altri conti dello stesso importo entro i giorni della finestra di abbinamento, prima i bonifici della banca, il primo scelto. Toccate **Abbinarli**, oppure **Decidere diversamente** per passare alle altre scelte.
 12. Denaro tornato: toccate il movimento in entrata. **Un pagamento tornato?** propone i pagamenti usciti dallo stesso conto dello stesso importo, il giorno più vicino per primo, e viene per primo quando l'etichetta della banca indica un addebito diretto respinto. Compilate **Perché è tornato** e toccate **Conferma il ritorno**, oppure **Decidere diversamente** per passare alle altre scelte.
+13. Denaro in entrata che un fornitore Le restituisce: tocchi il movimento. **Un fornitore Le restituisce denaro?** elenca quanto i Suoi fornitori devono ancora per le loro note di credito, prima quelle di chi paga, ognuna con il suo importo: *Rimborso di Fibre Nord, nota di credito GS-7*. Tocchi quella rimborsata e il movimento è abbinato, oppure **Decidere diversamente** per passare alle altre scelte. In una finestra larga le stesse note di credito stanno accanto al movimento, sopra le fatture.
+14. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](app:/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
 
 **Da sapere**
 
@@ -3141,6 +3169,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 - Una fattura o un rimborso il cui numero si trova nel testo della banca è già scelto quando apri il movimento: controlla l'importo prima di confermare. Se corrisponde solo l'importo, è indicato come **Proposto** e scegli tu.
 - Anche il movimento di un rimborso non registra nulla di nuovo: il rimborso è già registrato sulla nota di credito, e il rimborso stesso, o una sua parte, deve essere confermato per quell'importo. L'annullamento riapre il movimento con un motivo; il rimborso resta.
 - Pagare una fattura o annullare quel pagamento richiede **Registrare i pagamenti ai soci**; abbinare denaro in entrata o registrare il pagamento di un cliente richiede **Emettere fatture e riconciliare pagamenti**.
+- Il rimborso di un fornitore prende il minore dei due importi: quanto resta del movimento o quanto resta della nota di credito. Un movimento più grande resta aperto con il resto, per un'altra nota di credito dello stesso fornitore. Non viene registrato alcun costo né IVA: lo ha già fatto la nota di credito. Per tornare indietro, tocchi il movimento, poi **Annulla il rimborso** se una parte è ancora aperta, e dica perché: il fornitore deve di nuovo l'importo. In un periodo contabile chiuso non è possibile né l'una né l'altra cosa. Entrambe richiedono **Registrare i pagamenti ai soci**.
 
 ### Catalogo di abbonamenti e carnet
 
@@ -11053,7 +11082,7 @@ Un documento è una pagina composta da **bande**. L'*intestazione* porta la Sua 
 | Libreria di immagini | Un logo, un timbro o una firma riutilizzati in più progetti | Ha un logo |
 | Scambio di modelli | Un progetto scritto in un file e riletto | Una persona o uno strumento esterno all'app lo modifica |
 
-Due fatti Le evitano sorprese. Lo standard della lettera stampa il destinatario nella finestra a destra per uno spazio francese e a sinistra per uno tedesco, salvo Sua diversa impostazione. E un progetto che non riesce a essere generato non blocca mai un documento: subentra il layout incorporato.
+Due fatti Le evitano sorprese. Lo standard della lettera stampa il destinatario nella finestra a destra per uno spazio francese e a sinistra per uno tedesco, salvo Sua diversa impostazione. E un progetto che non riesce a essere generato non blocca mai un documento: subentra il layout incorporato. Se era il Suo layout, l'app glielo dice; il registro della schermata [Sviluppatore](app:/developer) indica il motivo e il punto del layout.
 
 > **Attenzione** Le parole di un progetto non sono una consulenza legale. L'aspetto e la traduzione da soli non stabiliscono la conformità legale né soddisfano un obbligo di fatturazione elettronica. Ciò che una fattura deve dire si decide in [La Sua identità legale](help:user.money.legal.identity) e lo conferma il Suo commercialista.
 

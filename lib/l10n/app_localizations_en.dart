@@ -3719,13 +3719,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankNoticeMap => 'Map its movements';
 
   @override
+  String bankOutBillDraft(String number, String amount) {
+    return '$number, $amount, is still a draft';
+  }
+
+  @override
   String bankOutBillDue(String day) {
     return 'due $day';
   }
 
   @override
+  String bankOutBillHeld(String number, String amount, String reason) {
+    return '$number, $amount, is on hold: $reason';
+  }
+
+  @override
   String bankOutBillLeft(String what, String amount) {
     return '$what · $amount left';
+  }
+
+  @override
+  String bankOutBillWaits(String number, String amount) {
+    return '$number, $amount, waits for approval';
   }
 
   @override
@@ -3791,6 +3806,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String bankOutExpectedPeriod(String what, String month) {
     return '$what of $month';
   }
+
+  @override
+  String get bankOutHoldOther => 'the reason is on the bill';
+
+  @override
+  String get bankOutHoldVariance => 'it differs from the goods accepted';
 
   @override
   String get bankOutNone => 'No payment of this amount is recorded as made.';
@@ -4378,6 +4399,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankStatementsTitle => 'Bank statements';
 
   @override
+  String bankSupplierRefund(String supplier, String number) {
+    return 'Refund of $supplier, credit note $number';
+  }
+
+  @override
+  String get bankSupplierRefundBody =>
+      'A supplier owes the business money from a credit note. Matched, the movement settles what the supplier owes; it books no cost and no VAT.';
+
+  @override
+  String get bankSupplierRefundTitle => 'Money a supplier pays back?';
+
+  @override
+  String get bankSupplierRefundUndo => 'Undo the refund';
+
+  @override
   String get bankTakeBackBody =>
       'The payment is reversed on the customer\'s account by a correction and the movement is open again. Why it was taken back stays on record.';
 
@@ -4439,6 +4475,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bankUndoReverseBill =>
       'Also reverse the payment of the bill: the bill is open again';
+
+  @override
+  String get bankUndoSupplierRefundBody =>
+      'The movement is open again and the supplier owes the amount again. The undoing stays on record.';
 
   @override
   String get bankUndoTitle => 'Undo this reconciliation?';
@@ -17774,6 +17814,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetNamePurchaseSupplierCredits => 'Owed by suppliers';
+
+  @override
+  String get exportSheetNamePurchaseSupplierRefunds => 'Refunds from suppliers';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Quota extensions';
@@ -42142,8 +42185,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.';
 
   @override
+  String get refusalSupplierCreditUsedUp =>
+      'Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.';
+
+  @override
   String get refusalSupplierReferenceTaken =>
       'This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.';
+
+  @override
+  String get refusalSupplierRefundClosedPeriod =>
+      'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.';
 
   @override
   String get refusalTillEnforceByCommand =>
@@ -42812,6 +42863,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportBadgesTitle => 'Member badges';
+
+  @override
+  String get reportBusinessDesignNotPrinted =>
+      'The business\'s own design could not be printed; another one was used.';
 
   @override
   String get reportCoaAccounts => 'Suggested accounts';
@@ -43702,6 +43757,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportMarkupTable => 'A table row, one cell per |';
+
+  @override
+  String get reportOpenEditor => 'Open the report editor';
+
+  @override
+  String get reportOwnDesignNotPrinted =>
+      'Your own design could not be printed; another one was used.';
 
   @override
   String get reportPaymentsPeriodTotal => 'Payments this period';
@@ -56942,6 +57004,126 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String supplierContactsTitle(String supplier) {
     return 'Contacts of $supplier';
+  }
+
+  @override
+  String get supplierCreditNoteAmount => 'Amount taken back, with VAT';
+
+  @override
+  String supplierCreditNoteAtMost(String most) {
+    return 'At most $most';
+  }
+
+  @override
+  String supplierCreditNoteBillOwes(String amount) {
+    return 'The bill then owes $amount';
+  }
+
+  @override
+  String get supplierCreditNoteBillPick => 'Which bill does it correct?';
+
+  @override
+  String supplierCreditNoteBilled(String what) {
+    return 'On the bill: $what';
+  }
+
+  @override
+  String supplierCreditNoteCorrects(String reference) {
+    return 'Corrects bill $reference';
+  }
+
+  @override
+  String get supplierCreditNoteDate => 'Date of the credit note';
+
+  @override
+  String supplierCreditNoteDateBefore(String date) {
+    return 'This is before the date of the bill, $date.';
+  }
+
+  @override
+  String supplierCreditNoteForBill(String reference) {
+    return 'For bill $reference';
+  }
+
+  @override
+  String get supplierCreditNoteHint => 'The supplier takes back part of a bill';
+
+  @override
+  String get supplierCreditNoteLines => 'What is taken back';
+
+  @override
+  String get supplierCreditNoteListed => 'Credit notes of this bill';
+
+  @override
+  String get supplierCreditNoteNoBills =>
+      'No approved bill to correct. A credit note always names the bill it corrects.';
+
+  @override
+  String get supplierCreditNoteNothing =>
+      'Nothing is taken back yet. Enter it on at least one line.';
+
+  @override
+  String get supplierCreditNoteNothingLeft => 'Already credited';
+
+  @override
+  String get supplierCreditNoteNumber => 'Number of the credit note';
+
+  @override
+  String get supplierCreditNoteNumberMissing =>
+      'Enter the number printed on the credit note';
+
+  @override
+  String get supplierCreditNoteOpenBills => 'Open and held bills';
+
+  @override
+  String get supplierCreditNoteOpenDraft => 'Open the draft credit note';
+
+  @override
+  String get supplierCreditNoteOtherBill => 'Choose another bill';
+
+  @override
+  String get supplierCreditNotePaidBills => 'Paid bills';
+
+  @override
+  String get supplierCreditNoteQuantity => 'Quantity taken back';
+
+  @override
+  String get supplierCreditNoteRecord => 'Record the credit note';
+
+  @override
+  String get supplierCreditNoteRefused =>
+      'The credit note was not saved. Your entries are still here; try again.';
+
+  @override
+  String get supplierCreditNoteSaveApply => 'Save and apply';
+
+  @override
+  String get supplierCreditNoteStateApplied => 'Applied';
+
+  @override
+  String get supplierCreditNoteStateWaiting => 'Not applied yet';
+
+  @override
+  String get supplierCreditNoteStateWithdrawn => 'Withdrawn';
+
+  @override
+  String supplierCreditNoteSupplierOwes(String amount) {
+    return 'The supplier then owes you $amount';
+  }
+
+  @override
+  String get supplierCreditNoteTitle => 'Credit note of a supplier';
+
+  @override
+  String get supplierCreditNoteUnreadable => 'Enter a number, for example 5';
+
+  @override
+  String get supplierCreditNoteWaits =>
+      'It is saved as a draft. Another person who approves expenses has to apply it.';
+
+  @override
+  String supplierCreditNoteWaitsWho(String who) {
+    return 'It is saved as a draft. $who can apply it.';
   }
 
   @override

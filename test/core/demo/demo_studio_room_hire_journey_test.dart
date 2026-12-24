@@ -118,7 +118,7 @@ void main() {
       testWidgets('Emil finds price and invoice on his page, and reads a price before he reserves again', (tester) async {
         _size(tester, size);
         final studio = FakeWorkspaceRepository(workspaces: [demoStudioSpace()]);
-        seedStudioPeople(studio);
+        seedStudioPeople(studio, kTestNow);
         studio
           ..serverDefaultWorkspaceId = demoStudioSpaceId
           ..myMember = studio.otherMembers.singleWhere((m) => m.id == demoStudioEmilMemberId);

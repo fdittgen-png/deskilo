@@ -189,6 +189,21 @@ void main() {
       );
     });
 
+    test('money in that carries a refund of a supplier brings back no payment', () async {
+      final debit = await lineAt(4);
+      final credit = await lineAt(5);
+      bank.changeLine(credit.id, (l) => l.copyWith(supplierMoney: const BankSupplierMoney(
+        refunds: [SupplierRefund(creditId: 'c1', supplier: 'Fibre Nord', reference: 'GS-7', amountCents: 1000)],
+        leftCents: 3500,
+      )));
+      await expectLater(
+        bank.returnLine(debit.id, returnLineId: credit.id, reason: 'came back', requestId: 'x1'),
+        _refused(DkCode.dkb01),
+      );
+      expect((await lineAt(5)).returnCandidates, isEmpty, reason: 'no payment is offered for it either');
+      expect((await lineAt(4)).status, BankLineStatus.open);
+    });
+
     test('a debit that reconciles nothing is paired alone; reopening either side frees both', () async {
       final commands = BankImportCommands(bank);
       final credit = await lineAt(5);

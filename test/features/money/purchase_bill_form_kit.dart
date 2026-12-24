@@ -7,8 +7,7 @@ import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/time/clock.dart';
-import 'package:deskilo/features/money/domain/document_exchange_rate.dart';
-import 'package:deskilo/features/money/domain/purchase_draft.dart';
+import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_dialogs.dart';
@@ -136,7 +135,7 @@ const billRates = [
 Future<void> pumpBill(
   WidgetTester tester,
   Widget body, {
-  required BillPurchases purchases,
+  required PurchaseRepository purchases,
   BillOrders? orders,
   Size size = const Size(1440, 900),
   double scale = 1,
@@ -176,7 +175,7 @@ Future<void> pumpBill(
 /// Opens the form of a new bill over [purchases], from [open] where that is given.
 Future<void> openNewBill(
   WidgetTester tester, {
-  required BillPurchases purchases,
+  required PurchaseRepository purchases,
   BillOrders? orders,
   Size size = const Size(1440, 900),
   Set<String> features = const {purchaseOrdersKey},

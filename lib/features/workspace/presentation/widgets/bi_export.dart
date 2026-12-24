@@ -151,6 +151,7 @@ Future<void> exportBiPdf(
               additionalBody: biReportBodyWidgets(sections, estimateNote)),
           font: (asset) async => pw.Font.ttf(asset.contains('Bold') ? bold : regular),
           image: (name) => layoutImage(ref, name)));
+      if (bytes == null) reportRefusedLayout(ref, layout);
     }
     final images = await resolveReportImages(ref, report, strict: true);
     bytes ??= await traceTask<Uint8List>('bi report pdf', () => buildBiReportPdf( // #4731
@@ -233,6 +234,8 @@ class BiSnapshotPrinter {
         image: (name) => layoutImage(ref, name),
       );
       if (bytes != null) return bytes;
+      if (!context.mounted) throw const BiExportRefused(BiExportFailure.stale);
+      reportRefusedLayout(ref, layout);
     }
     if (!context.mounted) throw const BiExportRefused(BiExportFailure.stale);
     final letterhead = renderLetterDoc(context, ref, docId: 'bi_analytics', data: data);
