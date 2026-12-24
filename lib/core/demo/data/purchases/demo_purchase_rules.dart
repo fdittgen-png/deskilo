@@ -158,8 +158,11 @@ PurchaseDetail _restated(
 PurchaseDetail demoWithObligations(
   PurchaseDetail d,
   List<PurchaseObligation> obligations, {
-  PurchaseBooking booking = const PurchaseBooking(),
+  PurchaseBooking? booking,
   SupplierCredit? credit,
+  CorrectedBill? correctedBill,
+  List<BillCreditNote>? creditNotes,
+  CreditNoteRule? creditNoteRule,
 }) => PurchaseDetail(
   summary: d.summary,
   revision: d.revision,
@@ -169,9 +172,12 @@ PurchaseDetail demoWithObligations(
   supplierName: d.supplierName,
   supplierNumber: d.supplierNumber,
   dueOn: d.dueOn,
-  booking: booking,
+  booking: booking ?? d.booking,
   originalDocumentId: d.originalDocumentId,
-  credit: credit,
+  credit: credit ?? d.credit,
+  correctedBill: correctedBill ?? d.correctedBill,
+  creditNotes: creditNotes ?? d.creditNotes,
+  creditNoteRule: creditNoteRule ?? d.creditNoteRule,
 );
 
 /// What the approved bill [bill] owes its supplier [supplierId] in [currency], [paid] of it through [payments].
