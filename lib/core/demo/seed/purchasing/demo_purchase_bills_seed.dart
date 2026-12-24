@@ -37,6 +37,9 @@ class _Days {
   DateTime ago(int days) => today.subtract(Duration(days: days));
 }
 
+/// The bill of the beans order that arrived in part; it is linked to that order where the orders are at hand.
+const demoHeldBeansBillId = 'demo-bill-beans-held';
+
 const _draft = PurchaseState.draft;
 const _bill = PurchaseKind.bill;
 
@@ -166,16 +169,19 @@ void _seedOwed(FakePurchaseRepository purchases, _Days d) {
         ),
       ],
     )
-    // #4968 -- the roaster charged the 24 bags of the partly received order, 4 of which were rejected torn: the bill
-    // is 21.60 against the 18.00 the 20 accepted bags come to, beyond the tolerance, so it stands held until the
+    // #4968 -- the roaster charged the 24 kg of the partly received order, 4 of which were rejected torn: the bill
+    // is 21.60 against the 18.00 the 20 accepted come to, beyond the tolerance, so it stands held until the
     // owner releases it with a reason.
     ..addHeldBill(
       demoPurchaseDocument(
-        'demo-bill-beans-held',
+        demoHeldBeansBillId,
         _bill,
         _draft,
         demoMeta('TM-5512', d.ago(6), supplier: demoPurchaseSuppliers[3], dueOn: d.inDays(24)),
-        [demoBought(1, 'Coffee beans, 24 bags', 2592, 20)],
+        [
+          demoBought(1, DemoNames.of(DemoName.coffeeBeans), 2592, 20,
+              kind: 'stock', goods: (item: 'demo-item-beans', quantity: 24, unit: 'kg')),
+        ],
       ),
       'demo-supplier-coffee',
       expectedCents: expectedPayableCents(
