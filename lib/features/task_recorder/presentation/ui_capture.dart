@@ -36,6 +36,7 @@ import '../../../core/ui/kit/page_title.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/app_recorder.dart';
 import '../domain/action_registry.dart';
+import '../domain/safe_payload.dart' show meTabField;
 import 'guided_command.dart';
 import 'toggle_capture.dart';
 import 'ui_capture/guide_listener.dart';
@@ -325,7 +326,7 @@ class UiCapture with TaskListener {
           RecorderActions.uiOpenScreen,
           target: pattern,
           page: pattern == '/me' && meTab != null ? '/me?tab=$meTab' : null,
-          payload: {'label': ?_visibleTitle(), 'me_tab': ?meTab},
+          payload: {'label': ?_visibleTitle(), meTabField: ?meTab},
         );
       } on Object catch (err, st) {
         TraceLogger.instance.warn(
