@@ -42176,6 +42176,141 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette version de l’application ne sait pas dire ce qui serait fait. Il ne peut pas être choisi ici.';
 
   @override
+  String get recordHoldInPlace =>
+      'Cette conservation était déjà imposée. Rien n’a été ajouté.';
+
+  @override
+  String get recordHoldNotReached =>
+      'La réponse n’est pas arrivée. Envoyez de nouveau : cela ne compte qu’une fois.';
+
+  @override
+  String get recordHoldOnBusiness =>
+      'Tous les dossiers clients de l’établissement';
+
+  @override
+  String get recordHoldOnOther =>
+      'Un élément que cette application ne connaît pas encore';
+
+  @override
+  String get recordHoldPlace => 'Imposer la conservation';
+
+  @override
+  String get recordHoldPlaceBusiness =>
+      'Imposer la conservation de tous les dossiers';
+
+  @override
+  String get recordHoldPlaceBusinessSays =>
+      'Tant que cette conservation est imposée, rien d’aucun client n’est éliminé, même ce qui est échu.';
+
+  @override
+  String get recordHoldPlaceSays =>
+      'Ce dossier n’est pas éliminé tant que la conservation est imposée.';
+
+  @override
+  String recordHoldPlacedBy(String name, String day) {
+    return 'Posée par $name le $day';
+  }
+
+  @override
+  String recordHoldPlacedByNobody(String day) {
+    return 'Posée le $day par une personne dont le nom n’est plus connu';
+  }
+
+  @override
+  String get recordHoldRecordGone =>
+      'Il n’y a plus rien à garder : le dossier a été éliminé entre-temps.';
+
+  @override
+  String get recordHoldRelease => 'Lever la conservation';
+
+  @override
+  String get recordHoldReleaseSays =>
+      'Lever la conservation n’élimine rien. Un dossier échu que plus rien ne garde peut ensuite être choisi pour l’élimination.';
+
+  @override
+  String get recordHoldReleased => 'Cette conservation a déjà été levée.';
+
+  @override
+  String get recordHoldWhy => 'Pourquoi il est gardé';
+
+  @override
+  String get recordHoldWhyGone =>
+      'Aucune conservation imposée ne garde plus ce dossier.';
+
+  @override
+  String get recordHoldWhyTitle => 'Ce qui garde ce dossier';
+
+  @override
+  String get recordHoldsIntro =>
+      'Une conservation imposée empêche l’élimination d’un dossier client jusqu’à ce que quelqu’un la lève. Qui administre les dossiers clients voit ces conservations.';
+
+  @override
+  String get recordHoldsMore => 'Afficher d’autres conservations';
+
+  @override
+  String get recordHoldsNone => 'Aucune conservation imposée n’est en place.';
+
+  @override
+  String get recordHoldsOldServer =>
+      'Les conservations imposées et le choix d’une politique ne sont pas proposés ici : le serveur de l’établissement doit d’abord être mis à jour.';
+
+  @override
+  String get recordHoldsTitle => 'Conservations imposées';
+
+  @override
+  String get recordPolicyChanged =>
+      'Quelqu’un a modifié ce dossier entre-temps : aucune politique n’a été choisie. La page le montre maintenant tel qu’il est.';
+
+  @override
+  String get recordPolicyEndAnonymise => 'À la fin, il est rendu anonyme';
+
+  @override
+  String get recordPolicyEndArchive => 'À la fin, il est archivé';
+
+  @override
+  String get recordPolicyEndErase => 'À la fin, il est effacé';
+
+  @override
+  String get recordPolicyErasing =>
+      'Ce dossier part avec l’adhésion effacée de son client : aucune politique ne lui est choisie.';
+
+  @override
+  String recordPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Garde un dossier $months mois',
+      one: 'Garde un dossier $months mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordPolicyName => 'Choisir une politique';
+
+  @override
+  String get recordPolicyNeeded => 'Choisissez une politique.';
+
+  @override
+  String get recordPolicyNone =>
+      'Aucune politique en vigueur ne garde les dossiers de ce type.';
+
+  @override
+  String get recordPolicyNoneOpen => 'Ouvrir les politiques de conservation';
+
+  @override
+  String get recordPolicyNoneWho =>
+      'Qui peut modifier les réglages de l’établissement définit les politiques de conservation.';
+
+  @override
+  String get recordPolicyRefused =>
+      'Cette politique ne garde plus les dossiers de ce type. Choisissez-en une autre.';
+
+  @override
+  String get recordPolicySays =>
+      'Choisir une politique n’élimine rien. Dès lors, c’est elle qui dit quand le dossier est échu.';
+
+  @override
   String get recordedPaymentsColMatched => 'Rapproché le';
 
   @override

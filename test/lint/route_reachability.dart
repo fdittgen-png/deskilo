@@ -145,8 +145,10 @@ Map<String, Set<String>> menuTargets(
           (targets[key] ??= {}).add(path.split('?').first);
           break;
         }
+        // the target itself, or the route of the page a function names (`members.route`)
+        final variable = expression.trim().split('.').first;
         final computed = RegExp(
-          'final ${RegExp.escape(expression.trim())}\\s*=\\s*(\\w+)\\(',
+          'final ${RegExp.escape(variable)}\\s*=\\s*(\\w+)\\(',
         ).firstMatch(src);
         if (computed != null) {
           (targets[key] ??= {}).addAll(functionTargets(computed.group(1)!));
