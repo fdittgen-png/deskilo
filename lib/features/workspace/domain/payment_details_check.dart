@@ -8,6 +8,8 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/country/country_catalog.dart';
 import 'payment_instructions.dart';
 
+export 'payment_instructions.dart' show PaymentInstructions;
+
 /// What is wrong with one field.
 enum PaymentDetailProblem {
   /// Not letters and digits of an IBAN's shape, or the wrong length for its country.

@@ -163,10 +163,15 @@ void main() {
         'an invoice', () {
       final pdf = sourceOf('lib/features/money/domain/invoice_pdf.dart');
       // The banded letter builder is the funnel for every non-invoice
-      // report, including declarations.
+      // report, including declarations: it hands the mark on to the letter,
+      // which draws it on each page.
       expect(pdf, contains('Future<Uint8List> buildBandedLetterPdf('));
       expect(
         pdf.substring(pdf.indexOf('buildBandedLetterPdf(')),
+        contains('watermark: watermark,'),
+      );
+      expect(
+        sourceOf('lib/features/money/domain/banded_letter_pdf.dart'),
         contains('buildForeground: reportWatermarkForeground(watermark)'),
       );
       final decl = sourceOf('lib/features/money/presentation/screens/vat_declarations_screen.dart');

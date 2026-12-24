@@ -63,6 +63,7 @@ const Map<String, String> _trueInvoices = {
   'recapitulative_actions.dart': 'the statement to the tax office',
   'document_policies.dart': 'waits for the archive a document is made from',
   'invoice_original_document.dart': 'keeps the originals',
+  'invoice_payment_code.dart': 'what a document drawn now still asks for; it shows no name',
   'vat_report_actions.dart': 'the VAT report',
   'invoice_factur_x_xml.dart': 'an e-invoice',
   'invoice_einvoice_actions.dart': 'an e-invoice',
