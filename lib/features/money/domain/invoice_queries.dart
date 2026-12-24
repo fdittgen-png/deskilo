@@ -29,6 +29,10 @@ abstract interface class InvoiceQueries {
   /// everyone's (RLS decides).
   Future<List<Invoice>> fetchInvoices(String workspaceId);
 
+  /// The invoice [invoiceId] of [workspaceId]; null when there is none the reader may read (RLS decides, as for the
+  /// archive).
+  Future<Invoice?> fetchInvoice(String workspaceId, String invoiceId);
+
   /// #2585 C2 — the receipt of the attempt named [requestId] (RPC
   /// `financial_command_outcome_v1`): only the caller's own attempt in
   /// [workspaceId] can be found. Reads, never writes.

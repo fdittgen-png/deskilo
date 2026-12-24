@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
@@ -41,7 +42,7 @@ Future<void> showDeliveryTrackingSheet(
                 delivery.id,
                 DeliveryCarriage(carrier: fields[_carrier].text.trim(), trackingCode: fields[_code].text.trim()),
               );
-          ref.invalidate(goodsDeliveriesProvider(document));
+          await SavedTables(ref, const ['goods_deliveries']).readAgain();
           return null;
         } on Object catch (e, st) {
           TraceLogger.instance.warn('money', 'the carrier of a delivery was not saved', error: e, stackTrace: st);

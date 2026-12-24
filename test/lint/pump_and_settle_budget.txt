@@ -21,6 +21,7 @@
 # review {"path":"test/core/ui/adaptive/task_surface_test.dart","before":14,"after":19,"invariant":"#3608 B1 text entered without key events marks the task (an amount field and a raw field), a kit choice marks it (the list field and the toggle row), and the drag on the compact sheet asks; each settles once for the discard question to open, and the list field once for its options","cost":"five settles of about 0.1 s each; 29 tests in 3 s locally"}
 # review {"path":"test/features/workspace/kiosk_devices_screen_test.dart","before":0,"after":14,"invariant":"#3675 the kiosk devices screen: enrol (name, tap), a refused enrolment, revoke with its confirmation, a failed read and Try again, and the setting's confirmation cancelled then accepted, each settled once before the store or the screen is read","cost":"five tests in about 4 s locally"}
 # review {"path":"test/features/money/invoicing_list_detail_test.dart","before":0,"after":16,"invariant":"#3789 each list-detail behaviour is a person's step through the app settled before the address, the pane and the list are read: open, resize, Back, search, Escape, a filter, a direct link","cost":"3 tests in 6 s locally"}
+# review {"path":"test/features/money/invoicing_list_detail_test.dart","before":15,"after":22,"invariant":"an invoice read by its own id, one whose read failed and is repeated, and a credit note or replacement opened over its invoice: the app settles after each step a person takes, before the page, the address and the menu are read","cost":"4 more tests; the file and four others in 30 s locally"}
 # review {"path":"test/features/search/search_palette_test.dart","before":0,"after":17,"invariant":"#3610 each search is a person's step through the app settled before the window, the address and the results are read: Ctrl+K, typing after the debounce, a result opened, a drawer, a permission or a workspace changed","cost":"8 tests in 7 s locally"}
 # review {"path":"test/features/search/search_palette_test.dart","before":16,"after":17,"invariant":"#3617 every report the person may open is found by its name: one search settled per report before its result is read","cost":"1 test, about 1 s locally"}
 # review {"path":"test/features/search/search_palette_test.dart","before":17,"after":18,"invariant":"while the app is being filmed the supplier found by the name its page shows is opened, and settled once before the address is read","cost":"1 test, about 1 s locally"}
@@ -157,7 +158,7 @@
 21 test/features/money/invoice_register_test.dart
 11 test/features/money/invoice_template_test.dart
 80 test/features/money/invoices_test.dart
-15 test/features/money/invoicing_list_detail_test.dart
+22 test/features/money/invoicing_list_detail_test.dart
 13 test/features/money/invoicing_navigation_ux_test.dart
 17 test/features/money/invoicing_wizard_test.dart
 31 test/features/money/legal_identity_test.dart
