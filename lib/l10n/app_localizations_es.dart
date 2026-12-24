@@ -16312,12 +16312,26 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String employmentAbsenceBackDone(String name) {
+    return 'La ausencia de $name ha terminado.';
+  }
+
+  @override
   String employmentAbsenceBackFor(String name) {
     return '$name ha vuelto';
   }
 
   @override
   String get employmentAbsenceBackLead => 'La ausencia termina ahora.';
+
+  @override
+  String employmentAbsenceExtendFor(String name) {
+    return '$name sigue ausente más tiempo';
+  }
+
+  @override
+  String get employmentAbsenceExtendOpenLead =>
+      'La ausencia aún no tiene fin. Indica cuándo volver a revisarla.';
 
   @override
   String get employmentAbsenceNone =>
@@ -16329,9 +16343,23 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String employmentAbsenceReported(String name) {
+    return 'La ausencia de $name está comunicada.';
+  }
+
+  @override
   String employmentAbsenceSeen(String name) {
     return '$name lo ve en Yo. El motivo lo leen $name y quien decide.';
   }
+
+  @override
+  String employmentAbsenceWithdrawFor(String name) {
+    return 'Retirar la ausencia de $name';
+  }
+
+  @override
+  String get employmentAbsenceWithdrawLead =>
+      'Estos días ya no cuentan como ausencia.';
 
   @override
   String get employmentAbsences => 'Ausencias';
@@ -16946,6 +16974,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get erasureStoreDeviceCaches =>
       'Copias en sus dispositivos — se borran al cerrar sesión en cada uno';
+
+  @override
+  String get erasureStoreEmployeeBankAccount =>
+      'La cuenta bancaria de tu sueldo, con todas las anteriores';
+
+  @override
+  String get erasureStoreEmploymentTerms =>
+      'Tus condiciones de empleo, que la empresa conserva';
 
   @override
   String get erasureStoreHeldAnswers =>
@@ -54056,7 +54092,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setupStepHintEmployees =>
-      'Primero dé a un rol el derecho de ver o de gestionar los sueldos: al principio no lo tiene nadie, ni siquiera un propietario. Después indique de cada persona desde cuándo está empleada, en qué condiciones y a qué cuenta bancaria.';
+      'Los propietarios y copropietarios ven y gestionan los sueldos. Decida en la página de roles quién más puede verlos o gestionarlos. Después indique de cada persona desde cuándo está empleada, en qué condiciones y a qué cuenta bancaria.';
 
   @override
   String get setupStepHintFirstBooking =>

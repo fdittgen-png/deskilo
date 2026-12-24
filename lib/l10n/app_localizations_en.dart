@@ -16196,12 +16196,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String employmentAbsenceBackDone(String name) {
+    return 'The absence of $name is over.';
+  }
+
+  @override
   String employmentAbsenceBackFor(String name) {
     return '$name is back';
   }
 
   @override
   String get employmentAbsenceBackLead => 'The absence ends now.';
+
+  @override
+  String employmentAbsenceExtendFor(String name) {
+    return '$name stays away longer';
+  }
+
+  @override
+  String get employmentAbsenceExtendOpenLead =>
+      'The absence has no end yet. Say when to look at it again.';
 
   @override
   String get employmentAbsenceNone => 'No absence stands or waits.';
@@ -16212,9 +16226,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String employmentAbsenceReported(String name) {
+    return '$name is reported away.';
+  }
+
+  @override
   String employmentAbsenceSeen(String name) {
     return '$name sees this in Me. The reason is read by $name and by whoever decides.';
   }
+
+  @override
+  String employmentAbsenceWithdrawFor(String name) {
+    return 'Withdraw the absence of $name';
+  }
+
+  @override
+  String get employmentAbsenceWithdrawLead =>
+      'These days no longer count as an absence.';
 
   @override
   String get employmentAbsences => 'Absences';
@@ -16826,6 +16854,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get erasureStoreDeviceCaches =>
       'Copies on your devices — cleared when you sign out of each';
+
+  @override
+  String get erasureStoreEmployeeBankAccount =>
+      'The bank account your pay goes to, with every earlier one';
+
+  @override
+  String get erasureStoreEmploymentTerms =>
+      'Your terms of employment, which the business keeps';
 
   @override
   String get erasureStoreHeldAnswers =>
@@ -53660,7 +53696,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupStepHintEmployees =>
-      'First give a role the right to see or to manage pay: nobody holds either of them by default, not even an owner. Then state for each person since when they are employed, on what terms and to which bank account.';
+      'Owners and co-owners see and manage pay. Decide on the roles page who else may see it or manage it. Then state for each person since when they are employed, on what terms and to which bank account.';
 
   @override
   String get setupStepHintFirstBooking =>

@@ -87,8 +87,16 @@
   "employmentAbsenceNone": "Keine Abwesenheit besteht oder wartet.",
   "employeesAdd": "Person hinzufügen",
   "setupStepTitleEmployees": "Beschäftigte und Lohnrechte",
-  "setupStepHintEmployees": "Gib zuerst einer Rolle das Recht, Löhne einzusehen oder zu verwalten: Von Haus aus hat es niemand, auch kein Inhaber. Gib danach für jede Person an, seit wann sie beschäftigt ist, zu welchen Bedingungen und auf welches Bankkonto.",
+  "setupStepHintEmployees": "Inhaber und Mitinhaber sehen und verwalten Löhne. Entscheide auf der Rollenseite, wer sie sonst einsehen oder verwalten darf. Gib danach für jede Person an, seit wann sie beschäftigt ist, zu welchen Bedingungen und auf welches Bankkonto.",
   "setupEmployeesRoles": "Rollen öffnen",
   "setupEmployeesOpen": "Beschäftigte öffnen",
-  "setupEmployeesNoRight": "Du hast noch keines der beiden Rechte. Die Seite der Beschäftigten öffnet sich, sobald deine Rolle eines davon hat."
+  "setupEmployeesNoRight": "Du hast noch keines der beiden Rechte. Die Seite der Beschäftigten öffnet sich, sobald deine Rolle eines davon hat.",
+  "erasureStoreEmployeeBankAccount": "Das Bankkonto für deinen Lohn, mit jedem früheren",
+  "erasureStoreEmploymentTerms": "Deine Anstellungsbedingungen, die der Betrieb behält",
+  "employmentAbsenceExtendFor": "{name} bleibt länger weg",
+  "employmentAbsenceWithdrawFor": "Abwesenheit von {name} zurückziehen",
+  "employmentAbsenceExtendOpenLead": "Die Abwesenheit hat noch kein Ende. Gib an, wann wieder nachgesehen wird.",
+  "employmentAbsenceWithdrawLead": "Diese Tage zählen nicht mehr als Abwesenheit.",
+  "employmentAbsenceReported": "{name} ist abwesend gemeldet.",
+  "employmentAbsenceBackDone": "Die Abwesenheit von {name} ist zu Ende."
 }

@@ -21568,6 +21568,15 @@
       }
     }
   },
+  "employmentAbsenceBackDone": "The absence of {name} is over.",
+  "@employmentAbsenceBackDone": {
+    "description": "said after somebody else's absence was ended",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "employmentAbsenceBackFor": "{name} is back",
   "@employmentAbsenceBackFor": {
     "description": "title of the sheet that ends the absence of somebody else",
@@ -21580,6 +21589,19 @@
   "employmentAbsenceBackLead": "The absence ends now.",
   "@employmentAbsenceBackLead": {
     "description": "lead of the sheet that ends the absence of somebody else"
+  },
+  "employmentAbsenceExtendFor": "{name} stays away longer",
+  "@employmentAbsenceExtendFor": {
+    "description": "the sheet that makes somebody else's absence longer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentAbsenceExtendOpenLead": "The absence has no end yet. Say when to look at it again.",
+  "@employmentAbsenceExtendOpenLead": {
+    "description": "the lead of the sheet that moves the next look at somebody else's absence"
   },
   "employmentAbsenceNone": "No absence stands or waits.",
   "@employmentAbsenceNone": {
@@ -21594,6 +21616,15 @@
       }
     }
   },
+  "employmentAbsenceReported": "{name} is reported away.",
+  "@employmentAbsenceReported": {
+    "description": "said after somebody else was reported away",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "employmentAbsenceSeen": "{name} sees this in Me. The reason is read by {name} and by whoever decides.",
   "@employmentAbsenceSeen": {
     "description": "lead of the sheets for somebody else",
@@ -21602,6 +21633,19 @@
         "type": "String"
       }
     }
+  },
+  "employmentAbsenceWithdrawFor": "Withdraw the absence of {name}",
+  "@employmentAbsenceWithdrawFor": {
+    "description": "the sheet that withdraws somebody else's absence",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentAbsenceWithdrawLead": "These days no longer count as an absence.",
+  "@employmentAbsenceWithdrawLead": {
+    "description": "the lead of the sheet that withdraws somebody else's absence"
   },
   "employmentAbsences": "Absences",
   "@employmentAbsences": {
@@ -22440,6 +22484,14 @@
   "erasureStoreDeviceCaches": "Copies on your devices — cleared when you sign out of each",
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"
+  },
+  "erasureStoreEmployeeBankAccount": "The bank account your pay goes to, with every earlier one",
+  "@erasureStoreEmployeeBankAccount": {
+    "description": "the erasure preview: removed with the membership"
+  },
+  "erasureStoreEmploymentTerms": "Your terms of employment, which the business keeps",
+  "@erasureStoreEmploymentTerms": {
+    "description": "the erasure preview: kept by the business"
   },
   "erasureStoreHeldAnswers": "Answers under a retention hold the space documented",
   "@erasureStoreHeldAnswers": {
@@ -70167,7 +70219,7 @@
   "@setupStepHintEinvoicing": {
     "description": "#3485 setupStepHint: the label for case 'einvoicing'."
   },
-  "setupStepHintEmployees": "First give a role the right to see or to manage pay: nobody holds either of them by default, not even an owner. Then state for each person since when they are employed, on what terms and to which bank account.",
+  "setupStepHintEmployees": "Owners and co-owners see and manage pay. Decide on the roles page who else may see it or manage it. Then state for each person since when they are employed, on what terms and to which bank account.",
   "@setupStepHintEmployees": {
     "description": "setupStepHint: the label for case 'employees'."
   },

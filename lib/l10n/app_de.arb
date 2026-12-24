@@ -8942,11 +8942,17 @@
   "employeesTotal": "Zusammen {amount} im Monat",
   "employeesWithoutAmount": "Nicht in der Summe, Betrag nicht angegeben: {names}",
   "employmentAbsenceAskFor": "Abwesenheit für {name} beantragen",
+  "employmentAbsenceBackDone": "Die Abwesenheit von {name} ist zu Ende.",
   "employmentAbsenceBackFor": "{name} ist zurück",
   "employmentAbsenceBackLead": "Die Abwesenheit endet jetzt.",
+  "employmentAbsenceExtendFor": "{name} bleibt länger weg",
+  "employmentAbsenceExtendOpenLead": "Die Abwesenheit hat noch kein Ende. Gib an, wann wieder nachgesehen wird.",
   "employmentAbsenceNone": "Keine Abwesenheit besteht oder wartet.",
   "employmentAbsenceReportFor": "{name} jetzt abwesend melden",
+  "employmentAbsenceReported": "{name} ist abwesend gemeldet.",
   "employmentAbsenceSeen": "{name} sieht das unter Ich. Den Grund lesen {name} und wer entscheidet.",
+  "employmentAbsenceWithdrawFor": "Abwesenheit von {name} zurückziehen",
+  "employmentAbsenceWithdrawLead": "Diese Tage zählen nicht mehr als Abwesenheit.",
   "employmentAbsences": "Abwesenheiten",
   "employmentAccount": "Bankkonto",
   "employmentAccountEdit": "Bankkonto angeben",
@@ -9448,6 +9454,8 @@
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"
   },
+  "erasureStoreEmployeeBankAccount": "Das Bankkonto für deinen Lohn, mit jedem früheren",
+  "erasureStoreEmploymentTerms": "Deine Anstellungsbedingungen, die der Betrieb behält",
   "erasureStoreHeldAnswers": "Antworten unter einer vom Bereich dokumentierten Aufbewahrungspflicht",
   "@erasureStoreHeldAnswers": {
     "description": "#1915 rights requests: erasureStoreHeldAnswers"
@@ -29156,7 +29164,7 @@
   "setupStepHintClientRecords": "Wie lange nach ihrem letzten Termin eine Fachkraft die Kundenakte eines Kunden noch liest. Die Rechte, Akten zu lesen, zu schreiben und zu verwalten, werden auf der Seite der Rollen vergeben.",
   "setupStepHintDocuments": "Ihr Briefkopf auf Rechnungen und Briefen.",
   "setupStepHintEinvoicing": "Rechnungen über die E-Rechnungsplattform senden.",
-  "setupStepHintEmployees": "Gib zuerst einer Rolle das Recht, Löhne einzusehen oder zu verwalten: Von Haus aus hat es niemand, auch kein Inhaber. Gib danach für jede Person an, seit wann sie beschäftigt ist, zu welchen Bedingungen und auf welches Bankkonto.",
+  "setupStepHintEmployees": "Inhaber und Mitinhaber sehen und verwalten Löhne. Entscheide auf der Rollenseite, wer sie sonst einsehen oder verwalten darf. Gib danach für jede Person an, seit wann sie beschäftigt ist, zu welchen Bedingungen und auf welches Bankkonto.",
   "setupStepHintFirstBooking": "Einen Platz buchen, wie es ein Mitglied tun würde.",
   "setupStepHintHours": "Wann Mitglieder buchen können: Tage, Uhrzeiten und Schließtage.",
   "setupStepHintInvite": "Den Code des Bereichs teilen oder Einladungen senden.",

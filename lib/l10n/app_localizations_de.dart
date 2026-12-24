@@ -16368,12 +16368,26 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String employmentAbsenceBackDone(String name) {
+    return 'Die Abwesenheit von $name ist zu Ende.';
+  }
+
+  @override
   String employmentAbsenceBackFor(String name) {
     return '$name ist zurück';
   }
 
   @override
   String get employmentAbsenceBackLead => 'Die Abwesenheit endet jetzt.';
+
+  @override
+  String employmentAbsenceExtendFor(String name) {
+    return '$name bleibt länger weg';
+  }
+
+  @override
+  String get employmentAbsenceExtendOpenLead =>
+      'Die Abwesenheit hat noch kein Ende. Gib an, wann wieder nachgesehen wird.';
 
   @override
   String get employmentAbsenceNone => 'Keine Abwesenheit besteht oder wartet.';
@@ -16384,9 +16398,23 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String employmentAbsenceReported(String name) {
+    return '$name ist abwesend gemeldet.';
+  }
+
+  @override
   String employmentAbsenceSeen(String name) {
     return '$name sieht das unter Ich. Den Grund lesen $name und wer entscheidet.';
   }
+
+  @override
+  String employmentAbsenceWithdrawFor(String name) {
+    return 'Abwesenheit von $name zurückziehen';
+  }
+
+  @override
+  String get employmentAbsenceWithdrawLead =>
+      'Diese Tage zählen nicht mehr als Abwesenheit.';
 
   @override
   String get employmentAbsences => 'Abwesenheiten';
@@ -17006,6 +17034,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get erasureStoreDeviceCaches =>
       'Kopien auf Ihren Geräten — beim Abmelden auf jedem gelöscht';
+
+  @override
+  String get erasureStoreEmployeeBankAccount =>
+      'Das Bankkonto für deinen Lohn, mit jedem früheren';
+
+  @override
+  String get erasureStoreEmploymentTerms =>
+      'Deine Anstellungsbedingungen, die der Betrieb behält';
 
   @override
   String get erasureStoreHeldAnswers =>
@@ -54210,7 +54246,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupStepHintEmployees =>
-      'Gib zuerst einer Rolle das Recht, Löhne einzusehen oder zu verwalten: Von Haus aus hat es niemand, auch kein Inhaber. Gib danach für jede Person an, seit wann sie beschäftigt ist, zu welchen Bedingungen und auf welches Bankkonto.';
+      'Inhaber und Mitinhaber sehen und verwalten Löhne. Entscheide auf der Rollenseite, wer sie sonst einsehen oder verwalten darf. Gib danach für jede Person an, seit wann sie beschäftigt ist, zu welchen Bedingungen und auf welches Bankkonto.';
 
   @override
   String get setupStepHintFirstBooking =>

@@ -87,8 +87,16 @@
   "employmentAbsenceNone": "Nessuna assenza in corso o in attesa.",
   "employeesAdd": "Aggiungi una persona",
   "setupStepTitleEmployees": "Dipendenti e diritti sulle paghe",
-  "setupStepHintEmployees": "Dai prima a un ruolo il diritto di vedere o di gestire le paghe: all’inizio non lo ha nessuno, nemmeno un proprietario. Indica poi per ogni persona da quando è impiegata, a quali condizioni e su quale conto bancario.",
+  "setupStepHintEmployees": "I proprietari e i comproprietari vedono e gestiscono le paghe. Decidi nella pagina dei ruoli chi altro può vederle o gestirle. Indica poi per ogni persona da quando è impiegata, a quali condizioni e su quale conto bancario.",
   "setupEmployeesRoles": "Apri i ruoli",
   "setupEmployeesOpen": "Apri i dipendenti",
-  "setupEmployeesNoRight": "Non hai ancora nessuno dei due diritti. La pagina dei dipendenti si apre appena il tuo ruolo ne ha uno."
+  "setupEmployeesNoRight": "Non hai ancora nessuno dei due diritti. La pagina dei dipendenti si apre appena il tuo ruolo ne ha uno.",
+  "erasureStoreEmployeeBankAccount": "Il conto bancario della tua paga, con tutti i precedenti",
+  "erasureStoreEmploymentTerms": "Le tue condizioni di impiego, che l’azienda conserva",
+  "employmentAbsenceExtendFor": "{name} resta assente più a lungo",
+  "employmentAbsenceWithdrawFor": "Ritirare l’assenza di {name}",
+  "employmentAbsenceExtendOpenLead": "L’assenza non ha ancora una fine. Indica quando riguardarla.",
+  "employmentAbsenceWithdrawLead": "Questi giorni non contano più come assenza.",
+  "employmentAbsenceReported": "L’assenza di {name} è segnalata.",
+  "employmentAbsenceBackDone": "L’assenza di {name} è terminata."
 }

@@ -24918,6 +24918,12 @@ abstract class AppLocalizations {
   /// **'Ask for time away for {name}'**
   String employmentAbsenceAskFor(String name);
 
+  /// said after somebody else's absence was ended
+  ///
+  /// In en, this message translates to:
+  /// **'The absence of {name} is over.'**
+  String employmentAbsenceBackDone(String name);
+
   /// title of the sheet that ends the absence of somebody else
   ///
   /// In en, this message translates to:
@@ -24929,6 +24935,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The absence ends now.'**
   String get employmentAbsenceBackLead;
+
+  /// the sheet that makes somebody else's absence longer
+  ///
+  /// In en, this message translates to:
+  /// **'{name} stays away longer'**
+  String employmentAbsenceExtendFor(String name);
+
+  /// the lead of the sheet that moves the next look at somebody else's absence
+  ///
+  /// In en, this message translates to:
+  /// **'The absence has no end yet. Say when to look at it again.'**
+  String get employmentAbsenceExtendOpenLead;
 
   /// the person has no open absence
   ///
@@ -24942,11 +24960,29 @@ abstract class AppLocalizations {
   /// **'Report {name} away now'**
   String employmentAbsenceReportFor(String name);
 
+  /// said after somebody else was reported away
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is reported away.'**
+  String employmentAbsenceReported(String name);
+
   /// lead of the sheets for somebody else
   ///
   /// In en, this message translates to:
   /// **'{name} sees this in Me. The reason is read by {name} and by whoever decides.'**
   String employmentAbsenceSeen(String name);
+
+  /// the sheet that withdraws somebody else's absence
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw the absence of {name}'**
+  String employmentAbsenceWithdrawFor(String name);
+
+  /// the lead of the sheet that withdraws somebody else's absence
+  ///
+  /// In en, this message translates to:
+  /// **'These days no longer count as an absence.'**
+  String get employmentAbsenceWithdrawLead;
 
   /// heading of a person's absences on their record
   ///
@@ -25973,6 +26009,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copies on your devices — cleared when you sign out of each'**
   String get erasureStoreDeviceCaches;
+
+  /// the erasure preview: removed with the membership
+  ///
+  /// In en, this message translates to:
+  /// **'The bank account your pay goes to, with every earlier one'**
+  String get erasureStoreEmployeeBankAccount;
+
+  /// the erasure preview: kept by the business
+  ///
+  /// In en, this message translates to:
+  /// **'Your terms of employment, which the business keeps'**
+  String get erasureStoreEmploymentTerms;
 
   /// #1915 rights requests: erasureStoreHeldAnswers
   ///
@@ -82963,7 +83011,7 @@ abstract class AppLocalizations {
   /// setupStepHint: the label for case 'employees'.
   ///
   /// In en, this message translates to:
-  /// **'First give a role the right to see or to manage pay: nobody holds either of them by default, not even an owner. Then state for each person since when they are employed, on what terms and to which bank account.'**
+  /// **'Owners and co-owners see and manage pay. Decide on the roles page who else may see it or manage it. Then state for each person since when they are employed, on what terms and to which bank account.'**
   String get setupStepHintEmployees;
 
   /// #3485 setupStepHint: the label for case 'first_booking'.

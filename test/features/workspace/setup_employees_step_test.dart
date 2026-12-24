@@ -46,7 +46,7 @@ Future<void> _open(WidgetTester t, String key) async {
 
 void main() {
   for (final width in [390.0, 1024.0, 1440.0]) {
-    testWidgets('an owner without a right over pay is sent to the roles first, at $width', (t) async {
+    testWidgets('somebody without a right over pay is sent to the roles first, at $width', (t) async {
       await _pump(t, {WorkspacePermission.manageRoles}, width: width);
       expect(_key('setup-employees-open'), findsNothing);
       expect(_key('setup-employees-no-right'), findsOneWidget);

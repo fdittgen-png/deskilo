@@ -80,6 +80,7 @@ class AbsenceTile extends ConsumerWidget {
                       workspaceId: workspaceId,
                       absence: a,
                       today: ref.read(businessDateOfProvider)(now),
+                      person: person,
                     ),
                   ),
                   child: Text(l10n.absenceExtend, semanticsLabel: l10n.sessionActOn(l10n.absenceExtend, when)),
@@ -87,7 +88,7 @@ class AbsenceTile extends ConsumerWidget {
               if (a.withdrawableAt(now))
                 TextButton(
                   key: ValueKey('absence-withdraw-${a.id}'),
-                  onPressed: () => unawaited(showAbsenceWithdrawSheet(context, workspaceId: workspaceId, absence: a)),
+                  onPressed: () => unawaited(showAbsenceWithdrawSheet(context, workspaceId: workspaceId, absence: a, person: person)),
                   child: Text(l10n.absenceWithdraw, semanticsLabel: l10n.sessionActOn(l10n.absenceWithdraw, when)),
                 ),
             ],

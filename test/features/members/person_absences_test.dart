@@ -47,6 +47,13 @@ void main() {
       expect(stored.memberId, person);
       // the record tells that the person is away and never why
       expect(find.textContaining('Sick'), findsNothing);
+      await t.tap(_key('absence-extend-${stored.id}'));
+      await settle(t);
+      expect(find.text('Mia Berg stays away longer'), findsWidgets);
+      expect(find.textContaining('Your absence'), findsNothing);
+      expect(find.text('Mia Berg is reported away.'), findsOneWidget);
+      Navigator.of(t.element(_key('absence-extend-send'))).pop();
+      await settle(t);
       await t.tap(_key('absence-back-${stored.id}'));
       await settle(t);
       await t.tap(_key('absence-back-send'));

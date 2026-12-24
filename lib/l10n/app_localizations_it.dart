@@ -16337,12 +16337,26 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String employmentAbsenceBackDone(String name) {
+    return 'L’assenza di $name è terminata.';
+  }
+
+  @override
   String employmentAbsenceBackFor(String name) {
     return '$name è di ritorno';
   }
 
   @override
   String get employmentAbsenceBackLead => 'L’assenza termina ora.';
+
+  @override
+  String employmentAbsenceExtendFor(String name) {
+    return '$name resta assente più a lungo';
+  }
+
+  @override
+  String get employmentAbsenceExtendOpenLead =>
+      'L’assenza non ha ancora una fine. Indica quando riguardarla.';
 
   @override
   String get employmentAbsenceNone => 'Nessuna assenza in corso o in attesa.';
@@ -16353,9 +16367,23 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String employmentAbsenceReported(String name) {
+    return 'L’assenza di $name è segnalata.';
+  }
+
+  @override
   String employmentAbsenceSeen(String name) {
     return '$name lo vede in Io. Il motivo lo leggono $name e chi decide.';
   }
+
+  @override
+  String employmentAbsenceWithdrawFor(String name) {
+    return 'Ritirare l’assenza di $name';
+  }
+
+  @override
+  String get employmentAbsenceWithdrawLead =>
+      'Questi giorni non contano più come assenza.';
 
   @override
   String get employmentAbsences => 'Assenze';
@@ -16971,6 +16999,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get erasureStoreDeviceCaches =>
       'Copie sui suoi dispositivi — cancellate quando esce da ciascuno';
+
+  @override
+  String get erasureStoreEmployeeBankAccount =>
+      'Il conto bancario della tua paga, con tutti i precedenti';
+
+  @override
+  String get erasureStoreEmploymentTerms =>
+      'Le tue condizioni di impiego, che l’azienda conserva';
 
   @override
   String get erasureStoreHeldAnswers =>
@@ -54140,7 +54176,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupStepHintEmployees =>
-      'Dai prima a un ruolo il diritto di vedere o di gestire le paghe: all’inizio non lo ha nessuno, nemmeno un proprietario. Indica poi per ogni persona da quando è impiegata, a quali condizioni e su quale conto bancario.';
+      'I proprietari e i comproprietari vedono e gestiscono le paghe. Decidi nella pagina dei ruoli chi altro può vederle o gestirle. Indica poi per ogni persona da quando è impiegata, a quali condizioni e su quale conto bancario.';
 
   @override
   String get setupStepHintFirstBooking =>

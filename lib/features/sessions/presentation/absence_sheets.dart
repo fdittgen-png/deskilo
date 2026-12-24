@@ -188,7 +188,7 @@ Future<bool> showAbsenceReportSheet(
           ref,
           intent,
           'report',
-          done: l10n.absenceReported,
+          done: person == null ? l10n.absenceReported : l10n.employmentAbsenceReported(person.name),
           send: (port, id) => port.report(workspaceId, requestId: id, kind: chosen, memberId: person?.memberId),
         );
       },
@@ -208,12 +208,13 @@ Future<bool> showAbsenceReportSheet(
   );
 }
 
-/// Asks for more days of [absence]; where it has no end, moves the day of the next look. True once it was sent.
+/// Asks for more days of [absence], the reader's own or that of [person]; where it has no end, moves the day of the next look. True once it was sent.
 Future<bool> showAbsenceExtendSheet(
   BuildContext context, {
   required String workspaceId,
   required MemberAbsence absence,
   required DateTime today,
+  AbsentPerson? person,
 }) {
   final l10n = context.l10n;
   final intent = SameIntent();
@@ -222,7 +223,7 @@ Future<bool> showAbsenceExtendSheet(
   return showScopedFormSheet(
     context,
     (ref) => AppFormSheet(
-      title: l10n.absenceExtend,
+      title: person == null ? l10n.absenceExtend : l10n.employmentAbsenceExtendFor(person.name),
       submitLabel: l10n.absenceSend,
       submitKey: const ValueKey('absence-extend-send'),
       onSubmit: () async {
@@ -238,7 +239,11 @@ Future<bool> showAbsenceExtendSheet(
       },
       builder: (context, refresh) => [
         Text(
-          absence.endsAt == null ? l10n.absenceExtendOpenLead : l10n.absenceExtendLead,
+          absence.endsAt != null
+              ? l10n.absenceExtendLead
+              : person == null
+              ? l10n.absenceExtendOpenLead
+              : l10n.employmentAbsenceExtendOpenLead,
           key: const ValueKey('absence-extend-lead'),
         ),
         const FormGap(),
@@ -277,26 +282,27 @@ Future<bool> showAbsenceBackSheet(
         ref,
         intent,
         'back',
-        done: l10n.absenceBackDone,
+        done: person == null ? l10n.absenceBackDone : l10n.employmentAbsenceBackDone(person.name),
         send: (port, id) => port.comeBack(workspaceId, requestId: id, absenceId: absence.id),
       ),
     ),
   );
 }
 
-/// Takes [absence] back before it begins. True once it was sent.
+/// Takes [absence], the reader's own or that of [person], back before it begins. True once it was sent.
 Future<bool> showAbsenceWithdrawSheet(
   BuildContext context, {
   required String workspaceId,
   required MemberAbsence absence,
+  AbsentPerson? person,
 }) {
   final l10n = context.l10n;
   final intent = SameIntent();
   return showScopedFormSheet(
     context,
     (ref) => _confirmSheet(
-      title: l10n.absenceWithdraw,
-      lead: l10n.absenceWithdrawLead,
+      title: person == null ? l10n.absenceWithdraw : l10n.employmentAbsenceWithdrawFor(person.name),
+      lead: person == null ? l10n.absenceWithdrawLead : l10n.employmentAbsenceWithdrawLead,
       name: 'withdraw',
       onSubmit: () => _submit(
         ref,

@@ -8942,11 +8942,17 @@
   "employeesTotal": "{amount} al mese in totale",
   "employeesWithoutAmount": "Fuori dal totale, importo non indicato: {names}",
   "employmentAbsenceAskFor": "Chiedi un’assenza per {name}",
+  "employmentAbsenceBackDone": "L’assenza di {name} è terminata.",
   "employmentAbsenceBackFor": "{name} è di ritorno",
   "employmentAbsenceBackLead": "L’assenza termina ora.",
+  "employmentAbsenceExtendFor": "{name} resta assente più a lungo",
+  "employmentAbsenceExtendOpenLead": "L’assenza non ha ancora una fine. Indica quando riguardarla.",
   "employmentAbsenceNone": "Nessuna assenza in corso o in attesa.",
   "employmentAbsenceReportFor": "Segnala {name} assente ora",
+  "employmentAbsenceReported": "L’assenza di {name} è segnalata.",
   "employmentAbsenceSeen": "{name} lo vede in Io. Il motivo lo leggono {name} e chi decide.",
+  "employmentAbsenceWithdrawFor": "Ritirare l’assenza di {name}",
+  "employmentAbsenceWithdrawLead": "Questi giorni non contano più come assenza.",
   "employmentAbsences": "Assenze",
   "employmentAccount": "Conto bancario",
   "employmentAccountEdit": "Indica il conto bancario",
@@ -9448,6 +9454,8 @@
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"
   },
+  "erasureStoreEmployeeBankAccount": "Il conto bancario della tua paga, con tutti i precedenti",
+  "erasureStoreEmploymentTerms": "Le tue condizioni di impiego, che l’azienda conserva",
   "erasureStoreHeldAnswers": "Risposte soggette a un obbligo di conservazione documentato dallo spazio",
   "@erasureStoreHeldAnswers": {
     "description": "#1915 rights requests: erasureStoreHeldAnswers"
@@ -29156,7 +29164,7 @@
   "setupStepHintClientRecords": "Per quanto tempo dopo il suo ultimo appuntamento un professionista legge ancora la scheda di un cliente. I diritti di leggere, scrivere e amministrare le schede si danno nella pagina dei ruoli.",
   "setupStepHintDocuments": "La sua intestazione su fatture e lettere.",
   "setupStepHintEinvoicing": "Inviare le fatture tramite la piattaforma di fatturazione elettronica.",
-  "setupStepHintEmployees": "Dai prima a un ruolo il diritto di vedere o di gestire le paghe: all’inizio non lo ha nessuno, nemmeno un proprietario. Indica poi per ogni persona da quando è impiegata, a quali condizioni e su quale conto bancario.",
+  "setupStepHintEmployees": "I proprietari e i comproprietari vedono e gestiscono le paghe. Decidi nella pagina dei ruoli chi altro può vederle o gestirle. Indica poi per ogni persona da quando è impiegata, a quali condizioni e su quale conto bancario.",
   "setupStepHintFirstBooking": "Prenoti un posto come farebbe un membro.",
   "setupStepHintHours": "Quando i membri possono prenotare: giorni, orari e chiusure.",
   "setupStepHintInvite": "Condivida il codice dello spazio o invii inviti.",

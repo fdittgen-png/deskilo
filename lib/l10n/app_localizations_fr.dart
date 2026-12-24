@@ -16390,12 +16390,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String employmentAbsenceBackDone(String name) {
+    return 'L’absence de $name est terminée.';
+  }
+
+  @override
   String employmentAbsenceBackFor(String name) {
     return '$name est de retour';
   }
 
   @override
   String get employmentAbsenceBackLead => 'L’absence se termine maintenant.';
+
+  @override
+  String employmentAbsenceExtendFor(String name) {
+    return '$name reste absent plus longtemps';
+  }
+
+  @override
+  String get employmentAbsenceExtendOpenLead =>
+      'L’absence n’a pas encore de fin. Indiquez quand refaire le point.';
 
   @override
   String get employmentAbsenceNone => 'Aucune absence en cours ou en attente.';
@@ -16406,9 +16420,23 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String employmentAbsenceReported(String name) {
+    return 'L’absence de $name est signalée.';
+  }
+
+  @override
   String employmentAbsenceSeen(String name) {
     return '$name le voit dans Moi. Le motif est lu par $name et par la personne qui décide.';
   }
+
+  @override
+  String employmentAbsenceWithdrawFor(String name) {
+    return 'Retirer l’absence de $name';
+  }
+
+  @override
+  String get employmentAbsenceWithdrawLead =>
+      'Ces jours ne comptent plus comme une absence.';
 
   @override
   String get employmentAbsences => 'Absences';
@@ -17025,6 +17053,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get erasureStoreDeviceCaches =>
       'Copies sur vos appareils — effacées à la déconnexion de chacun';
+
+  @override
+  String get erasureStoreEmployeeBankAccount =>
+      'Le compte bancaire de votre paie, avec tous les précédents';
+
+  @override
+  String get erasureStoreEmploymentTerms =>
+      'Vos conditions d’emploi, que l’entreprise conserve';
 
   @override
   String get erasureStoreHeldAnswers =>
@@ -54297,7 +54333,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupStepHintEmployees =>
-      'Donnez d’abord à un rôle le droit de voir ou de gérer la paie : personne ne l’a au départ, pas même un propriétaire. Indiquez ensuite pour chaque personne depuis quand elle est employée, à quelles conditions et sur quel compte bancaire.';
+      'Les propriétaires et copropriétaires voient et gèrent la paie. Décidez sur la page des rôles qui d’autre peut la voir ou la gérer. Indiquez ensuite pour chaque personne depuis quand elle est employée, à quelles conditions et sur quel compte bancaire.';
 
   @override
   String get setupStepHintFirstBooking =>
