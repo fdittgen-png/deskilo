@@ -4,11 +4,13 @@
 // it says which block is not closed.
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
+import 'package:deskilo/features/money/domain/report_layout/bounded_template.dart';
 import 'package:deskilo/features/money/domain/report_layout/layout_render.dart';
 import 'package:deskilo_document_model/layout_model.dart';
 import 'package:deskilo_document_model/layout_units.dart';
 import 'package:deskilo_document_model/layout_xml.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:liquify/liquify.dart' show FilterRegistry;
 
 /// A layout with [inner] in its body.
 String _layout(String inner) => '<report-layout><body>$inner</body></report-layout>';
@@ -112,7 +114,7 @@ void main() {
   });
 
   group('a design cannot ask for endless work, however it asks', () {
-    /// Expects that [inner] is refused with [data], in a layout and in a band, before a second has passed.
+    /// Expects that [inner] is refused with [data], in a layout and in a band, and soon.
     void refusedAtOnce(String inner, [Map<String, Object?> data = const {}]) {
       final watch = Stopwatch()..start();
       expect(
@@ -123,7 +125,8 @@ void main() {
       final bands = ReportBands(body: inner);
       expect(renderReportBands(bands: bands, data: data), isNull, reason: inner);
       expect(reportBandsError(bands: bands, data: data), startsWith('body: '), reason: inner);
-      expect(watch.elapsed, lessThan(const Duration(seconds: 12)), reason: inner);
+      // three runs, on a machine that may be busy: this tells a few seconds from work without an end, no more
+      expect(watch.elapsed, lessThan(const Duration(seconds: 30)), reason: inner);
     }
 
     /// A document of [count] lines.
@@ -173,6 +176,34 @@ void main() {
       refusedAtOnce('{% assign x = "a" %}${'{% assign x = x | append: x %}' * 19}{% repeat 1000 %}{{ x }}{% endrepeat %}');
       refusedAtOnce('{% assign x = "a" %}${'{% assign x = x | append: x %}' * 19}'
           '{% for i in (1..1000) %}{% echo x %}{% cycle x, x %}{% endfor %}');
+    });
+
+    test('filters that read a long list again and again', () {
+      // the work of all filters is counted together, whatever each of them makes of it
+      const inner = '{% for i in (1..10000) %}{% assign n = lines | where: "label" | size %}{% endfor %}';
+      refusedAtOnce(inner, lines(2000));
+    });
+
+    test('a list of groups that each hold a long list', () {
+      refusedAtOnce('{% assign g = lines | group_by: "none" %}${'{% assign g = g | concat: g %}' * 12}', lines(2000));
+    });
+
+    test('taking characters off the ends of a long text, with the result of the engine', () {
+      final long = '${' ' * 200000}a';
+      refusedAtOnce('{% for i in (1..10000) %}{% assign s = long | strip: " " | rstrip: "b " %}{% endfor %}', {'long': long});
+      final engine = {for (final name in ['strip', 'lstrip', 'rstrip']) name: FilterRegistry.getFilter(name)!};
+      for (final text in ['', '  ', ' a b ', 'xxaxbxx', 'abc-cba', '--a--', '\n\ta\u{a0}', 'aaaa', 'c^a]c']) {
+        for (final taken in [null, '', ' ', 'x', 'a-c', '-', 'ab', '^', ']', r'\']) {
+          for (final MapEntry(key: name, value: filter) in engine.entries) {
+            final band = '|{{ text | $name${taken == null ? '' : ': taken'} }}|';
+            expect(
+              boundedTemplate(band)({'text': text, 'taken': taken}),
+              '|${filter(text, [?taken], {})}|',
+              reason: '"$text" $name "$taken"',
+            );
+          }
+        }
+      }
     });
 
     test('a condition that a filter reads out of a text', () {

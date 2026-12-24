@@ -4,12 +4,12 @@
 //
 // The limit sits in the engine's own tree and not in the text of a design: whatever the engine makes of a text, it is the
 // tree that runs. Before the run every loop over numbers is read there. During it every tag, every pass of a loop, every
-// text that is written and every value that a filter makes longer is counted, because a loop over the lines of a document
+// text that is written and all that a filter reads and makes is counted, because a loop over the lines of a document
 // and a value that is put together out of itself are only as long as the document makes them.
 import 'dart:async';
 
 import 'package:deskilo_document_model/layout_units.dart';
-import 'package:liquify/liquify.dart' show Environment, FilterRegistry, TagRegistry;
+import 'package:liquify/liquify.dart' show Environment, FilterFunction, FilterRegistry, TagRegistry;
 import 'package:liquify/parser.dart'
     show
         ASTNode,
@@ -39,16 +39,17 @@ const double _maxRepeats = 10000;
 const int _maxTags = 50000;
 
 /// How many texts and placeholders one design may write; each pass of a loop counts as one more.
-const int _maxWrites = 1000000;
+const int _maxWrites = 1_000_000;
 
 /// How many characters one design may write, those it keeps in a variable included.
-const int _maxWritten = 10000000;
+const int _maxWritten = 10_000_000;
 
 /// How long one value may become: its characters, or the elements of a list with all they hold.
-const int _maxValue = 1000000;
+const int _maxValue = 1_000_000;
 
-/// How many characters and elements the filters of one design may make altogether.
-const int _maxMade = 1000000000;
+/// How many characters and elements the filters of one design may read and make altogether: about ten times what a document
+/// of 2,000 lines needs that puts all their names together in one text. The designs we ship need next to nothing.
+const int _maxWork = 300_000_000;
 
 /// How long the condition may be that a filter such as where_exp reads out of a text.
 const int _maxCondition = 500;
@@ -93,13 +94,10 @@ class _TemplateWork {
   int _tags = 0;
   int _writes = 0;
   int _written = 0;
-  int _made = 0;
+  int _work = 0;
 
   /// The tag or placeholder that is being read, for the place of a refusal.
   ASTNode _at = TextNode('');
-
-  /// What the document itself brings, so that a long document is not taken for a value that a design made long.
-  late final int _brought = _size(_data, 1 << 50);
 
   /// The filters that count, under names no design can write.
   static final Filter _count = Filter(Identifier(' count'), []);
@@ -249,28 +247,48 @@ class _TemplateWork {
       })
       ..registerLocalFilter(_sum.name.name, (value, _, _) => _make(value));
     for (final name in FilterRegistry.getRegisteredFilterNames()) {
-      final filter = FilterRegistry.getFilter(name)!;
-      if (name.endsWith('_exp')) {
-        environment.registerLocalFilter(name, (value, arguments, named) {
-          _checkCondition(arguments);
-          return filter(value, arguments, named);
-        });
-      } else if (_growing.contains(name)) {
-        environment.registerLocalFilter(name, (value, arguments, named) {
-          _checkLength(name, value, arguments);
-          return _make(filter(value, arguments, named));
-        });
-      }
+      final filter = _strips.contains(name) ? _strip(name) : FilterRegistry.getFilter(name)!;
+      environment.registerLocalFilter(name, (value, arguments, named) {
+        _charge([value, arguments, named], _maxWork);
+        if (name.endsWith('_exp')) _checkCondition(arguments);
+        _checkLength(name, value, arguments);
+        return _make(filter(value, arguments, named));
+      });
     }
     return environment;
   }
 
-  /// The filters whose result can be longer than what they get.
-  static const Set<String> _growing = {
-    'append', 'prepend', 'replace', 'replace_first', 'replace_last', 'join', 'array_to_sentence_string', 'concat', //
-    'push', 'unshift', 'json', 'jsonify', 'inspect', 'escape', 'xml_escape', 'escape_once', 'newline_to_br', //
-    'url_encode', 'cgi_escape', 'uri_escape', 'truncate', 'truncatewords', 'date',
-  };
+  static const Set<String> _strips = {'strip', 'lstrip', 'rstrip'};
+
+  /// The engine's filter [name] of the three that take characters off the ends of a text. Its own looks for the end of the
+  /// text from every place in it; this one goes in from the ends.
+  static FilterFunction _strip(String name) => (value, arguments, _) {
+        final text = '$value';
+        final given = arguments.isEmpty ? null : RegExp('[${RegExp.escape('${arguments[0]}')}]');
+        // a run of the same character is asked for once
+        int? last;
+        bool taken(int at) {
+          final unit = text.codeUnitAt(at);
+          if (unit == last) return true;
+          if (!text.startsWith(given!, at)) return false;
+          last = unit;
+          return true;
+        }
+
+        var (start, end) = (0, text.length);
+        if (given == null) {
+          if (name != 'rstrip') start = end - text.trimLeft().length;
+          if (name != 'lstrip') end = text.trimRight().length;
+        } else {
+          while (name != 'rstrip' && start < end && taken(start)) {
+            start++;
+          }
+          while (name != 'lstrip' && start < end && taken(end - 1)) {
+            end--;
+          }
+        }
+        return start < end ? text.substring(start, end) : '';
+      };
 
   /// Refuses the filter [name] before it runs when it multiplies what it gets into too long a text. The others add to it or
   /// write a character as a few, so that their result can be measured when it is there.
@@ -308,18 +326,22 @@ class _TemplateWork {
 
   /// Counts [value], which a filter or a sum has just made, and gives it back.
   Object? _make(Object? value) {
-    var size = _size(value, _maxValue);
-    if (size > _maxValue) size = _size(value, _maxValue + _brought);
-    _made += size;
-    if (refusal != null || size > _maxValue && size > _maxValue + _brought || _made > _maxMade) _refuse();
+    _charge(value, _maxValue);
     return value;
+  }
+
+  /// Counts [value] as work done, and refuses it when it is longer than [most] or the work is too much.
+  void _charge(Object? value, int most) {
+    final size = _size(value, most);
+    _work += size;
+    if (refusal != null || size > most || _work > _maxWork) _refuse();
   }
 
   /// How long [value] is with all it holds. It stops soon after [enough], for a list may hold the same list many times.
   static int _size(Object? value, int enough) {
     if (value is String) return value.length;
     final parts = switch (value) {
-      Map() => value.values,
+      Map() => value.keys.cast<Object?>().followedBy(value.values),
       Iterable() => value,
       _ => const <Object?>[],
     };
