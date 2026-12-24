@@ -22,6 +22,7 @@ import 'package:deskilo/features/sessions/providers/session_roster_providers.dar
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -83,6 +84,21 @@ Future<void> _pump(
 }
 
 Finder _key(String k) => find.byKey(ValueKey(k));
+
+/// The notes, whose first answer to a save runs out of time after the note was saved.
+class _LosesFirst extends InMemorySessionNotes {
+  _LosesFirst(super.roster, {required super.rights, required super.writer});
+
+  bool _lost = false;
+
+  @override
+  Future<SessionNote> write(String workspaceId, {required String sessionId, required String text}) async {
+    final saved = await super.write(workspaceId, sessionId: sessionId, text: text);
+    if (_lost) return saved;
+    _lost = true;
+    throw TimeoutException('no answer');
+  }
+}
 
 void main() {
   group('in memory, as 1230 keeps it', () {
@@ -244,6 +260,21 @@ void main() {
       },
     );
   }
+
+  testWidgets('a note whose answer ran out of time is not called refused, and is saved again', (tester) async {
+    final port = _LosesFirst(_roster(), rights: _practitioner, writer: 'Inès Morel');
+    await _pump(tester, const Size(390, 844), _yoga, port);
+    await tester.tap(_key('session-note-edit'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'Bring mats.');
+    await tester.tap(_key('session-note-save'));
+    await tester.pumpAndSettle();
+    expect(find.text(AppLocalizationsEn().sessionNoteLost), findsOneWidget);
+    await tester.tap(_key('session-note-save'));
+    await tester.pumpAndSettle();
+    expect(_key('session-note-save'), findsNothing, reason: 'the sheet closed');
+    expect(find.text('Bring mats.'), findsOneWidget);
+  });
 
   testWidgets('a practitioner of another session sees nothing of its note', (
     tester,

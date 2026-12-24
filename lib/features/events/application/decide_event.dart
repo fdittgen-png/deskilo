@@ -74,10 +74,21 @@ Future<void> _leavesPile(ProviderContainer container, String eventId) async {
 Future<void> withdrawEvent(WidgetRef ref, {required String workspaceId, required String eventId, required String requestId}) =>
     ref.read(eventRepositoryProvider).withdraw(workspaceId, eventId, requestId: requestId);
 
-/// Records this member's decision on [eventId]. A refusal is thrown as the server gave it: the caller's guarded action says
-/// it, and refreshes the pages itself.
-Future<void> answerEvent(WidgetRef ref, String eventId, {required bool accept}) =>
-    ref.read(eventRepositoryProvider).respond(eventId, accept: accept);
+/// Records this member's decision on [eventId], which then leaves their pile: true when it landed now, false when the
+/// request was decided already, which is as done. Any other refusal is thrown as the server gave it: the caller's guarded
+/// action says it, and refreshes the pages itself.
+Future<bool> answerEvent(WidgetRef ref, String eventId, {required bool accept}) async {
+  final container = ProviderScope.containerOf(ref.context, listen: false);
+  var now = true;
+  try {
+    await ref.read(eventRepositoryProvider).respond(eventId, accept: accept);
+  } on Object catch (e) {
+    if (refusalCodeOf(e).code != DkCode.dkd01) rethrow;
+    now = false;
+  }
+  await _leavesPile(container, eventId);
+  return now;
+}
 
 /// #3587 — records this member's decision on [eventId] and reads the event
 /// back, because a quorum may keep it pending after this member's yes:
