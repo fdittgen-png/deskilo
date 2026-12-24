@@ -10051,12 +10051,48 @@ El primero no necesita plantilla. El segundo es la plantilla lista para usar de 
 
 **Público:** Propietario · Copropietario
 
-Un nivel es un paso dentro de un proceso; un complemento es una capacidad que activa o desactiva por separado, una vez que su proceso alcanza el nivel que necesita. Hay seis: **Una tableta en la entrada** (reservas, desde el nivel simple, o con **Clases y citas** activado, con o sin plazas), **Recordatorios de pago**, **Bonos**, **Pases de invitado** y **Diseño de documentos** (dinero, desde las facturas), y **Existencias** (compras, desde los gastos). Están en la sección avanzada, cada uno bajo su proceso, con su interruptor y una frase sobre lo que hace.
+Un nivel es un paso dentro de un proceso; un complemento es una capacidad que activa o desactiva por separado, una vez que su proceso alcanza el nivel que necesita. Hay diecisiete, en la sección avanzada, cada uno bajo su proceso, con su interruptor y una frase sobre lo que hace.
 
+*Personas y plazas*
+
+- **Una tableta en la entrada**: los miembros se identifican con una credencial, un código QR o su foto.
+- **Bonos**: usted vende visitas por adelantado y cada visita gasta una.
+- **Pases de invitado**: los miembros traen invitados con un pase.
+- **Expedientes de clientes**: notas sobre un cliente y los consentimientos que dio, legibles solo para quien tiene permiso.
+- **Personal**: quién está empleado desde cuándo y en qué condiciones, y quién está ausente.
+
+*Clases*
+
+- **Clases y citas**: los clientes reservan una clase o una hora libre, y pagan con un pase si usted los vende.
+- **Salas y honorarios de los profesores**: los profesores reservan una sala, y lo que gana un profesor autónomo se convierte en un extracto al mes.
+
+*Ventas*
+
+- **Presupuestos**: una oferta se convierte en factura cuando el cliente la acepta.
+- **Pedidos de clientes**: lo que un cliente ha pedido se entrega y se factura de una vez o en varios pasos.
+- **Proyectos**: un servicio encargado se sigue de principio a fin, con tareas e hitos.
+- **Venta en caja**: usted vende en el mostrador, con tickets, efectivo y cierre del día.
+- **Membresías en factura**: la membresía se factura por adelantado, y el uso adicional a fin de mes.
+- **Recordatorios de pago**: las facturas impagadas se reclaman por correo electrónico, según un calendario.
+
+*Compras y existencias*
+
+- **Existencias**: mercancías con sus lotes, recuentos, etiquetas y entregas.
+
+*La propia empresa*
+
+- **Varias direcciones**: cada dirección tiene sus propios datos, y un documento nombra la que le corresponde.
+- **Alquiler y equipos**: el contrato de alquiler de su local con sus pagos, y un registro de lo que usted posee.
+- **Diseño de documentos**: sus propios diseños y textos para facturas y cartas.
+
+**Conviene saber**
+
+- **Lo que necesita cada uno.** Los complementos de *Ventas*, **Bonos**, **Pases de invitado** y **Diseño de documentos** necesitan el dinero en el nivel de facturas; los dos de *Clases* lo necesitan en el de extractos. **Existencias** necesita las compras en el nivel de gastos, **Alquiler y equipos** el nivel **Compras completas**. **Una tableta en la entrada** necesita las reservas en el nivel simple, o **Clases y citas** activado. **Expedientes de clientes**, **Personal** y **Varias direcciones** no necesitan nada antes.
+- **Lo que trae un inicio rápido.** **Esencial** no trae ningún complemento. **Estándar** trae **Recordatorios de pago**, **Bonos**, **Pases de invitado**, **Diseño de documentos** y **Membresías en factura**. **Completo** trae estos y además **Una tableta en la entrada**, **Existencias**, **Varias direcciones**, **Expedientes de clientes** y **Personal**. Una empresa que no reserva plazas no recibe de un inicio rápido ni plazas, ni tableta, ni bonos, ni pases de invitado.
+- **Sigue activado.** Un complemento activado sigue así cuando cambia un nivel o elige un inicio rápido que no lo nombra.
 - **Personalizado.** Cuando solo algunas funciones de un complemento están activas, lo indica y queda así hasta que lo cambie: responder preguntas o cambiar un nivel nunca lo toca.
-- **Propuesto.** Emitir facturas propone los cuatro complementos de dinero; cada uno queda desactivado hasta que lo active.
-- **Necesita antes.** Un complemento cuya función principal sigue desactivada no se aplica; indica lo que necesita antes.
-- **Elecciones anteriores.** Un espacio, un archivo o una plantilla anterior a los complementos conserva todo lo que tenía: sus niveles se leen como se entendían entonces, con los complementos que incluían, y un inicio rápido activa esos complementos con sus niveles.
+- **Propuesto.** Emitir facturas propone **Recordatorios de pago**, **Bonos**, **Pases de invitado** y **Diseño de documentos**, y también **Membresías en factura** si los miembros le deben dinero; cada uno queda desactivado hasta que lo active.
+- **Necesita antes.** Un complemento al que le falta el nivel o la función principal no se aplica; indica lo que necesita antes. **Salas y honorarios de los profesores** necesita **Clases y citas**.
 - **El asistente.** Un asistente conectado también puede activar o desactivar un complemento, por su nombre; como con los niveles, usted confirma antes el cambio en la aplicación.
 - **Archivos.** Un archivo de espacio de trabajo importado indica el estado de cada complemento; un complemento desconocido para esta aplicación se conserva tal cual.
 

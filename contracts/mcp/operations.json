@@ -3200,7 +3200,7 @@
    "handler": true,
    "dispatch": true,
    "title": "Preview a change of levels",
-   "description": "What choosing levels would change, without changing anything: per process `changes` (from, to), the features switched on and off, and `gaps` (a chosen level that needs a higher level of another process: raise that one too; or an addition whose process is below the level it needs). Name a preset, single processes, additions (true or false), or any of them; a process left out keeps its level. Show the person this answer, in words, before deskilo_apply_setup_levels with the same choice. ready_to_apply is false when there is a gap or nothing changes.",
+   "description": "What choosing levels would change, without changing anything: per process `changes` (from, to), the features switched on and off, and `gaps` (a chosen level that needs a higher level of another process: raise that one too; or an addition whose process is below the level it needs, or that rests on a feature that stays off). Name a preset, single processes, additions (true or false), or any of them; a process left out keeps its level. Show the person this answer, in words, before deskilo_apply_setup_levels with the same choice. ready_to_apply is false when there is a gap or nothing changes.",
    "rpc": null,
    "authority": {
     "kind": "permission",
@@ -3230,7 +3230,7 @@
       "standard",
       "complet"
      ],
-     "description": "A quick start: essentiel (bookings and statements, no invoices or VAT), standard or complet. A process named alongside overrides its level.",
+     "description": "A quick start: essentiel (bookings and statements, no invoices or VAT), standard or complet, each with the additions that go with it. A process or an addition named alongside wins over it; a business that books no places gets none, and no addition for places.",
      "examples": [
       "essentiel"
      ]
@@ -3316,27 +3316,71 @@
     },
     "door_tablet": {
      "type": "boolean",
-     "description": "A tablet at the door (needs bookings at simple): members sign in with a badge, a QR code or their photo. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+     "description": "A tablet at the door (needs bookings at simple, or sessions on): members sign in with a badge, a QR code or their photo; true switches it on, false off, left out it stays as it is."
     },
     "payment_reminders": {
      "type": "boolean",
-     "description": "Payment reminders (needs money at invoices): reminders for unpaid invoices, on a schedule, by e-mail. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+     "description": "Payment reminders (needs money at invoices): reminders for unpaid invoices, on a schedule, by e-mail; true switches it on, false off, left out it stays as it is."
     },
     "carnets": {
      "type": "boolean",
-     "description": "Carnets (needs money at invoices): prepaid carnets of visits. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+     "description": "Carnets (needs money at invoices): prepaid carnets of visits, sold and used; true switches it on, false off, left out it stays as it is."
     },
     "guest_passes": {
      "type": "boolean",
-     "description": "Guest passes (needs money at invoices): passes for guests of members. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+     "description": "Guest passes (needs money at invoices): passes for guests of members; true switches it on, false off, left out it stays as it is."
     },
     "report_design": {
      "type": "boolean",
-     "description": "Report design (needs money at invoices): own layouts and texts for invoices and letters. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+     "description": "Report design (needs money at invoices): own layouts and texts for invoices and letters; true switches it on, false off, left out it stays as it is."
     },
     "stock": {
      "type": "boolean",
-     "description": "Stock (needs purchases at expenses): goods kept in stock, lots, counts, labels and deliveries. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+     "description": "Stock (needs purchases at expenses): goods kept in stock, with lots, counts, labels and deliveries; true switches it on, false off, left out it stays as it is."
+    },
+    "sessions": {
+     "type": "boolean",
+     "description": "Classes and appointments (needs money at statements): a timetable and free times that customers book, and the passes that pay for them; true switches it on, false off, left out it stays as it is."
+    },
+    "teachers": {
+     "type": "boolean",
+     "description": "Teachers' rooms and fees (needs money at statements, and sessions on): teachers reserve a room, and what a freelance teacher earns becomes a monthly statement; true switches it on, false off, left out it stays as it is."
+    },
+    "member_invoices": {
+     "type": "boolean",
+     "description": "Memberships on invoices (needs money at invoices): memberships invoiced ahead, use beyond them at the end of the month, and costs shared among members; true switches it on, false off, left out it stays as it is."
+    },
+    "quotes": {
+     "type": "boolean",
+     "description": "Quotes (needs money at invoices): offers for a customer that become an invoice once accepted; true switches it on, false off, left out it stays as it is."
+    },
+    "orders": {
+     "type": "boolean",
+     "description": "Orders from customers (needs money at invoices): what a customer ordered, delivered and invoiced at once or in several steps; true switches it on, false off, left out it stays as it is."
+    },
+    "projects": {
+     "type": "boolean",
+     "description": "Projects (needs money at invoices): an ordered service followed from start to end, with tasks and milestones; true switches it on, false off, left out it stays as it is."
+    },
+    "till": {
+     "type": "boolean",
+     "description": "Sales at a till (needs money at invoices): sales at the counter with receipts, cash, the closing of the day and the printer; true switches it on, false off, left out it stays as it is."
+    },
+    "premises": {
+     "type": "boolean",
+     "description": "Lease and assets (needs purchases at full): the lease of the premises with its payments, and a register of what the business owns; true switches it on, false off, left out it stays as it is."
+    },
+    "sites": {
+     "type": "boolean",
+     "description": "Several addresses: each address with its own details and registration, named on the documents that concern it; true switches it on, false off, left out it stays as it is."
+    },
+    "client_records": {
+     "type": "boolean",
+     "description": "Client records: notes on a customer with the consents they gave, read only by those with the right to; true switches it on, false off, left out it stays as it is."
+    },
+    "staff": {
+     "type": "boolean",
+     "description": "Staff: who is employed since when and on what terms, and who is away; true switches it on, false off, left out it stays as it is."
     }
    },
    "output": [
@@ -3405,7 +3449,7 @@
       "standard",
       "complet"
      ],
-     "description": "A quick start: essentiel (bookings and statements, no invoices or VAT), standard or complet. A process named alongside overrides its level.",
+     "description": "A quick start: essentiel (bookings and statements, no invoices or VAT), standard or complet, each with the additions that go with it. A process or an addition named alongside wins over it; a business that books no places gets none, and no addition for places.",
      "examples": [
       "essentiel"
      ]
@@ -3491,27 +3535,71 @@
     },
     "door_tablet": {
      "type": "boolean",
-     "description": "A tablet at the door (needs bookings at simple): members sign in with a badge, a QR code or their photo. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+     "description": "A tablet at the door (needs bookings at simple, or sessions on): members sign in with a badge, a QR code or their photo; true switches it on, false off, left out it stays as it is."
     },
     "payment_reminders": {
      "type": "boolean",
-     "description": "Payment reminders (needs money at invoices): reminders for unpaid invoices, on a schedule, by e-mail. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+     "description": "Payment reminders (needs money at invoices): reminders for unpaid invoices, on a schedule, by e-mail; true switches it on, false off, left out it stays as it is."
     },
     "carnets": {
      "type": "boolean",
-     "description": "Carnets (needs money at invoices): prepaid carnets of visits. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+     "description": "Carnets (needs money at invoices): prepaid carnets of visits, sold and used; true switches it on, false off, left out it stays as it is."
     },
     "guest_passes": {
      "type": "boolean",
-     "description": "Guest passes (needs money at invoices): passes for guests of members. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+     "description": "Guest passes (needs money at invoices): passes for guests of members; true switches it on, false off, left out it stays as it is."
     },
     "report_design": {
      "type": "boolean",
-     "description": "Report design (needs money at invoices): own layouts and texts for invoices and letters. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+     "description": "Report design (needs money at invoices): own layouts and texts for invoices and letters; true switches it on, false off, left out it stays as it is."
     },
     "stock": {
      "type": "boolean",
-     "description": "Stock (needs purchases at expenses): goods kept in stock, lots, counts, labels and deliveries. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+     "description": "Stock (needs purchases at expenses): goods kept in stock, with lots, counts, labels and deliveries; true switches it on, false off, left out it stays as it is."
+    },
+    "sessions": {
+     "type": "boolean",
+     "description": "Classes and appointments (needs money at statements): a timetable and free times that customers book, and the passes that pay for them; true switches it on, false off, left out it stays as it is."
+    },
+    "teachers": {
+     "type": "boolean",
+     "description": "Teachers' rooms and fees (needs money at statements, and sessions on): teachers reserve a room, and what a freelance teacher earns becomes a monthly statement; true switches it on, false off, left out it stays as it is."
+    },
+    "member_invoices": {
+     "type": "boolean",
+     "description": "Memberships on invoices (needs money at invoices): memberships invoiced ahead, use beyond them at the end of the month, and costs shared among members; true switches it on, false off, left out it stays as it is."
+    },
+    "quotes": {
+     "type": "boolean",
+     "description": "Quotes (needs money at invoices): offers for a customer that become an invoice once accepted; true switches it on, false off, left out it stays as it is."
+    },
+    "orders": {
+     "type": "boolean",
+     "description": "Orders from customers (needs money at invoices): what a customer ordered, delivered and invoiced at once or in several steps; true switches it on, false off, left out it stays as it is."
+    },
+    "projects": {
+     "type": "boolean",
+     "description": "Projects (needs money at invoices): an ordered service followed from start to end, with tasks and milestones; true switches it on, false off, left out it stays as it is."
+    },
+    "till": {
+     "type": "boolean",
+     "description": "Sales at a till (needs money at invoices): sales at the counter with receipts, cash, the closing of the day and the printer; true switches it on, false off, left out it stays as it is."
+    },
+    "premises": {
+     "type": "boolean",
+     "description": "Lease and assets (needs purchases at full): the lease of the premises with its payments, and a register of what the business owns; true switches it on, false off, left out it stays as it is."
+    },
+    "sites": {
+     "type": "boolean",
+     "description": "Several addresses: each address with its own details and registration, named on the documents that concern it; true switches it on, false off, left out it stays as it is."
+    },
+    "client_records": {
+     "type": "boolean",
+     "description": "Client records: notes on a customer with the consents they gave, read only by those with the right to; true switches it on, false off, left out it stays as it is."
+    },
+    "staff": {
+     "type": "boolean",
+     "description": "Staff: who is employed since when and on what terms, and who is away; true switches it on, false off, left out it stays as it is."
     }
    },
    "output": [

@@ -10051,12 +10051,48 @@ Il primo non richiede alcun modello. Il secondo è il modello già pronto dell�
 
 **Destinatari:** Proprietario · Comproprietario
 
-Un livello è un passo dentro un processo; un'aggiunta è una capacità che si attiva o disattiva da sola, una volta che il suo processo ha raggiunto il livello richiesto. Sono sei: **Un tablet all'ingresso** (prenotazioni, dal livello semplice, oppure con **Lezioni e appuntamenti** attivo, con o senza posti), **Solleciti di pagamento**, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti** (denaro, dalle fatture), e **Magazzino** (acquisti, dalle spese). Si trovano nella sezione avanzata, ciascuna sotto il suo processo, con il suo interruttore e una frase su ciò che fa.
+Un livello è un passo dentro un processo; un'aggiunta è una capacità che si attiva o disattiva da sola, una volta che il suo processo ha raggiunto il livello richiesto. Sono diciassette, nella sezione avanzata, ciascuna sotto il suo processo, con il suo interruttore e una frase su ciò che fa.
 
+*Persone e posti*
+
+- **Un tablet all'ingresso**: i membri si identificano con un badge, un codice QR o la loro foto.
+- **Carnet**: Lei vende visite in anticipo e ogni visita ne consuma una.
+- **Pass ospiti**: i membri portano ospiti con un pass.
+- **Schede clienti**: note su un cliente e i consensi che ha dato, leggibili solo da chi ne ha il diritto.
+- **Personale**: chi è dipendente da quando e a quali condizioni, e chi è assente.
+
+*Lezioni*
+
+- **Lezioni e appuntamenti**: i clienti prenotano una lezione o un orario libero, e pagano con un pass se Lei ne vende.
+- **Sale e compensi degli insegnanti**: gli insegnanti prenotano una sala, e ciò che guadagna un insegnante autonomo diventa un estratto al mese.
+
+*Vendite*
+
+- **Preventivi**: un'offerta diventa una fattura quando il cliente la accetta.
+- **Ordini clienti**: quanto un cliente ha ordinato viene consegnato e fatturato in una o più volte.
+- **Progetti**: un servizio ordinato è seguito dall'inizio alla fine, con attività e tappe.
+- **Vendita alla cassa**: Lei vende al banco, con scontrini, contanti e chiusura della giornata.
+- **Abbonamenti in fattura**: l'abbonamento è fatturato in anticipo, l'uso oltre l'abbonamento a fine mese.
+- **Solleciti di pagamento**: le fatture non pagate sono sollecitate per e-mail, secondo un calendario.
+
+*Acquisti e magazzino*
+
+- **Magazzino**: merci con i loro lotti, conteggi, etichette e consegne.
+
+*L'azienda stessa*
+
+- **Più indirizzi**: ogni indirizzo ha i propri dati, e un documento indica quello a cui si riferisce.
+- **Locazione e attrezzature**: il contratto di locazione dei Suoi locali con i suoi pagamenti, e un registro di ciò che possiede.
+- **Impaginazione dei documenti**: le Sue impaginazioni e i Suoi testi per fatture e lettere.
+
+**Da sapere**
+
+- **Che cosa serve a ciascuna.** Le aggiunte sotto *Vendite*, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti** richiedono il denaro al livello delle fatture; le due sotto *Lezioni* lo richiedono al livello degli estratti. **Magazzino** richiede gli acquisti al livello delle spese, **Locazione e attrezzature** il livello **Acquisti completi**. **Un tablet all'ingresso** richiede le prenotazioni al livello semplice, oppure **Lezioni e appuntamenti** attivo. **Schede clienti**, **Personale** e **Più indirizzi** non richiedono nulla prima.
+- **Che cosa porta un avvio rapido.** **Essenziale** non porta alcuna aggiunta. **Standard** porta **Solleciti di pagamento**, **Carnet**, **Pass ospiti**, **Impaginazione dei documenti** e **Abbonamenti in fattura**. **Completo** porta queste e inoltre **Un tablet all'ingresso**, **Magazzino**, **Più indirizzi**, **Schede clienti** e **Personale**. Un'azienda che non prenota posti non riceve da un avvio rapido né posti, né tablet, né carnet, né pass ospiti.
+- **Resta attiva.** Un'aggiunta attiva resta attiva quando cambia un livello o sceglie un avvio rapido che non la nomina.
 - **Personalizzato.** Quando solo alcune funzioni di un'aggiunta sono attive, lo indica e resta così finché non la cambia: rispondere alle domande o cambiare un livello non la tocca mai.
-- **Proposto.** Emettere fatture propone le quattro aggiunte del denaro; ciascuna resta disattivata finché non la attiva.
-- **Serve prima.** Un'aggiunta la cui funzione principale resta disattivata non viene applicata; indica ciò che serve prima.
-- **Scelte precedenti.** Uno spazio, un file o un modello creato prima delle aggiunte conserva tutto ciò che aveva: i suoi livelli sono letti come erano intesi allora, comprese le aggiunte che portavano, e un avvio rapido attiva quelle aggiunte con i suoi livelli.
+- **Proposto.** Emettere fatture propone **Solleciti di pagamento**, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti**, e anche **Abbonamenti in fattura** se i membri Le devono denaro; ciascuna resta disattivata finché non la attiva.
+- **Serve prima.** Un'aggiunta a cui manca il livello o la funzione principale non viene applicata; indica ciò che serve prima. **Sale e compensi degli insegnanti** richiede **Lezioni e appuntamenti**.
 - **L'assistente.** Un assistente collegato può anch'esso attivare o disattivare un'aggiunta, con il suo nome; come per i livelli, Lei conferma prima la modifica nell'app.
 - **File.** Un file di spazio importato indica lo stato di ogni aggiunta; un'aggiunta sconosciuta a quest'app è conservata così com'è.
 

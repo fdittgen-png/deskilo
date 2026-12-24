@@ -196,12 +196,48 @@ Le premier n’a besoin d’aucun modèle. Le deuxième est le modèle prêt à 
 
 **Public:** Propriétaire · Copropriétaire
 
-Un niveau est une étape dans un processus ; un ajout est une capacité que vous activez ou désactivez seule, dès que son processus a atteint le niveau requis. Il y en a six : **Une tablette à l'entrée** (réservations, dès le niveau simple, ou avec **Cours et rendez-vous** activé, avec ou sans places), **Relances de paiement**, **Carnets**, **Pass invités** et **Mise en page des documents** (argent, dès les factures), et **Stock** (achats, dès les dépenses). Ils se trouvent dans la section avancée, chacun sous son processus, avec son interrupteur et une phrase sur ce qu'il fait.
+Un niveau est une étape dans un processus ; un ajout est une capacité que vous activez ou désactivez seule, dès que son processus a atteint le niveau requis. Il y en a dix-sept, dans la section avancée, chacun sous son processus, avec son interrupteur et une phrase sur ce qu'il fait.
 
+*Personnes et places*
+
+- **Une tablette à l'entrée** : les membres s'identifient avec un badge, un code QR ou leur photo.
+- **Carnets** : vous vendez des visites d'avance, et chaque visite en utilise une.
+- **Pass invités** : les membres font venir des invités avec un pass.
+- **Dossiers clients** : des notes sur un client et les consentements qu'il a donnés, lus seulement par les personnes autorisées.
+- **Personnel** : qui est salarié depuis quand et à quelles conditions, et qui est absent.
+
+*Cours*
+
+- **Cours et rendez-vous** : les clients réservent un cours ou un créneau libre, et paient avec un pass si vous en vendez.
+- **Salles et honoraires des professeurs** : les professeurs réservent une salle, et ce que gagne un professeur indépendant devient un relevé par mois.
+
+*Ventes*
+
+- **Devis** : une offre devient une facture une fois acceptée par le client.
+- **Commandes clients** : ce qu'un client a commandé est livré et facturé en une ou plusieurs fois.
+- **Projets** : une prestation commandée est suivie du début à la fin, avec des tâches et des jalons.
+- **Vente en caisse** : vous vendez au comptoir, avec tickets, espèces et clôture de la journée.
+- **Abonnements sur facture** : l'abonnement est facturé d'avance, et l'usage au-delà en fin de mois.
+- **Relances de paiement** : les factures impayées sont relancées par e-mail, selon un calendrier.
+
+*Achats et stock*
+
+- **Stock** : des marchandises avec leurs lots, comptages, étiquettes et livraisons.
+
+*L'entreprise elle-même*
+
+- **Plusieurs adresses** : chaque adresse a ses propres coordonnées, et un document nomme celle qu'il concerne.
+- **Bail et équipements** : le bail de vos locaux avec ses paiements, et un registre de ce que vous possédez.
+- **Mise en page des documents** : vos propres mises en page et textes pour les factures et les courriers.
+
+**Bon à savoir**
+
+- **Ce qu'il faut à chacun.** Les ajouts sous *Ventes*, **Carnets**, **Pass invités** et **Mise en page des documents** demandent l'argent au niveau des factures ; les deux sous *Cours* le demandent au niveau des relevés. **Stock** demande les achats au niveau des dépenses, **Bail et équipements** le niveau **Achats complets**. **Une tablette à l'entrée** demande les réservations au niveau simple, ou **Cours et rendez-vous** activé. **Dossiers clients**, **Personnel** et **Plusieurs adresses** ne demandent rien d'abord.
+- **Ce qu'apporte un démarrage rapide.** **Essentiel** n'apporte aucun ajout. **Standard** apporte **Relances de paiement**, **Carnets**, **Pass invités**, **Mise en page des documents** et **Abonnements sur facture**. **Complet** apporte ceux-ci, et aussi **Une tablette à l'entrée**, **Stock**, **Plusieurs adresses**, **Dossiers clients** et **Personnel**. Une entreprise qui ne réserve pas de places ne reçoit d'un démarrage rapide ni places, ni tablette, ni carnets, ni pass invités.
+- **Il reste activé.** Un ajout activé le reste quand vous changez un niveau ou choisissez un démarrage rapide qui ne le nomme pas.
 - **Personnalisé.** Quand seules certaines fonctions d'un ajout sont activées, il l'indique et reste ainsi tant que vous ne le changez pas : répondre aux questions ou changer un niveau n'y touche jamais.
-- **Proposé.** Émettre des factures propose les quatre ajouts d'argent ; chacun reste désactivé tant que vous ne l'activez pas.
-- **Il faut d'abord.** Un ajout dont la fonction parente reste désactivée n'est pas appliqué ; il nomme ce qu'il faut d'abord.
-- **Choix antérieurs.** Un espace, un fichier ou un modèle créé avant les ajouts garde tout ce qu'il avait : ses niveaux sont lus comme ils l'étaient alors, ajouts compris, et un démarrage rapide active ces ajouts avec ses niveaux.
+- **Proposé.** Émettre des factures propose **Relances de paiement**, **Carnets**, **Pass invités** et **Mise en page des documents**, ainsi que **Abonnements sur facture** si des membres vous doivent de l'argent ; chacun reste désactivé tant que vous ne l'activez pas.
+- **Il faut d'abord.** Un ajout dont le niveau ou la fonction parente manque n'est pas appliqué ; il nomme ce qu'il faut d'abord. **Salles et honoraires des professeurs** demande **Cours et rendez-vous**.
 - **L'assistant.** Un assistant connecté peut aussi activer ou désactiver un ajout, par son nom ; comme pour les niveaux, vous confirmez d'abord le changement dans l'application.
 - **Fichiers.** Un fichier d'espace importé indique l'état de chaque ajout ; un ajout inconnu de cette application est conservé tel quel.
 

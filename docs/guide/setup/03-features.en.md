@@ -196,12 +196,48 @@ The first needs no template. The second is the ready-made template of the app. T
 
 **Audience:** Owner · Co-owner
 
-A level is a step inside one process; an addition is a capability you switch on or off on its own, once its process has reached the level it needs. There are six: **A tablet at the door** (bookings, from the simple level, or with **Classes and appointments** on, places or not), **Payment reminders**, **Carnets**, **Guest passes** and **Report design** (money, from invoices), and **Stock** (purchases, from expenses). They are under the advanced section, each below its process, with its own switch and a sentence on what it does.
+A level is a step inside one process; an addition is a capability you switch on or off on its own, once its process has reached the level it needs. There are seventeen, under the advanced section, each below its process, with its own switch and a sentence on what it does.
 
+*People and places*
+
+- **A tablet at the door**: members sign in with a badge, a QR code or their photo.
+- **Carnets**: you sell visits in advance and each visit uses one up.
+- **Guest passes**: members bring guests on a pass.
+- **Client records**: notes on a customer and the consents they gave, read only by those with the right to.
+- **Staff**: who is employed since when and on what terms, and who is away.
+
+*Classes*
+
+- **Classes and appointments**: customers book a class or a free time, and pay with a pass if you sell them.
+- **Teachers’ rooms and fees**: teachers reserve a room, and what a freelance teacher earns becomes one statement a month.
+
+*Sales*
+
+- **Quotes**: an offer becomes an invoice once the customer accepts it.
+- **Orders from customers**: what a customer ordered is delivered and invoiced at once or in several steps.
+- **Projects**: an ordered service is followed from its start to its end, with tasks and milestones.
+- **Sales at a till**: you sell at the counter, with receipts, cash and the closing of the day.
+- **Memberships on invoices**: the membership is invoiced ahead and the use beyond it at the end of the month.
+- **Payment reminders**: unpaid invoices are followed up by e-mail, on a schedule.
+
+*Purchases and stock*
+
+- **Stock**: goods with their lots, counts, labels and deliveries.
+
+*The business itself*
+
+- **Several addresses**: each address has its own details, and a document names the one it concerns.
+- **Lease and assets**: the lease of your premises with its payments, and a register of what you own.
+- **Report design**: your own layouts and texts for invoices and letters.
+
+**Good to know**
+
+- **What each needs.** The additions under *Sales*, **Carnets**, **Guest passes** and **Report design** need money at invoices; the two under *Classes* need money at statements. **Stock** needs purchases at expenses, **Lease and assets** needs the level **Full purchasing**. **A tablet at the door** needs bookings at the simple level, or **Classes and appointments** on. **Client records**, **Staff** and **Several addresses** need nothing first.
+- **What a quick start brings.** **Essential** brings no addition. **Standard** brings **Payment reminders**, **Carnets**, **Guest passes**, **Report design** and **Memberships on invoices**. **Complete** brings these and **A tablet at the door**, **Stock**, **Several addresses**, **Client records** and **Staff**. A business that books no places gets no places from a quick start, and no tablet, carnets or guest passes.
+- **It stays on.** An addition that is on stays on when you change a level or choose a quick start that does not name it.
 - **Custom.** When only some of an addition's features are on, it says so and stays as it is until you switch it: answering questions or changing a level never touches it.
-- **Suggested.** Issuing invoices suggests the four money additions; each stays off until you switch it on.
-- **It needs first.** An addition whose parent feature stays off is not applied; it names what it needs first.
-- **Earlier choices.** A space, a file or a template made before additions keeps everything it had: its levels are read as they were meant then, including the additions they carried, and a quick start switches those additions on with its levels.
+- **Suggested.** Issuing invoices suggests **Payment reminders**, **Carnets**, **Guest passes** and **Report design**, and **Memberships on invoices** where members owe you money; each stays off until you switch it on.
+- **It needs first.** An addition whose level or parent feature is missing is not applied; it names what it needs first. **Teachers’ rooms and fees** need **Classes and appointments**.
 - **The assistant.** A connected assistant can switch an addition too, by its name; as with the levels, you confirm the change in the app first.
 - **Files.** An imported workspace file states each addition's state; an addition this app does not know is kept as it is.
 
