@@ -76,7 +76,7 @@ void main() {
       await openForm(tester);
 
       await type(tester, 'first-name', ' Gaspard ');
-      await type(tester, 'last-name', 'martin');
+      await type(tester, 'last-name', 'moreau');
       await type(tester, 'company', 'SASU Exemple');
       await type(tester, 'street', '12 rue des Exemples, Bâtiment B 1');
       await type(tester, 'postal-code', '34500');
@@ -106,7 +106,7 @@ void main() {
       expect(saved!.firstName, 'Gaspard', reason: 'trimmed');
       expect(
         saved.lastName,
-        'martin',
+        'moreau',
         reason: 'stored as typed; documents capitalise',
       );
       expect(saved.phone, '+33 6 00 00 00 00');
