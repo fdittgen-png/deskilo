@@ -293,7 +293,7 @@ create function pg_temp.standing() returns setof text language sql as $f$
 $f$;
 create temp table written as select * from pg_temp.standing() x(line);
 delete from public.session_teacher_placements;
--- the statements of 1362 that fill the table
+-- the statements of 1364 that fill the table
 with named as (
   -- each request that named the teacher of an appointment: its booking or its move, then every reassignment
   select r.operation, (r.outcome ->> 'session_id')::uuid as session_id, (r.outcome ->> 'practitioner_id')::uuid as practitioner_id,
