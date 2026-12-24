@@ -1,4 +1,14 @@
 {
+  "lineMore": "More about this line",
+  "@lineMore": {"description": "The button at a line of a quote, an order or an invoice that opens what the line has beyond its row."},
+  "lineMoreSet": "More about this line. Set: {what}",
+  "@lineMoreSet": {"description": "The same button where the closed part holds something; what lists the names of the fields.", "placeholders": {"what": {"type": "String"}}},
+  "lineLess": "Close the details of this line",
+  "@lineLess": {"description": "The same button while the part is open."},
+  "lineBaseQuantity": "The price is for {quantity} units",
+  "@lineBaseQuantity": {"description": "Under a line whose price is not for one unit but for several (the quantity arrives formatted).", "placeholders": {"quantity": {"type": "String"}}},
+  "lineMoreParts": "Partial delivery",
+  "@lineMoreParts": {"description": "Named in the tooltip of the button when the line says whether a part of it may be delivered."},
   "lineNumberLabel": "Line no.",
   "@lineNumberLabel": {
     "description": "#4996 label of a quotation or order line's number field"

@@ -9,6 +9,7 @@ import '../standalone/line_asks.dart';
 import '../standalone/line_pricing.dart';
 import '../standalone/numbered_lines.dart';
 import 'order_one_time_customer.dart';
+import 'order_project_proposal.dart';
 
 /// What the editor holds: the fields of the working draft, the order and draft
 /// version it edits (null until the first save of a new order) and where the
@@ -28,6 +29,12 @@ class OrderEditorForm extends ChangeNotifier {
   /// Whether the order's kind is fixed: it is once the order was confirmed.
   bool typeFixed = false;
 
+  /// The project proposed for the customer of a new order, until the person decides.
+  final proposal = OrderProjectProposal();
+
+  /// The title of the project the draft was saved for, which names it while the project book is not read.
+  String? savedProjectTitle;
+
   /// A customer met once, entered on the order in place of one chosen from the list.
   final oneTime = OrderOneTimeCustomer();
 
@@ -46,6 +53,9 @@ class OrderEditorForm extends ChangeNotifier {
   /// Takes the working draft of [order] into the form (once), without telling anyone: it runs while the screen builds.
   void load(CustomerOrder order) {
     loaded = true;
+    // what was saved stands, also an order saved for no project
+    proposal.decided();
+    savedProjectTitle = order.projectTitle;
     final draft = order.draft;
     if (draft == null) return;
     doc

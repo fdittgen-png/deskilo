@@ -44,6 +44,7 @@ import '../quotes/quote_text.dart';
 import '../standalone/document_composer.dart';
 import '../standalone/line_asks.dart';
 import '../standalone/line_pricing.dart';
+import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import '../widgets/document_handover_field.dart';
 import '../widgets/seller_facts_way.dart';
@@ -361,13 +362,26 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
               ..wantedOn = d.date
               ..changed(),
           ),
-          // the day each line is wanted by, locked while the quote's own day is set, and where its goods go
-          lineFields: (i, line) => QuoteLineFields(
+          // the day each line is wanted by, locked while the quote's own day is set
+          lineDay: (
+            ofDocument: _form.wantedOn,
+            field: (i, line) => LineWantedField(
+              key: ValueKey('quote-line-$i-wanted-by'),
+              line: line,
+              fieldKey: 'quote-line-$i-wanted-by-field',
+              documentDay: _form.wantedOn,
+              lockedReason: l10n.quoteLineDateSetByQuote,
+              locked: locked,
+              onChanged: _form.changed,
+            ),
+          ),
+          // where the goods of a line go
+          lineFields: (i, line) => line.itemId == null ? null : QuoteLineFields(
             key: ValueKey('quote-line-$i-fields'),
             index: i,
             line: line,
             workspaceId: workspaceId,
-            quote: (subjectId: doc.subject, wantedOn: _form.wantedOn, handover: _form.handover),
+            quote: (subjectId: doc.subject, handover: _form.handover),
             locked: locked,
             onChanged: _form.changed,
           ),
