@@ -3623,7 +3623,7 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 
 **Da sapere**
 
-- **I suoi dati.** Se la scheda dice altro da ciò che l’azienda dichiara di sé, mostra **I suoi dati sono diversi**, con i due valori uno accanto all’altro. **Usa quelli dell’azienda** li salva nella Sua scheda; nulla cambia da solo. Una fattura già emessa conserva ciò che diceva. I dati bancari non arrivano mai da un collegamento: li prenda dalla fattura.
+- **I suoi dati.** Se la scheda dice altro da ciò che l’azienda dichiara di sé, mostra **I suoi dati sono diversi**, con i due valori uno accanto all’altro. **Usa quelli dell’azienda** li salva nella Sua scheda; nulla cambia da solo. Una fattura già emessa conserva ciò che diceva. I dati bancari non arrivano mai da un collegamento: li prenda dalla fattura. Una scheda nuova creata alla conferma di un collegamento contiene subito i suoi dati se lo ha chiesto l’amministratore dell’altra azienda; altrimenti contiene solo il nome finché quell’amministratore non è d’accordo.
 - **Scrivere.** **Scrivere** nella scheda invia un messaggio alla persona che ha accettato il collegamento. C’è anche nel menu di una fattura, di un ordine o di una fattura fornitore; il messaggio inizia allora con il numero del documento.
 - **Affari con questo cliente.** La scheda di un cliente mostra **Deve** (quanto resta, prima dei pagamenti non ancora abbinati), **Ordini aperti** (bozze e confermati) e **Nuovo**, che inizia un preventivo, un ordine o una fattura per quel cliente.
 - **Che cosa noleggia.** Se un’azienda La tiene come cliente collegato, **Aziende collegate** mostra in **Che cosa noleggia dalle aziende collegate** ogni posto, l’orario e quanto addebitato. Per leggerlo serve il permesso di gestire gli acquisti.

@@ -224,7 +224,9 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
             requestedAt: l.link.requestedAt,
             decidedAt: l.link.decidedAt,
             revokedAt: l.link.revokedAt,
-            match: l.link.isLive ? await matchOf?.call(workspaceId, l.seller) : null,
+            match: l.link.isLive && FakeBusinessLinkRepository.agrees(_order.askerOf(l.link.id))
+                ? await matchOf?.call(workspaceId, l.seller)
+                : null,
           ),
     ];
   }

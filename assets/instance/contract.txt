@@ -4988,7 +4988,7 @@ routine public.billing_party_link_code_answer(c billing_party_link_codes, p_code
 routine public.billing_party_link_code_hash(p_code text) -> text | function | invoker | immutable | exec:service_role | body:874bde55cb8b
 routine public.billing_party_link_ends_notice() -> trigger | function | definer | volatile | exec:service_role | body:bdb74dd75b8a
 routine public.billing_party_link_tells_target() -> trigger | function | definer | volatile | exec:service_role | body:1637d5df420f
-routine public.billing_party_links_asked_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b20bcb8dccc9
+routine public.billing_party_links_asked_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2593be63c66d
 routine public.billing_party_links_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0a6501b90c84
 routine public.billing_party_save_v1(p_workspace uuid, p_subject uuid, p_party jsonb, p_expected_revision integer, p_capacity text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1ad0cc335926
 routine public.block_account(p_user uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:2c1298a0c4c0
@@ -5020,9 +5020,10 @@ routine public.business_document_language(p_locale text, p_country text, p_on da
 routine public.business_kind_setting_check() -> trigger | function | invoker | volatile | exec:service_role | body:50eaa3943a8a
 routine public.business_kinds_profile_check() -> trigger | function | invoker | volatile | exec:service_role | body:ef13acf7a64a
 routine public.business_kinds_profile_version() -> trigger | function | invoker | volatile | exec:service_role | body:884d0ef1c153
+routine public.business_link_asker_agrees(p_asked_by uuid, p_business uuid) -> boolean | function | definer | stable | exec:service_role | body:2d997c2080cf
 routine public.business_link_in_use(p_link_id uuid) -> TABLE(workspace_id uuid, target_workspace_id uuid, decided_by uuid) | function | definer | stable | exec:service_role | body:524b3744d398
 routine public.business_link_match(p_kind text, p_mine uuid, p_other uuid) -> jsonb | function | definer | stable | exec:service_role | body:88a1b56e8859
-routine public.business_link_mirror(p_kind text, p_link_id uuid, p_mine uuid, p_other uuid, p_me uuid, p_asked_by uuid, p_asked_at timestamp with time zone, p_mirror text, p_again boolean) -> jsonb | function | definer | volatile | exec:service_role | body:3bba4ea18d59
+routine public.business_link_mirror(p_kind text, p_link_id uuid, p_mine uuid, p_other uuid, p_me uuid, p_asked_by uuid, p_asked_at timestamp with time zone, p_mirror text, p_again boolean) -> jsonb | function | definer | volatile | exec:service_role | body:4cd7a5d56197
 routine public.business_link_mirror_asked(p_accept boolean, p_mirror text) -> text | function | invoker | immutable | exec:service_role | body:70f7af051317
 routine public.business_link_mirror_put(p_kind text, p_mine uuid, p_other uuid, p_record uuid, p_me uuid, p_asked_by uuid, p_request uuid, p_confirm boolean) -> uuid | function | definer | volatile | exec:service_role | body:02bb9267e9a2
 routine public.business_link_pair_lock(p_a uuid, p_b uuid) -> void | function | definer | volatile | exec:service_role | body:769047082ccc
@@ -6321,7 +6322,7 @@ routine public.party_link_hours_v1(p_workspace_id uuid, p_host_workspace_id uuid
 routine public.party_link_right(p_kind text) -> text | function | invoker | immutable | exec:service_role | body:62890e132bd2
 routine public.party_link_subject_name(l party_links) -> text | function | definer | stable | exec:service_role | body:3e4a18a56bf8
 routine public.party_link_tells_target() -> trigger | function | definer | volatile | exec:service_role | body:dfeeaa8c84b2
-routine public.party_links_asked_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:690e1d4ca2e1
+routine public.party_links_asked_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e18973d33290
 routine public.party_links_v1(p_workspace_id uuid, p_kind text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b8b724ac50e1
 routine public.passes_ending_on(p_workspace_id uuid, p_today date) -> TABLE(entitlement_id uuid, member_id uuid, pass text, sessions_left integer, valid_until date) | function | definer | stable | exec:service_role | body:12158452aa68
 routine public.passes_ending_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:aeb8a9a24b40

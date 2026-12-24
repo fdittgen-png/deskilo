@@ -3468,7 +3468,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 
 **Good to know**
 
-- **Their details.** Where the record says something else than the business states about itself, it shows **Their own details are different**, with both side by side. **Use theirs** saves them in your record; nothing changes by itself. An invoice already issued keeps what it said. Bank details never come through a link: take them from the invoice.
+- **Their details.** Where the record says something else than the business states about itself, it shows **Their own details are different**, with both side by side. **Use theirs** saves them in your record; nothing changes by itself. An invoice already issued keeps what it said. Bank details never come through a link: take them from the invoice. A new record you make when you confirm a link has their details at once if their administrator asked for the link; otherwise it has their name alone until their administrator agrees.
 - **Write.** **Write** on the record sends a message to the person who agreed to the link. The menu of an invoice, an order or a supplier's bill has it too, and the message then starts with the number of the document.
 - **Business with this customer.** A customer's record shows **Owes** (still due, before payments not yet matched), **Open orders** (drafts and confirmed ones) and **New**, which starts a quote, an order or an invoice for this customer.
 - **What you rent.** If a business holds you as its linked customer, **Linked businesses** shows under **What you rent from linked businesses** each place, the time and what was charged. Reading it needs the right to manage purchases.
