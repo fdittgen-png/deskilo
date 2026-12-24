@@ -43388,6 +43388,24 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les déclarations de TVA de chaque période, préparées à partir des factures émises.';
 
   @override
+  String reportDesignCannotPrint(
+    String document,
+    String language,
+    String cause,
+  ) {
+    return 'Non enregistré. $document ($language) ne peut pas être imprimé. $cause';
+  }
+
+  @override
+  String reportDesignCauseIn(String place, String cause) {
+    return '$place : $cause';
+  }
+
+  @override
+  String get reportDesignCauseUnknown =>
+      'Ce modèle ne permet pas de composer la page.';
+
+  @override
   String get reportDesignEmpty => 'Bande vide — ajoutez un élément ci-dessous.';
 
   @override
@@ -43442,7 +43460,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportDesignNotSaved =>
-      'Non enregistré. Tes modifications sont toujours ouvertes ici. Réessaie.';
+      'Non enregistré. Vos modifications sont toujours ouvertes ici. Réessayez.';
 
   @override
   String get reportDesignNoticeEmptied =>
@@ -43467,6 +43485,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportDesignNoticeStandard =>
       'Ceci est le modèle standard. Votre première modification en fait le vôtre.';
+
+  @override
+  String get reportDesignPlaceBody => 'Corps';
+
+  @override
+  String get reportDesignPlaceFooter => 'Pied de page';
+
+  @override
+  String get reportDesignPlaceHeader => 'En-tête';
+
+  @override
+  String get reportDesignPlaceStrip => 'Bandeau de la page 2';
 
   @override
   String get reportDesignerDesign => 'Conception';

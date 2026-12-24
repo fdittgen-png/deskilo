@@ -16,6 +16,7 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/save_designs.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../domain/report_kind.dart';
+import '../design_trial.dart';
 import '../report_defaults.dart';
 import '../report_kind_labels.dart';
 import '../report_layout_actions.dart' show kindPaperOf;
@@ -41,25 +42,33 @@ mixin ReportTemplateEditorActions on ReportDraftActions, ReportDraftDocuments {
   }
 
   /// Stores what was changed on this page over the designs as they are stored now, so that what somebody else saved while
-  /// the page was open stays. When that fails nothing is stored, the person is told, and the draft stays open.
+  /// the page was open stays. Every changed design is printed before; when one cannot print, or the save fails, nothing is
+  /// stored, the person is told, and the draft stays open.
   Future<void> editorSave() async {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
+    editorUpdate(() => editorBusy = true);
+    final trials = await editorTrials();
+    if (!mounted) return;
     final change = editorChange(editorReminderLevels);
     final save = ref.read(saveDesignsProvider);
-    editorUpdate(() => editorBusy = true);
+    UnprintableDesign? refused;
     final problem = await guardSave(
       domain: 'money',
       message: 'set invoice template failed',
       saves: SavedTables(ref, const ['workspaces']),
-      action: () => save(workspace.id, change),
+      action: () async {
+        refused = await tryDesigns(trials);
+        if (refused == null) await save(workspace.id, change);
+      },
       problem: (e) => guardedFailureText(l10n, e, otherwise: l10n.reportDesignNotSaved),
     );
     if (!mounted) return;
     editorUpdate(() => editorBusy = false);
-    if (problem != null) {
-      AppSnack.error(context, problem);
+    if (refused case final design?) editorGoTo(design.lang, design.kind.id);
+    if (problem ?? refused?.sentence(l10n) case final why?) {
+      AppSnack.error(context, why);
       return;
     }
     editorDirty = false;

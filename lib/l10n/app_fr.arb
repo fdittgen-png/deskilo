@@ -23451,6 +23451,37 @@
   "reportCoversOverview": "Ce qui vous attend, puis les chiffres que vous pouvez lire.",
   "reportCoversRegister": "Chaque facture sur une ligne : date, nom, montant et statut.",
   "reportCoversVat": "Les déclarations de TVA de chaque période, préparées à partir des factures émises.",
+  "reportDesignCannotPrint": "Non enregistré. {document} ({language}) ne peut pas être imprimé. {cause}",
+  "@reportDesignCannotPrint": {
+    "description": "Refusal of Save in the report editor: {document} is the document, {language} the language of its design, {cause} the sentence that names the place and the reason",
+    "placeholders": {
+      "document": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseIn": "{place} : {cause}",
+  "@reportDesignCauseIn": {
+    "description": "Where a band of a design is at fault: {place} is the band, {cause} the reason as a sentence",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseUnknown": "Ce modèle ne permet pas de composer la page.",
+  "@reportDesignCauseUnknown": {
+    "description": "Reason why a design cannot be printed when no place in it is known"
+  },
   "reportDesignEmpty": "Bande vide — ajoutez un élément ci-dessous.",
   "@reportDesignEmpty": {
     "description": "True WYSIWYG design surface (#498)"
@@ -23482,7 +23513,7 @@
   "reportDesignFileTypeLabel": "JSON",
   "reportDesignImport": "Importer une maquette",
   "reportDesignImported": "Maquette importée. Enregistrez pour la conserver.",
-  "reportDesignNotSaved": "Non enregistré. Tes modifications sont toujours ouvertes ici. Réessaie.",
+  "reportDesignNotSaved": "Non enregistré. Vos modifications sont toujours ouvertes ici. Réessayez.",
   "@reportDesignNotSaved": {
     "description": "Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page"
   },
@@ -23509,6 +23540,22 @@
   "reportDesignNoticeStandard": "Ceci est le modèle standard. Votre première modification en fait le vôtre.",
   "@reportDesignNoticeStandard": {
     "description": "Report editor, above a document nobody has designed yet"
+  },
+  "reportDesignPlaceBody": "Corps",
+  "@reportDesignPlaceBody": {
+    "description": "The body band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceFooter": "Pied de page",
+  "@reportDesignPlaceFooter": {
+    "description": "The footer band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceHeader": "En-tête",
+  "@reportDesignPlaceHeader": {
+    "description": "The header band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceStrip": "Bandeau de la page 2",
+  "@reportDesignPlaceStrip": {
+    "description": "The strip at the top of every page after the first, as the place of a fault in a design"
   },
   "reportDesignerDesign": "Conception",
   "@reportDesignerDesign": {

@@ -42910,6 +42910,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'The VAT returns of each period, prepared from the issued invoices.';
 
   @override
+  String reportDesignCannotPrint(
+    String document,
+    String language,
+    String cause,
+  ) {
+    return 'Not saved. $document ($language) cannot be printed. $cause';
+  }
+
+  @override
+  String reportDesignCauseIn(String place, String cause) {
+    return '$place: $cause';
+  }
+
+  @override
+  String get reportDesignCauseUnknown =>
+      'The page cannot be built from this design.';
+
+  @override
   String get reportDesignEmpty => 'Empty band — add an element below.';
 
   @override
@@ -42987,6 +43005,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportDesignNoticeStandard =>
       'This is the standard design. Your first change makes it your own.';
+
+  @override
+  String get reportDesignPlaceBody => 'Body';
+
+  @override
+  String get reportDesignPlaceFooter => 'Footer';
+
+  @override
+  String get reportDesignPlaceHeader => 'Header';
+
+  @override
+  String get reportDesignPlaceStrip => 'Strip of page 2';
 
   @override
   String get reportDesignerDesign => 'Design';

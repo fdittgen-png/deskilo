@@ -43347,6 +43347,24 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Umsatzsteuererklärungen jedes Zeitraums, aus den ausgestellten Rechnungen erstellt.';
 
   @override
+  String reportDesignCannotPrint(
+    String document,
+    String language,
+    String cause,
+  ) {
+    return 'Nicht gespeichert. $document ($language) lässt sich nicht drucken. $cause';
+  }
+
+  @override
+  String reportDesignCauseIn(String place, String cause) {
+    return '$place: $cause';
+  }
+
+  @override
+  String get reportDesignCauseUnknown =>
+      'Aus diesem Design lässt sich keine Seite machen.';
+
+  @override
   String get reportDesignEmpty =>
       'Leeres Band — fügen Sie unten ein Element hinzu.';
 
@@ -43402,7 +43420,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportDesignNotSaved =>
-      'Nicht gespeichert. Deine Änderungen sind hier noch offen. Versuche es noch einmal.';
+      'Nicht gespeichert. Ihre Änderungen sind hier noch offen. Versuchen Sie es noch einmal.';
 
   @override
   String get reportDesignNoticeEmptied =>
@@ -43427,6 +43445,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportDesignNoticeStandard =>
       'Das ist die Standardgestaltung. Ihre erste Änderung macht sie zu Ihrer eigenen.';
+
+  @override
+  String get reportDesignPlaceBody => 'Hauptteil';
+
+  @override
+  String get reportDesignPlaceFooter => 'Fuß';
+
+  @override
+  String get reportDesignPlaceHeader => 'Kopf';
+
+  @override
+  String get reportDesignPlaceStrip => 'Streifen ab Seite 2';
 
   @override
   String get reportDesignerDesign => 'Entwurf';

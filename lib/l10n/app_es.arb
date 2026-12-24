@@ -23451,6 +23451,37 @@
   "reportCoversOverview": "Lo que le espera y luego las cifras que puede leer.",
   "reportCoversRegister": "Cada factura en una línea: fecha, nombre, importe y estado.",
   "reportCoversVat": "Las declaraciones de IVA de cada periodo, preparadas a partir de las facturas emitidas.",
+  "reportDesignCannotPrint": "No se ha guardado. {document} ({language}) no se puede imprimir. {cause}",
+  "@reportDesignCannotPrint": {
+    "description": "Refusal of Save in the report editor: {document} is the document, {language} the language of its design, {cause} the sentence that names the place and the reason",
+    "placeholders": {
+      "document": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseIn": "{place}: {cause}",
+  "@reportDesignCauseIn": {
+    "description": "Where a band of a design is at fault: {place} is the band, {cause} the reason as a sentence",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseUnknown": "Con este diseño no se puede componer la página.",
+  "@reportDesignCauseUnknown": {
+    "description": "Reason why a design cannot be printed when no place in it is known"
+  },
   "reportDesignEmpty": "Banda vacía — añada un elemento abajo.",
   "@reportDesignEmpty": {
     "description": "True WYSIWYG design surface (#498)"
@@ -23482,7 +23513,7 @@
   "reportDesignFileTypeLabel": "JSON",
   "reportDesignImport": "Importar un diseño",
   "reportDesignImported": "Diseño importado. Guarde para conservarlo.",
-  "reportDesignNotSaved": "No se ha guardado. Tus cambios siguen abiertos aquí. Inténtalo de nuevo.",
+  "reportDesignNotSaved": "No se ha guardado. Sus cambios siguen abiertos aquí. Inténtelo de nuevo.",
   "@reportDesignNotSaved": {
     "description": "Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page"
   },
@@ -23509,6 +23540,22 @@
   "reportDesignNoticeStandard": "Este es el diseño estándar. Su primer cambio lo convierte en el suyo.",
   "@reportDesignNoticeStandard": {
     "description": "Report editor, above a document nobody has designed yet"
+  },
+  "reportDesignPlaceBody": "Cuerpo",
+  "@reportDesignPlaceBody": {
+    "description": "The body band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceFooter": "Pie",
+  "@reportDesignPlaceFooter": {
+    "description": "The footer band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceHeader": "Encabezado",
+  "@reportDesignPlaceHeader": {
+    "description": "The header band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceStrip": "Franja de la página 2",
+  "@reportDesignPlaceStrip": {
+    "description": "The strip at the top of every page after the first, as the place of a fault in a design"
   },
   "reportDesignerDesign": "Diseño",
   "@reportDesignerDesign": {

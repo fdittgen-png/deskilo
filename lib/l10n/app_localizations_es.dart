@@ -43196,6 +43196,24 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las declaraciones de IVA de cada periodo, preparadas a partir de las facturas emitidas.';
 
   @override
+  String reportDesignCannotPrint(
+    String document,
+    String language,
+    String cause,
+  ) {
+    return 'No se ha guardado. $document ($language) no se puede imprimir. $cause';
+  }
+
+  @override
+  String reportDesignCauseIn(String place, String cause) {
+    return '$place: $cause';
+  }
+
+  @override
+  String get reportDesignCauseUnknown =>
+      'Con este diseño no se puede componer la página.';
+
+  @override
   String get reportDesignEmpty => 'Banda vacía — añada un elemento abajo.';
 
   @override
@@ -43249,7 +43267,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportDesignNotSaved =>
-      'No se ha guardado. Tus cambios siguen abiertos aquí. Inténtalo de nuevo.';
+      'No se ha guardado. Sus cambios siguen abiertos aquí. Inténtelo de nuevo.';
 
   @override
   String get reportDesignNoticeEmptied =>
@@ -43274,6 +43292,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reportDesignNoticeStandard =>
       'Este es el diseño estándar. Su primer cambio lo convierte en el suyo.';
+
+  @override
+  String get reportDesignPlaceBody => 'Cuerpo';
+
+  @override
+  String get reportDesignPlaceFooter => 'Pie';
+
+  @override
+  String get reportDesignPlaceHeader => 'Encabezado';
+
+  @override
+  String get reportDesignPlaceStrip => 'Franja de la página 2';
 
   @override
   String get reportDesignerDesign => 'Diseño';

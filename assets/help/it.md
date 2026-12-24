@@ -11049,6 +11049,10 @@ Un documento è una pagina composta da **bande**. L'*intestazione* porta la Sua 
 
 Il designer si apre su ciò che oggi viene stampato. Un documento che nessuno ha progettato mostra il modello standard, e una riga in alto lo dice. La Sua prima modifica si aggiunge a quel modello e lo rende Suo; fino ad allora non viene salvato nulla. Una lingua senza un modello proprio mostra allo stesso modo quello della lingua predefinita, una proforma quello della fattura. Dove la lettera standard stampa un documento, la Sua prima modifica sostituisce la lettera. **Ripristina il modello predefinito** toglie di nuovo il Suo modello: il documento torna allo standard, una lingua torna alla lingua predefinita. La domanda compare solo se c'è un modello Suo da perdere, e Annulla lo riporta.
 
+Due persone possono lavorare ai modelli nello stesso momento. Salva cambia solo ciò che Lei ha modificato: ciò che un'altra persona ha salvato mentre la Sua pagina era aperta resta. Se entrambe hanno modificato lo stesso documento nella stessa lingua, vale l'ultimo salvataggio. Se i modelli salvati non si possono leggere, non viene salvato nulla e il Suo lavoro resta aperto sulla pagina.
+
+Prima di salvare, il designer stampa per prova ogni modello che Lei ha modificato: con il Suo documento più recente di quel tipo, se ce n'è uno, con un esempio in cui ogni campo è compilato e senza dati. Se uno non si può stampare, non viene salvato nulla. Il messaggio indica il documento, la lingua, il punto e la causa, e si apre quel documento. Un modello che Lei non ha modificato non viene controllato e non La blocca mai. Le immagini non fanno parte della prova.
+
 | Elemento | Che cosa Le dà | Lo scelga quando |
 |---|---|---|
 | Modelli predefiniti (**Professionale**, **Classico**, **Semplice**, **Dettagliato**, **Lettera formale**) | Un progetto finito da cui partire. I modelli differiscono per fatture, proforma, estratti conto, accordi e solleciti; i documenti strutturali hanno un solo layout fornito | Sempre: parta da **Professionale** e cambi poco |

@@ -69,6 +69,12 @@ class _Money extends DemoMoney {
 void main() {
   late _Money money;
 
+  /// Shows the bands of the open editor as markup.
+  Future<void> showMarkup(WidgetTester tester) async {
+    await tester.tap(find.byIcon(Icons.code).first);
+    await tester.pumpAndSettle();
+  }
+
   /// Opens the editor on the markup of its bands, for a business whose designs are [template].
   Future<void> pump(WidgetTester tester,
       {InvoicePdfTemplate template = InvoicePdfTemplate.empty, bool letter = false}) async {
@@ -78,8 +84,7 @@ void main() {
         workspace: FakeWorkspaceRepository.withWorkspace(
             featureFlags: {'reportLayouts': true, 'letterStandard': letter}));
     await openEditor(tester);
-    await tester.tap(find.byIcon(Icons.code).first);
-    await tester.pumpAndSettle();
+    await showMarkup(tester);
   }
 
   /// Brings the widget named [key] into view and taps it.
@@ -163,8 +168,7 @@ void main() {
 
     // opened again, a letter typed and taken back: it is still the picked one
     await openEditor(tester);
-    await tester.tap(find.byIcon(Icons.code).first);
-    await tester.pumpAndSettle();
+    await showMarkup(tester);
     final stored = tester.widget<EditableText>(header()).controller.text;
     await type(tester, '$stored!');
     await type(tester, stored);
@@ -208,6 +212,33 @@ void main() {
     expect(money.pdfTemplate.statement.body, 'S');
   });
 
+  testWidgets('a design that cannot print is not stored, nor anything else of that save, and the page goes to it',
+      (tester) async {
+    await pump(tester);
+    await type(tester, '{{ number | nosuchfilter }}');
+    await tap(tester, 'invoice-template-doc-statement');
+    await type(tester, 'Mine');
+    await tap(tester, 'invoice-template-save');
+
+    expect(money.reportTemplates.writes, 0);
+    expect(find.textContaining('cannot be printed'), findsOneWidget);
+    expect(tester.widget<EditableText>(header()).controller.text, '{{ number | nosuchfilter }}');
+
+    await type(tester, '# Repaired');
+    await tap(tester, 'invoice-template-save');
+    expect(money.pdfTemplate.header, '# Repaired');
+    expect(money.pdfTemplate.statement.header, 'Mine');
+  });
+
+  testWidgets('a broken design that was stored before and not changed blocks no save', (tester) async {
+    await pump(tester, template: const InvoicePdfTemplate(header: '{{ number | nosuchfilter }}'));
+    await tap(tester, 'invoice-template-doc-statement');
+    await type(tester, 'Mine');
+    await tap(tester, 'invoice-template-save');
+    expect(money.pdfTemplate.statement.header, 'Mine');
+    expect(money.pdfTemplate.header, '{{ number | nosuchfilter }}');
+  });
+
   testWidgets('another business is selected while a draft is open: its designs are shown, and nothing of the first is '
       'saved into it', (tester) async {
     // the page alone: what the rest of the app shows after the change is not asked here
@@ -228,14 +259,12 @@ void main() {
     ));
     unawaited(navigator.currentState!.push(MaterialPageRoute<void>(builder: (_) => const ReportEditorScreen())));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.code).first);
-    await tester.pumpAndSettle();
+    await showMarkup(tester);
     await type(tester, 'Draft of the first');
     final container = ProviderScope.containerOf(tester.element(find.byKey(_editor)), listen: false);
     await container.read(activeWorkspaceIdProvider.notifier).select('ws-2');
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.code).first);
-    await tester.pumpAndSettle();
+    await showMarkup(tester);
     expect(container.read(currentWorkspaceProvider).value!.id, 'ws-2');
     expect(tester.widget<EditableText>(header()).controller.text, 'Second');
 

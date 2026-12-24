@@ -301,18 +301,7 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
   /// What was changed on this page, to be applied to the designs as they are stored: bands, layouts and texts, each only
   /// where it says something else than when the page opened. It holds all it needs, so the page may be left meanwhile.
   DesignChange editorChange(int maxLevels) {
-    final bands = <String, ReportBands>{};
-    final layouts = <String, String>{};
-    for (final lang in ['', ...reportTemplateLanguages]) {
-      for (final kind in reportKinds(reminderLevels: maxLevels)) {
-        final key = reportDraftKey(lang, kind.id);
-        final draft = _histories[key]?.current;
-        if (draft == null) continue;
-        final opened = editorStoredDraft(lang, kind.id);
-        if (!draft.hasBandsOf(opened)) bands[key] = bandsThatPrint(draft.bands);
-        if (draft.layout != opened.layout) layouts[key] = draft.layout;
-      }
-    }
+    final (:bands, :layouts) = editorChanged(maxLevels);
     final texts = {
       for (final MapEntry(key: lang, value: draft) in editorTextDrafts.entries)
         if (textChanges(_openedTextsOf(lang), draft) case final changes when changes.isNotEmpty) lang: changes,
@@ -326,5 +315,31 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
           shipped: shipped,
           reminderLevels: maxLevels,
         );
+  }
+
+  /// The bands and the layouts by [reportDraftKey] that say something else than when the page opened; empty ones were
+  /// taken away.
+  ({Map<String, ReportBands> bands, Map<String, String> layouts}) editorChanged(int maxLevels) {
+    final bands = <String, ReportBands>{};
+    final layouts = <String, String>{};
+    for (final lang in ['', ...reportTemplateLanguages]) {
+      for (final kind in reportKinds(reminderLevels: maxLevels)) {
+        final key = reportDraftKey(lang, kind.id);
+        final draft = _histories[key]?.current;
+        if (draft == null) continue;
+        final opened = editorStoredDraft(lang, kind.id);
+        if (!draft.hasBandsOf(opened)) bands[key] = bandsThatPrint(draft.bands);
+        if (draft.layout != opened.layout) layouts[key] = draft.layout;
+      }
+    }
+    return (bands: bands, layouts: layouts);
+  }
+
+  /// Opens document [doc] in the language [lang], where something is to be repaired. The drafts keep their place.
+  void editorGoTo(String lang, String doc) {
+    if (lang == editorLang && doc == editorDoc) return;
+    editorLang = lang;
+    editorDoc = doc;
+    _show(editorHistory.current);
   }
 }

@@ -23451,6 +23451,37 @@
   "reportCoversOverview": "Was auf Sie wartet, dann die Zahlen, die Sie lesen dürfen.",
   "reportCoversRegister": "Jede Rechnung in einer Zeile: Datum, Name, Betrag und Status.",
   "reportCoversVat": "Die Umsatzsteuererklärungen jedes Zeitraums, aus den ausgestellten Rechnungen erstellt.",
+  "reportDesignCannotPrint": "Nicht gespeichert. {document} ({language}) lässt sich nicht drucken. {cause}",
+  "@reportDesignCannotPrint": {
+    "description": "Refusal of Save in the report editor: {document} is the document, {language} the language of its design, {cause} the sentence that names the place and the reason",
+    "placeholders": {
+      "document": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseIn": "{place}: {cause}",
+  "@reportDesignCauseIn": {
+    "description": "Where a band of a design is at fault: {place} is the band, {cause} the reason as a sentence",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseUnknown": "Aus diesem Design lässt sich keine Seite machen.",
+  "@reportDesignCauseUnknown": {
+    "description": "Reason why a design cannot be printed when no place in it is known"
+  },
   "reportDesignEmpty": "Leeres Band — fügen Sie unten ein Element hinzu.",
   "@reportDesignEmpty": {
     "description": "True WYSIWYG design surface (#498)"
@@ -23482,7 +23513,7 @@
   "reportDesignFileTypeLabel": "JSON",
   "reportDesignImport": "Vorlage importieren",
   "reportDesignImported": "Vorlage importiert. Zum Behalten speichern.",
-  "reportDesignNotSaved": "Nicht gespeichert. Deine Änderungen sind hier noch offen. Versuche es noch einmal.",
+  "reportDesignNotSaved": "Nicht gespeichert. Ihre Änderungen sind hier noch offen. Versuchen Sie es noch einmal.",
   "@reportDesignNotSaved": {
     "description": "Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page"
   },
@@ -23509,6 +23540,22 @@
   "reportDesignNoticeStandard": "Das ist die Standardgestaltung. Ihre erste Änderung macht sie zu Ihrer eigenen.",
   "@reportDesignNoticeStandard": {
     "description": "Report editor, above a document nobody has designed yet"
+  },
+  "reportDesignPlaceBody": "Hauptteil",
+  "@reportDesignPlaceBody": {
+    "description": "The body band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceFooter": "Fuß",
+  "@reportDesignPlaceFooter": {
+    "description": "The footer band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceHeader": "Kopf",
+  "@reportDesignPlaceHeader": {
+    "description": "The header band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceStrip": "Streifen ab Seite 2",
+  "@reportDesignPlaceStrip": {
+    "description": "The strip at the top of every page after the first, as the place of a fault in a design"
   },
   "reportDesignerDesign": "Entwurf",
   "@reportDesignerDesign": {

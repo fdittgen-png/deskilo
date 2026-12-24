@@ -66611,6 +66611,28 @@ abstract class AppLocalizations {
   /// **'The VAT returns of each period, prepared from the issued invoices.'**
   String get reportCoversVat;
 
+  /// Refusal of Save in the report editor: {document} is the document, {language} the language of its design, {cause} the sentence that names the place and the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. {document} ({language}) cannot be printed. {cause}'**
+  String reportDesignCannotPrint(
+    String document,
+    String language,
+    String cause,
+  );
+
+  /// Where a band of a design is at fault: {place} is the band, {cause} the reason as a sentence
+  ///
+  /// In en, this message translates to:
+  /// **'{place}: {cause}'**
+  String reportDesignCauseIn(String place, String cause);
+
+  /// Reason why a design cannot be printed when no place in it is known
+  ///
+  /// In en, this message translates to:
+  /// **'The page cannot be built from this design.'**
+  String get reportDesignCauseUnknown;
+
   /// True WYSIWYG design surface (#498)
   ///
   /// In en, this message translates to:
@@ -66736,6 +66758,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is the standard design. Your first change makes it your own.'**
   String get reportDesignNoticeStandard;
+
+  /// The body band, as the place of a fault in a design
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get reportDesignPlaceBody;
+
+  /// The footer band, as the place of a fault in a design
+  ///
+  /// In en, this message translates to:
+  /// **'Footer'**
+  String get reportDesignPlaceFooter;
+
+  /// The header band, as the place of a fault in a design
+  ///
+  /// In en, this message translates to:
+  /// **'Header'**
+  String get reportDesignPlaceHeader;
+
+  /// The strip at the top of every page after the first, as the place of a fault in a design
+  ///
+  /// In en, this message translates to:
+  /// **'Strip of page 2'**
+  String get reportDesignPlaceStrip;
 
   /// Report page designer: the editable-fields mode (#548)
   ///
