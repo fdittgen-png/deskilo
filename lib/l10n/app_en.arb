@@ -44958,6 +44958,10 @@
   "@orderEventCancelled": {
     "description": "sales orders: history, the order was cancelled"
   },
+  "orderEventClosed": "Rest closed",
+  "@orderEventClosed": {
+    "description": "History of an order: its rest was closed"
+  },
   "orderEventConfirmed": "Revision {revision} confirmed",
   "@orderEventConfirmed": {
     "description": "sales orders: history, a revision was confirmed",
@@ -45183,6 +45187,96 @@
   "orderProjectNone": "The project book holds no project yet.",
   "@orderProjectNone": {
     "description": "under the project picker when the business has no project yet"
+  },
+  "orderRestClose": "Close the rest",
+  "@orderRestClose": {
+    "description": "Action and form title: ends an order of which a part came"
+  },
+  "orderRestClosed": "Closed",
+  "@orderRestClosed": {
+    "description": "State of an order whose rest is closed, without quantities"
+  },
+  "orderRestClosedBecause": "Rest closed: {reason}",
+  "@orderRestClosedBecause": {
+    "description": "Why the rest of an order was closed",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "orderRestClosedDelivered": "Closed · {done} of {ordered} delivered",
+  "@orderRestClosedDelivered": {
+    "description": "State of a sales order whose rest is closed",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderRestClosedReceived": "Closed · {done} of {ordered} received",
+  "@orderRestClosedReceived": {
+    "description": "State of a purchase order whose rest is closed",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderRestHintPurchase": "Nothing more is expected and nothing more can be received. The order keeps what was ordered and what arrived.",
+  "@orderRestHintPurchase": {
+    "description": "What closing the rest of a purchase order does"
+  },
+  "orderRestHintSales": "Nothing more is delivered. The invoice takes what was delivered.",
+  "@orderRestHintSales": {
+    "description": "What closing the rest of a sales order does"
+  },
+  "orderRestReason": "Why is the rest closed?",
+  "@orderRestReason": {
+    "description": "Field: the reason of closing the rest of an order"
+  },
+  "orderRestRefusedAdvance": "The customer paid {amount} more in advance than the delivered goods cost. Pay the difference back first.",
+  "@orderRestRefusedAdvance": {
+    "description": "Why the rest of an order is not closed; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderRestRefusedCancelled": "The order is cancelled: there is no rest to close.",
+  "@orderRestRefusedCancelled": {
+    "description": "Why the rest of an order is not closed"
+  },
+  "orderRestRefusedClosed": "The rest of this order is already closed.",
+  "@orderRestRefusedClosed": {
+    "description": "Why the rest of an order is not closed"
+  },
+  "orderRestRefusedInvoiced": "The whole order is invoiced, so it keeps its rest.",
+  "@orderRestRefusedInvoiced": {
+    "description": "Why the rest of an order is not closed"
+  },
+  "orderRestRefusedNothingDelivered": "Nothing has been delivered yet. Cancel the order instead.",
+  "@orderRestRefusedNothingDelivered": {
+    "description": "Why the rest of an order is not closed"
+  },
+  "orderRestRefusedNothingLeft": "The order is complete: there is no rest to close.",
+  "@orderRestRefusedNothingLeft": {
+    "description": "Why the rest of an order is not closed"
+  },
+  "orderRestRefusedNothingReceived": "Nothing has arrived yet. Cancel the order instead.",
+  "@orderRestRefusedNothingReceived": {
+    "description": "Why the rest of an order is not closed"
+  },
+  "orderRestStale": "The order changed since you opened it. Open it again to see where it stands.",
+  "@orderRestStale": {
+    "description": "The rest was not closed: the order changed meanwhile"
   },
   "orderReturnExceeds": "A return takes back only lines of the order returned, and no more than was delivered and not returned yet.",
   "@orderReturnExceeds": {
@@ -56450,6 +56544,18 @@
   "@reportFieldMeaningAccountHolder": {
     "description": "#966 report guide: meaning of account_holder"
   },
+  "reportFieldMeaningBalanceAmount": "The balance with its sign: below zero is what is still to pay (monthly bill)",
+  "@reportFieldMeaningBalanceAmount": {
+    "description": "Report guide: meaning of balance_amount"
+  },
+  "reportFieldMeaningBalanceNote": "What the balance does not include while a document awaits verification (monthly bill)",
+  "@reportFieldMeaningBalanceNote": {
+    "description": "Report guide: meaning of balance_note"
+  },
+  "reportFieldMeaningBalanceState": "How the balance stands: settled, outstanding, or not verified (monthly bill)",
+  "@reportFieldMeaningBalanceState": {
+    "description": "Report guide: meaning of balance_state"
+  },
   "reportFieldMeaningBankAccount": "The account number",
   "@reportFieldMeaningBankAccount": {
     "description": "#966 report guide: meaning of bank_account"
@@ -56546,6 +56652,10 @@
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"
   },
+  "reportFieldMeaningEntitlement": "The half-days used of those the month includes (monthly bill)",
+  "@reportFieldMeaningEntitlement": {
+    "description": "Report guide: meaning of entitlement"
+  },
   "reportFieldMeaningEscompte": "The early-payment discount mention",
   "@reportFieldMeaningEscompte": {
     "description": "#966 report guide: meaning of escompte"
@@ -56569,6 +56679,10 @@
   "reportFieldMeaningInvoiceReference": "The invoice's own payment reference, fixed when it was issued",
   "@reportFieldMeaningInvoiceReference": {
     "description": "#966 report guide: meaning of invoice_reference"
+  },
+  "reportFieldMeaningInvoicedSeparately": "Charges on an invoice of their own, with its number; in no total of the month",
+  "@reportFieldMeaningInvoicedSeparately": {
+    "description": "Report guide: meaning of invoiced_separately"
   },
   "reportFieldMeaningIssued": "The issue date",
   "@reportFieldMeaningIssued": {
@@ -56598,6 +56712,14 @@
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
   },
+  "reportFieldMeaningOpenPositions": "What still awaits validation, each with its amount (monthly bill)",
+  "@reportFieldMeaningOpenPositions": {
+    "description": "Report guide: meaning of open_positions"
+  },
+  "reportFieldMeaningPackages": "The day packages bought in the month, each with its amount (monthly bill)",
+  "@reportFieldMeaningPackages": {
+    "description": "Report guide: meaning of packages"
+  },
   "reportFieldMeaningPaidSoFar": "What was paid so far, once something was paid",
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
@@ -56617,6 +56739,10 @@
   "reportFieldMeaningPayments": "Payments already received",
   "@reportFieldMeaningPayments": {
     "description": "#966 report guide: meaning of payments"
+  },
+  "reportFieldMeaningPaymentsCredits": "Each payment and credit of the month, with its date and amount (monthly bill)",
+  "@reportFieldMeaningPaymentsCredits": {
+    "description": "Report guide: meaning of payments_credits"
   },
   "reportFieldMeaningPendingExpensesTotal": "Expenses still to validate",
   "@reportFieldMeaningPendingExpensesTotal": {
@@ -56729,6 +56855,14 @@
   "reportFieldMeaningSellerVatId": "The seller's VAT number",
   "@reportFieldMeaningSellerVatId": {
     "description": "#966 report guide: meaning of seller_vat_id"
+  },
+  "reportFieldMeaningServices": "The month's services, each with its amount (monthly bill)",
+  "@reportFieldMeaningServices": {
+    "description": "Report guide: meaning of services"
+  },
+  "reportFieldMeaningServicesTotal": "What the month's services cost together (monthly bill)",
+  "@reportFieldMeaningServicesTotal": {
+    "description": "Report guide: meaning of services_total"
   },
   "reportFieldMeaningSiteAddress": "The document site's address",
   "@reportFieldMeaningSiteAddress": {

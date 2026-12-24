@@ -18954,6 +18954,7 @@
   "orderEditTitle": "Modifica l'ordine",
   "orderEventAmended": "Modifica {revision} aperta",
   "orderEventCancelled": "Annullato",
+  "orderEventClosed": "Resto chiuso",
   "orderEventConfirmed": "Revisione {revision} confermata",
   "orderEventCreated": "Creato",
   "orderEventDelivered": "Merce consegnata",
@@ -19033,6 +19034,22 @@
   "orderPaymentVoid": "Fattura annullata",
   "orderProjectLine": "Progetto: {title}",
   "orderProjectNone": "Il registro dei progetti non contiene ancora alcun progetto.",
+  "orderRestClose": "Chiudi il resto",
+  "orderRestClosed": "Chiuso",
+  "orderRestClosedBecause": "Resto chiuso: {reason}",
+  "orderRestClosedDelivered": "Chiuso · {done} di {ordered} consegnati",
+  "orderRestClosedReceived": "Chiuso · {done} di {ordered} ricevuti",
+  "orderRestHintPurchase": "Non si attende altro e non si può ricevere altro. L’ordine conserva ciò che è stato ordinato e ciò che è arrivato.",
+  "orderRestHintSales": "Non si consegna altro. La fattura riprende ciò che è stato consegnato.",
+  "orderRestReason": "Perché si chiude il resto?",
+  "orderRestRefusedAdvance": "Il cliente ha versato in anticipo {amount} in più del costo della merce consegnata. Rimborsi prima la differenza.",
+  "orderRestRefusedCancelled": "L’ordine è annullato: non c’è un resto da chiudere.",
+  "orderRestRefusedClosed": "Il resto di questo ordine è già chiuso.",
+  "orderRestRefusedInvoiced": "Tutto l’ordine è fatturato, perciò conserva il suo resto.",
+  "orderRestRefusedNothingDelivered": "Non è ancora stato consegnato nulla. Annulli invece l’ordine.",
+  "orderRestRefusedNothingLeft": "L’ordine è completo: non c’è un resto da chiudere.",
+  "orderRestRefusedNothingReceived": "Non è ancora arrivato nulla. Annulli invece l’ordine.",
+  "orderRestStale": "L’ordine è cambiato da quando Lei lo ha aperto. Lo riapra per vedere a che punto è.",
   "orderReturnExceeds": "Un reso riprende solo righe dell'ordine reso, e non più di quanto consegnato e non ancora reso.",
   "orderReturnNotMoved": "Un ordine di reso è solo un documento: non si consegna merce su di esso e non viene fatturato.",
   "orderReturnsField": "Ordine reso",
@@ -23513,6 +23530,18 @@
   "@reportFieldMeaningAccountHolder": {
     "description": "#966 report guide: meaning of account_holder"
   },
+  "reportFieldMeaningBalanceAmount": "Il saldo con il suo segno: sotto lo zero è quanto resta da pagare (fattura mensile)",
+  "@reportFieldMeaningBalanceAmount": {
+    "description": "Report guide: meaning of balance_amount"
+  },
+  "reportFieldMeaningBalanceNote": "Ciò che il saldo non comprende finché un documento attende la verifica (fattura mensile)",
+  "@reportFieldMeaningBalanceNote": {
+    "description": "Report guide: meaning of balance_note"
+  },
+  "reportFieldMeaningBalanceState": "Come sta il saldo: saldato, aperto o non verificato (fattura mensile)",
+  "@reportFieldMeaningBalanceState": {
+    "description": "Report guide: meaning of balance_state"
+  },
   "reportFieldMeaningBankAccount": "Il numero di conto",
   "@reportFieldMeaningBankAccount": {
     "description": "#966 report guide: meaning of bank_account"
@@ -23594,6 +23623,10 @@
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"
   },
+  "reportFieldMeaningEntitlement": "Le mezze giornate usate di quelle comprese nel mese (fattura mensile)",
+  "@reportFieldMeaningEntitlement": {
+    "description": "Report guide: meaning of entitlement"
+  },
   "reportFieldMeaningEscompte": "La dicitura dello sconto per pagamento anticipato",
   "@reportFieldMeaningEscompte": {
     "description": "#966 report guide: meaning of escompte"
@@ -23615,6 +23648,10 @@
     "description": "#966 report guide: meaning of insurance"
   },
   "reportFieldMeaningInvoiceReference": "Il riferimento di pagamento proprio della fattura, fissato alla sua emissione",
+  "reportFieldMeaningInvoicedSeparately": "Addebiti su una fattura propria, con il suo numero; in nessun totale del mese",
+  "@reportFieldMeaningInvoicedSeparately": {
+    "description": "Report guide: meaning of invoiced_separately"
+  },
   "reportFieldMeaningIssued": "La data di emissione",
   "@reportFieldMeaningIssued": {
     "description": "#966 report guide: meaning of issued"
@@ -23643,6 +23680,14 @@
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
   },
+  "reportFieldMeaningOpenPositions": "Ciò che attende ancora la convalida, con il suo importo (fattura mensile)",
+  "@reportFieldMeaningOpenPositions": {
+    "description": "Report guide: meaning of open_positions"
+  },
+  "reportFieldMeaningPackages": "I pacchetti di giorni acquistati nel mese, ciascuno con il suo importo (fattura mensile)",
+  "@reportFieldMeaningPackages": {
+    "description": "Report guide: meaning of packages"
+  },
   "reportFieldMeaningPaidSoFar": "Quanto pagato finora, appena è stato pagato qualcosa",
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
@@ -23662,6 +23707,10 @@
   "reportFieldMeaningPayments": "I pagamenti già ricevuti",
   "@reportFieldMeaningPayments": {
     "description": "#966 report guide: meaning of payments"
+  },
+  "reportFieldMeaningPaymentsCredits": "Ogni pagamento e accredito del mese, con data e importo (fattura mensile)",
+  "@reportFieldMeaningPaymentsCredits": {
+    "description": "Report guide: meaning of payments_credits"
   },
   "reportFieldMeaningPendingExpensesTotal": "Spese ancora da convalidare",
   "@reportFieldMeaningPendingExpensesTotal": {
@@ -23762,6 +23811,14 @@
   "reportFieldMeaningSellerVatId": "La partita IVA del venditore",
   "@reportFieldMeaningSellerVatId": {
     "description": "#966 report guide: meaning of seller_vat_id"
+  },
+  "reportFieldMeaningServices": "I servizi del mese, ciascuno con il suo importo (fattura mensile)",
+  "@reportFieldMeaningServices": {
+    "description": "Report guide: meaning of services"
+  },
+  "reportFieldMeaningServicesTotal": "Quanto costano insieme i servizi del mese (fattura mensile)",
+  "@reportFieldMeaningServicesTotal": {
+    "description": "Report guide: meaning of services_total"
   },
   "reportFieldMeaningSiteAddress": "L'indirizzo della sede del documento",
   "@reportFieldMeaningSiteAddress": {

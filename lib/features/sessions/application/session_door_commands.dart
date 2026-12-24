@@ -3,6 +3,7 @@
 // The door check-in with recovery after a lost answer: one request id per badge, kept until the server answered. The
 // same badge presented again after a dropped connection resends the same id, and the server replays its first answer,
 // so nobody is checked in twice. An answer or a refusal ends the intent: the next presentation is a new one.
+import '../../../core/backend/connection_outcome.dart';
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/server_error.dart';
@@ -76,7 +77,7 @@ class SessionDoorCommands {
     this._port, {
     this._newId = newRequestId,
     bool Function(Object)? isLost,
-  }) : _isLost = isLost ?? isTransientNetworkFailure;
+  }) : _isLost = isLost ?? leftOutcomeUnknown;
 
   final SessionDoorPort _port;
   final String Function() _newId;

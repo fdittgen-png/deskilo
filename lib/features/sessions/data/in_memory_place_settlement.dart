@@ -34,7 +34,11 @@ class InMemoryPlaceSettlement implements PlaceSettlementPort {
       throw _refused(DkCode.dko14, SessionRosterRefusal.settled.wire);
     }
     if (payment.openMinor == null) throw _refused(DkCode.dko14, SessionRosterRefusal.nothingOpen.wire);
-    final paid = _roster.payments?.pay(place.memberId, how);
+    final paid = _roster.payments?.pay(
+      place.memberId,
+      how,
+      sessionId: _roster.sessions.where((s) => s.places.any((p) => p.bookingId == bookingId)).firstOrNull?.sessionId,
+    );
     if (paid == null) throw _refused(DkCode.dko03, 'nothing_to_take');
     _roster.replacePlace(place.withPayment(PlacePayment(currency: payment.currency, paidBy: paid)));
     return paid;

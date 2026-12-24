@@ -18,6 +18,7 @@ final supplierBalancesProvider = FutureProvider.autoDispose
     .family<List<SupplierBalance>, String>(
       (ref, workspaceId) =>
           ref.watch(supplierBalanceRepositoryProvider).fetchBalances(workspaceId),
+      name: 'supplierBalancesProvider',
     );
 
 /// Each request names a supplier and cursor, so callers cannot mistake a
@@ -30,4 +31,4 @@ final supplierPayablesPageProvider = FutureProvider.autoDispose.family<
   key.workspaceId,
   ref.watch(supplierBalanceRepositoryProvider).fetchPayables(key.workspaceId, key.supplierId, after: key.after),
   recordingPayablesPage,
-));
+), name: 'supplierPayablesPageProvider');

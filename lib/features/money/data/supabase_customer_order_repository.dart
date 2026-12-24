@@ -157,6 +157,28 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
     );
   }
 
+  @override
+  Future<void> closeRest(
+    String workspaceId,
+    String orderId, {
+    required int revision,
+    required String reason,
+    required String requestId,
+  }) async {
+    await _asRefusal(
+      () => _client.rpc<Object?>(
+        'close_customer_order_rest_v1',
+        params: {
+          'p_workspace_id': workspaceId,
+          'p_order_id': orderId,
+          'p_revision': revision,
+          'p_reason': reason,
+          'p_request_id': requestId,
+        },
+      ),
+    );
+  }
+
   /// Sets the ship days through `set_order_ship_dates_v1` (1258); the answer is the ship days' new version.
   @override
   Future<int> setShipDates(
@@ -271,7 +293,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
   /// detail names the facts), DKQ10 switched off, DKN01 and DKQ07 not allowed;
   /// a return order's own: DKQ11 nothing moves on it, DKQ12 a line it may not
   /// take back; DKQ13 a configured price that moved since the save, with both prices; DKQ14 a discount above the
-  /// business's maximum; DKQ15 goods to deliver without an address; DKC18 payments that would pass the order's total; DKU03 a customer met once without a name or a company, said as
+  /// business's maximum; DKQ15 goods to deliver without an address; DKQ16 a rest that is not closed; DKC18 payments that would pass the order's total; DKU03 a customer met once without a name or a company, said as
   /// [oneTimePartyFact]. Anything else passes through untouched.
   Future<T> _asRefusal<T>(Future<T> Function() body) async {
     try {
@@ -294,6 +316,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
         DkCode.dkq13 => OrderRefusalKind.pricesChanged,
         DkCode.dkq14 => OrderRefusalKind.discountTooHigh,
         DkCode.dkq15 => OrderRefusalKind.addressMissing,
+        DkCode.dkq16 => OrderRefusalKind.restKept,
         DkCode.dkc18 => OrderRefusalKind.advanceTooHigh,
         _ => null,
       };

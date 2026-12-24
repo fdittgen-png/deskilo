@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/data/sweep_throttle.dart';
 import '../../../core/realtime/invalidation_map.dart';
-import '../../../core/realtime/realtime_wiring.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/settings/active_settings.dart';
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/time/clock.dart';
@@ -15,6 +17,7 @@ import '../domain/event_decision.dart';
 import '../domain/event_repository.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
+import 'decided_here_provider.dart';
 
 // #3587 — a decision on an event, for the screens that already read events
 // through these providers (the invoice page confirms a declared payment).
@@ -117,6 +120,8 @@ Future<List<ValidationPolicy>> validationPolicies(Ref ref) async {
 /// this one list. Same decider rule as the pending cards (#107, #130).
 @riverpod
 Future<List<WorkspaceEvent>> myPendingEvents(Ref ref) async {
+  ref.watch(decidedHereProvider);
+  final decided = ref.read(decidedHereProvider.notifier);
   final member = await ref.watch(myMemberProvider.future);
   if (member == null) return const [];
   final policies = await ref.watch(validationPoliciesProvider.future);
@@ -126,7 +131,11 @@ Future<List<WorkspaceEvent>> myPendingEvents(Ref ref) async {
   final alone = mayDecideAlone(member, all)
       ? (await ref.watch(decisionOverviewProvider.future)).alone
       : const <String>{};
-  return eventsAwaitingDecisionBy(member, all, policies: policies, decisions: decisions, alone: alone);
+  return [
+    for (final e in eventsAwaitingDecisionBy(member, all, policies: policies, decisions: decisions, alone: alone))
+      // decided here, and the lists do not show it yet
+      if (!decided.holds(e.id, all, decisions)) e,
+  ];
 }
 
 /// For whom each waiting request of the feed waits, and which ones only whoever asked can decide. The server is asked
@@ -163,7 +172,7 @@ Future<int> myPendingEventCount(Ref ref) async =>
 /// members alone; a decision that can admit a member calls
 /// [invalidateDecisionData].
 void invalidateBookingData(WidgetRef ref) =>
-    _invalidateTables(ref, bookingMutationTables);
+    unawaited(savedTo(ref, bookingMutationTables));
 
 /// Invalidates what a decision on a pending event can change: the booking
 /// data, and the members, because an accepted join makes its person a
@@ -172,17 +181,7 @@ void invalidateBookingData(WidgetRef ref) =>
 /// members also drive the plan, and re-reading it after every booking is
 /// four wasted round trips.
 void invalidateDecisionData(WidgetRef ref) =>
-    _invalidateTables(ref, decisionMutationTables);
-
-/// Invalidates every provider the shared table map lists for [tables], the
-/// same map the realtime feed reads, so both freshness paths agree.
-void _invalidateTables(WidgetRef ref, List<String> tables) {
-  for (final table in tables) {
-    for (final provider in ref.read(invalidationLookupProvider)(table).providers) {
-      ref.invalidate(provider);
-    }
-  }
-}
+    unawaited(savedTo(ref, decisionMutationTables));
 
 // #4294 -- what the lines of the feed name: the members (as before) and whatever the features that
 // raise their own notices add through a SEAM (the app wires it, as for the purchase orders' stock

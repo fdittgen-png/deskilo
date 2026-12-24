@@ -6,7 +6,7 @@
 -- groups by the preferred article in whole purchase units; the draft order carries the article and the
 -- unit and is idempotent. Rolled back.
 begin;
-select plan(64);
+select plan(66);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -391,6 +391,17 @@ begin
 end $bill$;
 select is((select o.state || ':' || coalesce(nullif(o.hold_reason, ''), 'none') from public.purchase_obligations o where o.purchase_id = current_setting('t.bill')::uuid),
   'open:none', 'billed at 60.00 net, the bill is not held');
+
+-- eight ordered, six received: the two that never come are closed and count no more
+select set_config('t.rest', pg_temp.arrives(pg_temp.buys(315, '8', 'piece'), '6')::text, false);
+select is((select trim_scale(o.on_order)::text from public.stock_outlook(pg_temp.u(103)) o where o.item_id = pg_temp.u(315)), '2',
+  'six of eight arrived: two are on order');
+do $rest$ begin
+  perform pg_temp.run_as(pg_temp.u(1), format('select public.close_purchase_order_rest_v1(%L, %L, %s, %L, %L)::text', pg_temp.u(103),
+    current_setting('t.rest')::jsonb ->> 'id', current_setting('t.rest')::jsonb ->> 'revision', 'no longer made', gen_random_uuid()));
+end $rest$;
+select is((select trim_scale(o.on_order)::text from public.stock_outlook(pg_temp.u(103)) o where o.item_id = pg_temp.u(315)), '0',
+  'the rest is closed: nothing of it is on order');
 
 select * from finish();
 rollback;

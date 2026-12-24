@@ -4,6 +4,7 @@
 // intent (this person's request for this session, this decision, this withdrawal), kept until the server has answered.
 // A dropped connection leaves it held, so the next attempt resends the same id and the server answers what it did the
 // first time instead of acting twice. An answer or a refusal ends the intent; the next tap is a new one.
+import '../../../core/backend/connection_outcome.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/server_error.dart'
     show serverErrorCode, serverErrorDetails;
@@ -45,7 +46,7 @@ class SessionJoinRequestCommands {
     this._port, {
     this._newId = newRequestId,
     bool Function(Object)? isLost,
-  }) : _isLost = isLost ?? isTransientNetworkFailure;
+  }) : _isLost = isLost ?? leftOutcomeUnknown;
 
   final SessionJoinRequestPort _port;
   final String Function() _newId;
