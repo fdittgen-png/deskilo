@@ -95,8 +95,8 @@ class BankUndoAsk {
 }
 
 /// BK1 -- the undo of a link: a movement detached from a declared payment
-/// (#5213), or a refund's movement reopened (#5204).
-enum BankLinkUndo { detach, refund }
+/// (#5213), a refund's movement reopened (#5204), or a supplier's refund taken back.
+enum BankLinkUndo { detach, refund, supplierRefund }
 
 class _BankUndoDialog extends StatefulWidget {
   const _BankUndoDialog(this.ask);
@@ -164,6 +164,11 @@ class _BankUndoDialogState extends State<_BankUndoDialog> {
     BankUndoAsk(link: BankLinkUndo.refund) => (
       title: l10n.bankUndoTitle,
       body: l10n.bankUndoRefundBody,
+      confirm: l10n.bankUndoConfirm,
+    ),
+    BankUndoAsk(link: BankLinkUndo.supplierRefund) => (
+      title: l10n.bankUndoTitle,
+      body: l10n.bankUndoSupplierRefundBody,
       confirm: l10n.bankUndoConfirm,
     ),
     BankUndoAsk(reopen: true) => (

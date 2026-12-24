@@ -3767,13 +3767,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankNoticeMap => 'Bewegungen zuordnen';
 
   @override
+  String bankOutBillDraft(String number, String amount) {
+    return '$number, $amount, ist noch ein Entwurf';
+  }
+
+  @override
   String bankOutBillDue(String day) {
     return 'fällig am $day';
   }
 
   @override
+  String bankOutBillHeld(String number, String amount, String reason) {
+    return '$number, $amount, ist angehalten: $reason';
+  }
+
+  @override
   String bankOutBillLeft(String what, String amount) {
     return '$what · $amount offen';
+  }
+
+  @override
+  String bankOutBillWaits(String number, String amount) {
+    return '$number, $amount, wartet auf Genehmigung';
   }
 
   @override
@@ -3839,6 +3854,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String bankOutExpectedPeriod(String what, String month) {
     return '$what für $month';
   }
+
+  @override
+  String get bankOutHoldOther => 'der Grund steht auf der Rechnung';
+
+  @override
+  String get bankOutHoldVariance => 'sie weicht von der angenommenen Ware ab';
 
   @override
   String get bankOutNone =>
@@ -4431,6 +4452,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankStatementsTitle => 'Kontoauszüge';
 
   @override
+  String bankSupplierRefund(String supplier, String number) {
+    return 'Erstattung von $supplier, Gutschrift $number';
+  }
+
+  @override
+  String get bankSupplierRefundBody =>
+      'Ein Lieferant schuldet dem Unternehmen Geld aus einer Gutschrift. Ordnen Sie die Bewegung zu, gleicht sie aus, was der Lieferant schuldet; Kosten und Umsatzsteuer werden nicht gebucht.';
+
+  @override
+  String get bankSupplierRefundTitle => 'Zahlt ein Lieferant Geld zurück?';
+
+  @override
+  String get bankSupplierRefundUndo => 'Erstattung rückgängig machen';
+
+  @override
   String get bankTakeBackBody =>
       'Die Zahlung wird auf dem Konto des Kunden durch eine Korrektur aufgehoben und die Bewegung ist wieder offen. Der Grund bleibt festgehalten.';
 
@@ -4493,6 +4529,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bankUndoReverseBill =>
       'Auch die Zahlung der Rechnung aufheben: Die Rechnung ist wieder offen';
+
+  @override
+  String get bankUndoSupplierRefundBody =>
+      'Die Bewegung ist wieder offen, und der Lieferant schuldet den Betrag wieder. Das Rückgängigmachen bleibt festgehalten.';
 
   @override
   String get bankUndoTitle => 'Diesen Abgleich rückgängig machen?';
@@ -17970,6 +18010,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get exportSheetNamePurchaseSupplierCredits =>
       'Von Lieferanten geschuldet';
+
+  @override
+  String get exportSheetNamePurchaseSupplierRefunds =>
+      'Rückzahlungen von Lieferanten';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Kontingenterweiterungen';
@@ -42570,8 +42614,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Lieferantenkontakt kann nicht gespeichert werden: Prüfen Sie Name, Rolle und E-Mail, oder bitten Sie den Inhaber, eine stillgelegte Rolle wieder zu aktivieren.';
 
   @override
+  String get refusalSupplierCreditUsedUp =>
+      'Von dieser Gutschrift ist nichts mehr übrig: Eine Rechnung oder eine andere Bewegung hat sie inzwischen aufgebraucht. Nichts wurde geändert.';
+
+  @override
   String get refusalSupplierReferenceTaken =>
       'Diese Rechnungsnummer ist für diesen Lieferanten bereits erfasst, auch wenn jene Rechnung storniert oder gutgeschrieben wurde.';
+
+  @override
+  String get refusalSupplierRefundClosedPeriod =>
+      'Diese Bewegung liegt in einem abgeschlossenen Buchungszeitraum und kann der Gutschrift nicht zugeordnet werden. Nichts wurde geändert; nur der Inhaber kann den Zeitraum wieder öffnen.';
 
   @override
   String get refusalTillEnforceByCommand =>
