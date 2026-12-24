@@ -100,7 +100,7 @@ class DemoControls extends StatefulWidget {
     DemoEnvironment env,
     DemoPersona persona,
   ) {
-    ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
+    AppSnack.clear(context);
     env.onViewAs(persona);
   }
 

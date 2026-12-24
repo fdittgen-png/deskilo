@@ -21203,6 +21203,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'choose a place on the plan or in the list';
 
   @override
+  String get guideAdviceAdd => 'Add advice';
+
+  @override
+  String get guideAdviceDelete => 'Delete the advice';
+
+  @override
+  String get guideAdviceDeleted => 'Advice deleted.';
+
+  @override
+  String get guideAdviceEdit => 'Edit the advice';
+
+  @override
+  String get guideAdviceTitle => 'If it is refused';
+
+  @override
   String get guideBookingRefusedRecovery =>
       'The booking was refused (the place is taken or a rule forbids it). Choose another place or period, then confirm again.';
 
@@ -21212,6 +21227,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideBuiltinBookingIntro =>
       'This guide shows how to book a place: choose the day and the period, pick a place, then confirm. Nothing is booked until you confirm.';
+
+  @override
+  String get guideDraftContinue => 'Go on editing';
+
+  @override
+  String guideDraftOpen(String name) {
+    return 'Not kept yet: $name';
+  }
+
+  @override
+  String get guideEditAddNote => 'Add a note below';
+
+  @override
+  String get guideEditDelete => 'Delete the step';
+
+  @override
+  String get guideEditDeleted => 'Step deleted.';
+
+  @override
+  String guideEditFull(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max steps',
+      one: '$max step',
+    );
+    return 'A guide takes $_temp0 at most. Delete one first.';
+  }
+
+  @override
+  String get guideEditJoin => 'Join with the next step';
+
+  @override
+  String get guideEditJoined => 'Steps joined.';
+
+  @override
+  String get guideEditMoveDown => 'Move down';
+
+  @override
+  String get guideEditMoveUp => 'Move up';
+
+  @override
+  String get guideEditMoved => 'Step moved.';
+
+  @override
+  String get guideEditNoteAdded => 'Note added.';
+
+  @override
+  String guideEditTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max characters',
+      one: '$max character',
+    );
+    return 'Together the words are longer than $_temp0. Shorten one of the steps first.';
+  }
 
   @override
   String get guideHostBack => 'Back';
@@ -21411,11 +21483,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideHostTitle => 'Guided task';
 
   @override
+  String get guideHostTwice =>
+      'This is on the page more than once. Choose the one you mean.';
+
+  @override
   String get guideHostUncertain =>
       'The answer did not arrive. Check whether it happened before trying again.';
 
   @override
   String get guideHostWaiting => 'Waiting for the result…';
+
+  @override
+  String get guidePageUnnamed => 'another page';
 
   @override
   String guideRecordKind(String kind) {
@@ -21449,6 +21528,24 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String guideSecondBody(String running) {
+    return '“$running” is not finished. Which guide goes on?';
+  }
+
+  @override
+  String guideSecondKeep(String name) {
+    return 'Go on with “$name”';
+  }
+
+  @override
+  String guideSecondStart(String name) {
+    return 'Start “$name”';
+  }
+
+  @override
+  String get guideSecondTitle => 'Another guide is running';
 
   @override
   String get guideStart => 'Start the guide';
@@ -58239,6 +58336,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskWizardGuideName => 'Name of the guide';
 
   @override
+  String get taskWizardGuideNotDeleted => 'The guide could not be deleted.';
+
+  @override
   String get taskWizardGuideNotSaved => 'The guide could not be kept.';
 
   @override
@@ -58274,6 +58374,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get taskWizardUnavailable =>
       'The task recorder is turned off in this workspace: guides can be read and edited here, but not followed.';
+
+  @override
+  String get taskWizardUnreadableGuide => 'A guide that cannot be read';
+
+  @override
+  String get taskWizardUnreadableGuideBody =>
+      'A newer version of the app may still be able to read it. Once deleted, it cannot be brought back.';
+
+  @override
+  String get taskWizardUnreadableGuideHint =>
+      'It may come from a newer version of the app. It stays until you delete it.';
 
   @override
   String taskWorkbenchAccepted(int megabytes) {

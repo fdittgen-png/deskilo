@@ -8649,7 +8649,7 @@ Sie möchten festhalten, was Sie tun, damit daraus ein Dokument oder eine Anleit
 
 **Gut zu wissen**
 
-- Eine Aufzeichnung dauert bis zu 500 Schritte oder 30 Minuten und wird nach 30 Tagen vom Gerät gelöscht. Eine exportierte Datei bleibt dort, wo Sie sie gespeichert haben.
+- Eine Aufzeichnung dauert bis zu 500 Schritte oder 30 Minuten und wird nach 30 Tagen vom Gerät gelöscht. Eine exportierte Datei bleibt dort, wo Sie sie gespeichert haben. Gelöscht wird beim nächsten Start der App, nicht beim Ansehen der Liste. Eine nicht lesbare Aufzeichnung bleibt in der Liste, bis Sie sie löschen.
 - Jeder Schritt nennt den Bildschirm, die Aktion und was die App geantwortet hat, etwa **Gebucht** oder **Abgelehnt**.
 - Anmeldung, Zahlung, Nachrichten und andere geschützte Bildschirme hinterlassen nur eine Markierung.
 - Wechseln Sie zu einem anderen Konto oder Workspace, endet die Aufzeichnung.
@@ -8758,11 +8758,13 @@ Eine Anleitung liest sich schlecht, oder ein Schritt zeigt auf die falsche Seite
 1. Tippen Sie im [Aufgaben-Assistenten](app:/task-wizard) neben Ihrer Anleitung auf **Bearbeiten**.
 2. Tippen Sie bei einem Schritt auf **Text schreiben** und geben Sie Ihren eigenen Text ein.
 3. Wählen Sie unter **Ziel des Schritts** die Seite, auf die sich der Schritt bezieht. Tippen Sie zum Prüfen auf **Öffnen und hervorheben**.
-4. Schalten Sie **Darf übersprungen werden** bei einem Schritt ein, der optional ist.
-5. Tippen Sie auf **Änderungen speichern**.
+4. Mit den Schaltflächen am Schritt verschieben Sie ihn nach oben oder unten, fügen darunter eine Notiz hinzu, verbinden ihn mit dem nächsten Schritt oder löschen ihn. Unter **Wenn es abgelehnt wird** schreiben Sie, was dann zu tun ist. **Rückgängig** nimmt die letzte Änderung zurück.
+5. Schalten Sie **Darf übersprungen werden** bei einem Schritt ein, der optional ist.
+6. Tippen Sie auf **Änderungen speichern**.
 
 **Gut zu wissen**
 
+- Beim Verlassen mit Änderungen wird zuerst gefragt. Wenn Sie die Anleitung starten oder einen Schritt ansehen, bleiben Ihre Änderungen erhalten: der [Aufgaben-Assistent](app:/task-wizard) führt sie unter **Noch nicht gespeichert**. Beim Schließen der App gehen sie verloren; speichern Sie sie am Ende.
 - Ein Schritt mit der Kennzeichnung **Eine noch zu schreibende Anweisung** braucht Ihre Worte. **Ein Schritt, den der Rekorder nicht beschreiben kann** und **Diesen Schritt selbst ausführen** erledigt die lesende Person.
 - Schritte auf geschützten Bildschirmen, etwa bei der Zahlung, bitten die lesende Person, sie allein auszuführen.
 - Sie können eine Anleitung nicht ein Ergebnis erwarten lassen, das ihre Aktion nicht hat; dieser Teil ist fest.

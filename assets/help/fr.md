@@ -8649,7 +8649,7 @@ Vous voulez garder la trace de ce que vous faites, pour en tirer un document ou 
 
 **Bon à savoir**
 
-- Un enregistrement dure jusqu'à 500 étapes ou 30 minutes, et il est supprimé de l'appareil après 30 jours. Un fichier que vous avez exporté reste là où vous l'avez enregistré.
+- Un enregistrement dure jusqu'à 500 étapes ou 30 minutes, et il est supprimé de l'appareil après 30 jours. Un fichier que vous avez exporté reste là où vous l'avez enregistré. La suppression a lieu au prochain démarrage de l’application, pas pendant que vous consultez la liste. Un enregistrement illisible reste dans la liste jusqu’à ce que vous le supprimiez.
 - Chaque étape nomme l'écran, l'action et ce que l'app a répondu, comme **Réservé** ou **Refusé**.
 - La connexion, le paiement, les messages et les autres écrans protégés ne laissent qu'un repère.
 - Si vous passez à un autre compte ou à un autre espace, l'enregistrement s'arrête.
@@ -8758,11 +8758,13 @@ Un guide se lit mal, ou une étape pointe vers la mauvaise page. Corrigez-le dan
 1. Dans l'[Assistant de tâches](app:/task-wizard), touchez **Modifier** à côté de votre guide.
 2. Sur une étape, touchez **Écrire le texte** et saisissez votre propre texte.
 3. Sous **Destination de l’étape**, choisissez la page à laquelle l'étape renvoie. Touchez **Ouvrir et mettre en évidence** pour vérifier.
-4. Activez **Le lecteur peut la passer** pour une étape facultative.
-5. Touchez **Enregistrer les modifications**.
+4. Avec les boutons d’une étape, déplacez-la vers le haut ou le bas, ajoutez une note en dessous, réunissez-la avec l’étape suivante ou supprimez-la. Sous **En cas de refus**, écrivez ce qu’il faut faire alors. **Annuler** revient sur la dernière modification.
+5. Activez **Le lecteur peut la passer** pour une étape facultative.
+6. Touchez **Enregistrer les modifications**.
 
 **Bon à savoir**
 
+- Quitter avec des modifications pose d’abord la question. Démarrer le guide ou montrer une étape conserve vos modifications : l’[assistant de tâches](app:/task-wizard) les affiche sous **Pas encore enregistré**. Fermer l’application les perd ; enregistrez-les à la fin.
 - Une étape marquée **Une instruction encore à écrire** attend vos mots. **Une étape que l'enregistreur ne sait pas décrire** et **Faites cette étape vous-même** sont faites par le lecteur.
 - Les étapes sur des écrans protégés, comme le paiement, demandent au lecteur de les faire seul.
 - Vous ne pouvez pas faire attendre à un guide un résultat que son action n'a pas ; cette partie est fixée.

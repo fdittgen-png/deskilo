@@ -172,13 +172,11 @@ final myGuidesProvider = MyGuidesProvider._();
 final class MyGuidesProvider
     extends
         $FunctionalProvider<
-          AsyncValue<List<StoredGuide>>,
-          List<StoredGuide>,
-          FutureOr<List<StoredGuide>>
+          AsyncValue<GuideLibrary>,
+          GuideLibrary,
+          FutureOr<GuideLibrary>
         >
-    with
-        $FutureModifier<List<StoredGuide>>,
-        $FutureProvider<List<StoredGuide>> {
+    with $FutureModifier<GuideLibrary>, $FutureProvider<GuideLibrary> {
   /// The guides of the library, newest first.
   MyGuidesProvider._()
     : super(
@@ -196,17 +194,17 @@ final class MyGuidesProvider
 
   @$internal
   @override
-  $FutureProviderElement<List<StoredGuide>> $createElement(
+  $FutureProviderElement<GuideLibrary> $createElement(
     $ProviderPointer pointer,
   ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<List<StoredGuide>> create(Ref ref) {
+  FutureOr<GuideLibrary> create(Ref ref) {
     return myGuides(ref);
   }
 }
 
-String _$myGuidesHash() => r'c6003e2c9f450c829547fcd465cd5426c4779d41';
+String _$myGuidesHash() => r'43fb0d5b8adf900dfcafd4cf9c97daa6900cbb46';
 
 /// The scope a new recording would belong to; null when signed out.
 /// Kept alive with the recorder that listens to it.
@@ -404,12 +402,12 @@ final class RecorderStatusProvider
 
 String _$recorderStatusHash() => r'03fff5cc65bc86e003ce70bf3124a350f5af7216';
 
-/// This account's recordings on this device, newest first.
+/// This account's recordings on this device, newest first. It only reads.
 
 @ProviderFor(myRecordings)
 final myRecordingsProvider = MyRecordingsProvider._();
 
-/// This account's recordings on this device, newest first.
+/// This account's recordings on this device, newest first. It only reads.
 
 final class MyRecordingsProvider
     extends
@@ -421,7 +419,7 @@ final class MyRecordingsProvider
     with
         $FutureModifier<List<StoredRecording>>,
         $FutureProvider<List<StoredRecording>> {
-  /// This account's recordings on this device, newest first.
+  /// This account's recordings on this device, newest first. It only reads.
   MyRecordingsProvider._()
     : super(
         from: null,
@@ -448,7 +446,7 @@ final class MyRecordingsProvider
   }
 }
 
-String _$myRecordingsHash() => r'81fc7f8c64fe893834a99c95b71bdb45fa941812';
+String _$myRecordingsHash() => r'6b47236e18b1e01365178b3a2302642709a9723b';
 
 /// Whether the recorder was opened in this run. Until it was, the
 /// indicator renders its child and nothing else, and reads nothing.
