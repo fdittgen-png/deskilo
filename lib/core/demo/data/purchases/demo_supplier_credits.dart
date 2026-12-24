@@ -51,10 +51,14 @@ SupplierCredit? demoCreditOf(DemoPurchaseBook b, PurchaseDetail note) {
   );
 }
 
-/// The payable [o] as it is read: with the credit notes applied to its bill.
-PurchaseObligation demoAsRead(DemoPurchaseBook b, PurchaseObligation o) => o.creditorKind != CreditorKind.supplier
-    ? o
-    : demoWithNotes(o, [for (final n in demoNotesOf(b, o.purchaseId)) ?demoCreditOf(b, n)]);
+/// The payable [o] as it is read: with the credit notes applied to its bill, or [o] itself when there are none.
+PurchaseObligation demoAsRead(DemoPurchaseBook b, PurchaseObligation o) {
+  final notes = [
+    if (o.creditorKind == CreditorKind.supplier)
+      for (final n in demoNotesOf(b, o.purchaseId)) ?demoCreditOf(b, n),
+  ];
+  return notes.isEmpty ? o : demoWithNotes(o, notes);
+}
 
 /// Applies the notes and uses what the suppliers owe. The checks stand in the order of the server's functions
 /// `apply_supplier_credit_note_v1` and `use_supplier_credit_v1`, with their codes and details.
