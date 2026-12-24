@@ -17,6 +17,7 @@ import '../../../../core/i18n/country_names.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart' show newRequestId;
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
@@ -94,9 +95,7 @@ abstract final class ServiceEditor {
         action: () => saver(workspaceId: workspaceId, serviceId: id, unit: picked),
       );
     }
-    ref
-      ..invalidate(allServicesProvider)
-      ..invalidate(servicesProvider);
+    await savedTo(ref, const ['services']);
     return saved?.id;
   }
 }

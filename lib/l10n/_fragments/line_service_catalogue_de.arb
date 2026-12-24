@@ -10,5 +10,15 @@
   "standaloneFieldService": "eine Leistung des Katalogs, die angeboten wird",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
+  },
+  "lineServiceUnread": "Die Leistung ist gespeichert. Die Liste der Leistungen konnte nicht neu gelesen werden: Wählen Sie die Leistung später in der Position aus.",
+  "lineServiceUnitNotOffered": "Die Leistung wird in „{unit}“ verkauft, einer Einheit, die Ihr Betrieb nicht anbietet. Die Zeile zählt Stück.",
+  "@lineServiceUnitNotOffered": {
+    "description": "Under the unit of a line whose service is sold in a unit the business does not offer",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
   }
 }

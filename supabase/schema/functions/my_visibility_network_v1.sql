@@ -16,7 +16,7 @@ begin
                  'workspace_refs', coalesce((select jsonb_agg(s.workspace_network_id order by s.workspace_network_id)
                                                from public.account_field_audience_spaces s
                                               where s.user_id = v_me and s.field = f), '[]'::jsonb)))
-                 from unnest(array['identity', 'about', 'contact_channels', 'presence']) f),
+                 from unnest(array['identity', 'about', 'contact_channels', 'presence', 'busy_times']) f),
     'reachability', jsonb_build_object(
                  'audience', public.account_audience_of(v_me, 'reachability'),
                  'workspace_refs', coalesce((select jsonb_agg(s.workspace_network_id order by s.workspace_network_id)

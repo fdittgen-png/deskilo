@@ -128,6 +128,9 @@ class _AudienceSheetState extends ConsumerState<AudienceSheet> {
     );
   }
 
+  /// Whether a space of another installation is offered for this part.
+  bool get _elsewhere => FieldAudience.crossesInstallations(widget.field);
+
   List<Widget> _spaces(BuildContext context) {
     final l10n = context.l10n;
     final listed = ref.watch(audienceSpacesProvider);
@@ -148,9 +151,9 @@ class _AudienceSheetState extends ConsumerState<AudienceSheet> {
     // membership in is not offered.
     final shown = [
       for (final space in spaces)
-        if (space.selectable ||
-            !space.hostedHere ||
-            _chosen.contains(space.id))
+        if (_chosen.contains(space.id) ||
+            space.selectable && (space.hostedHere || _elsewhere) ||
+            !space.hostedHere && _elsewhere)
           space,
     ];
     final ambiguous = ambiguousNames(shown);

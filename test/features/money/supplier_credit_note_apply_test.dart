@@ -74,6 +74,8 @@ void main() {
     expect(billField('credit-note-apply'), findsNothing);
     expect(find.text('It is saved as a draft. Bea can apply it.'), findsOneWidget);
     await tapBill(tester, 'credit-note-save');
+    // the page of the note asks for no approval: a note is applied, and its page says who can
+    expect(find.text('A draft: send it for approval when it is complete.'), findsNothing);
     await tapBill(tester, 'credit-note-corrected-bill');
     expect(find.textContaining('97.59 · Not applied yet'), findsWidgets);
     expect((await _owed(repo)).state, ObligationState.held);

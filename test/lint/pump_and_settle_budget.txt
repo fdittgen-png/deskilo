@@ -192,7 +192,7 @@
 10 test/features/profile/status_text_edit_test.dart
 13 test/features/profile/whatsapp_edit_test.dart
 12 test/features/reservations/booking_gate_test.dart
-14 test/features/reservations/booking_review_test.dart
+11 test/features/reservations/booking_review_test.dart
 37 test/features/reservations/bound_confirmation_switch_test.dart
 13 test/features/reservations/calendar_file_button_test.dart
 13 test/features/reservations/checkin_rides_reservation_test.dart

@@ -14106,6 +14106,62 @@
   "@clientRecordChanged": {
     "description": "#4182 the client records tab"
   },
+  "clientRecordExportKept": "The reason is kept with the export, and the client can read it in the export of their own data.",
+  "@clientRecordExportKept": {
+    "description": "one sentence on the export form"
+  },
+  "clientRecordExportNotDelivered": "The file was not saved or handed over. Export again to get it: it stays one export.",
+  "@clientRecordExportNotDelivered": {
+    "description": "the export was made but its file was neither saved nor handed over"
+  },
+  "clientRecordExportNotReached": "No file was made: the answer did not come. Export again: it stays one export.",
+  "@clientRecordExportNotReached": {
+    "description": "the answer to an export did not come"
+  },
+  "clientRecordExportOpen": "Export the record for the client",
+  "@clientRecordExportOpen": {
+    "description": "the line in the client's tab that exports the record for the client"
+  },
+  "clientRecordExportReason": "Reason",
+  "@clientRecordExportReason": {
+    "description": "field: the reason of the export"
+  },
+  "clientRecordExportReasonRequired": "Say why, in at most 500 characters.",
+  "@clientRecordExportReasonRequired": {
+    "description": "the reason is missing or too long"
+  },
+  "clientRecordGroundAdministrator": "as record administrator",
+  "@clientRecordGroundAdministrator": {
+    "description": "ground of a read"
+  },
+  "clientRecordGroundAppointmentUpcoming": "an appointment to come",
+  "@clientRecordGroundAppointmentUpcoming": {
+    "description": "ground of a read"
+  },
+  "clientRecordGroundAppointmentWindow": "a past appointment",
+  "@clientRecordGroundAppointmentWindow": {
+    "description": "ground of a read"
+  },
+  "clientRecordGroundAssignment": "assigned to the client",
+  "@clientRecordGroundAssignment": {
+    "description": "ground of a read"
+  },
+  "clientRecordGroundAuthor": "as the author",
+  "@clientRecordGroundAuthor": {
+    "description": "ground of a read"
+  },
+  "clientRecordGroundConsentStaff": "records consents",
+  "@clientRecordGroundConsentStaff": {
+    "description": "ground of a read"
+  },
+  "clientRecordGroundSubject": "the client themself",
+  "@clientRecordGroundSubject": {
+    "description": "ground of a read"
+  },
+  "clientRecordGroundUnknown": "another ground",
+  "@clientRecordGroundUnknown": {
+    "description": "ground this app does not know"
+  },
   "clientRecordNotReached": "Not saved: the answer did not come. Save again: it is never recorded twice.",
   "@clientRecordNotReached": {
     "description": "#4182 the client records tab"
@@ -14141,6 +14197,68 @@
   "clientRecordPurposeRequired": "Say what it is for, in at most 200 characters.",
   "@clientRecordPurposeRequired": {
     "description": "#4182 the client records tab"
+  },
+  "clientRecordReadKindConsents": "Opened the consents",
+  "@clientRecordReadKindConsents": {
+    "description": "kind of read"
+  },
+  "clientRecordReadKindExport": "Exported the record for the client",
+  "@clientRecordReadKindExport": {
+    "description": "kind of read"
+  },
+  "clientRecordReadKindRecord": "Opened a record",
+  "@clientRecordReadKindRecord": {
+    "description": "kind of read"
+  },
+  "clientRecordReadKindRecords": "Opened the list of records",
+  "@clientRecordReadKindRecords": {
+    "description": "kind of read"
+  },
+  "clientRecordReadKindUnknown": "Another kind of read",
+  "@clientRecordReadKindUnknown": {
+    "description": "kind of read this app does not know"
+  },
+  "clientRecordReadRevisions": "{count, plural, one{1 note revision} other{{count} note revisions}}",
+  "@clientRecordReadRevisions": {
+    "description": "how many note revisions a read showed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clientRecordReaderErased": "A person whose account was erased",
+  "@clientRecordReaderErased": {
+    "description": "a reader whose account carries no name any more"
+  },
+  "clientRecordReadsClientUnnamed": "A client",
+  "@clientRecordReadsClientUnnamed": {
+    "description": "a client whose name the person may not see"
+  },
+  "clientRecordReadsHint": "People, times and grounds; never what a record says.",
+  "@clientRecordReadsHint": {
+    "description": "under that line: what the list holds"
+  },
+  "clientRecordReadsMore": "Show earlier reads",
+  "@clientRecordReadsMore": {
+    "description": "loads the next page of the list of reads"
+  },
+  "clientRecordReadsNone": "Nobody has read anything yet.",
+  "@clientRecordReadsNone": {
+    "description": "the list of reads is empty"
+  },
+  "clientRecordReadsOfReader": "What {name} read",
+  "@clientRecordReadsOfReader": {
+    "description": "title of the list of what one person read",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "clientRecordReadsOpen": "Who read this client's record",
+  "@clientRecordReadsOpen": {
+    "description": "the line in the client's tab that opens the list of who read"
   },
   "clientRecordReviewNeeded": "Kept under no policy: to review",
   "@clientRecordReviewNeeded": {
@@ -21895,6 +22013,10 @@
   "@erasureStoreBackups": {
     "description": "#1915 rights requests: erasureStoreBackups"
   },
+  "erasureStoreClientRecords": "The space keeps what it must keep by its own duty",
+  "@erasureStoreClientRecords": {
+    "description": "an erasure preview, under what is kept: one fixed sentence, said to everyone, whether or not the space keeps a client record of the person"
+  },
   "erasureStoreDeviceCaches": "Copies on your devices — cleared when you sign out of each",
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"
@@ -28259,6 +28381,23 @@
   "goodsDeliverSheetTitle": "Deliver goods",
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverToday": "Today",
+  "@goodsDeliverToday": {
+    "description": "the first line of the delivery sheet: the delivery is made today; the place the goods leave from is not known"
+  },
+  "goodsDeliverTodayFrom": "Today · from {place}",
+  "@goodsDeliverTodayFrom": {
+    "description": "the first line of the delivery sheet: the delivery is made today and the goods leave from this place",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveredTitle": "Delivered",
+  "@goodsDeliveredTitle": {
+    "description": "the title of a document's goods once nothing of them is left to deliver"
   },
   "goodsDeliveriesTitle": "Deliveries",
   "@goodsDeliveriesTitle": {
@@ -38601,6 +38740,15 @@
   "@lineAskVariant": {
     "description": "under an empty variant"
   },
+  "lineBaseQuantity": "The price is for {quantity} units",
+  "@lineBaseQuantity": {
+    "description": "Under a line whose price is not for one unit but for several (the quantity arrives formatted).",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
   "lineFromQuote": "From {quote}, line {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -38618,6 +38766,27 @@
     "description": "#5077 a fact of an order line: the quotation it came from, when that quotation's line number is not known",
     "placeholders": {
       "quote": {
+        "type": "String"
+      }
+    }
+  },
+  "lineLess": "Close the details of this line",
+  "@lineLess": {
+    "description": "The same button while the part is open."
+  },
+  "lineMore": "More about this line",
+  "@lineMore": {
+    "description": "The button at a line of a quote, an order or an invoice that opens what the line has beyond its row."
+  },
+  "lineMoreParts": "Partial delivery",
+  "@lineMoreParts": {
+    "description": "Named in the tooltip of the button when the line says whether a part of it may be delivered."
+  },
+  "lineMoreSet": "More about this line. Set: {what}",
+  "@lineMoreSet": {
+    "description": "The same button where the closed part holds something; what lists the names of the fields.",
+    "placeholders": {
+      "what": {
         "type": "String"
       }
     }
@@ -38828,6 +38997,19 @@
   "linePricesUnchecked": "Draft saved, but its prices could not be read back. Save it again before you go on.",
   "@linePricesUnchecked": {
     "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
+  },
+  "lineServiceUnitNotOffered": "The service is sold in “{unit}”, a unit your business does not offer. The line counts pieces.",
+  "@lineServiceUnitNotOffered": {
+    "description": "Under the unit of a line whose service is sold in a unit the business does not offer",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "lineServiceUnread": "The service is saved. The list of services could not be read again: choose the service in the line later.",
+  "@lineServiceUnread": {
+    "description": "A message after a new service was made from a line, when the list of services could not be read again"
   },
   "lineUnitAddConversion": "Add a conversion…",
   "@lineUnitAddConversion": {
@@ -41478,6 +41660,10 @@
         "type": "String"
       }
     }
+  },
+  "meLeaveTeacher": "If you teach there, your teacher's record stays with the business and is no longer linked to you.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
   },
   "meLeaveTitle": "Leave {name}?",
   "@meLeaveTitle": {
@@ -45604,6 +45790,15 @@
   "@orderConfirm": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "orderConfirmRevision": "Confirm revision {revision}",
+  "@orderConfirmRevision": {
+    "description": "button: confirms the amended order",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
   "orderContactEmail": "Contact's e-mail",
   "@orderContactEmail": {
     "description": "the label of the e-mail of a person typed as the order's contact"
@@ -45680,6 +45875,30 @@
     "description": "on an order's page: the currency the order is in, by its three-letter code, such as Currency: EUR",
     "placeholders": {
       "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliverLeft": "Deliver · {left} of {ordered} left",
+  "@orderDeliverLeft": {
+    "description": "button of an order: opens the delivery; how much is left of how much",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliverLinesLeft": "Deliver · {left} of {ordered} lines left",
+  "@orderDeliverLinesLeft": {
+    "description": "button of an order whose goods lie in different units: how many lines are left of how many",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
         "type": "String"
       }
     }
@@ -45894,6 +46113,10 @@
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
+  "orderMoreAbout": "More about this order",
+  "@orderMoreAbout": {
+    "description": "the heading over what an order says beside its first card: currency, payment method, discount, delivery, contact"
+  },
   "orderNoCustomers": "Add a billing customer first: an order is taken from one.",
   "@orderNoCustomers": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -46010,6 +46233,18 @@
   "orderProjectNone": "The project book holds no project yet.",
   "@orderProjectNone": {
     "description": "under the project picker when the business has no project yet"
+  },
+  "orderProjectNotFor": "Not for a project",
+  "@orderProjectNotFor": {
+    "description": "the choice of an order's project field that names none"
+  },
+  "orderProjectProposed": "The only project running for this customer. Choose \"Not for a project\" if the order is for none.",
+  "@orderProjectProposed": {
+    "description": "under the project field when the editor proposed the customer's one running project"
+  },
+  "orderProjectUnread": "The projects could not be read, so none is proposed.",
+  "@orderProjectUnread": {
+    "description": "under the project field when the project book could not be read"
   },
   "orderRestClose": "Close the rest",
   "@orderRestClose": {
@@ -46172,6 +46407,58 @@
   "orderStale": "This draft changed since you opened it. Open it again to see the current one.",
   "@orderStale": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderStandAllDelivered": "Delivered",
+  "@orderStandAllDelivered": {
+    "description": "where an order stands: all its goods left"
+  },
+  "orderStandDelivered": "{delivered} of {ordered} delivered",
+  "@orderStandDelivered": {
+    "description": "where an order stands: pieces delivered of pieces ordered",
+    "placeholders": {
+      "delivered": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStandDone": "Done",
+  "@orderStandDone": {
+    "description": "where an order stands: all delivered and its invoice paid"
+  },
+  "orderStandLinesDelivered": "{delivered} of {ordered} lines delivered",
+  "@orderStandLinesDelivered": {
+    "description": "where an order stands when its goods lie in different units: lines delivered of lines ordered",
+    "placeholders": {
+      "delivered": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStandNotInvoiced": "not invoiced",
+  "@orderStandNotInvoiced": {
+    "description": "where an order stands, after its delivery: 12 of 20 delivered · not invoiced"
+  },
+  "orderStandNotInvoicedAlone": "Not invoiced",
+  "@orderStandNotInvoicedAlone": {
+    "description": "where an order of services stands"
+  },
+  "orderStandToPay": "{number}, {amount} to pay",
+  "@orderStandToPay": {
+    "description": "where an order stands: the number of its invoice and what is still open on it; number is the invoice's reference, amount arrives formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "orderStateRefused": "The order is no longer in a state that allows this. Open it again.",
   "@orderStateRefused": {
@@ -48593,6 +48880,10 @@
   "@permAllowsApproveStockAdjustments": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsAuditClientRecords": "See who read a client's record, when, on what ground and which revisions. It opens no record and no note.",
+  "@permAllowsAuditClientRecords": {
+    "description": "the roles page: what the right to the list of who read a client's record allows"
+  },
   "permAllowsBookOwnAppointments": "Book an appointment for a client with oneself as the practitioner, and find one's clients by name. No balance and no client record is shown.",
   "@permAllowsBookOwnAppointments": {
     "description": "#4356 the roles page: what booking for one's clients allows"
@@ -48788,6 +49079,10 @@
   "permApproveStockAdjustments": "Approve stock adjustments",
   "@permApproveStockAdjustments": {
     "description": "a permission in the role matrix (#3824)"
+  },
+  "permAuditClientRecords": "See who read client records",
+  "@permAuditClientRecords": {
+    "description": "the roles page: the right to the list of who read a client's record"
   },
   "permBookOwnAppointments": "Book appointments for my clients",
   "@permBookOwnAppointments": {
@@ -54090,6 +54385,15 @@
       }
     }
   },
+  "quoteDecisionNote": "Note: {note}",
+  "@quoteDecisionNote": {
+    "description": "under the customer's answer to a quote: the reference or note typed with it",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDiscardDraft": "Discard the draft",
   "@quoteDiscardDraft": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
@@ -54300,6 +54604,15 @@
   "quoteSend": "Send",
   "@quoteSend": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
+  },
+  "quoteSendRevision": "Send revision {revision}",
+  "@quoteSendRevision": {
+    "description": "button: sends the amended quote to the customer",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
   },
   "quoteSendSavedBody": "It goes out with these lines:",
   "@quoteSendSavedBody": {
@@ -60082,6 +60395,203 @@
   "@sageTaxCode": {
     "description": "#669 - accounting export formats"
   },
+  "salesAmendedOrder": "Revision {draft} · draft, not confirmed. Revision {current} is in force.",
+  "@salesAmendedOrder": {
+    "description": "the line of an order being amended: its next revision is a draft, the confirmed one before still holds",
+    "placeholders": {
+      "draft": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAmendedQuote": "Revision {draft} · draft, not sent. The customer has revision {current}.",
+  "@salesAmendedQuote": {
+    "description": "the line of a quote being amended: its next revision is a draft, the customer still holds the one before",
+    "placeholders": {
+      "draft": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnce": "Deliver all and invoice",
+  "@salesAtOnce": {
+    "description": "button and title of the sheet that makes everything still missing of order, delivery and invoice in one go"
+  },
+  "salesAtOnceConfirmMissing": "The order is made, but not confirmed. {why}",
+  "@salesAtOnceConfirmMissing": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: the order is a draft; why is the server's reason, a whole sentence",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceDeliveryMissing": "The order is confirmed, the delivery is missing. {why}",
+  "@salesAtOnceDeliveryMissing": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: no delivery; why is the server's reason, a whole sentence",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceDifferent": "Something is different",
+  "@salesAtOnceDifferent": {
+    "description": "leaves the sheet of the one press for the single steps beside it"
+  },
+  "salesAtOnceDiffers": "The invoice would come to {now}, not to {said} as said before. The order and the delivery stand, nothing is invoiced yet: check the invoice before you issue it.",
+  "@salesAtOnceDiffers": {
+    "description": "opens the check of the invoice when its total is not the one the one press said",
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "said": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceDone": "Delivered and invoiced.",
+  "@salesAtOnceDone": {
+    "description": "said once order, delivery and invoice stand"
+  },
+  "salesAtOnceInvoiceMissing": "The order and the delivery stand, the invoice is missing. {why}",
+  "@salesAtOnceInvoiceMissing": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: no invoice; why is the server's reason, a whole sentence",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceLater": "Goods are wanted on a later day: confirm and deliver the order from its page.",
+  "@salesAtOnceLater": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: goods of the order just made are wanted later than today"
+  },
+  "salesAtOnceOfOrder": "Delivery of {lines, plural, one{{lines} line} other{{lines} lines}} today from {place}, invoice {total}",
+  "@salesAtOnceOfOrder": {
+    "description": "what the one press makes of a confirmed order",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceOfQuote": "Order, delivery of {lines, plural, one{{lines} line} other{{lines} lines}} today from {place}, invoice {total}",
+  "@salesAtOnceOfQuote": {
+    "description": "what the one press makes of an accepted quote",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceOrderMissing": "The order was not made. {why}",
+  "@salesAtOnceOrderMissing": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: no order; why is the server's reason, a whole sentence",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceWithVat": "{amount} incl. VAT",
+  "@salesAtOnceWithVat": {
+    "description": "an invoice total that holds VAT; the amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "salesGoOnEditing": "Go on editing",
+  "@salesGoOnEditing": {
+    "description": "button: opens the editor on the draft of an amended quote or order"
+  },
+  "salesLinesStillToDeliver": "{left} of {ordered} lines still to deliver",
+  "@salesLinesStillToDeliver": {
+    "description": "the check of an invoice made from a quote or an order, its goods in different units: how many of the lines have not left yet",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "salesNextStepByOthers": "Next step: “{step}”. Someone who may issue invoices can do it.",
+  "@salesNextStepByOthers": {
+    "description": "told on a quote or an order to a person without the right to issue invoices; step is the words of the button, e.g. Create the order",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "salesRevisionInDraft": "Revision {revision} in draft",
+  "@salesRevisionInDraft": {
+    "description": "the state of a quote or an order in its list while its next revision is a draft",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "salesRevisionTotal": "Revision {revision}: {total} incl. VAT",
+  "@salesRevisionTotal": {
+    "description": "the total of the revision the customer has, while the next one is a draft",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesRevisionTotalPlain": "Revision {revision}: {total}",
+  "@salesRevisionTotalPlain": {
+    "description": "the total of the revision the customer has, while the next one is a draft, on a document with no VAT in it",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesStillToDeliver": "{left} of {ordered} still to deliver",
+  "@salesStillToDeliver": {
+    "description": "the check of an invoice made from a quote or an order: how much of its goods has not left yet",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
   "salesTaxWorksheetCsv": "Sales tax worksheet (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"
@@ -63107,6 +63617,18 @@
   "@sessionPlannerTitle": {
     "description": "#3636 the week planner at the desk"
   },
+  "sessionPlannerTravelGoOn": "Go on with this reason",
+  "@sessionPlannerTravelGoOn": {
+    "description": "The button that publishes with the reason"
+  },
+  "sessionPlannerTravelShort": "The time to get there is shorter than the minutes set for this person. Go on with a reason, or change the class.",
+  "@sessionPlannerTravelShort": {
+    "description": "Says that the time is short, and nothing of the other place"
+  },
+  "sessionPlannerTravelTitle": "Short time to get there",
+  "@sessionPlannerTravelTitle": {
+    "description": "The planner is asked for a reason: the class leaves too little time to come from another place"
+  },
   "sessionPractitionerAdd": "Add a practitioner",
   "@sessionPractitionerAdd": {
     "description": "#3630 the rooms and practitioners editors: sessionPractitionerAdd"
@@ -63156,6 +63678,23 @@
   "sessionPractitionerServices": "Services they give",
   "@sessionPractitionerServices": {
     "description": "#3630 the rooms and practitioners editors: sessionPractitionerServices"
+  },
+  "sessionPractitionerTravel": "Minutes needed between two places",
+  "@sessionPractitionerTravel": {
+    "description": "The sheet of a practitioner: the minutes between a class here and a time taken elsewhere"
+  },
+  "sessionPractitionerTravelHint": "If a class leaves less time to come from another place, the planner is asked for a reason. 0 asks nothing.",
+  "@sessionPractitionerTravelHint": {
+    "description": "What the minutes do"
+  },
+  "sessionPractitionerTravelRange": "Enter 0 to {max} minutes.",
+  "@sessionPractitionerTravelRange": {
+    "description": "Shown when the number is out of range [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "sessionPractitionersEmpty": "No practitioner yet.",
   "@sessionPractitionersEmpty": {
@@ -84695,6 +85234,14 @@
   "visibilityBio": "A few words about you",
   "@visibilityBio": {
     "description": "Field label: a short bio."
+  },
+  "visibilityBusyTimes": "My busy times",
+  "@visibilityBusyTimes": {
+    "description": "Who sees me: the part that lets a chosen business know when the person is taken elsewhere"
+  },
+  "visibilityBusyTimesNote": "For a business you teach for: when you are taken at another business on this server. It learns the start and the end, nothing else, and plans you around them. A business on another server is told “not known”, never “free”.",
+  "@visibilityBusyTimesNote": {
+    "description": "Under the dial of the busy times: what the business learns"
   },
   "visibilityChosenCount": "{count, plural, one{Members of 1 chosen place} other{Members of {count} chosen places}}",
   "@visibilityChosenCount": {

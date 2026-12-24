@@ -729,6 +729,8 @@ You keep who gives your sessions, the services each one gives, and when they wor
 
 **Weekly hours**: each line is a day with a start and an end; **Add hours** adds the next day over the business's working day. **Exceptions**: a date with a start and an end, and **Works in these hours** switched on for extra hours or off for hours not worked. Two lines of one day may touch (9:00–12:00 and 12:00–14:00) but never overlap; an exception needs its date. A line that breaks a rule says so under it, and nothing is saved until it is corrected.
 
+**Taken elsewhere**: a practitioner can let your business know when they are taken at another business on the same server. You learn the start and the end only, as time away: no appointment is offered then, and a class is not moved to it. Of a business on another server nothing is known, which never means that the person is free. **Minutes needed between two places** (0 to 240): when a moved class leaves less time than that, the planner says that the time to get there is short. Go on with a reason, which is kept with the change, or go back to the draft. Customers are not affected.
+
 <!-- anchor: user.sessions.practitioners.engagements -->
 #### Engagements
 
@@ -1021,6 +1023,9 @@ A customer's client record keeps notes about them for one purpose, and the conse
 - A correction never overwrites: each version stays. If someone changed the note since you opened it, you are told and open it again.
 - Every opening of a record is recorded. A page you may not open only says that it is closed to you.
 - A consent covers the version of the document it names; a new version is asked again. A withdrawal is a new decision, and the earlier ones stay.
+- **Who read this client's record** opens a list of who opened something, when, on what ground, what was opened and how many note revisions, the newest first; tap a line to see what that person read. Only people with the right **See who read client records** see it: the owner, and whoever the owner gives it to on the roles page. The list never says what a record holds, and it opens none.
+- The record administrator can **Export the record for the client**, for example when the client asks for it. Say why: the reason is kept, and the client can read it in the export of their own data. The file (JSON) holds the records, every version of the notes, the consents and the assignments. It leaves out, and says so, whether the business has to keep a record longer and who read it. Every export stands in the list of who read.
+- A file that was exported, printed or passed on lies outside DesKilo: what is changed or removed here later does not change those copies.
 
 <!-- anchor: user.sessions.roster -->
 ### Roster

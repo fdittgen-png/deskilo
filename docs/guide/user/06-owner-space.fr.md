@@ -729,6 +729,8 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 
 **Horaires de la semaine** : chaque ligne est un jour avec un début et une fin ; **Ajouter des horaires** ajoute le jour suivant sur la journée de travail de l'entreprise. **Exceptions aux horaires** : une date avec un début et une fin, et **Travaille à ces heures** activé pour des heures en plus ou désactivé pour des heures non travaillées. Deux lignes d'un même jour peuvent se toucher (9:00–12:00 et 12:00–14:00) mais jamais se chevaucher ; une exception a besoin de sa date. Une ligne qui enfreint une règle le dit sous elle, et rien n'est enregistré avant la correction.
 
+**Pris ailleurs** : une personne qui enseigne chez vous peut faire savoir à votre établissement quand elle est prise dans un autre établissement du même serveur. Vous n’apprenez que le début et la fin, comme un temps d’absence : aucun rendez-vous n’est alors proposé, et aucun cours n’y est déplacé. D’un établissement d’un autre serveur, rien n’est connu, ce qui ne signifie jamais que la personne est libre. **Minutes nécessaires entre deux lieux** (de 0 à 240) : quand un cours déplacé laisse moins de temps, la planification dit que le temps pour venir est court. Continuez avec un motif, conservé avec la modification, ou revenez au brouillon. Les clients ne sont pas concernés.
+
 <!-- anchor: user.sessions.practitioners.engagements -->
 #### Engagements
 
@@ -1021,6 +1023,9 @@ Le dossier client d’un client garde des notes sur lui pour une finalité, et l
 - Une correction n’écrase jamais : chaque version reste. Si quelqu’un a modifié la note depuis que vous l’avez ouverte, vous en êtes averti et la rouvrez.
 - Chaque ouverture d’un dossier est enregistrée. Une page que vous ne pouvez pas ouvrir dit seulement qu’elle vous est fermée.
 - Un consentement couvre la version du document qu’il nomme ; une nouvelle version se demande à nouveau. Un retrait est une nouvelle décision, et les précédentes restent.
+- **Qui a lu le dossier de ce client** ouvre une liste : qui a ouvert quelque chose, quand, pour quel motif, ce qui a été ouvert et combien de versions de notes, le plus récent d’abord ; touchez une ligne pour voir ce que cette personne a lu. Seules les personnes ayant le droit **Voir qui a lu les dossiers clients** la voient : le propriétaire, et ceux à qui il le donne sur la page des rôles. La liste ne dit jamais ce que contient un dossier et n’en ouvre aucun.
+- L’administrateur des dossiers peut **Exporter le dossier pour le client**, par exemple quand le client le demande. Indiquez le motif : il est conservé, et le client peut le lire dans l’export de ses propres données. Le fichier (JSON) contient les dossiers, chaque version des notes, les consentements et les attributions. Il laisse de côté, en le disant, si l’entreprise doit garder un dossier plus longtemps et qui l’a lu. Chaque export figure dans la liste de qui a lu.
+- Un fichier exporté, imprimé ou transmis se trouve hors de DesKilo : ce qui est modifié ou supprimé ici plus tard ne change pas ces copies.
 
 <!-- anchor: user.sessions.roster -->
 ### Liste d'appel

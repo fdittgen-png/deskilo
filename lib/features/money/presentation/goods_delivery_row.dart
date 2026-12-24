@@ -2,6 +2,8 @@
 //
 // One delivery on the page of its document: its day, how many lines it took, where it went, who carries it and its code,
 // with the note to print.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,7 +15,10 @@ import 'widgets/document_handover_lines.dart' show handoverPrintWords, shownHand
 
 /// The row of [delivery].
 class GoodsDeliveryRow extends ConsumerWidget {
-  const GoodsDeliveryRow({super.key, required this.delivery, required this.onPrint, required this.onTrack});
+  const GoodsDeliveryRow({super.key, required this.delivery, required this.onPrint, required this.onTrack, this.focusNode});
+
+  /// Takes the focus when something else on the page leads to this row, which is framed while it has it.
+  final FocusNode? focusNode;
 
   final GoodsDelivery delivery;
 
@@ -31,7 +36,7 @@ class GoodsDeliveryRow extends ConsumerWidget {
       if (delivery.carriage.carrier.isNotEmpty) l10n.deliveryCarrierLine(delivery.carriage.carrier),
       if (delivery.carriage.trackingCode.isNotEmpty) l10n.deliveryTrackingLine(delivery.carriage.trackingCode),
     ].where((fact) => fact.isNotEmpty);
-    return ListTile(
+    final row = ListTile(
       dense: true,
       contentPadding: EdgeInsets.zero,
       title: Text(
@@ -62,5 +67,49 @@ class GoodsDeliveryRow extends ConsumerWidget {
         ],
       ),
     );
+    if (focusNode == null) return row;
+    return Focus(
+      focusNode: focusNode,
+      child: Builder(
+        builder: (context) => DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(
+            border: Border.all(
+              width: 2,
+              color: Focus.of(context).hasPrimaryFocus ? Theme.of(context).colorScheme.primary : Colors.transparent,
+            ),
+          ),
+          child: row,
+        ),
+      ),
+    );
+  }
+}
+
+/// The rows of a page's deliveries by the id of the delivery, so that what names one elsewhere on the page leads to it.
+class DeliveryRows {
+  final _rows = <String, FocusNode>{};
+
+  /// The section of the deliveries: where the page goes while the row asked for is not there.
+  final section = GlobalKey();
+
+  /// What the row of the delivery [id] takes the focus with; a person who tabs through the page does not stop at it.
+  FocusNode nodeOf(String id) => _rows.putIfAbsent(id, () => FocusNode(debugLabel: 'delivery $id', skipTraversal: true));
+
+  /// Scrolls to the row of the delivery [id] and gives it the focus; to the section, when its row is not read.
+  void show(String id) {
+    final node = _rows[id];
+    final row = node?.context;
+    if (row != null) node!.requestFocus();
+    if (row ?? section.currentContext case final target?) {
+      unawaited(Scrollable.ensureVisible(target, alignment: 0.5));
+    }
+  }
+
+  /// Lets go of the rows, when the page closes.
+  void dispose() {
+    for (final node in _rows.values) {
+      node.dispose();
+    }
   }
 }

@@ -41,12 +41,14 @@ class EndingActs {
 
   final WidgetRef _ref;
 
-  /// Asks, then leaves the workspace [id] called [name]; owners must hand it over first.
+  /// Asks, then leaves the workspace [id] called [name]; owners must hand it over first. The server unlinks the teacher's
+  /// record of whoever leaves, so the question says so, unless it is known that the person does not teach there.
   Future<void> leave(
     BuildContext context, {
     required String id,
     required String name,
     required bool isOwner,
+    bool mayTeach = true,
   }) async {
     final l10n = context.l10n;
     // Taken before the question: the lists are read again whether or not the page is still there once the server has
@@ -57,7 +59,7 @@ class EndingActs {
       id: 'me-leave',
       businessId: id,
       title: l10n.meLeaveTitle(name),
-      body: [l10n.meLeaveBody],
+      body: [l10n.meLeaveBody, if (mayTeach) l10n.meLeaveTeacher],
       action: l10n.meLeaveAction,
     );
     if (!confirmed || !context.mounted) return;

@@ -729,6 +729,8 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 
 **Wochenzeiten**: Jede Zeile ist ein Tag mit Beginn und Ende; **Zeiten hinzufügen** fügt den nächsten Tag über den Arbeitstag des Unternehmens hinzu. **Ausnahmen**: ein Datum mit Beginn und Ende, und **Arbeitet zu diesen Zeiten** eingeschaltet für zusätzliche Zeiten oder ausgeschaltet für Zeiten ohne Arbeit. Zwei Zeilen desselben Tages dürfen aneinandergrenzen (9:00–12:00 und 12:00–14:00), sich aber nie überschneiden; eine Ausnahme braucht ihr Datum. Eine Zeile, die eine Regel verletzt, sagt es darunter, und nichts wird gespeichert, bevor sie korrigiert ist.
 
+**Anderswo belegt**: Wer bei Ihnen unterrichtet, kann Ihren Betrieb wissen lassen, wann er bei einem anderen Betrieb auf demselben Server belegt ist. Sie erfahren nur Anfang und Ende, als Zeit der Abwesenheit: Dann wird kein Termin angeboten und keine Stunde dorthin verschoben. Von einem Betrieb auf einem anderen Server ist nichts bekannt; das heißt nie, dass die Person frei ist. **Minuten zwischen zwei Orten** (0 bis 240): Lässt eine verschobene Stunde weniger Zeit, sagt die Planung, dass die Zeit für den Weg knapp ist. Fahren Sie mit einem Grund fort, der bei der Änderung bleibt, oder gehen Sie zurück zum Entwurf. Kundinnen und Kunden betrifft das nicht.
+
 <!-- anchor: user.sessions.practitioners.engagements -->
 #### Tätigkeitsverhältnisse
 
@@ -1021,6 +1023,9 @@ Die Kundenakte eines Kunden hält Notizen zu ihm für einen Zweck fest, und die 
 - Eine Berichtigung überschreibt nie: jede Fassung bleibt. Hat jemand die Notiz geändert, seit Sie sie geöffnet haben, erfahren Sie es und öffnen sie neu.
 - Jedes Öffnen einer Akte wird festgehalten. Eine Seite, die Sie nicht öffnen dürfen, sagt nur, dass sie Ihnen verschlossen ist.
 - Eine Einwilligung gilt für die Fassung des Dokuments, die sie nennt; eine neue Fassung wird neu erfragt. Ein Widerruf ist eine neue Entscheidung, die früheren bleiben.
+- **Wer die Akte dieses Kunden gelesen hat** öffnet eine Liste: wer etwas geöffnet hat, wann, aus welchem Grund, was geöffnet wurde und wie viele Notizfassungen, das Neueste zuerst; tippen Sie auf eine Zeile, um zu sehen, was diese Person gelesen hat. Nur Personen mit dem Recht **Zugriffe auf Kundenakten einsehen** sehen sie: der Inhaber und wem er es auf der Rollenseite gibt. Die Liste sagt nie, was in einer Akte steht, und öffnet keine.
+- Die Aktenverwaltung kann die **Akte für den Kunden exportieren**, zum Beispiel wenn der Kunde darum bittet. Geben Sie den Grund an: Er wird aufbewahrt, und der Kunde kann ihn im Export seiner eigenen Daten lesen. Die Datei (JSON) enthält die Akten, jede Fassung der Notizen, die Einwilligungen und die Zuweisungen. Sie lässt weg und sagt es auch: ob das Unternehmen eine Akte länger aufbewahren muss und wer sie gelesen hat. Jeder Export steht in der Liste, wer gelesen hat.
+- Eine exportierte, gedruckte oder weitergegebene Datei liegt außerhalb von DesKilo: Was hier später geändert oder entfernt wird, ändert diese Kopien nicht.
 
 <!-- anchor: user.sessions.roster -->
 ### Teilnehmerliste

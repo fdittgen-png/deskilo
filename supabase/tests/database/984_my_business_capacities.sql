@@ -6,7 +6,7 @@
 -- parts of the profile that reach a business follow her own settings and her capacity there. Another account reads its
 -- own list and never hers; an assistant, a request without an account and the anonymous role are refused. Rolled back.
 begin;
-select plan(26);
+select plan(34);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005171' || lpad(n::text, 4, '0'))::uuid;
@@ -160,6 +160,43 @@ select is(pg_temp.as_user(1, 'select public.my_business_capacities_v1()::text', 
   'ERR P0001: connections are managed in the Deskilo app', 'an assistant is refused');
 select is(pg_temp.as_user(null, 'select public.my_business_capacities_v1()::text'), 'ERR P0001: not authenticated', 'no account, no answer');
 select ok(not has_function_privilege('anon', 'public.my_business_capacities_v1()', 'execute'), 'the anonymous role may not call it');
+
+-- ── what is hers to end leaves the rest as it was ──
+-- a class she booked at the Atelier and an open invoice there, and an open invoice of the Brew Bar
+insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery) values
+  (pg_temp.u(401), pg_temp.u(101), 'Drawing', 0, 60, 'class', 8, 'online');
+insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) values (pg_temp.u(101), pg_temp.u(302), pg_temp.u(401));
+insert into public.sessions (id, workspace_id, service_id, practitioner_id, starts_at, ends_at, capacity, origin, state) values
+  (pg_temp.u(501), pg_temp.u(101), pg_temp.u(401), pg_temp.u(302), now() + interval '7 days', now() + interval '7 days 1 hour', 8, 'single', 'scheduled');
+insert into public.session_bookings (id, workspace_id, session_id, member_id, state) values
+  (pg_temp.u(601), pg_temp.u(101), pg_temp.u(501), pg_temp.u(201), 'booked');
+insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
+                             workspace_name, issuer_name, signature, kind, source, service_date, due_on, issued_at)
+select pg_temp.u(x.id), w.id, pg_temp.u(x.member), pg_temp.u(x.issuer), 'C-' || x.id, 'Course', '[]'::jsonb, 1000, 'EUR', 'Ana Weber', w.name,
+       'Owner', 'sig', 'full', 'standalone', public.workspace_today(w.id), public.workspace_today(w.id) + 30, now()
+  from (values (701, 101, 201, 202), (702, 102, 220, 203)) x(id, ws, member, issuer) join public.workspaces w on w.id = pg_temp.u(x.ws);
+-- the booking and the two invoices whole, so that any change to them shows
+create function pg_temp.open_things() returns text language sql as $f$
+  select (select jsonb_agg(to_jsonb(b) order by b.id)::text from public.session_bookings b where b.id = pg_temp.u(601))
+      || (select jsonb_agg(to_jsonb(i) order by i.id)::text from public.invoices i where i.id in (pg_temp.u(701), pg_temp.u(702)))
+$f$;
+-- an act of hers: 'done', or the refusal
+create function pg_temp.act(p_sql text) returns text language sql as $f$ select coalesce(nullif(left(pg_temp.as_user(1, p_sql), 3), 'ERR'), 'refused') $f$;
+do $$ begin
+  perform set_config('t.open', pg_temp.open_things(), true);
+  perform set_config('t.atelier', pg_temp.caps(1, 101), true);
+  perform set_config('t.brew', pg_temp.caps(1, 102), true);
+  perform set_config('t.account', (select to_jsonb(p)::text from public.profiles p where p.id = pg_temp.u(1)), true);
+end $$;
+select isnt(pg_temp.act(format('select ''ok'' || public.billing_access_revoke_v1(%L, ''No longer needed'')::text',
+              (select id from public.billing_access_grants where financial_subject_id = pg_temp.u(220)))), 'refused', 'she ends her billing access at the Brew Bar');
+select ok(pg_temp.caps(1, 102) <> current_setting('t.brew') and pg_temp.caps(1, 102) !~ 'holds', 'it is ended in her list');
+select is(pg_temp.caps(1, 101), current_setting('t.atelier'), 'what she is at the Atelier stays');
+select isnt(pg_temp.act(format('select ''ok'' || public.leave_workspace(%L)::text', pg_temp.u(101))), 'refused', 'she leaves the membership of the Atelier');
+select is(pg_temp.caps(1, 101), 'member ended 2025-01-01 ' || public.workspace_today(pg_temp.u(101)), 'the membership is ended, and the teacher''s record is no longer hers');
+select ok(exists (select 1 from public.session_practitioners p where p.id = pg_temp.u(301) and p.member_id is null and p.retired_at is null), 'the business keeps that record');
+select is(pg_temp.open_things(), current_setting('t.open'), 'the place she booked and both invoices are as they were');
+select is((select to_jsonb(p)::text from public.profiles p where p.id = pg_temp.u(1)), current_setting('t.account'), 'and so is her account');
 
 select * from finish();
 rollback;

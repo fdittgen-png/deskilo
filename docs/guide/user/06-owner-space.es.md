@@ -729,6 +729,8 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 
 **Horario semanal**: cada línea es un día con un inicio y un final; **Añadir horario** añade el día siguiente con la jornada de la empresa. **Excepciones**: una fecha con un inicio y un final, y **Trabaja en este horario** activado para horas de más o desactivado para horas no trabajadas. Dos líneas del mismo día pueden tocarse (9:00–12:00 y 12:00–14:00) pero nunca solaparse; una excepción necesita su fecha. Una línea que incumple una regla lo dice debajo, y no se guarda nada hasta corregirla.
 
+**Ocupado en otro lugar**: quien enseña en su negocio puede hacerle saber cuándo está ocupado en otro negocio del mismo servidor. Usted conoce solo el inicio y el fin, como tiempo de ausencia: entonces no se ofrece ninguna cita ni se mueve una clase a esas horas. De un negocio de otro servidor no se sabe nada, y eso nunca significa que la persona esté libre. **Minutos necesarios entre dos lugares** (de 0 a 240): cuando una clase movida deja menos tiempo, la planificación indica que el tiempo para llegar es corto. Continúe con un motivo, que se conserva con el cambio, o vuelva al borrador. A los clientes no les afecta.
+
 <!-- anchor: user.sessions.practitioners.engagements -->
 #### Vínculos
 
@@ -1021,6 +1023,9 @@ El expediente de un cliente guarda notas sobre él para una finalidad, y los con
 - Una corrección nunca sobrescribe: cada versión queda. Si alguien cambió la nota desde que la abrió, se le avisa y la vuelve a abrir.
 - Cada apertura de un expediente queda registrada. Una página que no puede abrir solo dice que le está cerrada.
 - Un consentimiento cubre la versión del documento que nombra; una nueva versión se pide de nuevo. Una retirada es una nueva decisión, y las anteriores quedan.
+- **Quién leyó el expediente de este cliente** abre una lista: quién abrió algo, cuándo, por qué motivo, qué se abrió y cuántas versiones de notas, lo más reciente primero; toque una línea para ver lo que leyó esa persona. Solo la ven las personas con el derecho **Ver quién leyó los expedientes**: el propietario y a quien él se lo dé en la página de roles. La lista nunca dice qué contiene un expediente y no abre ninguno.
+- El administrador de expedientes puede **Exportar el expediente para el cliente**, por ejemplo cuando el cliente lo pide. Indique el motivo: se guarda, y el cliente puede leerlo en la exportación de sus propios datos. El archivo (JSON) contiene los expedientes, cada versión de las notas, los consentimientos y las asignaciones. Deja fuera, y lo dice, si la empresa tiene que guardar un expediente más tiempo y quién lo leyó. Cada exportación figura en la lista de quién leyó.
+- Un archivo exportado, impreso o entregado queda fuera de DesKilo: lo que se cambie o elimine aquí más tarde no cambia esas copias.
 
 <!-- anchor: user.sessions.roster -->
 ### Lista de asistencia

@@ -10805,6 +10805,53 @@ class AppLocalizationsFr extends AppLocalizations {
       'Quelqu’un l’a modifié depuis que vous l’avez ouvert. Rouvrez-le pour voir sa modification.';
 
   @override
+  String get clientRecordExportKept =>
+      'Le motif est conservé avec l’export, et le client peut le lire dans l’export de ses propres données.';
+
+  @override
+  String get clientRecordExportNotDelivered =>
+      'Le fichier n’a été ni enregistré ni transmis. Exportez à nouveau pour l’obtenir : cela reste un seul export.';
+
+  @override
+  String get clientRecordExportNotReached =>
+      'Aucun fichier n’a été créé : la réponse n’est pas arrivée. Exportez à nouveau : cela reste un seul export.';
+
+  @override
+  String get clientRecordExportOpen => 'Exporter le dossier pour le client';
+
+  @override
+  String get clientRecordExportReason => 'Motif';
+
+  @override
+  String get clientRecordExportReasonRequired =>
+      'Indiquez le motif, en 500 caractères au plus.';
+
+  @override
+  String get clientRecordGroundAdministrator =>
+      'en tant qu’administration des dossiers';
+
+  @override
+  String get clientRecordGroundAppointmentUpcoming => 'un rendez-vous à venir';
+
+  @override
+  String get clientRecordGroundAppointmentWindow => 'un rendez-vous passé';
+
+  @override
+  String get clientRecordGroundAssignment => 'affecté au client';
+
+  @override
+  String get clientRecordGroundAuthor => 'en tant qu’auteur';
+
+  @override
+  String get clientRecordGroundConsentStaff => 'enregistre les consentements';
+
+  @override
+  String get clientRecordGroundSubject => 'le client lui-même';
+
+  @override
+  String get clientRecordGroundUnknown => 'un autre motif';
+
+  @override
   String get clientRecordNotReached =>
       'Pas enregistré : la réponse n’est pas arrivée. Enregistrez à nouveau : rien n’est jamais enregistré deux fois.';
 
@@ -10833,6 +10880,58 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get clientRecordPurposeRequired =>
       'Dites à quoi il sert, en 200 caractères au plus.';
+
+  @override
+  String get clientRecordReadKindConsents => 'A ouvert les consentements';
+
+  @override
+  String get clientRecordReadKindExport =>
+      'A exporté le dossier pour le client';
+
+  @override
+  String get clientRecordReadKindRecord => 'A ouvert un dossier';
+
+  @override
+  String get clientRecordReadKindRecords => 'A ouvert la liste des dossiers';
+
+  @override
+  String get clientRecordReadKindUnknown => 'Une autre lecture';
+
+  @override
+  String clientRecordReadRevisions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versions de notes',
+      one: '$count version de note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clientRecordReaderErased =>
+      'Une personne dont le compte a été effacé';
+
+  @override
+  String get clientRecordReadsClientUnnamed => 'Un client';
+
+  @override
+  String get clientRecordReadsHint =>
+      'Personnes, dates et motifs ; jamais le contenu d’un dossier.';
+
+  @override
+  String get clientRecordReadsMore => 'Afficher les lectures plus anciennes';
+
+  @override
+  String get clientRecordReadsNone => 'Personne n’a encore rien lu.';
+
+  @override
+  String clientRecordReadsOfReader(String name) {
+    return 'Ce que $name a lu';
+  }
+
+  @override
+  String get clientRecordReadsOpen => 'Qui a lu le dossier de ce client';
 
   @override
   String get clientRecordReviewNeeded => 'Conservé sans politique : à revoir';
@@ -16630,6 +16729,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Sauvegardes de l\'exploitant — expirent selon leur rotation';
 
   @override
+  String get erasureStoreClientRecords =>
+      'L’espace conserve ce qu’il doit conserver par obligation propre';
+
+  @override
   String get erasureStoreDeviceCaches =>
       'Copies sur vos appareils — effacées à la déconnexion de chacun';
 
@@ -21454,6 +21557,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get goodsDeliverSheetTitle => 'Livrer des marchandises';
+
+  @override
+  String get goodsDeliverToday => 'Aujourd’hui';
+
+  @override
+  String goodsDeliverTodayFrom(String place) {
+    return 'Aujourd’hui · depuis $place';
+  }
+
+  @override
+  String get goodsDeliveredTitle => 'Livré';
 
   @override
   String get goodsDeliveriesTitle => 'Livraisons';
@@ -29417,6 +29531,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lineAskVariant => 'Choisissez une variante';
 
   @override
+  String lineBaseQuantity(String quantity) {
+    return 'Le prix vaut pour $quantity unités';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Du devis $quote, ligne $line';
   }
@@ -29424,6 +29543,20 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String lineFromQuoteOnly(String quote) {
     return 'Du devis $quote';
+  }
+
+  @override
+  String get lineLess => 'Fermer les détails de cette ligne';
+
+  @override
+  String get lineMore => 'Plus sur cette ligne';
+
+  @override
+  String get lineMoreParts => 'Livraison partielle';
+
+  @override
+  String lineMoreSet(String what) {
+    return 'Plus sur cette ligne. Renseigné : $what';
   }
 
   @override
@@ -29550,6 +29683,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get linePricesUnchecked =>
       'Brouillon enregistré, mais ses prix n\'ont pas pu être relus. Enregistrez-le de nouveau avant de continuer.';
+
+  @override
+  String lineServiceUnitNotOffered(String unit) {
+    return 'Le service se vend en « $unit », une unité que votre entreprise ne propose pas. La ligne compte des pièces.';
+  }
+
+  @override
+  String get lineServiceUnread =>
+      'La prestation est enregistrée. La liste des prestations n’a pas pu être relue : choisissez la prestation plus tard dans la ligne.';
 
   @override
   String get lineUnitAddConversion => 'Ajouter une conversion…';
@@ -31633,6 +31775,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String meLeaveSide(String side) {
     return 'Quitter $side';
   }
+
+  @override
+  String get meLeaveTeacher =>
+      'Si vous y enseignez, votre fiche d’enseignant reste chez l’entreprise et n’est plus liée à vous.';
 
   @override
   String meLeaveTitle(String name) {
@@ -34766,6 +34912,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderConfirm => 'Confirmer la commande';
 
   @override
+  String orderConfirmRevision(String revision) {
+    return 'Confirmer la révision $revision';
+  }
+
+  @override
   String get orderContactEmail => 'E-mail du contact';
 
   @override
@@ -34820,6 +34971,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String orderCurrencyLine(String currency) {
     return 'Devise : $currency';
+  }
+
+  @override
+  String orderDeliverLeft(String left, String ordered) {
+    return 'Livrer · reste $left sur $ordered';
+  }
+
+  @override
+  String orderDeliverLinesLeft(String left, String ordered) {
+    return 'Livrer · reste $left lignes sur $ordered';
   }
 
   @override
@@ -34969,6 +35130,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Fixé par la date de la commande : effacez-la pour donner à chaque ligne la sienne';
 
   @override
+  String get orderMoreAbout => 'Plus sur cette commande';
+
+  @override
   String get orderNoCustomers =>
       'Ajoutez d\'abord un client facturé : une commande est prise auprès de l\'un d\'eux.';
 
@@ -35052,6 +35216,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderProjectNone =>
       'Le carnet de projets ne contient encore aucun projet.';
+
+  @override
+  String get orderProjectNotFor => 'Pour aucun projet';
+
+  @override
+  String get orderProjectProposed =>
+      'Le seul projet en cours de ce client. Choisissez « Pour aucun projet » si la commande n’en concerne aucun.';
+
+  @override
+  String get orderProjectUnread =>
+      'Les projets n’ont pas pu être lus : aucun n’est proposé.';
 
   @override
   String get orderRestClose => 'Solder le reste';
@@ -35169,6 +35344,33 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderStale =>
       'Ce brouillon a changé depuis que vous l\'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.';
+
+  @override
+  String get orderStandAllDelivered => 'Livré';
+
+  @override
+  String orderStandDelivered(String delivered, String ordered) {
+    return '$delivered sur $ordered livrés';
+  }
+
+  @override
+  String get orderStandDone => 'Terminé';
+
+  @override
+  String orderStandLinesDelivered(String delivered, String ordered) {
+    return '$delivered lignes sur $ordered livrées';
+  }
+
+  @override
+  String get orderStandNotInvoiced => 'non facturé';
+
+  @override
+  String get orderStandNotInvoicedAlone => 'Non facturé';
+
+  @override
+  String orderStandToPay(String number, String amount) {
+    return '$number, $amount à payer';
+  }
 
   @override
   String get orderStateRefused =>
@@ -36951,6 +37153,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Approuver l\'ajustement proposé par un inventaire.';
 
   @override
+  String get permAllowsAuditClientRecords =>
+      'Voir qui a lu le dossier d\'un client, quand, à quel titre et quelles versions. N\'ouvre aucun dossier ni aucune note.';
+
+  @override
   String get permAllowsBookOwnAppointments =>
       'Réserver un rendez-vous pour un client avec soi-même comme praticien, et retrouver ses clients par leur nom. Aucun solde ni dossier client n\'est affiché.';
 
@@ -37142,6 +37348,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get permApproveStockAdjustments =>
       'Approuver les ajustements de stock';
+
+  @override
+  String get permAuditClientRecords => 'Voir qui a lu les dossiers clients';
 
   @override
   String get permBookOwnAppointments =>
@@ -41180,6 +41389,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String quoteDecisionNote(String note) {
+    return 'Note : $note';
+  }
+
+  @override
   String get quoteDiscardDraft => 'Supprimer le brouillon';
 
   @override
@@ -41312,6 +41526,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quoteSend => 'Envoyer';
+
+  @override
+  String quoteSendRevision(String revision) {
+    return 'Envoyer la révision $revision';
+  }
 
   @override
   String get quoteSendSavedBody => 'Il part avec ces lignes :';
@@ -46117,6 +46336,114 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sageTaxCode => 'Code TVA (T1 / T0 / T9)';
 
   @override
+  String salesAmendedOrder(String draft, String current) {
+    return 'Révision $draft · brouillon, non confirmé. La révision $current est en vigueur.';
+  }
+
+  @override
+  String salesAmendedQuote(String draft, String current) {
+    return 'Révision $draft · brouillon, non envoyé. Le client a la révision $current.';
+  }
+
+  @override
+  String get salesAtOnce => 'Tout livrer et facturer';
+
+  @override
+  String salesAtOnceConfirmMissing(String why) {
+    return 'La commande est créée, mais pas confirmée. $why';
+  }
+
+  @override
+  String salesAtOnceDeliveryMissing(String why) {
+    return 'La commande est confirmée, la livraison manque. $why';
+  }
+
+  @override
+  String get salesAtOnceDifferent => 'Quelque chose est différent';
+
+  @override
+  String salesAtOnceDiffers(String now, String said) {
+    return 'La facture s\'élèverait à $now, et non à $said comme annoncé. La commande et la livraison sont faites, rien n\'est encore facturé : vérifiez la facture avant de l\'émettre.';
+  }
+
+  @override
+  String get salesAtOnceDone => 'Livré et facturé.';
+
+  @override
+  String salesAtOnceInvoiceMissing(String why) {
+    return 'La commande et la livraison sont faites, la facture manque. $why';
+  }
+
+  @override
+  String get salesAtOnceLater =>
+      'Des articles sont souhaités pour un jour ultérieur : confirmez et livrez la commande depuis sa page.';
+
+  @override
+  String salesAtOnceOfOrder(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lignes',
+      one: '$lines ligne',
+    );
+    return 'Livraison de $_temp0 aujourd\'hui depuis $place, facture $total';
+  }
+
+  @override
+  String salesAtOnceOfQuote(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lignes',
+      one: '$lines ligne',
+    );
+    return 'Commande, livraison de $_temp0 aujourd\'hui depuis $place, facture $total';
+  }
+
+  @override
+  String salesAtOnceOrderMissing(String why) {
+    return 'La commande n\'a pas été créée. $why';
+  }
+
+  @override
+  String salesAtOnceWithVat(String amount) {
+    return '$amount TTC';
+  }
+
+  @override
+  String get salesGoOnEditing => 'Continuer la modification';
+
+  @override
+  String salesLinesStillToDeliver(String left, String ordered) {
+    return '$left lignes sur $ordered encore à livrer';
+  }
+
+  @override
+  String salesNextStepByOthers(String step) {
+    return 'Étape suivante : « $step ». Une personne autorisée à émettre des factures peut le faire.';
+  }
+
+  @override
+  String salesRevisionInDraft(String revision) {
+    return 'Révision $revision en brouillon';
+  }
+
+  @override
+  String salesRevisionTotal(String revision, String total) {
+    return 'Révision $revision : $total TTC';
+  }
+
+  @override
+  String salesRevisionTotalPlain(String revision, String total) {
+    return 'Révision $revision : $total';
+  }
+
+  @override
+  String salesStillToDeliver(String left, String ordered) {
+    return '$left sur $ordered encore à livrer';
+  }
+
+  @override
   String get salesTaxWorksheetCsv => 'Feuille de taxe de vente (CSV)';
 
   @override
@@ -48414,6 +48741,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionPlannerTitle => 'Planning de la semaine';
 
   @override
+  String get sessionPlannerTravelGoOn => 'Continuer avec ce motif';
+
+  @override
+  String get sessionPlannerTravelShort =>
+      'Le temps pour venir est plus court que les minutes prévues pour cette personne. Continuez avec un motif, ou modifiez le cours.';
+
+  @override
+  String get sessionPlannerTravelTitle => 'Peu de temps pour venir';
+
+  @override
   String get sessionPractitionerAdd => 'Ajouter un intervenant';
 
   @override
@@ -48459,6 +48796,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionPractitionerServices => 'Prestations assurées';
+
+  @override
+  String get sessionPractitionerTravel =>
+      'Minutes nécessaires entre deux lieux';
+
+  @override
+  String get sessionPractitionerTravelHint =>
+      'Si un cours laisse moins de temps pour venir d’un autre lieu, un motif est demandé à la planification. 0 ne demande rien.';
+
+  @override
+  String sessionPractitionerTravelRange(int max) {
+    return 'Saisissez de 0 à $max minutes.';
+  }
 
   @override
   String get sessionPractitionersEmpty => 'Aucun intervenant pour l\'instant.';
@@ -65495,6 +65845,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get visibilityBio => 'Quelques mots sur vous';
+
+  @override
+  String get visibilityBusyTimes => 'Mes heures prises';
+
+  @override
+  String get visibilityBusyTimesNote =>
+      'Pour un établissement où vous enseignez : quand vous êtes pris dans un autre établissement de ce serveur. Il apprend le début et la fin, rien d’autre, et planifie autour. Un établissement d’un autre serveur reçoit la réponse « non connu », jamais « libre ».';
 
   @override
   String visibilityChosenCount(int count) {

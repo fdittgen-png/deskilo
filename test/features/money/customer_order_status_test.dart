@@ -172,12 +172,12 @@ void main() {
     expect(find.widgetWithText(StatusChip, _en.orderStatusConfirmed), findsNothing);
   });
 
-  testWidgets('a confirmed order with an amendment open reads "Confirmed · change open"', (tester) async {
+  testWidgets('a confirmed order with an amendment open reads "Revision 2 in draft" in the list', (tester) async {
     final setup = await _open(tester, const CustomerOrdersScreen());
     await setup.orders.amend(setup.workspaceId, 'order-1');
     setup.container.invalidate(customerOrdersProvider(setup.workspaceId));
     await _settle(tester);
-    expect(find.widgetWithText(StatusChip, _en.orderStatusChangeOpen), findsOneWidget);
+    expect(find.widgetWithText(StatusChip, _en.salesRevisionInDraft('2')), findsOneWidget);
     expect(find.text('${_en.orderStatusConfirmed} 1'), findsOneWidget,
         reason: 'the order is still counted as confirmed');
   });

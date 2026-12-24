@@ -5,6 +5,7 @@
 // order or none -- each change's revision is checked first, a second change to one entry planned on the revision the
 // first leaves -- and the same request again answers the first publication; the booked sessions a change keeps as
 // they were are named, each once, in the order they start (1131).
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
@@ -48,6 +49,19 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
     return saved;
   }
 
+  /// Which changed dates leave too little time to come from another place: the server reads it, here it is told.
+  bool Function(DatePlanned change)? shortWay;
+
+  /// Refuses the first change over a short way that carries no reason, as the server does.
+  void _checkWays(List<PlanChange> changes) {
+    for (final (at, change) in changes.indexed) {
+      if (change is DatePlanned && change.change != null && change.travelReason == null && (shortWay?.call(change) ?? false)) {
+        throw PostgrestException(message: 'the time to get there is short', code: DkCode.dko02, details: 'travel_short',
+            hint: 'item:${at + 1} ${isoDay(change.recurrenceDate)}');
+      }
+    }
+  }
+
   @override
   Future<PlanPublished> publish(String workspaceId, {required String id, required int revision, required String requestId}) async {
     if (_published[requestId] case final answered?) return answered;
@@ -59,6 +73,7 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
       throw PostgrestException(message: 'the draft changed', code: DkCode.dko05, details: '${held.revision}');
     }
     await _check(workspaceId, held.changes);
+    _checkWays(held.changes);
     final revisions = <String, int>{};
     final kept = <String, KeptSession>{};
     final moved = <String, KeptSession>{};

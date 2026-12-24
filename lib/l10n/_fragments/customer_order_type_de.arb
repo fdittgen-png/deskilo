@@ -17,5 +17,9 @@
   "orderReturnExceeds": "Eine Rücksendung nimmt nur Positionen des zurückgegebenen Auftrags zurück und nicht mehr, als geliefert und noch nicht zurückgegeben wurde.",
   "orderTypeFactType": "die Auftragsart",
   "orderTypeFactReturns": "der zurückgegebene Auftrag",
-  "orderTypeFactProject": "das Projekt"
+  "orderTypeFactProject": "das Projekt",
+  "orderProjectNotFor": "Nicht für ein Projekt",
+  "orderProjectProposed": "Das einzige laufende Projekt dieses Kunden. Wählen Sie „Nicht für ein Projekt“, wenn der Auftrag zu keinem gehört.",
+  "orderProjectUnread": "Die Projekte konnten nicht gelesen werden, daher wird keines vorgeschlagen.",
+  "orderMoreAbout": "Mehr zu diesem Auftrag"
 }

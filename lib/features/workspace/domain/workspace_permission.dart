@@ -201,7 +201,11 @@ enum WorkspacePermission {
 
   /// A practitioner reserves a room for themselves, for the business's sessions or their own work, and cancels their own
   /// reservation. Not an admin default: whoever manages the services reserves for anyone and cancels any.
-  reserveRooms;
+  reserveRooms,
+
+  /// The list of who read a client's record: who, when, on what ground and which revisions. It opens that list and
+  /// nothing else, no record and no note. Never an admin default, and not held by whoever administers the records.
+  auditClientRecords;
 
   /// The wire name — identical to the Dart name, pinned by test.
   String get wireName => name;
@@ -433,7 +437,11 @@ String? configureWorkspaceRoute({
 /// #4182 -- whether the client records are offered at all: the feature on and one of their rights held. The server
 /// still decides, customer by customer, whether the page is open.
 bool clientRecordsShown({required bool featureOn, required Set<WorkspacePermission> held}) =>
-    featureOn &&
-    (held.contains(WorkspacePermission.readClientRecords) ||
-        held.contains(WorkspacePermission.administerClientRecords) ||
-        held.contains(WorkspacePermission.recordClientConsent));
+    featureOn && (clientRecordsReadable(held) || held.contains(WorkspacePermission.auditClientRecords));
+
+/// Whether the rights [held] open something of a client's record itself: its records or its consents. The right to see
+/// who read opens neither.
+bool clientRecordsReadable(Set<WorkspacePermission> held) =>
+    held.contains(WorkspacePermission.readClientRecords) ||
+    held.contains(WorkspacePermission.administerClientRecords) ||
+    held.contains(WorkspacePermission.recordClientConsent);

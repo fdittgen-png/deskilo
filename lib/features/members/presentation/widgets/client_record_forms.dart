@@ -21,11 +21,11 @@ import '../../domain/client_record.dart';
 import '../../domain/client_record_repository.dart';
 import '../../providers/client_record_providers.dart';
 
-/// The sentence for a command that did not complete; null when it did.
-@visibleForTesting
-String? clientRecordOutcomeText(AppLocalizations l10n, CommandOutcome<Object?> outcome) => switch (outcome) {
+/// The sentence for a command that did not complete; null when it did. [notReached] is said when no answer came, in place
+/// of the words for something that was to be saved.
+String? clientRecordOutcomeText(AppLocalizations l10n, CommandOutcome<Object?> outcome, {String? notReached}) => switch (outcome) {
   CommandDone() || CommandHeld() => null,
-  CommandUnreached(:final failure) => serverAnswerText(l10n, failure) ?? l10n.clientRecordNotReached,
+  CommandUnreached(:final failure) => serverAnswerText(l10n, failure) ?? notReached ?? l10n.clientRecordNotReached,
   CommandRefused() => switch (ClientRecordCommands.refusalOf(outcome)) {
     ClientRecordRefusal.closed => l10n.clientRecordsClosed,
     ClientRecordRefusal.changed => l10n.clientRecordChanged,

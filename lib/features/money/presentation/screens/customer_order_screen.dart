@@ -32,12 +32,18 @@ import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/record_actions.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../application/customer_order_commands.dart';
+import '../../application/deliver_and_invoice.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/goods_delivery.dart';
+import '../../domain/order_next_step.dart';
+import '../../providers/all_at_once_providers.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
+import '../goods_delivery_row.dart' show DeliveryRows;
 import '../goods_delivery_section.dart';
+import '../goods_delivery_sheet.dart';
 import '../order_print.dart' show orderDocumentRevision;
+import '../orders/all_at_once_sheet.dart';
 import '../orders/close_rest_sheet.dart';
 import '../orders/order_advance_card.dart';
 import '../orders/order_dates_parts.dart';
@@ -67,6 +73,15 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
   bool _busy = false;
   String? _said;
 
+  /// The rows of the order's deliveries, which its history leads to.
+  final _deliveryRows = DeliveryRows();
+
+  @override
+  void dispose() {
+    _deliveryRows.dispose();
+    super.dispose();
+  }
+
   /// Whether [_said] names a part of a line to be filled in, so that the editor opens at its field from here.
   bool _asksForPart = false;
 
@@ -89,10 +104,11 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
           ),
         );
 
+  /// Runs [act], reads the order again and says a refusal; once it is done the page [goTo] opens, when one is named.
   Future<void> _run(
     String workspaceId,
     Future<CommandOutcome<Object?>> Function(CustomerOrderCommands) act, {
-    bool leave = false,
+    String? goTo,
   }) async {
     setState(() {
       _busy = true;
@@ -101,9 +117,9 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     });
     final saves = SavedTables(ref, const ['customer_orders']);
     final outcome = await act(ref.read(customerOrderCommandProvider));
-    if (leave && outcome is CommandDone) {
-      // the order is gone: its page is left first, and the list is read again
-      if (mounted) context.go(Routes.moneyOrders);
+    if (goTo != null && outcome is CommandDone) {
+      // the page is left first, and what was written is read again
+      if (mounted) context.go(goTo);
       return saves.refresh();
     }
     // the buttons rest until the order, the list and its counts are there; a refusal may mean that they changed
@@ -160,8 +176,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
   List<PageMoreEntry> _corrections(String workspaceId, CustomerOrder order) {
     final l10n = context.l10n;
     final draft = order.draft;
-    return [
-      PageMoreEntry.heading(key: const ValueKey('order-more-corrections'), label: l10n.invoicePageMoreCorrections),
+    final entries = [
       if (draft != null)
         PageMoreEntry(
           key: const ValueKey('order-discard'),
@@ -170,7 +185,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
             _run(
               workspaceId,
               (c) => c.discardDraft(workspaceId, order.id),
-              leave: order.status == OrderStatus.draft,
+              goTo: order.status == OrderStatus.draft ? Routes.moneyOrders : null,
             ),
           ),
         ),
@@ -186,7 +201,9 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
           PageMoreEntry(
             key: const ValueKey('order-amend'),
             label: l10n.quoteAmend,
-            onSelected: () => unawaited(_run(workspaceId, (c) => c.amend(workspaceId, order.id))),
+            onSelected: () => unawaited(
+              _run(workspaceId, (c) => c.amend(workspaceId, order.id), goTo: Routes.moneyOrderEdit(order.id)),
+            ),
           ),
           PageMoreEntry(
             key: const ValueKey('order-cancel'),
@@ -196,49 +213,86 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
         ],
       ],
     ];
+    if (entries.isEmpty) return entries;
+    return [
+      PageMoreEntry.heading(key: const ValueKey('order-more-corrections'), label: l10n.invoicePageMoreCorrections),
+      ...entries,
+    ];
   }
 
   /// The invoicing sheet, which reads the order and the list again once the invoice is issued.
   Future<void> _invoice(String workspaceId, CustomerOrder order) =>
-      OrderInvoicing.show(context, workspaceId: workspaceId, order: order);
+      OrderInvoicing.show(
+        context,
+        workspaceId: workspaceId,
+        order: order,
+        deliveriesOn: MoneyViewData.gates(ref).goodsDeliveryOn,
+      );
 
-  /// What the issuer does now, the main action last: a draft is edited and confirmed. While [rests], nothing that writes
-  /// can be pressed: an action is on its way, or the order is being read again.
+  /// The one press that delivers what is left of [order] and invoices it.
+  Future<void> _allAtOnce(String workspaceId, CustomerOrder order, AllAtOnceOffer offer) async {
+    final answer = await showAllAtOnce(
+      context,
+      terms: (workspaceId: workspaceId, profileId: order.current?.paymentTermProfileId, memberId: order.subjectId),
+      offer: offer,
+      orderId: order.id,
+    );
+    if (!mounted) return;
+    setState(() => _said = answer is AtOnceStopped ? atOnceSaid(context, answer) : null);
+  }
+
+  /// Opens the delivery over what is left of [order], as the section of its goods does.
+  Future<void> _deliver(String workspaceId, CustomerOrder order) {
+    final inForce = order.current!;
+    final labels = {for (final line in inForce.lines) line.lineId: line.description};
+    return showGoodsDeliverySheet(
+      context,
+      document: (workspaceId: workspaceId, source: GoodsDeliverySource.order, sourceId: order.id),
+      open: [
+        for (final line in order.delivery!.lines)
+          if (!line.left.isZero)
+            DeliverableLine(
+              lineId: line.lineId,
+              label: labels[line.lineId] ?? '',
+              ordered: line.ordered,
+              delivered: line.delivered,
+            ),
+      ],
+      delivery: order.delivery,
+      destinations: lineDestinations(inForce.header.handover, inForce.lines),
+    );
+  }
+
+  /// What the issuer does now, the main action last and the other one beside it, as [orderSteps] says. While [rests],
+  /// nothing that writes can be pressed: an action is on its way, or the order is being read again.
   List<RecordPageAction> _actions(String workspaceId, CustomerOrder order, {required bool rests}) {
     final l10n = context.l10n;
-    final draft = order.draft;
-    // #4623 SO3 -- a confirmed order is invoiced; an invoiced one opens its invoice
-    if (order.invoice case final invoice?) {
-      return [
-        RecordPageAction(
-          key: const ValueKey('order-open-invoice'),
-          label: l10n.quoteConvertOpenInvoice,
-          onPressed: () => context.go(Routes.invoice(invoice.id)),
-        ),
-      ];
-    }
-    if (draft == null) {
-      // a return order is a document only: it is never invoiced
-      if (order.status != OrderStatus.confirmed || !order.movesGoods) return const [];
-      return [
-        RecordPageAction(
-          key: const ValueKey('order-invoice'),
-          label: l10n.orderInvoice,
-          onPressed: rests ? null : () => unawaited(_invoice(workspaceId, order)),
-        ),
-      ];
-    }
+    final deliveriesOn = MoneyViewData.gates(ref).goodsDeliveryOn;
+    RecordPageAction act(SalesStep step, String key, VoidCallback onPressed) => RecordPageAction(
+      key: ValueKey(key),
+      label: orderStepLabel(l10n, order, step, deliveriesOn: deliveriesOn),
+      beside: true,
+      onPressed: rests && step.writes ? null : onPressed,
+    );
+    final offer = orderAtOnce(ref, order, deliveriesOn: deliveriesOn);
     return [
-      RecordPageAction(
-        key: const ValueKey('order-edit'),
-        label: l10n.quoteEditDraft,
-        onPressed: rests ? null : () => context.go(Routes.moneyOrderEdit(order.id)),
-      ),
-      RecordPageAction(
-        key: const ValueKey('order-confirm'),
-        label: l10n.orderConfirm,
-        onPressed: rests ? null : () => _confirm(workspaceId, order, draft),
-      ),
+      for (final step in orderSteps(order, deliveriesOn: deliveriesOn, allAtOnce: offer != null).reversed)
+        switch (step) {
+          SalesStep.edit => act(step, 'order-edit', () => context.go(Routes.moneyOrderEdit(order.id))),
+          SalesStep.confirm => act(step, 'order-confirm', () => _confirm(workspaceId, order, order.draft!)),
+          SalesStep.allAtOnce => act(
+            step,
+            'order-all-at-once',
+            () => unawaited(_allAtOnce(workspaceId, order, offer!)),
+          ),
+          SalesStep.deliver => act(step, 'order-deliver', () => unawaited(_deliver(workspaceId, order))),
+          SalesStep.openInvoice => act(
+            step,
+            'order-open-invoice',
+            () => context.go(Routes.invoice(order.invoice!.id)),
+          ),
+          _ => act(step, 'order-invoice', () => unawaited(_invoice(workspaceId, order))),
+        },
     ];
   }
 
@@ -263,14 +317,15 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
       null => l10n.orderDocName,
     };
     // #4795 -- the action of the moment in the bar at the desk, under the order on a phone
+    final more = [if (acts) ...recordMoreEntries(context, actions), if (acts) ..._corrections(id, order)];
     final barActions = [
       ...recordBarActions(context, actions),
-      if (acts)
+      if (more.isNotEmpty)
         PageMoreMenu(
           key: const ValueKey('order-more'),
           enabled: !rests,
           // a confirmed return order has no action of the moment, only its corrections
-          entries: [if (actions.isNotEmpty) ...recordMoreEntries(context, actions), ..._corrections(id, order)],
+          entries: more,
         ),
     ];
     return Scaffold(
@@ -292,7 +347,13 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
             refusal: (error) => error is OrderRefusal ? orderRefusalText(l10n, error) : null,
             retryKey: const ValueKey('order-retry'),
             onRetry: () => ref.invalidate(customerOrderProvider((workspaceId: id, orderId: widget.orderId))),
-            data: (order) => _Content(order: order, workspaceId: id, said: _said, asksForPart: _asksForPart),
+            data: (order) => _Content(
+              order: order,
+              workspaceId: id,
+              said: _said,
+              asksForPart: _asksForPart,
+              deliveries: _deliveryRows,
+            ),
           ),
     );
   }
@@ -300,7 +361,16 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
 
 /// The order's sections, each a card: the summary, the lines, the revisions and its history.
 class _Content extends ConsumerWidget {
-  const _Content({required this.order, required this.workspaceId, required this.said, required this.asksForPart});
+  const _Content({
+    required this.order,
+    required this.workspaceId,
+    required this.said,
+    required this.asksForPart,
+    required this.deliveries,
+  });
+
+  /// The rows of the deliveries, which the history leads to.
+  final DeliveryRows deliveries;
 
   final CustomerOrder order;
   final String workspaceId;
@@ -325,68 +395,85 @@ class _Content extends ConsumerWidget {
       partiesForForm(ref.watch(billingCustomersWithOneTimeProvider(workspaceId)), filming: ref.watch(recordingPrivacyProvider)).value ?? const [], // empty-ok: the name only labels the order
     );
     final shown = order.shown;
-    return ListView(
+    // every section is laid out, also out of sight: the history leads back up to a delivery
+    return SingleChildScrollView(
       padding: AppSpacing.mdAll,
-      children: [
-        if (said case final words?)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.md),
-            child: Text(
-              words,
-              key: const ValueKey('order-said'),
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (said case final words?)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.md),
+              child: Text(
+                words,
+                key: const ValueKey('order-said'),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ),
+          if (asksForPart) MissingWay(address: Routes.moneyOrderEditMissing(order.id), keyPrefix: 'order'),
+          OrderSummaryCard(
+            order: order,
+            customer: names[order.subjectId],
+            deliveriesOn: MoneyViewData.gates(ref).goodsDeliveryOn,
+            // without the right to issue nothing can be pressed: the page says what comes next and who can
+            mayAct: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
           ),
-        if (asksForPart) MissingWay(address: Routes.moneyOrderEditMissing(order.id), keyPrefix: 'order'),
-        OrderSummaryCard(order: order, customer: names[order.subjectId]),
-        // what came in before the invoice, and its assignment once there is one
-        OrderAdvanceCard(
-          order: order,
-          workspaceId: workspaceId,
-          customer: names[order.subjectId] ?? '',
-          canIssue: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
-        ),
-        // a customer met once is said, and may be kept in the customer list
-        OrderOneTimeCustomerCard(
-          workspaceId: workspaceId,
-          subjectId: order.subjectId,
-          mayKeep: MoneyViewData.mayManageBillingCustomers(ref),
-        ),
-        if (shown != null) ...[const SizedBox(height: AppSpacing.md), OrderLinesCard(shown: shown)],
-        // the days the seller promised to ship, set without a revision while the order is not cancelled
-        const SizedBox(height: AppSpacing.md),
-        OrderShipDatesCard(
-          order: order,
-          workspaceId: workspaceId,
-          canSet: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
-        ),
-        // #4623 SO4 -- the order's goods leave on deliveries of their own
-        if (_delivered case final inForce? when MoneyViewData.gates(ref).goodsDeliveryOn) ...[
-          const SizedBox(height: AppSpacing.md),
-          GoodsDeliverySection(
+          // what came in before the invoice, and its assignment once there is one
+          OrderAdvanceCard(
+            order: order,
             workspaceId: workspaceId,
-            source: GoodsDeliverySource.order,
-            sourceId: order.id,
-            lines: goodsLinesOfQuote(inForce.lines),
-            canDeliver: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
-            sourceNumber: order.reference ?? '',
-            customer: () => SentInvoice(context, ref)
-                .customerNamed(workspaceId, order.subjectId, names[order.subjectId] ?? ''),
-            delivery: order.delivery,
-            destinations: lineDestinations(inForce.header.handover, inForce.lines),
-            canTrack: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
+            customer: names[order.subjectId] ?? '',
+            canIssue: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
           ),
-        ],
-        if (order.revisions.length > 1) ...[const SizedBox(height: AppSpacing.md), OrderRevisionsCard(order: order)],
-        // who moved the order and when, as the server reads it from the order's rows
-        const SizedBox(height: AppSpacing.md),
-        OrderHistoryCard(workspaceId: workspaceId, orderId: order.id),
-        // #4623 — the confirmation the customer receives, once the order was confirmed
-        if (orderDocumentRevision(order) != null && order.status != OrderStatus.cancelled) ...[
+          // a customer met once is said, and may be kept in the customer list
+          OrderOneTimeCustomerCard(
+            workspaceId: workspaceId,
+            subjectId: order.subjectId,
+            mayKeep: MoneyViewData.mayManageBillingCustomers(ref),
+          ),
+          if (shown != null) ...[const SizedBox(height: AppSpacing.md), OrderLinesCard(shown: shown)],
+          // the days the seller promised to ship, set without a revision while the order is not cancelled
           const SizedBox(height: AppSpacing.md),
-          OrderDocumentCard(order: order, workspaceId: workspaceId),
+          OrderShipDatesCard(
+            order: order,
+            workspaceId: workspaceId,
+            canSet: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
+          ),
+          // #4623 SO4 -- the order's goods leave on deliveries of their own
+          if (_delivered case final inForce? when MoneyViewData.gates(ref).goodsDeliveryOn) ...[
+            const SizedBox(height: AppSpacing.md),
+            GoodsDeliverySection(
+              key: deliveries.section,
+              rows: deliveries,
+              workspaceId: workspaceId,
+              source: GoodsDeliverySource.order,
+              sourceId: order.id,
+              lines: goodsLinesOfQuote(inForce.lines),
+              canDeliver: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
+              sourceNumber: order.reference ?? '',
+              customer: () => SentInvoice(context, ref)
+                  .customerNamed(workspaceId, order.subjectId, names[order.subjectId] ?? ''),
+              delivery: order.delivery,
+              destinations: lineDestinations(inForce.header.handover, inForce.lines),
+              canTrack: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
+            ),
+          ],
+          if (order.revisions.length > 1) ...[const SizedBox(height: AppSpacing.md), OrderRevisionsCard(order: order)],
+          // who moved the order and when, as the server reads it from the order's rows
+          const SizedBox(height: AppSpacing.md),
+          OrderHistoryCard(
+            workspaceId: workspaceId,
+            orderId: order.id,
+            invoiceId: order.invoice?.id,
+            onDelivery: _delivered != null && MoneyViewData.gates(ref).goodsDeliveryOn ? deliveries.show : null,
+          ),
+          // #4623 — the confirmation the customer receives, once the order was confirmed
+          if (orderDocumentRevision(order) != null && order.status != OrderStatus.cancelled) ...[
+            const SizedBox(height: AppSpacing.md),
+            OrderDocumentCard(order: order, workspaceId: workspaceId),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

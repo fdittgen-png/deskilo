@@ -147,5 +147,22 @@
   "deliveryNoteLeftLabel": "Left to deliver",
   "@deliveryNoteLeftLabel": {
     "description": "#4561 the delivery note"
+  },
+  "goodsDeliveredTitle": "Delivered",
+  "@goodsDeliveredTitle": {
+    "description": "the title of a document's goods once nothing of them is left to deliver"
+  },
+  "goodsDeliverToday": "Today",
+  "@goodsDeliverToday": {
+    "description": "the first line of the delivery sheet: the delivery is made today; the place the goods leave from is not known"
+  },
+  "goodsDeliverTodayFrom": "Today · from {place}",
+  "@goodsDeliverTodayFrom": {
+    "description": "the first line of the delivery sheet: the delivery is made today and the goods leave from this place",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }

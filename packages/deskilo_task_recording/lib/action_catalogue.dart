@@ -159,6 +159,7 @@ class ActionSpec {
     this.generic,
     this.control,
     this.controlOf,
+    this.replacesPress = false,
     this.ask,
   });
 
@@ -191,6 +192,11 @@ class ActionSpec {
   /// The key of the control behind a target, for an action that is done with
   /// more than one.
   final String? Function(String target)? controlOf;
+
+  /// Whether the screen reports this command in the handler of the press that
+  /// starts it. The press is then not recorded, and a control used before it
+  /// is not its button.
+  final bool replacesPress;
 
   /// The message key of the words that ask a reader to do this ("choose the
   /// day"); null when the action's name is all there is.

@@ -20,6 +20,9 @@ abstract final class ClientRecordLimits {
 
   /// The longest evidence of a consent recorded by staff.
   static const evidence = 500;
+
+  /// The longest reason of an export.
+  static const exportReason = 500;
 }
 
 /// Whether a record or a note is ordinary or sensitive: a sensitive note is read only by its author, an assigned

@@ -1,0 +1,303 @@
+{
+  "@@locale": "en",
+  "salesAmendedQuote": "Revision {draft} · draft, not sent. The customer has revision {current}.",
+  "@salesAmendedQuote": {
+    "description": "the line of a quote being amended: its next revision is a draft, the customer still holds the one before",
+    "placeholders": {
+      "draft": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAmendedOrder": "Revision {draft} · draft, not confirmed. Revision {current} is in force.",
+  "@salesAmendedOrder": {
+    "description": "the line of an order being amended: its next revision is a draft, the confirmed one before still holds",
+    "placeholders": {
+      "draft": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "salesRevisionInDraft": "Revision {revision} in draft",
+  "@salesRevisionInDraft": {
+    "description": "the state of a quote or an order in its list while its next revision is a draft",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "salesGoOnEditing": "Go on editing",
+  "@salesGoOnEditing": {
+    "description": "button: opens the editor on the draft of an amended quote or order"
+  },
+  "quoteSendRevision": "Send revision {revision}",
+  "@quoteSendRevision": {
+    "description": "button: sends the amended quote to the customer",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "orderConfirmRevision": "Confirm revision {revision}",
+  "@orderConfirmRevision": {
+    "description": "button: confirms the amended order",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "salesRevisionTotal": "Revision {revision}: {total} incl. VAT",
+  "@salesRevisionTotal": {
+    "description": "the total of the revision the customer has, while the next one is a draft",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesNextStepByOthers": "Next step: “{step}”. Someone who may issue invoices can do it.",
+  "@salesNextStepByOthers": {
+    "description": "told on a quote or an order to a person without the right to issue invoices; step is the words of the button, e.g. Create the order",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliverLeft": "Deliver · {left} of {ordered} left",
+  "@orderDeliverLeft": {
+    "description": "button of an order: opens the delivery; how much is left of how much",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliverLinesLeft": "Deliver · {left} of {ordered} lines left",
+  "@orderDeliverLinesLeft": {
+    "description": "button of an order whose goods lie in different units: how many lines are left of how many",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStandDelivered": "{delivered} of {ordered} delivered",
+  "@orderStandDelivered": {
+    "description": "where an order stands: pieces delivered of pieces ordered",
+    "placeholders": {
+      "delivered": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStandLinesDelivered": "{delivered} of {ordered} lines delivered",
+  "@orderStandLinesDelivered": {
+    "description": "where an order stands when its goods lie in different units: lines delivered of lines ordered",
+    "placeholders": {
+      "delivered": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStandAllDelivered": "Delivered",
+  "@orderStandAllDelivered": {
+    "description": "where an order stands: all its goods left"
+  },
+  "orderStandNotInvoiced": "not invoiced",
+  "@orderStandNotInvoiced": {
+    "description": "where an order stands, after its delivery: 12 of 20 delivered · not invoiced"
+  },
+  "orderStandNotInvoicedAlone": "Not invoiced",
+  "@orderStandNotInvoicedAlone": {
+    "description": "where an order of services stands"
+  },
+  "orderStandToPay": "{number}, {amount} to pay",
+  "@orderStandToPay": {
+    "description": "where an order stands: the number of its invoice and what is still open on it; number is the invoice's reference, amount arrives formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStandDone": "Done",
+  "@orderStandDone": {
+    "description": "where an order stands: all delivered and its invoice paid"
+  },
+  "quoteDecisionNote": "Note: {note}",
+  "@quoteDecisionNote": {
+    "description": "under the customer's answer to a quote: the reference or note typed with it",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "salesRevisionTotalPlain": "Revision {revision}: {total}",
+  "@salesRevisionTotalPlain": {
+    "description": "the total of the revision the customer has, while the next one is a draft, on a document with no VAT in it",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesStillToDeliver": "{left} of {ordered} still to deliver",
+  "@salesStillToDeliver": {
+    "description": "the check of an invoice made from a quote or an order: how much of its goods has not left yet",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "salesLinesStillToDeliver": "{left} of {ordered} lines still to deliver",
+  "@salesLinesStillToDeliver": {
+    "description": "the check of an invoice made from a quote or an order, its goods in different units: how many of the lines have not left yet",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnce": "Deliver all and invoice",
+  "@salesAtOnce": {
+    "description": "button and title of the sheet that makes everything still missing of order, delivery and invoice in one go"
+  },
+  "salesAtOnceOfQuote": "Order, delivery of {lines, plural, one{{lines} line} other{{lines} lines}} today from {place}, invoice {total}",
+  "@salesAtOnceOfQuote": {
+    "description": "what the one press makes of an accepted quote",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceOfOrder": "Delivery of {lines, plural, one{{lines} line} other{{lines} lines}} today from {place}, invoice {total}",
+  "@salesAtOnceOfOrder": {
+    "description": "what the one press makes of a confirmed order",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceWithVat": "{amount} incl. VAT",
+  "@salesAtOnceWithVat": {
+    "description": "an invoice total that holds VAT; the amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceDifferent": "Something is different",
+  "@salesAtOnceDifferent": {
+    "description": "leaves the sheet of the one press for the single steps beside it"
+  },
+  "salesAtOnceDone": "Delivered and invoiced.",
+  "@salesAtOnceDone": {
+    "description": "said once order, delivery and invoice stand"
+  },
+  "salesAtOnceDiffers": "The invoice would come to {now}, not to {said} as said before. The order and the delivery stand, nothing is invoiced yet: check the invoice before you issue it.",
+  "@salesAtOnceDiffers": {
+    "description": "opens the check of the invoice when its total is not the one the one press said",
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "said": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceOrderMissing": "The order was not made. {why}",
+  "@salesAtOnceOrderMissing": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: no order; why is the server's reason, a whole sentence",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceConfirmMissing": "The order is made, but not confirmed. {why}",
+  "@salesAtOnceConfirmMissing": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: the order is a draft; why is the server's reason, a whole sentence",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceDeliveryMissing": "The order is confirmed, the delivery is missing. {why}",
+  "@salesAtOnceDeliveryMissing": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: no delivery; why is the server's reason, a whole sentence",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceInvoiceMissing": "The order and the delivery stand, the invoice is missing. {why}",
+  "@salesAtOnceInvoiceMissing": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: no invoice; why is the server's reason, a whole sentence",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceLater": "Goods are wanted on a later day: confirm and deliver the order from its page.",
+  "@salesAtOnceLater": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: goods of the order just made are wanted later than today"
+  }
+}
