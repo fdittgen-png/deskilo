@@ -72641,9 +72641,17 @@
   "@stockEmpty": {
     "description": "#4161 empty stock, no filter"
   },
+  "stockEmptyCount": "Enter what is on your shelves",
+  "@stockEmptyCount": {
+    "description": "Empty stock page: opens a new count, the way goods come in that lie on the shelf without a purchase"
+  },
   "stockEmptyFiltered": "Nothing matches these filters.",
   "@stockEmptyFiltered": {
     "description": "#4161 empty result under filters"
+  },
+  "stockEmptyOrder": "New purchase order",
+  "@stockEmptyOrder": {
+    "description": "Empty stock page: opens a new order to a supplier"
   },
   "stockEnteredLabel": "Entered",
   "@stockEnteredLabel": {
@@ -73350,7 +73358,7 @@
   "@stockMovementTitle": {
     "description": "#4161 the page of one movement"
   },
-  "stockMovementsEmpty": "No movements yet.",
+  "stockMovementsEmpty": "Every delivery, transfer, sale and correction of your goods will stand here.",
   "@stockMovementsEmpty": {
     "description": "#4161 no movements"
   },

@@ -111,7 +111,7 @@ List<RouteBase> stockRoutes(RouteEnv env) {
         GoRoute(
           path: 'counts',
           redirect: env.guard(countsAccess),
-          builder: (context, state) => const StockCountsScreen(),
+          builder: (context, state) => StockCountsScreen(addFirst: state.uri.queryParameters['add'] == '1'),
         ),
         // #4295 — scheduled cycle counts: what to count (blind), the plans and the history.
         GoRoute(

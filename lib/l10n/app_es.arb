@@ -30306,7 +30306,9 @@
     "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Todavía no hay nada en existencias.",
+  "stockEmptyCount": "Introducir lo que hay en sus estanterías",
   "stockEmptyFiltered": "Nada coincide con estos filtros.",
+  "stockEmptyOrder": "Nuevo pedido de compra",
   "stockEnteredLabel": "Introducido",
   "stockExpiryAny": "Cualquiera",
   "@stockExpiryAny": {
@@ -30690,7 +30692,7 @@
   },
   "stockMovementNotFound": "Este movimiento no existe, o no tiene permiso para verlo.",
   "stockMovementTitle": "Movimiento",
-  "stockMovementsEmpty": "Todavía no hay movimientos.",
+  "stockMovementsEmpty": "Aquí aparecerá cada entrega, traslado, venta y corrección de su mercancía.",
   "stockNoLot": "Sin lote",
   "stockOrderNothingInStock": "Nada de este pedido está en existencias.",
   "stockPlaceActive": "En uso",

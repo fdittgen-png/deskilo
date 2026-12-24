@@ -85833,11 +85833,23 @@ abstract class AppLocalizations {
   /// **'Nothing is in stock yet.'**
   String get stockEmpty;
 
+  /// Empty stock page: opens a new count, the way goods come in that lie on the shelf without a purchase
+  ///
+  /// In en, this message translates to:
+  /// **'Enter what is on your shelves'**
+  String get stockEmptyCount;
+
   /// #4161 empty result under filters
   ///
   /// In en, this message translates to:
   /// **'Nothing matches these filters.'**
   String get stockEmptyFiltered;
+
+  /// Empty stock page: opens a new order to a supplier
+  ///
+  /// In en, this message translates to:
+  /// **'New purchase order'**
+  String get stockEmptyOrder;
 
   /// #4161 the quantity and unit as entered
   ///
@@ -86706,7 +86718,7 @@ abstract class AppLocalizations {
   /// #4161 no movements
   ///
   /// In en, this message translates to:
-  /// **'No movements yet.'**
+  /// **'Every delivery, transfer, sale and correction of your goods will stand here.'**
   String get stockMovementsEmpty;
 
   /// #4161 an on-hand row with no lot

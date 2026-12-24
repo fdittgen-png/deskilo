@@ -56134,7 +56134,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockEmpty => 'Rien n’est encore en stock.';
 
   @override
+  String get stockEmptyCount => 'Saisir ce qui est sur vos étagères';
+
+  @override
   String get stockEmptyFiltered => 'Rien ne correspond à ces filtres.';
+
+  @override
+  String get stockEmptyOrder => 'Nouveau bon de commande';
 
   @override
   String get stockEnteredLabel => 'Saisi';
@@ -56640,7 +56646,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockMovementTitle => 'Mouvement';
 
   @override
-  String get stockMovementsEmpty => 'Aucun mouvement pour l’instant.';
+  String get stockMovementsEmpty =>
+      'Chaque livraison, transfert, vente et correction de vos marchandises apparaîtra ici.';
 
   @override
   String get stockNoLot => 'Sans lot';

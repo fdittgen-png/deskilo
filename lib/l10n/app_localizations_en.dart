@@ -55475,7 +55475,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEmpty => 'Nothing is in stock yet.';
 
   @override
+  String get stockEmptyCount => 'Enter what is on your shelves';
+
+  @override
   String get stockEmptyFiltered => 'Nothing matches these filters.';
+
+  @override
+  String get stockEmptyOrder => 'New purchase order';
 
   @override
   String get stockEnteredLabel => 'Entered';
@@ -55973,7 +55979,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockMovementTitle => 'Movement';
 
   @override
-  String get stockMovementsEmpty => 'No movements yet.';
+  String get stockMovementsEmpty =>
+      'Every delivery, transfer, sale and correction of your goods will stand here.';
 
   @override
   String get stockNoLot => 'No lot';
