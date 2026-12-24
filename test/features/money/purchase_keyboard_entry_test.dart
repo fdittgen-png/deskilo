@@ -157,15 +157,19 @@ void main() {
         ),
       ),
     );
+    await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.byKey(const ValueKey('purchase-add-bill')));
+    await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     final invoice = find.byKey(const ValueKey('purchase-invoice-date'));
     expect(tester.widget<AppDateField>(invoice).value, today);
     await tester.enterText(find.byKey(const ValueKey('purchase-gross')), '12');
     await tester.enterText(invoice, '');
     await tester.ensureVisible(find.byKey(const ValueKey('purchase-save')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('purchase-save')));
+    await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(repo.saved, isNull);
     final l10n = AppLocalizations.of(tester.element(invoice))!;

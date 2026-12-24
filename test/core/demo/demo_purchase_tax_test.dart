@@ -9,6 +9,9 @@ import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
+import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/seed/demo_main_books_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/purchase_tax_repository.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
@@ -224,5 +227,20 @@ void main() {
     await expectLater(purchases.taxes.leftOut(_ws, _end, _start), _refused(PurchaseTaxRefusal.badPeriod));
     purchases.ownOnlyFor = () => 'member-1';
     await expectLater(purchases.taxes.leftOut(_ws, _start, _end), _refused(PurchaseTaxRefusal.noRight));
+  });
+
+  test('the Demo\'s filed returns deduct its bills, and the next one corrects none of them', () async {
+    final fixture = DemoFixture.build(now: DateTime(2026, 12, 23, 10));
+    final purchasing = seedDemoPurchasing(
+      fixture.seededAt,
+      money: fixture.money,
+      plan: (fixture.workspaces, fixture.floorPlan),
+      actor: () => fixture.activeMemberId,
+    );
+    demoMainBooks(fixture, purchasing);
+    final filed = fixture.money.vatDeclarations.firstWhere((d) => d.isFiled);
+    expect(filed.lines.where((l) => l.direction == 'input'), isNotEmpty);
+    final next = fixture.money.vatDeclarations.last;
+    expect([for (final l in next.lines) if (l.direction == 'input' && l.isCorrection) l.vatCents], isEmpty);
   });
 }
