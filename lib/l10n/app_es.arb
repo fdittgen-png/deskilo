@@ -9443,6 +9443,7 @@
       }
     }
   },
+  "eventPurchaseTaxQualified": "{actor} ha indicado el IVA de la factura {reference}",
   "eventQuotaRequested": "{actor} solicita {halfDays, plural, one{1 media jornada extra} other{{halfDays} medias jornadas extra}} para {period}",
   "eventReject": "Rechazar",
   "eventRejectedBy": "Rechazado por {name} · {when}",
@@ -9617,6 +9618,7 @@
   },
   "eventTypePriceNegotiation": "Negociación de precios",
   "eventTypePrivacyIncident": "Incidente de privacidad",
+  "eventTypePurchaseTaxQualified": "IVA de una factura indicado",
   "eventTypeQuota": "Medias jornadas extra",
   "eventTypeRefund": "Reembolso",
   "@eventTypeRefund": {
@@ -12069,9 +12071,27 @@
   "guideActionSelectDate": "elija el día",
   "guideActionSelectPeriod": "elija el periodo",
   "guideActionSelectResource": "elija un sitio en el plano o en la lista",
+  "guideAdviceAdd": "Añadir un consejo",
+  "guideAdviceDelete": "Eliminar el consejo",
+  "guideAdviceDeleted": "Consejo eliminado.",
+  "guideAdviceEdit": "Editar el consejo",
+  "guideAdviceTitle": "Si se rechaza",
   "guideBookingRefusedRecovery": "Se rechazó la reserva (sitio ocupado o una regla lo impide). Elija otro sitio o periodo y vuelva a confirmar.",
   "guideBuiltinBooking": "Reservar un sitio",
   "guideBuiltinBookingIntro": "Esta guía muestra cómo reservar un sitio: elija el día y el periodo, un sitio y confirme. No se reserva nada hasta que confirme.",
+  "guideDraftContinue": "Seguir editando",
+  "guideDraftOpen": "Aún sin guardar: {name}",
+  "guideEditAddNote": "Añadir una nota debajo",
+  "guideEditDelete": "Eliminar el paso",
+  "guideEditDeleted": "Paso eliminado.",
+  "guideEditFull": "Una guía admite como máximo {max, plural, one{{max} paso} other{{max} pasos}}. Elimine uno primero.",
+  "guideEditJoin": "Unir con el paso siguiente",
+  "guideEditJoined": "Pasos unidos.",
+  "guideEditMoveDown": "Bajar",
+  "guideEditMoveUp": "Subir",
+  "guideEditMoved": "Paso movido.",
+  "guideEditNoteAdded": "Nota añadida.",
+  "guideEditTooLong": "Juntos, los textos superan los {max, plural, one{{max} carácter} other{{max} caracteres}}. Acorte primero uno de los pasos.",
   "guideHostBack": "Atrás",
   "guideHostBlocked": "Resuelva primero el mensaje en pantalla; la guía espera.",
   "guideHostClose": "Cerrar",
@@ -12173,8 +12193,10 @@
   "guideHostTapControl": "Toque el control resaltado.",
   "guideHostTapLabel": "Toque «{label}».",
   "guideHostTitle": "Tarea guiada",
+  "guideHostTwice": "Esto aparece varias veces en la página. Elija el que corresponda.",
   "guideHostUncertain": "No llegó la respuesta. Compruebe si ocurrió antes de volver a intentarlo.",
   "guideHostWaiting": "Esperando el resultado…",
+  "guidePageUnnamed": "otra página",
   "guideRecordKind": "{kind, select, bill{Factura} booking{Reserva} conversation{Conversación} count{Recuento} customer{Cliente} engagement{Servicio} invoice{Factura} item{Artículo} level{Planta} member{Miembro} movement{Movimiento} order{Pedido} organisation{Organización} place{Puesto} plan{Plan} project{Proyecto} purchaseOrder{Pedido de compra} quote{Presupuesto} report{Informe} request{Solicitud} session{Sesión} step{Paso} supplier{Proveedor} till{Caja} vatReturn{Declaración de IVA} other{Elemento}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
@@ -12184,6 +12206,10 @@
       }
     }
   },
+  "guideSecondBody": "«{running}» no ha terminado. ¿Qué guía continúa?",
+  "guideSecondKeep": "Seguir con «{name}»",
+  "guideSecondStart": "Iniciar «{name}»",
+  "guideSecondTitle": "Hay otra guía en curso",
   "guideStart": "Iniciar la guía",
   "guideStartNotRunnable": "Esta guía nombra pasos que esta versión de la aplicación no conoce; puede leerse, no seguirse.",
   "guideStartRefused": "Esta guía no puede iniciarse aquí: inicie sesión y active la grabadora de tareas en este espacio.",
@@ -28604,7 +28630,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} requestAccepted{Solicitud propia aceptada} requestDeclined{Solicitud propia rechazada} other{Decidido}}",
+  "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} billTaxStated{IVA de una factura indicado} requestAccepted{Solicitud propia aceptada} requestDeclined{Solicitud propia rechazada} other{Decidido}}",
   "spaceAlreadyCheckedInHere": "Ya ha fichado aquí. Elija « Fichar la salida » para dejar la plaza.",
   "spaceBackToMe": "Volver a Yo",
   "spaceBlockedByYou": "Ya tiene este espacio para ese periodo.",
@@ -32058,6 +32084,7 @@
   "@taskWizardGuideName": {
     "description": "Task wizard: taskWizardGuideName"
   },
+  "taskWizardGuideNotDeleted": "No se pudo eliminar la guía.",
   "taskWizardGuideNotSaved": "No se pudo guardar la guía.",
   "@taskWizardGuideNotSaved": {
     "description": "Task wizard: taskWizardGuideNotSaved"
@@ -32102,6 +32129,9 @@
   "@taskWizardUnavailable": {
     "description": "Task wizard: taskWizardUnavailable"
   },
+  "taskWizardUnreadableGuide": "Una guía que no se puede leer",
+  "taskWizardUnreadableGuideBody": "Quizá una versión más reciente de la aplicación pueda leerla. Una vez eliminada, no se puede recuperar.",
+  "taskWizardUnreadableGuideHint": "Puede proceder de una versión más reciente de la aplicación. Se conserva hasta que la elimine.",
   "taskWorkbenchAccepted": "Se aceptan: .json y .deskilo-task.zip, hasta {megabytes} MB.",
   "taskWorkbenchChoose": "Elegir un archivo de tarea",
   "taskWorkbenchClaim": "El archivo indica {key}: {value}",

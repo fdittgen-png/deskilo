@@ -244,8 +244,8 @@ select is(pg_temp.f((select v from kept where k = 'c1'), 'statement.document.sta
 select is(pg_temp.confirm(1, 1204, 351, 3, '', (select (v::jsonb #>> '{statement,revision}')::int - 1 from kept where k = 'c1')), (select v from kept where k = 'c1'), 'the same request answers the same bill');
 select is(pg_temp.f(pg_temp.confirm(1, 1205, 351, 3, '', 1), 'statement.document.purchase_id'), pg_temp.doc(351, 3), 'and so does another one after a lost answer');
 select is((select count(*)::int from public.purchase_documents), 1, 'there is one bill');
-select is((select concat_ws('|', original_reference, original_date, (select concat_ws('|', count(*), max(gross_cents), max(tax_cents)) from public.purchase_lines l where l.purchase_id = d.id))
-             from public.purchase_documents d), '|1|20000', 'it has no invoice reference, no invoice date, one line and no tax');
+select is((select concat_ws('|', original_reference, original_date = public.workspace_today(d.workspace_id), (select concat_ws('|', count(*), max(gross_cents), max(tax_cents)) from public.purchase_lines l where l.purchase_id = d.id))
+             from public.purchase_documents d), '|t|1|20000', 'it has no invoice reference, the date it was written, one line and no tax');
 select is(pg_temp.owed(pg_temp.doc(351, 3)), '0 0', 'nothing is owed before the approval');
 select is(pg_temp.f(pg_temp.propose(1, 1108, 351, 3), 'statement.state'), 'confirmed', 'proposing a confirmed statement answers it');
 select throws_ok(format('update public.session_fee_lines set fee_minor = 1 where session_id = %L', pg_temp.u(601)), 'DKO18', null, 'its lines are kept');

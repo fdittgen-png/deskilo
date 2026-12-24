@@ -3,7 +3,7 @@
 -- says that it was the test side. The same people and the same steps stand in two businesses, one live and one test: what
 -- the test side takes, the live side refuses. Nobody but the owner gets this, and no assistant acting for them.
 begin;
-select plan(54);
+select plan(58);
 
 create function pg_temp.u(p text) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-0000543590' || p)::uuid;
@@ -56,7 +56,7 @@ create function pg_temp.bill(p_n text, p_user text default 'a1') returns text la
 declare v_id text;
 begin
   v_id := pg_temp.as_user(p_user, format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)', pg_temp.u('b' || p_n), gen_random_uuid(),
-    jsonb_build_object('kind', 'bill', 'supplier_id', pg_temp.u('f' || p_n), 'original_reference', 'F-' || gen_random_uuid(), 'payer_kind', 'unpaid',
+    jsonb_build_object('kind', 'bill', 'supplier_id', pg_temp.u('f' || p_n), 'original_reference', 'F-' || gen_random_uuid(), 'original_date', (now() at time zone 'Europe/Paris')::date, 'payer_kind', 'unpaid',
       'lines', jsonb_build_array(jsonb_build_object('description', 'Oak', 'gross_cents', 120000))))) ->> 'purchase_id';
   perform pg_temp.as_user(p_user, format('select public.submit_purchase_v1(%L, %L, 1, %L)', pg_temp.u('b' || p_n), v_id, gen_random_uuid()));
   return v_id;
@@ -127,6 +127,15 @@ select set_config('t.b4', pg_temp.bill('1'), true);
 select is(pg_temp.does('a1', pg_temp.decide('1', current_setting('t.b4'), false)), 'done', 'the owner also rejects their own on the test side');
 select set_config('t.b5', pg_temp.bill('1', 'a2'), true);
 select is(pg_temp.does('a2', pg_temp.decide('1', current_setting('t.b5'))), 'DKX11', 'the administrator''s own bill waits there as it does live');
+-- the tax of an approved bill of one's own: 200.00 of 1,200.00 at 20 %
+create function pg_temp.states_tax(p_n text, p_id text) returns text language sql as $$
+  select format('select public.qualify_purchase_tax_v1(%L, %L, %L, %L::jsonb)', pg_temp.u('b' || p_n), gen_random_uuid(), p_id,
+                '[{"line_no": 1, "tax_rate_percent": 20, "tax_cents": 20000, "recoverable_tax_cents": 20000}]');
+$$;
+select is(pg_temp.does('a1', pg_temp.states_tax('1', current_setting('t.b1')), true), 'DKN01', 'an assistant states no tax');
+select is(pg_temp.does('a1', pg_temp.states_tax('1', current_setting('t.b1'))), 'done', 'the owner states the tax of their own bill on the test side');
+select ok(pg_temp.alone('1') like '%bill_tax_stated true c1%', 'and the history says that it was the test side');
+select is(pg_temp.does('a2', pg_temp.states_tax('2', current_setting('t.b3'))), 'DKX11', 'on the live side the tax of one''s own bill waits for somebody else');
 
 -- ── 2. which reason comes first ─────────────────────────────────────────
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u('b1'), 'purchase.single_approval_below_units', '50');
@@ -136,7 +145,7 @@ update public.members set status = 'paused' where id = pg_temp.u('d1');
 select is(pg_temp.rule('c1', 'a1'), 'sole', 'while nobody else holds the right, the owner is the only one who can');
 update public.members set status = 'active' where id = pg_temp.u('d1');
 select is((select count(*)::int from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prosrc like '%record_sole_decision%'
-             and p.prosrc like '%may_decide_own%' and p.prosrc like '%if v_rule in (''sole'', ''test_side'') then%'), 7,
+             and p.prosrc like '%may_decide_own%' and p.prosrc like '%if v_rule in (''sole'', ''test_side'') then%'), 8,
   'every decision on one''s own purchases keeps the history for both reasons');
 select is_empty($q$select p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prosrc like '%v_rule = ''sole''%'$q$,
   'and none looks for one reason only');

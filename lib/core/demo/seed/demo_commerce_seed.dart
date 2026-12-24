@@ -89,15 +89,15 @@ void seedDemoVatDeclarations(DemoMoney money, DateTime now) {
       end: end,
       locks: vatPeriodLocksOf(money.vatDeclarations),
       declared: money.vatDeclared,
+      input: money.inputVat(),
     );
     final lines = vatReturnLinesOf(
       amounts,
       declarations: money.vatDeclarations,
     );
     if (submitted) money.vatDeclared.addAll(vatDeclaredBy(amounts));
-    final net = lines.fold(0, (int n, line) => n + line.netCents);
-    final vat = lines.fold(0, (int n, line) => n + line.vatCents);
-    final count = amounts.map((a) => a.invoiceId).toSet().length;
+    final totals = vatReturnTotalsOf(lines);
+    final count = vatDocumentsOf(amounts).length;
     final label = 'T${(start.month - 1) ~/ 3 + 1}';
     return VatDeclaration(
       id: 'demo-vat-${start.year}-$label',
@@ -106,8 +106,8 @@ void seedDemoVatDeclarations(DemoMoney money, DateTime now) {
       periodEnd: end,
       status: submitted ? 'filed' : 'prepared',
       lines: lines,
-      totalNetCents: net,
-      totalVatCents: vat,
+      totalNetCents: totals.netCents,
+      totalVatCents: totals.vatCents,
       currency: 'EUR',
       invoiceCount: count,
       createdAt: addCalendarDays(end, 5).isAfter(now)

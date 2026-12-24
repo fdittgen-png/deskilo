@@ -9133,7 +9133,7 @@ Quiere capturar lo que hace, para que pueda convertirse en un documento o en una
 
 **Conviene saber**
 
-- Una grabación dura hasta 500 pasos o 30 minutos, y se borra del dispositivo a los 30 días. Un archivo que haya exportado queda donde lo guardó.
+- Una grabación dura hasta 500 pasos o 30 minutos, y se borra del dispositivo a los 30 días. Un archivo que haya exportado queda donde lo guardó. Se borra la próxima vez que se inicia la aplicación, no mientras mira la lista. Una grabación que no se puede leer queda en la lista hasta que la elimine.
 - Cada paso nombra la pantalla, la acción y lo que respondió la aplicación, como **Reservado** o **Rechazado**.
 - El inicio de sesión, el pago, los mensajes y otras pantallas protegidas dejan solo una marca.
 - Si cambia a otra cuenta o espacio, la grabación termina.
@@ -9247,11 +9247,13 @@ Una guía se lee mal, o un paso apunta a la página equivocada. Corríjalo en el
 1. En el [Asistente de tareas](https://fdittgen-png.github.io/deskilo/#/task-wizard), pulse **Editar** junto a su guía.
 2. En un paso, pulse **Escribir el texto** y escriba su propio texto.
 3. Bajo **Destino del paso**, elija la página a la que se refiere el paso. Pulse **Abrir y resaltar** para comprobarlo.
-4. Active **El lector puede omitirlo** en un paso opcional.
-5. Pulse **Guardar los cambios**.
+4. Con los botones de un paso puede subirlo o bajarlo, añadir una nota debajo, unirlo con el paso siguiente o eliminarlo. En **Si se rechaza**, escriba qué hacer entonces. **Deshacer** revierte el último cambio.
+5. Active **El lector puede omitirlo** en un paso opcional.
+6. Pulse **Guardar los cambios**.
 
 **Conviene saber**
 
+- Al salir con cambios se pregunta primero. Iniciar la guía o mostrar un paso conserva sus cambios: el [asistente de tareas](https://fdittgen-png.github.io/deskilo/#/task-wizard) los muestra en **Aún sin guardar**. Al cerrar la aplicación se pierden; guárdelos al terminar.
 - Un paso marcado como **Una instrucción aún por escribir** necesita sus palabras. **Un paso que el grabador no puede describir** y **Haga este paso usted mismo** los hace el lector.
 - Los pasos en pantallas protegidas, como el pago, piden al lector que los haga a solas.
 - No puede hacer que una guía espere un resultado que su acción no tiene; esa parte es fija.

@@ -31,6 +31,17 @@ K=${1:?batch}
 git fetch -q origin
 h=${2:-$(git rev-parse -q --verify "origin/int/v3-r$K")}
 [ -n "$h" ] || { log "WALK NO VERDICT batch $K: there is no int/v3-r$K"; exit 2; }
+# 24 Dec: the workflow refuses to start while Paris is a day ahead of the server, now or in an hour (in winter from 23:00 to
+# 01:00 Paris). A batch opened then has its walk after that.
+other_day() {
+  local at=${1:-$(date +%s)} s
+  for s in 0 3600; do
+    [ "$(TZ=Europe/Paris date -r $((at + s)) +%F)" = "$(date -u -r $((at + s)) +%F)" ] || return 0
+  done
+  return 1
+}
+other_day && log "walk of batch $K waits: in Paris it is another day than on the server"
+while other_day; do sleep 120; done
 b=lane/walk-r$K
 c=$(git commit-tree "$h^{tree}" -p "$h" -m "browser walk of batch $K") && git push -q origin "$c:refs/heads/$b" 2>/dev/null \
   && gh workflow run browser-walk.yml --ref "$b" >/dev/null 2>&1 || { log "WALK NO VERDICT batch $K: it could not be started"; exit 2; }
@@ -48,6 +59,12 @@ done
 git push -q origin --delete "$b" 2>/dev/null
 case "$s" in
   "completed success") log "WALK GREEN batch $K (run $run)"; exit 0 ;;
-  "completed failure") log "WALK RED batch $K (run $run): repair it in the batch that is open now"; found "$run"; exit 1 ;;
+  "completed failure")
+    f=$(found "$run")
+    # no journey failed twice: the run ended before it walked, which says nothing about the app
+    case "$f" in
+      *"no journey names a step"*) log "WALK NO VERDICT batch $K (run $run): no journey failed twice, read the run"; exit 2 ;;
+    esac
+    log "WALK RED batch $K (run $run): repair it in the batch that is open now"; echo "$f"; exit 1 ;;
   *) log "WALK NO VERDICT batch $K (run $run): $s"; exit 2 ;;
 esac

@@ -7,32 +7,10 @@ CREATE OR REPLACE FUNCTION public.period_check_postings(p_workspace_id uuid, p_i
  SET search_path TO 'public'
 AS $function$
 declare
-  v_books jsonb[] := '{}';
-  v_from date := p_from;
-  v_to date;
+  v_books jsonb := public.compute_postings(p_workspace_id, p_issuer_site_id, p_from, p_to);
   v_closed jsonb;
   v_unassigned boolean := public.period_check_takes_unassigned(p_workspace_id, p_issuer_site_id);
 begin
-  -- The books are read in runs of days of about 250 documents and payments each. Every entry belongs to one day, so the
-  -- runs together hold what one reading of the whole period holds; one reading of thousands of entries takes far longer,
-  -- as its time grows with the square of their number. The last run goes to the end of the period.
-  for v_to in
-    with days as (
-      select x.day, count(*) as n from (
-        select public.posting_day(i.issued_at, p_tz, p_utc_days) as day from public.invoices i where i.workspace_id = p_workspace_id
-        union all
-        select public.posting_day(m.matched_at, p_tz, p_utc_days) from public.invoice_matches m where m.workspace_id = p_workspace_id) x
-       where x.day between p_from and p_to group by 1
-    ), runs as (
-      select d.day, (sum(d.n) over (order by d.day) - 1) / 250 as run from days d
-    )
-    select x.last from (select max(r.day) as last from runs r group by r.run) x where x.last < p_to
-    union select p_to order by 1
-  loop
-    v_books := v_books || public.compute_postings(p_workspace_id, p_issuer_site_id, v_from, v_to);
-    v_from := v_to + 1;
-  end loop;
-
   -- Whole closed periods are compared, also where the days asked for cover a part of one.
   select jsonb_agg(jsonb_build_object('document_id', y.id, 'number', y.number, 'currency', y.currency, 'day', y.day,
                                       'period_from', y.period_from, 'period_to', y.period_to,
@@ -52,9 +30,9 @@ begin
    where y.booked <> y.own;
 
   return (with entries as materialized (
-    select x.* from unnest(v_books) b cross join lateral jsonb_to_recordset(b -> 'postings') x(kind text, document_id uuid, lines jsonb)
+    select x.* from jsonb_to_recordset(v_books -> 'postings') x(kind text, document_id uuid, lines jsonb)
   ), blockers as materialized (
-    select distinct x.block, x.subject from unnest(v_books) b cross join lateral jsonb_to_recordset(b -> 'blockers') x(block text, subject text)
+    select distinct x.block, x.subject from jsonb_to_recordset(v_books -> 'blockers') x(block text, subject text)
   ), docs as materialized (
     select i.id, i.number, i.issued_at, i.currency, i.total_cents, i.site_id is not distinct from p_issuer_site_id or (i.site_id is null and v_unassigned) as own
       from public.invoices i

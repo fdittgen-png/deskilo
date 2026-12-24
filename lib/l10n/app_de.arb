@@ -9443,6 +9443,7 @@
       }
     }
   },
+  "eventPurchaseTaxQualified": "{actor} hat die Umsatzsteuer der Rechnung {reference} angegeben",
   "eventQuotaRequested": "{actor} beantragt {halfDays, plural, one{1 zusätzlichen halben Tag} other{{halfDays} zusätzliche halbe Tage}} für {period}",
   "eventReject": "Ablehnen",
   "eventRejectedBy": "Abgelehnt von {name} · {when}",
@@ -9617,6 +9618,7 @@
   },
   "eventTypePriceNegotiation": "Preisverhandlung",
   "eventTypePrivacyIncident": "Datenschutzvorfall",
+  "eventTypePurchaseTaxQualified": "Umsatzsteuer einer Rechnung angegeben",
   "eventTypeQuota": "Zusätzliche halbe Tage",
   "eventTypeRefund": "Erstattung",
   "@eventTypeRefund": {
@@ -12069,9 +12071,27 @@
   "guideActionSelectDate": "den Tag wählen",
   "guideActionSelectPeriod": "den Zeitraum wählen",
   "guideActionSelectResource": "einen Platz auf dem Plan oder in der Liste wählen",
+  "guideAdviceAdd": "Rat hinzufügen",
+  "guideAdviceDelete": "Rat löschen",
+  "guideAdviceDeleted": "Rat gelöscht.",
+  "guideAdviceEdit": "Rat bearbeiten",
+  "guideAdviceTitle": "Wenn es abgelehnt wird",
   "guideBookingRefusedRecovery": "Die Buchung wurde abgelehnt (Platz belegt oder eine Regel verbietet es). Wählen Sie einen anderen Platz oder Zeitraum und bestätigen Sie erneut.",
   "guideBuiltinBooking": "Einen Platz buchen",
   "guideBuiltinBookingIntro": "Diese Anleitung zeigt, wie Sie einen Platz buchen: Tag und Zeitraum wählen, einen Platz auswählen, dann bestätigen. Nichts wird gebucht, bevor Sie bestätigen.",
+  "guideDraftContinue": "Weiter bearbeiten",
+  "guideDraftOpen": "Noch nicht gespeichert: {name}",
+  "guideEditAddNote": "Notiz darunter hinzufügen",
+  "guideEditDelete": "Schritt löschen",
+  "guideEditDeleted": "Schritt gelöscht.",
+  "guideEditFull": "Eine Anleitung fasst höchstens {max, plural, one{{max} Schritt} other{{max} Schritte}}. Löschen Sie zuerst einen.",
+  "guideEditJoin": "Mit dem nächsten Schritt verbinden",
+  "guideEditJoined": "Schritte verbunden.",
+  "guideEditMoveDown": "Nach unten",
+  "guideEditMoveUp": "Nach oben",
+  "guideEditMoved": "Schritt verschoben.",
+  "guideEditNoteAdded": "Notiz hinzugefügt.",
+  "guideEditTooLong": "Zusammen ist der Text länger als {max, plural, one{{max} Zeichen} other{{max} Zeichen}}. Kürzen Sie zuerst einen der Schritte.",
   "guideHostBack": "Zurück",
   "guideHostBlocked": "Klären Sie zuerst die Meldung auf dem Bildschirm; die Anleitung wartet.",
   "guideHostClose": "Schließen",
@@ -12173,8 +12193,10 @@
   "guideHostTapControl": "Tippen Sie auf das hervorgehobene Bedienelement.",
   "guideHostTapLabel": "Tippen Sie auf „{label}“.",
   "guideHostTitle": "Geführte Aufgabe",
+  "guideHostTwice": "Das steht mehrfach auf der Seite. Wählen Sie das gemeinte.",
   "guideHostUncertain": "Die Antwort kam nicht an. Prüfen Sie, ob es geklappt hat, bevor Sie es erneut versuchen.",
   "guideHostWaiting": "Auf das Ergebnis wird gewartet …",
+  "guidePageUnnamed": "eine andere Seite",
   "guideRecordKind": "{kind, select, bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} other{Eintrag}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
@@ -12184,6 +12206,10 @@
       }
     }
   },
+  "guideSecondBody": "„{running}“ ist nicht beendet. Welche Anleitung läuft weiter?",
+  "guideSecondKeep": "Mit „{name}“ fortfahren",
+  "guideSecondStart": "„{name}“ starten",
+  "guideSecondTitle": "Eine andere Anleitung läuft",
   "guideStart": "Anleitung starten",
   "guideStartNotRunnable": "Diese Anleitung enthält Schritte, die diese App-Version nicht kennt; sie kann gelesen, aber nicht befolgt werden.",
   "guideStartRefused": "Diese Anleitung kann hier nicht starten: Melden Sie sich an und schalten Sie den Aufgabenrekorder in diesem Workspace ein.",
@@ -28604,7 +28630,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} requestAccepted{Eigene Anfrage angenommen} requestDeclined{Eigene Anfrage abgelehnt} other{Entschieden}}",
+  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} billTaxStated{Umsatzsteuer einer Rechnung angegeben} requestAccepted{Eigene Anfrage angenommen} requestDeclined{Eigene Anfrage abgelehnt} other{Entschieden}}",
   "spaceAlreadyCheckedInHere": "Sie sind hier bereits eingecheckt. Wählen Sie « Auschecken », um den Platz freizugeben.",
   "spaceBackToMe": "Zurück zu Ich",
   "spaceBlockedByYou": "Sie halten diesen Bereich für diesen Zeitraum bereits.",
@@ -32058,6 +32084,7 @@
   "@taskWizardGuideName": {
     "description": "Task wizard: taskWizardGuideName"
   },
+  "taskWizardGuideNotDeleted": "Die Anleitung konnte nicht gelöscht werden.",
   "taskWizardGuideNotSaved": "Die Anleitung konnte nicht gespeichert werden.",
   "@taskWizardGuideNotSaved": {
     "description": "Task wizard: taskWizardGuideNotSaved"
@@ -32102,6 +32129,9 @@
   "@taskWizardUnavailable": {
     "description": "Task wizard: taskWizardUnavailable"
   },
+  "taskWizardUnreadableGuide": "Eine nicht lesbare Anleitung",
+  "taskWizardUnreadableGuideBody": "Eine neuere Version der App kann sie vielleicht noch lesen. Gelöscht lässt sie sich nicht zurückholen.",
+  "taskWizardUnreadableGuideHint": "Sie kann aus einer neueren Version der App stammen. Sie bleibt, bis Sie sie löschen.",
   "taskWorkbenchAccepted": "Akzeptiert: .json und .deskilo-task.zip, bis {megabytes} MB.",
   "taskWorkbenchChoose": "Aufgabendatei wählen",
   "taskWorkbenchClaim": "Die Datei gibt an {key}: {value}",

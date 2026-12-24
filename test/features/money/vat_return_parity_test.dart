@@ -25,10 +25,16 @@
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/accounting_view.dart';
+import 'package:deskilo/features/money/domain/purchase.dart';
+import 'package:deskilo/features/money/domain/purchase_tax_points.dart';
 import 'package:deskilo/features/money/domain/vat_input.dart';
+import 'package:deskilo/features/money/domain/vat_input_amounts.dart';
 import 'package:deskilo/features/money/domain/vat_period_lock.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'supplier_bill_vat_fixture.dart';
 
 const _receipts = {'seller_country': 'FR', 'vat_exigibility': 'payment'};
 const _debits = {'seller_country': 'FR', 'vat_exigibility': 'invoice'};
@@ -607,4 +613,112 @@ void main() {
       expect(legacy.authoritativeNetCents, 10001);
     });
   });
+
+  group('the bills of suppliers — the 979_supplier_bill_vat.sql fixture', () {
+    test('A, B, C: two bills, a bill against a sale, a share of one half', () {
+      expect(_input([
+        supplierBill('A1', DateTime(2026, 10, 5), [billLine(266400, 44400, 20, 44400)]),
+        supplierBill('A2', DateTime(2026, 11, 5), [billLine(153600, 25600, 20, 25600)]),
+      ], DateTime(2026, 10), DateTime(2026, 12, 31)), 70000);
+      final lines = vatReturnLinesOf(vatReturnAmountsOf(
+        [VatTaxPointAmount(invoiceId: 'i', on: DateTime(2025, 1, 9), percent: 20, grossCents: 40800, netCents: 34000, vatCents: 6800)],
+        start: DateTime(2025), end: DateTime(2025, 3, 31),
+        input: vatInputAmountsOf(purchases: [supplierBill('B', DateTime(2025, 2), [billLine(12000, 2000, 20, 2000)])]),
+      ));
+      expect([for (final l in lines) (l.direction, l.vatCents)], [('output', 6800), ('input', 2000)]);
+      expect(vatReturnTotalsOf(lines), (netCents: 34000, vatCents: 4800));
+      expect(_input([supplierBill('C', DateTime(2025, 5), [billLine(12000, 2000, 20, 1000)])], DateTime(2025, 4), DateTime(2025, 6, 30)), 1000);
+    });
+
+    test('D: a credit note is negative on its own day', () {
+      final docs = [
+        supplierBill('D', DateTime(2025, 3), [billLine(12000, 2000, 20, 2000)]),
+        supplierBill('DC', DateTime(2025, 3, 10), [billLine(6000, 1000, 20, 1000)], kind: PurchaseKind.creditNote),
+      ];
+      expect(_input(docs, DateTime(2025, 3), DateTime(2025, 3, 31)), 1000);
+      expect(_input(docs, DateTime(2025, 3, 10), DateTime(2025, 3, 10)), -1000);
+    });
+
+    test('E, P: a service counts with each payment, never before the bill', () {
+      final e = supplierBill('E', DateTime(2024, 9), [billLine(100000, 16667, 20, 16667, service: true)],
+          paid: [(33333, DateTime(2024, 9, 20)), (66667, DateTime(2024, 11, 10))]);
+      expect(_input([e], DateTime(2024, 7), DateTime(2024, 9, 30)), 5556);
+      expect(_input([e], DateTime(2024, 10), DateTime(2024, 12, 31)), 11111);
+      final p = supplierBill('P', DateTime(2024, 3, 20), [billLine(12000, 2000, 20, 2000, service: true)],
+          paid: [(5000, DateTime(2024, 3, 10))]);
+      expect(_input([p], DateTime(2024, 3), DateTime(2024, 3, 19)), 0);
+      expect(_input([p], DateTime(2024, 3, 20), DateTime(2024, 3, 20)), 833);
+    });
+
+    test('F: a bill of a filed quarter is a correction in the next return, once', () {
+      final input = vatInputAmountsOf(purchases: [supplierBill('F', DateTime(2023, 3, 15), [billLine(12000, 2000, 20, 2000)])]);
+      final locks = [VatPeriodLock(declarationId: 'q1', start: DateTime(2023), end: DateTime(2023, 3, 31), filedAt: DateTime(2023, 4, 10))];
+      List<VatReturnAmount> q2([List<VatDeclaredAmount> declared = const []]) => vatReturnAmountsOf(const [],
+          start: DateTime(2023, 4), end: DateTime(2023, 6, 30), locks: locks, declared: declared, input: input);
+      final a = q2().single;
+      expect((a.direction, a.corrects, a.vatCents, a.on), ('input', 'q1', 2000, DateTime(2023, 3, 15)));
+      expect(q2(vatDeclaredBy(q2())), isEmpty);
+    });
+
+    test('G: a document an expense carries counts once', () {
+      final carried = supplierBill('G', DateTime(2022, 8, 11), [billLine(6000, 1000, 20, 1000)],
+          sources: const [PurchaseSource(kind: 'expense_event', id: 'coffee', role: 'origin')]);
+      final amounts = vatInputAmountsOf(
+        expenses: [
+          (id: 'coffee', on: DateTime(2022, 8, 11), amountCents: 6000, percent: 20, deductiblePct: 100, asset: false,
+              acquisition: false, receipt: const []),
+        ],
+        purchases: [carried],
+      );
+      expect([for (final a in amounts) (a.documentId, a.vatCents)], [('coffee', 1000)]);
+    });
+
+    test('HU: an undated bill counts on the day of its approval', () {
+      final hu = supplierBill('HU', null, [billLine(1200, 200, 20, 200)], approved: DateTime(2022, 3, 31));
+      expect(_input([hu], DateTime(2022, 3, 31), DateTime(2022, 3, 31)), 200);
+    });
+
+    test('J: what is not stated whole keeps the document out, with its reason', () {
+      VatLeftOutReason? why(List<PurchaseLine> lines, {String currency = 'EUR'}) {
+        final d = supplierBill('J', DateTime(2023, 5), lines, currency: currency);
+        final reason = purchaseTaxProblem(d, functional: 'EUR');
+        if (reason != null) expect(purchaseTaxPointsOf(d, functional: 'EUR'), isEmpty);
+        return reason;
+      }
+
+      final good = billLine(2400, 400, 20, 400);
+      expect(why([billLine(1200, 200, null, 200)]), VatLeftOutReason.noRate);
+      expect(why([billLine(1200, 200, 20, null), good]), VatLeftOutReason.noShare);
+      expect(why([billLine(12000, 2002, 20, 2002)]), VatLeftOutReason.taxNotRate);
+      expect(why([good], currency: 'CHF'), VatLeftOutReason.noExchangeRate);
+      expect(why([billLine(12000, 2001, 20, 2001)]), isNull);
+    });
+
+    test('K, KS: another currency at its rate; the parts give the whole', () {
+      final rate = FxRate(base: 'CHF', quote: 'EUR', rate: ExactDecimal.parse('0.9'), source: 'manual', date: DateTime(2024, 5), version: '1');
+      int tax(PurchaseDetail d) => vatInputAmountsOf(purchases: [d], functional: 'EUR', rates: {d.summary.id: rate})
+          .fold(0, (s, a) => s + a.vatCents);
+      expect(tax(supplierBill('K', DateTime(2024, 5), [billLine(120000, 20000, 20, 20000), billLine(6, 1, 20, 1)], currency: 'CHF')), 18001);
+      expect(tax(supplierBill('KS', DateTime(2024, 5), [billLine(10001, 1667, 20, 1667, service: true)], currency: 'CHF',
+          paid: [(3333, DateTime(2024, 5, 2)), (3333, DateTime(2024, 5, 3)), (3335, DateTime(2024, 5, 4))])), 1500);
+    });
+
+    test('M: a credit note set against an unpaid bill gives zero in sum', () {
+      PurchaseDetail bill(List<(int, DateTime)> paid) =>
+          supplierBill('M', DateTime(2022, 10), [billLine(12000, 2000, 20, 2000, service: true)], paid: paid);
+      final note = supplierBill('MC', DateTime(2022, 10, 15), [billLine(6000, 1000, 20, 1000, service: true)],
+          kind: PurchaseKind.creditNote, paid: [(6000, DateTime(2022, 10, 20))]);
+      final set = (6000, DateTime(2022, 10, 20));
+      expect(_input([bill([set]), note], DateTime(2022, 10), DateTime(2022, 12, 31)), 0);
+      expect(_input([bill([set, (6000, DateTime(2022, 12))]), note], DateTime(2022, 10), DateTime(2022, 12, 31)), 1000);
+    });
+  });
 }
+
+/// The deductible tax of [purchases] from [start] to [end].
+int _input(List<PurchaseDetail> purchases, DateTime start, DateTime end) => vatReturnAmountsOf(
+  const [],
+  start: start,
+  end: end,
+  input: vatInputAmountsOf(purchases: purchases),
+).fold(0, (sum, a) => sum + a.vatCents);

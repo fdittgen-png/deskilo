@@ -9443,6 +9443,7 @@
       }
     }
   },
+  "eventPurchaseTaxQualified": "{actor} ha indicato l'IVA della fattura {reference}",
   "eventQuotaRequested": "{actor} richiede {halfDays, plural, one{1 mezza giornata extra} other{{halfDays} mezze giornate extra}} per {period}",
   "eventReject": "Rifiuta",
   "eventRejectedBy": "Rifiutato da {name} · {when}",
@@ -9617,6 +9618,7 @@
   },
   "eventTypePriceNegotiation": "Negoziazione di prezzo",
   "eventTypePrivacyIncident": "Incidente sulla privacy",
+  "eventTypePurchaseTaxQualified": "IVA della fattura indicata",
   "eventTypeQuota": "Mezze giornate extra",
   "eventTypeRefund": "Rimborso",
   "@eventTypeRefund": {
@@ -12069,9 +12071,27 @@
   "guideActionSelectDate": "scelga il giorno",
   "guideActionSelectPeriod": "scelga la fascia",
   "guideActionSelectResource": "scelga un posto sulla piantina o nell'elenco",
+  "guideAdviceAdd": "Aggiungi un consiglio",
+  "guideAdviceDelete": "Elimina il consiglio",
+  "guideAdviceDeleted": "Consiglio eliminato.",
+  "guideAdviceEdit": "Modifica il consiglio",
+  "guideAdviceTitle": "Se viene rifiutato",
   "guideBookingRefusedRecovery": "La prenotazione è stata rifiutata (posto occupato o una regola lo vieta). Scelga un altro posto o fascia, poi confermi di nuovo.",
   "guideBuiltinBooking": "Prenotare un posto",
   "guideBuiltinBookingIntro": "Questa guida mostra come prenotare un posto: scelga il giorno e la fascia, un posto, poi confermi. Nulla viene prenotato finché non conferma.",
+  "guideDraftContinue": "Continua a modificare",
+  "guideDraftOpen": "Non ancora salvata: {name}",
+  "guideEditAddNote": "Aggiungi una nota sotto",
+  "guideEditDelete": "Elimina il passo",
+  "guideEditDeleted": "Passo eliminato.",
+  "guideEditFull": "Una guida contiene al massimo {max, plural, one{{max} passo} other{{max} passi}}. Ne elimini prima uno.",
+  "guideEditJoin": "Unisci al passo successivo",
+  "guideEditJoined": "Passi uniti.",
+  "guideEditMoveDown": "Sposta giù",
+  "guideEditMoveUp": "Sposta su",
+  "guideEditMoved": "Passo spostato.",
+  "guideEditNoteAdded": "Nota aggiunta.",
+  "guideEditTooLong": "Insieme i testi superano i {max, plural, one{{max} carattere} other{{max} caratteri}}. Accorci prima uno dei passi.",
   "guideHostBack": "Indietro",
   "guideHostBlocked": "Risolva prima il messaggio sullo schermo; la guida attende.",
   "guideHostClose": "Chiudi",
@@ -12173,8 +12193,10 @@
   "guideHostTapControl": "Tocchi il controllo evidenziato.",
   "guideHostTapLabel": "Tocchi «{label}».",
   "guideHostTitle": "Attività guidata",
+  "guideHostTwice": "Questo elemento compare più volte nella pagina. Scelga quello che intende.",
   "guideHostUncertain": "La risposta non è arrivata. Verifichi se è avvenuto prima di riprovare.",
   "guideHostWaiting": "In attesa del risultato…",
+  "guidePageUnnamed": "un’altra pagina",
   "guideRecordKind": "{kind, select, bill{Fattura} booking{Prenotazione} conversation{Conversazione} count{Inventario} customer{Cliente} engagement{Servizio} invoice{Fattura} item{Articolo} level{Piano} member{Membro} movement{Movimento} order{Ordine} organisation{Organizzazione} place{Posto} plan{Piano} project{Progetto} purchaseOrder{Ordine di acquisto} quote{Preventivo} report{Rapporto} request{Richiesta} session{Sessione} step{Passaggio} supplier{Fornitore} till{Cassa} vatReturn{Dichiarazione IVA} other{Elemento}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
@@ -12184,6 +12206,10 @@
       }
     }
   },
+  "guideSecondBody": "«{running}» non è finita. Quale guida continua?",
+  "guideSecondKeep": "Continua con «{name}»",
+  "guideSecondStart": "Avvia «{name}»",
+  "guideSecondTitle": "Un’altra guida è in corso",
   "guideStart": "Avvia la guida",
   "guideStartNotRunnable": "Questa guida contiene passi che questa versione dell'app non conosce; può essere letta, non seguita.",
   "guideStartRefused": "Questa guida non può partire qui: acceda e attivi il registratore di attività in questo spazio.",
@@ -28604,7 +28630,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} requestAccepted{Propria richiesta accettata} requestDeclined{Propria richiesta rifiutata} other{Deciso}}",
+  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} billTaxStated{IVA della fattura indicata} requestAccepted{Propria richiesta accettata} requestDeclined{Propria richiesta rifiutata} other{Deciso}}",
   "spaceAlreadyCheckedInHere": "È già registrato qui. Scelga « Registra l'uscita » per liberare il posto.",
   "spaceBackToMe": "Torna a Io",
   "spaceBlockedByYou": "Ha già questo spazio per quel periodo.",
@@ -32058,6 +32084,7 @@
   "@taskWizardGuideName": {
     "description": "Task wizard: taskWizardGuideName"
   },
+  "taskWizardGuideNotDeleted": "Non è stato possibile eliminare la guida.",
   "taskWizardGuideNotSaved": "Non è stato possibile conservare la guida.",
   "@taskWizardGuideNotSaved": {
     "description": "Task wizard: taskWizardGuideNotSaved"
@@ -32102,6 +32129,9 @@
   "@taskWizardUnavailable": {
     "description": "Task wizard: taskWizardUnavailable"
   },
+  "taskWizardUnreadableGuide": "Una guida illeggibile",
+  "taskWizardUnreadableGuideBody": "Una versione più recente dell’app potrebbe ancora leggerla. Una volta eliminata non si può recuperare.",
+  "taskWizardUnreadableGuideHint": "Potrebbe provenire da una versione più recente dell’app. Resta finché non la elimina.",
   "taskWorkbenchAccepted": "Accettati: .json e .deskilo-task.zip, fino a {megabytes} MB.",
   "taskWorkbenchChoose": "Scegli un file di attività",
   "taskWorkbenchClaim": "Il file indica {key}: {value}",

@@ -13,6 +13,8 @@ import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'supplier_bill_vat_fixture.dart';
+
 BookAccount _account(String code, AccountType type) => BookAccount(
   id: 'acc-$code',
   workspaceId: 'ws',
@@ -42,6 +44,7 @@ PostingBook _book({bool suppliers = true}) => PostingBook(
     _account('512', AccountType.asset),
     _account('606', AccountType.expense),
     _account('44566', AccountType.asset),
+    _account('44586', AccountType.liability),
   ],
   mappings: [
     if (suppliers) _map(BookRole.suppliers, '401'),
@@ -49,6 +52,7 @@ PostingBook _book({bool suppliers = true}) => PostingBook(
     _map(BookRole.bank, '512'),
     _map(BookRole.expenses, '606'),
     _map(BookRole.vatInput, '44566'),
+    _map(BookRole.vatPending, '44586'),
   ],
   issuerSiteId: 'site',
 );
@@ -326,4 +330,126 @@ void main() {
       ]),
     );
   });
+
+  group('the tax of a supplier\'s bill, the 979_supplier_bill_vat.sql fixture', () {
+    test('A: goods deduct with the bill', () {
+      expect(_entries([supplierBill('A1', DateTime(2026, 10, 5), [billLine(266400, 44400, 20, 44400)])]), [
+        'supplierBill 2026-10-5 expenses 222000 vatInput 44400 suppliers -266400',
+      ]);
+    });
+
+    test('D: a credit note is booked the other way round, on its own day', () {
+      final note = supplierBill('DC', DateTime(2025, 3, 10), [billLine(6000, 1000, 20, 1000)], kind: PurchaseKind.creditNote);
+      expect(_entries([note]), ['supplierCreditNote 2025-3-10 expenses -5000 vatInput -1000 suppliers 6000']);
+    });
+
+    test('E: a service waits for the money and is released with each payment', () {
+      PurchaseDetail e(List<(int, DateTime)> paid) =>
+          supplierBill('E', DateTime(2024, 9), [billLine(100000, 16667, 20, 16667, service: true)], paid: paid);
+      const bill = 'supplierBill 2024-9-1 expenses 83333 vatPending 16667 suppliers -100000';
+      expect(_entries([e(const [])]), [bill]);
+      expect(_entries([e([(33333, DateTime(2024, 9, 20)), (66667, DateTime(2024, 11, 10))])]), [
+        bill,
+        'vatRelease 2024-9-20 vatInput 5556 vatPending -5556',
+        'vatRelease 2024-11-10 part 2 vatInput 11111 vatPending -11111',
+      ]);
+    });
+
+    test('E: in a country without that rule it deducts with the bill', () {
+      final ch = supplierBill('ECH', DateTime(2024, 6), [billLine(10810, 810, 8.1, 810, service: true)], waits: false);
+      expect(_entries([ch]), ['supplierBill 2024-6-1 expenses 10000 vatInput 810 suppliers -10810']);
+    });
+
+    test('HU: without a date it is booked on the day of its approval', () {
+      final hu = supplierBill('HU', null, [billLine(1200, 200, 20, 200)], approved: DateTime(2022, 3, 31));
+      expect(_entries([hu]), ['supplierBill 2022-3-31 expenses 1000 vatInput 200 suppliers -1200']);
+    });
+
+    test('J, O: no rate, no share, or tax two cents off blocks the bill by name; one cent passes', () {
+      List<PostingBlocker> blocked(PurchaseLine line) {
+        final book = _book();
+        final out = purchasePostingsOf(
+          purchases: [supplierBill('J', DateTime(2023, 5), [line])], book: book, groupOf: (_) => 'standard');
+        expect(out, isEmpty);
+        return book.blockers;
+      }
+
+      for (final line in [
+        billLine(12000, 2000, null, 2000),
+        billLine(12000, 2000, 20, null),
+        billLine(12000, 2002, 20, 2002),
+      ]) {
+        final b = blocked(line).single;
+        expect((b.block, b.subject), (PostingBlock.unclassifiedTax, 'J'));
+      }
+      expect(_entries([supplierBill('O', DateTime(2020, 12), [billLine(12000, 2001, 20, 2001)])]), hasLength(1));
+    });
+
+    test('KS: another currency is released in the currency of the books', () {
+      final ks = supplierBill('KS', DateTime(2024, 5), [billLine(10001, 1667, 20, 1667, service: true)],
+          currency: 'CHF', paid: [for (final (c, d) in [(3333, 2), (3333, 3), (3335, 4)]) (c, DateTime(2024, 5, d))]);
+      expect(_entries([ks], rates: {'KS': _chf}).skip(1), [
+        'vatRelease 2024-5-2 vatInput 500 vatPending -500',
+        'vatRelease 2024-5-3 part 2 vatInput 500 vatPending -500',
+        'vatRelease 2024-5-4 part 3 vatInput 500 vatPending -500',
+      ]);
+    });
+
+    test('L: a payment recorded last with the earliest day leaves the others their numbers', () {
+      final l = supplierBill('L', DateTime(2021, 7), [billLine(12000, 2000, 20, 2000, service: true)], paid: [
+        (3000, DateTime(2021, 7, 10)), (3000, DateTime(2021, 7, 20)), (6000, DateTime(2021, 7, 5)),
+      ]);
+      expect(_entries([l]).skip(1).toSet(), {
+        'vatRelease 2021-7-5 part 3 vatInput 1000 vatPending -1000',
+        'vatRelease 2021-7-10 vatInput 500 vatPending -500',
+        'vatRelease 2021-7-20 part 2 vatInput 500 vatPending -500',
+      });
+    });
+
+    test('M: a credit note set against a bill is booked and gives its part back', () {
+      final mc = supplierBill('MC', DateTime(2022, 10, 15), [billLine(6000, 1000, 20, 1000, service: true)],
+          kind: PurchaseKind.creditNote, paid: [(6000, DateTime(2022, 10, 20))]);
+      expect(_entries([mc]), [
+        'supplierCreditNote 2022-10-15 expenses -5000 vatPending -1000 suppliers 6000',
+        'vatRelease 2022-10-20 vatInput -1000 vatPending 1000',
+      ]);
+    });
+
+    test('P: money that came before the bill counts with the bill', () {
+      final p = supplierBill('P', DateTime(2024, 3, 20), [billLine(12000, 2000, 20, 2000, service: true)], paid: [
+        (5000, DateTime(2024, 3, 10)), (3000, DateTime(2024, 3, 20)), (4000, DateTime(2024, 3, 25)),
+      ]);
+      expect(_entries([p]).skip(1), [
+        'vatRelease 2024-3-20 vatInput 1333 vatPending -1333',
+        'vatRelease 2024-3-25 part 3 vatInput 667 vatPending -667',
+      ]);
+    });
+  });
+}
+
+/// 1 CHF = 0.9 EUR.
+final _chf = FxRate(
+  base: 'CHF',
+  quote: 'EUR',
+  rate: ExactDecimal.parse('0.9'),
+  source: 'manual',
+  date: DateTime(2024, 5),
+  version: '1',
+);
+
+/// What the rules post for [purchases]: kind, day, number when above 1, then each role with debit less credit.
+List<String> _entries(List<PurchaseDetail> purchases, {Map<String, FxRate> rates = const {}}) {
+  final book = _book();
+  final out = purchasePostingsOf(
+    purchases: purchases, book: book, groupOf: (_) => 'standard', functional: 'EUR', rates: rates);
+  expect(book.blockers, isEmpty);
+  expect(out.every((p) => p.balanced), isTrue);
+  return [
+    for (final p in out)
+      [
+        '${p.kind.name} ${p.date.year}-${p.date.month}-${p.date.day}',
+        if (p.part > 1) 'part ${p.part}',
+        for (final l in p.lines) '${l.role.name} ${l.debit.minor - l.credit.minor}',
+      ].join(' '),
+  ];
 }

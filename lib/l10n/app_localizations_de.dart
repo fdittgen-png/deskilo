@@ -16615,6 +16615,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventPurchaseTaxQualified(String actor, String reference) {
+    return '$actor hat die Umsatzsteuer der Rechnung $reference angegeben';
+  }
+
+  @override
   String eventQuotaRequested(String actor, int halfDays, String period) {
     String _temp0 = intl.Intl.pluralLogic(
       halfDays,
@@ -16970,6 +16975,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Datenschutzvorfall';
+
+  @override
+  String get eventTypePurchaseTaxQualified =>
+      'Umsatzsteuer einer Rechnung angegeben';
 
   @override
   String get eventTypeQuota => 'Zusätzliche halbe Tage';
@@ -21413,6 +21422,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'einen Platz auf dem Plan oder in der Liste wählen';
 
   @override
+  String get guideAdviceAdd => 'Rat hinzufügen';
+
+  @override
+  String get guideAdviceDelete => 'Rat löschen';
+
+  @override
+  String get guideAdviceDeleted => 'Rat gelöscht.';
+
+  @override
+  String get guideAdviceEdit => 'Rat bearbeiten';
+
+  @override
+  String get guideAdviceTitle => 'Wenn es abgelehnt wird';
+
+  @override
   String get guideBookingRefusedRecovery =>
       'Die Buchung wurde abgelehnt (Platz belegt oder eine Regel verbietet es). Wählen Sie einen anderen Platz oder Zeitraum und bestätigen Sie erneut.';
 
@@ -21422,6 +21446,63 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get guideBuiltinBookingIntro =>
       'Diese Anleitung zeigt, wie Sie einen Platz buchen: Tag und Zeitraum wählen, einen Platz auswählen, dann bestätigen. Nichts wird gebucht, bevor Sie bestätigen.';
+
+  @override
+  String get guideDraftContinue => 'Weiter bearbeiten';
+
+  @override
+  String guideDraftOpen(String name) {
+    return 'Noch nicht gespeichert: $name';
+  }
+
+  @override
+  String get guideEditAddNote => 'Notiz darunter hinzufügen';
+
+  @override
+  String get guideEditDelete => 'Schritt löschen';
+
+  @override
+  String get guideEditDeleted => 'Schritt gelöscht.';
+
+  @override
+  String guideEditFull(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max Schritte',
+      one: '$max Schritt',
+    );
+    return 'Eine Anleitung fasst höchstens $_temp0. Löschen Sie zuerst einen.';
+  }
+
+  @override
+  String get guideEditJoin => 'Mit dem nächsten Schritt verbinden';
+
+  @override
+  String get guideEditJoined => 'Schritte verbunden.';
+
+  @override
+  String get guideEditMoveDown => 'Nach unten';
+
+  @override
+  String get guideEditMoveUp => 'Nach oben';
+
+  @override
+  String get guideEditMoved => 'Schritt verschoben.';
+
+  @override
+  String get guideEditNoteAdded => 'Notiz hinzugefügt.';
+
+  @override
+  String guideEditTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max Zeichen',
+      one: '$max Zeichen',
+    );
+    return 'Zusammen ist der Text länger als $_temp0. Kürzen Sie zuerst einen der Schritte.';
+  }
 
   @override
   String get guideHostBack => 'Zurück';
@@ -21626,11 +21707,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get guideHostTitle => 'Geführte Aufgabe';
 
   @override
+  String get guideHostTwice =>
+      'Das steht mehrfach auf der Seite. Wählen Sie das gemeinte.';
+
+  @override
   String get guideHostUncertain =>
       'Die Antwort kam nicht an. Prüfen Sie, ob es geklappt hat, bevor Sie es erneut versuchen.';
 
   @override
   String get guideHostWaiting => 'Auf das Ergebnis wird gewartet …';
+
+  @override
+  String get guidePageUnnamed => 'eine andere Seite';
 
   @override
   String guideRecordKind(String kind) {
@@ -21664,6 +21752,24 @@ class AppLocalizationsDe extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String guideSecondBody(String running) {
+    return '„$running“ ist nicht beendet. Welche Anleitung läuft weiter?';
+  }
+
+  @override
+  String guideSecondKeep(String name) {
+    return 'Mit „$name“ fortfahren';
+  }
+
+  @override
+  String guideSecondStart(String name) {
+    return '„$name“ starten';
+  }
+
+  @override
+  String get guideSecondTitle => 'Eine andere Anleitung läuft';
 
   @override
   String get guideStart => 'Anleitung starten';
@@ -52832,6 +52938,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'claimPaid': 'Eigene Erstattung bezahlt',
       'paymentReversed': 'Zahlung der eigenen Erstattung storniert',
       'billPaid': 'Rechnung bezahlt',
+      'billTaxStated': 'Umsatzsteuer einer Rechnung angegeben',
       'requestAccepted': 'Eigene Anfrage angenommen',
       'requestDeclined': 'Eigene Anfrage abgelehnt',
       'other': 'Entschieden',
@@ -58866,6 +58973,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taskWizardGuideName => 'Name der Anleitung';
 
   @override
+  String get taskWizardGuideNotDeleted =>
+      'Die Anleitung konnte nicht gelöscht werden.';
+
+  @override
   String get taskWizardGuideNotSaved =>
       'Die Anleitung konnte nicht gespeichert werden.';
 
@@ -58902,6 +59013,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get taskWizardUnavailable =>
       'Der Aufgaben-Recorder ist in diesem Arbeitsbereich ausgeschaltet: Anleitungen können hier gelesen und bearbeitet, aber nicht befolgt werden.';
+
+  @override
+  String get taskWizardUnreadableGuide => 'Eine nicht lesbare Anleitung';
+
+  @override
+  String get taskWizardUnreadableGuideBody =>
+      'Eine neuere Version der App kann sie vielleicht noch lesen. Gelöscht lässt sie sich nicht zurückholen.';
+
+  @override
+  String get taskWizardUnreadableGuideHint =>
+      'Sie kann aus einer neueren Version der App stammen. Sie bleibt, bis Sie sie löschen.';
 
   @override
   String taskWorkbenchAccepted(int megabytes) {

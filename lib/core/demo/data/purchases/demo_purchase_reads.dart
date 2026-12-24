@@ -6,6 +6,7 @@
 import '../purchase_receipt_line.dart';
 import 'demo_purchase_book.dart';
 import 'demo_purchase_rules.dart';
+import 'demo_purchase_tax.dart';
 import 'demo_purchases_domain.dart';
 
 class DemoPurchaseReads {
@@ -25,10 +26,11 @@ class DemoPurchaseReads {
     if (!_b.holds(workspaceId)) throw StateError('unknown purchase');
     for (final d in _b.held) {
       if (d.summary.id != purchaseId) continue;
-      return demoWithObligations(d, [
+      final owed = [
         for (final r in _b.payables)
           if (r.purchase.id == purchaseId) r.obligation,
-      ]);
+      ];
+      return demoWithObligations(d, owed, booking: demoBookingOf(_b, d, owed));
     }
     final row = _b.payables.firstWhere(
       (r) => r.purchase.id == purchaseId,
