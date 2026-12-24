@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3631 -- Studio Brighton as the repositories hold it: a studio without places to book. Its floor plan is empty and
-// nothing is booked; its money holds its two classes; its timetable is the Demo's in-memory one (demo_session_seed.dart),
+// nothing is booked; its money holds its two classes and the invoices and payments of the years behind it; its timetable is the Demo's in-memory one (demo_session_seed.dart),
 // and its closure day is the one that timetable skips. #3642 fills the rest over the same parts.
 import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
@@ -20,6 +20,8 @@ import 'seed/demo_calendar_seed.dart';
 import 'seed/demo_session_seed.dart' show demoStudioZone, seedStudioRoomHire;
 import 'seed/demo_space_seed.dart' show seedStudioClosure;
 import 'seed/demo_studio_course.dart' show seedStudioCourseInvoice;
+import 'seed/demo_studio_history_money.dart';
+import 'seed/demo_studio_history_seed.dart' show demoStudioHistory;
 import 'seed/demo_studio_seed.dart';
 
 class DemoStudioData with DemoOwnStores {
@@ -68,6 +70,8 @@ class DemoStudioData with DemoOwnStores {
       ..add(demoBrightonRoomHire);
     seedStudioRoomHire(money, now); // the rooms Emil hired last month, on one invoice
     seedStudioCourseInvoice(money, now); // Ellie's place in the course
+    // everything sold in the years behind it, to yesterday by the studio's own clock
+    seedStudioHistoryMoney(money, demoStudioHistory(demoWallClockOr(now, demoStudioZone)));
     seedStudioClosure(space, now);
     money.accountQueries.statementSource = demoStatementSource(
       space,

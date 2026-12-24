@@ -486,8 +486,9 @@ const _cancelsInTime = 60, _cancelsLate = 25, _misses = 40;
 /// In August fewer people want to come, in thousandths of any other month.
 const _august = 650;
 
-/// Days after which somebody pays for a class they did not come to. What they came to is paid at the desk.
-const _paysLater = 14;
+/// Days within which an invoice of the studio is to be paid. What somebody bought at the desk is paid there; a class they
+/// did not come to is paid on the last of these days.
+const demoStudioPaysWithin = 14;
 
 /// The minute of a day from which the studio takes bookings of somebody who joined on it.
 const _opens = 8 * 60;
@@ -730,7 +731,7 @@ class _HistoryBuilder {
         paidBy = _sellPass(who, DemoStudioSaleKind.trial, held.day);
       } else if (_habits[who].singles) {
         paidBy = _sell(who, DemoStudioSaleKind.single, held.day, days: 1, service: held.serviceId);
-        final paid = outcome == DemoStudioOutcome.came ? number : number + _paysLater;
+        final paid = outcome == DemoStudioOutcome.came ? number : number + demoStudioPaysWithin;
         if (paid < end) _paid[paidBy] = _dayOf(paid);
       } else {
         outcome = DemoStudioOutcome.came; // they bought the pass at the desk before the class
