@@ -502,14 +502,24 @@ Abre el espacio y quiere ver primero lo que le espera, y después las cifras que
 
 1. Abra [Resumen](app:/workspace-overview).
 2. Lea **Pendiente**: lo que le espera, y una línea que cuenta las solicitudes que nadie ha decidido todavía en el espacio. «Nada le espera» significa que no hay nada.
-3. Lea **Indicadores clave**, agrupados en **Capacidad**, **Ventas**, **Compras**, **Tesorería** y **Personas**. Toque un mosaico para abrir el lugar de donde viene su cifra.
-4. Toque **Personalizar** para fijar los mosaicos que quiera, en su orden.
-5. Toque **Todos los indicadores** para la página de análisis completa.
+3. Lea **Indicadores clave**: las cuatro cifras que más dicen de su tipo de negocio van primero. Toque un mosaico para abrir el lugar de donde viene su cifra.
+4. Toque **Más cifras** para ver las demás, agrupadas en **Capacidad**, **Ventas**, **Compras**, **Tesorería** y **Personas**.
+5. Toque **Personalizar** para fijar los mosaicos que quiera, en su orden.
+6. Toque **Todos los indicadores** para la página de análisis completa.
 
 **Conviene saber**
 
 - En un negocio sin lugares, la página empieza por **Su negocio**: **Facturar a un cliente**, **Presupuestos**, **Clientes**, **Facturas** y **Me**, cada uno solo cuando su función está activada y su rol puede usarla.
 - Solo ve las cifras que su rol puede leer. Una cifra que no se pudo leer lo dice y ofrece **Reintentar**; una que el espacio no puede conocer muestra **No disponible**. Ninguna de las dos es nunca cero.
+- Las cuatro primeras dependen del tipo de negocio elegido:
+  - Estudio: **Plazas reservadas en los próximos días**, **Bonos que terminan pronto**, **Facturado**, **Pendiente de cobro**.
+  - Consulta y salón: **Próximas citas**, **Pendiente de cobro**, **Facturado**, **Por pagar**.
+  - Tienda: **Ventas de hoy**, **Artículos por reponer**, **Por pagar**, **Pendiente de cobro**.
+  - Profesional independiente y empresa de servicios: **Facturado**, **Pendiente de cobro**, **Presupuestos abiertos**, **Por pagar**.
+  - Espacio de coworking, y negocio sin tipo elegido: **Ocupación de puestos**, **Membresías activas**, **Facturado**, **Pendiente de cobro**.
+- Una cifra cuya función está desactivada, que su rol no puede leer o que no tiene respuesta no está entre las cuatro: la siguiente de su tipo de negocio ocupa su lugar. La que no tiene respuesta está en **Más cifras** y dice por qué.
+- Los mosaicos que usted fija van antes de las cuatro, y cada uno aparece ahí una sola vez.
+- Cómo se cuenta una cifra se lee en la página de análisis, en **Cómo se cuenta**.
 - **Membresías activas** cuenta las personas activas con un plan superior a 0 o una membresía del estudio en curso, cada una una vez; el número de personas activas figura debajo. **Cobros vencidos** deja fuera las facturas sin vencimiento probado o en espera y las cuenta aparte. Ambas son cifras de hoy: no se guarda historial.
 - **Entradas en el banco** y **Salidas del banco** suman las cuentas de una misma moneda. Con varias cuentas, los traspasos entre sus propias cuentas quedan fuera, y el mosaico lo dice. Dos monedas figuran en dos líneas y nunca se suman. **Parcial** significa que algunos días no tienen extracto.
 - **Plazas reservadas, próximos 7 días** cuenta las plazas ocupadas de las clases desde hoy, sin las clases canceladas ni las citas. **Bonos que terminan pronto** cuenta los bonos en curso a los que les quedan pocas clases o pocos días; el mosaico dice cuántos. Cada una abre su lista y solo está si su rol puede abrir esa lista y la función está activada.
@@ -8589,6 +8599,8 @@ Observa cómo rinde el espacio.
 - Solo ve los análisis que tiene permiso para leer.
 - Cobrado son los pagos conciliados con facturas. No es un beneficio: en la cifra no entra ningún coste.
 - El periodo actual es parcial; sus cifras todavía cambian.
+- Debajo de una cifra hay como máximo una línea: la que cambia su significado, por ejemplo que el periodo no ha terminado o que algo no se cuenta.
+- **Cómo se cuenta**, al final de la página, abre todo lo demás: primero, una sola vez, lo que las cifras tienen en común, y después las notas propias de cada cifra bajo su nombre. El PDF imprime las notas junto a cada cifra.
 
 **Véase también:** [La pantalla de Facturación](help:user.invoicing.hub)
 

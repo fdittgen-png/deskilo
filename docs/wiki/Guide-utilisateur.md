@@ -524,14 +524,24 @@ Vous ouvrez l'espace et voulez voir d'abord ce qui vous attend, puis les chiffre
 
 1. Ouvrez [Vue d'ensemble](https://fdittgen-png.github.io/deskilo/#/workspace-overview).
 2. Lisez **À traiter** : ce qui vous attend, et une ligne qui compte les demandes que personne n'a encore décidées dans l'espace. « Rien ne vous attend » signifie qu'il n'y a rien.
-3. Lisez **Indicateurs clés**, groupés en **Capacité**, **Ventes**, **Achats**, **Trésorerie** et **Personnes**. Touchez une tuile pour ouvrir l'endroit d'où vient son chiffre.
-4. Touchez **Personnaliser** pour épingler les tuiles que vous voulez, dans votre ordre.
-5. Touchez **Tous les indicateurs** pour la page d'analyse complète.
+3. Lisez **Indicateurs clés** : les quatre chiffres qui en disent le plus sur votre type d'activité viennent en premier. Touchez une tuile pour ouvrir l'endroit d'où vient son chiffre.
+4. Touchez **Autres chiffres** pour les autres, groupés en **Capacité**, **Ventes**, **Achats**, **Trésorerie** et **Personnes**.
+5. Touchez **Personnaliser** pour épingler les tuiles que vous voulez, dans votre ordre.
+6. Touchez **Tous les indicateurs** pour la page d'analyse complète.
 
 **Bon à savoir**
 
 - Dans une activité sans lieux, la page commence par **Votre activité** : **Facturer un client**, **Devis**, **Clients**, **Factures** et **Me**, chacun seulement quand sa fonction est activée et que votre rôle peut l’utiliser.
 - Vous ne voyez que les chiffres que votre rôle peut lire. Un chiffre qui n'a pas pu être lu le dit et propose **Réessayer** ; un chiffre que l'espace ne peut pas connaître affiche **Non disponible**. Aucun des deux n'est jamais zéro.
+- Les quatre premiers dépendent du type d'activité choisi :
+  - Studio : **Places réservées ces prochains jours**, **Cartes bientôt terminées**, **Facturé**, **Reste à encaisser**.
+  - Cabinet et salon : **Rendez-vous à venir**, **Reste à encaisser**, **Facturé**, **À payer**.
+  - Commerce : **Ventes du jour**, **Articles à recommander**, **À payer**, **Reste à encaisser**.
+  - Indépendant·e et entreprise de services : **Facturé**, **Reste à encaisser**, **Devis en attente**, **À payer**.
+  - Espace de coworking, et activité sans type choisi : **Occupation des places**, **Adhésions actives**, **Facturé**, **Reste à encaisser**.
+- Un chiffre dont la fonction est désactivée, que votre rôle ne peut pas lire ou qui n'a pas de réponse ne fait pas partie des quatre : le suivant pour votre type d'activité prend sa place. Celui qui n'a pas de réponse se trouve sous **Autres chiffres** et dit pourquoi.
+- Les tuiles que vous épinglez viennent avant les quatre, et chacune n'y figure qu'une fois.
+- La façon dont un chiffre est compté se lit sur la page d'analyse, sous **Comment c'est compté**.
 - **Adhésions actives** compte les personnes actives qui ont une formule supérieure à 0 ou un abonnement du studio en cours, chacune une fois ; le nombre de personnes actives figure en dessous. **Créances échues** laisse de côté les factures sans échéance prouvée ou en attente, et les compte à part. Ce sont des chiffres du jour : aucun historique n'est conservé.
 - **Entrées en banque** et **Sorties de banque** additionnent les comptes d'une même devise. Avec plusieurs comptes, les virements entre vos propres comptes sont exclus, et la tuile le dit. Deux devises figurent sur deux lignes et ne sont jamais additionnées. **Partiel** signifie que certains jours n'ont pas de relevé.
 - **Places réservées, 7 prochains jours** compte les places prises des cours à partir d'aujourd'hui, sans les cours annulés ni les rendez-vous. **Cartes bientôt terminées** compte les cartes en cours auxquelles il reste peu de cours ou peu de jours ; la tuile dit combien. Chacun ouvre sa liste et n'est là que si votre rôle peut ouvrir cette liste et si la fonction est activée.
@@ -9064,6 +9074,8 @@ Vous regardez comment l'espace se porte.
 - Vous ne voyez que les analyses que vous avez le droit de lire.
 - « Encaissé » désigne les paiements rapprochés des factures. Ce n'est pas un bénéfice : aucun coût n'entre dans le chiffre.
 - La période en cours est partielle ; ses chiffres changent encore.
+- Sous un chiffre se trouve au plus une ligne : celle qui en change le sens, par exemple que la période n'est pas terminée ou que quelque chose n'est pas compté.
+- **Comment c'est compté**, à la fin de la page, ouvre tout le reste : d'abord, une seule fois, ce que les chiffres ont en commun, puis les remarques propres à chaque chiffre sous son nom. Le PDF imprime les remarques avec chaque chiffre.
 
 **Voir aussi:** [L'écran Facturation](#lécran-facturation)
 

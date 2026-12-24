@@ -6154,6 +6154,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biGroupNone => 'Keine Gruppierung';
 
   @override
+  String get biHowCounted => 'So wird gezählt';
+
+  @override
   String get biIncompatible =>
       'Der Server definiert diese Kennzahl inzwischen anders, als diese App-Version sie kennt: Aktualisieren Sie die App, um sie zu sehen.';
 
@@ -36399,6 +36402,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get overviewAllIndicators => 'Alle Kennzahlen';
 
   @override
+  String overviewAppointmentsAhead(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Termine, nächste $days Tage',
+      one: 'Termine heute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overviewAppointmentsDefinition =>
+      'Die Termine, die heute und an den Tagen danach stattfinden. Ein abgesagter zählt nicht.';
+
+  @override
+  String get overviewAppointmentsTitle => 'Kommende Termine';
+
+  @override
   String overviewAttentionAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -36451,6 +36472,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get overviewCopyTo => 'Als Bericht speichern';
 
   @override
+  String get overviewCounterToday => 'Verkäufe heute';
+
+  @override
+  String get overviewCounterTodayDefinition =>
+      'Die heute an der Kasse abgeschlossenen Verkäufe. Eine Korrektur ist kein Verkauf.';
+
+  @override
   String get overviewCurrentState =>
       'Heutiger Wert: für einen vergangenen Zeitraum wird kein Verlauf gespeichert.';
 
@@ -36497,6 +36525,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die aktiven Personen mit einem Plan über 0 oder einer laufenden Mitgliedschaft des Studios, jede einmal gezählt. Wer pausiert oder ausgetreten ist, zählt nicht, ebenso wenig eine Mitgliedschaft, die noch nicht begonnen hat oder vorbei ist. Die Zahl der Personen daneben umfasst alle, die aktiv sind.';
 
   @override
+  String get overviewMoreFigures => 'Weitere Zahlen';
+
+  @override
   String overviewMoveEarlier(String title) {
     return '$title nach vorn';
   }
@@ -36518,6 +36549,24 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get overviewNoPinned =>
       'Keine Kachel angeheftet: Heften Sie die Kennzahlen an, die Sie hier zuerst sehen möchten.';
+
+  @override
+  String get overviewOpenPayablesDefinition =>
+      'Was das Unternehmen für seine Einkäufe noch schuldet, an Lieferanten und an die eigenen Leute.';
+
+  @override
+  String get overviewOpenQuotes => 'Offene Angebote';
+
+  @override
+  String get overviewOpenQuotesDefinition =>
+      'Die gesendeten Angebote, die noch gelten und noch nicht beantwortet sind.';
+
+  @override
+  String get overviewOpenReceivables => 'Noch zu bezahlen';
+
+  @override
+  String get overviewOpenReceivablesDefinition =>
+      'Was Kundinnen und Kunden heute auf alle offenen Rechnungen schulden, fällig oder nicht. Was Sie zurückzahlen, gehört nicht dazu.';
 
   @override
   String overviewOverdueBasis(int count, String unknown, String held) {
@@ -36633,6 +36682,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get overviewReadFailed => 'Konnte nicht gelesen werden';
+
+  @override
+  String get overviewStockBelowMinimum => 'Waren zum Nachbestellen';
+
+  @override
+  String get overviewStockBelowMinimumDefinition =>
+      'Die Waren, die den Bestand erreicht oder unterschritten haben, ab dem Sie nachbestellen.';
 
   @override
   String get overviewThisMonth => 'Dieser Monat';

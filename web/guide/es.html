@@ -473,7 +473,8 @@
 <ol>
 <li>Abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/workspace-overview">Resumen</a>.</li>
 <li>Lea <strong>Pendiente</strong>: lo que le espera, y una línea que cuenta las solicitudes que nadie ha decidido todavía en el espacio. «Nada le espera» significa que no hay nada.</li>
-<li>Lea <strong>Indicadores clave</strong>, agrupados en <strong>Capacidad</strong>, <strong>Ventas</strong>, <strong>Compras</strong>, <strong>Tesorería</strong> y <strong>Personas</strong>. Toque un mosaico para abrir el lugar de donde viene su cifra.</li>
+<li>Lea <strong>Indicadores clave</strong>: las cuatro cifras que más dicen de su tipo de negocio van primero. Toque un mosaico para abrir el lugar de donde viene su cifra.</li>
+<li>Toque <strong>Más cifras</strong> para ver las demás, agrupadas en <strong>Capacidad</strong>, <strong>Ventas</strong>, <strong>Compras</strong>, <strong>Tesorería</strong> y <strong>Personas</strong>.</li>
 <li>Toque <strong>Personalizar</strong> para fijar los mosaicos que quiera, en su orden.</li>
 <li>Toque <strong>Todos los indicadores</strong> para la página de análisis completa.</li>
 </ol>
@@ -481,6 +482,18 @@
 <ul>
 <li>En un negocio sin lugares, la página empieza por <strong>Su negocio</strong>: <strong>Facturar a un cliente</strong>, <strong>Presupuestos</strong>, <strong>Clientes</strong>, <strong>Facturas</strong> y <strong>Me</strong>, cada uno solo cuando su función está activada y su rol puede usarla.</li>
 <li>Solo ve las cifras que su rol puede leer. Una cifra que no se pudo leer lo dice y ofrece <strong>Reintentar</strong>; una que el espacio no puede conocer muestra <strong>No disponible</strong>. Ninguna de las dos es nunca cero.</li>
+<li>Las cuatro primeras dependen del tipo de negocio elegido:
+<ul>
+<li>Estudio: <strong>Plazas reservadas en los próximos días</strong>, <strong>Bonos que terminan pronto</strong>, <strong>Facturado</strong>, <strong>Pendiente de cobro</strong>.</li>
+<li>Consulta y salón: <strong>Próximas citas</strong>, <strong>Pendiente de cobro</strong>, <strong>Facturado</strong>, <strong>Por pagar</strong>.</li>
+<li>Tienda: <strong>Ventas de hoy</strong>, <strong>Artículos por reponer</strong>, <strong>Por pagar</strong>, <strong>Pendiente de cobro</strong>.</li>
+<li>Profesional independiente y empresa de servicios: <strong>Facturado</strong>, <strong>Pendiente de cobro</strong>, <strong>Presupuestos abiertos</strong>, <strong>Por pagar</strong>.</li>
+<li>Espacio de coworking, y negocio sin tipo elegido: <strong>Ocupación de puestos</strong>, <strong>Membresías activas</strong>, <strong>Facturado</strong>, <strong>Pendiente de cobro</strong>.</li>
+</ul>
+</li>
+<li>Una cifra cuya función está desactivada, que su rol no puede leer o que no tiene respuesta no está entre las cuatro: la siguiente de su tipo de negocio ocupa su lugar. La que no tiene respuesta está en <strong>Más cifras</strong> y dice por qué.</li>
+<li>Los mosaicos que usted fija van antes de las cuatro, y cada uno aparece ahí una sola vez.</li>
+<li>Cómo se cuenta una cifra se lee en la página de análisis, en <strong>Cómo se cuenta</strong>.</li>
 <li><strong>Membresías activas</strong> cuenta las personas activas con un plan superior a 0 o una membresía del estudio en curso, cada una una vez; el número de personas activas figura debajo. <strong>Cobros vencidos</strong> deja fuera las facturas sin vencimiento probado o en espera y las cuenta aparte. Ambas son cifras de hoy: no se guarda historial.</li>
 <li><strong>Entradas en el banco</strong> y <strong>Salidas del banco</strong> suman las cuentas de una misma moneda. Con varias cuentas, los traspasos entre sus propias cuentas quedan fuera, y el mosaico lo dice. Dos monedas figuran en dos líneas y nunca se suman. <strong>Parcial</strong> significa que algunos días no tienen extracto.</li>
 <li><strong>Plazas reservadas, próximos 7 días</strong> cuenta las plazas ocupadas de las clases desde hoy, sin las clases canceladas ni las citas. <strong>Bonos que terminan pronto</strong> cuenta los bonos en curso a los que les quedan pocas clases o pocos días; el mosaico dice cuántos. Cada una abre su lista y solo está si su rol puede abrir esa lista y la función está activada.</li>
@@ -6281,6 +6294,8 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Solo ve los análisis que tiene permiso para leer.</li>
 <li>Cobrado son los pagos conciliados con facturas. No es un beneficio: en la cifra no entra ningún coste.</li>
 <li>El periodo actual es parcial; sus cifras todavía cambian.</li>
+<li>Debajo de una cifra hay como máximo una línea: la que cambia su significado, por ejemplo que el periodo no ha terminado o que algo no se cuenta.</li>
+<li><strong>Cómo se cuenta</strong>, al final de la página, abre todo lo demás: primero, una sola vez, lo que las cifras tienen en común, y después las notas propias de cada cifra bajo su nombre. El PDF imprime las notas junto a cada cifra.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#la-pantalla-de-facturaci%C3%B3n">La pantalla de Facturación</a></p>
 </div></article><article class="section no-media" id="user.invoicing.bi-costs" data-roles="owner billing"><header><h3>Costes, vencimientos y costes compartidos en el análisis <a class="permalink" href="#user.invoicing.bi-costs" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span><span class="role role-billing">Administrador/a de facturación</span></div></header><div class="body"><p>Quiere el lado de compras del análisis: lo que el espacio gastó, todavía debe y todavía espera pagar, y cómo los costes compartidos recaen en cada recurso.</p>

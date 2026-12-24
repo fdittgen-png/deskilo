@@ -296,3 +296,25 @@ List<Override> _kpiOverrides(
     }),
   ];
 }
+
+/// What customers owe the business [workspaceId], by currency, as its page of open invoices says it.
+Future<List<({String currency, int minor})>> demoOpenReceivables(Ref ref, String workspaceId) async => [
+  for (final r in (await ref.read(businessReceivablesRepositoryProvider).summary(workspaceId)).rows)
+    (currency: r.currency, minor: r.receivableCents),
+];
+
+/// What the business [workspaceId] owes its suppliers and its own people, by creditor, as its page of purchases says it.
+Future<List<({String currency, int minor})>> demoOpenPayables(Ref ref, String workspaceId) async {
+  final payables = ref.read(businessPayablesRepositoryProvider);
+  return [
+    for (final s in await payables.supplierBalances(workspaceId)) (currency: s.currency, minor: s.remainingCents),
+    for (final p in (await payables.memberReimbursements(workspaceId)).rows)
+      (currency: p.currency, minor: p.remainingCents),
+  ];
+}
+
+/// How many quotes of [workspaceId] are sent, still valid and not answered, as its page of quotes marks them.
+Future<int> demoOpenQuotes(Ref ref, String workspaceId) async {
+  final all = await ref.read(customerQuoteRepositoryProvider).quotes(workspaceId);
+  return all.where((q) => q.status == .sent && !q.expired).length;
+}

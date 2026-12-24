@@ -1643,6 +1643,8 @@ Observa cómo rinde el espacio.
 - Solo ve los análisis que tiene permiso para leer.
 - Cobrado son los pagos conciliados con facturas. No es un beneficio: en la cifra no entra ningún coste.
 - El periodo actual es parcial; sus cifras todavía cambian.
+- Debajo de una cifra hay como máximo una línea: la que cambia su significado, por ejemplo que el periodo no ha terminado o que algo no se cuenta.
+- **Cómo se cuenta**, al final de la página, abre todo lo demás: primero, una sola vez, lo que las cifras tienen en común, y después las notas propias de cada cifra bajo su nombre. El PDF imprime las notas junto a cada cifra.
 
 **Véase también:** [La pantalla de Facturación](help:user.invoicing.hub)
 

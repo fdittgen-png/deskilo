@@ -53,5 +53,18 @@
   "passesEndingClassesLeft": "{count, plural, one{{count} cours restant} other{{count} cours restants}}",
   "passesEndingNotCounted": "Non comptée en cours",
   "passesEndingNoLastDay": "Pas de dernier jour",
-  "passesEndingEmpty": "Aucune carte ne se termine bientôt."
+  "passesEndingEmpty": "Aucune carte ne se termine bientôt.",
+  "overviewMoreFigures": "Autres chiffres",
+  "overviewOpenReceivables": "Reste à encaisser",
+  "overviewOpenReceivablesDefinition": "Ce que les clients doivent aujourd’hui sur toutes les factures ouvertes, échues ou non. Ce que vous remboursez n’en fait pas partie.",
+  "overviewCounterToday": "Ventes du jour",
+  "overviewCounterTodayDefinition": "Les ventes terminées aujourd’hui à la caisse. Une correction n’est pas une vente.",
+  "overviewOpenQuotes": "Devis en attente",
+  "overviewOpenQuotesDefinition": "Les devis envoyés, encore valables et sans réponse.",
+  "overviewOpenPayablesDefinition": "Ce que l’entreprise doit encore sur ses achats, aux fournisseurs et à ses propres membres.",
+  "overviewAppointmentsTitle": "Rendez-vous à venir",
+  "overviewAppointmentsAhead": "{days, plural, one{Rendez-vous, {days} jour} other{Rendez-vous, {days} prochains jours}}",
+  "overviewAppointmentsDefinition": "Les rendez-vous d’aujourd’hui et des jours suivants. Un rendez-vous annulé ne compte pas.",
+  "overviewStockBelowMinimum": "Articles à recommander",
+  "overviewStockBelowMinimumDefinition": "Les articles au niveau de réapprovisionnement ou en dessous."
 }

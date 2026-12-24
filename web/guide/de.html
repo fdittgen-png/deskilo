@@ -473,7 +473,8 @@
 <ol>
 <li>Öffnen Sie <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/workspace-overview">Überblick</a>.</li>
 <li>Lesen Sie <strong>Zu erledigen</strong>: was auf Sie wartet, und eine Zeile, die die Anfragen zählt, über die im Raum noch niemand entschieden hat. „Nichts wartet auf Sie“ heißt, dass nichts ansteht.</li>
-<li>Lesen Sie <strong>Kennzahlen</strong>, gruppiert nach <strong>Kapazität</strong>, <strong>Verkauf</strong>, <strong>Einkauf</strong>, <strong>Geld</strong> und <strong>Personen</strong>. Tippen Sie auf eine Kachel, um zu öffnen, woher ihre Zahl kommt.</li>
+<li>Lesen Sie <strong>Kennzahlen</strong>: Die vier Zahlen, die über Ihre Art von Geschäft am meisten sagen, stehen zuerst. Tippen Sie auf eine Kachel, um zu öffnen, woher ihre Zahl kommt.</li>
+<li>Tippen Sie auf <strong>Weitere Zahlen</strong> für die übrigen, gruppiert nach <strong>Kapazität</strong>, <strong>Verkauf</strong>, <strong>Einkauf</strong>, <strong>Geld</strong> und <strong>Personen</strong>.</li>
 <li>Tippen Sie auf <strong>Anpassen</strong>, um die gewünschten Kacheln in Ihrer Reihenfolge anzuheften.</li>
 <li>Tippen Sie auf <strong>Alle Kennzahlen</strong> für die vollständige Analyseseite.</li>
 </ol>
@@ -481,6 +482,18 @@
 <ul>
 <li>In einem Geschäft ohne Orte beginnt die Seite mit <strong>Ihr Geschäft</strong>: <strong>Einem Kunden eine Rechnung stellen</strong>, <strong>Angebote</strong>, <strong>Kunden</strong>, <strong>Rechnungen</strong> und <strong>Me</strong>, jeweils nur, wenn die Funktion eingeschaltet ist und Ihre Rolle sie nutzen darf.</li>
 <li>Sie sehen nur die Zahlen, die Ihre Rolle lesen darf. Eine Zahl, die nicht gelesen werden konnte, sagt es und bietet <strong>Erneut versuchen</strong> an; eine, die der Raum nicht kennen kann, zeigt <strong>Nicht verfügbar</strong>. Keine davon ist je null.</li>
+<li>Welche vier zuerst stehen, hängt von der gewählten Art des Geschäfts ab:
+<ul>
+<li>Studio: <strong>Gebuchte Plätze der nächsten Tage</strong>, <strong>Bald endende Karten</strong>, <strong>Fakturiert</strong>, <strong>Noch zu bezahlen</strong>.</li>
+<li>Praxis und Salon: <strong>Kommende Termine</strong>, <strong>Noch zu bezahlen</strong>, <strong>Fakturiert</strong>, <strong>Zu zahlen</strong>.</li>
+<li>Laden: <strong>Verkäufe heute</strong>, <strong>Waren zum Nachbestellen</strong>, <strong>Zu zahlen</strong>, <strong>Noch zu bezahlen</strong>.</li>
+<li>Freiberufler:in und Dienstleistungsunternehmen: <strong>Fakturiert</strong>, <strong>Noch zu bezahlen</strong>, <strong>Offene Angebote</strong>, <strong>Zu zahlen</strong>.</li>
+<li>Coworking-Space und ein Geschäft ohne gewählte Art: <strong>Platzauslastung</strong>, <strong>Aktive Mitgliedschaften</strong>, <strong>Fakturiert</strong>, <strong>Noch zu bezahlen</strong>.</li>
+</ul>
+</li>
+<li>Eine Zahl, deren Funktion ausgeschaltet ist, die Ihre Rolle nicht lesen darf oder die keine Antwort hat, gehört nicht zu den vier: Die nächste für Ihre Art von Geschäft rückt nach. Die ohne Antwort steht unter <strong>Weitere Zahlen</strong> und sagt, warum.</li>
+<li>Die Kacheln, die Sie anheften, stehen vor den vier, und jede steht dort nur einmal.</li>
+<li>Wie eine Zahl gezählt wird, steht auf der Analyseseite unter <strong>So wird gezählt</strong>.</li>
 <li><strong>Aktive Mitgliedschaften</strong> zählt die aktiven Personen mit einem Plan über 0 oder einer laufenden Mitgliedschaft des Studios, jede einmal; die Zahl der aktiven Personen steht darunter. <strong>Überfällige Forderungen</strong> lässt Rechnungen ohne nachgewiesene Fälligkeit oder in der Warteschleife weg und zählt sie getrennt. Beides sind Zahlen von heute: Es wird kein Verlauf aufbewahrt.</li>
 <li><strong>Eingänge auf der Bank</strong> und <strong>Ausgänge von der Bank</strong> addieren die Konten einer Währung. Bei mehreren Konten bleiben Überträge zwischen Ihren eigenen Konten außen vor, und die Kachel sagt es. Zwei Währungen stehen in zwei Zeilen und werden nie addiert. <strong>Unvollständig</strong> heißt, dass für einige Tage ein Kontoauszug fehlt.</li>
 <li><strong>Gebuchte Plätze, nächste 7 Tage</strong> zählt die belegten Plätze der Kurse ab heute, ohne abgesagte Kurse und Termine. <strong>Bald endende Karten</strong> zählt die laufenden Karten, von denen wenige Kurse oder wenige Tage übrig sind; die Kachel sagt, wie viele. Jede öffnet ihre Liste und ist nur da, wenn Ihre Rolle diese Liste öffnen darf und die Funktion eingeschaltet ist.</li>
@@ -6281,6 +6294,8 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <li>Sie sehen nur Analysen, die Sie lesen dürfen.</li>
 <li>Eingenommen sind Zahlungen, die Rechnungen zugeordnet sind. Es ist kein Gewinn: Es sind keine Kosten in der Zahl.</li>
 <li>Der laufende Zeitraum ist unvollständig; seine Zahlen ändern sich noch.</li>
+<li>Unter einer Zahl steht höchstens eine Zeile: die, die ihre Bedeutung ändert, etwa dass der Zeitraum noch läuft oder dass etwas nicht mitgezählt ist.</li>
+<li><strong>So wird gezählt</strong> am Ende der Seite öffnet alles Übrige: zuerst, einmal, was die Zahlen gemeinsam haben, dann die eigenen Hinweise jeder Zahl unter ihrem Namen. Das PDF druckt die Hinweise bei jeder Zahl.</li>
 </ul>
 <p class="see-also"><strong>Siehe auch:</strong> <a href="#user.invoicing.hub">Der Bildschirm Rechnungsstellung</a></p>
 </div></article><article class="section no-media" id="user.invoicing.bi-costs" data-roles="owner billing"><header><h3>Kosten, Fälligkeiten und geteilte Kosten in der Analyse <a class="permalink" href="#user.invoicing.bi-costs" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Inhaber</span><span class="role role-billing">Abrechnungsadministrator:in</span></div></header><div class="body"><p>Sie möchten die Einkaufsseite der Analyse: was der Raum ausgegeben hat, noch schuldet und noch zu zahlen erwartet, und wie geteilte Kosten auf jede Ressource fallen.</p>

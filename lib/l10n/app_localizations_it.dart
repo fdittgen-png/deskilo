@@ -6147,6 +6147,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biGroupNone => 'Nessun raggruppamento';
 
   @override
+  String get biHowCounted => 'Come si conta';
+
+  @override
   String get biIncompatible =>
       'Il server definisce ora questo indicatore in modo diverso da come lo conosce questa versione dell\'app: aggiorni l\'app per vederlo.';
 
@@ -36357,6 +36360,24 @@ class AppLocalizationsIt extends AppLocalizations {
   String get overviewAllIndicators => 'Tutti gli indicatori';
 
   @override
+  String overviewAppointmentsAhead(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Appuntamenti, prossimi $days giorni',
+      one: 'Appuntamenti di oggi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overviewAppointmentsDefinition =>
+      'Gli appuntamenti di oggi e dei giorni successivi. Uno annullato non conta.';
+
+  @override
+  String get overviewAppointmentsTitle => 'Prossimi appuntamenti';
+
+  @override
   String overviewAttentionAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -36409,6 +36430,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get overviewCopyTo => 'Salvi come report';
 
   @override
+  String get overviewCounterToday => 'Vendite di oggi';
+
+  @override
+  String get overviewCounterTodayDefinition =>
+      'Le vendite concluse oggi alla cassa. Una correzione non è una vendita.';
+
+  @override
   String get overviewCurrentState =>
       'Cifra di oggi: per un periodo passato non ne è conservata la storia.';
 
@@ -36455,6 +36483,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le persone attive con un piano superiore a 0 o un abbonamento dello studio in corso, ciascuna contata una volta. Chi è in pausa o se n\'è andato non conta, e nemmeno un abbonamento non ancora iniziato o terminato. Il numero di persone accanto comprende tutte quelle attive.';
 
   @override
+  String get overviewMoreFigures => 'Altre cifre';
+
+  @override
   String overviewMoveEarlier(String title) {
     return 'Anticipi $title';
   }
@@ -36476,6 +36507,24 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get overviewNoPinned =>
       'Nessun riquadro fissato: fissi gli indicatori che vuole vedere qui per primi.';
+
+  @override
+  String get overviewOpenPayablesDefinition =>
+      'Quanto l’impresa deve ancora per i suoi acquisti, ai fornitori e alle proprie persone.';
+
+  @override
+  String get overviewOpenQuotes => 'Preventivi aperti';
+
+  @override
+  String get overviewOpenQuotesDefinition =>
+      'I preventivi inviati, ancora validi e senza risposta.';
+
+  @override
+  String get overviewOpenReceivables => 'Ancora da incassare';
+
+  @override
+  String get overviewOpenReceivablesDefinition =>
+      'Quanto i clienti devono oggi su tutte le fatture aperte, scadute o no. Ciò che rimborsate non è compreso.';
 
   @override
   String overviewOverdueBasis(int count, String unknown, String held) {
@@ -36591,6 +36640,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get overviewReadFailed => 'Lettura non riuscita';
+
+  @override
+  String get overviewStockBelowMinimum => 'Articoli da riordinare';
+
+  @override
+  String get overviewStockBelowMinimumDefinition =>
+      'Gli articoli al livello di riordino o al di sotto.';
 
   @override
   String get overviewThisMonth => 'Questo mese';

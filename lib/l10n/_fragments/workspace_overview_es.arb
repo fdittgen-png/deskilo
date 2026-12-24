@@ -53,5 +53,18 @@
   "passesEndingClassesLeft": "{count, plural, one{Queda {count} clase} other{Quedan {count} clases}}",
   "passesEndingNotCounted": "No se cuenta por clases",
   "passesEndingNoLastDay": "Sin último día",
-  "passesEndingEmpty": "Ningún bono termina pronto."
+  "passesEndingEmpty": "Ningún bono termina pronto.",
+  "overviewMoreFigures": "Más cifras",
+  "overviewOpenReceivables": "Pendiente de cobro",
+  "overviewOpenReceivablesDefinition": "Lo que los clientes deben hoy por todas las facturas abiertas, vencidas o no. Lo que usted devuelve no se incluye.",
+  "overviewCounterToday": "Ventas de hoy",
+  "overviewCounterTodayDefinition": "Las ventas terminadas hoy en la caja. Una corrección no es una venta.",
+  "overviewOpenQuotes": "Presupuestos abiertos",
+  "overviewOpenQuotesDefinition": "Los presupuestos enviados que siguen siendo válidos y aún no tienen respuesta.",
+  "overviewOpenPayablesDefinition": "Lo que la empresa aún debe por sus compras, a proveedores y a su propia gente.",
+  "overviewAppointmentsTitle": "Próximas citas",
+  "overviewAppointmentsAhead": "{days, plural, one{Citas de hoy} other{Citas, próximos {days} días}}",
+  "overviewAppointmentsDefinition": "Las citas que tienen lugar hoy y los días siguientes. Una cancelada no cuenta.",
+  "overviewStockBelowMinimum": "Artículos por reponer",
+  "overviewStockBelowMinimumDefinition": "Los artículos que están en el nivel de pedido o por debajo de él."
 }

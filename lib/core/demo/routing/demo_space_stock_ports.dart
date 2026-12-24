@@ -136,3 +136,7 @@ List<Override> demoStockTraceOverrides(
     ),
   ),
 ];
+
+/// How many goods of [workspaceId] stand on its page of what to order again.
+Future<int> demoGoodsToReorder(Ref ref, String workspaceId) async =>
+    (await ref.read(stockReorderProvider).low(workspaceId)).length;

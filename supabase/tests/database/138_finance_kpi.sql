@@ -145,10 +145,10 @@ select is(pg_temp.kpi('owner', '2025-13', '2025-13') ->> 'refused', '22023',
 select is(pg_temp.kpi('owner', '2023-01', '2025-01') ->> 'refused', '22023',
           'and so is a range beyond 24 months');
 
-update public.workspaces set feature_flags = feature_flags || '{"workspaceStatus": false}'
+update public.workspaces set feature_flags = feature_flags || '{"workspaceStatus": false, "invoicing": false}'
  where id = current_setting('fk.ws')::uuid;
 select is(pg_temp.kpi('owner', '2025-05', '2025-05') ->> 'refused', '42501',
-          'with the feature off nothing is read');
+          'with the status page and the invoices off nothing is read');
 
 select is(public.kpi_registry() -> 'finance.invoiced' -> 'permissions',
           '["viewAnalytics", "viewFinances"]'::jsonb,

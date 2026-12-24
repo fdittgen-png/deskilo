@@ -502,14 +502,24 @@ You open the space and want to see first what needs you, then the figures you ma
 
 1. Open [Overview](app:/workspace-overview).
 2. Read **Needs attention**: what waits for you, and a line counting the requests nobody in the space has decided yet. "Nothing needs you" means there is nothing.
-3. Read **Key indicators**, grouped as **Capacity**, **Sales**, **Purchases**, **Cash** and **People**. Tap a tile to open where its figure comes from.
-4. Tap **Customize** to pin the tiles you want, in your order.
-5. Tap **All indicators** for the full analytics page.
+3. Read **Key indicators**: the four figures that tell most about your kind of business stand first. Tap a tile to open where its figure comes from.
+4. Tap **More figures** for the others, grouped as **Capacity**, **Sales**, **Purchases**, **Cash** and **People**.
+5. Tap **Customize** to pin the tiles you want, in your order.
+6. Tap **All indicators** for the full analytics page.
 
 **Good to know**
 
 - In a business without places, the page begins with **Your business**: **Invoice a customer**, **Quotes**, **Customers**, **Invoices** and **Me**, each only when its feature is on and your role may use it.
 - You see only the figures your role may read. A figure that could not be read says so and offers **Try again**; one the business cannot know shows **Not available**. Neither is ever zero.
+- The first four depend on the kind of business you chose:
+  - Studio: **Places booked in the coming days**, **Passes ending soon**, **Invoiced**, **Still to be paid**.
+  - Practice and salon: **Appointments ahead**, **Still to be paid**, **Invoiced**, **To pay**.
+  - Shop: **Sales today**, **Goods to order again**, **To pay**, **Still to be paid**.
+  - Freelancer and service business: **Invoiced**, **Still to be paid**, **Open quotes**, **To pay**.
+  - Coworking space, and a business that chose no kind: **Seat utilisation**, **Active memberships**, **Invoiced**, **Still to be paid**.
+- A figure whose feature is off, that your role may not read or that has no answer is not among the four: the next one of your kind of business moves up. The one without an answer stands under **More figures** and says why.
+- The tiles you pin stand before the four, and each stands there only once.
+- How a figure is counted stands on the analytics page, under **How this is counted**.
 - **Active memberships** counts the active people with a plan above 0 or a running membership of the studio, each once; the number of active people stands under it. **Overdue receivables** leaves out invoices with no proven due date or on hold and counts them apart. Both are today's figures: no history is kept.
 - **Into the bank** and **Out of the bank** add the accounts of one currency. With several accounts, transfers between your own accounts are left out, and the tile says so. Two currencies stand on two lines and are never added. **Partial** means that some days have no statement.
 - **Places booked, next 7 days** counts the places taken of the classes from today on, without cancelled classes and appointments. **Passes ending soon** counts the running passes with few classes or few days left; the tile says how many. Each opens its list, and each is there only when your role may open that list and the feature is on.
@@ -8589,6 +8599,8 @@ You look at how the workspace performs.
 - You only see analyses you are allowed to read.
 - Collected is payments matched to invoices. It is not a profit: no costs are in the figure.
 - The current period is partial; its figures still change.
+- Under a figure stands at most one line: the one that changes its meaning, for example that the period is not over or that something is left out.
+- **How this is counted**, at the end of the page, opens everything else: what the figures share first, once, then each figure's own notes under its name. The PDF prints the notes with each figure.
 
 **See also:** [The Invoicing screen](help:user.invoicing.hub)
 

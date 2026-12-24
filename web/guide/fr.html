@@ -473,7 +473,8 @@
 <ol>
 <li>Ouvrez <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/workspace-overview">Vue d'ensemble</a>.</li>
 <li>Lisez <strong>À traiter</strong> : ce qui vous attend, et une ligne qui compte les demandes que personne n'a encore décidées dans l'espace. « Rien ne vous attend » signifie qu'il n'y a rien.</li>
-<li>Lisez <strong>Indicateurs clés</strong>, groupés en <strong>Capacité</strong>, <strong>Ventes</strong>, <strong>Achats</strong>, <strong>Trésorerie</strong> et <strong>Personnes</strong>. Touchez une tuile pour ouvrir l'endroit d'où vient son chiffre.</li>
+<li>Lisez <strong>Indicateurs clés</strong> : les quatre chiffres qui en disent le plus sur votre type d'activité viennent en premier. Touchez une tuile pour ouvrir l'endroit d'où vient son chiffre.</li>
+<li>Touchez <strong>Autres chiffres</strong> pour les autres, groupés en <strong>Capacité</strong>, <strong>Ventes</strong>, <strong>Achats</strong>, <strong>Trésorerie</strong> et <strong>Personnes</strong>.</li>
 <li>Touchez <strong>Personnaliser</strong> pour épingler les tuiles que vous voulez, dans votre ordre.</li>
 <li>Touchez <strong>Tous les indicateurs</strong> pour la page d'analyse complète.</li>
 </ol>
@@ -481,6 +482,18 @@
 <ul>
 <li>Dans une activité sans lieux, la page commence par <strong>Votre activité</strong> : <strong>Facturer un client</strong>, <strong>Devis</strong>, <strong>Clients</strong>, <strong>Factures</strong> et <strong>Me</strong>, chacun seulement quand sa fonction est activée et que votre rôle peut l’utiliser.</li>
 <li>Vous ne voyez que les chiffres que votre rôle peut lire. Un chiffre qui n'a pas pu être lu le dit et propose <strong>Réessayer</strong> ; un chiffre que l'espace ne peut pas connaître affiche <strong>Non disponible</strong>. Aucun des deux n'est jamais zéro.</li>
+<li>Les quatre premiers dépendent du type d'activité choisi :
+<ul>
+<li>Studio : <strong>Places réservées ces prochains jours</strong>, <strong>Cartes bientôt terminées</strong>, <strong>Facturé</strong>, <strong>Reste à encaisser</strong>.</li>
+<li>Cabinet et salon : <strong>Rendez-vous à venir</strong>, <strong>Reste à encaisser</strong>, <strong>Facturé</strong>, <strong>À payer</strong>.</li>
+<li>Commerce : <strong>Ventes du jour</strong>, <strong>Articles à recommander</strong>, <strong>À payer</strong>, <strong>Reste à encaisser</strong>.</li>
+<li>Indépendant·e et entreprise de services : <strong>Facturé</strong>, <strong>Reste à encaisser</strong>, <strong>Devis en attente</strong>, <strong>À payer</strong>.</li>
+<li>Espace de coworking, et activité sans type choisi : <strong>Occupation des places</strong>, <strong>Adhésions actives</strong>, <strong>Facturé</strong>, <strong>Reste à encaisser</strong>.</li>
+</ul>
+</li>
+<li>Un chiffre dont la fonction est désactivée, que votre rôle ne peut pas lire ou qui n'a pas de réponse ne fait pas partie des quatre : le suivant pour votre type d'activité prend sa place. Celui qui n'a pas de réponse se trouve sous <strong>Autres chiffres</strong> et dit pourquoi.</li>
+<li>Les tuiles que vous épinglez viennent avant les quatre, et chacune n'y figure qu'une fois.</li>
+<li>La façon dont un chiffre est compté se lit sur la page d'analyse, sous <strong>Comment c'est compté</strong>.</li>
 <li><strong>Adhésions actives</strong> compte les personnes actives qui ont une formule supérieure à 0 ou un abonnement du studio en cours, chacune une fois ; le nombre de personnes actives figure en dessous. <strong>Créances échues</strong> laisse de côté les factures sans échéance prouvée ou en attente, et les compte à part. Ce sont des chiffres du jour : aucun historique n'est conservé.</li>
 <li><strong>Entrées en banque</strong> et <strong>Sorties de banque</strong> additionnent les comptes d'une même devise. Avec plusieurs comptes, les virements entre vos propres comptes sont exclus, et la tuile le dit. Deux devises figurent sur deux lignes et ne sont jamais additionnées. <strong>Partiel</strong> signifie que certains jours n'ont pas de relevé.</li>
 <li><strong>Places réservées, 7 prochains jours</strong> compte les places prises des cours à partir d'aujourd'hui, sans les cours annulés ni les rendez-vous. <strong>Cartes bientôt terminées</strong> compte les cartes en cours auxquelles il reste peu de cours ou peu de jours ; la tuile dit combien. Chacun ouvre sa liste et n'est là que si votre rôle peut ouvrir cette liste et si la fonction est activée.</li>
@@ -6281,6 +6294,8 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Vous ne voyez que les analyses que vous avez le droit de lire.</li>
 <li>« Encaissé » désigne les paiements rapprochés des factures. Ce n'est pas un bénéfice : aucun coût n'entre dans le chiffre.</li>
 <li>La période en cours est partielle ; ses chiffres changent encore.</li>
+<li>Sous un chiffre se trouve au plus une ligne : celle qui en change le sens, par exemple que la période n'est pas terminée ou que quelque chose n'est pas compté.</li>
+<li><strong>Comment c'est compté</strong>, à la fin de la page, ouvre tout le reste : d'abord, une seule fois, ce que les chiffres ont en commun, puis les remarques propres à chaque chiffre sous son nom. Le PDF imprime les remarques avec chaque chiffre.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#l%C3%A9cran-facturation">L'écran Facturation</a></p>
 </div></article><article class="section no-media" id="user.invoicing.bi-costs" data-roles="owner billing"><header><h3>Charges, échéances et charges partagées dans l'analyse <a class="permalink" href="#user.invoicing.bi-costs" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propriétaire</span><span class="role role-billing">Administrateur·rice facturation</span></div></header><div class="body"><p>Vous voulez le côté achats de l'analyse : ce que l'espace a dépensé, doit encore et s'attend encore à payer, et comment les charges partagées pèsent sur chaque ressource.</p>

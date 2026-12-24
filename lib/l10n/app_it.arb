@@ -3352,6 +3352,7 @@
   "biGrainQuarter": "Trimestre",
   "biGroupBy": "Raggruppa per",
   "biGroupNone": "Nessun raggruppamento",
+  "biHowCounted": "Come si conta",
   "biIncompatible": "Il server definisce ora questo indicatore in modo diverso da come lo conosce questa versione dell'app: aggiorni l'app per vederlo.",
   "biInvalidAddress": "Questo indirizzo chiede un’analisi che non esiste; non è stato letto nulla.",
   "biItemMethodAverage": "costo medio",
@@ -19806,6 +19807,9 @@
     "description": "#2583 C2 overview layout"
   },
   "overviewAllIndicators": "Tutti gli indicatori",
+  "overviewAppointmentsAhead": "{days, plural, one{Appuntamenti di oggi} other{Appuntamenti, prossimi {days} giorni}}",
+  "overviewAppointmentsDefinition": "Gli appuntamenti di oggi e dei giorni successivi. Uno annullato non conta.",
+  "overviewAppointmentsTitle": "Prossimi appuntamenti",
   "overviewAttentionAll": "{count, plural, one{Tutto ({count})} other{Tutto ({count})}}",
   "overviewClassPlacesAhead": "Posti prenotati, {days, plural, one{prossimo {days} giorno} other{prossimi {days} giorni}}",
   "overviewClassPlacesDefinition": "Le lezioni previste {days, plural, one{del prossimo {days} giorno} other{dei prossimi {days} giorni}}, oggi compreso: quanti dei loro posti sono occupati. Le lezioni annullate e gli appuntamenti non contano.",
@@ -19828,6 +19832,8 @@
   "@overviewCopyTo": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewCounterToday": "Vendite di oggi",
+  "overviewCounterTodayDefinition": "Le vendite concluse oggi alla cassa. Una correzione non è una vendita.",
   "overviewCurrentState": "Cifra di oggi: per un periodo passato non ne è conservata la storia.",
   "overviewCustomize": "Personalizzi",
   "@overviewCustomize": {
@@ -19863,6 +19869,7 @@
     "description": "#2583 C2 overview layout"
   },
   "overviewMembershipsDefinition": "Le persone attive con un piano superiore a 0 o un abbonamento dello studio in corso, ciascuna contata una volta. Chi è in pausa o se n'è andato non conta, e nemmeno un abbonamento non ancora iniziato o terminato. Il numero di persone accanto comprende tutte quelle attive.",
+  "overviewMoreFigures": "Altre cifre",
   "overviewMoveEarlier": "Anticipi {title}",
   "@overviewMoveEarlier": {
     "description": "#2583 C2 overview layout",
@@ -19888,6 +19895,11 @@
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewOpenPayablesDefinition": "Quanto l’impresa deve ancora per i suoi acquisti, ai fornitori e alle proprie persone.",
+  "overviewOpenQuotes": "Preventivi aperti",
+  "overviewOpenQuotesDefinition": "I preventivi inviati, ancora validi e senza risposta.",
+  "overviewOpenReceivables": "Ancora da incassare",
+  "overviewOpenReceivablesDefinition": "Quanto i clienti devono oggi su tutte le fatture aperte, scadute o no. Ciò che rimborsate non è compreso.",
   "overviewOverdueBasis": "{count, plural, one{1 fattura scaduta; {unknown} senza scadenza provata e {held} sospese, a parte} other{{count} fatture scadute; {unknown} senza scadenza provata e {held} sospese, a parte}}",
   "overviewOverdueDefinition": "Ciò che i membri devono ancora su fatture emesse oltre la scadenza provata, dopo note di credito, pagamenti parziali e perdite, secondo le regole di sollecito. Una fattura senza scadenza provata, o sospesa, è contata a parte e non rientra nell'importo.",
   "overviewOverdueTitle": "Crediti scaduti",
@@ -19910,6 +19922,8 @@
   "overviewPlacesRooms": "Sale riunioni",
   "overviewPlacesSeats": "Posti",
   "overviewReadFailed": "Lettura non riuscita",
+  "overviewStockBelowMinimum": "Articoli da riordinare",
+  "overviewStockBelowMinimumDefinition": "Gli articoli al livello di riordino o al di sotto.",
   "overviewThisMonth": "Questo mese",
   "overviewTilePosition": "{title}, riquadro {position} di {count}",
   "@overviewTilePosition": {

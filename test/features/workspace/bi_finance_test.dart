@@ -260,12 +260,7 @@ void main() {
       findsNothing,
       reason: 'only inside the explanation, which is folded',
     );
-    await tester.tap(
-      find.descendant(
-        of: find.byKey(const ValueKey('bi-module-finance.invoiced')),
-        matching: find.byKey(const ValueKey('bi-explain')),
-      ),
-    );
+    await tester.tap(find.byKey(const ValueKey('bi-how-counted')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Not a profit'), findsOneWidget);
   });

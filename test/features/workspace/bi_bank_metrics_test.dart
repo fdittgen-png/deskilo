@@ -12,6 +12,7 @@ import 'package:deskilo/features/workspace/domain/bi_query.dart';
 import 'package:deskilo/features/workspace/domain/kpi_bank.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/bi_how_counted.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/bi_module_section.dart';
 import 'package:deskilo/features/workspace/providers/bi_bank_reader.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
@@ -175,6 +176,11 @@ void main() {
                     module: biModules.firstWhere((m) => m.id == id),
                     query: query,
                   ),
+                BiHowCounted(
+                  workspaceId: 'ws-1',
+                  modules: [for (final id in _ids) biModules.firstWhere((m) => m.id == id)],
+                  query: query,
+                ),
               ],
             ),
           ),
@@ -196,9 +202,11 @@ void main() {
     expect(find.text('€120.00 in, €12.00 out'), findsOneWidget);
     expect(find.text('€120.00 of it not yet explained'), findsOneWidget);
     expect(find.text('€12.00 of it not yet explained'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('bi-how-counted')));
+    await tester.pump();
     expect(
       find.textContaining("by the bank's booking day", findRichText: true),
-      findsWidgets,
+      findsOneWidget,
     );
     expect(
       find.textContaining(
@@ -206,7 +214,7 @@ void main() {
         'Apr 30, 2026.',
         findRichText: true,
       ),
-      findsWidgets,
+      findsOneWidget,
     );
     expect(bank.calls, contains(('2026-03', '2026-03')));
     expect(

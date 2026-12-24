@@ -31,6 +31,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_analyses.dart';
 import '../../helpers/demo_journey.dart';
+import '../../helpers/overview_more.dart';
 import '../../ux/experience_guards.dart';
 
 const _widths = [390.0, 800.0, 1024.0, 1440.0, 1920.0];
@@ -203,6 +204,7 @@ void main() {
       final (_, container) = await _start(tester, width);
       container.read(routerProvider).go('/workspace-overview');
       await tester.pumpAndSettle();
+      await openMoreFigures(tester);
       expect(tester.takeException(), isNull, reason: 'nothing overflows');
 
       final grids = find.byWidgetPredicate(
