@@ -161,4 +161,35 @@ void main() {
       expect((sent.last.$1, sent.last.$2['id'], sent.last.$2['revision']), ('remove', 'n', 1));
     });
   });
+
+  group('steps back over one task', () {
+    /// A change of the task b from [from] days, read at [revision], to [to] days.
+    ScheduleChange change(int from, int to, int revision) => ScheduleChange(
+      before: (task: _task('b', days: from, revision: revision), links: const []),
+      after: (task: _task('b', days: to, revision: revision), links: const []),
+    );
+
+    test('go on the revision under which the task stands again, back and forth', () {
+      final ways = ScheduleWays();
+      final first = change(2, 3, 1).backFrom(2), second = change(3, 4, 2).backFrom(3);
+      // files [way] at [revision]; what it was made on, and what takes it back
+      (int?, ScheduleChange) step(ScheduleChange way, int revision) {
+        final now = ways.current(way), back = now.backFrom(revision);
+        ways.filed(now, back);
+        return (now.before?.task.revision, back);
+      }
+
+      final (onSecond, forthSecond) = step(second, 4);
+      final (onFirst, forthFirst) = step(first, 5);
+      expect((onSecond, onFirst), (3, 4));
+      final (againFirst, _) = step(forthFirst, 6);
+      final (againSecond, _) = step(forthSecond, 7);
+      expect((againFirst, againSecond), (5, 6));
+    });
+
+    test('a step over a task that was not brought back names the revision it knew', () {
+      final first = change(2, 3, 1).backFrom(2);
+      expect(ScheduleWays().current(first).before?.task.revision, 2, reason: 'the server refuses it');
+    });
+  });
 }

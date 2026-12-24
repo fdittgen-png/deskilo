@@ -58,6 +58,9 @@ class _ProjectScheduleScreenState extends ConsumerState<ProjectScheduleScreen> {
   /// which no bar says.
   final _ways = Expando<ScheduleChange>();
 
+  /// Lets several changes of one task be taken back one after the other.
+  final _standing = ScheduleWays();
+
   /// What the chart shows: the same draft for as long as nothing else was read.
   ({ProjectSchedule schedule, BusinessBoard board, PlanDraft draft})? _drawn;
 
@@ -179,15 +182,17 @@ class _ProjectScheduleScreenState extends ConsumerState<ProjectScheduleScreen> {
     // read anew: the change before this one was answered after the chart was drawn
     final schedule = mounted ? ref.read(projectScheduleProvider(_key!)).value : null, board = _drawn?.board;
     if (schedule == null || board == null) return const Declined();
-    final asked =
-        _ways[change] ??
-        switch (schedule.task(change.item!.id)) {
-          // somebody took it out meanwhile, as the chart now shows
-          null => null,
-          _ => schedule.changeOf(schedule.draft(board.hours.isOpenOn).editFor(change, board.zone)),
-        };
+    final way = _ways[change];
+    final asked = way != null
+        ? _standing.current(way)
+        : switch (schedule.task(change.item!.id)) {
+            // somebody took it out meanwhile, as the chart now shows
+            null => null,
+            _ => schedule.changeOf(schedule.draft(board.hours.isOpenOn).editFor(change, board.zone)),
+          };
     if (asked == null) return const Declined();
     final (:back, :refused) = await _file(ref, _key!, asked);
+    if (way != null && back != null) _standing.filed(asked, back);
     return back == null ? Refused(words: refused) : Applied(undo: _wayBack(change.inverse, back));
   }
 

@@ -1,11 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The page of a project's schedule over the Demo's own door: planned by hand and in the form, taken back, refused where
-// somebody else changed the same task meanwhile, and handed out as a calendar file.
+// somebody else changed the same task meanwhile, and handed out as a calendar file. By mouse, finger and keyboard, on a
+// phone too; and its address while the function is off, through the whole app.
 import 'dart:convert';
 
+import 'package:deskilo/app/app.dart';
+import 'package:deskilo/app/route_ownership.dart';
+import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/data/demo_project_schedule.dart';
+import 'package:deskilo/core/demo/data/device_prefs.dart';
 import 'package:deskilo/core/files/file_saver.dart';
+import 'package:deskilo/core/locale/locale_controller.dart';
 import 'package:deskilo/features/projects/data/project_command.dart';
 import 'package:deskilo/features/projects/presentation/project_schedule_screen.dart';
 import 'package:deskilo/features/projects/providers/project_schedule_providers.dart';
@@ -13,6 +19,8 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/board_finders.dart';
@@ -114,6 +122,48 @@ Future<_Door> _pump(
   return door;
 }
 
+/// How wide a day of the chart is: the photos begin three days after the pages.
+double _day(WidgetTester tester) =>
+    (tester.getTopLeft(boardEntry('Photos of the vineyard')).dx - tester.getTopLeft(boardEntry('Pages and texts')).dx) / 3;
+
+/// Takes hold at [from] with [kind] of pointer, after a [hold] moves by [by] in steps, and lets go.
+Future<void> _pull(
+  WidgetTester tester,
+  Offset from,
+  Offset by, {
+  PointerDeviceKind kind = PointerDeviceKind.mouse,
+  Duration hold = const Duration(milliseconds: 20),
+}) async {
+  final hand = await tester.startGesture(from, kind: kind);
+  await tester.pump(hold);
+  for (var i = 1; i <= 8; i++) {
+    await hand.moveBy(by / 8);
+    await tester.pump(const Duration(milliseconds: 16));
+  }
+  await hand.up();
+  await _rest(tester);
+}
+
+/// Presses [keys] together, the last one last, and waits for what they do.
+Future<void> _keys(WidgetTester tester, List<LogicalKeyboardKey> keys) async {
+  final held = keys.sublist(0, keys.length - 1);
+  for (final key in held) {
+    await tester.sendKeyDownEvent(key);
+  }
+  await tester.sendKeyEvent(keys.last);
+  for (final key in held.reversed) {
+    await tester.sendKeyUpEvent(key);
+  }
+  await _rest(tester);
+}
+
+/// Waits until a change is filed, read again and drawn.
+Future<void> _rest(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
+
 void main() {
   Finder field(String name) => find.byKey(ValueKey('schedule-task-$name'));
 
@@ -144,6 +194,78 @@ void main() {
     await press(tester, find.byTooltip('Undo').first);
     expect(find.text('Ends Wed, May 27'), findsOneWidget);
     expect((await door.task('pages'))['not_before'], isNull);
+  });
+
+  testWidgets('a bar pulled at its end takes longer, and what waits for it moves along', (tester) async {
+    final door = await _pump(tester);
+    final day = _day(tester), pages = tester.getTopLeft(boardEntry('Pages and texts')).dx;
+    // to Friday 15 May, so what waited for Thursday waits for Monday
+    await _pull(tester, tester.getRect(boardEntry('Design')).centerRight - const Offset(2, 0), Offset(2 * day, 0));
+    final (op, sent) = door.changes.single;
+    expect((op, sent['title'], sent['days'], sent['not_before']), ('put', 'Design', 7, null));
+    expect(tester.getTopLeft(boardEntry('Pages and texts')).dx - pages, moreOrLessEquals(3 * day, epsilon: 1));
+    expect(find.text('Ends Thu, May 28'), findsOneWidget);
+  });
+
+  testWidgets('a finger that holds a bar carries it, one that only wipes over it does not', (tester) async {
+    final door = await _pump(tester);
+    final by = Offset(4 * _day(tester), 0), design = tester.getCenter(boardEntry('Design'));
+    await _pull(tester, design, const Offset(0, -40), kind: PointerDeviceKind.touch);
+    expect(door.changes, isEmpty);
+
+    await _pull(
+      tester,
+      tester.getCenter(boardEntry('Design')),
+      by,
+      kind: PointerDeviceKind.touch,
+      hold: const Duration(milliseconds: 600),
+    );
+    final (op, sent) = door.changes.single;
+    expect((op, sent['title'], sent['days'], sent['not_before']), ('put', 'Design', 5, '2026-05-11'));
+    expect(find.text('Ends Thu, May 28'), findsOneWidget);
+  });
+
+  testWidgets('the keyboard alone moves a bar', (tester) async {
+    final door = await _pump(tester);
+    for (var i = 0; i < 30 && FocusManager.instance.primaryFocus?.debugLabel != 'board'; i++) {
+      await _keys(tester, [LogicalKeyboardKey.tab]);
+    }
+    // from the task of today past its milestone
+    await _keys(tester, [LogicalKeyboardKey.arrowDown]);
+    await _keys(tester, [LogicalKeyboardKey.arrowDown]);
+    await _keys(tester, [LogicalKeyboardKey.space]);
+    await _keys(tester, [LogicalKeyboardKey.arrowRight]);
+    expect(door.changes, isEmpty, reason: 'still in the hand');
+    await _keys(tester, [LogicalKeyboardKey.enter]);
+    expect((door.changes.single.$2['title'], door.changes.single.$2['not_before']), ('Pages and texts', '2026-05-16'));
+    expect(find.text('Ends Thu, May 28'), findsOneWidget, reason: 'a Saturday is no working day: it begins on Monday');
+  });
+
+  testWidgets('the keys for Undo and Redo go over what a hand did and what a form did', (tester) async {
+    final door = await _pump(tester);
+    const undo = [LogicalKeyboardKey.controlLeft, LogicalKeyboardKey.keyZ];
+    const redo = [LogicalKeyboardKey.controlLeft, LogicalKeyboardKey.shiftLeft, LogicalKeyboardKey.keyZ];
+    Future<(Object?, Object?)> pages() async {
+      final task = await door.task('pages');
+      return (task['not_before'], task['days']);
+    }
+
+    await _pull(tester, tester.getCenter(boardEntry('Pages and texts')), Offset(3.3 * _day(tester), 0));
+    await press(tester, boardEntry('Pages and texts'));
+    await tester.enterText(field('days'), '7');
+    await save(tester);
+    expect(await pages(), ('2026-05-18', 7));
+
+    await _keys(tester, undo);
+    expect(await pages(), ('2026-05-18', 6));
+    await _keys(tester, undo);
+    expect(await pages(), (null, 6));
+    expect(find.text('Ends Wed, May 27'), findsOneWidget);
+    await _keys(tester, redo);
+    expect(await pages(), ('2026-05-18', 6));
+    await _keys(tester, redo);
+    expect(await pages(), ('2026-05-18', 7));
+    expect(find.text('Ends Fri, May 29'), findsOneWidget);
   });
 
   testWidgets('a new task is planned in the form, and Undo takes it out again', (tester) async {
@@ -294,6 +416,38 @@ void main() {
     expect(pages, contains('Vineyard website'), reason: 'whose task it is, among everything else');
   });
 
+  testWidgets('its address opens the projects and says why while the function is off', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final door = _Door();
+    const off = WorkspaceFeature.projectSchedule;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...standardTestOverrides(
+            workspace: FakeWorkspaceRepository.withWorkspace(
+              featureFlags: {for (final feature in WorkspaceFeature.values) feature.name: feature != off},
+            ),
+          ),
+          enabledFeaturesSyncProvider.overrideWithValue(
+            effectiveFeatures(WorkspaceFeature.values.toSet().difference({off})),
+          ),
+          projectScheduleCommandProvider.overrideWithValue(door.call),
+          localeStoreProvider.overrideWithValue(InMemoryLocaleStore()..languageCode = 'en'),
+        ],
+        child: const DeskiloApp(),
+      ),
+    );
+    await _rest(tester);
+    final router = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp))).read(routerProvider)
+      ..go('/money/projects/$_website/schedule');
+    await _rest(tester);
+    expect(currentRouteOf(router).path, '/money/projects', reason: 'the page it hangs under, which is on');
+    expect(find.text('Project schedule is switched off in Test Space.'), findsOneWidget);
+    expect(find.byType(ProjectScheduleScreen), findsNothing);
+  });
+
   group('on a phone', () {
     setUpAll(loadRealFonts);
 
@@ -303,6 +457,24 @@ void main() {
         expect(boardEntry('Pages and texts'), findsNothing, reason: 'lines, not bars');
         expect(find.text('Pages and texts'), findsOneWidget);
         expect(guardProblems(tester, width: width), isEmpty);
+      });
+    }
+
+    for (final scale in [1.0, 2.0]) {
+      testWidgets('a line opens the form of its task, and the list says the new end, text ×$scale', (tester) async {
+        final door = await _pump(tester, size: const Size(390, 780), textScale: scale);
+        expect(find.text('Ends Wed, May 27'), findsOneWidget);
+        await tester.scrollUntilVisible(find.text('Pages and texts'), 200, scrollable: find.byType(Scrollable).last);
+        await press(tester, find.text('Pages and texts'));
+        await tester.enterText(field('days'), '8');
+        await _rest(tester);
+        expect(guardProblems(tester, width: 390), isEmpty);
+        await tester.ensureVisible(field('save'));
+        await save(tester);
+        expect(field('save'), findsNothing);
+        expect((await door.task('pages'))['days'], 8);
+        expect(find.text('Ends Fri, May 29'), findsOneWidget);
+        expect(guardProblems(tester, width: 390), isEmpty);
       });
     }
   });

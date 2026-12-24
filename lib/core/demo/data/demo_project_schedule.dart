@@ -28,9 +28,8 @@ final _plansOf = Expando<Map<Object?, _Plan>>('demo project schedules');
 Map<Object?, _Plan> _seeded() => {'kessler-project-website': _website()};
 
 /// The schedules of the projects that [projects] lists, in memory for the [visit], whichever person looks; without one, for
-/// this door alone. As on the server a task that changed
-/// since it was read is refused, a link somebody else made since stays, one they took out stays out, and tasks never wait
-/// for each other in a circle.
+/// this door alone. As on the server a task that changed since it was read is refused, a link somebody else made since
+/// stays, one they took out stays out, and tasks never wait for each other in a circle.
 Future<Map<String, Object?>> Function(String w, String op, Map<String, Object?> data) demoProjectSchedule(
   Future<Map<String, Object?>> Function(String w, String op, Map<String, Object?> data) projects, {
   DemoFixture? visit,

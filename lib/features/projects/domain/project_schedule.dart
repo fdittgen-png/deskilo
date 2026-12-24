@@ -74,10 +74,44 @@ class ScheduleChange {
   final TaskWithLinks? before;
   final TaskWithLinks? after;
 
-  /// The change that takes this one back, once it was filed at [revision] (null when the task was taken out).
-  ScheduleChange backFrom(int? revision) {
-    TaskWithLinks? now(TaskWithLinks? part) => part == null ? null : (task: part.task.at(revision), links: part.links);
-    return ScheduleChange(before: now(after), after: now(before));
+  /// The change that takes this one back, once it was filed at [revision] (null when the task was taken out). What it leads
+  /// back to keeps the revision it was read with, by which [ScheduleWays] knows it again.
+  ScheduleChange backFrom(int? revision) => ScheduleChange(before: _at(after, revision), after: before);
+
+  /// This change made on [revision] of its task.
+  ScheduleChange on(int? revision) => ScheduleChange(before: _at(before, revision), after: after);
+
+  /// [part] with its task at [revision]; null when there is none.
+  static TaskWithLinks? _at(TaskWithLinks? part, int? revision) =>
+      part == null ? null : (task: part.task.at(revision), links: part.links);
+}
+
+/// Under which revision each task stands again that Undo or Redo brought back. The server counts on with every change, so a
+/// task taken back is as it was under a new number, and an older step back still names the one before.
+class ScheduleWays {
+  /// The revision a task has now, by the task and the revision under which it was the same.
+  final _now = <(String, int), int>{};
+
+  /// [way], a step back or forth, on the revision its task has now. It stays as it is when the task was not brought back
+  /// since: if somebody else changed it, the server refuses the step.
+  ScheduleChange current(ScheduleChange way) {
+    final task = way.before?.task;
+    if (task == null) return way;
+    var revision = task.revision;
+    for (var next = revision; next != null; next = _now[(task.id, next)]) {
+      revision = next;
+    }
+    return way.on(revision);
+  }
+
+  /// Remembers that the step [way] was filed; [back] is what takes it back.
+  void filed(ScheduleChange way, ScheduleChange back) {
+    final was = way.after?.task, now = back.before?.task.revision;
+    final before = was?.revision;
+    if (was == null || before == null || now == null) return;
+    // a task that was taken out begins at 1 again: that number is the newest now, whatever it stood for before
+    _now.remove((was.id, now));
+    if (before != now) _now[(was.id, before)] = now;
   }
 }
 
