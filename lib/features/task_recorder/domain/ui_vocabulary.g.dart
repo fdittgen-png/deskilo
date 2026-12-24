@@ -1456,6 +1456,7 @@ const Set<String> uiKeys = {
   'delivery-tracking-submit',
   'demo-absence',
   'demo-absence-chiara',
+  'demo-absence-dalia',
   'demo-account',
   'demo-ada-tomorrow',
   'demo-allocation-0',

@@ -21,9 +21,6 @@ import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
-import 'package:deskilo/features/sessions/data/in_memory_member_absences.dart';
-import 'package:deskilo/features/sessions/domain/member_absences.dart';
-import 'package:deskilo/features/sessions/domain/session_change_set.dart';
 import 'package:deskilo/features/sessions/providers/member_absence_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_roster_providers.dart';
@@ -77,7 +74,8 @@ class _Studio {
       ..clear()
       ..addAll([
         for (final m in everybody)
-          if (m.id != memberId) m.userId == account ? m.copyWith(userId: 'account-${m.id}') : m,
+          if (m.id != memberId)
+            if (m.userId == account) m.copyWith(userId: 'account-${m.id}') else m,
       ]);
     fixture.actor.memberId = memberId;
     fixture.workspaces.extraMyMemberships

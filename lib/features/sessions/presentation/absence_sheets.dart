@@ -14,7 +14,6 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
-import '../domain/member_absences.dart';
 import '../providers/member_absence_providers.dart';
 import 'absence_words.dart';
 import 'roster_refusal_text.dart';

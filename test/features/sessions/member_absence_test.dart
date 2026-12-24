@@ -14,7 +14,6 @@ import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/presentation/event_destination.dart';
 import 'package:deskilo/features/sessions/data/in_memory_member_absences.dart';
-import 'package:deskilo/features/sessions/domain/member_absences.dart';
 import 'package:deskilo/features/sessions/providers/member_absence_providers.dart';
 import 'package:deskilo/features/workspace/domain/attention.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';

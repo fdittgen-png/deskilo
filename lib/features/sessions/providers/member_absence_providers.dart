@@ -22,6 +22,14 @@ import '../domain/member_absences.dart';
 import 'recorded_session_providers.dart' show shownWithClients;
 import 'session_roster_providers.dart' show sessionRosterPortProvider;
 
+// what the Demo needs to answer for absences, the date called off and the request for a substitute that follow from one
+export '../data/in_memory_member_absences.dart' show InMemoryMemberAbsences, KeptAbsence;
+export '../domain/member_absences.dart';
+export '../domain/session_change_set.dart' show DateCancelled;
+export '../domain/session_resources.dart' show WeeklyHours;
+export '../domain/session_substitute.dart';
+export 'session_roster_providers.dart' show sessionSubstitutePortProvider;
+
 /// Where absences are read and written: the server, or in memory beside the Demo's rosters.
 final memberAbsencePortProvider = Provider<MemberAbsencePort>(
   (ref) => switch (ref.watch(sessionRosterPortProvider)) {

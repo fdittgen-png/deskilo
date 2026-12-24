@@ -17,7 +17,6 @@ import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider, enabledFeaturesSyncProvider, myPermissionsProvider;
-import '../domain/member_absences.dart';
 import '../providers/member_absence_providers.dart';
 import 'absence_tile.dart';
 import 'absence_words.dart';

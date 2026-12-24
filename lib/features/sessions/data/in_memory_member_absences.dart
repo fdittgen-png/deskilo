@@ -120,8 +120,7 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
     AbsenceState? state,
     ({DateTime at, DateTime day})? end,
     DateTime? reviewOn,
-    DateTime? askedUntil,
-    String? eventId,
+    ({DateTime? until, String? eventId})? asked,
     bool unanswered = false,
   }) => _keep(
     MemberAbsence(
@@ -133,8 +132,8 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
       firstDay: a.firstDay,
       lastDay: end?.day ?? a.lastDay,
       reviewOn: reviewOn,
-      askedUntil: askedUntil,
-      eventId: eventId,
+      askedUntil: asked?.until,
+      eventId: asked?.eventId,
       unanswered: unanswered,
     ),
   );
@@ -169,7 +168,7 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
         firstDay: first,
         lastDay: last,
       );
-      return _changed(asked, eventId: _ask(asked, last, to));
+      return _changed(asked, asked: (until: null, eventId: _ask(asked, last, to)));
     });
   }
 
@@ -215,7 +214,7 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
           final end = startOf(addCalendarDays(until, 1));
           if (!end.isAfter(a.endsAt!)) _refuse(AbsenceRefusal.earlier);
           if (a.askedUntil != null) _refuse(AbsenceRefusal.asked);
-          return _changed(a, askedUntil: until, eventId: _ask(a, until, end, extended: true));
+          return _changed(a, asked: (until: until, eventId: _ask(a, until, end, extended: true)));
         case AbsenceState.approved || AbsenceState.ended:
           _refuse(AbsenceRefusal.over);
         case _:

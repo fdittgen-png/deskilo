@@ -13,7 +13,6 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
-import '../domain/member_absences.dart';
 import '../domain/session_roster.dart';
 import '../providers/member_absence_providers.dart';
 import '../providers/session_booking_providers.dart';

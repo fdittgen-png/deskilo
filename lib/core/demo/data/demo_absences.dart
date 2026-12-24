@@ -4,15 +4,11 @@
 // changes whom they look through. A request is one of the business's events, so whoever decides finds it under What needs
 // you, and the answer changes the absence. The reason stays in the store and is in no event. A request for a substitute is
 // an event in the same way; its answer changes no session, as on the server.
-import 'package:deskilo/features/events/domain/workspace_event.dart';
-import 'package:deskilo/features/sessions/data/in_memory_member_absences.dart';
-import 'package:deskilo/features/sessions/domain/member_absences.dart';
-import 'package:deskilo/features/sessions/domain/session_resources.dart' show WeeklyHours;
-import 'package:deskilo/features/sessions/domain/session_substitute.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../codes/dk_code.dart';
+import '../dataset/demo_dataset_domain.dart' show EventAction, EventStatus, EventType, WorkspaceEvent;
 import '../demo_space_ids.dart';
 import '../seed/demo_course_features.dart';
 import '../seed/demo_session_seed.dart';
@@ -50,7 +46,8 @@ DemoMemberAbsences _made(DemoMoney money) {
   final week = demoClassesOf(money);
   final calendar = _BusinessCalendar(week.zone);
   DateTime? midday(String memberId, DateTime day) => calendar.middle(
-    demoSessionPractitioners[week.workspaceId]?.where((p) => p.memberId == memberId && !p.retired).firstOrNull?.hours ?? const [],
+    demoSessionPractitioners[week.workspaceId]?.where((p) => p.memberId == memberId && !p.retired)
+        .firstOrNull?.hours ?? const [],
     day,
   );
   final store = DemoMemberAbsences(
@@ -60,7 +57,9 @@ DemoMemberAbsences _made(DemoMoney money) {
     middayOf: midday,
     startOf: calendar.at,
     dayOf: calendar.dayOf,
-    starting: [if (week.workspaceId == demoStudioSpaceId) _daliasHalfDay(calendar, calendar.dayOf(money.clock()), midday)],
+    starting: [
+      if (week.workspaceId == demoStudioSpaceId) _daliasHalfDay(calendar, calendar.dayOf(money.clock()), midday),
+    ],
   );
   if (money.eventRepository case final events?) _wireRequests(store, events, week.workspaceId, money.clock);
   return store;
@@ -197,7 +196,8 @@ Future<List<TouchedSession>> demoSessionsTouched(
   await appointments?.clientsOf(week.workspaceId, me);
   await week.book.refresh();
   final store = demoAbsenceStoreOf(money);
-  final memberOf = {for (final p in demoSessionPractitioners[week.workspaceId] ?? const <SessionPractitioner>[]) p.id: p.memberId};
+  final practitioners = demoSessionPractitioners[week.workspaceId] ?? const <SessionPractitioner>[];
+  final memberOf = {for (final p in practitioners) p.id: p.memberId};
   bool here(SessionLeader l, BookableSession s) =>
       l.teaches && l.practitionerId != me && !store.isAway(memberOf[l.practitionerId] ?? '', s.startsAt, s.endsAt);
   final touched = <TouchedSession>[];
@@ -225,7 +225,9 @@ Future<List<TouchedSession>> demoSessionsTouched(
         teaches: mine.teaches,
         otherTeacher: leaders.any((l) => here(l, s)),
         booked: places.length,
-        people: nameOf == null ? null : [for (final p in places) (bookingId: p.bookingId, memberId: p.memberId, person: p.person)],
+        people: nameOf == null
+            ? null
+            : [for (final p in places) (bookingId: p.bookingId, memberId: p.memberId, person: p.person)],
       ),
     );
   }
@@ -267,7 +269,10 @@ class DemoSessionSubstitute implements SessionSubstitutePort {
     if (session.state != RosterSessionState.scheduled) throw _refused(SessionRosterRefusal.notScheduled);
     if (!session.startsAt.isAfter(_roster.now())) throw _refused(SessionRosterRefusal.started);
     bool asks(WorkspaceEvent e) =>
-        e.type == EventType.sessionSubstitute && e.isPending && e.actorMemberId == me() && e.payload['session_id'] == sessionId;
+        e.type == EventType.sessionSubstitute &&
+        e.isPending &&
+        e.actorMemberId == me() &&
+        e.payload['session_id'] == sessionId;
     if (_events.events.any(asks)) throw _refused(SessionRosterRefusal.asked);
     _events.events.add(
       WorkspaceEvent(

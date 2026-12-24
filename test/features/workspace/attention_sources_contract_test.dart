@@ -52,7 +52,6 @@ import 'package:deskilo/features/money/providers/vat_declaration_providers.dart'
 import 'package:deskilo/features/profile/application/privacy_admin.dart';
 import 'package:deskilo/features/reservations/domain/booking_intent.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
-import 'package:deskilo/features/sessions/domain/member_absences.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo/features/sessions/providers/member_absence_providers.dart';
 import 'package:deskilo/features/sessions/providers/open_places_providers.dart';

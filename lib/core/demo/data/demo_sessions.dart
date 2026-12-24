@@ -128,11 +128,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
       _demoAppointmentsOf(money(ref))..deposits.outcomes.keptTreatment = (ws) => keptTreatment(ref, ws)),
   // the time people are away, and the requests for a substitute: events of the business that whoever decides answers
   memberAbsencePortProvider.overrideWith((ref) => _demoAbsences(ref, money(ref))),
-  sessionSubstitutePortProvider.overrideWith((ref) => switch ((ref.watch(sessionRosterPortProvider), money(ref).eventRepository)) {
-    (final DemoSessionRoster roster, final events?) => DemoSessionSubstitute(roster, events,
-        me: () => ref.read(myMemberProvider).value?.id ?? '', filed: () => ref.container.invalidate(eventsProvider)),
-    _ => throw StateError('the Demo keeps its rosters and its requests in memory'),
-  }),
+  sessionSubstitutePortProvider.overrideWith((ref) => _demoSubstitutes(ref, money(ref))),
   // #5348 -- the desk's reassignment, on the same appointments
   appointmentReassignPortProvider.overrideWith((ref) => switch (ref.watch(appointmentPortProvider)) {
     final DemoAppointments a => a,
@@ -233,6 +229,14 @@ DemoAppointments _demoAppointmentsOf(DemoMoney money) {
       null => false,
     };
 }
+
+/// The requests for a substitute of the business whose money is [money], asked by whoever reads.
+DemoSessionSubstitute _demoSubstitutes(Ref ref, DemoMoney money) =>
+    switch ((ref.watch(sessionRosterPortProvider), money.eventRepository)) {
+      (final DemoSessionRoster roster, final events?) => DemoSessionSubstitute(roster, events,
+          me: () => ref.read(myMemberProvider).value?.id ?? '', filed: () => ref.container.invalidate(eventsProvider)),
+      _ => throw StateError('the Demo keeps its rosters and its requests in memory'),
+    };
 
 /// The absences kept for the business whose money is [money], told who reads them and what they may do.
 DemoMemberAbsences _demoAbsences(Ref ref, DemoMoney money) {
