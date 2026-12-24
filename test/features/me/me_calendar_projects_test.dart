@@ -10,6 +10,8 @@ import 'package:deskilo/core/calendar/class_role.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/seed/demo_studio_leaders.dart' show demoStudioLedClassId;
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/me/data/supabase_me_calendar_repository.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
@@ -265,5 +267,19 @@ void main() {
     expect({for (final i in found) i.projectDate}, containsAll([MeProjectDate.first, MeProjectDate.entry]));
     expect(found.map((i) => i.title), contains('Vineyard website'));
     expect(await read(DemoPersona.owner), isEmpty);
+  });
+
+  test('in the Demo Ada finds the class she organises beside its two teachers, by the id its roster has', () async {
+    final container = ProviderContainer(overrides: demoOverrides(DemoFixture.build()..becomePersona(DemoPersona.owner)));
+    addTearDown(container.dispose);
+    final now = container.read(clockProvider).now();
+    final items = await readMeCalendar(
+      container.read(meCalendarRepositoryProvider),
+      now.subtract(const Duration(days: 30)),
+      now.add(const Duration(days: 30)),
+    );
+    final led = items.where((i) => i.kind == MeCalendarKind.teaching).single;
+    expect((led.id, led.businessId, led.role), (demoStudioLedClassId, demoStudioSpaceId, ClassRole.organiser));
+    expect((led.title, led.business), ('Pilates Mat', 'Studio Brighton'));
   });
 }

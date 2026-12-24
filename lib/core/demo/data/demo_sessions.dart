@@ -1033,6 +1033,13 @@ BookableSession? _demoLedClass(DemoMoney owner, DateTime now) {
   return service == null ? null : demoStudioLedClass(demoDateOf(now), service: service.name, room: room?.name ?? '');
 }
 
+/// The classes that name everybody who leads them, in the Demo business [workspaceId] whose money is [money]: the ones its
+/// rosters open.
+List<SessionRoster> demoLedRosters(String workspaceId, DemoMoney money) => [
+  if (workspaceId == demoStudioSpaceId)
+    if (_demoLedClass(money, money.clock()) case final led?) demoStudioLedRoster(led, _practitioners(workspaceId)),
+];
+
 /// The courses of the Demo's business, answering the person who looks.
 DemoSessionCourses _demoCoursesOf(Ref ref, DemoMoney owner) =>
     _bookingNamedFor(ref, _demoSessionBookingOf(owner, owner.clock)).courses!
