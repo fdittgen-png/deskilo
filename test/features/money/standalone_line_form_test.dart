@@ -5,6 +5,7 @@
 // a price typed with a decimal comma is read by the shared decimal input.
 import 'package:deskilo/features/money/domain/line_unit.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'package:deskilo/features/money/presentation/standalone/standalone_line_editor.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
 import 'package:deskilo/features/money/presentation/widgets/line_unit_picker.dart';
 import 'package:deskilo/features/money/providers/pickable_units_provider.dart';

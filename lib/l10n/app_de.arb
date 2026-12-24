@@ -5694,6 +5694,20 @@
   "clientRecordArchived": "Archiviert",
   "clientRecordArchivedRefusal": "Diese Akte ist archiviert und nimmt keine Notiz mehr auf.",
   "clientRecordChanged": "Jemand hat dies geändert, seit Sie es geöffnet haben. Öffnen Sie es neu, um die Änderung zu sehen.",
+  "clientRecordExportKept": "Der Grund wird mit dem Export aufbewahrt, und der Kunde kann ihn im Export seiner eigenen Daten lesen.",
+  "clientRecordExportNotDelivered": "Die Datei wurde weder gespeichert noch übergeben. Exportieren Sie erneut, um sie zu erhalten: Es bleibt ein einziger Export.",
+  "clientRecordExportNotReached": "Es wurde keine Datei erstellt: Die Antwort kam nicht an. Exportieren Sie erneut: Es bleibt ein einziger Export.",
+  "clientRecordExportOpen": "Akte für den Kunden exportieren",
+  "clientRecordExportReason": "Grund",
+  "clientRecordExportReasonRequired": "Geben Sie den Grund an, in höchstens 500 Zeichen.",
+  "clientRecordGroundAdministrator": "als Aktenverwaltung",
+  "clientRecordGroundAppointmentUpcoming": "ein bevorstehender Termin",
+  "clientRecordGroundAppointmentWindow": "ein vergangener Termin",
+  "clientRecordGroundAssignment": "dem Kunden zugewiesen",
+  "clientRecordGroundAuthor": "als Verfasser",
+  "clientRecordGroundConsentStaff": "erfasst Einwilligungen",
+  "clientRecordGroundSubject": "der Kunde selbst",
+  "clientRecordGroundUnknown": "ein anderer Grund",
   "clientRecordNotReached": "Nicht gespeichert: die Antwort kam nicht an. Speichern Sie erneut: nichts wird doppelt festgehalten.",
   "clientRecordNoteBody": "Notiz",
   "clientRecordNoteEdit": "Notiz berichtigen",
@@ -5703,6 +5717,19 @@
   "clientRecordPolicyRequired": "Eine sensible Notiz steht in einer sensiblen Akte, unter ihrer Aufbewahrungsrichtlinie.",
   "clientRecordPurpose": "Zweck",
   "clientRecordPurposeRequired": "Nennen Sie den Zweck, in höchstens 200 Zeichen.",
+  "clientRecordReadKindConsents": "Hat die Einwilligungen geöffnet",
+  "clientRecordReadKindExport": "Hat die Akte für den Kunden exportiert",
+  "clientRecordReadKindRecord": "Hat eine Akte geöffnet",
+  "clientRecordReadKindRecords": "Hat die Liste der Akten geöffnet",
+  "clientRecordReadKindUnknown": "Ein anderer Zugriff",
+  "clientRecordReadRevisions": "{count, plural, one{1 Notizfassung} other{{count} Notizfassungen}}",
+  "clientRecordReaderErased": "Eine Person, deren Konto gelöscht wurde",
+  "clientRecordReadsClientUnnamed": "Ein Kunde",
+  "clientRecordReadsHint": "Personen, Zeiten und Gründe; nie, was in einer Akte steht.",
+  "clientRecordReadsMore": "Frühere Zugriffe anzeigen",
+  "clientRecordReadsNone": "Bisher hat niemand etwas gelesen.",
+  "clientRecordReadsOfReader": "Was {name} gelesen hat",
+  "clientRecordReadsOpen": "Wer die Akte dieses Kunden gelesen hat",
   "clientRecordReviewNeeded": "Ohne Richtlinie aufbewahrt: zu prüfen",
   "clientRecordSensitive": "Sensibel",
   "clientRecordsClosed": "Diese Seite ist Ihnen verschlossen.",
@@ -9337,6 +9364,7 @@
   "@erasureStoreBackups": {
     "description": "#1915 rights requests: erasureStoreBackups"
   },
+  "erasureStoreClientRecords": "Der Bereich behält, was er aus eigener Pflicht aufbewahren muss",
   "erasureStoreDeviceCaches": "Kopien auf Ihren Geräten — beim Abmelden auf jedem gelöscht",
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"
@@ -12001,6 +12029,9 @@
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverToday": "Heute",
+  "goodsDeliverTodayFrom": "Heute · ab {place}",
+  "goodsDeliveredTitle": "Geliefert",
   "goodsDeliveriesTitle": "Lieferungen",
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -16665,6 +16696,7 @@
   "lineAskText": "Geben Sie einen Text ein",
   "lineAskUnit": "Wählen Sie eine Einheit",
   "lineAskVariant": "Wählen Sie eine Variante",
+  "lineBaseQuantity": "Der Preis gilt für {quantity} Einheiten",
   "lineFromQuote": "Aus Angebot {quote}, Position {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -16686,6 +16718,10 @@
       }
     }
   },
+  "lineLess": "Einzelheiten dieser Position schließen",
+  "lineMore": "Mehr zu dieser Position",
+  "lineMoreParts": "Teillieferung",
+  "lineMoreSet": "Mehr zu dieser Position. Angegeben: {what}",
   "lineNumberFix": "Zuerst die Positionsnummern korrigieren",
   "@lineNumberFix": {
     "description": "#4996 a save refused while a line number is refused"
@@ -16893,6 +16929,16 @@
   "@linePricesUnchecked": {
     "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
   },
+  "lineServiceUnitNotOffered": "Die Leistung wird in „{unit}“ verkauft, einer Einheit, die Ihr Betrieb nicht anbietet. Die Zeile zählt Stück.",
+  "@lineServiceUnitNotOffered": {
+    "description": "Under the unit of a line whose service is sold in a unit the business does not offer",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "lineServiceUnread": "Die Leistung ist gespeichert. Die Liste der Leistungen konnte nicht neu gelesen werden: Wählen Sie die Leistung später in der Position aus.",
   "lineUnitAddConversion": "Umrechnung hinzufügen…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"
@@ -19269,6 +19315,7 @@
   "orderCancelReason": "Warum wird er storniert? (optional)",
   "orderCancelledBecause": "Storniert: {reason}",
   "orderConfirm": "Auftrag bestätigen",
+  "orderConfirmRevision": "Revision {revision} bestätigen",
   "orderContactEmail": "E-Mail des Ansprechpartners",
   "orderContactFact": "den Ansprechpartner, der einen Namen hat und ein Kontakt dieses Kunden oder eine eingegebene Person ist",
   "orderContactField": "Ansprechpartner",
@@ -19284,6 +19331,8 @@
   "orderCurrencyField": "Währung",
   "orderCurrencyHelper": "Alle Preise des Auftrags sind in dieser Währung. Sie ist ab der Bestätigung des Auftrags festgelegt.",
   "orderCurrencyLine": "Währung: {currency}",
+  "orderDeliverLeft": "Liefern · noch {left} von {ordered}",
+  "orderDeliverLinesLeft": "Liefern · noch {left} von {ordered} Positionen",
   "orderDeliveryColumn": "Lieferung",
   "orderDeliveryComplete": "Geliefert",
   "orderDeliveryPartial": "Teilweise geliefert",
@@ -19403,6 +19452,7 @@
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
+  "orderMoreAbout": "Mehr zu diesem Auftrag",
   "orderNoCustomers": "Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.",
   "orderNoInvoiceYet": "Ein bestätigter Auftrag ist keine Rechnung: Nichts ist geschuldet oder gebucht, bevor er in Rechnung gestellt wird.",
   "orderNotAllowedAction": "Sie dürfen das mit Aufträgen in diesem Unternehmen nicht tun.",
@@ -19424,6 +19474,9 @@
   "orderPaymentVoid": "Rechnung storniert",
   "orderProjectLine": "Projekt: {title}",
   "orderProjectNone": "Das Projektbuch enthält noch kein Projekt.",
+  "orderProjectNotFor": "Nicht für ein Projekt",
+  "orderProjectProposed": "Das einzige laufende Projekt dieses Kunden. Wählen Sie „Nicht für ein Projekt“, wenn der Auftrag zu keinem gehört.",
+  "orderProjectUnread": "Die Projekte konnten nicht gelesen werden, daher wird keines vorgeschlagen.",
   "orderRestClose": "Rest abschließen",
   "orderRestClosed": "Abgeschlossen",
   "orderRestClosedBecause": "Rest abgeschlossen: {reason}",
@@ -19489,6 +19542,13 @@
     }
   },
   "orderStale": "Dieser Entwurf hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen zu sehen.",
+  "orderStandAllDelivered": "Geliefert",
+  "orderStandDelivered": "{delivered} von {ordered} geliefert",
+  "orderStandDone": "Erledigt",
+  "orderStandLinesDelivered": "{delivered} von {ordered} Positionen geliefert",
+  "orderStandNotInvoiced": "nicht berechnet",
+  "orderStandNotInvoicedAlone": "Nicht berechnet",
+  "orderStandToPay": "{number}, {amount} zu zahlen",
   "orderStateRefused": "Der Auftrag ist nicht mehr in einem Zustand, der das erlaubt. Öffnen Sie ihn erneut.",
   "orderStatusCancelled": "Storniert",
   "orderStatusChangeOpen": "Bestätigt · Änderung offen",
@@ -20278,6 +20338,7 @@
   "permAllowsApproveCounterDiscounts": "Einer Kassenzeile einen Rabatt über der Grenze des Unternehmens geben oder ihn für eine andere Kassenkraft mit der eigenen PIN freigeben.",
   "permAllowsApproveExpenses": "Von Mitgliedern eingereichte Ausgaben genehmigen.",
   "permAllowsApproveStockAdjustments": "Die von einer Inventur vorgeschlagene Korrektur genehmigen.",
+  "permAllowsAuditClientRecords": "Sehen, wer eine Kundenakte gelesen hat, wann, aus welchem Grund und in welchen Fassungen. Öffnet keine Akte und keine Notiz.",
   "permAllowsBookOwnAppointments": "Einen Termin für einen Kunden mit sich selbst als Behandler buchen und die eigenen Kunden nach Namen finden. Weder Saldo noch Kundenakte werden angezeigt.",
   "permAllowsCheckInSessions": "Eine Person in einer Sitzung als anwesend erfassen und markieren, wer nicht gekommen ist, bis die Anwesenheit schließt.",
   "permAllowsConfigureTill": "Das Layout einer Kasse erstellen, veröffentlichen, kopieren und zurücksetzen: ihre Tasten, Seiten und Werkzeuge. Kassierer nutzen das veröffentlichte Layout ohne dieses Recht.",
@@ -20330,6 +20391,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Bestandskorrekturen genehmigen",
+  "permAuditClientRecords": "Zugriffe auf Kundenakten einsehen",
   "permBookOwnAppointments": "Termine für meine Kunden buchen",
   "permCheckInSessions": "Anwesenheit in Kursen erfassen",
   "permConfigureTill": "Kassen gestalten",
@@ -22594,6 +22656,7 @@
   "quoteConvertReviewed": "Ich habe diese Rechnung geprüft",
   "quoteConvertWouldBe": "Die Rechnung betrüge {amount}",
   "quoteDecisionByIssuer": "Von Ihnen als Aussteller festgehalten: {source}, am {date}. Es ist Ihr Vermerk der Antwort, nicht die Unterschrift des Kunden.",
+  "quoteDecisionNote": "Notiz: {note}",
   "quoteDiscardDraft": "Entwurf verwerfen",
   "quoteDraftSaved": "Entwurf gespeichert.",
   "quoteEditDraft": "Entwurf bearbeiten",
@@ -22639,6 +22702,7 @@
   "quoteRevisionsTitle": "Revisionen",
   "quoteSaveDraft": "Entwurf speichern",
   "quoteSend": "Senden",
+  "quoteSendRevision": "Revision {revision} senden",
   "quoteSendSavedBody": "Es geht mit diesen Positionen hinaus:",
   "quoteSendSavedTitle": "Angebot im zuletzt gespeicherten Stand senden?",
   "quoteSentAs": "Gesendet als {reference}. Diese Revision ändert sich nie.",
@@ -25863,6 +25927,27 @@
   "@sageTaxCode": {
     "description": "#669 - accounting export formats"
   },
+  "salesAmendedOrder": "Revision {draft} · Entwurf, nicht bestätigt. Es gilt Revision {current}.",
+  "salesAmendedQuote": "Revision {draft} · Entwurf, nicht gesendet. Der Kunde hat Revision {current}.",
+  "salesAtOnce": "Alles liefern und berechnen",
+  "salesAtOnceConfirmMissing": "Der Auftrag ist angelegt, aber nicht bestätigt. {why}",
+  "salesAtOnceDeliveryMissing": "Der Auftrag ist bestätigt, die Lieferung fehlt. {why}",
+  "salesAtOnceDifferent": "Etwas ist anders",
+  "salesAtOnceDiffers": "Die Rechnung ergäbe {now}, nicht {said} wie zuvor gesagt. Auftrag und Lieferung stehen, berechnet ist noch nichts: Prüfen Sie die Rechnung, bevor Sie sie ausstellen.",
+  "salesAtOnceDone": "Geliefert und berechnet.",
+  "salesAtOnceInvoiceMissing": "Auftrag und Lieferung stehen, die Rechnung fehlt. {why}",
+  "salesAtOnceLater": "Ware ist für einen späteren Tag gewünscht: Bestätigen und liefern Sie den Auftrag von seiner Seite aus.",
+  "salesAtOnceOfOrder": "Lieferung von {lines, plural, one{{lines} Position} other{{lines} Positionen}} heute ab {place}, Rechnung {total}",
+  "salesAtOnceOfQuote": "Auftrag, Lieferung von {lines, plural, one{{lines} Position} other{{lines} Positionen}} heute ab {place}, Rechnung {total}",
+  "salesAtOnceOrderMissing": "Der Auftrag wurde nicht angelegt. {why}",
+  "salesAtOnceWithVat": "{amount} inkl. USt.",
+  "salesGoOnEditing": "Weiter bearbeiten",
+  "salesLinesStillToDeliver": "{left} von {ordered} Positionen noch zu liefern",
+  "salesNextStepByOthers": "Nächster Schritt: „{step}“. Das kann, wer Rechnungen ausstellen darf.",
+  "salesRevisionInDraft": "Revision {revision} im Entwurf",
+  "salesRevisionTotal": "Revision {revision}: {total} inkl. MwSt.",
+  "salesRevisionTotalPlain": "Revision {revision}: {total}",
+  "salesStillToDeliver": "{left} von {ordered} noch zu liefern",
   "salesTaxWorksheetCsv": "Sales-Tax-Arbeitsblatt (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"

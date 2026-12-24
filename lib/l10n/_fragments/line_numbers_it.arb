@@ -1,4 +1,9 @@
 {
+  "lineMore": "Altro su questa riga",
+  "lineMoreSet": "Altro su questa riga. Indicato: {what}",
+  "lineLess": "Chiudere i dettagli di questa riga",
+  "lineBaseQuantity": "Il prezzo vale per {quantity} unità",
+  "lineMoreParts": "Consegna parziale",
   "lineNumberLabel": "N. riga",
   "@lineNumberLabel": {
     "description": "#4996 label of a quotation or order line's number field"

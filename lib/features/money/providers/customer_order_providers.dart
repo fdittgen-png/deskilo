@@ -8,6 +8,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../application/customer_order_commands.dart';
 import '../data/supabase_customer_order_repository.dart';
 import '../domain/customer_order.dart';
+import '../domain/order_project_choice.dart';
 import 'credit_providers.dart';
 
 final customerOrderRepositoryProvider = Provider<CustomerOrderRepository>(
@@ -72,10 +73,17 @@ final businessOrdersProvider = FutureProvider.autoDispose.family<CustomerOrderLi
   name: 'businessOrdersProvider',
 );
 
-/// The projects a project order may name, as (id, title), of one workspace. The composition root wires it from the
+/// The projects an order may name, of one workspace. The composition root wires it from the
 /// project book (money never imports the projects); with nothing wired there is none to choose.
-final orderProjectChoicesProvider = FutureProvider.autoDispose.family<List<({String id, String title})>, String>(
+final orderProjectChoicesProvider = FutureProvider.autoDispose.family<List<OrderProjectChoice>, String>(
   (ref, workspaceId) async => const [],
+  retry: (_, _) => null,
+  name: 'orderProjectChoicesProvider',
+);
+
+/// Reads the projects of one workspace again after a failure. The composition root wires it to the project book.
+final orderProjectsReadAgainProvider = Provider<void Function(String workspaceId)>(
+  (ref) => (workspaceId) => ref.invalidate(orderProjectChoicesProvider(workspaceId)),
 );
 
 /// One order with its revisions, as the server answers it now.

@@ -83,6 +83,7 @@ const Set<String> workspacePermissionKeys = {
   'administerClientRecords',
   'bookOwnAppointments',
   'reserveRooms',
+  'auditClientRecords',
 };
 
 /// The surfaces, for the app's list of all.
@@ -104,6 +105,7 @@ const List<ActionSpec> workspaceActionSpecs = [
       SettingOutcomes.notSaved,
       SettingOutcomes.unknown,
     },
+    replacesPress: true,
   ),
   ActionSpec(
     WorkspaceActions.declineOptIn,
@@ -117,6 +119,7 @@ const List<ActionSpec> workspaceActionSpecs = [
     targets: workspacePermissionKeys,
     payloadFields: {'role_kind', 'switch_to'},
     outcomes: SettingOutcomes.all,
+    replacesPress: true,
   ),
   ActionSpec(
     WorkspaceActions.saveRole,
@@ -131,6 +134,7 @@ const List<ActionSpec> workspaceActionSpecs = [
     kind: ActionKind.submit,
     payloadFields: {'switch_to'},
     outcomes: SettingOutcomes.all,
+    replacesPress: true,
   ),
   ActionSpec(
     WorkspaceActions.cancelRoleEdit,

@@ -36,83 +36,50 @@ person does on the host's screens, captured for a recording. Internal,
 Not in the package: every sentence, the host's router and its session, the rule
 whether a person may follow a guide, and which pages are protected.
 
-## The ports
+## What a new app has to provide
 
-What `GuideHost` is given, and never looks up:
+`example/` is a whole app of two pages, a shelf of books, that records its own
+task and follows the guide of it. It uses Flutter and the two packages, nothing
+else. `example/shelf.dart` puts the ports together; each has one class or value:
 
-- `session`, a `ValueListenable<GuideSessionState>`: the guide that is open and
-  why it is paused; it speaks when a reader would see something else.
-- `commands`, a `GuideCommands`: visit, acknowledge, skip, back, stop, resume,
-  close, and that the page of a step was opened.
-- `navigator`, a `GuideNavigator`: is this page open, is there
-  no record open for it, is something typed on the page on top, open it, and a
-  `Listenable` that says when another page is open.
-- `pages`, the `PageCatalogue` of `deskilo_task_recording`: which page a step is
-  on, and which one can be opened for it.
-- `names`, a `ControlNames`: the keys that are names, the patterns, and what a
-  control without a name is called.
-- `words`, a `GuideWords` for what the session says: every sentence that is
-  shown or read out.
-- `blocked`: whether another help speaks that has to be answered first.
-- `motion`: whether anything may move.
+| Port | What the app says with it | In the example |
+|---|---|---|
+| `ActionRegistry` | the actions, results and words a recording may hold | `shelfRegistry` |
+| `CaptureActions` | the ids of a tap, a field, a command, a page, a window | `shelfActions` |
+| `ControlNames` | which keys are names, and which controls are its own | `shelfNames` |
+| `PageCatalogue` | the pages a step can stand on | `ShelfPages` |
+| `GuideNavigator` | which page is open; opens another, asks before text is lost | `ShelfNavigator` |
+| `GuideCommands`, `ControlFollower` | its session: the open guide, and what it hears | `ShelfSession` |
+| `RecordingSink`, `RecordingWriter` | where a recording is kept | `MemoryRecordings`, `MemoryRecording` |
+| `RecordingCommands` | open, pause, resume and stop, asked by the bar | `Shelf` |
+| `GuideWords`, `RecordingWords`, `ControlWords` | every sentence, and the key of a text of its own | `ShelfGuideWords`, `ShelfRecordingWords`, `ShelfControlWords` |
+| `TaskLog` | where a fault of the capture is noted | `SilentTaskLog`, of the core |
 
-What `ControlCapture` is given:
+And it has to do this:
 
-- `controller`, the `RecorderController` of `deskilo_task_recording`, asked for
-  only when something happens.
-- `follower`, a `ControlFollower` or null: the running guide, which hears of each
-  step and each command and writes nothing down.
-- `protectedNow`: whether the page on top is none of the recorder's business.
-- `actions`, a `CaptureActions`: the ids under which the host's registry lists a
-  tap, a field, a command, a page and a window.
-- `names`, the `ControlNames` of the guide; its `ownPrefixes` tell the controls of
-  the recorder and the guide, which are never noted.
-- `words`, a `ControlWords`: which message of the host a text is, and the name in
-  a page's bar.
-- `log`, a `TaskLog`: where it is noted, by a short code (`tap_not_noted`), that
-  something could not be captured. The host goes on.
-
-What `RecordingBar` is given: the recorder's `status`, a `RecordingWords` and a
-`RecordingCommands` (open, pause, resume, stop).
-
-## Host adapter obligations
-
-A host that shows the layer must:
-
-1. Place `GuideHost` above its navigator, over the whole app. The pane brings
-   its own `Overlay` for its tooltips, and the ring takes no tap.
-2. Implement `GuideWords` in the language of its reader.
-3. Make a new `GuideSessionState` only when something a person sees changed:
+1. Place `GuideHost` and `RecordingBar` above its navigator, over the whole
+   app, and hand `ControlCapture` each pointer, the `Actions` dispatcher and
+   the life of that layer (`ShelfLayers`).
+2. Say when a page was opened (`screenOpened`), after the recorder knows the
+   page (`setPage`), and give the navigator a `WindowObserver`.
+3. Report each command before it runs and when it ended (`commandStarted`,
+   `commandEnded`), and call `typedText.saved` when it succeeded. The text that
+   was typed and the button that was pressed for it are noted first.
+4. Make a new `GuideSessionState` only when a person would see something else:
    the layer is built for each of them.
-4. Ask the reader before typed work is lost: `GuideNavigator.open` is told
-   (`ask`) that something is typed on the page, and answers false when the
-   reader stays.
-5. Say whether anything may move: the reader's own setting for reduced motion
-   counts.
-6. Keep `ControlNames` the same for as long as the layer lives, and use the
-   same names in what it records.
-
-A host that records must also:
-
-7. Hand each pointer over its app to `ControlCapture`, put the dispatcher of its
-   `guideListener` into an `Actions` around the app, and call `attach` and
-   `detach` with the life of that layer.
-8. Say when a page was opened (`screenOpened`), give its navigator a
-   `WindowObserver`, and report each command before it runs and when it ended
-   (`commandStarted`, `commandEnded`). After a command that succeeded it calls
-   `typedText.saved`.
-9. List in its registry every action of `CaptureActions`, and keep the values of
-   fields to recordings a person started for that.
-10. Place `RecordingBar` over its whole screen, above its navigator.
+5. Keep what is typed and switched only in a recording a person started for
+   that. Any other says which field and which switch, and nothing else.
+6. Say what is private (`protectedNow`), whether another help speaks first
+   (`blocked`) and whether anything may move (`motion`); the reader's own
+   setting for reduced motion counts.
 
 Colours and text styles come from the host's `Theme`; the few distances and
-corners are in `lib/src/guide_sizes.dart`. `test/invented_app.dart` is a whole
-host of two pages, `test/captured_shop.dart` the same with a recorder.
+corners are in `lib/src/guide_sizes.dart`.
 
 ## Dependencies and licence
 
 Runtime: Flutter and `deskilo_task_recording`. No state management, no router,
-no `package:deskilo`; `test/independence_test.dart` pins this. The package is
+no `package:deskilo`; `test/independence_test.dart` pins this for the example too. The package is
 part of the repository and carries its licence (AGPL-3.0-or-later, see the root
 `LICENSE` and `LICENSE-EXCEPTIONS.md`); every source file has the SPDX line.
 

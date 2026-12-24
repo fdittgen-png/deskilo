@@ -10796,6 +10796,53 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jemand hat dies geändert, seit Sie es geöffnet haben. Öffnen Sie es neu, um die Änderung zu sehen.';
 
   @override
+  String get clientRecordExportKept =>
+      'Der Grund wird mit dem Export aufbewahrt, und der Kunde kann ihn im Export seiner eigenen Daten lesen.';
+
+  @override
+  String get clientRecordExportNotDelivered =>
+      'Die Datei wurde weder gespeichert noch übergeben. Exportieren Sie erneut, um sie zu erhalten: Es bleibt ein einziger Export.';
+
+  @override
+  String get clientRecordExportNotReached =>
+      'Es wurde keine Datei erstellt: Die Antwort kam nicht an. Exportieren Sie erneut: Es bleibt ein einziger Export.';
+
+  @override
+  String get clientRecordExportOpen => 'Akte für den Kunden exportieren';
+
+  @override
+  String get clientRecordExportReason => 'Grund';
+
+  @override
+  String get clientRecordExportReasonRequired =>
+      'Geben Sie den Grund an, in höchstens 500 Zeichen.';
+
+  @override
+  String get clientRecordGroundAdministrator => 'als Aktenverwaltung';
+
+  @override
+  String get clientRecordGroundAppointmentUpcoming =>
+      'ein bevorstehender Termin';
+
+  @override
+  String get clientRecordGroundAppointmentWindow => 'ein vergangener Termin';
+
+  @override
+  String get clientRecordGroundAssignment => 'dem Kunden zugewiesen';
+
+  @override
+  String get clientRecordGroundAuthor => 'als Verfasser';
+
+  @override
+  String get clientRecordGroundConsentStaff => 'erfasst Einwilligungen';
+
+  @override
+  String get clientRecordGroundSubject => 'der Kunde selbst';
+
+  @override
+  String get clientRecordGroundUnknown => 'ein anderer Grund';
+
+  @override
   String get clientRecordNotReached =>
       'Nicht gespeichert: die Antwort kam nicht an. Speichern Sie erneut: nichts wird doppelt festgehalten.';
 
@@ -10824,6 +10871,58 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get clientRecordPurposeRequired =>
       'Nennen Sie den Zweck, in höchstens 200 Zeichen.';
+
+  @override
+  String get clientRecordReadKindConsents => 'Hat die Einwilligungen geöffnet';
+
+  @override
+  String get clientRecordReadKindExport =>
+      'Hat die Akte für den Kunden exportiert';
+
+  @override
+  String get clientRecordReadKindRecord => 'Hat eine Akte geöffnet';
+
+  @override
+  String get clientRecordReadKindRecords => 'Hat die Liste der Akten geöffnet';
+
+  @override
+  String get clientRecordReadKindUnknown => 'Ein anderer Zugriff';
+
+  @override
+  String clientRecordReadRevisions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Notizfassungen',
+      one: '1 Notizfassung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clientRecordReaderErased =>
+      'Eine Person, deren Konto gelöscht wurde';
+
+  @override
+  String get clientRecordReadsClientUnnamed => 'Ein Kunde';
+
+  @override
+  String get clientRecordReadsHint =>
+      'Personen, Zeiten und Gründe; nie, was in einer Akte steht.';
+
+  @override
+  String get clientRecordReadsMore => 'Frühere Zugriffe anzeigen';
+
+  @override
+  String get clientRecordReadsNone => 'Bisher hat niemand etwas gelesen.';
+
+  @override
+  String clientRecordReadsOfReader(String name) {
+    return 'Was $name gelesen hat';
+  }
+
+  @override
+  String get clientRecordReadsOpen => 'Wer die Akte dieses Kunden gelesen hat';
 
   @override
   String get clientRecordReviewNeeded =>
@@ -16611,6 +16710,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sicherungen des Betreibers — laufen nach ihrem Turnus ab';
 
   @override
+  String get erasureStoreClientRecords =>
+      'Der Bereich behält, was er aus eigener Pflicht aufbewahren muss';
+
+  @override
   String get erasureStoreDeviceCaches =>
       'Kopien auf Ihren Geräten — beim Abmelden auf jedem gelöscht';
 
@@ -21421,6 +21524,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get goodsDeliverSheetTitle => 'Waren liefern';
+
+  @override
+  String get goodsDeliverToday => 'Heute';
+
+  @override
+  String goodsDeliverTodayFrom(String place) {
+    return 'Heute · ab $place';
+  }
+
+  @override
+  String get goodsDeliveredTitle => 'Geliefert';
 
   @override
   String get goodsDeliveriesTitle => 'Lieferungen';
@@ -29380,6 +29494,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lineAskVariant => 'Wählen Sie eine Variante';
 
   @override
+  String lineBaseQuantity(String quantity) {
+    return 'Der Preis gilt für $quantity Einheiten';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Aus Angebot $quote, Position $line';
   }
@@ -29387,6 +29506,20 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String lineFromQuoteOnly(String quote) {
     return 'Aus Angebot $quote';
+  }
+
+  @override
+  String get lineLess => 'Einzelheiten dieser Position schließen';
+
+  @override
+  String get lineMore => 'Mehr zu dieser Position';
+
+  @override
+  String get lineMoreParts => 'Teillieferung';
+
+  @override
+  String lineMoreSet(String what) {
+    return 'Mehr zu dieser Position. Angegeben: $what';
   }
 
   @override
@@ -29513,6 +29646,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get linePricesUnchecked =>
       'Entwurf gespeichert, aber seine Preise konnten nicht zurückgelesen werden. Speichern Sie ihn erneut, bevor Sie fortfahren.';
+
+  @override
+  String lineServiceUnitNotOffered(String unit) {
+    return 'Die Leistung wird in „$unit“ verkauft, einer Einheit, die Ihr Betrieb nicht anbietet. Die Zeile zählt Stück.';
+  }
+
+  @override
+  String get lineServiceUnread =>
+      'Die Leistung ist gespeichert. Die Liste der Leistungen konnte nicht neu gelesen werden: Wählen Sie die Leistung später in der Position aus.';
 
   @override
   String get lineUnitAddConversion => 'Umrechnung hinzufügen…';
@@ -34721,6 +34863,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderConfirm => 'Auftrag bestätigen';
 
   @override
+  String orderConfirmRevision(String revision) {
+    return 'Revision $revision bestätigen';
+  }
+
+  @override
   String get orderContactEmail => 'E-Mail des Ansprechpartners';
 
   @override
@@ -34775,6 +34922,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String orderCurrencyLine(String currency) {
     return 'Währung: $currency';
+  }
+
+  @override
+  String orderDeliverLeft(String left, String ordered) {
+    return 'Liefern · noch $left von $ordered';
+  }
+
+  @override
+  String orderDeliverLinesLeft(String left, String ordered) {
+    return 'Liefern · noch $left von $ordered Positionen';
   }
 
   @override
@@ -34924,6 +35081,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vom Tag des Auftrags vorgegeben: diesen Tag leeren, um jeder Position ihren eigenen zu geben';
 
   @override
+  String get orderMoreAbout => 'Mehr zu diesem Auftrag';
+
+  @override
   String get orderNoCustomers =>
       'Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.';
 
@@ -35005,6 +35165,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderProjectNone => 'Das Projektbuch enthält noch kein Projekt.';
+
+  @override
+  String get orderProjectNotFor => 'Nicht für ein Projekt';
+
+  @override
+  String get orderProjectProposed =>
+      'Das einzige laufende Projekt dieses Kunden. Wählen Sie „Nicht für ein Projekt“, wenn der Auftrag zu keinem gehört.';
+
+  @override
+  String get orderProjectUnread =>
+      'Die Projekte konnten nicht gelesen werden, daher wird keines vorgeschlagen.';
 
   @override
   String get orderRestClose => 'Rest abschließen';
@@ -35120,6 +35291,33 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get orderStale =>
       'Dieser Entwurf hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen zu sehen.';
+
+  @override
+  String get orderStandAllDelivered => 'Geliefert';
+
+  @override
+  String orderStandDelivered(String delivered, String ordered) {
+    return '$delivered von $ordered geliefert';
+  }
+
+  @override
+  String get orderStandDone => 'Erledigt';
+
+  @override
+  String orderStandLinesDelivered(String delivered, String ordered) {
+    return '$delivered von $ordered Positionen geliefert';
+  }
+
+  @override
+  String get orderStandNotInvoiced => 'nicht berechnet';
+
+  @override
+  String get orderStandNotInvoicedAlone => 'Nicht berechnet';
+
+  @override
+  String orderStandToPay(String number, String amount) {
+    return '$number, $amount zu zahlen';
+  }
 
   @override
   String get orderStateRefused =>
@@ -36905,6 +37103,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die von einer Inventur vorgeschlagene Korrektur genehmigen.';
 
   @override
+  String get permAllowsAuditClientRecords =>
+      'Sehen, wer eine Kundenakte gelesen hat, wann, aus welchem Grund und in welchen Fassungen. Öffnet keine Akte und keine Notiz.';
+
+  @override
   String get permAllowsBookOwnAppointments =>
       'Einen Termin für einen Kunden mit sich selbst als Behandler buchen und die eigenen Kunden nach Namen finden. Weder Saldo noch Kundenakte werden angezeigt.';
 
@@ -37095,6 +37297,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get permApproveStockAdjustments => 'Bestandskorrekturen genehmigen';
+
+  @override
+  String get permAuditClientRecords => 'Zugriffe auf Kundenakten einsehen';
 
   @override
   String get permBookOwnAppointments => 'Termine für meine Kunden buchen';
@@ -41132,6 +41337,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String quoteDecisionNote(String note) {
+    return 'Notiz: $note';
+  }
+
+  @override
   String get quoteDiscardDraft => 'Entwurf verwerfen';
 
   @override
@@ -41264,6 +41474,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quoteSend => 'Senden';
+
+  @override
+  String quoteSendRevision(String revision) {
+    return 'Revision $revision senden';
+  }
 
   @override
   String get quoteSendSavedBody => 'Es geht mit diesen Positionen hinaus:';
@@ -46194,6 +46409,114 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sageTaxCode => 'Steuerschlüssel (T1 / T0 / T9)';
+
+  @override
+  String salesAmendedOrder(String draft, String current) {
+    return 'Revision $draft · Entwurf, nicht bestätigt. Es gilt Revision $current.';
+  }
+
+  @override
+  String salesAmendedQuote(String draft, String current) {
+    return 'Revision $draft · Entwurf, nicht gesendet. Der Kunde hat Revision $current.';
+  }
+
+  @override
+  String get salesAtOnce => 'Alles liefern und berechnen';
+
+  @override
+  String salesAtOnceConfirmMissing(String why) {
+    return 'Der Auftrag ist angelegt, aber nicht bestätigt. $why';
+  }
+
+  @override
+  String salesAtOnceDeliveryMissing(String why) {
+    return 'Der Auftrag ist bestätigt, die Lieferung fehlt. $why';
+  }
+
+  @override
+  String get salesAtOnceDifferent => 'Etwas ist anders';
+
+  @override
+  String salesAtOnceDiffers(String now, String said) {
+    return 'Die Rechnung ergäbe $now, nicht $said wie zuvor gesagt. Auftrag und Lieferung stehen, berechnet ist noch nichts: Prüfen Sie die Rechnung, bevor Sie sie ausstellen.';
+  }
+
+  @override
+  String get salesAtOnceDone => 'Geliefert und berechnet.';
+
+  @override
+  String salesAtOnceInvoiceMissing(String why) {
+    return 'Auftrag und Lieferung stehen, die Rechnung fehlt. $why';
+  }
+
+  @override
+  String get salesAtOnceLater =>
+      'Ware ist für einen späteren Tag gewünscht: Bestätigen und liefern Sie den Auftrag von seiner Seite aus.';
+
+  @override
+  String salesAtOnceOfOrder(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines Positionen',
+      one: '$lines Position',
+    );
+    return 'Lieferung von $_temp0 heute ab $place, Rechnung $total';
+  }
+
+  @override
+  String salesAtOnceOfQuote(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines Positionen',
+      one: '$lines Position',
+    );
+    return 'Auftrag, Lieferung von $_temp0 heute ab $place, Rechnung $total';
+  }
+
+  @override
+  String salesAtOnceOrderMissing(String why) {
+    return 'Der Auftrag wurde nicht angelegt. $why';
+  }
+
+  @override
+  String salesAtOnceWithVat(String amount) {
+    return '$amount inkl. USt.';
+  }
+
+  @override
+  String get salesGoOnEditing => 'Weiter bearbeiten';
+
+  @override
+  String salesLinesStillToDeliver(String left, String ordered) {
+    return '$left von $ordered Positionen noch zu liefern';
+  }
+
+  @override
+  String salesNextStepByOthers(String step) {
+    return 'Nächster Schritt: „$step“. Das kann, wer Rechnungen ausstellen darf.';
+  }
+
+  @override
+  String salesRevisionInDraft(String revision) {
+    return 'Revision $revision im Entwurf';
+  }
+
+  @override
+  String salesRevisionTotal(String revision, String total) {
+    return 'Revision $revision: $total inkl. MwSt.';
+  }
+
+  @override
+  String salesRevisionTotalPlain(String revision, String total) {
+    return 'Revision $revision: $total';
+  }
+
+  @override
+  String salesStillToDeliver(String left, String ordered) {
+    return '$left von $ordered noch zu liefern';
+  }
 
   @override
   String get salesTaxWorksheetCsv => 'Sales-Tax-Arbeitsblatt (CSV)';

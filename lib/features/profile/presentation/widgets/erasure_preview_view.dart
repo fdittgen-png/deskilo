@@ -25,6 +25,7 @@ String erasureStoreLabel(AppLocalizations l10n, String store) =>
       ErasureStoreKind.pastReservations => l10n.erasureStorePastBookings,
       ErasureStoreKind.membershipRow => l10n.erasureStoreMembership,
       ErasureStoreKind.customAnswersUnderHold => l10n.erasureStoreHeldAnswers,
+      ErasureStoreKind.clientRecords => l10n.erasureStoreClientRecords,
       ErasureStoreKind.otherInstallations => l10n.erasureStoreOtherInstallations,
       ErasureStoreKind.deviceCaches => l10n.erasureStoreDeviceCaches,
       ErasureStoreKind.operatorBackups => l10n.erasureStoreBackups,
@@ -47,7 +48,8 @@ class ErasurePreviewView extends StatelessWidget {
     }) {
       final shown = [
         for (final s in stores)
-          if (!count || (s.count ?? 0) > 0) s,
+          // a store without a count is said to everyone; only a count of none is left out
+          if (!count || s.count != 0) s,
       ];
       if (shown.isEmpty) return const SizedBox.shrink();
       // Invoices and ledger read as one line, under the stricter of their

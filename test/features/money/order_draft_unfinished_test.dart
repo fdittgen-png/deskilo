@@ -25,8 +25,7 @@ void main() {
       await tapDraft(tester, 'order-editor-close');
       expect(find.byKey(const ValueKey('order-total-open')), findsOneWidget, reason: 'the page says why no total stands');
 
-      // at the desk only the main action stands in the bar, the others behind More
-      if (width > 600) await tapDraft(tester, 'order-more');
+      // the other step stands beside the main one, at the desk as on a phone
       await tapDraft(tester, 'order-edit');
       expect(draftField(tester, 'standalone-line-1-price').controller.text, '', reason: 'left out, never 0');
       expect(find.descendant(of: price, matching: find.text(l10n.lineAskPrice)), findsOneWidget);

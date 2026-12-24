@@ -45,6 +45,9 @@ const _parts = [
   StandaloneLineFact.unit,
 ];
 
+/// The parts whose fields stand under the row of the line, where they show only while it is open.
+const _inside = {StandaloneLineFact.item, StandaloneLineFact.variant};
+
 /// What to do about a part of a line that was left out, in the words of its field; null for a fact that is never left
 /// out.
 String? _askWords(AppLocalizations l, StandaloneLineFact fact) => switch (fact) {
@@ -74,6 +77,9 @@ extension LineAsks on StandaloneLineForm {
   String? ask(AppLocalizations l, StandaloneLineFact fact) =>
       asking.parts.contains(fact) && _open(fact) ? _askWords(l, fact) : null;
 
+  /// Whether a part is asked for whose field stands in the opened part of the line.
+  bool get _asksInside => _inside.any((fact) => asking.parts.contains(fact) && _open(fact));
+
   /// The first part this line still asks for, in the order of its fields.
   StandaloneLineFact? get firstAsk => _parts.where((fact) => asking.parts.contains(fact) && _open(fact)).firstOrNull;
 }
@@ -95,6 +101,10 @@ extension DocumentAsks on CommercialDocumentDraft {
           : lines.elementAtOrNull(place - 1);
       if (line != null) line.asking.parts = {...line.asking.parts, part.fact};
     }
+    // a line somebody closed opens again when a part inside is asked for
+    for (final line in lines.where((l) => l.more.value == false && l._asksInside)) {
+      line.more.value = null;
+    }
   }
 
   /// The first part still asked for: the place of its line on the page, from 0, and the part.
@@ -112,13 +122,17 @@ extension DocumentAsks on CommercialDocumentDraft {
     null => null,
   };
 
-  /// Brings the first part asked for into view and puts the cursor in its field, where the field is typed in; nothing
-  /// when there is none.
+  /// Brings the first part asked for into view, opening its line where the field stands inside, and puts the cursor in
+  /// the field, where it is typed in; nothing when there is none.
   Future<void> leadToMissing() async {
     final first = firstAsk;
     if (first == null) return;
     final line = lines[first.index];
-    if (line.asking.place.currentContext case final place?) await Scrollable.ensureVisible(place);
+    if (_inside.contains(first.fact) && line.more.value != true) {
+      line.more.value = true;
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    if (line.asking.place.currentContext case final place? when place.mounted) await Scrollable.ensureVisible(place);
     line.asking.nodes[first.fact]?.requestFocus();
   }
 

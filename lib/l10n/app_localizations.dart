@@ -16010,6 +16010,90 @@ abstract class AppLocalizations {
   /// **'Someone changed this since you opened it. Open it again to see their change.'**
   String get clientRecordChanged;
 
+  /// one sentence on the export form
+  ///
+  /// In en, this message translates to:
+  /// **'The reason is kept with the export, and the client can read it in the export of their own data.'**
+  String get clientRecordExportKept;
+
+  /// the export was made but its file was neither saved nor handed over
+  ///
+  /// In en, this message translates to:
+  /// **'The file was not saved or handed over. Export again to get it: it stays one export.'**
+  String get clientRecordExportNotDelivered;
+
+  /// the answer to an export did not come
+  ///
+  /// In en, this message translates to:
+  /// **'No file was made: the answer did not come. Export again: it stays one export.'**
+  String get clientRecordExportNotReached;
+
+  /// the line in the client's tab that exports the record for the client
+  ///
+  /// In en, this message translates to:
+  /// **'Export the record for the client'**
+  String get clientRecordExportOpen;
+
+  /// field: the reason of the export
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get clientRecordExportReason;
+
+  /// the reason is missing or too long
+  ///
+  /// In en, this message translates to:
+  /// **'Say why, in at most 500 characters.'**
+  String get clientRecordExportReasonRequired;
+
+  /// ground of a read
+  ///
+  /// In en, this message translates to:
+  /// **'as record administrator'**
+  String get clientRecordGroundAdministrator;
+
+  /// ground of a read
+  ///
+  /// In en, this message translates to:
+  /// **'an appointment to come'**
+  String get clientRecordGroundAppointmentUpcoming;
+
+  /// ground of a read
+  ///
+  /// In en, this message translates to:
+  /// **'a past appointment'**
+  String get clientRecordGroundAppointmentWindow;
+
+  /// ground of a read
+  ///
+  /// In en, this message translates to:
+  /// **'assigned to the client'**
+  String get clientRecordGroundAssignment;
+
+  /// ground of a read
+  ///
+  /// In en, this message translates to:
+  /// **'as the author'**
+  String get clientRecordGroundAuthor;
+
+  /// ground of a read
+  ///
+  /// In en, this message translates to:
+  /// **'records consents'**
+  String get clientRecordGroundConsentStaff;
+
+  /// ground of a read
+  ///
+  /// In en, this message translates to:
+  /// **'the client themself'**
+  String get clientRecordGroundSubject;
+
+  /// ground this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'another ground'**
+  String get clientRecordGroundUnknown;
+
   /// #4182 the client records tab
   ///
   /// In en, this message translates to:
@@ -16063,6 +16147,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Say what it is for, in at most 200 characters.'**
   String get clientRecordPurposeRequired;
+
+  /// kind of read
+  ///
+  /// In en, this message translates to:
+  /// **'Opened the consents'**
+  String get clientRecordReadKindConsents;
+
+  /// kind of read
+  ///
+  /// In en, this message translates to:
+  /// **'Exported the record for the client'**
+  String get clientRecordReadKindExport;
+
+  /// kind of read
+  ///
+  /// In en, this message translates to:
+  /// **'Opened a record'**
+  String get clientRecordReadKindRecord;
+
+  /// kind of read
+  ///
+  /// In en, this message translates to:
+  /// **'Opened the list of records'**
+  String get clientRecordReadKindRecords;
+
+  /// kind of read this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Another kind of read'**
+  String get clientRecordReadKindUnknown;
+
+  /// how many note revisions a read showed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 note revision} other{{count} note revisions}}'**
+  String clientRecordReadRevisions(int count);
+
+  /// a reader whose account carries no name any more
+  ///
+  /// In en, this message translates to:
+  /// **'A person whose account was erased'**
+  String get clientRecordReaderErased;
+
+  /// a client whose name the person may not see
+  ///
+  /// In en, this message translates to:
+  /// **'A client'**
+  String get clientRecordReadsClientUnnamed;
+
+  /// under that line: what the list holds
+  ///
+  /// In en, this message translates to:
+  /// **'People, times and grounds; never what a record says.'**
+  String get clientRecordReadsHint;
+
+  /// loads the next page of the list of reads
+  ///
+  /// In en, this message translates to:
+  /// **'Show earlier reads'**
+  String get clientRecordReadsMore;
+
+  /// the list of reads is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has read anything yet.'**
+  String get clientRecordReadsNone;
+
+  /// title of the list of what one person read
+  ///
+  /// In en, this message translates to:
+  /// **'What {name} read'**
+  String clientRecordReadsOfReader(String name);
+
+  /// the line in the client's tab that opens the list of who read
+  ///
+  /// In en, this message translates to:
+  /// **'Who read this client\'s record'**
+  String get clientRecordReadsOpen;
 
   /// #4182 the client records tab
   ///
@@ -25326,6 +25488,12 @@ abstract class AppLocalizations {
   /// **'The operator\'s backups — expire on their rotation'**
   String get erasureStoreBackups;
 
+  /// an erasure preview, under what is kept: one fixed sentence, said to everyone, whether or not the space keeps a client record of the person
+  ///
+  /// In en, this message translates to:
+  /// **'The space keeps what it must keep by its own duty'**
+  String get erasureStoreClientRecords;
+
   /// #1915 rights requests: erasureStoreDeviceCaches
   ///
   /// In en, this message translates to:
@@ -33082,6 +33250,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deliver goods'**
   String get goodsDeliverSheetTitle;
+
+  /// the first line of the delivery sheet: the delivery is made today; the place the goods leave from is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get goodsDeliverToday;
+
+  /// the first line of the delivery sheet: the delivery is made today and the goods leave from this place
+  ///
+  /// In en, this message translates to:
+  /// **'Today · from {place}'**
+  String goodsDeliverTodayFrom(String place);
+
+  /// the title of a document's goods once nothing of them is left to deliver
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get goodsDeliveredTitle;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -44918,6 +45104,12 @@ abstract class AppLocalizations {
   /// **'Choose a variant'**
   String get lineAskVariant;
 
+  /// Under a line whose price is not for one unit but for several (the quantity arrives formatted).
+  ///
+  /// In en, this message translates to:
+  /// **'The price is for {quantity} units'**
+  String lineBaseQuantity(String quantity);
+
   /// #5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now
   ///
   /// In en, this message translates to:
@@ -44929,6 +45121,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {quote}'**
   String lineFromQuoteOnly(String quote);
+
+  /// The same button while the part is open.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the details of this line'**
+  String get lineLess;
+
+  /// The button at a line of a quote, an order or an invoice that opens what the line has beyond its row.
+  ///
+  /// In en, this message translates to:
+  /// **'More about this line'**
+  String get lineMore;
+
+  /// Named in the tooltip of the button when the line says whether a part of it may be delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial delivery'**
+  String get lineMoreParts;
+
+  /// The same button where the closed part holds something; what lists the names of the fields.
+  ///
+  /// In en, this message translates to:
+  /// **'More about this line. Set: {what}'**
+  String lineMoreSet(String what);
 
   /// #4996 a save refused while a line number is refused
   ///
@@ -45115,6 +45331,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Draft saved, but its prices could not be read back. Save it again before you go on.'**
   String get linePricesUnchecked;
+
+  /// Under the unit of a line whose service is sold in a unit the business does not offer
+  ///
+  /// In en, this message translates to:
+  /// **'The service is sold in “{unit}”, a unit your business does not offer. The line counts pieces.'**
+  String lineServiceUnitNotOffered(String unit);
+
+  /// A message after a new service was made from a line, when the list of services could not be read again
+  ///
+  /// In en, this message translates to:
+  /// **'The service is saved. The list of services could not be read again: choose the service in the line later.'**
+  String get lineServiceUnread;
 
   /// #4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet
   ///
@@ -53450,6 +53678,12 @@ abstract class AppLocalizations {
   /// **'Confirm the order'**
   String get orderConfirm;
 
+  /// button: confirms the amended order
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm revision {revision}'**
+  String orderConfirmRevision(String revision);
+
   /// the label of the e-mail of a person typed as the order's contact
   ///
   /// In en, this message translates to:
@@ -53539,6 +53773,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Currency: {currency}'**
   String orderCurrencyLine(String currency);
+
+  /// button of an order: opens the delivery; how much is left of how much
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver · {left} of {ordered} left'**
+  String orderDeliverLeft(String left, String ordered);
+
+  /// button of an order whose goods lie in different units: how many lines are left of how many
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver · {left} of {ordered} lines left'**
+  String orderDeliverLinesLeft(String left, String ordered);
 
   /// the column of the order list that says how much of the goods left
   ///
@@ -53768,6 +54014,12 @@ abstract class AppLocalizations {
   /// **'Set by the order\'s day: clear that day to give each line its own'**
   String get orderLineDateSetByOrder;
 
+  /// the heading over what an order says beside its first card: currency, payment method, discount, delivery, contact
+  ///
+  /// In en, this message translates to:
+  /// **'More about this order'**
+  String get orderMoreAbout;
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -53893,6 +54145,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The project book holds no project yet.'**
   String get orderProjectNone;
+
+  /// the choice of an order's project field that names none
+  ///
+  /// In en, this message translates to:
+  /// **'Not for a project'**
+  String get orderProjectNotFor;
+
+  /// under the project field when the editor proposed the customer's one running project
+  ///
+  /// In en, this message translates to:
+  /// **'The only project running for this customer. Choose \"Not for a project\" if the order is for none.'**
+  String get orderProjectProposed;
+
+  /// under the project field when the project book could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The projects could not be read, so none is proposed.'**
+  String get orderProjectUnread;
 
   /// Action and form title: ends an order of which a part came
   ///
@@ -54067,6 +54337,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This draft changed since you opened it. Open it again to see the current one.'**
   String get orderStale;
+
+  /// where an order stands: all its goods left
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get orderStandAllDelivered;
+
+  /// where an order stands: pieces delivered of pieces ordered
+  ///
+  /// In en, this message translates to:
+  /// **'{delivered} of {ordered} delivered'**
+  String orderStandDelivered(String delivered, String ordered);
+
+  /// where an order stands: all delivered and its invoice paid
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get orderStandDone;
+
+  /// where an order stands when its goods lie in different units: lines delivered of lines ordered
+  ///
+  /// In en, this message translates to:
+  /// **'{delivered} of {ordered} lines delivered'**
+  String orderStandLinesDelivered(String delivered, String ordered);
+
+  /// where an order stands, after its delivery: 12 of 20 delivered · not invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'not invoiced'**
+  String get orderStandNotInvoiced;
+
+  /// where an order of services stands
+  ///
+  /// In en, this message translates to:
+  /// **'Not invoiced'**
+  String get orderStandNotInvoicedAlone;
+
+  /// where an order stands: the number of its invoice and what is still open on it; number is the invoice's reference, amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{number}, {amount} to pay'**
+  String orderStandToPay(String number, String amount);
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -56777,6 +57089,12 @@ abstract class AppLocalizations {
   /// **'Approve the adjustment a stock count proposes.'**
   String get permAllowsApproveStockAdjustments;
 
+  /// the roles page: what the right to the list of who read a client's record allows
+  ///
+  /// In en, this message translates to:
+  /// **'See who read a client\'s record, when, on what ground and which revisions. It opens no record and no note.'**
+  String get permAllowsAuditClientRecords;
+
   /// #4356 the roles page: what booking for one's clients allows
   ///
   /// In en, this message translates to:
@@ -57070,6 +57388,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approve stock adjustments'**
   String get permApproveStockAdjustments;
+
+  /// the roles page: the right to the list of who read a client's record
+  ///
+  /// In en, this message translates to:
+  /// **'See who read client records'**
+  String get permAuditClientRecords;
 
   /// #4356 the roles page: the right to book appointments for one's clients
   ///
@@ -63497,6 +63821,12 @@ abstract class AppLocalizations {
   /// **'Recorded by you, as the issuer: {source}, on {date}. It is your record of the answer, not the customer\'s signature.'**
   String quoteDecisionByIssuer(String date, String source);
 
+  /// under the customer's answer to a quote: the reference or note typed with it
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String quoteDecisionNote(String note);
+
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
   /// In en, this message translates to:
@@ -63712,6 +64042,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get quoteSend;
+
+  /// button: sends the amended quote to the customer
+  ///
+  /// In en, this message translates to:
+  /// **'Send revision {revision}'**
+  String quoteSendRevision(String revision);
 
   /// #4817 under the send question: the lines that will go out follow
   ///
@@ -71092,6 +71428,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT code (T1 / T0 / T9)'**
   String get sageTaxCode;
+
+  /// the line of an order being amended: its next revision is a draft, the confirmed one before still holds
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {draft} · draft, not confirmed. Revision {current} is in force.'**
+  String salesAmendedOrder(String draft, String current);
+
+  /// the line of a quote being amended: its next revision is a draft, the customer still holds the one before
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {draft} · draft, not sent. The customer has revision {current}.'**
+  String salesAmendedQuote(String draft, String current);
+
+  /// button and title of the sheet that makes everything still missing of order, delivery and invoice in one go
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver all and invoice'**
+  String get salesAtOnce;
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: the order is a draft; why is the server's reason, a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The order is made, but not confirmed. {why}'**
+  String salesAtOnceConfirmMissing(String why);
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: no delivery; why is the server's reason, a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The order is confirmed, the delivery is missing. {why}'**
+  String salesAtOnceDeliveryMissing(String why);
+
+  /// leaves the sheet of the one press for the single steps beside it
+  ///
+  /// In en, this message translates to:
+  /// **'Something is different'**
+  String get salesAtOnceDifferent;
+
+  /// opens the check of the invoice when its total is not the one the one press said
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice would come to {now}, not to {said} as said before. The order and the delivery stand, nothing is invoiced yet: check the invoice before you issue it.'**
+  String salesAtOnceDiffers(String now, String said);
+
+  /// said once order, delivery and invoice stand
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered and invoiced.'**
+  String get salesAtOnceDone;
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: no invoice; why is the server's reason, a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The order and the delivery stand, the invoice is missing. {why}'**
+  String salesAtOnceInvoiceMissing(String why);
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: goods of the order just made are wanted later than today
+  ///
+  /// In en, this message translates to:
+  /// **'Goods are wanted on a later day: confirm and deliver the order from its page.'**
+  String get salesAtOnceLater;
+
+  /// what the one press makes of a confirmed order
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery of {lines, plural, one{{lines} line} other{{lines} lines}} today from {place}, invoice {total}'**
+  String salesAtOnceOfOrder(int lines, String place, String total);
+
+  /// what the one press makes of an accepted quote
+  ///
+  /// In en, this message translates to:
+  /// **'Order, delivery of {lines, plural, one{{lines} line} other{{lines} lines}} today from {place}, invoice {total}'**
+  String salesAtOnceOfQuote(int lines, String place, String total);
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: no order; why is the server's reason, a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The order was not made. {why}'**
+  String salesAtOnceOrderMissing(String why);
+
+  /// an invoice total that holds VAT; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} incl. VAT'**
+  String salesAtOnceWithVat(String amount);
+
+  /// button: opens the editor on the draft of an amended quote or order
+  ///
+  /// In en, this message translates to:
+  /// **'Go on editing'**
+  String get salesGoOnEditing;
+
+  /// the check of an invoice made from a quote or an order, its goods in different units: how many of the lines have not left yet
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {ordered} lines still to deliver'**
+  String salesLinesStillToDeliver(String left, String ordered);
+
+  /// told on a quote or an order to a person without the right to issue invoices; step is the words of the button, e.g. Create the order
+  ///
+  /// In en, this message translates to:
+  /// **'Next step: “{step}”. Someone who may issue invoices can do it.'**
+  String salesNextStepByOthers(String step);
+
+  /// the state of a quote or an order in its list while its next revision is a draft
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {revision} in draft'**
+  String salesRevisionInDraft(String revision);
+
+  /// the total of the revision the customer has, while the next one is a draft
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {revision}: {total} incl. VAT'**
+  String salesRevisionTotal(String revision, String total);
+
+  /// the total of the revision the customer has, while the next one is a draft, on a document with no VAT in it
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {revision}: {total}'**
+  String salesRevisionTotalPlain(String revision, String total);
+
+  /// the check of an invoice made from a quote or an order: how much of its goods has not left yet
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {ordered} still to deliver'**
+  String salesStillToDeliver(String left, String ordered);
 
   /// #2362 sales tax: salesTaxWorksheetCsv
   ///

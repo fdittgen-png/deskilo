@@ -2,7 +2,8 @@
 //
 // #4166 (cut 2) -- the words of the quote screens that more than one of them
 // says: a status, a server refusal, the amount of a sent revision and a date.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show parseCommercialDecimal;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies, ExactQuantity;
 import 'package:flutter/material.dart';
 
 import '../../../../core/failure/problem_report.dart';
@@ -14,6 +15,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_quote.dart';
+import '../../domain/order_next_step.dart';
 import '../../domain/standalone_invoice.dart'
     show StandaloneLine, lineUnitComposerHour, lineUnitDay, lineUnitFlatRate, lineUnitHalfDay, lineUnitHour, lineUnitJob, lineUnitMonth, lineUnitPiece, lineUnitWeek, lineUnitYear;
 import '../invoicing/invoicing_words.dart' show statusToneOf;
@@ -51,8 +53,27 @@ StatusTone _statusTone(CustomerQuote q) => statusToneOf(
         },
 );
 
-/// The state of [q] as the list and the quote's own page say it: its words
-/// on its tone.
+/// The words of the button that does [step] on [quote]: an amended quote names the revision that goes out.
+String quoteStepLabel(AppLocalizations l10n, CustomerQuote quote, SalesStep step) => switch ((step, quote.amendment)) {
+  (SalesStep.edit, null) => l10n.quoteEditDraft,
+  (SalesStep.edit, _) => l10n.salesGoOnEditing,
+  (SalesStep.send, final next?) => l10n.quoteSendRevision('${next.revision}'),
+  (SalesStep.recordAnswer, _) => l10n.quoteRecordAnswer,
+  (SalesStep.allAtOnce, _) => l10n.salesAtOnce,
+  (SalesStep.createOrder, _) => l10n.quoteMakeOrder,
+  (SalesStep.openOrder, _) => l10n.quoteOpenOrder,
+  (SalesStep.openInvoice, _) => l10n.quoteConvertOpenInvoice,
+  (SalesStep.invoice, _) => l10n.quoteConvert,
+  _ => l10n.quoteSend,
+};
+
+/// The state of [q] in the list: a quote being amended says so, its own page says the state and the draft apart.
+StatusChip quoteRowChip(AppLocalizations l10n, CustomerQuote q) => switch (q.amendment) {
+  final next? => StatusChip(label: l10n.salesRevisionInDraft('${next.revision}'), tone: statusToneOf(InvoiceStatusKind.draft)),
+  null => quoteStatusChip(l10n, q),
+};
+
+/// The state of [q] as the list and the quote's own page say it: its words on its tone.
 StatusChip quoteStatusChip(AppLocalizations l10n, CustomerQuote q, {Key? key}) =>
     StatusChip(key: key, label: _statusLabel(l10n, q), tone: _statusTone(q));
 
@@ -85,15 +106,26 @@ String quoteDate(BuildContext context, DateTime d) =>
 String quoteAmount(BuildContext context, QuoteTotals totals) =>
     personalFormatOf(context).moneyNamed(totals.currency).formatMinor(totals.totalCents);
 
-/// What the row of [quote] says in place of a sum: the total once it is sent; for a draft what its lines come to before
-/// VAT, or that the total waits while a part is missing.
+/// The [totals] of the [revision] in force, named while the next one is a draft; "incl. VAT" only when there is VAT in them.
+String revisionTotalText(BuildContext context, int revision, QuoteTotals totals) {
+  final amount = quoteAmount(context, totals);
+  return totals.hasVat
+      ? context.l10n.salesRevisionTotal('$revision', amount)
+      : context.l10n.salesRevisionTotalPlain('$revision', amount);
+}
+
+/// What the row of [quote] says in place of a sum: the total the customer has, once one was sent; for a first draft what
+/// its lines come to before VAT, or that the total waits while a part is missing.
 String quoteRowAmount(BuildContext context, CustomerQuote quote) {
-  if (quote.shown?.totals case final totals?) return quoteAmount(context, totals);
+  if (quote.saidTotals case final totals?) return quoteAmount(context, totals);
   if (quote.shown?.missing.isNotEmpty ?? false) return context.l10n.draftTotalOpen;
+  return draftNetText(context, quote.draft?.lines ?? const []);
+}
+
+/// What the [lines] of a draft come to before VAT; empty while one of them has no amount.
+String draftNetText(BuildContext context, List<StandaloneLine> lines) {
   final format = appFormatOf(context);
-  final nets = [
-    for (final line in quote.draft?.lines ?? const <StandaloneLine>[]) quoteLineNetMinor(line, format.currencyCode),
-  ];
+  final nets = [for (final line in lines) quoteLineNetMinor(line, format.currencyCode)];
   if (nets.isEmpty || nets.contains(null)) return '';
   final net = nets.fold<int>(0, (sum, n) => sum + n!);
   return context.l10n.quoteNetSoFar(format.money(net, currency: format.currencyCode));
@@ -132,13 +164,18 @@ String quoteLineText(AppLocalizations l10n, AppFormat format, StandaloneLine lin
 }
 
 
-/// #4817 -- what [line] comes to before VAT, in minor units, as entered: its quantity times its unit price (a price
-/// given with VAT included counts as entered); null while either is not a number yet.
+/// What [line] comes to as entered, in minor units of [currency]: its quantity times its unit price, shared out over the
+/// quantity that price is for, worked out exactly and rounded once, halves away from zero, as the issuer rounds a line. A
+/// price given with VAT included counts as entered. Null while a part is missing or is no number.
 int? quoteLineNetMinor(StandaloneLine line, String currency) {
-  final quantity = line.quantityValue;
-  final price = line.unitPriceMinorIn(currency);
-  if (quantity == null || price == null) return null;
-  return (quantity * price).round();
+  final quantity = parseCommercialDecimal(line.quantity, positive: false).value?.value;
+  final price = parseCommercialDecimal(line.unitPrice, positive: false).value?.value;
+  final base = parseCommercialDecimal(line.baseQuantity).value?.value;
+  if (quantity == null || price == null || base == null) return null;
+  final minor = quantity.units * price.units * BigInt.from(10).pow(Currencies.minorDigits(currency)) * base.denominator;
+  final shared = quantity.denominator * price.denominator * base.units;
+  final whole = (minor.abs() * BigInt.two + shared) ~/ (shared * BigInt.two);
+  return (minor.isNegative ? -whole : whole).toInt();
 }
 
 /// #4996 -- a quotation's or an order's line as its pages show it: its number as stored, then its description.
