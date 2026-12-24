@@ -13,11 +13,11 @@ import 'report_visual_editor_actions.dart';
 typedef ReportLineDrag = ({String band, int index, ReportVisualEditorActions from});
 
 /// The line that is dragged now, null while none is. Every band of the page reads it, to open its place to drop.
-final reportLineDragProvider =
-    NotifierProvider.autoDispose<ReportLineDragging, ReportLineDrag?>(ReportLineDragging.new);
+final _lineDragProvider =
+    NotifierProvider.autoDispose<_LineDragging, ReportLineDrag?>(_LineDragging.new);
 
 /// Holds the line that is dragged between its lift and its drop.
-class ReportLineDragging extends Notifier<ReportLineDrag?> {
+class _LineDragging extends Notifier<ReportLineDrag?> {
   @override
   ReportLineDrag? build() => null;
 
@@ -55,8 +55,8 @@ class ReportLineDragSource extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => LongPressDraggable<ReportLineDrag>(
         data: drag,
         axis: Axis.vertical,
-        onDragStarted: () => ref.read(reportLineDragProvider.notifier).lift(drag),
-        onDragEnd: (_) => ref.read(reportLineDragProvider.notifier).end(),
+        onDragStarted: () => ref.read(_lineDragProvider.notifier).lift(drag),
+        onDragEnd: (_) => ref.read(_lineDragProvider.notifier).end(),
         feedback: Material(
           color: Colors.transparent,
           child: Opacity(
@@ -108,7 +108,7 @@ class ReportLineDropPlace extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // An editor that went away in the middle of a drag never says that it ended.
-    final open = last && (ref.watch(reportLineDragProvider)?.from.mounted ?? false);
+    final open = last && (ref.watch(_lineDragProvider)?.from.mounted ?? false);
     return DragTarget<ReportLineDrag>(
       onWillAcceptWithDetails: (details) => accepts(details.data),
       onAcceptWithDetails: (details) => onDrop(details.data),
