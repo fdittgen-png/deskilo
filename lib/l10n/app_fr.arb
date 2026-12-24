@@ -5196,25 +5196,11 @@
   "@caTaxTitle": {
     "description": "#2361: caTaxTitle"
   },
-  "calendarAgendaEmpty": "{days, plural, =0{Rien de prévu dans les {days} prochains jours.} one{Rien de prévu dans le prochain jour.} other{Rien de prévu dans les {days} prochains jours.}}",
-  "@calendarAgendaEmpty": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarAgendaRange": "{days, plural, =0{{days} prochains jours} one{Prochain jour} other{{days} prochains jours}}",
-  "@calendarAgendaRange": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
   "calendarAlertsCountUnknown": "Alertes : le nombre en attente n’a pas pu être lu",
   "calendarAlertsNew": "{count, plural, one{Alertes, {count} nouvelle} other{Alertes, {count} nouvelles}}",
   "calendarAllLevels": "Tous les étages",
+  "calendarAskMoveText": "{title} : {where}. Les personnes concernées sont averties.",
+  "calendarAskMoveTitle": "Déplacer ?",
   "calendarBoardPlaces": "Emplacements",
   "calendarBoardSessions": "Cours",
   "calendarCancelFollowing": "Annuler celle-ci et les suivantes",
@@ -5232,8 +5218,6 @@
   "@calendarDay": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarDayEmpty": "Rien ce jour-là.",
-  "calendarDecisionsEntry": "{count, plural, one{Décisions ({count})} other{Décisions ({count})}}",
   "calendarDeskAll": "Tous",
   "calendarDeskBooking": "Détails de la réservation",
   "calendarDeskColumnFrom": "Du",
@@ -5246,15 +5230,8 @@
   "calendarDeskFilterChip": "{filter} : {value}",
   "calendarDeskFilterKind": "Type de place",
   "calendarDeskFilterLevel": "Niveau",
-  "calendarDeskFiltersCount": "{count, plural, =0{Filtres} one{Filtres · {count}} other{Filtres · {count}}}",
-  "calendarDeskFreeDay": "{place} : libre le {day}, nouvelle réservation",
-  "calendarDeskFreeSlot": "{place} : libre de {from} à {to}, nouvelle réservation",
-  "calendarDeskMissingHour": "Les horloges avancent : de {from} à {to} n’existe pas ce jour-là",
-  "calendarDeskModeTable": "Toutes les réservations",
-  "calendarDeskMore": "{count, plural, one{{count} de plus} other{{count} de plus}}",
   "calendarDeskNew": "Nouvelle réservation",
   "calendarDeskNoLevel": "Sans niveau",
-  "calendarDeskRangeLabel": "Période",
   "calendarDeskRepeatedHour": "{time}, une seconde fois : les horloges ont reculé",
   "calendarDeskViewLabel": "Vue",
   "calendarDeskZoomIn": "Agrandir",
@@ -5267,6 +5244,7 @@
       }
     }
   },
+  "calendarEntryRemindedAt": "Rappel envoyé à {time}",
   "calendarEventActionApproved": "approuvée",
   "calendarEventActionCancelled": "annulée",
   "calendarEventActionCreated": "créée",
@@ -5287,9 +5265,7 @@
       }
     }
   },
-  "calendarEveryoneTab": "Tout le monde",
   "calendarFilters": "Filtres",
-  "calendarFiltersClear": "Effacer",
   "calendarGroupActivity": "Alertes et messages",
   "calendarGroupBookings": "Réservations et présence",
   "calendarGroupMoney": "Finances",
@@ -5345,7 +5321,6 @@
   },
   "calendarLevelCollapsed": "{level}, réduit",
   "calendarLevelExpanded": "{level}, déplié",
-  "calendarListView": "Vue liste",
   "calendarLockedKinds": "Non visible pour vous pour ce membre : {kinds}",
   "@calendarLockedKinds": {
     "description": "#718/#719 - calendar hub",
@@ -5359,13 +5334,10 @@
   "@calendarMemberMe": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarMineTab": "Les miennes",
   "calendarNext": "Suivant",
   "@calendarNext": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarNextMonth": "Mois suivant",
-  "calendarNoReservations": "Aucune réservation ce jour-là.",
   "calendarNothingHere": "Rien à ces dates.",
   "@calendarNothingHere": {
     "description": "#718/#719 - calendar hub"
@@ -5374,12 +5346,10 @@
   "@calendarPrevious": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarPreviousMonth": "Mois précédent",
   "calendarRange": "Période",
   "@calendarRange": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarReservationActions": "Actions de la réservation",
   "calendarScheduledTitle": "Dépense programmée · {name}",
   "@calendarScheduledTitle": {
     "placeholders": {
@@ -5392,9 +5362,7 @@
   "calendarSessionYouOrganise": "Vous l’organisez",
   "calendarSessionYouTeach": "Vous le donnez",
   "calendarShowOnPlan": "Voir sur le plan",
-  "calendarTimelineAllEmpty": "Aucune réservation à aucun étage ce jour-là.",
-  "calendarTimelineEmpty": "Aucune réservation à cet étage ce jour-là.",
-  "calendarTimelineView": "Vue chronologique",
+  "calendarTabMine": "Mon calendrier",
   "calendarToday": "Aujourd'hui",
   "calendarTomorrow": "Demain",
   "calendarValidationRefused": "Refusé : {what}",
@@ -5402,12 +5370,10 @@
   "calendarViewAgenda": "Agenda",
   "calendarViewAlerts": "Alertes",
   "calendarViewWeek": "Semaine",
-  "calendarWeekEmpty": "Rien cette semaine.",
   "calendarWhoCanSee": "Qui peut voir ceci",
   "@calendarWhoCanSee": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarYesterday": "Hier",
   "capabilityBrowserPrefer": "Préférer",
   "capabilityBrowserRequire": "Exiger",
   "capabilityBrowserTitle": "Parcourir les fonctionnalités",
@@ -10389,7 +10355,7 @@
   "@featureCalendarFileExportTitle": {
     "description": "#1643 calendar file: featureCalendarFileExportTitle"
   },
-  "featureCalendarHubDesc": "Le calendrier montre tout ce qui est daté — réservations, pointages, alertes, messages, factures, paiements, consommations, rappels — pour un jour ou une période, chaque ligne ouvrant sa source. Désactivé : réservations seulement.",
+  "featureCalendarHubDesc": "Mon calendrier montre tout ce qui est daté — réservations, pointages, alertes, messages, factures, paiements, consommations, rappels — chaque entrée ouvrant sa source. Désactivé : réservations seulement.",
   "@featureCalendarHubDesc": {
     "description": "#718/#719"
   },
@@ -10398,10 +10364,10 @@
     "description": "#718/#719"
   },
   "featureCalendarTab": "Onglet Calendrier",
-  "featureCalendarTabDesc": "Vue mensuelle des réservations et jours de fermeture.",
+  "featureCalendarTabDesc": "Réservations et jours de fermeture par heure, par emplacement ou en liste.",
   "featureCalendarValidationsDesc": "Chaque décision prise sur un événement apparaît dans le calendrier au moment où elle a été prise, et non au moment de l'événement : qui a validé ou refusé quoi, et quand. Un appui ouvre son historique. Désactivé : le calendrier ne porte aucune décision.",
   "featureCalendarValidationsTitle": "Validations dans le calendrier",
-  "featureCalendarViewsDesc": "L'onglet Calendrier en agenda, semaine et mois : repères par jour selon le type, jours fermés affichés fermés, en-têtes Aujourd'hui / Demain, échéances de paiement et dépenses programmées dans le fil. Désactivé : le simple sélecteur jour ou plage au-dessus du fil.",
+  "featureCalendarViewsDesc": "Mon calendrier par jour, semaine, mois ou en liste : jours de fermeture affichés fermés, échéances de paiement et dépenses programmées parmi les entrées. Désactivé : la liste seulement.",
   "featureCalendarViewsTitle": "Vues du calendrier",
   "featureCapacityKpiDesc": "Montre aux propriétaires et aux gestionnaires des réservations quelle part du temps de place offert a été réservée dans le mois, avec la façon dont c'est calculé et ce que le chiffre ne peut pas savoir.",
   "@featureCapacityKpiDesc": {
@@ -12490,7 +12456,7 @@
   "helpHintAvailability": "Définissez les jours d'ouverture et les horaires, et ajoutez des jours de fermeture que personne ne peut réserver.",
   "helpHintBadges": "Émettez un badge QR imprimable ou enregistrez une carte NFC ; révoquez un badge perdu à tout moment.",
   "helpHintBadgesTopic": "badge NFC",
-  "helpHintCalendar": "Choisissez un jour ou une période : tout ce qui est daté et que vous pouvez voir, en une liste, chaque ligne ouvrant sa source.",
+  "helpHintCalendar": "Vos dates dans cette entreprise. Touchez-en une pour l’ouvrir, faites glisser une réservation pour la déplacer et choisissez en haut un jour, une semaine ou un mois.",
   "@helpHintCalendar": {
     "description": "#718/#719 - help hints"
   },
@@ -27424,6 +27390,18 @@
   "sessionTimetableWeeksRange": "De {min} à {max} semaines.",
   "sessionWalkInDone": "{name} est ajouté(e) et pointé(e).",
   "sessionWalkInSubmit": "Ajouter et pointer",
+  "settingChoiceCalendarAskBeforeAlways": "Toujours",
+  "settingChoiceCalendarAskBeforeNever": "Jamais",
+  "settingChoiceCalendarAskBeforeOthers": "Quand cela concerne d’autres",
+  "settingChoiceCalendarColourWhat": "Le cours ou le type d’emplacement",
+  "settingChoiceCalendarColourWhere": "La salle ou l’emplacement",
+  "settingChoiceCalendarColourWho": "La personne : qui enseigne ou a réservé",
+  "settingChoiceCalendarDensityCompact": "Compact",
+  "settingChoiceCalendarDensityRoomy": "Aéré",
+  "settingChoiceCalendarHoursDay": "Toute la journée",
+  "settingChoiceCalendarHoursOpening": "Heures d’ouverture, avec une heure avant et après",
+  "settingChoiceCalendarWeekdaysAll": "Les sept jours",
+  "settingChoiceCalendarWeekdaysOpen": "Seulement les jours d’ouverture",
   "settingChoiceCounterCommissioningModeEnforce": "Imposer",
   "settingChoiceCounterCommissioningModeWarn": "Avertir seulement",
   "settingChoiceCounterFiscalObligationNone": "Aucune obligation de caisse fiscale",
@@ -27499,6 +27477,7 @@
     "description": "#2486 settings: Settings group title."
   },
   "settingGroupBusiness": "Activité",
+  "settingGroupCalendar": "Calendrier",
   "settingGroupCompatibility": "Versions de l'application",
   "settingGroupDiagnostics": "Rapports d'erreur",
   "settingGroupDirectory": "Annuaire des membres",
@@ -27606,10 +27585,20 @@
   "settingHintBusinessKind": "Ce qu'est l'activité : un espace de coworking, un studio, un cabinet, un salon ou une autre activité de service. Elle propose les fonctionnalités et les mots dont elle a besoin ; un espace de coworking garde tout comme avant.",
   "settingHintBusinessMoreKinds": "Les autres types d'activité exercés en plus du principal, le cas échéant.",
   "settingHintBusinessShopType": "Épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce. Cela change les mots et les exemples de l’application, jamais ce qu’elle fait.",
+  "settingHintCalendarAskBefore": "Tout déplacement peut être annulé. Une question d’abord aide quand d’autres en sont avertis.",
+  "settingHintCalendarColour": "Les éléments qui l’ont en commun ont la même couleur. Le texte de l’élément le dit toujours aussi.",
+  "settingHintCalendarDensity": "Compact montre plus de la journée à la fois. Chacun peut toujours zoomer.",
+  "settingHintCalendarEditOnBoard": "Désactivé : on ouvre un élément pour le modifier et rien ne se déplace à la main.",
+  "settingHintCalendarHours": "Les heures qu’affiche une journée. Un élément en dehors est toujours affiché aussi.",
+  "settingHintCalendarNewMinutes": "La durée d’un élément créé d’un seul geste sur une heure libre.",
   "settingHintCalendarRangeDays": "Fixée par la plateforme : la période la plus longue qu’une requête de calendrier peut demander. Elle borne la requête.",
   "@settingHintCalendarRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintCalendarStepMinutes": "Les minutes dont un élément avance quand on le déplace ou l’allonge.",
+  "settingHintCalendarViewNarrow": "Ce qu’ouvre le calendrier sur un téléphone. Chacun peut changer.",
+  "settingHintCalendarViewWide": "Ce qu’ouvre le calendrier sur un grand écran. Chacun peut changer.",
+  "settingHintCalendarWeekdays": "Les jours qu’affiche une semaine. La vue d’un jour affiche n’importe quel jour.",
   "settingHintClientRecordsAccessWindowMonths": "Pendant combien de mois après son dernier rendez-vous avec un client un praticien lit encore le dossier client de ce client. 0 : seulement tant qu’un rendez-vous est à venir. Au-delà, seule une attribution par l’administrateur des dossiers ouvre le dossier.",
   "settingHintCounterBlindCount": "Tant qu'une session est ouverte, la caisse ne voit pas les espèces attendues : elle compte le tiroir et voit l'écart après la fermeture. Qui peut voir les finances le voit toujours.",
   "settingHintCounterCommissioningMode": "Avertir : une caisse non mise en service continue d'ouvrir et de vendre, le signale, et chaque session et ticket l'enregistre. Imposer : une caisse n'ouvre et ne vend que mise en service. Seul le propriétaire bascule, depuis la mise en service de la caisse, une fois les preuves ou une exemption en place.",
@@ -27987,10 +27976,20 @@
   "settingLabelBusinessKind": "Type d'activité",
   "settingLabelBusinessMoreKinds": "Aussi un type d'activité",
   "settingLabelBusinessShopType": "Type de commerce",
+  "settingLabelCalendarAskBefore": "Demander avant de déplacer",
+  "settingLabelCalendarColour": "Ce que représente une couleur",
+  "settingLabelCalendarDensity": "Place pour chaque heure",
+  "settingLabelCalendarEditOnBoard": "Modifier les éléments sur le calendrier même",
+  "settingLabelCalendarHours": "Heures affichées",
+  "settingLabelCalendarNewMinutes": "Durée d’un nouvel élément",
   "settingLabelCalendarRangeDays": "Période du calendrier",
   "@settingLabelCalendarRangeDays": {
     "description": "#2487 settings: Setting label."
   },
+  "settingLabelCalendarStepMinutes": "Pas de déplacement",
+  "settingLabelCalendarViewNarrow": "Première vue sur téléphone",
+  "settingLabelCalendarViewWide": "Première vue sur ordinateur",
+  "settingLabelCalendarWeekdays": "Jours d’une semaine",
   "settingLabelClientRecordsAccessWindowMonths": "Dossiers clients : mois après le dernier rendez-vous",
   "settingLabelCounterBlindCount": "Compter le tiroir à l'aveugle",
   "settingLabelCounterCommissioningMode": "Mise en service des caisses",
@@ -34783,10 +34782,11 @@
   "tipBadgesQr": "Pour donner un badge QR : touchez « Nouveau badge », puis « Enregistrer en PDF » pour l’imprimer.",
   "tipBadgesSignIn": "Pour vous connecter avec votre badge : activez « Me connecte » sur votre propre badge.",
   "tipCalendarAlerts": "Pour traiter les alertes et les décisions qui vous attendent : ouvrez « Alertes ».",
-  "tipCalendarKinds": "Pour ne voir qu’un type d’élément : touchez sa puce — réservations, factures, paiements… ; « Réinitialiser les filtres » réaffiche tout.",
-  "tipCalendarMine": "Pour ne voir que vos réservations : touchez « Mes réservations ».",
+  "tipCalendarFile": "Pour avoir ces dates dans l’agenda de votre téléphone ou de votre ordinateur : « Enregistrer comme fichier d'agenda ».",
+  "tipCalendarKinds": "Pour ne voir que certains éléments, par exemple les réservations : ouvrez « Filtres ». Chaque choix reste au-dessus des jours sous forme de puce ; sa croix l’enlève.",
   "tipCalendarMoney": "Pour voir l’argent derrière un paiement : touchez sa ligne — vos finances s’ouvrent sur ce paiement.",
-  "tipCalendarViews": "Pour voir une semaine ou un mois d’un coup : touchez « Semaine » ou « Mois » ; « Aujourd'hui » vous ramène.",
+  "tipCalendarMove": "Pour déplacer une réservation : faites-la glisser vers sa nouvelle heure ; sur un téléphone, appuyez d’abord longuement. Tirez sa fin pour l’allonger. « Annuler » revient en arrière.",
+  "tipCalendarViews": "Pour voir une semaine ou un mois d’un coup : choisissez « Semaine » ou « Mois » au-dessus du calendrier ; « Aujourd'hui » vous ramène.",
   "tipEditorAccessories": "Pour proposer des accessoires sur les places : configurez-les d’abord, puis choisissez-les dans « Propriétés » de chaque place.",
   "tipEditorBackground": "Pour dessiner sur un vrai plan : définissez-le sous « Image de fond ».",
   "tipEditorDraw": "Pour dessiner une pièce ou un bureau : prenez « Bureau » ou « Table » dans la barre d’outils et faites glisser sur le plan.",
@@ -35168,7 +35168,6 @@
   "uxMoneyStatementScope": "Détail mensuel pour la période sélectionnée.",
   "uxMoneyUsageScope": "Réservations et consommations du mois sélectionné.",
   "uxMoneyWorkspaceTools": "Outils financiers de l’espace",
-  "uxMyBookings": "Mes réservations",
   "uxNavFinance": "Trésorerie et comptabilité",
   "uxNavPeople": "Membres et accès",
   "uxNavReporting": "Reporting",
@@ -35187,7 +35186,6 @@
   "uxReportsTemplates": "Modèles",
   "uxReportsTitle": "Rapports",
   "uxReportsWorkspace": "Documents de l’espace",
-  "uxResetFilters": "Réinitialiser les filtres",
   "uxSettingsPersonal": "Mes réglages",
   "uxSettingsSpace": "Gérer l’espace",
   "uxTestSpace": "Espace de test",

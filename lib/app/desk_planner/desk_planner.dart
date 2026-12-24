@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3636 (studio S7) -- the planner at the desk, without a widget: which board `/calendar` shows, and the week and the
-// columns a planner's address names. The planner lives at the place calendar's address; its parameters are its own
+// #3636 (studio S7) -- the planner at the desk, without a widget: the week and the columns a
+// planner's address names. The planner lives at the business calendar's address; its parameters are its own
 // (`board`, `cols`; a session will be `session`), so a link never opens a booking's pane on a session or the reverse.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
@@ -15,31 +15,6 @@ const _view = 'view';
 const _mode = 'mode';
 const _cols = 'cols';
 const _col = 'col';
-
-/// What `/calendar` shows at the desk: the places booked, or the sessions planned.
-enum CalendarBoard {
-  places('places'),
-  sessions('sessions');
-
-  const CalendarBoard(this.wire);
-
-  final String wire;
-
-  /// The board [query] names outright, or null.
-  static CalendarBoard? named(Map<String, String> query) => values.where((b) => b.wire == query[_board]).firstOrNull;
-
-  /// The board [query] names; [offered] are those the business has, the first of them by default.
-  static CalendarBoard of(Map<String, String> query, List<CalendarBoard> offered) {
-    final named = CalendarBoard.named(query);
-    return named != null && offered.contains(named) ? named : offered.first;
-  }
-}
-
-/// The boards a business has at the desk: places while it books them, sessions while it plans them.
-List<CalendarBoard> calendarBoardsOf({required bool places, required bool sessions}) => [
-  if (places) CalendarBoard.places,
-  if (sessions) CalendarBoard.sessions,
-];
 
 enum PlannerView { day, week, month, agenda }
 
@@ -119,7 +94,7 @@ class DeskPlannerAddress {
   String get location => Uri(
     path: path,
     queryParameters: {
-      _board: CalendarBoard.sessions.wire,
+      _board: 'sessions',
       _day: isoDay(day),
       if (view != PlannerView.week || explicitWeek) 'view': view.name,
       if (projects) _cols: 'projects' else if (columns != PlanColumnSource.rooms) _cols: columns.wire,
@@ -131,16 +106,3 @@ class DeskPlannerAddress {
 
 /// Validates the shared calendar day before handing it to the attendance page.
 DateTime? plannerDayOf(String? text) => DeskPlannerAddress._dayOf(text);
-
-/// The location of [board] at the desk.
-String calendarBoardLocation(CalendarBoard board, {Map<String, String> query = const {}}) =>
-    Uri(path: DeskPlannerAddress.path, queryParameters: {
-      _board: board.wire,
-      if (DeskPlannerAddress._dayOf(query[_day]) case final day?) _day: isoDay(day),
-      if (board == CalendarBoard.sessions && query[_mode] == 'agenda')
-        'view': 'agenda'
-      else if (board == CalendarBoard.places && query[_view] == 'agenda')
-        'mode': 'agenda'
-      else if (query[_view] == 'day' || query[_view] == 'month')
-        'view': query[_view],
-    }).toString();

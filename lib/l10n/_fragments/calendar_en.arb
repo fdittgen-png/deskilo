@@ -16,18 +16,6 @@
     "description": "End-earlier flow: picked time not ahead of now, or not before the current end (#638)"
   },
   "@@locale": "en",
-  "calendarMineTab": "Mine",
-  "@calendarMineTab": {
-    "description": "Calendar filter showing only the user's reservations"
-  },
-  "calendarEveryoneTab": "Everyone",
-  "@calendarEveryoneTab": {
-    "description": "Calendar filter for admins showing all reservations"
-  },
-  "calendarNoReservations": "No reservations on this day.",
-  "@calendarNoReservations": {
-    "description": "Empty state under the month grid"
-  },
   "calendarCancelOccurrence": "Cancel this occurrence",
   "@calendarCancelOccurrence": {
     "description": "Series cancel scope: only the tapped instance"
@@ -36,41 +24,13 @@
   "@calendarCancelFollowing": {
     "description": "Series cancel scope: the tapped instance and all later ones"
   },
-  "calendarPreviousMonth": "Previous month",
-  "@calendarPreviousMonth": {
-    "description": "Tooltip of the back arrow in the month header"
-  },
-  "calendarNextMonth": "Next month",
-  "@calendarNextMonth": {
-    "description": "Tooltip of the forward arrow in the month header"
-  },
-  "calendarReservationActions": "Reservation actions",
-  "@calendarReservationActions": {
-    "description": "Tooltip of the per-reservation overflow button"
-  },
   "calendarShowOnPlan": "Show on plan",
   "@calendarShowOnPlan": {
     "description": "Reservation detail sheet button jumping to the Plan tab with the seat's level shown and the seat highlighted (#182)"
   },
-  "calendarListView": "List view",
-  "@calendarListView": {
-    "description": "Tooltip of the calendar toggle switching the selected-day area to the plain reservation list (#187)"
-  },
-  "calendarTimelineView": "Timeline view",
-  "@calendarTimelineView": {
-    "description": "Tooltip of the calendar toggle switching the selected-day area to the per-seat 24h timeline (#187)"
-  },
-  "calendarTimelineEmpty": "No reservations on this level for this day.",
-  "@calendarTimelineEmpty": {
-    "description": "Empty state of the day timeline: the selected level has no seats or no visible reservations that day (#187)"
-  },
   "calendarAllLevels": "All levels",
   "@calendarAllLevels": {
     "description": "First chip of the timeline level selector: stacks every level's rows under level-name headers on one shared axis (#221)"
-  },
-  "calendarTimelineAllEmpty": "No reservations on any level for this day.",
-  "@calendarTimelineAllEmpty": {
-    "description": "Empty state of the day timeline in all-levels mode: no level has seats with a visible reservation that day (#221)"
   },
   "calendarLevelCollapsed": "{level}, collapsed",
   "@calendarLevelCollapsed": {
@@ -277,10 +237,6 @@
   "@calendarTomorrow": {
     "description": "Shown as a text in calendar feed (calendar), and 2 other places."
   },
-  "calendarYesterday": "Yesterday",
-  "@calendarYesterday": {
-    "description": "Shown as a text in calendar feed (calendar)."
-  },
   "calendarKindDue": "Payments due",
   "@calendarKindDue": {
     "description": "Shown as a text in calendar kind labels (core)."
@@ -309,11 +265,11 @@
   },
   "calendarClosedDay": "Closed",
   "@calendarClosedDay": {
-    "description": "Shown as a text in calendar feed (calendar), and 1 other place."
+    "description": "on the calendar, of a day the business is closed without a reason given"
   },
   "calendarClosedDayReason": "Closed — {reason}",
   "@calendarClosedDayReason": {
-    "description": "Shown as a text in calendar feed (calendar). Placeholders: {reason} (String).",
+    "description": "on the calendar, of a day the business is closed. Placeholder: {reason}, what the owner wrote.",
     "placeholders": {
       "reason": {
         "type": "String"
@@ -331,32 +287,6 @@
   "calendarGroupMoney": "Money",
   "@calendarGroupMoney": {
     "description": "Shown as a text in calendar item row (calendar)."
-  },
-  "calendarAgendaEmpty": "{days, plural, one{Nothing planned in the next day.} other{Nothing planned in the next {days} days.}}",
-  "@calendarAgendaEmpty": {
-    "description": "Shown as a text in calendar hub screen (calendar). Placeholders: {days} (int).",
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarAgendaRange": "{days, plural, one{Next day} other{Next {days} days}}",
-  "@calendarAgendaRange": {
-    "description": "Shown as a text in calendar hub screen (calendar). Placeholders: {days} (int).",
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarWeekEmpty": "Nothing this week.",
-  "@calendarWeekEmpty": {
-    "description": "Shown as a text in calendar hub screen (calendar)."
-  },
-  "calendarDayEmpty": "Nothing on this day.",
-  "@calendarDayEmpty": {
-    "description": "Shown as a text in calendar hub screen (calendar), and 1 other place."
   },
   "calendarKindValidation": "Validations",
   "@calendarKindValidation": {
@@ -422,8 +352,12 @@
   "@calendarSessionInRoom": {
     "description": "#3636 a class in the calendar: its name and its room",
     "placeholders": {
-      "name": {"type": "String"},
-      "room": {"type": "String"}
+      "name": {
+        "type": "String"
+      },
+      "room": {
+        "type": "String"
+      }
     }
   },
   "calendarSessionYouTeach": "You teach it",

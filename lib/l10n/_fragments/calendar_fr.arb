@@ -10,20 +10,10 @@
   "reservationEndEarlyButton": "Terminer plus tôt",
   "reservationEndEarlyAheadOnly": "Choisissez une heure encore à venir et avant la fin actuelle.",
   "@@locale": "fr",
-  "calendarMineTab": "Les miennes",
-  "calendarEveryoneTab": "Tout le monde",
-  "calendarNoReservations": "Aucune réservation ce jour-là.",
   "calendarCancelOccurrence": "Annuler cette occurrence",
   "calendarCancelFollowing": "Annuler celle-ci et les suivantes",
-  "calendarPreviousMonth": "Mois précédent",
-  "calendarNextMonth": "Mois suivant",
-  "calendarReservationActions": "Actions de la réservation",
   "calendarShowOnPlan": "Voir sur le plan",
-  "calendarListView": "Vue liste",
-  "calendarTimelineView": "Vue chronologique",
-  "calendarTimelineEmpty": "Aucune réservation à cet étage ce jour-là.",
   "calendarAllLevels": "Tous les étages",
-  "calendarTimelineAllEmpty": "Aucune réservation à aucun étage ce jour-là.",
   "calendarLevelCollapsed": "{level}, réduit",
   "calendarLevelExpanded": "{level}, déplié",
   "calendarWhoCanSee": "Qui peut voir ceci",
@@ -163,7 +153,6 @@
   "calendarViewWeek": "Semaine",
   "calendarToday": "Aujourd'hui",
   "calendarTomorrow": "Demain",
-  "calendarYesterday": "Hier",
   "calendarKindDue": "Échéances",
   "calendarKindScheduled": "Dépenses programmées",
   "calendarDueTitle": "Échéance · {number}",
@@ -194,24 +183,6 @@
   "calendarGroupBookings": "Réservations et présence",
   "calendarGroupActivity": "Alertes et messages",
   "calendarGroupMoney": "Finances",
-  "calendarAgendaEmpty": "{days, plural, =0{Rien de prévu dans les {days} prochains jours.} one{Rien de prévu dans le prochain jour.} other{Rien de prévu dans les {days} prochains jours.}}",
-  "@calendarAgendaEmpty": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarAgendaRange": "{days, plural, =0{{days} prochains jours} one{Prochain jour} other{{days} prochains jours}}",
-  "@calendarAgendaRange": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarWeekEmpty": "Rien cette semaine.",
-  "calendarDayEmpty": "Rien ce jour-là.",
   "calendarKindValidation": "Validations",
   "calendarValidationValidated": "Validé : {what}",
   "calendarValidationRefused": "Refusé : {what}",

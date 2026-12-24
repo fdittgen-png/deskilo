@@ -586,7 +586,8 @@ In diesem Kapitel:
 - [Eine Buchung ändern oder stornieren](help:user.reserve.change)
 - [Wenn eine Buchung auf Bestätigung wartet](help:user.reserve.awaiting)
 - [Der Kalender-Tab](help:user.reserve.calendar)
-- [Agenda, Woche und Monat im Kalender](help:user.reserve.calendar-views)
+- [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views)
+- [Eine Buchung im Kalender verschieben oder verlängern](help:user.reserve.calendar-move)
 - [Entscheidungen, die im Kalender auf Sie warten](help:user.reserve.calendar-decisions)
 - [Den Kalender filtern](help:user.reserve.calendar-filters)
 - [Eine Buchung im eigenen Kalender speichern](help:user.reserve.calendar-file)
@@ -946,7 +947,7 @@ Sie möchten wissen, warum ein Tag nicht buchbar ist. Ihr Space ist an manchen W
 1. Wählen Sie den Tag in [Reservieren](app:/reserve). Ein geschlossener Tag zeigt ein Banner, **An diesem Tag geschlossen**.
 2. Tippen Sie auf die Abkürzung im Banner, die „Anzeigen“ und den nächsten offenen Tag nennt, um dorthin zu springen.
 3. In **Monat** zeigen geschlossene Tage **Zu**; in **Woche** sind sie grau mit einem Zeichen; in **Tag** sind sie als geschlossen markiert, unter dem Legendeneintrag **Geschlossen**.
-4. Im Kalender sind geschlossene Tage durchgestrichen, und die Liste des Tages nennt **Geschlossen** mit dem Grund, wenn der Inhaber einen angegeben hat.
+4. Im Kalender sind geschlossene Tage schattiert, und ein Tag, den der Inhaber aus einem Grund geschlossen hat, nennt ihn.
 
 **Gut zu wissen**
 
@@ -1015,7 +1016,7 @@ Ihre Pläne haben sich geändert. Sie können eine Buchung verschieben, verkürz
 **Schritte**
 
 1. Öffnen Sie die Buchung: Tippen Sie in der Ansicht **Tag** oder **Woche** darauf, im Kalender, oder tippen Sie auf **Details** in der Meldung, die auf eine Buchung folgt.
-2. Bei einer Buchung, die noch nicht begonnen hat, tippen Sie auf **Zeit ändern**, um einen anderen Zeitraum zu wählen, oder auf **Reservierung stornieren**, um sie zu entfernen.
+2. Bei einer Buchung, die noch nicht begonnen hat, tippen Sie auf **Zeit ändern**, um einen anderen Zeitraum zu wählen, oder auf **Reservierung stornieren**, um sie zu entfernen. Im Kalender können Sie sie auch [auf ihre neue Zeit ziehen](help:user.reserve.calendar-move).
    Eine Platzbuchung bietet außerdem **Platz ändern**: Tippen Sie auf dem Plan auf einen freien Platz, und die Buchung wird in einem Schritt dorthin verlegt, mit ihrer Zeit. Nichts wird storniert, Ihr bisheriger Platz geht unterwegs also nicht verloren.
 3. Wählen Sie bei einer wiederkehrenden Buchung **Diesen Termin stornieren** oder **Diesen und folgende stornieren**.
 4. Bei einer Buchung, in die Sie eingecheckt sind, erscheinen **Länger bleiben** und **Früher beenden**, wenn die Regeln des Spaces ein späteres oder früheres Ende erlauben. Der Beginn verschiebt sich nicht.
@@ -1040,8 +1041,8 @@ Eine Buchung oder Anfrage lautet **wartet auf Bestätigung**. Das heißt nicht, 
 
 **Schritte**
 
-1. Sehen Sie nach, was wartet: Der Kalender listet es mit den Worten **wartet auf Bestätigung**, und eine an Sie gerichtete Entscheidung steht ganz oben. Die Buchung selbst zeigt **Wartet auf eine Entscheidung** im Kalender, in Ihren Buchungen und auf der Seite des Mitglieds.
-2. Ist es Ihre Entscheidung, tippen Sie im Kalender auf **Annehmen** oder auf das Kreuz.
+1. Sehen Sie nach, was wartet: Der Kalender listet es mit den Worten **wartet auf Bestätigung**, und eine an Sie gerichtete Entscheidung steht unter **Hinweise**. Die Buchung selbst zeigt **Wartet auf eine Entscheidung** im Kalender, in Ihren Buchungen und auf der Seite des Mitglieds.
+2. Ist es Ihre Entscheidung, tippen Sie dort auf **Annehmen** oder auf das Kreuz.
 3. Warten Sie auf jemand anderen, ist von Ihnen nichts nötig; die Antwort kommt als Benachrichtigung und im Kalender.
 
 Was auf eine Bestätigung wartet:
@@ -1061,68 +1062,91 @@ Was auf eine Bestätigung wartet:
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Check-ins, Hinweise, Nachrichten, fällige Zahlungen. Der Kalender-Tab listet es nach Tag, und jede Zeile öffnet ihre Quelle.
+Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Nachrichten, fällige Zahlungen. Der Kalender zeigt alles an seinem Tag und zu seiner Uhrzeit, und jeder Eintrag öffnet seine Quelle.
 
 ![](assets/help/images/user-reserve-calendar.de.b8fa17aa9.jpg)
 
 **Schritte**
 
-1. Öffnen Sie [Kalender](app:/calendar). Er öffnet sich auf der **Agenda**: die nächsten 30 Tage, gruppiert unter **Heute**, **Morgen** und den Tagesnamen.
-2. Springen Sie mit den Pfeilen jeweils 30 Tage weiter oder tippen Sie auf das Datum für eine Tagesauswahl. Die Schaltfläche oben rechts bringt Sie zurück zu **Heute**.
-3. Tippen Sie auf eine Zeile, um sie zu öffnen: Eine Buchung öffnet ihre Details, eine Nachricht ihre Unterhaltung, eine Rechnung ihr Blatt.
-4. Grenzen Sie die Liste mit den Chips darunter ein, wie unter [Den Kalender filtern](help:user.reserve.calendar-filters) beschrieben.
+1. Öffnen Sie [Kalender](app:/calendar). **Mein Kalender** enthält Ihre eigenen Termine; **Plätze** zeigt, wer welchen Platz hat. Wer die Kurse plant, hat außerdem **Kurse**.
+2. Blättern Sie mit den Pfeilen, oder wischen Sie auf dem Smartphone seitwärts. **Heute** bringt Sie zurück.
+3. Tippen Sie auf einen Eintrag, um ihn zu öffnen: Eine Buchung öffnet ihre Details, eine Nachricht ihre Unterhaltung, eine Rechnung ihr Blatt.
+4. Zum Buchen tippen Sie in **Plätze** auf freie Zeit: **Neue Buchung** öffnet sich mit dem Platz und der Uhrzeit.
 
 **Gut zu wissen**
 
-- Buchungen erscheinen für alle im Space, weil der Plan allen die Belegung zeigt. Nachrichten und Geld bleiben privat für Sie und für die Personen, die die Regeln des Spaces zulassen.
-- Ein Mitglied mit der Finanz- oder Mitgliederberechtigung kann die Liste mit dem Chip **Ich** auf ein anderes Mitglied umstellen. Was der Server nicht erlaubt, erscheint als gesperrt, nicht als leerer Tag.
-- Stellen Sie Rechnungen im Verkauf aus, endet jeder Tag mit einem Abschnitt **Projekte**: die Projektarbeit mit Datum und Uhrzeit, etwa erfasste Zeit. Sie sieht aus wie eine Kurszeile und öffnet ihr Projekt. Arbeit ohne Uhrzeit und das Projekt selbst stehen nicht im Kalender, Im Kalender eines anderen Mitglieds zeigt der Abschnitt die Arbeit, die dieses Mitglied erfasst hat, geplant oder geleistet. Wählen Sie **Projekte** in den Filtern, neben **Kurse**, um ihn ein- oder auszublenden.
-- Behält Ihr Space den einfacheren Kalender, wählen Sie statt der drei Ansichten einen Tag oder einen Tagesbereich.
+- Die Buchungen in **Plätze** sehen alle im Space, weil der Plan allen die Belegung zeigt. Nachrichten und Geld bleiben privat für Sie und für die Personen, die die Regeln des Spaces zulassen.
+- Mit der Finanz- oder Mitgliederberechtigung öffnen Sie in **Filter** den Kalender eines anderen Mitglieds. Was der Server nicht erlaubt, wird über den Tagen genannt und sieht nie wie ein leerer Tag aus.
+- Stellen Sie Rechnungen im Verkauf aus, steht Projektarbeit mit Datum und Uhrzeit, etwa erfasste Zeit, im Kalender und öffnet ihr Projekt. Arbeit ohne Uhrzeit und das Projekt selbst stehen nicht darin.
+- Ihr Space kann den Kalender auf Buchungen oder auf eine Liste beschränken.
 
-**Siehe auch:** [Agenda, Woche und Monat im Kalender](help:user.reserve.calendar-views) · [Eine Buchung im eigenen Kalender speichern](help:user.reserve.calendar-file)
+**Siehe auch:** [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views) · [Eine Buchung im Kalender verschieben oder verlängern](help:user.reserve.calendar-move) · [Eine Buchung im eigenen Kalender speichern](help:user.reserve.calendar-file)
 
-### Agenda, Woche und Monat im Kalender
+### Tag, Woche, Monat und Liste im Kalender
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie möchten eine Woche oder einen Monat auf einen Blick sehen. Der Kalender bietet drei Arten, hinzuschauen.
+Sie möchten einen Tag, eine Woche oder einen Monat auf einen Blick sehen oder als Liste lesen.
 
 ![](assets/help/images/user-reserve-calendar-views.de.b8fa17aa9.jpg)
 
 **Schritte**
 
-1. Wählen Sie in der Leiste oben **Agenda**, **Woche** oder **Monat**. Die vierte Schaltfläche, **Hinweise**, zeigt Ihre Hinweise, wenn Ihr Space sie anbietet.
-2. Tippen Sie in **Woche** auf einen der sieben Tage, um seine Liste darunter zu lesen.
-3. Tippen Sie in **Monat** auf einen Tag im Raster. Unter jedem Tag zeigen bis zu drei Punkte, was er enthält: Buchungen und Anwesenheit, Hinweise und Nachrichten, Geld. Heute ist eingekreist.
-4. Geschlossene Tage sind grau und durchgestrichen.
+1. Wählen Sie über den Tagen **Tag**, **3 Tage**, **Woche** oder **Monat**. Ist wenig Platz, steht die Auswahl hinter der Schaltfläche **Ansicht**.
+2. Wählen Sie die Form: **Kalender** setzt die Einträge auf ihre Stunden, **Liste** stellt sie untereinander, und in **Plätze** gibt **Nach Platz** jedem Platz eine Zeile.
+3. Tippen Sie in **Monat** auf einen Tag: Auf dem Smartphone stehen seine Einträge unter dem Monat, am Computer öffnet sich der Tag.
+4. Geschlossene Tage und Stunden sind schattiert; ein aus einem Grund geschlossener Tag nennt ihn.
 
 **Gut zu wissen**
 
-- In **Monat** zeigt die Liste darunter nur den gewählten Tag; in **Woche** listet sie die ganze Woche.
-- Die Pfeile springen je nach Ansicht um eine Woche oder einen Monat.
+- Einträge zur selben Stunde stehen nebeneinander. Enthält ein Tag mehr, als hineinpasst, sagt eine Zahl, wie viele; tippen Sie darauf, um alle zu sehen.
 - Der Kalender zeigt auch das Fälligkeitsdatum einer Zahlung und jede geplante Ausgabe, die fällig wird.
+- Mit der Tastatur: T geht zu heute, D, W und M wählen Tag, Woche und Monat, A die Liste. Die Pfeiltasten gehen von Eintrag zu Eintrag, und die Eingabetaste öffnet einen.
+- Halten Sie Strg gedrückt und drehen Sie das Mausrad, um die Stunden höher oder niedriger zu machen.
 
 **Siehe auch:** [Der Kalender-Tab](help:user.reserve.calendar) · [Schließtage und Feiertage](help:user.reserve.closed-days)
+
+### Eine Buchung im Kalender verschieben oder verlängern
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Ihre Pläne haben sich geändert. Nehmen Sie die Buchung im Kalender und setzen Sie sie dorthin, wo sie hingehört; storniert wird dabei nichts.
+
+**Schritte**
+
+1. Öffnen Sie [Kalender](app:/calendar) und zeigen Sie die Tage, die Sie brauchen.
+2. Ziehen Sie die Buchung auf ihren neuen Tag oder ihre neue Uhrzeit. Auf dem Smartphone halten Sie sie, bis sie sich löst, und bewegen sie dann.
+3. Um sie zu verlängern oder zu kürzen, ziehen Sie an ihrem Ende.
+4. Für einen anderen Platz wählen Sie in **Plätze** die Form **Nach Platz** und ziehen die Buchung in die Zeile dieses Platzes.
+5. Eine Meldung bestätigt die neue Zeit. **Rückgängig** setzt die Buchung zurück.
+
+**Gut zu wissen**
+
+- Solange Sie sie halten, sagt der Kalender, ob sie passt. Ist der Platz vergeben oder der Space geschlossen, ändert sich nichts.
+- Sie verschieben Ihre eigenen Buchungen. Wer Reservierungen verwalten darf, verschiebt die aller Mitglieder; die App fragt vorher, weil das Mitglied informiert wird.
+- Eine Buchung, die begonnen hat, behält ihren Beginn und ihren Platz. Eine, die auf eine Entscheidung wartet, und eine gemietete bleiben, wie sie sind.
+- Mit der Tastatur: Die Leertaste nimmt die Buchung, die Pfeiltasten tragen sie, mit der Umschalttaste nur ihr Ende, die Leertaste setzt sie ab, und Esc setzt sie zurück.
+
+**Siehe auch:** [Eine Buchung ändern oder stornieren](help:user.reserve.change) · [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views)
 
 ### Entscheidungen, die im Kalender auf Sie warten
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie wurden gebeten, etwas zu bestätigen. Braucht etwas Ihre Antwort, steht es oben im Kalender, unter **Zu entscheiden**.
+Sie wurden gebeten, etwas zu bestätigen. Die Zahl an **Hinweise** im Kalender sagt, wie viele Entscheidungen auf Sie warten.
 
 ![](assets/help/images/user-reserve-calendar-decisions.de.b8fa17aa9.jpg)
 
 **Schritte**
 
-1. Öffnen Sie [Kalender](app:/calendar). Jede wartende Entscheidung ist eine Karte mit einem kurzen Text und dem Datum, an dem sie gesendet wurde.
+1. Öffnen Sie [Kalender](app:/calendar) und wählen Sie **Hinweise**. Jede wartende Entscheidung ist eine Karte mit einem kurzen Text und dem Datum, an dem sie gesendet wurde.
 2. Lesen Sie die Karte. Sie kann zeigen, wie viele Validierungen sie hat, zum Beispiel 1/2 Validierungen.
 3. Tippen Sie auf **Annehmen**, um zuzustimmen, oder auf das Kreuz, um abzulehnen.
-4. Öffnen Sie die Ansicht **Hinweise**, um die ganze Liste mit ihrem Verlauf zu sehen.
 
 **Gut zu wissen**
 
-- Die Schaltfläche **Hinweise** in der Leiste zeigt, wie viele Entscheidungen auf Sie warten.
-- Haben Sie geantwortet, verlässt die Entscheidung die Spitze und erscheint mit ihrem Ergebnis in der Liste.
+- Haben Sie geantwortet, bleibt die Entscheidung mit ihrem Ergebnis in der Liste.
+- Hat Ihr Kalender keine **Hinweise**, stehen die Entscheidungen über **Mein Kalender**, unter **Zu entscheiden**.
 
 **Siehe auch:** [Wenn eine Buchung auf Bestätigung wartet](help:user.reserve.awaiting) · [Validierungsregeln](help:user.validation.overview)
 
@@ -1130,44 +1154,42 @@ Sie wurden gebeten, etwas zu bestätigen. Braucht etwas Ihre Antwort, steht es o
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Die Liste ist lang, und Sie suchen nur Buchungen. Die Chips unter der Leiste grenzen sie ein.
+Sie suchen nur Buchungen oder nur einen Raum. **Filter** zeigt, was Sie brauchen, und lässt den Rest weg.
 
 ![](assets/help/images/user-reserve-calendar-filters.de.b8fa17aa9.jpg)
 
 **Schritte**
 
-1. Tippen Sie auf **Meine Buchungen**, um nur Ihre eigenen Buchungen zu behalten. Tippen Sie erneut darauf, um alles zu sehen.
-2. Oder wählen Sie Chips wie **Buchungen**, **Check-ins** und **Check-outs**; **Alle** zeigt jede Art.
-3. Um Ihre Auswahl rückgängig zu machen, tippen Sie auf **Filter zurücksetzen**, die Trichter-Schaltfläche.
-4. Eine Zeile über den Chips wiederholt, was Sie sehen, zum Beispiel Ich · Buchungen.
+1. Öffnen Sie **Mein Kalender**, **Plätze** oder **Kurse** und tippen Sie auf **Filter**.
+2. Wählen Sie in **Mein Kalender** eine oder mehrere Arten, etwa **Buchungen**, **Kurse** oder **Fällige Zahlungen**; **Alle** zeigt jede Art. In **Plätze** wählen Sie die Ebene, die Art des Platzes, das Mitglied oder den Status, in **Kurse** den Kurs, die Fachkraft oder den Raum.
+3. Was Sie gewählt haben, steht über den Tagen. Tippen Sie auf das Kreuz daran, um es wieder wegzunehmen.
 
 **Gut zu wissen**
 
-- Mehrere Chips können gleichzeitig aktiv sein.
-- Welche Chips angeboten werden, hängt davon ab, was Ihr Space eingeschaltet hat, zum Beispiel Validierungen.
-- Sind Kurse eingeschaltet, zeigt der Chip **Kurse** die Kurse, die Sie gebucht haben oder auf die Sie warten, mit Raum und Uhrzeit; wer die Kurse leitet, sieht auch jeden geplanten Kurs. Ein Kurs öffnet die Kursliste oder, für die Kursleitung, den Stundenplan.
+- Welche Arten angeboten werden, hängt davon ab, was Ihr Space eingeschaltet hat, zum Beispiel Validierungen.
+- Sind Kurse eingeschaltet, zeigt **Kurse** die Kurse, die Sie gebucht haben, auf die Sie warten oder die Sie leiten, mit Raum und Uhrzeit. Tippen Sie auf einen, um ihn zu öffnen.
+- Ein Link auf die Seite öffnet dieselben Tage in derselben Ansicht.
 
-**Siehe auch:** [Der Kalender-Tab](help:user.reserve.calendar) · [Agenda, Woche und Monat im Kalender](help:user.reserve.calendar-views)
+**Siehe auch:** [Der Kalender-Tab](help:user.reserve.calendar) · [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views)
 
 ### Eine Buchung im eigenen Kalender speichern
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie möchten eine Buchung im Kalender Ihres Smartphones oder Computers haben. Die App schreibt eine Standard-Kalenderdatei, die Google, Outlook, Apple und andere importieren.
+Sie möchten eine Buchung, oder alles auf dem Bildschirm, im Kalender Ihres Smartphones oder Computers haben. Die App schreibt eine Standard-Kalenderdatei, die Google, Outlook, Apple und andere importieren.
 
 ![](assets/help/images/user-reserve-calendar-file.de.b8fa17aa9.jpg)
 
 **Schritte**
 
-1. Öffnen Sie eine Ihrer eigenen Buchungen, in der Ansicht **Tag**, der Ansicht **Woche** oder im Kalender.
-2. Tippen Sie auf **Kalenderdatei speichern**.
-3. Lesen Sie die Vorschau: den **Termin**, **Wann**, **Ort**, **Status** und den Namen der **Datei**. Öffnen Sie **Dateiinhalt**, um die Datei selbst zu lesen.
-4. Tippen Sie auf **Speichern**. Die App speichert die Datei, meist in Ihrem Download-Ordner, und sagt Ihnen, wo; öffnen Sie sie mit Ihrem Kalender.
+1. Für eine Buchung öffnen Sie sie und tippen auf **Kalenderdatei speichern**. Lesen Sie die Vorschau: den **Termin**, **Wann**, **Ort**, **Status** und den Namen der **Datei**. Öffnen Sie **Dateiinhalt**, um die Datei selbst zu lesen.
+2. Tippen Sie auf **Speichern**. Die App speichert die Datei, meist in Ihrem Download-Ordner, und sagt Ihnen, wo; öffnen Sie sie mit Ihrem Kalender.
+3. Für alles auf dem Bildschirm öffnen Sie den [Kalender](app:/calendar), wählen die Tage und die Filter und tippen im Menü über den Tagen auf **Als Kalenderdatei speichern**.
 
 **Gut zu wissen**
 
-- Die Datei enthält die Zeit, den Ort, den Namen des Workspace und ob die Buchung bestätigt oder storniert ist. Keinen Betrag, keinen Namen, keine E-Mail-Adresse.
-- Sie ist eine Momentaufnahme: Ändert sich die Buchung später, ändert sich eine bereits gespeicherte Datei nicht.
+- Die Datei einer Buchung enthält die Zeit, den Ort, den Namen des Workspace und ob die Buchung bestätigt oder storniert ist. Keinen Betrag, keinen Namen, keine E-Mail-Adresse. Die Datei des Kalenders sagt, was der Bildschirm sagt, auch Namen und Beträge.
+- Sie ist eine Momentaufnahme: Ändert sich eine Buchung später, ändert sich eine bereits gespeicherte Datei nicht.
 - Hat sich die Buchung zwischen der Vorschau und **Speichern** geändert, wird nichts geschrieben, und die Vorschau aktualisiert sich.
 - Ihr Inhaber kann diese Funktion ausschalten.
 
@@ -5813,6 +5835,27 @@ Sie möchten, dass alle, die beitreten, mit demselben Abonnement und derselben R
 - Das eigene Abonnement eines Mitglieds legen Sie später auf dessen Seite fest.
 
 **Siehe auch:** [Das Abonnement eines Mitglieds](help:user.members.subscription)
+
+### Die Kalender einrichten
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Ein Studio plant in Schritten von fünf Minuten, ein Büro bucht halbe Tage. Sagen Sie einmal, wie die Kalender Ihres Unternehmens aussehen und wann sie fragen. Das gilt für den Kalender, den Stundenplan, die Termine und die Kurse zum Buchen.
+
+**Schritte**
+
+1. Öffnen Sie [Workspace](app:/workspace-settings), tippen Sie auf **Einstellungswerte** und gehen Sie zu **Kalender**.
+2. Wählen Sie **Gezeigte Stunden** und **Tage einer Woche** und womit sich der Kalender öffnet: **Erste Ansicht am Computer** und **Erste Ansicht am Telefon**.
+3. Stellen Sie **Schritt beim Verschieben** und **Dauer eines neuen Eintrags** auf die Minuten, in denen Ihr Unternehmen arbeitet.
+4. Unter **Wofür eine Farbe steht** wählen Sie, ob eine Farbe den Kurs, die Person oder den Raum bedeutet.
+
+**Gut zu wissen**
+
+- **Vor dem Verschieben fragen** steht zu Beginn auf **Wenn es andere betrifft**: Ihre eigene Buchung verschiebt sich sofort, die Buchung einer anderen Person nach einer Rückfrage. **Rückgängig** nimmt eine Verschiebung zurück.
+- Ist **Einträge direkt im Kalender ändern** ausgeschaltet, wird ein Eintrag zum Ändern geöffnet, und nichts lässt sich von Hand verschieben.
+- **Platz für jede Stunde** kann mehr vom Tag auf einmal zeigen. Am Computer machen Strg und das Mausrad die Stunden für Sie selbst größer oder kleiner.
+
+**Siehe auch:** [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views) · [Stundenplan](help:user.sessions.timetable)
 
 ### Wortwahl
 

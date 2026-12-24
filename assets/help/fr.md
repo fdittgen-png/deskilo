@@ -586,7 +586,8 @@ Dans ce chapitre :
 - [Modifier ou annuler une réservation](help:user.reserve.change)
 - [Quand une réservation attend une confirmation](help:user.reserve.awaiting)
 - [L'onglet Calendrier](help:user.reserve.calendar)
-- [Agenda, Semaine et Mois dans le Calendrier](help:user.reserve.calendar-views)
+- [Jour, semaine, mois et liste dans le Calendrier](help:user.reserve.calendar-views)
+- [Déplacer ou prolonger une réservation dans le Calendrier](help:user.reserve.calendar-move)
 - [Les décisions qui vous attendent dans le Calendrier](help:user.reserve.calendar-decisions)
 - [Filtrer le Calendrier](help:user.reserve.calendar-filters)
 - [Enregistrer une réservation dans votre propre calendrier](help:user.reserve.calendar-file)
@@ -946,7 +947,7 @@ Vous voulez savoir pourquoi un jour ne peut pas être réservé. Votre espace es
 1. Choisissez le jour dans [Réserver](app:/reserve). Un jour fermé affiche une bannière, **Fermé ce jour-là**.
 2. Touchez le raccourci de la bannière, qui indique « Afficher » et le prochain jour d'ouverture, pour y aller.
 3. Dans **Mois**, les jours fermés indiquent **Fermé** ; dans **Semaine**, ils sont grisés avec une marque ; dans **Jour**, ils sont marqués comme fermés, sous l'entrée de légende **Jour fermé**.
-4. Dans le Calendrier, les jours fermés sont barrés, et la liste du jour indique **Fermé** avec la raison quand le propriétaire en a donné une.
+4. Dans le Calendrier, les jours fermés sont ombrés, et un jour que le propriétaire a fermé pour une raison la nomme.
 
 **Bon à savoir**
 
@@ -1015,7 +1016,7 @@ Vos plans ont changé. Vous pouvez déplacer une réservation, la raccourcir, la
 **Étapes**
 
 1. Ouvrez la réservation : touchez-la dans la vue **Jour** ou **Semaine**, dans le Calendrier, ou touchez **Détails** dans le message qui suit une réservation.
-2. Pour une réservation qui n'a pas commencé, touchez **Modifier l'horaire** pour choisir une autre période, ou **Annuler la réservation** pour la supprimer.
+2. Pour une réservation qui n'a pas commencé, touchez **Modifier l'horaire** pour choisir une autre période, ou **Annuler la réservation** pour la supprimer. Dans le Calendrier, vous pouvez aussi [la faire glisser vers son nouvel horaire](help:user.reserve.calendar-move).
    Une réservation de place propose aussi **Changer de place** : touchez une place libre sur le plan, et la réservation y est déplacée en une seule étape, avec son horaire. Rien n'est annulé, la place que vous aviez ne se perd donc pas en route.
 3. Pour une réservation répétée, choisissez **Annuler cette occurrence** ou **Annuler celle-ci et les suivantes**.
 4. Pour une réservation pour laquelle vous êtes pointé, **Rester plus longtemps** et **Terminer plus tôt** apparaissent lorsque les règles de l'espace autorisent une fin plus tardive ou plus précoce. Le début ne bouge pas.
@@ -1040,8 +1041,8 @@ Une réservation ou une demande indique **en attente de confirmation**. Cela ne 
 
 **Étapes**
 
-1. Regardez ce qui attend : le Calendrier le liste avec les mots **en attente de confirmation**, et une décision qui vous est adressée se trouve tout en haut. La réservation elle-même affiche **En attente d'une décision** dans le Calendrier, dans vos réservations et sur la page du membre.
-2. Si c'est à vous de décider, touchez **Accepter** ou la croix dans le Calendrier.
+1. Regardez ce qui attend : le Calendrier le liste avec les mots **en attente de confirmation**, et une décision qui vous est adressée se trouve sous **Alertes**. La réservation elle-même affiche **En attente d'une décision** dans le Calendrier, dans vos réservations et sur la page du membre.
+2. Si c'est à vous de décider, touchez-y **Accepter** ou la croix.
 3. Si vous attendez quelqu'un d'autre, rien n'est demandé de votre part ; la réponse arrive par notification et dans le Calendrier.
 
 Ce qui attend une confirmation :
@@ -1061,68 +1062,91 @@ Ce qui attend une confirmation :
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Vous voulez tout ce qui est daté au même endroit : vos réservations, vos check-ins, vos alertes, vos messages, vos paiements à venir. L'onglet Calendrier le liste par jour et chaque ligne ouvre sa source.
+Vous voulez tout ce qui est daté au même endroit : vos réservations, vos cours, vos alertes, vos messages, vos paiements à venir. Le Calendrier montre chaque élément à son jour et à son heure, et chacun ouvre sa source.
 
 ![](assets/help/images/user-reserve-calendar.fr.b8fa17aa9.jpg)
 
 **Étapes**
 
-1. Ouvrez [Calendrier](app:/calendar). Il s'ouvre sur l'**Agenda** : les 30 prochains jours, regroupés sous **Aujourd'hui**, **Demain** et les noms des jours.
-2. Utilisez les flèches pour avancer de 30 jours à la fois, ou touchez la date pour un sélecteur de jour. Le bouton en haut à droite vous ramène à **Aujourd'hui**.
-3. Touchez une ligne pour l'ouvrir : une réservation ouvre son détail, un message sa conversation, une facture sa fiche.
-4. Réduisez la liste avec les pastilles en dessous, comme décrit dans [Filtrer le Calendrier](help:user.reserve.calendar-filters).
+1. Ouvrez [Calendrier](app:/calendar). **Mon calendrier** contient vos propres dates ; **Emplacements** montre qui a quelle place. Qui planifie les cours a aussi **Cours**.
+2. Avancez avec les flèches, ou balayez de côté sur un téléphone. **Aujourd'hui** vous ramène.
+3. Touchez un élément pour l'ouvrir : une réservation ouvre son détail, un message sa conversation, une facture sa fiche.
+4. Pour réserver, touchez un créneau libre dans **Emplacements** : **Nouvelle réservation** s'ouvre avec la place et l'heure.
 
 **Bon à savoir**
 
-- Les réservations apparaissent pour tout le monde dans l'espace, car le plan montre l'occupation à tous. Les messages et l'argent restent privés pour vous et pour les personnes que les règles de l'espace autorisent.
-- Un membre qui détient la permission sur les finances ou sur les membres peut basculer la liste sur un autre membre avec la pastille **Moi**. Ce que le serveur n'autorise pas s'affiche verrouillé, et non comme un jour vide.
-- Si vous émettez des factures depuis les Ventes, chaque jour se termine par une section **Projets** : le travail de projet qui porte une date et une heure, comme le temps saisi. Il se présente comme la ligne d'un cours et ouvre son projet. Le travail sans heure, et le projet lui-même, restent hors du Calendrier, Dans le Calendrier d'un autre membre, la section montre le travail que ce membre a saisi, prévu ou effectué. Choisissez **Projets** dans les filtres, à côté de **Cours**, pour l'afficher ou la masquer.
-- Si votre espace garde le calendrier simplifié, vous choisissez un jour ou une plage de jours au lieu des trois vues.
+- Tout le monde dans l'espace voit les réservations dans **Emplacements**, car le plan montre l'occupation à tous. Les messages et l'argent restent privés pour vous et pour les personnes que les règles de l'espace autorisent.
+- Avec la permission sur les finances ou sur les membres, vous ouvrez le calendrier d'un autre membre dans **Filtres**. Ce que le serveur n'autorise pas est nommé au-dessus des jours et ne ressemble jamais à un jour vide.
+- Si vous émettez des factures depuis les Ventes, le travail de projet qui porte une date et une heure, comme le temps saisi, figure dans le Calendrier et ouvre son projet. Le travail sans heure, et le projet lui-même, n'y figurent pas.
+- Votre espace peut limiter le Calendrier aux réservations, ou à une liste.
 
-**Voir aussi:** [Agenda, Semaine et Mois dans le Calendrier](help:user.reserve.calendar-views) · [Enregistrer une réservation dans votre propre calendrier](help:user.reserve.calendar-file)
+**Voir aussi:** [Jour, semaine, mois et liste dans le Calendrier](help:user.reserve.calendar-views) · [Déplacer ou prolonger une réservation dans le Calendrier](help:user.reserve.calendar-move) · [Enregistrer une réservation dans votre propre calendrier](help:user.reserve.calendar-file)
 
-### Agenda, Semaine et Mois dans le Calendrier
+### Jour, semaine, mois et liste dans le Calendrier
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Vous voulez voir une semaine ou un mois d'un coup d'œil. Le Calendrier offre trois façons de regarder.
+Vous voulez voir un jour, une semaine ou un mois d'un coup d'œil, ou les lire en liste.
 
 ![](assets/help/images/user-reserve-calendar-views.fr.b8fa17aa9.jpg)
 
 **Étapes**
 
-1. Choisissez **Agenda**, **Semaine** ou **Mois** dans la barre du haut. Le quatrième bouton, **Alertes**, affiche vos alertes lorsque votre espace en propose.
-2. Dans **Semaine**, touchez l'un des sept jours pour lire sa liste en dessous.
-3. Dans **Mois**, touchez un jour dans la grille. Sous chaque jour, jusqu'à trois points montrent ce qu'il contient : réservations et présence, alertes et messages, argent. Aujourd'hui est entouré.
-4. Les jours fermés sont grisés et barrés.
+1. Choisissez **Jour**, **3 jours**, **Semaine** ou **Mois** au-dessus des jours. Quand la place manque, ces choix se trouvent derrière le bouton **Vue**.
+2. Choisissez la forme : **Calendrier** place les éléments sur leurs heures, **Liste** les met les uns sous les autres et, dans **Emplacements**, **Par emplacement** donne une ligne à chaque place.
+3. Dans **Mois**, touchez un jour : sur un téléphone, ses éléments figurent sous le mois ; sur un ordinateur, le jour s'ouvre.
+4. Les jours et les heures de fermeture sont ombrés ; un jour fermé pour une raison la nomme.
 
 **Bon à savoir**
 
-- Dans **Mois**, la liste en dessous ne montre que le jour sélectionné ; dans **Semaine**, elle liste toute la semaine.
-- Les flèches avancent d'une semaine ou d'un mois, selon la vue.
+- Les éléments d'une même heure figurent côte à côte. Quand un jour en contient plus qu'il n'y a de place, un nombre indique combien ; touchez-le pour les voir tous.
 - Le Calendrier montre aussi la date d'échéance d'un paiement et chaque dépense programmée qui arrive à échéance.
+- Au clavier : T va à aujourd'hui, D, W et M choisissent le jour, la semaine et le mois, A la liste. Les flèches vont d'un élément à l'autre, et Entrée en ouvre un.
+- Maintenez Ctrl et tournez la molette de la souris pour agrandir ou réduire les heures.
 
 **Voir aussi:** [L'onglet Calendrier](help:user.reserve.calendar) · [Jours de fermeture et jours fériés](help:user.reserve.closed-days)
+
+### Déplacer ou prolonger une réservation dans le Calendrier
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Vos plans ont changé. Prenez la réservation dans le Calendrier et posez-la là où elle doit être ; rien n'est annulé en chemin.
+
+**Étapes**
+
+1. Ouvrez [Calendrier](app:/calendar) et affichez les jours dont vous avez besoin.
+2. Faites glisser la réservation vers son nouveau jour ou sa nouvelle heure. Sur un téléphone, gardez le doigt dessus jusqu'à ce qu'elle se soulève, puis déplacez-la.
+3. Pour l'allonger ou la raccourcir, tirez sur sa fin.
+4. Pour une autre place, choisissez **Par emplacement** dans **Emplacements** et faites glisser la réservation sur la ligne de cette place.
+5. Un message confirme le nouvel horaire. **Annuler** remet la réservation à sa place.
+
+**Bon à savoir**
+
+- Tant que vous la tenez, le Calendrier dit si elle convient. Si la place est prise ou l'espace fermé, rien ne change.
+- Vous déplacez vos propres réservations. Qui a le droit de gérer les réservations déplace celles de tous ; l'application demande d'abord, car le membre en est informé.
+- Une réservation commencée garde son début et sa place. Celle qui attend une décision et celle qui est louée restent telles quelles.
+- Au clavier : la barre d'espace prend la réservation, les flèches la portent, avec Maj sa fin seulement, la barre d'espace la pose et Échap la remet.
+
+**Voir aussi:** [Modifier ou annuler une réservation](help:user.reserve.change) · [Jour, semaine, mois et liste dans le Calendrier](help:user.reserve.calendar-views)
 
 ### Les décisions qui vous attendent dans le Calendrier
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-On vous a demandé de confirmer quelque chose. Quand une réponse de votre part est nécessaire, elle est épinglée en haut du Calendrier, sous **À décider**.
+On vous a demandé de confirmer quelque chose. Le nombre sur **Alertes** dans le Calendrier indique combien de décisions vous attendent.
 
 ![](assets/help/images/user-reserve-calendar-decisions.fr.b8fa17aa9.jpg)
 
 **Étapes**
 
-1. Ouvrez [Calendrier](app:/calendar). Chaque décision en attente est une carte avec un court texte et la date d'envoi.
+1. Ouvrez [Calendrier](app:/calendar) et choisissez **Alertes**. Chaque décision en attente est une carte avec un court texte et la date d'envoi.
 2. Lisez la carte. Elle peut indiquer le nombre de validations, par exemple 1/2 validations.
 3. Touchez **Accepter** pour approuver, ou la croix pour refuser.
-4. Ouvrez la vue **Alertes** pour voir toute la liste avec son historique.
 
 **Bon à savoir**
 
-- Le bouton **Alertes** dans la barre indique combien de décisions vous attendent.
-- Une fois que vous avez répondu, la décision quitte le haut et apparaît dans la liste avec son issue.
+- Une fois que vous avez répondu, la décision reste dans la liste avec son issue.
+- Si votre Calendrier n'a pas d'**Alertes**, les décisions figurent au-dessus de **Mon calendrier**, sous **À décider**.
 
 **Voir aussi:** [Quand une réservation attend une confirmation](help:user.reserve.awaiting) · [Règles de validation](help:user.validation.overview)
 
@@ -1130,44 +1154,42 @@ On vous a demandé de confirmer quelque chose. Quand une réponse de votre part 
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-La liste est longue et vous ne cherchez que des réservations. Les pastilles sous la barre la réduisent.
+Vous ne cherchez que des réservations, ou une seule salle. **Filtres** montre ce qu'il vous faut et laisse le reste de côté.
 
 ![](assets/help/images/user-reserve-calendar-filters.fr.b8fa17aa9.jpg)
 
 **Étapes**
 
-1. Touchez **Mes réservations** pour ne garder que vos propres réservations. Touchez-le de nouveau pour tout voir.
-2. Ou choisissez des pastilles comme **Réservations**, **Pointages** et **Départs** ; **Tous** montre tous les types.
-3. Pour annuler vos choix, touchez **Réinitialiser les filtres**, le bouton en forme d'entonnoir.
-4. Une ligne au-dessus des pastilles répète ce que vous voyez, par exemple Moi · Réservations.
+1. Ouvrez **Mon calendrier**, **Emplacements** ou **Cours** et touchez **Filtres**.
+2. Dans **Mon calendrier**, choisissez un ou plusieurs types, comme **Réservations**, **Cours** ou **Échéances** ; **Tous** montre tous les types. Dans **Emplacements**, choisissez le niveau, le type de place, le membre ou l'état ; dans **Cours**, le cours, l'intervenant ou la salle.
+3. Ce que vous avez choisi figure au-dessus des jours. Touchez sa croix pour l'enlever.
 
 **Bon à savoir**
 
-- Plusieurs pastilles peuvent être actives en même temps.
-- Les pastilles proposées dépendent de ce que votre espace a activé, par exemple les validations.
-- Avec les cours activés, la puce **Cours** montre les cours que vous avez réservés ou attendez, avec leur salle et leur heure; qui organise les cours voit aussi tous ceux qui sont planifiés. Un cours ouvre la liste des cours, ou le planning pour qui les organise.
+- Les types proposés dépendent de ce que votre espace a activé, par exemple les validations.
+- Avec les cours activés, **Cours** montre les cours que vous avez réservés, que vous attendez ou que vous donnez, avec leur salle et leur heure. Touchez-en un pour l'ouvrir.
+- Un lien vers la page ouvre les mêmes jours dans la même vue.
 
-**Voir aussi:** [L'onglet Calendrier](help:user.reserve.calendar) · [Agenda, Semaine et Mois dans le Calendrier](help:user.reserve.calendar-views)
+**Voir aussi:** [L'onglet Calendrier](help:user.reserve.calendar) · [Jour, semaine, mois et liste dans le Calendrier](help:user.reserve.calendar-views)
 
 ### Enregistrer une réservation dans votre propre calendrier
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Vous voulez une réservation dans le calendrier de votre téléphone ou de votre ordinateur. L'application écrit un fichier calendrier standard que Google, Outlook, Apple et d'autres savent importer.
+Vous voulez une réservation, ou tout ce qui est à l'écran, dans le calendrier de votre téléphone ou de votre ordinateur. L'application écrit un fichier calendrier standard que Google, Outlook, Apple et d'autres savent importer.
 
 ![](assets/help/images/user-reserve-calendar-file.fr.b8fa17aa9.jpg)
 
 **Étapes**
 
-1. Ouvrez l'une de vos propres réservations, dans la vue **Jour**, la vue **Semaine** ou le Calendrier.
-2. Touchez **Enregistrer le fichier calendrier**.
-3. Lisez l'aperçu : l'**Événement**, **Quand**, **Lieu**, **Statut** et le nom du **Fichier**. Ouvrez **Contenu du fichier** pour lire le fichier lui-même.
-4. Touchez **Enregistrer**. L'application enregistre le fichier, en général dans votre dossier de téléchargements, et vous indique où ; ouvrez-le avec votre calendrier.
+1. Pour une réservation, ouvrez-la et touchez **Enregistrer le fichier calendrier**. Lisez l'aperçu : l'**Événement**, **Quand**, **Lieu**, **Statut** et le nom du **Fichier**. Ouvrez **Contenu du fichier** pour lire le fichier lui-même.
+2. Touchez **Enregistrer**. L'application enregistre le fichier, en général dans votre dossier de téléchargements, et vous indique où ; ouvrez-le avec votre calendrier.
+3. Pour tout ce qui est à l'écran, ouvrez le [Calendrier](app:/calendar), choisissez les jours et les filtres, puis touchez **Enregistrer comme fichier d'agenda** dans le menu au-dessus des jours.
 
 **Bon à savoir**
 
-- Le fichier contient l'heure, le lieu, le nom de l'espace et si la réservation est confirmée ou annulée. Aucun montant, aucun nom, aucune adresse e-mail.
-- C'est un instantané : si la réservation change plus tard, un fichier déjà enregistré ne change pas.
+- Le fichier d'une réservation contient l'heure, le lieu, le nom de l'espace et si la réservation est confirmée ou annulée. Aucun montant, aucun nom, aucune adresse e-mail. Le fichier du Calendrier dit ce que dit l'écran, noms et montants compris.
+- C'est un instantané : si une réservation change plus tard, un fichier déjà enregistré ne change pas.
 - Si la réservation a changé entre l'aperçu et **Enregistrer**, rien n'est écrit et l'aperçu s'actualise.
 - Votre propriétaire peut désactiver cette fonctionnalité.
 
@@ -5813,6 +5835,27 @@ Vous voulez que chaque personne qui rejoint l'espace commence avec le même abon
 - L'abonnement propre à un membre se règle plus tard, sur la page du membre.
 
 **Voir aussi:** [L'abonnement d'un membre](help:user.members.subscription)
+
+### Régler les calendriers
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Un studio planifie par pas de cinq minutes, un bureau réserve à la demi-journée. Dites une fois à quoi ressemblent les calendriers de votre entreprise et quand ils demandent. Cela vaut pour le Calendrier, l'emploi du temps, les rendez-vous et les cours à réserver.
+
+**Étapes**
+
+1. Ouvrez [Espace](app:/workspace-settings), touchez **Valeurs des réglages** et allez à **Calendrier**.
+2. Choisissez les **Heures affichées** et les **Jours d’une semaine**, puis ce qui s'ouvre d'abord : **Première vue sur ordinateur** et **Première vue sur téléphone**.
+3. Réglez **Pas de déplacement** et **Durée d’un nouvel élément** sur les minutes de votre entreprise.
+4. Sous **Ce que représente une couleur**, choisissez si une couleur désigne le cours, la personne ou la salle.
+
+**Bon à savoir**
+
+- **Demander avant de déplacer** est d'abord sur **Quand cela concerne d’autres** : votre propre réservation se déplace aussitôt, celle d'une autre personne après une question. **Annuler** défait un déplacement.
+- Quand **Modifier les éléments sur le calendrier même** est désactivé, un élément s'ouvre pour être modifié et rien ne se déplace à la main.
+- **Place pour chaque heure** peut montrer davantage de la journée d'un coup. Sur un ordinateur, Ctrl et la molette agrandissent ou réduisent les heures pour vous seul.
+
+**Voir aussi:** [Jour, semaine, mois et liste dans le Calendrier](help:user.reserve.calendar-views) · [Emploi du temps](help:user.sessions.timetable)
 
 ### Vocabulaire
 

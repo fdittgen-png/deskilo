@@ -12,7 +12,7 @@ import 'resource_agenda_panel.dart';
 
 /// The day's reservations and classes of every resource, composed by the app: it reads the places of the
 /// reservations and the rooms and classes of the sessions, so neither feature imports the other. The screens
-/// that show it receive one of the builders below.
+/// that show it build it, or receive the builder below.
 class ResourceAgenda extends ConsumerWidget {
   const ResourceAgenda(
     this.day, {
@@ -57,13 +57,6 @@ class ResourceAgenda extends ConsumerWidget {
   }
 }
 
-/// The labelled agenda button of a day, handed to the calendar hub.
-Widget resourceAgendaFor(DateTime day) => ResourceAgenda(day);
-
 /// The icon agenda button of a day, handed to the timetable.
 Widget compactResourceAgendaFor(DateTime day) =>
     ResourceAgenda(day, compact: true);
-
-/// The agenda button of a day opened on [resource], handed to the reserve screen.
-Widget resourceAgendaOn(DateTime day, String? resource) =>
-    ResourceAgenda(day, resource: resource);

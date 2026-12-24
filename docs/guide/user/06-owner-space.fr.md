@@ -1533,6 +1533,28 @@ Vous voulez que chaque personne qui rejoint l'espace commence avec le même abon
 
 **Voir aussi:** [L'abonnement d'un membre](help:user.members.subscription)
 
+<!-- anchor: user.workspace.settings.calendar -->
+### Régler les calendriers
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Un studio planifie par pas de cinq minutes, un bureau réserve à la demi-journée. Dites une fois à quoi ressemblent les calendriers de votre entreprise et quand ils demandent. Cela vaut pour le Calendrier, l'emploi du temps, les rendez-vous et les cours à réserver.
+
+**Étapes**
+
+1. Ouvrez [Espace](app:/workspace-settings), touchez **Valeurs des réglages** et allez à **Calendrier**.
+2. Choisissez les **Heures affichées** et les **Jours d’une semaine**, puis ce qui s'ouvre d'abord : **Première vue sur ordinateur** et **Première vue sur téléphone**.
+3. Réglez **Pas de déplacement** et **Durée d’un nouvel élément** sur les minutes de votre entreprise.
+4. Sous **Ce que représente une couleur**, choisissez si une couleur désigne le cours, la personne ou la salle.
+
+**Bon à savoir**
+
+- **Demander avant de déplacer** est d'abord sur **Quand cela concerne d’autres** : votre propre réservation se déplace aussitôt, celle d'une autre personne après une question. **Annuler** défait un déplacement.
+- Quand **Modifier les éléments sur le calendrier même** est désactivé, un élément s'ouvre pour être modifié et rien ne se déplace à la main.
+- **Place pour chaque heure** peut montrer davantage de la journée d'un coup. Sur un ordinateur, Ctrl et la molette agrandissent ou réduisent les heures pour vous seul.
+
+**Voir aussi:** [Jour, semaine, mois et liste dans le Calendrier](help:user.reserve.calendar-views) · [Emploi du temps](help:user.sessions.timetable)
+
 <!-- anchor: user.workspace.settings.wording -->
 ### Vocabulaire
 

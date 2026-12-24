@@ -103,9 +103,6 @@
 21 test/features/auth/password_reset_test.dart
 15 test/features/auth/social_sign_in_test.dart
 14 test/features/auth/verification_pending_test.dart
-16 test/features/calendar/calendar_hub_test.dart
-12 test/features/calendar/calendar_screen_test.dart
-11 test/features/calendar/day_timeline_test.dart
 18 test/features/directory/account_groups_test.dart
 19 test/features/directory/connect_with_identity_sheet_test.dart
 10 test/features/directory/discovery_facets_test.dart
@@ -207,7 +204,6 @@
 10 test/features/sessions/session_resources_screens_test.dart
 10 test/features/task_recorder/admin_journey_test.dart
 10 test/features/task_recorder/booking_journey_test.dart
-20 test/features/task_recorder/calendar_journey_test.dart
 11 test/features/task_recorder/guide_booking_journey_test.dart
 17 test/features/task_recorder/guide_draft_screen_test.dart
 10 test/features/task_recorder/guide_go_to_page_test.dart

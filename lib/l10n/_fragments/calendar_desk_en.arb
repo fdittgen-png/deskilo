@@ -47,10 +47,6 @@
   "@calendarDeskBooking": {
     "description": "#3626 Title of the pane that shows one booking beside the desk calendar"
   },
-  "calendarDeskModeTable": "All bookings",
-  "@calendarDeskModeTable": {
-    "description": "#3626 Choice of the desk calendar: all bookings of the period as a table"
-  },
   "calendarDeskZoomIn": "Zoom in",
   "@calendarDeskZoomIn": {
     "description": "#3626 Tooltip of the button that widens the hours of the day grid"
@@ -59,59 +55,11 @@
   "@calendarDeskZoomOut": {
     "description": "#3626 Tooltip of the button that narrows the hours of the day grid"
   },
-  "calendarDeskMore": "{count, plural, one{{count} more} other{{count} more}}",
-  "@calendarDeskMore": {
-    "description": "#3626 A month cell's line when it cannot list every booking of the day. Placeholders: {count} (int), the bookings left out",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarDeskFreeSlot": "{place}: free from {from} to {to}, new booking",
-  "@calendarDeskFreeSlot": {
-    "description": "#3626 Accessibility label of a free stretch of a place in the day grid: a click opens New booking. Placeholders: {place}, {from} and {to} (times)",
-    "placeholders": {
-      "place": {
-        "type": "String"
-      },
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
-  "calendarDeskFreeDay": "{place}: free on {day}, new booking",
-  "@calendarDeskFreeDay": {
-    "description": "#3626 Accessibility label of a free day cell of a place in the week grid: a click opens New booking. Placeholders: {place}, {day} (a date)",
-    "placeholders": {
-      "place": {
-        "type": "String"
-      },
-      "day": {
-        "type": "String"
-      }
-    }
-  },
   "calendarDeskRepeatedHour": "{time}, second time: the clocks went back",
   "@calendarDeskRepeatedHour": {
     "description": "#3626 Accessibility label of an hour mark of the day grid that is the second time the clock shows that hour (the clocks went back). Placeholders: {time}",
     "placeholders": {
       "time": {
-        "type": "String"
-      }
-    }
-  },
-  "calendarDeskMissingHour": "The clocks go forward: {from} to {to} does not exist on this day",
-  "@calendarDeskMissingHour": {
-    "description": "#3626 Accessibility label of the mark where the day grid skips an hour that does not exist (the clocks went forward). Placeholders: {from} and {to} (times)",
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
         "type": "String"
       }
     }
@@ -150,31 +98,20 @@
   "@bookingPriceOverage": {
     "description": "#3843 A booking of a month with extra half-days beyond the allowance: it counts toward them (no amount of its own)"
   },
-  "calendarDeskRangeLabel": "Range",
   "calendarDeskViewLabel": "View",
-  "@calendarDeskRangeLabel": {
-    "description": "#4056 — the desk calendar's choice of range (day, week, month): calendarDeskRangeLabel."
-  },
   "@calendarDeskViewLabel": {
     "description": "#4056 — the desk calendar's choice of view (grid, list, agenda, alerts): calendarDeskViewLabel."
   },
-  "calendarDecisionsEntry": "{count, plural, one{Decisions ({count})} other{Decisions ({count})}}",
-  "@calendarDecisionsEntry": {
-    "description": "#4055 — on a phone, the pending decisions as one row that opens the Alerts view: calendarDecisionsEntry.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarDeskFiltersCount": "{count, plural, =0{Filters} one{Filters · {count}} other{Filters · {count}}}",
   "calendarDeskFilterChip": "{filter}: {value}",
-  "@calendarDeskFiltersCount": {
-    "description": "#4075 — the desk calendar's one filter control where the four filters do not fit the line, with the number in use.",
-    "placeholders": {"count": {"type": "int"}}
-  },
   "@calendarDeskFilterChip": {
     "description": "#4075 — a filter in use, as a chip beside the filter control: the filter's name and what it keeps.",
-    "placeholders": {"filter": {"type": "String"}, "value": {"type": "String"}}
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
   }
 }

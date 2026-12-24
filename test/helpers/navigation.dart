@@ -3,8 +3,6 @@ import 'dart:async';
 
 import 'package:deskilo/app/shell/shell_bottom_bar.dart';
 import 'package:deskilo/app/shell/shell_center_button.dart';
-import 'package:deskilo/core/ui/calendar/calendar_view_bar.dart'
-    show CalendarAlertsIcon;
 import 'package:deskilo/features/workspace/presentation/widgets/conversation_thread.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -120,7 +118,7 @@ Future<void> openAlertsTab(WidgetTester tester) async {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
   }
-  // The alerts live in the calendar's Alerts view (the Messages destination
+  // The alerts are a tab of the calendar (the Messages destination
   // is gone with the calendar hub on); a workspace without the hub still has
   // the inbox destination.
   if (find.byKey(const ValueKey('inbox-messenger-door')).evaluate().isEmpty) {
@@ -129,27 +127,7 @@ Future<void> openAlertsTab(WidgetTester tester) async {
       await tester.tap(inbox);
     } else {
       await tapNavIcon(tester, Icons.calendar_month_outlined);
-      // #3626 — at the desk the calendar is the grid; the hub with its
-      // Alerts view is the calendar's Agenda.
-      final switcher = find.byKey(const ValueKey('calendar-view-switch'));
-      if (switcher.evaluate().isEmpty) {
-        await tester.pumpAndSettle();
-        // #4056 — at the desk Alerts is a view of its own, in the desk's
-        // view control: the hub embedded there draws no view bar.
-        final deskAlerts = find.byType(CalendarAlertsIcon);
-        if (deskAlerts.evaluate().isNotEmpty) {
-          await tester.tap(deskAlerts.first);
-          await tester.pumpAndSettle();
-          return;
-        }
-        await tester.tap(find.byIcon(Icons.view_agenda_outlined));
-        await tester.pumpAndSettle();
-      }
-      final alerts = find.descendant(
-        of: find.byKey(const ValueKey('calendar-view-switch')),
-        matching: find.byIcon(Icons.notifications_outlined),
-      );
-      await tester.tap(alerts.first);
+      await tester.tap(find.byKey(const ValueKey('calendar-tab-alerts')));
     }
   }
   await tester.pumpAndSettle();

@@ -611,7 +611,8 @@ En este capítulo:
 - [Cambiar o cancelar una reserva](#cambiar-o-cancelar-una-reserva)
 - [Cuando una reserva está pendiente de confirmación](#cuando-una-reserva-está-pendiente-de-confirmación)
 - [La pestaña Calendario](#la-pestaña-calendario)
-- [Agenda, Semana y Mes en el Calendario](#agenda-semana-y-mes-en-el-calendario)
+- [Día, semana, mes y lista en el Calendario](#día-semana-mes-y-lista-en-el-calendario)
+- [Mover o alargar una reserva en el Calendario](#mover-o-alargar-una-reserva-en-el-calendario)
 - [Decisiones que le esperan en el Calendario](#decisiones-que-le-esperan-en-el-calendario)
 - [Filtrar el Calendario](#filtrar-el-calendario)
 - [Guardar una reserva en su propio calendario](#guardar-una-reserva-en-su-propio-calendario)
@@ -986,7 +987,7 @@ Usted quiere saber por qué no se puede reservar un día. Su espacio está cerra
 1. Elija el día en [Reservar](https://fdittgen-png.github.io/deskilo/#/reserve). Un día cerrado muestra un aviso, **Cerrado este día**.
 2. Toque el atajo del aviso, que dice «Mostrar» y el siguiente día abierto, para ir allí.
 3. En **Mes**, los días cerrados dicen **Cerrado**; en **Semana** aparecen en gris con una marca; en **Día** se marcan como cerrados, bajo la entrada de la leyenda **Día cerrado**.
-4. En el Calendario, los días cerrados aparecen tachados, y la lista del día indica **Cerrado** con el motivo cuando el propietario lo ha dado.
+4. En el Calendario, los días cerrados aparecen sombreados, y un día que el propietario cerró por un motivo lo nombra.
 
 **Conviene saber**
 
@@ -1058,7 +1059,7 @@ Sus planes han cambiado. Puede mover una reserva, acortarla, alargarla o cancela
 **Pasos**
 
 1. Abra la reserva: tóquela en la vista **Día** o **Semana**, en el Calendario, o toque **Detalles** en el mensaje que sigue a una reserva.
-2. Para una reserva que no ha empezado, toque **Cambiar horario** para elegir otro periodo, o **Cancelar reserva** para eliminarla.
+2. Para una reserva que no ha empezado, toque **Cambiar horario** para elegir otro periodo, o **Cancelar reserva** para eliminarla. En el Calendario también puede [arrastrarla a su nuevo horario](#mover-o-alargar-una-reserva-en-el-calendario).
    Una reserva de asiento ofrece también **Cambiar de lugar**: toque un asiento libre en el plano y la reserva se traslada allí en un solo paso, con su horario. No se cancela nada, así que el lugar que tenía no se pierde por el camino.
 3. Para una reserva repetida, elija **Cancelar esta ocurrencia** o **Cancelar esta y las siguientes**.
 4. En una reserva con la que ha registrado su llegada, **Quedarse más tiempo** y **Terminar antes** aparecen cuando las reglas del espacio permiten un final posterior o anterior. El inicio no se mueve.
@@ -1084,8 +1085,8 @@ Una reserva o una solicitud dice **pendiente de confirmación**. No significa qu
 
 **Pasos**
 
-1. Mire qué está esperando: el Calendario lo enumera con las palabras **pendiente de confirmación**, y una decisión dirigida a usted aparece arriba del todo. La propia reserva muestra **A la espera de una decisión** en el Calendario, en sus reservas y en la página del miembro.
-2. Si le toca decidir a usted, toque **Aceptar** o la cruz en el Calendario.
+1. Mire qué está esperando: el Calendario lo enumera con las palabras **pendiente de confirmación**, y una decisión dirigida a usted aparece en **Avisos**. La propia reserva muestra **A la espera de una decisión** en el Calendario, en sus reservas y en la página del miembro.
+2. Si le toca decidir a usted, toque allí **Aceptar** o la cruz.
 3. Si espera a otra persona, no tiene que hacer nada; la respuesta llega como notificación y en el Calendario.
 
 Lo que espera una confirmación:
@@ -1106,70 +1107,94 @@ Lo que espera una confirmación:
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Usted quiere todo lo que tiene fecha en un solo lugar: sus reservas, registros de llegada, alertas, mensajes y pagos pendientes. La pestaña Calendario lo enumera por día y cada fila abre su origen.
+Usted quiere todo lo que tiene fecha en un solo lugar: sus reservas, clases, avisos, mensajes y pagos pendientes. El Calendario muestra cada cosa en su día y a su hora, y cada entrada abre su origen.
 
 <p><img src="images/user-reserve-calendar.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Calendario](https://fdittgen-png.github.io/deskilo/#/calendar). Se abre en la **Agenda**: los próximos 30 días, agrupados bajo **Hoy**, **Mañana** y los nombres de los días.
-2. Use las flechas para avanzar de 30 en 30 días, o toque la fecha para elegir un día. El botón de arriba a la derecha le devuelve a **Hoy**.
-3. Toque una fila para abrirla: una reserva abre sus detalles, un mensaje su conversación, una factura su hoja.
-4. Acote la lista con los chips de debajo, como se describe en [Filtrar el Calendario](#filtrar-el-calendario).
+1. Abra [Calendario](https://fdittgen-png.github.io/deskilo/#/calendar). **Mi calendario** contiene sus propias fechas; **Plazas** muestra quién tiene cada plaza. Quien planifica las clases tiene además **Clases**.
+2. Avance con las flechas, o deslice hacia un lado en el teléfono. **Hoy** le devuelve al día de hoy.
+3. Toque una entrada para abrirla: una reserva abre sus detalles, un mensaje su conversación, una factura su hoja.
+4. Para reservar, toque un hueco libre en **Plazas**: **Nueva reserva** se abre con la plaza y la hora.
 
 **Conviene saber**
 
-- Las reservas aparecen para todos en el espacio, porque el plano muestra la ocupación a todos. Los mensajes y el dinero permanecen privados para usted y para las personas que las reglas del espacio permitan.
-- Un miembro con el permiso de finanzas o de miembros puede cambiar la lista a otro miembro con el chip **Yo**. Lo que el servidor no permite aparece bloqueado, no como un día vacío.
-- Si usted emite facturas desde Ventas, cada día termina con una sección **Proyectos**: el trabajo de proyecto que lleva fecha y hora, como el tiempo registrado. Se ve como la fila de una clase y abre su proyecto. El trabajo sin hora, y el propio proyecto, quedan fuera del Calendario, En el Calendario de otro miembro, la sección muestra el trabajo que ese miembro registró, previsto o realizado. Elija **Proyectos** en los filtros, junto a **Clases**, para mostrarla u ocultarla.
-- Si su espacio mantiene el calendario más simple, usted elige un día o un intervalo de días en lugar de las tres vistas.
+- Todos en el espacio ven las reservas en **Plazas**, porque el plano muestra la ocupación a todos. Los mensajes y el dinero permanecen privados para usted y para las personas que las reglas del espacio permitan.
+- Con el permiso de finanzas o de miembros, usted abre el calendario de otro miembro en **Filtros**. Lo que el servidor no permite se nombra encima de los días y nunca parece un día vacío.
+- Si usted emite facturas desde Ventas, el trabajo de proyecto con fecha y hora, como el tiempo registrado, figura en el Calendario y abre su proyecto. El trabajo sin hora, y el propio proyecto, quedan fuera.
+- Su espacio puede limitar el Calendario a las reservas o a una lista.
 
-**Véase también:** [Agenda, Semana y Mes en el Calendario](#agenda-semana-y-mes-en-el-calendario) · [Guardar una reserva en su propio calendario](#guardar-una-reserva-en-su-propio-calendario)
+**Véase también:** [Día, semana, mes y lista en el Calendario](#día-semana-mes-y-lista-en-el-calendario) · [Mover o alargar una reserva en el Calendario](#mover-o-alargar-una-reserva-en-el-calendario) · [Guardar una reserva en su propio calendario](#guardar-una-reserva-en-su-propio-calendario)
 
 <!-- anchor: user.reserve.calendar-views -->
-### Agenda, Semana y Mes en el Calendario
+### Día, semana, mes y lista en el Calendario
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Usted quiere ver una semana o un mes de un vistazo. El Calendario ofrece tres maneras de mirar.
+Usted quiere ver un día, una semana o un mes de un vistazo, o leerlos como lista.
 
 <p><img src="images/user-reserve-calendar-views.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
-1. Elija **Agenda**, **Semana** o **Mes** en la barra superior. El cuarto botón, **Alertas**, muestra sus alertas cuando su espacio las ofrece.
-2. En **Semana**, toque un día de los siete para leer su lista debajo.
-3. En **Mes**, toque un día de la cuadrícula. Bajo cada día, hasta tres puntos muestran lo que contiene: reservas y presencia, alertas y mensajes, dinero. El día de hoy aparece rodeado con un círculo.
-4. Los días cerrados aparecen en gris y tachados.
+1. Elija **Día**, **3 días**, **Semana** o **Mes** encima de los días. Donde hay poco sitio, las opciones están tras el botón **Vista**.
+2. Elija la forma: **Calendario** pone las entradas en sus horas, **Lista** las pone una debajo de otra y, en **Plazas**, **Por plaza** da una fila a cada plaza.
+3. En **Mes**, toque un día: en el teléfono sus entradas aparecen debajo del mes; en el ordenador se abre el día.
+4. Los días y las horas de cierre aparecen sombreados; un día cerrado por un motivo lo nombra.
 
 **Conviene saber**
 
-- En **Mes**, la lista de debajo muestra solo el día seleccionado; en **Semana** enumera toda la semana.
-- Las flechas avanzan una semana o un mes, según la vista.
+- Las entradas de una misma hora aparecen una junto a otra. Cuando un día contiene más de las que caben, un número dice cuántas; tóquelo para verlas todas.
 - El Calendario muestra también la fecha de vencimiento de un pago y cada gasto programado que vence.
+- Con el teclado: T va a hoy, D, W y M eligen día, semana y mes, A la lista. Las flechas van de entrada en entrada e Intro abre una.
+- Mantenga pulsada la tecla Ctrl y gire la rueda del ratón para agrandar o reducir las horas.
 
 **Véase también:** [La pestaña Calendario](#la-pestaña-calendario) · [Días de cierre y festivos](#días-de-cierre-y-festivos)
+
+<!-- anchor: user.reserve.calendar-move -->
+### Mover o alargar una reserva en el Calendario
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Sus planes han cambiado. Tome la reserva en el Calendario y póngala donde debe estar; por el camino no se cancela nada.
+
+**Pasos**
+
+1. Abra [Calendario](https://fdittgen-png.github.io/deskilo/#/calendar) y muestre los días que necesita.
+2. Arrastre la reserva a su nuevo día o a su nueva hora. En el teléfono, manténgala pulsada hasta que se levante y muévala después.
+3. Para alargarla o acortarla, tire de su final.
+4. Para otra plaza, elija **Por plaza** en **Plazas** y arrastre la reserva a la fila de esa plaza.
+5. Un mensaje confirma el nuevo horario. **Deshacer** devuelve la reserva a su sitio.
+
+**Conviene saber**
+
+- Mientras la sostiene, el Calendario dice si cabe. Si la plaza está ocupada o el espacio está cerrado, no cambia nada.
+- Usted mueve sus propias reservas. Quien tiene el derecho de gestionar las reservas mueve las de todos; la app pregunta antes, porque se avisa al miembro.
+- Una reserva que ha empezado conserva su inicio y su plaza. La que espera una decisión y la que está alquilada se quedan como están.
+- Con el teclado: la barra espaciadora toma la reserva, las flechas la llevan, con Mayús solo su final, la barra espaciadora la suelta y Esc la devuelve.
+
+**Véase también:** [Cambiar o cancelar una reserva](#cambiar-o-cancelar-una-reserva) · [Día, semana, mes y lista en el Calendario](#día-semana-mes-y-lista-en-el-calendario)
 
 <!-- anchor: user.reserve.calendar-decisions -->
 ### Decisiones que le esperan en el Calendario
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Se le ha pedido que confirme algo. Cuando algo necesita su respuesta, queda fijado arriba del todo en el Calendario, bajo **Por decidir**.
+Se le ha pedido que confirme algo. El número en **Avisos** del Calendario dice cuántas decisiones le esperan.
 
 <p><img src="images/user-reserve-calendar-decisions.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Calendario](https://fdittgen-png.github.io/deskilo/#/calendar). Cada decisión en espera es una tarjeta con un texto breve y la fecha en que se envió.
+1. Abra [Calendario](https://fdittgen-png.github.io/deskilo/#/calendar) y elija **Avisos**. Cada decisión en espera es una tarjeta con un texto breve y la fecha en que se envió.
 2. Lea la tarjeta. Puede mostrar cuántas validaciones tiene, por ejemplo 1/2 validaciones.
 3. Toque **Aceptar** para dar su conformidad, o la cruz para rechazar.
-4. Abra la vista **Alertas** para ver toda la lista con su historial.
 
 **Conviene saber**
 
-- El botón **Alertas** de la barra muestra cuántas decisiones le esperan.
-- Una vez respondida, la decisión sale de la parte superior y aparece en la lista con su resultado.
+- Una vez respondida, la decisión queda en la lista con su resultado.
+- Si su Calendario no tiene **Avisos**, las decisiones aparecen encima de **Mi calendario**, bajo **Por decidir**.
 
 **Véase también:** [Cuando una reserva está pendiente de confirmación](#cuando-una-reserva-está-pendiente-de-confirmación) · [Reglas de validación](#reglas-de-validación-dominio-por-dominio)
 
@@ -1178,45 +1203,43 @@ Se le ha pedido que confirme algo. Cuando algo necesita su respuesta, queda fija
 
 **Público:** Miembro · Administrador/a · Propietario
 
-La lista es larga y usted solo busca reservas. Los chips bajo la barra la acotan.
+Usted solo busca reservas, o una sola sala. **Filtros** muestra lo que necesita y deja fuera el resto.
 
 <p><img src="images/user-reserve-calendar-filters.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
-1. Toque **Mis reservas** para conservar solo sus propias reservas. Tóquelo de nuevo para verlo todo.
-2. O elija chips como **Reservas**, **Registros** y **Salidas**; **Todo** muestra todos los tipos.
-3. Para deshacer sus elecciones, toque **Restablecer filtros**, el botón del embudo.
-4. Una línea sobre los chips repite lo que ve, por ejemplo Yo · Reservas.
+1. Abra **Mi calendario**, **Plazas** o **Clases** y toque **Filtros**.
+2. En **Mi calendario**, elija uno o varios tipos, como **Reservas**, **Clases** o **Pagos por vencer**; **Todos** muestra todos los tipos. En **Plazas**, elija el nivel, el tipo de plaza, el miembro o el estado; en **Clases**, la clase, el profesional o la sala.
+3. Lo que ha elegido aparece encima de los días. Toque su cruz para quitarlo.
 
 **Conviene saber**
 
-- Pueden estar activados varios chips a la vez.
-- Los chips que se ofrecen dependen de lo que su espacio tenga activado, por ejemplo las validaciones.
-- Con las clases activadas, la ficha **Clases** muestra las clases que reservó o espera, con su sala y su hora; quien organiza las clases ve además todas las programadas. Una clase abre la lista de clases, o el horario para quien las organiza.
+- Los tipos que se ofrecen dependen de lo que su espacio tenga activado, por ejemplo las validaciones.
+- Con las clases activadas, **Clases** muestra las clases que usted reservó, espera o imparte, con su sala y su hora. Toque una para abrirla.
+- Un enlace a la página abre los mismos días en la misma vista.
 
-**Véase también:** [La pestaña Calendario](#la-pestaña-calendario) · [Agenda, Semana y Mes en el Calendario](#agenda-semana-y-mes-en-el-calendario)
+**Véase también:** [La pestaña Calendario](#la-pestaña-calendario) · [Día, semana, mes y lista en el Calendario](#día-semana-mes-y-lista-en-el-calendario)
 
 <!-- anchor: user.reserve.calendar-file -->
 ### Guardar una reserva en su propio calendario
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Usted quiere una reserva en el calendario de su teléfono o de su ordenador. La app escribe un archivo de calendario estándar que Google, Outlook, Apple y otros importan.
+Usted quiere una reserva, o todo lo que hay en la pantalla, en el calendario de su teléfono o de su ordenador. La app escribe un archivo de calendario estándar que Google, Outlook, Apple y otros importan.
 
 <p><img src="images/user-reserve-calendar-file.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra una de sus propias reservas, en la vista **Día**, en la vista **Semana** o en el Calendario.
-2. Toque **Guardar archivo de calendario**.
-3. Lea la vista previa: el **Evento**, **Cuándo**, **Lugar**, **Estado** y el nombre del **Archivo**. Abra **Contenido del archivo** para leer el propio archivo.
-4. Toque **Guardar**. La app guarda el archivo, normalmente en su carpeta de descargas, y le dice dónde; ábralo con su calendario.
+1. Para una reserva, ábrala y toque **Guardar archivo de calendario**. Lea la vista previa: el **Evento**, **Cuándo**, **Lugar**, **Estado** y el nombre del **Archivo**. Abra **Contenido del archivo** para leer el propio archivo.
+2. Toque **Guardar**. La app guarda el archivo, normalmente en su carpeta de descargas, y le dice dónde; ábralo con su calendario.
+3. Para todo lo que hay en la pantalla, abra el [Calendario](https://fdittgen-png.github.io/deskilo/#/calendar), elija los días y los filtros y toque **Guardar como archivo de calendario** en el menú encima de los días.
 
 **Conviene saber**
 
-- El archivo contiene la hora, el lugar, el nombre del espacio y si la reserva está confirmada o cancelada. Ningún importe, ningún nombre, ninguna dirección de correo.
-- Es una instantánea: si la reserva cambia más tarde, un archivo ya guardado no cambia.
+- El archivo de una reserva contiene la hora, el lugar, el nombre del espacio y si la reserva está confirmada o cancelada. Ningún importe, ningún nombre, ninguna dirección de correo. El archivo del Calendario dice lo que dice la pantalla, con nombres e importes.
+- Es una instantánea: si una reserva cambia más tarde, un archivo ya guardado no cambia.
 - Si la reserva cambió entre la vista previa y **Guardar**, no se escribe nada y la vista previa se actualiza.
 - Su propietario puede desactivar esta función.
 
@@ -6096,6 +6119,28 @@ Usted quiere que todos los que se unan empiecen con la misma suscripción y la m
 - La suscripción propia de cada miembro se fija después, en la página del miembro.
 
 **Véase también:** [La suscripción de un miembro](#la-suscripción-de-un-miembro)
+
+<!-- anchor: user.workspace.settings.calendar -->
+### Configurar los calendarios
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Un estudio planifica en pasos de cinco minutos, una oficina reserva por medias jornadas. Diga una vez cómo se ven los calendarios de su empresa y cuándo preguntan. Vale para el Calendario, el horario, las citas y las clases para reservar.
+
+**Pasos**
+
+1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), toque **Valores de los ajustes** y vaya a **Calendario**.
+2. Elija las **Horas mostradas** y los **Días de una semana**, y con qué se abre el Calendario: **Primera vista en el ordenador** y **Primera vista en el teléfono**.
+3. Ponga **Paso al mover** y **Duración de una entrada nueva** en los minutos con los que trabaja su empresa.
+4. En **Qué representa un color**, elija si un color significa la clase, la persona o la sala.
+
+**Conviene saber**
+
+- **Preguntar antes de mover** empieza en **Cuando afecta a otros**: su propia reserva se mueve al momento, la de otra persona tras una pregunta. **Deshacer** revierte un cambio.
+- Con **Cambiar entradas en el propio calendario** desactivado, una entrada se abre para cambiarla y nada se mueve a mano.
+- **Espacio para cada hora** puede mostrar más del día de una vez. En el ordenador, Ctrl y la rueda del ratón agrandan o reducen las horas solo para usted.
+
+**Véase también:** [Día, semana, mes y lista en el Calendario](#día-semana-mes-y-lista-en-el-calendario) · [Horario](#horario)
 
 <!-- anchor: user.workspace.settings.wording -->
 ### Vocabulario

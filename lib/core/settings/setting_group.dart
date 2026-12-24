@@ -9,6 +9,7 @@ enum SettingGroup {
   dunning('dunning'),
   security('security'),
   booking('booking'),
+  calendar('calendar'),
   billing('billing'),
   directory('directory'),
   presence('presence'),

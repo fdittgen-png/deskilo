@@ -1,29 +1,26 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #1881 B — the calendar through its real screens: the hub's views,
-// steps, filters and rows, the classic calendar's month, scope and
-// cancel, and a decision answered on the calendar. Each step keeps a
-// category (a view, a direction, a kind, mine/everyone) and never an
+// #1881 B — the calendar through its real screen: its views, steps, filters
+// and entries, a booking cancelled from it, and a decision answered on it.
+// Each step keeps a category (a view, a direction, a kind) and never an
 // entry, a member, a name or a date; the cancel and the decision record
-// their attempt before the command and its real result after, and the
-// business result is the same with the recorder off.
+// their attempt before the command and its real result after.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/calendar/calendar_item.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/calendar/domain/calendar_observation.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
-import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';
-import 'package:deskilo/features/task_recorder/providers/recorder_alive.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo_task_recording/task_recording.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/fake_calendar_repository.dart';
 import '../../helpers/fake_event_repository.dart';
 import '../../helpers/fake_reservation_repository.dart';
@@ -64,8 +61,7 @@ Future<ProviderContainer> _pump(
   FakeCalendarRepository? calendar,
   FakeEventRepository? events,
 }) async {
-  // #3626 — the hub's journeys are the phone's: from 840 dp the calendar is
-  // the desk's grid.
+  // the person's own dates come first where there is no room for the business's board
   tester.view.physicalSize = const Size(540, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -120,6 +116,12 @@ List<String> _actions(TaskRecording r) => [
       '${s.action} ${s.target ?? '-'} ${s.payload.toJson()}',
 ];
 
+Future<void> _tap(WidgetTester tester, Finder target) async {
+  await tester.ensureVisible(target);
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   setUpAll(() => WorkspaceTime.install('Europe/Berlin'));
   tearDownAll(WorkspaceTime.reset);
@@ -172,7 +174,7 @@ void main() {
     );
   });
 
-  testWidgets('the hub: views, steps and filters, as categories', (
+  testWidgets('views, steps and filters, as categories', (
     tester,
   ) async {
     final calendar = FakeCalendarRepository()
@@ -187,26 +189,15 @@ void main() {
         ),
       );
     final c = await _pump(tester, record: true, calendar: calendar);
-    await tester.tap(find.text('Week'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('calendar-next')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('calendar-today')));
-    await tester.pumpAndSettle();
-    // #4021 — the kinds sit in the Filters sheet.
-    await tester.tap(find.byKey(const ValueKey('calendar-filters')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('calendar-kind-message')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('calendar-kind-all')));
-    await tester.pumpAndSettle();
-    // Closes the Filters sheet.
-    Navigator.of(
-      tester.element(find.byKey(const ValueKey('calendar-filters-sheet'))),
-    ).pop();
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Private title'));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byTooltip('View'));
+    await _tap(tester, find.text('Week').last);
+    await _tap(tester, find.byTooltip('Next'));
+    await _tap(tester, find.byTooltip('Today'));
+    await pressBoardTool(tester, 'filters');
+    await _tap(tester, find.byKey(const ValueKey('calendar-kind-message')));
+    await _tap(tester, find.byKey(const ValueKey('calendar-kind-all')));
+    await _tap(tester, find.byKey(const ValueKey('board-filters-close')));
+    await _tap(tester, boardEntry('Private title').first);
     final r = await _stop(tester, c);
     expect(_actions(r), [
       'calendar.switch_view - {view_mode: week}',
@@ -224,8 +215,8 @@ void main() {
       ),
       hasLength(1),
     );
-    // The alert opens the calendar's Alerts view in place: the recorded
-    // step is the open_item action itself, with no screen marker.
+    // The alert opens the calendar's Alerts in place: the recorded step is
+    // the open_item action itself, with no screen marker.
     expect(r.steps.last.kind, StepKind.action);
     final text = encodeRecordingText(r);
     for (final secret in ['m-canary', 'e-canary', 'Private title', 'Flo']) {
@@ -233,91 +224,41 @@ void main() {
     }
   });
 
-  testWidgets('the classic calendar: month, scope, then a cancel', (
-    tester,
-  ) async {
-    final reservations = FakeReservationRepository()
-      ..reservations.add(_today('res-canary'));
-    final c = await _pump(
+  for (final refused in const [false, true]) {
+    testWidgets('a booking opened from the calendar and cancelled is recorded as ${refused ? 'refused' : 'cancelled'}', (
       tester,
-      record: true,
-      flags: const {'calendarHub': false},
-      reservations: reservations,
-    );
-    await tester.tap(find.byIcon(Icons.chevron_right));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.chevron_left));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Everyone'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('calendar-reservation-actions')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Cancel reservation'));
-    await tester.pumpAndSettle();
-    final r = await _stop(tester, c);
-    expect(_actions(r), [
-      'calendar.move - {direction: next}',
-      'calendar.move - {direction: previous}',
-      'calendar.choose_whose - {calendar_of: everyone}',
-    ]);
-    final attempt = r.steps.singleWhere((s) => s.isAttempt);
-    expect(attempt.action, RecorderActions.calendarCancelReservation);
-    expect(attempt.payload.toJson(), {'repeat': 'once'});
-    final outcome = r.steps.singleWhere(
-      (s) => s.op == attempt.op && !s.isAttempt,
-    );
-    expect(outcome.outcome, RecorderOutcomes.cancelled);
-    expect(
-      reservations.reservations.single.status,
-      ReservationStatus.cancelled,
-    );
-    expect(encodeRecordingText(r).contains('res-canary'), isFalse);
-  });
-
-  testWidgets('a refused cancel is recorded as refused, never as done', (
-    tester,
-  ) async {
-    final reservations = _RefusingReservations()
-      ..reservations.add(_today('res-1'));
-    final c = await _pump(
-      tester,
-      record: true,
-      flags: const {'calendarHub': false},
-      reservations: reservations,
-    );
-    await tester.tap(find.byKey(const ValueKey('calendar-reservation-actions')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Cancel reservation'));
-    await tester.pumpAndSettle();
-    final r = await _stop(tester, c);
-    final outcome = r.steps.singleWhere(
-      (s) => s.kind == StepKind.observation && !s.isAttempt,
-    );
-    expect(outcome.outcome, RecorderOutcomes.reservationRefused);
-    expect(reservations.reservations.single.status, ReservationStatus.reserved);
-  });
-
-  testWidgets('the same cancel with the recorder off', (tester) async {
-    final reservations = FakeReservationRepository()
-      ..reservations.add(_today('res-1'));
-    final c = await _pump(
-      tester,
-      record: false,
-      flags: const {'calendarHub': false},
-      reservations: reservations,
-    );
-    await tester.tap(find.byKey(const ValueKey('calendar-reservation-actions')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Cancel reservation'));
-    await tester.pumpAndSettle();
-    expect(
-      reservations.reservations.single.status,
-      ReservationStatus.cancelled,
-    );
-    expect(c.read(recorderControllerProvider).state, RecorderState.idle);
-    await tester.pumpWidget(const SizedBox());
-    c.dispose();
-  });
+    ) async {
+      final booking = _today('res-canary');
+      final reservations = (refused ? _RefusingReservations() : FakeReservationRepository())..reservations.add(booking);
+      final calendar = FakeCalendarRepository()
+        ..items.add(
+          CalendarItem(
+            kind: CalendarKind.reservation,
+            id: booking.id,
+            at: booking.startsAt,
+            until: booking.endsAt,
+            memberId: booking.memberId,
+            title: 'Desk A1',
+            link: ReservationLink(booking.id),
+          ),
+        );
+      final c = await _pump(tester, record: true, reservations: reservations, calendar: calendar);
+      await _tap(tester, boardItem('reservation-${booking.id}'));
+      await _tap(tester, find.byKey(const ValueKey('reservation-cancel')));
+      await _tap(tester, find.byKey(const ValueKey('reservation-detail-sheet-plan-cancel-reservation-button')));
+      final r = await _stop(tester, c);
+      expect(_actions(r), isEmpty, reason: 'its sheet records it');
+      final attempt = r.steps.singleWhere((s) => s.isAttempt);
+      expect(attempt.action, RecorderActions.cancelReservation);
+      final outcome = r.steps.singleWhere((s) => s.op == attempt.op && !s.isAttempt);
+      expect(outcome.outcome, refused ? RecorderOutcomes.reservationRefused : RecorderOutcomes.cancelled);
+      expect(
+        reservations.reservations.single.status,
+        refused ? ReservationStatus.reserved : ReservationStatus.cancelled,
+      );
+      expect(encodeRecordingText(r), isNot(contains('res-canary')));
+    });
+  }
 
   testWidgets('a decision on the calendar: attempt, then the real answer', (
     tester,

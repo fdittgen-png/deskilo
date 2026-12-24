@@ -9938,30 +9938,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get caTaxTitle => 'TPS/TVH et TVQ (Canada)';
 
   @override
-  String calendarAgendaEmpty(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: 'Rien de prévu dans les $days prochains jours.',
-      one: 'Rien de prévu dans le prochain jour.',
-      zero: 'Rien de prévu dans les $days prochains jours.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String calendarAgendaRange(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days prochains jours',
-      one: 'Prochain jour',
-      zero: '$days prochains jours',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get calendarAlertsCountUnknown =>
       'Alertes : le nombre en attente n’a pas pu être lu';
 
@@ -9978,6 +9954,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get calendarAllLevels => 'Tous les étages';
+
+  @override
+  String calendarAskMoveText(String title, String where) {
+    return '$title : $where. Les personnes concernées sont averties.';
+  }
+
+  @override
+  String get calendarAskMoveTitle => 'Déplacer ?';
 
   @override
   String get calendarBoardPlaces => 'Emplacements';
@@ -10001,20 +9985,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get calendarDay => 'Jour';
-
-  @override
-  String get calendarDayEmpty => 'Rien ce jour-là.';
-
-  @override
-  String calendarDecisionsEntry(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Décisions ($count)',
-      one: 'Décisions ($count)',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get calendarDeskAll => 'Tous';
@@ -10055,54 +10025,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get calendarDeskFilterLevel => 'Niveau';
 
   @override
-  String calendarDeskFiltersCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Filtres · $count',
-      one: 'Filtres · $count',
-      zero: 'Filtres',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String calendarDeskFreeDay(String place, String day) {
-    return '$place : libre le $day, nouvelle réservation';
-  }
-
-  @override
-  String calendarDeskFreeSlot(String place, String from, String to) {
-    return '$place : libre de $from à $to, nouvelle réservation';
-  }
-
-  @override
-  String calendarDeskMissingHour(String from, String to) {
-    return 'Les horloges avancent : de $from à $to n’existe pas ce jour-là';
-  }
-
-  @override
-  String get calendarDeskModeTable => 'Toutes les réservations';
-
-  @override
-  String calendarDeskMore(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count de plus',
-      one: '$count de plus',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get calendarDeskNew => 'Nouvelle réservation';
 
   @override
   String get calendarDeskNoLevel => 'Sans niveau';
-
-  @override
-  String get calendarDeskRangeLabel => 'Période';
 
   @override
   String calendarDeskRepeatedHour(String time) {
@@ -10121,6 +10047,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String calendarDueTitle(String number) {
     return 'Échéance · $number';
+  }
+
+  @override
+  String calendarEntryRemindedAt(String time) {
+    return 'Rappel envoyé à $time';
   }
 
   @override
@@ -10162,13 +10093,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get calendarEveryoneTab => 'Tout le monde';
-
-  @override
   String get calendarFilters => 'Filtres';
-
-  @override
-  String get calendarFiltersClear => 'Effacer';
 
   @override
   String get calendarGroupActivity => 'Alertes et messages';
@@ -10233,9 +10158,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get calendarListView => 'Vue liste';
-
-  @override
   String calendarLockedKinds(String kinds) {
     return 'Non visible pour vous pour ce membre : $kinds';
   }
@@ -10244,16 +10166,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get calendarMemberMe => 'Moi';
 
   @override
-  String get calendarMineTab => 'Les miennes';
-
-  @override
   String get calendarNext => 'Suivant';
-
-  @override
-  String get calendarNextMonth => 'Mois suivant';
-
-  @override
-  String get calendarNoReservations => 'Aucune réservation ce jour-là.';
 
   @override
   String get calendarNothingHere => 'Rien à ces dates.';
@@ -10262,13 +10175,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get calendarPrevious => 'Précédent';
 
   @override
-  String get calendarPreviousMonth => 'Mois précédent';
-
-  @override
   String get calendarRange => 'Période';
-
-  @override
-  String get calendarReservationActions => 'Actions de la réservation';
 
   @override
   String calendarScheduledTitle(String name) {
@@ -10290,15 +10197,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get calendarShowOnPlan => 'Voir sur le plan';
 
   @override
-  String get calendarTimelineAllEmpty =>
-      'Aucune réservation à aucun étage ce jour-là.';
-
-  @override
-  String get calendarTimelineEmpty =>
-      'Aucune réservation à cet étage ce jour-là.';
-
-  @override
-  String get calendarTimelineView => 'Vue chronologique';
+  String get calendarTabMine => 'Mon calendrier';
 
   @override
   String get calendarToday => 'Aujourd\'hui';
@@ -10326,13 +10225,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get calendarViewWeek => 'Semaine';
 
   @override
-  String get calendarWeekEmpty => 'Rien cette semaine.';
-
-  @override
   String get calendarWhoCanSee => 'Qui peut voir ceci';
-
-  @override
-  String get calendarYesterday => 'Hier';
 
   @override
   String get capabilityBrowserPrefer => 'Préférer';
@@ -18976,7 +18869,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureCalendarHubDesc =>
-      'Le calendrier montre tout ce qui est daté — réservations, pointages, alertes, messages, factures, paiements, consommations, rappels — pour un jour ou une période, chaque ligne ouvrant sa source. Désactivé : réservations seulement.';
+      'Mon calendrier montre tout ce qui est daté — réservations, pointages, alertes, messages, factures, paiements, consommations, rappels — chaque entrée ouvrant sa source. Désactivé : réservations seulement.';
 
   @override
   String get featureCalendarHubTitle => 'Calendrier central';
@@ -18986,7 +18879,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureCalendarTabDesc =>
-      'Vue mensuelle des réservations et jours de fermeture.';
+      'Réservations et jours de fermeture par heure, par emplacement ou en liste.';
 
   @override
   String get featureCalendarValidationsDesc =>
@@ -18998,7 +18891,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureCalendarViewsDesc =>
-      'L\'onglet Calendrier en agenda, semaine et mois : repères par jour selon le type, jours fermés affichés fermés, en-têtes Aujourd\'hui / Demain, échéances de paiement et dépenses programmées dans le fil. Désactivé : le simple sélecteur jour ou plage au-dessus du fil.';
+      'Mon calendrier par jour, semaine, mois ou en liste : jours de fermeture affichés fermés, échéances de paiement et dépenses programmées parmi les entrées. Désactivé : la liste seulement.';
 
   @override
   String get featureCalendarViewsTitle => 'Vues du calendrier';
@@ -22796,7 +22689,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpHintCalendar =>
-      'Choisissez un jour ou une période : tout ce qui est daté et que vous pouvez voir, en une liste, chaque ligne ouvrant sa source.';
+      'Vos dates dans cette entreprise. Touchez-en une pour l’ouvrir, faites glisser une réservation pour la déplacer et choisissez en haut un jour, une semaine ou un mois.';
 
   @override
   String get helpHintCalendarTopic => 'Calendrier';
@@ -50499,6 +50392,47 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionWalkInSubmit => 'Ajouter et pointer';
 
   @override
+  String get settingChoiceCalendarAskBeforeAlways => 'Toujours';
+
+  @override
+  String get settingChoiceCalendarAskBeforeNever => 'Jamais';
+
+  @override
+  String get settingChoiceCalendarAskBeforeOthers =>
+      'Quand cela concerne d’autres';
+
+  @override
+  String get settingChoiceCalendarColourWhat =>
+      'Le cours ou le type d’emplacement';
+
+  @override
+  String get settingChoiceCalendarColourWhere => 'La salle ou l’emplacement';
+
+  @override
+  String get settingChoiceCalendarColourWho =>
+      'La personne : qui enseigne ou a réservé';
+
+  @override
+  String get settingChoiceCalendarDensityCompact => 'Compact';
+
+  @override
+  String get settingChoiceCalendarDensityRoomy => 'Aéré';
+
+  @override
+  String get settingChoiceCalendarHoursDay => 'Toute la journée';
+
+  @override
+  String get settingChoiceCalendarHoursOpening =>
+      'Heures d’ouverture, avec une heure avant et après';
+
+  @override
+  String get settingChoiceCalendarWeekdaysAll => 'Les sept jours';
+
+  @override
+  String get settingChoiceCalendarWeekdaysOpen =>
+      'Seulement les jours d’ouverture';
+
+  @override
   String get settingChoiceCounterCommissioningModeEnforce => 'Imposer';
 
   @override
@@ -50620,6 +50554,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingGroupBusiness => 'Activité';
+
+  @override
+  String get settingGroupCalendar => 'Calendrier';
 
   @override
   String get settingGroupCompatibility => 'Versions de l\'application';
@@ -50772,8 +50709,48 @@ class AppLocalizationsFr extends AppLocalizations {
       'Épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce. Cela change les mots et les exemples de l’application, jamais ce qu’elle fait.';
 
   @override
+  String get settingHintCalendarAskBefore =>
+      'Tout déplacement peut être annulé. Une question d’abord aide quand d’autres en sont avertis.';
+
+  @override
+  String get settingHintCalendarColour =>
+      'Les éléments qui l’ont en commun ont la même couleur. Le texte de l’élément le dit toujours aussi.';
+
+  @override
+  String get settingHintCalendarDensity =>
+      'Compact montre plus de la journée à la fois. Chacun peut toujours zoomer.';
+
+  @override
+  String get settingHintCalendarEditOnBoard =>
+      'Désactivé : on ouvre un élément pour le modifier et rien ne se déplace à la main.';
+
+  @override
+  String get settingHintCalendarHours =>
+      'Les heures qu’affiche une journée. Un élément en dehors est toujours affiché aussi.';
+
+  @override
+  String get settingHintCalendarNewMinutes =>
+      'La durée d’un élément créé d’un seul geste sur une heure libre.';
+
+  @override
   String get settingHintCalendarRangeDays =>
       'Fixée par la plateforme : la période la plus longue qu’une requête de calendrier peut demander. Elle borne la requête.';
+
+  @override
+  String get settingHintCalendarStepMinutes =>
+      'Les minutes dont un élément avance quand on le déplace ou l’allonge.';
+
+  @override
+  String get settingHintCalendarViewNarrow =>
+      'Ce qu’ouvre le calendrier sur un téléphone. Chacun peut changer.';
+
+  @override
+  String get settingHintCalendarViewWide =>
+      'Ce qu’ouvre le calendrier sur un grand écran. Chacun peut changer.';
+
+  @override
+  String get settingHintCalendarWeekdays =>
+      'Les jours qu’affiche une semaine. La vue d’un jour affiche n’importe quel jour.';
 
   @override
   String get settingHintClientRecordsAccessWindowMonths =>
@@ -51537,7 +51514,38 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingLabelBusinessShopType => 'Type de commerce';
 
   @override
+  String get settingLabelCalendarAskBefore => 'Demander avant de déplacer';
+
+  @override
+  String get settingLabelCalendarColour => 'Ce que représente une couleur';
+
+  @override
+  String get settingLabelCalendarDensity => 'Place pour chaque heure';
+
+  @override
+  String get settingLabelCalendarEditOnBoard =>
+      'Modifier les éléments sur le calendrier même';
+
+  @override
+  String get settingLabelCalendarHours => 'Heures affichées';
+
+  @override
+  String get settingLabelCalendarNewMinutes => 'Durée d’un nouvel élément';
+
+  @override
   String get settingLabelCalendarRangeDays => 'Période du calendrier';
+
+  @override
+  String get settingLabelCalendarStepMinutes => 'Pas de déplacement';
+
+  @override
+  String get settingLabelCalendarViewNarrow => 'Première vue sur téléphone';
+
+  @override
+  String get settingLabelCalendarViewWide => 'Première vue sur ordinateur';
+
+  @override
+  String get settingLabelCalendarWeekdays => 'Jours d’une semaine';
 
   @override
   String get settingLabelClientRecordsAccessWindowMonths =>
@@ -64231,20 +64239,24 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pour traiter les alertes et les décisions qui vous attendent : ouvrez « Alertes ».';
 
   @override
-  String get tipCalendarKinds =>
-      'Pour ne voir qu’un type d’élément : touchez sa puce — réservations, factures, paiements… ; « Réinitialiser les filtres » réaffiche tout.';
+  String get tipCalendarFile =>
+      'Pour avoir ces dates dans l’agenda de votre téléphone ou de votre ordinateur : « Enregistrer comme fichier d\'agenda ».';
 
   @override
-  String get tipCalendarMine =>
-      'Pour ne voir que vos réservations : touchez « Mes réservations ».';
+  String get tipCalendarKinds =>
+      'Pour ne voir que certains éléments, par exemple les réservations : ouvrez « Filtres ». Chaque choix reste au-dessus des jours sous forme de puce ; sa croix l’enlève.';
 
   @override
   String get tipCalendarMoney =>
       'Pour voir l’argent derrière un paiement : touchez sa ligne — vos finances s’ouvrent sur ce paiement.';
 
   @override
+  String get tipCalendarMove =>
+      'Pour déplacer une réservation : faites-la glisser vers sa nouvelle heure ; sur un téléphone, appuyez d’abord longuement. Tirez sa fin pour l’allonger. « Annuler » revient en arrière.';
+
+  @override
   String get tipCalendarViews =>
-      'Pour voir une semaine ou un mois d’un coup : touchez « Semaine » ou « Mois » ; « Aujourd\'hui » vous ramène.';
+      'Pour voir une semaine ou un mois d’un coup : choisissez « Semaine » ou « Mois » au-dessus du calendrier ; « Aujourd\'hui » vous ramène.';
 
   @override
   String get tipEditorAccessories =>
@@ -65105,9 +65117,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get uxMoneyWorkspaceTools => 'Outils financiers de l’espace';
 
   @override
-  String get uxMyBookings => 'Mes réservations';
-
-  @override
   String get uxNavFinance => 'Trésorerie et comptabilité';
 
   @override
@@ -65161,9 +65170,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get uxReportsWorkspace => 'Documents de l’espace';
-
-  @override
-  String get uxResetFilters => 'Réinitialiser les filtres';
 
   @override
   String get uxSettingsPersonal => 'Mes réglages';

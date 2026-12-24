@@ -8,16 +8,13 @@ import 'package:deskilo/core/calendar/class_role.dart';
 import 'package:deskilo/core/demo/data/calendar_repository.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/navigation/routes.dart';
-import 'package:deskilo/features/calendar/presentation/screens/calendar_hub_screen.dart';
-import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
-import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/mock_providers.dart';
-import '../../helpers/pump_app.dart';
-import '../projects/projects_fixture.dart' show en, settle;
+import '../../helpers/screens/business_calendar.dart';
+import '../projects/projects_fixture.dart' show en;
 
 /// Today's class at 09:00 UTC, led by the person as its organiser.
 final _led = CalendarItem(
@@ -33,43 +30,19 @@ final _led = CalendarItem(
 );
 
 void main() {
-  for (final (name, size) in [('phone', const Size(390, 1600)), ('desk', const Size(1280, 1000))]) {
+  for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1280, 900))]) {
     testWidgets('on a $name a class the person organises says so, and a tap opens who comes to it', (tester) async {
-      final opened = <String>[];
-      final router = GoRouter(
-        routes: [
-          GoRoute(path: '/', builder: (_, _) => const CalendarHubScreen()),
-          GoRoute(
-            path: Uri.parse(Routes.sessionRosterOf('s-1')).path,
-            builder: (_, state) {
-              opened.add(state.uri.toString());
-              return const SizedBox();
-            },
-          ),
-        ],
-      );
-      addTearDown(router.dispose);
-      await pumpApp(
+      await pumpBusinessCalendar(
         tester,
-        null,
-        router: router,
+        calendar: FakeCalendarRepository()..items.add(_led),
+        flags: const {'sessions': true},
+        query: '?board=mine',
         size: size,
-        locale: const Locale('en'),
-        overrides: [
-          ...standardTestOverrides(calendar: FakeCalendarRepository()..items.add(_led)),
-          enabledFeaturesSyncProvider.overrideWithValue({
-            WorkspaceFeature.calendarHub,
-            WorkspaceFeature.calendarViews,
-            WorkspaceFeature.sessions,
-          }),
-        ],
       );
-      await settle(tester);
-      final row = find.byKey(const ValueKey('calendar-item-s-1'));
-      expect(find.descendant(of: row, matching: find.textContaining(en.calendarSessionYouOrganise)), findsOneWidget);
-      await tester.tap(row);
-      await settle(tester);
-      expect(opened.toSet(), {Routes.sessionRosterOf('s-1')});
+      expect(boardEntryWords(tester, 'Yoga'), contains(en.calendarSessionYouOrganise));
+      await tester.tap(boardEntry('Yoga'));
+      await tester.pumpAndSettle();
+      expect(find.text('went to ${Routes.sessionRosterOf('s-1')}'), findsOneWidget);
     });
   }
 

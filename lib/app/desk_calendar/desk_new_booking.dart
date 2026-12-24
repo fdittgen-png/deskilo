@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3626 (desk M7) — New booking at the desk: a side panel (K3) opened by a
-// free cell of the grid, or by N, with the place and the time filled in from
-// the cell. It is the booking sheet the Reserve hub uses — the same
-// granularity, repeat, book-for and refusal rules — in the task surface, and
-// the instant the grid resolved to is the one the booking command receives.
+// #3626 (desk M7) — New booking: a side panel (K3) opened by free time on a
+// board, or by N, with the place and the times filled in as they were drawn.
+// It is the booking sheet the Reserve hub uses — the same granularity, repeat,
+// book-for and refusal rules — in the task surface.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -39,25 +38,26 @@ const Key deskNewBookingKey = ValueKey('desk-new-booking');
 /// The key of the panel's place choice.
 const Key _deskNewBookingPlaceKey = ValueKey('desk-new-booking-place');
 
-/// What a cell asks New booking for: the places the panel offers, the one
-/// clicked, its day (and the instant a day grid named), and when the next
-/// booking of a place begins so the window never runs into it.
+/// What a board asks New booking for: the places the panel offers, the one
+/// chosen, its day (and the times drawn on it), and when the next booking of a
+/// place begins so the window never runs into it.
 typedef DeskNewBooking = ({
   List<DeskPlace> seats,
   DeskPlace place,
   DateTime day,
-  DateTime? at,
+  DrawnTimes? drawn,
   DateTime? Function(DeskPlace place, DateTime from) capOf,
 });
 
-/// Opens New booking as a side panel and books what it returns.
-Future<void> showDeskNewBooking(
+/// Opens New booking as a side panel and books what it returns; whether a
+/// booking was made of it.
+Future<bool> showDeskNewBooking(
   BuildContext context,
   WidgetRef ref,
   DeskNewBooking ask,
 ) async {
-  final form = DeskBookingForm.read(ref, ask.day, ask.at);
-  if (form == null) return;
+  final form = DeskBookingForm.read(ref, ask.day, ask.drawn);
+  if (form == null) return false;
   // The place the panel ended on: the choice itself does not carry it.
   final chosen = ValueNotifier<DeskPlace>(ask.place);
   final choice = await showTask<BookingChoice>(
@@ -73,10 +73,10 @@ Future<void> showDeskNewBooking(
   );
   final booked = chosen.value;
   chosen.dispose();
-  if (choice == null || !context.mounted) return;
+  if (choice == null || !context.mounted) return false;
   // The choice belongs to the workspace the panel opened for.
-  if (ref.read(currentWorkspaceProvider).value?.id != form.workspaceId) return;
-  await _book(
+  if (ref.read(currentWorkspaceProvider).value?.id != form.workspaceId) return false;
+  return _book(
     context,
     ref,
     choice,
@@ -140,8 +140,9 @@ class _DeskNewBookingPanelState extends State<_DeskNewBookingPanel> {
   }
 }
 
-/// What the panel's choice asked for, and what the server answered.
-Future<void> _book(
+/// What the panel's choice asked for, and what the server answered; whether
+/// there is a booking now.
+Future<bool> _book(
   BuildContext context,
   WidgetRef ref,
   BookingChoice choice, {
@@ -150,7 +151,7 @@ Future<void> _book(
   required DeskPlace seat,
 }) async {
   final l10n = context.l10n;
-  if (choice.block) return;
+  if (choice.block) return false;
   final ask = ownSeriesAsk(choice, workspaceId, seat.id, myMemberId);
   if (!await confirmSeriesPreview(
         context,
@@ -158,7 +159,7 @@ Future<void> _book(
         ask,
       ) ||
       !context.mounted) {
-    return;
+    return false;
   }
   try {
     final outcome = await bookFromDesk(
@@ -175,7 +176,7 @@ Future<void> _book(
       ),
       myMemberId: myMemberId,
     );
-    if (!context.mounted) return;
+    if (!context.mounted) return true;
     switch (outcome) {
       case SentForConfirmation(:final subjectMemberId):
         AppSnack.success(
@@ -202,14 +203,14 @@ Future<void> _book(
     if (context.mounted) {
       AppSnack.error(context, bookingRecoveryNotSavedText(l10n), replace: true);
     }
-    return;
+    return false;
   } on BookingOutcomeUnknown catch (e, st) {
     TraceLogger.instance.warn('calendar', 'desk booking answer lost; intent kept',
         error: e, stackTrace: st);
     if (context.mounted) {
       await showBookingRecoverySheet(context, ref, e.intent, spaceName: seat.name);
     }
-    return;
+    return false;
   } on Object catch (e, st) {
     TraceLogger.instance.error('calendar', 'desk booking failed',
         error: e, stackTrace: st);
@@ -220,7 +221,8 @@ Future<void> _book(
         replace: true,
       );
     }
-    return;
+    return false;
   }
   if (context.mounted) invalidateBookingData(ref);
+  return true;
 }

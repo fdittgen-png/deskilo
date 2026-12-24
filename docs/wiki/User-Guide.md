@@ -611,7 +611,8 @@ In this chapter:
 - [Change or cancel a booking](#change-or-cancel-a-booking)
 - [When a booking is awaiting confirmation](#when-a-booking-is-awaiting-confirmation)
 - [The Calendar tab](#the-calendar-tab)
-- [Agenda, Week and Month in the Calendar](#agenda-week-and-month-in-the-calendar)
+- [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar)
+- [Move or lengthen a booking in the Calendar](#move-or-lengthen-a-booking-in-the-calendar)
 - [Decisions waiting for you on the Calendar](#decisions-waiting-for-you-on-the-calendar)
 - [Filter the Calendar](#filter-the-calendar)
 - [Save a booking to your own calendar](#save-a-booking-to-your-own-calendar)
@@ -986,7 +987,7 @@ You want to know why a day cannot be booked. Your space is closed on some weekda
 1. Choose the day in [Reserve](https://fdittgen-png.github.io/deskilo/#/reserve). A closed day shows a banner, **Closed on this day**.
 2. Tap the shortcut in the banner, which reads "Show" and the next open day, to go there.
 3. In **Month**, closed days read **Closed**; in **Week** they are greyed with a mark; in **Day** they are marked as closed, under the legend entry **Closed day**.
-4. In the Calendar, closed days are struck through, and the day's list states **Closed** with the reason when the owner gave one.
+4. In the Calendar, closed days are shaded, and a day the owner closed for a reason names it.
 
 **Good to know**
 
@@ -1058,7 +1059,7 @@ Your plans changed. You can move a booking, shorten it, extend it or cancel it, 
 **Steps**
 
 1. Open the booking: tap it in the **Day** or **Week** view, in the Calendar, or tap **Details** in the message that follows a booking.
-2. For a booking that has not started, tap **Edit times** to choose another period, or **Cancel reservation** to remove it.
+2. For a booking that has not started, tap **Edit times** to choose another period, or **Cancel reservation** to remove it. In the Calendar you can also [drag it to its new time](#move-or-lengthen-a-booking-in-the-calendar).
    A seat booking also offers **Change place**: tap a free seat on the plan and the booking moves there in one step, with its times. Nothing is cancelled, so the place you had is never lost on the way.
 3. For a repeating booking, choose **Cancel this occurrence** or **Cancel this and following**.
 4. For a booking you are checked in to, **Stay longer** and **End earlier** appear when the space's rules allow a later or earlier end. The start does not move.
@@ -1084,8 +1085,8 @@ A booking or request reads **awaiting confirmation**. It does not mean something
 
 **Steps**
 
-1. Look at what is waiting: the Calendar lists it with the words **awaiting confirmation**, and a decision addressed to you sits at the top. The booking itself reads **Waiting for a decision** in the Calendar, in your bookings and on the member's page.
-2. If it is for you to decide, tap **Accept** or the cross on the Calendar.
+1. Look at what is waiting: the Calendar lists it with the words **awaiting confirmation**, and a decision addressed to you stands under **Alerts**. The booking itself reads **Waiting for a decision** in the Calendar, in your bookings and on the member's page.
+2. If it is for you to decide, tap **Accept** or the cross there.
 3. If you are waiting for someone else, nothing is needed from you; the answer arrives as a notification and on the Calendar.
 
 What waits for a confirmation:
@@ -1106,70 +1107,94 @@ What waits for a confirmation:
 
 **Audience:** Member · Administrator · Owner
 
-You want everything dated in one place: your bookings, check-ins, alerts, messages, payments due. The Calendar tab lists it by day and every row opens its source.
+You want everything dated in one place: your bookings, classes, alerts, messages, payments due. The Calendar shows each on its day and hour, and every entry opens its source.
 
 <p><img src="images/user-reserve-calendar.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar). It opens on the **Agenda**: the next 30 days, grouped under **Today**, **Tomorrow** and the day names.
-2. Use the arrows to step 30 days at a time, or tap the date for a day picker. The button at the top right brings you back to **Today**.
-3. Tap a row to open it: a booking opens its details, a message its conversation, an invoice its sheet.
-4. Narrow the list with the chips below, as described in [Filter the Calendar](#filter-the-calendar).
+1. Open [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar). **My calendar** holds your own dates; **Places** shows who has which place. Whoever plans the classes also has **Classes**.
+2. Move with the arrows, or swipe sideways on a phone. **Today** brings you back.
+3. Tap an entry to open it: a booking opens its details, a message its conversation, an invoice its sheet.
+4. To book, tap free time in **Places**: **New booking** opens with the place and the hour.
 
 **Good to know**
 
-- Bookings appear for everyone in the space, because the plan shows occupancy to everyone. Messages and money stay private to you and to the people the space's rules allow.
-- A member with the finance or member permission can switch the list to another member with the **Me** chip. What the server does not allow shows as locked, not as an empty day.
-- If you issue invoices from Sales, each day ends with a **Projects** section: the project work that carries a date and an hour, such as recorded time. It looks like a class row and opens its project. Work without an hour, and the project itself, stay off the Calendar, On another member's Calendar the section shows the work that member recorded, planned or spent. Choose **Projects** in the filters, next to **Classes**, to show or hide it.
-- If your space keeps the simpler calendar, you pick one day or a range of days instead of the three views.
+- Everyone in the space sees the bookings in **Places**, because the plan shows occupancy to everyone. Messages and money stay private to you and to the people the space's rules allow.
+- With the finance or member permission you open another member's calendar in **Filters**. What the server does not allow is named above the days; it never looks like an empty day.
+- If you issue invoices from Sales, project work with a date and an hour, such as recorded time, stands in the Calendar and opens its project. Work without an hour, and the project itself, stay off it.
+- Your space can keep the Calendar to bookings only, or to a list.
 
-**See also:** [Agenda, Week and Month in the Calendar](#agenda-week-and-month-in-the-calendar) · [Save a booking to your own calendar](#save-a-booking-to-your-own-calendar)
+**See also:** [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar) · [Move or lengthen a booking in the Calendar](#move-or-lengthen-a-booking-in-the-calendar) · [Save a booking to your own calendar](#save-a-booking-to-your-own-calendar)
 
 <!-- anchor: user.reserve.calendar-views -->
-### Agenda, Week and Month in the Calendar
+### Day, week, month and list in the Calendar
 
 **Audience:** Member · Administrator · Owner
 
-You want to see a week or a month at a glance. The Calendar offers three ways to look.
+You want to see a day, a week or a month at a glance, or read it as a list.
 
 <p><img src="images/user-reserve-calendar-views.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Choose **Agenda**, **Week** or **Month** in the bar at the top. The fourth button, **Alerts**, shows your alerts when your space offers them.
-2. In **Week**, tap a day among the seven to read its list below.
-3. In **Month**, tap a day in the grid. Under each day up to three dots show what it holds: bookings and presence, alerts and messages, money. Today is ringed.
-4. Closed days are greyed and struck through.
+1. Choose **Day**, **3 days**, **Week** or **Month** above the days. Where there is little room, the choices are behind the **View** button.
+2. Choose the form: **Calendar** sets the entries on their hours, **List** puts them one below the other and, in **Places**, **By place** gives every place a row.
+3. In **Month**, tap a day: on a phone its entries stand below the month, on a computer the day opens.
+4. Closed days and hours are shaded; a day closed for a reason names it.
 
 **Good to know**
 
-- In **Month** the list below shows only the day you selected; in **Week** it lists the whole week.
-- The arrows step by a week or a month, according to the view.
+- Entries at the same hour stand side by side. When a day holds more than fits, a number says how many; tap it to see them all.
 - The Calendar also shows the date a payment is due and each scheduled expense that falls due.
+- With a keyboard: T goes to today, D, W and M choose day, week and month, A the list. The arrow keys go from entry to entry, and Enter opens one.
+- Hold Ctrl and turn the mouse wheel to make the hours taller or shorter.
 
 **See also:** [The Calendar tab](#the-calendar-tab) · [Closure days and public holidays](#closure-days-and-public-holidays)
+
+<!-- anchor: user.reserve.calendar-move -->
+### Move or lengthen a booking in the Calendar
+
+**Audience:** Member · Administrator · Owner
+
+Your plans changed. Take the booking in the Calendar and put it where it should be; nothing is cancelled on the way.
+
+**Steps**
+
+1. Open [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar) and show the days you need.
+2. Drag the booking to its new day or hour. On a phone, hold it until it lifts, then move it.
+3. To make it longer or shorter, pull its end.
+4. To take another place, choose **By place** in **Places** and drag the booking to the row of that place.
+5. A message confirms the new time. **Undo** puts the booking back.
+
+**Good to know**
+
+- While you hold it, the Calendar says whether it fits. If the place is taken or the space is closed, nothing changes.
+- You move your own bookings. Whoever may manage reservations moves everyone's; the app asks first, because the member is told.
+- A booking that has begun keeps its start and its place. One that waits for a decision, and one that is rented, stay as they are.
+- With a keyboard: the space bar takes the booking, the arrow keys carry it, with Shift only its end, the space bar puts it down and Esc puts it back.
+
+**See also:** [Change or cancel a booking](#change-or-cancel-a-booking) · [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar)
 
 <!-- anchor: user.reserve.calendar-decisions -->
 ### Decisions waiting for you on the Calendar
 
 **Audience:** Member · Administrator · Owner
 
-You were asked to confirm something. When something needs your answer, it is pinned at the top of the Calendar, under **To decide**.
+You were asked to confirm something. The number on **Alerts** in the Calendar says how many decisions wait for you.
 
 <p><img src="images/user-reserve-calendar-decisions.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar). Each waiting decision is a card with a short text and the date it was sent.
+1. Open [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar) and choose **Alerts**. Each waiting decision is a card with a short text and the date it was sent.
 2. Read the card. It may show how many validations it has, for example 1/2 validations.
 3. Tap **Accept** to agree, or the cross to refuse.
-4. Open the **Alerts** view to see the whole list with its history.
 
 **Good to know**
 
-- The **Alerts** button in the bar shows how many decisions wait for you.
-- Once you answered, the decision leaves the top and appears in the list with its outcome.
+- Once you answered, the decision stays in the list with its outcome.
+- If your Calendar has no **Alerts**, the decisions stand above **My calendar**, under **To decide**.
 
 **See also:** [When a booking is awaiting confirmation](#when-a-booking-is-awaiting-confirmation) · [Validation rules](#validation-rules-domain-by-domain)
 
@@ -1178,45 +1203,43 @@ You were asked to confirm something. When something needs your answer, it is pin
 
 **Audience:** Member · Administrator · Owner
 
-The list is long and you only look for bookings. The chips under the bar narrow it.
+You only look for bookings, or for one room. **Filters** shows what you need and leaves out the rest.
 
 <p><img src="images/user-reserve-calendar-filters.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Tap **My bookings** to keep only your own bookings. Tap it again to see everything.
-2. Or choose chips such as **Bookings**, **Check-ins** and **Check-outs**; **All** shows every kind.
-3. To undo your choices, tap **Reset filters**, the funnel button.
-4. A line above the chips repeats what you see, for example Me · Bookings.
+1. Open **My calendar**, **Places** or **Classes** and tap **Filters**.
+2. In **My calendar**, choose one or more kinds, such as **Bookings**, **Classes** or **Payments due**; **All** shows every kind. In **Places**, choose the level, the kind of place, the member or the state; in **Classes**, the class, the practitioner or the room.
+3. What you chose stands above the days. Tap its cross to take it off again.
 
 **Good to know**
 
-- Several chips can be on at once.
-- Which chips are offered depends on what your space has switched on, for example validations.
-- With classes on, the **Classes** chip shows the classes you booked or wait for, with their room and time; whoever runs the classes also sees every scheduled one. A class opens the class list, or the timetable for whoever runs them.
+- Which kinds are offered depends on what your space has switched on, for example validations.
+- With classes on, **Classes** shows the classes you booked, wait for or lead, with their room and time. Tap one to open it.
+- A link to the page opens the same days in the same view.
 
-**See also:** [The Calendar tab](#the-calendar-tab) · [Agenda, Week and Month in the Calendar](#agenda-week-and-month-in-the-calendar)
+**See also:** [The Calendar tab](#the-calendar-tab) · [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar)
 
 <!-- anchor: user.reserve.calendar-file -->
 ### Save a booking to your own calendar
 
 **Audience:** Member · Administrator · Owner
 
-You want a booking in your phone's or your computer's calendar. The app writes a standard calendar file that Google, Outlook, Apple and others import.
+You want a booking, or everything on the screen, in the calendar of your phone or computer. The app writes a standard calendar file that Google, Outlook, Apple and others import.
 
 <p><img src="images/user-reserve-calendar-file.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Open one of your own bookings, in the **Day** view, the **Week** view or the Calendar.
-2. Tap **Save calendar file**.
-3. Read the preview: the **Event**, **When**, **Location**, **Status** and the **File** name. Open **File contents** to read the file itself.
-4. Tap **Save**. The app saves the file, usually in your downloads folder, and tells you where; open it with your calendar.
+1. For one booking, open it and tap **Save calendar file**. Read the preview: the **Event**, **When**, **Location**, **Status** and the **File** name. Open **File contents** to read the file itself.
+2. Tap **Save**. The app saves the file, usually in your downloads folder, and tells you where; open it with your calendar.
+3. For everything on the screen, open the [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar), choose the days and the filters, and tap **Save as calendar file** in the menu above the days.
 
 **Good to know**
 
-- The file carries the time, the place, the workspace name and whether the booking is confirmed or cancelled. No amount, no name, no e-mail address.
-- It is a snapshot: if the booking changes later, a file already saved does not change.
+- The file of one booking carries the time, the place, the workspace name and whether the booking is confirmed or cancelled. No amount, no name, no e-mail address. The file of the Calendar says what the screen says, names and amounts included.
+- It is a snapshot: if a booking changes later, a file already saved does not change.
 - If the booking changed between the preview and **Save**, nothing is written and the preview refreshes.
 - Your owner can switch this feature off.
 
@@ -6096,6 +6119,28 @@ You want everyone who joins to begin with the same subscription and the same rul
 - A member's own subscription is set later, on the member's page.
 
 **See also:** [A member's subscription](#a-members-subscription)
+
+<!-- anchor: user.workspace.settings.calendar -->
+### Set up the calendars
+
+**Audience:** Owner · Administrator with the permission
+
+A studio plans in steps of five minutes, an office books by the half day. Say once how the calendars of your business look and when they ask. It holds for the Calendar, the timetable, the appointments and the classes to book.
+
+**Steps**
+
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), tap **Settings values** and go to **Calendar**.
+2. Choose the **Hours shown** and the **Days of a week**, and what the Calendar opens with: **First view on a computer** and **First view on a phone**.
+3. Set **Step when moving** and **Length of a new entry** to the minutes your business works in.
+4. Under **What a colour stands for**, choose whether a colour means the class, the person or the room.
+
+**Good to know**
+
+- **Ask before moving** starts at **When it concerns others**: your own booking moves at once, the booking of somebody else after a question. **Undo** takes a move back.
+- With **Change entries on the calendar itself** off, an entry is opened to be changed, and nothing moves by hand.
+- **Room for each hour** can show more of the day at once. On a computer, Ctrl and the mouse wheel make the hours larger or smaller for yourself.
+
+**See also:** [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar) · [Timetable](#timetable)
 
 <!-- anchor: user.workspace.settings.wording -->
 ### Wording

@@ -1533,6 +1533,28 @@ Sie möchten, dass alle, die beitreten, mit demselben Abonnement und derselben R
 
 **Siehe auch:** [Das Abonnement eines Mitglieds](help:user.members.subscription)
 
+<!-- anchor: user.workspace.settings.calendar -->
+### Die Kalender einrichten
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Ein Studio plant in Schritten von fünf Minuten, ein Büro bucht halbe Tage. Sagen Sie einmal, wie die Kalender Ihres Unternehmens aussehen und wann sie fragen. Das gilt für den Kalender, den Stundenplan, die Termine und die Kurse zum Buchen.
+
+**Schritte**
+
+1. Öffnen Sie [Workspace](app:/workspace-settings), tippen Sie auf **Einstellungswerte** und gehen Sie zu **Kalender**.
+2. Wählen Sie **Gezeigte Stunden** und **Tage einer Woche** und womit sich der Kalender öffnet: **Erste Ansicht am Computer** und **Erste Ansicht am Telefon**.
+3. Stellen Sie **Schritt beim Verschieben** und **Dauer eines neuen Eintrags** auf die Minuten, in denen Ihr Unternehmen arbeitet.
+4. Unter **Wofür eine Farbe steht** wählen Sie, ob eine Farbe den Kurs, die Person oder den Raum bedeutet.
+
+**Gut zu wissen**
+
+- **Vor dem Verschieben fragen** steht zu Beginn auf **Wenn es andere betrifft**: Ihre eigene Buchung verschiebt sich sofort, die Buchung einer anderen Person nach einer Rückfrage. **Rückgängig** nimmt eine Verschiebung zurück.
+- Ist **Einträge direkt im Kalender ändern** ausgeschaltet, wird ein Eintrag zum Ändern geöffnet, und nichts lässt sich von Hand verschieben.
+- **Platz für jede Stunde** kann mehr vom Tag auf einmal zeigen. Am Computer machen Strg und das Mausrad die Stunden für Sie selbst größer oder kleiner.
+
+**Siehe auch:** [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views) · [Stundenplan](help:user.sessions.timetable)
+
 <!-- anchor: user.workspace.settings.wording -->
 ### Wortwahl
 
