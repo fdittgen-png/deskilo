@@ -79,6 +79,7 @@ class DemoQuoteDrafting {
       quoteId: q.id,
       revision: rev.revision,
       version: rev.version,
+      missing: demoLinesMissing(rev.lines),
     );
   }
 
@@ -141,12 +142,8 @@ class DemoQuoteDrafting {
     if (rev.version != version) {
       throw const QuoteRefusal(QuoteRefusalKind.stale);
     }
-    if (!demoQuoteLinesComplete(rev.lines)) {
-      throw const QuoteRefusal(
-        QuoteRefusalKind.incomplete,
-        missing: ['line_1'],
-      );
-    }
+    final missing = demoLinesMissing(rev.lines);
+    if (missing.isNotEmpty) throw QuoteRefusal(QuoteRefusalKind.incomplete, missing: missing);
     // as the server: a configured price that moved since the draft was saved is seen before it is offered
     final moved = await demoPricesMoved(_b.linePrices, rev.lines, document: _priced(workspaceId, q, rev.issuedOn));
     if (moved.isNotEmpty) throw QuoteRefusal(QuoteRefusalKind.pricesChanged, missing: moved);

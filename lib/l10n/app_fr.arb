@@ -7960,6 +7960,9 @@
     "description": "Workspace document library (#500)"
   },
   "dotPair": "{first} · {second}",
+  "draftSavedMissing": "Brouillon enregistré. Il manque encore à la ligne {line} : {what}.",
+  "draftShowMissing": "Aller au champ",
+  "draftTotalOpen": "Total dès que chaque ligne a un prix",
   "dsfinvkAttach": "Joindre l'export du fournisseur de la TSE",
   "@dsfinvkAttach": {
     "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
@@ -16578,6 +16581,12 @@
   "lineAddressAsDocument": "Comme tout le document",
   "lineAddressField": "Adresse de livraison de cette ligne",
   "lineAddressLine": "{line} va à {address}",
+  "lineAskItem": "Choisissez un article",
+  "lineAskPrice": "Saisissez un prix",
+  "lineAskQuantity": "Saisissez une quantité",
+  "lineAskText": "Saisissez un texte",
+  "lineAskUnit": "Choisissez une unité",
+  "lineAskVariant": "Choisissez une variante",
   "lineFromQuote": "Du devis {quote}, ligne {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -19045,6 +19054,7 @@
   "orderNoCustomers": "Ajoutez d'abord un client facturé : une commande est prise auprès de l'un d'eux.",
   "orderNoInvoiceYet": "Une commande confirmée n'est pas une facture : rien n'est dû ni comptabilisé avant sa facturation.",
   "orderNotAllowedAction": "Vous ne pouvez pas faire cela avec les commandes de cette entreprise.",
+  "orderNotConfirmedMissing": "Non confirmée. Il manque encore à la ligne {line} : {what}.",
   "orderOneTimeCustomer": "Client occasionnel",
   "orderOneTimeCustomerHelper": "Saisissez le client sur la commande. Il reste hors de la liste des clients tant que vous ne le gardez pas.",
   "orderOneTimeFact": "le client occasionnel, qui a besoin d'un nom ou d'une société",
@@ -22252,6 +22262,7 @@
   "quoteNoCustomers": "Ajoutez d'abord un client facturé : un devis lui est destiné.",
   "quoteNotAllowedAction": "Vous ne pouvez pas faire cela avec les devis de cette activité.",
   "quoteNotChanged": "Le devis n'a pas été modifié.",
+  "quoteNotSentMissing": "Non envoyé. Il manque encore à la ligne {line} : {what}.",
   "quoteOpenOrder": "Ouvrir la commande",
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"

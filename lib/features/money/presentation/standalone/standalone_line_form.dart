@@ -29,6 +29,7 @@ import '../../providers/line_unit_offer.dart' show freeLineUnits;
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../widgets/line_unit_picker.dart';
 import 'goods_unit_field.dart';
+import 'line_asks.dart';
 import 'line_facts.dart';
 import 'line_pricing.dart';
 import 'line_rate_field.dart';
@@ -85,6 +86,9 @@ class StandaloneLineForm {
   }
 
   String? lineId;
+
+  /// What the server named as missing from this line, and the way to its fields.
+  final asking = LineAsking();
   String unit;
   bool gross;
   String? rateId;
@@ -215,6 +219,7 @@ class StandaloneLineForm {
     price.dispose();
     tags.dispose();
     lineNo.dispose();
+    asking.dispose();
   }
 
   /// The line as the fields say it; the line of a rental as it was read, under the identity it has now.
@@ -316,7 +321,7 @@ class StandaloneLineEditor extends StatelessWidget {
         key: ValueKey('standalone-line-$index-unit'),
         workspaceId: workspaceId,
         label: l.standaloneInvoiceLineUnit,
-        value: form.unit,
+        value: form.unit, errorText: form.ask(l, StandaloneLineFact.unit),
         required: true,
         enabled: enabled,
         builtIn: form.units,
@@ -388,6 +393,8 @@ class StandaloneLineEditor extends StatelessWidget {
             AppTextField(
               key: ValueKey('standalone-line-$index-description'),
               controller: form.description,
+              focusNode: form.asking.nodes[StandaloneLineFact.description],
+              error: form.ask(l, StandaloneLineFact.description),
               label: l.standaloneInvoiceLineDescription,
               enabled: enabled,
               onChanged: (_) => onChanged(),
@@ -398,6 +405,7 @@ class StandaloneLineEditor extends StatelessWidget {
                 key: ValueKey('standalone-line-$index-goods'),
                 value: form.itemId,
                 label: l.standaloneInvoiceLineGoods,
+                error: form.ask(l, StandaloneLineFact.item),
                 items: [
                   (null, l.standaloneInvoiceLineNoGoods),
                   if (form.itemId != null && sold == null) (form.itemId, form.description.text),
@@ -424,6 +432,8 @@ class StandaloneLineEditor extends StatelessWidget {
               first: AppTextField(
                 key: ValueKey('standalone-line-$index-quantity'),
                 controller: form.quantityField,
+                focusNode: form.asking.nodes[StandaloneLineFact.quantity],
+                error: form.ask(l, StandaloneLineFact.quantity),
                 label: l.standaloneInvoiceLineQuantity,
                 enabled: enabled,
                 onChanged: (_) => onChanged(),
@@ -433,6 +443,8 @@ class StandaloneLineEditor extends StatelessWidget {
                 first: AppTextField(
                   key: ValueKey('standalone-line-$index-price'),
                   controller: form.price,
+                  focusNode: form.asking.nodes[StandaloneLineFact.unitPrice],
+                  error: form.ask(l, StandaloneLineFact.unitPrice),
                   label: l.standaloneInvoiceLinePrice,
                   enabled: enabled,
                   onChanged: (_) {

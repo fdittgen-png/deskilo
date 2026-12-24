@@ -25,6 +25,7 @@ import 'fake_customer_order_seams.dart';
 import 'fake_customer_order_story.dart';
 import 'quotes/demo_frozen_line.dart';
 import 'quotes/demo_invoice_through_money.dart';
+import 'quotes/demo_quote_rules.dart' show demoLinesMissing;
 import 'quotes/demo_quotes_domain.dart' show LinePriceReader, StandaloneDraft, StandaloneInvoiceCommands;
 
 export 'fake_customer_order_rows.dart' show DemoOrderKind;
@@ -513,7 +514,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     } else {
       rev.version++;
     }
-    return OrderSaved(orderId: o.id, revision: rev.revision, version: rev.version);
+    final missing = demoLinesMissing(rev.lines);
+    return OrderSaved(orderId: o.id, revision: rev.revision, version: rev.version, missing: missing);
   }
 
   /// What the lines of revision [rev] of [o] are priced for, on [on] in [currency] (null: the one it states). The
@@ -581,9 +583,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       throw const OrderRefusal(OrderRefusalKind.state);
     }
     if (rev.version != version) throw const OrderRefusal(OrderRefusalKind.stale);
-    if (rev.lines.isEmpty || rev.lines.any((l) => l.description.isEmpty || l.quantity.isEmpty || l.unitPrice.isEmpty)) {
-      throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['line_1']);
-    }
+    final missing = demoLinesMissing(rev.lines);
+    if (missing.isNotEmpty) throw OrderRefusal(OrderRefusalKind.incomplete, missing: missing);
     // as the server: a configured price that moved since the draft was saved is seen before it is binding
     final discount = demoOrderDiscount(o, rev.header, most: discountMost());
     final moved = await demoPricesMoved(

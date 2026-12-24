@@ -14878,6 +14878,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String draftSavedMissing(String line, String what) {
+    return 'Brouillon enregistré. Il manque encore à la ligne $line : $what.';
+  }
+
+  @override
+  String get draftShowMissing => 'Aller au champ';
+
+  @override
+  String get draftTotalOpen => 'Total dès que chaque ligne a un prix';
+
+  @override
   String get dsfinvkAttach => 'Joindre l\'export du fournisseur de la TSE';
 
   @override
@@ -29087,6 +29098,24 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get lineAskItem => 'Choisissez un article';
+
+  @override
+  String get lineAskPrice => 'Saisissez un prix';
+
+  @override
+  String get lineAskQuantity => 'Saisissez une quantité';
+
+  @override
+  String get lineAskText => 'Saisissez un texte';
+
+  @override
+  String get lineAskUnit => 'Choisissez une unité';
+
+  @override
+  String get lineAskVariant => 'Choisissez une variante';
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Du devis $quote, ligne $line';
   }
@@ -34449,6 +34478,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderNotAllowedAction =>
       'Vous ne pouvez pas faire cela avec les commandes de cette entreprise.';
+
+  @override
+  String orderNotConfirmedMissing(String line, String what) {
+    return 'Non confirmée. Il manque encore à la ligne $line : $what.';
+  }
 
   @override
   String get orderOneTimeCustomer => 'Client occasionnel';
@@ -40689,6 +40723,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quoteNotChanged => 'Le devis n\'a pas été modifié.';
+
+  @override
+  String quoteNotSentMissing(String line, String what) {
+    return 'Non envoyé. Il manque encore à la ligne $line : $what.';
+  }
 
   @override
   String get quoteOpenOrder => 'Ouvrir la commande';

@@ -42,6 +42,7 @@ import '../quotes/quote_editor_form.dart';
 import '../quotes/quote_line_fields.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/document_composer.dart';
+import '../standalone/line_asks.dart';
 import '../standalone/line_pricing.dart';
 import '../standalone/numbered_lines.dart';
 import '../widgets/document_handover_field.dart';
@@ -119,7 +120,8 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
         _form.doc
           ..takeLineIds(saved ?? const <StandaloneLine>[])
           // only once the server kept them: a refused save leaves each line the day entered for it
-          ..giveLinesDay(input.header?.requestedOn);
+          ..giveLinesDay(input.header?.requestedOn)
+          ..takeMissing(read?.draft?.missing ?? value.missing, saved ?? const <StandaloneLine>[]);
         // the server chose the configured prices: they are shown, and said when they are not the ones shown before
         _pricesSaid = _pricesOf(workspaceId).afterSave(l10n, _form.doc.lines, saved);
         // the page's close now leads to the quote it made
@@ -140,7 +142,13 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     if (!mounted) return;
     _form
       ..busy = false
-      ..said = ok ? _pricesSaid ?? context.l10n.quoteDraftSaved : _form.said
+      ..said = ok
+          ? [
+              ?_pricesSaid,
+              _form.doc.askSaid(context.l10n, context.l10n.draftSavedMissing) ??
+                  (_pricesSaid == null ? context.l10n.quoteDraftSaved : ''),
+            ].join(' ').trim()
+          : _form.said
       ..changed();
   }
 
@@ -151,7 +159,8 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     final revision = _form.revision;
     final version = _form.version;
     // a quote is never sent at prices nobody saw: the person looks at them first
-    final unseen = ok ? _pricesSaid : null;
+    // nor while a part is missing: the server would refuse it, and the page says which
+    final unseen = ok && mounted ? _form.doc.askSaid(context.l10n, context.l10n.quoteNotSentMissing) ?? _pricesSaid : null;
     if (!ok || unseen != null || id == null || revision == null || version == null) {
       if (mounted) {
         _form
@@ -271,6 +280,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
               },
             ),
           ),
+        if (_form.said != null) LeadToMissing(draft: _form.doc, keyPrefix: 'quote'),
         BottomActionBar(
           actions: [
             OutlinedButton(
@@ -307,9 +317,10 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     final today = ref.watch(businessDayProvider);
     final validity = ref.watch(quoteValidityProvider);
     final doc = _form.doc;
-    return ListView(
+    // built whole, so a message can lead to a line that is out of view
+    return SingleChildScrollView(
       padding: AppSpacing.mdAll,
-      children: [
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         DocumentComposer(
           key: const ValueKey('quote-composer'),
           workspaceId: workspaceId,
@@ -372,7 +383,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
         // #4817 -- the lines as entered and what they come to before VAT, while the quote is edited: beside the form at
         // the desk, after its fields below that
         if (!(LongTaskLayout.maybeOf(context)?.summaryBeside ?? false)) _summary(),
-      ],
+      ]),
     );
   }
 }

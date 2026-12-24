@@ -1,0 +1,14 @@
+{
+  "@@locale": "it",
+  "lineAskText": "Inserisca un testo",
+  "lineAskItem": "Scelga un articolo",
+  "lineAskVariant": "Scelga una variante",
+  "lineAskQuantity": "Inserisca una quantità",
+  "lineAskPrice": "Inserisca un prezzo",
+  "lineAskUnit": "Scelga un’unità",
+  "draftSavedMissing": "Bozza salvata. Nella riga {line} manca ancora qualcosa: {what}.",
+  "quoteNotSentMissing": "Non inviato. Nella riga {line} manca ancora qualcosa: {what}.",
+  "orderNotConfirmedMissing": "Non confermato. Nella riga {line} manca ancora qualcosa: {what}.",
+  "draftShowMissing": "Vai al campo",
+  "draftTotalOpen": "Totale appena ogni riga ha un prezzo"
+}

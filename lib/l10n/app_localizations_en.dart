@@ -14710,6 +14710,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String draftSavedMissing(String line, String what) {
+    return 'Draft saved. Still missing in line $line: $what.';
+  }
+
+  @override
+  String get draftShowMissing => 'Go to the field';
+
+  @override
+  String get draftTotalOpen => 'Total once every line has a price';
+
+  @override
   String get dsfinvkAttach => 'Attach the TSE provider\'s export';
 
   @override
@@ -28757,6 +28768,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get lineAskItem => 'Choose an item';
+
+  @override
+  String get lineAskPrice => 'Enter a price';
+
+  @override
+  String get lineAskQuantity => 'Enter a quantity';
+
+  @override
+  String get lineAskText => 'Enter a text';
+
+  @override
+  String get lineAskUnit => 'Choose a unit';
+
+  @override
+  String get lineAskVariant => 'Choose a variant';
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'From $quote, line $line';
   }
@@ -34058,6 +34087,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orderNotAllowedAction =>
       'You may not do this with orders in this business.';
+
+  @override
+  String orderNotConfirmedMissing(String line, String what) {
+    return 'Not confirmed. Still missing in line $line: $what.';
+  }
 
   @override
   String get orderOneTimeCustomer => 'One-time customer';
@@ -40231,6 +40265,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quoteNotChanged => 'The quote was not changed.';
+
+  @override
+  String quoteNotSentMissing(String line, String what) {
+    return 'Not sent. Still missing in line $line: $what.';
+  }
 
   @override
   String get quoteOpenOrder => 'Open the order';

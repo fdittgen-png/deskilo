@@ -645,7 +645,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('quote-send-now')));
     await _settle(tester);
     // #5002 -- worded, never the identifier
-    expect(find.textContaining('line 1 is not complete'), findsOneWidget);
+    expect(find.textContaining('Still missing in line 1: Enter a text'), findsOneWidget);
     expect(find.textContaining('line_1'), findsNothing);
     await tester.enterText(find.byKey(const ValueKey('standalone-line-0-description')), 'Training');
     await tester.enterText(find.byKey(const ValueKey('standalone-line-0-quantity')), '2');

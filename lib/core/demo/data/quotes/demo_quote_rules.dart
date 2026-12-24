@@ -56,6 +56,7 @@ CustomerQuote demoQuoteView(
           'payment_term_profile_id': r.termsProfileId,
           'header': r.header.toWire(),
           'tax_place_warning': demoTaxPlaceWarning(r.header.toWire(), r.lines),
+          'missing': r.sent ? const <String>[] : demoLinesMissing(r.lines),
           'line_prices': demoLinePricesJson(r.lines),
           'line_addresses': demoLineAddressesJson(r.lines),
         },
@@ -94,12 +95,17 @@ List<StandaloneLine> demoQuoteLinesDated(List<StandaloneLine> lines, QuoteHeader
   return dated;
 }
 
-/// Whether [lines] can be sent: at least one, each with a description, a quantity and a price.
-bool demoQuoteLinesComplete(List<StandaloneLine> lines) =>
-    lines.isNotEmpty &&
-    !lines.any(
-      (l) => l.description.isEmpty || l.quantity.isEmpty || l.unitPrice.isEmpty,
-    );
+/// The parts [lines] of a draft lack, by the server's names; `lines` when there is none.
+List<String> demoLinesMissing(List<StandaloneLine> lines) => [
+  if (lines.isEmpty) 'lines',
+  for (final (i, l) in lines.indexed) ...[
+    if (l.description.isEmpty) 'line_${i + 1}_description',
+    if (l.quantity.isEmpty) 'line_${i + 1}_quantity',
+    if (l.unitPrice.isEmpty) 'line_${i + 1}_unit_price',
+    if (l.supply == 'goods' && l.itemId == null) 'line_${i + 1}_item',
+    if (l.unitCode.isEmpty) 'line_${i + 1}_unit',
+  ],
+];
 
 /// Why the decision [decision] on [current] is refused on [today], or null when it stands.
 QuoteRefusal? demoDecisionRefusal(
