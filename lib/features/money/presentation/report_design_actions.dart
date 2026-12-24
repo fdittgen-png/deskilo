@@ -147,6 +147,8 @@ String reportDesignErrorText(
         l10n.reportDesignErrorWrongKind,
       ReportDesignError.invalidDesign =>
         l10n.reportDesignErrorInvalidDesign,
+      ReportDesignError.takesNoLayout =>
+        l10n.reportDesignErrorTakesNoLayout,
     };
 
 /// The pair of actions, so the designer carries three lines rather than

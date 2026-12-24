@@ -23458,6 +23458,10 @@
   "reportDesignErrorInvalidDesign": "Questo file non contiene alcun modello leggibile.",
   "reportDesignErrorMalformed": "Questo file non è JSON leggibile.",
   "reportDesignErrorNotADesign": "Questo file non è un modello di report DesKilo.",
+  "reportDesignErrorTakesNoLayout": "Questo documento viene sempre stampato a partire dalle sue bande. Un layout non può essere usato.",
+  "@reportDesignErrorTakesNoLayout": {
+    "description": "Refusal of a file that brings a layout for a document printed from its bands only"
+  },
   "reportDesignErrorUnknownKind": "Questo modello riguarda un report che questo spazio non ha.",
   "reportDesignErrorVersion": "Questo modello viene da una versione più recente di DesKilo.",
   "reportDesignErrorWrongKind": "Questo modello appartiene a un altro report. Lo apra e lo importi lì.",

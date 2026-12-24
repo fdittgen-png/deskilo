@@ -40,6 +40,9 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
   /// Renewed when the texts change from outside their panel, so that it shows them.
   int editorTextsEpoch = 0;
 
+  /// The kind of the document that is open.
+  ReportKind get editorKind => reportKindById(editorDoc, reminderLevels: editorReminderLevels)!;
+
   /// The history of the document that is open, in the language that is edited.
   ReportEditHistory get editorHistory => _histories.putIfAbsent(
         reportDraftKey(editorLang, editorDoc),

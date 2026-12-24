@@ -43210,6 +43210,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ese archivo no es un diseño de informe de DesKilo.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'Este documento se imprime siempre a partir de sus bandas. No se le puede aplicar una maqueta.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'Ese diseño es de un informe que este espacio no tiene.';
 

@@ -42924,6 +42924,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'That file is not a DesKilo report design.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'This document is always printed from its bands. A layout cannot be used for it.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'That design is for a report this workspace does not have.';
 

@@ -337,7 +337,7 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
       ),
       // #875 — last in the column on purpose: the panel adds height
       // below every existing control, and moves none of them.
-      if (features.contains(WorkspaceFeature.reportLayouts)) ...[
+      if (features.contains(WorkspaceFeature.reportLayouts) && editorKind.takesLayout) ...[
         const SizedBox(height: AppSpacing.sm),
         ReportLayoutDropZone(
           enabled: !editorBusy,

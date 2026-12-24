@@ -43290,6 +43290,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo file non è un modello di report DesKilo.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'Questo documento viene sempre stampato a partire dalle sue bande. Un layout non può essere usato.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'Questo modello riguarda un report che questo spazio non ha.';
 

@@ -73,7 +73,8 @@ void main() {
         for (final bands in [true, false]) {
           for (final standard in [true, false]) {
             for (final layouts in [true, false]) {
-              String expected(String made) => layout && layouts
+              final byLayout = layout && layouts && kind.takesLayout;
+              String expected(String made) => byLayout
                   ? _layoutOf(id, made)
                   : bands
                   ? _bandsFor(id, made).body
@@ -83,7 +84,7 @@ void main() {
               final features = _features(layouts: layouts, standard: standard);
               final base = _designed([kind], 'base', layout: layout, bands: bands);
               final reason = '$id layout:$layout bands:$bands standard:$standard layouts:$layouts';
-              final own = (layout && layouts) || bands;
+              final own = byLayout || bands;
               expect(_answer(base, id, features: features), (what: expected('base'), own: own), reason: reason);
               expect(_answer(base, id, language: 'fr', features: features), (what: expected('base'), own: own),
                   reason: 'a language without designs of its own: $reason');
@@ -102,7 +103,7 @@ void main() {
   });
 
   test('bands of a language stand before the layout of the base', () {
-    for (final kind in kinds) {
+    for (final kind in kinds.where((kind) => kind.takesLayout)) {
       final template = InvoicePdfTemplate(
         layouts: {kind.id: _layoutOf(kind.id, 'base')},
         translations: {'fr': _designed([kind], 'fr', layout: false, bands: true)},
@@ -113,7 +114,7 @@ void main() {
   });
 
   test('behind each design stand the bands of the document, and behind own bands the shipped ones', () {
-    for (final kind in kinds) {
+    for (final kind in kinds.where((kind) => kind.takesLayout)) {
       final shipped = defaultBandsForDoc(kind.id, englishL10n);
       for (final bands in [true, false]) {
         final design = printedDesignOf(_designed([kind], 'base', layout: true, bands: bands), kind.id,

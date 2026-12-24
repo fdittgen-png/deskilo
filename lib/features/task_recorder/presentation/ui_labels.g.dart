@@ -1620,6 +1620,7 @@ Map<String, _Getter> _part2() => {
   'repartitionStepRule': (l) => l.repartitionStepRule,
   'reportCoaLabel': (l) => l.reportCoaLabel,
   'reportCoaTitle': (l) => l.reportCoaTitle,
+  'reportDesignErrorTakesNoLayout': (l) => l.reportDesignErrorTakesNoLayout,
   'reportDesignerReplaceBody': (l) => l.reportDesignerReplaceBody,
   'reportEditorVisual': (l) => l.reportEditorVisual,
   'reportFieldMeaningPendingPaymentsTotal': (l) => l.reportFieldMeaningPendingPaymentsTotal,

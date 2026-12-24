@@ -66635,6 +66635,12 @@ abstract class AppLocalizations {
   /// **'That file is not a DesKilo report design.'**
   String get reportDesignErrorNotADesign;
 
+  /// Refusal of a file that brings a layout for a document printed from its bands only
+  ///
+  /// In en, this message translates to:
+  /// **'This document is always printed from its bands. A layout cannot be used for it.'**
+  String get reportDesignErrorTakesNoLayout;
+
   /// #864 - import refusal: no such report here
   ///
   /// In en, this message translates to:

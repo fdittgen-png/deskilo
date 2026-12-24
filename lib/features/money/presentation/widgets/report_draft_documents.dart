@@ -44,16 +44,13 @@ mixin ReportDraftDocuments on ReportDraftActions {
   /// The words of the language that is edited; the default language has the reader's.
   AppLocalizations get _words => editorLang.isEmpty ? context.l10n : l10nForLanguage(editorLang);
 
-  /// The kind of the open document.
-  ReportKind get _kind => reportKindById(editorDoc, reminderLevels: editorReminderLevels)!;
-
   /// Shows the open document at once, without a file: with live data where there is some, else with a sample.
   Future<void> editorQuickPreview() async {
     final document = _prepare();
     if (document == null) return;
     final (:letter, :simulated) = document;
     // Only these documents show the newest invoice; the others are named by what they are.
-    final ofInvoice = _kind.isReminder || _kind.document.isInvoiceDocument;
+    final ofInvoice = editorKind.isReminder || editorKind.document.isInvoiceDocument;
     await letter.show(context, ref,
         simulated: simulated,
         named: simulated || !ofInvoice ? null : (title: context.l10n.reportPreviewTitle, download: null));
@@ -92,7 +89,7 @@ mixin ReportDraftDocuments on ReportDraftActions {
   Future<({List<int> bytes, String fileName})?> _file(Invoice? newest) async {
     final document = _prepare();
     if (document == null) return null;
-    final kind = _kind;
+    final kind = editorKind;
     if (newest == null || !(kind.isReminder || kind.document.isInvoiceDocument)) {
       return preparedLetterPdf(ref, document.letter);
     }
@@ -141,7 +138,7 @@ mixin ReportDraftDocuments on ReportDraftActions {
       simulated: live == null,
       letter: PreparedLetter(
         kind: editorDoc,
-        title: reportKindLabel(words, _kind),
+        title: reportKindLabel(words, editorKind),
         data: data,
         design: design,
         report: report.numberedFor(editorDoc),

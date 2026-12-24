@@ -126,6 +126,10 @@
       }
     }
   },
+  "reportDesignErrorTakesNoLayout": "This document is always printed from its bands. A layout cannot be used for it.",
+  "@reportDesignErrorTakesNoLayout": {
+    "description": "Refusal of a file that brings a layout for a document printed from its bands only"
+  },
   "reportLayoutInherited": "This language has no layout of its own: the layout of the default language is printed.",
   "@reportLayoutInherited": {
     "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"

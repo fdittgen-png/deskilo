@@ -23458,6 +23458,10 @@
   "reportDesignErrorInvalidDesign": "Ese archivo no contiene ningún diseño legible.",
   "reportDesignErrorMalformed": "Ese archivo no es JSON legible.",
   "reportDesignErrorNotADesign": "Ese archivo no es un diseño de informe de DesKilo.",
+  "reportDesignErrorTakesNoLayout": "Este documento se imprime siempre a partir de sus bandas. No se le puede aplicar una maqueta.",
+  "@reportDesignErrorTakesNoLayout": {
+    "description": "Refusal of a file that brings a layout for a document printed from its bands only"
+  },
   "reportDesignErrorUnknownKind": "Ese diseño es de un informe que este espacio no tiene.",
   "reportDesignErrorVersion": "Ese diseño se escribió con una versión más nueva de DesKilo.",
   "reportDesignErrorWrongKind": "Ese diseño pertenece a otro informe. Ábralo e impórtelo allí.",

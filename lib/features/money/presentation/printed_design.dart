@@ -53,7 +53,7 @@ class BandDesign extends PrintedDesign {
 /// shipped bands, each as [template] has it for that language. A proforma
 /// without a design of its own takes the invoice's, in the same order.
 ///
-/// Without the layouts among the [features], bands print. [countryCode] is the seller's, which decides the words of its tax
+/// Without the layouts among the [features], and for a document that takes no layout, bands print. [countryCode] is the seller's, which decides the words of its tax
 /// and the side of the address window. A shipped design speaks the words of
 /// [l10n], the language the document is written in.
 PrintedDesign printedDesignOf(
@@ -76,7 +76,8 @@ PrintedDesign printedDesignOf(
   final designed = lenders.map(ownBandsOf).where((bands) => bands.hasBands).firstOrNull;
   final shipped = defaultBandsForDoc(kindId, l10n);
   final onBands = BandDesign(designed ?? shipped, own: designed != null, shipped: shipped);
-  if (!features.contains(WorkspaceFeature.reportLayouts)) return onBands;
+  final takesLayout = kindOf(kindId)?.takesLayout ?? true;
+  if (!takesLayout || !features.contains(WorkspaceFeature.reportLayouts)) return onBands;
   for (final id in lenders) {
     final layout = seen.layoutFor(id);
     if (layout != null) return LayoutDesign(layout, own: true, onBands: onBands);

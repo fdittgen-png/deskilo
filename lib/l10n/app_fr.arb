@@ -23458,6 +23458,10 @@
   "reportDesignErrorInvalidDesign": "Ce fichier ne contient aucune maquette lisible.",
   "reportDesignErrorMalformed": "Ce fichier n'est pas du JSON lisible.",
   "reportDesignErrorNotADesign": "Ce fichier n'est pas une maquette de rapport DesKilo.",
+  "reportDesignErrorTakesNoLayout": "Ce document s’imprime toujours à partir de ses bandes. Une maquette ne peut pas lui être appliquée.",
+  "@reportDesignErrorTakesNoLayout": {
+    "description": "Refusal of a file that brings a layout for a document printed from its bands only"
+  },
   "reportDesignErrorUnknownKind": "Cette maquette concerne un rapport que cet espace n'a pas.",
   "reportDesignErrorVersion": "Cette maquette vient d’une version plus récente de DesKilo.",
   "reportDesignErrorWrongKind": "Cette maquette appartient à un autre rapport. Ouvrez ce rapport et importez-la là.",

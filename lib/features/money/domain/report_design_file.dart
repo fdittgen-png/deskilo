@@ -48,6 +48,9 @@ abstract final class _ReportDesignSchema {
   static const String keyBody = 'body';
   static const String keyFooter = 'footer';
   static const String keyContinuation = 'continuation';
+
+  /// Never written: only read to refuse a layout where none can print.
+  static const String keyLayout = 'layout';
 }
 
 /// Why an import was refused. Each one is a separate sentence to the
@@ -70,6 +73,9 @@ enum ReportDesignError {
 
   /// The `design` block is missing, or a band in it is not a string.
   invalidDesign,
+
+  /// A layout for a report that is only ever printed from its bands.
+  takesNoLayout,
 }
 
 class ReportDesignException implements Exception {
@@ -256,6 +262,10 @@ ReportDesignFile parseReportDesignFile(
   if (design is! Map) {
     throw ReportDesignException(
         ReportDesignError.invalidDesign, 'design is not an object');
+  }
+  // The file has no field for a layout, so one that somebody wrote into it would be lost without a word.
+  if (!kind.takesLayout && design[_ReportDesignSchema.keyLayout] != null) {
+    throw ReportDesignException(ReportDesignError.takesNoLayout, kind.id);
   }
   String band(String key) {
     final value = design[key];

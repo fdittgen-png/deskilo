@@ -19184,6 +19184,7 @@ const Set<String> uiLabelKeys = {
   'reportDesignErrorInvalidDesign',
   'reportDesignErrorMalformed',
   'reportDesignErrorNotADesign',
+  'reportDesignErrorTakesNoLayout',
   'reportDesignErrorUnknownKind',
   'reportDesignErrorVersion',
   'reportDesignErrorWrongKind',

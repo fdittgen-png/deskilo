@@ -126,6 +126,10 @@
       }
     }
   },
+  "reportDesignErrorTakesNoLayout": "Dieses Dokument wird immer aus seinen Bändern gedruckt. Ein Layout ist dafür nicht verwendbar.",
+  "@reportDesignErrorTakesNoLayout": {
+    "description": "Refusal of a file that brings a layout for a document printed from its bands only"
+  },
   "reportLayoutInherited": "Diese Sprache hat kein eigenes Layout: Gedruckt wird das Layout der Standardsprache.",
   "@reportLayoutInherited": {
     "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"

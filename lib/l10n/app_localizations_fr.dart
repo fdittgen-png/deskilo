@@ -43403,6 +43403,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce fichier n\'est pas une maquette de rapport DesKilo.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'Ce document s’imprime toujours à partir de ses bandes. Une maquette ne peut pas lui être appliquée.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'Cette maquette concerne un rapport que cet espace n\'a pas.';
 

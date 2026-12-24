@@ -23458,6 +23458,10 @@
   "reportDesignErrorInvalidDesign": "Diese Datei enthält keine lesbare Vorlage.",
   "reportDesignErrorMalformed": "Diese Datei ist kein lesbares JSON.",
   "reportDesignErrorNotADesign": "Diese Datei ist keine DesKilo-Berichtsvorlage.",
+  "reportDesignErrorTakesNoLayout": "Dieses Dokument wird immer aus seinen Bändern gedruckt. Ein Layout ist dafür nicht verwendbar.",
+  "@reportDesignErrorTakesNoLayout": {
+    "description": "Refusal of a file that brings a layout for a document printed from its bands only"
+  },
   "reportDesignErrorUnknownKind": "Diese Vorlage gehört zu einem Bericht, den dieser Space nicht hat.",
   "reportDesignErrorVersion": "Diese Vorlage stammt aus einer neueren DesKilo-Version.",
   "reportDesignErrorWrongKind": "Diese Vorlage gehört zu einem anderen Bericht. Öffnen Sie diesen und importieren Sie sie dort.",

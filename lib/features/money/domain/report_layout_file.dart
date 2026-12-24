@@ -249,6 +249,7 @@ ReportLayoutFile parseReportLayoutFile(
     throw ReportDesignException(
         ReportDesignError.wrongKind, '${kind.id} into ${expectedKind.id}');
   }
+  if (!kind.takesLayout) throw ReportDesignException(ReportDesignError.takesNoLayout, kind.id);
   if (span == null || !root.childElements.any((e) => e.name.local == LayoutXml.root)) {
     throw ReportDesignException(
         ReportDesignError.invalidDesign, 'no <report-layout> inside');

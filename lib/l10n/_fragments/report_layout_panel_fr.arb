@@ -126,6 +126,10 @@
       }
     }
   },
+  "reportDesignErrorTakesNoLayout": "Ce document s’imprime toujours à partir de ses bandes. Une maquette ne peut pas lui être appliquée.",
+  "@reportDesignErrorTakesNoLayout": {
+    "description": "Refusal of a file that brings a layout for a document printed from its bands only"
+  },
   "reportLayoutInherited": "Cette langue n’a pas de maquette propre : la maquette de la langue par défaut est imprimée.",
   "@reportLayoutInherited": {
     "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"

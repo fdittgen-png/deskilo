@@ -56544,6 +56544,10 @@
   "@reportDesignErrorNotADesign": {
     "description": "#864 - import refusal: not one of our files"
   },
+  "reportDesignErrorTakesNoLayout": "This document is always printed from its bands. A layout cannot be used for it.",
+  "@reportDesignErrorTakesNoLayout": {
+    "description": "Refusal of a file that brings a layout for a document printed from its bands only"
+  },
   "reportDesignErrorUnknownKind": "That design is for a report this workspace does not have.",
   "@reportDesignErrorUnknownKind": {
     "description": "#864 - import refusal: no such report here"

@@ -43363,6 +43363,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Datei ist keine DesKilo-Berichtsvorlage.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'Dieses Dokument wird immer aus seinen Bändern gedruckt. Ein Layout ist dafür nicht verwendbar.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'Diese Vorlage gehört zu einem Bericht, den dieser Space nicht hat.';
 
