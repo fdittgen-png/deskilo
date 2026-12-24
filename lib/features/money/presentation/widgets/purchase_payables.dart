@@ -14,33 +14,34 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
+import '../../domain/purchase_status.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_balance_provider.dart';
 import '../own_decision_words.dart';
+import 'purchase_bill_state.dart';
 import 'purchase_labels.dart';
 import 'purchase_offset_dialog.dart';
 import 'purchase_payment_dialogs.dart';
 
-/// "Open · 50.00 remaining", "Applied to invoice N", "On hold": where a claim
-/// stands, in words the person can act on.
+/// Where a claim stands, in words the person can act on: a supplier's as the
+/// state of its bill, a member's as "Open · 50.00 remaining", "Applied to
+/// invoice N" or "Paid".
 String claimStatusLabel(
   AppLocalizations l10n,
   PurchaseObligation o,
   AppFormat format,
 ) {
   if (o.state == ObligationState.cancelled) return l10n.purchasesClaimCancelled;
-  if (o.releasable) {
-    // #4968 -- held for a variance: what the accepted goods came to, against the bill
-    return l10n.purchasesClaimHeldVariance(
-      format.moneyIn(o.currency).formatMinor(o.hold.expectedCents ?? 0),
-    );
+  if (o.creditorKind == CreditorKind.supplier) {
+    return billStateText(l10n, format, owedStateOf([o]), currency: o.currency);
   }
   if (o.state == ObligationState.held) return l10n.purchasesClaimHeld;
   final invoice = o.appliedInvoice;
   if (invoice != null && o.remainingCents == 0) {
     return l10n.purchasesClaimApplied(invoice.number);
   }
+  if (o.remainingCents == 0) return l10n.billStatePaid;
   return l10n.purchasesClaimOpen(
     format.moneyIn(o.currency).formatMinor(o.remainingCents),
   );

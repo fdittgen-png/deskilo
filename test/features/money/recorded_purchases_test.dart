@@ -17,6 +17,7 @@ import 'package:deskilo/features/money/providers/business_receivables_providers.
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
+import 'package:deskilo/features/money/providers/recorded_purchases.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -252,6 +253,16 @@ void main() {
     await _settle(tester);
     expect(repo.handedOver, isNull);
     expect(find.byType(SnackBar), findsOneWidget);
+  });
+
+  test('what a supplier owes names an invented supplier while the app is filmed; the rest stays', () {
+    const credit = SupplierCredit(
+      purchaseId: 'n1', reference: 'AV-1', billId: 'p1', currency: 'EUR', appliedCents: 0, creditId: 'c1', owedCents: 900, leftCents: 700,
+      supplierId: 's1', supplierName: _supplier,
+    );
+    final shown = recordingSupplierCredit(credit, const {'s1': 'm3'});
+    expect(shown.supplierName, recordingName('m3', _supplier));
+    expect((shown.reference, shown.creditId, shown.owedCents, shown.leftCents, shown.supplierId), ('AV-1', 'c1', 900, 700, 's1'));
   });
 
   for (final filming in [true, false]) {

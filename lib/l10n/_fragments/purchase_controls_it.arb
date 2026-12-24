@@ -1,7 +1,6 @@
 {
   "purchaseOrderReceiveRejectionReason": "Motivo del rifiuto",
   "purchaseOrderReceiveRejectionReasonNeeded": "Indicate perché questa merce è respinta",
-  "purchasesClaimHeldVariance": "Bloccata: diversa dalla merce accettata ({expected} IVA esclusa)",
   "purchasesReleaseAction": "Sblocca",
   "purchasesReleaseTitle": "Sblocca la fattura bloccata",
   "purchasesReleaseReason": "Perché può essere pagata",

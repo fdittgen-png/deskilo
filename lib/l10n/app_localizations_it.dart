@@ -7202,6 +7202,35 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billSettled => 'Saldato';
 
   @override
+  String get billStateColumn => 'Stato';
+
+  @override
+  String billStateHeldBecause(String expected) {
+    return 'differisce dalla merce accettata ($expected IVA esclusa)';
+  }
+
+  @override
+  String billStateLeft(String amount) {
+    return 'restano $amount';
+  }
+
+  @override
+  String get billStatePaid => 'Pagata';
+
+  @override
+  String billStatePaidOn(String date) {
+    return 'Pagata il $date';
+  }
+
+  @override
+  String get billStateSettledByCredit => 'Saldata con nota di credito';
+
+  @override
+  String billStateSupplierOwes(String amount) {
+    return 'il fornitore deve $amount';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Abbonamento $pct';
   }
@@ -40153,6 +40182,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseTaxState => 'Indicare l\'IVA detraibile';
 
   @override
+  String purchaseTitleNumber(String kind, String number) {
+    return '$kind $number';
+  }
+
+  @override
   String get purchaseUnverified =>
       'Non verificato (archiviato prima degli acquisti)';
 
@@ -40178,11 +40212,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchasesClaimHeld => 'In sospeso';
-
-  @override
-  String purchasesClaimHeldVariance(String expected) {
-    return 'Bloccata: diversa dalla merce accettata ($expected IVA esclusa)';
-  }
 
   @override
   String purchasesClaimOpen(String amount) {
@@ -40214,7 +40243,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchasesCreditRefused =>
-      'Non è stata applicata. Una nota di credito si applica a una fattura approvata dello stesso fornitore con un residuo almeno pari, oppure deve applicarla un\'altra persona.';
+      'Non è stata applicata. Una nota di credito si applica a una fattura approvata dello stesso fornitore e storna al massimo quanto questa ha addebitato; oppure deve applicarla un\'altra persona.';
 
   @override
   String get purchasesDecisionRefused =>
@@ -40491,6 +40520,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchasesReleaseAction => 'Sblocca';
 
   @override
+  String purchasesReleaseOwe(String amount) {
+    return 'Sbloccare e dovere $amount';
+  }
+
+  @override
   String get purchasesReleaseReason => 'Perché può essere pagata';
 
   @override
@@ -40505,6 +40539,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchasesReleaseTitle => 'Sblocca la fattura bloccata';
+
+  @override
+  String purchasesReleaseWhole(String amount) {
+    return 'Dopo è dovuto al fornitore l’intero importo di $amount.';
+  }
 
   @override
   String purchasesReleasedBecause(String reason) {
@@ -40601,7 +40640,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchasesToPayIntro =>
-      'Ciò che lo spazio deve ancora per gli acquisti approvati. Il credito di un socio è l\'accredito che la sua ricevuta approvata ha già registrato; viene applicato quando una fattura lo include. La registrazione di pagamenti e compensazioni arriverà in seguito.';
+      'Ciò che lo spazio deve ancora per gli acquisti approvati. Il credito di un socio è l\'accredito che la sua ricevuta approvata ha già registrato; viene applicato quando una fattura lo include.';
 
   @override
   String get purchasesTotal => 'Totale';
@@ -41620,6 +41659,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refTypeCreditNote => 'Nota di credito';
+
+  @override
+  String get refusalAboveSupplierCredit =>
+      'È più di quanto il fornitore deve ormai. Nulla è stato modificato. Chiuda questa finestra e usi l\'importo che la fattura mostra poi.';
+
+  @override
+  String get refusalAboveWhatIsOwed =>
+      'È più di quanto resta da pagare. Nulla è stato modificato. Chiuda questa finestra e usi l\'importo che la fattura mostra poi.';
 
   @override
   String get refusalAbsenceAsked =>
@@ -57994,6 +58041,50 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String supplierCreditNoteWaitsWho(String who) {
     return 'Viene salvata come bozza. Può applicarla: $who.';
+  }
+
+  @override
+  String supplierCreditOffer(String supplier, String amount) {
+    return '$supplier Le deve $amount';
+  }
+
+  @override
+  String get supplierCreditUse => 'Usarlo per questa fattura';
+
+  @override
+  String get supplierCreditUseAmount => 'Importo da usare';
+
+  @override
+  String supplierCreditUseFrom(String reference) {
+    return 'Dalla nota di credito $reference';
+  }
+
+  @override
+  String supplierCreditUseHint(String amount) {
+    return 'Il fornitore Le deve $amount. Ciò che usa qui salda questa fattura senza un pagamento.';
+  }
+
+  @override
+  String get supplierCreditUseRefused =>
+      'Il credito non è stato usato. Controlli l\'importo e riprovi; un nuovo tentativo invia la stessa richiesta.';
+
+  @override
+  String supplierCreditUseThenOwes(String amount) {
+    return 'Su questa fattura restano poi da pagare $amount';
+  }
+
+  @override
+  String get supplierCreditUseTitle =>
+      'Pagare con il credito verso il fornitore';
+
+  @override
+  String supplierCreditUsedOwes(String amount, String supplier, String left) {
+    return '$amount saldati con nota di credito. $supplier Le deve ancora $left.';
+  }
+
+  @override
+  String supplierCreditUsedUp(String amount, String supplier) {
+    return '$amount saldati con nota di credito. Non resta nulla di ciò che $supplier Le doveva.';
   }
 
   @override

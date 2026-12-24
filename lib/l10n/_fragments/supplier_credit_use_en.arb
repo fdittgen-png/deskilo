@@ -1,0 +1,92 @@
+{
+  "supplierCreditOffer": "{supplier} owes you {amount}",
+  "@supplierCreditOffer": {
+    "description": "On a supplier bill to pay: what the supplier owes the business from a credit note; the amount arrives formatted",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditUse": "Use it for this bill",
+  "@supplierCreditUse": {
+    "description": "The button that pays a supplier bill with what the supplier owes"
+  },
+  "supplierCreditUseTitle": "Pay with the supplier's credit",
+  "@supplierCreditUseTitle": {
+    "description": "The title of the dialog that pays a supplier bill with what the supplier owes"
+  },
+  "supplierCreditUseHint": "The supplier owes you {amount}. What you use here settles this bill without a payment.",
+  "@supplierCreditUseHint": {
+    "description": "What using a supplier's credit means, in the dialog; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditUseFrom": "From credit note {reference}",
+  "@supplierCreditUseFrom": {
+    "description": "Which credit note of the supplier the credit comes from, by the supplier's number",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditUseAmount": "Amount to use",
+  "@supplierCreditUseAmount": {
+    "description": "The field for the amount of the supplier's credit to use"
+  },
+  "supplierCreditUseThenOwes": "This bill then owes {amount}",
+  "@supplierCreditUseThenOwes": {
+    "description": "What is left of the bill once the typed amount is used; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditUseRefused": "The credit was not used. Check the amount and try again; a retry sends the same request.",
+  "@supplierCreditUseRefused": {
+    "description": "The supplier's credit could not be used for the bill"
+  },
+  "supplierCreditUsedOwes": "{amount} settled by credit. {supplier} still owes you {left}.",
+  "@supplierCreditUsedOwes": {
+    "description": "Said once a supplier's credit settled a part or all of a bill and something is left of it; the amounts arrive formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "supplier": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditUsedUp": "{amount} settled by credit. Nothing is left of what {supplier} owed you.",
+  "@supplierCreditUsedUp": {
+    "description": "Said once a supplier's credit settled a part or all of a bill and nothing is left of it; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalAboveSupplierCredit": "This is more than the supplier owes by now. Nothing was changed. Close this and use the amount the bill then shows.",
+  "@refusalAboveSupplierCredit": {
+    "description": "The server refuses to use more than what is left of a supplier's credit"
+  },
+  "refusalAboveWhatIsOwed": "This is more than what is left to pay by now. Nothing was changed. Close this and use the amount the bill then shows.",
+  "@refusalAboveWhatIsOwed": {
+    "description": "The server refuses a payment or a credit above what is left to pay"
+  }
+}

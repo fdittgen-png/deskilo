@@ -1,0 +1,80 @@
+{
+  "purchaseTitleNumber": "{kind} {number}",
+  "@purchaseTitleNumber": {
+    "description": "The title of a purchase document: what it is and its number; the number arrives as the reference the supplier gave it",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "billStateColumn": "State",
+  "@billStateColumn": {
+    "description": "The column of the purchases list that says where a bill stands"
+  },
+  "billStateHeldBecause": "differs from the goods accepted ({expected} before VAT)",
+  "@billStateHeldBecause": {
+    "description": "Why a bill is on hold, after the word On hold; the amount arrives formatted",
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "billStateLeft": "{amount} left",
+  "@billStateLeft": {
+    "description": "What is left of a partly paid bill; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billStatePaid": "Paid",
+  "@billStatePaid": {
+    "description": "The state of a paid supplier bill"
+  },
+  "billStatePaidOn": "Paid on {date}",
+  "@billStatePaidOn": {
+    "description": "The state of a paid supplier bill with the day of its last payment; the date arrives formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "billStateSettledByCredit": "Settled by credit",
+  "@billStateSettledByCredit": {
+    "description": "The state of a supplier bill whose rest a credit note took"
+  },
+  "billStateSupplierOwes": "the supplier owes {amount}",
+  "@billStateSupplierOwes": {
+    "description": "What the supplier owes after a credit note took more than was left, after the state; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purchasesReleaseOwe": "Release and owe {amount}",
+  "@purchasesReleaseOwe": {
+    "description": "The button that releases a held bill, with what is then owed; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purchasesReleaseWhole": "The whole amount of {amount} is then owed to the supplier.",
+  "@purchasesReleaseWhole": {
+    "description": "What releasing a held bill means, in the dialog; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
+}

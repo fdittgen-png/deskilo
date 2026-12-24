@@ -90,12 +90,13 @@ final moneyInvalidations = [
       supplierBalancesProvider,
       supplierPayablesPageProvider,
       purchaseExchangeRateProvider,
+      supplierCreditsProvider,
     ],
   ),
   // Money a supplier paid back changes what the credit note still has.
   InvalidationContribution(
     const ['purchase_supplier_refunds'],
-    [bankWorkListProvider, purchasesProvider, purchaseDetailProvider, supplierBalancesProvider],
+    [bankWorkListProvider, purchasesProvider, purchaseDetailProvider, supplierBalancesProvider, supplierCreditsProvider],
   ),
   InvalidationContribution(
     const ['purchase_documents', 'purchase_orders'],
