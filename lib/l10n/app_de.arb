@@ -5624,8 +5624,12 @@
   "clientRecordsNew": "Neue Akte",
   "clientRecordsOpen": "Kundenakten öffnen",
   "clientServicesNone": "Es kann noch keine Leistung gebucht werden.",
+  "closedPageFunctionOff": "Die Funktion „{function}“ ist ausgeschaltet.",
+  "closedPageFunctionOffAskOwner": "Die Funktion „{function}“ ist ausgeschaltet. Fragen Sie den Inhaber.",
+  "closedPageFunctionOffIn": "Die Funktion „{function}“ ist in {business} ausgeschaltet.",
+  "closedPageFunctionOffInAskOwner": "Die Funktion „{function}“ ist in {business} ausgeschaltet. Fragen Sie den Inhaber.",
   "closedPageNotOpen": "Diese Seite ist für Sie nicht geöffnet.",
-  "closedPageSwitchedOff": "Diese Funktion ist in diesem Betrieb ausgeschaltet.",
+  "closedPageSwitchOn": "Einschalten",
   "closureDayImportedFrom": "Importiert aus {source} ({year}, {region}), zuletzt bestätigt am {date}",
   "@closureDayImportedFrom": {
     "description": "#5119 holiday re-import",
@@ -6869,7 +6873,7 @@
   "@datevProfileNone": {
     "description": "#4532 accounting export profiles: datevProfileNone"
   },
-  "datevProfileNotKept": "Die Nummern wurden für diesen Export verwendet, aber nicht festgehalten.",
+  "datevProfileNotKept": "Die Nummern wurden für diesen Export verwendet, aber nicht festgehalten. {why}",
   "@datevProfileNotKept": {
     "description": "#4532 accounting export profiles: datevProfileNotKept"
   },
@@ -6966,6 +6970,10 @@
   "demoEntryFailed": "Die Demo konnte nicht geöffnet werden. Ihr Bereich ist unverändert.",
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
+  },
+  "demoEntryNoStorage": "Die Demo konnte nicht geöffnet werden: Dieser Browser erlaubt der Seite nicht, sich zu merken, dass die Demo offen ist. Erlauben Sie Websitedaten für diese Seite und versuchen Sie es erneut. Ihr Bereich ist unverändert.",
+  "@demoEntryNoStorage": {
+    "description": "The demo did not start because the browser refuses the page its tab storage, without which a reload would show the live app behind the demo. Says what the person can change."
   },
   "demoEntryPreparing": "Die Demo wird geöffnet …",
   "demoEntrySignIn": "Anmelden",
@@ -9967,6 +9975,13 @@
   "exportColumnNameX": "X",
   "exportColumnNameY": "Y",
   "exportDenmarkRegisteredSystem": "Dänemark: Das Gesetz verlangt ein registriertes digitales Buchführungssystem, und DesKilo ist keines. Übermitteln Sie Ihre Rechnungen an ein registriertes System ({systems}) oder geben Sie Ihrer Buchhaltung dessen SAF-T-DK-Standardexport. Keine Datei hier erfüllt diese Pflicht allein.",
+  "exportFixAgain": "Angaben erneut eingeben",
+  "exportFixClosed": "{why} Die Seite, auf der dies eingegeben wird, ist für Sie geschlossen: Ihre Funktion ist ausgeschaltet, oder sie verlangt ein Recht, das Sie nicht haben.",
+  "exportFixCustomers": "Rechnungskunden öffnen",
+  "exportFixNone": "{why} Keine Eingabe in der App ändert das. Melden Sie es unter {url} oder schreiben Sie an {email}.",
+  "exportFixPaymentMethods": "Zahlungshinweise öffnen",
+  "exportFixPurchases": "Einkäufe öffnen",
+  "exportFixSuppliers": "Lieferanten öffnen",
   "exportImportedVia": "{products} {count, plural, one{importiert} other{importieren}} diese Datei: Wählen Sie unten „{format}“.",
   "exportLocalBookOnly": "Aus den Buchungen Ihrer lokalen Buchführung erstellt: Ihre vollständigen Bücher nur, wenn jeder Geschäftsvorfall über DesKilo läuft.",
   "exportNoCompleteBooks": "Aus Rechnungen und Zahlungen rekonstruiert — DesKilo führt keine doppelte Buchführung, dies sind also nicht Ihre vollständigen Bücher. Ihre Steuerberatung ergänzt sie.",
@@ -21168,6 +21183,10 @@
   "purchaseMatchWhole": "Diese Rechnung wird mit keiner Bestellung abgeglichen: {reason}.",
   "purchaseNeedsReview": "Zu prüfen",
   "purchaseOrderAddLine": "Position hinzufügen",
+  "purchaseOrderAlreadyHere": "Schon da",
+  "@purchaseOrderAlreadyHere": {
+    "description": "Order form: the button beside Save, for goods bought and already here (purchaseOrderAlreadyHere)"
+  },
   "purchaseOrderBadEmail": "Eine E-Mail-Adresse, oder leer lassen zum Drucken",
   "purchaseOrderBadVatRate": "Ein USt-Satz von 0 bis 99",
   "purchaseOrderCancel": "Bestellung stornieren",
@@ -21184,7 +21203,24 @@
   "purchaseOrderEmail": "E-Mail-Adresse für den Versand",
   "purchaseOrderExpected": "Erwartete Lieferung",
   "purchaseOrderFreeText": "Freier Text",
+  "purchaseOrderHereNotSent": "Die Bestellung ist gespeichert, aber nicht als gesendet markiert. Markieren Sie sie hier als gesendet und erfassen Sie dann die Lieferung.",
+  "@purchaseOrderHereNotSent": {
+    "description": "Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)"
+  },
   "purchaseOrderItem": "Katalogartikel",
+  "purchaseOrderLastPaid": "Zuletzt bezahlt: {amount} am {date}",
+  "@purchaseOrderLastPaid": {
+    "description": "Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the price, arrives formatted with its currency"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderLine": "Position {n}",
   "purchaseOrderLineReceived": "{description}: {received} von {ordered} erhalten",
   "purchaseOrderMailInvalid": "Eine Absenderadresse, ein Name ohne < > oder Anführungszeichen und beim ersten Speichern der API-Schlüssel",
@@ -21259,6 +21295,19 @@
     }
   },
   "purchaseOrderRefused": "Die Bestellung wurde nicht geändert. Prüfen Sie die Angaben und versuchen Sie es erneut.",
+  "purchaseOrderRemember": "Für diesen Lieferanten merken",
+  "@purchaseOrderRemember": {
+    "description": "Order line: a tick that keeps the new price as the supplier's article (purchaseOrderRemember)"
+  },
+  "purchaseOrderRememberFailed": "Die Bestellung ist gesendet. Der Preis dieser Artikel konnte für den Lieferanten nicht gemerkt werden: {items}. Tragen Sie ihn beim Lieferantenartikel ein.",
+  "@purchaseOrderRememberFailed": {
+    "description": "After an order was sent: the supplier articles that could not be written (purchaseOrderRememberFailed)",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderRemoveLine": "Position entfernen",
   "purchaseOrderSave": "Entwurf speichern",
   "purchaseOrderSendArrived": "Sie ist angekommen",
@@ -25933,6 +25982,7 @@
   "sessionLeadersLast": "{before} und {last}",
   "sessionLeadersLastBeforeI": "{before} und {last}",
   "sessionLeadersLead": "Leitet den Kurs",
+  "sessionLeadersMore": "+{more}",
   "sessionLeadersMoveDown": "{name} nach unten",
   "sessionLeadersMoveUp": "{name} nach oben",
   "sessionLeadersNameOrganiser": "{name}, Organisation",
@@ -32560,6 +32610,104 @@
   "templateWidenCount": "{count, plural, one{1 Einstellung wird lesbar, genau so, wie die Vorlage sie jetzt enthält.} other{{count} Einstellungen werden lesbar, genau so, wie die Vorlage sie jetzt enthält.}}",
   "templateWidenExcluded": "{count, plural, one{1 Art von Wert verlässt den Workspace nie mit ihr (Bankdaten, Standorte, Adressen…).} other{{count} Arten von Werten verlassen den Workspace nie mit ihr (Bankdaten, Standorte, Adressen…).}}",
   "templateWidenTitle": "Diese Vorlage lesbar machen für: {audience}?",
+  "testSideAction": "{action} als zweite Person (Testseite)",
+  "@testSideAction": {
+    "description": "A decision on one's own on the test side; action is the button's word (Approve, Release)",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideDecide": "Als zweite Person entscheiden (Testseite)",
+  "@testSideDecide": {
+    "description": "Button: the owner decides their own request on the test side"
+  },
+  "testSideDecidedAlone": "allein entschieden auf der Testseite",
+  "@testSideDecidedAlone": {
+    "description": "Mark beside a decision in the history of a document"
+  },
+  "testSideEventSoleDecision": "{actor} hat auf der Testseite allein entschieden: {what} · {amount}",
+  "@testSideEventSoleDecision": {
+    "description": "Line of the event of a decision taken alone on the test side (amount arrives formatted)",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideEventSoleDecisionPlain": "{actor} hat auf der Testseite allein entschieden: {what}",
+  "@testSideEventSoleDecisionPlain": {
+    "description": "The same line without an amount",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideHistoryTitle": "Allein entschieden",
+  "@testSideHistoryTitle": {
+    "description": "Heading of the decisions taken alone on a document of the test side"
+  },
+  "testSideHoldsNobodyElse": "Keine Kunden, keine Lieferanten und niemand ohne Konto",
+  "@testSideHoldsNobodyElse": {
+    "description": "Third line"
+  },
+  "testSideHoldsPeople": "Dieselben Personen mit einem Konto, unter ihrem echten Namen",
+  "@testSideHoldsPeople": {
+    "description": "Second line"
+  },
+  "testSideHoldsSetup": "Die Einrichtung vom Tag, an dem diese Seite angelegt wurde, mit den Zahlungsangaben auf den Rechnungen",
+  "@testSideHoldsSetup": {
+    "description": "First line"
+  },
+  "testSideHoldsTitle": "Was die Testseite enthält",
+  "@testSideHoldsTitle": {
+    "description": "Heading of what the test side of a business holds"
+  },
+  "testSideInventedNames": "Hier erfundene Namen zeigen",
+  "@testSideInventedNames": {
+    "description": "Switch: filming mode of the test side"
+  },
+  "testSideInventedNamesFailed": "Die Namen konnten nicht umgestellt werden. Versuchen Sie es erneut.",
+  "@testSideInventedNamesFailed": {
+    "description": "Shown when switching the invented names of the test side failed; the switch goes back."
+  },
+  "testSideInventedNamesHint": "Drehmodus der Testseite: Namen, Adressen und Fotos auf dem Bildschirm sind erfunden. Gespeichert wird nichts anderes.",
+  "@testSideInventedNamesHint": {
+    "description": "Below that switch"
+  },
+  "testSideLiveDecides": "Auf der Live-Seite entscheidet eine andere Person: {who}",
+  "@testSideLiveDecides": {
+    "description": "Who would take the decision on the live side; who is one or more names",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideMailToYou": "Testseite: Das geht an Sie, nicht an {name}.",
+  "@testSideMailToYou": {
+    "description": "One mail from the test side; name is the customer or supplier",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideMailsToYou": "Testseite: Diese E-Mails gehen an Sie, nicht an die Kunden.",
+  "@testSideMailsToYou": {
+    "description": "Several mails from the test side in one press"
+  },
   "themeDark": "Dunkel",
   "themeLight": "Hell",
   "themeSystem": "Systemstandard",
@@ -35486,6 +35634,27 @@
   "withdrawalUpdated": "Mitteilung aktualisiert.",
   "withdrawalsIntro": "Mitteilungen zu online gekauften Karten. Erstattungen laufen außerhalb der App; vermerken Sie hier, was mit dem Geld geschah.",
   "withdrawalsTitle": "Widerrufsmitteilungen",
+  "withoutAccountInvite": "Einladen",
+  "@withoutAccountInvite": {
+    "description": "Button: opens the list of these people"
+  },
+  "withoutAccountLine": "{count, plural, one{1 Person hat kein Konto und bekommt hier keine Nachrichten.} other{{count} Personen haben kein Konto und bekommen hier keine Nachrichten.}}",
+  "@withoutAccountLine": {
+    "description": "People of a business who have no account",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withoutAccountMail": "E-Mail schreiben",
+  "@withoutAccountMail": {
+    "description": "Button: opens the person's own mail program with the addresses as blind copies"
+  },
+  "withoutAccountNoAddress": "Für keine dieser Personen ist eine E-Mail-Adresse hinterlegt.",
+  "@withoutAccountNoAddress": {
+    "description": "Shown instead of an e-mail when none of these people has an address"
+  },
   "wizardBack": "Zurück",
   "wizardCloseHint": "Ein Kunde mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
   "wizardCloseNone": "Nichts zusammenzufassen, abzuschreiben oder zu erstatten.",

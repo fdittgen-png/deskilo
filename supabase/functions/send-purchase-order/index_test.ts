@@ -284,3 +284,28 @@ bodyLimitCases({
     return { status: res.status, calls: h.calls.length };
   },
 });
+
+Deno.test("from the test side the subject says so, on a repeated call too", async () => {
+  for (const opened of [true, false]) {
+    const h = harness({
+      begin: {
+        data: {
+          id: ids.attempt_id,
+          state: "pending",
+          recipient: "me@space.test",
+          recipient_replaced: true,
+          opened,
+          sendable: true,
+        },
+        error: null,
+      },
+    });
+    assertEquals((await handle(post(body), h.deps)).status, 200);
+    assertEquals(h.sent[0].recipient, "me@space.test");
+    assertEquals(h.sent[0].subject, `[Test] ${body.subject}`);
+  }
+  // an answer that does not name the side is one of the live side, or of a server that knows no other
+  const live = harness({});
+  await handle(post(body), live.deps);
+  assertEquals(live.sent[0].subject, body.subject);
+});

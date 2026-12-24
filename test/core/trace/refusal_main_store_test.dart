@@ -17,25 +17,32 @@ PostgrestException _refusal(String code, String? details) =>
 
 const _json = '{"held": "0.500000", "asked": "1", "scope": "main_store", "item_id": "i-1"}';
 
+/// The refusal [e] leads to the stock of the item, in the words of the stock.
+void _expectOpensStock(Object e) {
+  final link = refusalLinkOf(_en, e)!;
+  expect(link.route, '/stock?item=i-1');
+  expect(link.label, _en.refusalOpenStock);
+}
+
 void main() {
   test('less than the sale asks says what the main store holds and links to that item', () {
     final e = _refusal(DkCode.dkg03, _json);
     expect(knownRefusalText(_en, e), _en.refusalMainStoreShort('0.500000', '1'));
-    expect(refusalLinkOf(e), '/stock?item=i-1');
+    _expectOpensStock(e);
   });
 
   test('only expired goods left says so, and links too', () {
     final e = _refusal(DkCode.dkg15, _json);
     expect(knownRefusalText(_en, e), _en.refusalMainStoreExpired('0.500000', '1'));
-    expect(refusalLinkOf(e), '/stock?item=i-1');
+    _expectOpensStock(e);
   });
 
   test('a refusal of a move, or a detail that is not ours, keeps the generic words and no link', () {
     for (final details in [null, 'not json', '{"scope": "elsewhere"}', '{"scope": "main_store"}']) {
       final e = _refusal(DkCode.dkg03, details);
       expect(knownRefusalText(_en, e), _en.refusalStockNotEnough, reason: '$details');
-      expect(refusalLinkOf(e), isNull, reason: '$details');
+      expect(refusalLinkOf(_en, e), isNull, reason: '$details');
     }
-    expect(refusalLinkOf(_refusal(DkCode.dkg05, _json)), isNull);
+    expect(refusalLinkOf(_en, _refusal(DkCode.dkg05, _json)), isNull);
   });
 }

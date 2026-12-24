@@ -98,6 +98,23 @@ abstract class FakeWorkspaceState {
   /// #1303 — the next creation throws this once (a lost response, say).
   Exception? createFailure;
 
+  /// The businesses that were live before they were switched to test, as the server keeps since when one was live.
+  final Set<String> onceLive = {};
+
+  /// The businesses that are on their test side now.
+  Set<String> get testSideIds => {
+    for (final w in workspaces)
+      if (w.isDevelopment) w.id,
+  };
+
+  /// Whether the business [id] only ever was a test side, so that its owner takes the second decision too.
+  bool practisesAlone(String id) => !onceLive.contains(id) && testSideIds.contains(id);
+
+  /// Where a mail of the business [id] to [address] goes when [sender] sends it: from the test side to the sender, as
+  /// the server's outgoing_recipient answers.
+  String mailGoesTo(String id, String address, String sender) =>
+      testSideIds.contains(id) ? memberEmails[sender] ?? address : address;
+
   /// #917 — the last environment written, for assertions.
   String? lastEnvironment;
 

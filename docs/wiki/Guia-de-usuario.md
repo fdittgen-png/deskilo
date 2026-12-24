@@ -1333,6 +1333,7 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 - Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide ([reglas de validación](#reglas-de-validación-dominio-por-dominio)).
 - Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva o un gasto se recupera donde usted lo hizo; al cancelar una reserva se retira también su solicitud.
 - Si usted es el propietario y nadie más puede decidir, la solicitud ofrece **Decidirlo usted mismo**, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.
+- En un lado de prueba que nunca fue real, el propietario decide su propia solicitud aunque otra persona pudiera hacerlo: véase [Para qué sirve un espacio de prueba](#para-qué-sirve-un-espacio-de-prueba).
 - Una reserva, un pago, un servicio o la eliminación de un registro de uso que usted introduce para una persona con cuenta espera a esa persona, también si está en pausa o se ha ido. La solicitud lo dice, y usted puede recuperarla.
 - Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
@@ -1597,6 +1598,8 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 - Encuentra a las personas que han elegido ser localizables: cada persona decide en **Quién puede iniciar una conversación conmigo**.
 - En un grupo, toque su nombre para ver los miembros; un administrador puede añadir o quitar personas, cambiarle el nombre o permitir que solo escriban los administradores (**Solo los admins pueden escribir**). Cualquiera puede **Salir del grupo**.
 - Un mensaje largo está limitado a 4000 caracteres.
+- Un espacio aparece una sola vez. Si usted solo comparte su lado de prueba, su nombre lleva la marca **DEV**, igual que cada conversación dentro de él.
+- Quien gestiona los miembros lee también cuántas personas del espacio no tienen cuenta: no reciben mensajes. **Invitarlas** las muestra en una lista, **Escribir un correo** abre su propio programa de correo con las direcciones en copia oculta.
 
 **Véase también:** [Solicitudes de mensaje](#solicitudes-de-mensaje)
 
@@ -2953,6 +2956,7 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 - Elija el **Pedido de compra** de la factura y sus importes parten de lo que la mercancía aceptada deja por facturar, descontadas las facturas anteriores; mientras no se haya aceptado nada, del total del pedido. Corríjalos según el papel. En **Comparación con el pedido**, una línea que factura más de lo aceptado ofrece **Tomar la cantidad aceptada** mientras registra la factura.
 - Otra persona decide una factura que usted registró o envió: su página muestra **A la espera de:** y los nombres de quienes pueden.
 - Si nadie más puede decidir, decide usted: el botón dice **Aprobar (usted es la única persona que puede)**. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. La decisión queda en la página de la factura, en **Decidido por la única persona que podía**, y en los eventos. En cuanto una segunda persona puede decidir, su próxima factura la espera.
+- En un lado de prueba que nunca fue real, el propietario aprueba y paga en solitario su propia factura, aunque otra persona pudiera hacerlo. La página dice quién decidiría en el lado real: véase [Para qué sirve un espacio de prueba](#para-qué-sirve-un-espacio-de-prueba).
 - **Permitírselo hasta un importe**, en una factura en espera, abre el ajuste **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Por debajo, usted decide sobre sus propias facturas, notas de crédito y reembolsos, si tiene el derecho. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere otra persona, salvo que usted sea la única.
 - Cada documento muestra por separado su aprobación, su liquidación (**Sin pagar**, **Saldado en parte**, **Saldado**, **Nada adeudado**) y su estado contable.
 - Registrar una factura requiere **Registrar facturas de proveedor**. Decidirla requiere **Aprobar gastos**.
@@ -2975,6 +2979,8 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 
 **Conviene saber**
 
+- **La mercancía que usted mismo compró y trajo** no necesita un pedido previo: en **Nuevo pedido** elija el proveedor, los artículos y las cantidades, y toque **Ya está aquí**. El pedido se guarda y se marca como enviado, sin correo, y se abre este formulario. Si lo cierra, el pedido espera su entrega.
+- Una línea de un pedido nuevo empieza con la unidad, el precio y el IVA con que se compra el artículo; con un proveedor extranjero, el IVA lo elige usted. **Último pago** muestra el precio de la última factura. Si cambia el precio, **Recordar para este proveedor** lo guarda para el próximo pedido en cuanto este se envía.
 - Se acepta lo que llegó menos lo rechazado. La mercancía rechazada nunca entra en existencias.
 - **Poner la mercancía en existencias** está activado cuando el negocio lleva en existencias un artículo del pedido. La mercancía va al lugar habitual de cada artículo, al precio del pedido. Desactívelo para registrar solo la entrega.
 - **Lugar para toda la entrega** envía cada línea a un mismo lugar. Con un solo lugar, el campo no aparece.
@@ -5176,6 +5182,7 @@ Varias personas pueden dirigir una clase juntas: docentes, que la dan, y organiz
 4. Guarde.
 
 - Quien reserva lee los nombres en este orden, los de quienes aceptaron ser nombrados.
+- En el **Planificador semanal**, una clase muestra quién la dirige y cuántas personas más lo hacen, por ejemplo **+2**. Señálela para leer todos los nombres.
 - Un organizador encuentra la clase entre las suyas, lee su lista de asistencia y registra las llegadas. La nota de la clase y las fichas de los clientes quedan para los docentes.
 - Una fecha puede tener sus propias personas y plazas: toque la clase en el **Planificador semanal**, cambie **Docentes y organizadores** o **Plazas**, toque **Añadir al borrador** y luego **Publicar**. **Usar los docentes y organizadores del horario** y **Usar las plazas del horario** devuelven a la fecha lo que dice el horario.
 - Para cerrar una fecha a las reservas, ponga en **Plazas** el número de las ya reservadas. Nadie más puede reservar, y quien lo pida espera una plaza.
@@ -5218,7 +5225,7 @@ Reserva una plaza en las clases de las próximas semanas (8, salvo que el negoci
 
 **Pasos**
 
-1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Si un profesional no aceptó mostrarse, se lee **Profesional no indicado**. Los días de las próximas dos semanas tienen un botón cada uno, y **Más tarde** muestra las clases posteriores. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo. Una clase con precio lo muestra con su IVA, o **Cubierta por su bono** cuando algo que usted tiene la paga; una clase gratuita no dice nada de dinero.
+1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, quién la dirige y las plazas— y en un teléfono cada clase es una tarjeta. Una clase que dirigen varias personas nombra a todas las que aceptaron mostrarse, primero la responsable; si ninguna aceptó, se lee **Profesional no indicado**. Los días de las próximas dos semanas tienen un botón cada uno, y **Más tarde** muestra las clases posteriores. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo. Una clase con precio lo muestra con su IVA, o **Cubierta por su bono** cuando algo que usted tiene la paga; una clase gratuita no dice nada de dinero.
 2. Toque **Reservar** para una plaza, o **Lista de espera** cuando la clase está completa.
 3. Para devolver una plaza, toque **Cancelar la reserva**; en la lista de espera, **Salir de la lista**.
 
@@ -8174,6 +8181,7 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 **Conviene saber**
 
 - **Por correo** envía la factura al correo de contacto del cliente, y **Volver a enviar** la envía una vez más. Un correo aceptado por el proveedor no prueba que se haya leído.
+- Desde el lado de prueba la factura le llega a usted, no al cliente, y la página lo dice antes de enviar: véase [Para qué sirve un espacio de prueba](#para-qué-sirve-un-espacio-de-prueba).
 - En pausa, no sale ningún recordatorio hasta que la reanude.
 - La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita.
 - Un cliente que dice haber pagado espera su respuesta: compruebe su banco y después **Confirmar el pago** o **No recibido**. Solo quien puede decidirlo ahora tiene estos botones; los demás leen **Espera una segunda aprobación**.
@@ -8506,7 +8514,7 @@ Entrega a su gestor las facturas y los pagos del año.
 - Con el CSV contable, las diferencias solo salen después de marcar que las ha visto. Si los libros han cambiado desde la comprobación, repítala. Su resultado está en la carpeta como `period-check.json`.
 - Cada formato indica lo que pretende ser. «Para que su gestor lo importe y lo revise — no es una presentación» no es una declaración de impuestos.
 - DesKilo no lleva libro de contabilidad por partida doble: los archivos se reconstruyen a partir de las facturas y los pagos, y su gestor los completa.
-- Un archivo queda bloqueado hasta que se corrigen los problemas del origen.
+- Un archivo queda bloqueado hasta que se corrigen los problemas del origen. El mensaje indica lo que falta y su botón abre la página donde usted lo introduce. Si no hay botón, el mensaje dice por qué, por ejemplo que la página está cerrada para usted.
 - Algunos formatos señalan que DesKilo no es un programa certificado en su país.
 - Los documentos del archivo del ejercicio se imprimen con su propia plantilla de factura. Si la plantilla no se puede leer, no se guarda ningún archivo, y **Reintentar** empieza de nuevo.
 
@@ -8775,6 +8783,9 @@ Está a punto de cambiar precios, reglas o el plano y quiere ver antes el efecto
 - El interruptor **Tipo de espacio** en [Ajustes](https://fdittgen-png.github.io/deskilo/#/settings) (bajo **Gobernanza**) indica de qué clase es un espacio. Solo lo ven los propietarios.
 - Declarar un espacio de producción plantea **¿Declarar este espacio de producción?**: el banner desaparece y los documentos pierden su marca de agua. Las facturas ya emitidas conservan la marca de agua que tenían.
 - Declare producción solo cuando las facturas que salen del espacio se deban realmente.
+- **Decidir como segunda persona (lado de prueba)**: en un lado de prueba que nunca fue real, su propietario toma las decisiones que esperan a una segunda persona: una solicitud, una factura de proveedor, un pago, un crédito, un abono. La página dice quién decidiría en el lado real, y el historial indica que se decidió en solitario en el lado de prueba. Un espacio que fue real sigue pidiendo a su segunda persona, también después de pasarlo a prueba.
+- Una factura, un recordatorio o un pedido que usted envía por correo desde el lado de prueba le llega a usted, nunca al cliente ni al proveedor. Su asunto empieza por [Test], y la página lo dice antes de enviar. Una notificación del lado de prueba dice al principio que es una prueba.
+- Bajo el interruptor **Tipo de espacio**, el lado de prueba de un par dice qué contiene. **Mostrar aquí nombres inventados** sustituye en la pantalla los nombres, las direcciones y las fotos por otros inventados, solo en este lado; nada de lo guardado cambia.
 - Al invitar a alguien, puede elegir si también accede al espacio de producción: **Espacio de prueba** o **Espacio de producción**. En ambos casos se une al espacio de prueba.
 
 **Véase también:** [Un espacio tiene dos caras](#un-espacio-tiene-dos-caras)

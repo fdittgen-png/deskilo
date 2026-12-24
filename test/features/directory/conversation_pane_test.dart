@@ -32,6 +32,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/test_side.dart';
 
 const _other = 'https://other.example';
 const _wide = Size(1200, 900);
@@ -136,6 +137,7 @@ Future<ProviderContainer> _pump(
   required FakeMessengerRepository remote,
   Size size = _wide,
   FakeAuthRepository? auth,
+  FakeWorkspaceRepository? workspace,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -159,6 +161,7 @@ Future<ProviderContainer> _pump(
       overrides: [
         ...standardTestOverrides(
           auth: auth,
+          workspace: workspace,
           messenger: home,
           messengers: {_other: remote},
           personalDirectory: _Directory(),
@@ -254,6 +257,26 @@ void main() {
       ..inboxRows.add(
         _row(MessageContextKind.inquiryOut, 'c-inq', 'La Serre', unread: 1),
       );
+  });
+
+  testWidgets('a conversation inside a test side keeps the mark in the list and in the thread', (tester) async {
+    final mark = _key('env-pill-dev');
+    await _pump(
+      tester,
+      home: home,
+      remote: remote,
+      workspace: FakeWorkspaceRepository.withWorkspace()..setSide('dev'),
+    );
+    final row = _key('inbox-entry-c-ana');
+    expect(find.descendant(of: row, matching: mark), findsOneWidget);
+    await _tap(tester, row);
+    expect(find.descendant(of: _key('context-thread'), matching: mark), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a conversation of a live business carries no mark', (tester) async {
+    await _pump(tester, home: home, remote: remote, workspace: FakeWorkspaceRepository.withWorkspace());
+    expect(_key('env-pill-dev'), findsNothing);
   });
 
   test('the list and the narrowest thread are design sizes', () {

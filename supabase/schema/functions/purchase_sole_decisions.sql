@@ -10,6 +10,7 @@ AS $function$
            'id', e.id, 'what', e.payload ->> 'what', 'amount_cents', (e.payload ->> 'amount_cents')::bigint,
            'currency', e.payload ->> 'currency', 'at', e.decided_at,
            'who', (select public.account_display_name(m.user_id) from public.members m where m.id = e.actor_member_id))
+           || case when e.payload -> 'test_side' = 'true'::jsonb then '{"test_side": true}'::jsonb else '{}'::jsonb end
          order by e.decided_at desc, e.id), '[]'::jsonb)
     from public.events e
    where e.workspace_id = p_workspace_id and e.type = 'sole_decision'

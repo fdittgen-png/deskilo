@@ -7,6 +7,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
 import 'session_join_requests.dart' show SessionJoinMode;
+import 'session_leaders.dart';
 
 /// The state of one booking (1065, 1078). [unknown] answers a state this app does not know.
 enum SessionBookingState {
@@ -56,10 +57,15 @@ class BookableSession {
     this.level = '',
     this.appointment = false,
     this.join,
+    this.leaders = const [],
   });
 
   final String id;
   final String serviceName;
+
+  /// Who leads it in their order, by id: the names are read apart ([SessionBookingPort.teachers]). Empty from a server that
+  /// knows [practitionerId] alone.
+  final List<SessionLeader> leaders;
 
   /// How the session is joined where it or its service says so (the session's own way first); null follows the
   /// business. Read with the classes on request off too, where every class is booked whatever it says.
@@ -109,7 +115,12 @@ class BookableSession {
     level: level,
     appointment: appointment,
     join: join,
+    leaders: leaders,
   );
+
+  /// Who teaches it, by id: whom Classes finds it under. An organiser is not one.
+  List<String> get teacherIds =>
+      leaders.isEmpty ? [practitionerId] : [for (final l in leaders) if (l.teaches) l.practitionerId];
 }
 
 /// One booking of the person.

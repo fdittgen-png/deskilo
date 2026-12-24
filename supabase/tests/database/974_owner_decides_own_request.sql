@@ -35,8 +35,8 @@ begin
   insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
   select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'own-request-' || n || '@deskilo.test', '', now(), now(), now()
     from unnest(array[1, 2, 3]) n;
-  insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
-  select pg_temp.u(n), 'Own ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"moneyTab": true}'::jsonb from unnest(array[101, 102]) n;
+  insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags)
+  select pg_temp.u(n), 'Own ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'prod', '{"moneyTab": true}'::jsonb from unnest(array[101, 102]) n;
   -- business 101: the owner (1) and two admins (2, 3); business 102: the owner alone
   insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
   values (pg_temp.u(1011), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),

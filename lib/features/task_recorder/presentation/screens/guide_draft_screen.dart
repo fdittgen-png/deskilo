@@ -110,35 +110,16 @@ class _GuideDraftScreenState extends ConsumerState<GuideDraftScreen> {
   void _start({GuideStep? at}) {
     final l10n = context.l10n;
     final decoded = decodeGuideText(encodeGuideText(_guide));
-    final messenger = ScaffoldMessenger.of(context);
     if (!decoded.runnable) {
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            l10n.guideStartNotRunnable,
-          ),
-        ),
-      );
+      AppSnack.error(context, l10n.guideStartNotRunnable);
       return;
     }
     if (_steps.any((step) => guideStepRoute(_steps, step) == null)) {
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            l10n.guideHostDestinationMissing,
-          ),
-        ),
-      );
+      AppSnack.error(context, l10n.guideHostDestinationMissing);
       return;
     }
     if (!ref.read(guideSessionProvider.notifier).start(decoded.guide!)) {
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            l10n.guideStartRefused,
-          ),
-        ),
-      );
+      AppSnack.error(context, l10n.guideStartRefused);
       return;
     }
     final router = GoRouter.maybeOf(context);

@@ -327,4 +327,7 @@ class PostingParty {
   final String kind;
   final String number;
   final String name;
+
+  /// Whether this is the supplier of a bill, not a member.
+  bool get isSupplier => kind == 'supplier';
 }

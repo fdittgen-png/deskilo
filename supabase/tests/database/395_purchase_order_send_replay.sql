@@ -12,7 +12,7 @@ select ('00000000-0000-4000-8000-0000037740'||suffix)::uuid,'00000000-0000-0000-
  'authenticated','authenticated',suffix||'@replay.test','',now(),now(),now()
   from unnest(array['a1']) suffix;
 insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,feature_flags) values
- ('00000000-0000-4000-8000-0000037740b1','Replay','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000037740a1','dev',
+ ('00000000-0000-4000-8000-0000037740b1','Replay','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000037740a1','prod',
   '{"moneyTab":true,"services":true,"purchases":true,"purchaseOrders":true}');
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin,status) values
  ('00000000-0000-4000-8000-0000037740c1','00000000-0000-4000-8000-0000037740b1','00000000-0000-4000-8000-0000037740a1',true,true,'active');
@@ -51,9 +51,9 @@ select set_config('t.o2', pg_temp.new_order()::text, true);
 select set_config('t.o3', pg_temp.new_order()::text, true);
 
 select is(pg_temp.begin_send(current_setting('t.o1')::jsonb, 'e1') - array['id', 'order_id', 'recipient', 'provider_id', 'reason', 'created_at', 'finished_at'],
-  '{"state": "pending", "opened": true, "sendable": true}'::jsonb, 'the opening call may send');
+  '{"state": "pending", "opened": true, "sendable": true, "recipient_replaced": false}'::jsonb, 'the opening call may send');
 select is(pg_temp.begin_send(current_setting('t.o1')::jsonb, 'e1') - array['id', 'order_id', 'recipient', 'provider_id', 'reason', 'created_at', 'finished_at'],
-  '{"state": "pending", "opened": false, "sendable": true}'::jsonb, 'a young pending replay may send, under the same key');
+  '{"state": "pending", "opened": false, "sendable": true, "recipient_replaced": false}'::jsonb, 'a young pending replay may send, under the same key');
 
 -- ── a pending attempt past the bound: a crash left no outcome ─────────
 select pg_temp.begin_send(current_setting('t.o2')::jsonb, 'e2');

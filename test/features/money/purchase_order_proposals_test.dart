@@ -4,6 +4,7 @@
 // shown, never applied; the currency is the article's, else the supplier's, else the business's.
 import 'package:deskilo/features/money/domain/purchase_order_proposals.dart';
 import 'package:deskilo/features/money/domain/supplier_item_terms.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:flutter_test/flutter_test.dart';
 
 const _empty = (description: '', unit: '', quantity: null, priceCents: null, priceIsProposed: false);
@@ -18,7 +19,60 @@ const _terms = SupplierItemTerms(
 );
 const _none = (email: null, contactName: null, leadDays: null, orderCurrency: null);
 
+const _standard = VatRate(id: 'r-20', label: 'Standard', percent: 20, isDefault: true);
+const _reduced = VatRate(id: 'r-55', label: 'Reduced', percent: 5.5);
+const _books = VatRate(id: 'r-books', label: 'Books', percent: 5.5);
+
 void main() {
+  group('the VAT of a line', () {
+    double? rate(String supplier, {String? item, String? group, double? billed, List<VatRate> rates = const [_standard, _reduced]}) => proposeVatRate(
+      rates: rates,
+      place: SupplierPlace.of(supplier: supplier, business: 'FR'),
+      groupRateId: group,
+      itemRateId: item,
+      lastBillPercent: billed,
+    )?.percent;
+
+    test('beer is 20 %, coffee 5.5 %, and a supplier abroad gets nothing', () {
+      expect(rate('FR', item: 'r-20'), 20);
+      expect(rate('fr', item: 'r-55'), 5.5);
+      expect(rate('BE', item: 'r-20', group: 'r-55', billed: 20), isNull);
+    });
+
+    test('the purchase rate of the group comes first, an item without a rate of its own is under the default', () {
+      expect(rate('FR', item: 'r-20', group: 'r-55'), 5.5);
+      expect(rate('FR', item: ''), 20);
+    });
+
+    test('a supplier without a country gets the rate of the group or of its last bill, never the item\'s own', () {
+      expect(rate('', item: 'r-20'), isNull);
+      expect(rate('', item: 'r-20', group: 'r-20'), 20);
+      expect(rate('', item: 'r-20', billed: 5.5), 5.5);
+    });
+
+    test('a billed percent that two rates share, or that no active rate has, proposes nothing', () {
+      expect(rate('', billed: 5.5, rates: const [_reduced, _books]), isNull);
+      expect(rate('', billed: 19), isNull);
+      expect(rate('', billed: 20, rates: const [VatRate(id: 'r-20', label: 'Old', percent: 20, active: false)]), isNull);
+    });
+  });
+
+  group('what is new against the article', () {
+    bool differs(SupplierItemTerms? terms, {int price = 450, String unit = 'box', String currency = 'EUR'}) =>
+        differsFromArticle(terms: terms, articleUnit: terms?.purchaseUnit, priceCents: price, unit: unit, orderCurrency: currency);
+
+    test('no article, another price or another unit is new; the same is not', () {
+      expect(differs(null), isTrue);
+      expect(differs(_terms, price: 460), isTrue);
+      expect(differs(_terms, unit: 'piece'), isTrue);
+      expect(differs(_terms), isFalse);
+    });
+
+    test('an article priced in another currency is left alone', () {
+      expect(differs(_terms, price: 1, currency: 'CHF'), isFalse);
+    });
+  });
+
   group('a line', () {
     test('an empty entry starts from the article: description, unit, quantity raised to the minimum and the multiple, price', () {
       final p = proposeLine(entry: _empty, terms: _terms, orderCurrency: 'EUR');

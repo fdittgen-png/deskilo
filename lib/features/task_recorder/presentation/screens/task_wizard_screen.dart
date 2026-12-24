@@ -28,6 +28,7 @@ import '../../../../core/files/file_picker.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/row_menu.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
@@ -148,25 +149,12 @@ class TaskWizardScreen extends ConsumerWidget {
 void _start(BuildContext context, WidgetRef ref, TaskGuide guide) {
   final l10n = context.l10n;
   final decoded = decodeGuideText(encodeGuideText(guide));
-  final messenger = ScaffoldMessenger.of(context);
   if (!decoded.runnable) {
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(
-          l10n.guideStartNotRunnable,
-        ),
-      ),
-    );
+    AppSnack.error(context, l10n.guideStartNotRunnable);
     return;
   }
   if (!ref.read(guideSessionProvider.notifier).start(decoded.guide!)) {
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(
-          l10n.guideStartRefused,
-        ),
-      ),
-    );
+    AppSnack.error(context, l10n.guideStartRefused);
     return;
   }
   // Back to the app, where the guide is followed.

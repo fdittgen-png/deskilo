@@ -32,6 +32,7 @@ import '../invoice_actions.dart' show requireWorkspaceTaxReference;
 import '../invoice_documents.dart';
 import '../invoice_journey.dart' show invoiceRemainingCents;
 import '../mail_refusal_text.dart';
+import '../widgets/test_side_mail_note.dart';
 
 /// What the server never recorded about a line's e-mail in this sitting.
 enum QueueMailNote {
@@ -280,6 +281,7 @@ Future<bool> _confirmQueueMail(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const TestSideMailNote.several(),
                 for (final m in mails)
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpacing.xs),

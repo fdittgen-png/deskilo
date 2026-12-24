@@ -45,6 +45,9 @@ begin
       'offset_rule', case when p_ob.creditor_kind = 'member'
         then public.may_decide_own(p_ob.workspace_id, v_permission, v_me, v_amount, p_ob.currency, 'issueInvoices') end)
     || case when v_rule is null then public.decision_waits_for(p_ob.workspace_id, v_permission, v_me)
-            else '{"who": [], "more": 0}'::jsonb end;
+            else '{"who": [], "more": 0}'::jsonb end
+    || case when v_rule = 'test_side'
+            then jsonb_build_object('live', public.decision_waits_for(p_ob.workspace_id, v_permission, v_me))
+            else '{}'::jsonb end;
 end;
 $function$

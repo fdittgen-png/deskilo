@@ -21,6 +21,7 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_overview_layout.dart';
 import '../../domain/bi_query.dart';
@@ -173,7 +174,7 @@ class _OverviewLayoutEditorState extends ConsumerState<OverviewLayoutEditor> {
   /// The layout as a private report of its own; the overview is unchanged.
   Future<void> _saveAsReport() async {
     final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
+    final page = AppSnack.pageOf(context);
     final name = l10n.biReportCopyName(l10n.overviewTitle);
     try {
       await ref
@@ -190,9 +191,7 @@ class _OverviewLayoutEditorState extends ConsumerState<OverviewLayoutEditor> {
               ),
             ),
           );
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.overviewCopiedAsReport(name))),
-      );
+      if (page.mounted) AppSnack.success(page, l10n.overviewCopiedAsReport(name));
     } on BiViewRefused catch (e, st) {
       TraceLogger.instance.warn(
         'bi',
@@ -200,9 +199,7 @@ class _OverviewLayoutEditorState extends ConsumerState<OverviewLayoutEditor> {
         error: e,
         stackTrace: st,
       );
-      messenger.showSnackBar(
-        SnackBar(content: Text(biViewFailureText(l10n, e.failure))),
-      );
+      if (page.mounted) AppSnack.error(page, biViewFailureText(l10n, e.failure));
     }
   }
 

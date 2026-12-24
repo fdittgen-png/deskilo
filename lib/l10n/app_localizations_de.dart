@@ -10528,11 +10528,30 @@ class AppLocalizationsDe extends AppLocalizations {
       'Es kann noch keine Leistung gebucht werden.';
 
   @override
+  String closedPageFunctionOff(String function) {
+    return 'Die Funktion „$function“ ist ausgeschaltet.';
+  }
+
+  @override
+  String closedPageFunctionOffAskOwner(String function) {
+    return 'Die Funktion „$function“ ist ausgeschaltet. Fragen Sie den Inhaber.';
+  }
+
+  @override
+  String closedPageFunctionOffIn(String function, String business) {
+    return 'Die Funktion „$function“ ist in $business ausgeschaltet.';
+  }
+
+  @override
+  String closedPageFunctionOffInAskOwner(String function, String business) {
+    return 'Die Funktion „$function“ ist in $business ausgeschaltet. Fragen Sie den Inhaber.';
+  }
+
+  @override
   String get closedPageNotOpen => 'Diese Seite ist für Sie nicht geöffnet.';
 
   @override
-  String get closedPageSwitchedOff =>
-      'Diese Funktion ist in diesem Betrieb ausgeschaltet.';
+  String get closedPageSwitchOn => 'Einschalten';
 
   @override
   String closureDayImportedFrom(
@@ -12783,8 +12802,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get datevProfileNone => 'Nummern eintippen';
 
   @override
-  String get datevProfileNotKept =>
-      'Die Nummern wurden für diesen Export verwendet, aber nicht festgehalten.';
+  String datevProfileNotKept(String why) {
+    return 'Die Nummern wurden für diesen Export verwendet, aber nicht festgehalten. $why';
+  }
 
   @override
   String get datevVoucherLinks =>
@@ -12946,6 +12966,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get demoEntryFailed =>
       'Die Demo konnte nicht geöffnet werden. Ihr Bereich ist unverändert.';
+
+  @override
+  String get demoEntryNoStorage =>
+      'Die Demo konnte nicht geöffnet werden: Dieser Browser erlaubt der Seite nicht, sich zu merken, dass die Demo offen ist. Erlauben Sie Websitedaten für diese Seite und versuchen Sie es erneut. Ihr Bereich ist unverändert.';
 
   @override
   String get demoEntryPreparing => 'Die Demo wird geöffnet …';
@@ -17687,6 +17711,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String exportDenmarkRegisteredSystem(String systems) {
     return 'Dänemark: Das Gesetz verlangt ein registriertes digitales Buchführungssystem, und DesKilo ist keines. Übermitteln Sie Ihre Rechnungen an ein registriertes System ($systems) oder geben Sie Ihrer Buchhaltung dessen SAF-T-DK-Standardexport. Keine Datei hier erfüllt diese Pflicht allein.';
   }
+
+  @override
+  String get exportFixAgain => 'Angaben erneut eingeben';
+
+  @override
+  String exportFixClosed(String why) {
+    return '$why Die Seite, auf der dies eingegeben wird, ist für Sie geschlossen: Ihre Funktion ist ausgeschaltet, oder sie verlangt ein Recht, das Sie nicht haben.';
+  }
+
+  @override
+  String get exportFixCustomers => 'Rechnungskunden öffnen';
+
+  @override
+  String exportFixNone(String why, String url, String email) {
+    return '$why Keine Eingabe in der App ändert das. Melden Sie es unter $url oder schreiben Sie an $email.';
+  }
+
+  @override
+  String get exportFixPaymentMethods => 'Zahlungshinweise öffnen';
+
+  @override
+  String get exportFixPurchases => 'Einkäufe öffnen';
+
+  @override
+  String get exportFixSuppliers => 'Lieferanten öffnen';
 
   @override
   String exportImportedVia(String products, int count, String format) {
@@ -39015,6 +39064,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseOrderAddLine => 'Position hinzufügen';
 
   @override
+  String get purchaseOrderAlreadyHere => 'Schon da';
+
+  @override
   String get purchaseOrderBadEmail =>
       'Eine E-Mail-Adresse, oder leer lassen zum Drucken';
 
@@ -39080,7 +39132,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseOrderFreeText => 'Freier Text';
 
   @override
+  String get purchaseOrderHereNotSent =>
+      'Die Bestellung ist gespeichert, aber nicht als gesendet markiert. Markieren Sie sie hier als gesendet und erfassen Sie dann die Lieferung.';
+
+  @override
   String get purchaseOrderItem => 'Katalogartikel';
+
+  @override
+  String purchaseOrderLastPaid(String amount, String date) {
+    return 'Zuletzt bezahlt: $amount am $date';
+  }
 
   @override
   String purchaseOrderLine(String n) {
@@ -39242,6 +39303,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get purchaseOrderRefused =>
       'Die Bestellung wurde nicht geändert. Prüfen Sie die Angaben und versuchen Sie es erneut.';
+
+  @override
+  String get purchaseOrderRemember => 'Für diesen Lieferanten merken';
+
+  @override
+  String purchaseOrderRememberFailed(String items) {
+    return 'Die Bestellung ist gesendet. Der Preis dieser Artikel konnte für den Lieferanten nicht gemerkt werden: $items. Tragen Sie ihn beim Lieferantenartikel ein.';
+  }
 
   @override
   String get purchaseOrderRemoveLine => 'Position entfernen';
@@ -46917,6 +46986,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionLeadersLead => 'Leitet den Kurs';
+
+  @override
+  String sessionLeadersMore(int more) {
+    return '+$more';
+  }
 
   @override
   String sessionLeadersMoveDown(String name) {
@@ -59513,6 +59587,70 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String testSideAction(String action) {
+    return '$action als zweite Person (Testseite)';
+  }
+
+  @override
+  String get testSideDecide => 'Als zweite Person entscheiden (Testseite)';
+
+  @override
+  String get testSideDecidedAlone => 'allein entschieden auf der Testseite';
+
+  @override
+  String testSideEventSoleDecision(String actor, String what, String amount) {
+    return '$actor hat auf der Testseite allein entschieden: $what · $amount';
+  }
+
+  @override
+  String testSideEventSoleDecisionPlain(String actor, String what) {
+    return '$actor hat auf der Testseite allein entschieden: $what';
+  }
+
+  @override
+  String get testSideHistoryTitle => 'Allein entschieden';
+
+  @override
+  String get testSideHoldsNobodyElse =>
+      'Keine Kunden, keine Lieferanten und niemand ohne Konto';
+
+  @override
+  String get testSideHoldsPeople =>
+      'Dieselben Personen mit einem Konto, unter ihrem echten Namen';
+
+  @override
+  String get testSideHoldsSetup =>
+      'Die Einrichtung vom Tag, an dem diese Seite angelegt wurde, mit den Zahlungsangaben auf den Rechnungen';
+
+  @override
+  String get testSideHoldsTitle => 'Was die Testseite enthält';
+
+  @override
+  String get testSideInventedNames => 'Hier erfundene Namen zeigen';
+
+  @override
+  String get testSideInventedNamesFailed =>
+      'Die Namen konnten nicht umgestellt werden. Versuchen Sie es erneut.';
+
+  @override
+  String get testSideInventedNamesHint =>
+      'Drehmodus der Testseite: Namen, Adressen und Fotos auf dem Bildschirm sind erfunden. Gespeichert wird nichts anderes.';
+
+  @override
+  String testSideLiveDecides(String who) {
+    return 'Auf der Live-Seite entscheidet eine andere Person: $who';
+  }
+
+  @override
+  String testSideMailToYou(String name) {
+    return 'Testseite: Das geht an Sie, nicht an $name.';
+  }
+
+  @override
+  String get testSideMailsToYou =>
+      'Testseite: Diese E-Mails gehen an Sie, nicht an die Kunden.';
+
+  @override
   String get themeDark => 'Dunkel';
 
   @override
@@ -64553,6 +64691,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get withdrawalsTitle => 'Widerrufsmitteilungen';
+
+  @override
+  String get withoutAccountInvite => 'Einladen';
+
+  @override
+  String withoutAccountLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Personen haben kein Konto und bekommen hier keine Nachrichten.',
+      one: '1 Person hat kein Konto und bekommt hier keine Nachrichten.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withoutAccountMail => 'E-Mail schreiben';
+
+  @override
+  String get withoutAccountNoAddress =>
+      'Für keine dieser Personen ist eine E-Mail-Adresse hinterlegt.';
 
   @override
   String get wizardBack => 'Zurück';
