@@ -28,7 +28,7 @@ Run `bash ~/.claude/lead-tools/wait_event.sh` as a background command. When it e
 | Item merged | `wt_reap.sh`; keep the worktrees `4439-pay`, `main`, `train-wt`, `renum-wt` |
 | Disk under 14 GB | `disk_clean.sh`, no new worktrees, tell Coordinator1 |
 
-Once a day: `bash ~/.claude/lead-tools/git_tidy.sh`, the only packing git gets.
+At the start and in the middle of the day: `bash ~/.claude/lead-tools/git_tidy.sh`, the only packing git gets.
 
 ## Changing the machinery
 - Only what Coordinator1 hands over, or a fault fix that is reported afterwards. Dry run first.
