@@ -16257,6 +16257,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get erasurePreviewTitle => 'Cosa fa qui la cancellazione';
 
   @override
+  String get erasureStoreAbsences => 'Le sue assenze e richieste di assenza';
+
+  @override
   String get erasureStoreAccounts =>
       'Fatture e registro — prova contabile, conservata per il periodo di legge; i documenti emessi non vengono riscritti';
 
@@ -16514,6 +16517,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String eventLineRepeated(String line, int count) {
     return '$line ×$count';
+  }
+
+  @override
+  String eventMemberAbsenceLine(String person) {
+    return '$person sarà assente';
   }
 
   @override
@@ -16943,6 +16951,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventTypeMatrixChange => 'Modifica della matrice dei permessi';
+
+  @override
+  String get eventTypeMemberAbsence => 'Assenza di un membro';
 
   @override
   String get eventTypeMemberJoin => 'Nuovo membro';
@@ -18874,6 +18885,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureMeetingRoomsTitle => 'Sale riunioni';
+
+  @override
+  String get featureMemberAbsencesDesc =>
+      'Una persona chiede del tempo libero o segnala un’assenza urgente. Decidono le persone indicate nella regola di convalida. I corsi e gli appuntamenti mostrano chi è assente, e nessun altro sa perché.';
+
+  @override
+  String get featureMemberAbsencesTitle => 'Assenze';
 
   @override
   String get featureMemberAccountMenuDesc =>
@@ -41103,6 +41121,53 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refTypeCreditNote => 'Nota di credito';
+
+  @override
+  String get refusalAbsenceAsked =>
+      'Sono già stati chiesti altri giorni. Aspetti prima la risposta.';
+
+  @override
+  String get refusalAbsenceAway =>
+      'Questa persona è assente in quel momento. Scelga un altro orario o un’altra persona.';
+
+  @override
+  String get refusalAbsenceBegun =>
+      'Questa assenza è iniziata. La concluda segnalando il rientro.';
+
+  @override
+  String get refusalAbsenceClassAssigned =>
+      'Nel frattempo è stato assegnato un corso a questa persona. Guardi i corsi interessati, poi decida di nuovo.';
+
+  @override
+  String get refusalAbsenceEarlier => 'Scelga un giorno successivo.';
+
+  @override
+  String get refusalAbsenceNoHours =>
+      'Quel giorno non ci sono ore di lavoro, quindi non c’è mezza giornata. Chieda la giornata intera.';
+
+  @override
+  String get refusalAbsenceNotBegun =>
+      'Questa assenza non è iniziata. La ritiri invece.';
+
+  @override
+  String get refusalAbsenceNotSaved => 'L’assenza non è stata salvata.';
+
+  @override
+  String get refusalAbsenceOver => 'Questa assenza è già finita.';
+
+  @override
+  String get refusalAbsencePast => 'Questo periodo è già passato.';
+
+  @override
+  String get refusalAbsenceSettled =>
+      'Questa assenza non si può più modificare così.';
+
+  @override
+  String get refusalAbsenceShape =>
+      'Scelga un motivo e i giorni, dal primo all’ultimo.';
+
+  @override
+  String get refusalAbsenceUnknown => 'Questa assenza non esiste.';
 
   @override
   String get refusalAccountingClosed =>

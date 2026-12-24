@@ -9243,6 +9243,7 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureStoreAbsences": "Vos absences et demandes d’absence",
   "erasureStoreAccounts": "Factures et grand livre — pièces comptables, conservées pendant la durée légale ; les documents émis ne sont pas réécrits",
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
@@ -9411,6 +9412,7 @@
   },
   "eventLineForSubject": "{line} pour {name}",
   "eventLineRepeated": "{line} ×{count}",
+  "eventMemberAbsenceLine": "Absence de {person}",
   "eventMemberRolesLeft": "{actor} est parti : {roles}. Ils restent sans cette personne.",
   "eventOpenSource": "Ouvrir le document d'achat",
   "eventOutcomeApplied": "Fait",
@@ -9611,6 +9613,7 @@
   "@eventTypeMatrixChange": {
     "description": "#982 validation domains: eventTypeMatrixChange"
   },
+  "eventTypeMemberAbsence": "Absence d’un membre",
   "eventTypeMemberJoin": "Nouveau membre",
   "eventTypeMemberRolesLeft": "Rôles laissés sans leur personne",
   "eventTypeMemberStatusChange": "Changement d'adhésion",
@@ -10582,6 +10585,8 @@
   "@featureMeetingRoomsTitle": {
     "description": "#2631 meeting rooms: featureMeetingRoomsTitle"
   },
+  "featureMemberAbsencesDesc": "Une personne demande du temps libre ou signale une absence urgente. Les personnes désignées par la règle de validation décident. Les cours et les rendez-vous montrent qui est absent, et personne d’autre n’apprend pourquoi.",
+  "featureMemberAbsencesTitle": "Absences du personnel",
   "featureMemberAccountMenuDesc": "Un membre qui n'administre rien rencontre Mon compte au lieu de Réglages — le même écran, qui ne lui montre déjà que son compte, son adhésion et ses préférences, sous le nom qui le dit. Toute personne dont le rôle accorde une administration garde Réglages et tout ce qu'il ouvre. Ceci renomme une entrée ; cela n'accorde et ne retire rien.",
   "@featureMemberAccountMenuDesc": {
     "description": "#1598 member account menu: featureMemberAccountMenuDesc"
@@ -22401,6 +22406,19 @@
   "refStatusPaid": "Payée",
   "refStatusRefunded": "Remboursée",
   "refTypeCreditNote": "Avoir",
+  "refusalAbsenceAsked": "D’autres jours sont déjà demandés. Attendez d’abord la réponse.",
+  "refusalAbsenceAway": "Cette personne est absente à ce moment. Choisissez une autre heure ou une autre personne.",
+  "refusalAbsenceBegun": "Cette absence a commencé. Terminez-la en signalant le retour.",
+  "refusalAbsenceClassAssigned": "Un cours a été confié à cette personne entre-temps. Regardez les cours concernés, puis décidez à nouveau.",
+  "refusalAbsenceEarlier": "Choisissez un jour plus tard.",
+  "refusalAbsenceNoHours": "Il n’y a pas d’heures de travail ce jour-là, donc pas de demi-journée. Demandez la journée entière.",
+  "refusalAbsenceNotBegun": "Cette absence n’a pas commencé. Retirez-la plutôt.",
+  "refusalAbsenceNotSaved": "L’absence n’a pas été enregistrée.",
+  "refusalAbsenceOver": "Cette absence est déjà terminée.",
+  "refusalAbsencePast": "Cette période est déjà passée.",
+  "refusalAbsenceSettled": "Cette absence ne peut plus être modifiée ainsi.",
+  "refusalAbsenceShape": "Choisissez un motif et les jours, du premier au dernier.",
+  "refusalAbsenceUnknown": "Cette absence n’existe pas.",
   "refusalAccountingClosed": "Cette connexion n'accepte plus cela : elle a été révoquée, ou elle a déjà envoyé des pièces. Révoquez-la et connectez-vous de nouveau. Rien n'a été enregistré.",
   "refusalAccountingExportProfile": "Ce profil d’export ne peut pas être utilisé : choisissez-en un que l’entreprise conserve, ou demandez au propriétaire de le rétablir.",
   "@refusalAccountingExportProfile": {

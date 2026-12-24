@@ -24816,6 +24816,12 @@ abstract class AppLocalizations {
   /// **'What erasing does here'**
   String get erasurePreviewTitle;
 
+  /// an erasure preview: the absences of the person, which go
+  ///
+  /// In en, this message translates to:
+  /// **'Your absences and requests for time away'**
+  String get erasureStoreAbsences;
+
   /// #1915 rights requests: erasureStoreAccounts
   ///
   /// In en, this message translates to:
@@ -25152,6 +25158,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{line} ×{count}'**
   String eventLineRepeated(String line, int count);
+
+  /// events feed: who asks to be away; the time stands beside it, never the reason
+  ///
+  /// In en, this message translates to:
+  /// **'{person} will be away'**
+  String eventMemberAbsenceLine(String person);
 
   /// #3855/#4690 the events feed
   ///
@@ -25722,6 +25734,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Permission matrix change'**
   String get eventTypeMatrixChange;
+
+  /// validation domain: a member asks to be away
+  ///
+  /// In en, this message translates to:
+  /// **'Absence of a member'**
+  String get eventTypeMemberAbsence;
 
   /// Shown as a text in event labels (events).
   ///
@@ -29148,6 +29166,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Meeting rooms'**
   String get featureMeetingRoomsTitle;
+
+  /// what the feature switch memberAbsences does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'A person asks for time off or reports an urgent absence. The people named in the validation rule decide. Classes and appointments show who is away, and nobody else learns why.'**
+  String get featureMemberAbsencesDesc;
+
+  /// the name of the feature switch memberAbsences
+  ///
+  /// In en, this message translates to:
+  /// **'Absences'**
+  String get featureMemberAbsencesTitle;
 
   /// #1598 member account menu: featureMemberAccountMenuDesc
   ///
@@ -63568,6 +63598,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Credit note'**
   String get refTypeCreditNote;
+
+  /// an absence refused: Asked
+  ///
+  /// In en, this message translates to:
+  /// **'More days are already asked for. Wait for the answer first.'**
+  String get refusalAbsenceAsked;
+
+  /// an absence refused: Away
+  ///
+  /// In en, this message translates to:
+  /// **'This person is away then. Choose another time or another person.'**
+  String get refusalAbsenceAway;
+
+  /// an absence refused: Begun
+  ///
+  /// In en, this message translates to:
+  /// **'This absence has begun. End it by returning.'**
+  String get refusalAbsenceBegun;
+
+  /// an absence refused: ClassAssigned
+  ///
+  /// In en, this message translates to:
+  /// **'A class was given to this person in the meantime. Look at the classes concerned, then decide again.'**
+  String get refusalAbsenceClassAssigned;
+
+  /// an absence refused: Earlier
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a later day.'**
+  String get refusalAbsenceEarlier;
+
+  /// an absence refused: NoHours
+  ///
+  /// In en, this message translates to:
+  /// **'There are no working hours that day, so it has no half. Ask for the whole day.'**
+  String get refusalAbsenceNoHours;
+
+  /// an absence refused: NotBegun
+  ///
+  /// In en, this message translates to:
+  /// **'This absence has not begun. Withdraw it instead.'**
+  String get refusalAbsenceNotBegun;
+
+  /// an absence refused for a reason this build does not know
+  ///
+  /// In en, this message translates to:
+  /// **'The absence was not saved.'**
+  String get refusalAbsenceNotSaved;
+
+  /// an absence refused: Over
+  ///
+  /// In en, this message translates to:
+  /// **'This absence is already over.'**
+  String get refusalAbsenceOver;
+
+  /// an absence refused: Past
+  ///
+  /// In en, this message translates to:
+  /// **'This time is already over.'**
+  String get refusalAbsencePast;
+
+  /// an absence refused: Settled
+  ///
+  /// In en, this message translates to:
+  /// **'This absence can no longer be changed that way.'**
+  String get refusalAbsenceSettled;
+
+  /// an absence refused: Shape
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason and the days, from the first to the last.'**
+  String get refusalAbsenceShape;
+
+  /// an absence refused: Unknown
+  ///
+  /// In en, this message translates to:
+  /// **'There is no such absence.'**
+  String get refusalAbsenceUnknown;
 
   /// #2370 Refusal (DKA02): the accounting connection was revoked, or it already delivered and its token cannot change.
   ///

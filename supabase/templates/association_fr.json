@@ -156,6 +156,7 @@
         "managedProfiles": false,
         "mcpAccess": false,
         "meetingRooms": false,
+        "memberAbsences": false,
         "memberAccountMenu": false,
         "memberDataExport": true,
         "memberEnvironments": false,

@@ -9243,6 +9243,7 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureStoreAbsences": "Ihre Abwesenheiten und Anträge auf freie Zeit",
   "erasureStoreAccounts": "Rechnungen und Buchungen — Buchhaltungsbelege, für die gesetzliche Frist aufbewahrt; ausgestellte Dokumente werden nicht geändert",
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
@@ -9411,6 +9412,7 @@
   },
   "eventLineForSubject": "{line} für {name}",
   "eventLineRepeated": "{line} ×{count}",
+  "eventMemberAbsenceLine": "{person} ist nicht da",
   "eventMemberRolesLeft": "{actor} ist gegangen: {roles}. Diese bleiben ohne die Person.",
   "eventOpenSource": "Einkaufsbeleg öffnen",
   "eventOutcomeApplied": "Erledigt",
@@ -9611,6 +9613,7 @@
   "@eventTypeMatrixChange": {
     "description": "#982 validation domains: eventTypeMatrixChange"
   },
+  "eventTypeMemberAbsence": "Abwesenheit eines Mitglieds",
   "eventTypeMemberJoin": "Neues Mitglied",
   "eventTypeMemberRolesLeft": "Rollen ohne ihre Person",
   "eventTypeMemberStatusChange": "Mitgliedschaftsänderung",
@@ -10582,6 +10585,8 @@
   "@featureMeetingRoomsTitle": {
     "description": "#2631 meeting rooms: featureMeetingRoomsTitle"
   },
+  "featureMemberAbsencesDesc": "Eine Person bittet um freie Zeit oder meldet eine dringende Abwesenheit. Wer in der Prüfregel genannt ist, entscheidet. Kurse und Termine zeigen, wer nicht da ist, und sonst erfährt niemand den Grund.",
+  "featureMemberAbsencesTitle": "Abwesenheiten",
   "featureMemberAccountMenuDesc": "Ein Mitglied, das nichts verwaltet, findet Mein Konto statt Einstellungen — denselben Bildschirm, der ihm ohnehin nur sein Konto, seine Mitgliedschaft und seine Einstellungen zeigt, unter dem Namen, der das sagt. Wer durch seine Rolle etwas verwalten darf, behält Einstellungen und alles, was sich darin öffnet. Dies benennt einen Eintrag um; es gewährt und entzieht nichts.",
   "@featureMemberAccountMenuDesc": {
     "description": "#1598 member account menu: featureMemberAccountMenuDesc"
@@ -22401,6 +22406,19 @@
   "refStatusPaid": "Bezahlt",
   "refStatusRefunded": "Erstattet",
   "refTypeCreditNote": "Gutschrift",
+  "refusalAbsenceAsked": "Es sind schon weitere Tage angefragt. Warten Sie zuerst die Antwort ab.",
+  "refusalAbsenceAway": "Diese Person ist dann nicht da. Wählen Sie eine andere Zeit oder eine andere Person.",
+  "refusalAbsenceBegun": "Diese Abwesenheit hat begonnen. Beenden Sie sie mit der Rückkehr.",
+  "refusalAbsenceClassAssigned": "Dieser Person wurde inzwischen ein Kurs zugeteilt. Sehen Sie sich die betroffenen Kurse an und entscheiden Sie dann erneut.",
+  "refusalAbsenceEarlier": "Wählen Sie einen späteren Tag.",
+  "refusalAbsenceNoHours": "An diesem Tag gibt es keine Arbeitszeit, also auch keinen halben Tag. Bitten Sie um den ganzen Tag.",
+  "refusalAbsenceNotBegun": "Diese Abwesenheit hat noch nicht begonnen. Ziehen Sie sie stattdessen zurück.",
+  "refusalAbsenceNotSaved": "Die Abwesenheit wurde nicht gespeichert.",
+  "refusalAbsenceOver": "Diese Abwesenheit ist schon vorbei.",
+  "refusalAbsencePast": "Diese Zeit ist schon vorbei.",
+  "refusalAbsenceSettled": "Diese Abwesenheit lässt sich so nicht mehr ändern.",
+  "refusalAbsenceShape": "Wählen Sie einen Grund und die Tage, vom ersten bis zum letzten.",
+  "refusalAbsenceUnknown": "Diese Abwesenheit gibt es nicht.",
   "refusalAccountingClosed": "Diese Verbindung lässt das nicht mehr zu: Sie wurde widerrufen oder hat bereits übermittelt. Widerrufen Sie sie und verbinden Sie neu. Nichts wurde gespeichert.",
   "refusalAccountingExportProfile": "Dieses Exportprofil kann nicht verwendet werden: Wählen Sie eines, das das Unternehmen führt, oder bitten Sie den Inhaber, es wieder zu aktivieren.",
   "@refusalAccountingExportProfile": {

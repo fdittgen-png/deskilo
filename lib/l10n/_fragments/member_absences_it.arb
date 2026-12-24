@@ -1,0 +1,21 @@
+{
+  "@@locale": "it",
+  "featureMemberAbsencesTitle": "Assenze",
+  "featureMemberAbsencesDesc": "Una persona chiede del tempo libero o segnala un’assenza urgente. Decidono le persone indicate nella regola di convalida. I corsi e gli appuntamenti mostrano chi è assente, e nessun altro sa perché.",
+  "eventTypeMemberAbsence": "Assenza di un membro",
+  "eventMemberAbsenceLine": "{person} sarà assente",
+  "refusalAbsenceAway": "Questa persona è assente in quel momento. Scelga un altro orario o un’altra persona.",
+  "refusalAbsenceClassAssigned": "Nel frattempo è stato assegnato un corso a questa persona. Guardi i corsi interessati, poi decida di nuovo.",
+  "refusalAbsenceUnknown": "Questa assenza non esiste.",
+  "refusalAbsencePast": "Questo periodo è già passato.",
+  "refusalAbsenceNoHours": "Quel giorno non ci sono ore di lavoro, quindi non c’è mezza giornata. Chieda la giornata intera.",
+  "refusalAbsenceAsked": "Sono già stati chiesti altri giorni. Aspetti prima la risposta.",
+  "refusalAbsenceBegun": "Questa assenza è iniziata. La concluda segnalando il rientro.",
+  "refusalAbsenceNotBegun": "Questa assenza non è iniziata. La ritiri invece.",
+  "refusalAbsenceOver": "Questa assenza è già finita.",
+  "refusalAbsenceEarlier": "Scelga un giorno successivo.",
+  "refusalAbsenceSettled": "Questa assenza non si può più modificare così.",
+  "refusalAbsenceShape": "Scelga un motivo e i giorni, dal primo all’ultimo.",
+  "refusalAbsenceNotSaved": "L’assenza non è stata salvata.",
+  "erasureStoreAbsences": "Le sue assenze e richieste di assenza"
+}

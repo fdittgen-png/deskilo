@@ -25,6 +25,8 @@ begin
           where v.member_id = v_me.id and v.held_until is null
             and not exists (select 1 from public.workspace_field_retention_holds h
                              where h.definition_id = v.definition_id))),
+      jsonb_build_object('store', 'absences', 'count',
+        (select count(*) from public.member_absences where member_id = v_me.id)),
       jsonb_build_object('store', 'profile', 'count', case when v_last then 1 else 0 end,
         'note', case when v_last then 'name, contact and identity details, address, birthday, photo, WhatsApp, status and VAT id are cleared'
                      else 'kept while you are a member of another space' end)),

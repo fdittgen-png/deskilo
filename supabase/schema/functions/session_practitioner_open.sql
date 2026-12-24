@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_practitioner_open(p_workspace_id uuid, p_practitioner_id uuid, p_day date)
+CREATE OR REPLACE FUNCTION public.session_practitioner_open(p_workspace_id uuid, p_practitioner_id uuid, p_day date, p_less_away boolean DEFAULT true)
  RETURNS tstzmultirange
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
@@ -36,7 +36,7 @@ begin
     end if;
   end loop;
   v_open := v_open - v_shut;
-  if isempty(v_open) then
+  if isempty(v_open) or not p_less_away then
     return v_open;
   end if;
   -- the time away is asked once, from the first opening of the day to its last closing

@@ -21431,6 +21431,10 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureStoreAbsences": "Your absences and requests for time away",
+  "@erasureStoreAbsences": {
+    "description": "an erasure preview: the absences of the person, which go"
+  },
   "erasureStoreAccounts": "Invoices and ledger — accounting evidence, kept for the statutory period; issued documents are not rewritten",
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
@@ -21839,6 +21843,15 @@
       },
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "eventMemberAbsenceLine": "{person} will be away",
+  "@eventMemberAbsenceLine": {
+    "description": "events feed: who asks to be away; the time stands beside it, never the reason",
+    "placeholders": {
+      "person": {
+        "type": "String"
       }
     }
   },
@@ -22563,6 +22576,10 @@
   "eventTypeMatrixChange": "Permission matrix change",
   "@eventTypeMatrixChange": {
     "description": "#982 validation domains: eventTypeMatrixChange"
+  },
+  "eventTypeMemberAbsence": "Absence of a member",
+  "@eventTypeMemberAbsence": {
+    "description": "validation domain: a member asks to be away"
   },
   "eventTypeMemberJoin": "New member",
   "@eventTypeMemberJoin": {
@@ -25004,6 +25021,14 @@
   "featureMeetingRoomsTitle": "Meeting rooms",
   "@featureMeetingRoomsTitle": {
     "description": "#2631 meeting rooms: featureMeetingRoomsTitle"
+  },
+  "featureMemberAbsencesDesc": "A person asks for time off or reports an urgent absence. The people named in the validation rule decide. Classes and appointments show who is away, and nobody else learns why.",
+  "@featureMemberAbsencesDesc": {
+    "description": "what the feature switch memberAbsences does, on the features page"
+  },
+  "featureMemberAbsencesTitle": "Absences",
+  "@featureMemberAbsencesTitle": {
+    "description": "the name of the feature switch memberAbsences"
   },
   "featureMemberAccountMenuDesc": "A member who administers nothing meets My account instead of Settings — the same screen, which already shows them only their own account, membership and preferences, under the name that says so. Anyone whose role grants administration keeps Settings and everything it opens. This renames an entry; it grants and withdraws nothing.",
   "@featureMemberAccountMenuDesc": {
@@ -54065,6 +54090,58 @@
   "refTypeCreditNote": "Credit note",
   "@refTypeCreditNote": {
     "description": "Shown as the label in note record choices (workspace)."
+  },
+  "refusalAbsenceAsked": "More days are already asked for. Wait for the answer first.",
+  "@refusalAbsenceAsked": {
+    "description": "an absence refused: Asked"
+  },
+  "refusalAbsenceAway": "This person is away then. Choose another time or another person.",
+  "@refusalAbsenceAway": {
+    "description": "an absence refused: Away"
+  },
+  "refusalAbsenceBegun": "This absence has begun. End it by returning.",
+  "@refusalAbsenceBegun": {
+    "description": "an absence refused: Begun"
+  },
+  "refusalAbsenceClassAssigned": "A class was given to this person in the meantime. Look at the classes concerned, then decide again.",
+  "@refusalAbsenceClassAssigned": {
+    "description": "an absence refused: ClassAssigned"
+  },
+  "refusalAbsenceEarlier": "Choose a later day.",
+  "@refusalAbsenceEarlier": {
+    "description": "an absence refused: Earlier"
+  },
+  "refusalAbsenceNoHours": "There are no working hours that day, so it has no half. Ask for the whole day.",
+  "@refusalAbsenceNoHours": {
+    "description": "an absence refused: NoHours"
+  },
+  "refusalAbsenceNotBegun": "This absence has not begun. Withdraw it instead.",
+  "@refusalAbsenceNotBegun": {
+    "description": "an absence refused: NotBegun"
+  },
+  "refusalAbsenceNotSaved": "The absence was not saved.",
+  "@refusalAbsenceNotSaved": {
+    "description": "an absence refused for a reason this build does not know"
+  },
+  "refusalAbsenceOver": "This absence is already over.",
+  "@refusalAbsenceOver": {
+    "description": "an absence refused: Over"
+  },
+  "refusalAbsencePast": "This time is already over.",
+  "@refusalAbsencePast": {
+    "description": "an absence refused: Past"
+  },
+  "refusalAbsenceSettled": "This absence can no longer be changed that way.",
+  "@refusalAbsenceSettled": {
+    "description": "an absence refused: Settled"
+  },
+  "refusalAbsenceShape": "Choose a reason and the days, from the first to the last.",
+  "@refusalAbsenceShape": {
+    "description": "an absence refused: Shape"
+  },
+  "refusalAbsenceUnknown": "There is no such absence.",
+  "@refusalAbsenceUnknown": {
+    "description": "an absence refused: Unknown"
   },
   "refusalAccountingClosed": "This connection is closed for this: it was revoked, or it has already delivered. Revoke it and connect again. Nothing was saved.",
   "@refusalAccountingClosed": {

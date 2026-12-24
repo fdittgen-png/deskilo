@@ -75,6 +75,8 @@ const _cardTypes = [
   EventType.sessionLateCheckIn,
   // #5255 -- a practitioner's request for a substitute, decided by those who plan sessions
   EventType.sessionSubstitute,
+  // a member's request to be away
+  EventType.memberAbsence,
   // a practitioner's room reservation, where the business approves them
   EventType.sessionRoomReservation,
 ];
