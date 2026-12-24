@@ -50,6 +50,7 @@ import 'demo_space_rentals.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
 import 'routing/demo_routing_features.dart' show goodsOnDeliveryProvider;
 import 'routing/demo_space_stock_ports.dart' show demoStockSeeded;
+import 'seed/demo_business_link_seed.dart';
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks;
 import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
 import 'seed/demo_purchase_seed.dart';
@@ -117,11 +118,16 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     // the persona's own accesses, ended from Me: the same grants, whatever space is open
     personalBillingAccessRepositoryProvider.overrideWith((ref) => stores.home.billingAccess),
     // #4168 — the links are between businesses: one set, whichever space is open.
-    billingPartyLinkRepositoryProvider.overrideWith(
-      (ref) => demoBillingPartyLinks(fixture),
-    ),
+    billingPartyLinkRepositoryProvider.overrideWith((ref) {
+      demoBusinessLinks(fixture); // its decisions make the opposite link too
+      return demoBillingPartyLinks(fixture);
+    }),
+    businessLinkRepositoryProvider.overrideWith((ref) => demoBusinessLinks(fixture)),
     // #4690 -- the teachers' and suppliers' links, the same way: one set.
-    partyLinkRepositoryProvider.overrideWith((ref) => demoPartyLinks(fixture, buying.home.suppliers)),
+    partyLinkRepositoryProvider.overrideWith((ref) {
+      demoBusinessLinks(fixture);
+      return demoPartyLinks(fixture, buying.home.suppliers);
+    }),
     // #4166 — each space reads its own customer quotes.
     customerQuoteRepositoryProvider.overrideWith((ref) {
       // #4623 SO2 — the space's orders are made with it: the quote names its order.
