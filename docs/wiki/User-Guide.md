@@ -2292,19 +2292,23 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 **See also:** [Public profile](#publish-a-public-profile) · [Who can see my data](#privacy-who-can-see-my-data)
 
 <!-- anchor: user.privacy.business-sees -->
-### What a business you join can see
+### See which businesses know me
 
 **Audience:** Everyone
 
-You want to know what a business learns about you when you ask to join it, and once you are a member.
+You want to know which businesses know you, in what capacity and since when, and which parts of your profile reach them.
 
 **Steps**
 
 1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me) and scroll to **Privacy**.
-2. Tap **What a business you join can see**.
+2. Go to **Businesses that know me**. Each business stands there once, with what you are to it: **Member**, **Asked to join**, **Practitioner**, **Invoice access** or **Class guest**.
+3. Tap a business. **How it knows you** gives the days of each capacity, **What reaches it from your profile** the parts it can read.
 
 **Good to know**
 
+- Something that ended stays in the list, with the day it ended. If the business did not record a day, the list says so.
+- The parts follow your choices in **Who sees me**: change one, and the list changes with it.
+- The list is about this installation. A booking you made as a guest without signing in is not in it, and other installations you connected answer for themselves.
 - When you ask to join, the business sees your name and photo. Your e-mail address is not shown with a request.
 - Once you are a member, everyone in the space sees your name and photo. Your WhatsApp number, your status and when you were last seen follow your choices in **Who sees me**.
 - The administrators who invoice you or keep the member records see the details they need to invoice you: name, company, address, phone, e-mail, VAT number, legal id and preferred language. Your birthday, if you gave it, is seen only by those who keep the member records.
