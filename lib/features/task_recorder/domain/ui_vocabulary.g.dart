@@ -10286,6 +10286,8 @@ const Set<String> uiRoutes = {
   '/availability',
   '/opening-days',
   '/bi',
+  '/bi/classes',
+  '/bi/passes',
   '/bi/report/:id',
   '/members',
   '/members/:id',
