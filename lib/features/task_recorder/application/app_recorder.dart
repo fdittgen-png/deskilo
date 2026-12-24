@@ -57,9 +57,3 @@ core.RecorderScope recorderScopeOf({
 }) => core.RecorderScope(
   cacheDigest('task-recorder-scope-v2', [backendUrl, userId], 32),
 );
-
-/// The account part alone: names the private store's namespace.
-String recorderAccountNamespace({
-  required String backendUrl,
-  required String userId,
-}) => cacheDigest('task-recorder-account-v1', [backendUrl, userId], 32);

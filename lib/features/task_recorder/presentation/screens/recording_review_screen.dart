@@ -29,12 +29,13 @@ import '../../package/task_package.dart';
 import '../../providers/recorder_providers.dart';
 import '../../providers/recording_left_out.dart';
 import '../recorder_labels.dart';
+import '../recorder_page.dart';
 import '../recorder_target_vocabulary.dart';
 import '../recording_export.dart';
 import '../widgets/recording_steps_view.dart';
 import 'task_wizard/task_wizard_add_guide.dart' show makeGuide;
 
-class RecordingReviewScreen extends ConsumerStatefulWidget {
+class RecordingReviewScreen extends ConsumerStatefulWidget implements RecorderPage {
   const RecordingReviewScreen({super.key, required this.stored});
 
   final StoredRecording stored;

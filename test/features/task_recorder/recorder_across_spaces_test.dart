@@ -4,6 +4,7 @@
 // one space goes on in Me, in another space and back, and only another
 // account (or installation) ends it.
 import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
+import 'package:deskilo/features/task_recorder/providers/recorder_alive.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_task_recording/task_recording.dart';

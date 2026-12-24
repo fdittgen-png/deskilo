@@ -19,6 +19,7 @@ class MeAudienceDial extends StatelessWidget {
     required this.visibility,
     required this.onPick,
     this.question,
+    this.note,
     this.onEditAbout,
   });
 
@@ -32,6 +33,9 @@ class MeAudienceDial extends StatelessWidget {
 
   /// Asked in the person's words in place of the part's name.
   final String? question;
+
+  /// Whom the choice does not concern, under the dial.
+  final String? note;
 
   /// About me only: write the profession and bio.
   final VoidCallback? onEditAbout;
@@ -126,6 +130,15 @@ class MeAudienceDial extends StatelessWidget {
               child: Text(
                 audienceSummary(l10n, choice),
                 key: ValueKey('me-audience-${field.wire}-places'),
+                style: text.bodySmall?.copyWith(color: t.secondaryText),
+              ),
+            ),
+          if (note case final words?)
+            Padding(
+              padding: const EdgeInsets.only(top: MeSpace.s2),
+              child: Text(
+                words,
+                key: const ValueKey('me-audience-always'),
                 style: text.bodySmall?.copyWith(color: t.secondaryText),
               ),
             ),
