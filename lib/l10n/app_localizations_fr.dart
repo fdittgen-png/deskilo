@@ -52052,12 +52052,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingChoiceCounterCommissioningModeWarn => 'Avertir seulement';
 
   @override
+  String get settingChoiceCounterCustomerlessSalesAllowed => 'Autorisées';
+
+  @override
+  String get settingChoiceCounterCustomerlessSalesRefused => 'Refusées';
+
+  @override
+  String get settingChoiceCounterDocumentChannelBoth => 'Partagé et imprimé';
+
+  @override
+  String get settingChoiceCounterDocumentChannelPrint => 'Imprimé';
+
+  @override
+  String get settingChoiceCounterDocumentChannelShare => 'Partagé';
+
+  @override
   String get settingChoiceCounterFiscalObligationNone =>
       'Aucune obligation de caisse fiscale';
 
   @override
   String get settingChoiceCounterFiscalObligationRegister =>
       'Caisse fiscale obligatoire';
+
+  @override
+  String get settingChoicePurchaseItemCostMethodAverage =>
+      'La moyenne de ses achats';
+
+  @override
+  String get settingChoicePurchaseItemCostMethodLast =>
+      'Celui de son dernier achat';
+
+  @override
+  String get settingChoiceSessionsCostCredit => 'La séance utilisée';
+
+  @override
+  String get settingChoiceSessionsCostNothing => 'Rien';
 
   @override
   String get settingChoiceSessionsFeeOnConfirmAwait =>
@@ -52525,11 +52554,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintMenuMemberFirstActivity =>
-      'reserve, calendar ou classes : l\'activité principale qui ouvre le menu et la barre pour un membre. Les autres suivent dans l\'ordre habituel.';
+      'L\'activité principale qui ouvre le menu et la barre pour un membre. Les autres suivent dans l\'ordre habituel.';
 
   @override
   String get settingHintMenuStaffFirstActivity =>
-      'calendar, reserve, classes ou till : l\'activité principale qui ouvre le menu et la barre pour l\'équipe, et pour les propriétaires après la vue d\'ensemble. Les autres suivent dans l\'ordre habituel.';
+      'L\'activité principale qui ouvre le menu et la barre pour l\'équipe, et pour les propriétaires après la vue d\'ensemble. Les autres suivent dans l\'ordre habituel.';
 
   @override
   String get settingHintMessagingEditWindowMinutes =>
@@ -52613,7 +52642,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintPurchaseItemCostMethod =>
-      'average : tous les achats approuvés de l’article jusqu’à la fin de la période, pondérés par leurs unités. last : le dernier achat daté d’ici là. Aucune pièce n’est modifiée, seulement les marges.';
+      'La moyenne : tous les achats approuvés de l’article jusqu’à la fin de la période, pondérés par leurs unités. Le dernier achat : le plus récent daté d’ici là. Aucune pièce n’est modifiée, seulement les marges.';
 
   @override
   String get settingHintPurchasePaymentChecker =>
@@ -52709,7 +52738,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintSecurityBadgeSigninWhere =>
-      'enrolled_kiosks : seulement sur les appareils que l’entreprise a enregistrés comme kiosques, qui accueillent chacun par son nom. any_device : sur tout appareil, où personne n’est nommé avant le PIN.';
+      'Kiosques enregistrés seulement : les appareils que l’entreprise a enregistrés comme kiosques, qui accueillent chacun par son nom. Tout appareil : personne n’est nommé avant le PIN.';
 
   @override
   String get settingHintSecurityBadgeWorkspaceFailureLimit =>
@@ -52793,7 +52822,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintSessionsLateCancelCost =>
-      'credit : la séance utilisée reste décomptée ; nothing : elle est rendue.';
+      'La séance utilisée : elle reste décomptée. Rien : elle est rendue.';
 
   @override
   String get settingHintSessionsMaxLeaders =>
@@ -52813,7 +52842,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintSessionsNoShowCost =>
-      'credit : la séance utilisée reste décomptée ; nothing : elle est rendue.';
+      'La séance utilisée : elle reste décomptée. Rien : elle est rendue.';
 
   @override
   String get settingHintSessionsOfferHoldMinutes =>
@@ -53148,7 +53177,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelClientRecordsAccessWindowMonths =>
-      'Dossiers clients : mois après le dernier rendez-vous';
+      'Dossiers clients : lisibles après le dernier rendez-vous pendant';
 
   @override
   String get settingLabelCounterBlindCount =>

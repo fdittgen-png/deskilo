@@ -106,7 +106,7 @@ class _SettingsValuesState extends State<_SettingsValues> {
     super.dispose();
   }
 
-  /// The values of the page's scope by their section, each section by name; those kept on another page are left out.
+  /// The values [definitions] by their section, each section by name.
   Map<SettingSection, List<SettingDefinition>> _bySection(Iterable<SettingDefinition> definitions) {
     final found = <SettingSection, List<SettingDefinition>>{};
     for (final d in settingsByName(context.l10n, definitions)) {

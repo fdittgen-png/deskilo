@@ -51442,12 +51442,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingChoiceCounterCommissioningModeWarn => 'Warn only';
 
   @override
+  String get settingChoiceCounterCustomerlessSalesAllowed => 'Allowed';
+
+  @override
+  String get settingChoiceCounterCustomerlessSalesRefused => 'Refused';
+
+  @override
+  String get settingChoiceCounterDocumentChannelBoth => 'Shared and printed';
+
+  @override
+  String get settingChoiceCounterDocumentChannelPrint => 'Printed';
+
+  @override
+  String get settingChoiceCounterDocumentChannelShare => 'Shared';
+
+  @override
   String get settingChoiceCounterFiscalObligationNone =>
       'No fiscal register obligation';
 
   @override
   String get settingChoiceCounterFiscalObligationRegister =>
       'Fiscal register required';
+
+  @override
+  String get settingChoicePurchaseItemCostMethodAverage =>
+      'The average of its purchases';
+
+  @override
+  String get settingChoicePurchaseItemCostMethodLast =>
+      'That of its last purchase';
+
+  @override
+  String get settingChoiceSessionsCostCredit => 'The session it used';
+
+  @override
+  String get settingChoiceSessionsCostNothing => 'Nothing';
 
   @override
   String get settingChoiceSessionsFeeOnConfirmAwait =>
@@ -51914,11 +51943,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintMenuMemberFirstActivity =>
-      'reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.';
+      'The main activity that opens the menu and the bar for a member. The others follow in the usual order.';
 
   @override
   String get settingHintMenuStaffFirstActivity =>
-      'calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.';
+      'The main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.';
 
   @override
   String get settingHintMessagingEditWindowMinutes =>
@@ -52002,7 +52031,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintPurchaseItemCostMethod =>
-      'average: every approved purchase of the item up to the end of the period, weighed by its units. last: the latest purchase dated by then. It changes no document, only the margin figures.';
+      'The average: every approved purchase of the item up to the end of the period, weighed by its units. The last purchase: the latest one dated by then. It changes no document, only the margin figures.';
 
   @override
   String get settingHintPurchasePaymentChecker =>
@@ -52097,7 +52126,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintSecurityBadgeSigninWhere =>
-      'enrolled_kiosks: only on the devices this business enrolled as kiosks, which greet each person by name. any_device: on any device, where nobody is named before the PIN.';
+      'Enrolled kiosks only: the devices this business enrolled as kiosks, which greet each person by name. Any device: nobody is named before the PIN.';
 
   @override
   String get settingHintSecurityBadgeWorkspaceFailureLimit =>
@@ -52181,7 +52210,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintSessionsLateCancelCost =>
-      'credit: the session the booking used stays spent; nothing: it comes back.';
+      'The session it used: it stays spent. Nothing: it comes back.';
 
   @override
   String get settingHintSessionsMaxLeaders =>
@@ -52201,7 +52230,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintSessionsNoShowCost =>
-      'credit: the session it used stays spent; nothing: it comes back.';
+      'The session it used: it stays spent. Nothing: it comes back.';
 
   @override
   String get settingHintSessionsOfferHoldMinutes =>
@@ -52527,7 +52556,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelClientRecordsAccessWindowMonths =>
-      'Client records: months after the last appointment';
+      'Client records: readable after the last appointment for';
 
   @override
   String get settingLabelCounterBlindCount =>

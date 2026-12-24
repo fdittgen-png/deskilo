@@ -18,6 +18,7 @@ import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/screens/roles_screen_labels.dart';
 import 'package:deskilo/features/workspace/presentation/setting_sections.dart';
+import 'package:deskilo/features/workspace/presentation/setting_value_text.dart';
 import 'package:deskilo/features/workspace/presentation/settings_labels.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/setting_about.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/setting_row.dart';
@@ -416,6 +417,32 @@ void main() {
             if (settingLabel(l10n, d.key).trimRight().endsWith(')')) '${d.key}: ${settingLabel(l10n, d.key)}',
         ],
         isEmpty,
+      );
+    });
+  }
+
+  for (final locale in AppLocalizations.supportedLocales) {
+    test('in $locale every choice of a business reads in words, in its row and in its explanation', () {
+      final l10n = lookupAppLocalizations(locale);
+      // a character of an address, and the amounts a price is rounded to, are shown as they are
+      const asStored = {'stock.address_separator', 'stock.price_rounding'};
+      final choices = [
+        for (final d in shippedSettings())
+          if (d.type == SettingType.choice && d.allows(SettingScope.workspace) && !asStored.contains(d.key))
+            for (final c in d.choices) (d.key, c),
+      ];
+      expect(choices.length, greaterThan(60));
+      expect([for (final (key, c) in choices) if (settingChoiceLabel(l10n, key, c) == c) '$key: $c'], isEmpty);
+      // a stored word can be an everyday word too: then the name of the choice has it as well
+      bool onlyStored(String key, String c) => c.isNotEmpty && !settingChoiceLabel(l10n, key, c).toLowerCase().contains(c);
+      expect(
+        [
+          for (final (key, c) in choices)
+            if (onlyStored(key, c) && RegExp('(^|[ .;])${RegExp.escape(c)} ?[:=]').hasMatch(settingHint(l10n, key) ?? ''))
+              '$key: $c',
+        ],
+        isEmpty,
+        reason: 'an explanation speaks of the names a person sees, not of the stored words',
       );
     });
   }

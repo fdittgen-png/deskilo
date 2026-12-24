@@ -615,7 +615,7 @@
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingHintSessionsLateCancelCost": "credit: the session the booking used stays spent; nothing: it comes back.",
+  "settingHintSessionsLateCancelCost": "The session it used: it stays spent. Nothing: it comes back.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -623,9 +623,17 @@
   "@settingLabelSessionsNoShowCost": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingHintSessionsNoShowCost": "credit: the session it used stays spent; nothing: it comes back.",
+  "settingHintSessionsNoShowCost": "The session it used: it stays spent. Nothing: it comes back.",
   "@settingHintSessionsNoShowCost": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingChoiceSessionsCostCredit": "The session it used",
+  "@settingChoiceSessionsCostCredit": {
+    "description": "a choice of the settings \"Classes: what a late cancellation costs\" and \"Classes: what a booking nobody came to costs\": the session of a card or subscription that the booking used stays spent"
+  },
+  "settingChoiceSessionsCostNothing": "Nothing",
+  "@settingChoiceSessionsCostNothing": {
+    "description": "the other choice of the same two settings: the session comes back"
   },
   "settingLabelSessionsMaxPlacesPerPerson": "Classes: places one person may hold",
   "@settingLabelSessionsMaxPlacesPerPerson": {

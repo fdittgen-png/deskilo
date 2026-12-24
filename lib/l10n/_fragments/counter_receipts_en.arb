@@ -15,6 +15,18 @@
   "@settingHintCounterDocumentChannel": {
     "description": "#4184 setting label/hint"
   },
+  "settingChoiceCounterDocumentChannelShare": "Shared",
+  "@settingChoiceCounterDocumentChannelShare": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterDocumentChannelPrint": "Printed",
+  "@settingChoiceCounterDocumentChannelPrint": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterDocumentChannelBoth": "Shared and printed",
+  "@settingChoiceCounterDocumentChannelBoth": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
   "settingLabelCounterCustomerlessSales": "Sales without a named customer",
   "@settingLabelCounterCustomerlessSales": {
     "description": "#4184 setting label/hint"
@@ -22,6 +34,14 @@
   "settingHintCounterCustomerlessSales": "Allowed: a sale may be made without naming a customer. Refused: every sale names one. A sale without a customer never creates an account, a member or a subscription.",
   "@settingHintCounterCustomerlessSales": {
     "description": "#4184 setting label/hint"
+  },
+  "settingChoiceCounterCustomerlessSalesAllowed": "Allowed",
+  "@settingChoiceCounterCustomerlessSalesAllowed": {
+    "description": "a choice of the setting \"Sales without a named customer\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterCustomerlessSalesRefused": "Refused",
+  "@settingChoiceCounterCustomerlessSalesRefused": {
+    "description": "a choice of the setting \"Sales without a named customer\", in a list of settings and in its form; about two words"
   },
   "refusalCounterUnsupported": "This operation is not supported for your country under the case you declared in the settings: nothing was numbered and nothing was taken.",
   "@refusalCounterUnsupported": {

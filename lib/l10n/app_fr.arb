@@ -28006,8 +28006,23 @@
   "settingChoiceCalendarWeekdaysOpen": "Seulement les jours d’ouverture",
   "settingChoiceCounterCommissioningModeEnforce": "Imposer",
   "settingChoiceCounterCommissioningModeWarn": "Avertir seulement",
+  "settingChoiceCounterCustomerlessSalesAllowed": "Autorisées",
+  "settingChoiceCounterCustomerlessSalesRefused": "Refusées",
+  "settingChoiceCounterDocumentChannelBoth": "Partagé et imprimé",
+  "settingChoiceCounterDocumentChannelPrint": "Imprimé",
+  "settingChoiceCounterDocumentChannelShare": "Partagé",
   "settingChoiceCounterFiscalObligationNone": "Aucune obligation de caisse fiscale",
   "settingChoiceCounterFiscalObligationRegister": "Caisse fiscale obligatoire",
+  "settingChoicePurchaseItemCostMethodAverage": "La moyenne de ses achats",
+  "settingChoicePurchaseItemCostMethodLast": "Celui de son dernier achat",
+  "settingChoiceSessionsCostCredit": "La séance utilisée",
+  "@settingChoiceSessionsCostCredit": {
+    "description": "a choice of the settings \"Classes: what a late cancellation costs\" and \"Classes: what a booking nobody came to costs\": the session of a card or subscription that the booking used stays spent"
+  },
+  "settingChoiceSessionsCostNothing": "Rien",
+  "@settingChoiceSessionsCostNothing": {
+    "description": "the other choice of the same two settings: the session comes back"
+  },
   "settingChoiceSessionsFeeOnConfirmAwait": "Attendre la facture du professeur",
   "settingChoiceSessionsFeeOnConfirmGenerate": "Créer la pièce à approuver",
   "settingChoiceSessionsFeePeriodMonth": "Un mois",
@@ -28266,8 +28281,8 @@
   "@settingHintMcpReadRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
-  "settingHintMenuMemberFirstActivity": "reserve, calendar ou classes : l'activité principale qui ouvre le menu et la barre pour un membre. Les autres suivent dans l'ordre habituel.",
-  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes ou till : l'activité principale qui ouvre le menu et la barre pour l'équipe, et pour les propriétaires après la vue d'ensemble. Les autres suivent dans l'ordre habituel.",
+  "settingHintMenuMemberFirstActivity": "L'activité principale qui ouvre le menu et la barre pour un membre. Les autres suivent dans l'ordre habituel.",
+  "settingHintMenuStaffFirstActivity": "L'activité principale qui ouvre le menu et la barre pour l'équipe, et pour les propriétaires après la vue d'ensemble. Les autres suivent dans l'ordre habituel.",
   "settingHintMessagingEditWindowMinutes": "Minutes après l'envoi pendant lesquelles l'auteur peut encore corriger un message. Un message d'espace lit son espace, un message personnel ou de groupe la valeur de la plateforme.",
   "@settingHintMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting hint."
@@ -28315,7 +28330,7 @@
   },
   "settingHintPresenceResyncAfterAwayMinutes": "Minutes pendant lesquelles l'application doit être restée hors de vue (en arrière-plan, onglet masqué, borne en veille) avant de relire tout ce qu'elle affiche à son retour. Changer de fenêtre ne relit jamais ; une connexion en direct perdue relit toujours.",
   "settingHintPrivacyMemberSelfService": "true : un membre peut exporter et effacer ses données depuis l’application. false : il dépose une demande de droits, traitée par l’administrateur des données personnelles. Les propriétaires et l’administrateur des données personnelles ne sont jamais bloqués, et le dépôt d’une demande reste toujours ouvert.",
-  "settingHintPurchaseItemCostMethod": "average : tous les achats approuvés de l’article jusqu’à la fin de la période, pondérés par leurs unités. last : le dernier achat daté d’ici là. Aucune pièce n’est modifiée, seulement les marges.",
+  "settingHintPurchaseItemCostMethod": "La moyenne : tous les achats approuvés de l’article jusqu’à la fin de la période, pondérés par leurs unités. Le dernier achat : le plus récent daté d’ici là. Aucune pièce n’est modifiée, seulement les marges.",
   "settingHintPurchasePaymentChecker": "Un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il règle. 0 désactive la règle.",
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
@@ -28369,7 +28384,7 @@
     "description": "#2485 settings: Setting hint."
   },
   "settingHintSecurityBadgePinMinLength": "Le moins de chiffres qu'un nouveau PIN de badge peut avoir. Les PIN déjà définis continuent de fonctionner jusqu'à leur changement.",
-  "settingHintSecurityBadgeSigninWhere": "enrolled_kiosks : seulement sur les appareils que l’entreprise a enregistrés comme kiosques, qui accueillent chacun par son nom. any_device : sur tout appareil, où personne n’est nommé avant le PIN.",
+  "settingHintSecurityBadgeSigninWhere": "Kiosques enregistrés seulement : les appareils que l’entreprise a enregistrés comme kiosques, qui accueillent chacun par son nom. Tout appareil : personne n’est nommé avant le PIN.",
   "settingHintSecurityBadgeWorkspaceFailureLimit": "Badges différents de cet espace avec un PIN erroné pendant la période de verrouillage avant suspension et alerte des propriétaires. Un seul badge ne peut pas l’atteindre. Ce plafond peut seulement être réduit.",
   "settingHintSecurityInvitationExpiryDays": "Jours pendant lesquels une invitation personnelle peut être utilisée après sa création. Les invitations déjà envoyées gardent leur date. Peut seulement être raccourcie.",
   "@settingHintSecurityInvitationExpiryDays": {
@@ -28402,7 +28417,7 @@
   "settingHintSessionsGuestPurchases": "Permet à toute personne connectée d’acheter un abonnement pour un cours ouvert à tous les comptes. Elle confirme ses coordonnées pour la facture et devient cliente de l’établissement, jamais membre. Désactivé : membres uniquement.",
   "settingHintSessionsJoinMode": "Comment une personne rejoint un cours ou une formation dont la prestation ne fixe pas sa propre manière : en réservant une place, ou en envoyant une demande que vous acceptez ou refusez. Une séance peut fixer la sienne.",
   "settingHintSessionsKeptDepositTreatment": "Comment un acompte payé est traité quand le rendez-vous est annulé après l’annulation gratuite ou que la personne ne vient pas : conservé tel que facturé, annulé par un avoir avec une indemnité d’annulation hors champ de la TVA, ou rendu par un avoir. Tant que vous n’avez pas choisi, il est rendu. Confirmez ce choix avec votre comptable.",
-  "settingHintSessionsLateCancelCost": "credit : la séance utilisée reste décomptée ; nothing : elle est rendue.",
+  "settingHintSessionsLateCancelCost": "La séance utilisée : elle reste décomptée. Rien : elle est rendue.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -28419,7 +28434,7 @@
   "@settingHintSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingHintSessionsNoShowCost": "credit : la séance utilisée reste décomptée ; nothing : elle est rendue.",
+  "settingHintSessionsNoShowCost": "La séance utilisée : elle reste décomptée. Rien : elle est rendue.",
   "@settingHintSessionsNoShowCost": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -28575,7 +28590,7 @@
   "settingLabelCalendarViewNarrow": "Première vue sur téléphone",
   "settingLabelCalendarViewWide": "Première vue sur ordinateur",
   "settingLabelCalendarWeekdays": "Jours d’une semaine",
-  "settingLabelClientRecordsAccessWindowMonths": "Dossiers clients : mois après le dernier rendez-vous",
+  "settingLabelClientRecordsAccessWindowMonths": "Dossiers clients : lisibles après le dernier rendez-vous pendant",
   "settingLabelCounterBlindCount": "Le comptage ne montre pas le montant attendu",
   "settingLabelCounterCommissioningMode": "Mise en service des caisses",
   "settingLabelCounterCountByDenomination": "Compter par coupures",

@@ -63560,7 +63560,7 @@
   },
   "searchWordsSettingClientRecordsAccessWindowMonths": "notes, health",
   "@searchWordsSettingClientRecordsAccessWindowMonths": {
-    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Client records: months after the last appointment\"; words a person would type, not a translation"
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Client records: readable after the last appointment for\"; words a person would type, not a translation"
   },
   "searchWordsSettingCounterBlindCount": "cash up, close the till, end of day",
   "@searchWordsSettingCounterBlindCount": {
@@ -67903,6 +67903,26 @@
   "@settingChoiceCounterCommissioningModeWarn": {
     "description": "#4932 till commissioning"
   },
+  "settingChoiceCounterCustomerlessSalesAllowed": "Allowed",
+  "@settingChoiceCounterCustomerlessSalesAllowed": {
+    "description": "a choice of the setting \"Sales without a named customer\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterCustomerlessSalesRefused": "Refused",
+  "@settingChoiceCounterCustomerlessSalesRefused": {
+    "description": "a choice of the setting \"Sales without a named customer\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterDocumentChannelBoth": "Shared and printed",
+  "@settingChoiceCounterDocumentChannelBoth": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterDocumentChannelPrint": "Printed",
+  "@settingChoiceCounterDocumentChannelPrint": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterDocumentChannelShare": "Shared",
+  "@settingChoiceCounterDocumentChannelShare": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
   "settingChoiceCounterFiscalObligationNone": "No fiscal register obligation",
   "@settingChoiceCounterFiscalObligationNone": {
     "description": "#5230 the counter.fiscal_obligation choice none"
@@ -67910,6 +67930,22 @@
   "settingChoiceCounterFiscalObligationRegister": "Fiscal register required",
   "@settingChoiceCounterFiscalObligationRegister": {
     "description": "#5230 the counter.fiscal_obligation choice register_required"
+  },
+  "settingChoicePurchaseItemCostMethodAverage": "The average of its purchases",
+  "@settingChoicePurchaseItemCostMethodAverage": {
+    "description": "a choice of the setting \"The cost of an item in the margins is\", in a list of settings and in its form; it goes on from the name of the setting"
+  },
+  "settingChoicePurchaseItemCostMethodLast": "That of its last purchase",
+  "@settingChoicePurchaseItemCostMethodLast": {
+    "description": "a choice of the setting \"The cost of an item in the margins is\", in a list of settings and in its form; it goes on from the name of the setting"
+  },
+  "settingChoiceSessionsCostCredit": "The session it used",
+  "@settingChoiceSessionsCostCredit": {
+    "description": "a choice of the settings \"Classes: what a late cancellation costs\" and \"Classes: what a booking nobody came to costs\": the session of a card or subscription that the booking used stays spent"
+  },
+  "settingChoiceSessionsCostNothing": "Nothing",
+  "@settingChoiceSessionsCostNothing": {
+    "description": "the other choice of the same two settings: the session comes back"
   },
   "settingChoiceSessionsFeeOnConfirmAwait": "Wait for the teacher’s invoice",
   "@settingChoiceSessionsFeeOnConfirmAwait": {
@@ -68412,11 +68448,11 @@
   "@settingHintMcpReadRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
-  "settingHintMenuMemberFirstActivity": "reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.",
+  "settingHintMenuMemberFirstActivity": "The main activity that opens the menu and the bar for a member. The others follow in the usual order.",
   "@settingHintMenuMemberFirstActivity": {
     "description": "#4620 a setting: a member's first main activity"
   },
-  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.",
+  "settingHintMenuStaffFirstActivity": "The main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.",
   "@settingHintMenuStaffFirstActivity": {
     "description": "#4620 a setting: the staff's first main activity"
   },
@@ -68500,7 +68536,7 @@
   "@settingHintPrivacyMemberSelfService": {
     "description": "Shown as the text in settings labels (workspace)."
   },
-  "settingHintPurchaseItemCostMethod": "average: every approved purchase of the item up to the end of the period, weighed by its units. last: the latest purchase dated by then. It changes no document, only the margin figures.",
+  "settingHintPurchaseItemCostMethod": "The average: every approved purchase of the item up to the end of the period, weighed by its units. The last purchase: the latest one dated by then. It changes no document, only the margin figures.",
   "@settingHintPurchaseItemCostMethod": {
     "description": "#3294 step 4 items on purchase lines"
   },
@@ -68596,7 +68632,7 @@
   "@settingHintSecurityBadgePinMinLength": {
     "description": "#3091 settings: Setting hint."
   },
-  "settingHintSecurityBadgeSigninWhere": "enrolled_kiosks: only on the devices this business enrolled as kiosks, which greet each person by name. any_device: on any device, where nobody is named before the PIN.",
+  "settingHintSecurityBadgeSigninWhere": "Enrolled kiosks only: the devices this business enrolled as kiosks, which greet each person by name. Any device: nobody is named before the PIN.",
   "@settingHintSecurityBadgeSigninWhere": {
     "description": "Shown as a text in settings labels (workspace)."
   },
@@ -68680,7 +68716,7 @@
   "@settingHintSessionsKeptDepositTreatment": {
     "description": "#3637 the setting's hint"
   },
-  "settingHintSessionsLateCancelCost": "credit: the session the booking used stays spent; nothing: it comes back.",
+  "settingHintSessionsLateCancelCost": "The session it used: it stays spent. Nothing: it comes back.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -68700,7 +68736,7 @@
   "@settingHintSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingHintSessionsNoShowCost": "credit: the session it used stays spent; nothing: it comes back.",
+  "settingHintSessionsNoShowCost": "The session it used: it stays spent. Nothing: it comes back.",
   "@settingHintSessionsNoShowCost": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -69060,7 +69096,7 @@
   "@settingLabelCalendarWeekdays": {
     "description": "calendar: calendar.weekdays"
   },
-  "settingLabelClientRecordsAccessWindowMonths": "Client records: months after the last appointment",
+  "settingLabelClientRecordsAccessWindowMonths": "Client records: readable after the last appointment for",
   "@settingLabelClientRecordsAccessWindowMonths": {
     "description": "#4182 the setting: the window after a practitioner's last appointment"
   },

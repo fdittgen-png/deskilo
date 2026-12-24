@@ -74517,7 +74517,7 @@ abstract class AppLocalizations {
   /// **'weekend, saturday, sunday'**
   String get searchWordsSettingCalendarWeekdays;
 
-  /// never shown: everyday words, separated by commas, that lead the search to the setting "Client records: months after the last appointment"; words a person would type, not a translation
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Client records: readable after the last appointment for"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
   /// **'notes, health'**
@@ -79269,6 +79269,36 @@ abstract class AppLocalizations {
   /// **'Warn only'**
   String get settingChoiceCounterCommissioningModeWarn;
 
+  /// a choice of the setting "Sales without a named customer", in a list of settings and in its form; about two words
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get settingChoiceCounterCustomerlessSalesAllowed;
+
+  /// a choice of the setting "Sales without a named customer", in a list of settings and in its form; about two words
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get settingChoiceCounterCustomerlessSalesRefused;
+
+  /// a choice of the setting "How a counter receipt leaves the counter", in a list of settings and in its form; about two words
+  ///
+  /// In en, this message translates to:
+  /// **'Shared and printed'**
+  String get settingChoiceCounterDocumentChannelBoth;
+
+  /// a choice of the setting "How a counter receipt leaves the counter", in a list of settings and in its form; about two words
+  ///
+  /// In en, this message translates to:
+  /// **'Printed'**
+  String get settingChoiceCounterDocumentChannelPrint;
+
+  /// a choice of the setting "How a counter receipt leaves the counter", in a list of settings and in its form; about two words
+  ///
+  /// In en, this message translates to:
+  /// **'Shared'**
+  String get settingChoiceCounterDocumentChannelShare;
+
   /// #5230 the counter.fiscal_obligation choice none
   ///
   /// In en, this message translates to:
@@ -79280,6 +79310,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fiscal register required'**
   String get settingChoiceCounterFiscalObligationRegister;
+
+  /// a choice of the setting "The cost of an item in the margins is", in a list of settings and in its form; it goes on from the name of the setting
+  ///
+  /// In en, this message translates to:
+  /// **'The average of its purchases'**
+  String get settingChoicePurchaseItemCostMethodAverage;
+
+  /// a choice of the setting "The cost of an item in the margins is", in a list of settings and in its form; it goes on from the name of the setting
+  ///
+  /// In en, this message translates to:
+  /// **'That of its last purchase'**
+  String get settingChoicePurchaseItemCostMethodLast;
+
+  /// a choice of the settings "Classes: what a late cancellation costs" and "Classes: what a booking nobody came to costs": the session of a card or subscription that the booking used stays spent
+  ///
+  /// In en, this message translates to:
+  /// **'The session it used'**
+  String get settingChoiceSessionsCostCredit;
+
+  /// the other choice of the same two settings: the session comes back
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing'**
+  String get settingChoiceSessionsCostNothing;
 
   /// the choice await of the setting sessions.fee_on_confirm
   ///
@@ -80016,13 +80070,13 @@ abstract class AppLocalizations {
   /// #4620 a setting: a member's first main activity
   ///
   /// In en, this message translates to:
-  /// **'reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.'**
+  /// **'The main activity that opens the menu and the bar for a member. The others follow in the usual order.'**
   String get settingHintMenuMemberFirstActivity;
 
   /// #4620 a setting: the staff's first main activity
   ///
   /// In en, this message translates to:
-  /// **'calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.'**
+  /// **'The main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.'**
   String get settingHintMenuStaffFirstActivity;
 
   /// #2487 settings: Setting hint.
@@ -80148,7 +80202,7 @@ abstract class AppLocalizations {
   /// #3294 step 4 items on purchase lines
   ///
   /// In en, this message translates to:
-  /// **'average: every approved purchase of the item up to the end of the period, weighed by its units. last: the latest purchase dated by then. It changes no document, only the margin figures.'**
+  /// **'The average: every approved purchase of the item up to the end of the period, weighed by its units. The last purchase: the latest one dated by then. It changes no document, only the margin figures.'**
   String get settingHintPurchaseItemCostMethod;
 
   /// #2574 maker-checker settings
@@ -80292,7 +80346,7 @@ abstract class AppLocalizations {
   /// Shown as a text in settings labels (workspace).
   ///
   /// In en, this message translates to:
-  /// **'enrolled_kiosks: only on the devices this business enrolled as kiosks, which greet each person by name. any_device: on any device, where nobody is named before the PIN.'**
+  /// **'Enrolled kiosks only: the devices this business enrolled as kiosks, which greet each person by name. Any device: nobody is named before the PIN.'**
   String get settingHintSecurityBadgeSigninWhere;
 
   /// Shown as a text in settings labels (workspace).
@@ -80418,7 +80472,7 @@ abstract class AppLocalizations {
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
-  /// **'credit: the session the booking used stays spent; nothing: it comes back.'**
+  /// **'The session it used: it stays spent. Nothing: it comes back.'**
   String get settingHintSessionsLateCancelCost;
 
   /// what the setting sessions.max_leaders does
@@ -80448,7 +80502,7 @@ abstract class AppLocalizations {
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
-  /// **'credit: the session it used stays spent; nothing: it comes back.'**
+  /// **'The session it used: it stays spent. Nothing: it comes back.'**
   String get settingHintSessionsNoShowCost;
 
   /// #3632 a booking rule in the settings
@@ -80988,7 +81042,7 @@ abstract class AppLocalizations {
   /// #4182 the setting: the window after a practitioner's last appointment
   ///
   /// In en, this message translates to:
-  /// **'Client records: months after the last appointment'**
+  /// **'Client records: readable after the last appointment for'**
   String get settingLabelClientRecordsAccessWindowMonths;
 
   /// #4367 setting label/hint or refusal
