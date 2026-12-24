@@ -44153,6 +44153,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportImageUpload => 'Upload image';
 
   @override
+  String reportImageUploadForbidden(String right) {
+    return 'The picture was not stored. That takes the right “$right”; an owner of the space can grant it in Role management.';
+  }
+
+  @override
   String reportImagesBringFailed(String names) {
     return 'These pictures were not changed and are stored as they were: $names';
   }

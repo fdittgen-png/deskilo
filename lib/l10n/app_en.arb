@@ -58144,6 +58144,17 @@
   "@reportImageUpload": {
     "description": "Report WYSIWYG editor + image library (#488)"
   },
+  "reportImageUploadForbidden": "The picture was not stored. That takes the right “{right}”; an owner of the space can grant it in Role management.",
+  "@reportImageUploadForbidden": {
+    "description": "Notice when the server refuses to store a picture of the image library of the reports.",
+    "placeholders": {
+      "right": {
+        "type": "String",
+        "example": "Design the documents",
+        "description": "The name of the right that is missing, as the page of the roles shows it (permDesignDocuments)."
+      }
+    }
+  },
   "reportImagesBringFailed": "These pictures were not changed and are stored as they were: {names}",
   "@reportImagesBringFailed": {
     "description": "#3984 the pictures a replacement did not change, by name; each stays as it was stored",

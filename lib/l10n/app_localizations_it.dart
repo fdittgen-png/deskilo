@@ -44532,6 +44532,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportImageUpload => 'Carica immagine';
 
   @override
+  String reportImageUploadForbidden(String right) {
+    return 'L\'immagine non è stata salvata. Serve il permesso «$right»; un proprietario dello spazio può concederlo in Gestione dei ruoli.';
+  }
+
+  @override
   String reportImagesBringFailed(String names) {
     return 'Queste immagini non sono state modificate e restano salvate come prima: $names';
   }

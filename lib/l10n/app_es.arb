@@ -24520,6 +24520,17 @@
   "@reportImageUpload": {
     "description": "Report WYSIWYG editor + image library (#488)"
   },
+  "reportImageUploadForbidden": "La imagen no se ha guardado. Para ello hace falta el permiso «{right}»; un propietario del espacio puede concederlo en Gestión de roles.",
+  "@reportImageUploadForbidden": {
+    "description": "Notice when the server refuses to store a picture of the image library of the reports.",
+    "placeholders": {
+      "right": {
+        "type": "String",
+        "example": "Design the documents",
+        "description": "The name of the right that is missing, as the page of the roles shows it (permDesignDocuments)."
+      }
+    }
+  },
   "reportImagesBringFailed": "Estas imágenes no se cambiaron y siguen guardadas como estaban: {names}",
   "reportImagesBringToPrint": "Llevar al tamaño de impresión",
   "reportImagesBringing": "Llevando las imágenes al tamaño de impresión…",

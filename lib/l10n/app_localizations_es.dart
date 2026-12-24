@@ -44450,6 +44450,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportImageUpload => 'Subir imagen';
 
   @override
+  String reportImageUploadForbidden(String right) {
+    return 'La imagen no se ha guardado. Para ello hace falta el permiso «$right»; un propietario del espacio puede concederlo en Gestión de roles.';
+  }
+
+  @override
   String reportImagesBringFailed(String names) {
     return 'Estas imágenes no se cambiaron y siguen guardadas como estaban: $names';
   }

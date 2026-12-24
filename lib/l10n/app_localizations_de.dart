@@ -44604,6 +44604,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportImageUpload => 'Bild hochladen';
 
   @override
+  String reportImageUploadForbidden(String right) {
+    return 'Das Bild wurde nicht gespeichert. Dafür braucht es das Recht „$right“; ein Inhaber des Space kann es in der Rollenverwaltung erteilen.';
+  }
+
+  @override
   String reportImagesBringFailed(String names) {
     return 'Diese Bilder wurden nicht geändert und liegen wie zuvor gespeichert: $names';
   }

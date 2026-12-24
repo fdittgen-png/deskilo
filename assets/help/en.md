@@ -11150,6 +11150,8 @@ A document is a page made of **bands**. The *header* carries your letterhead and
 
 Two facts keep you from surprises. The letter standard prints a recipient in the window on the right for a French space and on the left for a German one, unless you override it. And a design that fails to render never blocks a document: the built-in layout takes over. The app says so when it was your own design, and the trace on the [Developer](app:/developer) screen gives the reason with its place in the design.
 
+**Who may design.** The owner, and everyone who holds the right **Design the documents** on the page [Roles](app:/roles). The right includes the pictures: whoever holds it adds images to the library and replaces them. **Manage the document library** is a different right: it is about the links of the document library and does not open the designer.
+
 > **Careful** The wording in a design is not legal advice. Appearance and translation alone do not establish legal compliance or satisfy an electronic-invoicing obligation. What an invoice must say is decided under [Your legal identity](help:user.money.legal.identity), and confirmed by your accountant.
 
 **See also:** [The report editor](help:user.money.reports.editor) · [Ready-made templates](help:user.money.reports.presets) · [One design per language](help:user.money.reports.languages)

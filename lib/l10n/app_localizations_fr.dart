@@ -44646,6 +44646,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportImageUpload => 'Téléverser une image';
 
   @override
+  String reportImageUploadForbidden(String right) {
+    return 'L\'image n\'a pas été enregistrée. Il faut pour cela le droit « $right » ; un propriétaire de l\'espace peut l\'accorder dans Gestion des rôles.';
+  }
+
+  @override
   String reportImagesBringFailed(String names) {
     return 'Ces images n’ont pas été modifiées et restent enregistrées comme avant : $names';
   }

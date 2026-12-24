@@ -68651,6 +68651,12 @@ abstract class AppLocalizations {
   /// **'Upload image'**
   String get reportImageUpload;
 
+  /// Notice when the server refuses to store a picture of the image library of the reports.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture was not stored. That takes the right “{right}”; an owner of the space can grant it in Role management.'**
+  String reportImageUploadForbidden(String right);
+
   /// #3984 the pictures a replacement did not change, by name; each stays as it was stored
   ///
   /// In en, this message translates to:
