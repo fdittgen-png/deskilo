@@ -177,6 +177,16 @@ jobs:
           # its own cache (CacheStore); only the app shell stops being held.
           flutter build web --release --no-web-resources-cdn --pwa-strategy=none --base-href "${{ steps.base.outputs.base_href }}"
 
+      - name: Move the build into its own folder
+        # A tab that is open while the next build is published keeps asking
+        # for the parts of its own build: they lie in b/<commit>/. Before
+        # everything that reads the build, so that what is checked and kept
+        # is what is published.
+        if: env.WEB_REQUIRED == 'true'
+        env:
+          BUILD_SHA: ${{ steps.source.outputs.sha }}
+        run: node tool/web/versioned_build.mjs --dir build/web --build "$BUILD_SHA"
+
       - name: SPA fallback for deep links
         # go_router uses real paths; a reload of /money must not 404 on a
         # static host, and Pages serves 404.html for anything it cannot

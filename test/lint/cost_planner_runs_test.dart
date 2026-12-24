@@ -58,7 +58,10 @@ void main() {
 
   // The scripts that lay out the published web builds, each with the number of
   // cases it has today: one that no longer runs is seen.
-  for (final (script, cases) in const [('versioned_build_test.mjs', 7)]) {
+  for (final (script, cases) in const [
+    ('versioned_build_test.mjs', 7),
+    ('build_layout_test.mjs', 4),
+  ]) {
     test('the web builds side by side: $script', () {
       final node = Process.runSync('node', ['--version']);
       if (node.exitCode != 0) {
