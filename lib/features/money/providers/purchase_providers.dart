@@ -73,6 +73,7 @@ final payablesProvider = FutureProvider.autoDispose
         ref.watch(purchaseRepositoryProvider).fetchPayables(workspaceId),
         (rows, keys) => [for (final r in rows) recordingPayable(r, keys)],
       ),
+      name: 'payablesProvider',
     );
 
 /// #2573 — the sites, levels and offices a purchase line can name.

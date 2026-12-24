@@ -24,6 +24,17 @@ class PurchaseCommands {
     return _repository.saveDraft(workspaceId, requestId, draft);
   }
 
+  /// Saves [draft], a credit note of a supplier for its bill, as a draft under [requestId] (the same id retries the same
+  /// save). Null, nothing sent, when it takes nothing back.
+  Future<String?> saveCreditNote(String workspaceId, String requestId, SupplierCreditNoteDraft draft) async =>
+      draft.grossCents <= 0 ? null : _repository.saveDraft(workspaceId, requestId, draft);
+
+  /// Applies the credit note [noteId] just saved by [saveCreditNote] to its bill under [requestId] (the same id retries the
+  /// same step). A refusal propagates.
+  Future<PurchaseState> applySavedCreditNote(String workspaceId, String noteId, String requestId) =>
+      // a draft that was only saved once is at its first revision
+      _repository.applyCreditNote(workspaceId, noteId, 1, requestId);
+
   /// Files the draft bill [change] names under its new category, and changes nothing else, under [requestId] (the same
   /// id retries the same change). Returns the bill's next revision and category; null, nothing sent, for a document
   /// that is not a draft bill. A refusal (a stale revision, a category the business does not offer, no right)
