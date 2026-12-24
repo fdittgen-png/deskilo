@@ -9,10 +9,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/cache/read_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/week_start.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/lexicon.dart';
+import '../../../../core/state/kept_unless_refused.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/availability_unavailable_banner.dart';
@@ -77,7 +79,8 @@ class ReservePlanView extends ConsumerWidget {
       );
     }
     final level = _browsedLevel(ref, levels);
-    final planAsync = ref.watch(floorPlanProvider(level.id));
+    // a plan the server refuses leaves the page, one that only could not be read again stays
+    final planAsync = keptUnlessRefused(ref.watch(floorPlanProvider(level.id)), refuses: refusesTheReader);
     // The window may straddle TWO device-day keys (a workspace-clock full day
     // starts before the device midnight west of the workspace); reading only
     // dayKeyOf(start) misses those bookings — the reservation-shows-on-Plan-

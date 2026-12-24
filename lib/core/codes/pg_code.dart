@@ -11,6 +11,9 @@ abstract final class PgCode {
   /// `invalid_parameter_value`.
   static const invalidParameterValue = '22023';
 
+  /// `invalid_text_representation`: a text that is no value of its type, an id that is no uuid for example.
+  static const invalidTextRepresentation = '22P02';
+
   /// `serialization_failure`: the transaction is retried.
   static const serializationFailure = '40001';
 
