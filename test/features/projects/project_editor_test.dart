@@ -12,6 +12,7 @@ import 'dart:async';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
+import 'package:deskilo/features/projects/providers/project_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
@@ -494,6 +495,61 @@ void main() {
     await _pick(tester, 'supplier', 'New supplier');
     expect(find.byKey(const ValueKey('supplier-tax-id')), findsOneWidget);
   });
+
+  testWidgets('edit right after a save starts from the saved date', (tester) async {
+    final door = _KeepingDoor();
+    await pumpProjects(tester, door, at: '/money/projects/p-1');
+    await _tap(tester, 'project-edit');
+    await _type(tester, 'end', '01/30/2027');
+
+    // the book that follows the save is slow
+    door.held = Completer<void>();
+    await tester.tap(find.byKey(const ValueKey('project-editor-save')));
+    for (var i = 0; i < 40; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(door.callsOf('update').single.$2['ends'], '2027-01-30');
+    expect(find.byKey(const ValueKey('project-editor-save')), findsNothing, reason: 'the form does not wait for ever');
+    expect(find.byType(LinearProgressIndicator), findsWidgets);
+
+    // an editor opened now would start from the old date: it does not open
+    await tester.tap(find.byKey(const ValueKey('project-edit')), warnIfMissed: false);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const ValueKey('project-editor-save')), findsNothing);
+
+    door.held!.complete();
+    await settle(tester);
+    await _tap(tester, 'project-edit');
+    expect(_text(tester, 'end'), '1/30/2027');
+  });
+
+  testWidgets('a saved field leaves the others as they stand on the server now', (tester) async {
+    final door = _KeepingDoor();
+    await pumpProjects(tester, door, at: '/money/projects/p-1');
+    await _tap(tester, 'project-edit');
+    // somebody else plans more hours while the form is open
+    door.projects.single['hours'] = 25;
+    await _type(tester, 'label', 'Website relaunch');
+    await _tap(tester, 'project-editor-save');
+
+    final filed = door.callsOf('update').single.$2;
+    expect(filed['title'], 'Website relaunch');
+    expect(filed['hours'], 25);
+  });
+}
+
+/// A door that keeps a filed change, as the server does. While [held] is open, a list asked for after a change waits.
+class _KeepingDoor extends FakeProjectDoor {
+  Completer<void>? held;
+
+  @override
+  Future<ProjectRow> call(String w, String op, ProjectRow data) async {
+    final answer = await super.call(w, op, data);
+    // the amount comes typed and is kept as a number
+    if (op == 'update') projects.single.addAll({...data, 'budget': num.tryParse('${data['budget']}')});
+    if (op == 'list' && callsOf('update').isNotEmpty) await held?.future;
+    return op == 'list' ? {...answer, 'projects': [for (final p in projects) {...p}]} : answer;
+  }
 }
 
 /// Service categories whose read fails until [failing] is cleared.

@@ -29,7 +29,7 @@ class ItemOrderUnits {
 
 /// #4479 -- the units an order line of a STOCKED item may be in and the one it starts in. Null when the item is not restricted (not stocked,
 /// or nothing wired): the business's units then. The composition root wires it (the money feature never imports the stock).
-final itemOrderUnitsProvider = FutureProvider.autoDispose.family<ItemOrderUnits?, _ItemUnitsKey>((ref, key) async => null);
+final itemOrderUnitsProvider = FutureProvider.autoDispose.family<ItemOrderUnits?, _ItemUnitsKey>((ref, key) async => null, name: 'itemOrderUnitsProvider');
 
 /// One unit of one item of one business.
 typedef _ItemUnitKey = ({String workspaceId, String itemId, String unit});

@@ -29,6 +29,7 @@ final purchaseOrdersProvider = FutureProvider.autoDispose
         ref.watch(purchaseOrderRepositoryProvider).fetchOrders(workspaceId),
         (orders, keys) => [for (final o in orders) recordingPurchaseOrder(o, keys)],
       ),
+      name: 'purchaseOrdersProvider',
     );
 
 /// The purchase orders as the server sent them, for what is no page: a printed order and its mail carry the true
@@ -64,6 +65,7 @@ final purchaseOrderSendsProvider = FutureProvider.autoDispose
         final (of, by) = (await suppliers, await keys);
         return [for (final s in shown) recordingPurchaseOrderSend(s, of, by)];
       },
+      name: 'purchaseOrderSendsProvider',
     );
 
 /// #3307 — how the space e-mails its orders; null before it is configured.
@@ -79,6 +81,7 @@ final purchaseOrderReceiptsProvider = FutureProvider.autoDispose
     .family<List<PurchaseOrderReceipt>, String>(
       (ref, workspaceId) =>
           ref.watch(purchaseOrderRepositoryProvider).fetchReceipts(workspaceId),
+      name: 'purchaseOrderReceiptsProvider',
     );
 
 /// #4964 -- how a quantity in one unit reads in another: the business's defined conversions, wired by the
@@ -88,6 +91,7 @@ final purchaseUnitStepProvider = FutureProvider.autoDispose.family<UnitStep?, St
 /// #4964 -- an order with its deliveries and the bills charging it: what a bill being entered is compared with.
 final orderBillsProvider = FutureProvider.autoDispose.family<OrderBills?, ({String workspaceId, String orderId})>(
   (ref, key) => ref.watch(purchaseOrderRepositoryProvider).fetchOrderBills(key.workspaceId, key.orderId),
+  name: 'orderBillsProvider',
 );
 
 /// #4964 -- a supplier bill compared with the order it charges, line by line.
@@ -100,6 +104,7 @@ final billMatchProvider = FutureProvider.autoDispose
         currency: key.currency,
         unitStep: await ref.watch(purchaseUnitStepProvider(key.workspaceId).future),
       ),
+      name: 'billMatchProvider',
     );
 
 /// #4964 -- the bill's comparison read again, now, past any cached read: what an approval checks against what the

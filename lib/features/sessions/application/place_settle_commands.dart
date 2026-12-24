@@ -3,8 +3,8 @@
 // Settling an open class place, with recovery after a lost answer: one request id per intent (this place, this way), kept
 // until the server has answered, so trying again gets the first answer and never charges or takes a class twice. An
 // answer or a refusal ends the intent.
-import 'dart:async' show TimeoutException;
 
+import '../../../core/backend/connection_outcome.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -37,15 +37,13 @@ final class PlaceSettleLost extends PlaceSettleOutcome {
 /// Sends settlements through [_port], one request id per place and way until it is answered.
 class PlaceSettleCommands {
   PlaceSettleCommands(this._port, {this._newId = newRequestId, bool Function(Object)? isLost})
-    : _isLost = isLost ?? _answerLost;
+    : _isLost = isLost ?? leftOutcomeUnknown;
 
   final PlaceSettlementPort _port;
   final String Function() _newId;
   final bool Function(Object) _isLost;
   final Map<String, String> _pending = {};
 
-  /// A connection that broke, or an answer that took too long: the server may have settled the place all the same.
-  static bool _answerLost(Object error) => error is TimeoutException || isTransientNetworkFailure(error);
 
   /// Settles [bookingId] by [how].
   Future<PlaceSettleOutcome> settle(String workspaceId, {required String bookingId, required SettleHow how}) async {

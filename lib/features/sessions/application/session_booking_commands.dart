@@ -4,6 +4,7 @@
 // session for this person, this booking), kept until the server has answered. A dropped connection leaves it held, so
 // the next attempt resends the same id and gets the first answer (1078 replays it) instead of a second booking. An
 // answer or a refusal ends the intent; the next tap is a new one.
+import '../../../core/backend/connection_outcome.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -43,7 +44,7 @@ class SessionBookingCommands {
     this._clients,
     this._newId = newRequestId,
     bool Function(Object)? isLost,
-  }) : _isLost = isLost ?? isTransientNetworkFailure;
+  }) : _isLost = isLost ?? leftOutcomeUnknown;
 
   final SessionBookingPort _port;
 
