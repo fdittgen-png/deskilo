@@ -9,6 +9,7 @@ import '../domain/bi_query.dart';
 import '../domain/bi_result.dart';
 import '../domain/kpi_contract.dart';
 import '../domain/kpi_purchases.dart';
+import 'bi_fresh_read.dart';
 import 'bi_providers.dart';
 import 'kpi_providers.dart';
 
@@ -52,7 +53,8 @@ Future<BiResult> biPurchaseResult(
 ) async {
   Future<PurchaseSummaryKpi> watch(BiPeriod p) {
     final m = biMonths(p);
-    return ref.watch(purchaseSummaryProvider(workspaceId, m.from, m.to).future);
+    final read = purchaseSummaryProvider(workspaceId, m.from, m.to);
+    return biFreshRead(ref, read, read.future);
   }
 
   // Both watched before the first await (provider_watch_before_await).
@@ -115,7 +117,8 @@ Future<BiResult> biCostResult(
 ) async {
   Future<CostSummaryKpi> watch(BiPeriod p) {
     final m = biMonths(p);
-    return ref.watch(costSummaryProvider(workspaceId, m.from, m.to).future);
+    final read = costSummaryProvider(workspaceId, m.from, m.to);
+    return biFreshRead(ref, read, read.future);
   }
 
   // Both watched before the first await (provider_watch_before_await).

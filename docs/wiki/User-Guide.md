@@ -531,8 +531,10 @@ You open the space and want to see first what needs you, then the figures you ma
 **Good to know**
 
 - In a business without places, the page begins with **Your business**: **Invoice a customer**, **Quotes**, **Customers**, **Invoices** and **Me**, each only when its feature is on and your role may use it.
-- You see only the figures your role may read. A figure that could not be read shows **Not available**, never zero.
-- **Active memberships** counts memberships, not people. **Overdue receivables** leaves out invoices with no proven due date or on hold and counts them apart. Both are today's figures: no history is kept.
+- You see only the figures your role may read. A figure that could not be read says so and offers **Try again**; one the business cannot know shows **Not available**. Neither is ever zero.
+- **Active memberships** counts the active people with a plan above 0 or a running membership of the studio, each once; the number of active people stands under it. **Overdue receivables** leaves out invoices with no proven due date or on hold and counts them apart. Both are today's figures: no history is kept.
+- **Into the bank** and **Out of the bank** add the accounts of one currency. With several accounts, transfers between your own accounts are left out, and the tile says so. Two currencies stand on two lines and are never added. **Partial** means that some days have no statement.
+- **Places booked, next 7 days** counts the places taken of the classes from today on, without cancelled classes and appointments. **Passes ending soon** counts the running passes with few classes or few days left; the tile says how many. Each opens its list, and each is there only when your role may open that list and the feature is on.
 - **Customize** needs the right to read the workspace figures and the report designer.
 - The owner switches the page on as **Workspace overview** among the features. Off, the attention list and the analytics page stay as they are.
 

@@ -4884,6 +4884,28 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String biBankAccountsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Konten',
+      one: '$count Konto',
+    );
+    return '$_temp0, eigene Überträge ausgelassen';
+  }
+
+  @override
+  String biBankAccountsAddedIn(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Konten',
+      one: '$count Konto',
+    );
+    return '$amount: $_temp0, eigene Überträge ausgelassen';
+  }
+
+  @override
   String biBankCoverage(String account, String first, String last) {
     return '$account: Die Auszüge decken $first bis $last ab.';
   }
@@ -4894,7 +4916,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biBankDateBasis =>
-      'Nach Buchungstag der Bank, je Konto in seiner eigenen Währung.';
+      'Datiert nach dem Buchungstag der Bank. Die Konten einer Währung werden addiert, zwei Währungen nie.';
 
   @override
   String get biBankInflowsDefinition =>
@@ -4914,8 +4936,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biBankOutflowsTitle => 'Ausgänge von der Bank';
 
   @override
+  String biBankOwnTransferApart(String amount) {
+    return '$amount zwischen eigenen Konten übertragen, hier nicht gezählt.';
+  }
+
+  @override
   String get biBankOwnTransfers =>
       'Eine Überweisung zwischen zwei eigenen Konten des Bereichs erscheint in beiden.';
+
+  @override
+  String get biBankPartialSum =>
+      'Unvollständig: für einige Tage fehlt ein Kontoauszug';
 
   @override
   String biBankRecordedApart(String amount) {
@@ -4929,7 +4960,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biBankSeveralAccounts =>
-      'Mehrere Konten: Jedes wird für sich gezeigt. Konten und Währungen werden nie zusammengezählt.';
+      'Mehrere Konten: Jedes wird für sich gezeigt. Dieser Server sagt noch nicht, welche Buchungen Überträge zwischen ihnen sind, deshalb werden sie nicht addiert.';
 
   @override
   String biBankUnallocatedBasis(String inAmount, String outAmount) {
@@ -10895,6 +10926,21 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get classWorkspacePublic =>
       'Öffentliche Kurse für registrierte Nutzer erlauben';
+
+  @override
+  String get classesAheadColClass => 'Kurs';
+
+  @override
+  String get classesAheadColPlaces => 'Belegte Plätze';
+
+  @override
+  String get classesAheadColStarts => 'Beginn';
+
+  @override
+  String get classesAheadEmpty => 'In diesen Tagen ist kein Kurs angesetzt.';
+
+  @override
+  String get classesAheadTitle => 'Kurse der nächsten Tage';
 
   @override
   String clientClassDates(int count) {
@@ -36354,6 +36400,36 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String overviewClassPlacesAhead(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'nächste $days Tage',
+      one: 'nächster $days Tag',
+    );
+    return 'Gebuchte Plätze, $_temp0';
+  }
+
+  @override
+  String overviewClassPlacesDefinition(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'der nächsten $days Tage',
+      one: 'des nächsten $days Tages',
+    );
+    return 'Die angesetzten Kurse $_temp0, heute eingeschlossen: wie viele ihrer Plätze belegt sind. Abgesagte Kurse und Termine zählen nicht.';
+  }
+
+  @override
+  String overviewClassPlacesOf(String taken, String places) {
+    return '$taken von $places';
+  }
+
+  @override
+  String get overviewClassPlacesTitle => 'Gebuchte Plätze der nächsten Tage';
+
+  @override
   String overviewCopiedAsReport(String name) {
     return 'Als Bericht „$name“ gespeichert.';
   }
@@ -36408,7 +36484,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get overviewMembershipsDefinition =>
-      'Die heute aktiven Mitgliedschaften des Raums, alle Rollen eingeschlossen: Mitgliedschaften, nicht einzelne Personen.';
+      'Die aktiven Personen mit einem Plan über 0 oder einer laufenden Mitgliedschaft des Studios, jede einmal gezählt. Wer pausiert oder ausgetreten ist, zählt nicht, ebenso wenig eine Mitgliedschaft, die noch nicht begonnen hat oder vorbei ist. Die Zahl der Personen daneben umfasst alle, die aktiv sind.';
 
   @override
   String overviewMoveEarlier(String title) {
@@ -36454,6 +36530,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get overviewOverdueTitle => 'Überfällige Forderungen';
 
   @override
+  String get overviewPassesEnding => 'Bald endende Karten';
+
+  @override
+  String get overviewPassesEndingDefinition =>
+      'Die laufenden Karten, von denen nur wenige Kurse oder wenige Tage übrig sind. Eine aufgebrauchte, abgelaufene, eingefrorene oder noch nicht begonnene Karte zählt nicht.';
+
+  @override
+  String overviewPassesEndingRule(int sessions, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions Kurse',
+      one: '$sessions Kurs',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tage',
+      one: '$days Tag',
+    );
+    return 'Höchstens $_temp0 oder $_temp1 übrig';
+  }
+
+  @override
   String get overviewPendingActions => 'Wartet auf eine Entscheidung';
 
   @override
@@ -36467,6 +36567,17 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: 'Im Raum warten $count Anfragen auf eine Entscheidung.',
       one: 'Im Raum wartet 1 Anfrage auf eine Entscheidung.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String overviewPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Personen',
+      one: '$count Person',
     );
     return '$_temp0';
   }
@@ -36509,6 +36620,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get overviewPlacesSeats => 'Plätze';
+
+  @override
+  String get overviewReadFailed => 'Konnte nicht gelesen werden';
 
   @override
   String get overviewThisMonth => 'Dieser Monat';
@@ -36622,6 +36736,32 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get partyLinksAskedTitle => 'Lehrkräfte und Lieferanten';
+
+  @override
+  String passesEndingClassesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Noch $count Kurse',
+      one: 'Noch $count Kurs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get passesEndingColLeft => 'Übrig';
+
+  @override
+  String get passesEndingColPass => 'Karte';
+
+  @override
+  String get passesEndingEmpty => 'Keine Karte endet bald.';
+
+  @override
+  String get passesEndingNoLastDay => 'Kein letzter Tag';
+
+  @override
+  String get passesEndingNotCounted => 'Nicht nach Kursen gezählt';
 
   @override
   String get payBackAccountUnconfirmed =>

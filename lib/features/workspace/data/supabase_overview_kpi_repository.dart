@@ -3,6 +3,7 @@
 // #2583 — the overview's own figures over Supabase (0536).
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../domain/kpi_contract.dart';
 import '../domain/kpi_overview.dart';
@@ -16,6 +17,8 @@ class SupabaseOverviewKpiRepository implements OverviewKpiRepository {
     'people.active_memberships_current': 'kpi_memberships_current',
     'sales.overdue_receivables': 'kpi_overdue_receivables',
     'operations.pending_actions_current': 'kpi_pending_actions_current',
+    classPlacesKpiId: 'kpi_class_places',
+    passesEndingKpiId: 'kpi_passes_ending',
   };
 
   @override
@@ -39,8 +42,13 @@ class SupabaseOverviewKpiRepository implements OverviewKpiRepository {
       );
     } on PostgrestException catch (e, st) {
       // trace-exempt: rethrown typed; the card shows it.
-      if (e.code == PgCode.insufficientPrivilege) {
+      // a function the business has switched off reads as a right it does not have
+      if (e.code == PgCode.insufficientPrivilege || e.code == DkCode.dkn01) {
         Error.throwWithStackTrace(const KpiForbidden(), st);
+      }
+      // a server from before this figure: nothing to read again
+      if (e.code == PgCode.pgrstFunctionNotFound) {
+        Error.throwWithStackTrace(const KpiUnavailable('older_server'), st);
       }
       rethrow;
     }
