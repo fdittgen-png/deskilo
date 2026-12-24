@@ -70,8 +70,8 @@ final _invoice = Invoice(
   ],
 );
 
-Future<Uint8List> _banded({String facturXml = ''}) => buildInvoicePdf(
-  InvoicePdfRequest(
+/// What both designs print of the invoice, with [facturXml] inside when there is one.
+InvoicePdfRequest _request({String facturXml = ''}) => InvoicePdfRequest(
     invoice: _invoice,
     strings: _strings,
     addressWindow: AddressWindow.left,
@@ -86,10 +86,13 @@ Future<Uint8List> _banded({String facturXml = ''}) => buildInvoicePdf(
         : Uint8List.fromList(File('assets/pdf/sRGB2014.icc').readAsBytesSync()),
     baseFont: _ttf('assets/fonts/Roboto-Regular.ttf'),
     boldFont: _ttf('assets/fonts/Roboto-Bold.ttf'),
-  ),
-);
+  );
 
-Future<Uint8List> _positioned() async => (await tryLayoutPdf(
+/// The invoice printed by the bands.
+Future<Uint8List> _banded({String facturXml = ''}) => buildInvoicePdf(_request(facturXml: facturXml));
+
+/// The invoice printed by the standard letter.
+Future<Uint8List> _positioned({String facturXml = ''}) async => (await tryLayoutPdf(
   layoutXml: defaultLetterLayoutXml('invoice', const LetterStrings()),
   data: const {
     'number': 'INV-2026-0050',
@@ -101,6 +104,7 @@ Future<Uint8List> _positioned() async => (await tryLayoutPdf(
     documentTitle: 'Invoice',
     pageLabel: 'Page',
     datedAt: _issuedAt,
+    newDocument: () => invoicePdfDocument(_request(facturXml: facturXml)),
   ),
   font: (asset) async => _ttf(asset),
 ))!;
@@ -130,18 +134,20 @@ void main() {
     },
   );
 
-  test('so is the Factur-X with its embedded XML', () async {
-    final (a, b) = await _twice(
-      () => _banded(facturXml: '<rsm:CrossIndustryInvoice/>'),
-    );
-    expect(b, a);
-    expect(latin1.decode(a), contains('factur-x.xml'));
-    expect(
-      latin1.decode(a),
-      contains('2026-09-04T08:30:15'),
-      reason: 'the PDF/A metadata names the issue',
-    );
-  });
+  for (final (design, make) in [('banded', _banded), ('positioned', _positioned)]) {
+    test('so is the $design Factur-X with its embedded XML', () async {
+      final (a, b) = await _twice(
+        () => make(facturXml: '<rsm:CrossIndustryInvoice/>'),
+      );
+      expect(b, a);
+      expect(latin1.decode(a), contains('factur-x.xml'));
+      expect(
+        latin1.decode(a),
+        contains('2026-09-04T08:30:15'),
+        reason: 'the PDF/A metadata names the issue',
+      );
+    });
+  }
 
   test('and the positioned invoice', () async {
     final (a, b) = await _twice(_positioned);

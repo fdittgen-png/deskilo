@@ -120,9 +120,10 @@ needs the deployment entity registry (reference.md "Flags").
   placeholder. `Text` literals are read by `tool/l10n_audit` (#2055, wrapped lines
   included): only `context.l10n.x` (never null, #2388 — no Dart-side English) or a literal made of interpolations passes.
   Reach for `MaterialLocalizations` before inventing a key for a generic action.
-- **Codegen.** A freezed class or a `@riverpod` provider body change changes its
-  `.g.dart`: `dart run build_runner build --delete-conflicting-outputs`, commit the
-  output. If a full run hangs in a worktree, use `--build-filter 'lib/<path>/<file>.g.dart'`
+- **Codegen.** `regen.sh` (part of `check.sh` and `preview.sh`) writes the new hash of a
+  provider whose body alone changed and names the providers that need the generator. Those, and
+  a changed freezed class: `python3 ~/.claude/lane-tools/ram.py run build_runner 3000 -- dart run
+  build_runner build`, commit the output. If a full run hangs in a worktree, use `--build-filter 'lib/<path>/<file>.g.dart'`
   (macOS has no `timeout`); a stale `build.dart.aot` holds the lock (reference.md "Tooling").
   Before a filtered run, record existing generated-file edits/deletions. Review
   its result and restore only unrelated generated output that THIS run deleted
@@ -140,7 +141,7 @@ python3 scripts/worktree_prepare.py          # check-only; do not hide unresolve
 ~/.claude/lane-tools/tests.sh <your tests>   # while working: only the touched tests (up to 5 files: the guarded runner)
 python3 ~/.claude/lane-tools/db.py 961 341   # a migration or pgTAP: replays, writes the snapshots, runs these files; seconds
 # done and committed: ONE of these two, on the final head
-~/.claude/lane-tools/check.sh                # with a migration, or more than 500 picked test files: about 6 minutes;
+~/.claude/lane-tools/check.sh                # with a migration, or more than 500 picked test files: 6 to 9 minutes, 3 to 5 when a rule is red;
                                              # exit 6: this Mac is busy, the LINT-PREVIEW it names runs the tests
 ~/.claude/lane-tools/preview.sh              # every other item: one run in CI, green merges directly
 ```

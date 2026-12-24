@@ -12,7 +12,8 @@ AS $function$
     'currency', o.currency, 'expected_on', o.expected_on, 'note', o.note,
     'recipient_email', o.recipient_email, 'revision', o.revision,
     'sent_at', o.sent_at, 'sent_via', o.sent_via, 'cancelled_at', o.cancelled_at,
-    'cancel_reason', o.cancel_reason, 'created_at', o.created_datetime,
+    'cancel_reason', o.cancel_reason,
+    'closed_at', o.closed_at, 'close_reason', o.close_reason, 'created_at', o.created_datetime,
     'accepted_cents', public.purchase_order_expected_cents(o.id),
     'lines', coalesce((select jsonb_agg(jsonb_build_object(
                'line_no', l.line_no, 'service_id', l.service_id, 'description', l.description,

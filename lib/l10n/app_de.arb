@@ -18974,6 +18974,7 @@
   "orderEditTitle": "Auftrag bearbeiten",
   "orderEventAmended": "Änderung {revision} begonnen",
   "orderEventCancelled": "Storniert",
+  "orderEventClosed": "Rest abgeschlossen",
   "orderEventConfirmed": "Revision {revision} bestätigt",
   "orderEventCreated": "Angelegt",
   "orderEventDelivered": "Ware geliefert",
@@ -19053,6 +19054,22 @@
   "orderPaymentVoid": "Rechnung storniert",
   "orderProjectLine": "Projekt: {title}",
   "orderProjectNone": "Das Projektbuch enthält noch kein Projekt.",
+  "orderRestClose": "Rest abschließen",
+  "orderRestClosed": "Abgeschlossen",
+  "orderRestClosedBecause": "Rest abgeschlossen: {reason}",
+  "orderRestClosedDelivered": "Abgeschlossen · {done} von {ordered} geliefert",
+  "orderRestClosedReceived": "Abgeschlossen · {done} von {ordered} erhalten",
+  "orderRestHintPurchase": "Es wird nichts mehr erwartet, und es kann nichts mehr eingehen. Die Bestellung behält, was bestellt wurde und was angekommen ist.",
+  "orderRestHintSales": "Es wird nichts mehr geliefert. Die Rechnung übernimmt, was geliefert wurde.",
+  "orderRestReason": "Warum wird der Rest abgeschlossen?",
+  "orderRestRefusedAdvance": "Der Kunde hat {amount} mehr angezahlt, als die gelieferte Ware kostet. Zahlen Sie zuerst die Differenz zurück.",
+  "orderRestRefusedCancelled": "Die Bestellung ist storniert: Es gibt keinen Rest zum Abschließen.",
+  "orderRestRefusedClosed": "Der Rest ist bereits abgeschlossen.",
+  "orderRestRefusedInvoiced": "Der ganze Auftrag ist berechnet und behält deshalb seinen Rest.",
+  "orderRestRefusedNothingDelivered": "Es wurde noch nichts geliefert. Stornieren Sie stattdessen den Auftrag.",
+  "orderRestRefusedNothingLeft": "Alles ist vollständig: Es gibt keinen Rest zum Abschließen.",
+  "orderRestRefusedNothingReceived": "Es ist noch nichts angekommen. Stornieren Sie stattdessen die Bestellung.",
+  "orderRestStale": "Der Auftrag hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen Stand zu sehen.",
   "orderReturnExceeds": "Eine Rücksendung nimmt nur Positionen des zurückgegebenen Auftrags zurück und nicht mehr, als geliefert und noch nicht zurückgegeben wurde.",
   "orderReturnNotMoved": "Ein Rücksendeauftrag ist nur ein Beleg: Auf ihn wird keine Ware geliefert und er wird nicht berechnet.",
   "orderReturnsField": "Zurückgegebener Auftrag",
@@ -23586,6 +23603,18 @@
   "@reportFieldMeaningAccountHolder": {
     "description": "#966 report guide: meaning of account_holder"
   },
+  "reportFieldMeaningBalanceAmount": "Der Saldo mit Vorzeichen: unter null ist noch zu zahlen (Monatsrechnung)",
+  "@reportFieldMeaningBalanceAmount": {
+    "description": "Report guide: meaning of balance_amount"
+  },
+  "reportFieldMeaningBalanceNote": "Was der Saldo nicht enthält, solange ein Dokument auf Prüfung wartet (Monatsrechnung)",
+  "@reportFieldMeaningBalanceNote": {
+    "description": "Report guide: meaning of balance_note"
+  },
+  "reportFieldMeaningBalanceState": "Wie der Saldo steht: beglichen, offen oder ungeprüft (Monatsrechnung)",
+  "@reportFieldMeaningBalanceState": {
+    "description": "Report guide: meaning of balance_state"
+  },
   "reportFieldMeaningBankAccount": "Die Kontonummer",
   "@reportFieldMeaningBankAccount": {
     "description": "#966 report guide: meaning of bank_account"
@@ -23667,6 +23696,10 @@
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"
   },
+  "reportFieldMeaningEntitlement": "Die verbrauchten Halbtage von denen, die der Monat enthält (Monatsrechnung)",
+  "@reportFieldMeaningEntitlement": {
+    "description": "Report guide: meaning of entitlement"
+  },
   "reportFieldMeaningEscompte": "Der Hinweis zum Skonto",
   "@reportFieldMeaningEscompte": {
     "description": "#966 report guide: meaning of escompte"
@@ -23688,6 +23721,10 @@
     "description": "#966 report guide: meaning of insurance"
   },
   "reportFieldMeaningInvoiceReference": "Die eigene Zahlungsreferenz der Rechnung, bei der Ausstellung festgelegt",
+  "reportFieldMeaningInvoicedSeparately": "Posten auf einer eigenen Rechnung, mit deren Nummer; in keiner Summe des Monats",
+  "@reportFieldMeaningInvoicedSeparately": {
+    "description": "Report guide: meaning of invoiced_separately"
+  },
   "reportFieldMeaningIssued": "Das Ausstellungsdatum",
   "@reportFieldMeaningIssued": {
     "description": "#966 report guide: meaning of issued"
@@ -23716,6 +23753,14 @@
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
   },
+  "reportFieldMeaningOpenPositions": "Was noch auf Bestätigung wartet, jeweils mit seinem Betrag (Monatsrechnung)",
+  "@reportFieldMeaningOpenPositions": {
+    "description": "Report guide: meaning of open_positions"
+  },
+  "reportFieldMeaningPackages": "Die im Monat gekauften Tagespakete, jedes mit seinem Betrag (Monatsrechnung)",
+  "@reportFieldMeaningPackages": {
+    "description": "Report guide: meaning of packages"
+  },
   "reportFieldMeaningPaidSoFar": "Was bisher bezahlt wurde, sobald etwas bezahlt ist",
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
@@ -23735,6 +23780,10 @@
   "reportFieldMeaningPayments": "Bereits erhaltene Zahlungen",
   "@reportFieldMeaningPayments": {
     "description": "#966 report guide: meaning of payments"
+  },
+  "reportFieldMeaningPaymentsCredits": "Jede Zahlung und Gutschrift des Monats mit Datum und Betrag (Monatsrechnung)",
+  "@reportFieldMeaningPaymentsCredits": {
+    "description": "Report guide: meaning of payments_credits"
   },
   "reportFieldMeaningPendingExpensesTotal": "Noch freizugebende Ausgaben",
   "@reportFieldMeaningPendingExpensesTotal": {
@@ -23835,6 +23884,14 @@
   "reportFieldMeaningSellerVatId": "Die USt-IdNr. des Verkäufers",
   "@reportFieldMeaningSellerVatId": {
     "description": "#966 report guide: meaning of seller_vat_id"
+  },
+  "reportFieldMeaningServices": "Die Leistungen des Monats, jede mit ihrem Betrag (Monatsrechnung)",
+  "@reportFieldMeaningServices": {
+    "description": "Report guide: meaning of services"
+  },
+  "reportFieldMeaningServicesTotal": "Was die Leistungen des Monats zusammen kosten (Monatsrechnung)",
+  "@reportFieldMeaningServicesTotal": {
+    "description": "Report guide: meaning of services_total"
   },
   "reportFieldMeaningSiteAddress": "Die Adresse des Dokument-Standorts",
   "@reportFieldMeaningSiteAddress": {

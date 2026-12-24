@@ -18974,6 +18974,7 @@
   "orderEditTitle": "Modifier la commande",
   "orderEventAmended": "Modification {revision} ouverte",
   "orderEventCancelled": "Annulée",
+  "orderEventClosed": "Reste soldé",
   "orderEventConfirmed": "Révision {revision} confirmée",
   "orderEventCreated": "Créée",
   "orderEventDelivered": "Marchandises livrées",
@@ -19053,6 +19054,22 @@
   "orderPaymentVoid": "Facture annulée",
   "orderProjectLine": "Projet : {title}",
   "orderProjectNone": "Le carnet de projets ne contient encore aucun projet.",
+  "orderRestClose": "Solder le reste",
+  "orderRestClosed": "Soldée",
+  "orderRestClosedBecause": "Reste soldé : {reason}",
+  "orderRestClosedDelivered": "Soldée · {done} sur {ordered} livrés",
+  "orderRestClosedReceived": "Soldée · {done} sur {ordered} reçus",
+  "orderRestHintPurchase": "Plus rien n’est attendu et plus rien ne peut être reçu. La commande garde ce qui a été commandé et ce qui est arrivé.",
+  "orderRestHintSales": "Plus rien n’est livré. La facture reprend ce qui a été livré.",
+  "orderRestReason": "Pourquoi le reste est-il soldé ?",
+  "orderRestRefusedAdvance": "Le client a versé {amount} de plus en acompte que le prix de la marchandise livrée. Remboursez d’abord la différence.",
+  "orderRestRefusedCancelled": "La commande est annulée : il n’y a pas de reste à solder.",
+  "orderRestRefusedClosed": "Le reste de cette commande est déjà soldé.",
+  "orderRestRefusedInvoiced": "Toute la commande est facturée, elle garde donc son reste.",
+  "orderRestRefusedNothingDelivered": "Rien n’a encore été livré. Annulez plutôt la commande.",
+  "orderRestRefusedNothingLeft": "La commande est complète : il n’y a pas de reste à solder.",
+  "orderRestRefusedNothingReceived": "Rien n’est encore arrivé. Annulez plutôt la commande.",
+  "orderRestStale": "La commande a changé depuis que vous l’avez ouverte. Rouvrez-la pour voir où elle en est.",
   "orderReturnExceeds": "Un retour ne reprend que des lignes de la commande retournée, et pas plus que ce qui a été livré et pas encore retourné.",
   "orderReturnNotMoved": "Une commande de retour n'est qu'un document : aucune marchandise n'est livrée sur elle et elle n'est pas facturée.",
   "orderReturnsField": "Commande retournée",
@@ -23586,6 +23603,18 @@
   "@reportFieldMeaningAccountHolder": {
     "description": "#966 report guide: meaning of account_holder"
   },
+  "reportFieldMeaningBalanceAmount": "Le solde avec son signe : en dessous de zéro, c’est ce qui reste à payer (facture mensuelle)",
+  "@reportFieldMeaningBalanceAmount": {
+    "description": "Report guide: meaning of balance_amount"
+  },
+  "reportFieldMeaningBalanceNote": "Ce que le solde ne comprend pas tant qu’un document attend sa vérification (facture mensuelle)",
+  "@reportFieldMeaningBalanceNote": {
+    "description": "Report guide: meaning of balance_note"
+  },
+  "reportFieldMeaningBalanceState": "Où en est le solde : réglé, à régler ou non vérifié (facture mensuelle)",
+  "@reportFieldMeaningBalanceState": {
+    "description": "Report guide: meaning of balance_state"
+  },
   "reportFieldMeaningBankAccount": "Le numéro de compte",
   "@reportFieldMeaningBankAccount": {
     "description": "#966 report guide: meaning of bank_account"
@@ -23667,6 +23696,10 @@
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"
   },
+  "reportFieldMeaningEntitlement": "Les demi-journées utilisées sur celles que le mois comprend (facture mensuelle)",
+  "@reportFieldMeaningEntitlement": {
+    "description": "Report guide: meaning of entitlement"
+  },
   "reportFieldMeaningEscompte": "La mention d'escompte",
   "@reportFieldMeaningEscompte": {
     "description": "#966 report guide: meaning of escompte"
@@ -23688,6 +23721,10 @@
     "description": "#966 report guide: meaning of insurance"
   },
   "reportFieldMeaningInvoiceReference": "La référence de paiement propre à la facture, fixée à son émission",
+  "reportFieldMeaningInvoicedSeparately": "Frais sur une facture à part, avec son numéro ; dans aucun total du mois",
+  "@reportFieldMeaningInvoicedSeparately": {
+    "description": "Report guide: meaning of invoiced_separately"
+  },
   "reportFieldMeaningIssued": "La date d'émission",
   "@reportFieldMeaningIssued": {
     "description": "#966 report guide: meaning of issued"
@@ -23716,6 +23753,14 @@
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
   },
+  "reportFieldMeaningOpenPositions": "Ce qui attend encore une validation, avec son montant (facture mensuelle)",
+  "@reportFieldMeaningOpenPositions": {
+    "description": "Report guide: meaning of open_positions"
+  },
+  "reportFieldMeaningPackages": "Les forfaits de jours achetés dans le mois, chacun avec son montant (facture mensuelle)",
+  "@reportFieldMeaningPackages": {
+    "description": "Report guide: meaning of packages"
+  },
   "reportFieldMeaningPaidSoFar": "Ce qui a déjà été payé, dès qu'un paiement a eu lieu",
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
@@ -23735,6 +23780,10 @@
   "reportFieldMeaningPayments": "Les règlements déjà reçus",
   "@reportFieldMeaningPayments": {
     "description": "#966 report guide: meaning of payments"
+  },
+  "reportFieldMeaningPaymentsCredits": "Chaque paiement et crédit du mois, avec sa date et son montant (facture mensuelle)",
+  "@reportFieldMeaningPaymentsCredits": {
+    "description": "Report guide: meaning of payments_credits"
   },
   "reportFieldMeaningPendingExpensesTotal": "Dépenses encore à valider",
   "@reportFieldMeaningPendingExpensesTotal": {
@@ -23835,6 +23884,14 @@
   "reportFieldMeaningSellerVatId": "Le numéro de TVA du vendeur",
   "@reportFieldMeaningSellerVatId": {
     "description": "#966 report guide: meaning of seller_vat_id"
+  },
+  "reportFieldMeaningServices": "Les services du mois, chacun avec son montant (facture mensuelle)",
+  "@reportFieldMeaningServices": {
+    "description": "Report guide: meaning of services"
+  },
+  "reportFieldMeaningServicesTotal": "Ce que coûtent ensemble les services du mois (facture mensuelle)",
+  "@reportFieldMeaningServicesTotal": {
+    "description": "Report guide: meaning of services_total"
   },
   "reportFieldMeaningSiteAddress": "L'adresse du site du document",
   "@reportFieldMeaningSiteAddress": {

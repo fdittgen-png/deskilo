@@ -46,8 +46,9 @@ begin
     from (
       select b.id, b.workspace_id, w.name as workspace_name, b.session_id, b.member_id,
              s.service_id, s.origin, coalesce(v.name, '') as service_name,
-             coalesce(pr.display_name, '') as practitioner_name,
-             -- everybody who leads it for whoever books for anybody or runs the services; else who agreed to be shown
+             -- who leads it, all of them for whoever books for anybody or runs the services; else who agreed to be shown
+             coalesce(case when pr.public_consent or public.session_books_for_anyone(b.workspace_id) then pr.display_name end, '')
+               as practitioner_name,
              public.session_leaders_json(s.id, not public.session_books_for_anyone(b.workspace_id)) as leaders,
              coalesce(r.name, '') as room_name,
              s.starts_at, s.ends_at, b.state, b.waiting_position, b.offered_until, b.cancel_deadline,
