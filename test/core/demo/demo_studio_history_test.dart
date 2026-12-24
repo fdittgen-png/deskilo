@@ -8,13 +8,14 @@ import 'package:deskilo/core/demo/data/demo_money.dart'
     show demoBrightonClasses, demoStudioPilatesMatId, demoStudioYogaFlowId;
 import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoDeskStore;
 import 'package:deskilo/core/demo/data/fixture_clock.dart';
+import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
-import 'package:deskilo/core/demo/demo_space_ids.dart' show demoStudioSpaceId;
+import 'package:deskilo/core/demo/demo_space_ids.dart' show demoFirstSpaceId, demoStudioSpaceId;
 import 'package:deskilo/core/demo/demo_spaces.dart';
-import 'package:deskilo/core/demo/seed/demo_class_bookings.dart' show demoInversionsNext, demoInversionsServiceId;
+import 'package:deskilo/core/demo/seed/demo_class_bookings.dart' show demoInversionsNext, demoInversionsServiceId, demoSessionIdOf;
 import 'package:deskilo/core/demo/seed/demo_course_features.dart';
-import 'package:deskilo/core/demo/seed/demo_session_facts.dart' show demoSessionCancelHours;
+import 'package:deskilo/core/demo/seed/demo_session_facts.dart' show demoSessionCancelHours, demoStudioMovedFriday;
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' 
     show demoSessionProducts, demoSessionTimetable, demoStudioHeldBy, demoStudioKindOf, demoStudioUseId;
 import 'package:deskilo/core/demo/seed/demo_studio_course.dart' show demoStudioCourseEntryId;
@@ -25,6 +26,8 @@ import 'package:deskilo/features/money/presentation/invoicing/invoicing_reads.da
 import 'package:deskilo/features/money/providers/customer_statement_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/recorded_payments_providers.dart';
+import 'package:deskilo/features/reservations/domain/my_reservations.dart';
+import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/bi_providers.dart';
@@ -589,6 +592,28 @@ void main() {
     });
   });
 
+  test('Me lists the classes of the studio once its link was opened, and builds nothing of it before', () async {
+    final fixture = DemoFixture.build(now: DateTime.utc(kTestNow.year, kTestNow.month, kTestNow.day, 8));
+    final home = fixture.workspaces.workspaces.firstWhere((w) => w.id == demoFirstSpaceId);
+    final me = ProviderContainer(
+      overrides: [...demoOverrides(fixture), currentWorkspaceProvider.overrideWith((ref) async => home)],
+    );
+    addTearDown(me.dispose);
+    await me.read(currentWorkspaceProvider.future);
+    Future<Set<String>> businesses() async => {
+      for (final c in (await me.read(classDirectoryProvider(null)).read(0)).items) c.workspace,
+    };
+    expect(await businesses(), {demoFirstSpaceId});
+    // their reservations of places are read from the same businesses
+    await me.read(myReservationsRepositoryProvider).page(
+      const MyReservationsSource(installationId: 'demo', workspaceIds: []),
+      MyReservationsQuery(from: kTestNow, to: kTestNow.add(const Duration(days: 7))),
+    );
+    expect(fixture.builtSpaces, isNot(contains(DemoSpaceKey.studio)));
+    fixture.revealStudio();
+    expect(await businesses(), {demoFirstSpaceId, demoStudioSpaceId});
+  });
+
   group('on the pages of the sessions', () {
     // a fixture of its own: these tests change what the desk keeps
     final now = DateTime.utc(kTestNow.year, kTestNow.month, kTestNow.day, 8);
@@ -605,6 +630,18 @@ void main() {
     });
 
     group('the roster', () {
+      test('has the same classes, times and open places at the first look as after the walk of the timetable', () async {
+        final roster = studio.read(sessionRosterPortProvider) as InMemorySessionRoster;
+        Set<(String, DateTime, int, int)> seen() => {
+          for (final s in roster.sessions) (s.sessionId, s.startsAt, s.places.length, s.openPlaces.length),
+        };
+        final first = seen();
+        final moved = demoSessionIdOf('demo-studio-$demoStudioYogaFlowId-${DateTime.friday}', demoStudioMovedFriday(demoDateOf(now)));
+        expect(first.map((s) => s.$1), contains(moved), reason: 'the class moved to a Saturday is among the first');
+        await roster.day(demoStudioSpaceId, from: now, to: now.add(const Duration(days: 1)), mine: false);
+        expect(first, seen());
+      });
+
       test('has every class of the years once, with who came and who did not, and nobody who cancelled', () async {
         final roster = studio.read(sessionRosterPortProvider) as InMemorySessionRoster;
         final today = DateTime.utc(kTestNow.year, kTestNow.month, kTestNow.day);

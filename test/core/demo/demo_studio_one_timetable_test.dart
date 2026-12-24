@@ -17,7 +17,6 @@ import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_leaders.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
-import 'package:deskilo/features/sessions/domain/session_plan.dart' show PlannedSession;
 import 'package:deskilo/features/sessions/domain/session_timetable.dart' show TimetableEntryDraft;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -105,9 +104,8 @@ void main() {
         final walked = {for (final c in await week.classes()) said(c)};
         final first = {for (final c in week.starting()) said(c)};
         expect(first, isNotEmpty);
-        expect(first.difference(walked), isEmpty);
-        // a date moved to another day comes with the walk
-        expect(walked.difference(first), hasLength(key == DemoSpaceKey.studio ? 1 : 0));
+        // a date moved to another day is there from the first look, on its new day
+        expect(first, walked);
       });
 
       test('every teacher gives the service and works then, no class is larger than its room, nothing overlaps', () async {

@@ -905,9 +905,14 @@ class _HistoryBuilder {
     _ => null,
   };
 
+  /// The pass and the trial the studio sells, looked up once for the hundreds sold.
+  late final _products = {
+    for (final kind in [DemoStudioSaleKind.trial, DemoStudioSaleKind.pass]) kind: demoStudioProductOf(kind),
+  };
+
   /// Sells [who] a pass or a trial as the studio's products have it, paid at the desk on [day].
   DemoStudioSale _sellPass(int who, DemoStudioSaleKind kind, DateTime day) {
-    final product = demoStudioProductOf(kind);
+    final product = _products[kind]!;
     final sale = _sell(who, kind, day, days: product.days, sessions: product.sessions);
     _paid[sale] = day;
     return _pass[who] = sale;

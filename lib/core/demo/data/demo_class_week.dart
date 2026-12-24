@@ -194,11 +194,17 @@ class DemoClassWeek {
     ];
   }
 
-  /// The classes the Demo starts with, for a reader who cannot wait for the first walk; a date moved to another day comes with
-  /// that walk.
+  /// The classes the Demo starts with, for a reader who cannot wait for the first walk: the same as that walk finds, a date
+  /// moved to another day among them.
   List<({BookableSession session, bool off})> starting() {
     final today = _today, closed = _closed, changes = demoSessionDateChanges(today);
     final (:from, :to) = _span(timetable.productWeeksAhead);
+    // when the date of [change] begins: where it was moved to, else as the timetable has it
+    DateTime at(DateChange? change, DateTime planned) => switch (change) {
+      DateMoved(:final date, :final startMinute) =>
+        tz.TZDateTime(zone, date.year, date.month, date.day, 0, startMinute),
+      _ => planned,
+    };
     return [
       for (final e in demoSessionTimetable(today, now: clock())[workspaceId] ?? const <TimetableEntry>[])
         if (e.course == null)
@@ -210,15 +216,13 @@ class DemoClassWeek {
             until: to.add(const Duration(days: DateTime.daysPerWeek)),
           ))
             if (changes[e.id]?[o.recurrenceDate] case final change
-                when change is! DateMoved &&
-                    !closed.contains(o.recurrenceDate) &&
-                    !o.startsAt.isBefore(from) &&
-                    o.startsAt.isBefore(to))
+                when !closed.contains(change is DateMoved ? change.date : o.recurrenceDate))
+              if (at(change, o.startsAt) case final startsAt when !startsAt.isBefore(from) && startsAt.isBefore(to))
               (
                 session: BookableSession(
                   id: demoSessionIdOf(e.id, o.recurrenceDate), serviceId: e.serviceId,
                   serviceName: money.services.where((s) => s.id == e.serviceId).firstOrNull?.name ?? '',
-                  startsAt: o.startsAt.toUtc(), endsAt: o.startsAt.add(Duration(minutes: e.durationMinutes)).toUtc(),
+                  startsAt: startsAt.toUtc(), endsAt: startsAt.add(Duration(minutes: e.durationMinutes)).toUtc(),
                   capacity: e.capacity, practitionerId: e.practitionerId, leaders: _several(e.leaders),
                   level: demoClassLevels[e.serviceId] ?? '', join: _joined(e.serviceId),
                   roomName: demoSessionRooms[workspaceId]?.where((r) => r.id == e.roomId).firstOrNull?.name ?? '',
