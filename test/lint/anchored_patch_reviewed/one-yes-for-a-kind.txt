@@ -1,4 +1,4 @@
 # restates apply_business_kind_v1 (1170, patched by 1326) from its snapshot (supabase/schema/functions,
 # pg_get_functiondef of the replayed schema), which carries the patch: a till the country has no rules for stays off and
 # is answered as left_off. Against it the change is the type of shop, stored with the kind. pgTAP 977 and 975 run it.
-apply_business_kind_v1@1334
+apply_business_kind_v1@1336
