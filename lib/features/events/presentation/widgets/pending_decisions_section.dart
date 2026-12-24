@@ -19,6 +19,7 @@ import '../../domain/event_decision.dart';
 import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
 import '../../providers/event_providers.dart';
+import '../event_destination.dart';
 import '../event_lines.dart';
 import '../event_when.dart';
 import 'validation_trail.dart';
@@ -238,6 +239,17 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
                                 event.type.dbName, policies)
                             .sequential,
                       ),
+                      // whoever decides sees what the absence touches before the answer
+                      if (event.type == EventType.memberAbsence)
+                        if (eventTap(context, event) case final open?)
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: TextButton(
+                              key: ValueKey('pending-absence-${event.id}'),
+                              onPressed: open,
+                              child: Text(l10n.absenceDecideFirst),
+                            ),
+                          ),
                       WaitingRequest(
                         event: event,
                         line: eventLine(l10n, event, names, targets, currency),

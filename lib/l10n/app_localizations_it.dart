@@ -78,6 +78,219 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String absenceAlsoAsked(String day) {
+    return 'Chiesto anche, fino al $day: ancora senza risposta';
+  }
+
+  @override
+  String get absenceAsk => 'Chiedere un’assenza';
+
+  @override
+  String absenceAskLead(String business) {
+    return '$business decide. Fino alla risposta non cambia nulla.';
+  }
+
+  @override
+  String get absenceAsked =>
+      'La richiesta è stata inviata. Attende una risposta.';
+
+  @override
+  String absenceAt(String business) {
+    return 'Le sue assenze presso $business';
+  }
+
+  @override
+  String get absenceAway => 'assente';
+
+  @override
+  String get absenceBack => 'Sono tornato';
+
+  @override
+  String get absenceBackDone => 'Bentornato. L’assenza è finita.';
+
+  @override
+  String get absenceBackLead =>
+      'L’assenza finisce ora. Le lezioni affidate ad altri restano a loro.';
+
+  @override
+  String absenceBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count persone iscritte',
+      one: '1 persona iscritta',
+      zero: 'Nessun iscritto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceDayMissing => 'Scelga un giorno non anteriore al primo.';
+
+  @override
+  String get absenceDecideFirst => 'Vedere le sessioni interessate';
+
+  @override
+  String get absenceExtend => 'Prolungare l’assenza';
+
+  @override
+  String get absenceExtendLead =>
+      'La fine approvata resta valida fino alla risposta.';
+
+  @override
+  String get absenceExtendOpenLead =>
+      'La sua assenza non ha ancora una fine. Dica quando riesaminarla.';
+
+  @override
+  String get absenceExtended => 'È salvato.';
+
+  @override
+  String get absenceKindHelper => 'Lo legge solo lei e chi decide.';
+
+  @override
+  String get absenceKindLabel => 'Motivo';
+
+  @override
+  String get absenceKindLeave => 'Ferie';
+
+  @override
+  String get absenceKindMissing => 'Scelga un motivo.';
+
+  @override
+  String get absenceKindOther => 'Altro';
+
+  @override
+  String get absenceKindSick => 'Malattia';
+
+  @override
+  String get absenceLost =>
+      'Nessuna risposta. Invii di nuovo: non si salva mai due volte.';
+
+  @override
+  String get absenceMine => 'Assenze';
+
+  @override
+  String get absenceNoTeacher => 'Non resta nessuno per tenerla.';
+
+  @override
+  String get absenceNone => 'Non ha chiesto nessuna assenza.';
+
+  @override
+  String get absenceOpenNone => 'Ogni sessione ha un insegnante.';
+
+  @override
+  String get absenceOpenTitle => 'Sessioni senza insegnante';
+
+  @override
+  String get absenceOtherTeacher => 'C’è un altro insegnante.';
+
+  @override
+  String get absencePartAfternoon => 'Pomeriggio';
+
+  @override
+  String get absencePartDay => 'Giornata';
+
+  @override
+  String get absencePartMorning => 'Mattina';
+
+  @override
+  String get absencePeople => 'Persone iscritte';
+
+  @override
+  String absencePersonAway(String person) {
+    return '$person · assente';
+  }
+
+  @override
+  String get absencePlanner => 'Sostituire, spostare o annullare';
+
+  @override
+  String absenceReason(String kind) {
+    return 'Motivo: $kind';
+  }
+
+  @override
+  String get absenceReassign => 'Affidare a un altro';
+
+  @override
+  String get absenceReport => 'Segnalare che sono assente da ora';
+
+  @override
+  String absenceReportLead(String business) {
+    return 'È assente da ora, finché non segnala il ritorno. $business lo vede subito.';
+  }
+
+  @override
+  String get absenceReportSend => 'Segnalare';
+
+  @override
+  String get absenceReported => 'La sua assenza è segnalata.';
+
+  @override
+  String absenceReviewOn(String day) {
+    return 'Prossima verifica il $day';
+  }
+
+  @override
+  String get absenceSend => 'Inviare la richiesta';
+
+  @override
+  String get absenceSessions => 'Sessioni interessate';
+
+  @override
+  String get absenceSessionsLead =>
+      'Nessuna cambia da sola. Decida per ciascuna.';
+
+  @override
+  String get absenceSessionsNone => 'Nessuna sessione è interessata.';
+
+  @override
+  String absenceSince(String when) {
+    return 'Da $when';
+  }
+
+  @override
+  String absenceSpoken(String person, String away, String days) {
+    return '$person, $away: $days';
+  }
+
+  @override
+  String get absenceStateApproved => 'Approvata';
+
+  @override
+  String get absenceStateDeclined => 'Rifiutata';
+
+  @override
+  String get absenceStateEnded => 'Finita';
+
+  @override
+  String get absenceStateInForce => 'Segnalata, ancora senza fine';
+
+  @override
+  String get absenceStateRequested => 'In attesa di risposta';
+
+  @override
+  String get absenceStateUnanswered => 'Senza risposta, quindi non vale';
+
+  @override
+  String get absenceStateWithdrawn => 'Ritirata';
+
+  @override
+  String get absenceUntilDay => 'Fino al';
+
+  @override
+  String get absenceWeek => 'Chi manca questa settimana';
+
+  @override
+  String get absenceWithdraw => 'Ritirare';
+
+  @override
+  String get absenceWithdrawLead => 'Non è più assente in quei giorni.';
+
+  @override
+  String get absenceWithdrawn => 'È ritirato.';
+
+  @override
   String get accessKindNegotiations => 'Negoziazioni di prezzo';
 
   @override
@@ -2223,6 +2436,17 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: 'Esaminare $count rendiconti di regolamento trattenuti',
       one: 'Esaminare 1 rendiconto di regolamento trattenuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSessionsWithoutTeacher(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessioni sono senza insegnante dopo un’assenza',
+      one: '1 sessione è senza insegnante dopo un’assenza',
     );
     return '$_temp0';
   }
