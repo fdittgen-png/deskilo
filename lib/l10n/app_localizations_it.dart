@@ -41515,6 +41515,287 @@ class AppLocalizationsIt extends AppLocalizations {
   String get recapEmpty => 'Nessuna inversione contabile in questo periodo.';
 
   @override
+  String recordDisposalAhead(String day) {
+    return 'Questo è solo uno sguardo al $day. Da qui non si può eliminare nulla.';
+  }
+
+  @override
+  String get recordDisposalAskAgain => 'Chiedi di nuovo';
+
+  @override
+  String recordDisposalChooseAll(int count) {
+    return 'Scegli tutte quelle che possono andare ($count)';
+  }
+
+  @override
+  String recordDisposalConfirmAnonymise(int count) {
+    return 'Rese anonime: $count';
+  }
+
+  @override
+  String recordDisposalConfirmArchive(int count) {
+    return 'Archiviate: $count';
+  }
+
+  @override
+  String recordDisposalConfirmErase(int count) {
+    return 'Cancellate: $count';
+  }
+
+  @override
+  String get recordDisposalConfirmFinal =>
+      'Rendere anonimo e cancellare non si possono annullare.';
+
+  @override
+  String get recordDisposalConfirmLeaves =>
+      'Di una scheda resa anonima restano il tipo, la politica sotto cui era conservata e il giorno in cui la scheda è stata creata.';
+
+  @override
+  String get recordDisposalConfirmStays =>
+      'Restano: i consensi, l’elenco di chi ha letto le schede e il fatto che questo è stato fatto.';
+
+  @override
+  String recordDisposalConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Eliminare $count schede clienti?',
+      one: 'Eliminare 1 scheda cliente?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalDay => 'Scadute il';
+
+  @override
+  String get recordDisposalDayHelper =>
+      'Oggi, o un giorno successivo per guardare avanti.';
+
+  @override
+  String get recordDisposalDayRefused =>
+      'Quel giorno è passato. Scelga oggi o un giorno successivo.';
+
+  @override
+  String get recordDisposalDoneAnonymise => 'Resa anonima';
+
+  @override
+  String get recordDisposalDoneArchive => 'Archiviata';
+
+  @override
+  String get recordDisposalDoneErase => 'Cancellata';
+
+  @override
+  String get recordDisposalDoneOther =>
+      'Fatta, in un modo che questa versione dell’app non conosce';
+
+  @override
+  String recordDisposalDue(int count) {
+    return 'Scadute ($count)';
+  }
+
+  @override
+  String recordDisposalDueFrom(String day) {
+    return 'In scadenza dal $day';
+  }
+
+  @override
+  String get recordDisposalDueNone =>
+      'Nessuna scheda cliente è scaduta in questo giorno.';
+
+  @override
+  String recordDisposalDueSince(String day) {
+    return 'Scaduta dal $day';
+  }
+
+  @override
+  String get recordDisposalErasedMember =>
+      'Scaduta perché il cliente ha cancellato la sua iscrizione';
+
+  @override
+  String get recordDisposalFailed =>
+      'Non riuscita: la scheda è rimasta com’era';
+
+  @override
+  String get recordDisposalHeld => 'Un blocco conserva questa scheda';
+
+  @override
+  String get recordDisposalIntro =>
+      'Qui vede quali schede clienti sono arrivate al termine della loro politica di conservazione. Nulla avviene da solo: Lei sceglie e conferma.';
+
+  @override
+  String recordDisposalKindOrdinary(String day) {
+    return 'Scheda ordinaria, creata il $day';
+  }
+
+  @override
+  String recordDisposalKindOther(String day) {
+    return 'Scheda creata il $day';
+  }
+
+  @override
+  String recordDisposalKindSensitive(String day) {
+    return 'Scheda sensibile, creata il $day';
+  }
+
+  @override
+  String get recordDisposalLeftChanged =>
+      'Lasciata com’è: è stata modificata nel frattempo';
+
+  @override
+  String get recordDisposalLeftGone =>
+      'Nulla di fatto: la scheda non c’era più';
+
+  @override
+  String get recordDisposalLeftHeld => 'Lasciata com’è: un blocco la conserva';
+
+  @override
+  String get recordDisposalLeftNotDue => 'Lasciata com’è: non è scaduta';
+
+  @override
+  String get recordDisposalLeftOther =>
+      'Lasciata com’è, per un motivo che questa versione dell’app non conosce';
+
+  @override
+  String get recordDisposalLeftReview => 'Lasciata com’è: ora è da rivedere';
+
+  @override
+  String get recordDisposalLink =>
+      'Schede arrivate al termine della loro politica';
+
+  @override
+  String get recordDisposalNoName => 'Cliente senza nome';
+
+  @override
+  String get recordDisposalNoPeriod =>
+      'La sua politica non indica nessun periodo.';
+
+  @override
+  String get recordDisposalNoPolicy => 'Non è sotto nessuna politica.';
+
+  @override
+  String get recordDisposalNotCovered =>
+      'Le copie fuori da DesKilo e i backup non sono compresi.';
+
+  @override
+  String get recordDisposalNotDone =>
+      'Non è stato eliminato nulla. Riguardi l’elenco e riprovi.';
+
+  @override
+  String get recordDisposalNotDoneClosed =>
+      'Questa pagina Le è chiusa. Non è stato eliminato nulla.';
+
+  @override
+  String get recordDisposalOpen =>
+      'La risposta non è arrivata. Non si sa ancora se le schede sono state eliminate. Chieda di nuovo: nulla viene fatto due volte.';
+
+  @override
+  String get recordDisposalOpenClosed =>
+      'Questa pagina ora Le è chiusa. Non è stato risposto se le schede sono state eliminate.';
+
+  @override
+  String get recordDisposalOpenRow => 'Non ancora noto';
+
+  @override
+  String recordDisposalOutcome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Che cosa è stato delle $count schede',
+      one: 'Che cosa è stato della scheda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalPolicy(String name, int version) {
+    return 'Politica: $name, versione $version';
+  }
+
+  @override
+  String get recordDisposalPolicyChanged =>
+      'La sua politica ha una versione più recente di quella indicata nella scheda.';
+
+  @override
+  String get recordDisposalPolicyNotInForce =>
+      'La sua politica non è ancora in vigore in questo giorno.';
+
+  @override
+  String get recordDisposalPolicyRetired => 'La sua politica è ritirata.';
+
+  @override
+  String recordDisposalReview(int count) {
+    return 'Da rivedere ($count)';
+  }
+
+  @override
+  String get recordDisposalReviewIntro =>
+      'Nessuna politica elimina queste schede così come sono. Restano come sono.';
+
+  @override
+  String get recordDisposalReviewNone =>
+      'Nessuna scheda cliente è da rivedere.';
+
+  @override
+  String get recordDisposalReviewOther =>
+      'Qualcuno deve guardarla. Questa versione dell’app non conosce il motivo.';
+
+  @override
+  String recordDisposalRun(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Elimina $count schede',
+      one: 'Elimina 1 scheda',
+      zero: 'Scelga prima le schede',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalRunning => 'Le schede scelte vengono eliminate…';
+
+  @override
+  String get recordDisposalSeeDue => 'Vedi che cosa è scaduto ora';
+
+  @override
+  String recordDisposalShown(int shown, int total) {
+    return 'Ne sono mostrate $shown su $total.';
+  }
+
+  @override
+  String get recordDisposalTitle => 'Eliminare schede clienti';
+
+  @override
+  String get recordDisposalToday => 'Torna a oggi';
+
+  @override
+  String recordDisposalTotalUntold(int count) {
+    return 'Non presenti nella risposta: $count.';
+  }
+
+  @override
+  String recordDisposalTotals(int done, int left, int failed) {
+    return 'Fatte: $done. Lasciate come sono: $left. Non riuscite: $failed.';
+  }
+
+  @override
+  String get recordDisposalUntold => 'La risposta non nomina questa scheda';
+
+  @override
+  String get recordDisposalWillAnonymise => 'Sarà resa anonima';
+
+  @override
+  String get recordDisposalWillArchive => 'Sarà archiviata';
+
+  @override
+  String get recordDisposalWillErase => 'Sarà cancellata';
+
+  @override
+  String get recordDisposalWillOther =>
+      'Questa versione dell’app non sa dire che cosa verrebbe fatto. Qui non si può scegliere.';
+
+  @override
   String get recordedPaymentsColMatched => 'Abbinato il';
 
   @override

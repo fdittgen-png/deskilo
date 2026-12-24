@@ -60,6 +60,7 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `me -> sessions`
 - `me -> visits`
 - `me -> workspace`
+- `members -> auth`
 - `members -> money`
 - `members -> plan`
 - `members -> profile`

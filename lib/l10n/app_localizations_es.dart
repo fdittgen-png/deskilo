@@ -41442,6 +41442,286 @@ class AppLocalizationsEs extends AppLocalizations {
       'No hubo inversión del sujeto pasivo en este periodo.';
 
   @override
+  String recordDisposalAhead(String day) {
+    return 'Esto solo mira adelante, al $day. Desde aquí no se puede eliminar nada.';
+  }
+
+  @override
+  String get recordDisposalAskAgain => 'Preguntar de nuevo';
+
+  @override
+  String recordDisposalChooseAll(int count) {
+    return 'Elegir todos los que pueden irse ($count)';
+  }
+
+  @override
+  String recordDisposalConfirmAnonymise(int count) {
+    return 'Se hacen anónimos: $count';
+  }
+
+  @override
+  String recordDisposalConfirmArchive(int count) {
+    return 'Se archivan: $count';
+  }
+
+  @override
+  String recordDisposalConfirmErase(int count) {
+    return 'Se borran: $count';
+  }
+
+  @override
+  String get recordDisposalConfirmFinal =>
+      'Hacer anónimo y borrar no se pueden deshacer.';
+
+  @override
+  String get recordDisposalConfirmLeaves =>
+      'De un expediente hecho anónimo quedan su tipo, la política bajo la que se conservaba y el día en que se creó el expediente.';
+
+  @override
+  String get recordDisposalConfirmStays =>
+      'Se quedan: los consentimientos, la lista de quién leyó los expedientes y que esto se hizo.';
+
+  @override
+  String recordDisposalConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '¿Eliminar $count expedientes?',
+      one: '¿Eliminar 1 expediente?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalDay => 'Vencidos el';
+
+  @override
+  String get recordDisposalDayHelper =>
+      'Hoy, o un día posterior para mirar adelante.';
+
+  @override
+  String get recordDisposalDayRefused =>
+      'Ese día ya ha pasado. Elija hoy o un día posterior.';
+
+  @override
+  String get recordDisposalDoneAnonymise => 'Hecho anónimo';
+
+  @override
+  String get recordDisposalDoneArchive => 'Archivado';
+
+  @override
+  String get recordDisposalDoneErase => 'Borrado';
+
+  @override
+  String get recordDisposalDoneOther =>
+      'Hecho, de una forma que esta versión de la aplicación no conoce';
+
+  @override
+  String recordDisposalDue(int count) {
+    return 'Vencidos ($count)';
+  }
+
+  @override
+  String recordDisposalDueFrom(String day) {
+    return 'Vence el $day';
+  }
+
+  @override
+  String get recordDisposalDueNone => 'Ningún expediente vence ese día.';
+
+  @override
+  String recordDisposalDueSince(String day) {
+    return 'Vencido desde el $day';
+  }
+
+  @override
+  String get recordDisposalErasedMember =>
+      'Vencido porque el cliente borró su membresía';
+
+  @override
+  String get recordDisposalFailed => 'Falló: el expediente sigue como estaba';
+
+  @override
+  String get recordDisposalHeld => 'Una retención conserva este expediente';
+
+  @override
+  String get recordDisposalIntro =>
+      'Aquí ve qué expedientes de clientes han llegado al final de su política de conservación. Nada ocurre por sí solo: usted elige y confirma.';
+
+  @override
+  String recordDisposalKindOrdinary(String day) {
+    return 'Expediente ordinario, creado el $day';
+  }
+
+  @override
+  String recordDisposalKindOther(String day) {
+    return 'Expediente creado el $day';
+  }
+
+  @override
+  String recordDisposalKindSensitive(String day) {
+    return 'Expediente sensible, creado el $day';
+  }
+
+  @override
+  String get recordDisposalLeftChanged =>
+      'Dejado como está: se cambió desde que lo miró';
+
+  @override
+  String get recordDisposalLeftGone =>
+      'No se hizo nada: el expediente ya no estaba';
+
+  @override
+  String get recordDisposalLeftHeld =>
+      'Dejado como está: una retención lo conserva';
+
+  @override
+  String get recordDisposalLeftNotDue => 'Dejado como está: no ha vencido';
+
+  @override
+  String get recordDisposalLeftOther =>
+      'Dejado como está, por un motivo que esta versión de la aplicación no conoce';
+
+  @override
+  String get recordDisposalLeftReview =>
+      'Dejado como está: ahora está por revisar';
+
+  @override
+  String get recordDisposalLink =>
+      'Expedientes que han llegado al final de su política';
+
+  @override
+  String get recordDisposalNoName => 'Cliente sin nombre';
+
+  @override
+  String get recordDisposalNoPeriod => 'Su política no indica ningún plazo.';
+
+  @override
+  String get recordDisposalNoPolicy => 'No está bajo ninguna política.';
+
+  @override
+  String get recordDisposalNotCovered =>
+      'Las copias fuera de DesKilo y las copias de seguridad no están incluidas.';
+
+  @override
+  String get recordDisposalNotDone =>
+      'No se eliminó nada. Mire de nuevo la lista e inténtelo otra vez.';
+
+  @override
+  String get recordDisposalNotDoneClosed =>
+      'Esta página está cerrada para usted. No se eliminó nada.';
+
+  @override
+  String get recordDisposalOpen =>
+      'La respuesta no llegó. Aún no se sabe si los expedientes se eliminaron. Pregunte de nuevo: nada se hace dos veces.';
+
+  @override
+  String get recordDisposalOpenClosed =>
+      'Esta página ahora está cerrada para usted. No se respondió si los expedientes se eliminaron.';
+
+  @override
+  String get recordDisposalOpenRow => 'Aún no se sabe';
+
+  @override
+  String recordDisposalOutcome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Qué pasó con los $count expedientes',
+      one: 'Qué pasó con el expediente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalPolicy(String name, int version) {
+    return 'Política: $name, versión $version';
+  }
+
+  @override
+  String get recordDisposalPolicyChanged =>
+      'Su política tiene una versión más nueva que la que indica el expediente.';
+
+  @override
+  String get recordDisposalPolicyNotInForce =>
+      'Su política aún no está en vigor ese día.';
+
+  @override
+  String get recordDisposalPolicyRetired => 'Su política está retirada.';
+
+  @override
+  String recordDisposalReview(int count) {
+    return 'Por revisar ($count)';
+  }
+
+  @override
+  String get recordDisposalReviewIntro =>
+      'Ninguna política elimina estos expedientes tal como están. Se quedan como están.';
+
+  @override
+  String get recordDisposalReviewNone => 'No hay expedientes por revisar.';
+
+  @override
+  String get recordDisposalReviewOther =>
+      'Alguien tiene que verlo. Esta versión de la aplicación no conoce el motivo.';
+
+  @override
+  String recordDisposalRun(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Eliminar $count expedientes',
+      one: 'Eliminar 1 expediente',
+      zero: 'Elija primero expedientes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalRunning =>
+      'Se están eliminando los expedientes elegidos…';
+
+  @override
+  String get recordDisposalSeeDue => 'Ver lo que vence ahora';
+
+  @override
+  String recordDisposalShown(int shown, int total) {
+    return 'Se muestran $shown de $total.';
+  }
+
+  @override
+  String get recordDisposalTitle => 'Eliminar expedientes de clientes';
+
+  @override
+  String get recordDisposalToday => 'Volver a hoy';
+
+  @override
+  String recordDisposalTotalUntold(int count) {
+    return 'No están en la respuesta: $count.';
+  }
+
+  @override
+  String recordDisposalTotals(int done, int left, int failed) {
+    return 'Hechos: $done. Dejados como están: $left. Fallidos: $failed.';
+  }
+
+  @override
+  String get recordDisposalUntold => 'La respuesta no menciona este expediente';
+
+  @override
+  String get recordDisposalWillAnonymise => 'Se hará anónimo';
+
+  @override
+  String get recordDisposalWillArchive => 'Se archivará';
+
+  @override
+  String get recordDisposalWillErase => 'Se borrará';
+
+  @override
+  String get recordDisposalWillOther =>
+      'Esta versión de la aplicación no sabe decir qué se haría. No se puede elegir aquí.';
+
+  @override
   String get recordedPaymentsColMatched => 'Conciliado el';
 
   @override

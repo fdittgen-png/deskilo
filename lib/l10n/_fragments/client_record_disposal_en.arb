@@ -1,0 +1,373 @@
+{
+  "recordDisposalTitle": "Dispose of client records",
+  "@recordDisposalTitle": {
+    "description": "Title of the page that disposes of client records, and of the line that leads to it"
+  },
+  "recordDisposalLink": "Client records that have reached the end of their policy",
+  "@recordDisposalLink": {
+    "description": "Second line of the row that leads to the disposal page"
+  },
+  "recordDisposalIntro": "Here you see which client records have reached the end of their retention policy. Nothing goes by itself: you choose, and you confirm.",
+  "@recordDisposalIntro": {
+    "description": "Under the title: what the page shows and that nothing happens by itself"
+  },
+  "recordDisposalDay": "Due on",
+  "@recordDisposalDay": {
+    "description": "Label of the field for the day the list is of"
+  },
+  "recordDisposalDayHelper": "Today, or a later day to look ahead.",
+  "@recordDisposalDayHelper": {
+    "description": "Under the day field"
+  },
+  "recordDisposalAhead": "This only looks ahead to {day}. Nothing can be disposed of from here.",
+  "@recordDisposalAhead": {
+    "description": "Banner while the list is of a later day",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recordDisposalToday": "Back to today",
+  "@recordDisposalToday": {
+    "description": "Button back to the list of today"
+  },
+  "recordDisposalDayRefused": "That day is over. Choose today or a later day.",
+  "@recordDisposalDayRefused": {
+    "description": "The day asked for is over by the clock of the business"
+  },
+  "recordDisposalDue": "Due ({count})",
+  "@recordDisposalDue": {
+    "description": "Heading of the records that are due, with how many",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDisposalReview": "To review ({count})",
+  "@recordDisposalReview": {
+    "description": "Heading of the records a person has to look at, with how many",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDisposalShown": "{shown} of {total} are shown.",
+  "@recordDisposalShown": {
+    "description": "When more records are there than one list shows",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDisposalDueNone": "No client record is due on this day.",
+  "@recordDisposalDueNone": {
+    "description": "No record is due on the day"
+  },
+  "recordDisposalReviewNone": "No client record is to review.",
+  "@recordDisposalReviewNone": {
+    "description": "No record is to review"
+  },
+  "recordDisposalReviewIntro": "No policy disposes of these records as they stand. They stay as they are.",
+  "@recordDisposalReviewIntro": {
+    "description": "Under the heading of the records to review"
+  },
+  "recordDisposalNoName": "Client without a name",
+  "@recordDisposalNoName": {
+    "description": "In place of the name of a client whose name is no longer kept"
+  },
+  "recordDisposalKindOrdinary": "Ordinary record, created on {day}",
+  "@recordDisposalKindOrdinary": {
+    "description": "Kind of a record, with the day it was created",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recordDisposalKindSensitive": "Sensitive record, created on {day}",
+  "@recordDisposalKindSensitive": {
+    "description": "Kind of a record, with the day it was created",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recordDisposalKindOther": "Record created on {day}",
+  "@recordDisposalKindOther": {
+    "description": "A record of a kind this app does not know, with the day it was created",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recordDisposalPolicy": "Policy: {name}, version {version}",
+  "@recordDisposalPolicy": {
+    "description": "The policy a record is kept under, with its version",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDisposalWillAnonymise": "Will be made anonymous",
+  "@recordDisposalWillAnonymise": {
+    "description": "What will be done with a due record"
+  },
+  "recordDisposalWillErase": "Will be erased",
+  "@recordDisposalWillErase": {
+    "description": "What will be done with a due record"
+  },
+  "recordDisposalWillArchive": "Will be archived",
+  "@recordDisposalWillArchive": {
+    "description": "What will be done with a due record"
+  },
+  "recordDisposalWillOther": "This version of the app cannot tell what would be done. It cannot be chosen here.",
+  "@recordDisposalWillOther": {
+    "description": "A due record this app cannot say enough about to let it be chosen"
+  },
+  "recordDisposalDueSince": "Due since {day}",
+  "@recordDisposalDueSince": {
+    "description": "Since when a record is due",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recordDisposalDueFrom": "Due from {day}",
+  "@recordDisposalDueFrom": {
+    "description": "From which later day a record is due",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recordDisposalErasedMember": "Due because the client erased their membership",
+  "@recordDisposalErasedMember": {
+    "description": "A record is due because its client left with an erasure, whatever its policy says"
+  },
+  "recordDisposalHeld": "A hold keeps this record",
+  "@recordDisposalHeld": {
+    "description": "On a record that cannot be chosen because a hold keeps it"
+  },
+  "recordDisposalNoPolicy": "It is kept under no policy.",
+  "@recordDisposalNoPolicy": {
+    "description": "Why a record is to review"
+  },
+  "recordDisposalPolicyRetired": "Its policy is retired.",
+  "@recordDisposalPolicyRetired": {
+    "description": "Why a record is to review"
+  },
+  "recordDisposalPolicyNotInForce": "Its policy is not in force yet on this day.",
+  "@recordDisposalPolicyNotInForce": {
+    "description": "Why a record is to review"
+  },
+  "recordDisposalPolicyChanged": "Its policy has a newer version than the one the record names.",
+  "@recordDisposalPolicyChanged": {
+    "description": "Why a record is to review"
+  },
+  "recordDisposalNoPeriod": "Its policy names no period.",
+  "@recordDisposalNoPeriod": {
+    "description": "Why a record is to review"
+  },
+  "recordDisposalReviewOther": "Someone has to look at it. This version of the app does not know the reason.",
+  "@recordDisposalReviewOther": {
+    "description": "A reason this app does not know"
+  },
+  "recordDisposalChooseAll": "Choose all that can go ({count})",
+  "@recordDisposalChooseAll": {
+    "description": "Ticks every record shown that can go",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDisposalRun": "{count, plural, =0{Choose records first} =1{Dispose of 1 record} other{Dispose of {count} records}}",
+  "@recordDisposalRun": {
+    "description": "Button that asks to confirm the disposal of the records chosen",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDisposalConfirmTitle": "{count, plural, =1{Dispose of 1 client record?} other{Dispose of {count} client records?}}",
+  "@recordDisposalConfirmTitle": {
+    "description": "Title of the question before the disposal",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDisposalConfirmAnonymise": "Made anonymous: {count}",
+  "@recordDisposalConfirmAnonymise": {
+    "description": "How many of the chosen records are made anonymous",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDisposalConfirmErase": "Erased: {count}",
+  "@recordDisposalConfirmErase": {
+    "description": "How many of the chosen records are erased",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDisposalConfirmArchive": "Archived: {count}",
+  "@recordDisposalConfirmArchive": {
+    "description": "How many of the chosen records are archived",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDisposalConfirmFinal": "Making anonymous and erasing cannot be taken back.",
+  "@recordDisposalConfirmFinal": {
+    "description": "Which of the actions cannot be taken back"
+  },
+  "recordDisposalConfirmLeaves": "What stays of a record made anonymous is its kind, the policy it was kept under and the day the record was created.",
+  "@recordDisposalConfirmLeaves": {
+    "description": "What is left of a record that was made anonymous"
+  },
+  "recordDisposalConfirmStays": "What stays: the consents, the list of who read the records, and that this was done.",
+  "@recordDisposalConfirmStays": {
+    "description": "What the disposal does not touch"
+  },
+  "recordDisposalNotCovered": "Copies outside DesKilo and backups are not covered.",
+  "@recordDisposalNotCovered": {
+    "description": "What no disposal reaches"
+  },
+  "recordDisposalRunning": "The chosen records are being disposed of…",
+  "@recordDisposalRunning": {
+    "description": "While the server disposes of the records"
+  },
+  "recordDisposalOpen": "The answer did not come. It is not known yet whether the records were disposed of. Ask again: nothing is done twice.",
+  "@recordDisposalOpen": {
+    "description": "The answer to a disposal did not come"
+  },
+  "recordDisposalOpenClosed": "This page is closed to you now. Whether the records were disposed of was not answered.",
+  "@recordDisposalOpenClosed": {
+    "description": "The page was closed to the person before the answer to their disposal came"
+  },
+  "recordDisposalAskAgain": "Ask again",
+  "@recordDisposalAskAgain": {
+    "description": "Asks for the outcome of the same disposal again"
+  },
+  "recordDisposalSeeDue": "See what is due now",
+  "@recordDisposalSeeDue": {
+    "description": "Gives up on the lost answer and shows what is due now"
+  },
+  "recordDisposalOpenRow": "Not known yet",
+  "@recordDisposalOpenRow": {
+    "description": "On each chosen record while its outcome is not known"
+  },
+  "recordDisposalNotDone": "Nothing was disposed of. Look at the list again, then try once more.",
+  "@recordDisposalNotDone": {
+    "description": "A disposal was refused or undone"
+  },
+  "recordDisposalNotDoneClosed": "This page is closed to you. Nothing was disposed of.",
+  "@recordDisposalNotDoneClosed": {
+    "description": "A disposal was refused because the person may not do it"
+  },
+  "recordDisposalOutcome": "{count, plural, =1{What became of the record} other{What became of the {count} records}}",
+  "@recordDisposalOutcome": {
+    "description": "Heading over what became of the records chosen",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDisposalTotals": "Done: {done}. Left as they are: {left}. Failed: {failed}.",
+  "@recordDisposalTotals": {
+    "description": "How many of the chosen records were done, left out and failed",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDisposalTotalUntold": "Not in the answer: {count}.",
+  "@recordDisposalTotalUntold": {
+    "description": "How many of the chosen records the answer does not name",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDisposalDoneAnonymise": "Made anonymous",
+  "@recordDisposalDoneAnonymise": {
+    "description": "What was done with a record"
+  },
+  "recordDisposalDoneErase": "Erased",
+  "@recordDisposalDoneErase": {
+    "description": "What was done with a record"
+  },
+  "recordDisposalDoneArchive": "Archived",
+  "@recordDisposalDoneArchive": {
+    "description": "What was done with a record"
+  },
+  "recordDisposalDoneOther": "Done, in a way this version of the app does not know",
+  "@recordDisposalDoneOther": {
+    "description": "A record was disposed of in a way this app has no word for"
+  },
+  "recordDisposalLeftChanged": "Left as it is: it was changed since you looked",
+  "@recordDisposalLeftChanged": {
+    "description": "Why a chosen record was left as it is"
+  },
+  "recordDisposalLeftHeld": "Left as it is: a hold keeps it",
+  "@recordDisposalLeftHeld": {
+    "description": "Why a chosen record was left as it is"
+  },
+  "recordDisposalLeftNotDue": "Left as it is: it is not due",
+  "@recordDisposalLeftNotDue": {
+    "description": "Why a chosen record was left as it is"
+  },
+  "recordDisposalLeftReview": "Left as it is: it is to review now",
+  "@recordDisposalLeftReview": {
+    "description": "Why a chosen record was left as it is"
+  },
+  "recordDisposalLeftGone": "Nothing done: the record was no longer there",
+  "@recordDisposalLeftGone": {
+    "description": "Why nothing was done with a chosen record"
+  },
+  "recordDisposalLeftOther": "Left as it is, for a reason this version of the app does not know",
+  "@recordDisposalLeftOther": {
+    "description": "A chosen record was left as it is for a reason this app does not know"
+  },
+  "recordDisposalFailed": "Failed: the record is as it was",
+  "@recordDisposalFailed": {
+    "description": "The disposal of one record failed"
+  },
+  "recordDisposalUntold": "The answer does not name this record",
+  "@recordDisposalUntold": {
+    "description": "The answer does not name this record"
+  }
+}

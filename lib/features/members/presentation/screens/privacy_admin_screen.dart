@@ -21,6 +21,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../profile/application/privacy_admin.dart';
+import '../widgets/client_record_disposal_link.dart';
 import '../widgets/privacy_admin_sheets.dart';
 
 class PrivacyAdminScreen extends ConsumerWidget {
@@ -58,6 +59,7 @@ class PrivacyAdminScreen extends ConsumerWidget {
                 ],
               ),
             ),
+            const ClientRecordDisposalLink(),
             Expanded(child: desk!(space)),
           ],
         ),
@@ -95,6 +97,7 @@ class _Body extends ConsumerWidget {
             _IncidentButton(space: space),
           ],
         ),
+        const ClientRecordDisposalLink(),
         const SizedBox(height: AppSpacing.lg),
         requests.when(
           loading: () => const LoadingView(),

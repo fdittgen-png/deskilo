@@ -41577,6 +41577,290 @@ class AppLocalizationsDe extends AppLocalizations {
       'In diesem Zeitraum gab es keine Steuerschuldnerschaft des Empfängers.';
 
   @override
+  String recordDisposalAhead(String day) {
+    return 'Dies ist nur eine Vorschau auf den $day. Von hier aus kann nichts ausgesondert werden.';
+  }
+
+  @override
+  String get recordDisposalAskAgain => 'Noch einmal fragen';
+
+  @override
+  String recordDisposalChooseAll(int count) {
+    return 'Alle auswählen, die gehen können ($count)';
+  }
+
+  @override
+  String recordDisposalConfirmAnonymise(int count) {
+    return 'Anonymisiert: $count';
+  }
+
+  @override
+  String recordDisposalConfirmArchive(int count) {
+    return 'Archiviert: $count';
+  }
+
+  @override
+  String recordDisposalConfirmErase(int count) {
+    return 'Gelöscht: $count';
+  }
+
+  @override
+  String get recordDisposalConfirmFinal =>
+      'Anonymisieren und Löschen lassen sich nicht rückgängig machen.';
+
+  @override
+  String get recordDisposalConfirmLeaves =>
+      'Von einer anonymisierten Akte bleiben ihre Art, die Richtlinie, unter der sie stand, und der Tag, an dem die Akte angelegt wurde.';
+
+  @override
+  String get recordDisposalConfirmStays =>
+      'Es bleiben: die Einwilligungen, die Liste, wer die Akten gelesen hat, und dass dies getan wurde.';
+
+  @override
+  String recordDisposalConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kundenakten aussondern?',
+      one: '1 Kundenakte aussondern?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalDay => 'Fällig am';
+
+  @override
+  String get recordDisposalDayHelper =>
+      'Heute oder ein späterer Tag, um vorauszuschauen.';
+
+  @override
+  String get recordDisposalDayRefused =>
+      'Dieser Tag ist vorbei. Wählen Sie heute oder einen späteren Tag.';
+
+  @override
+  String get recordDisposalDoneAnonymise => 'Anonymisiert';
+
+  @override
+  String get recordDisposalDoneArchive => 'Archiviert';
+
+  @override
+  String get recordDisposalDoneErase => 'Gelöscht';
+
+  @override
+  String get recordDisposalDoneOther =>
+      'Erledigt, auf eine Weise, die diese Version der App nicht kennt';
+
+  @override
+  String recordDisposalDue(int count) {
+    return 'Fällig ($count)';
+  }
+
+  @override
+  String recordDisposalDueFrom(String day) {
+    return 'Fällig ab $day';
+  }
+
+  @override
+  String get recordDisposalDueNone =>
+      'An diesem Tag ist keine Kundenakte fällig.';
+
+  @override
+  String recordDisposalDueSince(String day) {
+    return 'Fällig seit $day';
+  }
+
+  @override
+  String get recordDisposalErasedMember =>
+      'Fällig, weil der Kunde seine Mitgliedschaft gelöscht hat';
+
+  @override
+  String get recordDisposalFailed =>
+      'Fehlgeschlagen: Die Akte ist, wie sie war';
+
+  @override
+  String get recordDisposalHeld => 'Eine Sperre bewahrt diese Akte';
+
+  @override
+  String get recordDisposalIntro =>
+      'Hier sehen Sie, welche Kundenakten das Ende ihrer Aufbewahrungsrichtlinie erreicht haben. Nichts geschieht von selbst: Sie wählen aus und bestätigen.';
+
+  @override
+  String recordDisposalKindOrdinary(String day) {
+    return 'Gewöhnliche Akte, angelegt am $day';
+  }
+
+  @override
+  String recordDisposalKindOther(String day) {
+    return 'Akte, angelegt am $day';
+  }
+
+  @override
+  String recordDisposalKindSensitive(String day) {
+    return 'Sensible Akte, angelegt am $day';
+  }
+
+  @override
+  String get recordDisposalLeftChanged =>
+      'Unverändert gelassen: Sie wurde geändert, seit Sie nachgesehen haben';
+
+  @override
+  String get recordDisposalLeftGone =>
+      'Nichts getan: Die Akte war nicht mehr da';
+
+  @override
+  String get recordDisposalLeftHeld =>
+      'Unverändert gelassen: Eine Sperre bewahrt sie';
+
+  @override
+  String get recordDisposalLeftNotDue =>
+      'Unverändert gelassen: Sie ist nicht fällig';
+
+  @override
+  String get recordDisposalLeftOther =>
+      'Unverändert gelassen, aus einem Grund, den diese Version der App nicht kennt';
+
+  @override
+  String get recordDisposalLeftReview =>
+      'Unverändert gelassen: Sie ist jetzt zu prüfen';
+
+  @override
+  String get recordDisposalLink =>
+      'Kundenakten, deren Aufbewahrungsrichtlinie abgelaufen ist';
+
+  @override
+  String get recordDisposalNoName => 'Kunde ohne Namen';
+
+  @override
+  String get recordDisposalNoPeriod => 'Ihre Richtlinie nennt keine Frist.';
+
+  @override
+  String get recordDisposalNoPolicy => 'Sie steht unter keiner Richtlinie.';
+
+  @override
+  String get recordDisposalNotCovered =>
+      'Kopien außerhalb von DesKilo und Sicherungen sind nicht erfasst.';
+
+  @override
+  String get recordDisposalNotDone =>
+      'Es wurde nichts ausgesondert. Sehen Sie die Liste noch einmal an und versuchen Sie es erneut.';
+
+  @override
+  String get recordDisposalNotDoneClosed =>
+      'Diese Seite ist Ihnen verschlossen. Es wurde nichts ausgesondert.';
+
+  @override
+  String get recordDisposalOpen =>
+      'Die Antwort kam nicht an. Es ist noch nicht bekannt, ob die Akten ausgesondert wurden. Fragen Sie noch einmal: Nichts geschieht doppelt.';
+
+  @override
+  String get recordDisposalOpenClosed =>
+      'Diese Seite ist Ihnen jetzt verschlossen. Ob die Akten ausgesondert wurden, wurde nicht beantwortet.';
+
+  @override
+  String get recordDisposalOpenRow => 'Noch nicht bekannt';
+
+  @override
+  String recordDisposalOutcome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Was aus den $count Akten wurde',
+      one: 'Was aus der Akte wurde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalPolicy(String name, int version) {
+    return 'Richtlinie: $name, Version $version';
+  }
+
+  @override
+  String get recordDisposalPolicyChanged =>
+      'Ihre Richtlinie hat eine neuere Version als die, die in der Akte steht.';
+
+  @override
+  String get recordDisposalPolicyNotInForce =>
+      'Ihre Richtlinie gilt an diesem Tag noch nicht.';
+
+  @override
+  String get recordDisposalPolicyRetired =>
+      'Ihre Richtlinie ist zurückgezogen.';
+
+  @override
+  String recordDisposalReview(int count) {
+    return 'Zu prüfen ($count)';
+  }
+
+  @override
+  String get recordDisposalReviewIntro =>
+      'Keine Richtlinie sondert diese Akten in ihrem jetzigen Stand aus. Sie bleiben, wie sie sind.';
+
+  @override
+  String get recordDisposalReviewNone => 'Keine Kundenakte ist zu prüfen.';
+
+  @override
+  String get recordDisposalReviewOther =>
+      'Jemand muss sie ansehen. Diese Version der App kennt den Grund nicht.';
+
+  @override
+  String recordDisposalRun(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Akten aussondern',
+      one: '1 Akte aussondern',
+      zero: 'Zuerst Akten auswählen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalRunning =>
+      'Die ausgewählten Akten werden ausgesondert …';
+
+  @override
+  String get recordDisposalSeeDue => 'Zeigen, was jetzt fällig ist';
+
+  @override
+  String recordDisposalShown(int shown, int total) {
+    return '$shown von $total werden angezeigt.';
+  }
+
+  @override
+  String get recordDisposalTitle => 'Kundenakten aussondern';
+
+  @override
+  String get recordDisposalToday => 'Zurück zu heute';
+
+  @override
+  String recordDisposalTotalUntold(int count) {
+    return 'Nicht in der Antwort: $count.';
+  }
+
+  @override
+  String recordDisposalTotals(int done, int left, int failed) {
+    return 'Erledigt: $done. Unverändert gelassen: $left. Fehlgeschlagen: $failed.';
+  }
+
+  @override
+  String get recordDisposalUntold => 'Die Antwort nennt diese Akte nicht';
+
+  @override
+  String get recordDisposalWillAnonymise => 'Wird anonymisiert';
+
+  @override
+  String get recordDisposalWillArchive => 'Wird archiviert';
+
+  @override
+  String get recordDisposalWillErase => 'Wird gelöscht';
+
+  @override
+  String get recordDisposalWillOther =>
+      'Diese Version der App kann nicht sagen, was geschehen würde. Hier nicht auswählbar.';
+
+  @override
   String get recordedPaymentsColMatched => 'Zugeordnet am';
 
   @override

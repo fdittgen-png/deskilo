@@ -183,6 +183,16 @@ void main() {
     }
   });
 
+  test('the disposal of client records opens to their administrator alone, whatever else is held', () {
+    const path = '/members/client-records/disposal';
+    expect(mayOpen(path, {WorkspacePermission.administerClientRecords}), isTrue);
+    expect(mayOpen(path, const {}), isFalse);
+    expect(
+      mayOpen(path, {...WorkspacePermission.values}..remove(WorkspacePermission.administerClientRecords)),
+      isFalse,
+    );
+  });
+
   group('route_access_declaration_test', () {
     test('no declaration: anyone passes', () {
       expect(const RouteAccess().redirectFor(_Person()), isNull);
