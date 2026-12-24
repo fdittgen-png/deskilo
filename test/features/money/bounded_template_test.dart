@@ -10,7 +10,6 @@ import 'package:deskilo_document_model/layout_model.dart';
 import 'package:deskilo_document_model/layout_units.dart';
 import 'package:deskilo_document_model/layout_xml.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:liquify/liquify.dart' show FilterRegistry;
 
 /// A layout with [inner] in its body.
 String _layout(String inner) => '<report-layout><body>$inner</body></report-layout>';
@@ -164,15 +163,12 @@ void main() {
         '{% assign x = x | replace: "a", x %}',
         '{% assign x = x | replace: "", x %}',
         '{% assign x = x | split: "" | join: x %}',
-        '{% assign x = x | json %}',
         '{% assign x = x + x %}',
         '{% liquid\nassign x = x | append: x\nassign x = x | append: x %}',
       ]) {
         refusedAtOnce('{% assign x = \'aa"\' %}{% for i in (1..60) %}$grow{% endfor %}');
       }
-      for (final grow in ['push', 'unshift', 'concat']) {
-        refusedAtOnce('{% assign x = "a,b" | split: "," %}${'{% assign x = x | $grow: x %}' * 40}');
-      }
+      refusedAtOnce('{% assign x = "a,b" | split: "," %}${'{% assign x = x | concat: x %}' * 40}');
       refusedAtOnce('{% assign x = "a" %}${'{% assign x = x | append: x %}' * 19}{% repeat 1000 %}{{ x }}{% endrepeat %}');
       refusedAtOnce('{% assign x = "a" %}${'{% assign x = x | append: x %}' * 19}'
           '{% for i in (1..1000) %}{% echo x %}{% cycle x, x %}{% endfor %}');
@@ -188,35 +184,29 @@ void main() {
       refusedAtOnce('{% assign g = lines | group_by: "none" %}${'{% assign g = g | concat: g %}' * 12}', lines(2000));
     });
 
-    test('taking characters off the ends of a long text, with the result of the engine', () {
-      final long = '${' ' * 200000}a';
-      refusedAtOnce('{% for i in (1..10000) %}{% assign s = long | strip: " " | rstrip: "b " %}{% endfor %}', {'long': long});
-      final engine = {for (final name in ['strip', 'lstrip', 'rstrip']) name: FilterRegistry.getFilter(name)!};
-      for (final text in ['', '  ', ' a b ', 'xxaxbxx', 'abc-cba', '--a--', '\n\ta\u{a0}', 'aaaa', 'c^a]c']) {
-        for (final taken in [null, '', ' ', 'x', 'a-c', '-', 'ab', '^', ']', r'\']) {
-          for (final MapEntry(key: name, value: filter) in engine.entries) {
-            final band = '|{{ text | $name${taken == null ? '' : ': taken'} }}|';
-            expect(
-              boundedTemplate(band)({'text': text, 'taken': taken}),
-              '|${filter(text, [?taken], {})}|',
-              reason: '"$text" $name "$taken"',
-            );
-          }
-        }
+    test('filters whose work grows faster than what they get', () {
+      final long = '${'a' * 20000}b';
+      for (final filter in ['strip: "a"', 'split: long', 'remove: long', 'replace: long, "c"']) {
+        refusedAtOnce('{% for i in (1..10000) %}{% assign s = long | $filter | size %}{% endfor %}', {'long': long});
       }
+      refusedAtOnce('{% for i in (1..10000) %}{% assign s = lines | map: "label" | sort | size %}{% endfor %}', lines(2000));
+      refusedAtOnce('{{ "2026-12-24" | date: long }}', {'long': long});
     });
 
-    test('a condition that a filter reads out of a text', () {
-      refusedAtOnce('{{ lines | where_exp: "l", "(1..9999999999)" }}', lines(2));
-      refusedAtOnce('{{ lines | find_exp: "l", "l.label | append: l.label" }}', lines(2));
-      expect(
-        renderReportBands(
-          bands: const ReportBands(body: '{{ lines | where_exp: "l", "l.label == \'Desk 1\'" | map: "amount" | join }}'),
-          data: lines(3),
-        )!
-            .body,
-        hasLength(1),
-      );
+    test('a filter that designs do not have, wherever it stands', () {
+      for (final name in ['where_exp', 'json', 'inspect', 'parse_json', 'sort_natural', 'strip_html', 'slugify', 'sparkle']) {
+        _refused('<text>{{ number | $name }}</text>', '{{ number | $name }}');
+        _refused('{% if number == "no" %}<text>{{ number | $name }}</text>{% endif %}', '{{ number | $name }}');
+      }
+      _refused('{% assign a = lines | sort_natural %}', '{% assign a = lines | sort_natural %}');
+      _refused('{% capture a %}{{ lines | json: 1000000 }}{% endcapture %}', '{{ lines | json }}');
+    });
+
+    test('the filters that designs have give what the engine gives', () {
+      const band = '{{ lines | where: "label", "Desk 1" | map: "amount" | join }} {{ "  a b " | strip | upcase }} '
+          '{{ "x-1-x" | strip: "x" | replace: "-", "." }} {{ 7 | divided_by: 2 | round: 1 }} '
+          '{{ "2026-12-24" | date: "dd/MM/yyyy" }} {{ none | default: "–" }}';
+      expect(boundedTemplate(band)(lines(3)), '1.00 A B .1. 3.5 24/12/2026 –');
     });
 
     test('hundreds of blocks that are not closed', () {

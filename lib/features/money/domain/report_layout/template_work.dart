@@ -9,7 +9,7 @@
 import 'dart:async';
 
 import 'package:deskilo_document_model/layout_units.dart';
-import 'package:liquify/liquify.dart' show Environment, FilterFunction, FilterRegistry, TagRegistry;
+import 'package:liquify/liquify.dart' show Environment, FilterRegistry, TagRegistry;
 import 'package:liquify/parser.dart'
     show
         ASTNode,
@@ -51,8 +51,30 @@ const int _maxValue = 1_000_000;
 /// of 2,000 lines needs that puts all their names together in one text. The designs we ship need next to nothing.
 const int _maxWork = 300_000_000;
 
-/// How long the condition may be that a filter such as where_exp reads out of a text.
-const int _maxCondition = 500;
+/// How long the pattern of a date may be.
+const int _maxPattern = 100;
+
+/// The filters a design has: what Liquid offers for texts, numbers and lists, and a few of the engine's own. The others are
+/// left out because their work grows faster than the text they get (sort_natural, strip_html), because they read a text as
+/// a program (where_exp and its like), or because they are for programs and addresses and not for a page (json, slugify).
+const Set<String> _filters = {
+  // texts
+  'append', 'capitalize', 'downcase', 'escape', 'escape_once', 'lower', 'lstrip', 'newline_to_br', 'normalize_whitespace', //
+  'number_of_words', 'prepend', 'remove', 'remove_first', 'remove_last', 'replace', 'replace_first', 'replace_last', //
+  'rstrip', 'split', 'strip', 'strip_newlines', 'truncate', 'truncatewords', 'unescape', 'upcase', 'upper', 'xml_escape', //
+  // numbers
+  'abs', 'at_least', 'at_most', 'ceil', 'divided_by', 'floor', 'minus', 'modulo', 'plus', 'round', 'times', 'to_integer', //
+  // lists
+  'array_to_sentence_string', 'compact', 'concat', 'find', 'first', 'group_by', 'has', 'join', 'last', 'length', 'map', //
+  'reject', 'reverse', 'size', 'slice', 'sort', 'sum', 'uniq', 'where', //
+  // every value
+  'date', 'default', 'raw', //
+};
+
+/// The filters among them that look for a text: they may compare the whole of it at every place.
+const Set<String> _seeking = {
+  'remove', 'remove_first', 'remove_last', 'replace', 'replace_first', 'replace_last', 'split', //
+};
 
 /// The refusal of a design because of [why], with the start of [text] as its place.
 LayoutException templateRefusal(String why, String text) {
@@ -62,6 +84,8 @@ LayoutException templateRefusal(String why, String text) {
 
 /// [source] filled with [data]; a [LayoutException] when it asks for more work than a document can need.
 String runTemplate(String source, Map<String, Object?> data) {
+  // the engine knows its filters only once it has read a text
+  if (source.isEmpty) return '';
   final nodes = parseInput(source);
   final work = _TemplateWork(source, data);
   final counted = work.counted(nodes);
@@ -189,8 +213,12 @@ class _TemplateWork {
 
   static final Filter _sum = Filter(Identifier(' sum'), []);
 
-  /// [filter] with its arguments counted.
-  Filter _filter(Filter filter) => Filter(filter.name, [for (final node in filter.arguments) _expression(node)]);
+  /// [filter] with its arguments counted; refused when a design does not have it, whether its place is reached or not.
+  Filter _filter(Filter filter) {
+    final name = filter.name.name;
+    if (!_filters.contains(name)) _refuse('a design has no filter "$name"', _text(_at));
+    return Filter(filter.name, [for (final node in filter.arguments) _expression(node)]);
+  }
 
   /// Counts the loop over the numbers from [first] to [last], which have to be written as whole numbers.
   void _range(ASTNode first, ASTNode last) {
@@ -217,9 +245,11 @@ class _TemplateWork {
         BinaryOperation(:final left, operator: '..', :final right) => '(${_text(left)}..${_text(right)})',
         BinaryOperation(:final left, :final operator, :final right) => '${_text(left)} $operator ${_text(right)}',
         GroupedExpression(:final expression) => _text(expression),
+        // the engine writes the name twice when a filter follows
+        Assignment(value: final FilteredExpression value) when value.expression is Assignment => _text(value),
         Assignment(:final variable, :final value) => '${_text(variable)} = ${_text(value)}',
-        FilteredExpression(:final expression, :final filters) =>
-          [_text(expression), for (final filter in filters) filter.name.name].join(' | '),
+        FilteredExpression(expression: Variable(:final expression), :final filters) => '{{ ${_filtered(expression, filters)} }}',
+        FilteredExpression(:final expression, :final filters) => _filtered(expression, filters),
         NamedArgument(:final identifier, :final value) => '${identifier.name}: ${_text(value)}',
         MemberAccess(:final object, :final members) => [object, ...members].map(_text).join('.'),
         ArrayAccess(:final array, :final key) => '${_text(array)}[${_text(key)}]',
@@ -228,11 +258,16 @@ class _TemplateWork {
         _ => '…',
       };
 
+  /// [expression] with the names of the [filters] behind it, as a design writes them.
+  static String _filtered(ASTNode expression, List<Filter> filters) =>
+      [_text(expression), for (final filter in filters) filter.name.name].join(' | ');
+
   // --- during the run ---
 
-  /// The place where the engine looks up values, tags and filters; it hands it on to every inner run.
+  /// The place where the engine looks up values, tags and filters; it hands it on to every inner run. In its strict mode it
+  /// knows the tags and filters that are registered here and no others.
   Environment environment() {
-    final environment = Environment(_data);
+    final environment = Environment.withStrictMode(_data);
     for (final name in TagRegistry.tags) {
       environment.registerLocalTag(name, (content, filters) {
         if (refusal != null || ++_tags > _maxTags) _refuse();
@@ -246,11 +281,11 @@ class _TemplateWork {
         return '';
       })
       ..registerLocalFilter(_sum.name.name, (value, _, _) => _make(value));
-    for (final name in FilterRegistry.getRegisteredFilterNames()) {
-      final filter = _strips.contains(name) ? _strip(name) : FilterRegistry.getFilter(name)!;
+    for (final name in _filters) {
+      final filter = FilterRegistry.getFilter(name)!;
       environment.registerLocalFilter(name, (value, arguments, named) {
         _charge([value, arguments, named], _maxWork);
-        if (name.endsWith('_exp')) _checkCondition(arguments);
+        _search(name, value, arguments);
         _checkLength(name, value, arguments);
         return _make(filter(value, arguments, named));
       });
@@ -258,43 +293,25 @@ class _TemplateWork {
     return environment;
   }
 
-  static const Set<String> _strips = {'strip', 'lstrip', 'rstrip'};
+  /// Counts what the filter [name] does with [value] beyond reading it once.
+  void _search(String name, Object? value, List<Object?> arguments) {
+    // an element is compared with about as many others as the length of the list has digits, written in twos
+    if (name == 'sort') _again(value, 20);
+    if (arguments.isEmpty) return;
+    if (_seeking.contains(name)) _again(value, '${arguments[0]}'.length);
+    // with given characters the engine looks for the end of the text from every place in it
+    if (const {'strip', 'lstrip', 'rstrip'}.contains(name)) _again(value, _size(value, _maxValue));
+  }
 
-  /// The engine's filter [name] of the three that take characters off the ends of a text. Its own looks for the end of the
-  /// text from every place in it; this one goes in from the ends.
-  static FilterFunction _strip(String name) => (value, arguments, _) {
-        final text = '$value';
-        final given = arguments.isEmpty ? null : RegExp('[${RegExp.escape('${arguments[0]}')}]');
-        // a run of the same character is asked for once
-        int? last;
-        bool taken(int at) {
-          final unit = text.codeUnitAt(at);
-          if (unit == last) return true;
-          if (!text.startsWith(given!, at)) return false;
-          last = unit;
-          return true;
-        }
-
-        var (start, end) = (0, text.length);
-        if (given == null) {
-          if (name != 'rstrip') start = end - text.trimLeft().length;
-          if (name != 'lstrip') end = text.trimRight().length;
-        } else {
-          while (name != 'rstrip' && start < end && taken(start)) {
-            start++;
-          }
-          while (name != 'lstrip' && start < end && taken(end - 1)) {
-            end--;
-          }
-        }
-        return start < end ? text.substring(start, end) : '';
-      };
-
-  /// Refuses the filter [name] before it runs when it multiplies what it gets into too long a text. The others add to it or
-  /// write a character as a few, so that their result can be measured when it is there.
+  /// Refuses the filter [name] before it runs when it multiplies what it gets into too long a text, or reads too long a
+  /// pattern. The others add to what they get or write a character as a few, so that their result can be measured when it
+  /// is there.
   void _checkLength(String name, Object? value, List<Object?> arguments) {
     final int length;
-    if (name == 'join' && value is List) {
+    if (name == 'date') {
+      if ('${arguments.firstOrNull ?? ''}'.length > _maxPattern) _refuse();
+      return;
+    } else if (name == 'join' && value is List) {
       length = '${arguments.firstOrNull ?? ' '}'.length * value.length;
     } else if (name == 'replace' && arguments.length > 1) {
       final (text, old) = ('$value', '${arguments[0]}');
@@ -305,16 +322,6 @@ class _TemplateWork {
     }
     if (length > _maxValue) _refuse();
   }
-
-  /// Refuses the condition in [arguments] that the engine runs by itself, where nothing is counted: with a loop, a filter
-  /// or a tag in it, or one that is very long.
-  void _checkCondition(List<Object?> arguments) {
-    if (arguments.length < 2) return;
-    final condition = '${arguments[1]}';
-    if (refusal != null || condition.length > _maxCondition || _running.hasMatch(condition)) _refuse();
-  }
-
-  static final RegExp _running = RegExp(r'\.\.|\||\{[{%]|[}%]\}');
 
   /// Counts [value], which is written now, and gives it back.
   Object? _write(Object? value) {
@@ -333,18 +340,28 @@ class _TemplateWork {
   /// Counts [value] as work done, and refuses it when it is longer than [most] or the work is too much.
   void _charge(Object? value, int most) {
     final size = _size(value, most);
-    _work += size;
-    if (refusal != null || size > most || _work > _maxWork) _refuse();
+    if (size > most) _refuse();
+    _add(size);
   }
 
-  /// How long [value] is with all it holds. It stops soon after [enough], for a list may hold the same list many times.
+  /// Counts [value] as read [times] times.
+  void _again(Object? value, int times) => _add(_size(value, _maxValue) * times);
+
+  /// Counts [work], and refuses the design when it is too much altogether.
+  void _add(int work) {
+    _work += work;
+    if (refusal != null || _work > _maxWork) _refuse();
+  }
+
+  /// How long [value] is as a text, with all it holds. It stops soon after [enough], for a list may hold the same list many
+  /// times.
   static int _size(Object? value, int enough) {
-    if (value is String) return value.length;
     final parts = switch (value) {
       Map() => value.keys.cast<Object?>().followedBy(value.values),
       Iterable() => value,
-      _ => const <Object?>[],
+      _ => null,
     };
+    if (parts == null) return '$value'.length;
     var size = 1;
     for (final part in parts) {
       if (size > enough) break;
