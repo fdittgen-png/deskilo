@@ -76,7 +76,7 @@ revoke execute on function public.purchase_needs_other_payer(public.purchase_obl
 
 -- ── the rule on one's own ───────────────────────────────────────────────────────────────────────────────────────────
 
--- Why p_member_id may decide what is their own, or null when somebody else does. p_gross_minor is in the currency of the
+-- restates 1332: 6 of 30 lines change. Why p_member_id may decide what is their own, or null when somebody else does. p_gross_minor is in the currency of the
 -- business, converted by whoever asks; null when nothing says how large it is, and then the limit does not help.
 CREATE OR REPLACE FUNCTION public.may_decide_own(p_workspace_id uuid, p_permission text, p_member_id uuid, p_gross_minor bigint DEFAULT NULL::bigint, p_currency text DEFAULT NULL::text, p_also text DEFAULT NULL::text)
  RETURNS text
@@ -108,8 +108,10 @@ begin
   return null;
 end;
 $function$;
+revoke execute on function public.may_decide_own(uuid, text, uuid, bigint, text, text) from public, anon, authenticated;
 
--- The bills that wait for a decision p_member_id may take. The rate of a bill is read with the bill.
+-- restates 1332: 9 of 22 lines change. The bills that wait for a decision p_member_id may take; the rate of a bill is
+-- read with the bill.
 CREATE OR REPLACE FUNCTION public.purchase_approval_eligible(p_workspace_id uuid, p_member_id uuid)
  RETURNS TABLE(id uuid, created_datetime timestamp with time zone, revision integer, can_approve boolean, can_reject boolean, gross_cents bigint)
  LANGUAGE sql
@@ -140,6 +142,7 @@ AS $function$
                                       end) is not null end as may_approve) rule
    where d.workspace_id = p_workspace_id and d.kind = 'bill' and d.state = 'pending' and rule.may_approve
 $function$;
+revoke execute on function public.purchase_approval_eligible(uuid, uuid) from public, anon, authenticated;
 
 -- ── the callers: each passes the amount in the currency of the business ─────────────────────────────────────────────
 

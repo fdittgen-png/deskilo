@@ -155,17 +155,19 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
 
   void _save() {
     final amount = _amount;
-    if (amount == null) {
-      setState(() => _amountRefused = true);
-      // the reason stands under the field, which a long rule scrolls away
-      if (_amountPlace.currentContext case final place?) {
-        unawaited(Scrollable.ensureVisible(place, alignment: 0.5));
-      }
-      return;
-    }
     // +1: on admin-initiated events the subject's accept counts too.
-    if (_requiredCount > _poolSize + 1) {
-      setState(() => _notEnough = true);
+    final notEnough = _requiredCount > _poolSize + 1;
+    if (amount == null || notEnough) {
+      setState(() {
+        _amountRefused = amount == null;
+        _notEnough = notEnough;
+      });
+      // the reason stands under the field, which a long rule scrolls away
+      if (amount == null) {
+        if (_amountPlace.currentContext case final place?) {
+          unawaited(Scrollable.ensureVisible(place, alignment: 0.5));
+        }
+      }
       return;
     }
     Navigator.of(context).pop(
