@@ -10752,6 +10752,53 @@ class AppLocalizationsEs extends AppLocalizations {
       'Alguien lo cambió desde que lo abrió. Ábralo de nuevo para ver su cambio.';
 
   @override
+  String get clientRecordExportKept =>
+      'El motivo se guarda con la exportación, y el cliente puede leerlo en la exportación de sus propios datos.';
+
+  @override
+  String get clientRecordExportNotDelivered =>
+      'El archivo no se guardó ni se entregó. Exporte de nuevo para obtenerlo: sigue siendo una sola exportación.';
+
+  @override
+  String get clientRecordExportNotReached =>
+      'No se creó ningún archivo: la respuesta no llegó. Exporte de nuevo: sigue siendo una sola exportación.';
+
+  @override
+  String get clientRecordExportOpen => 'Exportar el expediente para el cliente';
+
+  @override
+  String get clientRecordExportReason => 'Motivo';
+
+  @override
+  String get clientRecordExportReasonRequired =>
+      'Indique el motivo, en 500 caracteres como máximo.';
+
+  @override
+  String get clientRecordGroundAdministrator =>
+      'como administración de expedientes';
+
+  @override
+  String get clientRecordGroundAppointmentUpcoming => 'una cita próxima';
+
+  @override
+  String get clientRecordGroundAppointmentWindow => 'una cita pasada';
+
+  @override
+  String get clientRecordGroundAssignment => 'asignado al cliente';
+
+  @override
+  String get clientRecordGroundAuthor => 'como autor';
+
+  @override
+  String get clientRecordGroundConsentStaff => 'registra consentimientos';
+
+  @override
+  String get clientRecordGroundSubject => 'el propio cliente';
+
+  @override
+  String get clientRecordGroundUnknown => 'otro motivo';
+
+  @override
   String get clientRecordNotReached =>
       'No guardado: la respuesta no llegó. Guarde de nuevo: nunca se registra dos veces.';
 
@@ -10780,6 +10827,58 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get clientRecordPurposeRequired =>
       'Diga para qué es, en 200 caracteres como máximo.';
+
+  @override
+  String get clientRecordReadKindConsents => 'Abrió los consentimientos';
+
+  @override
+  String get clientRecordReadKindExport =>
+      'Exportó el expediente para el cliente';
+
+  @override
+  String get clientRecordReadKindRecord => 'Abrió un expediente';
+
+  @override
+  String get clientRecordReadKindRecords => 'Abrió la lista de expedientes';
+
+  @override
+  String get clientRecordReadKindUnknown => 'Otro tipo de lectura';
+
+  @override
+  String clientRecordReadRevisions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versiones de notas',
+      one: '1 versión de nota',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clientRecordReaderErased => 'Una persona cuya cuenta se borró';
+
+  @override
+  String get clientRecordReadsClientUnnamed => 'Un cliente';
+
+  @override
+  String get clientRecordReadsHint =>
+      'Personas, fechas y motivos; nunca lo que dice un expediente.';
+
+  @override
+  String get clientRecordReadsMore => 'Mostrar lecturas anteriores';
+
+  @override
+  String get clientRecordReadsNone => 'Nadie ha leído nada todavía.';
+
+  @override
+  String clientRecordReadsOfReader(String name) {
+    return 'Lo que leyó $name';
+  }
+
+  @override
+  String get clientRecordReadsOpen =>
+      'Quién leyó el expediente de este cliente';
 
   @override
   String get clientRecordReviewNeeded => 'Guardado sin política: por revisar';
