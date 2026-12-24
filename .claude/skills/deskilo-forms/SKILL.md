@@ -9,6 +9,22 @@ skill covers how a form is BUILT. New forms use the kit; an existing form moves
 to the kit when you touch it. `test/lint/form_patterns_test.dart` counts what is
 left and only lets the counts fall.
 
+## Before the scaffold: what may the form ask?
+
+The rule is AGENT_RULES "A form asks only for what the app cannot know". Answer
+these seven questions for the form you are about to build; the examples were
+measured in five test businesses on 22 Dec 2026.
+
+| Ask | Example |
+|---|---|
+| 1. Which record or rule already answers this field? Fill it in, and say where it comes from. | "Three stock items for this customer": the price list knows the three prices, so three quantities are left of seven typed fields |
+| 2. Can there be more than one answer here? If not, show it or leave it out. | "The goods arrived": with one place and the cost on the order, three places and three costs are no question |
+| 3. Would the person say it like this? | "The customer said yes", not "convert the quote's revision" |
+| 4. Can the owner of a one-person business finish it alone? | "This bill is right, and it is paid": nobody else is there to check it |
+| 5. Where does the page say what comes next? | "Deliver and invoice" as the one filled button of the order: 3 presses instead of 10 over a page and three sheets |
+| 6. What is left when the person is called away? | "I'll finish this quote later": the draft keeps the line that has no price yet |
+| 7. Which steps always follow each other? Make them one press. | Approve a bill and record its payment: 3 presses instead of 29 over 4 pages |
+
 ## 1. Pick the scaffold
 
 | The person is… | Use | Why |
@@ -91,6 +107,8 @@ the real failing width and state in a regression test before changing layout.
 
 ## 5. The checklist a form passes before push
 
+- [ ] The seven questions above are answered; each new field has its first value, or only the
+      person can know it.
 - [ ] Every label, helper, error and button in ARB ×5 (`lib/l10n/_fragments`,
       then `dart run tool/build_arb.dart` + `flutter gen-l10n` +
       `dart run tool/recorder_vocabulary.dart`).

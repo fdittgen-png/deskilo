@@ -5,8 +5,8 @@
 // invoice, typed by hand, has two VAT rates and is corrected too.
 import { fixedWords } from '../guard.mjs';
 import {
-  addCustomer, createBusiness, creditInvoice, invoiceNumber, MORE, open, priceBeforeVat, registerForVat, SAVE, signIn, switchOn,
-  typeCredit,
+  addCustomer, addItem, addSupplier, createBusiness, creditInvoice, invoiceNumber, MORE, open, priceBeforeVat, registerForVat,
+  signIn, switchOn, typeCredit, typeItem,
 } from '../ways.mjs';
 
 const CUSTOMER = 'Coworking Rivoli';
@@ -60,21 +60,8 @@ async function openShop(seller, t) {
   await addCustomer(seller, t, {
     name: CUSTOMER, street: '5 rue de Rivoli', postalCode: '75004', city: 'Paris', vatId: 'FR96552100554',
   });
-  const typeItem = async (app, item) => {
-    await open(app, [t('permModuleStock')], t('stockItemsTitle'));
-    // The business has no service that could become an item, so there is nothing to choose: the form opens at once.
-    await app.tap(t('stockItemAddButton'));
-    await app.fill(t('stockItemNewName'), item.name);
-    await app.fill(t('stockItemFormPriceVat', { currency: 'EUR' }), item.list);
-  };
-  await seller.measure('Stock item', { fill: (app) => typeItem(app, GOODS[0]), button: t('stockEditSave') });
-  for (const item of GOODS) {
-    await seller.step('adds the item "' + item.name + '"', async (app) => {
-      await typeItem(app, item);
-      await app.tap(t('stockEditSave'));
-      await app.see(item.name);
-    });
-  }
+  await seller.measure('Stock item', { fill: (app) => typeItem(app, t, GOODS[0]), button: t('stockEditSave') });
+  for (const item of GOODS) await addItem(seller, t, item);
   // There is no form for an opening stock: a count of what lies there is the way to it.
   const typeCount = async (app, item) => {
     await open(app, [t('permModuleStock')], t('stockCountsTitle'));
@@ -191,13 +178,7 @@ async function invoicePantry(seller, t) {
 /** The customer types the invoice as a supplier's bill, sends it for approval and, being alone, approves it. */
 async function recordBill(buyer, t) {
   await switchOn(buyer, t, ['featurePurchasesTitle', 'featureSupplyExpensesTitle']);
-  await buyer.step('adds the supplier', async (app) => {
-    await open(app, [t('navPurchasesGroup')], t('bookRoleSuppliers'));
-    await app.tap(t('suppliersAdd'));
-    await app.fill(t('billingCustomerCompany'), 'Atelier Boismont');
-    await app.tap(SAVE);
-    await app.see(t('suppliersSaved'));
-  });
+  await addSupplier(buyer, t, 'Atelier Boismont');
   const typeBill = async (app) => {
     await open(app, [t('navPurchasesGroup')], t('hubPurchasesTitle'));
     await app.tap(t('purchaseEntryAdd'));

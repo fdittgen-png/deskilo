@@ -32,7 +32,10 @@ void main() {
     final known = {for (final m in await commands.mappings(demoFirstSpaceId)) if (m.itemId == article.itemId) m.supplierId};
     final other = (await commands.suppliers(demoFirstSpaceId)).firstWhere((s) => !known.contains(s.id));
     await saveAgreedArticle(commands, demoFirstSpaceId, agreed(supplierId: other.id), 'r2');
-    final made = (await commands.mappings(demoFirstSpaceId)).singleWhere((m) => m.supplierId == other.id && m.itemId == article.itemId);
+    final after = await commands.mappings(demoFirstSpaceId);
+    final made = after.singleWhere((m) => m.supplierId == other.id && m.itemId == article.itemId);
     expect((made.articleRef, made.terms.netPriceCents, made.active), ('The item', 777, true));
+    final before = after.singleWhere((m) => m.id == article.id);
+    expect((before.supplierId, before.articleRef), (article.supplierId, article.articleRef), reason: 'it takes no other article\'s place');
   });
 }

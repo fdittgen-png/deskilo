@@ -4,6 +4,7 @@
 // for errors of the page, refused or failed calls and a page that stays loading.
 import { amountText } from '../app_driver.mjs';
 import { faultsOf, messageIn } from './guard.mjs';
+import { sumOf } from './turns.mjs';
 
 /**
  * A step that went wrong, with who took it and the words of the step. [found] is what was seen in its place, and the
@@ -33,6 +34,9 @@ export class Person {
     this.staged = new WeakSet(); // the requests that were made to fail on purpose
     this.place = 'out'; // how far they are: "out", "me" once signed in, "business" once in one
     this.sizes = null; // measures a form for this person; run.mjs sets it
+    this.tasks = []; // what each task cost, step by step
+    this.task_ = null; // the one they are at
+    this.seen = null; // where they were at the last look, and which sheets they saw in this task
     this.since = Date.now();
   }
 
@@ -124,6 +128,47 @@ export class Person {
   }
 
   /**
+   * Counts what the steps in [act] cost this person, as one task in their own words: "The goods arrived." Counted are
+   * the fields they type in, their choices and presses, and the pages and sheets that open on the way; what a step only
+   * reads costs nothing. task_costs.json holds how much a task may cost.
+   */
+  async task(words, act) {
+    if (this.task_) throw new Error('"' + words + '" starts before "' + this.task_.task + '" is over');
+    const { page, sheet } = await this.app.view();
+    this.seen = { page, sheets: new Set([sheet]) };
+    this.task_ = { who: this.who, task: words, steps: [], whole: true };
+    this.tasks.push(this.task_);
+    try {
+      return await act();
+    } catch (e) {
+      this.task_.whole = false;
+      throw e;
+    } finally {
+      this.task_ = null;
+    }
+  }
+
+  /** Counts a turn of the task at hand: "typed", "chosen" or "pressed". The driver tells of each right before it. */
+  async did(kind) {
+    const step = this.task_?.steps.at(-1);
+    if (!step) return;
+    await this.look(step);
+    step[kind]++;
+  }
+
+  /**
+   * Counts for [step] the page and the sheet that opened since the last look. It is taken before every turn and at the
+   * end of a step, while the page stands still: what a person never gets to see, on the way to another page, is none.
+   */
+  async look(step) {
+    const { page, sheet } = await this.app.view();
+    if (page !== this.seen.page) step.pages++;
+    if (sheet && !this.seen.sheets.has(sheet)) step.sheets++;
+    this.seen.page = page;
+    this.seen.sheets.add(sheet);
+  }
+
+  /**
    * Takes one step, named in the words of the person ("signs in"). [announce] lists refusals the step is about, such
    * as {status: 400, path: /rpc\/book_seat_v1/}; any other answer from 400 on fails the step, but for the few the app
    * counts on everywhere (HANDLED in guard.mjs).
@@ -142,13 +187,17 @@ export class Person {
   async take(words, act, { announce = [] } = {}) {
     this.step_ = words;
     const met = { errors: this.errors.length, calls: this.calls.length };
+    const cost = this.task_ && { step: words, ...sumOf([]) };
+    if (cost) this.task_.steps.push(cost);
     try {
       const result = await act(this.app);
       await this.app.idle({ pending: () => this.pending });
+      if (cost) await this.look(cost);
       const faults = faultsOf({ errors: this.errors.slice(met.errors), calls: this.calls.slice(met.calls) }, announce);
       if (faults.length) throw new Error([...new Set(faults)].join('; '));
       return result;
     } catch (e) {
+      if (cost) this.task_.whole = false; // half a step, or the same one twice, says nothing of the cost
       throw new StepFailure(this.who, words, e.message.split('\n')[0], e);
     }
   }
