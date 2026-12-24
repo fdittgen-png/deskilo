@@ -26,7 +26,7 @@ DemoSessionBooking classBook(DateTime Function() now, {int Function(String servi
 
 /// That book, for a test that answers one of its acts another way.
 class ClassBook extends DemoSessionBooking {
-  ClassBook(super.now, {super.priceOf}) : super(held: _held) {
+  ClassBook(super.now, {int Function(String serviceId)? priceOf}) : super(priceOf: priceOf, held: _held) {
     _putClasses(this, priceOf);
   }
 }

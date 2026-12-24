@@ -23,6 +23,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../helpers/demo_classes.dart';
 import '../../helpers/screens/demo_studio.dart';
 
 const _ws = demoStudioSpaceId;

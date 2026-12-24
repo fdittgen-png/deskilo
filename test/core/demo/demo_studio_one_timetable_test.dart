@@ -17,11 +17,15 @@ import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_leaders.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
+import 'package:deskilo/features/sessions/domain/session_plan.dart' show PlannedSession;
+import 'package:deskilo/features/sessions/domain/session_timetable.dart' show TimetableEntryDraft;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../helpers/demo_classes.dart';
+
 /// What a page says of one session, in the business's own words.
-typedef _Said = ({String wall, String room, String teacher, String leaders, int places, int taken});
+typedef _Said = ({String wall, String room, String teacher, String leaders, int places, bool booked});
 
 /// One business of the Demo as its pages read it.
 class _Business {
@@ -48,28 +52,28 @@ class _Business {
   Future<List<PlannedSession>> planned() async {
     final courses = {for (final e in await week.timetable.entries(key.id)) if (e.course != null) e.id};
     return [
-      for (final s in await week.sessions(key.id, from: now, to: to)) if (!courses.contains(s.entryId)) s,
+      for (final s in await week.plan.sessions(key.id, from: now, to: to)) if (!courses.contains(s.entryId)) s,
     ];
   }
 
   Future<Map<String, _Said>> planner() async => {
     for (final s in await planned())
       s.id: (wall: wall(s.startsAt), room: room(s.roomId), teacher: s.practitionerId, leaders: led(s.leaders),
-          places: s.capacity, taken: s.booked),
+          places: s.capacity, booked: s.booked > 0),
   };
 
   Future<Map<String, _Said>> classes() async => {
     for (final s in await week.book.upcoming(key.id, from: now, to: to))
       if (s.courseSeriesId == null)
         s.id: (wall: wall(s.startsAt), room: s.roomName, teacher: s.practitionerId, leaders: led(s.leaders),
-            places: s.capacity, taken: s.taken),
+            places: s.capacity, booked: s.taken > 0),
   };
 
   Map<String, _Said> roster() => {
     for (final s in rosters.rosters)
       if (week.book.sessionOf(s.sessionId)?.courseSeriesId == null && !s.startsAt.isBefore(now) && s.startsAt.isBefore(to))
         s.sessionId: (wall: wall(s.startsAt), room: s.room ?? '', teacher: s.leaders.first.practitionerId, leaders: led(s.leaders),
-            places: s.capacity, taken: s.places.length),
+            places: s.capacity, booked: s.places.isNotEmpty),
   };
 }
 
@@ -84,11 +88,31 @@ void main() {
         expect(planner, isNotEmpty);
         expect(await business.classes(), planner);
         expect(business.roster(), planner);
+        // and the rosters have as many people as the classes have places taken
+        for (final s in business.rosters.rosters) {
+          if (business.week.book.sessionOf(s.sessionId) case final held? when planner.containsKey(s.sessionId)) {
+            expect(s.places.length, held.taken, reason: s.sessionId);
+          }
+        }
+      });
+
+      test('who reads before the first walk reads the classes the walk makes', () async {
+        final week = at(key).week;
+        String said(({BookableSession session, bool off}) c) => [
+          c.session.id, c.session.serviceName, c.session.startsAt, c.session.endsAt, c.session.roomName,
+          c.session.practitionerId, c.session.capacity, c.session.level, c.session.join, _Business.led(c.session.leaders), c.off,
+        ].join(' ');
+        final walked = {for (final c in await week.classes()) said(c)};
+        final first = {for (final c in week.starting()) said(c)};
+        expect(first, isNotEmpty);
+        expect(first.difference(walked), isEmpty);
+        // a date moved to another day comes with the walk
+        expect(walked.difference(first), hasLength(key == DemoSpaceKey.studio ? 1 : 0));
       });
 
       test('every teacher gives the service and works then, no class is larger than its room, nothing overlaps', () async {
         final business = at(key);
-        final all = await business.week.sessions(key.id, from: business.now.subtract(const Duration(hours: 4)), to: business.to);
+        final all = await business.week.plan.sessions(key.id, from: business.now.subtract(const Duration(hours: 4)), to: business.to);
         final people = {for (final p in demoSessionPractitioners[key.id]!) p.id: p};
         for (final s in all) {
           final p = people[s.practitionerId]!;
@@ -118,10 +142,12 @@ void main() {
           startMinute: 20 * 60, durationMinutes: 45, capacity: 5, validFrom: date, validUntil: date,
         ));
         final added = demoSessionIdOf(saved.entryId, date);
+        // whoever books it opened the classes first
+        expect(await business.classes(), contains(added));
         final booked = await week.book.book(key.id, requestId: 'r1', sessionId: added, memberId: 'someone');
         expect(booked.state, SessionBookingState.booked);
-        expect((await business.planner())[added]!.taken, 1);
-        expect(business.roster()[added]!.taken, 1);
+        expect((await business.planner())[added]!.booked, isTrue);
+        expect(business.roster()[added]!.booked, isTrue);
 
         final moved = await week.timetable.saveDate(key.id, entry.id,
             expectedRevision: entry.revision, recurrenceDate: date, change: DateMoved(date: date, startMinute: 21 * 60));
@@ -140,7 +166,7 @@ void main() {
         final closed = business.week.closedDays!().first;
         final from = DateTime.utc(closed.year, closed.month, closed.day - 1), to = DateTime.utc(closed.year, closed.month, closed.day + 2);
         final day = closed.toIso8601String().substring(0, 10);
-        final planned = await business.week.sessions(key.id, from: from, to: to);
+        final planned = await business.week.plan.sessions(key.id, from: from, to: to);
         final offered = await business.week.book.upcoming(key.id, from: from, to: to);
         expect([for (final s in planned) business.wall(s.startsAt)].where((w) => w.startsWith(day)), isEmpty);
         expect([for (final s in offered) business.wall(s.startsAt)].where((w) => w.startsWith(day)), isEmpty);

@@ -3,6 +3,8 @@
 // What people booked of the Demo's classes, by service and by position among its coming dates, never by a day number: the
 // timetable (demo_session_seed.dart) says when a class is, this file says who is in it. The person of the Demo has each
 // state once; the business called one class off.
+import 'package:meta/meta.dart' show visibleForTesting;
+
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_space_ids.dart';
 import 'demo_course_features.dart';
@@ -33,6 +35,7 @@ const _bookedAhead = 14;
 
 /// The dates of [serviceId] in the business [workspaceId] after [today], for the two weeks people booked, in order; a date
 /// moved or called off since keeps its position. A class held on one date only is not counted.
+@visibleForTesting
 List<DemoClassDate> demoComingClasses(DateTime today, String serviceId, {String workspaceId = demoFirstSpaceId}) {
   final zone = workspaceLocationOf(workspaceId == demoStudioSpaceId ? demoStudioZone : demoReferenceZone);
   return [
@@ -61,6 +64,7 @@ String demoSessionIdOf(String entryId, DateTime date) => '$entryId@${date.toIso8
 DemoClassDate demoClassCancelledLate(DateTime today) => demoComingClasses(today, demoYogaFlowId)[0];
 DemoClassDate demoClassBooked(DateTime today) => demoComingClasses(today, demoYogaFlowId)[1];
 DemoClassDate demoClassToReplace(DateTime today) => demoComingClasses(today, demoYogaFlowId)[2];
+@visibleForTesting
 DemoClassDate demoClassWaitedFor(DateTime today) => demoComingClasses(today, demoPilatesId)[2];
 DemoClassDate demoClassGiven(DateTime today) => demoComingClasses(today, demoPilatesId)[4];
 DemoClassDate demoClassCalledOff(DateTime today) => demoComingClasses(today, demoBarreId)[1];
@@ -77,8 +81,14 @@ List<DemoHeldClass> demoHeldClasses(String workspaceId, DateTime today) => works
         // given to them from the waiting list when someone cancelled
         (sessionId: demoClassGiven(today).sessionId, state: SessionBookingState.booked, position: null, late: false),
         // cancelled when the business called the class off
-        (sessionId: demoClassCalledOff(today).sessionId, state: SessionBookingState.cancelled, position: null, late: false),
-        (sessionId: demoClassCancelledLate(today).sessionId, state: SessionBookingState.cancelled, position: null, late: true),
+        (
+          sessionId: demoClassCalledOff(today).sessionId,
+          state: SessionBookingState.cancelled, position: null, late: false,
+        ),
+        (
+          sessionId: demoClassCancelledLate(today).sessionId,
+          state: SessionBookingState.cancelled, position: null, late: true,
+        ),
       ];
 
 /// The places taken and the people waiting when the Demo starts, by session, in the business [workspaceId] at [now].
@@ -104,6 +114,7 @@ Map<String, ({int taken, int waiting})> demoClassPlaces(String workspaceId, Date
 }
 
 /// The next class on request a request sent now may still ask for: requests close a day before it.
+@visibleForTesting
 DemoClassDate demoInversionsNext(DateTime today) =>
     demoComingClasses(today, demoInversionsServiceId, workspaceId: demoStudioSpaceId)
         .firstWhere((c) => !c.date.isBefore(DateTime(today.year, today.month, today.day + 2)));

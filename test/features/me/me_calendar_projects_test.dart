@@ -12,7 +12,6 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
-import 'package:deskilo/core/demo/seed/demo_studio_leaders.dart' show demoStudioLedClassId;
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/me/data/supabase_me_calendar_repository.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
@@ -29,6 +28,7 @@ import 'package:http/http.dart' show Response;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
+import '../../helpers/demo_classes.dart';
 import '../../helpers/pump_app.dart';
 
 /// A phone held upright, and a desktop window.

@@ -792,13 +792,6 @@ PlacePayment _rosterPayment(String person, String currency) => PlacePayment(
   },
 );
 
-/// The prices, in [currency], and the passes behind those places, for whoever walks in or is settled in the Demo.
-InMemoryPlacePayments demoRosterPayments({String currency = _rosterCurrency}) => InMemoryPlacePayments(
-  currency: currency,
-  prices: _rosterPrices,
-  passes: demoRosterPasses,
-);
-
 /// The classes left on the passes of the people on today's rosters.
 const demoRosterPasses = {'demo-roster-member-camille': 9, 'demo-roster-member-emma': 5, 'demo-roster-member-max': 4};
 

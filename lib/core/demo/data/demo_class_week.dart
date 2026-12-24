@@ -14,7 +14,8 @@ import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'demo_sessions.dart' show DemoSessionBooking;
 
-/// The timetable of a Demo business, which tells [changed] once an entry, a date or its people changed.
+/// The timetable of a Demo business, which tells [changed] once one of its dates changed; what an entry changed is read by
+/// the next walk.
 class DemoClassTimetable extends InMemorySessionTimetable {
   DemoClassTimetable({
     required super.today,
@@ -24,20 +25,8 @@ class DemoClassTimetable extends InMemorySessionTimetable {
     required super.dates,
   });
 
-  /// Told after every change, so that the classes people book follow at once.
+  /// Told after a date changed, so that whoever booked it is told at once.
   Future<void> Function()? changed;
-
-  @override
-  Future<TimetableSaved> saveEntry(
-    String workspaceId,
-    TimetableEntryDraft draft, {
-    String? id,
-    int? expectedRevision,
-  }) async {
-    final saved = await super.saveEntry(workspaceId, draft, id: id, expectedRevision: expectedRevision);
-    await changed?.call();
-    return saved;
-  }
 
   @override
   Future<int> saveDate(
@@ -60,7 +49,7 @@ class DemoClassTimetable extends InMemorySessionTimetable {
 }
 
 /// The weeks of classes of the business [workspaceId] whose money is [money].
-class DemoClassWeek implements SessionPlanReader {
+class DemoClassWeek {
   DemoClassWeek(this.money, this.workspaceId, {DateTime Function()? clock}) : clock = clock ?? money.clock;
 
   final DemoMoney money;
@@ -94,14 +83,22 @@ class DemoClassWeek implements SessionPlanReader {
   );
 
   Future<String> _serviceName(String ws, String id) async =>
-      (await money.commercialTerms.fetchServices(ws, includeInactive: true)).where((s) => s.id == id).firstOrNull?.name ??
+      (await money.commercialTerms.fetchServices(ws, includeInactive: true))
+          .where((s) => s.id == id)
+          .firstOrNull
+          ?.name ??
       '';
 
-  late final _plan = TimetableSessionPlan(
+  /// The planner's week. The name of a service is read before the dates are drawn, so the book has followed the timetable
+  /// by then, and a session booked on the classes page is booked here.
+  late final SessionPlanReader plan = TimetableSessionPlan(
     timetable: timetable,
     location: () => zone,
-    serviceName: _serviceName,
-    dateChanges: timetable.dateChangesOf,
+    serviceName: (ws, id) async {
+      await book.refresh();
+      return _serviceName(ws, id);
+    },
+    dateChanges: _changesOf,
     bookedDates: (id) => {...?timetable.booked[id]},
   );
 
@@ -110,32 +107,26 @@ class DemoClassWeek implements SessionPlanReader {
     timetable: timetable,
     location: () => zone,
     serviceName: _serviceName,
-    dateChanges: (id) => {
-      for (final e in timetable.dateChangesOf(id).entries)
-        if (e.value is! DateCancelled) e.key: e.value,
-    },
+    dateChanges: (id) => _changesOf(id, calledOff: false),
   );
 
-  bool _open(PlannedSession s) {
-    final wall = tz.TZDateTime.from(s.startsAt, zone);
-    return !(closedDays?.call() ?? const <DateTime>[])
-        .any((d) => d.year == wall.year && d.month == wall.month && d.day == wall.day);
-  }
+  /// The days the business is closed, as the timetable names a date.
+  Set<DateTime> get _closed => {
+    for (final d in closedDays?.call() ?? const <DateTime>[]) DateTime(d.year, d.month, d.day),
+  };
 
-  /// The planner's week, with the places taken in the book the classes page books into.
-  @override
-  Future<List<PlannedSession>> sessions(String workspaceId, {required DateTime from, required DateTime to}) async {
-    await book.refresh();
-    return [
-      for (final s in await _plan.sessions(workspaceId, from: from, to: to))
-        if (_open(s))
-          PlannedSession(
-            id: s.id, serviceId: s.serviceId, serviceName: s.serviceName, practitionerId: s.practitionerId,
-            startsAt: s.startsAt, endsAt: s.endsAt, capacity: s.capacity, roomId: s.roomId, state: s.state,
-            revision: s.revision, entryId: s.entryId, recurrenceDate: s.recurrenceDate, leaders: s.leaders,
-            booked: book.sessionOf(s.id)?.taken ?? s.booked,
-          ),
-    ];
+  /// What becomes of the dates of the entry [id]: as the timetable has it, and none on a closed day. The dates the business
+  /// called off are left as they were unless [calledOff].
+  Map<DateTime, DateChange> _changesOf(String id, {bool calledOff = true}) {
+    final closed = _closed;
+    return {
+      for (final d in closed) d: const DateCancelled(),
+      for (final MapEntry(:key, :value) in timetable.dateChangesOf(id).entries)
+        if (closed.contains(value is DateMoved ? value.date : key))
+          key: const DateCancelled()
+        else if (calledOff || value is! DateCancelled)
+          key: value,
+    };
   }
 
   /// The classes people book, from last week to as far ahead as the business plans, each said to be called off or not; a
@@ -151,20 +142,54 @@ class DemoClassWeek implements SessionPlanReader {
         from: now.subtract(const Duration(days: DateTime.daysPerWeek)),
         to: now.add(Duration(days: weeks * DateTime.daysPerWeek)),
       ))
-        if (!courses.contains(s.entryId) && _open(s))
+        if (!courses.contains(s.entryId))
           (
             session: BookableSession(
               id: s.id, serviceId: s.serviceId, serviceName: s.serviceName, startsAt: s.startsAt, endsAt: s.endsAt,
-              capacity: s.capacity, practitionerId: s.practitionerId,
+              capacity: s.capacity, practitionerId: s.practitionerId, leaders: _several(s.leaders),
+              level: demoClassLevels[s.serviceId] ?? '', join: _joined(s.serviceId),
               roomName: rooms.where((r) => r.id == s.roomId).firstOrNull?.name ?? '',
-              level: demoClassLevels[s.serviceId] ?? '',
-              join: s.serviceId == demoInversionsServiceId ? SessionJoinMode.request : null,
-              leaders: s.leaders.length > 1 ? s.leaders : const [],
             ),
             off: timetable.dateChangesOf(s.entryId!)[s.recurrenceDate] is DateCancelled,
           ),
     ];
   }
+
+  /// The classes the Demo starts with, for a reader who cannot wait for the first walk; a date moved to another day comes with
+  /// that walk.
+  List<({BookableSession session, bool off})> starting() {
+    final today = _today, closed = _closed, changes = demoSessionDateChanges(today);
+    return [
+      for (final e in demoSessionTimetable(today, now: clock())[workspaceId] ?? const <TimetableEntry>[])
+        if (e.course == null)
+          for (final o in occurrencesOf(
+            e.draft,
+            location: zone,
+            from: DateTime(today.year, today.month, today.day - DateTime.daysPerWeek),
+            until: DateTime(today.year, today.month, today.day + timetable.productWeeksAhead * DateTime.daysPerWeek),
+          ))
+            if (changes[e.id]?[o.recurrenceDate] case final change
+                when change is! DateMoved && !closed.contains(o.recurrenceDate))
+              (
+                session: BookableSession(
+                  id: demoSessionIdOf(e.id, o.recurrenceDate), serviceId: e.serviceId,
+                  serviceName: money.services.where((s) => s.id == e.serviceId).firstOrNull?.name ?? '',
+                  startsAt: o.startsAt.toUtc(), endsAt: o.startsAt.add(Duration(minutes: e.durationMinutes)).toUtc(),
+                  capacity: e.capacity, practitionerId: e.practitionerId, leaders: _several(e.leaders),
+                  level: demoClassLevels[e.serviceId] ?? '', join: _joined(e.serviceId),
+                  roomName: demoSessionRooms[workspaceId]?.where((r) => r.id == e.roomId).firstOrNull?.name ?? '',
+                ),
+                off: change is DateCancelled,
+              ),
+    ];
+  }
+
+  /// How a class of [serviceId] is joined: the one on request by asking, any other by booking.
+  static SessionJoinMode? _joined(String serviceId) =>
+      serviceId == demoInversionsServiceId ? SessionJoinMode.request : null;
+
+  /// The leaders the classes page names: [all] when they are several.
+  static List<SessionLeader> _several(List<SessionLeader> all) => all.length > 1 ? all : const [];
 
   /// The book of its classes, made when it is first read.
   late final DemoSessionBooking book = DemoSessionBooking.of(this);
@@ -196,7 +221,13 @@ void demoClassesAt(
 /// The rosters of the classes in [book], beside those of its [courses]: who has a place there is who the book says, and
 /// what the desk marks is kept.
 class DemoClassRosters implements RosterCourses {
-  DemoClassRosters(this.book, this.courses, {required this.currency, required this.nameOf, required this.practitioners});
+  DemoClassRosters(
+    this.book,
+    this.courses, {
+    required this.currency,
+    required this.nameOf,
+    required this.practitioners,
+  });
 
   final DemoSessionBooking book;
   final RosterCourses courses;
