@@ -11,13 +11,17 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
+import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/business_day.dart';
+import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/schedule_expense.dart';
+import '../../domain/business_contract.dart';
 import '../../domain/expense_schedule.dart';
 import '../../providers/expense_schedule_providers.dart';
 import '../../providers/money_providers.dart';
@@ -176,6 +180,26 @@ class _LiveSchedule extends ConsumerWidget {
   final MoneyFormat currency;
   final DateFormat dates;
 
+  /// Whether this person ends it here: a person's own schedule as before, a contract of the business with the right to
+  /// manage purchases. The cost of a lease or a rented room ends with its lease or room.
+  bool _mayEnd(WidgetRef ref) =>
+      s.contractId == null || (s.isBusinessContract && ref.watch(mayEndBusinessContractsProvider));
+
+  /// Ends it: a contract of the business on the business's own day, a person's schedule at once.
+  Future<void> _end(WidgetRef ref) async {
+    final schedules = ref.read(expenseScheduleCommandProvider);
+    if (!s.isBusinessContract) {
+      await schedules.end(s);
+      return;
+    }
+    final today = businessDateOf(
+      ref.read(clockProvider).now(),
+      ref.read(readyWorkspaceContextProvider)?.calendar.timezone,
+    );
+    final outcome = await schedules.endContract(schedule: s, endsOn: today, requestId: newRequestId());
+    if (outcome != BusinessContractEndOutcome.ended) throw StateError('the contract was not ended: ${outcome.name}');
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -188,7 +212,7 @@ class _LiveSchedule extends ConsumerWidget {
         '${factLine(l10n, [scheduleStatusText(l10n, s.status), if (s.nextDue != null) l10n.scheduleNextDue(dates.format(s.nextDue!))])}',
       ),
       isThreeLine: true,
-      trailing: canEndSchedule(s.status)
+      trailing: canEndSchedule(s.status) && _mayEnd(ref)
           ? IconButton(
               key: ValueKey('schedule-cancel-${s.id}'),
               tooltip: l10n.scheduleCancel,
@@ -199,7 +223,7 @@ class _LiveSchedule extends ConsumerWidget {
                   domain: 'money',
                   message: 'cancel expense schedule failed',
                   errorText: l10n.workspaceGenericError,
-                  action: () => ref.read(expenseScheduleCommandProvider).end(s),
+                  action: () => _end(ref),
                 );
                 if (ok) {
                   ref.invalidate(expenseSchedulesProvider(workspaceId));

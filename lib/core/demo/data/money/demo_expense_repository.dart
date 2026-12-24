@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/features/money/domain/expense_repository.dart';
-import 'package:deskilo/features/money/domain/expense_schedule.dart';
+import 'package:deskilo/features/money/domain/contract_schedules.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../demo_money.dart';
+import 'demo_contract_periods.dart';
 
 /// #2591 — the demo's expenses, schedules and repartitions, answered from one
 /// space's in-memory money store ([DemoMoney]); every other port of
@@ -15,6 +15,34 @@ class DemoExpenses implements ExpenseRepository {
   DemoExpenses(this._m);
 
   final DemoMoney _m;
+
+  /// The rights of the person looking, by name, known once their membership is; null (a store no Demo wired) holds all.
+  Future<Set<String>> Function()? rights;
+
+  /// The member who acts.
+  String get _actorId => _m.eventRepository?.respondingMemberId ?? 'member-1';
+
+  /// What the person looking reads, as the server's policy decides: their own costs, those of the business with the
+  /// right to approve expenses or to view the finances, and its own contracts with the right to manage the purchases.
+  Future<bool Function(String memberId, ExpenseSchedule? schedule)> _reader() async {
+    final held = await rights?.call();
+    bool holds(String right) => held?.contains(right) ?? true;
+    final all = holds('approveExpenses') || holds('viewFinances');
+    final contracts = holds('managePurchases');
+    final me = _actorId;
+    return (String memberId, ExpenseSchedule? schedule) =>
+        all || memberId == me || (contracts && (schedule?.isBusinessContract ?? false));
+  }
+
+  /// Refuses whoever does not manage the purchases, before anything else is looked at, as the server does.
+  Future<void> _asBuyer() async {
+    final held = await rights?.call();
+    if (held?.contains('managePurchases') ?? true) return;
+    throw const PostgrestException(
+      message: 'only whoever manages the purchases decides on a contract of the business',
+      code: DkCode.dkn01,
+    );
+  }
 
   /// #5203 -- the contracts of the business saved, by the request that saved each.
   final _contractRequests = <String, String>{};
@@ -77,7 +105,13 @@ class DemoExpenses implements ExpenseRepository {
   @override
   Future<List<ExpenseSchedule>> fetchExpenseSchedules(
     String workspaceId,
-  ) async => List.of(_m.expenseSchedules);
+  ) async {
+    final reads = await _reader();
+    return [
+      for (final s in _m.expenseSchedules)
+        if (reads(s.memberId, s)) s,
+    ];
+  }
 
   @override
   Future<String> createExpenseSchedule({
@@ -103,7 +137,7 @@ class DemoExpenses implements ExpenseRepository {
       id: 'schedule-${_m.expenseSchedules.length + 1}',
       workspaceId: workspaceId,
       // #3293 — the member who set it up, as the session acts.
-      memberId: _m.eventRepository?.respondingMemberId ?? 'member-1',
+      memberId: _actorId,
       title: title,
       description: description,
       amountCents: amountCents,
@@ -125,6 +159,7 @@ class DemoExpenses implements ExpenseRepository {
     BusinessContractDraft draft, {
     required String requestId,
   }) async {
+    await _asBuyer();
     final known = _contractRequests[requestId];
     if (known != null) return known;
     if (businessContractProblem(draft) != null) {
@@ -138,7 +173,7 @@ class DemoExpenses implements ExpenseRepository {
       ExpenseSchedule(
         id: id,
         workspaceId: workspaceId,
-        memberId: _m.eventRepository?.respondingMemberId ?? 'member-1',
+        memberId: _actorId,
         title: draft.title.trim(),
         description: draft.description.trim(),
         amountCents: draft.amountCents!,
@@ -153,31 +188,57 @@ class DemoExpenses implements ExpenseRepository {
         contractId: id,
       ),
     );
+    _contracts.run(id); // the past periods exist when the save returns
     _contractRequests[requestId] = id;
     return id;
   }
 
+  /// The contracts of the space, run by the business's day.
+  DemoContractPeriods get _contracts => DemoContractPeriods(
+    schedules: _m.expenseSchedules,
+    periods: _m.contractPeriods,
+    now: _m.clock(),
+    actorId: _actorId,
+  );
+
+  /// What each request that changed or ended a contract was answered.
+  final _contractAnswers = <String, Object>{};
+
+  /// Another price for a contract from a period on; the same request answers the same.
+  @override
+  Future<BusinessContractChanged> changeBusinessContract(
+    String workspaceId, {
+    required String scheduleId,
+    required int amountCents,
+    required DateTime effectiveFrom,
+    required String requestId,
+  }) async {
+    await _asBuyer();
+    return (_contractAnswers[requestId] ??= _contracts.change(workspaceId, scheduleId, amountCents, effectiveFrom))
+        as BusinessContractChanged;
+  }
+
+  /// The end of a contract on a day; the same request answers the same.
+  @override
+  Future<BusinessContractEnded> endBusinessContract(
+    String workspaceId, {
+    required String scheduleId,
+    required DateTime endsOn,
+    required String reason,
+    required String requestId,
+  }) async {
+    await _asBuyer();
+    return (_contractAnswers[requestId] ??= _contracts.end(workspaceId, scheduleId, endsOn, reason))
+        as BusinessContractEnded;
+  }
+
   @override
   Future<void> cancelExpenseSchedule(String scheduleId) async {
-    final i = _m.expenseSchedules.indexWhere((s) => s.id == scheduleId);
-    if (i < 0) return;
-    final s = _m.expenseSchedules[i];
-    _m.expenseSchedules[i] = ExpenseSchedule(
-      id: s.id,
-      workspaceId: s.workspaceId,
-      memberId: s.memberId,
-      title: s.title,
-      description: s.description,
-      amountCents: s.amountCents,
-      startsOn: s.startsOn,
-      endsOn: s.endsOn,
-      unit: s.unit,
-      every: s.every,
-      repeatCount: s.repeatCount,
-      status: ScheduleStatus.ended,
-      occurrencesDone: s.occurrencesDone,
-      supplierId: s.supplierId,
-    );
+    final s = _m.expenseSchedules.where((s) => s.id == scheduleId).firstOrNull;
+    if (s == null) return;
+    // a contract has its own end, as the server refuses it here
+    if (s.contractId != null) throw DemoContractPeriods.refused(s.isBusinessContract ? 'contract' : 'lease');
+    _contracts.put(s.moved(status: ScheduleStatus.ended, occurrencesDone: s.occurrencesDone, nextDue: null));
   }
 
   @override
@@ -211,13 +272,23 @@ class DemoExpenses implements ExpenseRepository {
   @override
   Future<int> sweepExpenseSchedules(String workspaceId) async {
     _m.sweptSchedules++;
+    for (final s in [..._m.expenseSchedules.where((s) => s.isBusinessContract)]) {
+      _contracts.run(s.id);
+    }
     return 0;
   }
 
   @override
   Future<List<ExpenseOccurrence>> fetchExpenseOccurrences(
     String workspaceId,
-  ) async => List.of(_m.expenseOccurrences);
+  ) async {
+    final reads = await _reader();
+    final byId = {for (final s in _m.expenseSchedules) s.id: s};
+    return [
+      for (final o in _m.expenseOccurrences)
+        if (reads(o.memberId, byId[o.scheduleId])) o,
+    ];
+  }
 
   @override
   Future<void> confirmExpenseOccurrence({

@@ -3,6 +3,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/premises_lease.dart';
 import '../../time/calendar_days.dart';
+import 'lease_commitment_repository.dart';
+import 'money/demo_contract_periods.dart' show demoNextDue;
 
 /// #2569 — the lease in memory, with the server's rules that the screen
 /// shows: a term supersedes the one in force of its kind the day before it
@@ -13,6 +15,13 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     : leases = [...leases];
 
   final List<PremisesLease> leases;
+
+  /// Where the periods of the charges are written; null (a lease alone, in a test) writes none.
+  DemoLeasePeriods? periods;
+
+  /// [term] of the lease [leaseId] with its periods settled, or as it is where none are written.
+  LeaseTerm _settled(String leaseId, LeaseTerm term) => periods?.settle(leaseId, term) ?? term;
+
   final Map<String, PremisesLease> _answers = {};
   var _next = 1;
 
@@ -155,29 +164,22 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
         if (!command.effectiveFrom.isAfter(t.effectiveFrom)) {
           throw StateError('a new term starts after the one in force');
         }
-        terms.add(
-          LeaseTerm(
-            id: t.id,
-            kind: t.kind,
-            label: t.label,
-            amountCents: t.amountCents,
-            everyMonths: t.everyMonths,
-            effectiveFrom: t.effectiveFrom,
-            effectiveTo: addCalendarDays(command.effectiveFrom, -1),
-          ),
-        );
+        terms.add(_settled(l.id, _termWith(t, effectiveTo: addCalendarDays(command.effectiveFrom, -1))));
       } else {
         terms.add(t);
       }
     }
     terms.add(
-      LeaseTerm(
-        id: 'demo-term-${_next++}',
-        kind: command.kind,
-        label: command.label,
-        amountCents: command.amountCents,
-        everyMonths: command.everyMonths,
-        effectiveFrom: command.effectiveFrom,
+      _settled(
+        l.id,
+        LeaseTerm(
+          id: 'demo-term-${_next++}',
+          kind: command.kind,
+          label: command.label,
+          amountCents: command.amountCents,
+          everyMonths: command.everyMonths,
+          effectiveFrom: command.effectiveFrom,
+        ),
       ),
     );
     return _put(
@@ -199,16 +201,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     }
     final terms = [
       for (final t in l.terms)
-        LeaseTerm(
-          id: t.id,
-          kind: t.kind,
-          label: t.label,
-          amountCents: t.amountCents,
-          everyMonths: t.everyMonths,
-          effectiveFrom: t.effectiveFrom,
-          effectiveTo: t.effectiveTo ?? command.effectiveEnd,
-          occurrencesDone: t.occurrencesDone,
-        ),
+        _settled(l.id, _termWith(t, effectiveTo: t.effectiveTo ?? command.effectiveEnd)),
     ];
     return _put(
       _copy(
@@ -258,13 +251,16 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     final terms = [
       ...l.terms,
       if (balance > 0)
-        LeaseTerm(
-          id: 'demo-term-${_next++}',
-          kind: LeaseTermKind.other,
-          label: isoDay(command.periodEnd),
-          amountCents: balance,
-          effectiveFrom: command.dueOn,
-          effectiveTo: command.dueOn,
+        _settled(
+          l.id,
+          LeaseTerm(
+            id: 'demo-term-${_next++}',
+            kind: LeaseTermKind.other,
+            label: isoDay(command.periodEnd),
+            amountCents: balance,
+            effectiveFrom: command.dueOn,
+            effectiveTo: command.dueOn,
+          ),
         ),
     ];
     return _put(
@@ -288,3 +284,60 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     );
   }
 }
+
+/// Writes the periods of the charges of a space's leases where its commitments page lists them, as the server does: a
+/// charge has its periods up to the business's day as soon as it is added, and expects nothing after its last day but
+/// what a bill is matched to.
+class DemoLeasePeriods {
+  DemoLeasePeriods(this._periods, {required this.clock});
+
+  final FakeLeaseCommitmentRepository _periods;
+
+  /// The time in the space; its day is the last one a period is written for.
+  final DateTime Function() clock;
+
+  /// Settles the periods of [term] of the lease [leaseId]: the open ones after its last day go, those due up to today
+  /// are written. Answers the term with the number of periods it has now.
+  LeaseTerm settle(String leaseId, LeaseTerm term) {
+    final before = _periods.periodsOf(term.id);
+    final last = term.effectiveTo;
+    if (last != null) {
+      _periods.removePeriods({
+        for (final o in before)
+          if (o.dueOn.isAfter(last) && o.matchedCents == 0) o.id,
+      });
+    }
+    DateTime next(DateTime after) => demoNextDue(term.effectiveFrom, 'month', term.everyMonths, after);
+    final now = clock();
+    final kept = _periods.periodsOf(term.id);
+    var due = kept.isEmpty ? term.effectiveFrom : next(kept.last.dueOn);
+    while (!due.isAfter(now) && (last == null || !due.isAfter(last))) {
+      _periods.addPeriod(
+        leaseId,
+        scheduleId: term.id,
+        dueOn: due,
+        cents: term.amountCents,
+        label: term.label,
+        termId: term.id,
+      );
+      due = next(due);
+    }
+    return _termWith(
+      term,
+      occurrencesDone: term.occurrencesDone + _periods.periodsOf(term.id).length - before.length,
+    );
+  }
+}
+
+/// [term] with another last day or another number of periods, the rest as it is.
+LeaseTerm _termWith(LeaseTerm term, {DateTime? effectiveTo, int? occurrencesDone}) => LeaseTerm(
+  id: term.id,
+  kind: term.kind,
+  label: term.label,
+  amountCents: term.amountCents,
+  everyMonths: term.everyMonths,
+  effectiveFrom: term.effectiveFrom,
+  effectiveTo: effectiveTo ?? term.effectiveTo,
+  occurrencesDone: occurrencesDone ?? term.occurrencesDone,
+  textFacts: term.textFacts,
+);

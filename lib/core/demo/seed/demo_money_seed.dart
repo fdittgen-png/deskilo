@@ -15,7 +15,7 @@ import '../../../features/reservations/domain/reservation.dart';
 import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import 'demo_history_seed.dart';
-import 'demo_lease_seed.dart' show demoPhoneContractCents, demoPhoneContractId;
+import 'demo_lease_seed.dart' show demoPhoneContractCents, demoPhoneContractId, demoPhoneMatchedMonths;
 import 'demo_people_seed.dart';
 
 String _period(DateTime d) => yearMonth(d.year, d.month);
@@ -351,10 +351,10 @@ ExpenseSchedule _phoneContract(DateTime now) => ExpenseSchedule(
   memberId: 'member-1',
   title: 'Telephone and internet',
   amountCents: demoPhoneContractCents,
-  startsOn: DateTime(now.year, now.month),
+  startsOn: DateTime(now.year, now.month - demoPhoneMatchedMonths),
   unit: ScheduleUnit.month,
   status: ScheduleStatus.active,
-  occurrencesDone: 1,
+  occurrencesDone: demoPhoneMatchedMonths + 1,
   nextDue: DateTime(now.year, now.month + 1),
   supplierId: 'demo-supplier-telecom',
   contractId: demoPhoneContractId,
