@@ -40,7 +40,6 @@ Future<ErasurePreview> _preview(WidgetTester t, CountingEmployment kept, {bool o
           isAdmin: false,
           isOwner: false,
           status: MemberStatus.active,
-          subscriptionPct: 100,
         ),
       ),
     ],
