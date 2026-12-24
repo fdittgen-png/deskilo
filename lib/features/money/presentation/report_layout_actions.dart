@@ -81,12 +81,23 @@ class LayoutPrint {
   final DateTime? datedAt;
 }
 
+/// Traces that [design] ("report layout for INV-2026-0047") was refused by
+/// [e], with the place in the design, and what is done [instead].
+void traceRefusedDesign(String design, LayoutException e, StackTrace st, {required String instead}) =>
+    TraceLogger.instance.warn(
+      'money',
+      '$design failed at ${e.detail} (${e.error.name}) — $instead instead',
+      error: e.cause ?? e,
+      stackTrace: e.stackTrace ?? st,
+    );
+
 /// Renders [layoutXml] against [data] into a PDF, printed as [print]
 /// says, or returns null after
 /// tracing why — the #470 contract that a broken design never blocks a
-/// document. [what] names the document in the trace ("INV-2026-0047",
-/// "Financial agreement Guilhem"), because a trace that cannot say which
-/// document failed is a trace someone has to reproduce.
+/// document. [what] names the document in the trace, because a trace that
+/// cannot say which document failed is a trace someone has to reproduce: an
+/// invoice by its number ("INV-2026-0047"), every other one by its kind
+/// ("agreement"), never by its title, which often holds a person's name.
 Future<Uint8List?> tryLayoutPdf({
   required String layoutXml,
   required Map<String, Object?> data,
@@ -126,13 +137,7 @@ Future<Uint8List?> tryLayoutPdf({
     final at = print.datedAt;
     return at == null ? bytes : pinnedPdf(bytes, at);
   } on LayoutException catch (e, st) {
-    TraceLogger.instance.warn(
-      'money',
-      'report layout for $what failed at ${e.detail} (${e.error.name}) '
-          '— rendering the bands instead',
-      error: e.cause ?? e,
-      stackTrace: e.stackTrace ?? st,
-    );
+    traceRefusedDesign('report layout for $what', e, st, instead: 'rendering the bands');
     return null;
   } on Object catch (e, st) {
     // #874 — an image store or font that cannot be reached must not
@@ -213,8 +218,9 @@ const String _logoRole = 'logo';
 
 // #3673 — moved from invoice_documents.dart (its 500-line budget): the
 // invoice's positioned layout and envelope window, beside the other layouts.
-/// A positioned layout wins over bands. A proforma without a layout of its
-/// own borrows the invoice's, as it borrows its bands. Annexes stay banded
+/// A positioned layout wins over bands. A proforma without a design of its
+/// own borrows the invoice's layout, as it borrows its bands; one that was
+/// designed as bands keeps them, as every other kind does. Annexes stay banded
 /// — they are documentation appended behind, and the layout engine renders
 /// one document. Undesigned documents use the enabled letter standard.
 String? invoiceLayoutXmlOf(
@@ -237,7 +243,8 @@ String? invoiceLayoutXmlOf(
     letterStandard: letterStandard,
     l10n: l10n,
   );
-  return options.proforma ? (template.layoutFor('proforma') ?? standard()) : standard();
+  if (!options.proforma) return standard();
+  return template.layoutFor('proforma') ?? (template.proformaBands == null ? standard() : null);
 }
 
 /// #869 — the envelope window: the template's explicit choice wins,

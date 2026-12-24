@@ -7,7 +7,6 @@ import 'dart:async';
 import 'package:deskilo/app/desk_planner/desk_planner_page.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
-import 'package:deskilo/features/sessions/domain/session_plan.dart';
 import 'package:deskilo/features/sessions/domain/session_room_reservations.dart';
 import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
 import 'package:deskilo/features/sessions/presentation/session_practitioners_screen.dart';

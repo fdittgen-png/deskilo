@@ -7,7 +7,7 @@ import 'package:deskilo_task_recording/action_catalogue.dart'
     show isPagePattern;
 import 'package:go_router/go_router.dart';
 
-import '../../domain/recording_reference.dart';
+import '../../domain/page_catalogue.dart';
 
 /// Whether [here] is the page [page]: the same tab of Me, or the same
 /// pattern, whichever record is open.
@@ -26,7 +26,7 @@ bool isOnGuidePage(GoRouterState here, String page) {
 /// before pages of one record had a name call such a page by its list.
 bool showsGuidePage(GoRouterState here, String page) =>
     isOnGuidePage(here, page) ||
-    guideListOf(guidePageOf(here.fullPath) ?? '') == page;
+    pageCatalogue.listOf(pageCatalogue.pageOf(here.fullPath) ?? '') == page;
 
 /// Whether the reader has to open the record that a step on [page] means:
 /// [page] shows one record and none of its kind is open there.
@@ -42,9 +42,10 @@ String? guideAddressOf(GoRouterState here, String page) {
     return here.uri.toString() == page ? null : page;
   }
   if (isOnGuidePage(here, page)) return null;
-  final open = guidePageOf(here.fullPath) ?? '';
-  final list = guideListOf(page);
-  if (recordKindOf(open) == recordKindOf(page) && guideListOf(open) == list) {
+  final open = pageCatalogue.pageOf(here.fullPath) ?? '';
+  final list = pageCatalogue.listOf(page);
+  if (pageCatalogue.recordOf(open) == pageCatalogue.recordOf(page) &&
+      pageCatalogue.listOf(open) == list) {
     final filled = page
         .split('/')
         .map(

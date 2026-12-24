@@ -18,6 +18,7 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../features/money/purchase_bill_form_kit.dart';
 import '../../features/money/supplier_bill_vat_fixture.dart';
 
 const _ws = 'ws-1';
@@ -63,7 +64,7 @@ void main() {
   group('sending a bill', () {
     Future<PurchaseDetail> draft(DateTime? date) async => purchases.fetchDetail(
       _ws,
-      await purchases.saveDraft(_ws, 'r', PurchaseBillDraft(grossCents: 12000, supplierId: 's', originalDate: date)),
+      await purchases.saveDraft(_ws, 'r', oneLineBill(grossCents: 12000, supplierId: 's', originalDate: date)),
     );
 
     test('without a date is refused at its field, and stays a draft', () async {
@@ -117,6 +118,17 @@ void main() {
     );
   });
 
+  test('a bill of 2,664.00 goes from left out to 444.00 in the return', () async {
+    purchases.held.add(supplierBill('B', _day, [billLine(266400, 44400, null, null)]));
+    final before = (await purchases.taxes.leftOut(_ws, _start, _end)).single;
+    expect((before.number, before.reason, before.taxCents), ('B', VatLeftOutReason.noRate, 44400));
+    expect(await theReturn(), '[] 0', reason: 'the return does not count what nobody stated');
+    await purchases.taxes.stateTax(_ws, 'B', lines: [_line(44400, 44400)], requestId: 'q');
+    expect(await purchases.taxes.leftOut(_ws, _start, _end), isEmpty);
+    expect(await theReturn(), '[44400] -44400');
+    expect(purchases.held.single.grossCents, 266400, reason: 'what is paid and owed stays as it is');
+  });
+
   test('every refusal of a statement names its field and changes nothing', () async {
     purchases.held.addAll([
       supplierBill('B', _day, [billLine(12000, 2000, null, null)]),
@@ -148,7 +160,7 @@ void main() {
     final id = await purchases.saveDraft(
       _ws,
       'r',
-      PurchaseBillDraft(grossCents: 12000, supplierId: 's', reference: 'OWN', originalDate: _day),
+      oneLineBill(grossCents: 12000, supplierId: 's', reference: 'OWN', originalDate: _day),
     );
     await expectLater(
       purchases.taxes.stateTax(_ws, id, lines: [_line(2000, 0)], requestId: 'a'),

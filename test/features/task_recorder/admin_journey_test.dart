@@ -10,14 +10,14 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/observe/command_outcome.dart';
 import 'package:deskilo/core/validation/pending_validation.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
-import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
+import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';
-import 'package:deskilo/features/task_recorder/presentation/recorder_seam.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo_task_recording/task_recording.dart';
@@ -239,9 +239,9 @@ void main() {
   });
 
   test('with no recording the command just runs, errors unchanged', () async {
-    expect(await observeTaskSetting(null, () async => 7), 7);
+    expect(await observeSetting(null, () async => 7), 7);
     await expectLater(
-      observeTaskSetting<void>(null, () async => throw StateError('x')),
+      observeSetting<void>(null, () async => throw StateError('x')),
       throwsStateError,
     );
   });

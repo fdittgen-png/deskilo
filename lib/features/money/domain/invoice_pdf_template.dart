@@ -187,6 +187,11 @@ class InvoicePdfTemplate {
     return xml == null || xml.trim().isEmpty ? null : xml;
   }
 
+  /// Whether the layout [xml] is one the business designed itself, in any
+  /// language, rather than one the app ships.
+  bool ownsLayout(String xml) =>
+      layouts.containsValue(xml) || translations.values.any((overlay) => overlay.ownsLayout(xml));
+
   static const String keyHeader = 'header';
   static const String keyBody = 'body';
   static const String keyFooter = 'footer';

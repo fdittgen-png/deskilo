@@ -14,7 +14,7 @@ import 'package:deskilo/app/shell/shell_center_button.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
-import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
+import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';

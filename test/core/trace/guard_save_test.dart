@@ -11,13 +11,14 @@ import 'package:deskilo/core/backend/write_may_be_saved.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/core/observe/task_observer.dart';
 import 'package:deskilo/core/trace/guarded.dart';
 import 'package:deskilo/core/trace/trace_logger.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonShapeException;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-class _Watcher implements GuardedCommandWatcher {
+class _Watcher with TaskListener {
   final endings = <(Object?, bool)>[];
 
   @override
@@ -30,7 +31,6 @@ class _Watcher implements GuardedCommandWatcher {
 void main() {
   late TraceLogger logger;
   setUp(() => logger = TraceLogger.instance = TraceLogger());
-  tearDown(() => guardedCommandWatcher = null);
 
   test('a save that succeeds answers null and leaves "started" then "done"', () async {
     final said = await guardSave(
@@ -45,7 +45,8 @@ void main() {
   });
 
   test('a save that fails answers the sentence of what it threw and traces it', () async {
-    final watcher = guardedCommandWatcher = _Watcher();
+    final watcher = _Watcher();
+    addTearDown(taskObserver.listen(watcher));
     final said = await guardSave(
       domain: 'stock',
       message: 'a place was not saved',

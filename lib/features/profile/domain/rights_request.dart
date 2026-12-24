@@ -177,6 +177,7 @@ class ErasurePreview {
 enum ErasureStoreKind {
   messagesSent('messages_sent'),
   customAnswers('custom_answers'),
+  absences('absences'),
   profile('profile'),
   openReservations('open_reservations'),
   invoices('invoices'),

@@ -16,7 +16,6 @@ import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart' show workspaceLocationOf;
 import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';
-import 'package:deskilo/features/sessions/domain/session_plan.dart';
 import 'package:deskilo/features/sessions/domain/session_room_reservations.dart';
 import 'package:deskilo/features/sessions/providers/session_plan_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
@@ -140,7 +139,12 @@ void main() {
     await goTo(tester, '/calendar?board=sessions&day=${_iso(tuesday)}');
     await _tap(tester, _key('planner-copy-week'));
     expect(find.textContaining('1 class was not copied'), findsOneWidget);
-    expect(await demo.read(sessionChangeSetPortProvider).draft('ws-1'), isNull);
+    final draft = await demo.read(sessionChangeSetPortProvider).draft('ws-1');
+    expect(
+      draft!.changes.cast<EntryPlanned>().map((c) => c.entry.copiedFrom!.entryId),
+      allOf(isNotEmpty, isNot(contains('demo-timetable-yoga-tuesday-extra'))),
+      reason: 'the other classes of one date come, the one whose room is held does not',
+    );
   });
 
   testWidgets('holds that cannot be read are said above the grid, with Try again', (tester) async {

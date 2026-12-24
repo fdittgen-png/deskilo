@@ -1131,6 +1131,18 @@
       }
     }
   },
+  "reportOwnDesignNotPrinted": "Your own design could not be printed; another one was used.",
+  "@reportOwnDesignNotPrinted": {
+    "description": "Notice after a document was made, to someone who may design: the business's own report design was refused and another design printed in its place."
+  },
+  "reportBusinessDesignNotPrinted": "The business's own design could not be printed; another one was used.",
+  "@reportBusinessDesignNotPrinted": {
+    "description": "The same notice to someone who may not design: a fact about the business, without a button."
+  },
+  "reportOpenEditor": "Open the report editor",
+  "@reportOpenEditor": {
+    "description": "Button of the notice reportOwnDesignNotPrinted: opens the page where reports are designed (reportEditorTitle)."
+  },
   "reportPreviewFit": "Fit the width",
   "@reportPreviewFit": {
     "description": "#1217 the quick preview button that returns to the whole-width fit it opened at"

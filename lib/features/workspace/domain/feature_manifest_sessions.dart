@@ -46,4 +46,13 @@ const Map<WorkspaceFeature, FeatureManifestEntry> sessionsFeatureManifest = {
     defaultOn: false,
     since: 1327,
   ),
+  // A person asks for time off or reports an urgent absence. The people named in the validation rule decide. Classes
+  // and appointments show who is away, and nobody else learns why. Asked for.
+  WorkspaceFeature.memberAbsences: FeatureManifestEntry(
+    feature: WorkspaceFeature.memberAbsences,
+    surface: FeatureSurface.calendar,
+    tier: FeatureTier.platform,
+    defaultOn: false,
+    since: 1342,
+  ),
 };

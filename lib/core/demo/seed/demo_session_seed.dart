@@ -22,10 +22,12 @@ import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import '../demo_space_rentals.dart' show demoStudioRates;
 import 'demo_appointment_deposits.dart';
+import 'demo_class_bookings.dart';
 import 'demo_course_features.dart';
 import 'demo_session_facts.dart';
 import 'demo_space_seed.dart' show DemoSpace;
 import 'demo_studio_course.dart';
+import 'demo_studio_history_seed.dart';
 import 'demo_studio_leaders.dart';
 
 export 'demo_session_facts.dart'; // the booked dates, the setup evidence and whom the engagements name
@@ -41,7 +43,7 @@ const demoSessionRooms = <String, List<SessionRoom>>{
       capacity: 14,
       place: (kind: 'office', id: DemoSpace.studio),
     ),
-    SessionRoom(id: 'demo-room-cabin', name: 'Cabine 2', kind: 'Cabine'),
+    SessionRoom(id: 'demo-room-cabin', name: 'Cabine 2', kind: 'Cabine', capacity: 8),
     SessionRoom(id: 'demo-room-old', name: 'Petit salon', kind: 'Studio', capacity: 6, retired: true),
   ],
   demoStudioSpaceId: [
@@ -59,13 +61,30 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
       displayName: 'Inès Morel',
       publicLines: 'Yoga et respiration, depuis dix ans.',
       publicConsent: true,
-      serviceIds: {demoStudioClassId},
+      serviceIds: {demoStudioClassId, demoYogaFlowId, demoPilatesId, demoBarreId},
       hours: [
-        (weekday: 2, startMinute: 9 * 60, endMinute: 13 * 60),
-        (weekday: 4, startMinute: 17 * 60, endMinute: 21 * 60),
+        (weekday: DateTime.monday, startMinute: 9 * 60, endMinute: 13 * 60),
+        (weekday: DateTime.tuesday, startMinute: 9 * 60, endMinute: 14 * 60),
+        // the day the Demo opens on: the class under way, and the ones after it
+        (weekday: DateTime.wednesday, startMinute: 9 * 60, endMinute: 20 * 60),
+        (weekday: DateTime.thursday, startMinute: 9 * 60, endMinute: 21 * 60),
+        (weekday: DateTime.friday, startMinute: 9 * 60, endMinute: 13 * 60),
+        (weekday: DateTime.saturday, startMinute: 9 * 60, endMinute: 14 * 60),
       ],
     ),
-    SessionPractitioner(id: 'demo-practitioner-tom', displayName: 'Tom Vidal'),
+    SessionPractitioner(
+      id: 'demo-practitioner-tom',
+      displayName: 'Tom Vidal',
+      serviceIds: {demoPilatesId, demoBarreId, demoStretchingId},
+      hours: [
+        (weekday: DateTime.monday, startMinute: 17 * 60, endMinute: 20 * 60),
+        (weekday: DateTime.tuesday, startMinute: 17 * 60, endMinute: 20 * 60),
+        (weekday: DateTime.wednesday, startMinute: 7 * 60, endMinute: 20 * 60),
+        (weekday: DateTime.thursday, startMinute: 17 * 60, endMinute: 20 * 60),
+        (weekday: DateTime.friday, startMinute: 17 * 60, endMinute: 20 * 60),
+        (weekday: DateTime.saturday, startMinute: 17 * 60, endMinute: 20 * 60),
+      ],
+    ),
     // #3637 -- Léa gives the massage as an appointment, Monday to Saturday from 10:00 to 17:00, and is named on the picker
     SessionPractitioner(
       id: 'demo-practitioner-lea',
@@ -93,6 +112,7 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
       publicConsent: true, // #5348: named on the desk's appointments, a column of her own
       serviceIds: {
         demoStudioYogaFlowId, demoStudioPilatesMatId, demoBrightonPrivateLessonId, demoStudioCourseServiceId,
+        demoInversionsServiceId,
       },
       hours: [
         (weekday: DateTime.monday, startMinute: 17 * 60, endMinute: 20 * 60),
@@ -126,7 +146,28 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
 /// #4352 -- Studio Brighton's engagements: Dalia an employee for the classes since January and an independent
 /// contractor for the private lessons since February, Emil a contractor for everything he gives since March; nothing
 /// billed.
+///
+/// And the reference business's: Inès and Léa are its employees, Tom an independent contractor whose own studio is one of
+/// its suppliers.
 final demoPractitionerEngagements = <String, List<PractitionerEngagement>>{
+  demoFirstSpaceId: [
+    for (final who in const ['ines', 'lea'])
+      PractitionerEngagement(
+        id: 'demo-engagement-$who',
+        practitionerId: 'demo-practitioner-$who',
+        kind: EngagementKind.employee,
+        validFrom: DateTime(2026),
+        employed: true,
+      ),
+    PractitionerEngagement(
+      id: 'demo-engagement-tom',
+      practitionerId: 'demo-practitioner-tom',
+      kind: EngagementKind.contractor,
+      validFrom: DateTime(2026),
+      supplierId: demoReferenceTomSupplier.id,
+      supplierName: demoReferenceTomSupplier.name,
+    ),
+  ],
   demoStudioSpaceId: [
     PractitionerEngagement(
       id: 'demo-studio-engagement-dalia',
@@ -135,7 +176,9 @@ final demoPractitionerEngagements = <String, List<PractitionerEngagement>>{
       validFrom: DateTime(2026),
       memberId: demoStudioDaliaMemberId,
       employed: true,
-      serviceIds: const {demoStudioYogaFlowId, demoStudioPilatesMatId, demoStudioCourseServiceId},
+      serviceIds: const {
+        demoStudioYogaFlowId, demoStudioPilatesMatId, demoStudioCourseServiceId, demoInversionsServiceId,
+      },
     ),
     PractitionerEngagement(
       id: 'demo-studio-engagement-dalia-lessons',
@@ -182,16 +225,30 @@ Map<String, List<HeldSession>> demoEngagementSessions(DateTime today) {
 
 /// The reference business's timetable from the first of [today]'s month: Yoga with Inès in the studio on Tuesdays at 9:30
 /// and on Thursdays at 18:30, both within her hours. #3636 -- and one more class on the Tuesday of [today]'s week at 11:00,
-/// for that date only: the class the planner's Copy last week brings into the week after.
-Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today) {
+/// for that date only: the class the planner's Copy last week brings into the week after. Beside it Yoga flow in the
+/// morning, Barre at noon, and Pilates with Tom in the cabin in the evening. With [now], the classes of the day the Demo
+/// opens on, one of them under way, and next week's empty one are entries for their one date, as their rosters say.
+Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today, {DateTime? now}) {
   final from = DateTime(today.year, today.month);
   final tuesday = DateTime(today.year, today.month, today.day - today.weekday + DateTime.tuesday);
   TimetableEntry yoga(String id, int weekday, int startMinute, int minutes, {DateTime? only}) => TimetableEntry(id: id,
       serviceId: demoStudioClassId, practitionerId: 'demo-practitioner-ines', roomId: 'demo-room-studio',
       weekday: weekday, startMinute: startMinute, durationMinutes: minutes, capacity: 12, validFrom: only ?? from,
       validUntil: only);
+  TimetableEntry weekly(String service, int weekday, int startMinute, int places) => TimetableEntry(
+      id: '${service.replaceFirst('demo-service', 'demo-timetable')}-$weekday', serviceId: service,
+      practitionerId: service == demoPilatesId ? 'demo-practitioner-tom' : 'demo-practitioner-ines',
+      roomId: service == demoPilatesId ? 'demo-room-cabin' : 'demo-room-studio',
+      weekday: weekday, startMinute: startMinute, durationMinutes: 60, capacity: places, validFrom: from);
+  const mon = DateTime.monday, tue = DateTime.tuesday, thu = DateTime.thursday, fri = DateTime.friday;
+  const sat = DateTime.saturday;
   return {
     'ws-1': [
+      for (final day in const [mon, thu, fri, sat]) weekly(demoYogaFlowId, day, 9 * 60, 12),
+      for (final day in const [mon, tue, thu, fri, sat]) weekly(demoPilatesId, day, 18 * 60, 6),
+      for (final day in const [tue, thu, sat]) weekly(demoBarreId, day, 12 * 60 + 30, 8),
+      if (now != null)
+        for (final s in demoSessionRosters(now).sessions) _onceOnly(s),
       yoga('demo-timetable-yoga-tuesday', 2, 9 * 60 + 30, 60),
       yoga('demo-timetable-yoga-thursday', 4, 18 * 60 + 30, 75),
       yoga('demo-timetable-yoga-tuesday-extra', DateTime.tuesday, 11 * 60, 60, only: tuesday),
@@ -202,9 +259,30 @@ Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today) {
       for (final day in [DateTime.tuesday, DateTime.thursday])
         _studioClass(demoStudioPilatesMatId, day, demoStudioThursdayMat, from,
             leaders: day == DateTime.thursday ? demoStudioThursdayLeaders : const []),
+      // joined on request, after the Friday class moved to that morning
+      _studioClass(demoInversionsServiceId, DateTime.saturday, (startMinute: 11 * 60 + 30, minutes: 60, places: 6),
+          DateTime(today.year, today.month - 1)),
       demoStudioCourseEntry(today),
     ],
   };
+}
+
+/// The class of the roster [s] as an entry of the timetable for its one date.
+TimetableEntry _onceOnly(SessionRoster s) {
+  final wall = tz.TZDateTime.from(s.startsAt, workspaceLocationOf(demoReferenceZone));
+  final date = DateTime(wall.year, wall.month, wall.day);
+  return TimetableEntry(
+    id: demoTodayEntryId(s.sessionId),
+    serviceId: 'demo-service-${s.service.toLowerCase().replaceAll(' ', '-')}',
+    practitionerId: demoSessionPractitioners[demoFirstSpaceId]!.firstWhere((p) => p.displayName == s.practitioner).id,
+    roomId: demoSessionRooms[demoFirstSpaceId]!.firstWhere((r) => r.name == s.room).id,
+    weekday: date.weekday,
+    startMinute: wall.hour * Duration.minutesPerHour + wall.minute,
+    durationMinutes: s.endsAt.difference(s.startsAt).inMinutes,
+    capacity: s.capacity,
+    validFrom: date,
+    validUntil: date,
+  );
 }
 
 /// A class of Studio Brighton's week, held [at] its time for its places: Dalia gives it in Studio A, alone or with
@@ -215,8 +293,10 @@ TimetableEntry _studioClass(String service, int weekday, ({int startMinute, int 
         roomId: 'demo-studio-room-a', weekday: weekday, startMinute: at.startMinute, durationMinutes: at.minutes,
         capacity: at.places, validFrom: from, leaders: leaders);
 
-/// What becomes of single dates of the timetable, by entry: Studio Brighton's Friday class of next week runs Saturday 10:00.
+/// What becomes of single dates of the timetable, by entry: Studio Brighton's Friday class of next week runs Saturday 10:00;
+/// and one Barre class the reference business called off.
 Map<String, Map<DateTime, DateChange>> demoSessionDateChanges(DateTime today) => {
+  demoClassCalledOff(today).entryId: {demoClassCalledOff(today).date: const DateCancelled()},
   'demo-studio-$demoStudioYogaFlowId-${DateTime.friday}': {
     demoStudioMovedFriday(today): DateMoved(date: demoStudioMovedSaturday(today), startMinute: 10 * 60),
   },
@@ -432,6 +512,73 @@ SessionHoldings demoSessionHoldings(DateTime today) {
     ],
   );
 }
+
+/// The id of the use the place of [customerId] in the class [sessionId] took of what paid for it.
+String demoStudioUseId(String sessionId, String customerId) => 'demo-studio-use-$sessionId-$customerId';
+
+/// The place in the roster and in the book of [customerId] in the class [sessionId] of the studio.
+String demoStudioPlaceId(String sessionId, String customerId) => '$sessionId-$customerId';
+
+/// What the customer [memberId] of Studio Brighton holds by [history]: every pass and membership that is not over, with the
+/// class each of its uses paid for, the coming ones among them, and what is left after those. One whose invoice is open
+/// waits for its payment.
+List<HeldEntitlement> demoStudioHeldBy(DemoStudioHistory history, String memberId) {
+  final uses = _studioUsesOf(history, memberId);
+  return [
+    for (final sale in history.sales)
+      if (sale.customerId == memberId && !sale.validUntil.isBefore(history.today))
+        if (demoStudioKindOf(sale.kind) case final kind?) _studioHeld(history, sale, kind, uses[sale] ?? const []),
+  ];
+}
+
+/// The classes each pass of the customer [memberId] paid for by [history], the latest first, the coming ones among them.
+Map<DemoStudioSale, List<HeldUse>> _studioUsesOf(DemoStudioHistory history, String memberId) {
+  final paid = [
+    for (final b in history.bookings)
+      if (b.used > 0) (sale: b.paidBy, held: b.held),
+    for (final c in history.coming) (sale: c.paidBy, held: c.held),
+  ];
+  final uses = <DemoStudioSale, List<HeldUse>>{};
+  for (final (:sale, :held) in paid.reversed) {
+    if (sale == null || sale.customerId != memberId) continue;
+    (uses[sale] ??= []).add(HeldUse(id: demoStudioUseId(held.id, memberId), day: held.day));
+  }
+  return uses;
+}
+
+/// What the [sale] of a [kind] is to whoever holds it, with its [uses].
+HeldEntitlement _studioHeld(
+  DemoStudioHistory history,
+  DemoStudioSale sale,
+  SessionProductKind kind,
+  List<HeldUse> uses,
+) {
+  final products = demoSessionProducts[demoStudioSpaceId]!;
+  final membership = kind == SessionProductKind.membership;
+  return HeldEntitlement(
+    id: 'demo-held-${sale.id}',
+    kind: kind,
+    // the membership is no product of the studio's list any more
+    name: membership ? 'Two classes a week' : products.firstWhere((p) => p.kind == kind).name,
+    state: history.invoiceOf(sale).paidOn == null ? HeldState.pending : HeldState.active,
+    validFrom: sale.day,
+    validUntil: sale.validUntil,
+    sessions: sale.sessions,
+    sessionsLeft: history.leftToBook(sale),
+    quotaPeriod: membership ? SessionQuotaPeriod.week : null,
+    quota: membership ? 2 : null,
+    usedOn: [for (final u in uses) u.day],
+    uses: uses,
+  );
+}
+
+/// What somebody holds after a sale of [kind]; null for a single class, which leaves nothing to hold.
+SessionProductKind? demoStudioKindOf(DemoStudioSaleKind kind) => switch (kind) {
+  DemoStudioSaleKind.pass => SessionProductKind.sessionPass,
+  DemoStudioSaleKind.trial => SessionProductKind.trial,
+  DemoStudioSaleKind.membership => SessionProductKind.membership,
+  DemoStudioSaleKind.single => null,
+};
 
 /// What [memberId] holds on [today] when the Demo starts. The clients on the rosters hold what the desk's table says of
 /// them and what paid their places there; the studio's other customers, those made at the desk ([made]) among them, hold
@@ -793,15 +940,8 @@ PlacePayment _rosterPayment(String person, String currency) => PlacePayment(
   },
 );
 
-/// The prices, in [currency], and the passes behind those places, for whoever walks in or is settled in the Demo; the
-/// passes are those [held] keeps, where the desk's store is there.
-InMemoryPlacePayments demoRosterPayments({String currency = _rosterCurrency, InMemorySessionDeskTasks? held}) =>
-    InMemoryPlacePayments(
-  currency: currency,
-  held: held,
-  prices: _rosterPrices,
-  passes: {'demo-roster-member-camille': 9, 'demo-roster-member-emma': 5, 'demo-roster-member-max': 4},
-);
+/// The classes left on the passes of the people on today's rosters.
+const demoRosterPasses = {'demo-roster-member-camille': 9, 'demo-roster-member-emma': 5, 'demo-roster-member-max': 4};
 
 // The rooms Studio Brighton hires out: Emil pays for the ones he uses for his own clients, 18.00 an hour for the Treatment
 // room and 30.00 for Studio A. Last month he hired the Treatment room for three hours, 54.00, and the studio gave him

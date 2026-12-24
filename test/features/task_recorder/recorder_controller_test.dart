@@ -1,15 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #1865 — the recorder observes and never governs: start, pause,
-// resume, stop, discard and restart keep one causal timeline per epoch;
-// a late outcome never reaches the next recording; a scope change ends
-// the recording before anything from the new scope enters; a failing,
-// full or stalled store makes the recording partial and leaves the
-// command it observes exactly as it was; limits end it truthfully.
-import 'dart:async';
-
+// The recorder as this app binds it: its actions and pages, its store on this
+// device, the digest of an account and an installation, and the app's log.
+// What the recorder does for any host is tested in its package
+// (packages/deskilo_task_recording/test/recorder_controller_test.dart).
+import 'package:deskilo/core/cache/cache_scope.dart' show cacheDigest;
 import 'package:deskilo/core/trace/trace_logger.dart';
-import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
+import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo_task_recording/recording_sink.dart';
@@ -19,23 +16,18 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/memory_recorder_log_backend.dart';
 import 'fixtures/recording_fixtures.dart';
 
-/// A sink whose writes can fail or stall on demand.
+/// A sink whose disk is full after [failAfter] writes.
 class FlakySink implements RecordingSink, RecordingWriter {
   int failAfter = 1 << 30;
-  Completer<void>? stall;
-  bool refuseBegin = false;
   final writes = <String>[];
-  bool discarded = false;
 
   @override
   Future<RecordingWriter> begin(RecordingHeader header) async {
-    if (refuseBegin) throw StateError('no space');
     writes.add('begin');
     return this;
   }
 
   Future<void> _write(String what) async {
-    if (stall != null) await stall!.future;
     if (writes.length >= failAfter) throw StateError('disk full $kCanaryPassword');
     writes.add(what);
   }
@@ -48,7 +40,7 @@ class FlakySink implements RecordingSink, RecordingWriter {
   Future<void> end(RecordingEndReason reason, Completeness completeness) =>
       _write('end');
   @override
-  Future<void> discard() async => discarded = true;
+  Future<void> discard() async {}
 }
 
 void main() {
@@ -81,40 +73,6 @@ void main() {
     expect(backend.logs, isEmpty);
   });
 
-  test('a synchronous command yields attempt THEN outcome, once', () async {
-    await c.start(scope: canaryScope);
-    commandRuns = 0;
-    final token = c.attempt(RecorderActions.confirmBooking,
-        payload: {'for_whom': 'self'});
-    final result = runCommand();
-    c
-      ..outcome(token, RecorderOutcomes.bookingConfirmed)
-      ..outcome(token, RecorderOutcomes.bookingRefused); // a duplicate answer
-    expect(result, 'booked');
-    expect(commandRuns, 1);
-    final steps = c.snapshot!.steps;
-    expect(steps.map((s) => s.state), [
-      ObservationState.attempted,
-      ObservationState.confirmed,
-    ]);
-    expect(steps[1].op, steps[0].op);
-  });
-
-  test('a thrown command is recorded as outcome unknown and still throws',
-      () async {
-    await c.start(scope: canaryScope);
-    final token = c.attempt(RecorderActions.confirmBooking);
-    Object? caught;
-    try {
-      throw StateError('server said no');
-    } on Object catch (e) {
-      caught = e;
-      c.outcome(token, RecorderOutcomes.bookingUnknown);
-    }
-    expect(caught, isA<StateError>());
-    expect(c.snapshot!.steps.last.state, ObservationState.outcomeUnknown);
-  });
-
   test('pause leaves a visible gap; resume opens a new segment', () async {
     await c.start(scope: canaryScope);
     clock.tick();
@@ -142,21 +100,6 @@ void main() {
     expect(stored.recording!.segments, r.segments);
   });
 
-  test('a late outcome after stop and restart never enters the new one',
-      () async {
-    await c.start(scope: canaryScope);
-    final token = c.attempt(RecorderActions.confirmBooking);
-    final first = (await c.stop())!;
-    expect(first.completeness, Completeness.partial,
-        reason: 'an unanswered attempt is not a complete task');
-
-    await c.start(scope: canaryScope);
-    expect(c.epoch, greaterThan(token!.epoch));
-    c.outcome(token, RecorderOutcomes.bookingConfirmed); // arrives late
-    final second = (await c.stop())!;
-    expect(second.steps, isEmpty);
-  });
-
   test('discard throws the recording away, on disk too; late results drop',
       () async {
     await c.start(scope: canaryScope);
@@ -168,12 +111,24 @@ void main() {
     expect(await store.list(), isEmpty);
   });
 
+  test('the digests are the ones the recordings on a device carry', () {
+    const url = 'https://desk.invalid';
+    expect(
+      recorderScopeOf(backendUrl: url, userId: 'u1').digest,
+      cacheDigest('task-recorder-scope-v2', [url, 'u1'], 32),
+    );
+    expect(
+      recorderAccountNamespace(backendUrl: url, userId: 'u1'),
+      cacheDigest('task-recorder-account-v1', [url, 'u1'], 32),
+    );
+  });
+
   test('a scope change ends the recording before the new scope enters',
       () async {
     await c.start(scope: canaryScope);
     c.record(RecorderActions.openReserve);
     // Same user id, another installation: another scope.
-    final elsewhere = RecorderScope.of(
+    final elsewhere = recorderScopeOf(
         backendUrl: 'https://other.invalid', userId: kCanaryUserId);
     expect(elsewhere, isNot(canaryScope));
     c.scopeChanged(canaryScope); // the same scope changes nothing
@@ -192,108 +147,12 @@ void main() {
     expect(c.status.endReason, RecordingEndReason.scopeChanged);
   });
 
-  test('rapid taps and rebuilds are one step; field commits coalesce',
-      () async {
-    await c.start(scope: canaryScope);
-    for (var i = 0; i < 5; i++) {
-      c.record(RecorderActions.openReserve);
-      clock.tick(10);
-    }
-    for (var i = 0; i < 20; i++) {
-      clock.tick(1000);
-      c.record(RecorderActions.changeBookingField, target: 'time');
-    }
-    c
-      ..record(RecorderActions.changeBookingField, target: 'repeat')
-    // Two command attempts are two attempts, however fast.
-      ..attempt(RecorderActions.confirmBooking)
-      ..attempt(RecorderActions.confirmBooking);
-    final steps = c.snapshot!.steps;
-    expect(steps.length, 5);
-    expect(steps.where((s) => s.isAttempt).map((s) => s.op), ['op1', 'op2']);
-  });
-
   test('the recorder\'s own controls are never recorded', () async {
     await c.start(scope: canaryScope);
     c
       ..record(RecorderActions.recorderControl)
       ..unrecorded(surface: RecorderSurfaces.recorderControls);
     expect(c.snapshot!.steps, isEmpty);
-  });
-
-  test('protected and unknown surfaces leave markers, not contents',
-      () async {
-    await c.start(scope: canaryScope);
-    c
-      ..excluded(ProtectedSurface.payment)
-      ..excluded(ProtectedSurface.payment)
-      ..record('payments.enter_card', payload: {'card': kCanaryIban})
-      ..unrecorded(surface: 'somewhere.$kCanaryUrl');
-    final steps = c.snapshot!.steps;
-    expect(steps.map((s) => s.kind),
-        [StepKind.excluded, StepKind.unrecorded]);
-    expect(steps.first.protectedCategory, ProtectedSurface.payment);
-    expect(steps.last.surface, isNull);
-  });
-
-  test('a note is the person\'s own, bounded and labelled', () async {
-    await c.start(scope: canaryScope, title: '  Book\u0000 a desk  ');
-    c
-      ..annotate('x' * 2000)
-      ..annotate('   ');
-    final r = c.snapshot!;
-    expect(r.title, 'Book  a desk');
-    expect(r.steps.single.kind, StepKind.annotation);
-    expect(r.steps.single.note!.length, const RecordingLimits().maxNoteLength);
-  });
-
-  group('limits end the recording, truthfully', () {
-    test('steps', () async {
-      c = fixtureController(store, clock,
-          limits: const RecordingLimits(maxSteps: 3));
-      await c.start(scope: canaryScope);
-      for (var i = 0; i < 5; i++) {
-        clock.tick(1000);
-        c.record(RecorderActions.openReserve);
-      }
-      expect(c.status.endReason, RecordingEndReason.limitReached);
-      expect(c.snapshot!.steps.length, 3);
-      expect(c.snapshot!.completeness, Completeness.partial);
-    });
-
-    test('duration', () async {
-      c = fixtureController(store, clock,
-          limits: const RecordingLimits(maxDuration: Duration(seconds: 1)));
-      await c.start(scope: canaryScope);
-      clock.tick(1500);
-      c.record(RecorderActions.openReserve);
-      expect(c.status.endReason, RecordingEndReason.limitReached);
-      expect(c.snapshot!.steps, isEmpty);
-    });
-
-    test('bytes', () async {
-      c = fixtureController(store, clock,
-          limits: const RecordingLimits(maxBytes: 400));
-      await c.start(scope: canaryScope);
-      for (var i = 0; i < 10; i++) {
-        clock.tick(1000);
-        c.record(RecorderActions.openReserve);
-      }
-      expect(c.status.endReason, RecordingEndReason.limitReached);
-      expect(c.snapshot!.steps.length, lessThan(10));
-    });
-
-    test('segments', () async {
-      c = fixtureController(store, clock,
-          limits: const RecordingLimits(maxSegments: 2));
-      await c.start(scope: canaryScope);
-      c
-        ..pause()
-        ..resume()
-        ..pause()
-        ..resume();
-      expect(c.status.endReason, RecordingEndReason.limitReached);
-    });
   });
 
   group('a failing store never touches the task', () {
@@ -320,67 +179,6 @@ void main() {
           .join('\n');
       expect(log, contains('recording stopped'));
       expect(log, isNot(contains(kCanaryPassword)));
-    });
-
-    test('a stalled disk is a bounded queue, then a stop', () async {
-      final sink = FlakySink()..stall = Completer<void>();
-      c = fixtureController(sink, clock,
-          limits: const RecordingLimits(maxQueuedWrites: 8));
-      await c.start(scope: canaryScope);
-      for (var i = 0; i < 50; i++) {
-        clock.tick(1000);
-        c.record(RecorderActions.openReserve);
-      }
-      expect(c.status.endReason, RecordingEndReason.storageFailed);
-      expect(c.snapshot!.steps.length, lessThan(10));
-      sink.stall!.complete();
-    });
-
-    test('a store that will not open refuses the start, quietly', () async {
-      final sink = FlakySink()..refuseBegin = true;
-      c = fixtureController(sink, clock);
-      expect(await c.start(scope: canaryScope), isFalse);
-      expect(c.state, RecorderState.idle);
-      expect(c.attempt(RecorderActions.confirmBooking), isNull);
-    });
-
-    test('a stop whose end line fails is partial, not complete', () async {
-      final sink = FlakySink();
-      c = fixtureController(sink, clock);
-      await c.start(scope: canaryScope);
-      c.record(RecorderActions.openReserve);
-      await Future<void>.delayed(Duration.zero);
-      sink.failAfter = sink.writes.length + 1; // the segment close passes
-      final r = (await c.stop())!;
-      expect(r.endReason, RecordingEndReason.storageFailed);
-      expect(r.completeness, Completeness.partial);
-    });
-  });
-
-  test('a second start while live is refused; an ended one restarts clean',
-      () async {
-    expect(await c.start(scope: canaryScope), isTrue);
-    expect(await c.start(scope: canaryScope), isFalse);
-    c.record(RecorderActions.openReserve);
-    await c.stop();
-    expect(await c.start(scope: canaryScope), isTrue);
-    expect(c.snapshot!.steps, isEmpty);
-    expect(c.snapshot!.segments.single.startMs, 0);
-  });
-
-  test('changes announce each state for the indicator', () async {
-    final seen = <RecorderState>[];
-    final sub = c.changes.listen((s) => seen.add(s.state));
-    await c.start(scope: canaryScope);
-    c
-      ..pause()
-      ..resume();
-    await c.stop();
-    await sub.cancel();
-    expect(seen.toSet(), {
-      RecorderState.recording,
-      RecorderState.paused,
-      RecorderState.ended,
     });
   });
 }

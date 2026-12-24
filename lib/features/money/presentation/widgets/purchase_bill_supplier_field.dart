@@ -28,7 +28,9 @@ class PurchaseBillSupplierField extends StatelessWidget {
       label: l10n.purchaseBillOptional(l10n.purchasesSupplier),
       items: [
         (null, l10n.purchasesNoSupplier),
-        for (final s in suppliers) (s.id, '${s.number} · ${s.name}'),
+        // the number only tells two suppliers of one name apart
+        for (final s in suppliers)
+          (s.id, suppliers.where((o) => o.name == s.name).length > 1 ? '${s.number} · ${s.name}' : s.name),
       ],
       onChanged: onChanged,
     );

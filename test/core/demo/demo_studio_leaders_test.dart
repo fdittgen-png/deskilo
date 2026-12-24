@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_studio_history_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_leaders.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/settings/setting_defaults.g.dart';
@@ -23,6 +24,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../helpers/demo_classes.dart';
 import '../../helpers/screens/demo_studio.dart';
 
 const _ws = demoStudioSpaceId;
@@ -73,7 +75,7 @@ void main() {
     expect({for (final e in engaged) e.practitionerId}, {'demo-studio-dalia', 'demo-studio-emil'});
     expect(engaged.where((e) => e.practitionerId == 'demo-studio-emil'), hasLength(1));
     final held = demoEngagementSessions(demoDateOf(demoSeedNow))[_ws]!;
-    expect(held.map((s) => s.id), isNot(contains(demoStudioLedClassId)));
+    expect(held.map((s) => s.id), isNot(contains(demoStudioLedClassId(demoDateOf(demoSeedNow)))));
   });
 
   test('its next date is a Thursday to come at 12:30 on the studio clock, whatever day the Demo is opened', () {
@@ -96,13 +98,13 @@ void main() {
     final demo = await pumpDemoStudio(tester, outer, location: '${Routes.sessionRoster}?day=$day');
 
     const named = 'Dalia Okafor, teacher\nEmil Brandt, teacher\nAda Lindqvist, organiser';
-    final tile = find.byKey(const ValueKey('roster-session-$demoStudioLedClassId'));
+    final tile = find.byKey(ValueKey('roster-session-${demoStudioLedClassId(demoDateOf(demoSeedNow))}'));
     expect(tile, findsOneWidget);
     expect(find.descendant(of: tile, matching: find.textContaining(named)), findsOneWidget);
     // one of her own classes, as she organises it
     final roster = demo.read(sessionRosterPortProvider);
     final mine = await roster.day(_ws, from: starts, to: starts.add(const Duration(hours: 1)));
-    expect(mine.map((s) => s.id), [demoStudioLedClassId]);
+    expect(mine.map((s) => s.id), [demoStudioLedClassId(demoDateOf(demoSeedNow))]);
     expect(demo.read(sessionMaxLeadersProvider(_ws)), greaterThanOrEqualTo(mine.single.leaders.length),
         reason: 'the timetable takes the class as it stands');
 
@@ -120,7 +122,7 @@ void main() {
     final demo = await pumpDemoStudio(tester, outer);
     Future<List<String>> names(ClassDirectory directory) async => [
       for (final c in (await directory.read(0)).items)
-        if (c.id == demoStudioLedClassId) ...c.leaderNames,
+        if (c.id == demoStudioLedClassId(demoDateOf(demoSeedNow))) ...c.leaderNames,
     ];
 
     expect(await names(demo.read(classDirectoryProvider(_ws))), ['Dalia Okafor', 'Emil Brandt', 'Ada Lindqvist']);
@@ -133,15 +135,17 @@ void main() {
       () => demoStudioEmilMemberId,
       manager: false,
       audience: ClassAudience.members,
-      leadersOf: demoLeadersOfSession,
+      leadersOf: (id) => id == demoStudioLedClassId(demoDateOf(demoSeedNow)) ? demoStudioThursdayLeaders : const [],
     );
     expect(await names(public), ['Dalia Okafor', 'Emil Brandt']);
-    // nobody has a place on it yet, and its price is the one of every Pilates Mat
+    // it is the class of the coming days that is full, with the places the years behind the studio give it
     final session = (await demo.read(sessionBookingPortProvider).upcoming(
       _ws,
       from: demoSeedNow,
       to: demoSeedNow.add(const Duration(days: 8)),
-    )).singleWhere((s) => s.id == demoStudioLedClassId);
-    expect((session.taken, session.capacity, session.practitionerId), (0, 8, 'demo-studio-dalia'));
+    )).singleWhere((s) => s.id == demoStudioLedClassId(demoDateOf(demoSeedNow)));
+    final placed = demoStudioHistory(demoSeedNow).coming.where((c) => c.held.id == session.id && c.waiting == null);
+    expect((session.taken, session.capacity, session.practitionerId), (placed.length, 8, 'demo-studio-dalia'));
+    expect(placed, hasLength(8));
   });
 }

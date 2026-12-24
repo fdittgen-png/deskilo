@@ -12,6 +12,8 @@ import 'package:deskilo/features/sessions/application/session_booking_commands.d
 import 'package:deskilo/features/sessions/domain/appointments.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../helpers/class_book.dart';
+
 class _Lost implements Exception {
   const _Lost();
 }
@@ -76,7 +78,7 @@ void main() {
         durationMinutes: 60,
         session: ServiceSessionFacts(offeredAs: ServiceOffer.appointment, roomKind: 'Cabine'),
       ));
-    book = DemoSessionBooking(() => now);
+    book = classBook(() => now);
     port = _Dropping(DemoAppointments(money, book));
     commands = SessionBookingCommands(book, appointments: () => port, newId: () => 'req-${++n}', isLost: (e) => e is _Lost);
   });

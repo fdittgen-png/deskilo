@@ -4741,6 +4741,18 @@
   "@bankNoticeMap": {
     "description": "#5136 Button under the confirmation of an import: opens the movements of the statement just imported, to map them."
   },
+  "bankOutBillDraft": "{number}, {amount}, is still a draft",
+  "@bankOutBillDraft": {
+    "description": "Money out: the bill of the payee and the amount is a draft. number is the reference of the bill, amount arrives formatted.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutBillDue": "due {day}",
   "@bankOutBillDue": {
     "description": "#5136 4a Money-out dialog: a bill's due day.",
@@ -4750,11 +4762,38 @@
       }
     }
   },
+  "bankOutBillHeld": "{number}, {amount}, is on hold: {reason}",
+  "@bankOutBillHeld": {
+    "description": "Money out: the bill of the payee and the amount is on hold. number is the reference of the bill, amount arrives formatted, reason is bankOutHoldVariance or bankOutHoldOther.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutBillLeft": "{what} · {amount} left",
   "@bankOutBillLeft": {
     "description": "#5136 4a Money-out dialog: what remains of a bill, after its reference and due day; {amount} arrives formatted in the line's currency.",
     "placeholders": {
       "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutBillWaits": "{number}, {amount}, waits for approval",
+  "@bankOutBillWaits": {
+    "description": "Money out: the bill of the payee and the amount is not approved yet. number is the reference of the bill, amount arrives formatted.",
+    "placeholders": {
+      "number": {
         "type": "String"
       },
       "amount": {
@@ -4890,6 +4929,14 @@
         "type": "String"
       }
     }
+  },
+  "bankOutHoldOther": "the reason is on the bill",
+  "@bankOutHoldOther": {
+    "description": "Reason of a hold inside bankOutBillHeld that has no words of its own."
+  },
+  "bankOutHoldVariance": "it differs from the goods accepted",
+  "@bankOutHoldVariance": {
+    "description": "Reason of a hold inside bankOutBillHeld: the bill and the accepted goods differ."
   },
   "bankOutNone": "No payment of this amount is recorded as made.",
   "@bankOutNone": {
@@ -5687,6 +5734,30 @@
   "@bankStatementsTitle": {
     "description": "#2380 Money: the bank statements button and sheet title."
   },
+  "bankSupplierRefund": "Refund of {supplier}, credit note {number}",
+  "@bankSupplierRefund": {
+    "description": "Offer and status of money in: a supplier pays back what is left of a credit note. supplier is the name, number the reference of the credit note.",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankSupplierRefundBody": "A supplier owes the business money from a credit note. Matched, the movement settles what the supplier owes; it books no cost and no VAT.",
+  "@bankSupplierRefundBody": {
+    "description": "Body of the dialog that offers to match money in to a supplier credit."
+  },
+  "bankSupplierRefundTitle": "Money a supplier pays back?",
+  "@bankSupplierRefundTitle": {
+    "description": "Title of the dialog that offers to match money in to a supplier credit."
+  },
+  "bankSupplierRefundUndo": "Undo the refund",
+  "@bankSupplierRefundUndo": {
+    "description": "Button: take back the refunds a movement carries."
+  },
   "bankTakeBackBody": "The payment is reversed on the customer's account by a correction and the movement is open again. Why it was taken back stays on record.",
   "@bankTakeBackBody": {
     "description": "#5136 4a Undo dialog text: what taking back a customer's payment does."
@@ -5770,6 +5841,10 @@
   "bankUndoReverseBill": "Also reverse the payment of the bill: the bill is open again",
   "@bankUndoReverseBill": {
     "description": "#5136 4a Undo dialog switch: also reverse the payment of the bill the movement paid."
+  },
+  "bankUndoSupplierRefundBody": "The movement is open again and the supplier owes the amount again. The undoing stays on record.",
+  "@bankUndoSupplierRefundBody": {
+    "description": "Body of the undo dialog for a supplier refund, above the reason field."
   },
   "bankUndoTitle": "Undo this reconciliation?",
   "@bankUndoTitle": {
@@ -21431,6 +21506,10 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureStoreAbsences": "Your absences and requests for time away",
+  "@erasureStoreAbsences": {
+    "description": "an erasure preview: the absences of the person, which go"
+  },
   "erasureStoreAccounts": "Invoices and ledger — accounting evidence, kept for the statutory period; issued documents are not rewritten",
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
@@ -21839,6 +21918,15 @@
       },
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "eventMemberAbsenceLine": "{person} will be away",
+  "@eventMemberAbsenceLine": {
+    "description": "events feed: who asks to be away; the time stands beside it, never the reason",
+    "placeholders": {
+      "person": {
+        "type": "String"
       }
     }
   },
@@ -22564,6 +22652,10 @@
   "@eventTypeMatrixChange": {
     "description": "#982 validation domains: eventTypeMatrixChange"
   },
+  "eventTypeMemberAbsence": "Absence of a member",
+  "@eventTypeMemberAbsence": {
+    "description": "validation domain: a member asks to be away"
+  },
   "eventTypeMemberJoin": "New member",
   "@eventTypeMemberJoin": {
     "description": "Shown as a text in event labels (events)."
@@ -22863,6 +22955,10 @@
   "@expenseCategoryAdd": {
     "description": "#4512 expense categories: expenseCategoryAdd"
   },
+  "expenseCategoryBadVatRate": "Enter a rate between 0 and 100.",
+  "@expenseCategoryBadVatRate": {
+    "description": "expense categories: a usual VAT rate outside 0 to 100"
+  },
   "expenseCategoryBuiltInMark": "Built in",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
@@ -22870,6 +22966,14 @@
   "expenseCategoryCoffee": "Coffee & kitchen",
   "@expenseCategoryCoffee": {
     "description": "Expense category option"
+  },
+  "expenseCategoryDeductible": "Usual deductible share (%), optional",
+  "@expenseCategoryDeductible": {
+    "description": "expense categories: the usual deductible share of an expense category"
+  },
+  "expenseCategoryDeductibleHint": "How much of that VAT the business deducts. Empty: all of it.",
+  "@expenseCategoryDeductibleHint": {
+    "description": "expense categories: what the usual deductible share of a category does"
   },
   "expenseCategoryEditTitle": "Edit the category",
   "@expenseCategoryEditTitle": {
@@ -22938,6 +23042,14 @@
   "expenseCategorySupplies": "Supplies",
   "@expenseCategorySupplies": {
     "description": "Expense category option"
+  },
+  "expenseCategoryVatRate": "Usual VAT rate (%), optional",
+  "@expenseCategoryVatRate": {
+    "description": "expense categories: the usual VAT rate of an expense category"
+  },
+  "expenseCategoryVatRateHint": "Filled in on a supplier's bill filed here. Empty: the business's standard rate.",
+  "@expenseCategoryVatRateHint": {
+    "description": "expense categories: what the usual VAT rate of a category does"
   },
   "expenseInvalidAmount": "Enter an amount above zero.",
   "@expenseInvalidAmount": {
@@ -23827,6 +23939,10 @@
   "exportSheetNamePurchaseSupplierCredits": "Owed by suppliers",
   "@exportSheetNamePurchaseSupplierCredits": {
     "description": "exportSheetName: the label for case 'purchase_supplier_credits'."
+  },
+  "exportSheetNamePurchaseSupplierRefunds": "Refunds from suppliers",
+  "@exportSheetNamePurchaseSupplierRefunds": {
+    "description": "exportSheetName: the label for case 'purchase_supplier_refunds'."
   },
   "exportSheetNameQuotaExtensions": "Quota extensions",
   "@exportSheetNameQuotaExtensions": {
@@ -25004,6 +25120,14 @@
   "featureMeetingRoomsTitle": "Meeting rooms",
   "@featureMeetingRoomsTitle": {
     "description": "#2631 meeting rooms: featureMeetingRoomsTitle"
+  },
+  "featureMemberAbsencesDesc": "A person asks for time off or reports an urgent absence. The people named in the validation rule decide. Classes and appointments show who is away, and nobody else learns why.",
+  "@featureMemberAbsencesDesc": {
+    "description": "what the feature switch memberAbsences does, on the features page"
+  },
+  "featureMemberAbsencesTitle": "Absences",
+  "@featureMemberAbsencesTitle": {
+    "description": "the name of the feature switch memberAbsences"
   },
   "featureMemberAccountMenuDesc": "A member who administers nothing meets My account instead of Settings — the same screen, which already shows them only their own account, membership and preferences, under the name that says so. Anyone whose role grants administration keeps Settings and everything it opens. This renames an entry; it grants and withdraws nothing.",
   "@featureMemberAccountMenuDesc": {
@@ -51279,6 +51403,18 @@
   "@purchaseBillCategoryProposed": {
     "description": "#5282 Bill dialog: under the category field, while the category shown is the one of the supplier's last bill."
   },
+  "purchaseBillChanged": "Somebody changed this draft meanwhile. Nothing was saved, and your entries are still here.",
+  "@purchaseBillChanged": {
+    "description": "Shown in the form when the draft was saved by someone else since it was opened."
+  },
+  "purchaseBillDateMissing": "This bill has no date yet. It needs the date that stands on the paper before it can be sent.",
+  "@purchaseBillDateMissing": {
+    "description": "Said when a draft bill without a date is sent for approval; a button Edit stands beside it."
+  },
+  "purchaseBillEditTitle": "Edit the supplier's bill",
+  "@purchaseBillEditTitle": {
+    "description": "Title of the form of a supplier's bill when a saved draft is changed."
+  },
   "purchaseBillForOrder": "Purchase order {reference}",
   "@purchaseBillForOrder": {
     "description": "#3307 goods receipts",
@@ -51288,9 +51424,25 @@
       }
     }
   },
+  "purchaseBillLinesKept": "The lines you typed were kept beside those of the order. Remove what would be charged twice.",
+  "@purchaseBillLinesKept": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillLoadAgain": "Load it again and drop my entries",
+  "@purchaseBillLoadAgain": {
+    "description": "Button beside that message: fills the form with the draft as it is now."
+  },
+  "purchaseBillMore": "More about this line",
+  "@purchaseBillMore": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseBillNoCategory": "No category",
   "@purchaseBillNoCategory": {
     "description": "#5201 Bill dialog: the category choice that files the bill under none."
+  },
+  "purchaseBillNoDraft": "This bill was sent meanwhile, so it is no draft any more. What you entered was not saved.",
+  "@purchaseBillNoDraft": {
+    "description": "Said when the form of a draft closes because somebody sent or decided the bill meanwhile."
   },
   "purchaseBillNoOrder": "No order",
   "@purchaseBillNoOrder": {
@@ -51313,6 +51465,10 @@
   "@purchaseBillOrderHint": {
     "description": "#3307 goods receipts"
   },
+  "purchaseBillReadFailed": "The draft could not be read. Nothing was changed; try again.",
+  "@purchaseBillReadFailed": {
+    "description": "A saved draft bill could not be read to be edited or loaded again."
+  },
   "purchaseBillSectionAccounting": "Accounting",
   "@purchaseBillSectionAccounting": {
     "description": "#4065 — a heading of the supplier-bill form."
@@ -51328,6 +51484,41 @@
   "purchaseBillSectionSupplier": "Supplier and document",
   "@purchaseBillSectionSupplier": {
     "description": "#4065 — a heading of the supplier-bill form."
+  },
+  "purchaseBillTaxHelper": "Only where the paper differs by a cent. Empty: worked out from the rate.",
+  "@purchaseBillTaxHelper": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxRange": "At this rate the VAT is between {low} and {high}.",
+  "@purchaseBillTaxRange": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatLine": "VAT {rate} · {tax} · deductible {deductible}",
+  "@purchaseBillVatLine": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "tax": {
+        "type": "String"
+      },
+      "deductible": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatUndecided": "Choose a VAT rate, or \"No VAT\".",
+  "@purchaseBillVatUndecided": {
+    "description": "The form of a supplier's bill"
   },
   "purchaseCategoryAll": "All categories",
   "@purchaseCategoryAll": {
@@ -52115,9 +52306,49 @@
   "@purchaseSettlementUnpaid": {
     "description": "#2577 the three status chips of a purchase document"
   },
+  "purchaseTaxAlreadySent": "This was already sent with other figures. Close the page and open it again to see what was saved.",
+  "@purchaseTaxAlreadySent": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxAlreadySent"
+  },
+  "purchaseTaxDate": "Date on the document",
+  "@purchaseTaxDate": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxDate"
+  },
+  "purchaseTaxDateNeeded": "Enter the date on the document, not after today.",
+  "@purchaseTaxDateNeeded": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxDateNeeded"
+  },
+  "purchaseTaxFieldRefused": "The VAT was not saved. Check the date, and the rate, the VAT and the share of each line.",
+  "@purchaseTaxFieldRefused": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxFieldRefused"
+  },
+  "purchaseTaxGrossStays": "The amount of the document does not change. Only its VAT is stated.",
+  "@purchaseTaxGrossStays": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxGrossStays"
+  },
+  "purchaseTaxMissing": "VAT to deduct not stated. Somebody who approves expenses can state it.",
+  "@purchaseTaxMissing": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxMissing"
+  },
+  "purchaseTaxMissingOpen": "VAT to deduct not stated. It can be stated once the document is approved.",
+  "@purchaseTaxMissingOpen": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxMissingOpen"
+  },
+  "purchaseTaxNoRight": "You may not state the VAT of this document. Somebody who approves expenses can.",
+  "@purchaseTaxNoRight": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxNoRight"
+  },
+  "purchaseTaxNotApproved": "The document is no longer approved. Its VAT was not saved.",
+  "@purchaseTaxNotApproved": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxNotApproved"
+  },
   "purchaseTaxNotQualified": "Tax not qualified",
   "@purchaseTaxNotQualified": {
     "description": "#2577 the three status chips of a purchase document"
+  },
+  "purchaseTaxState": "State the VAT to deduct",
+  "@purchaseTaxState": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxState"
   },
   "purchaseUnverified": "Unverified (filed before purchases)",
   "@purchaseUnverified": {
@@ -52549,6 +52780,10 @@
   "purchasesPurposeReview": "Needs review",
   "@purchasesPurposeReview": {
     "description": "#2576 equipment register: what a purchase line is for"
+  },
+  "purchasesPurposeService": "Service bought",
+  "@purchasesPurposeService": {
+    "description": "The form of a supplier's bill"
   },
   "purchasesPurposeStock": "Goods for resale",
   "@purchasesPurposeStock": {
@@ -54066,6 +54301,58 @@
   "@refTypeCreditNote": {
     "description": "Shown as the label in note record choices (workspace)."
   },
+  "refusalAbsenceAsked": "More days are already asked for. Wait for the answer first.",
+  "@refusalAbsenceAsked": {
+    "description": "an absence refused: Asked"
+  },
+  "refusalAbsenceAway": "This person is away then. Choose another time or another person.",
+  "@refusalAbsenceAway": {
+    "description": "an absence refused: Away"
+  },
+  "refusalAbsenceBegun": "This absence has begun. End it by returning.",
+  "@refusalAbsenceBegun": {
+    "description": "an absence refused: Begun"
+  },
+  "refusalAbsenceClassAssigned": "A class was given to this person in the meantime. Look at the classes concerned, then decide again.",
+  "@refusalAbsenceClassAssigned": {
+    "description": "an absence refused: ClassAssigned"
+  },
+  "refusalAbsenceEarlier": "Choose a later day.",
+  "@refusalAbsenceEarlier": {
+    "description": "an absence refused: Earlier"
+  },
+  "refusalAbsenceNoHours": "There are no working hours that day, so it has no half. Ask for the whole day.",
+  "@refusalAbsenceNoHours": {
+    "description": "an absence refused: NoHours"
+  },
+  "refusalAbsenceNotBegun": "This absence has not begun. Withdraw it instead.",
+  "@refusalAbsenceNotBegun": {
+    "description": "an absence refused: NotBegun"
+  },
+  "refusalAbsenceNotSaved": "The absence was not saved.",
+  "@refusalAbsenceNotSaved": {
+    "description": "an absence refused for a reason this build does not know"
+  },
+  "refusalAbsenceOver": "This absence is already over.",
+  "@refusalAbsenceOver": {
+    "description": "an absence refused: Over"
+  },
+  "refusalAbsencePast": "This time is already over.",
+  "@refusalAbsencePast": {
+    "description": "an absence refused: Past"
+  },
+  "refusalAbsenceSettled": "This absence can no longer be changed that way.",
+  "@refusalAbsenceSettled": {
+    "description": "an absence refused: Settled"
+  },
+  "refusalAbsenceShape": "Choose a reason and the days, from the first to the last.",
+  "@refusalAbsenceShape": {
+    "description": "an absence refused: Shape"
+  },
+  "refusalAbsenceUnknown": "There is no such absence.",
+  "@refusalAbsenceUnknown": {
+    "description": "an absence refused: Unknown"
+  },
   "refusalAccountingClosed": "This connection is closed for this: it was revoked, or it has already delivered. Revoke it and connect again. Nothing was saved.",
   "@refusalAccountingClosed": {
     "description": "#2370 Refusal (DKA02): the accounting connection was revoked, or it already delivered and its token cannot change."
@@ -55375,9 +55662,17 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditUsedUp": "Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.",
+  "@refusalSupplierCreditUsedUp": {
+    "description": "Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left."
+  },
   "refusalSupplierReferenceTaken": "This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.",
   "@refusalSupplierReferenceTaken": {
     "description": "#4968 purchase controls"
+  },
+  "refusalSupplierRefundClosedPeriod": "This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.",
+  "@refusalSupplierRefundClosedPeriod": {
+    "description": "Refusal DKB08 of a supplier refund: the value day of the movement lies inside a closed period of the books."
   },
   "refusalTillEnforceByCommand": "Only the owner turns the enforcement on, from the till's commissioning.",
   "@refusalTillEnforceByCommand": {
@@ -56180,6 +56475,10 @@
   "reportBadgesTitle": "Member badges",
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
+  },
+  "reportBusinessDesignNotPrinted": "The business's own design could not be printed; another one was used.",
+  "@reportBusinessDesignNotPrinted": {
+    "description": "The same notice to someone who may not design: a fact about the business, without a button."
   },
   "reportCoaAccounts": "Suggested accounts",
   "@reportCoaAccounts": {
@@ -57427,6 +57726,14 @@
   "reportMarkupTable": "A table row, one cell per |",
   "@reportMarkupTable": {
     "description": "#966 report guide: reportMarkupTable"
+  },
+  "reportOpenEditor": "Open the report editor",
+  "@reportOpenEditor": {
+    "description": "Button of the notice reportOwnDesignNotPrinted: opens the page where reports are designed (reportEditorTitle)."
+  },
+  "reportOwnDesignNotPrinted": "Your own design could not be printed; another one was used.",
+  "@reportOwnDesignNotPrinted": {
+    "description": "Notice after a document was made, to someone who may design: the business's own report design was refused and another design printed in its place."
   },
   "reportPaymentsPeriodTotal": "Payments this period",
   "@reportPaymentsPeriodTotal": {
@@ -82966,6 +83273,10 @@
   "@vatExigibilityTitle": {
     "description": "#896 vat exigibility: vatExigibilityTitle"
   },
+  "vatFileAnyway": "File all the same",
+  "@vatFileAnyway": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatFileAnyway"
+  },
   "vatFilingFactsNotRecorded": "This return was filed before its facts were recorded: confirm them for this file.",
   "@vatFilingFactsNotRecorded": {
     "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
@@ -83077,6 +83388,40 @@
   "vatKeptRate": "A rate still used by an invoice or a service is kept, deactivated.",
   "@vatKeptRate": {
     "description": "Explains that a referenced rate is deactivated, not deleted"
+  },
+  "vatLeftOutCount": "{count, plural, one{{count} bill is not in this return: VAT {tax}} other{{count} bills are not in this return: VAT {tax}}}",
+  "@vatLeftOutCount": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutCount",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "tax": {
+        "type": "String"
+      }
+    }
+  },
+  "vatLeftOutReason": "{reason, select, input_vat_off{Deducting VAT is switched off for this business.} no_rate{No VAT rate is stated.} no_share{The deductible share is not stated.} tax_not_rate{The VAT does not match its rate.} no_exchange_rate{The exchange rate is missing.} no_date{The document has no date.} other{The VAT is not stated.}}",
+  "@vatLeftOutReason": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutReason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "vatLeftOutUndated": "{count, plural, one{{count} bill is counted without a date, on the day it was approved} other{{count} bills are counted without a date, on the day they were approved}}",
+  "@vatLeftOutUndated": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutUndated",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vatLeftOutUnread": "Whether bills are missing from this return could not be read.",
+  "@vatLeftOutUnread": {
+    "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutUnread"
   },
   "vatNeedsDefault": "Mark exactly one rate as the default.",
   "@vatNeedsDefault": {

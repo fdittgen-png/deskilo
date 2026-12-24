@@ -62,6 +62,9 @@ abstract final class TaskSurfaceMetrics {
   /// The width of the side panel at the desk.
   static const double sidePanelWidth = 480;
 
+  /// The widest dialog of a form with a table of lines.
+  static const double wideDialogMaxWidth = 960;
+
   /// The widest a panel with long lists grows, and the share of the window it leaves to the page beside it.
   static const double widePanelMaxWidth = 720;
   static const double widePanelPageShare = 0.2;
@@ -89,7 +92,7 @@ _TaskContainer _containerFor(TaskSize size, WindowClass windowClass) =>
       WindowClass.compact => _TaskContainer.sheet,
       WindowClass.medium => _TaskContainer.dialog,
       _ => switch (size) {
-        TaskSize.short => _TaskContainer.dialog,
+        TaskSize.short || TaskSize.wide => _TaskContainer.dialog,
         // A long task is a page (long_task_page.dart), never this route.
         TaskSize.standard || TaskSize.review || TaskSize.long => _TaskContainer.sidePanel,
       },
@@ -359,8 +362,8 @@ class _TaskPresenterState extends State<_TaskPresenter> {
     child: AppDialog(
       key: const ValueKey('task-dialog'),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          maxWidth: TaskSurfaceMetrics.dialogMaxWidth,
+        constraints: BoxConstraints(
+          maxWidth: _route.size == TaskSize.wide ? TaskSurfaceMetrics.wideDialogMaxWidth : TaskSurfaceMetrics.dialogMaxWidth,
         ),
         child: body,
       ),

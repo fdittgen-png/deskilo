@@ -28,8 +28,8 @@ const VAT_ON_SALES = '156.80';
 
 // The form counts in whole euros: 156.80 is 157 there.
 const VAT_DUE = 15700;
-// A bill of 120.00 with 20 % VAT in it: 100.00 + 20.00.
-const BILL = { gross: '120.00', tax: '20.00', cents: 12000, deductible: 2000 };
+// A bill of 120.00 with 20 % VAT in it: 100.00 + 20.00. The usual rates carry their French names in every language.
+const BILL = { gross: '120.00', tax: '20.00', cents: 12000, deductible: 2000, rate: 'Standard 20 %' };
 
 // Lines 16 and 23 of the French return. The form is French in every language of the app.
 const LINE_DUE = 'Total de la TVA brute due';
@@ -109,15 +109,17 @@ async function recordBill(owner, t) {
     await app.tap(t('purchaseEntryAdd'));
     await app.tap(t('purchaseEntryUnpaid'));
     await app.choose(t('purchaseBillOptional', { label: t('purchasesSupplier') }), SUPPLIER);
-    // The day decides the period of its VAT. The calendar opens on today, and its words are Flutter's own; the first of
-    // the two is the day of the bill, the second the day it is due.
-    await app.tap('Select date', { nth: 0 });
-    await app.tap('OK');
+    // The day decides the period of its VAT; the form starts at today.
     await app.fill(t('purchasesGross'), BILL.gross);
-    await app.fill(t('purchasesTaxField'), BILL.tax);
+    await app.choose(t('expenseVatRate'), BILL.rate);
+    // the form works the VAT out and says what of it is deducted
+    const vat = '€' + BILL.tax;
+    await app.see(t('purchaseBillVatLine', { rate: '20%', tax: vat, deductible: vat }));
+    await app.tap(t('purchaseBillMore'));
     await app.fill(t('purchasesDescription'), 'Paper and folders');
     await app.tap(t('purchasesSave'));
-    // The list shows it with the sign of the euro, which no field of the form does: the form is closed by then.
+    // The form says the total as well. While it is open it hides the page under it, so the button there tells it is closed.
+    await app.see(t('purchaseEntryAdd'));
     await app.see('€' + BILL.gross);
   });
   await owner.step('opens the bill', async (app) => {
@@ -152,9 +154,6 @@ async function openReturn(owner, t) {
 export default {
   name: 'books',
   people: ['owner'],
-  // The VAT of a supplier's bill typed by hand does not reach the return, whose line says 0.00.
-  expectedToFail: 5440,
-  failsAt: 'reads "' + LINE_DEDUCTIBLE + '"',
   async run({ owner, t }) {
     await signIn(owner, t);
     await createBusiness(owner, t, BUSINESS, { country: t('countryNameFR') });

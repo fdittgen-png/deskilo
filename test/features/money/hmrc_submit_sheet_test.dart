@@ -134,6 +134,7 @@ Future<_FakeHmrc> _pump(
               context,
               _declaration(),
               issuerSiteId: 's1',
+              mayFile: () async => true,
             ),
           ),
         ),

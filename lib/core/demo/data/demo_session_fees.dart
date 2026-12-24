@@ -62,13 +62,17 @@ class _DemoFeeBills implements FeeBills {
     final id = await purchases.saveDraft(
       workspaceId,
       request,
-      PurchaseBillDraft(
-        grossCents: grossMinor,
+      PurchaseBillDraft.withLines(
         supplierId: supplierId,
-        description: 'Fees of the month',
         originalDate: from,
-        recognitionKind: 'operating',
         currency: currency,
+        lines: [
+          PurchaseLineDraft(
+            grossCents: grossMinor,
+            description: 'Fees of the month',
+            recognitionKind: PurchasePurpose.operating.wire,
+          ),
+        ],
       ),
     );
     await purchases.submitBill(workspaceId, id, _bill(id)!.revision, '$request-submit');

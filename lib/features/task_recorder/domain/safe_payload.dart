@@ -10,6 +10,10 @@ import 'ui_vocabulary.g.dart';
 
 export 'package:deskilo_task_recording/safe_payload.dart';
 
+/// The field that says which of Me's tabs was open: Me is one page to the
+/// router.
+const String meTabField = 'me_tab';
+
 /// The whole field list. Adding a field is a reviewed change to this
 /// file; there is no other way for a value to reach a recording.
 const Map<String, SafeField> safeFields = {
@@ -49,7 +53,7 @@ const Map<String, SafeField> safeFields = {
   // #2142 — a control's or a screen's label: one of the app's own
   // messages (by key), never text somebody typed.
   'label': SafeField('label', uiLabelKeys, soft: true),
-  'me_tab': SafeField('me_tab', {'home', 'discover', 'messages', 'me'}),
+  meTabField: SafeField(meTabField, {'home', 'discover', 'messages', 'me'}),
   // #1881 B — the calendar: which way the dates moved, whose calendar,
   // which kind of entry was opened; and a decision's answer.
   'direction': SafeField('direction', {'previous', 'next', 'today'}),
@@ -77,23 +81,3 @@ const Map<String, SafeField> safeFields = {
     'other',
   }),
 };
-
-/// Minimizes [raw] against this build's vocabulary before it is stored.
-SafePayload minimizeForRecorder(
-  Set<String> declared,
-  Map<String, Object?> raw,
-) => SafePayload.minimize(declared, raw, fields: safeFields);
-
-/// #4418 -- a tab of the personal space as a recording names it (`me_tab`, and `/me?tab=`): the guide words it.
-enum RecordedMeTab {
-  home,
-  discover,
-  messages,
-  me,
-
-  /// No tab, or one this app does not know: the guide names the home tab.
-  unknown;
-
-  static RecordedMeTab of(String? wire) =>
-      values.firstWhere((t) => t != unknown && t.name == wire, orElse: () => unknown);
-}

@@ -18,6 +18,8 @@ library;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'purchase_draft.dart';
+import 'purchase_line.dart';
 import 'purchase_match.dart';
 import 'purchase_order.dart';
 import 'purchase_order_receipt.dart';
@@ -65,6 +67,16 @@ class MatchBillLine {
       taxCents: r.intOrNull('tax_cents'),
     ),
     advance: const {'prepayment', 'deposit'}.contains(r.stringOr('recognition_kind')),
+  );
+
+  /// The line [l] of a draft that is still being entered.
+  factory MatchBillLine.ofDraft(PurchaseLineDraft l) => MatchBillLine(
+    serviceId: l.item?.serviceId,
+    description: l.description,
+    quantity: orderQuantityOf(l.chargedQuantity),
+    unit: l.chargedUnit,
+    netCents: lineNetCents(grossCents: l.grossCents, taxCents: l.taxCents),
+    advance: const {PurchasePurpose.prepayment, PurchasePurpose.deposit}.contains(PurchasePurpose.fromWire(l.recognitionKind)),
   );
 
   final String? serviceId;
@@ -251,17 +263,15 @@ BillAmounts billAmountsOf(PurchaseOrderLine line, ExactQuantity quantity) {
   return (grossCents: net + tax, taxCents: tax);
 }
 
-/// What a new bill against the order of [of] starts at: what its accepted goods leave to charge, each line with its VAT.
+/// What the accepted goods of the order of [of] leave to charge: each line with its quantity and its amount before VAT.
 /// Never more in all than the accepted goods less every approved bill, which is what the server holds a bill against: an
-/// earlier bill that names no item lowers the start too, taken off the lines in their order. Null while nothing was
-/// accepted: the bill then starts at the order's total.
-BillAmounts? billStartOf(OrderBills of, {UnitStep? unitStep}) {
+/// earlier bill that names no item lowers it too, taken off the lines in their order. Null while nothing was accepted.
+List<({PurchaseOrderLine line, ExactQuantity quantity, int netCents})>? _leftToCharge(OrderBills of, {UnitStep? unitStep}) {
   final lines = of.order.lines;
   if (lines.every((l) => l.receivedQuantity.isZero)) return null;
   final before = _billedByLine(of, unitStep: unitStep).before;
-  final nets = [
-    for (final l in lines) _at(_max0(l.receivedQuantity - (before[l.lineNo] ?? ExactQuantity.zero)), l.unitPriceCents),
-  ];
+  final quantities = [for (final l in lines) _max0(l.receivedQuantity - (before[l.lineNo] ?? ExactQuantity.zero))];
+  final nets = [for (final (i, l) in lines.indexed) _at(quantities[i], l.unitPriceCents)];
   final left = expectedPayableCents(
     acceptedCents: of.order.acceptedCents,
     billedBeforeCents: of.bills
@@ -269,15 +279,51 @@ BillAmounts? billStartOf(OrderBills of, {UnitStep? unitStep}) {
         .fold(0, (s, b) => b.lines.fold(s, (t, l) => t + l.netCents)),
   );
   var over = nets.fold(0, (s, n) => s + n) - left;
-  var (gross, tax) = (0, 0);
+  final out = <({PurchaseOrderLine line, ExactQuantity quantity, int netCents})>[];
   for (final (i, l) in lines.indexed) {
     final off = over <= 0 ? 0 : (over < nets[i] ? over : nets[i]);
     over -= off;
-    final net = nets[i] - off;
-    tax += l.vatOn(net);
-    gross += net + l.vatOn(net);
+    // a line whose whole amount an earlier bill already took has nothing left of it
+    final none = off > 0 && off == nets[i];
+    out.add((line: l, quantity: none ? ExactQuantity.zero : quantities[i], netCents: nets[i] - off));
   }
-  return (grossCents: gross, taxCents: tax);
+  return out;
+}
+
+/// What the lines of a bill say beside what the order says of them: what each was bought for, whether it is a bought
+/// service, and the percent of its VAT that may be deducted.
+typedef BillLineUse = ({PurchasePurpose purpose, bool isService, double deductiblePct});
+
+/// The lines a new bill against the order of [of] starts with: item, description, unit, price and VAT as ordered, each with
+/// what its accepted goods leave to charge, or with all it ordered while nothing of the order was accepted. A line with
+/// nothing left is left out. An order line without VAT is "No VAT" on the bill: the order's was decided when it was saved.
+/// [useOf] says what each line is bought for; [only] keeps the order line of that number alone.
+List<PurchaseLineDraft> billLinesOf(OrderBills of, {required BillLineUse Function(PurchaseOrderLine line) useOf, UnitStep? unitStep, int? only}) {
+  final left =
+      _leftToCharge(of, unitStep: unitStep) ??
+      [for (final l in of.order.lines) (line: l, quantity: l.ordered, netCents: _at(l.ordered, l.unitPriceCents))];
+  return [
+    for (final (:line, :quantity, :netCents) in left)
+      if (!quantity.isZero && (only == null || line.lineNo == only)) _billLine(line, double.parse(quantity.text), netCents, useOf(line)),
+  ];
+}
+
+/// [quantity] of the order line [l] as a line of a bill, at [netCents] before its VAT.
+PurchaseLineDraft _billLine(PurchaseOrderLine l, double quantity, int netCents, BillLineUse use) {
+  final tax = l.vatOn(netCents);
+  final item = l.serviceId;
+  return PurchaseLineDraft.atRate(
+    grossCents: netCents + tax,
+    percent: l.vatRatePercent ?? 0,
+    deductiblePct: use.deductiblePct,
+    description: l.description,
+    recognitionKind: use.purpose.wire,
+  ).withPrintedTax(tax, deductiblePct: use.deductiblePct).charging(
+    isService: use.isService,
+    item: item == null ? null : PurchaseItem(serviceId: item, quantity: quantity, unit: l.unit),
+    quantity: quantity,
+    unit: l.unit,
+  );
 }
 
 /// Compares the bill [billId] (its lines [proposed], in [billCurrency]) with its order of [bills]: the order's

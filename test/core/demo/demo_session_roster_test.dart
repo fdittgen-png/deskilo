@@ -10,6 +10,8 @@ import 'package:deskilo/features/sessions/domain/roster_payment.dart';
 import 'package:deskilo/features/sessions/domain/session_roster.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/demo_classes.dart';
+
 void main() {
   final now = DateTime(2026, 12, 4, 10);
 

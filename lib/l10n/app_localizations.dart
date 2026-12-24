@@ -5532,17 +5532,35 @@ abstract class AppLocalizations {
   /// **'Map its movements'**
   String get bankNoticeMap;
 
+  /// Money out: the bill of the payee and the amount is a draft. number is the reference of the bill, amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{number}, {amount}, is still a draft'**
+  String bankOutBillDraft(String number, String amount);
+
   /// #5136 4a Money-out dialog: a bill's due day.
   ///
   /// In en, this message translates to:
   /// **'due {day}'**
   String bankOutBillDue(String day);
 
+  /// Money out: the bill of the payee and the amount is on hold. number is the reference of the bill, amount arrives formatted, reason is bankOutHoldVariance or bankOutHoldOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{number}, {amount}, is on hold: {reason}'**
+  String bankOutBillHeld(String number, String amount, String reason);
+
   /// #5136 4a Money-out dialog: what remains of a bill, after its reference and due day; {amount} arrives formatted in the line's currency.
   ///
   /// In en, this message translates to:
   /// **'{what} · {amount} left'**
   String bankOutBillLeft(String what, String amount);
+
+  /// Money out: the bill of the payee and the amount is not approved yet. number is the reference of the bill, amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{number}, {amount}, waits for approval'**
+  String bankOutBillWaits(String number, String amount);
 
   /// #5136 4a Money-out dialog heading: the open bills it may pay.
   ///
@@ -5627,6 +5645,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{what} of {month}'**
   String bankOutExpectedPeriod(String what, String month);
+
+  /// Reason of a hold inside bankOutBillHeld that has no words of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'the reason is on the bill'**
+  String get bankOutHoldOther;
+
+  /// Reason of a hold inside bankOutBillHeld: the bill and the accepted goods differ.
+  ///
+  /// In en, this message translates to:
+  /// **'it differs from the goods accepted'**
+  String get bankOutHoldVariance;
 
   /// #2380 Reconcile dialog: no recorded payment of this amount.
   ///
@@ -6498,6 +6528,30 @@ abstract class AppLocalizations {
   /// **'Bank statements'**
   String get bankStatementsTitle;
 
+  /// Offer and status of money in: a supplier pays back what is left of a credit note. supplier is the name, number the reference of the credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund of {supplier}, credit note {number}'**
+  String bankSupplierRefund(String supplier, String number);
+
+  /// Body of the dialog that offers to match money in to a supplier credit.
+  ///
+  /// In en, this message translates to:
+  /// **'A supplier owes the business money from a credit note. Matched, the movement settles what the supplier owes; it books no cost and no VAT.'**
+  String get bankSupplierRefundBody;
+
+  /// Title of the dialog that offers to match money in to a supplier credit.
+  ///
+  /// In en, this message translates to:
+  /// **'Money a supplier pays back?'**
+  String get bankSupplierRefundTitle;
+
+  /// Button: take back the refunds a movement carries.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the refund'**
+  String get bankSupplierRefundUndo;
+
   /// #5136 4a Undo dialog text: what taking back a customer's payment does.
   ///
   /// In en, this message translates to:
@@ -6587,6 +6641,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Also reverse the payment of the bill: the bill is open again'**
   String get bankUndoReverseBill;
+
+  /// Body of the undo dialog for a supplier refund, above the reason field.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is open again and the supplier owes the amount again. The undoing stays on record.'**
+  String get bankUndoSupplierRefundBody;
 
   /// #2380 Undo dialog: the title, asking to undo a reconciliation of money out.
   ///
@@ -24816,6 +24876,12 @@ abstract class AppLocalizations {
   /// **'What erasing does here'**
   String get erasurePreviewTitle;
 
+  /// an erasure preview: the absences of the person, which go
+  ///
+  /// In en, this message translates to:
+  /// **'Your absences and requests for time away'**
+  String get erasureStoreAbsences;
+
   /// #1915 rights requests: erasureStoreAccounts
   ///
   /// In en, this message translates to:
@@ -25152,6 +25218,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{line} ×{count}'**
   String eventLineRepeated(String line, int count);
+
+  /// events feed: who asks to be away; the time stands beside it, never the reason
+  ///
+  /// In en, this message translates to:
+  /// **'{person} will be away'**
+  String eventMemberAbsenceLine(String person);
 
   /// #3855/#4690 the events feed
   ///
@@ -25723,6 +25795,12 @@ abstract class AppLocalizations {
   /// **'Permission matrix change'**
   String get eventTypeMatrixChange;
 
+  /// validation domain: a member asks to be away
+  ///
+  /// In en, this message translates to:
+  /// **'Absence of a member'**
+  String get eventTypeMemberAbsence;
+
   /// Shown as a text in event labels (events).
   ///
   /// In en, this message translates to:
@@ -26077,6 +26155,12 @@ abstract class AppLocalizations {
   /// **'New category'**
   String get expenseCategoryAdd;
 
+  /// expense categories: a usual VAT rate outside 0 to 100
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a rate between 0 and 100.'**
+  String get expenseCategoryBadVatRate;
+
   /// #4512 expense categories: expenseCategoryBuiltInMark
   ///
   /// In en, this message translates to:
@@ -26088,6 +26172,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coffee & kitchen'**
   String get expenseCategoryCoffee;
+
+  /// expense categories: the usual deductible share of an expense category
+  ///
+  /// In en, this message translates to:
+  /// **'Usual deductible share (%), optional'**
+  String get expenseCategoryDeductible;
+
+  /// expense categories: what the usual deductible share of a category does
+  ///
+  /// In en, this message translates to:
+  /// **'How much of that VAT the business deducts. Empty: all of it.'**
+  String get expenseCategoryDeductibleHint;
 
   /// #4512 expense categories: expenseCategoryEditTitle
   ///
@@ -26190,6 +26286,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supplies'**
   String get expenseCategorySupplies;
+
+  /// expense categories: the usual VAT rate of an expense category
+  ///
+  /// In en, this message translates to:
+  /// **'Usual VAT rate (%), optional'**
+  String get expenseCategoryVatRate;
+
+  /// expense categories: what the usual VAT rate of a category does
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in on a supplier\'s bill filed here. Empty: the business\'s standard rate.'**
+  String get expenseCategoryVatRateHint;
 
   /// #1449 expense_rules
   ///
@@ -27456,6 +27564,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Owed by suppliers'**
   String get exportSheetNamePurchaseSupplierCredits;
+
+  /// exportSheetName: the label for case 'purchase_supplier_refunds'.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds from suppliers'**
+  String get exportSheetNamePurchaseSupplierRefunds;
 
   /// #3485 exportSheetName: the label for case 'quota_extensions'.
   ///
@@ -29148,6 +29262,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Meeting rooms'**
   String get featureMeetingRoomsTitle;
+
+  /// what the feature switch memberAbsences does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'A person asks for time off or reports an urgent absence. The people named in the validation rule decide. Classes and appointments show who is away, and nobody else learns why.'**
+  String get featureMemberAbsencesDesc;
+
+  /// the name of the feature switch memberAbsences
+  ///
+  /// In en, this message translates to:
+  /// **'Absences'**
+  String get featureMemberAbsencesTitle;
 
   /// #1598 member account menu: featureMemberAccountMenuDesc
   ///
@@ -60190,17 +60316,59 @@ abstract class AppLocalizations {
   /// **'Proposed from this supplier\'s last bill'**
   String get purchaseBillCategoryProposed;
 
+  /// Shown in the form when the draft was saved by someone else since it was opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody changed this draft meanwhile. Nothing was saved, and your entries are still here.'**
+  String get purchaseBillChanged;
+
+  /// Said when a draft bill without a date is sent for approval; a button Edit stands beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'This bill has no date yet. It needs the date that stands on the paper before it can be sent.'**
+  String get purchaseBillDateMissing;
+
+  /// Title of the form of a supplier's bill when a saved draft is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the supplier\'s bill'**
+  String get purchaseBillEditTitle;
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:
   /// **'Purchase order {reference}'**
   String purchaseBillForOrder(String reference);
 
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'The lines you typed were kept beside those of the order. Remove what would be charged twice.'**
+  String get purchaseBillLinesKept;
+
+  /// Button beside that message: fills the form with the draft as it is now.
+  ///
+  /// In en, this message translates to:
+  /// **'Load it again and drop my entries'**
+  String get purchaseBillLoadAgain;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'More about this line'**
+  String get purchaseBillMore;
+
   /// #5201 Bill dialog: the category choice that files the bill under none.
   ///
   /// In en, this message translates to:
   /// **'No category'**
   String get purchaseBillNoCategory;
+
+  /// Said when the form of a draft closes because somebody sent or decided the bill meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'This bill was sent meanwhile, so it is no draft any more. What you entered was not saved.'**
+  String get purchaseBillNoDraft;
 
   /// #3307 goods receipts
   ///
@@ -60226,6 +60394,12 @@ abstract class AppLocalizations {
   /// **'The order this bill charges: its amounts are taken and stay editable'**
   String get purchaseBillOrderHint;
 
+  /// A saved draft bill could not be read to be edited or loaded again.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft could not be read. Nothing was changed; try again.'**
+  String get purchaseBillReadFailed;
+
   /// #4065 — a heading of the supplier-bill form.
   ///
   /// In en, this message translates to:
@@ -60249,6 +60423,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supplier and document'**
   String get purchaseBillSectionSupplier;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'Only where the paper differs by a cent. Empty: worked out from the rate.'**
+  String get purchaseBillTaxHelper;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'At this rate the VAT is between {low} and {high}.'**
+  String purchaseBillTaxRange(String low, String high);
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate} · {tax} · deductible {deductible}'**
+  String purchaseBillVatLine(String rate, String tax, String deductible);
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a VAT rate, or \"No VAT\".'**
+  String get purchaseBillVatUndecided;
 
   /// Purchase list: the category filter's choice that shows every purchase.
   ///
@@ -61127,11 +61325,71 @@ abstract class AppLocalizations {
   /// **'Unpaid'**
   String get purchaseSettlementUnpaid;
 
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxAlreadySent
+  ///
+  /// In en, this message translates to:
+  /// **'This was already sent with other figures. Close the page and open it again to see what was saved.'**
+  String get purchaseTaxAlreadySent;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxDate
+  ///
+  /// In en, this message translates to:
+  /// **'Date on the document'**
+  String get purchaseTaxDate;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxDateNeeded
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the date on the document, not after today.'**
+  String get purchaseTaxDateNeeded;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxFieldRefused
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT was not saved. Check the date, and the rate, the VAT and the share of each line.'**
+  String get purchaseTaxFieldRefused;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxGrossStays
+  ///
+  /// In en, this message translates to:
+  /// **'The amount of the document does not change. Only its VAT is stated.'**
+  String get purchaseTaxGrossStays;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxMissing
+  ///
+  /// In en, this message translates to:
+  /// **'VAT to deduct not stated. Somebody who approves expenses can state it.'**
+  String get purchaseTaxMissing;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxMissingOpen
+  ///
+  /// In en, this message translates to:
+  /// **'VAT to deduct not stated. It can be stated once the document is approved.'**
+  String get purchaseTaxMissingOpen;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxNoRight
+  ///
+  /// In en, this message translates to:
+  /// **'You may not state the VAT of this document. Somebody who approves expenses can.'**
+  String get purchaseTaxNoRight;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxNotApproved
+  ///
+  /// In en, this message translates to:
+  /// **'The document is no longer approved. Its VAT was not saved.'**
+  String get purchaseTaxNotApproved;
+
   /// #2577 the three status chips of a purchase document
   ///
   /// In en, this message translates to:
   /// **'Tax not qualified'**
   String get purchaseTaxNotQualified;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxState
+  ///
+  /// In en, this message translates to:
+  /// **'State the VAT to deduct'**
+  String get purchaseTaxState;
 
   /// #2577 the three status chips of a purchase document
   ///
@@ -61654,6 +61912,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needs review'**
   String get purchasesPurposeReview;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'Service bought'**
+  String get purchasesPurposeService;
 
   /// #2576 equipment register: what a purchase line is for
   ///
@@ -63569,6 +63833,84 @@ abstract class AppLocalizations {
   /// **'Credit note'**
   String get refTypeCreditNote;
 
+  /// an absence refused: Asked
+  ///
+  /// In en, this message translates to:
+  /// **'More days are already asked for. Wait for the answer first.'**
+  String get refusalAbsenceAsked;
+
+  /// an absence refused: Away
+  ///
+  /// In en, this message translates to:
+  /// **'This person is away then. Choose another time or another person.'**
+  String get refusalAbsenceAway;
+
+  /// an absence refused: Begun
+  ///
+  /// In en, this message translates to:
+  /// **'This absence has begun. End it by returning.'**
+  String get refusalAbsenceBegun;
+
+  /// an absence refused: ClassAssigned
+  ///
+  /// In en, this message translates to:
+  /// **'A class was given to this person in the meantime. Look at the classes concerned, then decide again.'**
+  String get refusalAbsenceClassAssigned;
+
+  /// an absence refused: Earlier
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a later day.'**
+  String get refusalAbsenceEarlier;
+
+  /// an absence refused: NoHours
+  ///
+  /// In en, this message translates to:
+  /// **'There are no working hours that day, so it has no half. Ask for the whole day.'**
+  String get refusalAbsenceNoHours;
+
+  /// an absence refused: NotBegun
+  ///
+  /// In en, this message translates to:
+  /// **'This absence has not begun. Withdraw it instead.'**
+  String get refusalAbsenceNotBegun;
+
+  /// an absence refused for a reason this build does not know
+  ///
+  /// In en, this message translates to:
+  /// **'The absence was not saved.'**
+  String get refusalAbsenceNotSaved;
+
+  /// an absence refused: Over
+  ///
+  /// In en, this message translates to:
+  /// **'This absence is already over.'**
+  String get refusalAbsenceOver;
+
+  /// an absence refused: Past
+  ///
+  /// In en, this message translates to:
+  /// **'This time is already over.'**
+  String get refusalAbsencePast;
+
+  /// an absence refused: Settled
+  ///
+  /// In en, this message translates to:
+  /// **'This absence can no longer be changed that way.'**
+  String get refusalAbsenceSettled;
+
+  /// an absence refused: Shape
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason and the days, from the first to the last.'**
+  String get refusalAbsenceShape;
+
+  /// an absence refused: Unknown
+  ///
+  /// In en, this message translates to:
+  /// **'There is no such absence.'**
+  String get refusalAbsenceUnknown;
+
   /// #2370 Refusal (DKA02): the accounting connection was revoked, or it already delivered and its token cannot change.
   ///
   /// In en, this message translates to:
@@ -65201,11 +65543,23 @@ abstract class AppLocalizations {
   /// **'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.'**
   String get refusalSupplierContact;
 
+  /// Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.'**
+  String get refusalSupplierCreditUsedUp;
+
   /// #4968 purchase controls
   ///
   /// In en, this message translates to:
   /// **'This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.'**
   String get refusalSupplierReferenceTaken;
+
+  /// Refusal DKB08 of a supplier refund: the value day of the movement lies inside a closed period of the books.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.'**
+  String get refusalSupplierRefundClosedPeriod;
 
   /// #4932 till commissioning
   ///
@@ -66178,6 +66532,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Member badges'**
   String get reportBadgesTitle;
+
+  /// The same notice to someone who may not design: a fact about the business, without a button.
+  ///
+  /// In en, this message translates to:
+  /// **'The business\'s own design could not be printed; another one was used.'**
+  String get reportBusinessDesignNotPrinted;
 
   /// #671 - report document text (reportCoaAccounts)
   ///
@@ -67864,6 +68224,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A table row, one cell per |'**
   String get reportMarkupTable;
+
+  /// Button of the notice reportOwnDesignNotPrinted: opens the page where reports are designed (reportEditorTitle).
+  ///
+  /// In en, this message translates to:
+  /// **'Open the report editor'**
+  String get reportOpenEditor;
+
+  /// Notice after a document was made, to someone who may design: the business's own report design was refused and another design printed in its place.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own design could not be printed; another one was used.'**
+  String get reportOwnDesignNotPrinted;
 
   /// #955/#956 audit follow-ups: reportPaymentsPeriodTotal
   ///
@@ -98713,6 +99085,12 @@ abstract class AppLocalizations {
   /// **'VAT falls due'**
   String get vatExigibilityTitle;
 
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatFileAnyway
+  ///
+  /// In en, this message translates to:
+  /// **'File all the same'**
+  String get vatFileAnyway;
+
   /// #4533 VAT filing profiles: vatFilingFactsNotRecorded
   ///
   /// In en, this message translates to:
@@ -98868,6 +99246,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A rate still used by an invoice or a service is kept, deactivated.'**
   String get vatKeptRate;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutCount
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} bill is not in this return: VAT {tax}} other{{count} bills are not in this return: VAT {tax}}}'**
+  String vatLeftOutCount(int count, String tax);
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutReason
+  ///
+  /// In en, this message translates to:
+  /// **'{reason, select, input_vat_off{Deducting VAT is switched off for this business.} no_rate{No VAT rate is stated.} no_share{The deductible share is not stated.} tax_not_rate{The VAT does not match its rate.} no_exchange_rate{The exchange rate is missing.} no_date{The document has no date.} other{The VAT is not stated.}}'**
+  String vatLeftOutReason(String reason);
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutUndated
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} bill is counted without a date, on the day it was approved} other{{count} bills are counted without a date, on the day they were approved}}'**
+  String vatLeftOutUndated(int count);
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutUnread
+  ///
+  /// In en, this message translates to:
+  /// **'Whether bills are missing from this return could not be read.'**
+  String get vatLeftOutUnread;
 
   /// Validation: exactly one default is required
   ///

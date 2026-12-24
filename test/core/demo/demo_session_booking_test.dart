@@ -3,17 +3,18 @@
 // #3632 -- the Demo holds each state of a booking: booked, waiting, given a place from the list, cancelled in time and
 // cancelled late; a full class takes the next person on its list, and a freed place goes to the first person waiting.
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/class_book.dart';
+
 void main() {
   final now = DateTime(2026, 12, 4, 10);
 
   test('a person finds each state once', () async {
-    final demo = DemoSessionBooking(() => now);
+    final demo = classBook(() => now);
     final mine = await demo.bookingsOf('ws-1', 'm-1');
     expect(mine.where((b) => b.state == SessionBookingState.booked), hasLength(2), reason: 'booked, and given from the list');
     expect(mine.where((b) => b.state == SessionBookingState.waiting).single.waitingPosition, 1);
@@ -24,7 +25,7 @@ void main() {
   });
 
   test('the next two weeks of classes; a full one takes the next person on its list', () async {
-    final demo = DemoSessionBooking(() => now);
+    final demo = classBook(() => now);
     final all = await demo.upcoming('ws-1', from: now, to: now.add(const Duration(days: 14)));
     expect(all, isNotEmpty);
     expect(all.map((s) => s.startsAt), orderedEquals([...all.map((s) => s.startsAt)]..sort()));
@@ -36,19 +37,19 @@ void main() {
   });
 
   test('cancelling after the deadline is late; before it, in time', () async {
-    final demo = DemoSessionBooking(() => now);
+    final demo = classBook(() => now);
     final soon = await demo.book('ws-1', requestId: 'r1', sessionId: 'demo-session-yoga-1', memberId: 'm-3');
     // yoga-1 starts tomorrow at 9:00; the deadline is 12 hours before, so at 10:00 today it is still in time
     expect((await demo.cancel('ws-1', requestId: 'r2', bookingId: soon.bookingId)).late, isFalse);
     // #4816 -- 22:00 on the business's clock, where its classes are (never the device's)
-    final later = DemoSessionBooking(() => demoAt(2026, 12, 4, 22));
+    final later = classBook(() => demoAt(2026, 12, 4, 22));
     final b = await later.book('ws-1', requestId: 'r1', sessionId: 'demo-session-yoga-1', memberId: 'm-3');
     expect((await later.cancel('ws-1', requestId: 'r2', bookingId: b.bookingId)).late, isTrue);
   });
 
   test('a class that has begun is no longer cancelled by the person, and nothing of the booking changes', () async {
     var clock = demoAt(2026, 12, 4, 22);
-    final demo = DemoSessionBooking(() => clock);
+    final demo = classBook(() => clock);
     final b = await demo.book('ws-1', requestId: 'r1', sessionId: 'demo-session-yoga-1', memberId: 'm-3');
     // yoga-1 starts at 9:00 the next day
     clock = demoAt(2026, 12, 5, 9);
@@ -62,7 +63,7 @@ void main() {
 
   test('a class nobody booked follows its service\'s price; a booked one, a course and an appointment keep theirs', () async {
     var price = 2000;
-    final demo = DemoSessionBooking(() => now, priceOf: (id) => id == 'yin' ? price : 0);
+    final demo = classBook(() => now, priceOf: (id) => id == 'yin' ? price : 0);
     BookableSession yin(String id, {String? course, bool appointment = false}) => BookableSession(id: id,
         serviceName: 'Yin yoga', serviceId: 'yin', startsAt: now.add(const Duration(days: 2)),
         endsAt: now.add(const Duration(days: 2, hours: 1)), capacity: 12, courseSeriesId: course,

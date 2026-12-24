@@ -2,10 +2,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/booking/reservation_outcomes.dart';
 import '../../../../core/help/help_hint.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/motion/motion.dart';
+import '../../../../core/observe/chosen_values.dart';
+import '../../../../core/observe/command_outcome.dart';
+import '../../../../core/observe/task_observer.dart';
 import '../../../../core/theme/app_elevation.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -27,11 +31,9 @@ import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../reservations/domain/reservation.dart';
 import '../../../reservations/presentation/widgets/reservation_detail_sheet.dart';
 import '../../../reservations/providers/reservation_providers.dart';
-import '../../../task_recorder/application/booking_observation.dart';
-import '../../../task_recorder/application/calendar_observation.dart';
-import '../../../task_recorder/domain/action_registry.dart';
-import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/calendar_observation.dart';
+import '../../domain/calendar_tasks.dart';
 import '../widgets/day_timeline.dart';
 import 'calendar_screen/calendar_month_card.dart';
 import 'calendar_screen/calendar_month_navigator.dart';
@@ -64,7 +66,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   int _monthDelta = 1;
 
   void _goToMonth(int delta) {
-    recordTaskStep(ref, RecorderActions.calendarMove,
+    taskObserver.step(CalendarActions.move,
         payload: {'direction': calendarDirection(delta)}); // #1881 B
     _changeMonth(delta);
   }
@@ -134,8 +136,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     if (goAhead == null || !mounted) return;
     final repo = ref.read(reservationRepositoryProvider);
     // #1881 B — the task recorder: the attempt before, its result after.
-    final attempt = recordTaskAttempt(
-        ref, RecorderActions.calendarCancelReservation,
+    final attempt = taskObserver.attempt(CalendarActions.cancelReservation,
         payload: {'repeat': choice.repeat});
     try {
       if (choice == ReservationCancelScope.single) {
@@ -148,8 +149,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       }
     } on Object catch (e, st) {
       attempt?.resolveWith(errorObservation(e,
-          refused: RecorderOutcomes.reservationRefused,
-          unknown: RecorderOutcomes.reservationUnknown));
+          refused: ReservationOutcomes.refused,
+          unknown: ReservationOutcomes.unknown));
       debugPrint('cancel failed: $e\n$st');
       TraceLogger.instance.error('calendar', 'reservation cancel failed',
           error: e, stackTrace: st);
@@ -160,24 +161,24 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       );
       return;
     }
-    attempt?.resolve(RecorderOutcomes.cancelled);
+    attempt?.resolve(ReservationOutcomes.cancelled);
     invalidateBookingData(ref);
     goAhead.cancelled();
   }
 
   void _setWhose(bool everyone) {
-    recordTaskStep(ref, RecorderActions.calendarChooseWhose,
+    taskObserver.step(CalendarActions.chooseWhose,
         payload: {'calendar_of': everyone ? 'everyone' : 'mine'}); // #1881 B
     setState(() => _everyone = everyone);
   }
 
   void _setView(bool timeline) {
-    recordTaskStep(ref, RecorderActions.calendarSwitchView, payload: {'view_mode': timeline ? 'timeline' : 'list'});
+    taskObserver.step(CalendarActions.switchView, payload: {'view_mode': timeline ? 'timeline' : 'list'});
     setState(() => _timeline = timeline);
   }
 
   void _selectDay(DateTime day) {
-    recordTaskStep(ref, RecorderActions.calendarSelectDay, payload: {
+    taskObserver.step(CalendarActions.selectDay, payload: {
       'date_relation': dateRelation(day, WorkspaceTime.dateOf(ref.read(clockProvider).now())),
     }); // #1881 B
     setState(() => _selectedDay = day);

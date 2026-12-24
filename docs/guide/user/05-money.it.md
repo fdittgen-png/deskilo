@@ -429,16 +429,17 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 
 **Passaggi**
 
-1. In **Acquisti**, tocchi **Aggiungi fattura fornitore**, oppure usi **Aggiungi acquisto / spesa**.
-2. Scelga il **Fornitore** e inserisca il **Numero di fattura**, le righe e il **Totale**. Una fattura salvata incompleta resta una bozza: «Una bozza: la invii all'approvazione quando è completa.»
-3. Tocchi **Invia all'approvazione**.
-4. Un'altra persona apre [Fatture fornitori da approvare](app:/money/purchases/approvals) e tocca **Approva**, oppure **Rifiuta** indicando il motivo. Lavora da solo? La apra Lei.
-5. Una volta approvata, la fattura è dovuta al fornitore finché non viene pagata.
+1. Dopo una consegna, apra l'ordine e tocchi **Registrare la fattura del fornitore**: il modulo si apre con le righe dell'ordine. Senza ordine, tocchi **Aggiungi fattura fornitore** in **Acquisti**, oppure usi **Aggiungi acquisto / spesa**.
+2. Compili il modulo: veda [Compilare una fattura fornitore](help:user.money.purchases.bill-form).
+3. Tocchi **Salva bozza**. La pagina della fattura dice: «Una bozza: la invii all'approvazione quando è completa.»
+4. Tocchi **Invia all'approvazione**.
+5. Un'altra persona apre [Fatture fornitori da approvare](app:/money/purchases/approvals) e tocca **Approva**, oppure **Rifiuta** indicando il motivo. Lavora da solo? La apra Lei.
+6. Una volta approvata, la fattura è dovuta al fornitore finché non viene pagata.
 
 **Da sapere**
 
-- Una fattura ha bisogno del suo fornitore e di un importo prima di poter essere inviata.
-- Scelga l'**Ordine di acquisto** della fattura e i suoi importi partono da ciò che la merce accettata lascia da fatturare, tolte le fatture precedenti; finché nulla è accettato, dal totale dell'ordine. Li corregga secondo il documento. In **Confronto con l'ordine**, una riga che fattura più dell'accettato offre **Usa la quantità accettata** mentre registra la fattura.
+- Una fattura ha bisogno del suo fornitore, della sua data e di un importo prima di poter essere inviata. Fino ad allora può correggerla: veda [Modificare una fattura in bozza](help:user.money.purchases.bill-draft).
+- Il pulsante nella pagina dell'ordine c'è appena della merce è stata accettata e finché nessuna fattura nomina l'ordine.
 - Un'altra persona decide una fattura che Lei ha registrato o inviato: la sua pagina mostra **In attesa di:** e i nomi di chi può.
 - Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
 - Su un lato di prova che non è mai stato reale, il proprietario approva e paga da solo la propria fattura, anche se un'altra persona potrebbe farlo. La pagina dice chi deciderebbe sul lato reale: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
@@ -447,6 +448,59 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](help:user.money.purchases.to-pay) · [Saldi dei fornitori](help:user.money.suppliers.balance)
+
+<!-- anchor: user.money.purchases.bill-form -->
+### Compilare una fattura fornitore
+
+**Destinatari:** Amministratore · Proprietario
+
+Ha davanti il documento del fornitore e vuole registrare ciò che addebita e l'IVA che l'azienda può detrarre.
+
+**Passaggi**
+
+1. Scelga il **Fornitore**.
+2. Inserisca il **Numero di fattura** e la **Data della fattura** riportati sul documento.
+3. Se la fattura addebita un ordine, lo scelga in **Ordine di acquisto**. Le sue righe vengono compilate per Lei.
+4. Inserisca il **Totale imposte incluse** della riga.
+5. Scelga l'aliquota in **IVA su questa spesa**, oppure **Senza IVA**.
+6. In **A cosa serve?**, dica per che cosa l'ha comprato: per esempio **Uso quotidiano**, **Servizio acquistato**, **Merci per la rivendita** o **Attrezzatura durevole**.
+7. Se una parte dell'IVA non si può detrarre, tocchi **Altro su questa riga** e abbassi la **Quota detraibile (%)**.
+8. Tocchi **Aggiungi una riga** per ogni altra cosa riportata sul documento.
+9. Confronti **IVA** e **Totale**, sotto le righe, con il documento.
+10. Scelga la **Categoria**, controlli la **Scadenza** e tocchi **Salva bozza**.
+
+**Da sapere**
+
+- **Ciò che l'app propone.** L'aliquota IVA, la quota detraibile e l'uso vengono dall'ordine, dall'articolo, dall'ultima fattura di questo fornitore o dalla categoria. Ciò che sceglie Lei resta, anche se poi cambia altro. Per un fornitore all'estero solo l'ordine o una fattura precedente propone un'aliquota; altrimenti la scelga Lei.
+- **Ciò che si detrae.** La frase sotto una riga indica la sua aliquota, la sua IVA e quanta di questa IVA è detraibile. Una fattura con una riga senza aliquota IVA non detrae nulla finché la sua IVA non è indicata: veda [Fatture che mancano nella dichiarazione IVA](help:user.money.vat.left-out).
+- **Altro su questa riga** contiene anche **Imposta inclusa**, per un documento che differisce di un centesimo, la **Descrizione**, l'**Articolo acquistato** con quantità e unità, e **Dove si imputa il costo**. Gli ultimi due ci sono quando l'azienda li usa.
+- **L'ordine.** Gli importi partono da ciò che la merce accettata lascia da fatturare, tolte le fatture precedenti; finché nulla è accettato, dal totale dell'ordine. Li corregga secondo il documento. Le righe che aveva già inserito restano accanto a quelle dell'ordine: rimuova ciò che sarebbe addebitato due volte. In **Confronto con l'ordine**, una riga che fattura più dell'accettato offre **Usa la quantità accettata**.
+- **La scadenza** si calcola dalla data della fattura e dal termine di pagamento del fornitore, altrimenti dal termine abituale dell'azienda. Un giorno inserito da Lei resta.
+- Un'azienda senza IVA non vede né aliquota, né quota, né totale IVA.
+
+**Vedi anche:** [La categoria di una fattura fornitore](help:user.money.purchases.category) · [Categorie di spesa](help:user.money.expense.categories) · [Registrare una consegna](help:user.money.purchases.delivery)
+
+<!-- anchor: user.money.purchases.bill-draft -->
+### Modificare una fattura in bozza
+
+**Destinatari:** Amministratore · Proprietario
+
+Ha salvato una fattura fornitore e vuole correggerla prima di inviarla all'approvazione.
+
+**Passaggi**
+
+1. Apra la bozza in **Acquisti** e tocchi **Modifica**. Il modulo mostra tutto ciò che ha salvato.
+2. Corregga ciò che è sbagliato e tocchi **Salva bozza**.
+3. Tocchi **Invia all'approvazione** quando la fattura è completa.
+
+**Da sapere**
+
+- **Un'altra persona ha modificato la bozza nel frattempo.** Non viene salvato nulla, e il modulo lo dice. I Suoi dati sono ancora lì: annoti ciò che Le serve, tocchi **Ricaricare e scartare i miei dati** e lo inserisca di nuovo.
+- **Qualcuno ha inviato la bozza nel frattempo.** Non è più una bozza: il modulo si chiude e dice che i Suoi dati non sono stati salvati.
+- **Una fattura senza data non viene inviata.** L'app dice che manca la data. Tocchi **Modifica**, inserisca la **Data della fattura** riportata sul documento, salvi e invii di nuovo la fattura.
+- Si può modificare solo una bozza, e richiede **Registrare le fatture dei fornitori**.
+
+**Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills) · [Compilare una fattura fornitore](help:user.money.purchases.bill-form)
 
 <!-- anchor: user.money.purchases.delivery -->
 ### Registrare una consegna
@@ -691,6 +745,8 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 10. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate il pulsante che indica l'importo. Una nota di credito rimborsata in più parti compare una volta per ogni parte: ogni movimento rimborsa una parte, e DesKilo mostra quanto resta da rimborsare.
 11. Un giroconto tra i vostri conti: toccate il movimento che ha lasciato un conto. **Un giroconto tra i Suoi conti?** propone i movimenti degli altri conti dello stesso importo entro i giorni della finestra di abbinamento, prima i bonifici della banca, il primo scelto. Toccate **Abbinarli**, oppure **Decidere diversamente** per passare alle altre scelte.
 12. Denaro tornato: toccate il movimento in entrata. **Un pagamento tornato?** propone i pagamenti usciti dallo stesso conto dello stesso importo, il giorno più vicino per primo, e viene per primo quando l'etichetta della banca indica un addebito diretto respinto. Compilate **Perché è tornato** e toccate **Conferma il ritorno**, oppure **Decidere diversamente** per passare alle altre scelte.
+13. Denaro in entrata che un fornitore Le restituisce: tocchi il movimento. **Un fornitore Le restituisce denaro?** elenca quanto i Suoi fornitori devono ancora per le loro note di credito, prima quelle di chi paga, ognuna con il suo importo: *Rimborso di Fibre Nord, nota di credito GS-7*. Tocchi quella rimborsata e il movimento è abbinato, oppure **Decidere diversamente** per passare alle altre scelte. In una finestra larga le stesse note di credito stanno accanto al movimento, sopra le fatture.
+14. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](app:/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
 
 **Da sapere**
 
@@ -712,6 +768,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 - Una fattura o un rimborso il cui numero si trova nel testo della banca è già scelto quando apri il movimento: controlla l'importo prima di confermare. Se corrisponde solo l'importo, è indicato come **Proposto** e scegli tu.
 - Anche il movimento di un rimborso non registra nulla di nuovo: il rimborso è già registrato sulla nota di credito, e il rimborso stesso, o una sua parte, deve essere confermato per quell'importo. L'annullamento riapre il movimento con un motivo; il rimborso resta.
 - Pagare una fattura o annullare quel pagamento richiede **Registrare i pagamenti ai soci**; abbinare denaro in entrata o registrare il pagamento di un cliente richiede **Emettere fatture e riconciliare pagamenti**.
+- Il rimborso di un fornitore prende il minore dei due importi: quanto resta del movimento o quanto resta della nota di credito. Un movimento più grande resta aperto con il resto, per un'altra nota di credito dello stesso fornitore. Non viene registrato alcun costo né IVA: lo ha già fatto la nota di credito. Per tornare indietro, tocchi il movimento, poi **Annulla il rimborso** se una parte è ancora aperta, e dica perché: il fornitore deve di nuovo l'importo. In un periodo contabile chiuso non è possibile né l'una né l'altra cosa. Entrambe richiedono **Registrare i pagamenti ai soci**.
 
 <!-- anchor: user.money.use.catalogue -->
 ### Catalogo di abbonamenti e carnet
@@ -741,20 +798,26 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 
 **Destinatari:** Amministratore · Proprietario
 
-Le categorie sotto cui si registra una spesa o un giustificativo sono l’elenco proprio dell’attività, con parole proprie. Un’attività inizia con quattro: Caffè e cucina, Materiale, Attrezzatura e Altro.
+Le categorie sotto cui si registra una spesa, un giustificativo o una fattura fornitore sono l’elenco proprio dell’attività, con parole proprie. Un’attività inizia con quattro: Caffè e cucina, Materiale, Attrezzatura e Altro.
 
 **Passaggi**
 
-1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di spesa**.
-2. Toccare **Nuova categoria**, indicare il **Nome** e salvare. Toccare una categoria per rinominarla, oppure usare **Sposta su** e **Sposta giù** per ordinarle come le propone il modulo di spesa.
-3. Toccare **Ritirare** su una categoria non più usata: non viene più proposta per una spesa nuova. **Categorie ritirate** le elenca, con **Ripristinare**.
+1. Apra **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di spesa**.
+2. Tocchi **Nuova categoria**, indichi il **Nome** e salvi. Tocchi una categoria per rinominarla, oppure usi **Sposta su** e **Sposta giù** per ordinarle come le propone il modulo di spesa.
+3. Se l’attività addebita l’IVA, può inserire anche l’**Aliquota IVA abituale (%)** e la **Quota detraibile abituale (%)** delle fatture archiviate qui. Entrambe sono facoltative.
+4. Tocchi **Ritirare** su una categoria non più usata: non viene più proposta per una spesa nuova. **Categorie ritirate** le elenca, con **Ripristinare**.
 
 **Da sapere**
 
 - Una spesa conserva la categoria sotto cui è stata registrata: rinominare o ritirare una categoria non cambia mai ciò che è già registrato.
-- Una categoria predefinita si legge con le parole dell’app finché non le si dà un nome proprio; salvare un nome vuoto restituisce le parole dell’app.
+- Una categoria predefinita si legge con le parole dell’app finché Lei non le dà un nome proprio; salvare un nome vuoto restituisce le parole dell’app.
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
-- Il modulo di spesa e quello del giustificativo propongono solo le categorie di questo elenco.
+- Il modulo di spesa, quello del giustificativo e quello di una fattura fornitore propongono solo le categorie di questo elenco.
+- **L’aliquota IVA abituale** viene compilata su una fattura fornitore di questa categoria quando né l’ordine, né l’articolo, né l’ultima fattura di questo fornitore indicano un’aliquota. Se è vuota, vale l’aliquota ordinaria dell’attività. Per un fornitore all’estero non viene proposta.
+- **La quota detraibile abituale** viene compilata quando l’ultima fattura di questo fornitore non ne indica una. Se è vuota, tutta l’IVA è detraibile.
+- Sulla fattura può scegliere diversamente, e la Sua scelta resta. Una nuova aliquota o una nuova quota abituale non cambia alcuna fattura già salvata.
+
+**Vedi anche:** [Compilare una fattura fornitore](help:user.money.purchases.bill-form)
 
 <!-- anchor: user.money.service.categories -->
 ### Categorie di servizi

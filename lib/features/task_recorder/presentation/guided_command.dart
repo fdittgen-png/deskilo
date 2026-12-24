@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import '../application/recorder_controller.dart';
-import '../guide/guide_session.dart';
+import '../../../core/observe/task_observer.dart';
+import '../application/app_recorder.dart';
 
-/// A guarded command a guide saw: the guide to tell its result, and the
+/// A guarded command a guide saw: the attempt it was told, and the
 /// recording's own token when one was live.
 class GuidedCommand {
-  const GuidedCommand(this.guide, this.token, this.guideToken);
-  final GuideEventSink guide;
+  const GuidedCommand(this.told, this.token);
+
+  /// Takes the result for the guide; null when it waits for none.
+  final TaskAttempt? told;
   final OperationToken? token;
-  final Object? guideToken;
 }

@@ -13,7 +13,7 @@ import '../../providers/purchase_providers.dart';
 import 'purchase_dialogs.dart' show showPurchaseBillDialog;
 
 /// "Record the supplier's bill" on [order], once something of it was accepted and while no bill names it; nothing
-/// otherwise. Bills that could not be read are said, with "Try again": the button would claim that there is none.
+/// otherwise. It is the filled button of the page once the order arrived whole: nothing else is left to do with it. Bills that could not be read are said, with "Try again": the button would claim that there is none.
 class PurchaseOrderBillAction extends ConsumerWidget {
   const PurchaseOrderBillAction({required this.order, required this.workspaceId, super.key});
 
@@ -47,11 +47,12 @@ class PurchaseOrderBillAction extends ConsumerWidget {
       );
     }
     if (bills.isLoading || (bills.value?.billed ?? true)) return const SizedBox.shrink();
-    return OutlinedButton.icon(
-      key: ValueKey('purchase-order-bill-${order.reference}'),
-      onPressed: () => _record(context),
-      icon: const Icon(Icons.receipt_long_outlined),
-      label: Text(context.l10n.bankOutRecordBill),
-    );
+    final key = ValueKey('purchase-order-bill-${order.reference}');
+    const icon = Icon(Icons.receipt_long_outlined);
+    final label = Text(context.l10n.bankOutRecordBill);
+    void record() => _record(context);
+    return order.state == PurchaseOrderState.received
+        ? FilledButton.icon(key: key, onPressed: record, icon: icon, label: label)
+        : OutlinedButton.icon(key: key, onPressed: record, icon: icon, label: label);
   }
 }

@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Every new recorded step retains its own form through capture, storage and editing; missing references stop recording and cannot start a guide.
-import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
+import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
+import 'package:deskilo/features/task_recorder/domain/page_catalogue.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_codec.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_compiler.dart';
+import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
-import 'package:deskilo/features/task_recorder/presentation/guide_host/guide_step_text.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo_task_recording/recording_edit.dart';
 import 'package:deskilo_task_recording/task_guide.dart';
@@ -190,7 +189,7 @@ void main() {
           .guide!;
       expect(guide.steps.map((s) => s.destination), ['/me?tab=me', '/reserve']);
       expect(guide.steps.last.target, 'check_in');
-      expect(guideStepAnchor(guide.steps.last), 'booking-check-in-now');
+      expect(pageCatalogue.controlOf(guide.steps.last), 'booking-check-in-now');
     },
   );
 

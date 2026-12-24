@@ -35,6 +35,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/screens/purchase_orders_app.dart';
+import 'purchase_bill_form_kit.dart';
 
 final _today = DateTime(2026, 11, 4);
 
@@ -360,6 +361,7 @@ void main() {
           supplierRepositoryProvider.overrideWithValue(suppliers),
           purchaseOrderRepositoryProvider.overrideWithValue(orders),
           enabledFeatureKeysProvider.overrideWithValue({purchaseOrdersKey}),
+          vatRatesProvider.overrideWith((ref) async => billRates),
         ],
         const SingleChildScrollView(
           child: PurchasesView(workspaceId: 'ws', canCapture: true),
@@ -373,18 +375,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.textContaining('2026-0001').last);
     await tester.pumpAndSettle();
-    expect(
-      tester
-          .widget<EditableText>(
-            find.descendant(
-              of: find.byKey(const ValueKey('purchase-gross')),
-              matching: find.byType(EditableText),
-            ),
-          )
-          .controller
-          .text,
-      '43',
-    );
+    String amountOf(String key) => tester
+        .widget<EditableText>(find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(EditableText)))
+        .controller
+        .text;
+    // each line of the order is a line of the bill
+    expect((amountOf('purchase-gross'), amountOf('purchase-gross-1')), ('25', '18'));
     // The order's supplier is taken with it.
     expect(
       find.descendant(
@@ -396,6 +392,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('purchase-save')));
     await tester.pumpAndSettle();
     final bill = (await bills.fetchPurchases('ws')).single;
+    expect(bill.grossCents, 4300);
     expect(orders.billOrders, {bill.id: orders.orders.single.id});
   });
 }

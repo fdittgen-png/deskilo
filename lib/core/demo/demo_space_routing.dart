@@ -68,6 +68,8 @@ DemoMyReservationsRepository _myReservations(DemoFixture fixture) =>
 
 Iterable<DemoReservationSource> _everySpace(DemoFixture fixture) sync* {
   for (final key in DemoSpaceKey.values) {
+    // one the Demo has not opened yet holds nothing of theirs, and reading it would build it
+    if (!fixture.workspaces.workspaces.any((w) => w.id == key.id)) continue;
     final space = fixture.space(key);
     yield (floorPlan: space.floorPlan, reservations: space.reservations);
   }
@@ -76,7 +78,17 @@ Iterable<DemoReservationSource> _everySpace(DemoFixture fixture) sync* {
 /// #3634 — the visitor's own classes, read and acted on in the reference business.
 List<Override> _mySessions(DemoFixture fixture) => demoMySessionsOverride(
   fixture.money,
-  () => fixture.actor.memberId,
+  // who the persona is in each business of the Demo; null where they are no active member
+  (id) {
+    if (id == demoFirstSpaceId) return fixture.actor.memberId;
+    final key = DemoSpaceKey.values.where((k) => k.id == id).firstOrNull;
+    // a business the Demo has not opened to them is not in their list, and asking it would build it
+    if (key == null || !fixture.workspaces.workspaces.any((w) => w.id == id)) return null;
+    final mine = fixture.space(key).workspaces.myMember;
+    return mine.userId == fixture.profiles.myUserId && mine.workspaceId == id && mine.status.name == 'active'
+        ? mine.id
+        : null;
+  },
   demoFirstSpaceId,
   nameOf: (id) => fixture.workspaces.workspaces.where((w) => w.id == id).firstOrNull?.name ?? id,
   zoneOf: (id) => fixture.workspaces.workspaces.where((w) => w.id == id).firstOrNull?.timezone,
@@ -88,6 +100,9 @@ List<Override> _mySessions(DemoFixture fixture) => demoMySessionsOverride(
 
 DemoFinanceKpiRepository _cityKpi(DemoFixture fixture, DemoMoney money, Future<void>? ready) =>
     DemoFinanceKpiRepository(money: money, workspaces: fixture.workspaces, now: fixture.seededAt, ready: ready);
+
+/// Whether the person looking at the open space holds [permission] there.
+bool _may(Ref ref, WorkspacePermission permission) => ref.read(myPermissionsProvider).contains(permission);
 
 /// The per-space overrides of a Demo scope over [fixture]. Each provider
 /// answers with the space being looked at, and that space is built when it is
@@ -177,6 +192,9 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     bankStatementRepositoryProvider.overrideWith((ref) {
       return demoPickSpace<FakeBankStatementRepository>(ref, banks)
         ..actingMemberId = (() => fixture.activeMemberId)
+        ..mayPaySuppliers = (() => _may(ref, WorkspacePermission.recordOutgoingPayments))
+        ..mayOpenBills = (() =>
+            _may(ref, WorkspacePermission.viewFinances) || _may(ref, WorkspacePermission.managePurchases))
         ..mayUnmatch = (() => ref
             .read(myPermissionsProvider)
             .contains(WorkspacePermission.issueInvoices));

@@ -28,6 +28,7 @@ begin
     'id', d.id, 'kind', d.kind, 'state', d.state, 'revision', d.revision,
     'category', d.category, 'category_id', d.category_id, 'currency', d.currency,
     'original_reference', d.original_reference, 'original_date', d.original_date,
+    'original_document_id', d.original_document_id,
     'received_on', d.received_on, 'service_from', d.service_from, 'service_to', d.service_to,
     'due_on', d.due_on, 'payer_kind', d.payer_kind, 'payer_member_id', d.payer_member_id,
     'submitter_member_id', d.submitter_member_id, 'approved_event_id', d.approved_event_id,

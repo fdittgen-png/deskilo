@@ -2816,16 +2816,17 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 
 **Pasos**
 
-1. En **Compras**, toque **Añadir factura de proveedor**, o use **Añadir compra / gasto**.
-2. Elija el **Proveedor** e introduzca el **Número de factura**, las líneas y el **Total**. Una factura guardada incompleta queda como borrador: «Un borrador: envíelo a aprobación cuando esté completo.»
-3. Toque **Enviar a aprobación**.
-4. Otra persona abre [Facturas de proveedores por aprobar](app:/money/purchases/approvals) y toca **Aprobar**, o **Rechazar** indicando el motivo. ¿Trabaja a solas? Ábrala usted.
-5. Una vez aprobada, la factura se debe al proveedor hasta que se pague.
+1. Después de una entrega, abra el pedido y toque **Registrar la factura del proveedor**: el formulario se abre con las líneas del pedido. Sin pedido, toque **Añadir factura de proveedor** en **Compras**, o use **Añadir compra / gasto**.
+2. Rellene el formulario: véase [Rellenar una factura de proveedor](help:user.money.purchases.bill-form).
+3. Toque **Guardar borrador**. La página de la factura dice: «Un borrador: envíelo a aprobación cuando esté completo.»
+4. Toque **Enviar a aprobación**.
+5. Otra persona abre [Facturas de proveedores por aprobar](app:/money/purchases/approvals) y toca **Aprobar**, o **Rechazar** indicando el motivo. ¿Trabaja a solas? Ábrala usted.
+6. Una vez aprobada, la factura se debe al proveedor hasta que se pague.
 
 **Conviene saber**
 
-- Una factura necesita su proveedor y un importe antes de poder enviarse.
-- Elija el **Pedido de compra** de la factura y sus importes parten de lo que la mercancía aceptada deja por facturar, descontadas las facturas anteriores; mientras no se haya aceptado nada, del total del pedido. Corríjalos según el papel. En **Comparación con el pedido**, una línea que factura más de lo aceptado ofrece **Tomar la cantidad aceptada** mientras registra la factura.
+- Una factura necesita su proveedor, su fecha y un importe antes de poder enviarse. Hasta entonces puede corregirla: véase [Cambiar una factura en borrador](help:user.money.purchases.bill-draft).
+- El botón de la página del pedido está ahí en cuanto se aceptó mercancía y mientras ninguna factura nombre el pedido.
 - Otra persona decide una factura que usted registró o envió: su página muestra **A la espera de:** y los nombres de quienes pueden.
 - Si nadie más puede decidir, decide usted: el botón dice **Aprobar (usted es la única persona que puede)**. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. La decisión queda en la página de la factura, en **Decidido por la única persona que podía**, y en los eventos. En cuanto una segunda persona puede decidir, su próxima factura la espera.
 - En un lado de prueba que nunca fue real, el propietario aprueba y paga en solitario su propia factura, aunque otra persona pudiera hacerlo. La página dice quién decidiría en el lado real: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
@@ -2834,6 +2835,57 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 - Registrar una factura requiere **Registrar facturas de proveedor**. Decidirla requiere **Aprobar gastos**.
 
 **Véase también:** [Lo que debe el espacio: Por pagar](help:user.money.purchases.to-pay) · [Saldos de proveedores](help:user.money.suppliers.balance)
+
+### Rellenar una factura de proveedor
+
+**Público:** Administrador/a · Propietario
+
+Tiene delante el papel del proveedor y quiere registrar lo que cobra y el IVA que la empresa puede deducir.
+
+**Pasos**
+
+1. Elija el **Proveedor**.
+2. Introduzca el **Número de factura** y la **Fecha de la factura** que figuran en el papel.
+3. Si la factura cobra un pedido, elíjalo en **Pedido de compra**. Sus líneas se rellenan solas.
+4. Introduzca el **Total con impuestos** de la línea.
+5. Elija el tipo en **IVA de este gasto**, o **Sin IVA**.
+6. En **¿Para qué es?**, diga para qué lo compró: por ejemplo **Uso corriente**, **Servicio comprado**, **Mercancías para reventa** o **Equipo duradero**.
+7. Si una parte del IVA no se puede deducir, toque **Más sobre esta línea** y baje la **Parte deducible (%)**.
+8. Toque **Añadir una línea** para cada cosa más que figure en el papel.
+9. Compare **IVA** y **Total**, debajo de las líneas, con el papel.
+10. Elija la **Categoría**, compruebe el **Vencimiento** y toque **Guardar borrador**.
+
+**Conviene saber**
+
+- **Lo que propone la aplicación.** El tipo de IVA, la parte deducible y el uso vienen del pedido, del artículo, de la última factura de este proveedor o de la categoría. Lo que usted elige se queda, aunque después cambie otra cosa. Para un proveedor en el extranjero, solo el pedido o una factura anterior propone un tipo; si no, elíjalo usted.
+- **Lo que se deduce.** La frase debajo de una línea indica su tipo, su IVA y cuánto de ese IVA es deducible. Una factura con una línea sin tipo de IVA no deduce nada hasta que se indique su IVA: consulte [Facturas que faltan en la declaración de IVA](help:user.money.vat.left-out).
+- **Más sobre esta línea** contiene también **Impuesto incluido**, para un papel que difiere en un céntimo, la **Descripción**, el **Artículo comprado** con su cantidad y su unidad, y **Dónde se imputa el coste**. Los dos últimos están ahí cuando la empresa los usa.
+- **El pedido.** Los importes parten de lo que la mercancía aceptada deja por facturar, descontadas las facturas anteriores; mientras no se haya aceptado nada, del total del pedido. Corríjalos según el papel. Las líneas que usted ya había escrito siguen junto a las del pedido: elimine lo que se cobraría dos veces. En **Comparación con el pedido**, una línea que factura más de lo aceptado ofrece **Tomar la cantidad aceptada**.
+- **El vencimiento** se calcula con la fecha de la factura y el plazo de pago del proveedor o, si no lo hay, el plazo habitual de la empresa. Un día que introduzca usted se queda.
+- Una empresa sin IVA no ve tipo, ni parte, ni total de IVA.
+
+**Véase también:** [La categoría de una factura de proveedor](help:user.money.purchases.category) · [Categorías de gastos](help:user.money.expense.categories) · [Registrar una entrega](help:user.money.purchases.delivery)
+
+### Cambiar una factura en borrador
+
+**Público:** Administrador/a · Propietario
+
+Guardó una factura de proveedor y quiere corregirla antes de enviarla a aprobación.
+
+**Pasos**
+
+1. Abra el borrador en **Compras** y toque **Editar**. El formulario muestra todo lo que guardó.
+2. Corrija lo que esté mal y toque **Guardar borrador**.
+3. Toque **Enviar a aprobación** cuando la factura esté completa.
+
+**Conviene saber**
+
+- **Otra persona cambió el borrador entretanto.** No se guarda nada, y el formulario lo dice. Sus datos siguen ahí: anote lo que necesite, toque **Volver a cargar y descartar mis datos** e introdúzcalo de nuevo.
+- **Alguien envió el borrador entretanto.** Ya no es un borrador: el formulario se cierra y dice que sus datos no se han guardado.
+- **Una factura sin fecha no se envía.** La aplicación dice que falta la fecha. Toque **Editar**, introduzca la **Fecha de la factura** que figura en el papel, guarde y envíe la factura de nuevo.
+- Solo se puede editar un borrador, y requiere **Registrar facturas de proveedor**.
+
+**Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills) · [Rellenar una factura de proveedor](help:user.money.purchases.bill-form)
 
 ### Registrar una entrega
 
@@ -3068,6 +3120,8 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 10. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque el botón que indica el importe. Una rectificativa reembolsada en varias partes aparece una vez por cada parte: cada movimiento reembolsa una parte, y DesKilo muestra lo que queda por reembolsar.
 11. Una transferencia entre sus propias cuentas: toque el movimiento que salió de una cuenta. **¿Una transferencia entre sus propias cuentas?** propone los movimientos de sus otras cuentas del mismo importe dentro de los días de la ventana de conciliación, las transferencias del banco primero, la primera elegida. Toque **Emparejarlos**, o **Decidir de otro modo** para pasar a las demás opciones.
 12. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones.
+13. Dinero recibido que un proveedor le devuelve: toque el movimiento. **¿Le devuelve dinero un proveedor?** muestra lo que sus proveedores aún deben por sus notas de crédito, primero las de quien paga, cada una con su importe: *Reembolso de Fibre Nord, nota de crédito GS-7*. Toque la que se devuelve y el movimiento queda conciliado, o **Decidir de otro modo** para pasar a las demás opciones. En una ventana ancha, las mismas notas de crédito aparecen junto al movimiento, encima de las facturas.
+14. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
 
 **Conviene saber**
 
@@ -3089,6 +3143,7 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 - Una factura o un reembolso cuyo número figura en el texto del banco ya está elegido al abrir el movimiento: compruebe el importe antes de confirmar. Si solo coincide el importe, aparece como **Propuesto** y elige usted.
 - El movimiento de un reembolso tampoco registra nada nuevo: el reembolso ya está registrado en la rectificativa, y él, o una de sus partes, debe estar confirmado por ese importe. Deshacerlo vuelve a abrir el movimiento con un motivo; el reembolso queda.
 - Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**.
+- El reembolso de un proveedor toma el menor de los dos importes: lo que queda del movimiento o lo que queda de la nota de crédito. Un movimiento mayor sigue abierto con el resto, para otra nota de crédito del mismo proveedor. No se registra ningún gasto ni IVA: ya lo hizo la nota de crédito. Para deshacerlo, toque el movimiento, luego **Deshacer el reembolso** si una parte sigue abierta, y diga por qué: el proveedor vuelve a deber el importe. Dentro de un periodo contable cerrado no es posible ninguna de las dos cosas. Ambas requieren **Registrar pagos a miembros**.
 
 ### Catálogo de abonos y bonos
 
@@ -3116,20 +3171,26 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 
 **Público:** Administrador/a · Propietario
 
-Las categorías bajo las que se registra un gasto o un justificante son la lista propia del negocio, con sus propias palabras. Un negocio empieza con cuatro: Café y cocina, Material, Equipamiento y Otro.
+Las categorías bajo las que se registra un gasto, un justificante o una factura de proveedor son la lista propia del negocio, con sus propias palabras. Un negocio empieza con cuatro: Café y cocina, Material, Equipamiento y Otro.
 
 **Pasos**
 
 1. Abra **Ajustes**, luego **Datos maestros**, luego **Categorías de gastos**.
 2. Toque **Nueva categoría**, indique su **Nombre** y guarde. Toque una categoría para renombrarla, o use **Subir** y **Bajar** para ordenarlas como las ofrece el formulario de gasto.
-3. Toque **Retirar** en una categoría que ya no se usa: deja de ofrecerse para un gasto nuevo. **Categorías retiradas** las lista, con **Recuperar**.
+3. Si el negocio cobra IVA, también puede introducir el **Tipo de IVA habitual (%)** y la **Parte deducible habitual (%)** de las facturas archivadas aquí. Ambos son opcionales.
+4. Toque **Retirar** en una categoría que ya no se usa: deja de ofrecerse para un gasto nuevo. **Categorías retiradas** las lista, con **Recuperar**.
 
 **Conviene saber**
 
 - Un gasto conserva la categoría bajo la que se registró: renombrar o retirar una categoría nunca cambia lo ya registrado.
 - Una categoría integrada se lee con las palabras de la aplicación hasta que le dé un nombre propio; guardar un nombre vacío devuelve las palabras de la aplicación.
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
-- El formulario de gasto y el del justificante ofrecen solo las categorías de esta lista.
+- El formulario de gasto, el del justificante y el de una factura de proveedor ofrecen solo las categorías de esta lista.
+- **El tipo de IVA habitual** se rellena en una factura de proveedor de esta categoría cuando ni el pedido, ni el artículo, ni la última factura de este proveedor indican un tipo. Si está vacío, se toma el tipo general del negocio. Para un proveedor en el extranjero no se propone.
+- **La parte deducible habitual** se rellena cuando la última factura de este proveedor no indica ninguna. Si está vacía, todo el IVA es deducible.
+- En la factura puede elegir otra cosa, y su elección se queda. Un nuevo tipo o una nueva parte habitual no cambia ninguna factura ya guardada.
+
+**Véase también:** [Rellenar una factura de proveedor](help:user.money.purchases.bill-form)
 
 ### Categorías de servicios
 
@@ -7340,6 +7401,7 @@ Quiere el IVA de un periodo calculado a partir de sus facturas y cobros, listo p
 
 **Conviene saber**
 
+- **En una declaración pueden faltar facturas.** La declaración nombra cada una, y antes de presentar la aplicación le pregunta: consulte [Facturas que faltan en la declaración de IVA](help:user.money.vat.left-out).
 - Solo existe con el régimen de sujeto a IVA. La nota de arriba indica cuándo se devenga el IVA del periodo.
 - El servidor calcula los importes a partir de las facturas, de los cobros registrados uno a uno y del devengo de cada factura. Cada tipo se desglosa por categoría: tipo general, inversión del sujeto pasivo, exenta y tipo cero quedan separadas. Las facturas de agrupación se excluyen; su cobro cuenta para las facturas que agrupan.
 - Una declaración pasa de **Borrador** a **Preparada** y luego a **Presentada**. Prepararla de nuevo sustituye los importes; una vez presentada, nada la modifica. Si una factura o un cobro del periodo ha cambiado desde la preparación, la aplicación se niega a marcarla como presentada hasta que la prepare de nuevo.
@@ -7352,6 +7414,33 @@ Quiere el IVA de un periodo calculado a partir de sus facturas y cobros, listo p
 - Es una ayuda para la presentación, no un asesoramiento fiscal. Verifíquela con su contabilidad antes de presentarla.
 
 **Véase también:** [Cuándo se devenga el IVA](help:user.money.vat.due) · [Exportaciones contables](help:user.invoicing.accounting-export)
+
+### Facturas que faltan en la declaración de IVA
+
+**Público:** Administrador/a · Propietario
+
+Quiere que cada factura de proveedor aprobada cuente en la declaración de IVA. DesKilo deja fuera una factura mientras su IVA no es seguro, se la nombra y le permite indicar lo que falta.
+
+**Pasos**
+
+1. Abra [Declaración de IVA](app:/vat-declarations) y pulse **Abrir la declaración**. Encima de las casillas se lee, por ejemplo: «1 factura no está en esta declaración: IVA 444,00 €». Debajo está cada factura con su proveedor, su número y el motivo.
+2. Pulse **Indicar el IVA deducible** junto a la factura.
+3. Compruebe en cada línea el tipo de IVA, el IVA y la **Parte deducible (%)**, y active **Servicio comprado** si la línea lo es. Si la factura no tiene fecha, introduzca la **Fecha del documento**.
+4. Pulse **Guardar**. La factura desaparece de la lista.
+5. Si la declaración ya estaba preparada, pulse de nuevo **Preparar**, para que sus importes incluyan la factura.
+
+**Conviene saber**
+
+- **Por qué una factura queda fuera.** Lleva IVA, pero algo falta o no concuerda: «No se ha indicado el tipo de IVA.», «No se ha indicado la parte deducible.» o «El IVA no corresponde a su tipo.» Eso se corrige aquí. Si falta el tipo de cambio, o si la deducción del IVA está desactivada en la empresa, indicar el IVA no sirve y no se ofrece ningún botón.
+- **Una factura sin fecha sí cuenta**, el día de su aprobación. Se nombra aparte, para que pueda introducir la fecha del papel.
+- **Dónde más se encuentra.** **Indicar el IVA deducible** está también en la página de la factura y en **Compras**. En la tabla de una pantalla grande, la factura lleva una marca junto a su proveedor y el botón está en su fila. La lista de las facturas que faltan aparece también en [¿Cuadra el periodo?](help:user.money.accounting.period-check) una vez comprobado el periodo.
+- **Quién puede hacerlo.** Quien tiene el permiso **Aprobar gastos**. Los demás leen lo que falta y quién puede indicarlo. Si usted mismo presentó la factura, otra persona con ese permiso indica su IVA; la aplicación dice quién puede.
+- **Lo pagado y lo debido no cambia.** Solo se indica el IVA. El importe de la factura sigue igual.
+- **Antes de presentar, la aplicación pregunta.** Mientras falte una factura, o si no se ha podido leer la lista, **Marcar como presentada**, el archivo de presentación y **Presentar por MTD** preguntan primero. **Cancelar** no presenta nada. **Presentar de todos modos** continúa sin las facturas que faltan.
+- **Una factura de un periodo ya presentado** sigue en la lista de las declaraciones posteriores hasta que se indique su IVA. La siguiente declaración que prepare la recoge entonces como corrección.
+- Una empresa que no cobra IVA no lo deduce: sus facturas no piden nada.
+
+**Véase también:** [Preparar la declaración del IVA](help:user.money.vat.declaration) · [Rellenar una factura de proveedor](help:user.money.purchases.bill-form)
 
 ### La plataforma de facturación electrónica
 
@@ -10967,7 +11056,7 @@ Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete
 | Biblioteca de imágenes | Un logotipo, un sello o una firma que se reutiliza en varios diseños | Tiene un logotipo |
 | Intercambio de diseños | Un diseño escrito en un archivo y leído de nuevo | Una persona o una herramienta ajena a la aplicación lo edita |
 
-Dos datos le evitan sorpresas. La norma de la carta imprime el destinatario en la ventana de la derecha para un espacio francés y en la de la izquierda para uno alemán, salvo que usted lo modifique. Y un diseño que no se consigue generar nunca bloquea un documento: entra en su lugar el diseño incorporado.
+Dos datos le evitan sorpresas. La norma de la carta imprime el destinatario en la ventana de la derecha para un espacio francés y en la de la izquierda para uno alemán, salvo que usted lo modifique. Y un diseño que no se consigue generar nunca bloquea un documento: entra en su lugar el diseño incorporado. Si era su propio diseño, la aplicación se lo dice; el registro de la pantalla [Desarrollador](app:/developer) indica el motivo y el lugar del diseño.
 
 > **Atención** El texto de un diseño no es asesoramiento jurídico. El aspecto y la traducción por sí solos no establecen el cumplimiento legal ni satisfacen una obligación de facturación electrónica. Lo que debe decir una factura se decide en [Su identidad legal](help:user.money.legal.identity) y lo confirma su gestor.
 
