@@ -139,7 +139,7 @@ void main() {
       // Captured from the 0159 harness on 2026-09-05: A, B, D and E.
       const both = PersonalInfo(
         firstName: 'Gaspard',
-        lastName: 'martin',
+        lastName: 'moreau',
         company: 'SASU Exemple',
         street: '12 rue des Exemples',
         postalCode: '34500',

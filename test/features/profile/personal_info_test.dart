@@ -14,7 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 const _exemple = PersonalInfo(
   firstName: ' Gaspard ',
-  lastName: 'martin',
+  lastName: 'moreau',
   company: 'SASU Exemple',
   street: '12 rue des Exemples, Bâtiment B 1',
   postalCode: '34500',
