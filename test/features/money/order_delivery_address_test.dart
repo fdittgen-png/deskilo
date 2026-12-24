@@ -38,6 +38,7 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/open_line.dart';
 import '../../helpers/pump_app.dart';
 
 const _ws = 'ws-1';
@@ -413,6 +414,7 @@ void main() {
     await space.order('c-1');
     await _pump(tester, const CustomerOrderEditorScreen(orderId: 'order-1'), space);
     const own = ValueKey('line-0-delivery-address');
+    await openLine(tester, 0);
     await _tap(tester, own);
     expect(find.byKey(const ValueKey('line-0-delivery-address-a-old')), findsNothing, reason: 'it is archived');
     await _tap(tester, const ValueKey('line-0-delivery-address-a-shed'));
@@ -421,6 +423,7 @@ void main() {
     expect((line.deliveryAddress?.addressId, line.deliveryAddress?.draft.street), ('a-shed', '9 quai Vieux'));
 
     await _pump(tester, const CustomerOrderEditorScreen(orderId: 'order-1'), space);
+    await openLine(tester, 0);
     expect(find.textContaining('9 quai Vieux'), findsOneWidget, reason: 'the line says the copy it holds');
     await _tap(tester, _mode);
     await _tap(tester, const ValueKey('document-delivery-mode-pickup'));
@@ -433,6 +436,7 @@ void main() {
     final space = _Space();
     final saved = await space.quotes.saveDraft(_ws, input: const QuoteDraftInput(subjectId: 'c-1', lines: [_beans]));
     await _pump(tester, CustomerQuoteEditorScreen(quoteId: saved.quoteId), space);
+    await openLine(tester, 0);
     await _tap(tester, const ValueKey('line-0-delivery-address'));
     await _tap(tester, const ValueKey('line-0-delivery-address-customer'));
     await _tap(tester, const ValueKey('quote-save-draft'));

@@ -102,7 +102,9 @@ check reserve_first_usable frames    2    40
 check reserve_transition  trips      1    6
 check reserve_transition  elements   400  5500
 check reserve_transition  frames     1    30
-# The sheet is local: it must ask the backend for nothing at all.
+# The sheet opens from what the page holds: no read of the plan or of a
+# booking, which is what the meter counts. What the booking uses of the
+# person's month is read beside the open sheet, which never waits for it.
 check booking_commit      sheet_trips 0   0
 check booking_commit      trips      1    10
 check booking_commit      elements   400  4000

@@ -6,6 +6,7 @@
 import 'package:deskilo/core/format/decimal_input.dart';
 import 'package:deskilo/features/money/domain/line_unit.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'package:deskilo/features/money/presentation/standalone/standalone_line_editor.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

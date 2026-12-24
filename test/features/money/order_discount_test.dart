@@ -38,6 +38,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/open_line.dart';
 import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
@@ -326,6 +327,8 @@ void main() {
 
     testWidgets('gives the lines the discount, says what was agreed, and keeps a typed price', (tester) async {
       final setup = await _open(tester, editor);
+      await openLine(tester, 0);
+      await openLine(tester, 1);
       expect((_price(tester, 0), _price(tester, 1)), (8.5, 7));
       expect(wouldBe, findsNothing);
 
@@ -372,6 +375,7 @@ void main() {
 
     testWidgets('an amendment keeps the confirmed price until the discount changes, and has it back with the old one', (tester) async {
       final setup = await _open(tester, editor, discount: '5', confirmed: true);
+      await openLine(tester, 0);
       expect(tester.widget<TextField>(_within('order-discount', TextField)).controller!.text, '5');
       expect(_price(tester, 0), 9.5);
       expect(find.byKey(const ValueKey('standalone-line-0-price-reset')), findsOneWidget);

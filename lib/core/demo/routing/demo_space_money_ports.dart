@@ -55,7 +55,11 @@ List<Override> demoMoneyPortOverrides(
   ),
   // #4510
   invoiceServiceCatalogueProvider.overrideWith(
-    (ref) => ServiceItemCatalogue(money(ref).commercialTerms.fetchServices),
+    (ref) => ServiceItemCatalogue(
+      money(ref).commercialTerms.fetchServices,
+      saleUnitOf: (ws, id) async =>
+          (await stocks.of(ref).config.item(ws, id))?.ownSale?.unit,
+    ),
   ),
   taxReportingRepositoryProvider.overrideWith((ref) => money(ref).taxReporting),
   commercialTermsProvider.overrideWith((ref) => money(ref).commercialTerms),

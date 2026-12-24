@@ -41,9 +41,12 @@ final invoiceServiceCatalogueProvider = Provider<InvoiceServiceCatalogue>(
 
 /// #4510 -- the catalogue as a list of the business's service rows (the Demo's): the active ones that are not kept in stock.
 class ServiceItemCatalogue implements InvoiceServiceCatalogue {
-  ServiceItemCatalogue(this._read);
+  ServiceItemCatalogue(this._read, {this.saleUnitOf});
 
   final Future<List<ServiceItem>> Function(String workspaceId) _read;
+
+  /// The unit a service says it is sold in, by its workspace and its id; null: no service says one.
+  final Future<String?> Function(String workspaceId, String serviceId)? saleUnitOf;
 
   @override
   Future<List<InvoiceService>> services(String workspaceId) async => [
@@ -56,6 +59,8 @@ class ServiceItemCatalogue implements InvoiceServiceCatalogue {
           vatRateId: s.vatRateId.isEmpty ? null : s.vatRateId,
           supply: s.supplyClass == SupplyClass.general ? 'general' : 'property',
           promotion: s.promotion,
+          saleUnit: await saleUnitOf?.call(workspaceId, s.id),
+          durationMinutes: s.durationMinutes,
         ),
   ];
 }
@@ -70,6 +75,7 @@ final invoiceServicesProvider = FutureProvider.autoDispose.family<List<InvoiceSe
     return [for (final s in services) s.on(day, promotionsOn: promotions)];
   },
   retry: (_, _) => null,
+  name: 'invoiceServicesProvider',
 );
 
 /// #4165 -- issuing once and looking for the answer by the attempt's request id.
