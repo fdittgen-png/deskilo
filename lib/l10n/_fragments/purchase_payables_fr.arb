@@ -4,7 +4,7 @@
   "@purchasesTabDocuments": {
     "description": "#2574 purchase payables"
   },
-  "purchasesToPayIntro": "Ce que l'espace doit encore pour les achats approuvés. La créance d'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu'une facture le reprend. L'enregistrement des paiements et des compensations viendra plus tard.",
+  "purchasesToPayIntro": "Ce que l'espace doit encore pour les achats approuvés. La créance d'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu'une facture le reprend.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },

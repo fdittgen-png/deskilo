@@ -1,7 +1,6 @@
 {
   "purchaseOrderReceiveRejectionReason": "Grund der Ablehnung",
   "purchaseOrderReceiveRejectionReasonNeeded": "Geben Sie an, warum diese Ware abgelehnt wird",
-  "purchasesClaimHeldVariance": "Gesperrt: weicht von der angenommenen Ware ab ({expected} netto)",
   "purchasesReleaseAction": "Freigeben",
   "purchasesReleaseTitle": "Gesperrte Rechnung freigeben",
   "purchasesReleaseReason": "Warum sie bezahlt werden darf",

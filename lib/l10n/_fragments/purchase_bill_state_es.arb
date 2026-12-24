@@ -1,0 +1,12 @@
+{
+  "purchaseTitleNumber": "{kind} {number}",
+  "billStateColumn": "Estado",
+  "billStateHeldBecause": "difiere de las mercancías aceptadas ({expected} sin IVA)",
+  "billStateLeft": "quedan {amount}",
+  "billStatePaid": "Pagada",
+  "billStatePaidOn": "Pagada el {date}",
+  "billStateSettledByCredit": "Saldada con un abono",
+  "billStateSupplierOwes": "el proveedor debe {amount}",
+  "purchasesReleaseOwe": "Liberar y deber {amount}",
+  "purchasesReleaseWhole": "Después se debe al proveedor el importe completo de {amount}."
+}

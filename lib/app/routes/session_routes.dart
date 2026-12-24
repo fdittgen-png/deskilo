@@ -9,8 +9,10 @@ import 'package:go_router/go_router.dart';
 import '../../core/navigation/routes.dart';
 import '../../features/members/presentation/widgets/member_money_card.dart';
 import '../../features/sessions/domain/studio_pages.dart' show mayReadDeskCustomers;
+import '../../features/sessions/presentation/absence_screen.dart';
 import '../../features/sessions/presentation/appointment_book_button.dart' show mayBookClassForClient, mayBookForClient;
 import '../../features/sessions/presentation/appointment_booking_screen.dart';
+import '../../features/sessions/presentation/my_absences.dart';
 import '../../features/sessions/presentation/my_session_fees_screen.dart';
 import '../../features/sessions/presentation/session_customers_screen.dart';
 import '../../features/sessions/presentation/session_holdings_screen.dart';
@@ -122,6 +124,29 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
       reservationId: state.uri.queryParameters[SessionMyRoomsScreen.reservationQuery],
       at: DateTime.tryParse(state.uri.queryParameters[SessionMyRoomsScreen.atQuery] ?? ''),
     ),
+  ),
+  // a person's own time away; it stands also where the business has no classes
+  GoRoute(
+    path: Routes.myAbsences,
+    redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.memberAbsences])),
+    builder: (context, state) => const MyAbsencesScreen(),
+  ),
+  // the sessions an absence left without a teacher, for whoever plans
+  GoRoute(
+    path: Routes.openSessions,
+    redirect: env.guard(
+      const RouteAccess(
+        permission: WorkspacePermission.manageServices,
+        features: [WorkspaceFeature.sessions, WorkspaceFeature.memberAbsences],
+      ),
+    ),
+    builder: (context, state) => const OpenSessionsScreen(),
+  ),
+  // one absence: the server decides who may know of it, and how much
+  GoRoute(
+    path: Routes.absenceOne,
+    redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.memberAbsences])),
+    builder: (context, state) => AbsenceScreen(absenceId: state.pathParameters['absenceId'] ?? ''),
   ),
   // a teacher's own fee statements: the server answers each reader the lines about themselves
   GoRoute(

@@ -368,6 +368,9 @@ const List<RouteRule> routeRules = [
   RouteRule('/sessions/roster/:sessionId', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.work), // #3635; at the desk beside its day's list
   RouteRule('/sessions/my-rooms', RouteClass.workspace, place: 'drawer-session-my-rooms', measure: PageMeasure.form), // a practitioner's own rooms
   RouteRule('/sessions/my-fees', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.reading), // a teacher's own fees, opened from their calendar
+  RouteRule('/absences/mine', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.form), // a person's own time away, opened from their calendar
+  RouteRule('/absences/sessions', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.form), // the sessions without a teacher, opened from What needs you
+  RouteRule('/absences/:absenceId', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.form), // one absence
   RouteRule('/sessions/customers', RouteClass.workspace, namesRole: true, place: 'drawer-session-customers', measure: PageMeasure.work), // the studio's customers table
   RouteRule('/sessions/held', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.work), // #3633; #4836 opened from Classes; #4794 its cards side by side
   RouteRule('/sessions/appointment', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.form), // #3637 opened from Classes

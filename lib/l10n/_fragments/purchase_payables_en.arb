@@ -4,7 +4,7 @@
   "@purchasesTabDocuments": {
     "description": "#2574 purchase payables"
   },
-  "purchasesToPayIntro": "What the space still owes for approved purchases. A member's claim is the credit their approved receipt already booked; it is applied once an invoice carries it. Recording payments and offsets comes in a later step.",
+  "purchasesToPayIntro": "What the space still owes for approved purchases. A member's claim is the credit their approved receipt already booked; it is applied once an invoice carries it.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },

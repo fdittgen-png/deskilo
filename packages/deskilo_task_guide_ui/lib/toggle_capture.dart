@@ -3,12 +3,13 @@
 // The on/off controls the generic recorder layer cannot see as taps: a
 // switch, a checkbox, a choice or filter chip. While a recording captures
 // values their tap is noted, with the state it left them in (step_values.dart).
-// A followed guide hears of their change always (ui_capture/guide_listener.dart).
+// A followed guide hears of their change always (guide_listener.dart).
 import 'package:deskilo_task_recording/step_values.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
+/// Whether [w] is a control that is either on or off.
 bool _isToggle(Widget w) =>
     w is Switch ||
     w is SwitchListTile ||

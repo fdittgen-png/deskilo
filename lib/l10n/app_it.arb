@@ -47,6 +47,66 @@
       }
     }
   },
+  "absenceAlsoAsked": "Chiesto anche, fino al {day}: ancora senza risposta",
+  "absenceAsk": "Chiedere un’assenza",
+  "absenceAskLead": "{business} decide. Fino alla risposta non cambia nulla.",
+  "absenceAsked": "La richiesta è stata inviata. Attende una risposta.",
+  "absenceAt": "Le sue assenze presso {business}",
+  "absenceAway": "assente",
+  "absenceBack": "Sono tornato",
+  "absenceBackDone": "Bentornato. L’assenza è finita.",
+  "absenceBackLead": "L’assenza finisce ora. Le lezioni affidate ad altri restano a loro.",
+  "absenceBooked": "{count, plural, =0{Nessun iscritto} one{1 persona iscritta} other{{count} persone iscritte}}",
+  "absenceDayMissing": "Scelga un giorno non anteriore al primo.",
+  "absenceDecideFirst": "Vedere le sessioni interessate",
+  "absenceExtend": "Prolungare l’assenza",
+  "absenceExtendLead": "La fine approvata resta valida fino alla risposta.",
+  "absenceExtendOpenLead": "La sua assenza non ha ancora una fine. Dica quando riesaminarla.",
+  "absenceExtended": "È salvato.",
+  "absenceKindHelper": "Lo legge solo lei e chi decide.",
+  "absenceKindLabel": "Motivo",
+  "absenceKindLeave": "Ferie",
+  "absenceKindMissing": "Scelga un motivo.",
+  "absenceKindOther": "Altro",
+  "absenceKindSick": "Malattia",
+  "absenceLost": "Nessuna risposta. Invii di nuovo: non si salva mai due volte.",
+  "absenceMine": "Assenze",
+  "absenceNoTeacher": "Non resta nessuno per tenerla.",
+  "absenceNone": "Non ha chiesto nessuna assenza.",
+  "absenceOpenNone": "Ogni sessione ha un insegnante.",
+  "absenceOpenTitle": "Sessioni senza insegnante",
+  "absenceOtherTeacher": "C’è un altro insegnante.",
+  "absencePartAfternoon": "Pomeriggio",
+  "absencePartDay": "Giornata",
+  "absencePartMorning": "Mattina",
+  "absencePeople": "Persone iscritte",
+  "absencePersonAway": "{person} · assente",
+  "absencePlanner": "Sostituire, spostare o annullare",
+  "absenceReason": "Motivo: {kind}",
+  "absenceReassign": "Affidare a un altro",
+  "absenceReport": "Segnalare che sono assente da ora",
+  "absenceReportLead": "È assente da ora, finché non segnala il ritorno. {business} lo vede subito.",
+  "absenceReportSend": "Segnalare",
+  "absenceReported": "La sua assenza è segnalata.",
+  "absenceReviewOn": "Prossima verifica il {day}",
+  "absenceSend": "Inviare la richiesta",
+  "absenceSessions": "Sessioni interessate",
+  "absenceSessionsLead": "Nessuna cambia da sola. Decida per ciascuna.",
+  "absenceSessionsNone": "Nessuna sessione è interessata.",
+  "absenceSince": "Da {when}",
+  "absenceSpoken": "{person}, {away}: {days}",
+  "absenceStateApproved": "Approvata",
+  "absenceStateDeclined": "Rifiutata",
+  "absenceStateEnded": "Finita",
+  "absenceStateInForce": "Segnalata, ancora senza fine",
+  "absenceStateRequested": "In attesa di risposta",
+  "absenceStateUnanswered": "Senza risposta, quindi non vale",
+  "absenceStateWithdrawn": "Ritirata",
+  "absenceUntilDay": "Fino al",
+  "absenceWeek": "Chi manca questa settimana",
+  "absenceWithdraw": "Ritirare",
+  "absenceWithdrawLead": "Non è più assente in quei giorni.",
+  "absenceWithdrawn": "È ritirato.",
   "accessKindNegotiations": "Negoziazioni di prezzo",
   "accessKindProfile": "il suo profilo",
   "@accessKindProfile": {
@@ -1019,6 +1079,7 @@
   "@attentionReviewSettlements": {
     "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review"
   },
+  "attentionSessionsWithoutTeacher": "{count, plural, one{1 sessione è senza insegnante dopo un’assenza} other{{count} sessioni sono senza insegnante dopo un’assenza}}",
   "attentionSetUp": "Da configurare: {area}",
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
@@ -3994,6 +4055,13 @@
   "billServices": "Servizi consumati",
   "billServicesTotal": "Totale servizi",
   "billSettled": "Saldato",
+  "billStateColumn": "Stato",
+  "billStateHeldBecause": "differisce dalla merce accettata ({expected} IVA esclusa)",
+  "billStateLeft": "restano {amount}",
+  "billStatePaid": "Pagata",
+  "billStatePaidOn": "Pagata il {date}",
+  "billStateSettledByCredit": "Saldata con nota di credito",
+  "billStateSupplierOwes": "il fornitore deve {amount}",
   "billSubscription": "Abbonamento {pct}",
   "billSubscriptionMonth": "Abbonamento {month} {pct}",
   "@billSubscriptionMonth": {
@@ -12185,7 +12253,7 @@
   },
   "guideHostNotOnScreen": "Apra la pagina del passaggio e segua i passaggi precedenti per mostrare questo controllo.",
   "guideHostOpenLabel": "Apra «{label}».",
-  "guideHostOpenRecord": "{kind, select, bill{Apra la fattura desiderata.} booking{Apra la prenotazione desiderata.} conversation{Apra la conversazione desiderata.} count{Apra l’inventario desiderato.} customer{Apra il cliente desiderato.} engagement{Apra il servizio desiderato.} invoice{Apra la fattura desiderata.} item{Apra l’articolo desiderato.} level{Apra il piano desiderato.} member{Apra il membro desiderato.} movement{Apra il movimento desiderato.} order{Apra l’ordine desiderato.} organisation{Apra l’organizzazione desiderata.} place{Apra il posto desiderato.} plan{Apra il piano desiderato.} project{Apra il progetto desiderato.} purchaseOrder{Apra l’ordine di acquisto desiderato.} quote{Apra il preventivo desiderato.} report{Apra il rapporto desiderato.} request{Apra la richiesta desiderata.} session{Apra la sessione desiderata.} step{Apra il passaggio desiderato.} supplier{Apra il fornitore desiderato.} till{Apra la cassa desiderata.} vatReturn{Apra la dichiarazione IVA desiderata.} other{Apra l’elemento desiderato.}}",
+  "guideHostOpenRecord": "{kind, select, absence{Apra l’assenza desiderata.} bill{Apra la fattura desiderata.} booking{Apra la prenotazione desiderata.} conversation{Apra la conversazione desiderata.} count{Apra l’inventario desiderato.} customer{Apra il cliente desiderato.} engagement{Apra il servizio desiderato.} invoice{Apra la fattura desiderata.} item{Apra l’articolo desiderato.} level{Apra il piano desiderato.} member{Apra il membro desiderato.} movement{Apra il movimento desiderato.} order{Apra l’ordine desiderato.} organisation{Apra l’organizzazione desiderata.} place{Apra il posto desiderato.} plan{Apra il piano desiderato.} project{Apra il progetto desiderato.} purchaseOrder{Apra l’ordine di acquisto desiderato.} quote{Apra il preventivo desiderato.} report{Apra il rapporto desiderato.} request{Apra la richiesta desiderata.} session{Apra la sessione desiderata.} step{Apra il passaggio desiderato.} supplier{Apra il fornitore desiderato.} till{Apra la cassa desiderata.} vatReturn{Apra la dichiarazione IVA desiderata.} other{Apra l’elemento desiderato.}}",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -12251,7 +12319,7 @@
   "guideHostUncertain": "La risposta non è arrivata. Verifichi se è avvenuto prima di riprovare.",
   "guideHostWaiting": "In attesa del risultato…",
   "guidePageUnnamed": "un’altra pagina",
-  "guideRecordKind": "{kind, select, bill{Fattura} booking{Prenotazione} conversation{Conversazione} count{Inventario} customer{Cliente} engagement{Servizio} invoice{Fattura} item{Articolo} level{Piano} member{Membro} movement{Movimento} order{Ordine} organisation{Organizzazione} place{Posto} plan{Piano} project{Progetto} purchaseOrder{Ordine di acquisto} quote{Preventivo} report{Rapporto} request{Richiesta} session{Sessione} step{Passaggio} supplier{Fornitore} till{Cassa} vatReturn{Dichiarazione IVA} other{Elemento}}",
+  "guideRecordKind": "{kind, select, absence{Assenza} bill{Fattura} booking{Prenotazione} conversation{Conversazione} count{Inventario} customer{Cliente} engagement{Servizio} invoice{Fattura} item{Articolo} level{Piano} member{Membro} movement{Movimento} order{Ordine} organisation{Organizzazione} place{Posto} plan{Piano} project{Progetto} purchaseOrder{Ordine di acquisto} quote{Preventivo} report{Rapporto} request{Richiesta} session{Sessione} step{Passaggio} supplier{Fornitore} till{Cassa} vatReturn{Dichiarazione IVA} other{Elemento}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -21662,6 +21730,7 @@
   "purchaseTaxNotApproved": "Il documento non è più approvato. La sua IVA non è stata salvata.",
   "purchaseTaxNotQualified": "Imposta non qualificata",
   "purchaseTaxState": "Indicare l'IVA detraibile",
+  "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Non verificato (archiviato prima degli acquisti)",
   "purchasesAddBill": "Aggiungi fattura fornitore",
   "@purchasesAddBill": {
@@ -21696,7 +21765,6 @@
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
   },
-  "purchasesClaimHeldVariance": "Bloccata: diversa dalla merce accettata ({expected} IVA esclusa)",
   "purchasesClaimOpen": "Aperto · restano {amount}",
   "@purchasesClaimOpen": {
     "description": "#2574 purchase payables",
@@ -21737,7 +21805,7 @@
       }
     }
   },
-  "purchasesCreditRefused": "Non è stata applicata. Una nota di credito si applica a una fattura approvata dello stesso fornitore con un residuo almeno pari, oppure deve applicarla un'altra persona.",
+  "purchasesCreditRefused": "Non è stata applicata. Una nota di credito si applica a una fattura approvata dello stesso fornitore e storna al massimo quanto questa ha addebitato; oppure deve applicarla un'altra persona.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
@@ -22024,11 +22092,13 @@
     "description": "#2574 supplier bills"
   },
   "purchasesReleaseAction": "Sblocca",
+  "purchasesReleaseOwe": "Sbloccare e dovere {amount}",
   "purchasesReleaseReason": "Perché può essere pagata",
   "purchasesReleaseReasonNeeded": "Indicate perché la fattura è sbloccata",
   "purchasesReleaseRefused": "La fattura non è stata sbloccata",
   "purchasesReleaseSaved": "Sbloccata: la fattura può essere pagata",
   "purchasesReleaseTitle": "Sblocca la fattura bloccata",
+  "purchasesReleaseWhole": "Dopo è dovuto al fornitore l’intero importo di {amount}.",
   "purchasesReleasedBecause": "Sbloccata: {reason}",
   "purchasesReversalLine": "Storno · {amount}",
   "@purchasesReversalLine": {
@@ -22142,7 +22212,7 @@
   "@purchasesTitle": {
     "description": "#2573 purchases"
   },
-  "purchasesToPayIntro": "Ciò che lo spazio deve ancora per gli acquisti approvati. Il credito di un socio è l'accredito che la sua ricevuta approvata ha già registrato; viene applicato quando una fattura lo include. La registrazione di pagamenti e compensazioni arriverà in seguito.",
+  "purchasesToPayIntro": "Ciò che lo spazio deve ancora per gli acquisti approvati. Il credito di un socio è l'accredito che la sua ricevuta approvata ha già registrato; viene applicato quando una fattura lo include.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },
@@ -22657,6 +22727,8 @@
   "refStatusPaid": "Pagata",
   "refStatusRefunded": "Rimborsata",
   "refTypeCreditNote": "Nota di credito",
+  "refusalAboveSupplierCredit": "È più di quanto il fornitore deve ormai. Nulla è stato modificato. Chiuda questa finestra e usi l'importo che la fattura mostra poi.",
+  "refusalAboveWhatIsOwed": "È più di quanto resta da pagare. Nulla è stato modificato. Chiuda questa finestra e usi l'importo che la fattura mostra poi.",
   "refusalAbsenceAsked": "Sono già stati chiesti altri giorni. Aspetti prima la risposta.",
   "refusalAbsenceAway": "Questa persona è assente in quel momento. Scelga un altro orario o un’altra persona.",
   "refusalAbsenceBegun": "Questa assenza è iniziata. La concluda segnalando il rientro.",
@@ -31590,6 +31662,16 @@
   "supplierCreditNoteUnreadable": "Inserisca un numero, ad esempio 5",
   "supplierCreditNoteWaits": "Viene salvata come bozza. Deve applicarla un’altra persona che approva le spese.",
   "supplierCreditNoteWaitsWho": "Viene salvata come bozza. Può applicarla: {who}.",
+  "supplierCreditOffer": "{supplier} Le deve {amount}",
+  "supplierCreditUse": "Usarlo per questa fattura",
+  "supplierCreditUseAmount": "Importo da usare",
+  "supplierCreditUseFrom": "Dalla nota di credito {reference}",
+  "supplierCreditUseHint": "Il fornitore Le deve {amount}. Ciò che usa qui salda questa fattura senza un pagamento.",
+  "supplierCreditUseRefused": "Il credito non è stato usato. Controlli l'importo e riprovi; un nuovo tentativo invia la stessa richiesta.",
+  "supplierCreditUseThenOwes": "Su questa fattura restano poi da pagare {amount}",
+  "supplierCreditUseTitle": "Pagare con il credito verso il fornitore",
+  "supplierCreditUsedOwes": "{amount} saldati con nota di credito. {supplier} Le deve ancora {left}.",
+  "supplierCreditUsedUp": "{amount} saldati con nota di credito. Non resta nulla di ciò che {supplier} Le doveva.",
   "supplierFieldEdited": "Modificato da Lei",
   "@supplierFieldEdited": {
     "description": "#2863 supplier lookup"

@@ -34,7 +34,7 @@ void main() {
       await show(tester, chargesVat: false, mayState: mayState);
       expect(find.byKey(key), findsNothing);
       expect(find.byKey(const ValueKey('purchase-chip-qualification')), findsNothing);
-      expect(find.byKey(const ValueKey('purchase-chip-settlement')), findsOneWidget);
+      expect(find.byKey(const ValueKey('purchase-accounting')), findsOneWidget);
       expect(find.byKey(const ValueKey('purchase-B')), findsOneWidget);
     });
 
