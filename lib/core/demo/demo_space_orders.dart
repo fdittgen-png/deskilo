@@ -153,8 +153,8 @@ Future<void> seedDemoOrderDelivery(
 
 /// More coffee than the store has and expects together, wanted a day before its supplier can bring the rest: the order
 /// that shows what is still needed.
-StandaloneLine get _beansOrdered => StandaloneLine(description: DemoNames.of(DemoName.coffeeBeans), quantity: '40', unitCode: 'kg',
-    unitLabel: 'kg', unEceCode: 'KGM', unitPrice: '28', supply: 'goods', itemId: 'demo-item-beans');
+StandaloneLine get _beansOrdered => StandaloneLine(description: DemoNames.of(DemoName.coffeeBeans), quantity: '40',
+    unitCode: 'kg', unitLabel: 'kg', unEceCode: 'KGM', unitPrice: '28', supply: 'goods', itemId: 'demo-item-beans');
 
 /// How many of the telephone order's mugs left the store.
 const _mugsDelivered = '4';

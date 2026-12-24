@@ -3,5 +3,3 @@
 // The door of the Demo's customer orders: the money domain file the order fake and its rows speak, exported once,
 // with the party of a customer met once, which an order may carry in place of a customer.
 export 'package:deskilo/features/money/domain/customer_order.dart';
-// what an order still needs, and who can bring it
-export 'package:deskilo/features/money/domain/order_supply.dart';

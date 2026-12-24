@@ -9,10 +9,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/app_failure_from.dart';
+import '../../../core/data/server_error.dart' show serverErrorCode;
 import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/customer_order.dart';
-import '../domain/order_supply.dart';
 import 'supabase_standalone_invoice_commands.dart' show setDocumentPaymentTermsRpc;
 
 class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
@@ -75,9 +75,10 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
           ),
         ),
       );
-    } on PostgrestException catch (e) {
+    } on Object catch (e, st) {
+      if (serverErrorCode(e) != PgCode.pgrstFunctionNotFound) rethrow;
       // an older server: the order's page is as it was before the question existed
-      if (e.code != PgCode.pgrstFunctionNotFound) rethrow;
+      TraceLogger.instance.log(TraceLevel.info, 'money', 'the server does not know order_supply_v1', error: e, stackTrace: st);
       return null;
     }
   }

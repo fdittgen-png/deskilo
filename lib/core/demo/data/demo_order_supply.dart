@@ -2,12 +2,11 @@
 //
 // What an order of a Demo business still needs and who can bring it, from its own ledger, purchase orders, promises and
 // articles, by the rules of the server's order_supply_v1.
-import 'package:deskilo/features/money/domain/order_supply.dart';
-import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
-import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../time/calendar_days.dart';
+import 'demo_orders_domain.dart' show OrderSupply, OrderSupplyLine, SupplyOffer;
+import 'demo_stock_config_commands.dart';
 import 'demo_stock_ledger.dart';
 import 'demo_stock_reorder.dart';
 import 'purchase_order_repository.dart';
@@ -26,13 +25,34 @@ typedef DemoGoodsNeed = ({
 typedef DemoSupplyOf =
     Future<OrderSupply> Function(String orderId, List<DemoGoodsNeed> needs, {required bool promised});
 
+/// What the lines of one order may still take of an item: from the shelf, and from what is on its way.
+class _Pool {
+  _Pool(this.shelf, this.way);
+
+  ExactQuantity shelf;
+  ExactQuantity way;
+
+  /// Takes up to [need], first from the shelf: an earlier line of the order takes before a later one.
+  ({ExactQuantity available, ExactQuantity coming}) take(ExactQuantity need) {
+    final available = _least(need, shelf);
+    final coming = _least(need - available, way);
+    shelf -= available;
+    way -= coming;
+    return (available: available, coming: coming);
+  }
+
+  static ExactQuantity _least(ExactQuantity a, ExactQuantity b) => a < b ? a : b;
+}
+
 /// The supply of the orders of one Demo business.
 class DemoOrderSupply {
-  DemoOrderSupply(this._workspaceId, this._ledger, this._config, this._purchases, this._promises, this._today);
+  DemoOrderSupply(this._ledger, this._config, this._reorder, this._purchases, this._promises, this._today);
 
-  final String _workspaceId;
   final DemoStockLedger _ledger;
-  final StockConfigCommands _config;
+  final DemoStockConfigCommands _config;
+
+  /// Where the articles are read, as the purchase drafts read them.
+  final DemoStockReorder _reorder;
   final FakePurchaseOrderRepository _purchases;
   final DemoPromisedGoods _promises;
   final DateTime Function() _today;
@@ -44,58 +64,55 @@ class DemoOrderSupply {
     required bool promised,
     required bool buys,
   }) async {
-    final outlook = DemoStockOutlook(_ledger, orders: _purchases, promised: _promises);
-    // what the lines before took of each item: from the shelf and from what is on its way
-    final shelf = <String, ExactQuantity>{};
-    final way = <String, ExactQuantity>{};
-    final lines = <OrderSupplyLine>[];
-    for (final n in needs) {
-      final item = n.itemId;
-      final need = item == null ? null : _inStock(item, n.unit, n.left);
-      final own = [
-        if (item != null)
-          for (final o in needs)
-            if (o.itemId == item) _inStock(item, o.unit, o.left),
-      ];
-      final figures = item == null ? null : await outlook.of(item, allPlaces: true);
-      // one line of the item that cannot be read leaves what it takes unknown to the others
-      final blind = figures == null || own.contains(null) || figures.unread > _unreadDrafts(item!);
-      if (item == null || need == null || blind) {
-        lines.add(
-          OrderSupplyLine(lineId: n.lineId, itemId: item, variantId: n.variantId, unit: n.unit ?? '', left: n.left),
-        );
-        continue;
-      }
-      if (!shelf.containsKey(item)) {
-        var others = figures.promised;
-        // the promises hold this very order once it is confirmed
-        if (promised) others = own.fold(others, (sum, q) => sum - q!);
-        final free = _held(item) - others;
-        shelf[item] = _atLeastZero(free);
-        // below zero, it is what the other orders still take of the goods on their way
-        way[item] = _atLeastZero(free.isNegative ? figures.onOrder + free : figures.onOrder);
-      }
-      final available = _least(need, shelf[item]!);
-      final coming = _least(need - available, way[item]!);
-      shelf[item] = shelf[item]! - available;
-      way[item] = way[item]! - coming;
-      final needed = need - available - coming;
-      lines.add(
-        OrderSupplyLine(
-          lineId: n.lineId,
-          itemId: item,
-          variantId: n.variantId,
-          unit: _ledger.itemOf(item)?.unit ?? n.unit ?? '',
-          left: need,
-          available: available,
-          onOrder: coming,
-          expectedOn: coming.isZero ? null : _expectedOn(item),
-          needed: needed,
-          offers: buys && !needed.isZero ? await _offers(item, n, needed) : null,
-        ),
-      );
+    final pools = <String, _Pool?>{};
+    for (final item in {for (final n in needs) ?n.itemId}) {
+      pools[item] = await _poolOf(item, [for (final n in needs) if (n.itemId == item) n], promised: promised);
     }
-    return OrderSupply(orderId: orderId, lines: lines);
+    return OrderSupply(
+      orderId: orderId,
+      lines: [for (final n in needs) await _lineOf(n, pools[n.itemId], buys: buys)],
+    );
+  }
+
+  /// What the lines [own] of the order may take of [item]; null when a line of the item, theirs or another order's,
+  /// is in a unit that cannot be read.
+  Future<_Pool?> _poolOf(String item, List<DemoGoodsNeed> own, {required bool promised}) async {
+    final outlook = await DemoStockOutlook(_ledger, orders: _purchases, promised: _promises).of(item, allPlaces: true);
+    if (outlook.unread > _unreadDrafts(item)) return null;
+    var others = outlook.promised;
+    for (final n in own) {
+      final need = _inStock(item, n.unit, n.left);
+      if (need == null) return null;
+      // the promises hold this very order once it is confirmed
+      if (promised) others -= need;
+    }
+    final free = _held(item) - others;
+    // below zero, it is what the other orders still take of the goods on their way
+    final way = free.isNegative ? outlook.onOrder + free : outlook.onOrder;
+    return _Pool(_atLeastZero(free), _atLeastZero(way));
+  }
+
+  /// The line [n] with its part of [pool]; without one, only what is left of it is told, in its own unit.
+  Future<OrderSupplyLine> _lineOf(DemoGoodsNeed n, _Pool? pool, {required bool buys}) async {
+    final item = n.itemId;
+    final need = item == null ? null : _inStock(item, n.unit, n.left);
+    if (item == null || need == null || pool == null) {
+      return OrderSupplyLine(lineId: n.lineId, itemId: item, variantId: n.variantId, unit: n.unit ?? '', left: n.left);
+    }
+    final (:available, :coming) = pool.take(need);
+    final needed = need - available - coming;
+    return OrderSupplyLine(
+      lineId: n.lineId,
+      itemId: item,
+      variantId: n.variantId,
+      unit: _ledger.itemOf(item)?.unit ?? n.unit ?? '',
+      left: need,
+      available: available,
+      onOrder: coming,
+      expectedOn: coming.isZero ? null : _expectedOn(item),
+      needed: needed,
+      offers: buys && !needed.isZero ? await _offers(item, n, needed) : null,
+    );
   }
 
   /// [quantity] of [item] in its stock unit; null when [unit] cannot be read.
@@ -133,12 +150,10 @@ class DemoOrderSupply {
   /// What the recorded articles of [item] bring of [needed]: the preferred first, then by the day, unknown last, and by
   /// the supplier's name.
   Future<List<SupplyOffer>> _offers(String item, DemoGoodsNeed need, ExactQuantity needed) async {
-    final names = {for (final s in await _config.suppliers(_workspaceId)) s.id: s.name};
     final offers = [
-      for (final m in await _config.mappings(_workspaceId))
-        if (m.active && m.itemId == item && names.containsKey(m.supplierId))
-          if (need.variantId == null || m.variantId == null || m.variantId == need.variantId)
-            _offer(m, names[m.supplierId]!, need, needed),
+      for (final a in await _reorder.articles())
+        if (a.itemId == item && _config.buysFrom(a.supplierId))
+          if (need.variantId == null || a.variantId == null || a.variantId == need.variantId) _offer(a, need, needed),
     ];
     return offers..sort((a, b) {
       if (a.preferred != b.preferred) return a.preferred ? -1 : 1;
@@ -152,38 +167,34 @@ class DemoOrderSupply {
     });
   }
 
-  /// What the article [m] of [supplier] brings of [needed].
-  SupplyOffer _offer(SupplierItemMapping m, String supplier, DemoGoodsNeed need, ExactQuantity needed) {
-    final quantity = demoBought(
-      _inPurchaseUnits(m, needed),
-      minimum: m.terms.minOrderQuantity,
-      multiple: m.terms.orderMultiple,
-    );
+  /// What the article [a] brings of [needed].
+  SupplyOffer _offer(DemoArticle a, DemoGoodsNeed need, ExactQuantity needed) {
+    final quantity = demoBought(_inPurchaseUnits(a, needed), minimum: a.minimum, multiple: a.multiple);
     final today = _today();
-    final arrives = m.terms.leadDays == null
+    final arrives = a.leadDays == null
         ? null
-        : addCalendarDays(DateTime(today.year, today.month, today.day), m.terms.leadDays!);
-    final price = m.terms.netPriceCents;
+        : addCalendarDays(DateTime(today.year, today.month, today.day), a.leadDays!);
+    final price = a.priceCents;
     return SupplyOffer(
-      mappingId: m.id,
-      supplierId: m.supplierId,
-      supplierName: supplier,
-      articleRef: m.articleRef,
-      preferred: DemoStockReorder.preferred.contains(m.id),
+      mappingId: a.id,
+      supplierId: a.supplierId,
+      supplierName: a.supplierName,
+      articleRef: a.ref,
+      preferred: DemoStockReorder.preferred.contains(a.id),
       quantity: quantity,
-      purchaseUnit: m.purchaseUnit ?? _ledger.itemOf(m.itemId)?.unit ?? '',
+      purchaseUnit: a.unit,
       unitPriceCents: price,
       totalCents: price == null ? null : _total(quantity, price),
-      currency: price == null ? null : m.terms.priceCurrency,
+      currency: price == null ? null : a.currency,
       arrivesOn: arrives,
       daysLate: arrives == null || need.wantedOn == null ? null : _daysBetween(need.wantedOn!, arrives),
     );
   }
 
-  /// [needed] in whole purchase units of [m]; as it is when the article is bought in the stock unit.
-  ExactQuantity _inPurchaseUnits(SupplierItemMapping m, ExactQuantity needed) {
+  /// [needed] in whole purchase units of [a]; as it is when the article is bought in the stock unit.
+  ExactQuantity _inPurchaseUnits(DemoArticle a, ExactQuantity needed) {
     final one = ExactQuantity.parse('1');
-    final each = m.purchaseUnit == null ? null : _inStock(m.itemId, m.purchaseUnit, one);
+    final each = a.inStockUnit ? null : _inStock(a.itemId, a.unit, one);
     if (each == null) return needed;
     final whole = (needed.micro + each.micro - BigInt.one) ~/ each.micro;
     return ExactQuantity.fromMicro(whole * one.micro);
@@ -199,6 +210,5 @@ class DemoOrderSupply {
   static int _daysBetween(DateTime from, DateTime to) =>
       DateTime.utc(to.year, to.month, to.day).difference(DateTime.utc(from.year, from.month, from.day)).inDays;
 
-  static ExactQuantity _least(ExactQuantity a, ExactQuantity b) => a < b ? a : b;
   static ExactQuantity _atLeastZero(ExactQuantity a) => a.isNegative ? ExactQuantity.zero : a;
 }

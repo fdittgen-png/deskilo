@@ -131,7 +131,7 @@ class DemoStock {
     }
 
     reorder = DemoStockReorder(id, ledger, config, orders: orders, promised: promised);
-    supply = DemoOrderSupply(id, ledger, config, orders, promised, now);
+    supply = DemoOrderSupply(ledger, config, reorder, orders, promised, now);
     operations = DemoStockOperations(ledger);
     reversals = DemoStockReversals(ledger);
     itemGroups = DemoItemGroups(id, config, now);

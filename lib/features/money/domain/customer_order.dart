@@ -22,7 +22,6 @@ import 'order_dates.dart';
 import 'order_delivery.dart';
 import 'order_line_origin.dart';
 import 'order_results.dart';
-import 'order_supply.dart';
 import 'quote_conversion.dart';
 import 'standalone_invoice.dart';
 

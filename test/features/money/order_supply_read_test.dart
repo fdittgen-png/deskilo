@@ -5,6 +5,8 @@
 // thrown, and the article that was chosen sent with the purchase draft.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/demo_order_supply.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
@@ -15,7 +17,6 @@ import 'package:deskilo/core/demo/demo_space_orders.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/money/data/supabase_customer_order_repository.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
-import 'package:deskilo/features/money/domain/order_supply.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/stock/data/supabase_stock_reorder.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
@@ -87,8 +88,8 @@ class _Business {
   late final purchases = fixture.stores.at(key).orders;
 
   /// What else was promised, beside the order asked about.
-  var promises = <DemoPromisedLine>[];
-  late final supplies = DemoOrderSupply(key.id, ledger, config, purchases, () async => promises, () => fixture.seededAt);
+  List<DemoPromisedLine> promises = [];
+  late final supplies = DemoOrderSupply(ledger, config, reorder, purchases, () async => promises, () => fixture.seededAt);
   late final reorder = DemoStockReorder(key.id, ledger, config, orders: purchases, promised: () async => promises);
 
   /// What [needs] of beans lack, for someone who [buys].
@@ -138,15 +139,15 @@ void main() {
 
     test('no answer, and a server that does not know the question, say nothing', () async {
       expect(await _read(null), isNull);
-      expect(await _read({'code': 'PGRST202', 'message': 'no function'}, status: 404), isNull);
+      expect(await _read({'code': PgCode.pgrstFunctionNotFound, 'message': 'no function'}, status: 404), isNull);
     });
 
     test('a refusal and any other failure are thrown', () async {
       await expectLater(
-        _read({'code': 'DKN01', 'message': 'no'}, status: 400),
+        _read({'code': DkCode.dkn01, 'message': 'no'}, status: 400),
         throwsA(isA<OrderRefusal>().having((r) => r.kind, 'kind', OrderRefusalKind.notAllowed)),
       );
-      await expectLater(_read({'code': '57014', 'message': 'too slow'}, status: 500), throwsA(isA<PostgrestException>()));
+      await expectLater(_read({'code': PgCode.queryCanceled, 'message': 'too slow'}, status: 500), throwsA(isA<PostgrestException>()));
     });
 
     test('the purchase draft names the article only when one was chosen', () async {

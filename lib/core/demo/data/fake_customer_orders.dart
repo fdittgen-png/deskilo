@@ -196,8 +196,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     return needs.isEmpty ? null : supplyOf?.call(o.id, needs, promised: o.status != OrderStatus.draft);
   }
 
-  /// The goods lines of [o] with what is left to deliver of each: of the draft while it was never confirmed, else of the
-  /// revision in force; none of a return and of an order that was cancelled or closed.
+  /// The goods lines of [o] with what is left to deliver of each: of the draft while it was never confirmed, else of
+  /// the revision in force; none of a return and of an order that was cancelled or closed.
   List<DemoGoodsNeed> _needsOf(DemoOrderRow o) {
     if (o.status == OrderStatus.cancelled || o.closed != null || o.kind.type == OrderType.returnOrder) return const [];
     final draft = o.status == OrderStatus.draft;

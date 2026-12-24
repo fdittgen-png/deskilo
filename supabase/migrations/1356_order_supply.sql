@@ -253,5 +253,6 @@ begin
   return public.purchase_request_end(p_workspace_id, p_request_id, 'replenishment_draft', v_digest, v_order);
 end;
 $function$;
+revoke execute on function public.create_replenishment_draft_v1(uuid, uuid, uuid, jsonb) from public, anon;
 
 select public.set_deskilo_schema_version(1356);

@@ -66,18 +66,20 @@ ExactQuantity demoBought(ExactQuantity quantity, {double? minimum, double? multi
 
 /// An article of an item: its supplier, its reference and unit, and what an order takes from it. The price is per unit,
 /// in minor units of the currency.
-typedef _Article = ({
+typedef DemoArticle = ({
   String id,
   String itemId,
+  String? variantId,
   String supplierId,
   String supplierName,
   String ref,
   String unit,
+  bool inStockUnit,
   int? priceCents,
   String? currency,
   double? minimum,
   double? multiple,
-  int leadDays,
+  int? leadDays,
 });
 
 /// The reorder points of a Demo business over its own ledger, and what they propose. Without [orders] (a test's bare
@@ -126,7 +128,7 @@ class DemoStockReorder implements StockReorder {
   static const preferred = {'demo-map-beans'};
 
   /// The articles that are used: as the server, one that was stopped proposes nothing.
-  Future<List<_Article>> _articles() async {
+  Future<List<DemoArticle>> articles() async {
     final names = {for (final s in await _config.suppliers(_workspaceId)) s.id: s.name};
     return [
       for (final m in await _config.mappings(_workspaceId))
@@ -134,28 +136,30 @@ class DemoStockReorder implements StockReorder {
           (
             id: m.id,
             itemId: m.itemId,
+            variantId: m.variantId,
             supplierId: m.supplierId,
             supplierName: names[m.supplierId] ?? '',
             ref: m.articleRef,
             unit: m.purchaseUnit ?? (await _config.item(_workspaceId, m.itemId))?.inventoryUnit ?? '',
+            inStockUnit: m.purchaseUnit == null,
             priceCents: m.terms.netPriceCents,
             currency: m.terms.priceCurrency,
             minimum: m.terms.minOrderQuantity,
             multiple: m.terms.orderMultiple,
-            leadDays: m.terms.leadDays ?? 0,
+            leadDays: m.terms.leadDays,
           ),
     ];
   }
 
   /// The preferred ones of [articles], by their item.
-  static Map<String, _Article> _preferredOf(List<_Article> articles) => {
+  static Map<String, DemoArticle> _preferredOf(List<DemoArticle> articles) => {
     for (final a in articles)
       if (preferred.contains(a.id)) a.itemId: a,
   };
 
   /// Who [article] of [itemId] is bought from: whoever the business last ordered the item from, so a draft goes to one of
   /// its own suppliers; null when no article is preferred.
-  ({String id, String name})? _supplierOf(String itemId, _Article? article) {
+  ({String id, String name})? _supplierOf(String itemId, DemoArticle? article) {
     if (article == null) return null;
     return _orders?.lastSupplierOf(itemId) ?? (id: article.supplierId, name: article.supplierName);
   }
@@ -256,7 +260,7 @@ class DemoStockReorder implements StockReorder {
     final groups = <String, List<ReplenishmentLine>>{};
     final names = <String, String>{};
     final gaps = <ReplenishmentGap>[];
-    final used = _preferredOf(await _articles());
+    final used = _preferredOf(await articles());
     for (final r in rows) {
       final article = used[r.itemId];
       final supplier = _supplierOf(r.itemId, article);
@@ -316,12 +320,12 @@ class DemoStockReorder implements StockReorder {
     if (workspaceId != _workspaceId || lines.isEmpty) {
       throw const StockConfigRefused('lines', StockRefusal.malformed);
     }
-    final articles = await _articles();
-    final used = _preferredOf(articles);
+    final active = await articles();
+    final used = _preferredOf(active);
     // the article that was chosen, which has to be this supplier's for this item, or the preferred one
-    _Article? articleOf(ReplenishmentLine l) {
+    DemoArticle? articleOf(ReplenishmentLine l) {
       if (l.mappingId case final chosen?) {
-        return articles
+        return active
             .where((a) => a.id == chosen && a.itemId == l.itemId && a.supplierId == supplierId)
             .firstOrNull; // empty-ok: an article that is not found is refused below
       }
@@ -347,7 +351,7 @@ class DemoStockReorder implements StockReorder {
       // a price in another currency than the order's is never read as an amount of it
       final priced = priceCents != null && article.currency == orders.currency;
       if (!priced) without++;
-      if (article.leadDays > lead) lead = article.leadDays;
+      if (article.leadDays case final days? when days > lead) lead = days;
       drafted.add((
         itemId: l.itemId,
         description: '${article.ref} ${l.itemName}',
