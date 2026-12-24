@@ -27,6 +27,6 @@ class _StartPageMenu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => ShellDrawer.of(
     shellTabsAt(context, ref, GoRouter.of(context), path),
-    pendingEvents: ref.watch(myPendingEventCountProvider).value ?? 0,
+    pendingEvents: ref.watch(myPendingEventCountProvider).value ?? 0, // empty-ok: a count not read yet shows no badge
   );
 }

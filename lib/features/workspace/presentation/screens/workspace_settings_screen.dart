@@ -34,6 +34,7 @@ import '../excel_export.dart';
 import '../widgets/workspace_business_rows.dart';
 import '../widgets/workspace_form_group.dart';
 import '../widgets/workspace_reports.dart';
+import '../widgets/workspace_reset_tile.dart';
 import 'workspace_settings_backup.dart';
 import 'workspace_settings_form.dart';
 import 'workspace_settings_host.dart';
@@ -143,7 +144,9 @@ class _WorkspaceSettingsScreenState
       WorkspaceFormGroup(id: 'tools', title: l10n.uxWorkspaceTools, icon: Icons.import_export,
         children: _toolsTiles(context, l10n: l10n, workspace: workspace, helpTopic: helpTopic)),
       WorkspaceFormGroup(id: 'danger', title: l10n.workspaceDangerZone, icon: Icons.warning_amber, destructive: true,
-        children: _dangerZoneTiles(context, l10n: l10n, workspace: workspace)),
+        children: [
+          WorkspaceResetTile(key: const ValueKey('workspace-reset-row'), enabled: !_busy, onTap: () => _restore.resetWorkspace(workspace)),
+        ]),
     ];
   }
 
@@ -315,30 +318,6 @@ class _WorkspaceSettingsScreenState
                   )),
                   const SizedBox(height: AppSpacing.xl),
 
-      ];
-
-  List<Widget> _dangerZoneTiles(BuildContext context, {
-    required AppLocalizations l10n, required Workspace workspace,
-  }) => [
-                  ListTile(
-                    key: const Key('workspaceSettingsReset'),
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(
-                      Icons.delete_forever_outlined,
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                    title: Text(
-                      l10n.workspaceResetTitle,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
-                    ),
-                    subtitle: Text(
-                      l10n.workspaceResetSubtitle,
-                    ),
-                    enabled: !_busy,
-                    onTap: () => _restore.resetWorkspace(workspace),
-                  ),
       ];
 
   /// #494 — the engine-based workspace report, saved to the device.

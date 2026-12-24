@@ -19,6 +19,13 @@ const _order = ['business', 'general', 'payments', 'community', 'appearance', 'm
 /// The row of section [id].
 Finder _row(String id) => find.byKey(ValueKey('workspace-section-$id'));
 
+/// Lets a section change, a dialog or a page move finish: fixed frames, as none of them runs longer.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 4; i++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
+
 /// The settings at [width], on the page itself.
 Future<void> _pump(WidgetTester tester, double width) =>
     pumpWorkspaceSettings(tester, expand: false, byRoute: true, size: Size(width, 900));
@@ -41,7 +48,7 @@ void main() {
       }
       expect(find.byKey(const ValueKey('business-kind-tile')), findsNothing);
       await tester.tap(_row('payments'));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(find.byKey(_list), findsNothing);
       expect(find.widgetWithText(AppBar, 'Payments & billing'), findsOneWidget);
     });
@@ -57,10 +64,10 @@ void main() {
   testWidgets('a link opens its section, and its back leads to the list', (tester) async {
     await _pump(tester, 390);
     await goToRoute(tester, '/workspace-settings?section=payments');
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(find.byKey(const Key('workspaceSettingsPaymentMethods')), findsOneWidget);
     await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(find.byKey(_list), findsOneWidget);
     expect(find.byKey(const Key('workspaceSettingsPaymentMethods')), findsNothing);
   });
@@ -68,12 +75,12 @@ void main() {
   testWidgets('a section left far down opens at its top again', (tester) async {
     await pumpWorkspaceSettings(tester, expand: false, byRoute: true, size: const Size(390, 500));
     await tester.tap(_row('community'));
-    await tester.pumpAndSettle();
+    await _settle(tester);
     final top = tester.getTopLeft(find.text('WhatsApp group')).dy;
     await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -300));
-    await tester.pumpAndSettle();
+    await _settle(tester);
     await tapSection(tester, 'workspace-section-community');
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(tester.getTopLeft(find.text('WhatsApp group')).dy, top);
   });
 
@@ -81,18 +88,18 @@ void main() {
     testWidgets('Save at ${width.toInt()}: not in "Business", waiting in "General", ready after a change', (tester) async {
       await _pump(tester, width);
       await tapSection(tester, 'workspace-section-business');
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(find.byKey(_save), findsNothing);
       await tapSection(tester, 'workspace-section-general');
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(_mayPress(tester), isFalse);
       await tapSection(tester, 'workspace-section-community');
-      await tester.pumpAndSettle();
+      await _settle(tester);
       await tester.enterText(find.byKey(_whatsapp), 'https://chat.whatsapp.com/abc');
       await tester.pump();
       expect(_mayPress(tester), isTrue);
       await tapSection(tester, 'workspace-section-business');
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(_mayPress(tester), isTrue, reason: 'something is unsaved');
     });
   }
@@ -100,20 +107,20 @@ void main() {
   testWidgets('a refused field of another section is brought to the front at 390', (tester) async {
     await _pump(tester, 390);
     await tapSection(tester, 'workspace-section-community');
-    await tester.pumpAndSettle();
+    await _settle(tester);
     await tester.enterText(find.byKey(_whatsapp), 'https://example.invalid/');
     await tapSection(tester, 'workspace-section-business');
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(find.byKey(_whatsapp), findsNothing);
     await tester.tap(find.byKey(_save));
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(find.text('Must be a chat.whatsapp.com invite link').hitTestable(), findsOneWidget);
   });
 
   testWidgets('a country nobody can save is refused in its own section', (tester) async {
     await _pump(tester, 390);
     await tapSection(tester, 'workspace-section-general');
-    await tester.pumpAndSettle();
+    await _settle(tester);
     final country = find.descendant(
       of: find.byKey(const Key('workspaceSettingsCountry')),
       matching: find.byType(EditableText),
@@ -121,9 +128,9 @@ void main() {
     await tester.enterText(country, 'Nowhereland');
     await tester.pump();
     await tapSection(tester, 'workspace-section-tools');
-    await tester.pumpAndSettle();
+    await _settle(tester);
     await tester.tap(find.byKey(_save));
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(find.byKey(const Key('workspaceSettingsCountry')).hitTestable(), findsOneWidget);
   });
 
@@ -131,7 +138,7 @@ void main() {
     testWidgets('currency and time zone at ${width.toInt()}: ${beside ? 'side by side' : 'one column'}', (tester) async {
       await _pump(tester, width);
       await tapSection(tester, 'workspace-section-general');
-      await tester.pumpAndSettle();
+      await _settle(tester);
       final currency = tester.getTopLeft(find.byKey(const Key('workspaceSettingsCurrency')));
       final zone = tester.getTopLeft(find.byKey(const Key('workspaceSettingsTimezone')));
       expect(zone.dy == currency.dy, beside);
