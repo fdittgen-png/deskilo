@@ -215,11 +215,11 @@ void main() {
         expect(_says(_en.orderSupplyTitle.toUpperCase()), findsOneWidget);
         expect(_says('8 of 12 still needed: 4 in stock'), findsOneWidget);
         expect(_says('8 pieces for €200.00'), findsOneWidget);
-        expect(_says('arrives Dec 22, 2026, 2 days before the wanted day'), findsOneWidget);
-        expect(_says('arrives Dec 27, 2026, 3 days late'), findsOneWidget);
+        expect(_says('Arrives Dec 22, 2026, 2 days before the wanted day'), findsOneWidget);
+        expect(_says('Arrives Dec 27, 2026, 3 days late'), findsOneWidget);
         expect(_says('€16.00 less, 5 days later'), findsOneWidget);
         // another currency is shown and never compared
-        expect(_says('arrival unknown'), findsOneWidget);
+        expect(_says('Arrival unknown'), findsOneWidget);
         expect(find.descendant(of: _card, matching: find.textContaining('less')), findsOneWidget);
         expect(tester.widget<RadioGroup<String>>(find.byType(RadioGroup<String>)).groupValue, 'm-a');
 
