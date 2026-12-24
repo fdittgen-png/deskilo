@@ -13961,6 +13961,7 @@ const Set<String> uiLabelKeys = {
   'eventTypeSessionRequestDeclined',
   'eventTypeSessionRoomReservation',
   'eventTypeSessionSubstitute',
+  'eventTypeSessionTeacherAccount',
   'eventTypeSettlementReview',
   'eventTypeSoleDecision',
   'eventTypeSpaceReservation',

@@ -27001,6 +27001,18 @@ abstract class AppLocalizations {
   /// **'{actor} asks for a substitute for {service}'**
   String eventSessionSubstituteLine(String actor, String service);
 
+  /// notice: the reader was linked to a teacher; name is the teacher shown
+  ///
+  /// In en, this message translates to:
+  /// **'You are now the practitioner {name}: these classes stand under your own'**
+  String eventSessionTeacherLinked(String name);
+
+  /// notice: the link of the reader to a teacher was taken back
+  ///
+  /// In en, this message translates to:
+  /// **'You are no longer linked to the practitioner {name}'**
+  String eventSessionTeacherUnlinked(String name);
+
   /// #3510 the alert that a settlement report waits for review
   ///
   /// In en, this message translates to:
@@ -27396,6 +27408,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Substitute for a session'**
   String get eventTypeSessionSubstitute;
+
+  /// type of the notice that a person was linked to a teacher, or no longer is
+  ///
+  /// In en, this message translates to:
+  /// **'Your account as a teacher'**
+  String get eventTypeSessionTeacherAccount;
 
   /// #3510 the alert that a settlement report waits for review
   ///

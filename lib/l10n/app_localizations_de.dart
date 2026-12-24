@@ -17812,6 +17812,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventSessionTeacherLinked(String name) {
+    return 'Sie sind jetzt die Fachkraft $name: Diese Stunden stehen unter Ihren eigenen';
+  }
+
+  @override
+  String eventSessionTeacherUnlinked(String name) {
+    return 'Sie sind nicht mehr mit der Fachkraft $name verknüpft';
+  }
+
+  @override
   String eventSettlementReview(String settlement, String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'costs_changed':
@@ -18041,6 +18051,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeSessionSubstitute => 'Vertretung für eine Einheit';
+
+  @override
+  String get eventTypeSessionTeacherAccount => 'Ihr Konto als Fachkraft';
 
   @override
   String get eventTypeSettlementReview => 'Zu prüfende Abrechnung';

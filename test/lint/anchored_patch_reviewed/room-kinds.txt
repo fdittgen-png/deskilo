@@ -1,0 +1,4 @@
+# restates client_record_access (1197, patched by 1364) from its snapshot (supabase/schema/functions, pg_get_functiondef of
+# the replayed schema), which carries the patch (who put the teacher of an appointment there); against it the change is the
+# join on the teacher's account. pgTAP 899_teacher_reads and 899_account_since run it.
+client_record_access@1365

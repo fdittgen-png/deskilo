@@ -9792,6 +9792,8 @@
     "description": "notice to a practitioner: the business reserved a room for them"
   },
   "eventSessionSubstituteLine": "{actor} demande un remplaçant pour {service}",
+  "eventSessionTeacherLinked": "Vous êtes maintenant l'intervenant {name} : ces cours figurent parmi les vôtres",
+  "eventSessionTeacherUnlinked": "Vous n'êtes plus lié à l'intervenant {name}",
   "eventSettlementReview": "{settlement} : {reason, select, costs_changed{le prestataire a modifié ses frais après son enregistrement} amount_changed{le prestataire a modifié son montant après son enregistrement} currency_mismatch{un frais est dans une autre devise que le versement} other{le relevé diffère de ce qui a été enregistré}}. Rien n'en a été comptabilisé ; il attend une vérification.",
   "eventSoleDecision": "{actor} a décidé, étant la seule personne à le pouvoir : {what} · {amount}",
   "eventSoleDecisionPlain": "{actor} a décidé, étant la seule personne à le pouvoir : {what}",
@@ -9888,6 +9890,7 @@
   "eventTypeSessionRequestDeclined": "Demande refusée",
   "eventTypeSessionRoomReservation": "Réservation de salle",
   "eventTypeSessionSubstitute": "Remplaçant pour une séance",
+  "eventTypeSessionTeacherAccount": "Votre compte d'intervenant",
   "eventTypeSettlementReview": "Versement à vérifier",
   "eventTypeSoleDecision": "Décidé seul",
   "eventTypeSpaceReservation": "Réservations d'espaces entiers",

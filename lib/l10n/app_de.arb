@@ -9792,6 +9792,8 @@
     "description": "notice to a practitioner: the business reserved a room for them"
   },
   "eventSessionSubstituteLine": "{actor} fragt eine Vertretung für {service} an",
+  "eventSessionTeacherLinked": "Sie sind jetzt die Fachkraft {name}: Diese Stunden stehen unter Ihren eigenen",
+  "eventSessionTeacherUnlinked": "Sie sind nicht mehr mit der Fachkraft {name} verknüpft",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{Der Anbieter hat die Kosten nach der Erfassung geändert} amount_changed{Der Anbieter hat den Betrag nach der Erfassung geändert} currency_mismatch{Ein Kostenposten ist in einer anderen Währung als die Abrechnung} other{Die Meldung weicht vom Erfassten ab}}. Nichts davon wurde gebucht; sie wartet auf Prüfung.",
   "eventSoleDecision": "{actor} hat als einzige dazu berechtigte Person entschieden: {what} · {amount}",
   "eventSoleDecisionPlain": "{actor} hat als einzige dazu berechtigte Person entschieden: {what}",
@@ -9888,6 +9890,7 @@
   "eventTypeSessionRequestDeclined": "Anfrage abgelehnt",
   "eventTypeSessionRoomReservation": "Raumreservierung",
   "eventTypeSessionSubstitute": "Vertretung für eine Einheit",
+  "eventTypeSessionTeacherAccount": "Ihr Konto als Fachkraft",
   "eventTypeSettlementReview": "Zu prüfende Abrechnung",
   "eventTypeSoleDecision": "Allein entschieden",
   "eventTypeSpaceReservation": "Ganzraum-Reservierungen",

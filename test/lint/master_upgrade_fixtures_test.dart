@@ -43,7 +43,7 @@ const Map<String, List<String>> _masterTables = {
   'customerGroups': ['customer_groups'],
   'expenseCategories': ['expense_categories'],
   'serviceCategories': ['service_categories'],
-  'sessionRooms': ['session_rooms'], // #3630
+  'sessionRooms': ['session_rooms', 'session_room_kinds'], // #3630
   'sessionProducts': ['session_entitlement_products'], // #3633
   'useCatalogue': ['session_entitlement_products'], // #4718 the one catalogue (1116)
   'dayPackages': ['packages'], // #4653
@@ -94,6 +94,10 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
+  // the kinds of rooms typed on rooms and services become a list, and each keeps its kind
+  '1365_room_kinds.sql': _Fixture(
+    'supabase/tests/database/899_room_kinds.sql',
+  ),
   // whoever was marked as employed is employed since a day nobody knows
   '1356_employment_terms.sql': _Fixture(
     'supabase/tests/database/899_employment_terms.sql',

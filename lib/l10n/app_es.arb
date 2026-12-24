@@ -9792,6 +9792,8 @@
     "description": "notice to a practitioner: the business reserved a room for them"
   },
   "eventSessionSubstituteLine": "{actor} pide un sustituto para {service}",
+  "eventSessionTeacherLinked": "Ahora usted es el profesional {name}: estas clases figuran entre las suyas",
+  "eventSessionTeacherUnlinked": "Ya no está vinculado al profesional {name}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{el proveedor cambió sus costes después de registrarse} amount_changed{el proveedor cambió su importe después de registrarse} currency_mismatch{un coste está en otra moneda que la liquidación} other{el informe difiere de lo registrado}}. No se contabilizó nada; espera revisión.",
   "eventSoleDecision": "{actor} ha decidido por ser la única persona que podía: {what} · {amount}",
   "eventSoleDecisionPlain": "{actor} ha decidido por ser la única persona que podía: {what}",
@@ -9888,6 +9890,7 @@
   "eventTypeSessionRequestDeclined": "Solicitud rechazada",
   "eventTypeSessionRoomReservation": "Reserva de sala",
   "eventTypeSessionSubstitute": "Sustituto para una sesión",
+  "eventTypeSessionTeacherAccount": "Su cuenta como profesional",
   "eventTypeSettlementReview": "Liquidación por revisar",
   "eventTypeSoleDecision": "Decidido a solas",
   "eventTypeSpaceReservation": "Reservas de espacios enteros",

@@ -49,6 +49,11 @@ begin
             -- led when it was booked, or put there by somebody else; null, nobody known, is not somebody else
             join public.session_teacher_placements t on t.session_id = s.id and t.practitioner_id = p.id
                  and ((not t.taken_over and t.placed_at <= b.created_datetime) or t.placed_by <> auth.uid())
+            -- linked to the reader when it was booked, linked by somebody else, or put there with the account by somebody else;
+            -- null, nobody known, is not somebody else
+            join public.session_practitioner_accounts a on a.practitioner_id = p.id and a.member_id = p.member_id
+                 and (a.linked_at <= b.created_datetime or a.linked_by <> auth.uid()
+                      or (a.linked_at <= t.placed_at and t.placed_by <> auth.uid()))
            where s.workspace_id = p_workspace_id and s.origin = 'appointment'
              and s.state not in ('draft', 'cancelled', 'expired')
              and b.member_id = p_member_id and b.state in ('booked', 'held', 'attended', 'no_show')

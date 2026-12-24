@@ -9997,6 +9997,7 @@ Map<String, _Getter> _part16() => {
   'eventPersonUnknown': (l) => l.eventPersonUnknown,
   'eventTypeInvoiceVoid': (l) => l.eventTypeInvoiceVoid,
   'eventTypeMemberAbsence': (l) => l.eventTypeMemberAbsence,
+  'eventTypeSessionTeacherAccount': (l) => l.eventTypeSessionTeacherAccount,
   'eventTypeUsageRecordDelete': (l) => l.eventTypeUsageRecordDelete,
   'expenseCategoryName': (l) => l.expenseCategoryName,
   'expenseCategoryVatRate': (l) => l.expenseCategoryVatRate,

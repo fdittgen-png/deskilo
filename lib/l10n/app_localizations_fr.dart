@@ -17831,6 +17831,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String eventSessionTeacherLinked(String name) {
+    return 'Vous êtes maintenant l\'intervenant $name : ces cours figurent parmi les vôtres';
+  }
+
+  @override
+  String eventSessionTeacherUnlinked(String name) {
+    return 'Vous n\'êtes plus lié à l\'intervenant $name';
+  }
+
+  @override
   String eventSettlementReview(String settlement, String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'costs_changed':
@@ -18059,6 +18069,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypeSessionSubstitute => 'Remplaçant pour une séance';
+
+  @override
+  String get eventTypeSessionTeacherAccount => 'Votre compte d\'intervenant';
 
   @override
   String get eventTypeSettlementReview => 'Versement à vérifier';

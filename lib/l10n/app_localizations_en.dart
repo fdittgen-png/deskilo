@@ -17629,6 +17629,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventSessionTeacherLinked(String name) {
+    return 'You are now the practitioner $name: these classes stand under your own';
+  }
+
+  @override
+  String eventSessionTeacherUnlinked(String name) {
+    return 'You are no longer linked to the practitioner $name';
+  }
+
+  @override
   String eventSettlementReview(String settlement, String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'costs_changed': 'the provider changed its costs after it was recorded',
@@ -17848,6 +17858,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeSessionSubstitute => 'Substitute for a session';
+
+  @override
+  String get eventTypeSessionTeacherAccount => 'Your account as a teacher';
 
   @override
   String get eventTypeSettlementReview => 'Settlement to review';
