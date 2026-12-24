@@ -17,6 +17,7 @@ import 'context_l10n.dart';
 
 /// How long the app waits for its language before it is shown in English. The
 /// fetch goes on: the language is shown as soon as it is there.
+@visibleForTesting
 const languageDeadline = Duration(seconds: 15);
 
 /// Fetches the language the app is about to be shown in ([chosen], else the

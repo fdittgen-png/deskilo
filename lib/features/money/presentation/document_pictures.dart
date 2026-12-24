@@ -18,14 +18,15 @@ import 'report_layout_actions.dart' show layoutImage;
 class DocumentPictures {
   /// [of] is the business the document's record belongs to; without a record
   /// that says so it is the one shown now.
-  DocumentPictures(this._ref, {String? of})
-    : _business = of ?? _ref.read(currentWorkspaceProvider).value?.id;
+  DocumentPictures(this.ref, {String? of})
+    : _business = of ?? ref.read(currentWorkspaceProvider).value?.id;
 
-  final WidgetRef _ref;
+  /// The reads of the page the document was started from.
+  final WidgetRef ref;
   final String? _business;
 
   /// The picture a layout calls [name]; null where the library has none.
-  Future<Uint8List?> named(String name) => _whileShown(() => layoutImage(_ref, name));
+  Future<Uint8List?> named(String name) => _whileShown(() => layoutImage(ref, name));
 
   /// Every picture [report]'s bands name, beside the [prepared] ones; a read
   /// that fails fails the document when [strict].
@@ -33,14 +34,14 @@ class DocumentPictures {
     InvoiceReport? report, {
     bool strict = false,
     Map<String, Uint8List> prepared = const {},
-  }) => _whileShown(() => resolveReportImages(_ref, report, strict: strict, prepared: prepared));
+  }) => _whileShown(() => resolveReportImages(ref, report, strict: strict, prepared: prepared));
 
   /// What [read] answers, asked and answered while the business is shown.
   Future<T> _whileShown<T>(Future<T> Function() read) async {
     final business = _business;
-    if (business != null) stopUnlessShown(_ref, business);
+    if (business != null) stopUnlessShown(ref, business);
     final answer = await read();
-    if (business != null) stopUnlessShown(_ref, business);
+    if (business != null) stopUnlessShown(ref, business);
     return answer;
   }
 }

@@ -143,7 +143,7 @@ Future<({Uint8List bytes, String fileName})> preparedLetterPdf(
 }) async {
   final design = letter.design;
   final pdf = await letterPdfOf(
-    ref,
+    letter.pictures ?? DocumentPictures(ref),
     (
       report: letter.report,
       title: letter.title,
@@ -155,7 +155,6 @@ Future<({Uint8List bytes, String fileName})> preparedLetterPdf(
     pageLabel: letter.pageLabel,
     mandatoryNotices: letter.mandatoryNotices,
     watermark: letter.watermark,
-    pictures: letter.pictures,
   );
   return (bytes: pdf.bytes, fileName: fileName ?? pdf.fileName);
 }

@@ -63,7 +63,7 @@ Future<void> shareProforma(
     }
     // #3850 — a proforma has no frozen language: the business's.
     final locale = businessDocumentLocale(ref);
-    final words = await wordsForThisBusiness(context, ref, locale.language, of: invoice.workspaceId);
+    final words = await wordsForThisBusiness(ref, locale.language, of: invoice.workspaceId);
     if (words == null || !context.mounted) return;
     final options = InvoicePdfFileOptions(
       reference: reference,

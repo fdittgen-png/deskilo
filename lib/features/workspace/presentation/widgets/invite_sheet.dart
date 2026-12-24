@@ -44,9 +44,8 @@ const inviteLanguages = <String, String>{
 ///
 /// [monospaceCode] wraps the code in WhatsApp's ```…``` monospace markers
 /// (#318) so it renders as a visually distinct code; [InviteUriCodec.
-/// extractCode] strips the markers back out when the whole message is
-/// pasted into the join field. The caller has waited for the words of
-/// [languageCode].
+/// extractCode] strips them back out when the whole message is pasted into
+/// the join field. The caller has waited for the words of [languageCode].
 String buildInvitationMessage({
   required Workspace workspace,
   required String code,

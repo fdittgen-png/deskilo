@@ -390,10 +390,10 @@ void main() {
             (bytes: [1], fileName: 'x.pdf'),
       ).send(_invoice, InvoiceMailKind.first),
     );
-    await tester.tap(find.byKey(const ValueKey('go')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('invoice-email-retry')));
-    await tester.pumpAndSettle();
+    for (final button in ['go', 'invoice-email-retry']) {
+      await tester.tap(find.byKey(ValueKey(button)));
+      await tester.pumpAndSettle();
+    }
     expect(mail.sent, hasLength(2));
     expect(mail.sent[0].attemptId, mail.sent[1].attemptId);
   });

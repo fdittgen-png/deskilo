@@ -11,7 +11,6 @@ import 'dart:typed_data';
 
 import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../../core/files/file_names.dart';
@@ -54,10 +53,9 @@ class PrintedLetter {
 /// declares that paper, else on its design's own. An own layout that is
 /// refused is reported to the person, and the bands are printed; own bands
 /// taller than a page give way to the shipped ones ([printReportBands]).
-/// Its [pictures] are those of the business the letter was prepared for, else
-/// of the one shown as this begins.
+/// Its other pictures come from the [library] of the business it was prepared for.
 Future<({Uint8List bytes, String fileName})> letterPdfOf(
-  WidgetRef ref,
+  DocumentPictures library,
   ({
     InvoiceReport report,
     String title,
@@ -70,12 +68,10 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
   required String pageLabel,
   List<String> mandatoryNotices = const [],
   String watermark = '',
-  DocumentPictures? pictures,
 }) async {
-  final library = pictures ?? DocumentPictures(ref);
   final (:report, :title, :layoutXml, :data, :images) = source;
   final printed = reportKindById(kind, reminderLevels: kMaxReminderLevels);
-  final paper = printed?.printedOn(businessPaperOf(ref));
+  final paper = printed?.printedOn(businessPaperOf(library.ref));
   Future<pw.Font> font(String asset) async =>
       pw.Font.ttf(await rootBundle.load(asset));
   if (layoutXml != null) {

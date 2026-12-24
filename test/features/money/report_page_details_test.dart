@@ -11,6 +11,7 @@ import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_layout/layout_render.dart';
 import 'package:deskilo/features/money/domain/report_layout/pdf_geometry.dart';
 import 'package:deskilo/features/money/domain/report_till_layouts.dart';
+import 'package:deskilo/features/money/presentation/document_pictures.dart';
 import 'package:deskilo/features/money/presentation/letter_doc_pdf.dart';
 import 'package:deskilo/features/money/presentation/printed_design.dart';
 import 'package:deskilo/features/money/presentation/report_defaults.dart';
@@ -93,7 +94,7 @@ void main() {
       })),
     ));
     for (final (kind, numbered) in [('general_ledger', true), ('agreement', false)]) {
-      final made = await tester.runAsync(() => letterPdfOf(captured, (
+      final made = await tester.runAsync(() => letterPdfOf(DocumentPictures(captured), (
             report: const RenderedReport(header: [], body: [], footer: []),
             title: kind,
             layoutXml: const LayoutDesign('<report-layout><body><text>x</text></body></report-layout>', own: false,

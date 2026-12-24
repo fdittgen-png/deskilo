@@ -61,8 +61,7 @@ Future<NoteRecordChoices> noteRecordChoices(
   final reader = appFormatOf(context);
   final localeName = Localizations.maybeLocaleOf(context)?.toString();
   final bakedLocale = referenceLocale(ref, context);
-  // Waited for first: everything of the business is read after it.
-  final bakedL10n = await referenceL10n(ref, context);
+  final bakedL10n = await referenceL10n(ref, context); // first: the business is read after this wait
   final candidates = <RefCandidate>[];
   final baked = <String, String>{};
   final shown = <String, String>{};

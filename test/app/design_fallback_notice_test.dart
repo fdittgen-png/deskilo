@@ -11,6 +11,7 @@ import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/presentation/design_fallbacks.dart';
+import 'package:deskilo/features/money/presentation/document_pictures.dart';
 import 'package:deskilo/features/money/presentation/invoice_documents.dart';
 import 'package:deskilo/features/money/presentation/printed_design.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -116,7 +117,7 @@ Future<void> _make(WidgetTester tester, Future<void> Function() documents) async
 /// The letter of a kind printed by [layoutXml], which is the business's [own]; its file must come out, and
 /// its title, which names a person, stays out of the trace.
 Future<void> _letter(WidgetRef ref, String layoutXml, {bool own = true}) async {
-  final made = await letterPdfOf(ref, (
+  final made = await letterPdfOf(DocumentPictures(ref), (
     report: const RenderedReport(header: [], body: [], footer: []),
     title: 'Agreement Ana Martin', data: const {},
     layoutXml: LayoutDesign(layoutXml, own: own,

@@ -41,6 +41,7 @@ import 'e_invoice_identity.dart';
 import 'einvoice_submission_announce.dart';
 import 'invoice_actions.dart'
     show requireWorkspaceTaxReference, workspaceTaxReference;
+import 'invoice_channel_xml.dart';
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
 import 'invoice_original_document.dart';
@@ -49,6 +50,13 @@ import 'sent_invoice.dart';
 import 'widgets/e_invoice_sheet.dart';
 import 'widgets/einvoice_environment_picker.dart';
 import 'widgets/einvoice_today_values.dart';
+/// Whom an e-invoice names, and the account it is paid to.
+typedef EInvoiceParties = ({InvoiceParty seller, InvoiceParty buyer, String iban});
+
+/// Where an e-invoice goes: the platform's [environment], the government's or
+/// the customer's [destination], and the adapter of the [provider].
+typedef EInvoiceLeg = ({String environment, String destination, String provider});
+
 /// SENDS the invoice: builds the document in the syntax the channel
 /// wants (#2358 — XML for a network, Factur-X for a person) and posts it
 /// to the workspace's platform through the edge function, which holds the
@@ -58,14 +66,12 @@ import 'widgets/einvoice_today_values.dart';
 Future<void> sendEInvoice(
   BuildContext context,
   WidgetRef ref,
-  Invoice invoice, {
-  required InvoiceParty seller,
-  required InvoiceParty buyer,
-  required String iban,
-  String environment = 'prod',
-  String destination = 'government',
-  String provider = 'generic',
+  Invoice invoice,
+  EInvoiceParties parties, {
+  EInvoiceLeg leg = (environment: 'prod', destination: 'government', provider: 'generic'),
 }) async {
+  final (:seller, :buyer, :iban) = parties;
+  final (:environment, :destination, :provider) = leg;
   final l10n = context.l10n;
   EInvoiceSubmission? result;
   final format = eInvoiceFormatFor(
@@ -77,8 +83,7 @@ Future<void> sendEInvoice(
     context,
     domain: 'money',
     message: 'e-invoice submission failed',
-    errorText:
-        l10n.workspaceGenericError,
+    errorText: l10n.workspaceGenericError,
     action: () async {
       // what the document takes from the business is read next
       stopUnlessShown(ref, invoice.workspaceId);
@@ -88,7 +93,7 @@ Future<void> sendEInvoice(
         final flow = InvoiceDocumentFlow(context, ref);
         file = await flow.facturXFile(invoice, seller: seller, buyer: buyer, iban: iban);
       } else {
-        file = await _channelXmlFile(ref, format, invoice, seller: seller, buyer: buyer, iban: iban);
+        file = await channelXmlFile(ref, format, invoice, seller: seller, buyer: buyer, iban: iban);
       }
       if (file.fileName.isEmpty) return;
       stopUnlessShown(ref, invoice.workspaceId);
@@ -115,57 +120,6 @@ Future<void> sendEInvoice(
   final submission = result;
   if (submission == null) return;
   announceEInvoiceSubmission(context, submission, environment, destination);
-}
-
-/// #2358 — the network's own syntax, from the inputs the download uses;
-/// #3850 — in the invoice's own language; #4558 — a credit note cites the
-/// invoice it credits. Every input is read BEFORE the first await; only a
-/// credit note (or a KSeF correction) waits for the archive.
-Future<({List<int> bytes, String fileName})> _channelXmlFile(
-  WidgetRef ref,
-  EInvoiceFormat format,
-  Invoice invoice, {
-  required InvoiceParty seller,
-  required InvoiceParty buyer,
-  required String iban,
-}) async {
-  final said = documentStringsOf(invoiceDocumentLocale(ref, invoice))..ignore();
-  final association = ref.read(sellerIsAssociationProvider);
-  final archive = ref.read(invoicesProvider.future)..ignore();
-  final dueDate = invoiceDueAt(ref, invoice);
-  final terms = invoice.legalClauses?.clauses.paymentTerms ??
-      memberTermsFor(ref, invoice.memberId)?.paymentTerms ??
-      '';
-  final reference = requireWorkspaceTaxReference(ref);
-  final words = await said;
-  final input = EInvoiceInput(
-    paymentReferenceRules: installedPaymentReferenceRules,
-    nationalRules: installedNationalInvoiceRules,
-    invoice: invoice,
-    seller: seller,
-    buyer: buyer,
-    iban: iban,
-    lineText: (line) =>
-        invoiceLineTextFor(words, invoice, line, liveAssociation: association),
-    dueDate: dueDate,
-    paymentTerms: terms,
-    reference: reference,
-    preceding: await precedingInvoiceForSend(invoice, () => archive),
-    creditedLineNote: words.creditedLine,
-  );
-  final xml = buildChannelEInvoiceXml(
-    format,
-    input,
-    correctedIssuedAt: await correctedIssuedAtForSend(
-      format,
-      invoice,
-      () => archive,
-    ),
-  );
-  return (
-    bytes: utf8.encode(xml),
-    fileName: '${safeFileSlug('${format.name} ${invoice.number}')}.xml',
-  );
 }
 
 /// EN 16931 e-invoice (0066/0069): the sheet first — WHERE the file has to
@@ -248,7 +202,6 @@ Future<void> exportEInvoice(
     await run.ublXml(share: export == EInvoiceExport.share);
     });
 
-
 /// One invoice on its way out as an e-invoice: the parties it names (its
 /// own snapshot), the LIVE seller identity, and the workspace's IBAN.
 typedef _EInvoiceSubject = ({
@@ -268,7 +221,6 @@ typedef _EInvoiceSubject = ({
     issuer: me?.maySendEInvoices(ref.read(myPermissionsProvider)) ?? false,
   );
 }
-
 
 /// AWAITS the probe: a cached `.value` is null on the first open, which
 /// would hide the Send button exactly when it is most wanted. A failed
@@ -297,7 +249,6 @@ Future<EInvoiceGatewayConfig> _probeEInvoiceGateway(WidgetRef ref) async {
     return EInvoiceGatewayConfig.notConfigured;
   }
 }
-
 
 /// The steps of one e-invoice export, over the invoice it sends and the
 /// context and ref the export started from.
@@ -420,12 +371,12 @@ class _EInvoiceExportRun {
       context,
       ref,
       s.invoice,
-      seller: s.seller,
-      buyer: s.buyer,
-      iban: s.iban,
-      environment: environment,
-      destination: toCustomer ? 'customer' : 'government',
-      provider: gateway.provider.wire,
+      (seller: s.seller, buyer: s.buyer, iban: s.iban),
+      leg: (
+        environment: environment,
+        destination: toCustomer ? 'customer' : 'government',
+        provider: gateway.provider.wire,
+      ),
     );
   }
 

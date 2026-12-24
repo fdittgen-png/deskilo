@@ -70,16 +70,16 @@ class CustomerStatementPrint {
         ? ''
         : await customerDocumentLanguage(ref, latest);
     if (!context.mounted) return;
-    await _print(workspaceId, statement, one, latest, space, language, now);
+    await _print(statement, one, latest, (workspaceId: workspaceId, last: space), language, now);
   });
 
-  /// Prints what the business [workspaceId] answered, and only while that one is shown.
+  /// Prints what the business of [space] answered, and only while that one is
+  /// shown; its last invoice is how the paper names it.
   Future<void> _print(
-    String workspaceId,
     CustomerStatement statement,
     StatementCurrency one,
     Invoice? customer,
-    Invoice? space,
+    ({String workspaceId, Invoice? last}) space,
     String customerLanguage,
     DateTime now,
   ) async {
@@ -87,17 +87,18 @@ class CustomerStatementPrint {
     final language = customerLanguage.isEmpty
         ? AppLanguage.missingOf(context)?.languageCode ?? ''
         : customerLanguage;
-    final l10n = language.isEmpty ? context.l10n : await wordsForThisBusiness(context, ref, language, of: workspaceId);
+    final l10n = language.isEmpty ? context.l10n : await wordsForThisBusiness(ref, language, of: space.workspaceId);
     if (l10n == null || !context.mounted) return;
-    stopUnlessShown(ref, workspaceId); // the reader's words are not waited for
+    stopUnlessShown(ref, space.workspaceId); // the reader's words are not waited for
+    final last = space.last;
     final data = customerStatementReportData(
       one,
       StatementLetter(
         customerName: customer?.memberName ?? '',
         customerAddress: customer?.memberAddress ?? '',
         issued: now,
-        issuedBy: space == null ? '' : invoicePrintPeopleOf(ref, space).issuedBy,
-        letterhead: sellerLetterhead(ref.read(currentWorkspaceProvider).value, issued: space),
+        issuedBy: last == null ? '' : invoicePrintPeopleOf(ref, last).issuedBy,
+        letterhead: sellerLetterhead(ref.read(currentWorkspaceProvider).value, issued: last),
       ),
       asOf: statement.asOf,
       locale: language.isEmpty ? l10n.localeName : language,

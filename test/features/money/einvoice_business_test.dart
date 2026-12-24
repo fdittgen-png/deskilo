@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// An e-invoice belongs to the business that issued it. While another one is
-// shown, its tax reference, its platform and its account answer: nothing may
-// be exported or sent then, whenever the change came.
+// Invariant: an e-invoice is exported or sent only while the business that
+// issued it is shown. While another one is, that one's tax reference, platform
+// and account answer, so nothing leaves, whenever the change came.
 import 'package:deskilo/core/share/file_sharer.dart';
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:deskilo/features/money/presentation/invoice_actions.dart' show exportEInvoice, sendEInvoice;
@@ -15,10 +15,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/real_async.dart';
 import '../../helpers/test_workspace_context.dart';
 
-/// What came out of the action: the names of the files, and what was posted.
-typedef _Out = ({List<String> files, DemoMoney money});
+/// What came out: the names of the files, what was posted, and how many actions have come to their end.
+typedef _Out = ({List<String> files, DemoMoney money, ValueNotifier<int> ended});
 
 /// A page of the business [shown], with a button that exports an invoice ws-1 has issued.
 Future<_Out> _page(WidgetTester tester, {required String shown}) async {
@@ -31,6 +32,8 @@ Future<_Out> _page(WidgetTester tester, {required String shown}) async {
   spaces.workspaces[0] = spaces.workspaces[0].copyWith(legalId: 'HRB 12345 B', city: 'Berlin', postalCode: '10115');
   spaces.workspaces.add(spaces.workspaces.first.copyWith(id: 'ws-2', name: 'Another house'));
   final files = <String>[];
+  final ended = ValueNotifier(0);
+  addTearDown(ended.dispose);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -60,7 +63,12 @@ Future<_Out> _page(WidgetTester tester, {required String shown}) async {
                 children: [
                   FilledButton(
                     key: const ValueKey('go'),
-                    onPressed: () => exportEInvoice(context, ref, money.invoices.single, countryCode: 'DE'),
+                    onPressed: () => exportEInvoice(
+                      context,
+                      ref,
+                      money.invoices.single,
+                      countryCode: 'DE',
+                    ).whenComplete(() => ended.value++),
                     child: Text(business?.id ?? ''),
                   ),
                   FilledButton(
@@ -69,11 +77,13 @@ Future<_Out> _page(WidgetTester tester, {required String shown}) async {
                       context,
                       ref,
                       money.invoices.single,
-                      seller: const InvoiceParty(name: 'House', country: 'FR', vatId: 'FR32123456789'),
-                      buyer: const InvoiceParty(name: 'Customer', country: 'FR'),
-                      iban: '',
-                      provider: EInvoiceProvider.frPa.wire,
-                    ),
+                      const (
+                        seller: InvoiceParty(name: 'House', country: 'FR', vatId: 'FR32123456789'),
+                        buyer: InvoiceParty(name: 'Customer', country: 'FR'),
+                        iban: '',
+                      ),
+                      leg: (environment: 'prod', destination: 'government', provider: EInvoiceProvider.frPa.wire),
+                    ).whenComplete(() => ended.value++),
                     child: const Text('send'),
                   ),
                 ],
@@ -86,7 +96,7 @@ Future<_Out> _page(WidgetTester tester, {required String shown}) async {
   );
   await tester.pumpAndSettle();
   await _show(tester, shown);
-  return (files: files, money: money);
+  return (files: files, money: money, ended: ended);
 }
 
 /// The person changes to the business [id].
@@ -106,12 +116,12 @@ const _network = ValueKey('send-xml');
 void main() {
   testWidgets('an XML goes to the network only while its business is shown', (tester) async {
     final out = await _page(tester, shown: 'ws-2');
-    await _leaveBy(tester, _network);
+    await _leaveBy(tester, out, _network);
     expect(out.money.sentEInvoices, isEmpty);
     expect(find.byType(SnackBar), findsNothing);
 
     await _show(tester, 'ws-1');
-    await _leaveBy(tester, _network);
+    await _leaveBy(tester, out, _network);
     expect(out.money.sentEInvoices, hasLength(1));
   });
 
@@ -122,7 +132,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('go')));
       await tester.pumpAndSettle();
       // a sheet that opens all the same is answered, to see what comes of it
-      if (find.byKey(way).evaluate().isNotEmpty) await _leaveBy(tester, way);
+      if (find.byKey(way).evaluate().isNotEmpty) await _leaveBy(tester, out, way);
 
       expect(out.files, isEmpty);
       expect(out.money.sentEInvoices, isEmpty);
@@ -135,7 +145,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('go')));
       await tester.pumpAndSettle();
       await _show(tester, 'ws-2');
-      await _leaveBy(tester, way);
+      await _leaveBy(tester, out, way);
 
       expect(out.files, isEmpty);
       expect(out.money.sentEInvoices, isEmpty);
@@ -148,7 +158,7 @@ void main() {
     for (final way in _ways) {
       await tester.tap(find.byKey(const ValueKey('go')));
       await tester.pumpAndSettle();
-      await _leaveBy(tester, way);
+      await _leaveBy(tester, out, way);
     }
 
     expect(out.files, hasLength(1));
@@ -156,15 +166,11 @@ void main() {
   });
 }
 
-/// Taps [way] and gives what it starts the real time a PDF needs.
-Future<void> _leaveBy(WidgetTester tester, ValueKey<String> way) async {
-  await tester.runAsync(() async {
-    await tester.ensureVisible(find.byKey(way));
-    await tester.tap(find.byKey(way));
-    for (var i = 0; i < 20; i++) {
-      await tester.pump();
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-    }
-  });
+/// Taps [way] and waits until the action it belongs to has come to its end.
+Future<void> _leaveBy(WidgetTester tester, _Out out, ValueKey<String> way) async {
+  final before = out.ended.value;
+  await tester.ensureVisible(find.byKey(way));
+  await tester.tap(find.byKey(way));
+  await untilRealAndPumped(tester, () => out.ended.value > before, what: 'the action of ${way.value}');
   await tester.pumpAndSettle();
 }

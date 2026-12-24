@@ -206,7 +206,7 @@ Future<void> quickViewInvoice(
     if (annexes == null || !context.mounted) return;
     // #3850 — the document's own language and conventions, as it prints.
     final locale = invoiceDocumentLocale(ref, invoice);
-    final words = await wordsForThisBusiness(context, ref, locale.language, of: invoice.workspaceId);
+    final words = await wordsForThisBusiness(ref, locale.language, of: invoice.workspaceId);
     if (words == null || !context.mounted) return;
     final said = documentStringsIn(words, locale);
     final template = invoicePdfTemplateFor(ref).forLocale(locale.language);

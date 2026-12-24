@@ -48,6 +48,12 @@ void main() {
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
   }
 
+  /// The app with what it shows once nothing moves any more.
+  Future<void> settled(WidgetTester tester, Widget app) async {
+    await tester.pumpWidget(app);
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('a French start waits for French and shows no English meanwhile', (tester) async {
     french(tester);
     final fetch = Completer<void>();
@@ -69,8 +75,7 @@ void main() {
     forgetFetchedLanguages(beforeFetch: (_) async {
       if (broken) throw StateError('no network');
     });
-    await tester.pumpWidget(_app());
-    await tester.pumpAndSettle();
+    await settled(tester, _app());
     expect(word('en'), findsOneWidget);
     expect(find.text(words['en']!.languageNotFetched('French')), findsOneWidget);
 
@@ -106,8 +111,7 @@ void main() {
     forgetFetchedLanguages(beforeFetch: (language) async {
       if (language == 'it') await fetch.future;
     });
-    await tester.pumpWidget(_app(chosen: const Locale('de')));
-    await tester.pumpAndSettle();
+    await settled(tester, _app(chosen: const Locale('de')));
     expect(word('de'), findsOneWidget);
 
     await tester.pumpWidget(_app(chosen: const Locale('it')));
@@ -122,8 +126,7 @@ void main() {
   testWidgets('what is made for the reader asks for the missing language, not for English', (tester) async {
     french(tester);
     forgetFetchedLanguages(beforeFetch: (_) async => throw StateError('no network'));
-    await tester.pumpWidget(_app());
-    await tester.pumpAndSettle();
+    await settled(tester, _app());
     final page = tester.element(word('en'));
     // The fetch is a real wait, which the test's fake clock never ends.
     await tester.runAsync(() => expectLater(readerWords(page), throwsStateError));

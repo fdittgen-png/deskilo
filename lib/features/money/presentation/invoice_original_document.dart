@@ -240,8 +240,8 @@ class InvoiceDocumentFlow {
           );
         }
       }
-    } on ActionStopped catch (e) {
-      TraceLogger.instance.log(TraceLevel.info, 'money', 'keeping the originals: $e');
+    } on ActionStopped catch (e, st) {
+      TraceLogger.instance.log(TraceLevel.info, 'money', 'keeping the originals stopped', error: e, stackTrace: st);
     } on Object catch (e, st) {
       TraceLogger.instance.warn(
         'money',
@@ -300,9 +300,7 @@ class InvoiceDocumentFlow {
     if (!context.mounted) return;
     final invoice = await SentInvoice(context, ref).of(shown);
     if (invoice == null || !context.mounted) return;
-    final words = await wordsForThisBusiness(
-      context,
-      ref,
+    final words = await wordsForThisBusiness(ref,
       invoiceDocumentLocale(ref, invoice).language,
       of: invoice.workspaceId,
     );

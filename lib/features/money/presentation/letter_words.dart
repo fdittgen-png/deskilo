@@ -24,14 +24,13 @@ Future<AppLocalizations> l10nForLanguage(String language) =>
 /// the document's record belongs to; without a record that says so it is the
 /// one shown when the wait begins.
 Future<AppLocalizations?> wordsForThisBusiness(
-  BuildContext context,
   WidgetRef ref,
   String language, {
   String? of,
 }) async {
   final business = of ?? ref.read(currentWorkspaceProvider).value?.id;
   final words = await l10nForLanguage(language);
-  if (!context.mounted) return null;
+  if (!ref.context.mounted) return null;
   return business == null || showsBusiness(ref, business) ? words : null;
 }
 

@@ -19,6 +19,7 @@ import '../browser/page_reload.dart';
 import '../l10n/app_language.dart';
 import '../l10n/context_l10n.dart';
 import '../locale/locale_controller.dart';
+import '../trace/trace_logger.dart';
 import 'demo_persona.dart';
 import 'demo_runtime.dart' deferred as runtime;
 
@@ -71,7 +72,14 @@ Future<void> startDemoSession(WidgetRef ref, DemoPersona? persona) async {
 Future<void> _loadForDemo(WidgetRef ref) async {
   final chosen = ref.read(localeControllerProvider.future)..ignore();
   await ref.read(demoLibraryLoaderProvider)();
-  await fetchFirstLanguage(await chosen.catchError((Object _) => null));
+  Locale? language;
+  try {
+    language = await chosen;
+  } on Object catch (e, st) {
+    // an unread choice is no reason to refuse the Demo: the device's language stands in
+    TraceLogger.instance.warn('demo', 'the chosen language was not read', error: e, stackTrace: st);
+  }
+  await fetchFirstLanguage(language);
 }
 
 /// The Demo environment around [child], once its library is fetched.

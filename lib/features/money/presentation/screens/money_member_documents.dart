@@ -64,7 +64,7 @@ class MoneyMemberDocuments {
         memberLocale:
             _ref.read(myMemberProvider).value?.preferredLocaleOverride ??
             _ref.read(myProfileProvider).value?.preferredLocale ?? '');
-    final docL10n = await wordsForThisBusiness(_context, _ref, language, of: me.workspaceId);
+    final docL10n = await wordsForThisBusiness(_ref, language, of: me.workspaceId);
     if (docL10n == null || !_context.mounted) return;
     final document = ReportDocument.fromId(docId);
     if (document == ReportDocument.usage) {
