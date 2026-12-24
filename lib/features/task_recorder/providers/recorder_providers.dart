@@ -75,10 +75,10 @@ GuideStore? guideStore(Ref ref) {
 
 /// The guides of the library, newest first.
 @riverpod
-Future<List<StoredGuide>> myGuides(Ref ref) async {
+Future<GuideLibrary> myGuides(Ref ref) async {
   final store = ref.watch(guideStoreProvider);
-  if (store == null) return const <StoredGuide>[];
-  return store.list();
+  if (store == null) return const GuideLibrary();
+  return store.library();
 }
 
 /// The scope a new recording would belong to; null when signed out.
@@ -149,7 +149,7 @@ final expiredRecordingsGoneProvider = FutureProvider<int>((ref) async {
     TraceLogger.instance.warn(
       'recorder',
       'expired recordings stay for now (${e.runtimeType})',
-      stackTrace: st,
+      error: e, stackTrace: st,
     );
     return 0;
   }

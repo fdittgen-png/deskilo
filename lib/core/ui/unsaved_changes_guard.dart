@@ -22,12 +22,17 @@ class UnsavedChangesGuard extends StatefulWidget {
     required this.isDirty,
     required this.child,
     this.refreshOn,
+    this.onDiscard,
     super.key,
   });
 
   /// Whether the screen holds edits that were not saved.
   final bool Function() isDirty;
   final Listenable? refreshOn;
+
+  /// Called once the person chose to drop the edits, for a screen that
+  /// remembers them somewhere else as well.
+  final VoidCallback? onDiscard;
   final Widget child;
 
   /// #4795 -- whether [context] is inside a guard. A task inside one (a long
@@ -53,7 +58,15 @@ abstract final class LeaveGuards {
     if (asking != null) return asking;
     final context = _dirty.firstOrNull?.context ?? typedIn;
     if (context == null) return SynchronousFuture(true);
-    return _asking = confirmDiscardChanges(context).whenComplete(() => _asking = null);
+    final dirty = _dirty.toList();
+    return _asking = confirmDiscardChanges(context).then((leave) {
+      if (leave) {
+        for (final guard in dirty) {
+          if (guard.mounted) guard.widget.onDiscard?.call();
+        }
+      }
+      return leave;
+    }).whenComplete(() => _asking = null);
   }
 
   /// The guards on screen that hold unsaved work.
@@ -134,6 +147,7 @@ class _UnsavedChangesGuardState extends State<UnsavedChangesGuard> {
       final navigator = Navigator.of(context);
       if (await confirmDiscardChanges(context) && navigator.mounted) {
         _released = true;
+        widget.onDiscard?.call();
         navigator.pop(result);
       }
     },

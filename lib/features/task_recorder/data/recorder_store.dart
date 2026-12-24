@@ -192,7 +192,7 @@ class RecorderStore implements RecordingSink {
         TraceLogger.instance.warn(
           'recorder',
           'parts of deleted recordings stay for now (${e.runtimeType})',
-          stackTrace: st,
+          error: e, stackTrace: st,
         );
       }
     }
@@ -212,7 +212,7 @@ class RecorderStore implements RecordingSink {
         TraceLogger.instance.warn(
           'recorder',
           'an expired recording was not deleted (${e.runtimeType})',
-          stackTrace: st,
+          error: e, stackTrace: st,
         );
       }
     }

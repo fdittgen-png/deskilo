@@ -115,17 +115,19 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
     _poll = Timer.periodic(const Duration(milliseconds: 500), (_) => _locate());
   }
 
-  Element? _element() {
-    final anchor = _anchor;
+  /// Whether the control of the step is on the page more than once.
+  bool _twice = false;
+
+  /// The control of the step, looked for on its own page only.
+  String? get _anchorHere {
     final router = widget.router;
     final page = ref.read(guideSessionProvider).run?.current?.destination;
-    if (router != null &&
-        page != null &&
-        !showsGuidePage(router.state, page)) {
-      return null;
-    }
-    return anchor == null ? null : UiCapture.findControl(anchor);
+    final elsewhere = router != null && page != null && !showsGuidePage(router.state, page);
+    return elsewhere ? null : _anchor;
   }
+
+  Element? _element() =>
+      switch (_anchorHere) { final anchor? => UiCapture.findControl(anchor), _ => null };
 
   void _locate() {
     if (!mounted) return;
@@ -145,8 +147,11 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
       _revealTimer = null;
     }
     final closed = _recordClosed(ref.read(guideSessionProvider).run?.current);
-    if (rect != _target || !_targetSearched || closed != _closed) {
+    final anchor = element == null ? _anchorHere : null;
+    final twice = anchor != null && UiCapture.seesSeveral(anchor);
+    if ((rect, closed, twice, true) != (_target, _closed, _twice, _targetSearched)) {
       setState(() {
+        _twice = twice;
         _closed = closed;
         _target = rect;
         _targetSearched = true;
@@ -413,6 +418,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
                       session: session,
                       run: run,
                       blocked: blocked,
+                      targetTwice: _twice,
                       targetMissing:
                           _anchor != null && _targetSearched && target == null,
                       recordClosed: _closed = _recordClosed(step),

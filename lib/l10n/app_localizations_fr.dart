@@ -21395,6 +21395,21 @@ class AppLocalizationsFr extends AppLocalizations {
       'choisissez une place sur le plan ou dans la liste';
 
   @override
+  String get guideAdviceAdd => 'Ajouter un conseil';
+
+  @override
+  String get guideAdviceDelete => 'Supprimer le conseil';
+
+  @override
+  String get guideAdviceDeleted => 'Conseil supprimé.';
+
+  @override
+  String get guideAdviceEdit => 'Modifier le conseil';
+
+  @override
+  String get guideAdviceTitle => 'En cas de refus';
+
+  @override
   String get guideBookingRefusedRecovery =>
       'La réservation a été refusée (place prise ou règle). Choisissez une autre place ou période, puis confirmez à nouveau.';
 
@@ -21404,6 +21419,63 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get guideBuiltinBookingIntro =>
       'Ce guide montre comment réserver une place : choisissez le jour et la période, une place, puis confirmez. Rien n\'est réservé avant votre confirmation.';
+
+  @override
+  String get guideDraftContinue => 'Continuer la modification';
+
+  @override
+  String guideDraftOpen(String name) {
+    return 'Pas encore enregistré : $name';
+  }
+
+  @override
+  String get guideEditAddNote => 'Ajouter une note en dessous';
+
+  @override
+  String get guideEditDelete => 'Supprimer l’étape';
+
+  @override
+  String get guideEditDeleted => 'Étape supprimée.';
+
+  @override
+  String guideEditFull(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max étapes',
+      one: '$max étape',
+    );
+    return 'Un guide contient au plus $_temp0. Supprimez-en d’abord une.';
+  }
+
+  @override
+  String get guideEditJoin => 'Réunir avec l’étape suivante';
+
+  @override
+  String get guideEditJoined => 'Étapes réunies.';
+
+  @override
+  String get guideEditMoveDown => 'Descendre';
+
+  @override
+  String get guideEditMoveUp => 'Monter';
+
+  @override
+  String get guideEditMoved => 'Étape déplacée.';
+
+  @override
+  String get guideEditNoteAdded => 'Note ajoutée.';
+
+  @override
+  String guideEditTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max caractères',
+      one: '$max caractère',
+    );
+    return 'Ensemble, les textes dépassent $_temp0. Raccourcissez d’abord l’une des étapes.';
+  }
 
   @override
   String get guideHostBack => 'Retour';
@@ -21604,11 +21676,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get guideHostTitle => 'Tâche guidée';
 
   @override
+  String get guideHostTwice =>
+      'Cet élément figure plusieurs fois sur la page. Choisissez celui que vous voulez.';
+
+  @override
   String get guideHostUncertain =>
       'La réponse n\'est pas arrivée. Vérifiez si l\'action a eu lieu avant de réessayer.';
 
   @override
   String get guideHostWaiting => 'En attente du résultat…';
+
+  @override
+  String get guidePageUnnamed => 'une autre page';
 
   @override
   String guideRecordKind(String kind) {
@@ -21642,6 +21721,24 @@ class AppLocalizationsFr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String guideSecondBody(String running) {
+    return '« $running » n’est pas terminé. Quel guide continue ?';
+  }
+
+  @override
+  String guideSecondKeep(String name) {
+    return 'Continuer « $name »';
+  }
+
+  @override
+  String guideSecondStart(String name) {
+    return 'Lancer « $name »';
+  }
+
+  @override
+  String get guideSecondTitle => 'Un autre guide est en cours';
 
   @override
   String get guideStart => 'Lancer le guide';
@@ -58735,6 +58832,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get taskWizardGuideName => 'Nom du guide';
 
   @override
+  String get taskWizardGuideNotDeleted => 'Le guide n’a pas pu être supprimé.';
+
+  @override
   String get taskWizardGuideNotSaved => 'Le guide n\'a pas pu être conservé.';
 
   @override
@@ -58770,6 +58870,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get taskWizardUnavailable =>
       'L\'enregistreur de tâches est désactivé dans cet espace : les guides peuvent être lus et modifiés ici, mais pas suivis.';
+
+  @override
+  String get taskWizardUnreadableGuide => 'Un guide illisible';
+
+  @override
+  String get taskWizardUnreadableGuideBody =>
+      'Une version plus récente de l’application pourra peut-être le lire. Une fois supprimé, il ne peut pas être récupéré.';
+
+  @override
+  String get taskWizardUnreadableGuideHint =>
+      'Il vient peut-être d’une version plus récente de l’application. Il reste jusqu’à ce que vous le supprimiez.';
 
   @override
   String taskWorkbenchAccepted(int megabytes) {
