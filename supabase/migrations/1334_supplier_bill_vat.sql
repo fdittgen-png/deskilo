@@ -902,6 +902,37 @@ end;
 $function$;
 revoke execute on function public.posting_account(uuid, text, text, date) from public, anon, authenticated;
 
+-- The kind of account a role takes is asked for with every line as well. The answer is the same.
+-- restates 1298
+create or replace function public.book_role_account_type(p_role text)
+returns text language plpgsql immutable set search_path to 'public' as $function$
+begin
+  if p_role !~ '^[a-z_]+(:[A-Za-z0-9_.-]{1,40})?$' then return null; end if;
+  return case split_part(p_role, ':', 1)
+      when 'customers' then 'asset'
+      when 'bank' then 'asset'
+      when 'vat_input' then 'asset'
+      when 'clearing' then 'asset'
+      when 'fixed_assets' then 'asset'
+      when 'stock' then 'asset'
+      when 'prepayments' then 'asset'
+      when 'deposits' then 'asset'
+      when 'suppliers' then 'liability'
+      when 'vat_output' then 'liability'
+      when 'vat_pending' then 'liability'
+      when 'revenue' then 'income'
+      when 'revenue_goods' then 'income'
+      when 'expenses' then 'expense'
+      when 'purchases_goods' then 'expense'
+      when 'write_off' then 'expense'
+      when 'cash_discount' then 'expense'
+      when 'fees' then 'expense'
+    end;
+end;
+$function$;
+revoke execute on function public.book_role_account_type(text) from public, anon;
+grant execute on function public.book_role_account_type(text) to authenticated;
+
 -- The check of a period reads the books of the period in one go.
 -- restates 1307
 CREATE OR REPLACE FUNCTION public.period_check_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_tz text, p_utc_days datemultirange)
