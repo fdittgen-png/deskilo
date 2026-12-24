@@ -89,14 +89,31 @@ String layoutRefusalText(LayoutException e) =>
     '${e.error.name}: ${e.detail}${e.cause == null ? '' : '\n\n${e.cause}'}';
 
 /// Traces that [design] ("report layout for INV-2026-0047") was refused by
-/// [e], with the place in the design, and what is done [instead].
+/// [e], with the place in the design, and what is done [instead]. The words of
+/// the refusal and its cause stay out: a design is read filled, so they may
+/// quote what a real document says.
 void traceRefusedDesign(String design, LayoutException e, StackTrace st, {required String instead}) =>
     TraceLogger.instance.warn(
       'money',
-      '$design failed at ${e.detail} (${e.error.name}) — $instead instead',
-      error: e.cause ?? e,
+      '$design failed at ${_placeWithoutValues(e)} (${e.error.name}) — $instead instead',
       stackTrace: e.stackTrace ?? st,
     );
+
+/// The place of [e] as far as it is the design's own: elements, the name of an
+/// attribute, a placeholder. What a person reads names the value there too.
+String _placeWithoutValues(LayoutException e) => switch (e.error) {
+      // the value of the attribute follows its name
+      LayoutError.badAttribute || LayoutError.badUnit => e.place.split('="').first,
+      // the text follows the element it stands in
+      LayoutError.looseText => e.place.split(': ').first,
+      // the place is the value itself, or a line of the filled layout
+      LayoutError.unsupportedVersion || LayoutError.malformed => 'report-layout',
+      LayoutError.notALayout ||
+      LayoutError.unknownElement ||
+      LayoutError.liquid ||
+      LayoutError.tooTall ||
+      LayoutError.doubledZone => e.place,
+    };
 
 /// The file that [print] makes of [report], a letter on bands. Own bands that
 /// the page has no room for are traced under the [kind] of the letter and

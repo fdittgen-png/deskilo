@@ -109,8 +109,11 @@ Future<UnprintableDesign?> _tryLayout(DesignTrial trial, Map<String, Object?> da
 
 /// Fills the bands of [trial] with [data] and prints them.
 Future<UnprintableDesign?> _tryBands(DesignTrial trial, Map<String, Object?> data, _Fonts fonts) async {
+  // Asked before the bands are filled for printing, which traces the engine's own words when it fails.
+  final broken = _brokenBand(trial, {...InvoicePdfTemplate.placeholderDefaults, ...data});
+  if (broken != null) return broken;
   final report = renderReportBands(bands: trial.bands, data: data);
-  if (report == null) return _brokenBand(trial, {...InvoicePdfTemplate.placeholderDefaults, ...data});
+  if (report == null) return UnprintableDesign(kind: trial.kind, lang: trial.lang);
   final paper = trial.paper;
   final numbered = report.numberedFor(trial.kind.id);
   return _printed(
@@ -134,13 +137,14 @@ Future<UnprintableDesign?> _printed(DesignTrial trial, Future<Object?> Function(
     traceRefusedDesign('the trial of ${trial.kind.id}', e, st, instead: 'saying why');
     return UnprintableDesign(kind: trial.kind, lang: trial.lang, refusal: e);
   } on Object catch (e, st) {
-    TraceLogger.instance.warn('money', 'the trial of ${trial.kind.id} could not be printed', error: e, stackTrace: st);
+    // The type alone: the text of an error may quote what the document says.
+    TraceLogger.instance.warn('money', 'the trial of ${trial.kind.id} could not be printed (${e.runtimeType})', stackTrace: st);
     return UnprintableDesign(kind: trial.kind, lang: trial.lang);
   }
 }
 
-/// Which band of [trial] cannot be filled with [data], and the placeholder in it that is at fault.
-UnprintableDesign _brokenBand(DesignTrial trial, Map<String, Object?> data) {
+/// Which band of [trial] cannot be filled with [data], and the placeholder in it that is at fault. Null when all can.
+UnprintableDesign? _brokenBand(DesignTrial trial, Map<String, Object?> data) {
   final bands = trial.bands;
   for (final (band, source) in [
     (DesignBand.header, bands.header),
@@ -152,7 +156,7 @@ UnprintableDesign _brokenBand(DesignTrial trial, Map<String, Object?> data) {
       return UnprintableDesign(kind: trial.kind, lang: trial.lang, band: band, refusal: refusal);
     }
   }
-  return UnprintableDesign(kind: trial.kind, lang: trial.lang);
+  return null;
 }
 
 /// Why the text [source] of a band cannot be filled with [data], with the placeholder at fault as the place. Null when
@@ -165,7 +169,7 @@ LayoutException? _fillRefusalOf(String source, Map<String, Object?> data) {
     traceRefusedDesign('the trial of a band', e, st, instead: 'saying why');
     return e;
   } on Object catch (e, st) {
-    TraceLogger.instance.warn('money', 'the trial of a band could not be filled', error: e, stackTrace: st);
+    TraceLogger.instance.warn('money', 'the trial of a band could not be filled (${e.runtimeType})', stackTrace: st);
     return LayoutException(LayoutError.liquid, '$e', place: brokenTagOf(source, data), cause: e, stackTrace: st);
   }
 }

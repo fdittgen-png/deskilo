@@ -3,6 +3,7 @@
 // A design is printed before it is stored: with a document, with the full sample and with no data. What the app ships
 // passes, and one that cannot print names its document, its language, the place and the cause.
 import 'package:deskilo/core/l10n/context_l10n.dart' show englishL10n;
+import 'package:deskilo/core/trace/trace_logger.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/presentation/design_trial.dart';
@@ -63,6 +64,37 @@ void main() {
     final refused = await tryDesigns([_trial(invoice, layout: layout)]);
     expect(refused!.refusal!.place, contains('nosuch'));
     expect(refused.sentence(englishL10n), contains('nosuch'));
+  });
+
+  test('the trace names the design and the place, never what the document says', () async {
+    const name = 'Alice Martin';
+    const line = r'{{ member | divided_by: 0 }}';
+    for (final (bands, layout, place) in [
+      (ReportBands.empty, '<report-layout><body><text w="{{ member }}">Mine</text></body></report-layout>', '@w'),
+      (ReportBands.empty, '<report-layout><body>{{ member }}</body></report-layout>', 'body'),
+      (const ReportBands(header: line), '', 'member'),
+    ]) {
+      final before = TraceLogger.instance.entries.toSet();
+      final refused = await tryDesigns([
+        (
+          kind: invoice,
+          lang: 'en',
+          bands: bands,
+          layout: layout,
+          paper: null,
+          data: [withOwnerTexts(const {'member': name}, const {})],
+        ),
+      ]);
+      expect(refused, isNotNull);
+      final traced = TraceLogger.instance.entries.where((entry) => !before.contains(entry)).toList();
+      expect(traced, isNotEmpty);
+      for (final entry in traced) {
+        expect('${entry.message} ${entry.error}', isNot(contains('Alice')));
+      }
+      if (layout.isEmpty) continue;
+      expect(traced.map((entry) => entry.message), contains(allOf(contains('invoice'), contains(place))));
+      expect(refused!.sentence(englishL10n), contains(name), reason: 'the person at the screen reads it');
+    }
   });
 
   test('ten changed designs are tried in under a second', () async {
