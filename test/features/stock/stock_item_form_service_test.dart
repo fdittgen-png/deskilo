@@ -74,8 +74,9 @@ Future<({DemoMoney money, _Config config})> _open(WidgetTester tester, {ServiceI
     Consumer(
       builder: (context, ref, _) {
         // the pages of the app keep both read
-        ref.watch(currentWorkspaceProvider);
-        ref.watch(allServicesProvider);
+        ref
+          ..watch(currentWorkspaceProvider)
+          ..watch(allServicesProvider);
         return Scaffold(
           body: TextButton(
             key: const ValueKey('open'),
