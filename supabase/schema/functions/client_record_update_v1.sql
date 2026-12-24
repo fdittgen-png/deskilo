@@ -34,11 +34,13 @@ begin
   if p_changes is null or jsonb_typeof(p_changes) <> 'object' then
     raise exception 'the changes are an object' using errcode = 'DKO01', detail = 'changes';
   end if;
-  if v_r.state = 'active' then
+  if v_r.state = 'active' and v_r.erase_asked_at is null then
     -- an administrator without the right to write passed the door for an archived record only
     perform public.command_actor(p_workspace_id, 'writeClientRecords', 'clientRecords',
                                  'this page is closed to you', 'this page is closed to you');
-  elsif not (v_policy_only and public.has_permission(p_workspace_id, 'administerClientRecords')) then
+  -- a record a hold keeps after its client's membership was erased goes by the erasure and by no policy. The erasure
+  -- locks the record for update, so whoever waited for it above reads the mark: the client's row needs no lock here
+  elsif v_r.erase_asked_at is not null or not (v_policy_only and public.has_permission(p_workspace_id, 'administerClientRecords')) then
     raise exception 'an archived record is no longer changed' using errcode = 'DKO01', detail = 'record_archived';
   end if;
   if v_r.revision <> coalesce(p_expected_revision, -1) then

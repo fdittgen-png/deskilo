@@ -4,7 +4,7 @@
 -- (one new table; one new column; three columns of client_records may be empty, in the rows an anonymising leaves, and one
 --  more word its state may be; two new functions a person calls and four the server keeps to itself; the rules and the
 --  erasure of a membership restated, five functions patched. An app of the last release reads and writes the client
---  records as before, but nothing of an archived one, and no new one for somebody who has left)
+--  records as before, but nothing of an archived one, and no new one for somebody who has erased their membership)
 --
 -- The business disposes of the client records it no longer keeps, after seeing what will go. A person does it; nothing
 -- starts by a clock.
@@ -29,11 +29,11 @@
 --       erase      the record, its notes and its released holds are gone.
 --       archive    the record is kept whole; no function changes it any more but in its policy.
 --   * client_record_disposals keeps each act without content: the record's id, the client, the action, the policy with its
---     version, who, when and by which request. The consents and the list of who read stay as they are.
+--     version, who, when and by which request; and, without a record, that a client's membership was erased. The consents and the list of who read stay as they are.
 --   * Erasing a membership erases the client's records, whatever their policy says; a held one stays, marked, and is due
---     from the day its hold is released. The preview of the erasure says one fixed sentence to everyone.
+--     from the day its hold is released; until then nobody adds to it or changes it, not even its policy. The preview of the erasure says one fixed sentence to everyone.
 --   * A note, a hold and a disposal of one record wait for each other, and so do a hold on the whole business and a run,
---     and a record created and the erasure of its client's membership: nobody writes a record of who has left.
+--     and a record created and the erasure of its client's membership: nobody writes a record of who has erased it.
 -- Refusals: DKN01 the page is closed; DKO01 the day (day), the list (records), an archived record (record_archived);
 -- DKG07, DKG31 a request id used for something else or by someone else.
 
@@ -80,7 +80,8 @@ alter table public.client_records add column erase_asked_at timestamptz;
 create table public.client_record_disposals (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces (id) on delete cascade,
-  record_id uuid not null,
+  -- null: the membership itself was erased, whatever records there were; kept of every erasure
+  record_id uuid,
   member_id uuid not null,
   action text not null check (action in ('anonymise', 'erase', 'archive')),
   cause text not null check (cause in ('policy', 'membership_erasure')),
@@ -90,7 +91,8 @@ create table public.client_record_disposals (
   disposed_at timestamptz not null default now(),
   -- null: the client erased their membership themselves, which is no request of the business
   request_id uuid,
-  foreign key (workspace_id, member_id) references public.members (workspace_id, id) on delete cascade
+  foreign key (workspace_id, member_id) references public.members (workspace_id, id) on delete cascade,
+  constraint client_record_disposals_record check (record_id is not null or cause = 'membership_erasure')
 );
 select public.ensure_system_columns('client_record_disposals');
 create index client_record_disposals_member on public.client_record_disposals (workspace_id, member_id);
@@ -114,7 +116,7 @@ insert into public.personal_export_tables (export_key, table_name, person_column
 -- A revision, a consent, a read, an export and an act are never changed; a record keeps its customer, author, category and
 -- creation, an archived one everything but the policy it is kept under, and the row of an anonymised one everything; an
 -- assignment is only ended, and a hold only released, once. Nothing is deleted but with its business or its customer's
--- row. The one exception is a disposal: it names the record it is about in the setting deskilo.record_disposal, and only
+-- row, and of a record whose client's membership is erased nothing changes any more. The one exception is a disposal: it names the record it is about in the setting deskilo.record_disposal, and only
 -- that record, its notes and its holds may be deleted, or the record marked to go.
 -- restates 1197
 create or replace function public.client_record_rules()
@@ -137,7 +139,7 @@ begin
     if (new.workspace_id, new.member_id, new.author_member_id, new.category, new.created_at)
          is not distinct from (old.workspace_id, old.member_id, old.author_member_id, old.category, old.created_at)
        and 'anonymised' not in (old.state, new.state)
-       and (new.erase_asked_at is not distinct from old.erase_asked_at or v_disposal)
+       and ((new.erase_asked_at is null and old.erase_asked_at is null) or v_disposal)
        and (old.state = 'active' or v_disposal
             or (to_jsonb(new) - 'retention_policy_id' - 'retention_policy_version' - 'revision' - v_kept)
                is not distinct from (to_jsonb(old) - 'retention_policy_id' - 'retention_policy_version' - 'revision' - v_kept)) then
@@ -404,6 +406,9 @@ begin
       perform public.client_record_dispose(v_r, 'erase', 'membership_erasure', p_member);
     end if;
   end loop;
+  -- the erasure itself, by which a new record for this client is refused: their status alone also says that somebody left
+  insert into public.client_record_disposals (workspace_id, member_id, action, cause, disposed_by_member_id)
+  values (p_workspace_id, p_member, 'erase', 'membership_erasure', p_member);
 end;
 $fn$;
 revoke execute on function public.client_records_erase(uuid, uuid) from public, anon, authenticated;
@@ -488,9 +493,12 @@ begin
   -- a new record: the client's row is locked against the erasure of their membership, and read as the erasure left it
   v := pg_temp.anchor_replace(pg_get_functiondef('public.client_record_create_v1(uuid, uuid, uuid, text, text, uuid)'::regprocedure),
     $a$  if public.client_record_access(p_workspace_id, p_member_id, p_category, null) is null then$a$,
-    $b$  perform 1 from public.members c
-    where c.workspace_id = p_workspace_id and c.id = p_member_id and c.status <> 'exited' for share;
-  if not found or public.client_record_access(p_workspace_id, p_member_id, p_category, null) is null then$b$);
+    $b$  perform 1 from public.members c where c.workspace_id = p_workspace_id and c.id = p_member_id for share;
+  -- in a statement after the lock, which sees the erasure it waited for; who left without erasing is no such client
+  if exists (select 1 from public.members c join public.client_record_disposals d on d.workspace_id = c.workspace_id and d.member_id = c.id
+              where c.workspace_id = p_workspace_id and c.id = p_member_id and c.status = 'exited'
+                and d.record_id is null and d.cause = 'membership_erasure')
+     or public.client_record_access(p_workspace_id, p_member_id, p_category, null) is null then$b$);
   if v is null then raise exception 'client_record_create_v1 is not as expected' using errcode = 'P0001'; end if;
   execute v;
 
@@ -498,11 +506,13 @@ begin
   -- takes the record over to its version of now
   v := pg_temp.anchor_replace(pg_get_functiondef('public.client_record_update_v1(uuid, uuid, uuid, integer, jsonb)'::regprocedure),
     $a$  if v_r.revision <> coalesce(p_expected_revision, -1) then$a$,
-    $b$  if v_r.state = 'active' then
+    $b$  if v_r.state = 'active' and v_r.erase_asked_at is null then
     -- an administrator without the right to write passed the door for an archived record only
     perform public.command_actor(p_workspace_id, 'writeClientRecords', 'clientRecords',
                                  'this page is closed to you', 'this page is closed to you');
-  elsif not (v_policy_only and public.has_permission(p_workspace_id, 'administerClientRecords')) then
+  -- a record a hold keeps after its client's membership was erased goes by the erasure and by no policy. The erasure
+  -- locks the record for update, so whoever waited for it above reads the mark: the client's row needs no lock here
+  elsif v_r.erase_asked_at is not null or not (v_policy_only and public.has_permission(p_workspace_id, 'administerClientRecords')) then
     raise exception 'an archived record is no longer changed' using errcode = 'DKO01', detail = 'record_archived';
   end if;
   if v_r.revision <> coalesce(p_expected_revision, -1) then$b$);
@@ -525,6 +535,9 @@ begin
   v := pg_temp.anchor_replace(pg_get_functiondef('public.client_record_note_write_v1(uuid, uuid, uuid, uuid, integer, text, text)'::regprocedure),
     $a$  select * into v_r from public.client_records r where r.id = p_record_id and r.workspace_id = p_workspace_id;$a$,
     $b$  select * into v_r from public.client_records r where r.id = p_record_id and r.workspace_id = p_workspace_id for key share;$b$);
+  v := pg_temp.anchor_replace(v, $a$  if v_r.state <> 'active' then$a$,
+    $b$  -- nor one that a hold keeps after its client's membership was erased: the lock above waited for the erasure
+  if v_r.state <> 'active' or v_r.erase_asked_at is not null then$b$);
   if v is null then raise exception 'client_record_note_write_v1 is not as expected' using errcode = 'P0001'; end if;
   execute v;
 

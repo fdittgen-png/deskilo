@@ -586,6 +586,7 @@ constraint client_record_consents.system_company_present CHECK ((company_id IS N
 constraint client_record_disposals.client_record_disposals_action_check CHECK ((action = ANY (ARRAY['anonymise'::text, 'erase'::text, 'archive'::text])))
 constraint client_record_disposals.client_record_disposals_cause_check CHECK ((cause = ANY (ARRAY['policy'::text, 'membership_erasure'::text])))
 constraint client_record_disposals.client_record_disposals_pkey PRIMARY KEY (id)
+constraint client_record_disposals.client_record_disposals_record CHECK (((record_id IS NOT NULL) OR (cause = 'membership_erasure'::text)))
 constraint client_record_disposals.client_record_disposals_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint client_record_disposals.client_record_disposals_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
 constraint client_record_disposals.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -5035,7 +5036,7 @@ routine public.client_record_access(p_workspace_id uuid, p_member_id uuid, p_cat
 routine public.client_record_anonymised_stamp() -> trigger | function | invoker | volatile | exec:service_role | body:bac3c69117f2
 routine public.client_record_assign_v1(p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_assignee_member_id uuid, p_ended boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d8fd485639e3
 routine public.client_record_closed() -> void | function | invoker | immutable | exec:service_role | body:7970c2a7dbb5
-routine public.client_record_create_v1(p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_purpose text, p_category text, p_retention_policy_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e8dda98b05e8
+routine public.client_record_create_v1(p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_purpose text, p_category text, p_retention_policy_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1f6a26139c3e
 routine public.client_record_customer(p_workspace_id uuid, p_member_id uuid) -> TABLE(id uuid, workspace_id uuid) | function | definer | stable | exec:service_role | body:22e8879992df
 routine public.client_record_disposal_judge(p_workspace_id uuid, p_day date, p_record_id uuid) -> TABLE(record_id uuid, member_id uuid, category text, state text, created_at timestamp with time zone, revision integer, note_revisions integer, policy_id uuid, policy_name text, policy_version integer, policy_version_now integer, action text, cause text, due_on date, verdict text, held boolean) | function | definer | stable | exec:service_role | body:c184e370948d
 routine public.client_record_disposal_preview_v1(p_workspace_id uuid, p_day date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c57b079a364c
@@ -5045,14 +5046,14 @@ routine public.client_record_export_v1(p_workspace_id uuid, p_request_id uuid, p
 routine public.client_record_held(p_workspace_id uuid, p_record_id uuid) -> boolean | function | definer | stable | exec:service_role | body:7d0587b7acd3
 routine public.client_record_hold_place_v1(p_workspace_id uuid, p_request_id uuid, p_record_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6f8c25aa12e1
 routine public.client_record_hold_release_v1(p_workspace_id uuid, p_request_id uuid, p_hold_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b6a9435e1892
-routine public.client_record_note_write_v1(p_workspace_id uuid, p_request_id uuid, p_record_id uuid, p_note_id uuid, p_expected_revision integer, p_category text, p_body text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a56b5b4734a6
+routine public.client_record_note_write_v1(p_workspace_id uuid, p_request_id uuid, p_record_id uuid, p_note_id uuid, p_expected_revision integer, p_category text, p_body text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:06ce3218a609
 routine public.client_record_policy(p_workspace_id uuid, p_policy_id uuid, p_category text) -> retention_policies | function | definer | stable | exec:service_role | body:b76cec427e9c
 routine public.client_record_read_v1(p_workspace_id uuid, p_record_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f0466a5f0306
 routine public.client_record_reader(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:e5a2791eca79
 routine public.client_record_reads_v1(p_workspace_id uuid, p_member_id uuid, p_reader_member_id uuid, p_after jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2d3b439552a6
-routine public.client_record_rules() -> trigger | function | invoker | volatile | exec:service_role | body:4b64dbc1c762
-routine public.client_record_update_v1(p_workspace_id uuid, p_request_id uuid, p_record_id uuid, p_expected_revision integer, p_changes jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1560b6e6a062
-routine public.client_records_erase(p_workspace_id uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:0d725cfbd49d
+routine public.client_record_rules() -> trigger | function | invoker | volatile | exec:service_role | body:5fdc852e5ddd
+routine public.client_record_update_v1(p_workspace_id uuid, p_request_id uuid, p_record_id uuid, p_expected_revision integer, p_changes jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:dda7b64885dd
+routine public.client_records_erase(p_workspace_id uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:7cd39e07690f
 routine public.client_records_of_v1(p_workspace_id uuid, p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:56a109abca02
 routine public.close_book_period_v1(p_workspace_id uuid, p_from date, p_to date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bff981765f59
 routine public.close_customer_order_rest_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c808503b0fdc

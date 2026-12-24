@@ -7,7 +7,7 @@
 -- note, and a disposal touches no invoice. Erasing a membership takes the records along but the held ones, and deleting
 -- the business takes them all. Two sessions at once are scripts/client_record_disposal_race.sh. Rolled back.
 begin;
-select plan(130);
+select plan(143);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00041831' || lpad(n::text, 4, '0'))::uuid;
@@ -462,12 +462,35 @@ select is(pg_temp.run_as(5, format('select public.erase_my_membership(%L)::text'
 select is((select string_agg(pg_temp.n(id)::text, ',' order by id) from public.client_records where member_id = pg_temp.u(205)), '404,405',
           'her records are gone, whatever their policy says, but the two that are held');
 select is((select count(*)::int from public.client_record_note_revisions where member_id = pg_temp.u(205)), 2, 'the held ones keep their notes');
+-- what the owner and the record administrator are refused of a held record of an erased membership
+create temp table kept_as_is as select to_jsonb(r) - public.system_column_names() as r from public.client_records r where r.id in (pg_temp.u(404), pg_temp.u(405));
+select is(pg_temp.run_as(who, q), 'ERR DKO01 an archived record ' || said || ' record_archived', 'a record a hold keeps after the erasure takes no ' || what)
+  from (values
+    (1, format('select public.client_record_note_write_v1(%L, gen_random_uuid(), %L, %L, 0, %L, %L)::text', pg_temp.u(101), pg_temp.u(405), pg_temp.u(470), 'operational', 'x'), 'takes no note', 'new note'),
+    (1, format('select public.client_record_note_write_v1(%L, gen_random_uuid(), %L, %L, 1, %L, %L)::text', pg_temp.u(101), pg_temp.u(405), pg_temp.u(455), 'operational', 'x'), 'takes no note', 'correction of a note'),
+    (1, format('select public.client_record_update_v1(%L, gen_random_uuid(), %L, 2, %L)::text', pg_temp.u(101), pg_temp.u(405), '{"purpose": "x"}'), 'is no longer changed', 'changed purpose'),
+    (1, format('select public.client_record_update_v1(%L, gen_random_uuid(), %L, 2, %L)::text', pg_temp.u(101), pg_temp.u(405), pg_temp.policy(502)), 'is no longer changed', 'policy'),
+    (2, format('select public.client_record_update_v1(%L, gen_random_uuid(), %L, 2, %L)::text', pg_temp.u(101), pg_temp.u(405), pg_temp.policy(502)), 'is no longer changed', 'policy from the record administrator'),
+    (2, format('select public.client_record_update_v1(%L, gen_random_uuid(), %L, 3, %L)::text', pg_temp.u(101), pg_temp.u(404), pg_temp.policy(502)), 'is no longer changed', 'policy when it is archived too')) x(who, q, said, what);
+select is(pg_temp.direct(format('update public.client_records set %s where id = %L', c, pg_temp.u(r))), 'history_kept', 'nor a direct change: ' || what)
+  from (values (405, 'purpose = ''x''', 'the purpose'), (404, 'retention_policy_id = null, retention_policy_version = null', 'the policy of an archived one'),
+               (405, 'erase_asked_at = null', 'the mark taken away')) x(r, c, what);
+select is((select jsonb_agg(r order by r ->> 'id') from kept_as_is), (select jsonb_agg(to_jsonb(r) - public.system_column_names() order by r.id) from public.client_records r
+            where r.id in (pg_temp.u(404), pg_temp.u(405))), 'both are as the erasure left them');
 select is((select string_agg(distinct d.cause || ' ' || d.action || ' ' || pg_temp.n(d.disposed_by_member_id), ',') from public.client_record_disposals d
             where d.member_id = pg_temp.u(205) and d.request_id is null), 'membership_erasure erase 205', 'each act says that the membership was erased');
 select ok(exists (select 1 from public.client_records where id = pg_temp.u(411)), 'another client''s record stays');
+-- Sam, of whom there is no record, erases his membership; Fay leaves without erasing
+do $d$ begin
+  perform pg_temp.run_as(9, format('select public.erase_my_membership(%L)::text', pg_temp.u(101)));
+  update public.members set status = 'exited' where id = pg_temp.u(208);
+end $d$;
 select is(pg_temp.run_as(1, format('select public.client_record_create_v1(%L, gen_random_uuid(), %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(m), 'x', 'operational')) like 'ERR DKN01 this page is closed to you',
           gone, 'a new record ' || what)
-  from (values (205, true, 'for who has erased their membership is refused, like for nobody'), (206, false, 'for who is there is written')) x(m, gone, what);
+  from (values (205, true, 'for who has erased their membership is refused, like for nobody'), (209, true, 'is refused too where there never was one'),
+               (208, false, 'for who left without erasing is written, as before'), (206, false, 'for who is there is written')) x(m, gone, what);
+select is((select count(*) from public.client_record_disposals where member_id = pg_temp.u(209) and record_id is null and cause = 'membership_erasure'), 1::bigint,
+          'an erasure is kept as an act of its own, also without a record');
 select is(pg_temp.words(pg_temp.run_as(2, pg_temp.run_sql(950, pg_temp.list(404, 405))), 'left_out', 'reason'), '404 held, 405 held',
           'while the hold is in place no run takes them');
 do $d$ begin

@@ -22,5 +22,8 @@ begin
       perform public.client_record_dispose(v_r, 'erase', 'membership_erasure', p_member);
     end if;
   end loop;
+  -- the erasure itself, by which a new record for this client is refused: their status alone also says that somebody left
+  insert into public.client_record_disposals (workspace_id, member_id, action, cause, disposed_by_member_id)
+  values (p_workspace_id, p_member, 'erase', 'membership_erasure', p_member);
 end;
 $function$

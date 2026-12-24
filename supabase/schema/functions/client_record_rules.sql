@@ -23,7 +23,7 @@ begin
     if (new.workspace_id, new.member_id, new.author_member_id, new.category, new.created_at)
          is not distinct from (old.workspace_id, old.member_id, old.author_member_id, old.category, old.created_at)
        and 'anonymised' not in (old.state, new.state)
-       and (new.erase_asked_at is not distinct from old.erase_asked_at or v_disposal)
+       and ((new.erase_asked_at is null and old.erase_asked_at is null) or v_disposal)
        and (old.state = 'active' or v_disposal
             or (to_jsonb(new) - 'retention_policy_id' - 'retention_policy_version' - 'revision' - v_kept)
                is not distinct from (to_jsonb(old) - 'retention_policy_id' - 'retention_policy_version' - 'revision' - v_kept)) then

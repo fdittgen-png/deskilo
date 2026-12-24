@@ -37,7 +37,8 @@ begin
   if v_done is not null then
     return v_done || jsonb_build_object('replayed', true);
   end if;
-  if v_r.state <> 'active' then
+  -- nor one that a hold keeps after its client's membership was erased: the lock above waited for the erasure
+  if v_r.state <> 'active' or v_r.erase_asked_at is not null then
     raise exception 'an archived record takes no note' using errcode = 'DKO01', detail = 'record_archived';
   end if;
   if p_category is null or p_category not in ('operational', 'sensitive')

@@ -9,13 +9,14 @@
 #   (D) a hold is placed on the whole business while a run takes a record: the same;
 #   (E) a hold is placed on a record that a run is erasing: it WAITS, then is refused;
 #   (F) a record is created while its client erases their membership: it WAITS, then is refused, and nothing is written;
-#   (G) a run takes a record while its client erases their membership: it WAITS, then names the record gone, with one act.
+#   (G) a run takes a record while its client erases their membership: it WAITS, then names the record gone, with one act;
+#   (H) a note is written on a held record while its client erases their membership: it WAITS, then is refused.
 # A holder that never took its lock, or a contender that never waited, fails the script: nothing here can pass empty.
 # Fresh ids per run; the database is disposable, so nothing is cleaned up.
 set -euo pipefail
 url=${1:?usage: client_record_disposal_race.sh DATABASE_URL}
 uid() { uuidgen | tr 'A-Z' 'a-z'; }
-ws=$(uid); owner=$(uid); client=$(uid); other=$(uid); anonymise=$(uid); erase=$(uid); archive=$(uid)
+ws=$(uid); owner=$(uid); client=$(uid); other=$(uid); third=$(uid); anonymise=$(uid); erase=$(uid); archive=$(uid)
 scratch=$(mktemp -d)
 cleanup() {
   local original_status=$?
@@ -30,12 +31,12 @@ as() { echo "select set_config('request.jwt.claims', '{\"sub\":\"$1\",\"role\":\
 psql "$url" -X -q -v ON_ERROR_STOP=1 <<SQL
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select x, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', x || '@disposal-race.test', '', now(), now(), now()
-  from unnest(array['$owner', '$client', '$other']::uuid[]) x;
+  from unnest(array['$owner', '$client', '$other', '$third']::uuid[]) x;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
 values ('$ws', 'Disposal race', 'FR', 'EUR', 'Europe/Paris', '$owner', '{"clientRecords": true}');
 insert into public.members (workspace_id, user_id, is_owner, is_admin, status)
 values ('$ws', '$owner', true, true, 'active'), ('$ws', '$client', false, false, 'active'),
-       ('$ws', '$other', false, false, 'active');
+       ('$ws', '$other', false, false, 'active'), ('$ws', '$third', false, false, 'active');
 insert into public.retention_policies (id, workspace_id, name, period_months, basis, clock_start, end_action)
 values ('$anonymise', '$ws', 'Anonymise', 1, 'Our rule', 'record_date', 'anonymise'),
        ('$erase', '$ws', 'Erase', 1, 'Our rule', 'record_date', 'erase'),
@@ -141,6 +142,13 @@ eight=$(record "$erase")
 race membership "$(erased)" "$(run "$eight")" '"reason": "gone"'
 expect "the record of the erased membership has one act" "$(acts "$eight")" "1"
 echo "the erasure of a membership first: the run waited and named the record gone"
+
+client=$third
+nine=$(record "$erase")
+q "begin; $(hold "'$nine'") commit;" >/dev/null
+race marked "$(erased)" "$(note "$nine")" record_archived
+expect "the held record is there, without the note" "$(q "select (select count(*) from public.client_records where id = '$nine') || ',' || (select count(*) from public.client_record_note_revisions where record_id = '$nine')")" "1,0"
+echo "the erasure of a membership first: the note on the held record waited and was refused"
 
 seven=$(record "$anonymise")
 race whole "$(hold null)" "$(run "$seven")" '"reason": "held"'
