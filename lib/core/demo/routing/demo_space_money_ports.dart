@@ -75,7 +75,7 @@ List<Override> demoMoneyPortOverrides(
   lateDepositPortProvider.overrideWith((ref) => DemoLateDeposits.of(money(ref))),
   // no pass is sold online in the Demo
   withdrawalPortProvider.overrideWith((ref, workspace) => const DemoWithdrawals()),
-  expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses),
+  expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses..rights = () => _rightsOf(ref)),
   dunningRepositoryProvider.overrideWith((ref) => money(ref).dunning),
   billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),
   documentNumberingProvider.overrideWith((ref) => money(ref).numbering),
@@ -92,6 +92,14 @@ List<Override> demoMoneyPortOverrides(
     (ref) => money(ref).accountingSource,
   ),
 ];
+
+/// The rights of the person looking, by name. Their membership and the space are waited for, so that a read asked before
+/// they answered is not taken for one without rights.
+Future<Set<String>> _rightsOf(Ref ref) async {
+  await ref.read(myMemberProvider.future);
+  await ref.read(currentWorkspaceProvider.future);
+  return {for (final p in ref.read(myPermissionsProvider)) p.wireName};
+}
 
 /// #2470 — the HMRC port is the Demo's: nothing leaves the process, so the browser's fraud-prevention values are
 /// synthetic too and the journey is the same on every build. London holds it, and is built when it is first read.

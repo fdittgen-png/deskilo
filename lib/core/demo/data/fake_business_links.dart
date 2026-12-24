@@ -258,7 +258,8 @@ class FakeBusinessLinkRepository implements BusinessLinkRepository {
     final asking = o.first.rows.where((l) => l.id == o.linkId).firstOrNull;
     if (_endedSince(o, asking?.asked ?? 0)) return _not(MirrorReason.ended);
     if (record != null && _elsewhere(o.side, o.mine, o.other, record)) return _not(MirrorReason.linkedElsewhere);
-    if (record == null && o.oneTaxId && await o.records.match(o.mine, cardOf(o.other), (_) => true) != null) {
+    final agreed = agrees(asking?.askedBy);
+    if (record == null && agreed && o.oneTaxId && await o.records.match(o.mine, cardOf(o.other), (_) => true) != null) {
       return _not(MirrorReason.taxIdTaken);
     }
     return _put(o, record, asking?.askedBy, again: again);
@@ -280,13 +281,16 @@ class FakeBusinessLinkRepository implements BusinessLinkRepository {
       _standing(o).any((l) => (l.takenBack ?? -1) > asked) ||
       o.side.rows.any((l) => l.id == _mirrored[o.linkId] && !_isLive(l.state));
 
-  /// Writes the opposite link on [record], or on a new one. Only an admin confirms: [by], who asked, is one or the link
-  /// waits for the asking business.
+  /// Whether [by], who asked for a link, agrees for the asking business by asking: only an admin does.
+  static bool agrees(FakeAsker? by) => by?.admin ?? true;
+
+  /// Writes the opposite link on [record], or on a new one. When [by], who asked, does not agree for the asking business,
+  /// the link waits for that business, and a new record has its name alone.
   Future<MirrorOutcome> _put(_Opposite o, String? record, FakeAsker? by, {required bool again}) async {
-    final card = cardOf(o.other);
+    final confirm = agrees(by);
+    final card = confirm ? cardOf(o.other) : _nameOnly(cardOf(o.other));
     final on = record ?? await o.records.create(o.mine, card);
     final name = o.records.nameOf(o.mine, on) ?? card.legalName;
-    final confirm = by?.admin ?? true;
     final id = o.side.putOpposite(o.mine, o.other, on, name, await o.side.askerIn(o.mine), confirm: confirm);
     _mirrored[o.linkId] = id;
     if (again && confirm) {

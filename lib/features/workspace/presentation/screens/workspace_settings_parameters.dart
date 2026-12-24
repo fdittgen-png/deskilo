@@ -16,6 +16,7 @@ import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/help_row.dart';
+import '../../../../core/ui/kit/field_pair.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/invitation_message.dart';
 import '../../domain/workspace.dart';
@@ -61,15 +62,13 @@ class WorkspaceParameterTiles {
   WidgetRef get ref => host.ref;
   bool get busy => host.busy;
 
-  /// The tiles, in the order the form shows them.
-  List<Widget> tiles(Workspace workspace) {
+  /// The section that holds the country.
+  static const countryGroup = 'general';
+
+  /// The sections, in the order the page lists them.
+  List<WorkspaceFormGroup> groups() {
     final l10n = context.l10n;
     return [
-                  Text(
-                    workspace.name,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
                   _general(l10n),
                   _payments(l10n),
                   _community(l10n),
@@ -79,8 +78,8 @@ class WorkspaceParameterTiles {
   }
 
   /// The identity basics: country, currency and zone, language, address.
-  Widget _general(AppLocalizations l10n) =>
-                  WorkspaceFormGroup(id: 'general', title: l10n.uxWorkspaceGeneral, icon: Icons.location_on_outlined, initiallyExpanded: true, children: [
+  WorkspaceFormGroup _general(AppLocalizations l10n) =>
+                  WorkspaceFormGroup(id: countryGroup, title: l10n.uxWorkspaceGeneral, icon: Icons.location_on_outlined, hasFields: true, children: [
                   _withDot(
                     ValueListenableBuilder<String?>(
                       valueListenable: form.countryError,
@@ -103,6 +102,7 @@ class WorkspaceParameterTiles {
                       currency: form.currency,
                       timezone: form.timezone,
                       enabled: !busy,
+                      beside: true,
                       onTimezonePicked: (zone) =>
                           _update(() => form.timezone.text = zone),
                     ),
@@ -112,7 +112,10 @@ class WorkspaceParameterTiles {
                   const SizedBox(height: AppSpacing.md),
                   // #486 — the workspace's own language: invitations
                   // default to it.
-                  _withDot(
+                  FieldPair(
+                  stackedOnPhone: true,
+                  labels: (l10n.workspaceLanguageLabel, l10n.workspacePaperLabel),
+                  first: _withDot(
                     AppDropdownField<String>(
                       key: const Key('workspaceSettingsLanguage'),
                       label: l10n.workspaceLanguageLabel,
@@ -130,9 +133,8 @@ class WorkspaceParameterTiles {
                     helpTopic,
                     anchor: HelpAnchor.workspaceLanguage,
                   ),
-                  const SizedBox(height: AppSpacing.md),
                   // #3852 — the paper the documents are printed on.
-                  _withDot(
+                  second: _withDot(
                     WorkspacePaperField(
                       countryCode: form.countryCode ?? '',
                       paper: form.paper,
@@ -140,7 +142,7 @@ class WorkspaceParameterTiles {
                     ),
                     helpTopic,
                     anchor: HelpAnchor.workspacePaper,
-                  ),
+                  )),
                   const FormGap(),
                   // The address documents print is shown, never typed here: it
                   // is changed in one place, the owner's legal identity.
@@ -166,7 +168,7 @@ class WorkspaceParameterTiles {
   }
 
   /// Payments and billing: methods, legal identity, reports and the billing tools.
-  Widget _payments(AppLocalizations l10n) =>
+  WorkspaceFormGroup _payments(AppLocalizations l10n) =>
                   WorkspaceFormGroup(id: 'payments', title: l10n.workspacePaymentsBillingTitle, icon: Icons.account_balance_wallet_outlined, children: [
                   // #4655 — the route's gate: who manages the integrations (the owner holds every right).
                   if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.moneyTab) &&
@@ -199,8 +201,8 @@ class WorkspaceParameterTiles {
                   ]);
 
   /// The community: the WhatsApp group and the invitation message.
-  Widget _community(AppLocalizations l10n) =>
-                  WorkspaceFormGroup(id: 'community', title: l10n.uxWorkspaceCommunity, icon: Icons.forum_outlined, children: [
+  WorkspaceFormGroup _community(AppLocalizations l10n) =>
+                  WorkspaceFormGroup(id: 'community', title: l10n.uxWorkspaceCommunity, icon: Icons.forum_outlined, hasFields: true, children: [
                   // #231 — the community's WhatsApp group; the link is
                   // shown to members in the directory (#232).
                   Text(
@@ -319,8 +321,8 @@ class WorkspaceParameterTiles {
                   ]);
 
   /// Appearance: the rows with a screen of their own, and desk transparency.
-  Widget _appearance(AppLocalizations l10n) =>
-                  WorkspaceFormGroup(id: 'appearance', title: l10n.uxWorkspaceAppearance, icon: Icons.palette_outlined, children: [
+  WorkspaceFormGroup _appearance(AppLocalizations l10n) =>
+                  WorkspaceFormGroup(id: 'appearance', title: l10n.uxWorkspaceAppearance, icon: Icons.palette_outlined, hasFields: true, children: [
                   // #1277 / #1289 — the rows that open a screen of their
                   // own: neither rides the Save button below.
                   WorkspaceOwnScreens(helpTopic: helpTopic),
@@ -361,8 +363,8 @@ class WorkspaceParameterTiles {
                   ]);
 
   /// What a newly joining member starts with (#1294).
-  Widget _membership(AppLocalizations l10n) =>
-                  WorkspaceFormGroup(id: 'membership', title: l10n.newMemberDefaultsTitle, icon: Icons.person_add_outlined, children: [
+  WorkspaceFormGroup _membership(AppLocalizations l10n) =>
+                  WorkspaceFormGroup(id: 'membership', title: l10n.newMemberDefaultsTitle, icon: Icons.person_add_outlined, hasFields: true, children: [
                   NewMemberDefaultsTiles(
                     defaults: form.newMemberDefaults,
                     enabled: !busy,
@@ -379,6 +381,7 @@ class WorkspaceParameterTiles {
   /// The billing tools beside the payment rows.
   List<Widget> _billingTools(AppLocalizations l10n) => [
                   HelpRow(key: const Key('workspaceSettingsReports'),
+                    contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.summarize_outlined),
                     title: l10n.uxReportsTitle,
                     subtitle: Text(l10n.uxReportsHint),

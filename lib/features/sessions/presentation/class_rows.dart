@@ -15,9 +15,27 @@ import 'session_leader_words.dart';
 /// The row of the classes given online, last among the rooms.
 const String onlineRow = 'online';
 
+/// The row of the classes given on site that have no room yet, after the rooms and before the online one.
+const String noRoomRow = 'no_room';
+
+/// The row of a class by its room; without one it is [online] or waits for its room.
+String roomRowOf(String? roomId, {required bool online}) => roomId ?? (online ? onlineRow : noRoomRow);
+
+/// Whether [row] is a room, and not one of the two rows of the classes without one.
+bool isRoomRow(String? row) => row != null && row != onlineRow && row != noRoomRow;
+
+/// What stands in the place of a room's name for a class without one.
+String withoutRoomText(AppLocalizations l10n, {required bool online}) =>
+    online ? l10n.sessionPlannerOnline : l10n.sessionNoRoomYet;
+
 /// The row a class stands in, on a board whose rows are [rows]; null on a board without rows.
-String? classRowOf(PlanColumnSource? rows, {required String? roomId, required String practitionerId}) => switch (rows) {
-  PlanColumnSource.rooms => roomId ?? onlineRow,
+String? classRowOf(
+  PlanColumnSource? rows, {
+  required String? roomId,
+  required bool online,
+  required String practitionerId,
+}) => switch (rows) {
+  PlanColumnSource.rooms => roomRowOf(roomId, online: online),
   PlanColumnSource.practitioners => practitionerId,
   null => null,
 };
@@ -48,10 +66,11 @@ String classTone(
   required String serviceId,
   required String practitionerId,
   required String? roomId,
+  required bool online,
 }) => switch (colour) {
   CalendarColour.what => serviceId,
   CalendarColour.who => practitionerId,
-  CalendarColour.where => roomId ?? onlineRow,
+  CalendarColour.where => roomRowOf(roomId, online: online),
 };
 
 /// The rooms and the teachers as what the rows can stand for.
@@ -74,10 +93,13 @@ List<BoardResource> classRows(
     practitioners: practitioners,
     named: {
       for (final id in named)
-        if (id == onlineRow) null else id,
+        if (isRoomRow(id)) id,
     },
   ))
-    BoardResource(id: row.id ?? onlineRow, title: row.online ? l10n.sessionPlannerOnline : row.name),
+    BoardResource(id: row.id ?? onlineRow, title: row.name),
+  if (rows == PlanColumnSource.rooms)
+    for (final row in const [noRoomRow, onlineRow])
+      if (named.contains(row)) BoardResource(id: row, title: withoutRoomText(l10n, online: row == onlineRow)),
 ];
 
 /// When each of [practitioners] usually works, so that the rest of their row is shaded; closed on [closures] like the

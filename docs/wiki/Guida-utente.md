@@ -3580,7 +3580,7 @@ Scelga **Vedi debiti verso il fornitore** per consultare le sue fatture e gli im
 
 Un fornitore che è anche uno dei suoi membri o clienti fatturati (un insegnante che le vende tappetini, un'azienda a cui emette fattura e che ripara le sue lampade) può essere collegato a loro come la stessa persona: nella scheda del fornitore scelga **Collega a un membro o cliente** e poi il membro o il cliente; chi porta il nome del fornitore compare per primo. La scheda indica allora **Anche membro** o **Anche cliente fatturato**, e la scheda del membro o del cliente **Anche fornitore**. Il collegamento non sposta denaro: ciò che deve al fornitore e ciò che la persona le deve restano due importi separati. Collegare e scollegare richiedono i permessi su acquisti e clienti fatturati; se qualcuno ha cambiato il collegamento nel frattempo, ne è avvisato e lo vede com'è ora.
 
-Un fornitore o un insegnante con una propria attività nell'app può essere collegato anche a quell'attività, con il suo consenso: chieda all'attività un codice di collegamento (il suo amministratore lo crea in **Spazio di coworking**, **Codici di collegamento per i fornitori**), poi, nella scheda del fornitore o in quella dell'insegnante, lo inserisca in **La sua attività** e scelga **Chiedi all’azienda**. Un amministratore di quell'attività conferma o rifiuta in **Collegamenti cliente richiesti a questa azienda**, in **Insegnanti e fornitori**; una volta confermato, la scheda indica **Collegato a** e il nome dell'attività. Il collegamento dice chi è il fornitore o l'insegnante e non concede nulla a nessuna delle due parti; ciascuna lo termina con **Termina il collegamento**. Chiedere richiede il permesso di gestire gli acquisti per un fornitore, e quello di gestire i servizi per un insegnante.
+Un fornitore o un insegnante con una propria azienda su DesKilo può essere collegato anche a quell’azienda, con il suo consenso. La scheda la mostra allora in **Azienda collegata**: veda [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata).
 
 Una volta confermato il collegamento di un insegnante con la sua attività, può anche permettere a quell'attività di leggere le lezioni che l'insegnante ha tenuto da Lei, per fatturarLe: sul collegamento dell'insegnante, attivi **Condividere le lezioni tenute e le loro ore con …**. Legge, mese per mese, ogni lezione tenuta (terminata e non annullata) con giorno, orari e servizio, e le ore in tutto; nient'altro della Sua attività: né sala, né partecipanti, né prezzo. Lo disattivi per ritirare la condivisione. Nell'attività dell'insegnante, le lezioni compaiono nella Sua scheda di cliente fatturato, sotto **Lezioni tenute per questo cliente**, non appena quel cliente è collegato alla Sua attività.
 
@@ -3601,6 +3601,8 @@ Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **A
 
 Un cliente può essere anche uno dei suoi fornitori. Se lei può gestire acquisti e clienti fatturati, la sua scheda chiede **Questo cliente è anche uno dei suoi fornitori?**: scelga **Collega a un fornitore** e poi il fornitore; un fornitore con il nome del cliente compare per primo. La scheda indica allora **Anche fornitore** e ciò che lei deve a quel fornitore, una riga per valuta; non viene mai tolto da ciò che il cliente le deve. Scelga la riga per aprire il fornitore e torni indietro per ritrovare il cliente. Solo chi può aprire i fornitori vede tutto questo.
 
+Un cliente che usa anch’esso DesKilo può essere collegato alla sua azienda: veda [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata).
+
 <!-- anchor: user.money.customers.access -->
 ### Accesso con account per un cliente fatturato
 
@@ -3615,25 +3617,29 @@ L'elenco mostra ogni invito come invitato, in lettura, scaduto o terminato. **Te
 **Vedere anche:** [Clienti fatturati](#clienti-fatturati)
 
 <!-- anchor: user.money.customers.link -->
-### Collegare un cliente fatturato alla sua azienda
+### Lavorare con un’azienda collegata
 
 **Destinatari:** Amministratore · Proprietario
 
-Quando un cliente a cui emette fattura è un'azienda che usa anch'essa l'app, può chiederle di confermare che la sua scheda cliente è quell'azienda. Un collegamento dice a entrambe le parti chi è chi e non concede nulla a nessuna: ciò che il cliente legge delle sue fatture continua a venire dall'**Accesso con account**.
+Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’essa DesKilo, può collegare le due. Un collegamento dice chi è chi e non dà a nessuna delle parti diritti nell’azienda dell’altra: ciò che un cliente legge delle Sue fatture viene sempre dall’**Accesso con account**.
 
 **Passaggi**
 
-1. Chieda al cliente un codice di collegamento. Un amministratore di quell'azienda apre **Spazio di coworking** e poi **Codici di collegamento per i fornitori**, sceglie **Crea un codice** e lo copia con **Copia il codice**. Il codice è mostrato solo allora; vale una volta, per due settimane.
-2. Apra **Vendite e incassi** e poi **Clienti fatturati**, apra il cliente e scelga **Gestire** sotto **Collegamento aziendale**. Le serve il diritto di gestire i clienti fatturati.
-3. Scriva o incolli il codice e scelga **Chiedi all'azienda**. Appena l'azienda conferma, il cliente mostra **Azienda verificata**.
-4. Nell'azienda interpellata, il proprietario riceve un avviso nella posta in arrivo. Un amministratore apre **Spazio di coworking** e poi **Collegamenti cliente richiesti a questa azienda**, legge chi chiede e per quale cliente, e sceglie **Conferma** o **Rifiuta**.
+1. Chieda all’altra azienda un codice di collegamento. Il suo amministratore apre **Spazio di coworking**, poi **Codici di collegamento per i fornitori**, sceglie **Crea un codice** e lo copia con **Copia il codice**. Il codice è mostrato solo allora; vale una volta, per due settimane.
+2. Per un cliente o fornitore che ha già, scelga **Gestire** in **Azienda collegata**, inserisca il codice e scelga **Chiedi all’azienda**. Per un insegnante faccia lo stesso nella sua scheda.
+3. Se non lo ha ancora, inizi un nuovo cliente o fornitore, inserisca il codice in **È su DesKilo? Inserisca il suo codice** e scelga **Chiedere il collegamento**. La scheda nasce con il solo nome; gli altri dati arrivano con la conferma.
+4. L’altra azienda è avvisata nella sua posta in arrivo. Il suo amministratore apre **Spazio di coworking**, poi **Aziende collegate**, e sceglie **Conferma** o **Rifiuta**. Alla conferma gli viene chiesto se aggiungerLa ai propri fornitori o clienti: una scheda nuova, una che ha già o **Non aggiungerla**. Una sola risposta collega allora entrambe le direzioni.
+5. Lei riceve la risposta. La scheda dice poi con quale azienda è collegata e da quando.
 
 **Da sapere**
 
-- Un codice scritto male, usato, scaduto o revocato, e un codice della sua stessa azienda, sono rifiutati con le stesse parole: un codice non dice mai se è esistito. Spazi, trattini e maiuscole o minuscole non contano.
-- L'azienda che ha creato un codice vede i suoi codici nella stessa schermata, con il giorno in cui ciascuno smette di valere, e revoca quello che non vuole più far usare con **Revoca**.
-- Scegliere di nuovo **Chiedi all'azienda** dopo una risposta persa chiede una sola volta. Dopo un rifiuto può chiedere di nuovo: è una nuova richiesta.
-- Ciascuna parte termina un collegamento con **Termina il collegamento**. Nulla viene cancellato: la richiesta e la sua risposta restano registrate.
+- **I suoi dati.** Se la scheda dice altro da ciò che l’azienda dichiara di sé, mostra **I suoi dati sono diversi**, con i due valori uno accanto all’altro. **Usa quelli dell’azienda** li salva nella Sua scheda; nulla cambia da solo. Una fattura già emessa conserva ciò che diceva. I dati bancari non arrivano mai da un collegamento: li prenda dalla fattura. Una scheda nuova creata alla conferma di un collegamento contiene subito i suoi dati se lo ha chiesto l’amministratore dell’altra azienda; altrimenti contiene solo il nome finché quell’amministratore non è d’accordo.
+- **Scrivere.** **Scrivere** nella scheda invia un messaggio alla persona che ha accettato il collegamento. C’è anche nel menu di una fattura, di un ordine o di una fattura fornitore; il messaggio inizia allora con il numero del documento.
+- **Affari con questo cliente.** La scheda di un cliente mostra **Deve** (quanto resta, prima dei pagamenti non ancora abbinati), **Ordini aperti** (bozze e confermati) e **Nuovo**, che inizia un preventivo, un ordine o una fattura per quel cliente.
+- **Che cosa noleggia.** Se un’azienda La tiene come cliente collegato, **Aziende collegate** mostra in **Che cosa noleggia dalle aziende collegate** ogni posto, l’orario e quanto addebitato. Per leggerlo serve il permesso di gestire gli acquisti.
+- Chiedere richiede il permesso di gestire i clienti fatturati per un cliente, gli acquisti per un fornitore e i servizi per un insegnante.
+- Un codice errato, usato, scaduto o revocato è rifiutato con le stesse parole. Chiedere di nuovo dopo una risposta persa chiede una volta sola; dopo un rifiuto usi un codice nuovo.
+- Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
 
 **Vedere anche:** [Clienti fatturati](#clienti-fatturati) · [Accesso con account per un cliente fatturato](#accesso-con-account-per-un-cliente-fatturato)
 
@@ -5126,7 +5132,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
+1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), sezione **Attività**.
 2. Tocchi **Che tipo di attività è?**, scelga un tipo e, se l’attività è più cose, spunti altri tipi sotto (facoltativo).
 3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**.
 
@@ -5150,14 +5156,14 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
-Vuole che lo spazio sappia dove ha sede. **Spazio di lavoro** si apre su **Informazioni generali**.
+Vuole che lo spazio sappia dove ha sede. **Spazio di lavoro** mostra l'elenco delle sue sezioni: su un computer l'elenco resta accanto alla sezione che sta leggendo; su un telefono viene prima l'elenco e una sezione si apre al suo posto.
 
 <p><img src="images/user-workspace-settings--country.it.b8fa17aa9.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
-2. Sotto **Informazioni generali**, scelga il **Paese**.
+1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sezione **Informazioni generali**.
+2. Scelga il **Paese**.
 3. Tocchi **Salva** in basso.
 
 **Da sapere**
@@ -5179,7 +5185,7 @@ Vuole che i prezzi e i giorni siano contati come li conta il suo spazio.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sotto **Informazioni generali**, scelga la **Valuta**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sotto **Informazioni generali**, scelga la **Valuta**.
 2. Cerchi il **Fuso orario** e lo scelga.
 3. Tocchi **Salva**.
 
@@ -5201,7 +5207,7 @@ Vuole che gli inviti e i documenti parlino la lingua della sua comunità.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sotto **Informazioni generali**, apra **Lingua dello spazio**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sotto **Informazioni generali**, apra **Lingua dello spazio**.
 2. Scelga una lingua, oppure **Lingua dell'app del mittente**.
 3. Tocchi **Salva**.
 
@@ -5223,7 +5229,7 @@ Vuole che le sue fatture e lettere siano stampate sulla carta che usa il suo pae
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sotto **Informazioni generali**, apra **Carta dei documenti**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sotto **Informazioni generali**, apra **Carta dei documenti**.
 2. Mantenga la carta abituale del suo paese, oppure ne scelga un'altra che questo consente.
 3. Tocchi **Salva**.
 
@@ -5247,7 +5253,7 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Dati anagrafici**, oppure scelga **Dati anagrafici** sotto **Configurare lo spazio** nel menu.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), apra **Dati anagrafici**, oppure scelga **Dati anagrafici** sotto **Configurare lo spazio** nel menu.
 2. Scriva in **Cerca** per tenere solo le schede il cui nome corrisponde.
 3. Tocchi una scheda e modifichi i suoi record nella schermata che apre.
 
@@ -5327,7 +5333,7 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 - Si possono scegliere solo servizi offerti come sessione: se non ce ne sono, la scheda lo dice.
 - La pagina pubblica mostra un professionista solo dopo che ha acconsentito lui stesso; cambiare il nome o le righe lo richiede di nuovo.
 - Un professionista non si elimina mai: lo ritiri e lo ripristini dall'elenco dei ritirati.
-- Un insegnante con una propria attività nell'app può esservi collegato, con il suo consenso: apra l'insegnante e usi **La sua attività** (per il codice, veda [Collegare un cliente fatturato alla sua attività](#collegare-un-cliente-fatturato-alla-sua-azienda)).
+- Un insegnante con una propria attività nell'app può esservi collegato, con il suo consenso: apra l'insegnante e usi **Azienda collegata** (per il codice, veda [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Orari ed eccezioni
@@ -5358,7 +5364,7 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 **Passaggi**
 
 1. Apri **Dati anagrafici** e tocca **Orario**.
-2. Tocca **Aggiungi una lezione alla settimana**, scegli la **Lezione**, gli **Insegnanti e organizzatori** (o il **Professionista**, quando una sola persona guida ogni lezione), la **Sala** e il **Giorno**, e l'ora.
+2. Tocca **Aggiungi una lezione alla settimana**, scegli la **Lezione** o **Nuova lezione** (vedi [La prima lezione](#la-prima-lezione)), gli **Insegnanti e organizzatori** (o il **Professionista**, quando una sola persona guida ogni lezione), la **Sala** o **Ancora senza sala**, e il **Giorno**. Imposta l'**Ora di inizio**.
 3. Controlla **Durata in minuti** e **Posti** (presi dalla lezione) e il **Primo giorno**, poi salva: la pagina dice quante sessioni sono state create.
 
 **Da sapere**
@@ -5368,11 +5374,28 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 - Nessuna sessione si crea in un giorno di chiusura o festivo; una lezione del sabato o della domenica si crea come le altre.
 - Tocca la riga in alto che dice con quante settimane di anticipo, poi **Settimane di anticipo**, per cambiare con quante settimane di anticipo si creano le sessioni; ogni ora si aggiungono le successive.
 - Un professionista o una sala già occupati a quell'ora vengono rifiutati, e il messaggio dice il giorno.
-- **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
+- Sotto **Altro**, **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
 - Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è. **Ritirati** elenca queste lezioni, per ripristinarle.
 - Quando pianifica una lezione che tiene Lei e non ha ancora accettato di essere mostrato, il modulo della lezione lo chiede una volta: **Mostrare il mio nome ai clienti**. Solo Lei può accettare.
 
 **Vedi anche:** [Pianificare le lezioni nel Calendario](#pianificare-le-lezioni-nel-calendario) · [Professionisti](#professionisti) · [Sale delle sessioni](#sale-delle-sessioni)
+
+<!-- anchor: user.sessions.timetable.first -->
+#### La prima lezione
+
+Uno studio che non ha ancora lezioni, insegnanti o sale mette la sua prima lezione nell'orario con un solo modulo.
+
+1. In **Orario** tocchi **Aggiungi una lezione alla settimana**. **Nuova lezione**, **Lei** e **Ancora senza sala** sono già scelti.
+2. Compili il **Nome della lezione** e il suo **Prezzo**. Sotto il prezzo sta quanto paga un cliente.
+3. Tocchi ogni **Giorno** in cui si tiene la lezione e imposti l'**Ora di inizio**.
+4. Controlli **Durata in minuti** (60) e **Posti** (12, o quanti ne contiene la sala se sono meno), poi tocchi **Salva**.
+
+- Più giorni si salvano in una volta, tutti alla stessa ora. Poi ogni giorno sta da solo nell'orario: lo apra per modificare solo quel giorno.
+- La lezione fa allora parte dei Suoi **Servizi**, e chi la tiene dei Suoi **Professionisti**. **Lei** collega il Suo account; i clienti leggono il Suo nome solo quando Lei accetta.
+- Con **Ancora senza sala** la lezione si può prenotare: l'orario e il Calendario lo dicono, e i clienti non leggono alcun luogo. La apra più tardi e scelga la **Sala**.
+- Se un giorno non si può salvare, perché l'insegnante o la sala è già occupata, non si salva nulla e il modulo conserva ciò che ha scritto.
+
+**Vedi anche:** [Offerto come sessione](#offerto-come-sessione) · [Professionisti](#professionisti) · [Sale delle sessioni](#sale-delle-sessioni)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### Un corso nell'orario
@@ -6062,7 +6085,7 @@ La Sua attività ha sedi all'estero, in un altro paese o in un'altra valuta. Ogn
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Organizzazione**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), sotto **Attività**, apra **Organizzazione**.
 2. Se l'attività non fa ancora parte di alcuna organizzazione, tocchi **Rendere questa attività la sede di un’organizzazione** e le dia un nome.
 3. Tocchi **Aggiungere una delle mie attività** per rendere un'altra attività di cui è titolare una casa dell'organizzazione.
 4. Tocchi **Togliere dall’organizzazione** accanto a una casa per renderla di nuovo un'attività indipendente.
@@ -6117,7 +6140,7 @@ Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sotto **Informazioni generali**, compili **Indirizzo dello spazio**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sotto **Informazioni generali**, compili **Indirizzo dello spazio**.
 2. Tocchi **Salva**.
 
 **Da sapere**
@@ -6138,7 +6161,7 @@ Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Comunità e inviti**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community), apra **Comunità e inviti**.
 2. Incolli il link d'invito del gruppo in **Link del gruppo WhatsApp**.
 3. Tocchi **Salva**.
 
@@ -6160,7 +6183,7 @@ Vuole che gli inviti suonino come Lei, in ogni lingua che usa.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Comunità e inviti**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community), apra **Comunità e inviti**.
 2. Sotto **Lingua del messaggio**, scelga di quale lingua sta modificando il testo.
 3. Scriva il testo. Tocchi un tag come {firstName} o {inviteLink} per inserirlo dove si trova il cursore.
 4. Tocchi **Salva**.
@@ -6184,7 +6207,7 @@ Vuole che chiunque si unisca inizi con lo stesso abbonamento e con la stessa reg
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Nuovi membri**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=membership), apra **Nuovi membri**.
 2. Imposti la percentuale di **Abbonamento** con i pulsanti meno e più.
 3. Scelga **Bloccato una volta esaurito**, **Paga a consumo** o **Deve acquistare un pacchetto**.
 4. Tocchi **Salva**.
@@ -6231,7 +6254,7 @@ Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sul
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Aspetto e diciture** e tocchi **Terminologia**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), apra **Aspetto e diciture** e tocchi **Terminologia**.
 2. Trovi una parola con **Cerca una parola**, oppure tocchi **Solo modificati** per vedere ciò che ha rinominato.
 3. Tocchi la matita accanto e digiti la sua parola, per ogni lingua.
 
@@ -6255,7 +6278,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Aspetto e diciture** e tocchi **Colori**. La riga è presente finché **Colori dello spazio** è attivo nelle funzionalità.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), apra **Aspetto e diciture** e tocchi **Colori**. La riga è presente finché **Colori dello spazio** è attivo nelle funzionalità.
 2. Tocchi uno dei colori, oppure digiti un codice come #0F766E in **Colore**.
 3. Controlli **Come appare**, in **Chiaro** e in **Scuro**.
 4. Tocchi **Salva**. **Colori del prodotto** rimuove i suoi.
@@ -6323,7 +6346,7 @@ Ha disegnato la piantina sopra una fotografia e vuole che la stanza si veda attr
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), apra **Aspetto e diciture**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), apra **Aspetto e diciture**.
 2. Trascini il cursore **Trasparenza dei tavoli**. Il valore è mostrato come *Opacità*.
 3. Tocchi **Salva**.
 
@@ -6347,7 +6370,7 @@ Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi conf
 
 **Passaggi**
 
-1. Apra [Pagina pubblica dello spazio](https://fdittgen-png.github.io/deskilo/#/settings/public-page), oppure la tocchi in alto in **Spazio di lavoro**.
+1. Apra [Pagina pubblica dello spazio](https://fdittgen-png.github.io/deskilo/#/settings/public-page), oppure la tocchi in **Spazio di lavoro**, sotto **Attività**.
 2. Attivi **Visibile nella directory pubblica**.
 3. Scelga il tipo di ospite e compili **Descrizione**, **Indirizzo pubblico**, **Email pubblica**, **Telefono pubblico** e **Sito web**.
 4. Tocchi **Salva e mostra la vista esterna**.
@@ -6610,7 +6633,7 @@ Vuole un file con la piantina e le impostazioni, da conservare come copia di sic
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings) e vada a **Modelli e dati**.
+1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools) e vada a **Modelli e dati**.
 2. Tocchi **Esporta lo spazio (XML)**.
 
 **Da sapere**
@@ -6630,7 +6653,7 @@ Vuole applicare a uno spazio un file esportato.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), sotto **Modelli e dati**, tocchi **Importa lo spazio (XML)**.
+1. In [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools), sotto **Modelli e dati**, tocchi **Importa lo spazio (XML)**.
 2. Scelga il file e legga l'anteprima: piani, uffici, scrivanie, posti e configurazione.
 3. Tocchi **Sostituisci e importa**.
 
@@ -7209,7 +7232,7 @@ Vuole scegliere quando partono le due fatture automatiche: l'abbonamento prima d
 
 **Passaggi**
 
-1. Apra [Spazio di coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings) e il gruppo **Pagamenti e fatturazione**.
+1. Apra [Spazio di coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) e il gruppo **Pagamenti e fatturazione**.
 2. Tocchi **Calendario di fatturazione**.
 3. Sotto **Abbonamento, in anticipo**, attivi o disattivi **Emetti automaticamente** e scelga i **Giorni prima dell’inizio del mese**. La riga sotto indica la data risultante.
 4. Sotto **Il mese appena concluso**, attivi o disattivi **Emetti automaticamente**. Attivi **Anche quando non c’è nulla da pagare** per inviare un documento a zero.
@@ -7484,7 +7507,7 @@ Vuole che le Sue fatture La indichino correttamente: chi è, come è registrato 
 
 **Passaggi**
 
-1. Apra [Spazio di coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings) e tocchi **Identità legale e fatturazione elettronica**, oppure vada direttamente a [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+1. Apra [Spazio di coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) e tocchi **Identità legale e fatturazione elettronica**, oppure vada direttamente a [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Proceda dall'alto: prima il regime IVA, poi gli identificativi, l'indirizzo e le **Menzioni di fatturazione**.
 3. Tocchi **Salva**: il pulsante resta visibile sotto la pagina ed è offerto appena qualcosa cambia. In una finestra ampia, il nome di ogni sezione sta accanto ai suoi campi.
 

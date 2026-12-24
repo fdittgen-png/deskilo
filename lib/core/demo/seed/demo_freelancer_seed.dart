@@ -3,9 +3,9 @@
 // #4168 -- Kessler Conseil: the Demo's freelancer. A one-person consultancy in
 // Pézenas (France, euros), owned by Bruno, of the kind `freelancer` and with no
 // places: the features of a new space with the kind's reviewed profile applied
-// on top, as the kind sheet applies it. It sells to three customers who need no
+// on top, as the kind sheet applies it. It sells to four customers who need no
 // account (a business with no VAT number, a person, a business that is also a
-// practice of the Demo), keeps one quote the customer accepted, two invoices
+// practice of the Demo, and the Demo's reference business), keeps one quote the customer accepted, two invoices
 // beside the one the journey issues from that quote, and owes a printer.
 //
 // The figures are fixed so the journey can reconcile them. The quote (revision
@@ -38,8 +38,10 @@ import '../demo_fixture.dart';
 import '../demo_persona.dart';
 import '../demo_space_ids.dart';
 import '../demo_spaces.dart';
+import 'demo_billing_customer_seed.dart' show demoKesslerCustomerId;
 import 'demo_freelancer_notices.dart';
 import 'demo_practice_seed.dart' show demoPracticeSpace;
+import 'demo_shop_seed.dart' show demoMarketAtelierId, demoShopSpace;
 import 'purchasing/demo_purchasing_domain.dart'; // #4404 the purchases through the Demo's door
 
 const _name = 'Kessler Conseil';
@@ -49,6 +51,12 @@ const _name = 'Kessler Conseil';
 /// a grant the business issued (demo_billing_access_seed.dart).
 const demoKesslerChiaraId = 'kessler-customer-chiara';
 const demoKesslerLindnerId = 'kessler-customer-lindner';
+
+/// The country of the business and of the customers near it.
+const _country = 'FR';
+
+/// The customer that is the Demo's reference business, linked to it.
+const _atelierCustomerId = 'kessler-customer-atelier';
 
 /// The customers, none of them with an account here.
 const _customers = <BillingParty>[
@@ -61,7 +69,7 @@ const _customers = <BillingParty>[
       street: '2 chemin des Vignes',
       postalCode: '34120',
       city: 'Pézenas',
-      countryCode: 'FR',
+      countryCode: _country,
     ),
   ),
   BillingParty(
@@ -74,7 +82,7 @@ const _customers = <BillingParty>[
       street: '14 rue du Four',
       postalCode: '34500',
       city: 'Béziers',
-      countryCode: 'FR',
+      countryCode: _country,
     ),
   ),
   BillingParty(
@@ -88,6 +96,20 @@ const _customers = <BillingParty>[
       city: 'Berlin',
       countryCode: 'DE',
       vatId: 'DE811234567',
+    ),
+  ),
+  // the street is the one the business had before it moved: its own details differ
+  BillingParty(
+    subjectId: _atelierCustomerId,
+    revision: 1,
+    capacity: 'business',
+    draft: BillingPartyDraft(
+      company: 'Atelier du Marché',
+      street: '11 rue de la Foire',
+      postalCode: '34120',
+      city: 'Pézenas',
+      countryCode: _country,
+      legalId: '81234567800017',
     ),
   ),
 ];
@@ -113,7 +135,7 @@ Map<String, bool> _flags() {
     ...proposalFor(
       profile: demoKindProfile('freelancer'),
       raw: resolveEnabledFeatures(fresh),
-      country: 'FR',
+      country: _country,
     ).flags,
     WorkspaceFeature.workspaceOverview.dbKey: true,
     WorkspaceFeature.projectSchedule.dbKey: true,
@@ -125,7 +147,7 @@ Workspace demoFreelancerSpace() => Workspace(
   id: demoFreelancerSpaceId,
   rolePermissions: everydayMatrix(),
   name: _name,
-  countryCode: 'FR',
+  countryCode: _country,
   currencyCode: 'EUR',
   timezone: 'Europe/Paris',
   inviteCode: 'KESSLER2026',
@@ -396,6 +418,34 @@ const demoLindnerLinkId = 'demo-link-lindner';
 const _lindnerAskedDaysAgo = 20;
 const _lindnerAnsweredAfterDays = 1;
 
+/// The links of the reference business and Kessler Conseil, which hold each other as customer.
+const _atelierLinkId = 'demo-link-atelier', _kesslerLinkId = 'demo-link-kessler';
+
+/// How many days before the Demo's day those two were linked in both directions, and how many days the answer took.
+const demoPairAskedDaysAgo = 40, demoPairAnsweredAfterDays = 1;
+
+/// The request that waits for Ada: the shop Épicerie du Marché holds the reference business as its customer.
+const _marketLinkId = 'demo-link-marche';
+
+/// How many days ago the shop asked.
+const _marketAskedDaysAgo = 2;
+
+/// The id of the notice of the link [linkId] in the inbox of the business asked.
+String _noticeOf(String linkId) => 'demo-link-notice-$linkId';
+
+/// Tells the reference business of the request that waits for it, once in a session.
+void demoTellWaitingLink(DemoFixture fixture) {
+  if (fixture.events.events.any((e) => e.id == _noticeOf(_marketLinkId))) return;
+  demoTellLinkAsked(
+    fixture,
+    demoFirstSpaceId,
+    _noticeOf(_marketLinkId),
+    _marketLinkId,
+    'billing_party_link_requested',
+    at: fixture.seededAt.subtract(const Duration(days: _marketAskedDaysAgo)),
+  );
+}
+
 /// The Demo session's links: between businesses, so one set for the fixture,
 /// whichever space is open and whoever the persona is.
 FakeBillingPartyLinkRepository demoBillingPartyLinks(DemoFixture fixture) =>
@@ -407,7 +457,7 @@ final _linkSessions = Expando<FakeBillingPartyLinkRepository>('customer links');
 /// reads, member there or not.
 Map<String, String> demoBusinessNames(DemoFixture fixture) => {
   for (final w in fixture.workspaces.workspaces) w.id: w.name,
-  for (final w in [demoFreelancerSpace(), demoPracticeSpace()]) w.id: w.name,
+  for (final w in [demoFreelancerSpace(), demoPracticeSpace(), demoShopSpace()]) w.id: w.name,
 };
 
 Future<Member?> _mine(DemoFixture fixture, String workspaceId) async => (await fixture.workspaces.fetchMyMembers())
@@ -427,15 +477,14 @@ Future<bool> demoAdminOf(DemoFixture fixture, String workspaceId) async {
 }
 
 FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
-  String notice(String linkId) => 'demo-link-notice-$linkId';
   final repository = FakeBillingPartyLinkRepository(
     businesses: demoBusinessNames(fixture),
     clock: () => fixture.seededAt,
     mayManage: (workspaceId) => demoHoldsRight(fixture, workspaceId, WorkspacePermission.manageBillingCustomers.name),
     isAdminOf: (workspaceId) => demoAdminOf(fixture, workspaceId),
     onRequested: (target, linkId) =>
-        demoTellLinkAsked(fixture, target, notice(linkId), linkId, 'billing_party_link_requested'),
-    onEnded: (linkId, state) => demoEndLinkNotice(fixture, notice(linkId), state.name),
+        demoTellLinkAsked(fixture, target, _noticeOf(linkId), linkId, 'billing_party_link_requested'),
+    onEnded: (linkId, state) => demoEndLinkNotice(fixture, _noticeOf(linkId), state.name),
   );
   for (final key in DemoSpaceKey.values) {
     for (final p in fixture.stores.at(key).billingCustomers.of(key.id)) {
@@ -450,6 +499,27 @@ FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
     targetWorkspaceId: demoPracticeSpaceId,
     requestedAt: asked,
     decidedAt: asked.add(const Duration(days: _lindnerAnsweredAfterDays)),
+  );
+  final paired = fixture.seededAt.subtract(const Duration(days: demoPairAskedDaysAgo));
+  for (final (id, seller, customer, target) in const [
+    (_atelierLinkId, demoFreelancerSpaceId, _atelierCustomerId, demoFirstSpaceId),
+    (_kesslerLinkId, demoFirstSpaceId, demoKesslerCustomerId, demoFreelancerSpaceId),
+  ]) {
+    repository.seedConfirmed(
+      linkId: id,
+      seller: seller,
+      subjectId: customer,
+      targetWorkspaceId: target,
+      requestedAt: paired,
+      decidedAt: paired.add(const Duration(days: demoPairAnsweredAfterDays)),
+    );
+  }
+  repository.seedRequested(
+    linkId: _marketLinkId,
+    seller: demoShopSpaceId,
+    subjectId: demoMarketAtelierId,
+    targetWorkspaceId: demoFirstSpaceId,
+    requestedAt: fixture.seededAt.subtract(const Duration(days: _marketAskedDaysAgo)),
   );
   return repository;
 }

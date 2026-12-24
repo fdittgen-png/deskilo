@@ -146,6 +146,20 @@ class ShellDrawer extends ConsumerWidget {
     this.navs,
   });
 
+  /// The menu over [tabs], the shell's tabs as the page around it knows them.
+  ShellDrawer.of(ShellTabs tabs, {required int pendingEvents, bool permanent = false, bool rail = false, Key? key})
+    : this(
+        key: key,
+        tabTitles: tabs.tabTitles,
+        visibleBranches: tabs.visibleBranches,
+        navs: tabs.navs,
+        currentIndex: tabs.currentIndex,
+        onBranch: tabs.onBranch,
+        pendingEvents: pendingEvents,
+        permanent: permanent,
+        rail: rail,
+      );
+
   final List<String> tabTitles;
   final List<int> visibleBranches;
 

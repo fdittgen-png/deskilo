@@ -3428,7 +3428,7 @@ Choisissez **Voir les dettes fournisseur** pour consulter ses factures et les mo
 
 Un fournisseur qui est aussi l'un de vos membres ou clients facturés (un enseignant qui vous vend des tapis, une entreprise que vous facturez et qui répare vos lampes) peut leur être lié comme la même personne : sur la fiche du fournisseur, choisissez **Lier à un membre ou un client** puis le membre ou le client ; celui qui porte le nom du fournisseur est proposé en premier. La fiche indique alors **Aussi membre** ou **Aussi client facturé**, et la fiche du membre ou du client **Aussi fournisseur**. Le lien ne déplace aucun argent : ce que vous devez au fournisseur et ce que la personne vous doit restent deux montants séparés. Lier et délier demandent les droits sur les achats et les clients facturés ; si quelqu'un a modifié le lien entre-temps, vous en êtes averti et le lien est affiché tel qu'il est maintenant.
 
-Un fournisseur ou un enseignant qui a sa propre entreprise dans l'application peut aussi être lié à cette entreprise, avec son accord : demandez-lui un code de liaison (son administrateur en crée un sous **Espace de coworking**, **Codes de liaison pour les fournisseurs**), puis, sur la fiche du fournisseur ou dans la fiche de l'enseignant, saisissez-le sous **Son entreprise** et choisissez **Demander à l’entreprise**. Un administrateur de cette entreprise confirme ou refuse sous **Liens clients demandés à cette entreprise**, dans **Enseignants et fournisseurs** ; une fois confirmé, la fiche indique **Lié à** et le nom de l'entreprise. Le lien dit qui est le fournisseur ou l'enseignant et n'accorde rien à aucune des deux parties ; chacune y met fin avec **Mettre fin au lien**. Demander requiert le droit de gérer les achats pour un fournisseur, et celui de gérer les prestations pour un enseignant.
+Un fournisseur ou un enseignant qui a sa propre entreprise sur DesKilo peut aussi être lié à cette entreprise, avec son accord. Sa fiche l’affiche alors sous **Entreprise liée** : voir [Travailler avec une entreprise liée](help:user.money.customers.link).
 
 Une fois le lien d'un enseignant avec son entreprise confirmé, vous pouvez aussi permettre à cette entreprise de lire les cours que l'enseignant a donnés chez vous, pour vous facturer : sur le lien de l'enseignant, activez **Partager les cours donnés et leurs heures avec …**. Elle lit, mois par mois, chaque cours donné (terminé et non annulé) avec son jour, ses horaires et sa prestation, et les heures en tout ; rien d'autre de votre entreprise : ni salle, ni participants, ni prix. Désactivez-le pour retirer le partage. Dans l'entreprise de l'enseignant, les cours apparaissent sur votre fiche de client facturé, sous **Cours donnés pour ce client**, dès que ce client est lié à votre entreprise.
 
@@ -3448,6 +3448,8 @@ Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **
 
 Un client peut aussi être l'un de vos fournisseurs. Si vous pouvez gérer les achats et les clients facturés, sa fiche demande **Ce client est-il aussi l'un de vos fournisseurs ?** : choisissez **Lier à un fournisseur** puis le fournisseur ; un fournisseur du nom du client est proposé en premier. La fiche indique alors **Aussi fournisseur** et ce que vous devez à ce fournisseur, une ligne par devise ; ce montant n'est jamais déduit de ce que le client vous doit. Choisissez la ligne pour ouvrir le fournisseur, et revenez en arrière pour retrouver le client. Seul qui peut ouvrir les fournisseurs voit cela.
 
+Un client qui utilise lui aussi DesKilo peut être lié à son entreprise : voir [Travailler avec une entreprise liée](help:user.money.customers.link).
+
 ### Accès par compte d'un client facturé
 
 **Public:** Administrateur·rice · Propriétaire
@@ -3460,25 +3462,29 @@ La liste montre chaque invitation comme invitée, en lecture, expirée ou termin
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing)
 
-### Lier un client facturé à son entreprise
+### Travailler avec une entreprise liée
 
 **Public:** Administrateur·rice · Propriétaire
 
-Lorsqu'un client que vous facturez est une entreprise qui utilise aussi l'application, vous pouvez lui demander de confirmer que votre fiche client est cette entreprise. Un lien dit aux deux parties qui est qui et n'accorde rien à aucune : ce que le client lit de vos factures vient toujours de l'**Accès par compte**.
+Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utilise aussi DesKilo, vous pouvez lier les deux. Un lien dit qui est qui et ne donne à aucune des parties un droit dans l’entreprise de l’autre : ce qu’un client lit de vos factures vient toujours de l’**Accès par compte**.
 
 **Étapes**
 
-1. Demandez au client un code de liaison. Un administrateur de cette entreprise ouvre **Espace de coworking**, puis **Codes de liaison pour les fournisseurs**, choisit **Créer un code** et le copie avec **Copier le code**. Le code n'est affiché qu'à ce moment ; il sert une fois, pendant deux semaines.
-2. Ouvrez **Ventes et encaissements** puis **Clients facturés**, ouvrez le client et choisissez **Gérer** sous **Lien entreprise**. Il vous faut le droit de gérer les clients facturés.
-3. Saisissez ou collez le code et choisissez **Demander à l'entreprise**. Dès que l'entreprise confirme, le client affiche **Entreprise vérifiée**.
-4. Dans l'entreprise sollicitée, le propriétaire est averti dans sa boîte de réception. Un administrateur ouvre **Espace de coworking**, puis **Liens clients demandés à cette entreprise**, lit qui demande et pour quel client, et choisit **Confirmer** ou **Refuser**.
+1. Demandez à l’autre entreprise un code de liaison. Son administrateur ouvre **Espace de coworking**, puis **Codes de liaison pour les fournisseurs**, choisit **Créer un code** et le copie avec **Copier le code**. Le code n’est affiché qu’à ce moment ; il sert une fois, pendant deux semaines.
+2. Pour un client ou un fournisseur que vous avez déjà, choisissez **Gérer** sous **Entreprise liée**, saisissez le code et choisissez **Demander à l’entreprise**. Pour un enseignant, faites de même dans sa fiche.
+3. Si vous ne l’avez pas encore, commencez un nouveau client ou fournisseur, saisissez le code sous **Cette entreprise est-elle sur DesKilo ? Saisissez son code** et choisissez **Demander le lien**. La fiche est créée avec le seul nom ; les autres données suivent avec la confirmation.
+4. L’autre entreprise est prévenue dans sa boîte de réception. Son administrateur ouvre **Espace de coworking**, puis **Entreprises liées**, et choisit **Confirmer** ou **Refuser**. À la confirmation, il lui est demandé s’il vous ajoute à ses fournisseurs ou à ses clients : une nouvelle fiche, une fiche existante ou **Ne pas l’ajouter**. Une seule réponse lie alors les deux sens.
+5. Vous recevez la réponse. La fiche dit ensuite avec quelle entreprise elle est liée et depuis quand.
 
 **Bon à savoir**
 
-- Un code mal saisi, utilisé, expiré ou révoqué, et un code de votre propre entreprise, sont refusés avec les mêmes mots : un code ne dit jamais s'il a existé. Les espaces, les tirets et la casse des lettres ne comptent pas.
-- L'entreprise qui a créé un code liste ses codes sur le même écran, avec le jour où chacun cesse de servir, et révoque celui qu'elle ne veut plus voir utilisé avec **Révoquer**.
-- Choisir de nouveau **Demander à l'entreprise** après une réponse perdue ne demande qu'une fois. Après un refus, vous pouvez redemander : c'est une nouvelle demande.
-- Chaque partie met fin à un lien avec **Mettre fin au lien**. Rien n'est effacé : la demande et sa réponse restent enregistrées.
+- **Ses données.** Si la fiche dit autre chose que ce que l’entreprise déclare d’elle-même, elle affiche **Ses propres données sont différentes**, les deux côte à côte. **Utiliser les siennes** les enregistre dans votre fiche ; rien ne change tout seul. Une facture déjà émise garde ce qu’elle disait. Les coordonnées bancaires ne passent jamais par un lien : prenez-les sur la facture. Une nouvelle fiche créée en confirmant un lien porte ses données aussitôt si l’administrateur de l’autre entreprise a demandé le lien ; sinon, elle ne porte que le nom jusqu’à l’accord de cet administrateur.
+- **Écrire.** **Écrire** sur la fiche envoie un message à la personne qui a accepté le lien. Le menu d’une facture, d’une commande ou d’une facture fournisseur le propose aussi ; le message commence alors par le numéro du document.
+- **Affaires avec ce client.** La fiche d’un client affiche **Doit** (ce qui reste dû, avant les paiements pas encore rapprochés), **Commandes en cours** (brouillons et confirmées) et **Nouveau**, qui commence un devis, une commande ou une facture pour ce client.
+- **Ce que vous louez.** Si une entreprise vous a comme client lié, **Entreprises liées** affiche sous **Ce que vous louez aux entreprises liées** chaque place, l’horaire et le montant facturé. Il faut le droit de gérer les achats.
+- Demander requiert le droit de gérer les clients facturés pour un client, les achats pour un fournisseur et les prestations pour un enseignant.
+- Un code mal saisi, utilisé, expiré ou révoqué est refusé avec les mêmes mots. Redemander après une réponse perdue ne demande qu’une fois ; après un refus, utilisez un nouveau code.
+- Chaque partie met fin au lien avec **Mettre fin au lien**. Ses données, les messages depuis la fiche et la liste de ce qui est loué s’arrêtent alors. Vos fiches et vos documents restent.
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Accès par compte d'un client facturé](help:user.money.customers.access)
 
@@ -4888,7 +4894,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings).
+1. Ouvrez [Espace](app:/workspace-settings?section=business), rubrique **Activité**.
 2. Touchez **Quel genre d’activité est-ce ?**, choisissez un genre et, si l’activité est plusieurs choses, cochez d’autres genres en dessous (facultatif).
 3. Lisez les listes **S’active** et **Se désactive**, décochez ce que vous ne voulez pas, puis touchez **Utiliser cela**.
 
@@ -4911,14 +4917,14 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation
 
-Vous voulez que l'espace sache où il est établi. **Espace** s'ouvre sur **Informations générales**.
+Vous voulez que l'espace sache où il est établi. **Espace** présente la liste de ses rubriques : sur un ordinateur, la liste reste à côté de la rubrique que vous lisez ; sur un téléphone, la liste vient d'abord et une rubrique s'ouvre à sa place.
 
 ![](assets/help/images/user-workspace-settings--country.fr.b8fa17aa9.jpg)
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings).
-2. Sous **Informations générales**, choisissez le **Pays**.
+1. Ouvrez [Espace](app:/workspace-settings?section=general), rubrique **Informations générales**.
+2. Choisissez le **Pays**.
 3. Touchez **Enregistrer** en bas.
 
 **Bon à savoir**
@@ -4939,7 +4945,7 @@ Vous voulez que les prix et les jours soient comptés comme votre espace les com
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Informations générales**, choisissez la **Devise**.
+1. Dans [Espace](app:/workspace-settings?section=general), sous **Informations générales**, choisissez la **Devise**.
 2. Recherchez le **Fuseau horaire** et choisissez-le.
 3. Touchez **Enregistrer**.
 
@@ -4960,7 +4966,7 @@ Vous voulez que les invitations et les documents parlent la langue de votre comm
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Informations générales**, ouvrez **Langue de l'espace**.
+1. Dans [Espace](app:/workspace-settings?section=general), sous **Informations générales**, ouvrez **Langue de l'espace**.
 2. Choisissez une langue, ou **Langue de l'app de l'expéditeur**.
 3. Touchez **Enregistrer**.
 
@@ -4981,7 +4987,7 @@ Vous voulez que vos factures et vos lettres s'impriment sur le papier qu'utilise
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Informations générales**, ouvrez **Papier des documents**.
+1. Dans [Espace](app:/workspace-settings?section=general), sous **Informations générales**, ouvrez **Papier des documents**.
 2. Gardez le papier usuel de votre pays, ou choisissez-en un autre qu'il permet.
 3. Touchez **Enregistrer**.
 
@@ -5004,7 +5010,7 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Données de base**, ou choisissez **Données de base** sous **Configurer l’espace** dans le menu.
+1. Dans [Espace](app:/workspace-settings?section=appearance), ouvrez **Données de base**, ou choisissez **Données de base** sous **Configurer l’espace** dans le menu.
 2. Tapez dans **Rechercher** pour ne garder que les cartes dont le nom correspond.
 3. Touchez une carte et modifiez ses enregistrements dans l’écran qu’elle ouvre.
 
@@ -5077,7 +5083,7 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 - Seules les prestations proposées en séance peuvent être choisies : s'il n'y en a aucune, la fiche le dit.
 - La page publique ne montre un intervenant qu'une fois qu'il y a consenti lui-même ; changer le nom ou les lignes redemande son accord.
 - Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés.
-- Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Son entreprise** (pour le code, voir [Lier un client facturé à son entreprise](help:user.money.customers.link)).
+- Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Entreprise liée** (pour le code, voir [Travailler avec une entreprise liée](help:user.money.customers.link)).
 
 #### Horaires et exceptions
 
@@ -5104,8 +5110,8 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 **Étapes**
 
 1. Ouvrez **Données de base** et touchez **Emploi du temps**.
-2. Touchez **Ajouter un cours à la semaine**, choisissez le **Cours**, les **Enseignants et organisateurs** (ou l'**Intervenant**, quand une seule personne mène chaque cours), la **Salle** et le **Jour**, puis l'heure.
-3. Vérifiez **Durée en minutes** et **Places** (repris du cours) et le **Premier jour**, puis enregistrez : la page dit combien de séances ont été créées.
+2. Touchez **Ajouter un cours à la semaine**, choisissez le **Cours** ou **Nouveau cours** (voir [Votre premier cours](help:user.sessions.timetable.first)), les **Enseignants et organisateurs** (ou l'**Intervenant**, quand une seule personne mène chaque cours), la **Salle** ou **Pas encore de salle**, et le **Jour**. Réglez l'**Heure de début**.
+3. Vérifiez **Durée en minutes** et **Nombre de places** (repris du cours) et le **Premier jour**, puis enregistrez : la page dit combien de séances ont été créées.
 
 **Bon à savoir**
 
@@ -5114,11 +5120,27 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 - Aucune séance n'est créée un jour de fermeture ni un jour férié ; un cours du samedi ou du dimanche est créé comme les autres.
 - Touchez la ligne du haut qui dit combien de semaines à l'avance, puis **Semaines à l'avance**, pour changer combien de semaines à l'avance les séances sont créées ; chaque heure, les suivantes s'ajoutent.
 - Un intervenant ou une salle déjà occupés à cette heure sont refusés, et le message nomme le jour.
-- **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
+- Sous **Plus**, **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
 - Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle. **Retirés** liste ces cours, pour les rétablir.
 - Quand vous planifiez un cours que vous donnez et que vous n'avez pas encore accepté d'être nommé, le formulaire du cours le demande une fois : **Montrer mon nom aux clients**. Vous seul pouvez accepter.
 
 **Voir aussi:** [Planifier les cours dans le Calendrier](help:user.sessions.planner) · [Intervenants](help:user.sessions.practitioners) · [Salles des séances](help:user.sessions.rooms)
+
+#### Votre premier cours
+
+Un studio qui n'a encore ni cours, ni enseignant, ni salle met son premier cours à l'emploi du temps avec un seul formulaire.
+
+1. Dans **Emploi du temps**, touchez **Ajouter un cours à la semaine**. **Nouveau cours**, **Vous** et **Pas encore de salle** sont déjà choisis.
+2. Remplissez le **Nom du cours** et son **Prix**. Sous le prix figure ce que paie un client.
+3. Touchez chaque **Jour** où le cours a lieu et réglez l'**Heure de début**.
+4. Vérifiez **Durée en minutes** (60) et **Nombre de places** (12, ou autant que la salle en contient si elle en contient moins), puis touchez **Enregistrer**.
+
+- Plusieurs jours sont enregistrés en une fois, tous à la même heure. Chaque jour figure ensuite seul à l'emploi du temps : ouvrez-le pour ne modifier que ce jour.
+- Le cours fait alors partie de vos **Services**, et la personne qui le donne de vos **Intervenants**. **Vous** relie votre propre compte ; les clients ne lisent votre nom qu'une fois que vous l'acceptez.
+- Avec **Pas encore de salle**, le cours peut être réservé : l'emploi du temps et le Calendrier le disent, et les clients ne lisent aucun lieu. Ouvrez-le plus tard et choisissez la **Salle**.
+- Si un jour ne peut pas être enregistré, parce que l'enseignant ou la salle est pris, rien n'est enregistré et le formulaire garde ce que vous avez saisi.
+
+**Voir aussi:** [Proposée en séance](help:user.money.services.session) · [Intervenants](help:user.sessions.practitioners) · [Salles des séances](help:user.sessions.rooms)
 
 #### Un cycle dans l'emploi du temps
 
@@ -5781,7 +5803,7 @@ Votre entreprise a des sites à l'étranger, dans un autre pays ou une autre dev
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Organisation**.
+1. Dans [Espace](app:/workspace-settings?section=business), sous **Activité**, ouvrez **Organisation**.
 2. Si l'entreprise n'est encore dans aucune organisation, touchez **Faire de cette entreprise la tête d’une organisation** et donnez-lui un nom.
 3. Touchez **Ajouter une de mes entreprises** pour faire d'une autre entreprise dont vous êtes propriétaire une maison de l'organisation.
 4. Touchez **Retirer de l’organisation** à côté d'une maison pour en refaire une entreprise indépendante.
@@ -5834,7 +5856,7 @@ Vous voulez votre adresse postale sur le papier que l'espace envoie.
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Informations générales**, remplissez **Adresse de l'espace**.
+1. Dans [Espace](app:/workspace-settings?section=general), sous **Informations générales**, remplissez **Adresse de l'espace**.
 2. Touchez **Enregistrer**.
 
 **Bon à savoir**
@@ -5854,7 +5876,7 @@ Vous voulez que les membres trouvent le groupe WhatsApp de votre communauté.
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Communauté et invitations**.
+1. Dans [Espace](app:/workspace-settings?section=community), ouvrez **Communauté et invitations**.
 2. Collez le lien d'invitation du groupe dans **Lien du groupe WhatsApp**.
 3. Touchez **Enregistrer**.
 
@@ -5875,7 +5897,7 @@ Vous voulez que les invitations vous ressemblent, dans chaque langue que vous ut
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Communauté et invitations**.
+1. Dans [Espace](app:/workspace-settings?section=community), ouvrez **Communauté et invitations**.
 2. Sous **Langue du message**, choisissez la langue du texte que vous modifiez.
 3. Écrivez le texte. Touchez une balise comme {firstName} ou {inviteLink} pour l'insérer à l'endroit du curseur.
 4. Touchez **Enregistrer**.
@@ -5898,7 +5920,7 @@ Vous voulez que chaque personne qui rejoint l'espace commence avec le même abon
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Nouveaux membres**.
+1. Dans [Espace](app:/workspace-settings?section=membership), ouvrez **Nouveaux membres**.
 2. Réglez le pourcentage d'**Abonnement** avec les boutons moins et plus.
 3. Choisissez **Bloqué une fois épuisé**, **Paiement à l'usage** ou **Doit acheter un forfait**.
 4. Touchez **Enregistrer**.
@@ -5943,7 +5965,7 @@ Vous voulez que l'application emploie vos mots : un autre nom pour une place, po
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Apparence et libellés** et touchez **Vocabulaire**.
+1. Dans [Espace](app:/workspace-settings?section=appearance), ouvrez **Apparence et libellés** et touchez **Vocabulaire**.
 2. Trouvez un mot avec **Rechercher un mot**, ou touchez **Modifiés seulement** pour voir ce que vous avez renommé.
 3. Touchez le crayon à côté du mot et saisissez le vôtre, pour chaque langue.
 
@@ -5966,7 +5988,7 @@ Vous voulez que l'application porte votre couleur. Choisissez-en une et l'applic
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Apparence et libellés** et touchez **Couleurs**. La ligne est là tant que **Couleurs de l’espace** est activée dans les fonctionnalités.
+1. Dans [Espace](app:/workspace-settings?section=appearance), ouvrez **Apparence et libellés** et touchez **Couleurs**. La ligne est là tant que **Couleurs de l’espace** est activée dans les fonctionnalités.
 2. Touchez l'une des couleurs, ou saisissez un code comme #0F766E dans **Couleur**.
 3. Vérifiez **Ce que cela donne**, en **Clair** et en **Sombre**.
 4. Touchez **Enregistrer**. **Couleurs du produit** supprime les vôtres.
@@ -6031,7 +6053,7 @@ Vous avez dessiné le plan sur une photo et voulez que la pièce apparaisse à t
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Apparence et libellés**.
+1. Dans [Espace](app:/workspace-settings?section=appearance), ouvrez **Apparence et libellés**.
 2. Faites glisser le curseur **Transparence des tables**. La valeur s'affiche comme **Opacité**.
 3. Touchez **Enregistrer**.
 
@@ -6054,7 +6076,7 @@ Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que 
 
 **Étapes**
 
-1. Ouvrez la [Page publique de l'espace](app:/settings/public-page), ou touchez-la en haut de **Espace**.
+1. Ouvrez la [Page publique de l'espace](app:/settings/public-page), ou touchez-la dans **Espace**, sous **Activité**.
 2. Activez **Visible dans l’annuaire public**.
 3. Choisissez le type d'hôte, et complétez **Description**, **Adresse publique**, **E-mail public**, **Téléphone public** et **Site internet**.
 4. Touchez **Enregistrer et voir la vue externe**.
@@ -6304,7 +6326,7 @@ Vous voulez un fichier contenant le plan et les réglages, pour le garder en sau
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings) et allez à **Modèles et données**.
+1. Ouvrez [Espace](app:/workspace-settings?section=tools) et allez à **Modèles et données**.
 2. Touchez **Exporter l'espace (XML)**.
 
 **Bon à savoir**
@@ -6323,7 +6345,7 @@ Vous voulez appliquer un fichier exporté à un espace.
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Modèles et données**, touchez **Importer l'espace (XML)**.
+1. Dans [Espace](app:/workspace-settings?section=tools), sous **Modèles et données**, touchez **Importer l'espace (XML)**.
 2. Choisissez le fichier et lisez l'aperçu : étages, bureaux, tables, places et configuration.
 3. Touchez **Remplacer et importer**.
 
@@ -6869,7 +6891,7 @@ Vous voulez choisir quand partent les deux factures automatiques : l'abonnement 
 
 **Étapes**
 
-1. Ouvrez [Espace de coworking](app:/workspace-settings) et le groupe **Paiements et facturation**.
+1. Ouvrez [Espace de coworking](app:/workspace-settings?section=payments) et le groupe **Paiements et facturation**.
 2. Touchez **Calendrier de facturation**.
 3. Sous **Abonnement, à l’avance**, activez ou désactivez **Émettre automatiquement** et choisissez **Jours avant le début du mois**. La ligne en dessous indique la date obtenue.
 4. Sous **Le mois qui vient de finir**, activez ou désactivez **Émettre automatiquement**. Activez **Même s’il n’y a rien à payer** pour envoyer un document à zéro.
@@ -7122,7 +7144,7 @@ Vous voulez que vos factures vous désignent correctement : qui vous êtes, comm
 
 **Étapes**
 
-1. Ouvrez [Espace de coworking](app:/workspace-settings) et touchez **Identité légale et facturation électronique**, ou allez directement à [Identité légale et facturation électronique](app:/legal-identity).
+1. Ouvrez [Espace de coworking](app:/workspace-settings?section=payments) et touchez **Identité légale et facturation électronique**, ou allez directement à [Identité légale et facturation électronique](app:/legal-identity).
 2. Avancez de haut en bas : le régime de TVA d'abord, puis les identifiants, l'adresse et les **Mentions de facturation**.
 3. Touchez **Enregistrer** : le bouton reste visible sous la page et n'est proposé qu'une fois quelque chose modifié. Dans une fenêtre large, le nom de chaque section se tient à côté de ses champs.
 
@@ -9447,7 +9469,7 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings), ou suivez la première étape du guide de configuration.
+1. Ouvrez [Espace](app:/workspace-settings?section=business), ou suivez la première étape du guide de configuration.
 2. Touchez **Quel genre d’activité est-ce ?** et choisissez un genre. Si l’activité est plusieurs choses à la fois, cochez d’autres genres sous **C’est aussi… (facultatif)**.
 3. Lisez les deux listes, **S’active** et **Se désactive**. Chaque ligne est cochée : décochez ce que vous ne voulez pas. Ce dont une ligne a besoin, ou ce qui part avec elle, est indiqué dessous. Un **Commerce** choisit aussi son type ici. Touchez ensuite **Utiliser cela**.
 
@@ -9742,7 +9764,7 @@ Vous voulez que l’espace sache où il vit. Ces quatre choix pèsent plus qu’
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings) et allez à **Informations générales**.
+1. Ouvrez [Espace](app:/workspace-settings?section=general) et allez à **Informations générales**.
 2. Choisissez le **Pays** ; la **Devise** et le **Fuseau horaire** suivent, et vous pouvez les corriger. Pour l’Atelier du Marché : France, EUR, Europe/Paris.
 3. Choisissez la **Langue de l'espace**, puis touchez **Enregistrer**.
 
@@ -9846,7 +9868,7 @@ Vous voulez la preuve que l’espace est prêt, avant d’inviter qui que ce soi
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings) : la carte **Mise en place de cet espace** liste chaque domaine avec son état, et l’étape suivante.
+1. Ouvrez [Espace](app:/workspace-settings?section=business) : la carte **Mise en place de cet espace** liste chaque domaine avec son état, et l’étape suivante.
 2. Ouvrez [Réserver](app:/reserve). Les propriétaires et les administrateurs qui ont la permission de configuration voient la carte *Premiers pas dans* votre espace. S’il manque quelque chose, elle dit *Avant que quiconque puisse réserver ici*, avec **Terminer la mise en place**.
 3. Réservez vous-même une place pour tester, puis annulez-la.
 
@@ -10207,7 +10229,7 @@ Vous êtes sur le point de modifier une fonctionnalité et vous voulez voir l’
 
 Une fonctionnalité est retenue quand vous l’avez choisie mais que quelque chose dont elle a besoin est désactivé. Son propre interrupteur reste activé, c’est pourquoi on la manque facilement : l’écran dit que la fonctionnalité est activée, et l’application ne la propose pas. La carte indique combien de fonctionnalités sont retenues (« … sont activées mais attendent un prérequis désactivé ») et quel prérequis elles attendent, et vous corrigez cela dans [Fonctionnalités](app:/features) même. [Ce qui vous attend](help:user.collaborate.attention) montre la même chose, en une ligne par prérequis désactivé.
 
-D’autres choses qu’une fonctionnalité peut attendre ne figurent pas sur cet écran. Une fonctionnalité peut être activée et pleinement autorisée alors que ses informations manquent : votre identité légale, un site, un prestataire de paiement. Elles apparaissent dans **Mise en place de cet espace**, en haut des réglages de l’espace : l’identité légale, quand **Factures** est activé, sous **L'identité légale et l'adresse de l'espace**, le reste sous **Informations requises par vos fonctionnalités (identité, banque, plateformes)**.
+D’autres choses qu’une fonctionnalité peut attendre ne figurent pas sur cet écran. Une fonctionnalité peut être activée et pleinement autorisée alors que ses informations manquent : votre identité légale, un site, un prestataire de paiement. Elles apparaissent dans **Mise en place de cet espace**, dans les réglages de l’espace, sous **Activité** : l’identité légale, quand **Factures** est activé, sous **L'identité légale et l'adresse de l'espace**, le reste sous **Informations requises par vos fonctionnalités (identité, banque, plateformes)**.
 
 **Bon à savoir**
 
@@ -10564,7 +10586,7 @@ Vous voulez une invitation qui ressemble à votre espace, dans la langue de la p
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings) et allez à **Communauté et invitations**.
+1. Ouvrez [Espace](app:/workspace-settings?section=community) et allez à **Communauté et invitations**.
 2. Sous **Langue du message**, choisissez la langue pour laquelle vous écrivez. La ligne s’ouvre sur la langue de votre espace.
 3. Rédigez le texte. Touchez une balise pour l’insérer à l’endroit du curseur. La limite est de 2 000 caractères.
 4. Recommencez pour chaque langue que vos membres utilisent, puis touchez **Enregistrer**.
@@ -10704,7 +10726,7 @@ Vous voulez être sûr que chaque demande pour laquelle vous créez une règle p
 
 1. Ouvrez [Règles de validation](app:/validation) et lisez chaque carte personnalisée : « Tous les admins — n’importe lesquels 2 » veut dire deux personnes.
 2. Ouvrez [Membres et forfaits](app:/members). Comptez les propriétaires et administrateurs actifs. Les personnes en pause ou sorties ne comptent pas.
-3. Ouvrez **Mise en place de cet espace** dans [Espace](app:/workspace-settings). Le domaine **Rôles et validation des demandes** dit « Une règle demande plus de validateurs que cet espace n’en compte » quand il en compte trop peu. Le domaine devient alors obligatoire, quel que soit le type de demande, et [Ce qui vous attend](help:user.collaborate.attention) le signale.
+3. Ouvrez **Mise en place de cet espace** dans [Espace](app:/workspace-settings?section=business). Le domaine **Rôles et validation des demandes** dit « Une règle demande plus de validateurs que cet espace n’en compte » quand il en compte trop peu. Le domaine devient alors obligatoire, quel que soit le type de demande, et [Ce qui vous attend](help:user.collaborate.attention) le signale.
 4. Ouvrez [Événements](app:/events). **À décider** montre ce qui attend, et une ligne affiche « 1/2 validations ».
 
 **Bon à savoir**
@@ -11545,14 +11567,14 @@ Vous voulez savoir lesquelles de vos erreurs l'app vous signalera, et où, pour 
 |---|---|---|
 | Une fonction qui en demande une autre | Une fonction ne peut pas marcher sans celle dont elle dépend. Activer une fonction active sa fonction parente et nomme ce qui s'est activé. Désactiver une fonction parente retient ses enfants et conserve leur propre choix. | **Fonctionnalités** : le parcours d'activation avec son aperçu, **Nécessite** et **En attente de la fonction au-dessus** |
 | Un processus retenu | Une fonction activée qui attend quelque chose de désactivé. | **Fonctionnalités**, vue **Processus** : l'état **À examiner** et sa pastille de filtre |
-| La liste de préparation | Une ligne par domaine de l'espace, avec son état, qui agit et où le régler. Domaines : **Jours d’ouverture, fuseau horaire et devise**, **Places réservables sur le plan**, **Formules d’adhésion et tarifs**, **Inviter les premiers membres**, **Comment les membres paient**, **Rôles et validation des demandes**, **Export et restauration**, **Ce que les membres peuvent faire**, **Informations requises par vos fonctionnalités (identité, banque, plateformes)**, **Une première réservation** et, le cas échéant, **L'identité légale et l'adresse de l'espace** (seulement quand **Factures** est activé), **Serveur et version de la base** et **Accès des assistants (facultatif)** (ce dernier seulement quand l'interface MCP est activée). | **Mise en place de cet espace**, en haut d'[Espace](app:/workspace-settings) |
+| La liste de préparation | Une ligne par domaine de l'espace, avec son état, qui agit et où le régler. Domaines : **Jours d’ouverture, fuseau horaire et devise**, **Places réservables sur le plan**, **Formules d’adhésion et tarifs**, **Inviter les premiers membres**, **Comment les membres paient**, **Rôles et validation des demandes**, **Export et restauration**, **Ce que les membres peuvent faire**, **Informations requises par vos fonctionnalités (identité, banque, plateformes)**, **Une première réservation** et, le cas échéant, **L'identité légale et l'adresse de l'espace** (seulement quand **Factures** est activé), **Serveur et version de la base** et **Accès des assistants (facultatif)** (ce dernier seulement quand l'interface MCP est activée). | **Mise en place de cet espace**, en haut d'[Espace](app:/workspace-settings?section=business) |
 | La ligne qui empêche une première réservation | Les domaines que la liste marque **Nécessaire pour une première réservation** : un fuseau horaire, une devise, un jour d'ouverture, une place, des membres qui détiennent **Réserver et utiliser les réservations** (un nouvel espace ne leur accorde rien) et, quand une règle de validation, de quelque nature qu'elle soit, demande plus de validateurs qu'il n'en existe, ces validateurs. Le reste est facultatif et peut être mis de côté avec **Plus tard**. | **Avant que quiconque puisse réserver ici**, sur la carte de démarrage de [Réserver](app:/reserve) |
 | La ligne qui empêche une première facture | Quand **Factures** est activé, l'identité légale et l'adresse de l'espace. Aucune facture ne peut être émise sans elles, si bien que le domaine ne peut pas être mis de côté. | **Mise en place de cet espace** : le domaine **L'identité légale et l'adresse de l'espace**, marqué **Nécessaire avant de facturer** ; tant qu'il est la prochaine étape, le titre de la carte indique « Avant de facturer : … » |
 | Ce dont vos fonctions ont encore besoin en local | Les coordonnées bancaires, un prestataire de paiement en ligne, un compte de facturation électronique, un site. L'identité légale n'est pas listée ici : quand **Factures** est activé, elle forme un domaine à part (ci-dessus). | La même carte, domaine **Informations requises par vos fonctionnalités (identité, banque, plateformes)**, avec **Configurer** et **Recommandé** |
 | Le garde-fou des factures | Une facture est refusée tant qu'elle n'est pas complète : l'adresse de l'espace, son numéro de TVA, un pays pour lequel l'app émet des factures, un fondement légal pour une exonération, le nom, l'adresse et le numéro de TVA du membre en cas d'autoliquidation, un taux de TVA en vigueur, une explication pour chaque ligne facturée à 0 %. Les factures transfrontalières, en autoliquidation, à l'export et exonérées sont refusées : émettez-les en dehors de l'app. | **Complétez ces informations avant d'émettre**, avec la liste des éléments manquants |
 | Le garde-fou du paiement en ligne | Quand **Paiements en ligne** est désactivé, le serveur refuse un nouveau paiement en ligne. Un paiement déjà ouvert se règle encore. | Les écrans de paiement (la ligne de la fonction n'en dit rien) |
 | Le garde-fou de validation | **Validations requises** au-delà du nombre de personnes disponibles, pour tout type de demande. | **Pas assez de validateurs éligibles.** dans l'éditeur de règle ; « Une règle demande plus de validateurs que cet espace n'en compte » dans la liste de préparation, où **Rôles et validation des demandes** devient alors obligatoire |
-| Le verrou de la devise et du pays | Dès que l'espace a émis un document ou enregistré de l'argent, le serveur refuse tout changement de **Devise** ou de **Pays**, depuis le formulaire des réglages, un import ou ailleurs. Le fuseau horaire n'est pas verrouillé. | « La devise et le pays sont figés dès que l'espace a émis un document ou enregistré de l'argent. Rien n'a été enregistré. » quand vous enregistrez [Espace](app:/workspace-settings) |
+| Le verrou de la devise et du pays | Dès que l'espace a émis un document ou enregistré de l'argent, le serveur refuse tout changement de **Devise** ou de **Pays**, depuis le formulaire des réglages, un import ou ailleurs. Le fuseau horaire n'est pas verrouillé. | « La devise et le pays sont figés dès que l'espace a émis un document ou enregistré de l'argent. Rien n'a été enregistré. » quand vous enregistrez [Espace](app:/workspace-settings?section=general) |
 | La boîte du propriétaire | Ce qui reste à configurer : une ligne « À configurer : … » pour chaque domaine obligatoire de la liste de préparation qui n'est pas prêt, et une ligne « … fonctionnalités activées attendent « … » » pour chaque fonctionnalité désactivée qui en retient d'autres. | [Ce qui vous attend](help:user.collaborate.attention) ; un appui ouvre l'écran où cela se règle, ou **Fonctionnalités** |
 | Le garde-fou des séquences de numérotation | Une remise à zéro plus fréquente que la date imprimée dans le numéro est refusée. | [Séquences de numérotation](app:/settings/number-sequences), à l'enregistrement |
 | Le contrôle de maturité | Une fonction évaluée **Alpha** ou **Bêta**. | Une confirmation avant de l'activer, et un badge sur chaque interrupteur |
@@ -11605,7 +11627,7 @@ Vous voulez une preuve, pas une impression, avant d'ouvrir. Trente et un contrô
 
 | N° | Contrôle | Où | À quoi ressemble un bon résultat |
 |---|---|---|---|
-| 1 | Pays, devise, fuseau horaire | [Espace](app:/workspace-settings), **Informations générales** | Atelier du Marché : France, EUR, Europe/Paris, réglés avant le premier document ou paiement, après quoi la devise et le pays sont verrouillés |
+| 1 | Pays, devise, fuseau horaire | [Espace](app:/workspace-settings?section=general), **Informations générales** | Atelier du Marché : France, EUR, Europe/Paris, réglés avant le premier document ou paiement, après quoi la devise et le pays sont verrouillés |
 | 2 | Langue de l'espace | Même écran | La langue dans laquelle vos invitations sont écrites |
 | 3 | Jours et horaires d'ouverture | [Disponibilité](app:/availability) | Les jours d'ouverture sont cochés ; les horaires correspondent au jour |
 | 4 | Jours de fermeture | Disponibilité, jours de fermeture | Les jours fériés et fermetures des mois à venir sont saisis, avant la première fin de mois |
@@ -11945,7 +11967,7 @@ Les décisions que vous allez rencontrer ont des noms. Voici ce que chacun signi
 | Remise à zéro de la numérotation | La fréquence à laquelle le numéro de facture repart de zéro. Elle ne peut pas être plus fréquente que la date imprimée sur la facture. |
 | Paire d'environnements | Un côté test et un côté réel d'un même espace. |
 | Modèle | Une configuration enregistrée (plan, règles, tarifs, rôles) que vous pouvez appliquer à un nouvel espace. Il ne reprend jamais l'identité ni les coordonnées de paiement. |
-| Préparation | La liste de contrôle en haut des réglages de l'espace, qui dit ce qui manque avant que l'on puisse réserver, et avant la première facture. |
+| Préparation | La liste de contrôle des réglages de l'espace, sous **Activité**, qui dit ce qui manque avant que l'on puisse réserver, et avant la première facture. |
 | Retenue | Une fonction activée qui attend une autre fonction désactivée. |
 | Kiosque | Un écran partagé à la porte où les membres enregistrent leur arrivée et leur départ. |
 | Badge | Une carte ou une étiquette qu'un membre présente pour s'enregistrer à un kiosque. |
@@ -11986,7 +12008,7 @@ Toute la mise en place sur une page. *Réversible* vous dit si vous pouvez chang
 
 | Étape | Où dans l'app | Durée | Réversible ? |
 |---|---|---|---|
-| 1. Pays, devise, fuseau horaire, langue | [Réglages de l'espace](app:/workspace-settings) | 5 minutes | Oui, jusqu'au premier document ou paiement ; ensuite la devise et le pays sont verrouillés |
+| 1. Pays, devise, fuseau horaire, langue | [Réglages de l'espace](app:/workspace-settings?section=general) | 5 minutes | Oui, jusqu'au premier document ou paiement ; ensuite la devise et le pays sont verrouillés |
 | 2. Plan | [Éditeur de l'espace](app:/editor) | 30 minutes | Oui, jusqu'à la première réservation ; ensuite, modifiez un objet à la fois |
 | 3. Règles d'ouverture | Disponibilité | 10 minutes | Oui |
 | 4. Fonctionnalités | [Fonctionnalités](app:/features) | 10 minutes | Oui. Désactiver arrête les nouveaux usages et ne supprime rien |

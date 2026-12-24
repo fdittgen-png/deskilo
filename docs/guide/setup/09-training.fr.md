@@ -196,7 +196,7 @@ Les décisions que vous allez rencontrer ont des noms. Voici ce que chacun signi
 | Remise à zéro de la numérotation | La fréquence à laquelle le numéro de facture repart de zéro. Elle ne peut pas être plus fréquente que la date imprimée sur la facture. |
 | Paire d'environnements | Un côté test et un côté réel d'un même espace. |
 | Modèle | Une configuration enregistrée (plan, règles, tarifs, rôles) que vous pouvez appliquer à un nouvel espace. Il ne reprend jamais l'identité ni les coordonnées de paiement. |
-| Préparation | La liste de contrôle en haut des réglages de l'espace, qui dit ce qui manque avant que l'on puisse réserver, et avant la première facture. |
+| Préparation | La liste de contrôle des réglages de l'espace, sous **Activité**, qui dit ce qui manque avant que l'on puisse réserver, et avant la première facture. |
 | Retenue | Une fonction activée qui attend une autre fonction désactivée. |
 | Kiosque | Un écran partagé à la porte où les membres enregistrent leur arrivée et leur départ. |
 | Badge | Une carte ou une étiquette qu'un membre présente pour s'enregistrer à un kiosque. |
@@ -239,7 +239,7 @@ Toute la mise en place sur une page. *Réversible* vous dit si vous pouvez chang
 
 | Étape | Où dans l'app | Durée | Réversible ? |
 |---|---|---|---|
-| 1. Pays, devise, fuseau horaire, langue | [Réglages de l'espace](app:/workspace-settings) | 5 minutes | Oui, jusqu'au premier document ou paiement ; ensuite la devise et le pays sont verrouillés |
+| 1. Pays, devise, fuseau horaire, langue | [Réglages de l'espace](app:/workspace-settings?section=general) | 5 minutes | Oui, jusqu'au premier document ou paiement ; ensuite la devise et le pays sont verrouillés |
 | 2. Plan | [Éditeur de l'espace](app:/editor) | 30 minutes | Oui, jusqu'à la première réservation ; ensuite, modifiez un objet à la fois |
 | 3. Règles d'ouverture | Disponibilité | 10 minutes | Oui |
 | 4. Fonctionnalités | [Fonctionnalités](app:/features) | 10 minutes | Oui. Désactiver arrête les nouveaux usages et ne supprime rien |

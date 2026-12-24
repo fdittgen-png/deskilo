@@ -72,6 +72,7 @@ begin
   if v_d.id is not null then
     update public.session_deposits set session_id = v_s.id, booking_id = v_nb.id where id = v_d.id;
   end if;
+  perform public.session_teacher_moved(v_b.id, v_s.id);
   return public.session_request_end(p_workspace_id, p_request_id, jsonb_strip_nulls(jsonb_build_object(
     'booking_id', v_nb.id, 'state', v_nb.state, 'held_until', v_nb.held_until, 'moved_from', v_b.id,
     'session_id', v_s.id, 'practitioner_id', v_s.practitioner_id, 'room_id', v_s.room_id, 'starts_at', v_s.starts_at,

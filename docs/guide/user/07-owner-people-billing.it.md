@@ -465,7 +465,7 @@ Vuole scegliere quando partono le due fatture automatiche: l'abbonamento prima d
 
 **Passaggi**
 
-1. Apra [Spazio di coworking](app:/workspace-settings) e il gruppo **Pagamenti e fatturazione**.
+1. Apra [Spazio di coworking](app:/workspace-settings?section=payments) e il gruppo **Pagamenti e fatturazione**.
 2. Tocchi **Calendario di fatturazione**.
 3. Sotto **Abbonamento, in anticipo**, attivi o disattivi **Emetti automaticamente** e scelga i **Giorni prima dell’inizio del mese**. La riga sotto indica la data risultante.
 4. Sotto **Il mese appena concluso**, attivi o disattivi **Emetti automaticamente**. Attivi **Anche quando non c’è nulla da pagare** per inviare un documento a zero.

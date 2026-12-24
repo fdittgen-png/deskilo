@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_spacing.dart';
+import '../adaptive/window_class.dart';
 
 /// The measures of a [FieldPair].
 abstract final class FieldPairMetrics {
@@ -24,6 +25,7 @@ class FieldPair extends StatelessWidget {
     this.secondFlex = 1,
     this.labels,
     this.minRoom = 0,
+    this.stackedOnPhone = false,
     super.key,
   });
 
@@ -38,6 +40,9 @@ class FieldPair extends StatelessWidget {
   /// The room a pair with [labels] asks for beside whole labels: a form that is one column on a phone gives
   /// [FieldPairMetrics.pairMinWidth].
   final double minRoom;
+
+  /// Whether a window of a phone's width keeps one column, whatever the room.
+  final bool stackedOnPhone;
 
   // content-fit: the room a field's own padding takes from its label, on both sides
   static const double _labelInset = 2 * AppSpacing.md;
@@ -55,7 +60,9 @@ class FieldPair extends StatelessWidget {
     return whole;
   }
 
+  /// Whether the two stand side by side in [room].
   bool _paired(BuildContext context, double room) {
+    if (stackedOnPhone && WindowClass.of(context) == WindowClass.compact) return false;
     final labels = this.labels;
     if (labels == null) return room >= FieldPairMetrics.pairMinWidth;
     if (room < minRoom) return false;

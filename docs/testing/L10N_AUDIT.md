@@ -16,7 +16,7 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/core/demo/data/demo_workspace_units.dart:36` | label | Carton | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/data/demo_workspace_units.dart:37` | label | Third | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/data/demo_workspace_units.dart:38` | label | Roll | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_billing_customer_seed.dart:63` | label | Warehouse | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_billing_customer_seed.dart:82` | label | Warehouse | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_calendar_seed.dart:61` | title | Check-in | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_calendar_seed.dart:73` | title | Check-out | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_calendar_seed.dart:85` | title | Check-in | core/demo | KEEP_NON_UI_LITERAL |
@@ -29,7 +29,7 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/core/demo/seed/demo_city_workflow_seed.dart:97` | label | Bruno · card | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_city_workflow_seed.dart:106` | title | House rules | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_city_workflow_seed.dart:113` | title | Printing and workspace guide | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_freelancer_seed.dart:239` | label | Standard | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_freelancer_seed.dart:261` | label | Standard | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_french_reporting_seed.dart:50` | title | Welcome kit and day pass | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_french_reporting_seed.dart:52` | label | Welcome kit | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_french_reporting_seed.dart:53` | label | Day pass | core/demo | KEEP_NON_UI_LITERAL |

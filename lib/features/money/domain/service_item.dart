@@ -71,6 +71,12 @@ List<ServiceItem> consumptionChoices(Iterable<ServiceItem> items) => [
   for (final s in items) if (s.kind == ItemKind.product) s,
 ];
 
+/// The ids of those of [services] that are given online and so need no room.
+Set<String> onlineServiceIds(Iterable<ServiceItem> services) => {
+  for (final service in services)
+    if (service.session.delivery == ServiceDelivery.online) service.id,
+};
+
 extension ServiceItemKind on ServiceItem {
   ItemKind get kind => stockable ? ItemKind.product : ItemKind.service;
 

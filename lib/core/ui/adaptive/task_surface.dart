@@ -88,12 +88,12 @@ abstract final class TaskSurfaceMetrics {
 /// The container a task of [size] takes in a window of [windowClass].
 _TaskContainer _containerFor(TaskSize size, WindowClass windowClass) =>
     switch (windowClass) {
-      WindowClass.compact when size == TaskSize.review => _TaskContainer.page,
+      WindowClass.compact when size == TaskSize.review || size == TaskSize.question => _TaskContainer.page,
       _ when size == TaskSize.review => _TaskContainer.widePanel,
       WindowClass.compact => _TaskContainer.sheet,
       WindowClass.medium => _TaskContainer.dialog,
       _ => switch (size) {
-        TaskSize.short || TaskSize.wide => _TaskContainer.dialog,
+        TaskSize.short || TaskSize.wide || TaskSize.question => _TaskContainer.dialog,
         // A long task is a page (long_task_page.dart), never this route.
         TaskSize.standard || TaskSize.review || TaskSize.long => _TaskContainer.sidePanel,
       },

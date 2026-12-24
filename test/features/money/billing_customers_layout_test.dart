@@ -187,7 +187,7 @@ void main() {
       _en.billingCustomerVatId,
       _en.billingCustomerEmail,
       _en.billingCustomerCapacity,
-      _en.billingCustomerLinkSection,
+      _en.linkedBusinessTitle,
     ]) {
       expect(
         find.descendant(of: header, matching: find.text(title.toUpperCase())),
@@ -205,7 +205,7 @@ void main() {
       tester.widget(_key('billing-customer-verified-c-1')),
       isA<StatusChip>().having((c) => c.tone, 'tone', StatusTone.ok),
     );
-    expect(find.text(_en.billingCustomerLinkVerified), findsOneWidget);
+    expect(find.text(_en.businessLinkStateConfirmed), findsOneWidget);
     // the one filled action of the page is in its bar
     expect(tester.widget(_key('billing-customer-add')), isA<FilledButton>());
     expect(
@@ -257,7 +257,7 @@ void main() {
     expect(
       tester.widget<Text>(_key('billing-customer-verified-c-1')).data,
       '34120 Pezenas · FR · ${_en.billingCustomerBusiness} · '
-      '${_en.billingCustomerLinkVerified}',
+      '${_en.linkedBusinessTitle}',
     );
     expect(
       find.ancestor(
@@ -294,7 +294,7 @@ void main() {
   testWidgets('on a large window a row opens the record beside the table, '
       'with its groups and its doors, and the cross closes it', (tester) async {
     // high enough that the whole record is built: its list builds only what is near the window
-    await _open(tester, const Size(1440, 1200), record: 'c-1');
+    await _open(tester, const Size(1440, 1800), record: 'c-1');
     final header = find.byType(RecordsHeader<BillingParty>);
     expect(header, findsOneWidget);
     expect(
@@ -306,7 +306,7 @@ void main() {
       _en.addressTitle,
       _en.suppliersSectionTax,
       _en.suppliersFieldContact,
-      _en.billingCustomerLinkSection,
+      _en.linkedBusinessTitle,
       _en.billingAccessAction,
     ]) {
       expect(find.text(group), findsOneWidget, reason: group);
@@ -342,7 +342,7 @@ void main() {
     expect(find.text('1 rue du Port'), findsOneWidget);
     expect(find.text('FR40303265045'), findsOneWidget);
     expect(find.text('+33 4 67 00 00 00'), findsOneWidget);
-    expect(find.text(_en.billingCustomerLinkVerified), findsWidgets);
+    expect(find.text(_en.linkedBusinessTitle), findsWidgets);
     for (final door in ['edit', 'link-c-1', 'access-c-1', 'add']) {
       expect(_key('billing-customer-$door'), findsNothing, reason: door);
     }
@@ -488,6 +488,8 @@ void main() {
   testWidgets('a code typed for the link is not dropped by a click beside '
       'the task', (tester) async {
     await _open(tester, const Size(1440, 900), record: 'c-3');
+    await tester.ensureVisible(_key('billing-customer-link-c-3'));
+    await _settle(tester);
     await tester.tap(_key('billing-customer-link-c-3'));
     await _settle(tester);
     await tester.tap(_key('billing-link-code'));

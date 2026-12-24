@@ -251,6 +251,30 @@ void main() {
     expect(_rentalLines(tester), 2);
   });
 
+  testWidgets('opened for a customer alone, the customer stands and their rentals are offered as after a choice', (
+    tester,
+  ) async {
+    final o = await _open(tester, at: (customer, _) => Routes.invoicingStandaloneNewFor(customer));
+    expect(find.descendant(of: _key('standalone-customer'), matching: find.text('Atelier Plume')), findsOneWidget);
+    expect(_ticked(tester), isTrue);
+    expect(_rentalLines(tester), 2);
+    await _tap(tester, _key('standalone-check'));
+    expect(await _issue(tester, o), _sum(o.rentals.take(2)));
+  });
+
+  testWidgets('opened for a customer by who does not manage billing, the invoice is an ordinary one of them', (
+    tester,
+  ) async {
+    final o = await _open(
+      tester,
+      manages: false,
+      at: (customer, _) => Routes.invoicingStandaloneNewFor(customer),
+    );
+    expect(find.descendant(of: _key('standalone-customer'), matching: find.text('Atelier Plume')), findsOneWidget);
+    expect(_key('rentals-take-over'), findsNothing);
+    expect(o.charges.reads, 0);
+  });
+
   testWidgets('whoever does not manage billing is offered nothing, and nothing is read', (tester) async {
     final o = await _open(tester, manages: false, at: (customer, _) => Routes.invoicingRentalsOf(customer));
     await _choose(tester, 'Atelier Plume');
