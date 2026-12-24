@@ -94,7 +94,7 @@ void _expectRefused(Shelf shelf) {
   final run = shelf.session.state.value.run!;
   expect(shelf.books.value, isEmpty);
   expect(run.state, GuideRunState.running);
-  expect(run.statusOf('g7'), GuideStepStatus.pending);
+  expect(run.statusOf('g6'), GuideStepStatus.pending);
   expect(find.text(ShelfText.titleMissing), findsOneWidget);
   expect(find.text(ShelfText.afterRefusal), findsOneWidget);
 }
@@ -122,7 +122,6 @@ void main() {
       [
         ('shelf.tap', 'book-add', shelfPage),
         ('shelf.open', bookPage, bookPage),
-        ('shelf.fill', 'book-title', bookPage),
         ('shelf.tap', 'book-lent', bookPage),
         ('shelf.fill', 'book-title', bookPage),
         ('shelf.tap', 'book-save', bookPage),
@@ -130,7 +129,8 @@ void main() {
         ('shelf.open', shelfPage, shelfPage),
       ],
     );
-    expect(guide.steps[6].expectedOutcomes, {'shelf.kept'});
+    expect(guide.steps[5].expectedOutcomes, {'shelf.kept'});
+    expect(guide.steps[5].anchor, 'book-save');
   });
 
   testWidgets('what was typed is in the recording only where it was chosen', (
@@ -158,13 +158,10 @@ void main() {
 
     await _expectRing(tester, shelf, 1, 'book-add');
     await _tap(tester, 'book-add');
-    await _expectRing(tester, shelf, 3, 'book-title');
-    await _type(tester, 'Dune');
-    await _expectRing(tester, shelf, 4, 'book-lent');
+    await _expectRing(tester, shelf, 3, 'book-lent');
     await _tap(tester, 'book-lent');
-    await _expectRing(tester, shelf, 5, 'book-title');
+    await _expectRing(tester, shelf, 4, 'book-title');
 
-    await tester.enterText(_at('book-title'), '');
     await _tap(tester, 'book-save');
     _expectRefused(shelf);
     await tester.enterText(_at('book-title'), 'Dune');
@@ -219,14 +216,10 @@ void main() {
 
     await _expectRing(tester, shelf, 1, 'book-add');
     await press('book-add');
-    await _expectRing(tester, shelf, 3, 'book-title');
-    await type('Dune');
-    await tabTo('book-lent');
-    await _expectRing(tester, shelf, 4, 'book-lent');
+    await _expectRing(tester, shelf, 3, 'book-lent');
     await press('book-lent');
-    await _expectRing(tester, shelf, 5, 'book-title');
+    await _expectRing(tester, shelf, 4, 'book-title');
 
-    await type('');
     await press('book-save');
     _expectRefused(shelf);
     await type('Dune');

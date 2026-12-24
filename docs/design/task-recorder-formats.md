@@ -81,8 +81,8 @@ of short names to **typed** values (`domain/step_values.dart`):
 | `true` / `false` | the state a switch, checkbox or chip was left in |
 | `{"redacted": true, "length": n}` | something was entered and is **not kept** |
 
-What is read: a text field's text when the person goes on from it; a switch,
-checkbox or chip's state after its tap; the day, period, resource and window of the
+What is read: a text field's text when the person changed it and goes on from
+it; a switch, checkbox or chip's state after its tap; the day, period, resource and window of the
 booking seams. What is **never** kept, with the switch on or off: a field that
 hides what is typed (`obscureText`), and a field whose autofill hint, key or
 label says it holds a credential, a payment identifier, a tax or national
@@ -270,7 +270,7 @@ from `lib/main.dart` and names the way to any other file of the recorder.
 |---|---|---|
 | `ui.open_screen` | the route PATTERN (`/member/:memberId`), and its bar's title when that is one of the app's messages | the path, an id, a query |
 | `ui.tap` | the control's string key — a literal of the source, or its pattern with the dynamic parts as `{}` (`perm-{}-{}`) — and the first app message it shows | coordinates, text that is not an app message |
-| `ui.commit_field` | the field's key and its decoration's label, when the field loses focus | the value — unless the recording captures values (schema 2), and then never a hidden or sensitive field's |
+| `ui.commit_field` | the field's key and its decoration's label, when the person changed its text and goes on from it | the value — unless the recording captures values (schema 2), and then never a hidden or sensitive field's |
 | `ui.command` (+ result) | the literal `message:` of its `runGuarded` call; the result is done, pending (held for validation), refused (with its category) or unknown | the error text, the data sent |
 | `ui.open_window` / `ui.close_window` | — (a dialog, sheet or menu on the root navigator) | its contents |
 

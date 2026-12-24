@@ -211,6 +211,41 @@ void main() {
     );
   });
 
+  testWidgets('a field left as it was found is no step, a cleared one is', (
+    tester,
+  ) async {
+    /// Goes into the title and out of it again.
+    Future<void> visit() async {
+      await tester.showKeyboard(_at('book-title'));
+      await tester.pump();
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+    }
+
+    final shelf = _Shelf();
+    await shelf.show(tester);
+    await shelf.record(values: true);
+    await visit();
+    await tester.showKeyboard(_at('book-title'));
+    await tester.tap(_at('book-lent'));
+    await tester.pumpAndSettle();
+    expect(shelf.steps.map(_what), [('shelf.tap', 'book-lent', shelfPage)]);
+
+    await _fill(tester, 'book-title', 'red paper');
+    await visit();
+    expect(shelf.steps, hasLength(2));
+    await _fill(tester, 'book-title', '');
+    expect(shelf.steps, hasLength(3));
+    expect(shelf.steps.last.values, StepValues.of({'value': TextValue('')}));
+
+    // What stood there before the recording was not typed in it either.
+    await _fill(tester, 'book-title', 'blue paper');
+    await shelf.recorder.stop();
+    await shelf.record(values: true);
+    await visit();
+    expect(shelf.steps, isEmpty);
+  });
+
   testWidgets('a field not on the list, or a private one, gives no value away',
       (tester) async {
     final shelf = _Shelf();

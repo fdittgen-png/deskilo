@@ -88,10 +88,10 @@ class ControlCapture {
   FocusNode? _focused;
   String? _focusedPage;
 
-  /// In which recording each field was noted last, and what it held. One that
-  /// keeps the focus while its button is pressed, and is left after that, is
-  /// one step.
-  final Expando<(int, String)> _notedText = Expando();
+  /// In which recording each field was found or noted last, and what it held.
+  /// One that keeps the focus while its button is pressed, and is left after
+  /// that, is one step.
+  final Expando<(int, String)> _knownText = Expando();
 
   /// Notes the tap whose handlers are running, unless it is noted by then;
   /// null when none is waiting.
@@ -225,10 +225,10 @@ class ControlCapture {
       _focusedPage = _recording ? controller().currentPage : null;
       _focused = FocusManager.instance.primaryFocus;
       typedText.focused(_focused);
+      if (identical(left, _focused)) return;
+      _findField(_focused?.context);
       final context = left?.context;
-      if (identical(left, _focused) || context == null || !context.mounted) {
-        return;
-      }
+      if (context == null || !context.mounted) return;
       if (!_listening || protectedNow()) return;
       final field = context.findAncestorWidgetOfExactType<EditableText>();
       if (field == null) return;
@@ -240,6 +240,18 @@ class ControlCapture {
     }
   }
 
+  /// The person came to the field shown at [context]: what it holds now, they
+  /// did not type.
+  void _findField(BuildContext? context) {
+    if (context == null || !context.mounted) return;
+    final state = context.findAncestorStateOfType<EditableTextState>();
+    if (state == null) return;
+    _knownText[state] = (controller().epoch, _textOf(state.widget));
+  }
+
+  /// What [field] holds, without the blanks around it.
+  String _textOf(EditableText field) => field.controller.text.trim();
+
   /// Notes the field the person is still in and goes on from: on a touch
   /// screen it keeps the focus while they press [next]. A press into the field
   /// itself is not going on.
@@ -250,16 +262,20 @@ class ControlCapture {
     _noteField(context, page: _focusedPage);
   }
 
-  /// Notes the field shown at [element], once for each text it held.
+  /// Notes the field shown at [element], once for each text the person gave
+  /// it. One left as it was found is no step: a reader would be asked for what
+  /// nobody typed.
   void _noteField(Element element, {required String? page}) {
     final state = element.findAncestorStateOfType<EditableTextState>();
     final key = keyedAncestor(element, control: false)?.key;
     if (state == null || names.isOwn(key)) return;
     final field = state.widget;
     final c = controller();
-    final now = (c.epoch, field.controller.text);
-    if (_notedText[state] == now) return;
-    _notedText[state] = now;
+    // A field nothing is known of in this recording counts as empty.
+    final (epoch, known) = _knownText[state] ?? (c.epoch, '');
+    final text = _textOf(field);
+    if (text == (epoch == c.epoch ? known : '')) return;
+    _knownText[state] = (c.epoch, text);
     final decoration = element
         .findAncestorWidgetOfExactType<TextField>()
         ?.decoration;
