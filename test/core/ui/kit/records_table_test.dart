@@ -577,7 +577,7 @@ void main() {
       expect(find.text('Ada').hitTestable(), findsOneWidget, reason: 'the first record is on the page');
 
       await tester.ensureVisible(_k('records-chip-more-23'));
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(_k('records-chip-more-23').hitTestable(), findsOneWidget, reason: 'the last chip is reached');
       expect(tester.takeException(), isNull);
     });
