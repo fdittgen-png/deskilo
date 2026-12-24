@@ -9045,6 +9045,7 @@ const List<String> uiKeyPatterns = [
   'standalone-line-{}-service-field',
   'standalone-line-{}-service-new',
   'standalone-line-{}-unit',
+  'standalone-line-{}-unit-field',
   'standalone-line-{}-variant',
   'standalone-line-{}-variant-field',
   'starred-{}',

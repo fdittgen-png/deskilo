@@ -24,13 +24,13 @@ import '../../domain/line_unit.dart';
 import '../../domain/sales_policy.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/line_unit_offer.dart' show freeLineUnits, offeredLineUnit;
-import '../widgets/line_unit_picker.dart';
-import 'goods_unit_field.dart';
+import 'goods_unit_field.dart' show startGoodsLine;
 import 'line_asks.dart';
 import 'line_facts.dart';
 import 'line_pricing.dart';
 import 'line_rate_field.dart';
 import 'line_service_field.dart';
+import 'line_unit_field.dart';
 import 'line_unit_text.dart';
 import 'line_variant_field.dart';
 
@@ -345,32 +345,6 @@ class StandaloneLineEditor extends StatelessWidget {
   /// Makes a new service for the line; null for a person who may not, or while the catalogue is off.
   final NewLineService? onNewService;
 
-  /// What the line is counted in: the item's own unit on a goods line, else the units to pick from.
-  Widget _unitField(BuildContext context) {
-    final l = context.l10n;
-    return switch (form.goodsUnit) {
-      _? => GoodsUnitField(key: ValueKey('standalone-line-$index-goods-unit-field'), index: index, workspaceId: workspaceId, form: form, enabled: enabled, onChanged: onChanged, locale: appFormatOf(context).locale, pricing: pricing),
-      null => LineUnitPicker(
-        key: ValueKey('standalone-line-$index-unit'),
-        workspaceId: workspaceId,
-        label: l.standaloneInvoiceLineUnit,
-        value: form.unit, errorText: form.ask(l, StandaloneLineFact.unit),
-        required: true,
-        enabled: enabled,
-        builtIn: form.units,
-        wordOf: (u) => freeLineUnitName(l, u),
-        helper: switch (form.unitNotOffered) {
-          final unit? => l.lineServiceUnitNotOffered(lineUnitName(l, code: unit)),
-          null => null,
-        },
-        onChanged: (code) {
-          if (code.isNotEmpty) form.chooseUnit(code);
-          onChanged();
-        },
-      ),
-    };
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -457,7 +431,7 @@ class StandaloneLineEditor extends StatelessWidget {
                     onChanged();
                   },
                 ),
-                second: _unitField(context),
+                second: LineUnitField(key: ValueKey('standalone-line-$index-unit-field'), index: index, form: form, workspaceId: workspaceId, enabled: enabled, onChanged: onChanged, pricing: pricing),
               ),
             ),
             LineFactsArea(facts: priceFacts),
