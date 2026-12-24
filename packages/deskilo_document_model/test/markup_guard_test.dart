@@ -45,6 +45,16 @@ void main() {
     }
   });
 
+  test('a blank in front of a marker does not hide it from the guard', () {
+    // the blanks the grammar trims: next line, the space that does not break, the byte order mark
+    for (final blank in ['\u{85}', '\u{A0}', '\u{FEFF}']) {
+      for (final marker in ['# 5', '## 5', '> 5', '= 4', '---', '![logo]', ':::']) {
+        expect(_filled('@', '$blank$marker'), ['text($blank$marker)'],
+            reason: 'U+${blank.codeUnitAt(0).toRadixString(16)} before $marker');
+      }
+    }
+  });
+
   test('a value keeps to the heading, the small print and the cell it stands in', () {
     for (final value in values) {
       expect(_filled('# @', value), ['heading($value)'], reason: value);

@@ -21,7 +21,9 @@ const guardedLineBreak = '\u{E003}';
 
 final _signs = RegExp('[$_bar$_stars$_plainLine$guardedLineBreak]');
 final _lineBreaks = RegExp(r'\r\n?|\n');
-final _markerAtLineStart = RegExp(r'^(?=[^\S\n]*(?:#|>|=|---|!\[|:::))', multiLine: true);
+
+/// A marker at the start of a line, behind any blank the grammar trims; U+0085 is one of them and no \s of an expression.
+final _markerAtLineStart = RegExp(r'^(?=(?:[^\S\n]|\x85)*(?:#|>|=|---|!\[|:::))', multiLine: true);
 
 /// [value] so that the band grammar reads it as plain text.
 ///
