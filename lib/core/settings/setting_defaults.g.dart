@@ -68,8 +68,28 @@ abstract final class SettingDefaults {
   static const String businessMoreKinds = '';
   /// `business.shop_type`
   static const String businessShopType = 'other';
+  /// `calendar.ask_before`
+  static const String calendarAskBefore = 'others';
+  /// `calendar.colour`
+  static const String calendarColour = 'what';
+  /// `calendar.density`
+  static const String calendarDensity = 'roomy';
+  /// `calendar.edit_on_board`
+  static const bool calendarEditOnBoard = true;
+  /// `calendar.hours`
+  static const String calendarHours = 'opening';
+  /// `calendar.new_minutes`
+  static const int calendarNewMinutes = 60;
   /// `calendar.range_days`
   static const int calendarRangeDays = 400;
+  /// `calendar.step_minutes`
+  static const int calendarStepMinutes = 15;
+  /// `calendar.view_narrow`
+  static const String calendarViewNarrow = 'day';
+  /// `calendar.view_wide`
+  static const String calendarViewWide = 'week';
+  /// `calendar.weekdays`
+  static const String calendarWeekdays = 'all';
   /// `client_records.access_window_months`
   static const int clientRecordsAccessWindowMonths = 12;
   /// `counter.blind_count`

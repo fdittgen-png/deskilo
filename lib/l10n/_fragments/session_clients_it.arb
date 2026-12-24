@@ -39,7 +39,6 @@
   "clientClassDates": "{count, plural, =0{Nessuna data in arrivo} one{{count} data in arrivo} other{{count} date in arrivo}}",
   "clientClassNoDates": "Questa lezione non ha date in arrivo.",
   "clientClassTaken": "Posti occupati: {taken} su {capacity}",
-  "sessionBookingLater": "Più tardi",
   "sessionTeacherShowName": "Mostrare il mio nome ai clienti",
   "sessionTeacherShowNameNote": "Fino ad allora i clienti leggono che il professionista non è indicato.",
   "sessionTeacherNameShown": "I clienti ora vedono il Suo nome.",

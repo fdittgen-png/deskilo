@@ -5,7 +5,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/devices/device_board.dart' show TillBoardPlace;
+import '../../../core/state/keeps_shown_people.dart';
+import '../../../core/state/kept_unless_refused.dart';
+import '../../../core/state/reads.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/time/clock.dart';
+import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../money/providers/supplier_providers.dart' show shownWithSuppliers;
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../application/session_engagement_commands.dart';
@@ -22,6 +27,7 @@ import '../domain/session_leaders.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_resources.dart';
 import '../domain/session_timetable.dart';
+import '../domain/weekly_pattern.dart';
 import 'recorded_session_providers.dart';
 import 'recorded_sessions.dart';
 import 'session_resource_providers.dart';
@@ -52,6 +58,7 @@ export '../domain/appointments.dart'; // #3637: the Demo's appointments answer t
 export '../domain/my_sessions.dart' show MySessionItem; // #3634: my sessions in Me
 export '../domain/practitioner_engagements.dart' show EngagementKind, PractitionerEngagement; // #4352: the Demo's seed
 export '../domain/roster_payment.dart' show CourseOwed, PlacePaidBy, PlacePaidKind, PlacePayment, SettleHow;
+export '../domain/session_analysis_lists.dart';
 export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
 // #3631 -- what becomes of a single date of the timetable, as the Demo's seed writes it
@@ -78,6 +85,7 @@ export 'class_price_providers.dart' show ClassPrice, ClassPricePort, InMemoryCla
 export 'client_booking_providers.dart' show clientBookingPortProvider;
 export 'my_course_providers.dart' show mySessionCoursePortProvider;
 export 'my_sessions_providers.dart' show mySessionBookingPortProvider, mySessionsRepositoryProvider; // #3634
+export 'session_analysis_providers.dart'; // the Demo answers the lists behind the figures on classes
 export 'session_booking_providers.dart'
     show appointmentPortProvider, appointmentReassignPortProvider, sessionBookingPortProvider, sessionClientsPortProvider;
 export 'session_course_providers.dart'
@@ -172,6 +180,37 @@ final sessionTimetableProvider = FutureProvider.family<List<TimetableEntry>, Str
   (ref, workspaceId) => ref.watch(sessionTimetableRepositoryProvider).entries(workspaceId),
 );
 
+/// The timetable of a business with the names of its services, teachers and rooms as they were read last, null until all of
+/// them are; how the reads stand together.
+final timetableProvider = Provider.autoDispose
+    .family<({AsyncValue<Object?> read, Timetable? timetable}), String>((ref, workspaceId) {
+      final entries = keptUnlessRefused(ref.watch(sessionTimetableProvider(workspaceId)));
+      final services = keptUnlessRefused(ref.watch(allServicesProvider));
+      final rooms = keptUnlessRefused(ref.watch(sessionRoomsProvider(workspaceId)));
+      final teachers = ref
+          .watch(sessionPractitionersProvider(workspaceId))
+          .shownRead(keep: ref.watch(keepsShownPeopleProvider));
+      return (
+        read: asOneRead([entries, services, rooms, teachers]),
+        timetable: switch ((entries.value, services.value, rooms.value, teachers.value)) {
+          (final entries?, final services?, final rooms?, final teachers?) => Timetable(
+            entries: entries,
+            services: {for (final service in services) service.id: service.name},
+            practitioners: teachers,
+            rooms: rooms,
+          ),
+          _ => null,
+        },
+      );
+    });
+
+/// Reads again what of the timetable could not be read or, where nothing failed, all of it.
+void retryTimetable(WidgetRef ref, String workspaceId) => repeatReads(ref, [
+  sessionTimetableProvider(workspaceId),
+  allServicesProvider,
+  sessionPractitionersProvider(workspaceId),
+  sessionRoomsProvider(workspaceId),
+]);
 /// Who leads an entry, and with `on` one date of it with its places; null from a server that knows the lead only. Read again
 /// with the timetable.
 final sessionEntryLeadersProvider = FutureProvider.autoDispose

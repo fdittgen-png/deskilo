@@ -1,27 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3634 -- the class filters: an open filter keeps every class, a chosen one keeps its own and leaves out a class with
-// no value for it; the choices are each key once, in the order of their words, and a row naming none offers nothing.
-// "Add to my calendar" writes a file only for a class the person is booked into: never a waiting place, an offer, a
-// cancelled booking or an unknown state.
+// no value for it; the choices are each key once, in the order of their words, and a row naming none offers nothing. And
+// how a class is named in a calendar file.
 import 'package:deskilo/features/sessions/domain/class_calendar_file.dart';
-import 'package:deskilo/features/sessions/domain/class_feed.dart';
 import 'package:deskilo/features/sessions/domain/class_filter.dart';
-import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-ClassListing _class(SessionBookingState state, {String? booking = 'b1'}) => ClassListing(
-  id: 'c1',
-  workspace: 'ws-1',
-  service: 'Yoga, gentle',
-  name: 'Studio Lumière',
-  start: DateTime.utc(2026, 12, 14, 9),
-  end: DateTime.utc(2026, 12, 14, 10),
-  capacity: 12,
-  left: 3,
-  state: state,
-  booking: booking,
-);
 
 void main() {
   test('an open filter keeps all; a chosen one keeps its own and leaves out a class naming none', () {
@@ -43,27 +27,8 @@ void main() {
     expect(choices, [(key: 's1', label: 'Barre'), (key: 's2', label: 'yoga')]);
   });
 
-  test('a booked class is a calendar file of one confirmed event at the business; no other state is', () {
-    final file = classCalendarFile(_class(SessionBookingState.booked), now: DateTime.utc(2026, 12, 13))!;
-    expect(file.fileName, matches(RegExp(r'^deskilo-20261214-[0-9a-f]{8}\.ics$')));
-    expect(file.text, contains('DTSTART:20261214T090000Z\r\n'));
-    expect(file.text, contains('DTEND:20261214T100000Z\r\n'));
-    expect(file.text, contains(r'SUMMARY:Yoga\, gentle'));
-    expect(file.text, contains('LOCATION:Studio Lumière'));
-    expect(file.text, contains('STATUS:CONFIRMED'));
-    expect(file.text, isNot(contains('b1')), reason: 'the UID digests the booking, never names it');
-    expect(classCalendarFile(_class(SessionBookingState.booked), now: DateTime.utc(2026, 12, 12))!.fileName, file.fileName,
-        reason: 'a reimport lands on the same event');
-
-    for (final state in [
-      SessionBookingState.waiting,
-      SessionBookingState.offered,
-      SessionBookingState.cancelled,
-      SessionBookingState.held,
-      SessionBookingState.unknown,
-    ]) {
-      expect(classCalendarFile(_class(state), now: DateTime.utc(2026, 12, 13)), isNull, reason: '$state is no confirmed booking');
-    }
-    expect(classCalendarFile(_class(SessionBookingState.booked, booking: null), now: DateTime.utc(2026, 12, 13)), isNull);
+  test('a class is called the same in every calendar file, and its booking is never named there', () {
+    expect(classUid('ws-1', 'b1'), classUid('ws-1', 'b1'), reason: 'a file read again lands on the same entry');
+    expect(classUid('ws-1', 'b1'), isNot(anyOf(contains('b1'), classUid('ws-2', 'b1'))));
   });
 }

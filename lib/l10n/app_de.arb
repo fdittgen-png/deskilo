@@ -2216,6 +2216,8 @@
       }
     }
   },
+  "biBankAccountsAdded": "{count, plural, one{{count} Konto} other{{count} Konten}}, eigene Überträge ausgelassen",
+  "biBankAccountsAddedIn": "{amount}: {count, plural, one{{count} Konto} other{{count} Konten}}, eigene Überträge ausgelassen",
   "biBankCoverage": "{account}: Die Auszüge decken {first} bis {last} ab.",
   "@biBankCoverage": {
     "description": "#5206 bank figures on the analytics page",
@@ -2235,7 +2237,7 @@
   "@biBankCoveragePartial": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankDateBasis": "Nach Buchungstag der Bank, je Konto in seiner eigenen Währung.",
+  "biBankDateBasis": "Datiert nach dem Buchungstag der Bank. Die Konten einer Währung werden addiert, zwei Währungen nie.",
   "@biBankDateBasis": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -2259,10 +2261,12 @@
   "@biBankOutflowsTitle": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankOwnTransferApart": "{amount} zwischen eigenen Konten übertragen, hier nicht gezählt.",
   "biBankOwnTransfers": "Eine Überweisung zwischen zwei eigenen Konten des Bereichs erscheint in beiden.",
   "@biBankOwnTransfers": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankPartialSum": "Unvollständig: für einige Tage fehlt ein Kontoauszug",
   "biBankRecordedApart": "{amount} als Zahlung eines Kunden erfasst, dessen Rechnung noch zu nennen ist, hier mitgezählt.",
   "@biBankRecordedApart": {
     "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
@@ -2281,7 +2285,7 @@
       }
     }
   },
-  "biBankSeveralAccounts": "Mehrere Konten: Jedes wird für sich gezeigt. Konten und Währungen werden nie zusammengezählt.",
+  "biBankSeveralAccounts": "Mehrere Konten: Jedes wird für sich gezeigt. Dieser Server sagt noch nicht, welche Buchungen Überträge zwischen ihnen sind, deshalb werden sie nicht addiert.",
   "@biBankSeveralAccounts": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -4300,6 +4304,9 @@
   "blockedPeopleTitle": "Blockierte Personen",
   "blockedUnblockFailed": "Diese Person konnte nicht entsperrt werden. Versuchen Sie es erneut.",
   "blockedUnnamed": "Person ohne Namen",
+  "boardAdded": "Hinzugefügt: {where}",
+  "boardAllDay": "Ganztägig",
+  "boardCancelled": "Abgesagt",
   "boardCashierAsks": "Bittet um einen Kassierer",
   "boardCashierAuthorized": "Das Terminal verkauft bis {time} in Ihrem Namen.",
   "boardCashierEnd": "Beenden",
@@ -4317,6 +4324,11 @@
   "boardCashierSoldBy": "{name} verkauft darauf bis {time}",
   "boardCashierSoldByUnnamed": "Ein Kassierer verkauft darauf bis {time}",
   "boardCashierTitle": "Kassenterminals",
+  "boardCircle": "Sie würden aufeinander warten",
+  "boardClosed": "Zu dieser Zeit geschlossen",
+  "boardFormList": "Liste",
+  "boardFormResources": "Nach Platz",
+  "boardFormTimes": "Kalender",
   "boardInstallBoardRefused": "Das Terminal hat einen Schritt abgelehnt. Ziehen Sie es ab, stecken Sie es wieder ein und versuchen Sie es erneut.",
   "boardInstallDriverMissing": "Das Terminal ist eingesteckt, aber der Treiber für seinen USB-Chip ist nicht installiert. Installieren Sie den Treiber, stecken Sie das Terminal erneut ein und versuchen Sie es noch einmal.",
   "boardInstallFailed": "Die Installation wurde abgebrochen. Prüfen Sie das Kabel, schließen Sie andere Apps, die diesen Anschluss nutzen, und versuchen Sie es erneut.",
@@ -4371,6 +4383,35 @@
   "boardInstallStepRestarting": "Das Terminal startet neu…",
   "boardInstallStepWriting": "Schreiben: {percent}",
   "boardInstallVerifyFailed": "Das Geschriebene ließ sich nicht gleich zurücklesen, daher wurde das Terminal nicht damit neu gestartet. Versuchen Sie es erneut.",
+  "boardItems": "{count, plural, one{1 Eintrag} other{{count} Einträge}}",
+  "boardMakeLonger": "Länger",
+  "boardMakeShorter": "Kürzer",
+  "boardMoveEarlier": "Früher",
+  "boardMoveLater": "Später",
+  "boardNextOn": "Nächster Termin: {day}",
+  "boardNotAllowed": "Das können Sie nicht ändern",
+  "boardNotPossible": "Nicht möglich",
+  "boardNow": "Jetzt {where}",
+  "boardPast": "Diese Zeit ist vorbei",
+  "boardPlanAfterDeadline": "{days, plural, one{1 Tag nach dem Termin} other{{days} Tage nach dem Termin}}",
+  "boardPlanBeforeDeadline": "{days, plural, one{1 Tag vor dem Termin} other{{days} Tage vor dem Termin}}",
+  "boardPlanChart": "Diagramm",
+  "boardPlanCircle": "Diese warten aufeinander: {titles}",
+  "boardPlanCritical": "Bestimmt das Enddatum",
+  "boardPlanDeadline": "Termin",
+  "boardPlanDone": "Erledigt",
+  "boardPlanEarlier": "{days, plural, one{1 Tag früher} other{{days} Tage früher}}",
+  "boardPlanEnds": "Endet {day}",
+  "boardPlanLater": "{days, plural, one{1 Tag später} other{{days} Tage später}}",
+  "boardPlanPromised": "Zuerst zugesagt",
+  "boardPlanSlack": "{days, plural, one{1 Tag Spielraum} other{{days} Tage Spielraum}}",
+  "boardPlanSpare": "Tage Spielraum",
+  "boardPlanStartsAfter": "Beginnt nach {titles}",
+  "boardRemove": "Entfernen",
+  "boardRemoved": "Entfernt",
+  "boardRowsPractitioner": "Nach Fachkraft",
+  "boardRowsProject": "Nach Projekt",
+  "boardRowsRoom": "Nach Raum",
   "boardSetupBackupFailed": "Die Sicherung des Terminals konnte auf diesem Gerät nicht gespeichert werden, daher wurde nichts geschrieben. Schaffen Sie Platz und versuchen Sie es erneut.",
   "boardSetupBackupNote": "Vor dem Schreiben liest die App den gesamten Speicher des Terminals in eine Sicherung auf diesem Gerät. Die Sicherung enthält die Anmeldung des Terminals und seine WLAN-Einstellungen: Sie wird verschlüsselt aufbewahrt und gelöscht, sobald das Terminal bereit ist.",
   "boardSetupChip": "Chip: {chip}, Revision {revision}, Adresse {mac}",
@@ -4407,6 +4448,11 @@
   "boardSetupUpdate": "Aktualisieren",
   "boardSetupUpdateIntro": "Schreibt eine neuere Firmware desselben Modells auf das Terminal an {port}. Es behält seine Einstellungen, seine Identität und jeden nicht abgeschlossenen Verkauf.",
   "boardSetupVersionUnknown": "Die Version auf diesem Terminal ist nicht bekannt, daher kann eine Aktualisierung nicht feststellen, ob das Paket neuer ist. Verbinden Sie das Terminal zuerst oder installieren Sie es.",
+  "boardTaken": "Zu dieser Zeit belegt",
+  "boardTakenBy": "Belegt: {what}",
+  "boardThreeDays": "3 Tage",
+  "boardTooShort": "Zu kurz",
+  "boardWaiting": "Noch nicht bestätigt",
   "bookAccountAdd": "Konto anlegen",
   "bookAccountCode": "Kontonummer",
   "bookAccountCodeInvalid": "1 bis 20 Buchstaben, Ziffern, Punkte, Bindestriche oder Unterstriche, beginnend mit einem Buchstaben oder einer Ziffer.",
@@ -5150,25 +5196,11 @@
   "@caTaxTitle": {
     "description": "#2361: caTaxTitle"
   },
-  "calendarAgendaEmpty": "{days, plural, one{Nichts geplant am nächsten Tag.} other{Nichts geplant in den nächsten {days} Tagen.}}",
-  "@calendarAgendaEmpty": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarAgendaRange": "{days, plural, one{Nächster Tag} other{Nächste {days} Tage}}",
-  "@calendarAgendaRange": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
   "calendarAlertsCountUnknown": "Hinweise: Die Zahl der offenen konnte nicht gelesen werden",
   "calendarAlertsNew": "{count, plural, one{Hinweise, {count} neu} other{Hinweise, {count} neu}}",
   "calendarAllLevels": "Alle Etagen",
+  "calendarAskMoveText": "{title}: {where}. Die Betroffenen werden benachrichtigt.",
+  "calendarAskMoveTitle": "Verschieben?",
   "calendarBoardPlaces": "Plätze",
   "calendarBoardSessions": "Kurse",
   "calendarCancelFollowing": "Diesen und folgende stornieren",
@@ -5186,8 +5218,6 @@
   "@calendarDay": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarDayEmpty": "Nichts an diesem Tag.",
-  "calendarDecisionsEntry": "{count, plural, one{Entscheidungen ({count})} other{Entscheidungen ({count})}}",
   "calendarDeskAll": "Alle",
   "calendarDeskBooking": "Buchungsdetails",
   "calendarDeskColumnFrom": "Von",
@@ -5200,16 +5230,8 @@
   "calendarDeskFilterChip": "{filter}: {value}",
   "calendarDeskFilterKind": "Art des Platzes",
   "calendarDeskFilterLevel": "Ebene",
-  "calendarDeskFiltersCount": "{count, plural, =0{Filter} one{Filter · {count}} other{Filter · {count}}}",
-  "calendarDeskFreeDay": "{place}: frei am {day}, neue Buchung",
-  "calendarDeskFreeSlot": "{place}: frei von {from} bis {to}, neue Buchung",
-  "calendarDeskMissingHour": "Die Uhren werden vorgestellt: {from} bis {to} gibt es an diesem Tag nicht",
-  "calendarDeskModeTable": "Alle Buchungen",
-  "calendarDeskMore": "{count, plural, one{{count} weitere} other{{count} weitere}}",
   "calendarDeskNew": "Neue Buchung",
   "calendarDeskNoLevel": "Ohne Ebene",
-  "calendarDeskRangeLabel": "Zeitraum",
-  "calendarDeskRepeatedHour": "{time}, zum zweiten Mal: die Uhren wurden zurückgestellt",
   "calendarDeskViewLabel": "Ansicht",
   "calendarDeskZoomIn": "Vergrößern",
   "calendarDeskZoomOut": "Verkleinern",
@@ -5221,6 +5243,7 @@
       }
     }
   },
+  "calendarEntryRemindedAt": "Erinnerung gesendet um {time}",
   "calendarEventActionApproved": "genehmigt",
   "calendarEventActionCancelled": "storniert",
   "calendarEventActionCreated": "angelegt",
@@ -5241,9 +5264,7 @@
       }
     }
   },
-  "calendarEveryoneTab": "Alle",
   "calendarFilters": "Filter",
-  "calendarFiltersClear": "Zurücksetzen",
   "calendarGroupActivity": "Hinweise & Nachrichten",
   "calendarGroupBookings": "Buchungen & Anwesenheit",
   "calendarGroupMoney": "Finanzen",
@@ -5299,7 +5320,6 @@
   },
   "calendarLevelCollapsed": "{level}, eingeklappt",
   "calendarLevelExpanded": "{level}, ausgeklappt",
-  "calendarListView": "Listenansicht",
   "calendarLockedKinds": "Für dieses Mitglied nicht sichtbar: {kinds}",
   "@calendarLockedKinds": {
     "description": "#718/#719 - calendar hub",
@@ -5313,13 +5333,10 @@
   "@calendarMemberMe": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarMineTab": "Meine",
   "calendarNext": "Weiter",
   "@calendarNext": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarNextMonth": "Nächster Monat",
-  "calendarNoReservations": "Keine Reservierungen an diesem Tag.",
   "calendarNothingHere": "Nichts an diesen Tagen.",
   "@calendarNothingHere": {
     "description": "#718/#719 - calendar hub"
@@ -5328,12 +5345,10 @@
   "@calendarPrevious": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarPreviousMonth": "Vorheriger Monat",
   "calendarRange": "Zeitraum",
   "@calendarRange": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarReservationActions": "Aktionen zur Reservierung",
   "calendarScheduledTitle": "Geplante Ausgabe · {name}",
   "@calendarScheduledTitle": {
     "placeholders": {
@@ -5346,22 +5361,17 @@
   "calendarSessionYouOrganise": "Sie organisieren ihn",
   "calendarSessionYouTeach": "Sie geben ihn",
   "calendarShowOnPlan": "Auf dem Plan anzeigen",
-  "calendarTimelineAllEmpty": "Auf keiner Etage gibt es an diesem Tag Reservierungen.",
-  "calendarTimelineEmpty": "Keine Reservierungen auf dieser Etage an diesem Tag.",
-  "calendarTimelineView": "Zeitleistenansicht",
+  "calendarTabMine": "Mein Kalender",
   "calendarToday": "Heute",
   "calendarTomorrow": "Morgen",
   "calendarValidationRefused": "Abgelehnt: {what}",
   "calendarValidationValidated": "Freigegeben: {what}",
-  "calendarViewAgenda": "Agenda",
   "calendarViewAlerts": "Hinweise",
   "calendarViewWeek": "Woche",
-  "calendarWeekEmpty": "Nichts in dieser Woche.",
   "calendarWhoCanSee": "Wer sieht das",
   "@calendarWhoCanSee": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarYesterday": "Gestern",
   "capabilityBrowserPrefer": "Bevorzugen",
   "capabilityBrowserRequire": "Voraussetzen",
   "capabilityBrowserTitle": "Funktionen durchsuchen",
@@ -5629,6 +5639,8 @@
   "classAudienceMembers": "Nur Mitglieder",
   "classAudienceOff": "Verborgen",
   "classAudienceRegistered": "Alle Deskilo-Konten",
+  "classBookedMove": "{count, plural, one{1 Person ist gebucht und zieht mit um.} other{{count} Personen sind gebucht und ziehen mit um.}}",
+  "classBookedStay": "Schon gebuchte Termine bleiben, wie sie sind.",
   "classBookedTitle": "Ihr Platz ist gebucht",
   "classBookedZone": "Zeiten in der Zeitzone des Betriebs ({zone})",
   "classBuyAction": "Für diesen Kurs kaufen",
@@ -5656,10 +5668,30 @@
   "classBuySeller": "Verkäufer: {seller}",
   "classBuyTitle": "Einen Platz in diesem Kurs kaufen",
   "classBuyTotal": "Gesamt: {amount}",
+  "classCancelBooked": "{count, plural, one{1 Person ist gebucht und bekommt ihr Geld zurück.} other{{count} Personen sind gebucht und bekommen ihr Geld zurück.}}",
+  "classCancelTitle": "{service} am {day} absagen?",
+  "classChangeEnded": "{service}, {day} {time}: findet nicht mehr statt",
+  "classChangeFrom": "{service}: {day} {time} ab {date}",
+  "classChangeUntil": "{service}, {day} {time}: zuletzt am {date}",
+  "classDateRoster": "Teilnehmerliste ({booked}/{places})",
   "classDirectoryEmpty": "Keine bevorstehenden Kurse.",
+  "classDraftReview": "Prüfen",
   "classFilterChosen": "{filter}: {value}",
   "classFilterNone": "Kein Kurs passt zu diesen Filtern.",
+  "classFrom": "ab {date}",
+  "classMoveHere": "Hierhin wechseln",
+  "classMoveKeep": "Diesen Termin behalten",
+  "classMoveNone": "Kein anderer Termin dieses Kurses hat noch einen Platz. Neue Termine erscheinen hier, sobald sie geplant sind.",
+  "classMoveStart": "Termin wechseln",
+  "classMoveWhich": "Auf welchen Termin wechseln?",
+  "classMoved": "Verlegt auf {when}.",
   "classNeedsConsent": "Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.",
+  "classNotGiven": "Nicht umgesetzt, weil der Raum dann belegt ist:",
+  "classNotGivenTitle": "Einige Termine wurden nicht geändert",
+  "classNotPublished": "Noch nicht veröffentlicht",
+  "classOnce": "Nur {day}",
+  "classOtherDates": "Weitere Termine",
+  "classPlacesWeekly": "Die Zahl der Plätze für jede Woche ändern Sie im Stundenplan.",
   "classPriceBuyPlace": "Diesen Platz kaufen",
   "classPriceCovered": "Von Ihrer Karte abgedeckt",
   "classPriceRefused": "{reason} Dieser Kurs kostet {price}.",
@@ -5668,7 +5700,13 @@
   "classPublishInMe": "In Mein Bereich veröffentlichen",
   "classRequiresPass": "Gültiger Pass erforderlich",
   "classTeacherConsent": "Meine Kurse für alle Deskilo-Konten freigeben",
+  "classWeekly": "Jede Woche ab {day}",
   "classWorkspacePublic": "Öffentliche Kurse für registrierte Nutzer erlauben",
+  "classesAheadColClass": "Kurs",
+  "classesAheadColPlaces": "Belegte Plätze",
+  "classesAheadColStarts": "Beginn",
+  "classesAheadEmpty": "In diesen Tagen ist kein Kurs angesetzt.",
+  "classesAheadTitle": "Kurse der nächsten Tage",
   "clientClassDates": "{count, plural, =0{Kein kommender Termin} one{{count} kommender Termin} other{{count} kommende Termine}}",
   "clientClassNoDates": "Dieser Kurs hat keinen kommenden Termin.",
   "clientClassTaken": "Belegte Plätze: {taken} von {capacity}",
@@ -8931,6 +8969,85 @@
   "@emblemTooHeavy": {
     "description": "#1289 emblem: still too heavy after re-encoding"
   },
+  "employeesAdd": "Person hinzufügen",
+  "employeesColDue": "Fälligkeitstag",
+  "employeesColSince": "Seit",
+  "employeesGiven": "Angegeben",
+  "employeesMissing": "Fehlt",
+  "employeesNone": "Noch niemand hat Anstellungsbedingungen.",
+  "employeesTotal": "Zusammen {amount} im Monat",
+  "employeesWithoutAmount": "Nicht in der Summe, Betrag nicht angegeben: {names}",
+  "employmentAbsenceAskFor": "Abwesenheit für {name} beantragen",
+  "employmentAbsenceBackDone": "Die Abwesenheit von {name} ist zu Ende.",
+  "employmentAbsenceBackFor": "{name} ist zurück",
+  "employmentAbsenceBackLead": "Die Abwesenheit endet jetzt.",
+  "employmentAbsenceExtendFor": "{name} bleibt länger weg",
+  "employmentAbsenceExtendOpenLead": "Die Abwesenheit hat noch kein Ende. Geben Sie an, wann wieder nachgesehen wird.",
+  "employmentAbsenceNone": "Keine Abwesenheit besteht oder wartet.",
+  "employmentAbsenceReportFor": "{name} jetzt abwesend melden",
+  "employmentAbsenceReported": "{name} ist abwesend gemeldet.",
+  "employmentAbsenceSeen": "{name} sieht das unter Ich. Den Grund lesen {name} und wer entscheidet.",
+  "employmentAbsenceWithdrawFor": "Abwesenheit von {name} zurückziehen",
+  "employmentAbsenceWithdrawLead": "Diese Tage zählen nicht mehr als Abwesenheit.",
+  "employmentAccountEdit": "Bankkonto angeben",
+  "employmentAccountGiven": "Bankkonto angegeben",
+  "employmentAccountMissing": "Bankkonto fehlt",
+  "employmentAccountSaved": "Das Bankkonto ist gespeichert",
+  "employmentAccountUnchecked": "Dieses Konto hat die Prüfung nicht bestanden. Vergleichen Sie es mit der Angabe der Person.",
+  "employmentAdd": "Anstellungsbedingungen hinzufügen",
+  "employmentAmount": "Monatlicher Betrag",
+  "employmentAmountHelper": "Wie ihn das Lohnbüro angibt. Leer lassen, wenn er nicht bekannt ist.",
+  "employmentAmountMissing": "Betrag nicht angegeben",
+  "employmentBasis": "Lohngrundlage",
+  "employmentBasisHelper": "In den Worten des Lohnbüros",
+  "employmentBasisIs": "Grundlage: {basis}",
+  "employmentBic": "BIC",
+  "employmentChanged": "Jemand hat das inzwischen geändert. Es wurde neu gelesen, Ihre Eingaben bleiben: vergleichen Sie sie und speichern Sie noch einmal.",
+  "employmentCorrect": "Diese Bedingungen berichtigen",
+  "employmentCurrency": "Währung",
+  "employmentDayMissing": "Bitte den Tag angeben",
+  "employmentDueDay": "Fälligkeitstag im Monat",
+  "employmentDueDayWrong": "Ein Tag von 1 bis 31",
+  "employmentDueOn": "Fällig am {day}. des Monats",
+  "employmentEnd": "Beschäftigung beenden",
+  "employmentEndLead": "Der Verlauf bleibt. Nach diesem Tag ist die Person nicht mehr beschäftigt.",
+  "employmentEndTakesBack": "Das wird zurückgenommen: {terms}",
+  "employmentEndsOpen": "Die laufenden Bedingungen enden am {day}.",
+  "employmentHistory": "Verlauf",
+  "employmentHistoryBy": "Geschrieben am {when} von {name}",
+  "employmentHistoryCarried": "Am {when} vom Schalter für die Beschäftigung übernommen",
+  "employmentHolder": "Kontoinhaber",
+  "employmentIbanMissing": "Bitte die IBAN angeben",
+  "employmentLastDayHelper": "Leer lassen, solange ihn niemand kennt.",
+  "employmentLost": "Es kam keine Antwort. Speichern Sie noch einmal: es wird nicht doppelt geschrieben.",
+  "employmentMonthly": "{amount} im Monat",
+  "employmentNext": "Nächste Änderung",
+  "employmentNextEnd": "Die Beschäftigung endet am {day}",
+  "employmentNextFrom": "Ab {day}: {terms}",
+  "employmentNextNone": "Keine Änderung geplant",
+  "employmentNoAccount": "Es gibt kein Konto mehr",
+  "employmentNotToday": "Heute nicht beschäftigt",
+  "employmentNumber": "Personalnummer",
+  "employmentNumberIs": "Personalnummer: {number}",
+  "employmentPeriod": "{from}, bis {day}",
+  "employmentRefusedAccount": "Der Inhaber, die IBAN oder der BIC ist zu lang.",
+  "employmentRefusedAmount": "Der Betrag passt nicht. Er ist null oder mehr, in einer Währung.",
+  "employmentRefusedClosed": "Diese Seite ist für Sie geschlossen.",
+  "employmentRefusedDates": "Die Tage passen nicht: Bedingungen haben einen ersten Tag und enden danach.",
+  "employmentRefusedDetails": "Die Lohngrundlage, die Personalnummer oder der Fälligkeitstag passt nicht.",
+  "employmentRefusedEnd": "Keine Bedingungen dieser Person dauern über diesen Tag hinaus.",
+  "employmentRefusedErased": "Diese Person hat ihre Mitgliedschaft gelöscht. Für sie wird kein Konto geführt.",
+  "employmentRefusedOverlap": "Diese Tage überschneiden sich mit anderen Bedingungen derselben Person.",
+  "employmentRefusedRequest": "Das wurde bereits mit anderen Eingaben gesendet. Schließen Sie das Formular, sehen Sie sich den aktuellen Stand an und beginnen Sie neu.",
+  "employmentRefusedSwitch": "Diese Beschäftigung hat Tage oder einen Betrag. Ändern Sie sie auf der Seite der Beschäftigung.",
+  "employmentRefusedTerm": "Diese Bedingungen gibt es nicht mehr.",
+  "employmentRefusedUnknown": "Das wurde nicht gespeichert.",
+  "employmentSaved": "Die Beschäftigung ist gespeichert",
+  "employmentSince": "Seit {day}",
+  "employmentSinceUnknown": "Beginn nicht bekannt",
+  "employmentTakenBack": "Zurückgenommen: {terms}",
+  "employmentTitle": "Beschäftigung",
+  "employmentToday": "Heute",
   "engagementBilledOn": "Abgerechnet auf",
   "@engagementBilledOn": {
     "description": "service engagements (#4178)"
@@ -9368,6 +9485,8 @@
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"
   },
+  "erasureStoreEmployeeBankAccount": "Das Bankkonto für Ihren Lohn, mit jedem früheren",
+  "erasureStoreEmploymentTerms": "Ihre Anstellungsbedingungen, die der Betrieb behält",
   "erasureStoreHeldAnswers": "Antworten unter einer vom Bereich dokumentierten Aufbewahrungspflicht",
   "@erasureStoreHeldAnswers": {
     "description": "#1915 rights requests: erasureStoreHeldAnswers"
@@ -10346,7 +10465,7 @@
   "@featureCalendarFileExportTitle": {
     "description": "#1643 calendar file: featureCalendarFileExportTitle"
   },
-  "featureCalendarHubDesc": "Der Kalender zeigt alles Datierte — Buchungen, Check-ins, Meldungen, Nachrichten, Rechnungen, Zahlungen, Verbrauch, Erinnerungen — für einen Tag oder Zeitraum, jede Zeile öffnet ihre Quelle. Aus: nur Reservierungen.",
+  "featureCalendarHubDesc": "Mein Kalender zeigt alles Datierte — Buchungen, Check-ins, Meldungen, Nachrichten, Rechnungen, Zahlungen, Verbrauch, Erinnerungen — jeder Eintrag öffnet seine Quelle. Aus: nur Buchungen.",
   "@featureCalendarHubDesc": {
     "description": "#718/#719"
   },
@@ -10355,10 +10474,10 @@
     "description": "#718/#719"
   },
   "featureCalendarTab": "Kalender-Tab",
-  "featureCalendarTabDesc": "Monatsübersicht über Buchungen und Schließtage.",
+  "featureCalendarTabDesc": "Buchungen und Schließtage nach Stunden, nach Platz oder als Liste.",
   "featureCalendarValidationsDesc": "Jede Entscheidung zu einem Ereignis erscheint im Kalender zum Zeitpunkt der Entscheidung, nicht des Ereignisses: wer was freigegeben oder abgelehnt hat, und wann. Ein Tippen öffnet den Verlauf. Aus: der Kalender trägt keine Entscheidungen.",
   "featureCalendarValidationsTitle": "Freigaben im Kalender",
-  "featureCalendarViewsDesc": "Der Kalender-Tab als Agenda, Woche und Monat: Tagesmarker nach Art, geschlossene Tage als geschlossen, Kopfzeilen Heute / Morgen, Zahlungsfälligkeiten und geplante Ausgaben im Feed. Aus: der schlichte Tag-oder-Zeitraum-Wähler über dem Feed.",
+  "featureCalendarViewsDesc": "Mein Kalender als Tag, Woche, Monat oder Liste: Schließtage als geschlossen gezeigt, Zahlungsfälligkeiten und geplante Ausgaben unter den Einträgen. Aus: nur die Liste.",
   "featureCalendarViewsTitle": "Kalenderansichten",
   "featureCapacityKpiDesc": "Zeigt Eigentümern und Reservierungsverwaltern, wie viel der angebotenen Platzzeit eines Monats reserviert wurde, wie das berechnet wird und was die Zahl nicht wissen kann.",
   "@featureCapacityKpiDesc": {
@@ -10536,6 +10655,8 @@
   "@featureEinvoiceCustomerDeliveryTitle": {
     "description": "Features screen: e-invoice customer delivery flag name (#568)"
   },
+  "featureEmployeesDesc": "Hält fest, seit wann jemand angestellt ist, zu welchen monatlichen Bedingungen und mit welchem Bankkonto, mit jeder Änderung. Wer den Lohn sieht, ist ein eigenes Recht. Von hier aus wird nichts gezahlt.",
+  "featureEmployeesTitle": "Beschäftigte",
   "featureEnvironmentPairs": "Umgebungspaare",
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
@@ -12447,7 +12568,7 @@
   "helpHintAvailability": "Öffnungstage und Arbeitszeiten festlegen und Schließtage eintragen, die niemand buchen kann.",
   "helpHintBadges": "Druckbares QR-Badge ausstellen oder NFC-Karte registrieren; verlorene Badges jederzeit sperren.",
   "helpHintBadgesTopic": "NFC-Badge",
-  "helpHintCalendar": "Einen Tag oder Zeitraum wählen: alles Datierte, das Sie sehen dürfen, in einer Liste, jede Zeile öffnet ihre Quelle.",
+  "helpHintCalendar": "Ihre Termine in diesem Unternehmen: einen antippen, um ihn zu öffnen, eine Buchung ziehen, um sie zu verschieben, und oben Tag, Woche oder Monat wählen.",
   "@helpHintCalendar": {
     "description": "#718/#719 - help hints"
   },
@@ -17621,8 +17742,6 @@
   "@meCalendarKindTeaching": {
     "description": "#4735 an item's kind"
   },
-  "meCalendarMore": "{count, plural, one{{count} weiterer} other{{count} weitere}}",
-  "meCalendarNewOn": "Neuer Termin am {day}",
   "meCalendarOpenBusiness": "{business} öffnen",
   "meCalendarOpenReceived": "Wie erhalten öffnen",
   "meCalendarSiteTime": "{times} Ortszeit {place}",
@@ -17631,7 +17750,6 @@
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"
   },
-  "meCalendarUndo": "Rückgängig",
   "meCommandHint": "Orte, Personen, ein Tag, eine Aktion",
   "meCommandNewMessage": "Neue Nachricht",
   "meCommandNoSuchDay": "„{text}“ ist kein Kalendertag: Prüfen Sie Tag und Monat",
@@ -17962,7 +18080,6 @@
   "meMeetingLinkHelp": "Eine Adresse, die mit https:// beginnt, oder nichts",
   "meMeetingLinkHttps": "Der Link beginnt mit https://.",
   "meMeetingMoveNotYours": "Nur die organisierende Person kann diesen Termin verschieben",
-  "meMeetingMoved": "Verschoben auf {day}",
   "meMeetingNew": "Neue Besprechung",
   "meMeetingNoOneToInvite": "Niemand einzuladen: Nur Personen, mit denen Sie ein Unternehmen teilen und die es erlauben, können eingeladen werden.",
   "meMeetingNote": "Notiz",
@@ -19723,6 +19840,10 @@
   },
   "overviewAllIndicators": "Alle Kennzahlen",
   "overviewAttentionAll": "{count, plural, one{Alle ({count})} other{Alle ({count})}}",
+  "overviewClassPlacesAhead": "Gebuchte Plätze, {days, plural, one{nächster {days} Tag} other{nächste {days} Tage}}",
+  "overviewClassPlacesDefinition": "Die angesetzten Kurse {days, plural, one{des nächsten {days} Tages} other{der nächsten {days} Tage}}, heute eingeschlossen: wie viele ihrer Plätze belegt sind. Abgesagte Kurse und Termine zählen nicht.",
+  "overviewClassPlacesOf": "{taken} von {places}",
+  "overviewClassPlacesTitle": "Gebuchte Plätze der nächsten Tage",
   "overviewCopiedAsReport": "Als Bericht „{name}“ gespeichert.",
   "@overviewCopiedAsReport": {
     "description": "#2583 C2 overview layout",
@@ -19774,7 +19895,7 @@
   "@overviewLayoutSaved": {
     "description": "#2583 C2 overview layout"
   },
-  "overviewMembershipsDefinition": "Die heute aktiven Mitgliedschaften des Raums, alle Rollen eingeschlossen: Mitgliedschaften, nicht einzelne Personen.",
+  "overviewMembershipsDefinition": "Die aktiven Personen mit einem Plan über 0 oder einer laufenden Mitgliedschaft des Studios, jede einmal gezählt. Wer pausiert oder ausgetreten ist, zählt nicht, ebenso wenig eine Mitgliedschaft, die noch nicht begonnen hat oder vorbei ist. Die Zahl der Personen daneben umfasst alle, die aktiv sind.",
   "overviewMoveEarlier": "{title} nach vorn",
   "@overviewMoveEarlier": {
     "description": "#2583 C2 overview layout",
@@ -19803,9 +19924,13 @@
   "overviewOverdueBasis": "{count, plural, one{1 Rechnung überfällig; {unknown} ohne belegte Fälligkeit und {held} angehalten, gesondert} other{{count} Rechnungen überfällig; {unknown} ohne belegte Fälligkeit und {held} angehalten, gesondert}}",
   "overviewOverdueDefinition": "Was Mitglieder auf ausgestellte Rechnungen nach ihrer belegten Fälligkeit noch schulden, nach Gutschriften, Teilzahlungen und Abschreibungen, nach den Mahnregeln. Eine Rechnung ohne belegte Fälligkeit oder mit Mahnsperre wird gesondert gezählt und ist nicht im Betrag.",
   "overviewOverdueTitle": "Überfällige Forderungen",
+  "overviewPassesEnding": "Bald endende Karten",
+  "overviewPassesEndingDefinition": "Die laufenden Karten, von denen nur wenige Kurse oder wenige Tage übrig sind. Eine aufgebrauchte, abgelaufene, eingefrorene oder noch nicht begonnene Karte zählt nicht.",
+  "overviewPassesEndingRule": "Höchstens {sessions, plural, one{{sessions} Kurs} other{{sessions} Kurse}} oder {days, plural, one{{days} Tag} other{{days} Tage}} übrig",
   "overviewPendingActions": "Wartet auf eine Entscheidung",
   "overviewPendingActionsDefinition": "Die Anträge, über die die Prüfer des Raums noch nicht entschieden haben, und die Personen, die beitreten möchten, heute.",
   "overviewPendingInSpace": "{count, plural, one{Im Raum wartet 1 Anfrage auf eine Entscheidung.} other{Im Raum warten {count} Anfragen auf eine Entscheidung.}}",
+  "overviewPeople": "{count, plural, one{{count} Person} other{{count} Personen}}",
   "overviewPinned": "Ihre angehefteten Kacheln",
   "@overviewPinned": {
     "description": "#2583 C2 overview layout"
@@ -19817,6 +19942,7 @@
   "overviewPlacesPlan": "Raumplan",
   "overviewPlacesRooms": "Besprechungsräume",
   "overviewPlacesSeats": "Plätze",
+  "overviewReadFailed": "Konnte nicht gelesen werden",
   "overviewThisMonth": "Dieser Monat",
   "overviewTilePosition": "{title}, Kachel {position} von {count}",
   "@overviewTilePosition": {
@@ -19893,6 +20019,12 @@
   "partyLinkIntroTeacher": "Eine Lehrkraft mit eigenem Unternehmen auf DesKilo: Geben Sie den Verknüpfungscode ein, den dieses Unternehmen Ihnen gegeben hat; dessen Administrator bestätigt. Die Verknüpfung sagt, wer die Lehrkraft ist; sie liest nichts und gewährt nichts.",
   "partyLinkShareHours": "Gehaltene Kurse und ihre Stunden mit {business} teilen",
   "partyLinksAskedTitle": "Lehrkräfte und Lieferanten",
+  "passesEndingClassesLeft": "{count, plural, one{Noch {count} Kurs} other{Noch {count} Kurse}}",
+  "passesEndingColLeft": "Übrig",
+  "passesEndingColPass": "Karte",
+  "passesEndingEmpty": "Keine Karte endet bald.",
+  "passesEndingNoLastDay": "Kein letzter Tag",
+  "passesEndingNotCounted": "Nicht nach Kursen gezählt",
   "payBackAccountUnconfirmed": "Es wurde nichts gesendet: Das Konto, das dieses Formular geöffnet hat, konnte nicht bestätigt werden. Schließen Sie das Formular und öffnen Sie es erneut.",
   "payBackAction": "Zurückzahlen",
   "payBackAmount": "Betrag",
@@ -20424,6 +20556,7 @@
   "permAllowsManageLease": "Den Mietvertrag der Räume erfassen: Bedingungen, ihre Geschichte und das Ende.",
   "permAllowsManageMembers": "Mitglieder einladen, pausieren und entfernen und ihre Abos ändern.",
   "permAllowsManageNegotiations": "Die kaufmännische Vereinbarung eines Mitglieds vorschlagen oder ändern.",
+  "permAllowsManagePay": "Die Anstellungsbedingungen aller Beschäftigten festhalten, berichtigen und beenden sowie ihre Bankkonten sehen und ändern.",
   "permAllowsManagePrivacy": "Über Datenschutzanfragen der Mitglieder entscheiden und bei einem Vorfall benachrichtigt werden.",
   "permAllowsManagePurchases": "Lieferantenrechnungen des Space erfassen und verknüpfen.",
   "permAllowsManageReservations": "Für andere buchen, stornieren, ein- und auschecken und Plätze sperren.",
@@ -20447,6 +20580,7 @@
   "permAllowsViewFinances": "Die Finanzen des Space lesen: Hauptbuch und Rechnungsstellung.",
   "permAllowsViewMyMoney": "Das eigene Konto, die Abrechnung und die Rechnungen sehen.",
   "permAllowsViewNegotiations": "Die kaufmännische Vereinbarung eines Mitglieds lesen.",
+  "permAllowsViewPay": "Die Anstellungsbedingungen aller Beschäftigten mit den Beträgen sehen und ob ein Bankkonto angegeben ist. Das Konto selbst wird nicht gezeigt.",
   "permAllowsViewPersonalData": "E-Mails, verwaltete Identitäten und Postdaten der Mitglieder lesen.",
   "permAllowsViewRoster": "Lesen, wer für jede Sitzung des Tages gebucht ist und wer gekommen ist.",
   "permAllowsViewStock": "Das Lager sehen: was wo ist, Chargen und Bewegungen.",
@@ -20513,6 +20647,7 @@
     "description": "Permission label (#513)"
   },
   "permManageNegotiations": "Geschäftsvereinbarungen verwalten",
+  "permManagePay": "Lohn verwalten",
   "permManagePrivacy": "Personenbezogene Daten und Betroffenenanfragen bearbeiten",
   "permManagePurchases": "Lieferantenrechnungen erfassen",
   "@permManagePurchases": {
@@ -20592,6 +20727,7 @@
     "description": "everyday permission"
   },
   "permViewNegotiations": "Geschäftsvereinbarungen einsehen",
+  "permViewPay": "Lohn einsehen",
   "permViewPersonalData": "Persönliche Daten der Mitglieder lesen",
   "@permViewPersonalData": {
     "description": "#982 permission catalog: permViewPersonalData"
@@ -23289,10 +23425,10 @@
   "refusalSession": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an und versuchen Sie es dann noch einmal.",
   "refusalSessionAlreadyCopied": "Dieser Kurs wurde bereits auf diesen Tag kopiert.",
   "refusalSessionAppointmentCapacity": "Ein Termin ist für eine Person.",
-  "refusalSessionAppointmentNotMovable": "Nur ein bevorstehender Termin kann verschoben werden.",
+  "refusalSessionAppointmentNotMovable": "Nur eine bevorstehende Buchung kann verschoben werden.",
   "refusalSessionAppointmentNotTimetabled": "Ein Termin kommt nicht in den Stundenplan: Er wird in der freien Zeit der Fachkraft vereinbart.",
   "refusalSessionAppointmentTaken": "Diese Zeit ist nicht mehr frei. Wählen Sie eine der nächsten freien Zeiten.",
-  "refusalSessionAppointmentTooLate": "Die kostenlose Stornierung ist vorbei: dieser Termin kann nicht mehr verschoben werden.",
+  "refusalSessionAppointmentTooLate": "Die kostenlose Stornierung ist vorbei, deshalb kann diese Buchung nicht mehr verschoben werden.",
   "refusalSessionBookedChangeWaits": "Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.",
   "refusalSessionBookedMoveRemoved": "Ein aus dem Stundenplan genommener Kurs kann nicht mit den Gebuchten verlegt werden: Lassen Sie ihn bestehen oder sagen Sie ihn für sie ab.",
   "refusalSessionBookedUnknown": "Ein gebuchter Kurs wird beibehalten, verlegt oder abgesagt: Wählen Sie eine der drei Antworten.",
@@ -23340,6 +23476,7 @@
   "refusalSessionDepositPending": "Sie halten bereits {n, plural, one{1 Termin} other{{n} Termine}} mit unbezahlter Anzahlung. Bezahlen Sie eine Anzahlung oder warten Sie, bis ihre Reservierung endet, um einen weiteren zu buchen.",
   "refusalSessionDepositTooLate": "Diese Zeit ist zu nah, um die Anzahlung vor dem Ende der kostenlosen Stornierung zu bezahlen. Wählen Sie eine spätere Zeit.",
   "refusalSessionDepositUnsupported": "Dieser Termin verlangt eine Anzahlung, und hier kann keine Anzahlung in Rechnung gestellt werden. Buchen Sie eine Leistung ohne Anzahlung oder wenden Sie sich an das Unternehmen.",
+  "refusalSessionEmployeeWithoutTerms": "Für diese Person gelten am ersten Tag des Einsatzes keine Anstellungsbedingungen",
   "refusalSessionEngagementDates": "Ein Tätigkeitsverhältnis endet nach seinem Beginn",
   "refusalSessionEngagementFrozen": "Ein abgeschlossener Termin behält das Tätigkeitsverhältnis, in dem er gegeben wurde",
   "refusalSessionEngagementLink": "Angestellte sind mit einem Mitglied verknüpft, Freiberufliche und Gestellte mit einem Lieferanten",
@@ -23366,6 +23503,7 @@
   "refusalSessionFreezeOverlap": "Diese Daten überschneiden sich mit einer Pause derselben Karte.",
   "refusalSessionFreezePast": "Eine Pause beginnt heute oder später.",
   "refusalSessionFreezeRefused": "Diese Karte kann für diese Daten nicht pausiert werden.",
+  "refusalSessionFromChangesMore": "Ab einem Datum können sich Uhrzeit, Raum und Leitung eines Kurses ändern. Den Rest ändern Sie im Stundenplan.",
   "refusalSessionGiveBackDone": "Dieser Termin wurde bereits zurückgegeben.",
   "refusalSessionGiveBackRefused": "Der Termin konnte nicht zurückgegeben werden.",
   "refusalSessionGiveBackRevoked": "Diese Karte wurde entzogen: Es kann kein Termin darauf zurückgegeben werden.",
@@ -23397,7 +23535,9 @@
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionOtherClass": "Ein Platz kann nur auf einen anderen Termin desselben Kurses wechseln. Für einen anderen Kurs stornieren Sie diese Buchung und buchen Sie jenen.",
   "refusalSessionOwnOnly": "Sie können nur Ihre eigenen Termine buchen.",
+  "refusalSessionPlaceInvoiced": "Für diesen Platz gibt es eine eigene Rechnung, deshalb kann ihn nur das Unternehmen verlegen. Bitten Sie es darum.",
   "refusalSessionPlacesBooked": "{count, plural, one{An diesem Tag ist schon ein Platz gebucht. Geben Sie mindestens einen Platz an.} other{An diesem Tag sind schon {count} Plätze gebucht. Geben Sie mindestens so viele an.}}",
   "refusalSessionPractitionerBusy": "Dieser Behandler ist zu dieser Zeit nicht frei.",
   "@refusalSessionPractitionerBusy": {
@@ -25428,7 +25568,6 @@
   "reserveViewMenu": "Ansicht",
   "reserveWeekView": "Woche",
   "resourceAgendaAll": "Alle Ressourcen",
-  "resourceAgendaOpen": "Ressourcen-Reservierungen",
   "resourceAgendaOpenWide": "Reservierungen & Kurse",
   "resourceAgendaPartial": "Einige Ressourcen konnten nicht geladen werden. Die Verfügbarkeit ist unvollständig.",
   "resourceAgendaResource": "Platz oder Kursraum",
@@ -26654,18 +26793,6 @@
   "@sessionBookingColumnClass": {
     "description": "#4689 the classes table at the desk: the column of the class"
   },
-  "sessionBookingColumnDay": "Tag",
-  "@sessionBookingColumnDay": {
-    "description": "#4689 the classes table at the desk: the column of the day"
-  },
-  "sessionBookingColumnPlaces": "Plätze",
-  "@sessionBookingColumnPlaces": {
-    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
-  },
-  "sessionBookingColumnTime": "Uhrzeit",
-  "@sessionBookingColumnTime": {
-    "description": "#4689 the classes table at the desk: the column of the start and end time"
-  },
   "sessionBookingFailed": "Das hat nicht geklappt. Versuchen Sie es erneut.",
   "@sessionBookingFailed": {
     "description": "#3632 the booking page"
@@ -26714,7 +26841,6 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingLater": "Später",
   "sessionBookingLeaveBody": "{session}\n\nSie geben Ihren Platz auf der Liste auf.",
   "@sessionBookingLeaveBody": {
     "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
@@ -26751,10 +26877,6 @@
   },
   "sessionBookingSendAgain": "Erneut senden",
   "@sessionBookingSendAgain": {
-    "description": "#3632 the booking page"
-  },
-  "sessionBookingSubtitle": "{weeks, plural, one{Die Kurse der nächsten Woche.} other{Die Kurse der nächsten {weeks} Wochen.}} Buchen Sie einen Platz, setzen Sie sich auf die Warteliste eines vollen Kurses oder stornieren Sie.",
-  "@sessionBookingSubtitle": {
     "description": "#3632 the booking page"
   },
   "sessionBookingTakePlace": "Platz nehmen",
@@ -27058,7 +27180,6 @@
   "sessionLeadersLast": "{before} und {last}",
   "sessionLeadersLastBeforeI": "{before} und {last}",
   "sessionLeadersLead": "Leitet den Kurs",
-  "sessionLeadersMore": "+{more}",
   "sessionLeadersMoveDown": "{name} nach unten",
   "sessionLeadersMoveUp": "{name} nach oben",
   "sessionLeadersNameOrganiser": "{name}, Organisation",
@@ -27111,7 +27232,6 @@
   "sessionNoticesSaveFailed": "Ihre Wahl konnte nicht gespeichert werden. Versuchen Sie es erneut.",
   "sessionNoticesTitle": "Meine Hinweise",
   "sessionPlannerAddToDraft": "Zum Entwurf hinzufügen",
-  "sessionPlannerAllColumns": "Alle",
   "sessionPlannerBackToDraft": "Zurück zum Entwurf",
   "sessionPlannerBookedCalledOffBody": "Für die Gebuchten abgesagt, jede Person mit dem erstattet, was ihr Platz gekostet hat:",
   "sessionPlannerBookedCancel": "Für die Gebuchten absagen",
@@ -27138,17 +27258,11 @@
   "sessionPlannerConflictTitle": "Der Entwurf wurde nicht veröffentlicht",
   "sessionPlannerCopied": "{count, plural, one{{count} Kurs in den Entwurf kopiert} other{{count} Kurse in den Entwurf kopiert}}",
   "sessionPlannerCopyWeek": "Letzte Woche kopieren",
-  "sessionPlannerDayEmpty": "An diesem Tag kein Kurs.",
   "sessionPlannerDiscard": "Entwurf verwerfen",
   "sessionPlannerDraftCount": "{count, plural, one{{count} Änderung zu veröffentlichen} other{{count} Änderungen zu veröffentlichen}}",
   "sessionPlannerDraftEmpty": "Keine Änderung im Entwurf. Klicken Sie auf eine freie Zeit, ziehen Sie einen Kurs oder drücken Sie N.",
-  "sessionPlannerEmpty": "Noch keine Räume oder Fachkräfte zum Planen.",
   "sessionPlannerKeptBody": "Jemand hat diese Termine gebucht, daher behalten sie ihre alte Uhrzeit, ihren Raum und ihre Fachkraft. Ändern Sie sie einzeln, wenn sie sich auch ändern sollen.",
   "sessionPlannerKeptTitle": "Gebuchte Termine unverändert",
-  "sessionPlannerLoading": "Die Kurse werden geladen…",
-  "@sessionPlannerLoading": {
-    "description": "Said by a screen reader while the planner reads its classes"
-  },
   "sessionPlannerNew": "Neuer Kurs",
   "sessionPlannerNothingToCopy": "Die letzte Woche hat keinen Kurs, den ihr Stundenplan nicht ohnehin wiederbringt.",
   "sessionPlannerOnline": "Online-Kurse",
@@ -27679,7 +27793,6 @@
   "sessionTeacherShowName": "Meinen Namen den Kunden zeigen",
   "sessionTeacherShowNameNote": "Bis dahin lesen Kunden, dass die Fachkraft nicht genannt ist.",
   "sessionTimetableAdd": "Kurs zur Woche hinzufügen",
-  "sessionTimetableAddOn": "Einen Kurs am {day} hinzufügen",
   "sessionTimetableAddShort": "Hinzufügen",
   "sessionTimetableBookedKept": "{count, plural, one{1 gebuchter Termin in der Zukunft behält Zeit und Raum.} other{{count} gebuchte Termine in der Zukunft behalten Zeit und Raum.}}",
   "@sessionTimetableBookedKept": {
@@ -27699,7 +27812,6 @@
   "sessionTimetableClockAfter": "Zeit nach der Umstellung",
   "sessionTimetableClockBefore": "Zeit vor der Umstellung",
   "sessionTimetableClockChange": "Wenn an dem Tag die Uhr umgestellt wird",
-  "sessionTimetableDayCount": "{count, plural, =0{Kein Kurs} one{{count} Kurs} other{{count} Kurse}}",
   "sessionTimetableDuration": "Dauer in Minuten",
   "sessionTimetableDurationRange": "Von {min} bis {max} Minuten.",
   "sessionTimetableEdit": "Eintrag im Stundenplan bearbeiten",
@@ -27729,7 +27841,6 @@
     }
   },
   "sessionTimetableStarts": "Beginnt um {time}",
-  "sessionTimetableSubtitle": "Die wöchentlichen Kurse und die Sitzungen, die sie für die kommenden Wochen anlegen.",
   "sessionTimetableTitle": "Stundenplan",
   "sessionTimetableUntil": "Letzter Tag (optional)",
   "sessionTimetableUntilBeforeFrom": "Der letzte Tag liegt nach dem ersten.",
@@ -27739,6 +27850,18 @@
   "sessionTimetableWeeksRange": "Von {min} bis {max} Wochen.",
   "sessionWalkInDone": "{name} ist hinzugefügt und erfasst.",
   "sessionWalkInSubmit": "Hinzufügen und erfassen",
+  "settingChoiceCalendarAskBeforeAlways": "Immer",
+  "settingChoiceCalendarAskBeforeNever": "Nie",
+  "settingChoiceCalendarAskBeforeOthers": "Wenn es andere betrifft",
+  "settingChoiceCalendarColourWhat": "Der Kurs oder die Art des Platzes",
+  "settingChoiceCalendarColourWhere": "Der Raum oder der Platz",
+  "settingChoiceCalendarColourWho": "Die Person: wer unterrichtet oder gebucht hat",
+  "settingChoiceCalendarDensityCompact": "Kompakt",
+  "settingChoiceCalendarDensityRoomy": "Großzügig",
+  "settingChoiceCalendarHoursDay": "Der ganze Tag",
+  "settingChoiceCalendarHoursOpening": "Öffnungszeiten, mit je einer Stunde davor und danach",
+  "settingChoiceCalendarWeekdaysAll": "Alle sieben Tage",
+  "settingChoiceCalendarWeekdaysOpen": "Nur die geöffneten Tage",
   "settingChoiceCounterCommissioningModeEnforce": "Durchsetzen",
   "settingChoiceCounterCommissioningModeWarn": "Nur warnen",
   "settingChoiceCounterFiscalObligationNone": "Keine Pflicht zu einer Fiskalkasse",
@@ -27814,6 +27937,7 @@
     "description": "#2486 settings: Settings group title."
   },
   "settingGroupBusiness": "Geschäft",
+  "settingGroupCalendar": "Kalender",
   "settingGroupCompatibility": "App-Versionen",
   "settingGroupDiagnostics": "Fehlerberichte",
   "settingGroupDirectory": "Mitgliederverzeichnis",
@@ -27921,10 +28045,20 @@
   "settingHintBusinessKind": "Was das Geschäft ist: ein Coworking-Space, ein Studio, eine Praxis, ein Salon oder ein anderes Dienstleistungsgeschäft. Sie schlägt die Funktionen und Begriffe vor, die es braucht; ein Coworking-Space bleibt, wie er war.",
   "settingHintBusinessMoreKinds": "Weitere Arten, die das Geschäft neben der Hauptart ist, falls zutreffend.",
   "settingHintBusinessShopType": "Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen, Späti, Großhandel oder ein anderer Laden. Es ändert die Wörter und Beispiele der App, nie ihr Verhalten.",
+  "settingHintCalendarAskBefore": "Jede Änderung lässt sich zurücknehmen. Eine Rückfrage hilft, wo andere davon erfahren.",
+  "settingHintCalendarColour": "Einträge, die es gemeinsam haben, tragen dieselbe Farbe. Die Wörter auf dem Eintrag sagen es immer auch.",
+  "settingHintCalendarDensity": "Kompakt zeigt mehr vom Tag auf einmal. Zoomen kann weiterhin jeder.",
+  "settingHintCalendarEditOnBoard": "Aus: Ein Eintrag wird zum Ändern geöffnet, und nichts lässt sich verschieben.",
+  "settingHintCalendarHours": "Die Stunden, die ein Tag zeigt. Ein Eintrag außerhalb wird immer mit angezeigt.",
+  "settingHintCalendarNewMinutes": "So lang ist ein Eintrag, der mit einem Tippen auf eine freie Zeit entsteht.",
   "settingHintCalendarRangeDays": "Von der Plattform festgelegt: der längste Zeitraum, den eine Kalenderabfrage anfordern darf. Er begrenzt die Abfrage.",
   "@settingHintCalendarRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintCalendarStepMinutes": "Um so viele Minuten springt ein Eintrag beim Verschieben oder Verlängern.",
+  "settingHintCalendarViewNarrow": "Womit sich der Kalender auf dem Telefon öffnet. Umschalten kann jeder.",
+  "settingHintCalendarViewWide": "Womit sich der Kalender auf einem breiten Bildschirm öffnet. Umschalten kann jeder.",
+  "settingHintCalendarWeekdays": "Welche Tage eine Woche zeigt. Die Tagesansicht zeigt jeden Tag.",
   "settingHintClientRecordsAccessWindowMonths": "Wie viele Monate nach ihrem letzten Termin mit einem Kunden eine Fachkraft die Kundenakte dieses Kunden noch liest. 0: nur solange ein Termin bevorsteht. Danach öffnet nur eine Zuweisung durch die Aktenverwaltung die Akte.",
   "settingHintCounterBlindCount": "Solange eine Sitzung offen ist, sieht die Kasse das erwartete Bargeld nicht: Sie zählt die Schublade und sieht die Differenz nach dem Abschluss. Wer die Finanzen sehen darf, sieht es immer.",
   "settingHintCounterCommissioningMode": "Warnen: Eine nicht in Betrieb genommene Kasse öffnet und verkauft weiter, sagt es, und jede Sitzung und jeder Beleg hält es fest. Durchsetzen: Eine Kasse öffnet und verkauft nur in Betrieb genommen. Nur der Inhaber schaltet um, in der Inbetriebnahme der Kasse, sobald die Nachweise oder eine Befreiung vorliegen.",
@@ -28302,10 +28436,20 @@
   "settingLabelBusinessKind": "Art des Geschäfts",
   "settingLabelBusinessMoreKinds": "Auch eine Art des Geschäfts",
   "settingLabelBusinessShopType": "Art des Ladens",
+  "settingLabelCalendarAskBefore": "Vor dem Verschieben fragen",
+  "settingLabelCalendarColour": "Wofür eine Farbe steht",
+  "settingLabelCalendarDensity": "Platz für jede Stunde",
+  "settingLabelCalendarEditOnBoard": "Einträge direkt im Kalender ändern",
+  "settingLabelCalendarHours": "Gezeigte Stunden",
+  "settingLabelCalendarNewMinutes": "Dauer eines neuen Eintrags",
   "settingLabelCalendarRangeDays": "Kalenderzeitraum",
   "@settingLabelCalendarRangeDays": {
     "description": "#2487 settings: Setting label."
   },
+  "settingLabelCalendarStepMinutes": "Schritt beim Verschieben",
+  "settingLabelCalendarViewNarrow": "Erste Ansicht am Telefon",
+  "settingLabelCalendarViewWide": "Erste Ansicht am Computer",
+  "settingLabelCalendarWeekdays": "Tage einer Woche",
   "settingLabelClientRecordsAccessWindowMonths": "Kundenakten: Monate nach dem letzten Termin",
   "settingLabelCounterBlindCount": "Die Schublade blind zählen",
   "settingLabelCounterCommissioningMode": "Inbetriebnahme der Kassen",
@@ -28991,6 +29135,9 @@
   "setupDraftRestored": "Entwurf wiederhergestellt: Diese Angaben sind noch nicht übernommen.",
   "setupDraftSaved": "Entwurf gespeichert",
   "setupDraftSaving": "Entwurf wird gespeichert…",
+  "setupEmployeesNoRight": "Sie haben noch keines der beiden Rechte. Die Seite der Beschäftigten öffnet sich, sobald Ihre Rolle eines davon hat.",
+  "setupEmployeesOpen": "Beschäftigte öffnen",
+  "setupEmployeesRoles": "Rollen öffnen",
   "setupGoalBecause": "Weil Ihr Ziel lautet: {milestone}.",
   "@setupGoalBecause": {
     "description": "#3076 — the check page says which goal decides what stops opening.",
@@ -29456,6 +29603,7 @@
   "setupStepHintClientRecords": "Wie lange nach ihrem letzten Termin eine Fachkraft die Kundenakte eines Kunden noch liest. Die Rechte, Akten zu lesen, zu schreiben und zu verwalten, werden auf der Seite der Rollen vergeben.",
   "setupStepHintDocuments": "Ihr Briefkopf auf Rechnungen und Briefen.",
   "setupStepHintEinvoicing": "Rechnungen über die E-Rechnungsplattform senden.",
+  "setupStepHintEmployees": "Inhaber und Mitinhaber sehen und verwalten Löhne. Entscheiden Sie auf der Rollenseite, wer sie sonst einsehen oder verwalten darf. Geben Sie danach für jede Person an, seit wann sie beschäftigt ist, zu welchen Bedingungen und auf welches Bankkonto.",
   "setupStepHintFirstBooking": "Einen Platz buchen, wie es ein Mitglied tun würde.",
   "setupStepHintHours": "Wann Mitglieder buchen können: Tage, Uhrzeiten und Schließtage.",
   "setupStepHintInvite": "Den Code des Bereichs teilen oder Einladungen senden.",
@@ -29505,6 +29653,7 @@
   "setupStepTitleClientRecords": "Kundenakten: Lesezeitraum",
   "setupStepTitleDocuments": "Rechnungsbild",
   "setupStepTitleEinvoicing": "E-Rechnung",
+  "setupStepTitleEmployees": "Beschäftigte und Lohnrechte",
   "setupStepTitleFirstBooking": "Eine erste Buchung",
   "setupStepTitleHours": "Öffnungszeiten",
   "setupStepTitleInvite": "Mitglieder einladen",
@@ -35100,10 +35249,11 @@
   "tipBadgesQr": "Jemandem einen QR-Ausweis geben: auf „Neuer Badge“ und dann „Als PDF speichern“ tippen, um ihn zu drucken.",
   "tipBadgesSignIn": "Sich mit dem eigenen Ausweis anmelden: „Meldet mich an“ am eigenen Ausweis einschalten.",
   "tipCalendarAlerts": "Benachrichtigungen und wartende Entscheidungen bearbeiten: „Hinweise“ öffnen.",
-  "tipCalendarKinds": "Nur eine Art von Einträgen sehen: auf ihren Chip tippen – Buchungen, Rechnungen, Zahlungen …; „Filter zurücksetzen“ zeigt wieder alles.",
-  "tipCalendarMine": "Nur die eigenen Buchungen sehen: auf „Meine Buchungen“ tippen.",
+  "tipCalendarFile": "Diese Termine im Kalender von Telefon oder Computer haben: „Als Kalenderdatei speichern“.",
+  "tipCalendarKinds": "Nur bestimmte Einträge sehen, etwa Buchungen: „Filter“ öffnen. Jede Auswahl steht als Chip über den Tagen; das Kreuz darauf nimmt sie weg.",
   "tipCalendarMoney": "Das Geld hinter einer Zahlung sehen: auf die Zeile tippen – die Finanzen öffnen sich bei dieser Zahlung.",
-  "tipCalendarViews": "Eine Woche oder einen Monat auf einen Blick: auf „Woche“ oder „Monat“ tippen; „Heute“ führt zurück.",
+  "tipCalendarMove": "Eine Buchung verschieben: auf die neue Zeit ziehen, am Telefon vorher gedrückt halten. Am Ende ziehen, um sie zu verlängern. „Rückgängig“ nimmt es zurück.",
+  "tipCalendarViews": "Eine Woche oder einen Monat auf einen Blick: über dem Kalender „Woche“ oder „Monat“ wählen; „Heute“ führt zurück.",
   "tipEditorAccessories": "Zubehör an Plätzen anbieten: zuerst einrichten, dann in den „Eigenschaften“ jedes Platzes auswählen.",
   "tipEditorBackground": "Über einem echten Grundriss zeichnen: ihn unter „Hintergrundbild“ festlegen.",
   "tipEditorDraw": "Einen Raum oder Tisch zeichnen: in der Werkzeugleiste „Büro“ oder „Tisch“ wählen und auf dem Plan ziehen.",
@@ -35485,7 +35635,6 @@
   "uxMoneyStatementScope": "Monatsübersicht für den gewählten Zeitraum.",
   "uxMoneyUsageScope": "Buchungen und Verbrauch im gewählten Monat.",
   "uxMoneyWorkspaceTools": "Finanzverwaltung des Workspaces",
-  "uxMyBookings": "Meine Buchungen",
   "uxNavFinance": "Geld & Buchhaltung",
   "uxNavPeople": "Mitglieder und Zugang",
   "uxNavReporting": "Reporting",
@@ -35504,7 +35653,6 @@
   "uxReportsTemplates": "Vorlagen",
   "uxReportsTitle": "Berichte",
   "uxReportsWorkspace": "Workspace-Dokumente",
-  "uxResetFilters": "Filter zurücksetzen",
   "uxSettingsPersonal": "Meine Einstellungen",
   "uxSettingsSpace": "Workspace verwalten",
   "uxTestSpace": "Testbereich",

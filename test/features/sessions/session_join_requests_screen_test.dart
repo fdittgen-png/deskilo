@@ -87,19 +87,6 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
-/// Brings [finder] into view in the page's last vertical list (the classes; a filter and a menu scroll too).
-Future<void> _scrollTo(WidgetTester tester, Finder finder) async {
-  final list = find
-      .byWidgetPredicate(
-        (w) =>
-            w is Scrollable &&
-            axisDirectionToAxis(w.axisDirection) == Axis.vertical,
-      )
-      .last;
-  await tester.scrollUntilVisible(finder, 200, scrollable: list);
-  await tester.pumpAndSettle();
-}
-
 void main() {
   testWidgets(
     'at 390: the person asks to join with a message, sees it waiting for the studio, and withdraws it',
@@ -107,12 +94,12 @@ void main() {
       final pumped = await _pump(
         tester,
         size: _phone,
-        route: Routes.sessionBooking,
+        // the day of the class: the next Saturday
+        route: '${Routes.sessionBooking}?day=2026-05-16',
       );
-      await _scrollTo(tester, _key('session-ask-$_class'));
       expect(
         find.descendant(
-          of: _key('session-$_class'),
+          of: _key(_class),
           matching: find.textContaining('Joined on request'),
         ),
         findsOneWidget,
@@ -137,10 +124,9 @@ void main() {
       expect(sent.message, 'I practise forearm stands.');
       expect(sent.waits, isTrue);
 
-      await _scrollTo(tester, _key('session-withdraw-$_class'));
       expect(
         find.descendant(
-          of: _key('session-$_class'),
+          of: _key(_class),
           matching: find.textContaining('Waiting for the studio'),
         ),
         findsOneWidget,
@@ -153,7 +139,6 @@ void main() {
         pumped.requests.all.singleWhere((r) => r.id == sent.id).state,
         JoinRequestState.withdrawn,
       );
-      await _scrollTo(tester, _key('session-ask-$_class'));
       expect(
         _key('session-ask-$_class'),
         findsOneWidget,

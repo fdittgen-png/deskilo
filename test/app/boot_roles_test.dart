@@ -5,6 +5,7 @@
 // showing exactly the affordances that role grants (spec §2).
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/shell/shell_bottom_bar.dart';
+import 'package:deskilo/core/ui/app_tab_bar.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,11 +29,7 @@ Future<void> bootAs(
   required bool isAdmin,
   required bool isOwner,
 }) async {
-  // #718 — the 'Everyone' toggle is the CLASSIC calendar's; the hub has
-  // its own tests and no such toggle.
-  final workspace = FakeWorkspaceRepository.withWorkspace(
-    featureFlags: const {'calendarHub': false},
-  )
+  final workspace = FakeWorkspaceRepository.withWorkspace()
     ..myMember = member(isAdmin: isAdmin, isOwner: isOwner);
   // The settings list grew (Help + Linked accounts, 0051): a taller view
   // keeps the admin entries built in the lazy list.
@@ -46,6 +43,20 @@ Future<void> bootAs(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+/// Opens the calendar: it shows the person's own days and, beside them, the
+/// bookings of every place, whatever the role.
+Future<void> expectCalendarOfAllPlaces(WidgetTester tester) async {
+  await tester.tap(find.text('Calendar'));
+  await tester.pumpAndSettle();
+  for (final tab in ['My calendar', 'Places']) {
+    expect(
+      find.descendant(of: find.byType(AppTabBar), matching: find.text(tab)),
+      findsOneWidget,
+      reason: tab,
+    );
+  }
 }
 
 void main() {
@@ -74,9 +85,7 @@ void main() {
     await switchToPlanTab(tester);
     expect(find.byIcon(Icons.design_services_outlined), findsOneWidget);
 
-    await tester.tap(find.text('Calendar'));
-    await tester.pumpAndSettle();
-    expect(find.text('Everyone'), findsOneWidget);
+    await expectCalendarOfAllPlaces(tester);
 
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
@@ -92,12 +101,10 @@ void main() {
     expect(find.byType(ShellBottomBar), findsOneWidget);
     expect(find.byIcon(Icons.design_services_outlined), findsNothing);
 
-    // The calendar's Mine/Everyone scope is NOT an admin affordance: the
-    // plan and the Reserve hub's week grid already show every member the
-    // whole community's occupancy, so gating it here only hid one view of
+    // The bookings of every place are NOT an admin affordance: the plan and
+    // the Reserve hub's week grid already show every member the whole
+    // community's occupancy, so gating them here would only hide one view of
     // information that was never private.
-    await tester.tap(find.text('Calendar'));
-    await tester.pumpAndSettle();
-    expect(find.text('Everyone'), findsOneWidget);
+    await expectCalendarOfAllPlaces(tester);
   });
 }

@@ -48,8 +48,8 @@ const FlexSubThemesData _subThemes = FlexSubThemesData(
 /// The shared type-and-surface finish (design pass, needs analysis):
 /// screen titles get real presence (w700, tight tracking) instead of the
 /// system default; chips read as one calm family with a hairline border;
-/// cards sit flat on tonal surfaces (depth comes from [AppElevation]
-/// where it means something, not from Material's default drop shadow).
+/// cards sit flat on tonal surfaces, not on Material's default drop
+/// shadow.
 ThemeData _finish(ThemeData base, {required bool animations}) {
   final raw = base.colorScheme;
   // #721 — the pairs the app reads most, guaranteed rather than hoped:

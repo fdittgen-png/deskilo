@@ -1,0 +1,12 @@
+{
+  "@@locale": "es",
+  "classMoved": "Cambiada a {when}.",
+  "classOtherDates": "Otras fechas",
+  "classMoveStart": "Cambiar de fecha",
+  "classMoveHere": "Cambiar a esta",
+  "classMoveWhich": "¿Qué fecha en su lugar?",
+  "classMoveKeep": "Mantener esta fecha",
+  "classMoveNone": "Ninguna otra fecha de esta clase tiene plazas libres. Las fechas nuevas aparecen aquí en cuanto se programan.",
+  "refusalSessionOtherClass": "Una plaza solo puede pasar a otra fecha de la misma clase. Para otra clase, cancele esta reserva y reserve aquella.",
+  "refusalSessionPlaceInvoiced": "Esta plaza tiene su propia factura, por eso solo la empresa puede cambiarla. Pídaselo."
+}

@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/motion/motion.dart' show motionDuration;
+import '../../../../core/theme/entity_hues.dart';
 import '../../../../core/theme/personal_theme.dart';
 
 /// The Me layer's colours, light and dark (§5.1).
@@ -53,16 +54,7 @@ class MeTokens extends ThemeExtension<MeTokens> {
     accentTint: Color(0xFFEFE9FF),
     interactiveBorder: Color(0xFF7D7F98),
     decorativeBorder: Color(0xFFE4E2F0),
-    sourceHues: [
-      Color(0xFF3454D1),
-      Color(0xFF0F7B6C),
-      Color(0xFFB4540A),
-      Color(0xFFC2185B),
-      Color(0xFF6D3FE0),
-      Color(0xFF2E7D32),
-      Color(0xFF8D5A00),
-      Color(0xFF00737D),
-    ],
+    sourceHues: EntityHues.light,
     onSource: Color(0xFFFFFFFF),
     shadowInk: Color(0xFF191A2E),
     states: PersonalTheme.light,
@@ -81,16 +73,7 @@ class MeTokens extends ThemeExtension<MeTokens> {
     accentTint: Color(0xFF2C2452),
     interactiveBorder: Color(0xFF8A8DAA),
     decorativeBorder: Color(0xFF2C3150),
-    sourceHues: [
-      Color(0xFF8FA6FF),
-      Color(0xFF5FD3C1),
-      Color(0xFFF0A85E),
-      Color(0xFFF48FB1),
-      Color(0xFFB9A3FF),
-      Color(0xFF81C784),
-      Color(0xFFE0B654),
-      Color(0xFF5FD4E0),
-    ],
+    sourceHues: EntityHues.dark,
     onSource: Color(0xFF0E0F1A),
     shadowInk: Color(0xFF000000),
     states: PersonalTheme.dark,
@@ -152,17 +135,7 @@ class MeTokens extends ThemeExtension<MeTokens> {
   }
 
   /// The hue of the business [id]: stable for the id, the same on every device.
-  Color sourceHueOf(String id) => sourceHues[sourceIndexOf(id)];
-
-  /// The index into [sourceHues] of the business [id] (a stable string hash, not [String.hashCode], which may differ
-  /// between runs on the web).
-  static int sourceIndexOf(String id) {
-    var h = 0;
-    for (final unit in id.codeUnits) {
-      h = (h * 31 + unit) & 0x7fffffff;
-    }
-    return h % 8;
-  }
+  Color sourceHueOf(String id) => sourceHues[EntityHues.indexOf(id)];
 
   /// The accent gradient, reserved for the greeting band, the primary action and the person's own avatar ring.
   LinearGradient get gradient => LinearGradient(

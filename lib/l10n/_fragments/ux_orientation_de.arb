@@ -12,7 +12,5 @@
   "uxPrivacySection": "Datenschutz",
   "uxPreferencesSection": "Einstellungen",
   "uxAdvancedSection": "Erweitert",
-  "uxMyBookings": "Meine Buchungen",
-  "uxBookingResourceUnavailable": "Ressource nicht verfügbar",
-  "uxResetFilters": "Filter zurücksetzen"
+  "uxBookingResourceUnavailable": "Ressource nicht verfügbar"
 }

@@ -30,7 +30,7 @@ final _field = RegExp(
   r'\b(AppTextField|AmountField|DateField|TextField|TextFormField)\s*\(',
 );
 // #5000 -- what a call builds: a widget class, public or private (`_Body(`: a task's body is often a private class of
-// the calling file), or a top-level function that returns a widget (`classDirectoryBody(`).
+// the calling file), or a top-level function that returns a widget (`_body(`).
 final _built = RegExp(r'(?<![\w.$])(_?[A-Za-z]\w*)\s*(?:<[^(]*>)?\s*\(');
 final _declared = RegExp(
   r'^(?:(?:abstract\s+|final\s+)?class\s+(\w+)|Widget\s+(\w+)\s*\()',

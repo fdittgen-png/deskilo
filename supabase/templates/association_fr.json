@@ -123,6 +123,7 @@
         "documents": true,
         "dunning": false,
         "einvoiceCustomerDelivery": false,
+        "employees": false,
         "environmentPairs": false,
         "eventsTab": false,
         "expenseCategories": false,

@@ -6,7 +6,9 @@
 //   * not overflow or throw;
 //   * show at most one FilledButton (tonal ones are not counted) at phone width;
 //   * give every tappable semantics node (buttons, icon buttons, rows, list
-//     tiles) a 48 x 48 dp target and a name (label, value or tooltip);
+//     tiles) a 48 x 48 dp target and a name (label, value or tooltip); on a
+//     wide window what stands on a board only needs the height of a table row,
+//     as in the desk guards: a finger that touches the board makes it 48;
 //   * show an enabled action in its "empty" state;
 //   * show a notice AND a result row in its "one source failed" state;
 //   * never print the sum of two currencies' amounts (the EUR + CHF fixture).
@@ -21,8 +23,10 @@ import 'package:deskilo/features/me/presentation/kit/me_dock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:schedule_board/schedule_board.dart';
 
 import '../features/me/me_app.dart';
+import 'experience_guards.dart' show deskRowMinHeight;
 import 'me_screens.dart';
 
 /// Phone widths and the wide windows the guards walk: 1280, and 1440 where the Me dock carries labels (#4921).
@@ -43,14 +47,23 @@ bool _isFilled(WidgetTester tester, Element element) {
   return (custom ?? background) == scheme.primary;
 }
 
-/// Every node of the semantics tree that can be tapped, with its size and
-/// whether it is named.
-List<({Size size, bool named, bool scrolled})> _tappable(WidgetTester tester) {
+/// Where the boards on screen stand (the window has one pixel to the point, so [_tappable] measures alike).
+List<Rect> _boards(WidgetTester tester) => [
+      for (final board in find.byWidgetPredicate((w) => w is ScheduleBoard).evaluate())
+        if (board.renderObject case final RenderBox box when box.hasSize)
+          box.localToGlobal(Offset.zero) & box.size,
+    ];
+
+/// Every node of the semantics tree that can be tapped, with its size, its
+/// place on the screen and whether it is named.
+List<({Size size, Offset center, bool named, bool scrolled})> _tappable(WidgetTester tester) {
   // ignore: deprecated_member_use
   final root = tester.binding.pipelineOwner.semanticsOwner?.rootSemanticsNode;
-  final out = <({Size size, bool named, bool scrolled})>[];
-  void walk(SemanticsNode node, {bool scrolled = false}) {
+  final out = <({Size size, Offset center, bool named, bool scrolled})>[];
+  void walk(SemanticsNode node, Offset Function(Offset) toParent, {bool scrolled = false}) {
     final data = node.getSemanticsData();
+    Offset toScreen(Offset at) =>
+        toParent(node.transform == null ? at : MatrixUtils.transformPoint(node.transform!, at));
     // A tab strip that scrolls sideways clips the tabs at its edge: the
     // semantics rect of a partly visible tab is the visible part, not the
     // tab. Its width is not measured; its height still is.
@@ -69,6 +82,7 @@ List<({Size size, bool named, bool scrolled})> _tappable(WidgetTester tester) {
     if (tappable && !insideNamedTap) {
       out.add((
         size: node.rect.size,
+        center: toScreen(node.rect.center),
         scrolled: scrolled,
         named: data.label.trim().isNotEmpty ||
             data.value.trim().isNotEmpty ||
@@ -76,12 +90,12 @@ List<({Size size, bool named, bool scrolled})> _tappable(WidgetTester tester) {
       ));
     }
     node.visitChildren((child) {
-      walk(child, scrolled: scrolled || scrollsSideways);
+      walk(child, toScreen, scrolled: scrolled || scrollsSideways);
       return true;
     });
   }
 
-  if (root != null) walk(root);
+  if (root != null) walk(root, (at) => at);
   return out;
 }
 
@@ -143,9 +157,11 @@ void main() {
               if (width < 600 && _visibleFilled(tester).length > 1) {
                 flag('more than one filled button', tag);
               }
+              final boards = width >= 1280 ? _boards(tester) : const <Rect>[];
               for (final node in _tappable(tester)) {
+                final least = boards.any((board) => board.contains(node.center)) ? deskRowMinHeight : 48;
                 if ((!node.scrolled && node.size.width < 48 - 0.5) ||
-                    node.size.height < 48 - 0.5) {
+                    node.size.height < least - 0.5) {
                   flag('target under 48 dp', tag);
                 }
                 if (!node.named) flag('unnamed control', tag);

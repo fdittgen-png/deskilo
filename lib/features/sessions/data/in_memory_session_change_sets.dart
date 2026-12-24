@@ -92,7 +92,8 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
         }
       }
       switch (change) {
-        case EntryPlanned(:final entry, :final entryId, :final expectedRevision):
+        case EntryPlanned(:final entry, :final entryId, :final expectedRevision, :final from):
+          if (entryId != null && from != null) _timetable.holdBefore(workspaceId, entryId, from);
           final saved = await _timetable.saveEntry(
             workspaceId,
             entry,
@@ -123,7 +124,7 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
 
   /// The booked sessions [change] leaves as they are, read before it is applied.
   Future<List<KeptSession>> _keptBy(String workspaceId, PlanChange change) async => switch (change) {
-    EntryPlanned(entryId: final id?) => await _timetable.bookedOf(workspaceId, id),
+    EntryPlanned(entryId: final id?, :final from) => await _timetable.bookedOf(workspaceId, id, from: from),
     EntryPlanned() => const [],
     DatePlanned(:final entryId, :final recurrenceDate) when await _touchesPeople(workspaceId, change) =>
       await _timetable.bookedOf(workspaceId, entryId, on: recurrenceDate),
@@ -138,9 +139,9 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
     final date = planned.recurrenceDate;
     return dateTouchesPeople(
       planned.change,
-      entry: entry,
+      entry: entry.draft,
       recurrenceDate: date,
-      now: DateStand.of(entry, date, _timetable.dateChangesOf(entry.id)[date]),
+      now: DateStand.of(entry.draft, date, _timetable.dateChangesOf(entry.id)[date]),
     );
   }
 

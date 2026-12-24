@@ -53,6 +53,7 @@ import '../master_data/master_data_kinds.dart';
 import '../master_data/master_data_page.dart';
 import '../route_access.dart';
 import '../route_env.dart';
+import 'analysis_list_routes.dart';
 import 'setup_grow_pages.dart';
 import 'setup_pages.dart';
 import 'setup_run_pages.dart';
@@ -440,6 +441,7 @@ List<RouteBase> _peopleRoutes(RouteEnv env) {
       ),
       builder: (context, state) => const BiScreen(),
       routes: [
+        ...analysisListRoutes(env),
         // #2580 — a saved report in its editor; Back returns to the
         // analytics page it was opened from.
         GoRoute(

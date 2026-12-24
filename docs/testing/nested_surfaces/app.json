@@ -1,15 +1,19 @@
 {
   "debt": {
-    "lib/app/desk_calendar/desk_calendar_body.dart::showAppDialog>inline": 1,
-    "lib/app/desk_calendar/desk_filter_row.dart::showTask>_DeskFiltersTask": 1,
     "lib/app/desk_members/member_change_task.dart::showTask>_MemberChangeTask": 1,
     "lib/app/desk_members/member_roles_task.dart::showTask>MemberRolesCard": 1,
     "lib/app/desk_members/member_roles_task.dart::showTask>_GiveRole": 1,
-    "lib/app/desk_planner/desk_planner_date_form.dart::showAppTimePicker>inline": 1,
-    "lib/app/desk_planner/desk_planner_edits.dart::showAppDialog>inline": 1,
-    "lib/app/house/house_prices.dart::showTask>HousePricesPage": 1,
     "lib/app/shell/main_activity_device.dart::showAppDialog>_FirstActivityDialog": 1,
     "lib/app/space_rental/rate_card_task.dart::showTask>inline": 1
   },
-  "excluded": {}
+  "excluded": {
+    "lib/app/calendar/class_date_form.dart::showAppTimePicker>inline": "opened by the hour of the form: test/app/calendar/classes_calendar_test.dart chooses another one",
+    "lib/app/calendar/class_date_form.dart::showScopedFormSheet>_DateFields": "the form of a date, opened from the class: test/app/calendar/classes_calendar_test.dart changes the day, the hour, who gives it and the room, and calls it off",
+    "lib/app/calendar/class_draft.dart::showTask>_Review": "opened from the line of the draft: test/app/calendar/classes_calendar_test.dart takes a change out, answers for who booked and publishes",
+    "lib/app/calendar/class_edits.dart::showAppDialog>inline": "shown when a class of the draft was changed by somebody else: test/app/calendar/classes_calendar_test.dart reads which one and takes it out",
+    "lib/app/calendar/class_how_far.dart::showAppDialog>inline": "asked before a class somebody booked is called off with the Delete key: test/app/calendar/classes_calendar_test.dart leaves it and answers it",
+    "lib/app/calendar/class_how_far.dart::showTask>_HowFar": "asked once a class is carried elsewhere: test/app/calendar/classes_calendar_test.dart answers it both ways and leaves it",
+    "lib/app/calendar/class_published.dart::showAppDialog>inline": "shown when publishing left a class as it was, moved people or called a class off: test/app/calendar/classes_calendar_test.dart reads each of the lists",
+    "lib/app/desk_members/employees_desk.dart::showChoiceMenu>inline": "the menu of the members is opened by its button and chosen from in test/app/desk_members/employees_desk_test.dart"
+  }
 }

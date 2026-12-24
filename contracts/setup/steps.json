@@ -403,6 +403,19 @@
     "secret": false
   },
   {
+    "id": "employees",
+    "group": "run",
+    "milestone": "live",
+    "route": "/setup/step/employees",
+    "evidence": "manual",
+    "feature": "employees",
+    "required": false,
+    "depends_on": [],
+    "actor": "owner",
+    "estimate_minutes": 5,
+    "secret": false
+  },
+  {
     "id": "legal_identity",
     "group": "grow",
     "milestone": "invoice",

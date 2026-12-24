@@ -1,25 +1,27 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3631 (studio S2) -- Master data › Timetable while the sessions are on: with no class offered the sheet says where to offer
-// one; at the desk a class is put on the week with its practitioner, room, day and time, its duration and places taken from
-// the service, and the page says how many sessions it made; on a phone a sheet saved with nothing chosen names what is
-// missing and stores nothing; a change from an old revision is refused in its words and nothing is stored; the weeks ahead
-// are changed from the page.
+// Master data › Timetable, on the board of a week that stands for every week: a class is added by its form, by a tap or by
+// drawing its hours; carried to another day, hour, room or teacher it is saved at once and Undo takes it back, never over
+// somebody else's change; what cannot be is refused while it is still in the hand; classes of a single date stay on the
+// calendar, and what is no longer given is kept aside. The form names what is missing, and an old revision is refused.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/time/work_hours.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
-import 'package:deskilo/features/sessions/domain/session_timetable.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:schedule_board/schedule_board.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../ux/experience_guards.dart' show guardProblems;
@@ -29,16 +31,41 @@ Finder _key(String k) => find.byKey(ValueKey(k));
 Future<void> _tap(WidgetTester tester, Finder finder) async {
   await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
   await tester.pumpAndSettle();
-  await tester.tap(finder);
-  await tester.pumpAndSettle();
+  await press(tester, finder);
 }
 
-/// The page, with [classes] services offered as a class that Ana gives in Studio 1.
+TimetableEntry _entry(
+  String id,
+  String service,
+  int weekday,
+  int start, {
+  String teacher = 'ana',
+  String room = 'room-1',
+  int minutes = 60,
+  DateTime? from,
+  DateTime? until,
+  bool retired = false,
+}) => TimetableEntry(
+  id: id,
+  serviceId: service,
+  practitionerId: teacher,
+  roomId: room,
+  weekday: weekday,
+  startMinute: start,
+  durationMinutes: minutes,
+  capacity: 12,
+  validFrom: from ?? DateTime(2026, 3, 2),
+  validUntil: until,
+  retired: retired,
+);
+
+/// The page on Monday 2 March 2026. [classes] are offered; Ana gives them all, Ben the first one only; Studio 1 holds 14
+/// people and the cabin one. [entries] makes the timetable from the classes' ids.
 Future<(InMemorySessionTimetable, List<String>)> _pump(
   WidgetTester tester, {
   Size size = const Size(1440, 1000),
-  List<String> classes = const [],
-  List<TimetableEntry> entries = const [],
+  List<String> classes = const ['Yoga', 'Pilates'],
+  List<TimetableEntry> Function(List<String> ids)? entries,
   Map<String, Set<DateTime>> booked = const {},
 }) async {
   tester.view.physicalSize = size;
@@ -51,48 +78,39 @@ Future<(InMemorySessionTimetable, List<String>)> _pump(
       'ws-1',
       name: name,
       priceCents: 1500,
-      details: const ServiceDetails(durationMinutes: 60),
+      details: const ServiceDetails(durationMinutes: 45),
     );
     await money.commercialTerms.updateService(
       made.id,
-      const ServiceChange(
-        session: ServiceSessionFacts(
-          offeredAs: ServiceOffer.klass,
-          usualCapacity: 12,
-        ),
-      ),
+      const ServiceChange(session: ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12)),
     );
     ids.add(made.id);
   }
   final resources = InMemorySessionResources(
     offered: (_, _) async => true,
     rooms: {
-      'ws-1': const [SessionRoom(id: 'room-1', name: 'Studio 1', capacity: 14)],
+      'ws-1': const [
+        SessionRoom(id: 'room-1', name: 'Studio 1', capacity: 14),
+        SessionRoom(id: 'cabin', name: 'Cabin'),
+      ],
     },
     practitioners: {
       'ws-1': [
-        SessionPractitioner(
-          id: 'ana',
-          displayName: 'Ana',
-          serviceIds: {...ids},
-        ),
+        SessionPractitioner(id: 'ana', displayName: 'Ana', serviceIds: {...ids}),
+        SessionPractitioner(id: 'ben', displayName: 'Ben', serviceIds: {...ids.take(1)}),
       ],
     },
   );
   final timetable = InMemorySessionTimetable(
     today: () => DateTime(2026, 3, 2),
     location: () => tz.UTC,
-    entries: {'ws-1': entries},
+    entries: {'ws-1': entries?.call(ids) ?? const []},
     booked: booked,
   );
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(
-          money: money,
-          sessionResources: resources,
-          sessionTimetable: timetable,
-        ),
+        ...standardTestOverrides(money: money, sessionResources: resources, sessionTimetable: timetable),
         enabledFeaturesSyncProvider.overrideWithValue(
           WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy),
         ),
@@ -101,138 +119,317 @@ Future<(InMemorySessionTimetable, List<String>)> _pump(
     ),
   );
   await tester.pumpAndSettle();
-  unawaited(
-    GoRouter.of(tester.element(find.byType(Scaffold).first))
-        .push('/sessions/timetable'),
-  );
+  unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push('/sessions/timetable'));
   await tester.pumpAndSettle();
   return (timetable, ids);
 }
 
+Future<TimetableEntry> _stored(InMemorySessionTimetable timetable, String id) async =>
+    (await timetable.entries('ws-1')).singleWhere((entry) => entry.id == id);
+
+ScheduleBoard<TimetableEntry> _board(WidgetTester tester) =>
+    tester.widget<ScheduleBoard<TimetableEntry>>(find.byType(ScheduleBoard<TimetableEntry>));
+
+/// From one day to the next, and from one hour to the next.
+double _day(WidgetTester tester) =>
+    tester.getCenter(find.text('Wednesday')).dx - tester.getCenter(find.text('Tuesday')).dx;
+double _hour(WidgetTester tester) =>
+    tester.getCenter(find.text('11:00').first).dy - tester.getCenter(find.text('10:00').first).dy;
+
+Future<void> _choose(WidgetTester tester, String service, {String teacher = 'ana'}) async {
+  await _tap(tester, _key('session-timetable-service-$service'));
+  await _tap(tester, _key('session-timetable-practitioner-$teacher'));
+}
+
 void main() {
-  testWidgets('with no class offered, the sheet says where to offer one', (
-    tester,
-  ) async {
-    await _pump(tester);
-    expect(_key('session-timetable-none'), findsOneWidget);
-    await tester.tap(_key('session-timetable-add'));
-    await tester.pumpAndSettle();
-    expect(_key('session-timetable-no-classes'), findsOneWidget);
-  });
+  group('the board', () {
+    testWidgets('a class carried to another day and hour is saved at once, and Undo takes it back', (tester) async {
+      final (timetable, _) = await _pump(tester, entries: (ids) => [_entry('yoga', ids.first, 2, 600)]);
+      await carry(tester, boardEntry('Yoga'), Offset(_day(tester), _hour(tester)));
+      var stored = await _stored(timetable, 'yoga');
+      expect((stored.weekday, stored.startMinute, stored.durationMinutes), (3, 660, 60));
+      expect(boardEntryWords(tester, 'Yoga'), startsWith('Yoga, Wednesday, 11:00–12:00'));
+      await press(tester, find.text('Undo'));
+      stored = await _stored(timetable, 'yoga');
+      expect((stored.weekday, stored.startMinute), (2, 600));
+    });
 
-  testWidgets(
-    'at the desk a class is put on the week, and the page says how many sessions it made',
-    (tester) async {
-      final (timetable, ids) = await _pump(tester, classes: ['Yoga']);
-      await tester.tap(_key('session-timetable-add'));
-      await tester.pumpAndSettle();
-      await _tap(tester, _key('session-timetable-service-${ids.single}'));
-      await _tap(tester, _key('session-timetable-practitioner-ana'));
-      await _tap(tester, _key('session-timetable-room-room-1'));
-      await _tap(tester, _key('session-timetable-day-2'));
-      await _tap(tester, _key('session-timetable-save'));
+    testWidgets('two steps are taken back one after the other', (tester) async {
+      final (timetable, _) = await _pump(tester, entries: (ids) => [_entry('yoga', ids.first, 2, 600)]);
+      await carry(tester, boardEntry('Yoga'), Offset(_day(tester), 0));
+      await carry(tester, boardEntry('Yoga'), Offset(_day(tester), 0));
+      expect((await _stored(timetable, 'yoga')).weekday, 4);
+      for (final weekday in const [3, 2]) {
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+        await tester.pumpAndSettle();
+        expect((await _stored(timetable, 'yoga')).weekday, weekday);
+      }
+    });
 
-      final entry = (await timetable.entries('ws-1')).single;
-      expect(entry.serviceId, ids.single);
-      expect(entry.weekday, 2);
-      expect(
-        entry.durationMinutes,
-        60,
-        reason: 'the duration comes from the service',
+    testWidgets('what somebody else changed meanwhile is not overwritten', (tester) async {
+      final (timetable, _) = await _pump(tester, entries: (ids) => [_entry('yoga', ids.first, 2, 600)]);
+      await carry(tester, boardEntry('Yoga'), Offset(_day(tester), 0));
+      final held = await _stored(timetable, 'yoga');
+      await timetable.saveEntry(
+        'ws-1',
+        _entry('yoga', held.serviceId, held.weekday, 720).draft,
+        id: held.id,
+        expectedRevision: held.revision,
       );
-      expect(entry.capacity, 12, reason: 'the places from its usual capacity');
-      expect(find.textContaining('Saved:'), findsOneWidget);
-      expect(_key('session-timetable-entry-${entry.id}'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    },
-  );
+      await press(tester, find.text('Undo'));
+      expect(find.textContaining('was changed meanwhile'), findsWidgets);
+      final stored = await _stored(timetable, 'yoga');
+      expect((stored.weekday, stored.startMinute), (3, 720));
+    });
 
-  testWidgets(
-    '#4797: a From that cannot be read or is empty, and an Until that cannot be read, are refused under their fields',
-    (tester) async {
-      final (timetable, ids) = await _pump(tester, classes: ['Yoga']);
-      Finder text(String field) =>
-          find.descendant(of: _key('session-timetable-$field'), matching: find.byType(EditableText));
-      await _tap(tester, _key('session-timetable-add'));
-      await _tap(tester, _key('session-timetable-service-${ids.single}'));
-      await _tap(tester, _key('session-timetable-practitioner-ana'));
-      await _tap(tester, _key('session-timetable-room-room-1'));
-
-      await tester.enterText(text('from'), '13/31/2026');
-      await _tap(tester, _key('session-timetable-save'));
-      expect(find.text('This date does not exist.'), findsOneWidget, reason: 'month 13 under From');
-      expect(await timetable.entries('ws-1'), isEmpty);
-
-      await tester.enterText(text('from'), '');
-      await _tap(tester, _key('session-timetable-save'));
-      expect(find.text('Enter a date.'), findsOneWidget, reason: 'an empty From');
-      expect(await timetable.entries('ws-1'), isEmpty);
-
-      await tester.enterText(text('from'), '1/5/2027');
-      await tester.enterText(text('until'), '2/31/2027');
-      await _tap(tester, _key('session-timetable-save'));
-      expect(find.text('This date does not exist.'), findsOneWidget, reason: '31 February under Until');
-      expect(await timetable.entries('ws-1'), isEmpty, reason: 'never saved without its end');
-      expect(tester.takeException(), isNull);
-    },
-  );
-
-  testWidgets(
-    'on a phone, a sheet saved with nothing chosen names what is missing and stores nothing',
-    (tester) async {
+    testWidgets('a teacher is not given two classes at once, not even one of a single date', (tester) async {
       final (timetable, _) = await _pump(
         tester,
-        size: const Size(390, 844),
-        classes: ['Yoga'],
+        entries: (ids) => [
+          _entry('yoga', ids.first, 2, 600),
+          _entry('pilates', ids.last, 3, 600),
+          _entry('once', ids.last, 4, 600, from: DateTime(2026, 5, 21), until: DateTime(2026, 5, 21)),
+        ],
       );
-      await tester.tap(_key('session-timetable-add'));
-      await tester.pumpAndSettle();
-      await _tap(tester, _key('session-timetable-save'));
-      expect(find.text('Choose a class.'), findsWidgets);
-      expect(await timetable.entries('ws-1'), isEmpty);
-      expect(tester.takeException(), isNull);
-    },
-  );
+      await carry(tester, boardEntry('Yoga'), Offset(_day(tester), 0));
+      expect(find.text('Taken: Pilates'), findsOneWidget);
+      await carry(tester, boardEntry('Yoga'), Offset(2 * _day(tester), 0));
+      expect(find.textContaining('Taken: Pilates ('), findsOneWidget, reason: 'the date says which one');
+      expect((await _stored(timetable, 'yoga')).weekday, 2);
+    });
 
-  testWidgets(
-    'a change from an old revision is refused in its words and nothing is stored',
-    (tester) async {
-      final (timetable, ids) = await _pump(tester, classes: ['Yoga']);
-      final saved = await timetable.saveEntry(
+    testWidgets('by room and by teacher a class goes where it fits', (tester) async {
+      final (timetable, _) = await _pump(
+        tester,
+        entries: (ids) => [_entry('yoga', ids.first, 2, 600), _entry('pilates', ids.last, 4, 600)],
+      );
+      double row(String name) => tester.getCenter(find.text(name).first).dy;
+      await press(tester, find.byTooltip('By room'));
+      await carry(tester, boardEntry('Yoga'), Offset(0, row('Cabin') - row('Studio 1')));
+      expect(find.text('The room holds 1 person: no more places than that.'), findsOneWidget);
+      expect((await _stored(timetable, 'yoga')).roomId, 'room-1');
+
+      await press(tester, find.byTooltip('By practitioner'));
+      await carry(tester, boardEntry('Pilates'), Offset(0, row('Ben') - row('Ana')));
+      expect(find.text('Ben does not give Pilates'), findsOneWidget);
+      await carry(tester, boardEntry('Yoga'), Offset(0, row('Ben') - row('Ana')));
+      final stored = await _stored(timetable, 'yoga');
+      expect((stored.practitionerId, stored.roomId, stored.weekday), ('ben', 'room-1', 2));
+    });
+
+    testWidgets('a class led by two and given to another teacher comes back with both', (tester) async {
+      const ana = SessionLeader('ana'), ben = SessionLeader('ben', role: LeaderRole.organiser);
+      final (timetable, _) = await _pump(tester, entries: (ids) => [_entry('yoga', ids.first, 2, 600)]);
+      final yoga = await _stored(timetable, 'yoga');
+      await timetable.saveEntry(
         'ws-1',
-        TimetableEntryDraft(
-          serviceId: ids.single,
-          practitionerId: 'ana',
-          roomId: 'room-1',
-          weekday: 2,
-          startMinute: 600,
-          durationMinutes: 60,
-          capacity: 12,
-          validFrom: DateTime(2026, 3, 2),
-        ),
+        yoga.draft.copyWith(leaders: const [ana, ben]),
+        id: 'yoga',
+        expectedRevision: yoga.revision,
       );
       ProviderScope.containerOf(tester.element(find.byType(Scaffold).last))
           .invalidate(sessionTimetableProvider('ws-1'));
       await tester.pumpAndSettle();
-      await _tap(tester, _key('session-timetable-open-${saved.entryId}'));
-      // meanwhile someone else changes it
-      final held = (await timetable.entries('ws-1')).single;
-      await timetable.saveEntry(
-        'ws-1',
-        held.draft,
-        id: held.id,
-        expectedRevision: held.revision,
+      expect(boardEntryWords(tester, 'Yoga'), contains('Ana and Ben'));
+      await press(tester, find.byTooltip('By practitioner'));
+      expect(boardEntryWords(tester, 'Yoga'), contains('with Ben'));
+
+      double row(String name) => tester.getCenter(find.text(name).first).dy;
+      await carry(tester, boardEntry('Yoga'), Offset(0, row('Ben') - row('Ana')));
+      expect((await _stored(timetable, 'yoga')).leaders, const [SessionLeader('ben')]);
+      await press(tester, find.text('Undo'));
+      expect((await _stored(timetable, 'yoga')).leaders, const [ana, ben]);
+    });
+
+    testWidgets('hours drawn on a free day open the form of a class then, of that length', (tester) async {
+      final (timetable, ids) = await _pump(tester, entries: (ids) => [_entry('yoga', ids.first, 2, 600)]);
+      final from = Offset(tester.getCenter(find.text('Friday')).dx, tester.getCenter(find.text('10:00').first).dy);
+      final hand = await tester.startGesture(from, kind: PointerDeviceKind.mouse);
+      for (var i = 0; i < 6; i++) {
+        await hand.moveBy(Offset(0, _hour(tester) / 4));
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await hand.up();
+      await tester.pumpAndSettle();
+      await _choose(tester, ids.last);
+      await _tap(tester, _key('session-timetable-room-room-1'));
+      await _tap(tester, _key('session-timetable-save'));
+      final made = (await timetable.entries('ws-1')).singleWhere((entry) => entry.id != 'yoga');
+      expect((made.weekday, made.serviceId), (5, ids.last));
+      expect(made.startMinute, closeTo(600, 15));
+      expect(made.durationMinutes, closeTo(90, 15));
+    });
+
+    testWidgets('a tap leaves the length to the class that is chosen', (tester) async {
+      final (timetable, ids) = await _pump(tester, entries: (ids) => [_entry('yoga', ids.first, 2, 600)]);
+      await tester.tapAt(
+        Offset(tester.getCenter(find.text('Friday')).dx, tester.getCenter(find.text('10:00').first).dy + 4),
       );
+      await tester.pumpAndSettle();
+      await _choose(tester, ids.last);
+      await _tap(tester, _key('session-timetable-room-room-1'));
+      await _tap(tester, _key('session-timetable-save'));
+      final made = (await timetable.entries('ws-1')).singleWhere((entry) => entry.id != 'yoga');
+      expect((made.weekday, made.startMinute, made.durationMinutes), (5, 600, 45));
+    });
+
+    testWidgets('classes of a single date and those no longer given are not among the weekly ones', (tester) async {
+      final (timetable, _) = await _pump(
+        tester,
+        entries: (ids) => [
+          _entry('yoga', ids.first, 2, 600, from: DateTime(2026, 6)),
+          _entry('once', ids.last, 3, 600, from: DateTime(2026, 3, 4), until: DateTime(2026, 3, 4)),
+          _entry('ended', ids.last, 4, 600, from: DateTime(2025, 9), until: DateTime(2026, 2, 28)),
+          _entry('retired', ids.last, 5, 600, retired: true),
+        ],
+      );
+      expect([for (final item in _board(tester).items) item.id], ['yoga']);
+      expect(boardEntryWords(tester, 'Yoga'), contains('from '), reason: 'it has not begun');
+      await pressBoardTool(tester, 'former');
+      expect(_key('session-timetable-former-ended'), findsOneWidget);
+      expect(_key('session-timetable-restore-ended'), findsNothing, reason: 'its last day is changed in its form');
+      expect(_key('session-timetable-former-once'), findsNothing);
+      await press(tester, _key('session-timetable-restore-retired'));
+      expect((await _stored(timetable, 'retired')).retired, isFalse);
+      await press(tester, _key('session-timetable-former-close'));
+      expect([for (final item in _board(tester).items) item.id], ['yoga', 'retired']);
+    });
+
+    testWidgets('the list names each class it retires, and Undo brings it back', (tester) async {
+      final (timetable, _) = await _pump(
+        tester,
+        entries: (ids) => [_entry('early', ids.first, 1, 540), _entry('late', ids.first, 1, 1080)],
+      );
+      await press(tester, find.byTooltip('List'));
+      expect(find.byTooltip('Retire: Yoga, Monday, 09:00–10:00, Ana, Studio 1'), findsOneWidget);
+      expect(find.byTooltip('Retire: Yoga, Monday, 18:00–19:00, Ana, Studio 1'), findsOneWidget);
+      await press(tester, _key('session-timetable-retire-late'));
+      expect(((await _stored(timetable, 'early')).retired, (await _stored(timetable, 'late')).retired), (false, true));
+      await press(tester, find.text('Undo'));
+      expect((await _stored(timetable, 'late')).retired, isFalse);
+    });
+
+    testWidgets('on a phone a day at a time, and a new class goes on the day shown after its last one', (tester) async {
+      final (timetable, ids) = await _pump(
+        tester,
+        size: const Size(390, 844),
+        entries: (ids) => [_entry('yoga', ids.first, 1, 1080)],
+      );
+      expect(boardEntry('Yoga'), findsOneWidget);
+      expect(find.byTooltip('Today'), findsNothing, reason: 'a week that stands for every week has no today');
+      await pressBoardTool(tester, 'new');
+      await _choose(tester, ids.last);
+      await _tap(tester, _key('session-timetable-room-room-1'));
+      await _tap(tester, _key('session-timetable-save'));
+      final made = (await timetable.entries('ws-1')).singleWhere((entry) => entry.id != 'yoga');
+      expect((made.weekday, made.startMinute), (1, 1140));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('on a day without a class it starts when the working day starts', (tester) async {
+      final (timetable, ids) = await _pump(tester, size: const Size(390, 844));
+      await pressBoardTool(tester, 'new');
+      await _choose(tester, ids.last);
+      await _tap(tester, _key('session-timetable-room-room-1'));
+      await _tap(tester, _key('session-timetable-save'));
+      final hours =
+          ProviderScope.containerOf(tester.element(find.byType(Scaffold).last))
+              .read(readyWorkspaceContextProvider)
+              ?.calendar
+              .workHours ??
+          WorkHours.defaults;
+      expect((await timetable.entries('ws-1')).single.startMinute, hours.startMinutes);
+    });
+  });
+
+  group('the form', () {
+    testWidgets('with no class offered, it says where to offer one', (tester) async {
+      await _pump(tester, classes: const []);
+      expect(_key('session-timetable-none'), findsOneWidget);
+      await pressBoardTool(tester, 'new');
+      expect(_key('session-timetable-no-classes'), findsOneWidget);
+    });
+
+    testWidgets('a class is put on the week, and the page says how many sessions it made', (tester) async {
+      final (timetable, ids) = await _pump(tester);
+      await pressBoardTool(tester, 'new');
+      await _choose(tester, ids.first);
+      await _tap(tester, _key('session-timetable-room-room-1'));
+      await _tap(tester, _key('session-timetable-day-2'));
+      await _tap(tester, _key('session-timetable-save'));
+      final entry = (await timetable.entries('ws-1')).single;
+      expect((entry.serviceId, entry.weekday), (ids.first, 2));
+      expect((entry.durationMinutes, entry.capacity), (45, 12), reason: 'from the service');
+      expect(find.textContaining('Saved:'), findsOneWidget);
+      expect(boardEntry('Yoga'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a first day that cannot be read or is empty, and a last one that cannot be read, are refused', (
+      tester,
+    ) async {
+      final (timetable, ids) = await _pump(tester);
+      Finder text(String field) =>
+          find.descendant(of: _key('session-timetable-$field'), matching: find.byType(EditableText));
+      await pressBoardTool(tester, 'new');
+      await _choose(tester, ids.first);
+      await _tap(tester, _key('session-timetable-room-room-1'));
+      Future<void> save(String from, String until, String said) async {
+        await tester.enterText(text('from'), from);
+        await tester.enterText(text('until'), until);
+        await _tap(tester, _key('session-timetable-save'));
+        expect(find.text(said), findsOneWidget);
+        expect(await timetable.entries('ws-1'), isEmpty);
+      }
+
+      await save('13/31/2026', '', 'This date does not exist.');
+      await save('', '', 'Enter a date.');
+      await save('1/5/2027', '2/31/2027', 'This date does not exist.');
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('on a phone, saved with nothing chosen it names what is missing and stores nothing', (tester) async {
+      final (timetable, _) = await _pump(tester, size: const Size(390, 844));
+      await pressBoardTool(tester, 'new');
+      await _tap(tester, _key('session-timetable-save'));
+      expect(find.text('Choose a class.'), findsWidgets);
+      expect(await timetable.entries('ws-1'), isEmpty);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a change from an old revision is refused in its words and nothing is stored', (tester) async {
+      final (timetable, _) = await _pump(tester, entries: (ids) => [_entry('yoga', ids.first, 2, 600)]);
+      await press(tester, boardEntry('Yoga'));
+      // meanwhile someone else changes it
+      final held = await _stored(timetable, 'yoga');
+      await timetable.saveEntry('ws-1', held.draft, id: held.id, expectedRevision: held.revision);
       await _tap(tester, _key('session-timetable-day-3'));
       await _tap(tester, _key('session-timetable-save'));
       expect(find.textContaining('was changed meanwhile'), findsWidgets);
-      expect(
-        (await timetable.entries('ws-1')).single.weekday,
-        2,
-        reason: 'nothing is stored',
-      );
-    },
-  );
+      expect((await _stored(timetable, 'yoga')).weekday, 2);
+    });
+
+    for (final size in const [Size(390, 844), Size(1440, 1000)]) {
+      testWidgets('at ${size.width.toInt()} it says how many booked dates keep their time and place', (tester) async {
+        await _pump(
+          tester,
+          size: size,
+          entries: (ids) => [_entry('yoga', ids.first, 1, 600), _entry('pilates', ids.last, 1, 780)],
+          // today is Monday 2 March: the Monday before it is past and is not counted
+          booked: {
+            'yoga': {DateTime(2026, 2, 23), DateTime(2026, 3, 9), DateTime(2026, 3, 16)},
+          },
+        );
+        await press(tester, boardEntry('Yoga'));
+        expect(find.text('2 booked sessions ahead keep their time and place.'), findsOneWidget);
+        await tester.tapAt(const Offset(4, 4));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
 
   testWidgets('the weeks ahead are changed from the page', (tester) async {
     final (timetable, _) = await _pump(tester);
@@ -244,164 +441,34 @@ void main() {
     expect(find.text('Sessions are made 4 weeks ahead'), findsOneWidget);
   });
 
-  // #4709 -- the week board at the desk
-  TimetableEntry entry(String id, String service, int weekday, int start) => TimetableEntry(
-    id: id,
-    serviceId: service,
-    practitionerId: 'ana',
-    roomId: 'room-1',
-    weekday: weekday,
-    startMinute: start,
-    durationMinutes: 60,
-    capacity: 12,
-    validFrom: DateTime(2026, 3, 2),
-  );
-
-  testWidgets('#4709 at 1440 the week is a board: seven days side by side, each class a card in its day', (tester) async {
-    final (_, _) = await _pump(tester, entries: [entry('e-mon', 'yoga', 1, 9 * 60), entry('e-wed', 'yoga', 3, 18 * 60)]);
-    final columns = [for (var d = 1; d <= 7; d++) tester.getRect(_key('session-timetable-column-$d'))];
-    for (var i = 1; i < 7; i++) {
-      expect(columns[i].top, columns[0].top, reason: 'the days stand in one row');
-    }
-    expect(columns.last.right, lessThanOrEqualTo(1440), reason: 'the seven fit the window');
-    expect(find.descendant(of: _key('session-timetable-column-1'), matching: _key('session-timetable-entry-e-mon')),
-        findsOneWidget);
-    expect(find.descendant(of: _key('session-timetable-column-3'), matching: _key('session-timetable-entry-e-wed')),
-        findsOneWidget);
-    expect(_key('session-timetable-board-scroll'), findsNothing);
-    expect(find.byType(FloatingActionButton), findsNothing, reason: 'the add is in the header at the desk');
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('#4709 Add on a day opens the sheet on that day, after its last class', (tester) async {
-    final (timetable, ids) = await _pump(tester, classes: ['Yoga'], entries: [entry('e-wed', 'yoga', 3, 18 * 60)]);
-    await _tap(tester, _key('session-timetable-add-day-3'));
-    await _tap(tester, _key('session-timetable-service-${ids.single}'));
-    await _tap(tester, _key('session-timetable-practitioner-ana'));
-    await _tap(tester, _key('session-timetable-room-room-1'));
-    await _tap(tester, _key('session-timetable-save'));
-    final made = (await timetable.entries('ws-1')).where((e) => e.id != 'e-wed').single;
-    expect(made.weekday, 3);
-    expect(made.startMinute, 19 * 60, reason: 'it starts when the day\'s last class ends');
-  });
-
-  testWidgets('#4709 at 1200 the board scrolls sideways; at 390 the classes are the list by day', (tester) async {
-    await _pump(tester, size: const Size(1200, 900), entries: [entry('e-sun', 'yoga', 7, 9 * 60)]);
-    expect(_key('session-timetable-board-scroll'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('#4709 on a phone the classes are the list by day, added from the footer below it (#5216)', (tester) async {
-    await _pump(tester, size: const Size(390, 844), entries: [entry('e-sun', 'yoga', 7, 9 * 60)]);
-    expect(_key('session-timetable-column-7'), findsNothing);
-    expect(_key('session-timetable-entry-e-sun'), findsOneWidget);
-    expect(find.byType(FloatingActionButton), findsNothing);
-    expect(_key('session-timetable-add'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  // #3631 -- an entry somebody booked sessions of: its sheet says, before the save, that they keep their time and place
-  for (final size in const [Size(390, 844), Size(1440, 1000)]) {
-    testWidgets('at ${size.width.toInt()} the sheet of a booked entry says its booked sessions ahead keep their time and place',
-        (tester) async {
-      await _pump(
-        tester,
-        size: size,
-        entries: [entry('e-tue', 'yoga', 2, 10 * 60), entry('e-wed', 'yoga', 3, 18 * 60)],
-        // today is Monday 2 March: the Tuesday before it is past and is not counted
-        booked: {
-          'e-tue': {DateTime(2026, 2, 24), DateTime(2026, 3, 3), DateTime(2026, 3, 10)},
-        },
-      );
-      await _tap(tester, _key('session-timetable-open-e-tue'));
-      expect(_key('session-timetable-booked-kept'), findsOneWidget);
-      expect(find.text('2 booked sessions ahead keep their time and place.'), findsOneWidget);
-      expect(tester.takeException(), isNull);
+  for (final language in const ['en', 'de']) {
+    testWidgets('in $language a French business\'s timetable reads 24-hour times', (tester) async {
+      tester.platformDispatcher.localesTestValue = [Locale(language)];
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+      await _pump(tester, entries: (ids) => [_entry('yoga', ids.first, 1, 540)]);
+      expect(boardEntryWords(tester, 'Yoga'), contains('09:00–10:00'));
+      expect(find.textContaining('AM'), findsNothing);
     });
   }
 
-  testWidgets('the sheet of an entry nobody booked says nothing about booked sessions', (tester) async {
-    await _pump(
+  for (final (language, width) in const [('en', 360.0), ('fr', 390.0), ('de', 768.0), ('es', 1024.0), ('it', 1440.0)]) {
+    testWidgets('in $language at ${width.toInt()}, text at 1.3: nothing overflows and every control is named', (
       tester,
-      entries: [entry('e-tue', 'yoga', 2, 10 * 60), entry('e-wed', 'yoga', 3, 18 * 60)],
-      booked: {
-        'e-tue': {DateTime(2026, 3, 3)},
-      },
-    );
-    await _tap(tester, _key('session-timetable-open-e-wed'));
-    expect(_key('session-timetable-booked-kept'), findsNothing);
-  });
-
-  testWidgets('#4803 Add on an empty day starts the class when the business\'s working day starts', (tester) async {
-    final (timetable, ids) = await _pump(tester, classes: ['Yoga'], entries: [entry('e-wed', 'yoga', 3, 18 * 60)]);
-    await _tap(tester, _key('session-timetable-add-day-2'));
-    await _tap(tester, _key('session-timetable-service-${ids.single}'));
-    await _tap(tester, _key('session-timetable-practitioner-ana'));
-    await _tap(tester, _key('session-timetable-room-room-1'));
-    await _tap(tester, _key('session-timetable-save'));
-    final made = (await timetable.entries('ws-1')).where((e) => e.id != 'e-wed').single;
-    final hours = ProviderScope.containerOf(tester.element(find.byType(Scaffold).last))
-            .read(readyWorkspaceContextProvider)
-            ?.calendar
-            .workHours ??
-        WorkHours.defaults;
-    expect((made.weekday, made.startMinute), (2, hours.startMinutes), reason: 'the working hours, not a fixed hour');
-  });
-
-  testWidgets('#4951 each Retire names its class: two of one day apart by their time, and each retires its own', (tester) async {
-    final semantics = tester.ensureSemantics();
-    final (timetable, _) = await _pump(tester, entries: [entry('e-mon', 'yoga', 1, 9 * 60), entry('e-mon2', 'yoga', 1, 18 * 60)]);
-    expect(find.byTooltip('Retire: Monday, 09:00 – 10:00, Ana, Studio 1'), findsOneWidget);
-    expect(find.byTooltip('Retire: Monday, 18:00 – 19:00, Ana, Studio 1'), findsOneWidget);
-    expect(find.byTooltip('Retire'), findsNothing, reason: 'no Retire without its class');
-    await _tap(tester, _key('session-timetable-retire-e-mon2'));
-    final held = {for (final e in await timetable.entries('ws-1')) e.id: e.retired};
-    expect(held, {'e-mon': false, 'e-mon2': true});
-    semantics.dispose();
-  });
-
-  for (final width in const [390.0, 768.0, 1024.0, 1440.0, 1920.0]) {
-    testWidgets('#4709 at ${width.toInt()}: nothing overflows, every control is named and big enough', (tester) async {
+    ) async {
       final semantics = tester.ensureSemantics();
+      tester.platformDispatcher
+        ..localesTestValue = [Locale(language)]
+        ..textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await _pump(
         tester,
         size: Size(width, 900),
-        entries: [
-          entry('e-mon', 'yoga', 1, 9 * 60),
-          entry('e-mon2', 'yoga', 1, 18 * 60),
-          entry('e-fri', 'yoga', 5, 12 * 60),
-        ],
+        entries: (ids) => [_entry('yoga', ids.first, 1, 540), _entry('pilates', ids.last, 6, 1080)],
       );
       final problems = guardProblems(tester, width: width);
       semantics.dispose();
       expect(problems, isEmpty);
     });
-  }
-
-  for (final language in const ['en', 'de']) {
-    testWidgets('#4818 in $language a French business\'s timetable reads 24-hour times', (tester) async {
-      tester.platformDispatcher.localesTestValue = [Locale(language)];
-      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-      await _pump(tester, entries: [entry('e-mon', 'yoga', 1, 9 * 60)]);
-      expect(find.textContaining('09:00 – 10:00'), findsWidgets);
-      expect(find.textContaining('AM'), findsNothing);
-    });
-  }
-
-  for (final language in const ['en', 'fr', 'de', 'es', 'it']) {
-    for (final width in const [390.0, 1440.0]) {
-      testWidgets('#4709 in $language at ${width.toInt()}, text at 1.3: nothing overflows', (tester) async {
-        final semantics = tester.ensureSemantics();
-        tester.platformDispatcher
-          ..localesTestValue = [Locale(language)]
-          ..textScaleFactorTestValue = 1.3;
-        addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-        await _pump(tester, size: Size(width, 900), entries: [entry('e-mon', 'yoga', 1, 9 * 60), entry('e-sat', 'yoga', 6, 18 * 60)]);
-        final problems = guardProblems(tester, width: width);
-        semantics.dispose();
-        expect(problems, isEmpty);
-      });
-    }
   }
 }

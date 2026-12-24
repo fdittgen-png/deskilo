@@ -52,6 +52,8 @@ const Map<String, String> _noLayoutOfItsOwn = {
   '/sessions/rooms': '#3630 the rooms and a sheet; session_resources_screens_test renders them at desk width',
   '/sessions/products': '#3633 products and their sheet; session_products_screen_test, desk width and phone',
   '/sessions/practitioners': '#3630 the practitioners and a sheet; session_resources_screens_test renders them at phone',
+  '/members/employees': '#3856 open to the two rights over pay alone; employees_desk_test, phone, tablet and desk',
+  '/members/employees/:id': '#3856 one person\'s employment; employees_desk_test, phone, tablet and desk',
   '/opening-days': '#3631 the closure days on their own; opening_days_screen_test renders them at phone and desk',
   '/sessions/timetable': '#3631 the entries by day and a sheet; session_timetable_screen_test renders them at phone and desk',
   '/sessions/book': '#3632 the classes to book; session_booking_screen_test renders them at phone and desk',

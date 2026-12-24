@@ -217,6 +217,20 @@ jobs:
           fi
           node tool/web/task_offline_probe.mjs
 
+      - name: Open the workbench of this build without a network
+        # The offline copy of the build itself: kept, the network taken away, opened again.
+        # Not on a pull request: that build is published by nobody.
+        if: env.WEB_REQUIRED == 'true' && github.event_name != 'pull_request' && hashFiles('tool/web/offline_site_probe.mjs') != ''
+        timeout-minutes: 8
+        env:
+          BASE_HREF: ${{ steps.base.outputs.base_href }}
+        run: |
+          if [ -z "${BROWSER_EXECUTABLE:-}" ]; then
+            browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
+            if [ -n "$browser" ]; then export BROWSER_EXECUTABLE="$browser"; fi
+          fi
+          node tool/web/task_offline_probe.mjs --site build/web --base "$BASE_HREF"
+
       - name: Web size budget (first load trace)
         # #3622 -- reuses the build above (no second build) and the browser
         # the probe just found. The ceilings live in tool/web/size_budget.json.

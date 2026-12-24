@@ -97,7 +97,7 @@
   "@biBankCoveragePartial": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankSeveralAccounts": "Mehrere Konten: Jedes wird für sich gezeigt. Konten und Währungen werden nie zusammengezählt.",
+  "biBankSeveralAccounts": "Mehrere Konten: Jedes wird für sich gezeigt. Dieser Server sagt noch nicht, welche Buchungen Überträge zwischen ihnen sind, deshalb werden sie nicht addiert.",
   "@biBankSeveralAccounts": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -121,8 +121,12 @@
   "@biBankOwnTransfers": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankDateBasis": "Nach Buchungstag der Bank, je Konto in seiner eigenen Währung.",
+  "biBankDateBasis": "Datiert nach dem Buchungstag der Bank. Die Konten einer Währung werden addiert, zwei Währungen nie.",
   "@biBankDateBasis": {
     "description": "#5206 bank figures on the analytics page"
-  }
+  },
+  "biBankAccountsAdded": "{count, plural, one{{count} Konto} other{{count} Konten}}, eigene Überträge ausgelassen",
+  "biBankAccountsAddedIn": "{amount}: {count, plural, one{{count} Konto} other{{count} Konten}}, eigene Überträge ausgelassen",
+  "biBankOwnTransferApart": "{amount} zwischen eigenen Konten übertragen, hier nicht gezählt.",
+  "biBankPartialSum": "Unvollständig: für einige Tage fehlt ein Kontoauszug"
 }

@@ -94,11 +94,11 @@
   "@meCommitmentKindAppointment": {
     "description": "#3637 Me: what an appointment commitment is"
   },
-  "refusalSessionAppointmentNotMovable": "Only an appointment still to come can be moved.",
+  "refusalSessionAppointmentNotMovable": "Only a booking still to come can be moved.",
   "@refusalSessionAppointmentNotMovable": {
     "description": "#3637 a move refused: not an appointment to come"
   },
-  "refusalSessionAppointmentTooLate": "Its free cancellation has ended: this appointment can no longer be moved.",
+  "refusalSessionAppointmentTooLate": "Its free cancellation has ended, so this booking can no longer be moved.",
   "@refusalSessionAppointmentTooLate": {
     "description": "#3637 a move refused: too late"
   }

@@ -3,9 +3,9 @@
 // #2583 — the overview's own figures, on the KPI contract (#1918): current
 // state, read now, never a history the source does not keep.
 //
-//   * people.active_memberships_current — the memberships of the space that
-//     are active today, each role included: memberships, not distinct
-//     people across the network;
+//   * people.active_memberships_current — the active people with a plan
+//     above 0 or a running membership of the studio, each once; the active
+//     people are a line of their own beside it;
 //   * sales.overdue_receivables — what members still owe on issued
 //     invoices past their proven due date, by the dunning rules themselves
 //     (credits, part payments and write-offs taken off); an invoice whose
@@ -20,15 +20,24 @@
 library;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'kpi_classes.dart';
 import 'kpi_contract.dart';
 
+export 'kpi_classes.dart';
+
+/// The module id of the active memberships.
+const activeMembershipsKpiId = 'people.active_memberships_current';
+
+/// The first version of the memberships that counts memberships; an answer of an earlier one counts the active people.
+const _membershipsCountedFrom = 2;
+
 const _activeMembershipsKpi = KpiDefinition(
-  id: 'people.active_memberships_current',
-  version: 1,
+  id: activeMembershipsKpiId,
+  version: _membershipsCountedFrom,
   unit: 'count',
   timeBasis:
-      'now: the memberships whose status is active, each role included; a '
-      'past period has no recorded count',
+      'now: the active people with a plan above 0 or a running membership of '
+      'the studio, each once; a past period has no recorded count',
   dateBasis: KpiDateBasis.currentState,
   coverage: KpiCoverage.currentStateOnly,
   dimensions: [],
@@ -85,6 +94,7 @@ const overviewKpis = <KpiDefinition>[
   _activeMembershipsKpi,
   _overdueReceivablesKpi,
   _pendingActionsKpi,
+  ...classKpis,
 ];
 
 /// One current-state figure as the server returned it: a count, or an
@@ -99,6 +109,11 @@ class OverviewFigure {
     required this.computedAt,
     this.unknownDueCount = 0,
     this.heldCount = 0,
+    this.people,
+    this.places,
+    this.days,
+    this.maxSessions,
+    this.maxDays,
   });
 
   final int? value;
@@ -111,30 +126,51 @@ class OverviewFigure {
   /// invoices on hold, counted apart and not in [value].
   final int unknownDueCount;
   final int heldCount;
+
+  /// Active memberships only: the active people of the business.
+  final int? people;
+
+  /// Places booked only: the places the classes have, and how many days they are taken from, today included.
+  final int? places;
+  final int? days;
+
+  /// Passes ending only: with at most how many classes, or how many days left, a pass counts.
+  final int? maxSessions;
+  final int? maxDays;
   final Set<KpiQuality> quality;
   final List<String> reasons;
   final DateTime computedAt;
 }
 
-/// Parses `kpi_memberships_current` or `kpi_overdue_receivables`; an
-/// amount that cannot travel exactly is unknown.
+/// Parses one current-state figure; an amount that cannot travel exactly is
+/// unknown. A server that still answers the memberships by their first
+/// version counts the active people: that number is shown as the people, and
+/// the memberships are unknown (`older_server`).
 OverviewFigure overviewFigureFromJson(Map<String, Object?> json) {
   final r = JsonReader(json, context: 'kpi_overview');
   final raw = r.raw('value');
-  final value = raw is int ? raw : exactMinor(raw);
-  final inexact = raw != null && value == null;
+  final read = raw is int ? raw : exactMinor(raw);
+  final inexact = raw != null && read == null;
+  final peopleOnly =
+      r.stringOr('kpi') == activeMembershipsKpiId && (r.intOrNull('version') ?? 1) < _membershipsCountedFrom;
+  final value = peopleOnly ? null : read;
   return OverviewFigure(
     value: value,
     count: r.integer('count'),
     currency: r.stringOr('currency'),
     unknownDueCount: r.intOrNull('unknown_due_count') ?? 0,
     heldCount: r.intOrNull('held_count') ?? 0,
+    people: peopleOnly ? read : r.intOrNull('people'),
+    places: r.intOrNull('places'),
+    days: r.intOrNull('days'),
+    maxSessions: r.intOrNull('max_sessions'),
+    maxDays: r.intOrNull('max_days'),
     quality: {
       for (final q in r.strings('quality'))
         kpiQualityOf(q) ?? KpiQuality.unavailable,
       if (inexact || value == null) KpiQuality.unavailable,
     },
-    reasons: [...r.strings('reasons'), if (inexact) 'amount_not_exact'],
+    reasons: [...r.strings('reasons'), if (inexact) 'amount_not_exact', if (peopleOnly) 'older_server'],
     computedAt: r.dateTime('computed_at'),
   );
 }

@@ -3,7 +3,6 @@
     "lib/core/demo/presentation/demo_entry_sheet.dart::showAppSheet>inline": 1,
     "lib/core/demo/presentation/demo_provider_page.dart::showAppSheet>inline": 1,
     "lib/core/shortcuts/shortcut_scope.dart::showAppDialog>inline": 1,
-    "lib/core/ui/calendar/calendar_kind_chips.dart::showAppSheet>inline": 1,
     "lib/core/ui/date_field.dart::showAppDatePicker>inline": 2,
     "lib/core/ui/kit/choice_menu.dart::showChoiceMenu>inline": 1,
     "lib/core/ui/kit/row_menu.dart::showMenu>inline": 1,
@@ -11,5 +10,8 @@
     "lib/core/ui/unsaved_changes_guard.dart::showAppDialog>inline": 1,
     "lib/core/ui/wizard_navigation.dart::showAppDialog>inline": 1
   },
-  "excluded": {}
+  "excluded": {
+    "lib/core/ui/board/board_ask.dart::showAppDialog>inline": "asked by moveBooking once a booking is carried elsewhere: test/app/calendar/places_calendar_test.dart leaves it and answers it",
+    "lib/core/ui/board/board_filters.dart::showTask>inline": "the filters of each board, opened by their button: test/app/calendar/places_calendar_test.dart, my_calendar_test.dart and classes_calendar_test.dart choose in them"
+  }
 }

@@ -19,7 +19,7 @@
   "featureLess": "Moins",
   "featuresTitle": "Fonctionnalités",
   "featureCalendarTab": "Onglet Calendrier",
-  "featureCalendarTabDesc": "Vue mensuelle des réservations et jours de fermeture.",
+  "featureCalendarTabDesc": "Réservations et jours de fermeture par heure, par emplacement ou en liste.",
   "featureEventsTab": "Onglet Événements",
   "featureEventsTabDesc": "Fil d'activité et confirmations en attente.",
   "featureMoneyTab": "Relevé et solde",
@@ -141,7 +141,7 @@
   "@featureCalendarHubTitle": {
     "description": "#718/#719"
   },
-  "featureCalendarHubDesc": "Le calendrier montre tout ce qui est daté — réservations, pointages, alertes, messages, factures, paiements, consommations, rappels — pour un jour ou une période, chaque ligne ouvrant sa source. Désactivé : réservations seulement.",
+  "featureCalendarHubDesc": "Mon calendrier montre tout ce qui est daté — réservations, pointages, alertes, messages, factures, paiements, consommations, rappels — chaque entrée ouvrant sa source. Désactivé : réservations seulement.",
   "@featureCalendarHubDesc": {
     "description": "#718/#719"
   },
@@ -191,7 +191,7 @@
   "featureBookingGateTitle": "Garde-fou de réservation",
   "featureBookingGateDesc": "Chaque surface de réservation — plan, vues jour, semaine et mois, feuille de réservation, kiosque, scan QR ou NFC — vérifie les paramètres de disponibilité avant de proposer un créneau et nomme la raison quand elle ne peut pas ; les jours fermés s'affichent fermés dans chaque vue, une légende nomme les états des places, et les admins peuvent faire sortir un membre là où la règle le permet.",
   "featureCalendarViewsTitle": "Vues du calendrier",
-  "featureCalendarViewsDesc": "L'onglet Calendrier en agenda, semaine et mois : repères par jour selon le type, jours fermés affichés fermés, en-têtes Aujourd'hui / Demain, échéances de paiement et dépenses programmées dans le fil. Désactivé : le simple sélecteur jour ou plage au-dessus du fil.",
+  "featureCalendarViewsDesc": "Mon calendrier par jour, semaine, mois ou en liste : jours de fermeture affichés fermés, échéances de paiement et dépenses programmées parmi les entrées. Désactivé : la liste seulement.",
   "featureMessagesHubTitle": "Messages repensés",
   "featureMessagesHubDesc": "Une seule barre de boîte de réception (Tous / Non lus / Archivés et recherche), épingler, couper le son, archiver et marquer non lu sur un fil, la conversation en page entière avec séparateurs de date, un menu joindre et un brouillon conservé dans le composeur, une personne ouverte d'un seul geste. Désactivé : la boîte à deux barres et le fil en feuille.",
   "featureReportDesignerTitle": "Concepteur de rapports",

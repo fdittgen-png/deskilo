@@ -7,6 +7,7 @@
 // (Leipzig's are empty), and each space's month and day read on the Demo's
 // clock in the space's own time zone, as the server reads them.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/money/providers/asset_valuation_providers.dart';
@@ -20,6 +21,7 @@ import 'data/asset_valuation_repository.dart';
 import 'data/demo_cost_allocation_repository.dart';
 import 'data/demo_cost_kpi_repository.dart';
 import 'data/demo_overview_kpi_repository.dart';
+import 'data/demo_session_analysis.dart';
 import 'data/lease_commitment_repository.dart';
 import 'data/premises_lease_repository.dart';
 import 'data/purchase_repository.dart';
@@ -27,6 +29,8 @@ import 'data/room_rental_repository.dart';
 import 'data/workspace_asset_repository.dart';
 import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
+import 'seed/demo_course_features.dart'
+    show deskCustomersPortProvider, sessionAnalysisPortProvider, sessionBookingPortProvider;
 import 'seed/demo_purchase_seed.dart';
 
 /// A field of the space's workspace record, by its id.
@@ -81,29 +85,41 @@ List<Override> _analysisOverrides(
       (ref) => fixture.stores.at(demoOpenSpace(ref)).allocation,
     ),
     _overviewOverride(fixture, timezoneOf),
+    // the lists behind the figures on classes, over the same stores as the figures
+    sessionAnalysisPortProvider.overrideWith(
+      (ref) => _analysisOf(ref, fixture.spaceMoney.at(demoOpenSpace(ref)).clock, timezoneOf),
+    ),
   ];
 }
 
-/// The overview's own figures of each space, from its members, requests
-/// and invoices.
+/// The overview's own figures of each space, from its members, requests,
+/// invoices, classes and passes.
 Override _overviewOverride(
   DemoFixture fixture,
   String Function(String) timezoneOf,
 ) {
-  final DemoSpaces<DemoOverviewKpiRepository> spaces = demoSpacesOf((key) {
-    final space = fixture.space(key);
+  final spaces = demoSpacesOf((key) => fixture.space(key));
+  return overviewKpiRepositoryProvider.overrideWith((ref) {
+    final space = demoPickSpace(ref, spaces);
     return DemoOverviewKpiRepository(
       workspaces: space.workspaces,
       events: space.events,
       money: space.money,
       now: fixture.seededAt,
       timezoneOf: timezoneOf,
+      analysis: _analysisOf(ref, space.money.clock, timezoneOf),
     );
   });
-  return overviewKpiRepositoryProvider.overrideWith(
-    (ref) => demoPickSpace(ref, spaces),
-  );
 }
+
+/// The classes and passes of the Demo's open space, over the stores its class pages and its customers page read.
+DemoSessionAnalysis _analysisOf(Ref ref, DateTime Function() now, String Function(String) timezoneOf) =>
+    DemoSessionAnalysis(
+      booking: ref.watch(sessionBookingPortProvider),
+      customers: ref.watch(deskCustomersPortProvider),
+      now: now,
+      zoneOf: timezoneOf,
+    );
 
 /// One space's equipment register, lease and rented rooms.
 typedef DemoSpaceContracts = ({

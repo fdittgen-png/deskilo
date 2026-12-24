@@ -52,11 +52,3 @@ String demoToday() {
   return '${d.year}-${d.month.toString().padLeft(2, '0')}-'
       '${d.day.toString().padLeft(2, '0')}';
 }
-
-/// How far the scroller [key] can still go sideways.
-double hScrollExtent(WidgetTester tester, Key key) => tester
-    .state<ScrollableState>(
-      find.descendant(of: find.byKey(key), matching: find.byType(Scrollable)),
-    )
-    .position
-    .maxScrollExtent;

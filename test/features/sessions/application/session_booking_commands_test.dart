@@ -43,6 +43,22 @@ class _Dropping implements SessionBookingPort {
   }
 
   @override
+  Future<SessionBookingAnswer> move(
+    String w, {
+    required String requestId,
+    required String bookingId,
+    required String sessionId,
+  }) async {
+    requestIds.add(requestId);
+    final answer = await inner.move(w, requestId: requestId, bookingId: bookingId, sessionId: sessionId);
+    if (drops > 0) {
+      drops--;
+      throw const _Lost();
+    }
+    return answer;
+  }
+
+  @override
   Future<SessionBookingAnswer> checkIn(String w, {required String requestId, required String bookingId}) async {
     requestIds.add(requestId);
     final answer = await inner.checkIn(w, requestId: requestId, bookingId: bookingId);

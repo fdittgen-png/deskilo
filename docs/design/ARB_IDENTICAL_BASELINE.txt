@@ -34,7 +34,6 @@ de businessKindNameSalon
 de businessKindNameStudio
 de calendarKindCheckIn
 de calendarKindCheckOut
-de calendarViewAgenda
 de carnetName
 de cashReasonsName
 de consentVersion
@@ -203,7 +202,6 @@ es bankFormatMt940
 es bankFormatQif
 es biTotal
 es bookReportTotal
-es calendarViewAgenda
 es conversationAdmin
 es counterSaleTotal
 es counterSaleTotalLabel
@@ -315,7 +313,6 @@ fr businessKindNameSalon
 fr businessKindNameStudio
 fr calendarDeskColumnPlace
 fr calendarKindValidation
-fr calendarViewAgenda
 fr carnetsTitle
 fr consentVersion
 fr consentVersionNumber
@@ -474,6 +471,7 @@ fr searchKindPage
 fr servicesDescription
 fr servicesTitle
 fr sessionRosterParticipants
+fr settingChoiceCalendarDensityCompact
 fr settingUnitMinutes
 fr settingUnitPages
 fr settingsSectionAdministration
@@ -544,7 +542,6 @@ it billingAccessGroupTitle
 it bookingPriceCarnet
 it bookingPricePass
 it businessKindNameStudio
-it calendarViewAgenda
 it conversationAdmin
 it countryNameAT
 it countryNameAU

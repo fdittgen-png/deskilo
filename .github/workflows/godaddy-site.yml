@@ -47,8 +47,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # The build runs a third-party action, so it holds no write access and keeps no credentials;
-  # the job that pushes runs only GitHub's own actions.
+  # The build runs a third-party action, and a third-party library drives the browser of the trial:
+  # no job but the last holds write access or keeps credentials, and the trial gets a copy of a
+  # package that is stored already. The job that pushes runs only GitHub's own actions.
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -120,7 +121,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -131,6 +132,7 @@ jobs:
         with:
           ref: ${{ env.SITE_BRANCH }}
           path: site
+          persist-credentials: false
 
       # The site builder and the smoke script follow the dispatched workflow revision
       # even when the caller deliberately builds an older application ref.
@@ -169,28 +171,104 @@ jobs:
           SOURCE_SHA: ${{ needs.build.outputs.sha }}
         run: bash source/scripts/godaddy_site_smoke.sh site "$SOURCE_SHA"
 
+      - name: See the smoke test refuse an exchanged file
+        # The same check over a copy of the package in which one byte of the program is another.
+        env:
+          SOURCE_SHA: ${{ needs.build.outputs.sha }}
+        run: bash source/scripts/godaddy_site_smoke_refuses.sh site "$SOURCE_SHA"
+
       - uses: actions/upload-artifact@v7
         with:
           name: deskilo-site-${{ needs.build.outputs.sha }}
           path: deskilo-site.zip
           retention-days: 30
 
+      # The branch as it is tried and then committed. Hidden files stay out: git's own folder, and
+      # .gitignore, which no step here changes.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site-branch
+          path: site
+          retention-days: 1
+
+  browser:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-branch
+          path: site
+
+      - name: Come back with a browser that keeps scripts, and open the workbench without a network
+        # The runner's own Chrome; a browser is installed only where the image has none.
+        # SITE_SERVER: the server of the package, which this job has beside the source.
+        env:
+          SITE_SERVER: site/server.js
+        run: |
+          set -euo pipefail
+          npm ci --prefix source/tool/web --ignore-scripts
+          if [ -z "${BROWSER_EXECUTABLE:-}" ]; then
+            browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
+            if [ -n "$browser" ]; then export BROWSER_EXECUTABLE="$browser"; fi
+          fi
+          if [ -z "${BROWSER_EXECUTABLE:-}" ]; then
+            npx --prefix source/tool/web playwright install chromium --with-deps --only-shell
+          fi
+          node --test source/tool/web/two_builds_test.mjs
+          node source/tool/web/task_offline_probe.mjs --site site/public --base /app/
+
+  publish:
+    needs: [build, package, browser]
+    if: inputs.push == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SITE_BRANCH }}
+          path: site
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-branch
+          path: tried
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: deskilo-site-${{ needs.build.outputs.sha }}
+
       - name: Commit the package to the branch
-        if: inputs.push == true
         env:
           SOURCE_SHA: ${{ needs.build.outputs.sha }}
         run: |
           set -euo pipefail
+          # The three folders the builder writes are exchanged whole: what the package no longer has
+          # leaves the branch. The server and its own files stay those of the branch.
+          for folder in public build web; do
+            rm -rf "site/$folder"
+            cp -R "tried/$folder" "site/$folder"
+          done
           cd site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add -A -- public build web
           if git diff --cached --quiet; then echo "the package is unchanged — nothing to commit"; exit 0; fi
           git commit -q -m "site: build from ${SOURCE_SHA:0:8}"
           git push origin "HEAD:$SITE_BRANCH"
 
       - name: Attach the zip to the rolling release
-        if: inputs.push == true
         env:
           GH_TOKEN: ${{ github.token }}
           # this job's working directory is not a clone (the branch is in site/)

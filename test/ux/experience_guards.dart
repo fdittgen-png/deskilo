@@ -332,6 +332,18 @@ List<Rect> _rowRects(WidgetTester tester, Iterable<Type> rowTypes) => [
         box.localToGlobal(Offset.zero) & box.size,
 ];
 
+/// The room of the signs that stand between the words of [paragraph].
+List<PlaceholderDimensions> _signsIn(RenderParagraph paragraph) {
+  final signs = <PlaceholderDimensions>[];
+  paragraph.visitChildren(
+    (sign) => signs.add(PlaceholderDimensions(
+      size: (sign as RenderBox).size,
+      alignment: PlaceholderAlignment.middle,
+    )),
+  );
+  return signs;
+}
+
 /// Where the lines of a page stand that the report designer shows as it
 /// prints. Such a line is as high as its print; picking it brings its
 /// controls, and those have the full size.
@@ -390,7 +402,9 @@ Set<String> deskGuardProblems(
       textDirection: box.textDirection,
       textScaler: box.textScaler,
       maxLines: box.maxLines,
-    )..layout(maxWidth: box.size.width);
+    )
+      ..setPlaceholderDimensions(_signsIn(box))
+      ..layout(maxWidth: box.size.width);
     final lines = painter.computeLineMetrics();
     painter.dispose();
     if (lines.length < 2) continue;
@@ -535,10 +549,6 @@ Set<String> besideTableProblems(WidgetTester tester, {List<String>? details}) {
 const List<Key> informationLineKeys = [
   // Reserve's day line: the day, the hours and their time zone.
   ValueKey('booking-window-summary'),
-  // #4021 — the calendar's filters: the control that counts them and the
-  // line that says which.
-  ValueKey('calendar-filters'),
-  ValueKey('calendar-filter-summary'),
 ];
 
 /// What stays outside the rule inside a title: names and free text people

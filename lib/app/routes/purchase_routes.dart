@@ -4,9 +4,11 @@
 // suppliers, the purchase orders and the purchase-side master data. money_routes.dart composes them.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:schedule_board/schedule_board.dart' show Day;
 
 import '../../core/navigation/list_detail_route.dart';
 import '../../core/navigation/routes.dart';
+import '../../core/ui/board/board_zones.dart' show BoardDay;
 import '../../features/money/presentation/screens/bank_accounts_screen.dart';
 import '../../features/money/presentation/screens/bank_statements_screen.dart';
 import '../../features/money/presentation/screens/expense_categories_screen.dart';
@@ -32,7 +34,6 @@ import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../catalogue_editors.dart';
-import '../desk_planner/desk_planner.dart' show plannerDayOf;
 import '../route_access.dart';
 import '../route_env.dart';
 
@@ -134,14 +135,14 @@ List<RouteBase> purchaseRoutes(RouteEnv env) {
       path: Routes.moneyFeeStatements,
       redirect: env.guard(RouteAccess(features: feePageFeatures, when: (c) => mayManageFees(c.permissions))),
       builder: (context, state) => SessionFeeStatementsScreen(
-        month: plannerDayOf(state.uri.queryParameters[SessionFeeStatementsScreen.monthQuery]),
+        month: Day.tryParse(state.uri.queryParameters[SessionFeeStatementsScreen.monthQuery])?.date,
       ),
       routes: [
         GoRoute(
           path: ':supplierId',
           builder: (context, state) => SessionFeeStatementScreen(
             supplierId: state.pathParameters['supplierId'] ?? '',
-            month: plannerDayOf(state.uri.queryParameters[SessionFeeStatementsScreen.monthQuery]),
+            month: Day.tryParse(state.uri.queryParameters[SessionFeeStatementsScreen.monthQuery])?.date,
           ),
         ),
       ],

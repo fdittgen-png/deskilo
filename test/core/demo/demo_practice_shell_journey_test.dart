@@ -9,7 +9,7 @@
 // setup guide's hours step — show none. Leipzig stays a coworking space with
 // its seats and bookings.
 import 'package:deskilo/app/app.dart';
-import 'package:deskilo/app/desk_calendar/desk_calendar_page.dart';
+import 'package:deskilo/app/calendar/places_calendar.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/app/shell/shell_center_button.dart';
 import 'package:deskilo/app/shell/shell_drawer_tiles.dart';
@@ -172,7 +172,7 @@ void main() {
     }
 
     await visit('/calendar');
-    expect(find.byType(DeskCalendarPage), findsNothing);
+    expect(find.byType(PlacesCalendar), findsNothing);
     await visit('/invoices');
     final sales = find.byWidgetPredicate(
       (w) => w is DrawerGroup && w.id == 'sales',

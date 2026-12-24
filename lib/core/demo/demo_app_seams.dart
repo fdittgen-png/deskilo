@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../../app/desk_members/demo_client_record_disposal.dart'
     show clientRecordDisposalFromDemo, clientRecordHoldsFromDemo;
 import '../../app/desk_members/demo_client_records.dart' show clientRecordsFromDemo;
+import '../../app/desk_members/demo_employment.dart' show employmentFromDemo;
 import '../../app/session_wiring.dart' show placeClassSpansFromDemo, planClassInRoomFromApp, sessionRoomPlacesFromApp;
 import '../../app/space_rental/place_rate_card.dart' show openPlaceRateCardFromApp;
 import '../../app/space_rental/rentable_places.dart' show rentOutPlacesFromApp;
@@ -30,6 +31,7 @@ import '../../app/till_wiring.dart'
         tillSellingPlaceFromApp,
         tillSessionsFromApp;
 import 'seed/demo_practice_seed.dart' show demoPracticeClientName;
+import 'seed/demo_session_facts.dart' show demoStudioDaliaMemberId;
 
 /// The till's policies: its sessions, cash reasons, selling place, passes, board places, drawer settings, receipt
 /// channel, printer, layouts and the business it prints for. The audience and the active settings are wired beside
@@ -45,6 +47,8 @@ final List<Override> demoAppSeams = [
   rentOutPlacesFromApp, // the sites and places a rental is offered for
   // #4182 in place of clientRecordsFromApp: the client records in memory, seeded in the practice
   clientRecordsFromDemo,
+  // in place of employmentFromApp: the employees in memory, seeded in the reference business
+  employmentFromDemo(currency: 'EUR', longEmployed: demoStudioDaliaMemberId),
   // in place of clientRecordDisposalFromApp and clientRecordHoldsFromApp: both over the records above
   clientRecordDisposalFromDemo(demoPracticeClientName),
   clientRecordHoldsFromDemo(demoPracticeClientName),

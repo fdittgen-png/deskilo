@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The rooms of Studio Brighton in the Demo: what the studio starts with; and Emil, on his phone, reserves the Treatment
-// room for his own clients, which Ada then sees in the planner at her desk, where a class dragged over it is refused.
+// room for his own clients, which Ada then sees on her calendar of classes, where a class carried over it is refused.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
@@ -17,13 +17,13 @@ import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
-import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/demo_studio.dart';
 
@@ -83,7 +83,7 @@ void main() {
     expect(demoPractitionerOf(demoStudioSpaceId, demoStudioEmilMemberId), 'demo-studio-emil');
   });
 
-  testWidgets('Emil reserves on the phone; Ada sees it in the planner and cannot place a class over it', (tester) async {
+  testWidgets('Emil reserves on the phone; Ada sees it on her calendar and cannot place a class over it', (tester) async {
     // Ada opens the studio, the way a visitor picks its example
     _size(tester, const Size(1440, 1000));
     final outer = await enterDemoStudio(tester);
@@ -124,16 +124,15 @@ void main() {
     final day = _wall(mine.heldFrom);
     expect(day.weekday, DateTime.thursday);
     final desk = await pumpDemoStudio(tester, outer,
-        location: '/calendar?board=sessions&view=day&day=${day.toIso8601String().substring(0, 10)}');
-    final hold = _key('planner-hold-${mine.key}');
+        location: '/calendar?board=sessions&view=day&day=${day.toIso8601String().substring(0, 10)}&mode=resources');
+    final hold = boardItem('hold-${mine.key}');
     expect(hold, findsOneWidget);
-    expect(find.descendant(of: hold, matching: find.textContaining('Emil Brandt')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Emil Brandt')), findsWidgets);
 
-    final mat = find.byWidgetPredicate((w) => '${w.key}'.contains('planner-session-demo-studio-'));
+    final mat = find.byWidgetPredicate((w) => w.key is ValueKey<(String, bool)> && '${w.key}'.contains('demo-studio-'));
     expect(mat, findsOneWidget, reason: 'the mat class of Thursday noon, in Studio A');
-    await tester.drag(mat, tester.getTopLeft(hold) - tester.getTopLeft(mat));
-    await tester.pumpAndSettle();
-    expect(find.textContaining(AppLocalizationsEn().refusalSessionRoomReserved), findsOneWidget);
+    await carry(tester, mat, tester.getTopLeft(hold) - tester.getTopLeft(mat));
+    expect(find.textContaining('Taken: '), findsOneWidget);
     expect(await desk.read(sessionChangeSetPortProvider).draft(demoStudioSpaceId), isNull,
         reason: 'the class stays where it was');
     expect(tester.takeException(), isNull);

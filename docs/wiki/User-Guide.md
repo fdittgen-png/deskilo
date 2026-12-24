@@ -390,20 +390,20 @@ One calendar holds the dates of every business you are connected to: your bookin
 **Steps**
 
 1. In Me, open the menu and choose **Calendar** (also under **Advanced** in Me › Me).
-2. Choose the week, the month or the agenda, and move with the arrows or **Today**.
-3. Tap a day to read its dates. Each one names its business, in that business's colour.
+2. Choose **Day**, **3 days**, **Week** or **Month**, as a **Calendar** or as a **List**, and move with the arrows or **Today**.
+3. Each date names its business, in that business's colour. A meeting you have not answered reads **Not confirmed yet**, one that was called off **Cancelled**.
 4. Narrow the dates with **Business** (or **All businesses**) and with **Bookings & presence**, **Alerts & messages** or **Money**.
-5. Tap a date. In a business you belong to, that business opens. An invoice or a reminder another business sent you opens in **My finances**, as you received it.
+5. Tap a date to read its business, its time and, for a document received, its number and amount, and open it from there: in its business, or in **My finances** when another business sent it to you.
 
 A class you lead shows once, as **Class you teach** or **Class you organise**. In a business whose projects you may read, the dates of its projects show too: work with an hour at that hour, other work and the first and last day of a project as **All day**, **First day** or **Last day** at the head of the day. Each gives the title and the business, never an amount or a customer. **Projects** narrows the calendar to them, and opening one leads to the project in its business. Your calendar address passes on such days as dates without an hour, and leaves them out while it shows only when you are busy.
 
-On a wide screen (a tablet on its side or a computer), the businesses and the groups stand on the left, the week, the month or the agenda fills the middle, and the day you pick is listed on the right. Click a date to see it there with its business, its time and, for a document received, its number and amount, then open it from there. The keys T (today), ← and → (the previous and the next period), W (week) and M (month) work on this page.
+**Moving a meeting.** Drag a meeting you organise to its new time, or pull its end; every guest is asked again. On a phone, hold it until it lifts, then move it. Every other date is moved in its business. With a keyboard, T goes to today, D, W and M choose the day, the week and the month, and A the list; the arrow keys go from date to date, and Enter opens one.
 
 **Your calendar elsewhere.** The download button at the top saves the dates on screen as a calendar file (.ics) that Outlook, Apple Calendar or Google Calendar imports, every date in full. To keep another calendar up to date instead, tap **Subscribe from another calendar** and **Make my address**: it shows **Busy times only** (when you are taken, called "Busy", and nothing else) unless you choose **Every date in full**. The address is shown once: **Copy the address** and add it to your other calendar as a subscription. It follows what changes here. **New address** replaces it (the current one stops working), and **Remove the address** ends it. Switching an address in use to **Every date in full**, **New address** and **Remove the address** each ask first, saying what changes.
 
 **Meetings.** To meet people outside any business, tap **New meeting** (the people icon at the top): say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted. A meeting past midnight or over several days ends on the day you choose in **Ends on**, a week at most.
 
-**Classes.** In Me › **Discover**, **Classes** lists the classes you may book. Narrow them with **Class**, **Practitioner** and **Level** (a filter appears when there is a choice). **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. A booked class keeps **Add to my calendar** in the list; a place on a waiting list has none. **Cancel booking** first says which class, in which business and when.
+**Classes.** In Me › **Discover**, **Classes** shows the classes you may book, one week at a time, as a **List** or as a **Calendar**. **Filters** narrows them to a class, a practitioner or a level, when there is a choice. **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. Tap a class to read everything about it and to save it again. **Cancel booking** first says which class, in which business and when.
 
 **Your classes in your list.** In **My data** › **Reservations**, your classes stand under your place bookings, in **Classes**, with the same **Upcoming**, **Past** and **Cancelled** tabs, period and business filter. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. **Cancel booking**, **Give up** and **Take the place** act in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
 
@@ -531,8 +531,10 @@ You open the space and want to see first what needs you, then the figures you ma
 **Good to know**
 
 - In a business without places, the page begins with **Your business**: **Invoice a customer**, **Quotes**, **Customers**, **Invoices** and **Me**, each only when its feature is on and your role may use it.
-- You see only the figures your role may read. A figure that could not be read shows **Not available**, never zero.
-- **Active memberships** counts memberships, not people. **Overdue receivables** leaves out invoices with no proven due date or on hold and counts them apart. Both are today's figures: no history is kept.
+- You see only the figures your role may read. A figure that could not be read says so and offers **Try again**; one the business cannot know shows **Not available**. Neither is ever zero.
+- **Active memberships** counts the active people with a plan above 0 or a running membership of the studio, each once; the number of active people stands under it. **Overdue receivables** leaves out invoices with no proven due date or on hold and counts them apart. Both are today's figures: no history is kept.
+- **Into the bank** and **Out of the bank** add the accounts of one currency. With several accounts, transfers between your own accounts are left out, and the tile says so. Two currencies stand on two lines and are never added. **Partial** means that some days have no statement.
+- **Places booked, next 7 days** counts the places taken of the classes from today on, without cancelled classes and appointments. **Passes ending soon** counts the running passes with few classes or few days left; the tile says how many. Each opens its list, and each is there only when your role may open that list and the feature is on.
 - **Customize** needs the right to read the workspace figures and the report designer.
 - The owner switches the page on as **Workspace overview** among the features. Off, the attention list and the analytics page stay as they are.
 
@@ -611,7 +613,8 @@ In this chapter:
 - [Change or cancel a booking](#change-or-cancel-a-booking)
 - [When a booking is awaiting confirmation](#when-a-booking-is-awaiting-confirmation)
 - [The Calendar tab](#the-calendar-tab)
-- [Agenda, Week and Month in the Calendar](#agenda-week-and-month-in-the-calendar)
+- [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar)
+- [Move or lengthen a booking in the Calendar](#move-or-lengthen-a-booking-in-the-calendar)
 - [Decisions waiting for you on the Calendar](#decisions-waiting-for-you-on-the-calendar)
 - [Filter the Calendar](#filter-the-calendar)
 - [Save a booking to your own calendar](#save-a-booking-to-your-own-calendar)
@@ -986,7 +989,7 @@ You want to know why a day cannot be booked. Your space is closed on some weekda
 1. Choose the day in [Reserve](https://fdittgen-png.github.io/deskilo/#/reserve). A closed day shows a banner, **Closed on this day**.
 2. Tap the shortcut in the banner, which reads "Show" and the next open day, to go there.
 3. In **Month**, closed days read **Closed**; in **Week** they are greyed with a mark; in **Day** they are marked as closed, under the legend entry **Closed day**.
-4. In the Calendar, closed days are struck through, and the day's list states **Closed** with the reason when the owner gave one.
+4. In the Calendar, closed days are shaded, and a day the owner closed for a reason names it.
 
 **Good to know**
 
@@ -1058,7 +1061,7 @@ Your plans changed. You can move a booking, shorten it, extend it or cancel it, 
 **Steps**
 
 1. Open the booking: tap it in the **Day** or **Week** view, in the Calendar, or tap **Details** in the message that follows a booking.
-2. For a booking that has not started, tap **Edit times** to choose another period, or **Cancel reservation** to remove it.
+2. For a booking that has not started, tap **Edit times** to choose another period, or **Cancel reservation** to remove it. In the Calendar you can also [drag it to its new time](#move-or-lengthen-a-booking-in-the-calendar).
    A seat booking also offers **Change place**: tap a free seat on the plan and the booking moves there in one step, with its times. Nothing is cancelled, so the place you had is never lost on the way.
 3. For a repeating booking, choose **Cancel this occurrence** or **Cancel this and following**.
 4. For a booking you are checked in to, **Stay longer** and **End earlier** appear when the space's rules allow a later or earlier end. The start does not move.
@@ -1084,8 +1087,8 @@ A booking or request reads **awaiting confirmation**. It does not mean something
 
 **Steps**
 
-1. Look at what is waiting: the Calendar lists it with the words **awaiting confirmation**, and a decision addressed to you sits at the top. The booking itself reads **Waiting for a decision** in the Calendar, in your bookings and on the member's page.
-2. If it is for you to decide, tap **Accept** or the cross on the Calendar.
+1. Look at what is waiting: the Calendar lists it with the words **awaiting confirmation**, and a decision addressed to you stands under **Alerts**. The booking itself reads **Waiting for a decision** in the Calendar, in your bookings and on the member's page.
+2. If it is for you to decide, tap **Accept** or the cross there.
 3. If you are waiting for someone else, nothing is needed from you; the answer arrives as a notification and on the Calendar.
 
 What waits for a confirmation:
@@ -1106,70 +1109,94 @@ What waits for a confirmation:
 
 **Audience:** Member · Administrator · Owner
 
-You want everything dated in one place: your bookings, check-ins, alerts, messages, payments due. The Calendar tab lists it by day and every row opens its source.
+You want everything dated in one place: your bookings, classes, alerts, messages, payments due. The Calendar shows each on its day and hour, and every entry opens its source.
 
 <p><img src="images/user-reserve-calendar.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar). It opens on the **Agenda**: the next 30 days, grouped under **Today**, **Tomorrow** and the day names.
-2. Use the arrows to step 30 days at a time, or tap the date for a day picker. The button at the top right brings you back to **Today**.
-3. Tap a row to open it: a booking opens its details, a message its conversation, an invoice its sheet.
-4. Narrow the list with the chips below, as described in [Filter the Calendar](#filter-the-calendar).
+1. Open [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar). **My calendar** holds your own dates; **Places** shows who has which place. Whoever plans the classes also has **Classes**.
+2. Move with the arrows, or swipe sideways on a phone. **Today** brings you back.
+3. Tap an entry to open it: a booking opens its details, a message its conversation, an invoice its sheet.
+4. To book, tap free time in **Places**: **New booking** opens with the place and the hour.
 
 **Good to know**
 
-- Bookings appear for everyone in the space, because the plan shows occupancy to everyone. Messages and money stay private to you and to the people the space's rules allow.
-- A member with the finance or member permission can switch the list to another member with the **Me** chip. What the server does not allow shows as locked, not as an empty day.
-- If you issue invoices from Sales, each day ends with a **Projects** section: the project work that carries a date and an hour, such as recorded time. It looks like a class row and opens its project. Work without an hour, and the project itself, stay off the Calendar, On another member's Calendar the section shows the work that member recorded, planned or spent. Choose **Projects** in the filters, next to **Classes**, to show or hide it.
-- If your space keeps the simpler calendar, you pick one day or a range of days instead of the three views.
+- Everyone in the space sees the bookings in **Places**, because the plan shows occupancy to everyone. Messages and money stay private to you and to the people the space's rules allow.
+- With the finance or member permission you open another member's calendar in **Filters**. What the server does not allow is named above the days; it never looks like an empty day.
+- If you issue invoices from Sales, project work with a date and an hour, such as recorded time, stands in the Calendar and opens its project. Work without an hour, and the project itself, stay off it.
+- Your space can keep the Calendar to bookings only, or to a list.
 
-**See also:** [Agenda, Week and Month in the Calendar](#agenda-week-and-month-in-the-calendar) · [Save a booking to your own calendar](#save-a-booking-to-your-own-calendar)
+**See also:** [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar) · [Move or lengthen a booking in the Calendar](#move-or-lengthen-a-booking-in-the-calendar) · [Save a booking to your own calendar](#save-a-booking-to-your-own-calendar)
 
 <!-- anchor: user.reserve.calendar-views -->
-### Agenda, Week and Month in the Calendar
+### Day, week, month and list in the Calendar
 
 **Audience:** Member · Administrator · Owner
 
-You want to see a week or a month at a glance. The Calendar offers three ways to look.
+You want to see a day, a week or a month at a glance, or read it as a list.
 
 <p><img src="images/user-reserve-calendar-views.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Choose **Agenda**, **Week** or **Month** in the bar at the top. The fourth button, **Alerts**, shows your alerts when your space offers them.
-2. In **Week**, tap a day among the seven to read its list below.
-3. In **Month**, tap a day in the grid. Under each day up to three dots show what it holds: bookings and presence, alerts and messages, money. Today is ringed.
-4. Closed days are greyed and struck through.
+1. Choose **Day**, **3 days**, **Week** or **Month** above the days. Where there is little room, the choices are behind the **View** button.
+2. Choose the form: **Calendar** sets the entries on their hours, **List** puts them one below the other and, in **Places**, **By place** gives every place a row.
+3. In **Month**, tap a day: on a phone its entries stand below the month, on a computer the day opens.
+4. Closed days and hours are shaded; a day closed for a reason names it.
 
 **Good to know**
 
-- In **Month** the list below shows only the day you selected; in **Week** it lists the whole week.
-- The arrows step by a week or a month, according to the view.
+- Entries at the same hour stand side by side. When a day holds more than fits, a number says how many; tap it to see them all.
 - The Calendar also shows the date a payment is due and each scheduled expense that falls due.
+- With a keyboard: T goes to today, D, W and M choose day, week and month, A the list. The arrow keys go from entry to entry, and Enter opens one.
+- Hold Ctrl and turn the mouse wheel to make the hours taller or shorter.
 
 **See also:** [The Calendar tab](#the-calendar-tab) · [Closure days and public holidays](#closure-days-and-public-holidays)
+
+<!-- anchor: user.reserve.calendar-move -->
+### Move or lengthen a booking in the Calendar
+
+**Audience:** Member · Administrator · Owner
+
+Your plans changed. Take the booking in the Calendar and put it where it should be; nothing is cancelled on the way.
+
+**Steps**
+
+1. Open [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar) and show the days you need.
+2. Drag the booking to its new day or hour. On a phone, hold it until it lifts, then move it.
+3. To make it longer or shorter, pull its end.
+4. To take another place, choose **By place** in **Places** and drag the booking to the row of that place.
+5. A message confirms the new time. **Undo** puts the booking back.
+
+**Good to know**
+
+- While you hold it, the Calendar says whether it fits. If the place is taken or the space is closed, nothing changes.
+- You move your own bookings. Whoever may manage reservations moves everyone's; the app asks first, because the member is told.
+- A booking that has begun keeps its start and its place. One that waits for a decision, and one that is rented, stay as they are.
+- With a keyboard: the space bar takes the booking, the arrow keys carry it, with Shift only its end, the space bar puts it down and Esc puts it back.
+
+**See also:** [Change or cancel a booking](#change-or-cancel-a-booking) · [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar)
 
 <!-- anchor: user.reserve.calendar-decisions -->
 ### Decisions waiting for you on the Calendar
 
 **Audience:** Member · Administrator · Owner
 
-You were asked to confirm something. When something needs your answer, it is pinned at the top of the Calendar, under **To decide**.
+You were asked to confirm something. The number on **Alerts** in the Calendar says how many decisions wait for you.
 
 <p><img src="images/user-reserve-calendar-decisions.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar). Each waiting decision is a card with a short text and the date it was sent.
+1. Open [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar) and choose **Alerts**. Each waiting decision is a card with a short text and the date it was sent.
 2. Read the card. It may show how many validations it has, for example 1/2 validations.
 3. Tap **Accept** to agree, or the cross to refuse.
-4. Open the **Alerts** view to see the whole list with its history.
 
 **Good to know**
 
-- The **Alerts** button in the bar shows how many decisions wait for you.
-- Once you answered, the decision leaves the top and appears in the list with its outcome.
+- Once you answered, the decision stays in the list with its outcome.
+- If your Calendar has no **Alerts**, the decisions stand above **My calendar**, under **To decide**.
 
 **See also:** [When a booking is awaiting confirmation](#when-a-booking-is-awaiting-confirmation) · [Validation rules](#validation-rules-domain-by-domain)
 
@@ -1178,45 +1205,43 @@ You were asked to confirm something. When something needs your answer, it is pin
 
 **Audience:** Member · Administrator · Owner
 
-The list is long and you only look for bookings. The chips under the bar narrow it.
+You only look for bookings, or for one room. **Filters** shows what you need and leaves out the rest.
 
 <p><img src="images/user-reserve-calendar-filters.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Tap **My bookings** to keep only your own bookings. Tap it again to see everything.
-2. Or choose chips such as **Bookings**, **Check-ins** and **Check-outs**; **All** shows every kind.
-3. To undo your choices, tap **Reset filters**, the funnel button.
-4. A line above the chips repeats what you see, for example Me · Bookings.
+1. Open **My calendar**, **Places** or **Classes** and tap **Filters**.
+2. In **My calendar**, choose one or more kinds, such as **Bookings**, **Classes** or **Payments due**; **All** shows every kind. In **Places**, choose the level, the kind of place, the member or the state; in **Classes**, the class, the practitioner or the room.
+3. What you chose stands above the days. Tap its cross to take it off again.
 
 **Good to know**
 
-- Several chips can be on at once.
-- Which chips are offered depends on what your space has switched on, for example validations.
-- With classes on, the **Classes** chip shows the classes you booked or wait for, with their room and time; whoever runs the classes also sees every scheduled one. A class opens the class list, or the timetable for whoever runs them.
+- Which kinds are offered depends on what your space has switched on, for example validations.
+- With classes on, **Classes** shows the classes you booked, wait for or lead, with their room and time. Tap one to open it.
+- A link to the page opens the same days in the same view.
 
-**See also:** [The Calendar tab](#the-calendar-tab) · [Agenda, Week and Month in the Calendar](#agenda-week-and-month-in-the-calendar)
+**See also:** [The Calendar tab](#the-calendar-tab) · [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar)
 
 <!-- anchor: user.reserve.calendar-file -->
 ### Save a booking to your own calendar
 
 **Audience:** Member · Administrator · Owner
 
-You want a booking in your phone's or your computer's calendar. The app writes a standard calendar file that Google, Outlook, Apple and others import.
+You want a booking, or everything on the screen, in the calendar of your phone or computer. The app writes a standard calendar file that Google, Outlook, Apple and others import.
 
 <p><img src="images/user-reserve-calendar-file.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Open one of your own bookings, in the **Day** view, the **Week** view or the Calendar.
-2. Tap **Save calendar file**.
-3. Read the preview: the **Event**, **When**, **Location**, **Status** and the **File** name. Open **File contents** to read the file itself.
-4. Tap **Save**. The app saves the file, usually in your downloads folder, and tells you where; open it with your calendar.
+1. For one booking, open it and tap **Save calendar file**. Read the preview: the **Event**, **When**, **Location**, **Status** and the **File** name. Open **File contents** to read the file itself.
+2. Tap **Save**. The app saves the file, usually in your downloads folder, and tells you where; open it with your calendar.
+3. For everything on the screen, open the [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar), choose the days and the filters, and tap **Save as calendar file** in the menu above the days.
 
 **Good to know**
 
-- The file carries the time, the place, the workspace name and whether the booking is confirmed or cancelled. No amount, no name, no e-mail address.
-- It is a snapshot: if the booking changes later, a file already saved does not change.
+- The file of one booking carries the time, the place, the workspace name and whether the booking is confirmed or cancelled. No amount, no name, no e-mail address. The file of the Calendar says what the screen says, names and amounts included.
+- It is a snapshot: if a booking changes later, a file already saved does not change.
 - If the booking changed between the preview and **Save**, nothing is written and the preview refreshes.
 - Your owner can switch this feature off.
 
@@ -5330,23 +5355,16 @@ You put your classes on the week once; their sessions are made for the coming we
 
 **Good to know**
 
-- On a wide screen the timetable is the week as a board: a column per day with its classes in time order. A tap on a class opens it; **Add** at the end of a day adds a class on that day, starting when its last class ends, or on an empty day when the business's working day starts (its working hours). The weeks ahead and the closure days stand above the board. On a phone it is the list by day.
+- The timetable is one week that stands for every week. Show it as a calendar, **By room**, **By practitioner** or as a **List**. A tap on a class opens it, a tap on free time adds a class there. The weeks ahead and the closure days stand above it.
+- Drag a class to another day or hour, pull its end, or drag it to another room or practitioner. It is saved at once for every date to come, and **Undo** takes it back. A class given on one date only stands in the Calendar, under **Classes**.
 - A session is never made on a closure day or a public holiday; a Saturday or Sunday class is made like any other.
 - Tap the line at the top that says how many weeks ahead sessions are made, then **Weeks ahead**, to change how many weeks ahead the sessions are made; every hour the next ones are added.
 - A practitioner or a room already busy at that time is refused, and the message names the day.
 - **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
-- Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
-- On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
-- With **Classes** on the **Calendar**, **Alerts** stands beside the views and counts what awaits your decision, when your space offers alerts. It shows them in place of the sessions; choose a view to go back to the day you were on.
-- In the **Week planner**, **Projects** beside **Practitioners** shows the projects' dated work instead of the classes, one column a day, each piece of work as a class row; a tap opens its project. It is offered to who issues invoices from Sales.
-- In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
-- After **Publish**, a date somebody had booked keeps its old time, room and practitioner, so nobody's booking moves under them. The planner then lists those dates under **Booked dates kept as they were**, each with its class, its day and its time; change them one by one if they should move too.
-- When a change in the draft touches a class somebody booked, it asks under its line in the **Draft** (and in the form of that date): **Keep the class as it was**, **Move it with the people booked** or **Cancel it for the people booked**. The answer is kept with the change and applied at **Publish**, with the rest or not at all. Moving keeps each person's place and tells them once, in their account and by push; cancelling lets them go, gives back what paid for their place (the class comes back to their pass) and tells each of them once. A retried **Publish** tells nobody twice and pays nobody back twice. A date taken off the timetable is kept or cancelled, never moved. Both answers always work. With **Session notices** off, the move or the cancel is applied all the same and nobody is told: the list after **Publish**, which names the classes kept, moved and cancelled, then says **Members are not notified: notices are off.**
-- On a phone, the **Week planner** shows one day as a list; the arrows go to the day before or after. A tap on a class opens the same choices (another hour, room or practitioner, another day of its week, or that date cancelled), which go into the draft; **Publish** stands below the list. New classes and copying a week are done at the desk.
-- **Copy last week** adds to the draft each class of the week before that the timetable does not bring back by itself (a class given on one date only), at the hour and in the room it ran; each copy names the class it was copied from, and a class already copied into that day is not copied again. The weekly classes are left out: they come back on their own.
+- Retiring an entry takes away its sessions nobody booked; a booked session stays as it is. **Retired** lists such classes, to bring them back.
 - When you plan a class you give yourself and have not agreed to be named, the class form asks once: **Show my name to clients**. Only you can agree.
 
-**See also:** [Practitioners](#practitioners) · [Session rooms](#session-rooms)
+**See also:** [Plan classes in the Calendar](#plan-classes-in-the-calendar) · [Practitioners](#practitioners) · [Session rooms](#session-rooms)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### A course on the timetable
@@ -5376,12 +5394,35 @@ Several people can lead a class together: teachers, who give it, and organisers,
 4. Save.
 
 - People who book read the names in this order, of those who agreed to be named.
-- In the **Week planner** a class shows who leads it and how many more people do, such as **+2**. Point at it to read all the names.
+- In the Calendar, under **Classes**, a class names everyone who leads it, the lead first.
 - An organiser finds the class among their own, reads its roster and checks people in. The note of the class and the records of its clients stay with the teachers.
-- One date can have its own people and places: tap the class in the **Week planner**, change **Teachers and organisers** or **Places**, tap **Add to the draft**, then **Publish**. **Use the teachers and organisers of the timetable** and **Use the places of the timetable** give the date back what the timetable says.
+- One date can have its own people and places: tap the class in the Calendar, under **Classes**, change **Teachers and organisers** or **Places**, tap **Add to the draft**, then **Publish**. **Use the teachers and organisers of the timetable** and **Use the places of the timetable** give the date back what the timetable says.
 - To close a date for booking, set its **Places** to the number already booked. Nobody else can book, and whoever asks waits for a place.
 
 **See also:** [Practitioners](#practitioners) · [Roster](#roster)
+
+<!-- anchor: user.sessions.planner -->
+### Plan classes in the Calendar
+
+**Audience:** Administrator · Owner
+
+One week is not like the others: a teacher is away, a room is taken, a class is added. Change it in the Calendar; nobody who books sees anything until you publish.
+
+**Steps**
+
+1. Open the [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar) and choose **Classes**. Show the days as a calendar, **By room**, **By practitioner** or as a **List**.
+2. Drag a class to its new day, hour, room or practitioner. The Calendar asks whether only this date changes or every week from it.
+3. Tap free time, or **New class**, to add one. Tap a class to change its people or its places on that date, or to choose **Cancel this date**.
+4. Every change stands in the draft below the days. Tap **Review** to read the changes or take one out, then **Publish**.
+
+**Good to know**
+
+- Who booked the date you move comes along and is told once, unless **Session notices** are off. In **Review** you can choose otherwise: **Keep the class as it was**, **Move it with the people booked** or **Cancel it for the people booked**, which gives back what paid for their place. A change for every week leaves the dates somebody booked as they are.
+- **Publish** applies every change or none: if one no longer fits, the draft stays and names it. Afterwards a list names the booked classes that were kept, moved or cancelled, and each date that was not changed because its room is taken.
+- **Copy last week** adds each class of the week before that the timetable does not bring back by itself. A class already copied is not copied again.
+- **By project** gives each project a row with its dated work; a tap opens the project. It is offered to who issues invoices from Sales.
+
+**See also:** [Timetable](#timetable) · [Reserve a room](#reserve-a-room) · [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar)
 
 <!-- anchor: user.sessions.products -->
 ### Passes and memberships
@@ -5419,14 +5460,16 @@ You book a place in the business's classes of the coming weeks (8 unless the bus
 
 **Steps**
 
-1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, who leads it and the places — and on a phone each class is a card. A class that several people lead names all of them who agreed to be shown, the lead first; when nobody did, it reads **Teacher not named**. The days of the next two weeks have a button each, and **Later** shows the classes after them. Once you hold a place, the places left are still shown, with your own place on the line below. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
-2. Tap **Book** for a place, or **Join the waiting list** when the class is full.
-3. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
+1. Open **Classes**. The classes to come stand in a list by day; choose **Week** or **Month** and **Calendar** to see them on their hours. Each names its room, who leads it and how many places are left, or how many people wait. Of several people who lead a class, those who agreed to be shown are named, the lead first; when nobody did, it reads **Teacher not named**. **Filters** narrows the list to a class, a practitioner or a level. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
+2. Tap **Book** for a place, or **Join the waiting list** when the class is full. The message that follows offers **Undo** as long as giving the place back costs nothing.
+3. To come on another date instead, tap the class, then **Change date**, then **Move here** beside the date you want.
+4. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
 
 **Good to know**
 
 - If nothing you hold pays for a class, the booking is refused and the message says what the class costs. While the business sells a pass for it, **Buy this place** stands beside the message. When the prices could not be read, the page says so and shows none; you can still book.
 - When a place frees up, the first person waiting takes it. If something must be paid first, the place is held for them for a while: **Take the place** books it; after that time it goes to the next person.
+- **Change date** goes to another date of the same class that has a place left, and takes along what paid for it. Your place stays yours until the new one is. It is offered as long as cancelling is free.
 - A cancellation after the business's deadline is late: you are asked first, and under the business's rule the session the booking used may stay spent. A booking keeps the rule it was made under.
 - If the answer does not arrive, **Send again** is safe: nothing is booked twice.
 - **Cancel booking** and **Leave the list** ask first and name the class; **Keep my place** changes nothing.
@@ -5650,6 +5693,33 @@ If somebody changed the record in the meantime, the page says so and shows it an
 - What is not covered: copies outside DesKilo, such as exported files and printouts, and backups until they run out.
 - The business sets its periods and answers for them. DesKilo suggests none.
 
+<!-- anchor: user.members.employment -->
+### Employment and employees
+
+**Audience:** Owner · Administrator
+While the feature "Employees" is on, a member's record has the section **Employment** in place of the switch "Employed by this workspace". It shows the terms that hold today, the **next change**, the **history** and whether a **bank account** is given. Nothing is paid or booked from here, and the app works out no gross, net or tax: the amount is what the pay office states.
+
+**Who reads what**
+
+- You read your own terms and your own bank account.
+- "See pay" reads everybody's terms, and whether an account is given.
+- "Manage pay" reads the terms and the accounts, and changes them.
+- An owner whose role holds neither right reads only whether an account is given.
+- Nobody else has the section.
+
+**Change an employment** (with "Manage pay")
+
+- **Add terms** from a day. Terms that are still open end the day before; the form says so before you save.
+- **Correct these terms** when something was stated wrongly.
+- **End the employment** on its last day. Terms that would begin later are taken back; the form names them.
+- **State the bank account**, or say that there is none any more. An account that does not pass the check is kept and marked.
+
+The history keeps every version. An amount nobody gave reads "Amount not given" and is never counted as zero. If somebody else changed the employment while you were typing, the form says so, reads it again and keeps your entries.
+
+**The page Employees** stands in the menu for whoever holds one of the two rights. It lists since when, the amount, the basis, the due day, the account and the next change of each person, with a total for each currency. Whoever has no amount is named beside the total.
+
+**Absences** stand on the same record for whoever holds the right to manage members, while absences are on: ask for time away for this person, report them away now, and end it when they are back. The person sees it in Me. The reason is not shown on the record.
+
 <!-- anchor: user.sessions.roster -->
 ### Roster
 
@@ -5690,10 +5760,10 @@ A practitioner holds a room for a time, and nobody else is given a class, an app
 
 **Steps**
 
-1. Open **Roster** or the **Week planner**, go to the day, and tap **Reserve a room**.
+1. Open **Roster**, or **Classes** in the [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar), go to the day, and tap **Reserve a room**.
 2. Say what the room is for: **Sessions of the business**, or **The practitioner’s own clients**. Nothing is chosen for you. Whoever manages the services also chooses the practitioner, or **Cleaning or maintenance** to block the room for nobody.
 3. Set the day and the hours. Every room is listed: the free ones can be chosen, the others are greyed with the reason (what takes the room and until when, or a rule of the business).
-4. Choose a room and tap **Reserve**. It then stands under **Rooms reserved** on that day, in the **Week planner**, and for the practitioner under **My rooms this week** in **Mine**.
+4. Choose a room and tap **Reserve**. It then stands under **Rooms reserved** on that day, in the Calendar under **Classes**, and for the practitioner under **My rooms this week** in **Mine**.
 5. Tap a reservation to open it. **Move the reservation** gives it another room, day or time; **Cancel the reservation** frees the room.
 6. In a reservation for the sessions of the business, a planner taps **Plan a class here**: the class form opens with the room, the day, the time and the practitioner filled in.
 
@@ -5786,7 +5856,7 @@ Staff book any client into a coming class, or an appointment with any practition
 - A booking you make for a client, which the client neither attended nor confirmed, opens no client record to you.
 - The free times, the deposit and the **Next free times** follow the same rules as an appointment a person books for themselves.
 - A new client is kept with a name only: no sign-in, no subscription, no membership.
-- At the desk, on a large window, tap an appointment still to come and **Reassign** to hand it to another practitioner at the same time: pick the **Practitioner** among those who give the service, keep the room or pick another free one of the same kind under **Room**, and tap **Reassign**. The client keeps the same booking.
+- At the desk, on a large window, tap an appointment still to come and **Reassign** to hand it to another practitioner at the same time: pick the **Practitioner** among those who give the service, keep the room or pick another free one of the same kind under **Room**, and tap **Reassign**. You can also drag the appointment to the row of the other practitioner. The client keeps the same booking.
 - Reassigning needs **Manage reservations of others** or **Manage services & packages**. The server refuses a practitioner who does not give the service, one who is not working or not free then (it names their next free time), and a room that is not free then; nothing changes when it refuses.
 
 <!-- anchor: user.sessions.customers -->
@@ -6119,6 +6189,28 @@ You want everyone who joins to begin with the same subscription and the same rul
 - A member's own subscription is set later, on the member's page.
 
 **See also:** [A member's subscription](#a-members-subscription)
+
+<!-- anchor: user.workspace.settings.calendar -->
+### Set up the calendars
+
+**Audience:** Owner · Administrator with the permission
+
+A studio plans in steps of five minutes, an office books by the half day. Say once how the calendars of your business look and when they ask. It holds for the Calendar, the timetable, the appointments and the classes to book.
+
+**Steps**
+
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), tap **Settings values** and go to **Calendar**.
+2. Choose the **Hours shown** and the **Days of a week**, and what the Calendar opens with: **First view on a computer** and **First view on a phone**.
+3. Set **Step when moving** and **Length of a new entry** to the minutes your business works in.
+4. Under **What a colour stands for**, choose whether a colour means the class, the person or the room.
+
+**Good to know**
+
+- **Ask before moving** starts at **When it concerns others**: your own booking moves at once, the booking of somebody else after a question. **Undo** takes a move back.
+- With **Change entries on the calendar itself** off, an entry is opened to be changed, and nothing moves by hand.
+- **Room for each hour** can show more of the day at once. On a computer, Ctrl and the mouse wheel make the hours larger or smaller for yourself.
+
+**See also:** [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar) · [Timetable](#timetable)
 
 <!-- anchor: user.workspace.settings.wording -->
 ### Wording
