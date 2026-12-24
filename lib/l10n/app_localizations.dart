@@ -70889,6 +70889,12 @@ abstract class AppLocalizations {
   /// **'Revision {revision}: {total} incl. VAT'**
   String salesRevisionTotal(String revision, String total);
 
+  /// the total of the revision the customer has, while the next one is a draft, on a document with no VAT in it
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {revision}: {total}'**
+  String salesRevisionTotalPlain(String revision, String total);
+
   /// #2362 sales tax: salesTaxWorksheetCsv
   ///
   /// In en, this message translates to:

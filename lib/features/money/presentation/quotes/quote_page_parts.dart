@@ -68,7 +68,7 @@ class QuoteSummaryCard extends StatelessWidget {
                 Text(
                   quote.amendment == null
                       ? quoteAmount(context, totals)
-                      : l10n.salesRevisionTotal('${quote.current!.revision}', quoteAmount(context, totals)),
+                      : revisionTotalText(context, quote.current!.revision, totals),
                   key: const ValueKey('quote-total'),
                   style: theme.textTheme.headlineMedium?.emphasised.copyWith(
                     fontFeatures: const [FontFeature.tabularFigures()],

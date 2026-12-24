@@ -25554,6 +25554,7 @@
   "salesNextStepByOthers": "Prossimo passo: «{step}». Può farlo chi è autorizzato a emettere fatture.",
   "salesRevisionInDraft": "Revisione {revision} in bozza",
   "salesRevisionTotal": "Revisione {revision}: {total} IVA inclusa",
+  "salesRevisionTotalPlain": "Revisione {revision}: {total}",
   "salesTaxWorksheetCsv": "Foglio della sales tax (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"

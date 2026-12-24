@@ -60107,6 +60107,18 @@
       }
     }
   },
+  "salesRevisionTotalPlain": "Revision {revision}: {total}",
+  "@salesRevisionTotalPlain": {
+    "description": "the total of the revision the customer has, while the next one is a draft, on a document with no VAT in it",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "salesTaxWorksheetCsv": "Sales tax worksheet (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"

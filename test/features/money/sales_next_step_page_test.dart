@@ -56,13 +56,14 @@ Future<_Desk> _open(
   Widget screen, {
   required Future<void> Function(_Desk) seed,
   double width = 1000,
+  int vatPercent = 20,
   Set<WorkspacePermission> permissions = const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances},
 }) async {
   tester.view.physicalSize = Size(width, 1800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final quotes = FakeCustomerQuoteRepository(clock: () => _now);
-  final orders = FakeCustomerOrderRepository(clock: () => _now)..quoteOf = quotes.forOrder;
+  final quotes = FakeCustomerQuoteRepository(clock: () => _now, vatPercent: vatPercent);
+  final orders = FakeCustomerOrderRepository(clock: () => _now, vatPercent: vatPercent)..quoteOf = quotes.forOrder;
   quotes.orderOf = orders.orderOfQuote;
   final router = GoRouter(
     routes: [
@@ -163,6 +164,24 @@ void main() {
     expect(_filled(tester), 'Go on editing');
     expect(find.descendant(of: find.byType(AppBar), matching: find.text('Send revision 2')), findsOneWidget);
   });
+
+  for (final (vatPercent, said) in const [(20, 'Revision 1: €240.00 incl. VAT'), (0, 'Revision 1: €200.00')]) {
+    testWidgets('the total of the revision in force names the VAT only when there is some: $vatPercent %', (tester) async {
+      await _open(tester, quotePage, vatPercent: vatPercent, seed: (d) async {
+        await _quote(d, const [_mugs]);
+        await d.quotes.amend(d.workspaceId, 'quote-1');
+      });
+      expect(tester.widget<Text>(_key('quote-total')).data, said);
+    });
+
+    testWidgets('the same on an order: $vatPercent %', (tester) async {
+      await _open(tester, orderPage, vatPercent: vatPercent, seed: (d) async {
+        d.orders.seedConfirmed(d.workspaceId, subjectId: 'c-1', lines: const [_mugs], orderedOn: _now);
+        await d.orders.amend(d.workspaceId, 'order-1');
+      });
+      expect(tester.widget<Text>(_key('order-total')).data, said);
+    });
+  }
 
   testWidgets('sending the amended quote asks first (askQuoteSend), then the customer has revision 2', (tester) async {
     final desk = await _open(tester, quotePage, seed: (d) async {

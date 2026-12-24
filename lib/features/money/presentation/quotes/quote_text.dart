@@ -104,6 +104,14 @@ String quoteDate(BuildContext context, DateTime d) =>
 String quoteAmount(BuildContext context, QuoteTotals totals) =>
     personalFormatOf(context).moneyNamed(totals.currency).formatMinor(totals.totalCents);
 
+/// The [totals] of the [revision] in force, named while the next one is a draft; "incl. VAT" only when there is VAT in them.
+String revisionTotalText(BuildContext context, int revision, QuoteTotals totals) {
+  final amount = quoteAmount(context, totals);
+  return totals.hasVat
+      ? context.l10n.salesRevisionTotal('$revision', amount)
+      : context.l10n.salesRevisionTotalPlain('$revision', amount);
+}
+
 /// What the row of [quote] says in place of a sum: the total the customer has, once one was sent; for a first draft what
 /// its lines come to before VAT, or that the total waits while a part is missing.
 String quoteRowAmount(BuildContext context, CustomerQuote quote) {

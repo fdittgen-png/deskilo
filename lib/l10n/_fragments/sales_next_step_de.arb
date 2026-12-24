@@ -17,5 +17,6 @@
   "orderStandNotInvoicedAlone": "Nicht berechnet",
   "orderStandToPay": "{number}, {amount} zu zahlen",
   "orderStandDone": "Erledigt",
-  "quoteDecisionNote": "Notiz: {note}"
+  "quoteDecisionNote": "Notiz: {note}",
+  "salesRevisionTotalPlain": "Revision {revision}: {total}"
 }

@@ -17,5 +17,6 @@
   "orderStandNotInvoicedAlone": "Non facturé",
   "orderStandToPay": "{number}, {amount} à payer",
   "orderStandDone": "Terminé",
-  "quoteDecisionNote": "Note : {note}"
+  "quoteDecisionNote": "Note : {note}",
+  "salesRevisionTotalPlain": "Révision {revision} : {total}"
 }

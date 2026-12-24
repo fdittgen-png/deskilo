@@ -45568,6 +45568,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String salesRevisionTotalPlain(String revision, String total) {
+    return 'Revision $revision: $total';
+  }
+
+  @override
   String get salesTaxWorksheetCsv => 'Sales tax worksheet (CSV)';
 
   @override

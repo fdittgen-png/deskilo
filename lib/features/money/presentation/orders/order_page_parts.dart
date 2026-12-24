@@ -65,7 +65,7 @@ class OrderSummaryCard extends ConsumerWidget {
         Text(
           order.amendment == null
               ? quoteAmount(context, totals)
-              : l10n.salesRevisionTotal('${order.current!.revision}', quoteAmount(context, totals)),
+              : revisionTotalText(context, order.current!.revision, totals),
           key: const ValueKey('order-total'),
           style: theme.textTheme.headlineMedium?.emphasised.copyWith(
             fontFeatures: const [FontFeature.tabularFigures()],

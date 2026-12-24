@@ -25554,6 +25554,7 @@
   "salesNextStepByOthers": "Étape suivante : « {step} ». Une personne autorisée à émettre des factures peut le faire.",
   "salesRevisionInDraft": "Révision {revision} en brouillon",
   "salesRevisionTotal": "Révision {revision} : {total} TTC",
+  "salesRevisionTotalPlain": "Révision {revision} : {total}",
   "salesTaxWorksheetCsv": "Feuille de taxe de vente (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"

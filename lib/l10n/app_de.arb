@@ -25554,6 +25554,7 @@
   "salesNextStepByOthers": "Nächster Schritt: „{step}“. Das kann, wer Rechnungen ausstellen darf.",
   "salesRevisionInDraft": "Revision {revision} im Entwurf",
   "salesRevisionTotal": "Revision {revision}: {total} inkl. MwSt.",
+  "salesRevisionTotalPlain": "Revision {revision}: {total}",
   "salesTaxWorksheetCsv": "Sales-Tax-Arbeitsblatt (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"
