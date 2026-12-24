@@ -111,10 +111,8 @@ void main() {
         units: _config.units, codes: _config.codes,
       );
     final save = _save(s);
-    await expectLater(
-      save.save(_values(barcode: 'A-2')),
-      throwsA(isA<StockItemMoved>().having((e) => (e.settings.before.unit, e.settings.now.unit), 'the unit before and now', ('piece', 'kg'))),
-    );
+    await expectLater(save.save(_values(barcode: 'A-2')), throwsA(isA<StockConfigStale>()));
+    expect((save.moved!.settings.before.unit, save.moved!.settings.now.unit), ('piece', 'kg'));
     expect(s.saved, isNull);
     await save.save(const StockItemValues(name: 'Beer', priceCents: 500, vatRateId: '', unit: 'kg', barcode: 'A-2'));
     expect((s.saved!.inventoryUnit, s.saved!.revision), ('kg', 5));

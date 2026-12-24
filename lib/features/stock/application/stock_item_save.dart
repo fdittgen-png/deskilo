@@ -85,7 +85,7 @@ class StockItemValues {
 
 /// Somebody else changed the stock settings of the item since the form read them, so nothing of them was saved. The
 /// next save starts from [config], what is stored now.
-class StockItemMoved implements Exception {
+class StockItemMoved {
   const StockItemMoved(this.settings, this.config);
 
   /// The item as the form had read it, and with the unit, the barcode and the sale unit stored now.
@@ -123,6 +123,9 @@ class StockItemSave {
   /// The parts that went through since the form was opened.
   final List<StockItemPart> saved = [];
 
+  /// What somebody else had changed when the last save was refused for it; null when it was not, or could not be read.
+  StockItemMoved? moved;
+
   /// The new item as it was sent, while it is not known to be made.
   ({StockItemValues values, String request, bool mayBeMade})? _sent;
 
@@ -138,13 +141,15 @@ class StockItemSave {
   /// Saves [values]. Ends when everything is stored; a refusal is thrown as it came, and [saved] and [open] then say
   /// what went through before it and what did not.
   Future<void> save(StockItemValues values) async {
+    moved = null;
     if (itemId == null) await _make(values);
     for (final part in values.changedFrom(_stored!)) {
       try {
         await _send(part, values);
       } on StockConfigStale {
         _requests.remove(part);
-        throw await _moved() ?? const StockConfigStale();
+        moved = await _readMoved();
+        rethrow;
       } on StockConfigFailure {
         // a refusal is an answer: the next try is a new request
         _requests.remove(part);
@@ -157,7 +162,7 @@ class StockItemSave {
 
   /// What somebody else made of the settings, read again and from now on what the item is changed from; null when they
   /// cannot be read, and then the next save is refused as this one was.
-  Future<StockItemMoved?> _moved() async {
+  Future<StockItemMoved?> _readMoved() async {
     final config = await guardRead<StockItemConfig?>(
       domain: 'stock',
       message: 'the changed settings of an item could not be read again',

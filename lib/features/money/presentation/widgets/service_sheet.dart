@@ -47,17 +47,19 @@ abstract final class ServiceEditor {
   /// Edits [service], or creates one when it is null, in the current
   /// workspace; its category is picked among the business's own (#4529).
   /// Answers the id of what was saved; null when the sheet was left or refused.
-  /// A service whose stock is kept is changed in the form for goods.
+  /// A service whose stock is kept is changed in the form for goods; [besideGoods] opens the sheet for the rest of it
+  /// ([openBesideGoods]).
   static Future<String?> open(
     BuildContext context,
     WidgetRef ref, {
     required String workspaceId,
     ServiceItem? service,
+    bool besideGoods = false,
   }) async {
-    final goods = service != null && service.stockable ? ref.read(goodsFormOpenerProvider) : null;
-    if (goods != null) {
+    final goodsForm = service != null && service.stockable && !besideGoods ? ref.read(goodsFormOpenerProvider) : null;
+    if (goodsForm != null) {
       String? saved;
-      final changed = await goods(
+      final changed = await goodsForm(
         context,
         ref,
         workspaceId: workspaceId,
@@ -66,7 +68,56 @@ abstract final class ServiceEditor {
       );
       return changed ? service.id : saved;
     }
-    return _edit(context, ref, workspaceId: workspaceId, service: service);
+    final l10n = context.l10n;
+    // #4376 — one request id per sheet: a retry of the same save is the same request.
+    final requestId = newRequestId();
+    // #4546 -- the sale unit picked in the sheet; null while it is left as read
+    final saleUnit = ValueNotifier<String?>(null);
+    // #3614 — a standard task: a side panel beside the table at the desk.
+    final draft = await showTask<ServiceDraft>(
+      context,
+      size: TaskSize.standard,
+      builder: (context) => _ServiceSheet(
+        service: service,
+        workspaceId: workspaceId,
+        saleUnit: saleUnit,
+        goods: besideGoods,
+      ),
+    );
+    final picked = saleUnit.value;
+    saleUnit.dispose();
+    if (draft == null || !context.mounted) return null;
+    ServiceItem? saved;
+    // #3552 — one write, from here and from the setup guide's step alike.
+    if (!await runGuarded(
+      context,
+      domain: 'money',
+      message: 'service save failed',
+      requestId: requestId,
+      errorText: l10n.servicesSaveFailed,
+      action: () async {
+        final saver = ref.read(saveServiceProvider);
+        saved = besideGoods
+            ? await saver.changeBesideGoods(service!, draft)
+            : await saver.save(workspaceId, draft, serviceId: service?.id, requestId: requestId);
+      },
+    )) {
+      return null;
+    }
+    final saver = ref.read(serviceSaleUnitSaverProvider);
+    final id = service?.id;
+    if (picked != null && saver != null && id != null) {
+      if (!context.mounted) return saved?.id;
+      await runGuarded(
+        context,
+        domain: 'money',
+        message: 'service sale unit save failed',
+        errorText: l10n.servicesSaveFailed,
+        action: () => saver(workspaceId: workspaceId, serviceId: id, unit: picked),
+      );
+    }
+    await savedTo(ref, const ['services']);
+    return saved?.id;
   }
 
   /// What the form for goods does not hold of the service [serviceId]: its category, its promotion, the public page and
@@ -88,67 +139,7 @@ abstract final class ServiceEditor {
       AppSnack.error(context, context.l10n.stockReadFailed);
       return null;
     }
-    return _edit(context, ref, workspaceId: workspaceId, service: service, goods: true);
-  }
-
-  /// Opens the sheet and saves what it answers; for [goods] only what it then asks.
-  static Future<String?> _edit(
-    BuildContext context,
-    WidgetRef ref, {
-    required String workspaceId,
-    required ServiceItem? service,
-    bool goods = false,
-  }) async {
-    final l10n = context.l10n;
-    // #4376 — one request id per sheet: a retry of the same save is the same request.
-    final requestId = newRequestId();
-    // #4546 -- the sale unit picked in the sheet; null while it is left as read
-    final saleUnit = ValueNotifier<String?>(null);
-    // #3614 — a standard task: a side panel beside the table at the desk.
-    final draft = await showTask<ServiceDraft>(
-      context,
-      size: TaskSize.standard,
-      builder: (context) => _ServiceSheet(
-        service: service,
-        workspaceId: workspaceId,
-        saleUnit: saleUnit,
-        goods: goods,
-      ),
-    );
-    final picked = saleUnit.value;
-    saleUnit.dispose();
-    if (draft == null || !context.mounted) return null;
-    ServiceItem? saved;
-    // #3552 — one write, from here and from the setup guide's step alike.
-    if (!await runGuarded(
-      context,
-      domain: 'money',
-      message: 'service save failed',
-      requestId: requestId,
-      errorText: l10n.servicesSaveFailed,
-      action: () async {
-        final saver = ref.read(saveServiceProvider);
-        saved = goods
-            ? await saver.changeBesideGoods(service!, draft)
-            : await saver.save(workspaceId, draft, serviceId: service?.id, requestId: requestId);
-      },
-    )) {
-      return null;
-    }
-    final saver = ref.read(serviceSaleUnitSaverProvider);
-    final id = service?.id;
-    if (picked != null && saver != null && id != null) {
-      if (!context.mounted) return saved?.id;
-      await runGuarded(
-        context,
-        domain: 'money',
-        message: 'service sale unit save failed',
-        errorText: l10n.servicesSaveFailed,
-        action: () => saver(workspaceId: workspaceId, serviceId: id, unit: picked),
-      );
-    }
-    await savedTo(ref, const ['services']);
-    return saved?.id;
+    return open(context, ref, workspaceId: workspaceId, service: service, besideGoods: true);
   }
 }
 

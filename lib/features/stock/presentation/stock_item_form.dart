@@ -158,7 +158,8 @@ class _ItemFormDraft {
       action: () => save.save(values),
       problem: (e) {
         final partly = save.saved.isNotEmpty;
-        final reason = e is StockItemMoved ? _takeOver(l10n, e) : stockProblemText(l10n, e, notDone: partly ? '' : null);
+        final moved = save.moved;
+        final reason = moved != null ? _takeOver(l10n, moved) : stockProblemText(l10n, e, notDone: partly ? '' : null);
         final open = save.open(values);
         if (!partly || open.isEmpty) return reason;
         return l10n.stockItemFormPartly(_parts(l10n, save.saved), _parts(l10n, open), reason).trim();
@@ -177,9 +178,9 @@ class _ItemFormDraft {
     String named(String code) => _unitChoices(l10n, code).firstWhere((u) => u.$1 == code).$2;
     return l10n.stockItemFormMoved(
       [
-        '${l10n.stockItemNewUnit}: ${named(now.unit)}',
-        '${l10n.stockItemNewBarcode}: ${now.barcode.isEmpty ? '–' : now.barcode}',
-        '${l10n.stockEditSaleUnit}: ${named(now.saleUnit.isEmpty ? setup.groupSaleUnit ?? now.unit : now.saleUnit)}',
+        l10n.labelWithValue(l10n.stockItemNewUnit, named(now.unit)),
+        l10n.labelWithValue(l10n.stockItemNewBarcode, now.barcode.isEmpty ? '–' : now.barcode),
+        l10n.labelWithValue(l10n.stockEditSaleUnit, named(now.saleUnit.isEmpty ? setup.groupSaleUnit ?? now.unit : now.saleUnit)),
       ].join(', '),
     );
   }

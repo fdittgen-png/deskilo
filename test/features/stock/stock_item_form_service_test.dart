@@ -67,7 +67,8 @@ Future<({DemoMoney money, _Config config})> _open(WidgetTester tester, {ServiceI
   final config = _Config();
   // a business that charges VAT: only then a service is asked for its place of supply
   final workspace = FakeWorkspaceRepository.withWorkspace();
-  workspace.workspaces[0] = workspace.workspaces[0].copyWith(vatRegime: 'vat_registered');
+  final spaces = workspace.workspaces;
+  spaces[0] = spaces[0].copyWith(vatRegime: 'vat_registered');
   await pumpApp(
     tester,
     Consumer(
