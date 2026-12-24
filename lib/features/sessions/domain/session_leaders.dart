@@ -57,14 +57,6 @@ List<SessionLeader> sessionLeadersOf(JsonReader r) => [
     SessionLeader(l.string('practitioner_id'), role: LeaderRole.of(l.stringOrNull('role')), name: l.stringOr('name')),
 ];
 
-/// The leaders of an answer that names the [lead] beside them: a list without that name, as it answers a member where the
-/// lead did not agree to be shown to everybody, gets it at its head. Empty where the answer holds no other leader.
-List<SessionLeader> sessionLeadersWithLead(JsonReader r, String lead) {
-  final leaders = sessionLeadersOf(r);
-  if (leaders.isEmpty || lead.isEmpty || leaders.any((l) => l.name == lead)) return leaders;
-  return [SessionLeader('', name: lead), ...leaders];
-}
-
 /// The names a page shows for a class read with names: its [leaders] in their order, or the [lead] alone where the answer
 /// held none. Nobody is named by an empty name.
 List<String> leaderNamesOf(List<SessionLeader> leaders, {required String lead}) =>

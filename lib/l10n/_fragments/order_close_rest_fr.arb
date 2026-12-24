@@ -1,0 +1,20 @@
+{
+  "@@locale": "fr",
+  "orderRestClose": "Solder le reste",
+  "orderRestReason": "Pourquoi le reste est-il soldé ?",
+  "orderRestHintPurchase": "Plus rien n’est attendu et plus rien ne peut être reçu. La commande garde ce qui a été commandé et ce qui est arrivé.",
+  "orderRestHintSales": "Plus rien n’est livré. La facture reprend ce qui a été livré.",
+  "orderRestClosed": "Soldée",
+  "orderRestClosedReceived": "Soldée · {done} sur {ordered} reçus",
+  "orderRestClosedDelivered": "Soldée · {done} sur {ordered} livrés",
+  "orderRestClosedBecause": "Reste soldé : {reason}",
+  "orderRestStale": "La commande a changé depuis que vous l’avez ouverte. Rouvrez-la pour voir où elle en est.",
+  "orderRestRefusedClosed": "Le reste de cette commande est déjà soldé.",
+  "orderRestRefusedNothingLeft": "La commande est complète : il n’y a pas de reste à solder.",
+  "orderRestRefusedNothingReceived": "Rien n’est encore arrivé. Annulez plutôt la commande.",
+  "orderRestRefusedNothingDelivered": "Rien n’a encore été livré. Annulez plutôt la commande.",
+  "orderRestRefusedCancelled": "La commande est annulée : il n’y a pas de reste à solder.",
+  "orderRestRefusedInvoiced": "Toute la commande est facturée, elle garde donc son reste.",
+  "orderRestRefusedAdvance": "Le client a versé {amount} de plus en acompte que le prix de la marchandise livrée. Remboursez d’abord la différence.",
+  "orderEventClosed": "Reste soldé"
+}
