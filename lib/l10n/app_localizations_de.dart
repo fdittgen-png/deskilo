@@ -17143,10 +17143,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expenseCategoryAdd => 'Neue Kategorie';
 
   @override
+  String get expenseCategoryBadVatRate =>
+      'Geben Sie einen Satz zwischen 0 und 100 ein.';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Vorgegeben';
 
   @override
   String get expenseCategoryCoffee => 'Kaffee & Küche';
+
+  @override
+  String get expenseCategoryDeductible =>
+      'Üblicher abziehbarer Anteil (%), optional';
+
+  @override
+  String get expenseCategoryDeductibleHint =>
+      'Wie viel dieser USt das Unternehmen abzieht. Leer: alles.';
 
   @override
   String get expenseCategoryEditTitle => 'Kategorie bearbeiten';
@@ -17202,6 +17214,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expenseCategorySupplies => 'Verbrauchsmaterial';
+
+  @override
+  String get expenseCategoryVatRate => 'Üblicher USt-Satz (%), optional';
+
+  @override
+  String get expenseCategoryVatRateHint =>
+      'Wird auf einer hier abgelegten Lieferantenrechnung eingetragen. Leer: der Regelsatz des Unternehmens.';
 
   @override
   String get expenseInvalidAmount => 'Geben Sie einen Betrag über null ein.';

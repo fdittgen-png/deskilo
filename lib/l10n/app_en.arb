@@ -22721,6 +22721,10 @@
   "@expenseCategoryAdd": {
     "description": "#4512 expense categories: expenseCategoryAdd"
   },
+  "expenseCategoryBadVatRate": "Enter a rate between 0 and 100.",
+  "@expenseCategoryBadVatRate": {
+    "description": "expense categories: a usual VAT rate outside 0 to 100"
+  },
   "expenseCategoryBuiltInMark": "Built in",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
@@ -22728,6 +22732,14 @@
   "expenseCategoryCoffee": "Coffee & kitchen",
   "@expenseCategoryCoffee": {
     "description": "Expense category option"
+  },
+  "expenseCategoryDeductible": "Usual deductible share (%), optional",
+  "@expenseCategoryDeductible": {
+    "description": "expense categories: the usual deductible share of an expense category"
+  },
+  "expenseCategoryDeductibleHint": "How much of that VAT the business deducts. Empty: all of it.",
+  "@expenseCategoryDeductibleHint": {
+    "description": "expense categories: what the usual deductible share of a category does"
   },
   "expenseCategoryEditTitle": "Edit the category",
   "@expenseCategoryEditTitle": {
@@ -22796,6 +22808,14 @@
   "expenseCategorySupplies": "Supplies",
   "@expenseCategorySupplies": {
     "description": "Expense category option"
+  },
+  "expenseCategoryVatRate": "Usual VAT rate (%), optional",
+  "@expenseCategoryVatRate": {
+    "description": "expense categories: the usual VAT rate of an expense category"
+  },
+  "expenseCategoryVatRateHint": "Filled in on a supplier's bill filed here. Empty: the business's standard rate.",
+  "@expenseCategoryVatRateHint": {
+    "description": "expense categories: what the usual VAT rate of a category does"
   },
   "expenseInvalidAmount": "Enter an amount above zero.",
   "@expenseInvalidAmount": {

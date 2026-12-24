@@ -17075,10 +17075,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get expenseCategoryAdd => 'Nueva categoría';
 
   @override
+  String get expenseCategoryBadVatRate => 'Introduzca un tipo entre 0 y 100.';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Integrada';
 
   @override
   String get expenseCategoryCoffee => 'Café y cocina';
+
+  @override
+  String get expenseCategoryDeductible =>
+      'Parte deducible habitual (%), opcional';
+
+  @override
+  String get expenseCategoryDeductibleHint =>
+      'Cuánto de ese IVA deduce la empresa. Vacío: todo.';
 
   @override
   String get expenseCategoryEditTitle => 'Editar la categoría';
@@ -17133,6 +17144,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get expenseCategorySupplies => 'Material';
+
+  @override
+  String get expenseCategoryVatRate => 'Tipo de IVA habitual (%), opcional';
+
+  @override
+  String get expenseCategoryVatRateHint =>
+      'Se rellena en una factura de proveedor archivada aquí. Vacío: el tipo general de la empresa.';
 
   @override
   String get expenseInvalidAmount => 'Introduzca un importe mayor que cero.';

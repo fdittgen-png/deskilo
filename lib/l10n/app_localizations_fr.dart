@@ -17163,10 +17163,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get expenseCategoryAdd => 'Nouvelle catégorie';
 
   @override
+  String get expenseCategoryBadVatRate => 'Saisissez un taux entre 0 et 100.';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Intégrée';
 
   @override
   String get expenseCategoryCoffee => 'Café et cuisine';
+
+  @override
+  String get expenseCategoryDeductible =>
+      'Part déductible habituelle (%), facultative';
+
+  @override
+  String get expenseCategoryDeductibleHint =>
+      'La part de cette TVA que l\'entreprise déduit. Vide : la totalité.';
 
   @override
   String get expenseCategoryEditTitle => 'Modifier la catégorie';
@@ -17221,6 +17232,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get expenseCategorySupplies => 'Fournitures';
+
+  @override
+  String get expenseCategoryVatRate => 'Taux de TVA habituel (%), facultatif';
+
+  @override
+  String get expenseCategoryVatRateHint =>
+      'Rempli sur une facture fournisseur classée ici. Vide : le taux normal de l\'entreprise.';
 
   @override
   String get expenseInvalidAmount => 'Saisissez un montant supérieur à zéro.';

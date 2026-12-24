@@ -9680,11 +9680,23 @@
   "@expenseCategoryAdd": {
     "description": "#4512 expense categories: expenseCategoryAdd"
   },
+  "expenseCategoryBadVatRate": "Inserisca un'aliquota tra 0 e 100.",
+  "@expenseCategoryBadVatRate": {
+    "description": "expense categories: a usual VAT rate outside 0 to 100"
+  },
   "expenseCategoryBuiltInMark": "Predefinita",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
   },
   "expenseCategoryCoffee": "Caffè e cucina",
+  "expenseCategoryDeductible": "Quota detraibile abituale (%), facoltativa",
+  "@expenseCategoryDeductible": {
+    "description": "expense categories: the usual deductible share of an expense category"
+  },
+  "expenseCategoryDeductibleHint": "Quanto di questa IVA l'azienda detrae. Vuoto: tutta.",
+  "@expenseCategoryDeductibleHint": {
+    "description": "expense categories: what the usual deductible share of a category does"
+  },
   "expenseCategoryEditTitle": "Modificare la categoria",
   "@expenseCategoryEditTitle": {
     "description": "#4512 expense categories: expenseCategoryEditTitle"
@@ -9744,6 +9756,14 @@
     "description": "#4512 expense categories: the built-in category scheduled occurrences are filed under"
   },
   "expenseCategorySupplies": "Materiale",
+  "expenseCategoryVatRate": "Aliquota IVA abituale (%), facoltativa",
+  "@expenseCategoryVatRate": {
+    "description": "expense categories: the usual VAT rate of an expense category"
+  },
+  "expenseCategoryVatRateHint": "Compilata su una fattura fornitore archiviata qui. Vuoto: l'aliquota ordinaria dell'azienda.",
+  "@expenseCategoryVatRateHint": {
+    "description": "expense categories: what the usual VAT rate of a category does"
+  },
   "expenseInvalidAmount": "Inserisca un importo maggiore di zero.",
   "expenseInvalidDeductible": "Inserisca una quota tra 0 e 100.",
   "@expenseInvalidDeductible": {

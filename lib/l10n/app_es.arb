@@ -9680,11 +9680,23 @@
   "@expenseCategoryAdd": {
     "description": "#4512 expense categories: expenseCategoryAdd"
   },
+  "expenseCategoryBadVatRate": "Introduzca un tipo entre 0 y 100.",
+  "@expenseCategoryBadVatRate": {
+    "description": "expense categories: a usual VAT rate outside 0 to 100"
+  },
   "expenseCategoryBuiltInMark": "Integrada",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
   },
   "expenseCategoryCoffee": "Café y cocina",
+  "expenseCategoryDeductible": "Parte deducible habitual (%), opcional",
+  "@expenseCategoryDeductible": {
+    "description": "expense categories: the usual deductible share of an expense category"
+  },
+  "expenseCategoryDeductibleHint": "Cuánto de ese IVA deduce la empresa. Vacío: todo.",
+  "@expenseCategoryDeductibleHint": {
+    "description": "expense categories: what the usual deductible share of a category does"
+  },
   "expenseCategoryEditTitle": "Editar la categoría",
   "@expenseCategoryEditTitle": {
     "description": "#4512 expense categories: expenseCategoryEditTitle"
@@ -9744,6 +9756,14 @@
     "description": "#4512 expense categories: the built-in category scheduled occurrences are filed under"
   },
   "expenseCategorySupplies": "Material",
+  "expenseCategoryVatRate": "Tipo de IVA habitual (%), opcional",
+  "@expenseCategoryVatRate": {
+    "description": "expense categories: the usual VAT rate of an expense category"
+  },
+  "expenseCategoryVatRateHint": "Se rellena en una factura de proveedor archivada aquí. Vacío: el tipo general de la empresa.",
+  "@expenseCategoryVatRateHint": {
+    "description": "expense categories: what the usual VAT rate of a category does"
+  },
   "expenseInvalidAmount": "Introduzca un importe mayor que cero.",
   "expenseInvalidDeductible": "Introduzca una parte entre 0 y 100.",
   "@expenseInvalidDeductible": {

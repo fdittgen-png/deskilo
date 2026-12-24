@@ -25975,6 +25975,12 @@ abstract class AppLocalizations {
   /// **'New category'**
   String get expenseCategoryAdd;
 
+  /// expense categories: a usual VAT rate outside 0 to 100
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a rate between 0 and 100.'**
+  String get expenseCategoryBadVatRate;
+
   /// #4512 expense categories: expenseCategoryBuiltInMark
   ///
   /// In en, this message translates to:
@@ -25986,6 +25992,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coffee & kitchen'**
   String get expenseCategoryCoffee;
+
+  /// expense categories: the usual deductible share of an expense category
+  ///
+  /// In en, this message translates to:
+  /// **'Usual deductible share (%), optional'**
+  String get expenseCategoryDeductible;
+
+  /// expense categories: what the usual deductible share of a category does
+  ///
+  /// In en, this message translates to:
+  /// **'How much of that VAT the business deducts. Empty: all of it.'**
+  String get expenseCategoryDeductibleHint;
 
   /// #4512 expense categories: expenseCategoryEditTitle
   ///
@@ -26088,6 +26106,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supplies'**
   String get expenseCategorySupplies;
+
+  /// expense categories: the usual VAT rate of an expense category
+  ///
+  /// In en, this message translates to:
+  /// **'Usual VAT rate (%), optional'**
+  String get expenseCategoryVatRate;
+
+  /// expense categories: what the usual VAT rate of a category does
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in on a supplier\'s bill filed here. Empty: the business\'s standard rate.'**
+  String get expenseCategoryVatRateHint;
 
   /// #1449 expense_rules
   ///

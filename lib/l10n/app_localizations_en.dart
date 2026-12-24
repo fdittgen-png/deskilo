@@ -16958,10 +16958,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseCategoryAdd => 'New category';
 
   @override
+  String get expenseCategoryBadVatRate => 'Enter a rate between 0 and 100.';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Built in';
 
   @override
   String get expenseCategoryCoffee => 'Coffee & kitchen';
+
+  @override
+  String get expenseCategoryDeductible =>
+      'Usual deductible share (%), optional';
+
+  @override
+  String get expenseCategoryDeductibleHint =>
+      'How much of that VAT the business deducts. Empty: all of it.';
 
   @override
   String get expenseCategoryEditTitle => 'Edit the category';
@@ -17016,6 +17027,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expenseCategorySupplies => 'Supplies';
+
+  @override
+  String get expenseCategoryVatRate => 'Usual VAT rate (%), optional';
+
+  @override
+  String get expenseCategoryVatRateHint =>
+      'Filled in on a supplier\'s bill filed here. Empty: the business\'s standard rate.';
 
   @override
   String get expenseInvalidAmount => 'Enter an amount above zero.';
