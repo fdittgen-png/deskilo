@@ -48965,7 +48965,7 @@ abstract class AppLocalizations {
   /// The business is the only chosen place of the part
   ///
   /// In en, this message translates to:
-  /// **'It is the only place you chose: after this, nobody but you sees this part.'**
+  /// **'It is the only place you chose: after this, your choice for this part is “Nobody”.'**
   String get meTakeOutLast;
 
   /// The question before taking a business out of the chosen places of a part

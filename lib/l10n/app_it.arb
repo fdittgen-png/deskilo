@@ -17940,7 +17940,7 @@
       }
     }
   },
-  "meTakeOutLast": "È l’unico posto che ha scelto: dopo, nessuno tranne lei vede questa parte.",
+  "meTakeOutLast": "È l’unico posto che ha scelto: dopo, la sua scelta per questa parte è «Nessuno».",
   "@meTakeOutLast": {
     "description": "The business is the only chosen place of the part"
   },

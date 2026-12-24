@@ -17940,7 +17940,7 @@
       }
     }
   },
-  "meTakeOutLast": "Es el único lugar que eligió: después, nadie más que usted ve esta parte.",
+  "meTakeOutLast": "Es el único lugar que eligió: después, su elección para esta parte es «Nadie».",
   "@meTakeOutLast": {
     "description": "The business is the only chosen place of the part"
   },

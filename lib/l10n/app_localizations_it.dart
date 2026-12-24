@@ -31852,7 +31852,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meTakeOutLast =>
-      'È l’unico posto che ha scelto: dopo, nessuno tranne lei vede questa parte.';
+      'È l’unico posto che ha scelto: dopo, la sua scelta per questa parte è «Nessuno».';
 
   @override
   String meTakeOutTitle(String name, String part) {

@@ -17940,7 +17940,7 @@
       }
     }
   },
-  "meTakeOutLast": "Es ist der einzige Ort, den Sie gewählt haben: Danach sieht niemand außer Ihnen diesen Teil.",
+  "meTakeOutLast": "Es ist der einzige Ort, den Sie gewählt haben: Danach steht die Wahl für diesen Teil auf „Niemand“.",
   "@meTakeOutLast": {
     "description": "The business is the only chosen place of the part"
   },

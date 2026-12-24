@@ -167,7 +167,7 @@ class _Capacities extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = personalFormatOf(context);
-    // An owner hands the business over first. While that is not known the act is offered: the server refuses an owner.
+    // An owner hands the business over first. While that is not known the act is offered: the server keeps the last owner.
     final isOwner = switch (ref.watch(myMembershipsProvider).settled) {
       final mine? => mine.any((m) => m.workspaceId == business.workspaceId && m.isOwner),
       null => false,

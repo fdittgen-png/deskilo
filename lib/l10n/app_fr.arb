@@ -17940,7 +17940,7 @@
       }
     }
   },
-  "meTakeOutLast": "C’est le seul lieu que vous avez choisi : ensuite, personne d’autre que vous ne voit cette partie.",
+  "meTakeOutLast": "C’est le seul lieu que vous avez choisi : ensuite, votre choix pour cette partie est « Personne ».",
   "@meTakeOutLast": {
     "description": "The business is the only chosen place of the part"
   },
