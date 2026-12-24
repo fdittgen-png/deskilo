@@ -3068,6 +3068,8 @@ Each movement of an imported statement waits until a person says what it is. A s
 10. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap the button that names the amount. A credit note paid back in several parts is listed once for each part: every movement pays back one part, and DesKilo shows what is still to pay back.
 11. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
 12. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
+13. Money in that a supplier pays back: tap the movement. **Money a supplier pays back?** lists what your suppliers still owe from their credit notes, the payer's first, each with its amount: *Refund of Fibre Nord, credit note GS-7*. Tap the one it pays back and the movement is matched, or **Decide otherwise** to go on to the other choices. On a wide window the same credit notes stand beside the movement, above the invoices.
+14. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](app:/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
 
 **Good to know**
 
@@ -3089,6 +3091,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 - A bill or a refund whose number stands in the bank's text is already chosen when you open the movement: check the amount before you confirm. One that only fits by its amount is marked **Proposed** and is left for you to pick.
 - A refund's movement records nothing new either: the refund is already recorded on the credit note, and it, or one of its parts, must be confirmed for that amount. Undoing it opens the movement again with a reason; the refund stays.
 - Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**.
+- A supplier's refund takes the smaller of what is left of the movement and what is left of the credit note. A larger movement stays open with the rest, for another credit note of the same supplier. It books no cost and no VAT: the credit note already did. To take it back, tap the movement, tap **Undo the refund** if part of it is still open, and say why: the supplier owes the amount again. Neither is possible inside a closed period of the books. Both need **Record payments to members**.
 
 ### Passes and memberships catalogue
 
