@@ -52868,11 +52868,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingHintPurchasePaymentChecker =>
-      'Eine Zahlung ab diesem Betrag darf nicht von der Person erfasst werden, die die zugehörige Rechnung freigegeben hat. 0 schaltet die Regel aus.';
+      'Eine Zahlung ab diesem Betrag darf nicht von der Person erfasst werden, die die zugehörige Rechnung freigegeben hat. Ein Betrag in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat; sonst erfasst eine andere Person die Zahlung. 0 schaltet die Regel aus.';
 
   @override
   String get settingHintPurchaseSingleApproval =>
-      'Unter diesem Betrag darf eine Person mit dem nötigen Recht über Eigenes entscheiden: eine Lieferantenrechnung genehmigen, die sie erfasst oder gesendet hat, sie freigeben, wenn sie gesperrt ist, eine von ihr erfasste Gutschrift anwenden und die eigene Erstattung bezahlen, verrechnen oder deren Zahlung stornieren. Außer bei der Genehmigung einer Rechnung zählen nur Beträge in der eigenen Währung des Unternehmens. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen erfordert immer eine andere Person. Wer als Einziger entscheiden kann, wird von dieser Regel nicht aufgehalten; jede solche Entscheidung wird festgehalten.';
+      'Unter diesem Betrag darf eine Person mit dem nötigen Recht über Eigenes entscheiden: eine Lieferantenrechnung genehmigen, die sie erfasst oder gesendet hat, sie freigeben, wenn sie gesperrt ist, eine von ihr erfasste Gutschrift anwenden und die eigene Erstattung bezahlen, verrechnen oder deren Zahlung stornieren. Ein Betrag in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat; sonst entscheidet eine andere Person. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen erfordert immer eine andere Person. Wer als Einziger entscheiden kann, wird von dieser Regel nicht aufgehalten; jede solche Entscheidung wird festgehalten.';
 
   @override
   String get settingHintPurchaseSupplierLookupPerMinute =>

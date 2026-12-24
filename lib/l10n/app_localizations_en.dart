@@ -52314,11 +52314,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintPurchasePaymentChecker =>
-      'A payment of at least this amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off.';
+      'A payment of at least this amount cannot be recorded by the person who approved the bill it pays. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person records the payment. 0 switches the rule off.';
 
   @override
   String get settingHintPurchaseSingleApproval =>
-      'Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. Apart from the approval of a bill, only amounts in the business\'s own currency are measured. 0 keeps the rule that another person decides. Rejecting one\'s own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.';
+      'Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person decides. 0 keeps the rule that another person decides. Rejecting one\'s own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.';
 
   @override
   String get settingHintPurchaseSupplierLookupPerMinute =>

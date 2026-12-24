@@ -1492,7 +1492,7 @@ You want the confirmations collected in order, so the second person sees the fir
 
 - The next validation is asked for once the previous one has passed, and the validation trail numbers each step.
 - It is slower; use it when the order matters.
-- On money rules you can also set **Only above this amount**: smaller amounts apply straight away.
+- On money rules you can also set **Only above this amount**: smaller amounts apply straight away. The amount is in the currency of your space, with its decimals. A text that is no amount is not saved.
 
 **See also:** [Required validations](help:user.validation.required-count)
 
@@ -2893,7 +2893,7 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 - Somebody else decides a bill you captured or sent: its page shows **Waiting for:** and the names of those who can.
 - If nobody else can decide, you do: the button says **Approve (you are the only one who can)**. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under **Decided by the only person who could**, and under **Events**. As soon as a second person can decide, the next bill of yours waits for them.
 - On a test side that was never live, the owner approves and pays their own bill alone, even when somebody else could. The page says who would decide on the live side: see [What a test space is for](help:user.advanced.test-space).
-- **Allow yourself up to an amount** on a waiting bill opens the setting **Amount below which one person may decide their own bills and reimbursements (currency units)**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
+- **Allow yourself up to an amount** on a waiting bill opens the setting **Amount below which one person may decide their own bills and reimbursements (currency units)**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person decides. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
 - One word says where the bill stands, on its page and in the list: see [Where a supplier bill stands](help:user.money.purchases.bill-state).
 - A bill that charges more than the goods you accepted is **On hold** once it is approved. When the supplier corrects it, tap **Record the credit note** on its page: see [Record a supplier's credit note](help:user.money.purchases.credit-note).
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
@@ -3076,7 +3076,7 @@ You want to see what the space still owes, and record what was paid.
 - A wrong payment is never deleted. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed.
 - An offset keeps the invoice's sales and VAT; only its payment is explained.
 - A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you: see [Where a supplier bill stands](help:user.money.purchases.bill-state). Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below **Amount below which one person may decide their own bills and reimbursements (currency units)**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
-- In the workspace settings, **Payments a second person records from (currency units)** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
+- In the workspace settings, **Payments a second person records from (currency units)** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person records the payment. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
 - Recording a payment needs **Record payments to members**; an offset needs **Issue invoices & match payments**.
 
 **See also:** [The Cash page](help:user.money.cash)
@@ -10658,7 +10658,7 @@ Every domain starts with **Inherits default**: one validation by any administrat
 | **Owner must always validate** | One of the yes answers must come from an owner. | |
 | **The owner may validate their own** | The owner's own request is not left waiting for someone else. An administrator never gets this. | **Chained validations** |
 | **One after another** | The second is asked once the first has said yes. | **Chained validations** |
-| **Only above this amount** | Below it, the act applies at once. Money domains only. | **Chained validations** |
+| **Only above this amount** | Below it, the act applies at once. The amount is in the space's own currency. Money domains only. | **Chained validations** |
 | **Admins delete without validation** / **Owners delete without validation** | Their own **Booking deletion** settles itself and stays marked as auto-validated. Off by default. | |
 
 ![](assets/help/images/setup-people-validation-sheet.en.b8fa17aa9.jpg)
