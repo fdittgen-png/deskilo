@@ -538,7 +538,7 @@ Vous voulez savoir quelles entreprises vous connaissent, à quel titre et depuis
 1. Ouvrez [Moi](app:/me?tab=me) et faites défiler jusqu'à **Confidentialité**.
 2. Allez à **Entreprises qui me connaissent**. Chaque entreprise y figure une fois, avec ce que vous êtes pour elle : **Membre**, **Demande à rejoindre**, **Intervenant**, **Accès aux factures** ou **Invité d’un cours**.
 3. Touchez une entreprise. **À quel titre elle vous connaît** donne les jours de chaque titre, **Ce qui lui parvient de votre profil** les parties qu'elle peut lire.
-4. Mettez fin à ce qui dépend de vous : **Quitter ce lieu** pour une adhésion, **Mettre fin à cet accès** pour un accès aux factures, **Retirer** pour une partie dont vous avez choisi l'entreprise. La question indique les places que vous y avez réservées et les factures ouvertes, ou dit qu'on ne les connaît pas. Confirmez.
+4. Mettez fin à ce qui dépend de vous : **Quitter ce lieu** pour une adhésion, **Mettre fin à cet accès** pour un accès aux factures, **Retirer** pour une partie dont vous avez choisi l'entreprise. La question indique les places que vous y avez réservées et les factures ouvertes, ou dit qu'on ne les connaît pas. Si vous y enseignez, quitter le lieu met aussi fin au lien avec votre fiche d'enseignant, qui reste chez l'entreprise. Confirmez.
 
 **Bon à savoir**
 
@@ -552,6 +552,7 @@ Vous voulez savoir quelles entreprises vous connaissent, à quel titre et depuis
 - C'est l'entreprise qui met fin à un engagement, pas vous, et c'est elle qui répond à une demande d'adhésion. Le propriétaire transmet l'entreprise avant de partir.
 - Trois choses sont distinctes : un accès que vous arrêtez ici prend fin aussitôt ; une demande à une entreprise d'une autre installation reste en chemin jusqu'à sa réponse ; et l'entreprise conserve les factures et documents qu'elle a l'obligation de garder.
 - Les entreprises dont vous faites partie voient toujours votre nom et votre photo. Le choix à **Nom et photo** concerne toutes les autres personnes.
+- **Mes heures prises** concerne un établissement où vous enseignez. Choisissez-le, et il apprend quand vous êtes pris dans un autre établissement de ce serveur : le début et la fin, rien d’autre. Il ne propose alors aucun rendez-vous et ne déplace aucun cours sur ces heures. Un établissement d’un autre serveur reçoit la réponse « non connu », jamais « libre ». Désactivez ce choix, et plus rien n’est communiqué dès cet instant.
 
 **Voir aussi:** [Choisir qui me voit](help:user.privacy.audiences)
 

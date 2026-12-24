@@ -66,6 +66,9 @@ begin
       jsonb_build_object('store', 'membership_row', 'count', 1,
         'basis', 'links the retained records above; pseudonymous (a UUID), not anonymous',
         'period', 'the life of the space'),
+      jsonb_build_object('store', 'client_records',
+        'basis', 'the business keeps what it must keep by its own duty',
+        'period', 'until that duty ends'),
       jsonb_build_object('store', 'custom_answers_under_hold', 'count',
         (select count(*) from public.workspace_field_values v
           join public.workspace_field_retention_holds h on h.definition_id = v.definition_id

@@ -9337,6 +9337,7 @@
   "@erasureStoreBackups": {
     "description": "#1915 rights requests: erasureStoreBackups"
   },
+  "erasureStoreClientRecords": "Der Bereich behält, was er aus eigener Pflicht aufbewahren muss",
   "erasureStoreDeviceCaches": "Kopien auf Ihren Geräten — beim Abmelden auf jedem gelöscht",
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"
@@ -17820,6 +17821,10 @@
       }
     }
   },
+  "meLeaveTeacher": "Wenn Sie dort unterrichten: Ihr Lehrereintrag bleibt beim Betrieb und ist nicht mehr mit Ihnen verknüpft.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meLeaveTitle": "{name} verlassen?",
   "meLinkedOpen": "Auf {host} öffnen",
   "meLinkedOpenBody": "Dieser Ort liegt auf {host}. Er öffnet sich hier über die eigene Verbindung zu diesem Server; nichts wird umgeschaltet und Ihr eigener Server wird dafür nicht verwendet.",
@@ -20275,6 +20280,7 @@
   "permAllowsApproveCounterDiscounts": "Einer Kassenzeile einen Rabatt über der Grenze des Unternehmens geben oder ihn für eine andere Kassenkraft mit der eigenen PIN freigeben.",
   "permAllowsApproveExpenses": "Von Mitgliedern eingereichte Ausgaben genehmigen.",
   "permAllowsApproveStockAdjustments": "Die von einer Inventur vorgeschlagene Korrektur genehmigen.",
+  "permAllowsAuditClientRecords": "Sehen, wer eine Kundenakte gelesen hat, wann, aus welchem Grund und in welchen Fassungen. Öffnet keine Akte und keine Notiz.",
   "permAllowsBookOwnAppointments": "Einen Termin für einen Kunden mit sich selbst als Behandler buchen und die eigenen Kunden nach Namen finden. Weder Saldo noch Kundenakte werden angezeigt.",
   "permAllowsCheckInSessions": "Eine Person in einer Sitzung als anwesend erfassen und markieren, wer nicht gekommen ist, bis die Anwesenheit schließt.",
   "permAllowsConfigureTill": "Das Layout einer Kasse erstellen, veröffentlichen, kopieren und zurücksetzen: ihre Tasten, Seiten und Werkzeuge. Kassierer nutzen das veröffentlichte Layout ohne dieses Recht.",
@@ -20327,6 +20333,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Bestandskorrekturen genehmigen",
+  "permAuditClientRecords": "Zugriffe auf Kundenakten einsehen",
   "permBookOwnAppointments": "Termine für meine Kunden buchen",
   "permCheckInSessions": "Anwesenheit in Kursen erfassen",
   "permConfigureTill": "Kassen gestalten",
@@ -26652,6 +26659,9 @@
   "sessionPlannerRoomBooked": "Raum gebucht",
   "sessionPlannerSessionTitle": "{service} am {date}",
   "sessionPlannerTitle": "Wochenplanung",
+  "sessionPlannerTravelGoOn": "Mit diesem Grund fortfahren",
+  "sessionPlannerTravelShort": "Die Zeit für den Weg ist kürzer als die für diese Person eingestellten Minuten. Fahren Sie mit einem Grund fort oder ändern Sie die Stunde.",
+  "sessionPlannerTravelTitle": "Wenig Zeit für den Weg",
   "sessionPractitionerAdd": "Fachkraft hinzufügen",
   "sessionPractitionerEdit": "Fachkraft bearbeiten",
   "sessionPractitionerMemberTaken": "Dieses Mitglied ist schon eine Fachkraft des Studios.",
@@ -26663,6 +26673,9 @@
   "sessionPractitionerPublicLinesHint": "Erst auf der öffentlichen Seite, wenn die Person selbst zustimmt.",
   "sessionPractitionerServiceCount": "{count, plural, =0{Keine Leistung} one{{count} Leistung} other{{count} Leistungen}}",
   "sessionPractitionerServices": "Angebotene Leistungen",
+  "sessionPractitionerTravel": "Minuten zwischen zwei Orten",
+  "sessionPractitionerTravelHint": "Lässt eine Stunde weniger Zeit für den Weg von einem anderen Ort, wird bei der Planung nach einem Grund gefragt. 0 fragt nie.",
+  "sessionPractitionerTravelRange": "Geben Sie 0 bis {max} Minuten ein.",
   "sessionPractitionersEmpty": "Noch keine Fachkraft.",
   "sessionPractitionersSubtitle": "Wer die Sitzungen gibt und welche Leistungen jede Person anbietet.",
   "sessionPractitionersTitle": "Fachkräfte",
@@ -36047,6 +36060,8 @@
   "visibilityAskPublic": "Ist mein öffentliches Profil veröffentlicht?",
   "visibilityAskWrite": "Wer kann mir schreiben?",
   "visibilityBio": "Ein paar Worte über Sie",
+  "visibilityBusyTimes": "Meine belegten Zeiten",
+  "visibilityBusyTimesNote": "Für einen Betrieb, bei dem Sie unterrichten: wann Sie bei einem anderen Betrieb auf diesem Server belegt sind. Er erfährt Anfang und Ende, sonst nichts, und plant um diese Zeiten herum. Ein Betrieb auf einem anderen Server erfährt „nicht bekannt“, nie „frei“.",
   "visibilityChosenCount": "{count, plural, one{Mitglieder von 1 ausgewähltem Ort} other{Mitglieder von {count} ausgewählten Orten}}",
   "visibilityChosenSpaces": "Mitglieder ausgewählter Orte",
   "visibilityConflictKeep": "Gespeicherte Einstellung behalten",

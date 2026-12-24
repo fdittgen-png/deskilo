@@ -234,6 +234,9 @@ class _LeaveAct extends ConsumerWidget {
                 id: business.workspaceId,
                 name: business.name ?? l10n.meRefUnnamed,
                 isOwner: false,
+                mayTeach: business.capacities.any(
+                  (c) => c.kind == BusinessCapacityKind.practitioner && c.state != BusinessCapacityState.ended,
+                ),
               ),
             )
           : null,

@@ -9337,6 +9337,7 @@
   "@erasureStoreBackups": {
     "description": "#1915 rights requests: erasureStoreBackups"
   },
+  "erasureStoreClientRecords": "El espacio conserva lo que debe conservar por obligación propia",
   "erasureStoreDeviceCaches": "Copias en sus dispositivos — se borran al cerrar sesión en cada uno",
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"
@@ -17820,6 +17821,10 @@
       }
     }
   },
+  "meLeaveTeacher": "Si da clases allí, su ficha de docente se queda en el negocio y deja de estar vinculada a usted.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meLeaveTitle": "¿Salir de {name}?",
   "meLinkedOpen": "Abrir en {host}",
   "meLinkedOpenBody": "Este lugar está en {host}. Se abre aquí, por la conexión propia de ese servidor; no se cambia nada y su propio servidor no se usa para ello.",
@@ -20275,6 +20280,7 @@
   "permAllowsApproveCounterDiscounts": "Dar a una línea de caja un descuento por encima del límite del negocio, o aprobarlo para otro cajero con su PIN.",
   "permAllowsApproveExpenses": "Aprobar los gastos que presentan los miembros.",
   "permAllowsApproveStockAdjustments": "Aprobar el ajuste que propone un recuento.",
+  "permAllowsAuditClientRecords": "Ver quién leyó el expediente de un cliente, cuándo, con qué motivo y qué versiones. No abre ningún expediente ni ninguna nota.",
   "permAllowsBookOwnAppointments": "Reservar una cita para un cliente con uno mismo como profesional, y encontrar a sus clientes por su nombre. No se muestra ningún saldo ni expediente del cliente.",
   "permAllowsCheckInSessions": "Registrar a una persona en una sesión y marcar quién no vino, hasta el cierre de la asistencia.",
   "permAllowsConfigureTill": "Crear, publicar, copiar y restablecer el diseño de una caja: sus teclas, páginas y herramientas. Los cajeros usan el diseño publicado sin este derecho.",
@@ -20327,6 +20333,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Aprobar ajustes de existencias",
+  "permAuditClientRecords": "Ver quién leyó los expedientes",
   "permBookOwnAppointments": "Reservar citas para mis clientes",
   "permCheckInSessions": "Registrar la asistencia a las clases",
   "permConfigureTill": "Organizar las cajas",
@@ -26652,6 +26659,9 @@
   "sessionPlannerRoomBooked": "Sala reservada",
   "sessionPlannerSessionTitle": "{service} el {date}",
   "sessionPlannerTitle": "Planificador semanal",
+  "sessionPlannerTravelGoOn": "Continuar con este motivo",
+  "sessionPlannerTravelShort": "El tiempo para llegar es menor que los minutos fijados para esta persona. Continúe con un motivo o cambie la clase.",
+  "sessionPlannerTravelTitle": "Poco tiempo para llegar",
   "sessionPractitionerAdd": "Añadir un profesional",
   "sessionPractitionerEdit": "Editar el profesional",
   "sessionPractitionerMemberTaken": "Este miembro ya es profesional del estudio.",
@@ -26663,6 +26673,9 @@
   "sessionPractitionerPublicLinesHint": "Se muestran en la página pública solo con su propio consentimiento.",
   "sessionPractitionerServiceCount": "{count, plural, =0{Ningún servicio} one{{count} servicio} other{{count} servicios}}",
   "sessionPractitionerServices": "Servicios que imparte",
+  "sessionPractitionerTravel": "Minutos necesarios entre dos lugares",
+  "sessionPractitionerTravelHint": "Si una clase deja menos tiempo para llegar desde otro lugar, se pide un motivo al planificar. Con 0 no se pregunta nada.",
+  "sessionPractitionerTravelRange": "Introduzca de 0 a {max} minutos.",
   "sessionPractitionersEmpty": "Aún no hay profesionales.",
   "sessionPractitionersSubtitle": "Quién imparte las sesiones y qué servicios da cada uno.",
   "sessionPractitionersTitle": "Profesionales",
@@ -36047,6 +36060,8 @@
   "visibilityAskPublic": "¿Está publicado mi perfil público?",
   "visibilityAskWrite": "¿Quién puede escribirme?",
   "visibilityBio": "Unas palabras sobre usted",
+  "visibilityBusyTimes": "Mis horas ocupadas",
+  "visibilityBusyTimesNote": "Para un negocio en el que usted enseña: cuándo está ocupado en otro negocio de este servidor. Conoce el inicio y el fin, nada más, y planifica en torno a ellos. A un negocio de otro servidor se le responde «no se sabe», nunca «libre».",
   "visibilityChosenCount": "{count, plural, one{Miembros de 1 lugar elegido} other{Miembros de {count} lugares elegidos}}",
   "visibilityChosenSpaces": "Miembros de lugares elegidos",
   "visibilityConflictKeep": "Conservar el ajuste guardado",

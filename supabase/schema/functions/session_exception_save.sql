@@ -71,6 +71,13 @@ begin
   -- nobody is put onto a time they are away; calling the date off is always possible
   if v_kind is distinct from 'cancelled' then
     perform public.session_date_present(e, x, p_recurrence_date);
+    -- The way from or to a place elsewhere may be too short: the planner decides, and says why. The reason stays in the change
+    -- as it was laid down. A date that goes back to its weekly place is asked nothing.
+    if p_change is not null and coalesce(btrim(p_change ->> 'travel_reason'), '') = ''
+       and public.session_date_travel_short(e, x, p_recurrence_date) then
+      raise exception 'the time to get there is short' using errcode = 'DKO02', detail = 'travel_short',
+            hint = coalesce((p_change ->> 'moved_to_date')::date, p_recurrence_date)::text;
+    end if;
   end if;
   -- The places of the date, never fewer than are taken. They change on a booked date too: everybody booked keeps their
   -- place, so there is nothing to keep, move or call off.

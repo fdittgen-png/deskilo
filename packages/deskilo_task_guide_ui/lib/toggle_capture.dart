@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The on/off controls the generic recorder layer cannot see as taps: a
-// switch, a checkbox, a choice or filter chip. While a recording captures
-// values their tap is noted, with the state it left them in (step_values.dart).
-// A followed guide hears of their change always (guide_listener.dart).
+// The on/off controls: a switch, a checkbox, a choice or filter chip. Some have
+// no tap detector that is found, so they are looked for by themselves. A
+// recording notes which one was used, and the state it was left in only while
+// it captures values (step_values.dart). A followed guide counts their change
+// (guide_listener.dart).
 import 'package:deskilo_task_recording/step_values.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+
+import 'ui_tree.dart';
 
 /// Whether [w] is a control that is either on or off.
 bool _isToggle(Widget w) =>
@@ -39,6 +42,11 @@ Element? toggleAbove(Element from) {
   });
   return found;
 }
+
+/// The control a person uses with the pointer over [result]: what handles taps
+/// there, or the on/off control that has no detector of its own.
+Element? controlAt(HitTestResult result) =>
+    tappedElement(result) ?? toggleElementAt(result);
 
 /// The on/off control under the pointer, found from the render objects it
 /// hit: the shallowest toggle above any of them.

@@ -185,6 +185,9 @@ enum ErasureStoreKind {
   pastReservations('past_reservations'),
   membershipRow('membership_row'),
   customAnswersUnderHold('custom_answers_under_hold'),
+
+  /// The records a business keeps on a client: one fixed sentence without a count, the same whether or not there are any.
+  clientRecords('client_records'),
   otherInstallations('other_installations'),
   deviceCaches('device_caches'),
   operatorBackups('operator_backups'),

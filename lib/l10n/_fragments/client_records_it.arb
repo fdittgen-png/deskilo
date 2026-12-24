@@ -9,6 +9,8 @@
   "permAllowsRecordClientConsent": "Registrare un consenso che un cliente ha dato su carta o via e-mail, o la sua revoca, indicando dove è stato dato.",
   "permAdministerClientRecords": "Amministrare le schede clienti",
   "permAllowsAdministerClientRecords": "Leggere ogni scheda, assegnare professionisti ai clienti e fissare la politica delle schede e i suoi blocchi.",
+  "permAuditClientRecords": "Vedere chi ha letto le schede clienti",
+  "permAllowsAuditClientRecords": "Vedere chi ha letto la scheda di un cliente, quando, a che titolo e quali versioni. Non apre alcuna scheda né alcuna nota.",
   "settingLabelClientRecordsAccessWindowMonths": "Schede clienti: mesi dopo l’ultimo appuntamento",
   "settingHintClientRecordsAccessWindowMonths": "Per quanti mesi dopo il suo ultimo appuntamento con un cliente un professionista legge ancora la scheda di quel cliente. 0: solo finché c’è un appuntamento in arrivo. Oltre, solo un’assegnazione dell’amministratore delle schede apre la scheda.",
   "setupStepTitleClientRecords": "Schede clienti: periodo di lettura",
@@ -46,5 +48,6 @@
   "clientConsentNothingToWithdraw": "Si può revocare solo un consenso dato.",
   "clientConsentBySubject": "Registrato dal cliente nel suo account",
   "clientConsentByStaff": "Registrato dallo staff per il cliente: {evidence}",
-  "clientConsentLine": "{purpose} ({document}): {decision}"
+  "clientConsentLine": "{purpose} ({document}): {decision}",
+  "erasureStoreClientRecords": "Lo spazio conserva ciò che deve conservare per obbligo proprio"
 }

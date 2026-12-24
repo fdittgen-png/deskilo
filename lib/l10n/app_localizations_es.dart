@@ -16551,6 +16551,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Copias de seguridad del operador — caducan según su rotación';
 
   @override
+  String get erasureStoreClientRecords =>
+      'El espacio conserva lo que debe conservar por obligación propia';
+
+  @override
   String get erasureStoreDeviceCaches =>
       'Copias en sus dispositivos — se borran al cerrar sesión en cada uno';
 
@@ -31483,6 +31487,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get meLeaveTeacher =>
+      'Si da clases allí, su ficha de docente se queda en el negocio y deja de estar vinculada a usted.';
+
+  @override
   String meLeaveTitle(String name) {
     return '¿Salir de $name?';
   }
@@ -36784,6 +36792,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aprobar el ajuste que propone un recuento.';
 
   @override
+  String get permAllowsAuditClientRecords =>
+      'Ver quién leyó el expediente de un cliente, cuándo, con qué motivo y qué versiones. No abre ningún expediente ni ninguna nota.';
+
+  @override
   String get permAllowsBookOwnAppointments =>
       'Reservar una cita para un cliente con uno mismo como profesional, y encontrar a sus clientes por su nombre. No se muestra ningún saldo ni expediente del cliente.';
 
@@ -36974,6 +36986,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permApproveStockAdjustments => 'Aprobar ajustes de existencias';
+
+  @override
+  String get permAuditClientRecords => 'Ver quién leyó los expedientes';
 
   @override
   String get permBookOwnAppointments => 'Reservar citas para mis clientes';
@@ -48197,6 +48212,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionPlannerTitle => 'Planificador semanal';
 
   @override
+  String get sessionPlannerTravelGoOn => 'Continuar con este motivo';
+
+  @override
+  String get sessionPlannerTravelShort =>
+      'El tiempo para llegar es menor que los minutos fijados para esta persona. Continúe con un motivo o cambie la clase.';
+
+  @override
+  String get sessionPlannerTravelTitle => 'Poco tiempo para llegar';
+
+  @override
   String get sessionPractitionerAdd => 'Añadir un profesional';
 
   @override
@@ -48241,6 +48266,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionPractitionerServices => 'Servicios que imparte';
+
+  @override
+  String get sessionPractitionerTravel =>
+      'Minutos necesarios entre dos lugares';
+
+  @override
+  String get sessionPractitionerTravelHint =>
+      'Si una clase deja menos tiempo para llegar desde otro lugar, se pide un motivo al planificar. Con 0 no se pregunta nada.';
+
+  @override
+  String sessionPractitionerTravelRange(int max) {
+    return 'Introduzca de 0 a $max minutos.';
+  }
 
   @override
   String get sessionPractitionersEmpty => 'Aún no hay profesionales.';
@@ -65199,6 +65237,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get visibilityBio => 'Unas palabras sobre usted';
+
+  @override
+  String get visibilityBusyTimes => 'Mis horas ocupadas';
+
+  @override
+  String get visibilityBusyTimesNote =>
+      'Para un negocio en el que usted enseña: cuándo está ocupado en otro negocio de este servidor. Conoce el inicio y el fin, nada más, y planifica en torno a ellos. A un negocio de otro servidor se le responde «no se sabe», nunca «libre».';
 
   @override
   String visibilityChosenCount(int count) {

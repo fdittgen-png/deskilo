@@ -153,6 +153,7 @@ final class DatePlanned extends PlanChange {
     required this.expectedRevision,
     required this.recurrenceDate,
     required this.change,
+    this.travelReason,
     super.booked,
   });
 
@@ -162,12 +163,26 @@ final class DatePlanned extends PlanChange {
   final DateTime recurrenceDate;
   final DateChange? change;
 
+  /// Why the planner goes on although the time to get there from another place is short; kept in the change itself.
+  final String? travelReason;
+
+  /// The same change, sent on with [reason] over a short way.
+  DatePlanned withTravelReason(String reason) => DatePlanned(
+    entryId: entryId,
+    expectedRevision: expectedRevision,
+    recurrenceDate: recurrenceDate,
+    change: change,
+    travelReason: reason,
+    booked: booked,
+  );
+
   @override
   PlanChange withBooked(BookedAnswer answer) => DatePlanned(
     entryId: entryId,
     expectedRevision: expectedRevision,
     recurrenceDate: recurrenceDate,
     change: change,
+    travelReason: travelReason,
     booked: answer,
   );
 
@@ -180,7 +195,10 @@ final class DatePlanned extends PlanChange {
     'entry_id': entryId,
     'expected_revision': expectedRevision,
     'recurrence_date': isoDay(recurrenceDate),
-    'change': change?.toPayload(),
+    'change': switch (change?.toPayload()) {
+      final payload? when travelReason != null => {...payload, 'travel_reason': travelReason},
+      final payload => payload,
+    },
     ..._bookedItem,
   };
 }

@@ -29,7 +29,7 @@ begin
              'role', l.role, 'lead', l.position = 0,
              'other_teacher', exists (select 1 from public.session_leaders o
                                        where o.session_id = s.id and o.practitioner_id <> l.practitioner_id and o.role = 'teacher'
-                                         and isempty(public.session_practitioner_away(s.workspace_id, o.practitioner_id,
+                                         and isempty(public.session_practitioner_absent(s.workspace_id, o.practitioner_id,
                                                                                       tstzrange(s.starts_at, s.ends_at, '[)')))),
              'booked', b.count, 'people', case when v_people then b.people end) order by s.starts_at, s.id), '[]'::jsonb)
       from public.absence_leads(p_workspace_id, a.member_id, tstzrange(a.starts_at, v_ends, '[)')) l

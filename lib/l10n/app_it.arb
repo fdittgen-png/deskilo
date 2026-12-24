@@ -9337,6 +9337,7 @@
   "@erasureStoreBackups": {
     "description": "#1915 rights requests: erasureStoreBackups"
   },
+  "erasureStoreClientRecords": "Lo spazio conserva ciò che deve conservare per obbligo proprio",
   "erasureStoreDeviceCaches": "Copie sui suoi dispositivi — cancellate quando esce da ciascuno",
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"
@@ -17820,6 +17821,10 @@
       }
     }
   },
+  "meLeaveTeacher": "Se insegna lì, la sua scheda di insegnante resta presso l’attività e non è più collegata a lei.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meLeaveTitle": "Lasciare {name}?",
   "meLinkedOpen": "Apri su {host}",
   "meLinkedOpenBody": "Questo posto si trova su {host}. Si apre qui, tramite la connessione propria di quel server; nulla viene cambiato e il suo server non viene usato.",
@@ -20275,6 +20280,7 @@
   "permAllowsApproveCounterDiscounts": "Dare a una riga di cassa uno sconto oltre il limite dell'attività, o approvarlo per un altro cassiere con il proprio PIN.",
   "permAllowsApproveExpenses": "Approvare le spese presentate dai membri.",
   "permAllowsApproveStockAdjustments": "Approvare la rettifica proposta da un inventario.",
+  "permAllowsAuditClientRecords": "Vedere chi ha letto la scheda di un cliente, quando, a che titolo e quali versioni. Non apre alcuna scheda né alcuna nota.",
   "permAllowsBookOwnAppointments": "Prenotare un appuntamento per un cliente con sé stessi come professionista e trovare i propri clienti per nome. Non viene mostrato alcun saldo né alcuna scheda cliente.",
   "permAllowsCheckInSessions": "Registrare una persona a una sessione e segnare chi non è venuto, fino alla chiusura delle presenze.",
   "permAllowsConfigureTill": "Creare, pubblicare, copiare e ripristinare il layout di una cassa: tasti, pagine e strumenti. I cassieri usano il layout pubblicato senza questo diritto.",
@@ -20327,6 +20333,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Approvare le rettifiche di magazzino",
+  "permAuditClientRecords": "Vedere chi ha letto le schede clienti",
   "permBookOwnAppointments": "Prenotare appuntamenti per i miei clienti",
   "permCheckInSessions": "Registrare le presenze alle lezioni",
   "permConfigureTill": "Organizzare le casse",
@@ -26652,6 +26659,9 @@
   "sessionPlannerRoomBooked": "Sala prenotata",
   "sessionPlannerSessionTitle": "{service} il {date}",
   "sessionPlannerTitle": "Pianificazione settimanale",
+  "sessionPlannerTravelGoOn": "Continuare con questo motivo",
+  "sessionPlannerTravelShort": "Il tempo per arrivare è inferiore ai minuti impostati per questa persona. Continui con un motivo oppure modifichi la lezione.",
+  "sessionPlannerTravelTitle": "Poco tempo per arrivare",
   "sessionPractitionerAdd": "Aggiungi un professionista",
   "sessionPractitionerEdit": "Modifica il professionista",
   "sessionPractitionerMemberTaken": "Questo membro è già un professionista dello studio.",
@@ -26663,6 +26673,9 @@
   "sessionPractitionerPublicLinesHint": "Mostrate sulla pagina pubblica solo con il loro consenso.",
   "sessionPractitionerServiceCount": "{count, plural, =0{Nessun servizio} one{{count} servizio} other{{count} servizi}}",
   "sessionPractitionerServices": "Servizi offerti",
+  "sessionPractitionerTravel": "Minuti necessari tra due luoghi",
+  "sessionPractitionerTravelHint": "Se una lezione lascia meno tempo per arrivare da un altro luogo, alla pianificazione si chiede un motivo. Con 0 non si chiede nulla.",
+  "sessionPractitionerTravelRange": "Inserisca da 0 a {max} minuti.",
   "sessionPractitionersEmpty": "Ancora nessun professionista.",
   "sessionPractitionersSubtitle": "Chi tiene le sessioni e quali servizi offre ciascuno.",
   "sessionPractitionersTitle": "Professionisti",
@@ -36047,6 +36060,8 @@
   "visibilityAskPublic": "Il mio profilo pubblico è pubblicato?",
   "visibilityAskWrite": "Chi può scrivermi?",
   "visibilityBio": "Qualche parola su di Lei",
+  "visibilityBusyTimes": "I miei orari occupati",
+  "visibilityBusyTimesNote": "Per un’attività in cui insegna: quando è occupato in un’altra attività di questo server. Conosce l’inizio e la fine, nient’altro, e pianifica di conseguenza. A un’attività di un altro server si risponde «non noto», mai «libero».",
   "visibilityChosenCount": "{count, plural, one{Membri di 1 posto scelto} other{Membri di {count} posti scelti}}",
   "visibilityChosenSpaces": "Membri di posti scelti",
   "visibilityConflictKeep": "Mantenere l’impostazione salvata",

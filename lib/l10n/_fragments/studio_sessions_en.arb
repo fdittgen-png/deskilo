@@ -205,6 +205,19 @@
   "@sessionPractitionerPublicLines": {
     "description": "#3630 the rooms and practitioners editors: sessionPractitionerPublicLines"
   },
+  "sessionPractitionerTravel": "Minutes needed between two places",
+  "@sessionPractitionerTravel": {
+    "description": "The sheet of a practitioner: the minutes between a class here and a time taken elsewhere"
+  },
+  "sessionPractitionerTravelHint": "If a class leaves less time to come from another place, the planner is asked for a reason. 0 asks nothing.",
+  "@sessionPractitionerTravelHint": {
+    "description": "What the minutes do"
+  },
+  "sessionPractitionerTravelRange": "Enter 0 to {max} minutes.",
+  "@sessionPractitionerTravelRange": {
+    "description": "Shown when the number is out of range [not a count: max]",
+    "placeholders": {"max": {"type": "int"}}
+  },
   "sessionPractitionerPublicLinesHint": "Shown on the public page only once they agree to it themselves.",
   "@sessionPractitionerPublicLinesHint": {
     "description": "#3630 the rooms and practitioners editors: sessionPractitionerPublicLinesHint"
@@ -862,6 +875,18 @@
   "sessionPlannerPublishLost": "No answer came back. Publish again: nothing is applied twice.",
   "@sessionPlannerPublishLost": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerTravelTitle": "Short time to get there",
+  "@sessionPlannerTravelTitle": {
+    "description": "The planner is asked for a reason: the class leaves too little time to come from another place"
+  },
+  "sessionPlannerTravelShort": "The time to get there is shorter than the minutes set for this person. Go on with a reason, or change the class.",
+  "@sessionPlannerTravelShort": {
+    "description": "Says that the time is short, and nothing of the other place"
+  },
+  "sessionPlannerTravelGoOn": "Go on with this reason",
+  "@sessionPlannerTravelGoOn": {
+    "description": "The button that publishes with the reason"
   },
   "sessionPlannerConflictTitle": "The draft was not published",
   "@sessionPlannerConflictTitle": {
