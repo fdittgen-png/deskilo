@@ -48,10 +48,33 @@ Future<void> showGoodsDeliverySheet(
       onDispose: form.fields.dispose,
       validate: () => _deliveryFieldErrors(l10n, open, form.outcome),
       onSubmit: () => form.submit(ref, l10n, document),
-      builder: (context, refresh) => form.allFields(context, l10n, refresh),
+      builder: (context, refresh) => [
+        _WhenAndWhere(workspaceId: document.workspaceId),
+        const FormGap(),
+        ...form.allFields(context, l10n, refresh),
+      ],
     ),
   );
   if (done && context.mounted) AppSnack.success(context, l10n.goodsDeliverDone);
+}
+
+/// The first line of the sheet: the delivery is made today, and the place its goods leave from once that is known.
+class _WhenAndWhere extends ConsumerWidget {
+  const _WhenAndWhere({required this.workspaceId});
+
+  final String workspaceId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return Text(
+      switch (ref.watch(goodsLeaveFromProvider(workspaceId))) {
+        final place? => l10n.goodsDeliverTodayFrom(place),
+        null => l10n.goodsDeliverToday,
+      },
+      key: const ValueKey('goods-deliver-when-where'),
+    );
+  }
 }
 
 /// The state of one open sheet: a quantity per line, the stopped lines left for a later delivery, and the addresses whose

@@ -12001,6 +12001,9 @@
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverToday": "Heute",
+  "goodsDeliverTodayFrom": "Heute · ab {place}",
+  "goodsDeliveredTitle": "Geliefert",
   "goodsDeliveriesTitle": "Lieferungen",
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"

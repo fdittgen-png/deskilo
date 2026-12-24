@@ -33083,6 +33083,24 @@ abstract class AppLocalizations {
   /// **'Deliver goods'**
   String get goodsDeliverSheetTitle;
 
+  /// the first line of the delivery sheet: the delivery is made today; the place the goods leave from is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get goodsDeliverToday;
+
+  /// the first line of the delivery sheet: the delivery is made today and the goods leave from this place
+  ///
+  /// In en, this message translates to:
+  /// **'Today · from {place}'**
+  String goodsDeliverTodayFrom(String place);
+
+  /// the title of a document's goods once nothing of them is left to deliver
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get goodsDeliveredTitle;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:

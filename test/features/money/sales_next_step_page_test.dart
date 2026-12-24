@@ -277,6 +277,26 @@ void main() {
       expect(await checked(tester, const [_advice]), isNot(contains('deliver')));
     });
 
+    for (final width in const [390.0, 1000.0, 1440.0]) {
+      testWidgets('is delivered and invoiced on the same kind of sheet: $width', (tester) async {
+        await _open(tester, orderPage, width: width, seed: (d) => confirmed(d, const [_mugs]));
+
+        /// Where the sheet the button [words] opens stands, by the place of its first line.
+        Future<double> opened(String words, Finder first) async {
+          await tester.tap(find.text(words).last);
+          await _settle(tester);
+          final x = tester.getTopLeft(first).dx;
+          Navigator.of(tester.element(first)).pop();
+          await _settle(tester);
+          return x;
+        }
+
+        final delivery = await opened('Deliver · 20 of 20 left', _key('goods-deliver-when-where'));
+        final invoice = await opened(_en.orderInvoice, find.text(_en.orderInvoiceIntro));
+        expect(delivery, invoice);
+      });
+    }
+
     testWidgets('of services alone is invoiced first and says nothing of delivery', (tester) async {
       await _open(tester, orderPage, seed: (d) => confirmed(d, const [_advice]));
       expect(_filled(tester), _en.orderInvoice);

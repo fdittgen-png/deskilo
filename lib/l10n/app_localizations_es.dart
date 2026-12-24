@@ -21350,6 +21350,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Entregar mercancías';
 
   @override
+  String get goodsDeliverToday => 'Hoy';
+
+  @override
+  String goodsDeliverTodayFrom(String place) {
+    return 'Hoy · desde $place';
+  }
+
+  @override
+  String get goodsDeliveredTitle => 'Entregado';
+
+  @override
   String get goodsDeliveriesTitle => 'Entregas';
 
   @override

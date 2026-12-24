@@ -21200,6 +21200,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Deliver goods';
 
   @override
+  String get goodsDeliverToday => 'Today';
+
+  @override
+  String goodsDeliverTodayFrom(String place) {
+    return 'Today · from $place';
+  }
+
+  @override
+  String get goodsDeliveredTitle => 'Delivered';
+
+  @override
   String get goodsDeliveriesTitle => 'Deliveries';
 
   @override

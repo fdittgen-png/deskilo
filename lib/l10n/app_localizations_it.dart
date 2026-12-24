@@ -21382,6 +21382,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Consegnare merci';
 
   @override
+  String get goodsDeliverToday => 'Oggi';
+
+  @override
+  String goodsDeliverTodayFrom(String place) {
+    return 'Oggi · da $place';
+  }
+
+  @override
+  String get goodsDeliveredTitle => 'Consegnato';
+
+  @override
   String get goodsDeliveriesTitle => 'Consegne';
 
   @override

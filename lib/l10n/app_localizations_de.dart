@@ -21423,6 +21423,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Waren liefern';
 
   @override
+  String get goodsDeliverToday => 'Heute';
+
+  @override
+  String goodsDeliverTodayFrom(String place) {
+    return 'Heute · ab $place';
+  }
+
+  @override
+  String get goodsDeliveredTitle => 'Geliefert';
+
+  @override
   String get goodsDeliveriesTitle => 'Lieferungen';
 
   @override
