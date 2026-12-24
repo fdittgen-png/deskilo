@@ -1089,6 +1089,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Personne ne confirme sa propre demande : elle attend une autre personne, ou l'exception prévue par la règle. La seule autre exception : un propriétaire qui est la seule personne à pouvoir décider en décide (<a href="#r%C3%A8gles-de-validation-domaine-par-domaine">règles de validation</a>).</li>
 <li>Votre propre demande en attente indique ce qui a été proposé et <strong>En attente de :</strong> avec les noms. Si <strong>Retirer</strong> s'affiche, vous pouvez la reprendre tant qu'elle n'est pas décidée : rien ne change, et plus personne n'est sollicité. Une réservation ou une dépense se reprend là où vous l'avez faite ; annuler une réservation retire aussi sa demande.</li>
 <li>Si vous êtes le propriétaire et que personne d'autre ne peut décider, la demande propose <strong>Décider vous-même</strong>, et la liste de ce qui vous attend la montre. La décision est enregistrée comme prise seul. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. Dès qu'une deuxième personne peut décider, votre prochaine demande l'attend.</li>
+<li>Sur un côté test qui n'a jamais été réel, le propriétaire décide sa propre demande même si une autre personne le pouvait : voir <a href="#%C3%A0-quoi-sert-un-espace-de-test">À quoi sert un espace de test</a>.</li>
 <li>Une réservation, un paiement, un service ou la suppression d'un relevé d'utilisation que vous saisissez pour une personne qui a un compte attend cette personne, même si elle est en pause ou partie. La demande le dit, et vous pouvez la reprendre.</li>
 <li>Après sept jours sans réponse, un acte qui crée ou modifie quelque chose (un administrateur qui réserve pour vous, par exemple) est confirmé automatiquement ; une suppression ou un débit expire à la place.</li>
 <li>Une ligne peut afficher un avancement comme « 1/2 validations » lorsque la règle en demande plusieurs.</li>
@@ -1265,6 +1266,8 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Vous trouvez les personnes qui ont choisi d'être joignables : chacune décide sous <strong>Qui peut démarrer une conversation avec moi</strong>.</li>
 <li>Dans un groupe, touchez son nom pour voir les membres ; un administrateur peut ajouter ou retirer des personnes, le renommer ou n'autoriser que les administrateurs à écrire (<strong>Seuls les admins peuvent écrire</strong>). Chacun peut <strong>Quitter le groupe</strong>.</li>
 <li>Un long message est limité à 4 000 caractères.</li>
+<li>Un espace n'est listé qu'une fois. Si vous ne partagez que son côté test, son nom porte la marque <strong>DEV</strong>, comme chaque conversation qui s'y tient.</li>
+<li>La personne qui gère les membres lit aussi combien de personnes de l'espace n'ont pas de compte : elles ne reçoivent aucun message. <strong>Les inviter</strong> en donne la liste, <strong>Écrire un e-mail</strong> ouvre votre propre messagerie avec leurs adresses en copie cachée.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#user.collaborate.message-requests">Demandes de message</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-collaborate-messages-new.fr.b8fa17aa9.jpg" alt="Démarrer une conversation ou un groupe"></div><button class="zoom" type="button" aria-label="Agrandir la capture: Démarrer une conversation ou un groupe">⤢</button></figure><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-collaborate-messages-group.fr.b8fa17aa9.jpg" alt="Démarrer une conversation ou un groupe"></div><button class="zoom" type="button" aria-label="Agrandir la capture: Démarrer une conversation ou un groupe">⤢</button></figure></div></article><article class="section no-media" id="user.collaborate.message-requests" data-roles="all"><header><h3>Demandes de message <a class="permalink" href="#user.collaborate.message-requests" aria-label="link">#</a></h3><div class="roles"><span class="role role-all">Tout le monde</span></div></header><div class="body"><p>Quelqu'un dont vous n'aviez pas choisi de recevoir des nouvelles vous a écrit, et vous décidez de la suite.</p>
@@ -1955,6 +1958,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <ul>
 <li>Les états sont <strong>En cours</strong>, <strong>En attente de validation</strong>, <strong>Payée</strong>, <strong>Partiellement payée</strong>, <strong>Partiellement payée · solde annulé</strong> et <strong>Remboursée</strong>. Une facture en cours indique son échéance ou son nombre de jours de retard, et combien de rappels vous avez reçus. Le jour même de l’échéance, elle indique <strong>Échéance aujourd’hui</strong> ; elle est en retard à partir du lendemain.</li>
 <li>Touchez l'icône de paiement sur une facture en cours pour aller à <strong>Paiements</strong>.</li>
+<li>Une facture ouverte en euros se paie par virement sans rien saisir : touchez <strong>Copier les coordonnées de paiement</strong>, ou scannez le code avec l’app de votre banque. Le code figure aussi sur la facture et sur un rappel, et demande ce qui reste à payer.</li>
 <li>Si la liste est vide, l'espace ne vous a pas encore facturé ; il facture un mois une fois celui-ci clôturé.</li>
 <li>Les factures ne se modifient pas. Une facture erronée est marquée <strong>Erronée</strong> et remplacée par une nouvelle, et l'erronée disparaît de votre liste. Quand des factures sont regroupées en une seule, la facture regroupée les remplace dans votre liste.</li>
 <li>Une ligne facturée à l'heure, au jour ou au poids (par exemple <em>1.5 h à 90 EUR</em>, ou <em>0.75 kg à 12.5 EUR pour 10 kg</em>) affiche sous son libellé la quantité exacte, son unité et le prix saisi, comme le PDF les imprime ; son montant est celui fixé à l'émission de la facture. Une ligne enregistrée par une version plus récente de l'application est affichée telle quelle et indique qu'elle ne peut pas être utilisée ici : mettez l'application à jour pour la traiter.</li>
@@ -2161,6 +2165,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Choisissez le <strong>Bon de commande</strong> de la facture et ses montants partent de ce que la marchandise acceptée laisse à facturer, factures précédentes déduites ; tant que rien n'est accepté, du total de la commande. Corrigez-les d'après le papier. Sous <strong>Comparaison avec la commande</strong>, une ligne qui facture plus que l'accepté propose <strong>Reprendre la quantité acceptée</strong> pendant la saisie.</li>
 <li>Une autre personne décide d'une facture que vous avez saisie ou envoyée : sa page montre <strong>En attente de :</strong> et les noms de celles qui le peuvent.</li>
 <li>Si personne d'autre ne peut décider, c'est vous : le bouton indique <strong>Approuver (vous êtes la seule personne à pouvoir le faire)</strong>. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. La décision reste sur la page de la facture, sous <strong>Décidé par la seule personne qui le pouvait</strong>, et dans les événements. Dès qu'une deuxième personne peut décider, votre prochaine facture l'attend.</li>
+<li>Sur un côté test qui n'a jamais été réel, le propriétaire approuve et paie seul sa propre facture, même si une autre personne le pouvait. La page dit qui déciderait du côté réel : voir <a href="#%C3%A0-quoi-sert-un-espace-de-test">À quoi sert un espace de test</a>.</li>
 <li><strong>Vous l'autoriser jusqu'à un montant</strong>, sur une facture en attente, ouvre le réglage <strong>Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)</strong>. En dessous, vous décidez de vos propres factures, avoirs et remboursements, si vous en avez le droit. 0 conserve la règle selon laquelle une autre personne décide. Refuser la vôtre demande toujours une autre personne, sauf si vous êtes la seule.</li>
 <li>Chaque pièce montre à part son approbation, son règlement (<strong>Non réglé</strong>, <strong>Réglé en partie</strong>, <strong>Réglé</strong>, <strong>Rien de dû</strong>) et son état comptable.</li>
 <li>Saisir une facture demande <strong>Saisir les factures fournisseur</strong>. La décider demande <strong>Approuver les dépenses</strong>.</li>
@@ -3563,7 +3568,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-steps">Étapes</h4>
 <ol>
 <li>Ouvrez <strong>Données de base</strong> et touchez <strong>Emploi du temps</strong>.</li>
-<li>Touchez <strong>Ajouter un cours à la semaine</strong>, choisissez le <strong>Cours</strong>, l'<strong>Intervenant</strong>, la <strong>Salle</strong> et le <strong>Jour</strong>, puis l'heure.</li>
+<li>Touchez <strong>Ajouter un cours à la semaine</strong>, choisissez le <strong>Cours</strong>, les <strong>Enseignants et organisateurs</strong> (ou l'<strong>Intervenant</strong>, quand une seule personne mène chaque cours), la <strong>Salle</strong> et le <strong>Jour</strong>, puis l'heure.</li>
 <li>Vérifiez <strong>Durée en minutes</strong> et <strong>Places</strong> (repris du cours) et le <strong>Premier jour</strong>, puis enregistrez : la page dit combien de séances ont été créées.</li>
 </ol>
 <h4 class="lbl lbl-know">Bon à savoir</h4>
@@ -3600,6 +3605,21 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Un nouveau prix vaut pour qui réserve ensuite. Qui a réservé garde le montant accepté.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#r%C3%A9server-un-cycle">Réserver un cycle</a> · <a href="#user.sessions.roster">Liste d'appel</a></p>
+<h4>Enseignants et organisateurs</h4>
+<p>Plusieurs personnes peuvent mener un cours ensemble : des enseignants, qui le donnent, et des organisateurs, qui accueillent les participants et pointent leur arrivée.</p>
+<ol>
+<li>Dans <strong>Emploi du temps</strong>, ouvrez le cours et allez à <strong>Enseignants et organisateurs</strong>.</li>
+<li>Sous <strong>Ajouter</strong>, touchez la personne. Qui donne ce cours arrive comme enseignant, toute autre personne comme organisateur.</li>
+<li>Choisissez <strong>Enseignant</strong> ou <strong>Organisateur</strong> à côté de chaque nom et réglez l'ordre avec les flèches. En premier se trouve un enseignant : il <strong>Mène le cours</strong>.</li>
+<li>Enregistrez.</li>
+</ol>
+<ul>
+<li>Les personnes qui réservent lisent les noms dans cet ordre, ceux des personnes qui ont accepté d'être nommées.</li>
+<li>Un organisateur trouve le cours parmi les siens, lit sa liste d'appel et pointe les arrivées. La note du cours et les fiches des clients restent aux enseignants.</li>
+<li>Une date peut avoir ses propres personnes et ses propres places : touchez le cours dans le <strong>Planning de la semaine</strong>, changez <strong>Enseignants et organisateurs</strong> ou <strong>Nombre de places</strong>, touchez <strong>Ajouter au brouillon</strong>, puis <strong>Publier</strong>. <strong>Reprendre les enseignants et organisateurs du planning</strong> et <strong>Reprendre les places du planning</strong> rendent à la date ce que dit l'emploi du temps.</li>
+<li>Pour fermer une date à la réservation, mettez son <strong>Nombre de places</strong> au nombre déjà réservé. Personne d'autre ne peut réserver, et qui le demande attend une place.</li>
+</ul>
+<p class="see-also"><strong>Voir aussi:</strong> <a href="#user.sessions.practitioners">Intervenants</a> · <a href="#user.sessions.roster">Liste d'appel</a></p>
 </div></article><article class="section no-media" id="user.sessions.products" data-roles="admin owner"><header><h3>Cartes et abonnements <a class="permalink" href="#user.sessions.products" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrateur·rice</span><span class="role role-owner">Propriétaire</span></div></header><div class="body"><p>Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de plusieurs séances, un essai, une séance unique ou un abonnement.</p>
 <h4 class="lbl lbl-steps">Étapes</h4>
 <ol>
@@ -5629,6 +5649,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li><strong>Par e-mail</strong> envoie la facture à l'e-mail de contact du client, et <strong>Renvoyer</strong> l'envoie une fois de plus. Un e-mail accepté par le fournisseur ne prouve pas qu'il a été lu.</li>
+<li>Depuis le côté test, la facture vous parvient à vous, pas au client, et la page le dit avant l'envoi : voir <a href="#%C3%A0-quoi-sert-un-espace-de-test">À quoi sert un espace de test</a>.</li>
 <li>Suspendue, aucune relance ne part tant que vous ne la levez pas.</li>
 <li>Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, <strong>Passer le reste en perte</strong> dès qu'une partie a été payée. Une facture ne se modifie jamais.</li>
 <li>Un client qui dit avoir payé attend votre réponse : vérifiez votre banque, puis <strong>Confirmer le paiement</strong> ou <strong>Non reçu</strong>. Seule une personne qui peut en décider maintenant a ces boutons ; les autres lisent <strong>Attend une seconde validation</strong>.</li>
@@ -5829,7 +5850,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Avec le CSV comptable, les écarts ne partent qu'après que vous avez coché que vous les avez vus. Si les livres ont changé depuis la vérification, relancez-la. Son résultat est dans le dossier sous le nom <code>period-check.json</code>.</li>
 <li>Chaque format dit ce qu'il prétend être. « Pour que votre comptable l’importe et le vérifie — ce n’est pas une déclaration » n'est pas une déclaration fiscale.</li>
 <li>DesKilo ne tient pas de grand livre en partie double : les fichiers sont reconstruits à partir des factures et des paiements, et votre comptable les complète.</li>
-<li>Un fichier est bloqué tant que les problèmes de la source ne sont pas corrigés.</li>
+<li>Un fichier est bloqué tant que les problèmes de la source ne sont pas corrigés. Le message nomme ce qui manque, et son bouton ouvre la page où vous le saisissez. Sans bouton, le message dit pourquoi, par exemple que la page vous est fermée.</li>
 <li>Certains formats précisent que DesKilo n'est pas un logiciel certifié dans votre pays.</li>
 <li>Les documents de l'archive de l'exercice sont imprimés avec votre propre modèle de facture. Si le modèle ne peut pas être lu, aucune archive n'est enregistrée, et <strong>Réessayer</strong> recommence.</li>
 </ul>
@@ -6015,6 +6036,9 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>L'interrupteur <strong>Type d’espace</strong> dans <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings">Réglages</a> (sous <strong>Gouvernance</strong>) indique de quel type est un espace. Seuls les propriétaires le voient.</li>
 <li>Déclarer un espace en production demande <strong>Déclarer cet espace en production ?</strong> — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.</li>
 <li>Ne déclarez la production que lorsque les factures qui quittent l'espace sont vraiment dues.</li>
+<li><strong>Décider comme deuxième personne (côté test)</strong> : sur un côté test qui n'a jamais été réel, son propriétaire prend les décisions qui attendent une deuxième personne : une demande, une facture de fournisseur, un paiement, une créance, un avoir. La page nomme qui déciderait du côté réel, et l'historique indique que la décision a été prise seul du côté test. Un espace qui a été réel continue de demander à sa deuxième personne, même après son passage en test.</li>
+<li>Une facture, une relance ou une commande que vous envoyez par e-mail depuis le côté test vous parvient à vous, jamais au client ni au fournisseur. Son objet commence par [Test], et la page le dit avant l'envoi. Une notification du côté test dit dès le début qu'il s'agit d'un test.</li>
+<li>Sous l'interrupteur <strong>Type d’espace</strong>, le côté test d'une paire dit ce qu'il contient. <strong>Afficher ici des noms inventés</strong> remplace à l'écran les noms, les adresses et les photos par des inventés, de ce côté seulement ; rien de ce qui est enregistré ne change.</li>
 <li>Quand vous invitez quelqu'un, vous pouvez choisir s'il accède aussi à l'espace de production : <strong>Espace de test</strong> ou <strong>Espace de production</strong>. Dans les deux cas, il rejoint l'espace de test.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#un-espace-a-deux-c%C3%B4t%C3%A9s">Un espace a deux côtés</a></p>

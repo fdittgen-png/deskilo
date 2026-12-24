@@ -11,6 +11,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../../../core/i18n/rate_format.dart';
 import 'address_window.dart';
+import 'credit_transfer_code_pdf.dart';
 import 'invoice_pdf.dart';
 import 'invoice_pdf_body.dart';
 import 'invoice_pdf_style.dart';
@@ -336,6 +337,7 @@ class InvoiceSheet {
 
   List<pw.Widget> _body(pw.Context context) {
     final report = this.report;
+    final code = primary ? request.paymentCode : null;
     return [
       ..._identification(),
       ..._voidedBanner(),
@@ -347,9 +349,9 @@ class InvoiceSheet {
               pw.SizedBox(height: 16),
               _sections.positions(),
               pw.SizedBox(height: 10),
-              _sections.totals(),
+              if (code == null) _sections.totals() else besidePaymentCode([_sections.totals()], code),
             ]
-          : reportBlockWidgets(report.body, images: reportImages)),
+          : bodyWithPaymentCode(report.body, code, images: reportImages)),
       ..._sections.annex(),
       pw.SizedBox(height: 24),
       ..._signature(),

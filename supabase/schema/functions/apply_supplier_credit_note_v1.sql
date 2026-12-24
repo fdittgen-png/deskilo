@@ -87,7 +87,7 @@ begin
   values (o.workspace_id, o.id, 'credit', v_amount, d.id, p_request_id, v_me)
   returning id into v_alloc;
   update public.purchase_obligations set revision = revision + 1 where id = o.id;
-  if v_rule = 'sole' then
+  if v_rule in ('sole', 'test_side') then
     perform public.record_sole_decision(p_workspace_id, v_me, 'credit_applied', v_amount, d.currency, d.id);
   end if;
 

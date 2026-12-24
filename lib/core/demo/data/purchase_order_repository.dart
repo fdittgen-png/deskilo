@@ -44,6 +44,9 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   /// unset (the money-less tests), an order shows its own reference.
   String Function(String journal)? drawNumber;
 
+  /// Where a mail to a supplier's address goes now: from the test side to the signed-in person. Unset: to the supplier.
+  String Function(String address)? mailGoesTo;
+
   /// The space's suppliers and catalogue, read at each call.
   final List<Supplier> Function() suppliers;
   final List<ServiceItem> Function() services;
@@ -394,7 +397,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
       id: attemptId,
       orderId: o.id,
       state: PurchaseOrderSendState.accepted,
-      recipient: o.recipientEmail.trim(),
+      recipient: mailGoesTo?.call(o.recipientEmail.trim()) ?? o.recipientEmail.trim(),
       providerId: 'demo-$attemptId',
       createdAt: now(),
     );

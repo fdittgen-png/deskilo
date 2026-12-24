@@ -10530,11 +10530,30 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune prestation ne peut encore être réservée.';
 
   @override
+  String closedPageFunctionOff(String function) {
+    return 'La fonction « $function » est désactivée.';
+  }
+
+  @override
+  String closedPageFunctionOffAskOwner(String function) {
+    return 'La fonction « $function » est désactivée. Demandez au propriétaire.';
+  }
+
+  @override
+  String closedPageFunctionOffIn(String function, String business) {
+    return 'La fonction « $function » est désactivée dans $business.';
+  }
+
+  @override
+  String closedPageFunctionOffInAskOwner(String function, String business) {
+    return 'La fonction « $function » est désactivée dans $business. Demandez au propriétaire.';
+  }
+
+  @override
   String get closedPageNotOpen => 'Cette page ne vous est pas ouverte.';
 
   @override
-  String get closedPageSwitchedOff =>
-      'Cette fonction est désactivée dans cette entreprise.';
+  String get closedPageSwitchOn => 'Activer';
 
   @override
   String closureDayImportedFrom(
@@ -12787,8 +12806,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get datevProfileNone => 'Saisir les numéros';
 
   @override
-  String get datevProfileNotKept =>
-      'Les numéros ont servi à cet export mais n’ont pas été conservés.';
+  String datevProfileNotKept(String why) {
+    return 'Les numéros ont servi à cet export mais n’ont pas été conservés. $why';
+  }
 
   @override
   String get datevVoucherLinks =>
@@ -12950,6 +12970,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get demoEntryFailed =>
       'La démo n\'a pas pu s\'ouvrir. Votre espace n\'a pas changé.';
+
+  @override
+  String get demoEntryNoStorage =>
+      'La démo n\'a pas pu s\'ouvrir : ce navigateur n\'autorise pas la page à retenir que la démo est ouverte. Autorisez les données de site pour cette page, puis réessayez. Votre espace n\'a pas changé.';
 
   @override
   String get demoEntryPreparing => 'Ouverture de la démo…';
@@ -17702,6 +17726,31 @@ class AppLocalizationsFr extends AppLocalizations {
   String exportDenmarkRegisteredSystem(String systems) {
     return 'Danemark : la loi impose un système de comptabilité numérique enregistré, et DesKilo n’en est pas un. Transmettez vos factures à un système enregistré ($systems) ou remettez à votre comptable l’export standard SAF-T DK qu’il produit. Aucun fichier ici ne remplit cette obligation à lui seul.';
   }
+
+  @override
+  String get exportFixAgain => 'Saisir à nouveau les informations';
+
+  @override
+  String exportFixClosed(String why) {
+    return '$why La page où cela se saisit vous est fermée : sa fonction est désactivée, ou elle demande un droit que vous n\'avez pas.';
+  }
+
+  @override
+  String get exportFixCustomers => 'Ouvrir les clients facturés';
+
+  @override
+  String exportFixNone(String why, String url, String email) {
+    return '$why Aucune saisie dans l\'application n\'y change rien. Signalez-le sur $url ou écrivez à $email.';
+  }
+
+  @override
+  String get exportFixPaymentMethods => 'Ouvrir les instructions de paiement';
+
+  @override
+  String get exportFixPurchases => 'Ouvrir les achats';
+
+  @override
+  String get exportFixSuppliers => 'Ouvrir les fournisseurs';
 
   @override
   String exportImportedVia(String products, int count, String format) {
@@ -35062,6 +35111,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get payBackWayCredit => 'Garder en crédit pour la prochaine facture';
 
   @override
+  String get payCodeCopied => 'Coordonnées de paiement copiées';
+
+  @override
+  String get payCodeCopy => 'Copier les coordonnées de paiement';
+
+  @override
+  String payCodeDetails(
+    String name,
+    String account,
+    String amount,
+    String number,
+  ) {
+    return 'Bénéficiaire : $name\nCompte : $account\nMontant : $amount\nRéférence : $number';
+  }
+
+  @override
+  String get payCodeScan => 'À scanner avec l’app de votre banque';
+
+  @override
+  String get payCodeShow => 'Afficher le code pour l’app de votre banque';
+
+  @override
   String get payConfigConfigured => 'Configuré';
 
   @override
@@ -46306,6 +46377,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionClientSearchHint => 'Saisissez au moins deux lettres.';
 
   @override
+  String get sessionDatePlacesAsTimetable => 'Reprendre les places du planning';
+
+  @override
+  String sessionDatePlacesBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places sont réservées.',
+      one: '$count place est réservée.',
+      zero: 'Aucune place n’est encore réservée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionDatePlacesFull =>
+      'Toutes les places sont réservées : personne d’autre ne peut réserver, et ceux qui le demandent attendent une place.';
+
+  @override
   String get sessionEngagementAdd => 'Ajouter un engagement';
 
   @override
@@ -46986,6 +47076,72 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionJoinModeSession => 'Manière de participer à cette séance';
 
   @override
+  String sessionLeadersAsOrganiser(String name) {
+    return '$name comme organisateur';
+  }
+
+  @override
+  String get sessionLeadersAsTimetable =>
+      'Reprendre les enseignants et organisateurs du planning';
+
+  @override
+  String sessionLeadersLast(String before, String last) {
+    return '$before et $last';
+  }
+
+  @override
+  String sessionLeadersLastBeforeI(String before, String last) {
+    return '$before et $last';
+  }
+
+  @override
+  String get sessionLeadersLead => 'Mène le cours';
+
+  @override
+  String sessionLeadersMoveDown(String name) {
+    return 'Descendre $name';
+  }
+
+  @override
+  String sessionLeadersMoveUp(String name) {
+    return 'Monter $name';
+  }
+
+  @override
+  String sessionLeadersNameOrganiser(String name) {
+    return '$name, organisateur';
+  }
+
+  @override
+  String sessionLeadersNameTeacher(String name) {
+    return '$name, enseignant';
+  }
+
+  @override
+  String sessionLeadersNext(String before, String next) {
+    return '$before, $next';
+  }
+
+  @override
+  String get sessionLeadersOrganiser => 'Organisateur';
+
+  @override
+  String sessionLeadersTakeOut(String name) {
+    return 'Retirer $name';
+  }
+
+  @override
+  String get sessionLeadersTeacher => 'Enseignant';
+
+  @override
+  String get sessionLeadersTitle => 'Enseignants et organisateurs';
+
+  @override
+  String sessionLeadersWith(String names) {
+    return 'avec $names';
+  }
+
+  @override
   String get sessionMyRoomsGone =>
       'Cette réservation n’est plus là : elle a été annulée ou déplacée à une autre semaine.';
 
@@ -47136,6 +47292,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String sessionPlannerChangeLeaders(String service, String date) {
+    return '$service du $date : d’autres enseignants ou organisateurs';
+  }
+
+  @override
   String sessionPlannerChangeMoved(
     String service,
     String date,
@@ -47148,6 +47309,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String sessionPlannerChangeNew(String service, String day, String time) {
     return 'Nouveau : $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangePlaces(String service, String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '$count place',
+    );
+    return '$service le $date : $_temp0';
   }
 
   @override
@@ -59539,6 +59711,70 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String testSideAction(String action) {
+    return '$action comme deuxième personne (côté test)';
+  }
+
+  @override
+  String get testSideDecide => 'Décider comme deuxième personne (côté test)';
+
+  @override
+  String get testSideDecidedAlone => 'décidé seul côté test';
+
+  @override
+  String testSideEventSoleDecision(String actor, String what, String amount) {
+    return '$actor a décidé seul côté test : $what · $amount';
+  }
+
+  @override
+  String testSideEventSoleDecisionPlain(String actor, String what) {
+    return '$actor a décidé seul côté test : $what';
+  }
+
+  @override
+  String get testSideHistoryTitle => 'Décidé seul';
+
+  @override
+  String get testSideHoldsNobodyElse =>
+      'Aucun client, aucun fournisseur et personne sans compte';
+
+  @override
+  String get testSideHoldsPeople =>
+      'Les mêmes personnes ayant un compte, sous leur vrai nom';
+
+  @override
+  String get testSideHoldsSetup =>
+      'Les réglages du jour où ce côté a été créé, avec les coordonnées de paiement imprimées sur les factures';
+
+  @override
+  String get testSideHoldsTitle => 'Ce que contient le côté test';
+
+  @override
+  String get testSideInventedNames => 'Afficher ici des noms inventés';
+
+  @override
+  String get testSideInventedNamesFailed =>
+      'Les noms n’ont pas pu être changés. Réessayez.';
+
+  @override
+  String get testSideInventedNamesHint =>
+      'Mode tournage du côté test : les noms, adresses et photos à l’écran sont inventés. Rien de ce qui est enregistré ne change.';
+
+  @override
+  String testSideLiveDecides(String who) {
+    return 'Côté réel, une autre personne décide : $who';
+  }
+
+  @override
+  String testSideMailToYou(String name) {
+    return 'Côté test : cet envoi vous est adressé, pas à $name.';
+  }
+
+  @override
+  String get testSideMailsToYou =>
+      'Côté test : ces e-mails vous sont adressés, pas aux clients.';
+
+  @override
   String get themeDark => 'Sombre';
 
   @override
@@ -64586,6 +64822,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get withdrawalsTitle => 'Avis de rétractation';
+
+  @override
+  String get withoutAccountInvite => 'Les inviter';
+
+  @override
+  String withoutAccountLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count personnes n’ont pas de compte et ne reçoivent aucun message ici.',
+      one: '$count personne n’a pas de compte et ne reçoit aucun message ici.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withoutAccountMail => 'Écrire un e-mail';
+
+  @override
+  String get withoutAccountNoAddress =>
+      'Aucune de ces personnes n’a d’adresse e-mail enregistrée.';
 
   @override
   String get wizardBack => 'Retour';

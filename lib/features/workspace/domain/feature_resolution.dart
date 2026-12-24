@@ -148,6 +148,16 @@ Map<WorkspaceFeature, bool> featureFlagsToggleDelta({
         for (final required in requirementChain(feature)) required: true,
     };
 
+/// The switch that keeps [feature] off among the stored [raw]: [feature]
+/// itself, or, when it is stored on, the nearest function it needs that is
+/// switched off.
+WorkspaceFeature switchKeepingOff(
+  Set<WorkspaceFeature> raw,
+  WorkspaceFeature feature,
+) => raw.contains(feature)
+    ? alsoEnabledWith(raw: raw, feature: feature).firstOrNull ?? feature
+    : feature;
+
 /// The features [featureFlagsToggleDelta] would switch on ALONGSIDE
 /// [feature] — empty when its chain is already on. The UI names them, so
 /// enabling one thing never silently changes another.

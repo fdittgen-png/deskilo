@@ -270,6 +270,7 @@ class _AdaptiveMessengerState extends ConsumerState<AdaptiveMessenger>
           title: entry.title,
           subtitle: contextSubtitle(context.l10n, entry, servers),
           source: entry.source,
+          workspaceId: entry.isRemote ? null : entry.workspaceId,
           peer: peer,
           onBack: onBack,
           onClose: _close,

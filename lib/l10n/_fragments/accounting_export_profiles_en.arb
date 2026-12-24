@@ -103,8 +103,13 @@
   "@datevKeepProfileHint": {
     "description": "#4532 accounting export profiles: datevKeepProfileHint"
   },
-  "datevProfileNotKept": "The numbers were used for this export but not kept.",
+  "datevProfileNotKept": "The numbers were used for this export but not kept. {why}",
   "@datevProfileNotKept": {
-    "description": "#4532 accounting export profiles: datevProfileNotKept"
+    "description": "After a DATEV export: the numbers the person asked to keep were not kept, and why.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -13667,13 +13667,55 @@
   "@clientServicesNone": {
     "description": "booking for a client: the business offers no class and no appointment"
   },
+  "closedPageFunctionOff": "{function} is switched off.",
+  "@closedPageFunctionOff": {
+    "description": "the same notice while the name of the business is not known yet",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "closedPageFunctionOffAskOwner": "{function} is switched off. Ask the owner.",
+  "@closedPageFunctionOffAskOwner": {
+    "description": "the same notice while the name of the business is not known yet",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "closedPageFunctionOffIn": "{function} is switched off in {business}.",
+  "@closedPageFunctionOffIn": {
+    "description": "the notice on a person's start page after they asked for a page whose function the business switched off",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "closedPageFunctionOffInAskOwner": "{function} is switched off in {business}. Ask the owner.",
+  "@closedPageFunctionOffInAskOwner": {
+    "description": "the notice of a switched-off function for a person who may not switch it on",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "closedPageNotOpen": "This page isn't open to you.",
   "@closedPageNotOpen": {
     "description": "#4866 the notice on a person's start page after they asked for a page their role does not open"
   },
-  "closedPageSwitchedOff": "This function is switched off in this business.",
-  "@closedPageSwitchedOff": {
-    "description": "#4866 the notice on a person's start page after they asked for a page whose function the business switched off"
+  "closedPageSwitchOn": "Switch it on",
+  "@closedPageSwitchOn": {
+    "description": "the button of that notice for a person who may switch it on: it opens the Features page on that function"
   },
   "closureDayImportedFrom": "Imported from {source} ({year}, {region}), last confirmed {date}",
   "@closureDayImportedFrom": {
@@ -16841,9 +16883,14 @@
   "@datevProfileNone": {
     "description": "#4532 accounting export profiles: datevProfileNone"
   },
-  "datevProfileNotKept": "The numbers were used for this export but not kept.",
+  "datevProfileNotKept": "The numbers were used for this export but not kept. {why}",
   "@datevProfileNotKept": {
-    "description": "#4532 accounting export profiles: datevProfileNotKept"
+    "description": "After a DATEV export: the numbers the person asked to keep were not kept, and why.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
   },
   "datevVoucherLinks": "Include the invoice PDFs and link them from each row (Beleglink)",
   "@datevVoucherLinks": {
@@ -17067,6 +17114,10 @@
   "demoEntryFailed": "The demo could not be opened. Your workspace is unchanged.",
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
+  },
+  "demoEntryNoStorage": "The demo could not be opened: this browser does not let the page keep a note that the demo is open. Allow site data for this page, then try again. Your workspace is unchanged.",
+  "@demoEntryNoStorage": {
+    "description": "The demo did not start because the browser refuses the page its tab storage, without which a reload would show the live app behind the demo. Says what the person can change."
   },
   "demoEntryPreparing": "Opening the demo…",
   "@demoEntryPreparing": {
@@ -23418,6 +23469,50 @@
         "type": "String"
       }
     }
+  },
+  "exportFixAgain": "Enter the details again",
+  "@exportFixAgain": {
+    "description": "Button of a refused accounting export: asks the questions of the export again."
+  },
+  "exportFixClosed": "{why} The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.",
+  "@exportFixClosed": {
+    "description": "Follows the reason of a refused accounting export when the page that would put it right does not open for the reader, so that no button is shown.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFixCustomers": "Open the billing customers",
+  "@exportFixCustomers": {
+    "description": "Button of a refused accounting export: opens the billing customers."
+  },
+  "exportFixNone": "{why} Nothing you enter in the app changes this. Report it at {url} or write to {email}.",
+  "@exportFixNone": {
+    "description": "Follows the reason of a refused accounting export that only the makers of the app can put right, so that no button is shown.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFixPaymentMethods": "Open the payment instructions",
+  "@exportFixPaymentMethods": {
+    "description": "Button of a refused accounting export: opens the payment instructions, where the bank account is entered."
+  },
+  "exportFixPurchases": "Open the purchases",
+  "@exportFixPurchases": {
+    "description": "Button of a refused accounting export: opens the purchases, where an exchange rate is recorded."
+  },
+  "exportFixSuppliers": "Open the suppliers",
+  "@exportFixSuppliers": {
+    "description": "Button of a refused accounting export: opens the list of suppliers."
   },
   "exportImportedVia": "{products} {count, plural, one{imports} other{import}} this file: choose “{format}” below.",
   "@exportImportedVia": {
@@ -45961,6 +46056,40 @@
   "@payBackWayCredit": {
     "description": "A way of paying back: no money goes out, the amount can pay the customer's next invoice"
   },
+  "payCodeCopied": "Payment details copied",
+  "@payCodeCopied": {
+    "description": "Notice after the payment details were copied."
+  },
+  "payCodeCopy": "Copy payment details",
+  "@payCodeCopy": {
+    "description": "Button on an open invoice in Me: copies who to pay, the account, the amount and the invoice number."
+  },
+  "payCodeDetails": "Pay to: {name}\nAccount: {account}\nAmount: {amount}\nReference: {number}",
+  "@payCodeDetails": {
+    "description": "The copied payment details, one per line. The amount arrives formatted; number is the invoice number.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "payCodeScan": "Scan with your bank app",
+  "@payCodeScan": {
+    "description": "Under the payment code of an invoice, on paper and in the app: what the customer does with it."
+  },
+  "payCodeShow": "Show the code for your bank app",
+  "@payCodeShow": {
+    "description": "On a narrow screen: unfolds the payment code of an open invoice."
+  },
   "payConfigConfigured": "Configured",
   "@payConfigConfigured": {
     "description": "Chip: provider is configured"
@@ -60154,6 +60283,23 @@
   "@sessionClientSearchHint": {
     "description": "#3635 #4356 the client picker: helper under the search field"
   },
+  "sessionDatePlacesAsTimetable": "Use the places of the timetable",
+  "@sessionDatePlacesAsTimetable": {
+    "description": "Button in the form of one date: it has the number of places the timetable names again."
+  },
+  "sessionDatePlacesBooked": "{count, plural, =0{No place is booked yet.} one{1 place is booked.} other{{count} places are booked.}}",
+  "@sessionDatePlacesBooked": {
+    "description": "Under the number of places of one date: how many are booked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionDatePlacesFull": "Every place is booked: nobody else can book, and whoever asks waits for a place.",
+  "@sessionDatePlacesFull": {
+    "description": "In the form of one date, when its places are exactly those booked."
+  },
   "sessionEngagementAdd": "Add an engagement",
   "@sessionEngagementAdd": {
     "description": "#4352 practitioner engagements: the button that adds an engagement"
@@ -61074,6 +61220,125 @@
   "@sessionJoinModeSession": {
     "description": "label of a session's own way to join"
   },
+  "sessionLeadersAsOrganiser": "{name} as organiser",
+  "@sessionLeadersAsOrganiser": {
+    "description": "Choice to add somebody who does not give this class: they join as an organiser.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersAsTimetable": "Use the teachers and organisers of the timetable",
+  "@sessionLeadersAsTimetable": {
+    "description": "Button in the form of one date: it is led again by the people the timetable names."
+  },
+  "sessionLeadersLast": "{before} and {last}",
+  "@sessionLeadersLast": {
+    "description": "the end of a list of names: the names before and the last one",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersLastBeforeI": "{before} and {last}",
+  "@sessionLeadersLastBeforeI": {
+    "description": "as sessionLeadersLast, before a name that begins with the sound of i (Inès): Spanish says \"e\" and not \"y\"; the other languages say the same",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersLead": "Leads the class",
+  "@sessionLeadersLead": {
+    "description": "Under the first name of the list: this teacher leads the class."
+  },
+  "sessionLeadersMoveDown": "Move {name} down",
+  "@sessionLeadersMoveDown": {
+    "description": "Button: this person one place further down in the list of who leads the class.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersMoveUp": "Move {name} up",
+  "@sessionLeadersMoveUp": {
+    "description": "Button: this person one place further up in the list of who leads the class.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersNameOrganiser": "{name}, organiser",
+  "@sessionLeadersNameOrganiser": {
+    "description": "one of several people who lead a class, with their role: an organiser",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersNameTeacher": "{name}, teacher",
+  "@sessionLeadersNameTeacher": {
+    "description": "one of several people who lead a class, with their role: a teacher",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersNext": "{before}, {next}",
+  "@sessionLeadersNext": {
+    "description": "a list of names that goes on: the names before and the next one, with another still to come",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersOrganiser": "Organiser",
+  "@sessionLeadersOrganiser": {
+    "description": "The role of somebody who helps to run a class without teaching it."
+  },
+  "sessionLeadersTakeOut": "Take {name} out",
+  "@sessionLeadersTakeOut": {
+    "description": "Button: this person no longer leads the class.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersTeacher": "Teacher",
+  "@sessionLeadersTeacher": {
+    "description": "The role of somebody who teaches a class."
+  },
+  "sessionLeadersTitle": "Teachers and organisers",
+  "@sessionLeadersTitle": {
+    "description": "Title of the list of people who lead a class, in the timetable's form and in the form of one date."
+  },
+  "sessionLeadersWith": "with {names}",
+  "@sessionLeadersWith": {
+    "description": "who a class is with, on its card; names is one name or a list already joined",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "sessionMyRoomsGone": "This reservation is no longer there: it was cancelled or moved to another week.",
   "@sessionMyRoomsGone": {
     "description": "the reservation a notice leads to is not there any more"
@@ -61285,6 +61550,18 @@
       }
     }
   },
+  "sessionPlannerChangeLeaders": "{service} of {date}: other teachers or organisers",
+  "@sessionPlannerChangeLeaders": {
+    "description": "A planned change in the planner's draft: one date of a class is led by other people.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "sessionPlannerChangeMoved": "{service} of {date}: to {day} {time}",
   "@sessionPlannerChangeMoved": {
     "description": "#3636 the week planner at the desk: its draft and its publication",
@@ -61315,6 +61592,21 @@
       },
       "time": {
         "type": "String"
+      }
+    }
+  },
+  "sessionPlannerChangePlaces": "{service} on {date}: {count, plural, one{one place} other{{count} places}}",
+  "@sessionPlannerChangePlaces": {
+    "description": "a planned change of the places of one date",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -76790,6 +77082,104 @@
       }
     }
   },
+  "testSideAction": "{action} as the second person (test side)",
+  "@testSideAction": {
+    "description": "A decision on one's own on the test side; action is the button's word (Approve, Release)",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideDecide": "Decide as the second person (test side)",
+  "@testSideDecide": {
+    "description": "Button: the owner decides their own request on the test side"
+  },
+  "testSideDecidedAlone": "decided alone on the test side",
+  "@testSideDecidedAlone": {
+    "description": "Mark beside a decision in the history of a document"
+  },
+  "testSideEventSoleDecision": "{actor} decided alone on the test side: {what} · {amount}",
+  "@testSideEventSoleDecision": {
+    "description": "Line of the event of a decision taken alone on the test side (amount arrives formatted)",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideEventSoleDecisionPlain": "{actor} decided alone on the test side: {what}",
+  "@testSideEventSoleDecisionPlain": {
+    "description": "The same line without an amount",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideHistoryTitle": "Decided alone",
+  "@testSideHistoryTitle": {
+    "description": "Heading of the decisions taken alone on a document of the test side"
+  },
+  "testSideHoldsNobodyElse": "No customers, no suppliers and nobody without an account",
+  "@testSideHoldsNobodyElse": {
+    "description": "Third line"
+  },
+  "testSideHoldsPeople": "The same people with an account, under their real names",
+  "@testSideHoldsPeople": {
+    "description": "Second line"
+  },
+  "testSideHoldsSetup": "The setup as it was on the day this side was made, with the payment details printed on invoices",
+  "@testSideHoldsSetup": {
+    "description": "First line"
+  },
+  "testSideHoldsTitle": "What the test side holds",
+  "@testSideHoldsTitle": {
+    "description": "Heading of what the test side of a business holds"
+  },
+  "testSideInventedNames": "Show invented names here",
+  "@testSideInventedNames": {
+    "description": "Switch: filming mode of the test side"
+  },
+  "testSideInventedNamesFailed": "The names could not be switched. Try again.",
+  "@testSideInventedNamesFailed": {
+    "description": "Shown when switching the invented names of the test side failed; the switch goes back."
+  },
+  "testSideInventedNamesHint": "Filming mode of the test side: names, addresses and photos on the screen are invented. Nothing stored changes.",
+  "@testSideInventedNamesHint": {
+    "description": "Below that switch"
+  },
+  "testSideLiveDecides": "On the live side another person decides: {who}",
+  "@testSideLiveDecides": {
+    "description": "Who would take the decision on the live side; who is one or more names",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideMailToYou": "Test side: this goes to you, not to {name}.",
+  "@testSideMailToYou": {
+    "description": "One mail from the test side; name is the customer or supplier",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideMailsToYou": "Test side: these e-mails go to you, not to the customers.",
+  "@testSideMailsToYou": {
+    "description": "Several mails from the test side in one press"
+  },
   "themeDark": "Dark",
   "@themeDark": {
     "description": "Theme option forcing the dark appearance"
@@ -83360,6 +83750,27 @@
   "withdrawalsTitle": "Withdrawal notices",
   "@withdrawalsTitle": {
     "description": "Withdrawing from a pass bought online: withdrawalsTitle"
+  },
+  "withoutAccountInvite": "Invite them",
+  "@withoutAccountInvite": {
+    "description": "Button: opens the list of these people"
+  },
+  "withoutAccountLine": "{count, plural, one{1 person has no account and gets no messages here.} other{{count} people have no account and get no messages here.}}",
+  "@withoutAccountLine": {
+    "description": "People of a business who have no account",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withoutAccountMail": "Write an e-mail",
+  "@withoutAccountMail": {
+    "description": "Button: opens the person's own mail program with the addresses as blind copies"
+  },
+  "withoutAccountNoAddress": "None of these people has an e-mail address on file.",
+  "@withoutAccountNoAddress": {
+    "description": "Shown instead of an e-mail when none of these people has an address"
   },
   "wizardBack": "Back",
   "@wizardBack": {

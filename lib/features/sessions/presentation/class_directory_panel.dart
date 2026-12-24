@@ -38,8 +38,10 @@ import '../providers/session_booking_providers.dart';
 import 'bought_passes_card.dart';
 import 'class_booked_dialog.dart';
 import 'class_buy_dialog.dart';
+import 'class_card_facts.dart';
 import 'class_day_chips.dart';
 import 'class_filter_rows.dart';
+import 'session_leader_words.dart';
 
 class ClassDirectoryButton extends StatelessWidget {
   const ClassDirectoryButton({this.workspace, this.onClosed, super.key});
@@ -298,11 +300,11 @@ class _DirectoryState extends ConsumerState<_Directory> {
     final l = context.l10n;
     final ws = widget.workspace;
     final rows = data.items.take(page).toList();
-    // #3634 -- the service, the teacher (only one named) and the level narrow the classes of the page
+    // #3634 -- the service, the teachers (only those named) and the level narrow the classes of the page
     String serviceKey(ClassListing r) => r.serviceId ?? r.service;
     final choices = (
       services: classFilterChoices(rows, (r) => (key: serviceKey(r), label: r.service)),
-      practitioners: classFilterChoices(rows, (r) => (key: r.practitioner ?? '', label: r.teacher ?? '')),
+      practitioners: classFilterChoicesOfEach(rows, (r) => [for (final t in r.teachers) (key: t.id, label: t.name)]),
       levels: classFilterChoices(rows, (r) => (key: r.level ?? '', label: r.level ?? '')),
     );
     // the day a class is listed under is the day its card shows
@@ -311,7 +313,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
     // a day chosen on another page, or whose classes are gone, narrows nothing
     final chosenDay = days.contains(day) ? day : null;
     final shown = rows
-        .where((r) => filter.keeps(service: serviceKey(r), practitioner: r.practitioner, level: r.level))
+        .where((r) => filter.keeps(service: serviceKey(r), practitioners: r.teachers.map((t) => t.id), level: r.level))
         .where((r) => chosenDay == null || dayOf(r) == chosenDay)
         .toList();
     return ListView(
@@ -354,18 +356,12 @@ class _DirectoryState extends ConsumerState<_Directory> {
   }
 
   Widget item(ClassListing row) {
-    final l = context.l10n;
-    final format = this.format;
     return Card(
       key: ValueKey('published-class-${row.id}'),
       child: Padding(
         padding: AppSpacing.smAll,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(row.service, style: Theme.of(context).textTheme.titleMedium),
-          Text([row.name, row.teacher].whereType<String>().join(' · ')),
-          Text('${format.datesAndTime(DateShape.weekdayDate, row.start)} – ${format.time(row.end)}'),
-          Text('${l.sessionBookingPlacesLeft(row.left)} · ${l.sessionRoomCapacity} ${row.capacity}'),
-          if (row.price > 0) Text('${format.money(row.price, currency: row.currency)} · ${l.classRequiresPass}'),
+          ClassCardFacts(row: row, format: format),
           if (widget.workspace != null) audience(row) else ...booking(row),
         ]),
       ),
@@ -399,7 +395,8 @@ class _DirectoryState extends ConsumerState<_Directory> {
   List<Widget> booking(ClassListing row) {
     final l = context.l10n;
     // #4951 -- the short word on each act, the class it acts on (what, when, where, who gives it) for a screen reader
-    final spoken = [row.service, classBookedWords(context, format, row).when, ?row.name, ?row.teacher].join(', ');
+    final spoken = [row.service, classBookedWords(context, format, row).when, ?row.name, ?leadersSentence(l, row.leaderNames)]
+        .join(', ');
     Text named(String word) => Text(word, semanticsLabel: l.sessionActOn(word, spoken));
     return switch (row.state) {
       SessionBookingState.booked => [

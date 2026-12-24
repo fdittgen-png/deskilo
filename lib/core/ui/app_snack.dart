@@ -1,11 +1,27 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../motion/motion.dart';
 import '../theme/app_spacing.dart';
 import '../theme/status_colors.dart';
+import '../trace/refusal_action.dart';
+import 'adaptive/window_class.dart';
 import 'app_durations.dart';
 import 'kit/bottom_action_bar.dart' show BottomActionBarInset;
+
+/// The colours of a notice, the marks before and after its message, and its
+/// width where it does not take the window's; without one, a notice has the
+/// theme's default look.
+typedef _Look = ({
+  Color background,
+  Color foreground,
+  Widget? leading,
+  Widget? trailing,
+  double? width,
+});
 
 /// Semantic snackbars (#209): every `showSnackBar` call site goes through
 /// one of the three variants so outcome severity is visible at a glance.
@@ -20,13 +36,34 @@ import 'kit/bottom_action_bar.dart' show BottomActionBarInset;
 /// a plain [Text] — tests keep asserting on the exact text. State is never
 /// conveyed by color alone (spec §11): the message itself carries the
 /// outcome; color only reinforces it.
+///
+/// A notice closes by itself, with one exception: a refusal that carries its
+/// way out (`wayOut`) waits until the person follows it, closes it, or the
+/// next notice takes its place.
 abstract final class AppSnack {
-  /// A failure or refusal.
+  /// The notice of each messenger that waits for the person, so that the next
+  /// one replaces it instead of queuing behind it for ever.
+  static final _waiting = Expando<Object>();
+
+  /// The width of a notice that is one line of a short sentence, on a wide
+  /// window; null where it takes the window's. Above a page's action bar a
+  /// notice has a margin, and it takes a margin or a width, never both.
+  static double? _narrowOn(BuildContext context) =>
+      BottomActionBarInset.height.value <= 0 && WindowClass.of(context).atLeast(WindowClass.medium) ? 400 : null;
+
+  /// The page behind [context], for a notice raised after a wait: the row, the
+  /// menu or the sheet that asked may be gone when the answer comes, the page
+  /// is not. Take it before the wait and ask it for `mounted` after.
+  static BuildContext pageOf(BuildContext context) =>
+      Navigator.maybeOf(context, rootNavigator: true)?.context ?? context;
+
+  /// A failure or refusal; [wayOut] is what the person can do about it.
   static void error(
     BuildContext context,
     String text, {
     bool replace = false,
     SnackBarAction? action,
+    RefusalAction? wayOut,
   }) {
     final scheme = Theme.of(context).colorScheme;
     _show(
@@ -36,9 +73,12 @@ abstract final class AppSnack {
         background: scheme.error,
         foreground: scheme.onError,
         leading: null,
+        trailing: null,
+        width: null,
       ),
       replace: replace,
       action: action,
+      wayOut: wayOut,
     );
   }
 
@@ -54,6 +94,9 @@ abstract final class AppSnack {
     /// #3613 — a second follow-up beside the message ("Show in folder"
     /// next to "Open"): a snackbar has one action slot.
     SnackBarAction? secondaryAction,
+    /// On a wide window no wider than a sentence needs, for a page that is
+    /// itself under a bar across the window (the Demo).
+    bool narrow = false,
   }) {
     final brightness = Theme.of(context).brightness;
     final foreground = AppStatusColors.onSuccessOf(brightness);
@@ -64,14 +107,16 @@ abstract final class AppSnack {
         background: AppStatusColors.successOf(brightness),
         foreground: foreground,
         leading: _ScaleInCheck(color: foreground),
+        trailing: secondaryAction,
+        width: narrow ? _narrowOn(context) : null,
       ),
-      trailing: secondaryAction,
       replace: replace,
       action: action,
     );
   }
 
-  /// A neutral notice — theme default (inverse surface) look.
+  /// A neutral notice — theme default (inverse surface) look; [wayOut] as in
+  /// [error], for a refusal that is no failure.
   static void info(
     BuildContext context,
     String text, {
@@ -79,55 +124,113 @@ abstract final class AppSnack {
     /// A follow-up the notice offers ("Download again" on a browser
     /// download the page could not confirm).
     SnackBarAction? action,
+    RefusalAction? wayOut,
   }) {
-    _show(context, text, replace: replace, action: action);
+    _show(context, text, replace: replace, action: action, wayOut: wayOut);
   }
 
   static void _show(
     BuildContext context,
     String text, {
-    /// The colours and the leading mark; null is the theme's default look.
-    ({Color background, Color foreground, Widget? leading})? look,
-    Widget? trailing,
+    _Look? look,
     required bool replace,
     SnackBarAction? action,
+    RefusalAction? wayOut,
   }) {
+    assert(action == null || wayOut == null, 'a notice has one button');
     final messenger = ScaffoldMessenger.of(context);
     // `replace` keeps the pre-#209 `clearSnackBars` pattern of rapid-fire
     // sites (seat taps, placement refusals): the newest message wins
-    // instead of queuing.
-    if (replace) messenger.clearSnackBars();
-    // The message stays a plain [Text] — tests assert on the exact text.
-    final message = Text(
-      text,
-      style: look == null ? null : TextStyle(color: look.foreground),
-    );
-    final leading = look?.leading;
+    // instead of queuing. A notice that waits for the person would hold the
+    // queue for ever, so it gives way to any other.
+    if (replace || _waiting[messenger] != null) messenger.clearSnackBars();
+    _waiting[messenger] = null;
     // #4849 -- a SnackBar with an action persists by default, and with
     // assistive technology on it never timed out: every notice closes by
-    // itself; with a screen reader it stays longer and shows a close.
+    // itself; with a screen reader it stays longer and shows a close. Only a
+    // refusal with its way out persists: there is something left to do.
     final assisted = action != null && MediaQuery.accessibleNavigationOf(context);
-    messenger.showSnackBar(
+    final waits = wayOut != null;
+    final button = waits ? _button(context, wayOut, look?.foreground) : action;
+    // On a phone the button of a waiting notice is part of what it says, under
+    // the sentence: the bar's own row below its content cannot wrap long words
+    // at a large text size.
+    final under = waits && !WindowClass.of(context).atLeast(WindowClass.medium);
+    final shown = messenger.showSnackBar(
       SnackBar(
-        persist: false,
+        persist: waits,
         duration: assisted ? AppDurations.assistedNotice : AppDurations.notice,
-        showCloseIcon: assisted,
+        showCloseIcon: assisted || waits,
+        closeIconColor: waits ? look?.foreground : null,
+        // beside the sentence, whatever the length of the words
+        actionOverflowThreshold: waits ? 1 : null,
         behavior: SnackBarBehavior.floating,
         // #4646 -- above a page's action bar, never over the buttons it reports on
         margin: switch (BottomActionBarInset.height.value) {
           final bar when bar > 0 => EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md + bar),
           _ => null,
         },
+        width: look?.width,
         backgroundColor: look?.background,
-        action: action,
-        content: leading == null && trailing == null
-            ? message
-            : Row(children: [
-                if (leading != null) ...[leading, const SizedBox(width: 12)],
-                Expanded(child: message),
-                ?trailing,
-              ]),
+        action: under ? null : button,
+        content: under ? _stacked(_content(text, look), button!) : _content(text, look),
       ),
+    );
+    if (waits) _hold(messenger, shown);
+  }
+
+  /// The message with what [look] puts before and after it. The message stays
+  /// a plain [Text] — tests assert on the exact text.
+  static Widget _content(String text, _Look? look) {
+    if (look == null) return Text(text);
+    final message = Text(text, style: TextStyle(color: look.foreground));
+    final (:leading, :trailing, background: _, foreground: _, width: _) = look;
+    if (leading == null && trailing == null) return message;
+    return Row(children: [
+      if (leading != null) ...[leading, const SizedBox(width: 12)],
+      Expanded(child: message),
+      ?trailing,
+    ]);
+  }
+
+  /// Notes that [shown] waits for the person, until it is closed.
+  static void _hold(
+    ScaffoldMessengerState messenger,
+    ScaffoldFeatureController<SnackBar, SnackBarClosedReason> shown,
+  ) {
+    _waiting[messenger] = shown;
+    unawaited(shown.closed.then((_) {
+      if (identical(_waiting[messenger], shown)) _waiting[messenger] = null;
+    }));
+  }
+
+  /// [message] with [button] under it, at the end of the line.
+  static Widget _stacked(Widget message, Widget button) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      message,
+      Align(alignment: AlignmentDirectional.centerEnd, child: button),
+    ],
+  );
+
+  /// The button of [wayOut]. The router is taken now: the notice may outlive
+  /// the sheet that raised it, whose context then leads nowhere.
+  static SnackBarAction _button(
+    BuildContext context,
+    RefusalAction wayOut,
+    Color? foreground,
+  ) {
+    final router = GoRouter.maybeOf(context);
+    return SnackBarAction(
+      key: const ValueKey('snack-way-out'),
+      label: wayOut.label,
+      textColor: foreground,
+      onPressed: () => switch (wayOut) {
+        RefusalAction(:final run?) => run(),
+        RefusalAction(:final route?) => router?.go(route),
+        _ => null,
+      },
     );
   }
 }

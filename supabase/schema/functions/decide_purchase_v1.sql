@@ -104,7 +104,7 @@ begin
            decision_reason = left(btrim(p_reason), 300)
      where id = d.id;
   end if;
-  if v_rule = 'sole' then
+  if v_rule in ('sole', 'test_side') then
     perform public.record_sole_decision(p_workspace_id, v_me, case when p_approve then 'bill_approved' else 'bill_rejected' end, v_gross, d.currency, d.id);
   end if;
   v_result := jsonb_build_object('purchase_id', d.id,

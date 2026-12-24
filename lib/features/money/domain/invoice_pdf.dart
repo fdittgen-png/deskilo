@@ -2,19 +2,18 @@
 import 'dart:typed_data';
 
 import 'package:deskilo_document_model/paper.dart';
-import 'package:deskilo_document_pdf/paper_format.dart';
-import 'package:deskilo_document_pdf/report_block_widgets.dart';
-import 'package:deskilo_document_pdf/report_flow_page.dart';
-import 'package:deskilo_document_pdf/report_watermark.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import 'address_window.dart';
+import 'banded_letter_pdf.dart';
 import 'invoice_balance.dart';
 import 'invoice_pdf_sheet.dart';
 import 'invoice_report.dart';
 import 'pinned_pdf.dart';
+
+export 'banded_letter_pdf.dart';
 
 
 
@@ -42,6 +41,7 @@ class InvoicePdfRequest {
     this.annexes = const [],
     this.addressWindow = AddressWindow.off,
     this.qrBillPage,
+    this.paymentCode,
     this.paper = Paper.a4,
   });
 
@@ -104,6 +104,10 @@ class InvoicePdfRequest {
   /// #2360 — the Swiss QR-bill, on a page of its own after the invoice
   /// (before any annex); null for every other document.
   final pw.Page? qrBillPage;
+
+  /// The code a bank app pays the invoice from, drawn on the invoice's own
+  /// sheet (never on an annex); null where the invoice has none.
+  final pw.Widget? paymentCode;
 
   /// #3852 — the paper the invoice's sheets are printed on. The payment
   /// part keeps its own A4 page whatever this is.
@@ -279,10 +283,7 @@ class InvoicePdfStrings {
   final String page;
 }
 
-/// A standalone banded LETTER (#472: the payment reminders) — the
-/// report bands on its paper (#3852) with the page footer, but NONE of the
-/// invoice's legal chrome: no signature (nothing was issued), no void
-/// watermark, no annex.
+/// [BandedLetter] without a payment code: every letter but the reminder.
 Future<Uint8List> buildBandedLetterPdf({
   required InvoiceReport report,
   required String pageLabel,
@@ -290,34 +291,16 @@ Future<Uint8List> buildBandedLetterPdf({
   required String documentTitle,
   required pw.Font baseFont,
   required pw.Font boldFont,
-  /// #917 — 'DEVELOPMENT' when the workspace is not a real one. Every
-  /// report the app prints goes through here or through the positioned
-  /// engine, and both carry it: a statement, an agreement, a VAT report
-  /// or a reminder from a rehearsal space must be as unmistakable as
-  /// the invoices are.
   String watermark = '',
-}) {
-  final doc = pw.Document(title: documentTitle, producer: _producer)
-    ..addPage(
-    reportFlowPage(
-      pageTheme: pw.PageTheme(
-        pageFormat: pdfPageFormatOf(report.paper),
-        theme: pw.ThemeData.withFont(base: baseFont, bold: boldFont),
-        margin: const pw.EdgeInsets.fromLTRB(48, 44, 48, 44),
-        buildForeground: reportWatermarkForeground(watermark),
-      ),
-      documentTitle: documentTitle,
-      pageLabel: pageLabel,
-      firstHeader: (context) => reportBlockWidgets(report.header, images: reportImages),
-      continuation: report.continuation.isEmpty ? null :
-          (context) => reportBlockWidgets(report.continuation, images: reportImages),
-      footer: (context) => reportBlockWidgets(report.footer, images: reportImages),
-      body: (context) => reportBlockWidgets(report.body, images: reportImages),
-      numberFirstPage: report.numberFirstPage,
-    ),
-  );
-  return doc.save();
-}
+}) => BandedLetter(
+  report: report,
+  pageLabel: pageLabel,
+  reportImages: reportImages,
+  documentTitle: documentTitle,
+  baseFont: baseFont,
+  boldFont: boldFont,
+  watermark: watermark,
+).toPdf();
 
 /// #831 — which stamp a document wears, by priority: a proforma says so
 /// first; a source regrouped into a settlement says WHERE it went; a

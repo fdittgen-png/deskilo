@@ -55,6 +55,7 @@ begin
   return jsonb_build_object('event_id', p_event.id, 'alone', v_alone, 'required', v_required,
       'able', cardinality(v_able), 'short', v_short,
       'can_withdraw', p_event.actor_member_id = p_me and public.request_withdrawable(p_event.type, p_event.payload))
+    || case when v_alone and public.is_test_side(p_event.workspace_id) then '{"test_side": true}'::jsonb else '{}'::jsonb end
     || case when v_away and p_names then '{"away": true}'::jsonb else '{}'::jsonb end
     || case when p_names then public.decision_people_json(v_waits)
             else jsonb_build_object('who', '[]'::jsonb, 'more', cardinality(v_waits)) end;

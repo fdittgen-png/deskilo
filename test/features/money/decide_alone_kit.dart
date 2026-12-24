@@ -52,9 +52,14 @@ class OwnBusiness implements PurchaseDecisionReads {
         limitUnits: await limit(),
         checkerUnits: 0,
         settingsOn: true,
+        testSide: testSide,
+        practises: testSide,
         now: DateTime.utc(2026, 11, 2, 9),
       );
   }
+
+  /// Whether the business is one that only ever was a test side, which Olga owns.
+  bool testSide = false;
 
   static const bill = PurchaseDetail(
     summary: PurchaseSummary(

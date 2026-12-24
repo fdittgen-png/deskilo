@@ -15578,17 +15578,41 @@ abstract class AppLocalizations {
   /// **'No service can be booked yet.'**
   String get clientServicesNone;
 
+  /// the same notice while the name of the business is not known yet
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off.'**
+  String closedPageFunctionOff(String function);
+
+  /// the same notice while the name of the business is not known yet
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off. Ask the owner.'**
+  String closedPageFunctionOffAskOwner(String function);
+
+  /// the notice on a person's start page after they asked for a page whose function the business switched off
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off in {business}.'**
+  String closedPageFunctionOffIn(String function, String business);
+
+  /// the notice of a switched-off function for a person who may not switch it on
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off in {business}. Ask the owner.'**
+  String closedPageFunctionOffInAskOwner(String function, String business);
+
   /// #4866 the notice on a person's start page after they asked for a page their role does not open
   ///
   /// In en, this message translates to:
   /// **'This page isn\'t open to you.'**
   String get closedPageNotOpen;
 
-  /// #4866 the notice on a person's start page after they asked for a page whose function the business switched off
+  /// the button of that notice for a person who may switch it on: it opens the Features page on that function
   ///
   /// In en, this message translates to:
-  /// **'This function is switched off in this business.'**
-  String get closedPageSwitchedOff;
+  /// **'Switch it on'**
+  String get closedPageSwitchOn;
 
   /// #5119 holiday re-import
   ///
@@ -19159,11 +19183,11 @@ abstract class AppLocalizations {
   /// **'Type the numbers'**
   String get datevProfileNone;
 
-  /// #4532 accounting export profiles: datevProfileNotKept
+  /// After a DATEV export: the numbers the person asked to keep were not kept, and why.
   ///
   /// In en, this message translates to:
-  /// **'The numbers were used for this export but not kept.'**
-  String get datevProfileNotKept;
+  /// **'The numbers were used for this export but not kept. {why}'**
+  String datevProfileNotKept(String why);
 
   /// DATEV export dialog (#2375): include the invoice PDFs, linked from each row
   ///
@@ -19404,6 +19428,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The demo could not be opened. Your workspace is unchanged.'**
   String get demoEntryFailed;
+
+  /// The demo did not start because the browser refuses the page its tab storage, without which a reload would show the live app behind the demo. Says what the person can change.
+  ///
+  /// In en, this message translates to:
+  /// **'The demo could not be opened: this browser does not let the page keep a note that the demo is open. Allow site data for this page, then try again. Your workspace is unchanged.'**
+  String get demoEntryNoStorage;
 
   /// #5218 said while the demo is being opened, after the visitor chose to start it
   ///
@@ -27006,6 +27036,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Denmark: the law requires a registered digital bookkeeping system, and DesKilo is not one. Deliver your invoices to a registered system ({systems}) or hand your accountant the SAF-T DK standard export it makes. No file here meets that duty by itself.'**
   String exportDenmarkRegisteredSystem(String systems);
+
+  /// Button of a refused accounting export: asks the questions of the export again.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the details again'**
+  String get exportFixAgain;
+
+  /// Follows the reason of a refused accounting export when the page that would put it right does not open for the reader, so that no button is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'{why} The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.'**
+  String exportFixClosed(String why);
+
+  /// Button of a refused accounting export: opens the billing customers.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the billing customers'**
+  String get exportFixCustomers;
+
+  /// Follows the reason of a refused accounting export that only the makers of the app can put right, so that no button is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'{why} Nothing you enter in the app changes this. Report it at {url} or write to {email}.'**
+  String exportFixNone(String why, String url, String email);
+
+  /// Button of a refused accounting export: opens the payment instructions, where the bank account is entered.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the payment instructions'**
+  String get exportFixPaymentMethods;
+
+  /// Button of a refused accounting export: opens the purchases, where an exchange rate is recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the purchases'**
+  String get exportFixPurchases;
+
+  /// Button of a refused accounting export: opens the list of suppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the suppliers'**
+  String get exportFixSuppliers;
 
   /// #2373 Accounting export sheet: products of the country (Sage 100 France, Sage 50 Germany) that import one of the offered files, and which one to choose.
   ///
@@ -53929,6 +54001,41 @@ abstract class AppLocalizations {
   /// **'Keep as credit for the next invoice'**
   String get payBackWayCredit;
 
+  /// Notice after the payment details were copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment details copied'**
+  String get payCodeCopied;
+
+  /// Button on an open invoice in Me: copies who to pay, the account, the amount and the invoice number.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy payment details'**
+  String get payCodeCopy;
+
+  /// The copied payment details, one per line. The amount arrives formatted; number is the invoice number.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay to: {name}\nAccount: {account}\nAmount: {amount}\nReference: {number}'**
+  String payCodeDetails(
+    String name,
+    String account,
+    String amount,
+    String number,
+  );
+
+  /// Under the payment code of an invoice, on paper and in the app: what the customer does with it.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan with your bank app'**
+  String get payCodeScan;
+
+  /// On a narrow screen: unfolds the payment code of an open invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the code for your bank app'**
+  String get payCodeShow;
+
   /// Chip: provider is configured
   ///
   /// In en, this message translates to:
@@ -71110,6 +71217,24 @@ abstract class AppLocalizations {
   /// **'Type at least two letters.'**
   String get sessionClientSearchHint;
 
+  /// Button in the form of one date: it has the number of places the timetable names again.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the places of the timetable'**
+  String get sessionDatePlacesAsTimetable;
+
+  /// Under the number of places of one date: how many are booked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No place is booked yet.} one{1 place is booked.} other{{count} places are booked.}}'**
+  String sessionDatePlacesBooked(int count);
+
+  /// In the form of one date, when its places are exactly those booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Every place is booked: nobody else can book, and whoever asks waits for a place.'**
+  String get sessionDatePlacesFull;
+
   /// #4352 practitioner engagements: the button that adds an engagement
   ///
   /// In en, this message translates to:
@@ -72122,6 +72247,96 @@ abstract class AppLocalizations {
   /// **'Way to join this class'**
   String get sessionJoinModeSession;
 
+  /// Choice to add somebody who does not give this class: they join as an organiser.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} as organiser'**
+  String sessionLeadersAsOrganiser(String name);
+
+  /// Button in the form of one date: it is led again by the people the timetable names.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the teachers and organisers of the timetable'**
+  String get sessionLeadersAsTimetable;
+
+  /// the end of a list of names: the names before and the last one
+  ///
+  /// In en, this message translates to:
+  /// **'{before} and {last}'**
+  String sessionLeadersLast(String before, String last);
+
+  /// as sessionLeadersLast, before a name that begins with the sound of i (Inès): Spanish says "e" and not "y"; the other languages say the same
+  ///
+  /// In en, this message translates to:
+  /// **'{before} and {last}'**
+  String sessionLeadersLastBeforeI(String before, String last);
+
+  /// Under the first name of the list: this teacher leads the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads the class'**
+  String get sessionLeadersLead;
+
+  /// Button: this person one place further down in the list of who leads the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} down'**
+  String sessionLeadersMoveDown(String name);
+
+  /// Button: this person one place further up in the list of who leads the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} up'**
+  String sessionLeadersMoveUp(String name);
+
+  /// one of several people who lead a class, with their role: an organiser
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, organiser'**
+  String sessionLeadersNameOrganiser(String name);
+
+  /// one of several people who lead a class, with their role: a teacher
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, teacher'**
+  String sessionLeadersNameTeacher(String name);
+
+  /// a list of names that goes on: the names before and the next one, with another still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{before}, {next}'**
+  String sessionLeadersNext(String before, String next);
+
+  /// The role of somebody who helps to run a class without teaching it.
+  ///
+  /// In en, this message translates to:
+  /// **'Organiser'**
+  String get sessionLeadersOrganiser;
+
+  /// Button: this person no longer leads the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {name} out'**
+  String sessionLeadersTakeOut(String name);
+
+  /// The role of somebody who teaches a class.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get sessionLeadersTeacher;
+
+  /// Title of the list of people who lead a class, in the timetable's form and in the form of one date.
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers and organisers'**
+  String get sessionLeadersTitle;
+
+  /// who a class is with, on its card; names is one name or a list already joined
+  ///
+  /// In en, this message translates to:
+  /// **'with {names}'**
+  String sessionLeadersWith(String names);
+
   /// the reservation a notice leads to is not there any more
   ///
   /// In en, this message translates to:
@@ -72374,6 +72589,12 @@ abstract class AppLocalizations {
   /// **'Changed: {service}, {day} {time}'**
   String sessionPlannerChangeEntry(String service, String day, String time);
 
+  /// A planned change in the planner's draft: one date of a class is led by other people.
+  ///
+  /// In en, this message translates to:
+  /// **'{service} of {date}: other teachers or organisers'**
+  String sessionPlannerChangeLeaders(String service, String date);
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
@@ -72390,6 +72611,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New: {service}, {day} {time}'**
   String sessionPlannerChangeNew(String service, String day, String time);
+
+  /// a planned change of the places of one date
+  ///
+  /// In en, this message translates to:
+  /// **'{service} on {date}: {count, plural, one{one place} other{{count} places}}'**
+  String sessionPlannerChangePlaces(String service, String date, int count);
 
   /// #3636 the week planner at the desk: its draft and its publication
   ///
@@ -91597,6 +91824,102 @@ abstract class AppLocalizations {
   /// **'Make this template readable by: {audience}?'**
   String templateWidenTitle(String audience);
 
+  /// A decision on one's own on the test side; action is the button's word (Approve, Release)
+  ///
+  /// In en, this message translates to:
+  /// **'{action} as the second person (test side)'**
+  String testSideAction(String action);
+
+  /// Button: the owner decides their own request on the test side
+  ///
+  /// In en, this message translates to:
+  /// **'Decide as the second person (test side)'**
+  String get testSideDecide;
+
+  /// Mark beside a decision in the history of a document
+  ///
+  /// In en, this message translates to:
+  /// **'decided alone on the test side'**
+  String get testSideDecidedAlone;
+
+  /// Line of the event of a decision taken alone on the test side (amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} decided alone on the test side: {what} · {amount}'**
+  String testSideEventSoleDecision(String actor, String what, String amount);
+
+  /// The same line without an amount
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} decided alone on the test side: {what}'**
+  String testSideEventSoleDecisionPlain(String actor, String what);
+
+  /// Heading of the decisions taken alone on a document of the test side
+  ///
+  /// In en, this message translates to:
+  /// **'Decided alone'**
+  String get testSideHistoryTitle;
+
+  /// Third line
+  ///
+  /// In en, this message translates to:
+  /// **'No customers, no suppliers and nobody without an account'**
+  String get testSideHoldsNobodyElse;
+
+  /// Second line
+  ///
+  /// In en, this message translates to:
+  /// **'The same people with an account, under their real names'**
+  String get testSideHoldsPeople;
+
+  /// First line
+  ///
+  /// In en, this message translates to:
+  /// **'The setup as it was on the day this side was made, with the payment details printed on invoices'**
+  String get testSideHoldsSetup;
+
+  /// Heading of what the test side of a business holds
+  ///
+  /// In en, this message translates to:
+  /// **'What the test side holds'**
+  String get testSideHoldsTitle;
+
+  /// Switch: filming mode of the test side
+  ///
+  /// In en, this message translates to:
+  /// **'Show invented names here'**
+  String get testSideInventedNames;
+
+  /// Shown when switching the invented names of the test side failed; the switch goes back.
+  ///
+  /// In en, this message translates to:
+  /// **'The names could not be switched. Try again.'**
+  String get testSideInventedNamesFailed;
+
+  /// Below that switch
+  ///
+  /// In en, this message translates to:
+  /// **'Filming mode of the test side: names, addresses and photos on the screen are invented. Nothing stored changes.'**
+  String get testSideInventedNamesHint;
+
+  /// Who would take the decision on the live side; who is one or more names
+  ///
+  /// In en, this message translates to:
+  /// **'On the live side another person decides: {who}'**
+  String testSideLiveDecides(String who);
+
+  /// One mail from the test side; name is the customer or supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Test side: this goes to you, not to {name}.'**
+  String testSideMailToYou(String name);
+
+  /// Several mails from the test side in one press
+  ///
+  /// In en, this message translates to:
+  /// **'Test side: these e-mails go to you, not to the customers.'**
+  String get testSideMailsToYou;
+
   /// Theme option forcing the dark appearance
   ///
   /// In en, this message translates to:
@@ -99354,6 +99677,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Withdrawal notices'**
   String get withdrawalsTitle;
+
+  /// Button: opens the list of these people
+  ///
+  /// In en, this message translates to:
+  /// **'Invite them'**
+  String get withoutAccountInvite;
+
+  /// People of a business who have no account
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person has no account and gets no messages here.} other{{count} people have no account and get no messages here.}}'**
+  String withoutAccountLine(int count);
+
+  /// Button: opens the person's own mail program with the addresses as blind copies
+  ///
+  /// In en, this message translates to:
+  /// **'Write an e-mail'**
+  String get withoutAccountMail;
+
+  /// Shown instead of an e-mail when none of these people has an address
+  ///
+  /// In en, this message translates to:
+  /// **'None of these people has an e-mail address on file.'**
+  String get withoutAccountNoAddress;
 
   /// Shown as a button or chip label in wizard scaffold (core).
   ///

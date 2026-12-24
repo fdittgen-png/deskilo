@@ -98,6 +98,7 @@ class FecExportActions {
     await exportGenericJournal(
       context,
       () async => postedFecFileOf(posted, journals: scope.journals),
+      parties: posted is JournalPosted ? posted.parties : const {},
       save: (content) async {
         final period = year!;
         await save(
@@ -140,6 +141,7 @@ class FecExportActions {
       await exportGenericJournal(
         context,
         () async => written,
+        parties: books.parties,
         save: (_) async {},
       );
       return null;
@@ -157,9 +159,9 @@ class FecExportActions {
   /// and no archive is made.
   bool archiveYearBlocked(List<GenericJournal> years) {
     for (final journal in years) {
-      final said = journal is JournalNeedsLocalBook ? null : journalRefusalOf(context, journal)?.why;
-      if (said != null) {
-        AppSnack.error(context, said);
+      final refusal = journal is JournalNeedsLocalBook ? null : journalRefusalOf(context, journal);
+      if (refusal != null) {
+        AppSnack.error(context, refusal.why, wayOut: exportWayOut(context, refusal.fix));
         return true;
       }
     }

@@ -109,10 +109,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(demoPreparingKey), findsNothing, reason: 'the status leaves with the failure');
-    expect(find.text('The demo could not be opened. Your workspace is unchanged.'), findsOneWidget);
+    expect(find.textContaining('The demo could not be opened. Your workspace is unchanged.'), findsOneWidget);
+    // it waits: trying again is what is left to do
+    await tester.pump(const Duration(minutes: 1));
     expect(container.read(demoEntryProvider), isFalse);
 
-    await tester.tap(find.byKey(const ValueKey('demo-entry-retry')));
+    await tester.tap(find.byKey(const ValueKey('snack-way-out')));
     await tester.pumpAndSettle();
     expect(find.byType(BottomSheet), findsNothing, reason: 'the choice was made; it is not asked again');
     expect(fetches, 2);

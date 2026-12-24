@@ -1096,6 +1096,7 @@ You open an invoice and see where it stands, what happened and the one thing to 
 **Good to know**
 
 - **By e-mail** sends the invoice to the customer's contact e-mail, and **Send again** sends it once more. An e-mail the provider accepted is not proof it was read.
+- From the test side the invoice goes to you, not to the customer, and the page says so before you send it: see [What a test space is for](help:user.advanced.test-space).
 - On hold, no reminder goes out until you release it.
 - A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited.
 - A customer who says they paid waits for you: check your bank, then **Confirm payment** or **Not received**. Only a person who may decide it now has these buttons; everybody else reads **Waits for a second approval**.
@@ -1428,7 +1429,7 @@ You hand the year's invoices and payments to your accountant.
 - With the accounting CSV, differences go out only after you tick that you have seen them. If the books changed since the check, run it again. Its result is in the folder as `period-check.json`.
 - Each format says what it claims. "For your accountant to import and review — not a filing" is not a tax return.
 - DesKilo keeps no double-entry ledger: the files are rebuilt from invoices and payments, and your accountant completes them.
-- A file is blocked until problems in the source are fixed.
+- A file is blocked until problems in the source are fixed. The message names what is missing, and its button opens the page where you enter it. When there is no button, the message says why, for example that the page is closed to you.
 - Some formats note that DesKilo is not certified software in your country.
 - The documents in the year archive are printed with your own invoice template. If the template cannot be read, no archive is saved, and **Try again** starts it once more.
 
