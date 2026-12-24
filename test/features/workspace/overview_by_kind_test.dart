@@ -390,7 +390,7 @@ void main() {
   });
 
   test('each of the six opens the list its number comes from', () {
-    final routes = {for (final m in biModules) if (m.drill?.fromTile ?? false) m.id: m.drill!.route};
+    final routes = {for (final m in biModules) if (m.drill?.fromTile ?? false) m.id: m.drill!.address};
     expect(routes, {
       classPlacesKpiId: '/bi/classes',
       passesEndingKpiId: '/bi/passes',

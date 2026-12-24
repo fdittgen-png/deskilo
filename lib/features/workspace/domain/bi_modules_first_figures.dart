@@ -53,12 +53,18 @@ const firstFigureBiModules = <BiModule>[
   ),
   BiModule(
     id: appointmentsAheadKpiId,
-    area: BiArea.capacity,
+    // Beside the passes: a business without places takes appointments too, and has no capacity to show.
+    area: BiArea.people,
     feature: WorkspaceFeature.workspaceOverview,
     alsoRequires: {WorkspaceFeature.sessions, WorkspaceFeature.sessionAppointments},
     permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewRoster},
     comparisons: _nowOnly,
-    drill: BiDrill(route: '/calendar?board=sessions', permission: WorkspacePermission.viewRoster, fromTile: true),
+    drill: BiDrill(
+      route: '/calendar',
+      query: {'board': 'sessions'},
+      permission: WorkspacePermission.viewRoster,
+      fromTile: true,
+    ),
   ),
   BiModule(
     id: stockBelowMinimumKpiId,

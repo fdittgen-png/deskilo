@@ -55,6 +55,13 @@ void main() {
       );
       expect(first, findsNWidgets(4));
       expect(find.text('Not available'), findsNothing);
+
+      if (space != 'practice') return;
+      await tester.tap(find.byKey(const ValueKey('overview-tile-$appointmentsAheadKpiId')));
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(router.state.uri.toString(), '/calendar?board=sessions');
     });
   }
 }

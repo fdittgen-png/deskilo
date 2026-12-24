@@ -20,6 +20,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/overview_more.dart';
 
 final _now = DateTime.utc(2026, 12, 21, 9);
 
@@ -144,6 +145,8 @@ void main() {
     const space = ValueKey('overview-attention-space');
     await _pump(tester, surface: true, pendingInSpace: 0);
     expect(find.byKey(const ValueKey('overview-attention-0')), findsOneWidget);
+    expect(find.byKey(space), findsNothing);
+    await openMoreFigures(tester);
     expect(find.byKey(const ValueKey('overview-value-operations.pending_actions_current')), findsOneWidget,
         reason: 'the count itself was read, and is 0');
     expect(find.byKey(space), findsNothing);

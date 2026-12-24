@@ -8,6 +8,7 @@
 // role's order.
 import 'package:deskilo/app/shell/shell_destinations.dart';
 import 'package:deskilo/features/workspace/domain/bi_modules.dart';
+import 'package:deskilo/features/workspace/domain/kpi_overview.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -129,8 +130,16 @@ void main() {
     );
   });
 
-  test('without places the capacity indicators are not shown; sales, '
-      'purchases, cash and people stay', () {
+  test('without places no indicator of places is shown, only the places of '
+      'classes; sales, purchases, cash and people stay', () {
+    // A studio books places in classes and has none to rent out.
+    Set<String> inCapacity(Map<String, bool> flags) => {
+      for (final m in visibleBiModules(
+        effectiveFeatures(resolveEnabledFeatures(flags)),
+        WorkspacePermission.values.toSet(),
+      ))
+        if (m.area == BiArea.capacity) m.id,
+    };
     Set<String> areas(Map<String, bool> flags) => {
       for (final m in visibleBiModules(
         effectiveFeatures(resolveEnabledFeatures(flags)),
@@ -140,7 +149,8 @@ void main() {
     };
     final everything = {for (final f in WorkspaceFeature.values) f.name: true};
     expect(areas(everything), contains('capacity'));
-    final noPlaces = areas({...everything, 'placeBooking': false});
+    expect(inCapacity({...everything, 'placeBooking': false}), {classPlacesKpiId});
+    final noPlaces = areas({...everything, 'placeBooking': false, 'sessions': false});
     expect(noPlaces, isNot(contains('capacity')));
     expect(noPlaces, containsAll(areas(everything).difference({'capacity'})));
   });

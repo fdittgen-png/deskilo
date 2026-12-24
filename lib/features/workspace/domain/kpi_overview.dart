@@ -22,7 +22,6 @@ library;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'kpi_classes.dart';
 import 'kpi_contract.dart';
-import 'kpi_first_figures.dart';
 
 export 'kpi_classes.dart';
 export 'kpi_first_figures.dart';

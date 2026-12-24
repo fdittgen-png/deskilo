@@ -108,6 +108,7 @@ class BiDrill {
     this.carriesPeriod = false,
     this.carriesLevel = false,
     this.fromTile = false,
+    this.query = const {},
   });
 
   final String route;
@@ -120,19 +121,25 @@ class BiDrill {
   /// Whether a tile of the Overview opens the source itself: the list says more about the figure than its analysis.
   final bool fromTile;
 
+  /// What the source shows of itself, such as a board; [route] stays the plain path the rules of the routes know.
+  final Map<String, String> query;
+
+  /// [route] with its [query].
+  String get address => query.isEmpty ? route : Uri(path: route, queryParameters: query).toString();
+
   /// The query parameter naming the level a figure was narrowed to.
   static const levelParameter = 'level';
 
-  /// The address to open for a figure of [period], narrowed to [levelId]
-  /// when the figure was and the source can be. Only months and the ids a
-  /// screen already knows travel; nothing private rides in a URL.
+  /// The address to open for a figure of [period], narrowed to [levelId] when the figure was and the source can be.
+  /// Only months and the ids a screen already knows travel; nothing private rides in a URL.
   String target(BiPeriod period, {String? levelId}) {
-    if (!carriesPeriod) return route;
+    if (!carriesPeriod) return address;
     final first = BiPeriod(BiGrain.month, period.year, period.startMonth);
     final last = first.shift(period.grain.months - 1);
     return Uri(
       path: route,
       queryParameters: {
+        ...query,
         'from': first.wire,
         'to': last.wire,
         if (carriesLevel && levelId != null) levelParameter: levelId,

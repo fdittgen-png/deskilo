@@ -27,14 +27,14 @@ import 'data/premises_lease_repository.dart';
 import 'data/purchase_repository.dart';
 import 'data/room_rental_repository.dart';
 import 'data/workspace_asset_repository.dart';
+import 'demo_city_commerce_overrides.dart' show demoOpenPayables, demoOpenQuotes, demoOpenReceivables;
 import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
+import 'routing/demo_space_stock_ports.dart' show demoGoodsToReorder;
+import 'routing/demo_space_till_ports.dart' show demoCounterSales;
 import 'seed/demo_course_features.dart'
     show deskCustomersPortProvider, sessionAnalysisPortProvider, sessionBookingPortProvider;
 import 'seed/demo_purchase_seed.dart';
-import 'demo_city_commerce_overrides.dart' show demoOpenPayables, demoOpenQuotes, demoOpenReceivables;
-import 'routing/demo_space_stock_ports.dart' show demoGoodsToReorder;
-import 'routing/demo_space_till_ports.dart' show demoCounterSales;
 
 /// A field of the space's workspace record, by its id.
 String Function(String) _recordOf(
