@@ -5,6 +5,8 @@
 // phone, a tablet and a desk; with doubled text; in German; and with a read that fails, which is never 0.
 import 'dart:io';
 
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/workspace/data/supabase_overview_kpi_repository.dart';
 import 'package:deskilo/features/workspace/domain/bi_saved_view.dart';
@@ -311,9 +313,9 @@ void main() {
 
   // What the server refuses, by its code: none of these is a failure that is worth a retry.
   for (final (what, code, matcher) in [
-    ('no right', '42501', isA<KpiForbidden>()),
-    ('the function switched off', 'DKN01', isA<KpiForbidden>()),
-    ('a server without the figure', 'PGRST202', isA<KpiUnavailable>()),
+    ('no right', PgCode.insufficientPrivilege, isA<KpiForbidden>()),
+    ('the function switched off', DkCode.dkn01, isA<KpiForbidden>()),
+    ('a server without the figure', PgCode.pgrstFunctionNotFound, isA<KpiUnavailable>()),
   ]) {
     test('$what is told apart from a failed read', () async {
       final client = SupabaseClient(
