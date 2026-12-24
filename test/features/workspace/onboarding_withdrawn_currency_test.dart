@@ -5,6 +5,7 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/ui/wizard_navigation.dart';
 import 'package:deskilo/features/workspace/application/creation_intent.dart';
+import 'package:deskilo/features/workspace/domain/business_start.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/presentation/screens/onboarding_screen.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -37,6 +38,7 @@ class _RefusingCreation extends FakeWorkspaceRepository {
     bool withTwin = true,
     String? requestId,
     String? templateId,
+    BusinessStart? start,
   }) async {
     sent.add((
       requestId: requestId,
@@ -54,6 +56,7 @@ class _RefusingCreation extends FakeWorkspaceRepository {
       withTwin: withTwin,
       requestId: requestId,
       templateId: templateId,
+      start: start,
     );
   }
 }

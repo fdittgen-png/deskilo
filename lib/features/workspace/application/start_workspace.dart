@@ -18,6 +18,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/backend/backend_settings.dart';
 import '../../../core/i18n/time_zones.dart';
+import '../domain/business_start.dart';
 import '../domain/invitation_answer.dart';
 import '../domain/invite_uri.dart';
 import '../domain/template_outline.dart';
@@ -128,6 +129,9 @@ class WorkspaceStart {
   /// fresh id per attempt is the bug this parameter exists to prevent,
   /// which is why it is required here and optional on the repository.
   ///
+  /// [start] is everything else the owner answered; it is created with the workspace or not at all, and a kind that
+  /// changed since it was read is a [BusinessStartProfileChanged].
+  ///
   /// Nothing is written for any outcome but [StartOutcome.created].
   Future<({StartOutcome outcome, String? workspaceId})> create({
     required String name,
@@ -139,6 +143,7 @@ class WorkspaceStart {
     bool withTwin = false,
     String? templateId,
     TemplateOutline? outline,
+    BusinessStart? start,
   }) async {
     if (!isNameable(name)) {
       return (outcome: StartOutcome.unnamed, workspaceId: null);
@@ -158,6 +163,7 @@ class WorkspaceStart {
       withTwin: withTwin,
       requestId: requestId,
       templateId: templateId,
+      start: start,
     );
     return (outcome: StartOutcome.created, workspaceId: id);
   }

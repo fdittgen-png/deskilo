@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../../app/attention_wiring.dart';
 import '../../app/business_day_wiring.dart';
 import '../../app/country_coverage_wiring.dart';
+import '../../app/demo_business_start_wiring.dart';
 import '../../app/finance_hosts_wiring.dart';
 import '../../app/me_money_wiring.dart';
 import '../../app/member_roles_wiring.dart';
@@ -134,7 +135,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
   );
   return [
     invoiceOriginalRepositoryProvider.overrideWith((ref) => originals),
-    workspaceRepositoryProvider.overrideWith((ref) => open(ref).workspaces),
+    workspaceRepositoryProvider.overrideWith((ref) => open(ref).workspaces..keepBusinessStart = demoStartKeeper(ref)),
     floorPlanRepositoryProvider.overrideWith((ref) => open(ref).floorPlan),
     // #2631 — rooms, parking areas and chargers live in memory.
     planResourceRepositoryProvider.overrideWith(

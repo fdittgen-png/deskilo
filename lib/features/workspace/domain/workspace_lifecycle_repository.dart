@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'business_start.dart';
 import 'workspace.dart';
 import 'workspace_overview.dart';
 import 'workspace_settings_save.dart';
+
+export 'business_start.dart' show BusinessStart, BusinessStartProfileChanged;
 
 /// Creating, switching, configuring and resetting a workspace; environment, dev mode and feature flags.
 ///
@@ -46,6 +49,10 @@ abstract class WorkspaceLifecycleRepository {
     /// #1303 — the template the new space starts from, applied in the
     /// same transaction as the creation: both happen, or neither.
     String? templateId,
+
+    /// What the business does, its functions, its answers and its place in VAT, created with it: all of it or nothing.
+    /// It needs a [requestId]. Throws [BusinessStartProfileChanged] when the kind changed since it was read.
+    BusinessStart? start,
   });
 
   /// #987 (RPC `create_workspace_twin`, migration 0185): the missing side
