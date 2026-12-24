@@ -21680,6 +21680,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String guideHostOpenRecord(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'absence': 'absence',
       'bill': 'bill',
       'booking': 'booking',
       'conversation': 'conversation',
@@ -21809,6 +21810,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String guideRecordKind(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'absence': 'Absence',
       'bill': 'Bill',
       'booking': 'Booking',
       'conversation': 'Conversation',
