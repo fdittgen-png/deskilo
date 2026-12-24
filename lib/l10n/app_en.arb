@@ -71911,6 +71911,10 @@
   "@standaloneInvoiceLineGross": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLineGross"
   },
+  "standaloneInvoiceLineGrossMark": "incl. VAT",
+  "@standaloneInvoiceLineGrossMark": {
+    "description": "Under the unit price of a document line whose price has the VAT in it; as short as can be, the column is narrow"
+  },
   "standaloneInvoiceLineNewUnit": "New unit…",
   "@standaloneInvoiceLineNewUnit": {
     "description": "#4516 the unit of a goods line: standaloneInvoiceLineNewUnit"
@@ -73442,7 +73446,7 @@
   "@stockItemAttentionNoPrice": {
     "description": "#4480 Stock items: the badge on an item's row and page for something the item needs"
   },
-  "stockItemEditDetails": "Edit name, price and VAT",
+  "stockItemEditDetails": "Edit item",
   "@stockItemEditDetails": {
     "description": "#4470 Stock items: tooltip of the button that opens the service editor for the item"
   },
@@ -73490,6 +73494,68 @@
   "@stockItemFilterNoHome": {
     "description": "#4480 Stock items: a filter chip above the list"
   },
+  "stockItemFormBeforeVat": "{net} before VAT · VAT {rate}",
+  "@stockItemFormBeforeVat": {
+    "description": "Under the price of an item: what it is before VAT, and the rate",
+    "placeholders": {
+      "net": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemFormMoved": "Somebody else changed this item in the meantime. Stored now: {stored}. Check the fields and save again.",
+  "@stockItemFormMoved": {
+    "description": "The stock settings of an item changed on the server while its form was open; {stored} is the list of what is stored now, e.g. Unit: piece, Barcode: 123.",
+    "placeholders": {
+      "stored": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemFormPartly": "Saved: {saved}. Not saved: {open}. {reason}",
+  "@stockItemFormPartly": {
+    "description": "A save of an item that stopped after some of its parts; the reason follows",
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "open": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemFormPriceVat": "Price incl. VAT",
+  "@stockItemFormPriceVat": {
+    "description": "The label of an item's price in a business that charges VAT"
+  },
+  "stockItemFormServiceSettings": "Category, promotion and public page",
+  "@stockItemFormServiceSettings": {
+    "description": "The way from the form of an item to what only its service holds"
+  },
+  "stockItemFormServicesBy": "Name, price, VAT rate and description are changed by someone with the permission “{permission}”.",
+  "@stockItemFormServicesBy": {
+    "description": "Who changes the fields of an item the reader may not change",
+    "placeholders": {
+      "permission": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemFormStockBy": "Unit, barcode, home place and sale unit are changed by someone with the permission “{permission}”.",
+  "@stockItemFormStockBy": {
+    "description": "Who changes the fields of an item the reader may not change",
+    "placeholders": {
+      "permission": {
+        "type": "String"
+      }
+    }
+  },
   "stockItemNewBarcode": "Barcode (optional)",
   "@stockItemNewBarcode": {
     "description": "#4350 a new item from the Stock page"
@@ -73513,15 +73579,6 @@
   "stockItemNewOption": "Create a new item",
   "@stockItemNewOption": {
     "description": "#4350 a new item from the Stock page"
-  },
-  "stockItemNewPrice": "Price ({currency})",
-  "@stockItemNewPrice": {
-    "description": "#4350 a new item from the Stock page",
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      }
-    }
   },
   "stockItemNewPriceInvalid": "Enter a price, or leave it empty.",
   "@stockItemNewPriceInvalid": {
@@ -73550,6 +73607,26 @@
   "stockItemNothingOnHand": "None of it is in stock.",
   "@stockItemNothingOnHand": {
     "description": "#4480 the page of one stock item: a line or a message"
+  },
+  "stockItemPartHome": "home place",
+  "@stockItemPartHome": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartItem": "the new item",
+  "@stockItemPartItem": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartSaleUnit": "sale unit",
+  "@stockItemPartSaleUnit": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartService": "name, price, VAT rate and description",
+  "@stockItemPartService": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartSettings": "unit and barcode",
+  "@stockItemPartSettings": {
+    "description": "A part of an item, in the list of what was saved"
   },
   "stockItemPlacesTitle": "Where it is",
   "@stockItemPlacesTitle": {

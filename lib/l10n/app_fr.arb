@@ -29984,6 +29984,10 @@
   "@standaloneInvoiceLineGross": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLineGross"
   },
+  "standaloneInvoiceLineGrossMark": "TVA comprise",
+  "@standaloneInvoiceLineGrossMark": {
+    "description": "Under the unit price of a document line whose price has the VAT in it; as short as can be, the column is narrow"
+  },
   "standaloneInvoiceLineNewUnit": "Nouvelle unité…",
   "@standaloneInvoiceLineNewUnit": {
     "description": "#4516 the unit of a goods line: standaloneInvoiceLineNewUnit"
@@ -30723,7 +30727,7 @@
   "stockItemAttentionLow": "Stock bas",
   "stockItemAttentionNoPlace": "Sans emplacement",
   "stockItemAttentionNoPrice": "Sans prix",
-  "stockItemEditDetails": "Modifier le nom, le prix et la TVA",
+  "stockItemEditDetails": "Modifier l’article",
   "stockItemEditGroup": "Changer de groupe",
   "stockItemEditHome": "Changer l’emplacement de rangement",
   "stockItemEditSettings": "Modifier les unités, les codes et le suivi",
@@ -30735,13 +30739,19 @@
   "stockItemFactVat": "TVA",
   "stockItemFilterAll": "Tous les articles",
   "stockItemFilterNoHome": "Sans emplacement de rangement",
+  "stockItemFormBeforeVat": "{net} HT · TVA {rate}",
+  "stockItemFormMoved": "Quelqu’un d’autre a modifié cet article entre-temps. Enregistré maintenant : {stored}. Vérifiez les champs et enregistrez à nouveau.",
+  "stockItemFormPartly": "Enregistré : {saved}. Non enregistré : {open}. {reason}",
+  "stockItemFormPriceVat": "Prix TTC",
+  "stockItemFormServiceSettings": "Catégorie, promotion et page publique",
+  "stockItemFormServicesBy": "Le nom, le prix, le taux de TVA et la description sont modifiés par une personne qui a le droit « {permission} ».",
+  "stockItemFormStockBy": "L’unité, le code-barres, l’emplacement et l’unité de vente sont modifiés par une personne qui a le droit « {permission} ».",
   "stockItemNewBarcode": "Code-barres (facultatif)",
   "stockItemNewHome": "Emplacement d’origine (facultatif)",
   "stockItemNewName": "Nom",
   "stockItemNewNameRequired": "Donnez un nom à l’article.",
   "stockItemNewNoHome": "Aucun pour l’instant",
   "stockItemNewOption": "Créer un nouvel article",
-  "stockItemNewPrice": "Prix ({currency})",
   "stockItemNewPriceInvalid": "Saisissez un prix, ou laissez vide.",
   "stockItemNewTitle": "Nouvel article",
   "stockItemNewUnit": "Compté en",
@@ -30749,6 +30759,11 @@
   "stockItemNoSuppliers": "Aucun article fournisseur ne désigne encore cet article.",
   "stockItemNoVariants": "Cet article n’a pas de variantes.",
   "stockItemNothingOnHand": "Aucun n’est en stock.",
+  "stockItemPartHome": "emplacement",
+  "stockItemPartItem": "le nouvel article",
+  "stockItemPartSaleUnit": "unité de vente",
+  "stockItemPartService": "nom, prix, taux de TVA et description",
+  "stockItemPartSettings": "unité et code-barres",
   "stockItemPlacesTitle": "Où il se trouve",
   "stockItemSectionGroupTags": "Groupe et puces",
   "stockItemSectionOverview": "Aperçu",

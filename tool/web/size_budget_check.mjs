@@ -7,6 +7,7 @@
 //   node tool/web/size_budget_check.mjs --trace trace.json [--dir build/web]
 import {readFile, readdir, stat} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
+import {currentFolder} from './build_layout.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -30,7 +31,7 @@ async function folderBytes(path) {
 const actual = {
   first_load_wire_bytes: trace.first_frame_bytes,
   settled_wire_bytes: trace.settled_bytes,
-  on_demand_asset_bytes: await folderBytes(join(dir, 'assets', 'assets')),
+  on_demand_asset_bytes: await folderBytes(join(dir, await currentFolder(dir), 'assets', 'assets')),
   deployment_bytes: await folderBytes(dir),
 };
 let failed = false;

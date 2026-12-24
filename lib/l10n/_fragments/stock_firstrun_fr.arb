@@ -12,7 +12,6 @@
   "stockItemNewTitle": "Nouvel article",
   "stockItemNewOption": "Créer un nouvel article",
   "stockItemNewName": "Nom",
-  "stockItemNewPrice": "Prix ({currency})",
   "stockItemNewUnit": "Compté en",
   "stockItemNewBarcode": "Code-barres (facultatif)",
   "stockItemNewHome": "Emplacement d’origine (facultatif)",

@@ -1,0 +1,14 @@
+{
+  "stockItemFormPriceVat": "Preis inkl. MwSt.",
+  "stockItemFormBeforeVat": "{net} ohne MwSt. · MwSt. {rate}",
+  "stockItemFormServiceSettings": "Kategorie, Aktion und öffentliche Seite",
+  "stockItemFormServicesBy": "Name, Preis, Steuersatz und Beschreibung ändert, wer die Berechtigung „{permission}“ hat.",
+  "stockItemFormStockBy": "Einheit, Barcode, Heimatort und Verkaufseinheit ändert, wer die Berechtigung „{permission}“ hat.",
+  "stockItemFormMoved": "Jemand anderes hat diesen Artikel inzwischen geändert. Gespeichert ist jetzt: {stored}. Prüfen Sie die Felder und speichern Sie noch einmal.",
+  "stockItemFormPartly": "Gespeichert: {saved}. Nicht gespeichert: {open}. {reason}",
+  "stockItemPartItem": "der neue Artikel",
+  "stockItemPartService": "Name, Preis, Steuersatz und Beschreibung",
+  "stockItemPartSettings": "Einheit und Barcode",
+  "stockItemPartSaleUnit": "Verkaufseinheit",
+  "stockItemPartHome": "Heimatort"
+}

@@ -55470,6 +55470,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get standaloneInvoiceLineGross => 'Der Preis enthält die Steuer';
 
   @override
+  String get standaloneInvoiceLineGrossMark => 'inkl. MwSt.';
+
+  @override
   String get standaloneInvoiceLineNewUnit => 'Neue Einheit…';
 
   @override
@@ -56697,7 +56700,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemAttentionNoPrice => 'Kein Preis';
 
   @override
-  String get stockItemEditDetails => 'Name, Preis und MwSt. bearbeiten';
+  String get stockItemEditDetails => 'Artikel bearbeiten';
 
   @override
   String get stockItemEditGroup => 'Gruppe ändern';
@@ -56734,6 +56737,38 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemFilterNoHome => 'Ohne festen Lagerort';
 
   @override
+  String stockItemFormBeforeVat(String net, String rate) {
+    return '$net ohne MwSt. · MwSt. $rate';
+  }
+
+  @override
+  String stockItemFormMoved(String stored) {
+    return 'Jemand anderes hat diesen Artikel inzwischen geändert. Gespeichert ist jetzt: $stored. Prüfen Sie die Felder und speichern Sie noch einmal.';
+  }
+
+  @override
+  String stockItemFormPartly(String saved, String open, String reason) {
+    return 'Gespeichert: $saved. Nicht gespeichert: $open. $reason';
+  }
+
+  @override
+  String get stockItemFormPriceVat => 'Preis inkl. MwSt.';
+
+  @override
+  String get stockItemFormServiceSettings =>
+      'Kategorie, Aktion und öffentliche Seite';
+
+  @override
+  String stockItemFormServicesBy(String permission) {
+    return 'Name, Preis, Steuersatz und Beschreibung ändert, wer die Berechtigung „$permission“ hat.';
+  }
+
+  @override
+  String stockItemFormStockBy(String permission) {
+    return 'Einheit, Barcode, Heimatort und Verkaufseinheit ändert, wer die Berechtigung „$permission“ hat.';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Barcode (optional)';
 
   @override
@@ -56750,11 +56785,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemNewOption => 'Neuen Artikel anlegen';
-
-  @override
-  String stockItemNewPrice(String currency) {
-    return 'Preis ($currency)';
-  }
 
   @override
   String get stockItemNewPriceInvalid =>
@@ -56778,6 +56808,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemNothingOnHand => 'Nichts davon ist auf Lager.';
+
+  @override
+  String get stockItemPartHome => 'Heimatort';
+
+  @override
+  String get stockItemPartItem => 'der neue Artikel';
+
+  @override
+  String get stockItemPartSaleUnit => 'Verkaufseinheit';
+
+  @override
+  String get stockItemPartService => 'Name, Preis, Steuersatz und Beschreibung';
+
+  @override
+  String get stockItemPartSettings => 'Einheit und Barcode';
 
   @override
   String get stockItemPlacesTitle => 'Wo er liegt';

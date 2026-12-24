@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4480 -- what an item's page shows, a section at a time, each with its own worded actions that open the editors
-// the business already has (no second editor): name, price and VAT in the service editor; the home place, the
+// the business already has (no second editor): the item in the form for goods; the home place, the
 // stock settings, the group, the tags, the variants and the supplier articles in theirs. The rights decide the
-// actions as the server does: `manageServices` for name, price and VAT, `manageStock` for the rest; a reader sees
+// actions as the server does: `manageServices` or `manageStock` for the item's form, `manageStock` for the rest; a reader sees
 // the sections and no action. A save reads the item again, so the page shows what was saved.
 // #4483 -- the actions are the item's declared ones (stock_item_actions.dart), as on the list's chips and toolbar.
 import 'dart:async';
@@ -105,7 +105,7 @@ class StockItemView extends ConsumerWidget {
           _overview(
             context,
             ref,
-            held.contains(WorkspacePermission.manageServices),
+            held.contains(WorkspacePermission.manageServices) || held.contains(WorkspacePermission.manageStock),
           ),
           _stock(context, ref, mayManage),
           if (mayManage && (groupsOn || tagsOn))
@@ -183,7 +183,7 @@ class StockItemView extends ConsumerWidget {
             label: l10n.stockItemEditDetails,
             tonal: true,
             showProgress: false,
-            onPressed: () => _actions(context, ref).editService(editable),
+            onPressed: () => _actions(context, ref).editDetails(editable),
           ),
       ],
     );
