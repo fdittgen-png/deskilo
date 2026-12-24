@@ -6,11 +6,11 @@
 // forgets one, and then shows what was there before. Counted per area; a
 // ceiling only falls. "Try again" and pulling to refresh repeat a read because
 // a person asked, not after a write, and are not counted.
-import 'dart:io';
 
 import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'lint_sources.dart';
 import 'literal_ratchet.dart';
 
 /// The ceiling per area, measured on 24 Dec 2026 (it only falls).
@@ -28,7 +28,7 @@ const _ceilings = <String, int>{
   'lib/features/money': 349,
   'lib/features/plan': 2,
   'lib/features/profile': 18,
-  'lib/features/projects': 5,
+  'lib/features/projects': 1,
   'lib/features/reservations': 14,
   'lib/features/search': 0,
   'lib/features/sessions': 87,
@@ -77,9 +77,7 @@ Iterable<String> _pages(String area) => [
 ];
 
 /// Every feature.
-Set<String> _areas() => {
-  for (final d in Directory('lib/features').listSync().whereType<Directory>()) d.path.replaceAll(r'\', '/'),
-};
+Set<String> _areas() => {for (final name in directoryNames('lib/features')) 'lib/features/$name'};
 
 void main() {
   test('every feature has a ceiling', () {
