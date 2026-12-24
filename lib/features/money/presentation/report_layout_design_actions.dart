@@ -133,8 +133,7 @@ Future<ReportLayoutFile?> importReportLayout(
   }
 }
 
-/// Why a layout was refused, in one sentence that names the place.
-@visibleForTesting
+/// Why a design was refused, in one sentence that names the place.
 String layoutErrorText(AppLocalizations l10n, LayoutException refusal) {
   final place = refusal.place;
   return switch (refusal.error) {

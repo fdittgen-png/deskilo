@@ -11,7 +11,9 @@ import 'dart:convert' show base64Decode;
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/presentation/report_edit_history.dart';
+import 'package:deskilo/features/money/presentation/widgets/report_band_words.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_page_style.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -52,6 +54,9 @@ Finder _keyPrefix(String prefix) => find.byWidgetPredicate((w) {
       return key is ValueKey<String> && key.value.startsWith(prefix);
     });
 
+/// A placeholder no band can fill.
+const _fault = '{{ number | nosuchfilter }}';
+
 void main() {
   group('image markup (#822)', () {
     test('![name|size|align] parses and round-trips; a bare name stays '
@@ -71,13 +76,14 @@ void main() {
       expect(reportImageAlignment(block.align), Alignment.centerRight);
     });
 
-    test('a broken band names itself and the engine\'s reason; a sound '
+    test('a broken band names itself and the placeholder at fault; a sound '
         'one reports nothing', () {
       const broken =
           ReportBands(header: '# ok', footer: '{{ number | nosuchfilter }}');
       final why = reportBandsError(bands: broken, data: const {'voided': false});
       expect(why, isNotNull);
-      expect(why, startsWith('footer:'));
+      expect(why!.band, ReportBandPart.footer);
+      expect(why.refusal.place, '{{ number | nosuchfilter }}');
       expect(
           reportBandsError(
               bands: const ReportBands(header: '# {{ number }}'),
@@ -87,7 +93,39 @@ void main() {
 
     test('a broken strip of page 2 names itself too', () {
       const broken = ReportBands(header: '# ok', continuation: '{{ number | nosuchfilter }}');
-      expect(reportBandsError(bands: broken, data: const {}), startsWith('continuation:'));
+      expect(reportBandsError(bands: broken, data: const {})?.band, ReportBandPart.continuation);
+    });
+
+    test('a field without a value is no mistake, and what cannot print always has a reason', () {
+      const sound = ReportBands(body: '{% if number contains "A" %}x{% endif %}');
+      expect(renderReportBands(bands: sound, data: const {}), isNotNull);
+      expect(reportBandsError(bands: sound, data: const {}), isNull);
+      const broken = ReportBands(body: '{{ total | times: 2 }}');
+      expect(renderReportBands(bands: broken, data: const {}), isNull);
+      expect(reportBandsError(bands: broken, data: const {})?.band, ReportBandPart.body);
+    });
+
+    test('a mistake is told with its band and the placeholder at fault, in each language', () {
+      for (final locale in AppLocalizations.supportedLocales) {
+        final l10n = lookupAppLocalizations(locale);
+        final names = {for (final band in ReportBandPart.values) band: reportBandName(band, l10n)};
+        expect(names.values.toSet(), hasLength(4), reason: '$locale');
+        for (final MapEntry(key: band, value: name) in names.entries) {
+          final fault = reportBandsError(
+            bands: switch (band) {
+              ReportBandPart.header => const ReportBands(header: _fault),
+              ReportBandPart.body => const ReportBands(body: _fault),
+              ReportBandPart.footer => const ReportBands(footer: _fault),
+              ReportBandPart.continuation => const ReportBands(header: '# ok', continuation: _fault),
+            },
+            data: const {},
+          )!;
+          expect(fault.band, band);
+          final text = reportBandFaultText(fault, l10n);
+          expect(text, allOf(startsWith(name), contains(_fault)), reason: '$locale');
+          expect(text, isNot(contains(band.name)), reason: '$locale');
+        }
+      }
     });
   });
 
@@ -360,7 +398,13 @@ void main() {
     await tester.pumpAndSettle();
     final error = tester.widget<Text>(
         find.byKey(const ValueKey('report-designer-preview-error')));
-    expect(error.data, contains('footer:'));
+    expect(error.data, allOf(contains('— Footer: '), contains('{{ number | nosuchfilter }}')));
+
+    // The buttons that print the draft say it in the same words.
+    await tester.tap(find.byKey(const ValueKey('invoice-template-quick-preview')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.descendant(of: find.byType(SnackBar), matching: find.text(error.data!)), findsOneWidget);
   });
 
   testWidgets('leaving with unsaved work asks; Keep editing stays, Discard '

@@ -792,7 +792,7 @@ Vous vendez des marchandises ou tenez un stock, et voulez savoir où mettre arti
 
 | # | À faire | Où le trouver ensuite |
 |---|---|---|
-| 1 | Activez **Stock : articles, emplacements, livraisons, mouvements** (sous **Services**). | Un groupe **Stock** apparaît dans le menu : Stock, Mouvements, Transferts et Articles tout de suite, Emplacements et Réglages du stock sous **Paramétrage**. |
+| 1 | Activez **Stock : articles, emplacements, livraisons, mouvements** (sous **Services**). | Un groupe **Stock** apparaît dans le menu : Stock (avec son onglet Mouvements), Transferts et Articles tout de suite, Emplacements et Réglages du stock sous **Paramétrage**. |
 | 2 | Ajoutez votre premier emplacement : **Stock → Paramétrage → Emplacements → Ajouter un emplacement** (par exemple le magasin principal, puis les étagères qu’il contient). | **Stock → Paramétrage → Emplacements** |
 | 3 | Ajoutez votre premier article : **Stock → Articles → Ajouter un article**. Un article est un service que vous tenez en stock : choisissez-le et ses réglages de stock s’ouvrent avec le réglage déjà activé (son unité, ses unités de conditionnement, ses codes). Ajoutez d’abord le service sous **Services** s’il n’existe pas. | **Stock → Articles** |
 | 4 | Activez **Achats** et **Commander aux fournisseurs** pour commander des marchandises, puis **Réception en stock** pour ranger une livraison depuis sa commande. | **Achats et fournisseurs → Commandes**, puis **Enregistrer la livraison** |
@@ -2041,6 +2041,10 @@ Vous voulez un courrier qui vous ressemble sans apprendre un langage de balisage
 Un document est une page faite de **bandes**. L'*en-tête* porte votre papier à en-tête et le destinataire. Le *corps* porte les lignes. Le bandeau de *suite* commence à la page deux, et le *pied de page* se répète sur chaque page avec vos conditions de paiement et vos mentions légales. Vous les modifiez dans **Conception** et les vérifiez dans **Aperçu** ; **Balisage** montre les mêmes bandes sous forme de texte, pour le jour où vous en avez besoin.
 
 L'éditeur s'ouvre sur ce qui s'imprime aujourd'hui. Un document que personne n'a conçu montre le modèle standard, avec une ligne au-dessus qui le dit. Votre première modification s'ajoute à ce modèle et en fait le vôtre ; d'ici là, rien n'est enregistré. Une langue sans modèle propre montre de la même façon celui de la langue par défaut, une proforma celui de la facture. Quand la lettre standard imprime un document, votre première modification remplace la lettre. **Réinitialiser au modèle par défaut** retire votre propre modèle : le document revient au standard, une langue revient à la langue par défaut. La question est posée seulement si vous avez un modèle propre à perdre, et Annuler le ramène.
+
+Deux personnes peuvent travailler sur les modèles en même temps. Enregistrer ne change que ce que vous avez modifié : ce que quelqu'un d'autre a enregistré pendant que votre page était ouverte reste. Si les deux ont modifié le même document dans la même langue, le dernier enregistrement l'emporte. Si les modèles enregistrés ne peuvent pas être lus, rien n'est enregistré et votre travail reste ouvert sur la page.
+
+Avant d'enregistrer, le designer imprime à l'essai chaque modèle que vous avez modifié : avec votre document le plus récent de ce type s'il y en a un, avec un exemple où chaque champ est rempli, et sans données. Si l'un d'eux ne peut pas être imprimé, rien n'est enregistré. Le message nomme le document, la langue, l'endroit et la cause, et ce document s'ouvre. Un modèle que vous n'avez pas modifié n'est pas vérifié et ne vous bloque jamais. Les images ne font pas partie de l'essai.
 
 | Élément | Ce qu'il vous apporte | À choisir quand |
 |---|---|---|

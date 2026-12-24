@@ -792,7 +792,7 @@ You sell goods or keep stock, and want to find where to put items, places, deliv
 
 | # | Do this | Where it is afterwards |
 |---|---|---|
-| 1 | Switch on **Stock: items, places, deliveries, moves** (under **Services**). | A **Stock** group appears in the menu: Stock, Movements, Transfers and Items at once, Places and Stock settings under **Setup**. |
+| 1 | Switch on **Stock: items, places, deliveries, moves** (under **Services**). | A **Stock** group appears in the menu: Stock (with its tab Movements), Transfers and Items at once, Places and Stock settings under **Setup**. |
 | 2 | Add your first place: **Stock → Setup → Places → Add a place** (for example the main store, then the shelves inside it). | **Stock → Setup → Places** |
 | 3 | Add your first item: **Stock → Items → Add an item**. An item is a service you keep in stock: choose it and its stock settings open with the setting already on (its unit, package units, codes). Add the service first under **Services** if it does not exist. | **Stock → Items** |
 | 4 | Switch on **Purchases** and **Order from suppliers** to order goods, then **Receiving into stock** to put a delivery away from its order. | **Purchases & suppliers → Purchase orders**, then **Record delivery** |
@@ -2041,6 +2041,10 @@ You want a letter that looks like yours without learning a language of markup.
 A document is a page made of **bands**. The *header* carries your letterhead and the recipient. The *body* carries the lines. The *continuation* strip starts on page two, and the *footer* repeats on every page with your payment terms and legal mentions. You edit them in **Design** and check them in **Preview**; **Markup** shows the same bands as text for the day you need it.
 
 The designer opens on what prints today. A document nobody has designed shows the standard design, with a line above it that says so. Your first change is added to that design and makes it your own; until then nothing is stored. A language without a design of its own shows the one of the default language in the same way, a proforma the one of the invoice. Where the standard letter prints a document, your first change replaces the letter. **Reset to default** takes your own design away again: the document goes back to the standard, a language to the default language. It asks first when there is something of your own to lose, and Undo brings it back.
+
+Two people can work on the designs at the same time. Save changes only what you changed: what somebody else saved while your page was open stays. When both changed the same document in the same language, the one who saves last wins. When the stored designs cannot be read, nothing is saved, and your work stays open on the page.
+
+Before it stores anything, Save prints every design you changed as a trial: with your newest document of that kind where there is one, with a sample that has every field filled, and with no data. When one cannot print, nothing is saved. The message names the document, the language, the place and the cause, and the designer opens that document. A design you did not change is not checked and never stops you. Pictures are not part of the trial.
 
 | Piece | What it gives you | Choose it when |
 |---|---|---|

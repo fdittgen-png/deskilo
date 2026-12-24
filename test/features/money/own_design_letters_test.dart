@@ -129,7 +129,7 @@ void main() {
     final text = await _print(tester, InvoicePdfTemplate(extraDocs: {'agreement': _tall}), _agreement);
     expect(text, allOf(contains('Ana Martin'), isNot(contains('word word'))));
     expect(designFallbacks.take(), isTrue);
-    expect(_traced, contains(allOf(contains('agreement'), contains('is taller than a page'), contains('tooTall'))));
+    expect(_traced, contains(allOf(contains('agreement'), contains('body/row[1]'), contains('tooTall'))));
     expect(_traced, everyElement(isNot(contains('Ana'))));
   });
 

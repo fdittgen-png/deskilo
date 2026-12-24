@@ -71,7 +71,6 @@ void main() {
     final stock = _declaration(groups, 'stock');
     expect(_level(stock, 'operations'), [
       'drawer-stock',
-      'drawer-stock-movements',
       'drawer-stock-transfers',
       'drawer-stock-counts',
       'drawer-stock-cycle-counts',

@@ -99,6 +99,15 @@
       }
     }
   },
+  "reportBandErrorLiquid": "El marcador o la condición «{place}» no es correcto.",
+  "@reportBandErrorLiquid": {
+    "description": "Why a band of a design cannot be filled, after the name of the band: {place} is the placeholder or condition at fault",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "reportLayoutErrorTooTall": "La maqueta no se puede imprimir: «{place}» es más alto que una página.",
   "@reportLayoutErrorTooTall": {
     "description": "Refusal of a layout import: {place} is the element that is taller than a page",
@@ -216,5 +225,56 @@
         "type": "String"
       }
     }
+  },
+  "reportDesignNotSaved": "No se ha guardado. Sus cambios siguen abiertos aquí. Inténtelo de nuevo.",
+  "@reportDesignNotSaved": {
+    "description": "Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page"
+  },
+  "reportDesignCannotPrint": "No se ha guardado. {document} ({language}) no se puede imprimir. {cause}",
+  "@reportDesignCannotPrint": {
+    "description": "Refusal of Save in the report editor: {document} is the document, {language} the language of its design, {cause} the sentence that names the place and the reason",
+    "placeholders": {
+      "document": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseIn": "{place}: {cause}",
+  "@reportDesignCauseIn": {
+    "description": "Where a band of a design is at fault: {place} is the band, {cause} the reason as a sentence",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignPlaceHeader": "Encabezado",
+  "@reportDesignPlaceHeader": {
+    "description": "The header band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceBody": "Cuerpo",
+  "@reportDesignPlaceBody": {
+    "description": "The body band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceFooter": "Pie",
+  "@reportDesignPlaceFooter": {
+    "description": "The footer band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceStrip": "Franja de la página 2",
+  "@reportDesignPlaceStrip": {
+    "description": "The strip at the top of every page after the first, as the place of a fault in a design"
+  },
+  "reportDesignCauseUnknown": "Con este diseño no se puede componer la página.",
+  "@reportDesignCauseUnknown": {
+    "description": "Reason why a design cannot be printed when no place in it is known"
   }
 }

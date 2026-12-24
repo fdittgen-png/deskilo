@@ -63,10 +63,14 @@ Future<void> openStockItem(WidgetTester tester, String rowKey) async {
   await tester.pump();
   await tester.tap(target);
   await settleStock(tester);
-  if (desk) {
-    await tester.tap(find.byKey(const ValueKey('stock-items-open')));
-    await settleStock(tester);
-  }
+}
+
+/// Ticks the row [rowKey] of the grid at the desk, for its toolbar.
+Future<void> tickStockItem(WidgetTester tester, String rowKey) async {
+  await tester.tap(
+    find.descendant(of: find.byKey(ValueKey('stock-item-$rowKey')), matching: find.byType(Checkbox)),
+  );
+  await settleStock(tester);
 }
 
 /// The action [key] on the open item's page (at the desk the toolbar carries the same key).

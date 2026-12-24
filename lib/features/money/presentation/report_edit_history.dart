@@ -11,9 +11,14 @@ typedef ImportedText = ({String? before, String after});
 /// imports brought along.
 @immutable
 class ReportDraft {
-  const ReportDraft({this.bands = ReportBands.empty, this.layout = '', this.texts = const {}});
+  const ReportDraft({this.bands = ReportBands.empty, this.layout = '', this.texts = const {}, this.picked = false});
 
   final ReportBands bands;
+
+  /// Whether the bands were chosen as a whole, from the ready-made reports or a file, or were stored like this. Then
+  /// they may say the same as the standard and still be meant: they stop the standard letter. Bands that were only typed
+  /// back to the standard are not.
+  final bool picked;
 
   /// The layout this language has of its own; '' when it has none.
   final String layout;
@@ -21,8 +26,9 @@ class ReportDraft {
   /// The owner's texts by key that imported layouts brought, so that taking an import back takes them back too.
   final Map<String, ImportedText> texts;
 
-  /// This draft with other [bands].
-  ReportDraft withBands(ReportBands bands) => ReportDraft(bands: bands, layout: layout, texts: texts);
+  /// This draft with other [bands], [picked] as a whole or, without a word about it, as those before them were.
+  ReportDraft withBands(ReportBands bands, {bool? picked}) =>
+      ReportDraft(bands: bands, layout: layout, texts: texts, picked: picked ?? this.picked);
 
   /// This draft with [layout] from a file or, with '', without one. [brought] are the texts of the file, which come over
   /// the [present] ones of the language.
@@ -32,6 +38,7 @@ class ReportDraft {
     Map<String, String> present = const {},
   }) => ReportDraft(
     bands: bands,
+    picked: picked,
     layout: layout,
     texts: {
       ...texts,
@@ -70,12 +77,16 @@ class ReportDraft {
     return next;
   }
 
-  /// Whether [other] says the same in every part.
-  bool sameAs(ReportDraft other) =>
+  /// Whether the bands of [other] say the same, letter by letter.
+  bool hasBandsOf(ReportDraft other) =>
       bands.header == other.bands.header &&
       bands.body == other.bands.body &&
       bands.footer == other.bands.footer &&
-      bands.continuation == other.bands.continuation &&
+      bands.continuation == other.bands.continuation;
+
+  /// Whether [other] says the same in every part. How its bands came about is no part of it.
+  bool sameAs(ReportDraft other) =>
+      hasBandsOf(other) &&
       layout == other.layout &&
       mapEquals(texts, other.texts);
 }

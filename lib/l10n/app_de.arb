@@ -23936,6 +23936,15 @@
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
   },
+  "reportBandErrorLiquid": "Der Platzhalter oder die Bedingung „{place}“ stimmt nicht.",
+  "@reportBandErrorLiquid": {
+    "description": "Why a band of a design cannot be filled, after the name of the band: {place} is the placeholder or condition at fault",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "reportBusinessDesignNotPrinted": "Das eigene Layout des Unternehmens konnte nicht gedruckt werden; ein anderes wurde verwendet.",
   "reportCoaAccounts": "Vorgeschlagene Konten",
   "@reportCoaAccounts": {
@@ -23977,6 +23986,37 @@
   "reportCoversOverview": "Was auf Sie wartet, dann die Zahlen, die Sie lesen dürfen.",
   "reportCoversRegister": "Jede Rechnung in einer Zeile: Datum, Name, Betrag und Status.",
   "reportCoversVat": "Die Umsatzsteuererklärungen jedes Zeitraums, aus den ausgestellten Rechnungen erstellt.",
+  "reportDesignCannotPrint": "Nicht gespeichert. {document} ({language}) lässt sich nicht drucken. {cause}",
+  "@reportDesignCannotPrint": {
+    "description": "Refusal of Save in the report editor: {document} is the document, {language} the language of its design, {cause} the sentence that names the place and the reason",
+    "placeholders": {
+      "document": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseIn": "{place}: {cause}",
+  "@reportDesignCauseIn": {
+    "description": "Where a band of a design is at fault: {place} is the band, {cause} the reason as a sentence",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseUnknown": "Aus diesem Design lässt sich keine Seite machen.",
+  "@reportDesignCauseUnknown": {
+    "description": "Reason why a design cannot be printed when no place in it is known"
+  },
   "reportDesignEmpty": "Leeres Band — fügen Sie unten ein Element hinzu.",
   "@reportDesignEmpty": {
     "description": "True WYSIWYG design surface (#498)"
@@ -24008,6 +24048,10 @@
   "reportDesignFileTypeLabel": "JSON",
   "reportDesignImport": "Vorlage importieren",
   "reportDesignImported": "Vorlage importiert. Zum Behalten speichern.",
+  "reportDesignNotSaved": "Nicht gespeichert. Ihre Änderungen sind hier noch offen. Versuchen Sie es noch einmal.",
+  "@reportDesignNotSaved": {
+    "description": "Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page"
+  },
   "reportDesignNoticeEmptied": "Alle Bänder sind leer. Das Dokument wird gedruckt, als hätte es keine eigene Gestaltung.",
   "@reportDesignNoticeEmptied": {
     "description": "Report editor, when every band of the open document was emptied"
@@ -24031,6 +24075,22 @@
   "reportDesignNoticeStandard": "Das ist die Standardgestaltung. Ihre erste Änderung macht sie zu Ihrer eigenen.",
   "@reportDesignNoticeStandard": {
     "description": "Report editor, above a document nobody has designed yet"
+  },
+  "reportDesignPlaceBody": "Hauptteil",
+  "@reportDesignPlaceBody": {
+    "description": "The body band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceFooter": "Fuß",
+  "@reportDesignPlaceFooter": {
+    "description": "The footer band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceHeader": "Kopf",
+  "@reportDesignPlaceHeader": {
+    "description": "The header band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceStrip": "Streifen ab Seite 2",
+  "@reportDesignPlaceStrip": {
+    "description": "The strip at the top of every page after the first, as the place of a fault in a design"
   },
   "reportDesignerDesign": "Entwurf",
   "@reportDesignerDesign": {
@@ -30602,7 +30662,9 @@
     "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Es ist noch nichts auf Lager.",
+  "stockEmptyCount": "Eingeben, was in Ihren Regalen liegt",
   "stockEmptyFiltered": "Zu diesen Filtern gibt es nichts.",
+  "stockEmptyOrder": "Neue Bestellung",
   "stockEnteredLabel": "Erfasst",
   "stockExpiryAny": "Alle",
   "@stockExpiryAny": {
@@ -30704,7 +30766,6 @@
   "stockItemAddOpenServices": "Leistungen öffnen",
   "stockItemAddTitle": "Artikel hinzufügen",
   "stockItemAttentionLow": "Niedriger Bestand",
-  "stockItemAttentionNoPlace": "Kein Lagerort",
   "stockItemAttentionNoPrice": "Kein Preis",
   "stockItemEditDetails": "Artikel bearbeiten",
   "stockItemEditGroup": "Gruppe ändern",
@@ -30750,7 +30811,7 @@
   "stockItemSectionSuppliers": "Lieferantenartikel",
   "stockItemSectionVariants": "Varianten",
   "stockItemSeeWhere": "Alle Orte ansehen",
-  "stockItemsEmpty": "Noch keine Artikel. Ein Artikel ist eine Leistung, die Sie im Lager führen: Wählen Sie Artikel hinzufügen.",
+  "stockItemsEmpty": "Noch keine Artikel. Fügen Sie hinzu, was Sie verkaufen oder auf Lager halten.",
   "@stockItemsEmpty": {
     "description": "the stock pages and group (#4299)"
   },
@@ -30758,7 +30819,7 @@
   "@stockItemsIntro": {
     "description": "the stock pages and group (#4299)"
   },
-  "stockItemsSelectHint": "Wählen Sie einen Artikel aus, um ihn zu bearbeiten",
+  "stockItemsSelectHint": "Haken Sie einen Artikel an, um ihn zu bearbeiten",
   "stockItemsTitle": "Artikel",
   "@stockItemsTitle": {
     "description": "the stock pages and group (#4299)"
@@ -30987,7 +31048,7 @@
   },
   "stockMovementNotFound": "Diese Bewegung gibt es nicht, oder Sie dürfen sie nicht sehen.",
   "stockMovementTitle": "Bewegung",
-  "stockMovementsEmpty": "Noch keine Bewegungen.",
+  "stockMovementsEmpty": "Hier steht künftig jede Lieferung, jede Umlagerung, jeder Verkauf und jede Korrektur Ihrer Ware.",
   "stockNoLot": "Ohne Charge",
   "stockOrderNothingInStock": "Von dieser Bestellung ist nichts im Lager.",
   "stockPlaceActive": "In Gebrauch",
@@ -31017,6 +31078,7 @@
   "@stockPlaceKindBin": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceKindOther": "Andere Art von Lagerort",
   "stockPlaceKindShelf": "Regal",
   "@stockPlaceKindShelf": {
     "description": "#4169 the stock editors: a label or message"
@@ -31563,7 +31625,7 @@
   "stockRegistryHomePlace": "Fester Lagerort",
   "stockRegistryHomeTitle": "Fester Lagerort von {item}",
   "stockRegistryMore": "Mehr anzeigen",
-  "stockRegistryNoHome": "kein fester Lagerort",
+  "stockRegistryNoHome": "Kein fester Lagerort",
   "stockRegistryOnHand": "{quantity} vorrätig",
   "stockRegistryPlaceFilter": "Lagerort",
   "stockRegistrySearch": "Artikel nach Name, Barcode oder Adresse suchen",

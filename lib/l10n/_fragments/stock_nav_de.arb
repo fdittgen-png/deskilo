@@ -2,7 +2,7 @@
   "@@locale": "de",
   "stockItemsTitle": "Artikel",
   "stockItemsIntro": "Die Artikel, die das Unternehmen führt und verkauft: Einstellungen, Varianten und Lieferantenartikel je Artikel.",
-  "stockItemsEmpty": "Noch keine Artikel. Ein Artikel ist eine Leistung, die Sie im Lager führen: Wählen Sie Artikel hinzufügen.",
+  "stockItemsEmpty": "Noch keine Artikel. Fügen Sie hinzu, was Sie verkaufen oder auf Lager halten.",
   "stockSettingsTitle": "Lagereinstellungen",
   "stockSettingsFeatures": "Lagerfunktionen",
   "stockSettingsValues": "Lagerregeln",

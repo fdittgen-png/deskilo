@@ -19,26 +19,25 @@ import '../../../core/ui/kit/kit_action_button.dart';
 import '../../../core/ui/kit/status_chip.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/service_item.dart';
-import '../../money/presentation/vat_price_label.dart';
-import '../../money/providers/money_providers.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
-import '../domain/stock_config.dart';
 import '../domain/stock_item_attention.dart';
 import '../domain/stock_registry.dart';
 import '../providers/stock_item_providers.dart';
 import '../providers/stock_providers.dart';
 import 'stock_item_actions.dart';
+import 'stock_item_card.dart' show stockItemHome;
 import 'stock_item_parts.dart';
+import 'stock_item_price.dart';
 import 'stock_item_sections.dart';
+import 'stock_place_text.dart';
 
 /// The words of what an item needs.
 String stockAttentionText(AppLocalizations l10n, StockAttention a) =>
     switch (a) {
       StockAttention.belowReorder => l10n.stockItemAttentionLow,
       StockAttention.noPrice => l10n.stockItemAttentionNoPrice,
-      StockAttention.noPlace => l10n.stockItemAttentionNoPlace,
     };
 
 /// The sections of the item [itemId], from its registry [rows] (the item, or one row per variant) and its
@@ -138,16 +137,8 @@ class StockItemView extends ConsumerWidget {
     final format = appFormatOf(context);
     final main = _main;
     final price = service?.priceCents ?? main.priceCents;
-    final vat = service == null
-        ? null
-        : vatRateSuffix(
-            chargesVat:
-                ref.watch(currentWorkspaceProvider).value?.vatRegime ==
-                'vat_registered',
-            rates: ref.watch(vatRatesProvider).value ?? const [], // empty-ok: an unread rate names no VAT, never a wrong one
-            vatRateId: service!.vatRateId,
-            format: format,
-          );
+    final prices = StockItemPrices.watch(ref);
+    final vat = prices.vat(context, main);
     final cost = !main.costVisible
         ? l10n.stockRegistryCostHidden
         : main.costMinor == null
@@ -161,7 +152,7 @@ class StockItemView extends ConsumerWidget {
         StockItemFacts(
           facts: [
             StockItemFact(
-              label: l10n.servicesPrice,
+              label: prices.label(l10n),
               value: price == null
                   ? l10n.stockItemAttentionNoPrice
                   : format.money(price),
@@ -169,7 +160,7 @@ class StockItemView extends ConsumerWidget {
             if (vat != null)
               StockItemFact(label: l10n.stockItemFactVat, value: vat),
             if (main.unit.isNotEmpty)
-              StockItemFact(label: l10n.standaloneInvoiceLineUnit, value: main.unit),
+              StockItemFact(label: l10n.standaloneInvoiceLineUnit, value: stockUnitWord(l10n, main.unit)),
             if (main.barcode case final code?)
               StockItemFact(label: l10n.stockItemFactBarcode, value: code),
             StockItemFact(label: l10n.stockItemFactCost, value: cost),
@@ -191,19 +182,18 @@ class StockItemView extends ConsumerWidget {
 
   Widget _stock(BuildContext context, WidgetRef ref, bool mayManage) {
     final l10n = context.l10n;
-    final format = appFormatOf(context);
     final separator = ref.watch(stockAddressSeparatorProvider);
     // The places only feed the home place's choice: read while the section shows.
     ref.watch(stockPlaceConfigsProvider(workspaceId));
     final acts = _actions(context, ref);
-    String home(StockRegistryRow r) => switch (r.homeAddressPath) {
-      final path? => l10n.stockRegistryHome(
-        path.split(stockAddressJoint).join(separator),
-      ),
-      null => l10n.stockRegistryNoHome,
-    };
+    final several = ref.watch(stockSeveralPlacesProvider(workspaceId));
+    // null: a business with one place says nothing about an item without a home place
+    String? home(StockRegistryRow r) {
+      final said = stockItemHome(context, r, separator, several: several);
+      return said == null || r.homeAddressPath == null ? said : l10n.stockRegistryHome(said);
+    }
     String onHand(StockRegistryRow r) => l10n.stockRegistryOnHand(
-      l10n.stockQuantityWithUnit(format.shownQuantity(r.onHand), r.unit),
+      stockQuantityShown(context, r.onHand, r.unit),
     );
     return StockItemSection(
       key: const ValueKey('stock-item-section-stock'),
@@ -215,7 +205,7 @@ class StockItemView extends ConsumerWidget {
             title: r.variantLabel ?? onHand(r),
             subtitle: r.variantLabel == null
                 ? home(r)
-                : '${onHand(r)} · ${home(r)}',
+                : [onHand(r), ?home(r)].join(' · '),
             action: !mayManage
                 ? null
                 : TextButton.icon(

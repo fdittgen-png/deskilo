@@ -10,14 +10,17 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/share/file_sharer.dart';
+import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../domain/invoice_report.dart';
 import '../../domain/report_kind.dart';
 import '../../domain/report_layout/layout_render.dart';
+import '../../domain/report_template_assembly.dart' show reportDraftKey, reportTemplateLanguages;
 import '../../providers/money_providers.dart';
 import '../../providers/money_workspace_seam.dart' show currentWorkspaceProvider;
+import '../design_trial.dart';
 import '../invoice_actions.dart';
 import '../invoice_documents.dart';
 import '../prepared_letter.dart';
@@ -26,6 +29,7 @@ import '../report_defaults.dart';
 import '../report_facts_of.dart' show invoicePrintPeopleOf;
 import '../report_kind_labels.dart';
 import '../report_layout_actions.dart';
+import 'report_band_words.dart';
 import 'report_draft_actions.dart';
 import 'template_live_data.dart';
 
@@ -149,9 +153,8 @@ mixin ReportDraftDocuments on ReportDraftActions {
   String? _refusalOf(PrintedDesign design, Map<String, Object?> data) {
     switch (design) {
       case BandDesign(:final bands):
-        return renderReportBands(bands: bands, data: data) == null
-            ? reportBandsError(bands: bands, data: data) ?? ''
-            : null;
+        final fault = reportBandsError(bands: bands, data: data);
+        return fault == null ? null : reportBandFaultText(fault, context.l10n);
       case LayoutDesign(:final xml):
         try {
           renderLayoutDocument(xml, data);
@@ -161,5 +164,41 @@ mixin ReportDraftDocuments on ReportDraftActions {
           return layoutRefusalText(e);
         }
     }
+  }
+
+  /// Every design changed here with what it is tried on: the newest document of its kind where there is one, the sample
+  /// with every field filled, and no data at all.
+  Future<List<DesignTrial>> editorTrials() async {
+    final (:bands, :layouts) = editorChanged(editorReminderLevels);
+    final keys = {...bands.keys, ...layouts.keys};
+    if (keys.isEmpty) return const [];
+    // The newest invoice may not have been read yet. Somebody who cannot read it still saves: the sample stands in.
+    await runGuarded(context,
+        domain: 'money', message: 'read invoices for the trial of designs failed', action: () => ref.read(invoicesProvider.future));
+    if (!mounted) return const [];
+    return [
+      for (final lang in ['', ...reportTemplateLanguages])
+        for (final kind in reportKinds(reminderLevels: editorReminderLevels))
+          if (reportDraftKey(lang, kind.id) case final key when keys.contains(key))
+            (
+              kind: kind,
+              lang: lang,
+              bands: bands[key] ?? ReportBands.empty,
+              layout: layouts[key] ?? '',
+              paper: kindPaperOf(ref, kind.id, reminderLevels: editorReminderLevels),
+              data: [
+                for (final data in [
+                  ?liveReportData(context, ref, kind.id),
+                  sampleReportData(lang.isEmpty ? context.l10n : l10nForLanguage(lang)),
+                  const <String, Object?>{},
+                ])
+                  withOwnerTexts(data, {
+                    ...editorTextsFor(''),
+                    for (final MapEntry(key: name, :value) in editorTextsFor(lang).entries)
+                      if (value.isNotEmpty) name: value,
+                  }),
+              ],
+            ),
+    ];
   }
 }
