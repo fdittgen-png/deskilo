@@ -108,14 +108,13 @@ void main() {
     final today = _step(quality, 'database', 'Database disciplines');
     expect('${today['run']}', isNot(contains('tests_day.sh')));
     final ahead = _step(quality, 'database', 'Database disciplines on another day');
-    expect(ahead['if'], "env.TESTS_DAY != '' && steps.migrations.outcome == 'success'");
-    expect(
-      '${ahead['run']}',
+    expect('${ahead['run']}'.trim().split('\n'), [
+      r'[ -n "$TESTS_DAY" ] || { echo "no other day is asked for"; exit 0; }',
       r'bash scripts/tests_day.sh machine bash scripts/pgtap_run.sh "$DB_URL"',
-    );
+    ]);
     expect(
       '${_step(quality, 'database', 'Gate')['run']}',
-      contains(r"${{ env.TESTS_DAY == '' && 'success' || steps.pgtap_day.outcome }}"),
+      contains(r'"Database disciplines on another day=${{ steps.pgtap_day.outcome }}"'),
     );
   });
 

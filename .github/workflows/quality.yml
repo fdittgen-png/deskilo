@@ -1617,12 +1617,14 @@ jobs:
       # four copies, so that this machine soon has the right time again.
       - name: Database disciplines on another day
         id: pgtap_day
-        if: env.TESTS_DAY != '' && steps.migrations.outcome == 'success'
+        if: steps.migrations.outcome == 'success'
         continue-on-error: true
         env:
           DB_URL: ${{ steps.migrations.outputs.db-url }}
           PGTAP_JOBS: '4'
-        run: bash scripts/tests_day.sh machine bash scripts/pgtap_run.sh "$DB_URL"
+        run: |
+          [ -n "$TESTS_DAY" ] || { echo "no other day is asked for"; exit 0; }
+          bash scripts/tests_day.sh machine bash scripts/pgtap_run.sh "$DB_URL"
 
       # #1313 — the policies the migrations actually build, read from the
       # replay and never parsed out of the SQL: 0030 creates a policy 0051
@@ -1840,7 +1842,7 @@ jobs:
           bash scripts/job_gate.sh \
             "Migration safety=${{ steps.migrations.outcome }}" \
             "Database disciplines=${{ steps.pgtap.outcome }}" \
-            "Database disciplines on another day=${{ env.TESTS_DAY == '' && 'success' || steps.pgtap_day.outcome }}" \
+            "Database disciplines on another day=${{ steps.pgtap_day.outcome }}" \
             "Policies equal the migrations=${{ steps.policies.outcome }}" \
             "Effective contract=${{ steps.contract.outcome }}" \
             "Restore drill=${{ steps.restore.outcome }}" \
