@@ -15,6 +15,8 @@
 #                          journeys peaks near 3 GB between two collections
 #   FLUTTER_TEST           the test command (default `flutter test`; on a
 #                          workstation, the guarded wrapper)
+#   TESTS_DAY              the day the tests believe in (scripts/tests_day.sh);
+#                          empty is today
 #
 # Bundled: the files that may share an isolate run in a few compiled
 # entrypoints (tool/test_bundles.dart), which saves a compile and a process
@@ -30,6 +32,7 @@ rm -f shard/tests.jsonl shard/lcov.info shard/tests-exit.txt
 cov=()
 [ "${TEST_COVERAGE:-on}" = "off" ] || cov=(--coverage)
 jobs=${TEST_CONCURRENCY:-$(nproc 2>/dev/null || sysctl -n hw.ncpu)}
+if [ -n "${TESTS_DAY:-}" ]; then FLUTTER_TEST='bash scripts/tests_day.sh flutter'; fi
 read -r -a tester <<< "${FLUTTER_TEST:-flutter test}"
 
 # A runner that runs out of memory dies with "The runner has received a
