@@ -12,6 +12,7 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/delivery_note_report.dart';
 import '../domain/goods_delivery.dart';
 import '../domain/quote_report.dart' show quoteFormatsFor;
+import '../providers/money_workspace_seam.dart' show currentWorkspaceProvider;
 import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
@@ -41,11 +42,13 @@ class DeliveryNotePrint {
     required String source,
     required ({String name, String address}) customer,
   }) => printOrRetry(context, 'delivery_note', () async {
+    // a delivery does not say whose it is: it was tapped on this business's page
+    final business = ref.read(currentWorkspaceProvider).value?.id;
     await readDocumentPolicies(ref); // #3742 — the template and rules, read
     if (!context.mounted) return;
     // the note is written in the business's document language and its country's conventions
     final locale = businessDocumentLocale(ref);
-    final l10n = await wordsForThisBusiness(context, ref, locale.language);
+    final l10n = await wordsForThisBusiness(context, ref, locale.language, of: business);
     if (l10n == null || !context.mounted) return;
     final letterhead = quoteLetterheadOf(ref);
     // the quote's formats: a day and an exact quantity in the business's document language and conventions

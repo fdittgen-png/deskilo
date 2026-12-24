@@ -25,6 +25,7 @@ import '../domain/seller_address.dart';
 import '../providers/customer_statement_providers.dart';
 import '../providers/money_providers.dart';
 import '../providers/money_workspace_seam.dart';
+import 'business_shown.dart';
 import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
@@ -102,10 +103,12 @@ class CustomerStatementPeriodPrint {
         ? ''
         : await customerDocumentLanguage(ref, latest);
     if (!context.mounted) return;
-    await _print(period, one, latest, space, language, now);
+    await _print(workspaceId, period, one, latest, space, language, now);
   });
 
+  /// Prints what the business [workspaceId] answered, and only while that one is shown.
   Future<void> _print(
+    String workspaceId,
     CustomerStatementPeriod period,
     PeriodCurrency one,
     Invoice? customer,
@@ -117,8 +120,9 @@ class CustomerStatementPeriodPrint {
     final language = customerLanguage.isEmpty
         ? AppLanguage.missingOf(context)?.languageCode ?? ''
         : customerLanguage;
-    final l10n = language.isEmpty ? context.l10n : await wordsForThisBusiness(context, ref, language, of: space?.workspaceId);
+    final l10n = language.isEmpty ? context.l10n : await wordsForThisBusiness(context, ref, language, of: workspaceId);
     if (l10n == null || !context.mounted) return;
+    stopUnlessShown(ref, workspaceId); // the reader's words are not waited for
     final data = customerStatementPeriodReportData(
       one,
       StatementLetter(

@@ -53,7 +53,8 @@ import 'widgets/einvoice_today_values.dart';
 /// wants (#2358 — XML for a network, Factur-X for a person) and posts it
 /// to the workspace's platform through the edge function, which holds the
 /// credential and records the attempt (0073). The document that leaves is
-/// built by the same builder as the download — no second truth.
+/// built by the same builder as the download — no second truth. It leaves for
+/// the business that issued [invoice], and only while that one is shown.
 Future<void> sendEInvoice(
   BuildContext context,
   WidgetRef ref,
@@ -61,7 +62,6 @@ Future<void> sendEInvoice(
   required InvoiceParty seller,
   required InvoiceParty buyer,
   required String iban,
-  required String workspaceId,
   String environment = 'prod',
   String destination = 'government',
   String provider = 'generic',
@@ -80,6 +80,8 @@ Future<void> sendEInvoice(
     errorText:
         l10n.workspaceGenericError,
     action: () async {
+      // what the document takes from the business is read next
+      stopUnlessShown(ref, invoice.workspaceId);
       final ({List<int> bytes, String fileName}) file;
       if (format == EInvoiceFormat.facturX) {
         // #3853 — the stored original leaves, the same bytes as everywhere
@@ -89,11 +91,11 @@ Future<void> sendEInvoice(
         file = await _channelXmlFile(ref, format, invoice, seller: seller, buyer: buyer, iban: iban);
       }
       if (file.fileName.isEmpty) return;
-      stopUnlessShown(ref, workspaceId);
+      stopUnlessShown(ref, invoice.workspaceId);
       result = await ref
           .read(eInvoiceTransmissionsProvider)
           .sendEInvoice(
-            workspaceId: workspaceId,
+            workspaceId: invoice.workspaceId,
             invoiceId: invoice.id,
             fileName: file.fileName,
             mimeType: format.mimeType,
@@ -189,6 +191,8 @@ Future<void> exportEInvoice(
       AppSnack.error(context, context.l10n.accountingExportContextNotReady);
       return;
     }
+    // Another business shown would judge the invoice by its own country and account.
+    stopUnlessShown(ref, invoice.workspaceId);
     // #5291 -- the route of the country the invoice was issued from;
     // [countryCode] (the business's) only for one that stored none.
     final route = eInvoiceRouteFor(
@@ -200,6 +204,7 @@ Future<void> exportEInvoice(
     // #4120 — the account the invoice stored, else today's, named below.
     final basis = await _sendBasis(ref, invoice.id);
     if (!context.mounted) return;
+    stopUnlessShown(ref, invoice.workspaceId);
     // The invoice's own snapshot, or the live workspace identity for
     // pre-0069 documents (see sellerOf).
     final subject = (
@@ -208,11 +213,11 @@ Future<void> exportEInvoice(
       buyer: buyerOf(invoice, workspace),
       liveSeller: workspaceParty(workspace),
       iban: basis.accountOr(workspaceIban(workspace)),
-      workspaceId: workspace.id,
     );
     final roles = _eInvoiceRoles(ref);
     final gateway = await _probeEInvoiceGateway(ref);
     if (!context.mounted) return;
+    stopUnlessShown(ref, invoice.workspaceId);
     final run = _EInvoiceExportRun(context, ref, subject);
     final export = await run.ask(
       reference: reference,
@@ -252,7 +257,6 @@ typedef _EInvoiceSubject = ({
   InvoiceParty buyer,
   InvoiceParty liveSeller,
   String iban,
-  String workspaceId,
 });
 
 /// Who may fix the identity (the owner) and who may send
@@ -419,7 +423,6 @@ class _EInvoiceExportRun {
       seller: s.seller,
       buyer: s.buyer,
       iban: s.iban,
-      workspaceId: s.workspaceId,
       environment: environment,
       destination: toCustomer ? 'customer' : 'government',
       provider: gateway.provider.wire,
@@ -434,10 +437,11 @@ class _EInvoiceExportRun {
     message: 'factur-x export failed',
     errorText: context.l10n.workspaceGenericError,
     action: () async {
+      stopUnlessShown(ref, s.invoice.workspaceId);
       // #3853 — the stored original, the same bytes as everywhere
       final file = await InvoiceDocumentFlow(context, ref).facturXFile(s.invoice, seller: s.seller, buyer: s.buyer, iban: s.iban);
       if (file.fileName.isEmpty) return;
-      stopUnlessShown(ref, s.workspaceId);
+      stopUnlessShown(ref, s.invoice.workspaceId);
       final bytes = Uint8List.fromList(file.bytes);
       if (share) {
         await ref.read(fileSharerProvider)(
@@ -463,12 +467,13 @@ class _EInvoiceExportRun {
       message: 'e-invoice export failed',
       errorText: l10n.workspaceGenericError,
       action: () async {
+        stopUnlessShown(ref, s.invoice.workspaceId);
         // read before the archive a credit note cites is awaited (#4558)
         final reference = requireWorkspaceTaxReference(ref);
         final archive = ref.read(invoicesProvider.future)..ignore();
         final words = await documentStringsOf(locale);
         final preceding = await precedingInvoiceForSend(s.invoice, () => archive);
-        stopUnlessShown(ref, s.workspaceId);
+        stopUnlessShown(ref, s.invoice.workspaceId);
         final xml = buildInvoiceUbl(EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, 
           preceding: preceding,
           creditedLineNote: words.creditedLine,
