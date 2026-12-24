@@ -28,9 +28,12 @@
 //   money2     test/features/money/ files named n..z, me/ and auth/, and the
 //              demo walks (test/ux/demo_*)
 //   workspace  test/features/workspace/
-//   rest       the other feature folders (a new one lands here)
+//   rest       the other feature folders (a new one lands here), and the
+//              calendar board (test/app/calendar/, test/core/ui/board/),
+//              moved from core by measured memory
 //   core       test/core/, test/app/ and test/features/profile/, except the
-//              demo files below and the folders moved to reservations and UX
+//              demo files below and the folders moved to reservations, UX and
+//              rest
 //
 // #3475 step 3 — test/core/demo/ is the heaviest folder of the core shard
 // (run 42715962952: 16.1 of its 46 file-minutes, the shard 16 min against
