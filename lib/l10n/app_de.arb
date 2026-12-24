@@ -23506,6 +23506,7 @@
   "@reportDesignNoticeStandard": {
     "description": "Report editor, above a document nobody has designed yet"
   },
+  "reportDesignerBandFault": "{band}: {reason}",
   "reportDesignerDesign": "Entwurf",
   "@reportDesignerDesign": {
     "description": "Report page designer: the editable-fields mode (#548)"
@@ -23543,6 +23544,7 @@
   "reportDesignerReplace": "Ersetzen",
   "reportDesignerReplaceBody": "Die Bänder dieses Dokuments werden ersetzt. Rückgängig holt sie zurück.",
   "reportDesignerReplaceTitle": "Aktuelles Layout ersetzen?",
+  "reportDesignerStripLabel": "Streifen oben auf Seite 2",
   "reportDesignerUndo": "Rückgängig",
   "reportDesignerZoom": "Zoom",
   "@reportDesignerZoom": {

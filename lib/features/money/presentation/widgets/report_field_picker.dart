@@ -195,39 +195,40 @@ final _meanings = <ReportPlaceholder, String Function(AppLocalizations)>{
 @visibleForTesting
 String reportFieldMarkup(String field) => _loopMarkup[ReportPlaceholder.of(field)] ?? '{{ $field }}';
 
-/// #1002 — a subscription row composes its own wording from the month and the
-/// percentage; every other kind keeps its label. #4481 — the till's tenders.
+/// The loop each list inserts. Every row ends with a line break before the loop does: without it the rows print as one.
+/// A subscription row composes its own wording from the month and the
+/// percentage; every other kind keeps its label.
 const _loopMarkup = <ReportPlaceholder, String>{
   ReportPlaceholder.lines:
-      '{% for line in lines %}{% if line.kind == "subscription" %}{{ line.month }} {{ line.pct }} %{% else %}{{ line.label }}{% endif %} | {{ line.amount }}{% endfor %}',
+      '{% for line in lines %}{% if line.kind == "subscription" %}{{ line.month }} {{ line.pct }} %{% else %}{{ line.label }}{% endif %} | {{ line.amount }}\n{% endfor %}',
   ReportPlaceholder.vat:
-      '{% for v in vat %}{{ v.rate }} | {{ v.net }} | {{ v.amount }}{% endfor %}',
+      '{% for v in vat %}{{ v.rate }} | {{ v.net }} | {{ v.amount }}\n{% endfor %}',
   ReportPlaceholder.usageRecords:
-      '{% for r in usage_records %}{{ r.date }} | {{ r.space }} | {{ r.counted }}{% endfor %}',
+      '{% for r in usage_records %}{{ r.date }} | {{ r.space }} | {{ r.counted }}\n{% endfor %}',
   ReportPlaceholder.configurationRows:
-      '{% for row in configuration_rows %}{{ row.label }} | {{ row.value }} | {{ row.detail }}{% endfor %}',
+      '{% for row in configuration_rows %}{{ row.label }} | {{ row.value }} | {{ row.detail }}\n{% endfor %}',
   ReportPlaceholder.vatFormBoxes:
-      '{% for box in vat_form_boxes %}{{ box.code }} | {{ box.label }} | {{ box.net }} | {{ box.vat }}{% endfor %}',
+      '{% for box in vat_form_boxes %}{{ box.code }} | {{ box.label }} | {{ box.net }} | {{ box.vat }}\n{% endfor %}',
   ReportPlaceholder.vatPositions:
-      '{% for p in vat_positions %}{{ p.number }} | {{ p.rate }} | {{ p.net }} | {{ p.vat }} | {{ p.gross }}{% endfor %}',
+      '{% for p in vat_positions %}{{ p.number }} | {{ p.rate }} | {{ p.net }} | {{ p.vat }} | {{ p.gross }}\n{% endfor %}',
   ReportPlaceholder.vatRateTotals:
-      '{% for t in vat_rate_totals %}{{ t.rate }} | {{ t.net }} | {{ t.vat }} | {{ t.gross }}{% endfor %}',
+      '{% for t in vat_rate_totals %}{{ t.rate }} | {{ t.net }} | {{ t.vat }} | {{ t.gross }}\n{% endfor %}',
   ReportPlaceholder.bookRows:
-      '{% for row in book_rows %}{{ row.label }} | {{ row.debit }} | {{ row.credit }} | {{ row.balance }}{% endfor %}',
+      '{% for row in book_rows %}{{ row.label }} | {{ row.debit }} | {{ row.credit }} | {{ row.balance }}\n{% endfor %}',
   ReportPlaceholder.statusMembers:
-      '{% for m in status_members %}{{ m.number }} {{ m.name }} | {{ m.invoiced }} / {{ m.paid }}{% endfor %}',
+      '{% for m in status_members %}{{ m.number }} {{ m.name }} | {{ m.invoiced }} / {{ m.paid }}\n{% endfor %}',
   ReportPlaceholder.receiptTenders:
-      '{% for t in receipt_tenders %}{{ t.label }} | {{ t.amount }}{% endfor %}',
+      '{% for t in receipt_tenders %}{{ t.label }} | {{ t.amount }}\n{% endfor %}',
   ReportPlaceholder.taxRules:
       '{% for rule in tax_rules %}{{ rule.line }}\n{% endfor %}',
   ReportPlaceholder.receiptTaxSplit:
-      '{% for t in receipt_tax_split %}{{ t.label }} | {{ t.amount }}{% endfor %}',
-  ReportPlaceholder.services: '{% for row in services %}{{ row.label }} | {{ row.amount }}{% endfor %}',
-  ReportPlaceholder.packages: '{% for row in packages %}{{ row.label }} | {{ row.amount }}{% endfor %}',
-  ReportPlaceholder.openPositions: '{% for row in open_positions %}{{ row.label }} | {{ row.amount }}{% endfor %}',
-  ReportPlaceholder.paymentsCredits: '{% for row in payments_credits %}{{ row.label }} | {{ row.amount }}{% endfor %}',
+      '{% for t in receipt_tax_split %}{{ t.label }} | {{ t.amount }}\n{% endfor %}',
+  ReportPlaceholder.services: '{% for row in services %}{{ row.label }} | {{ row.amount }}\n{% endfor %}',
+  ReportPlaceholder.packages: '{% for row in packages %}{{ row.label }} | {{ row.amount }}\n{% endfor %}',
+  ReportPlaceholder.openPositions: '{% for row in open_positions %}{{ row.label }} | {{ row.amount }}\n{% endfor %}',
+  ReportPlaceholder.paymentsCredits: '{% for row in payments_credits %}{{ row.label }} | {{ row.amount }}\n{% endfor %}',
   ReportPlaceholder.invoicedSeparately:
-      '{% for row in invoiced_separately %}{{ row.label }} | {{ row.amount }}{% endfor %}',
+      '{% for row in invoiced_separately %}{{ row.label }} | {{ row.amount }}\n{% endfor %}',
 };
 
 class _FieldPickerSheet extends StatefulWidget {

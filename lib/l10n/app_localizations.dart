@@ -66731,6 +66731,12 @@ abstract class AppLocalizations {
   /// **'This is the standard design. Your first change makes it your own.'**
   String get reportDesignNoticeStandard;
 
+  /// Which part of a report design has a mistake and what the template engine says about it, inside reportDesignerError. Placeholders: {band} (String), the label of the part; {reason} (String), an English message of the engine.
+  ///
+  /// In en, this message translates to:
+  /// **'{band}: {reason}'**
+  String reportDesignerBandFault(String band, String reason);
+
   /// Report page designer: the editable-fields mode (#548)
   ///
   /// In en, this message translates to:
@@ -66832,6 +66838,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Replace the current layout?'**
   String get reportDesignerReplaceTitle;
+
+  /// The name of the strip that opens page 2 and the later pages of a report, in the message about a mistake in a design. The designer names the header, the body and the footer by their own labels.
+  ///
+  /// In en, this message translates to:
+  /// **'Strip at the top of page 2'**
+  String get reportDesignerStripLabel;
 
   /// Shown as a text in report history controls (money).
   ///

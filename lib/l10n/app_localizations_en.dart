@@ -42985,6 +42985,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'This is the standard design. Your first change makes it your own.';
 
   @override
+  String reportDesignerBandFault(String band, String reason) {
+    return '$band: $reason';
+  }
+
+  @override
   String get reportDesignerDesign => 'Design';
 
   @override
@@ -43046,6 +43051,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportDesignerReplaceTitle => 'Replace the current layout?';
+
+  @override
+  String get reportDesignerStripLabel => 'Strip at the top of page 2';
 
   @override
   String get reportDesignerUndo => 'Undo';

@@ -1352,5 +1352,7 @@
   "legalSectionEinvoice": "Factura electrónica",
   "legalSectionWindow": "Ventana del sobre",
   "legalSectionCountry": "Normas de su país",
-  "invoiceStatusUnverified": "Pendiente de verificación"
+  "invoiceStatusUnverified": "Pendiente de verificación",
+  "reportDesignerStripLabel": "Franja superior de la página 2",
+  "reportDesignerBandFault": "{band}: {reason}"
 }

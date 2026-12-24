@@ -16,6 +16,7 @@ import '../../domain/invoice_pdf_template.dart';
 import '../../domain/invoice_report.dart';
 import '../../providers/money_providers.dart';
 import 'report_image_notice.dart';
+import 'report_band_words.dart';
 import 'report_page_style.dart';
 import 'report_preview.dart';
 import 'report_visual_editor.dart';
@@ -258,7 +259,8 @@ class ReportPageDesignerState extends ConsumerState<ReportPageDesigner> {
     final report = renderReportBands(bands: _bands, data: data);
     if (report == null) {
       // #822 — say WHAT is wrong, not that something is.
-      final why = reportBandsError(bands: _bands, data: data) ?? '';
+      final fault = reportBandsError(bands: _bands, data: data);
+      final why = fault == null ? '' : reportBandFaultText(fault, l10n);
       return Text(
         l10n.reportDesignerError(why),
         key: const ValueKey('report-designer-preview-error'),

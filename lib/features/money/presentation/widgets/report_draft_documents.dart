@@ -26,6 +26,7 @@ import '../report_defaults.dart';
 import '../report_facts_of.dart' show invoicePrintPeopleOf;
 import '../report_kind_labels.dart';
 import '../report_layout_actions.dart';
+import 'report_band_words.dart';
 import 'report_draft_actions.dart';
 import 'template_live_data.dart';
 
@@ -149,9 +150,8 @@ mixin ReportDraftDocuments on ReportDraftActions {
   String? _refusalOf(PrintedDesign design, Map<String, Object?> data) {
     switch (design) {
       case BandDesign(:final bands):
-        return renderReportBands(bands: bands, data: data) == null
-            ? reportBandsError(bands: bands, data: data) ?? ''
-            : null;
+        final fault = reportBandsError(bands: bands, data: data);
+        return fault == null ? null : reportBandFaultText(fault, context.l10n);
       case LayoutDesign(:final xml):
         try {
           renderLayoutDocument(xml, data);

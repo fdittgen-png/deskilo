@@ -43425,6 +43425,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das ist die Standardgestaltung. Ihre erste Änderung macht sie zu Ihrer eigenen.';
 
   @override
+  String reportDesignerBandFault(String band, String reason) {
+    return '$band: $reason';
+  }
+
+  @override
   String get reportDesignerDesign => 'Entwurf';
 
   @override
@@ -43486,6 +43491,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportDesignerReplaceTitle => 'Aktuelles Layout ersetzen?';
+
+  @override
+  String get reportDesignerStripLabel => 'Streifen oben auf Seite 2';
 
   @override
   String get reportDesignerUndo => 'Rückgängig';
