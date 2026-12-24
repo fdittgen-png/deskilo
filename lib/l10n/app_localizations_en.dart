@@ -38608,6 +38608,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderAddLine => 'Add a line';
 
   @override
+  String get purchaseOrderAlreadyHere => 'Already here';
+
+  @override
   String get purchaseOrderBadEmail =>
       'One e-mail address, or leave it empty to print';
 
@@ -38673,7 +38676,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderFreeText => 'Free text';
 
   @override
+  String get purchaseOrderHereNotSent =>
+      'The order is saved, but it was not marked as sent. Mark it as sent here, then record the delivery.';
+
+  @override
   String get purchaseOrderItem => 'Catalogue item';
+
+  @override
+  String purchaseOrderLastPaid(String amount, String date) {
+    return 'Last paid $amount on $date';
+  }
 
   @override
   String purchaseOrderLine(String n) {
@@ -38834,6 +38846,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get purchaseOrderRefused =>
       'The order was not changed. Check the entries and try again.';
+
+  @override
+  String get purchaseOrderRemember => 'Remember for this supplier';
+
+  @override
+  String purchaseOrderRememberFailed(String items) {
+    return 'The order is sent. The price of these items could not be remembered for the supplier: $items. Enter it on the supplier article.';
+  }
 
   @override
   String get purchaseOrderRemoveLine => 'Remove the line';

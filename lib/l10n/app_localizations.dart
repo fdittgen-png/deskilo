@@ -60039,6 +60039,12 @@ abstract class AppLocalizations {
   /// **'Add a line'**
   String get purchaseOrderAddLine;
 
+  /// Order form: the button beside Save, for goods bought and already here (purchaseOrderAlreadyHere)
+  ///
+  /// In en, this message translates to:
+  /// **'Already here'**
+  String get purchaseOrderAlreadyHere;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
@@ -60135,11 +60141,23 @@ abstract class AppLocalizations {
   /// **'Free text'**
   String get purchaseOrderFreeText;
 
+  /// Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)
+  ///
+  /// In en, this message translates to:
+  /// **'The order is saved, but it was not marked as sent. Mark it as sent here, then record the delivery.'**
+  String get purchaseOrderHereNotSent;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
   /// **'Catalogue item'**
   String get purchaseOrderItem;
+
+  /// Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)
+  ///
+  /// In en, this message translates to:
+  /// **'Last paid {amount} on {date}'**
+  String purchaseOrderLastPaid(String amount, String date);
 
   /// #3307 purchase orders
   ///
@@ -60394,6 +60412,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The order was not changed. Check the entries and try again.'**
   String get purchaseOrderRefused;
+
+  /// Order line: a tick that keeps the new price as the supplier's article (purchaseOrderRemember)
+  ///
+  /// In en, this message translates to:
+  /// **'Remember for this supplier'**
+  String get purchaseOrderRemember;
+
+  /// After an order was sent: the supplier articles that could not be written (purchaseOrderRememberFailed)
+  ///
+  /// In en, this message translates to:
+  /// **'The order is sent. The price of these items could not be remembered for the supplier: {items}. Enter it on the supplier article.'**
+  String purchaseOrderRememberFailed(String items);
 
   /// #3307 purchase orders
   ///
