@@ -98,14 +98,9 @@ class WorkspaceSettingsReports {
         final data = workspaceReportData(
             reportStringsFor(context, l10n: docL10n, localeName: language),
             facts, reference: requireWorkspaceTaxReference(ref));
-        final report = renderLetterDoc(context, ref,
-            docId: 'workspace', data: data, language: language);
-        final pdf = await letterDocPdf(context, ref,
-            report: report,
+        final pdf = await preparedLetterPdf(ref, prepareLetter(context, ref,
             letter: PrintedLetter(kind: 'workspace', title: docL10n.reportDocWorkspace),
-            layoutXml: letterLayoutXml(ref,
-                docId: 'workspace', language: language, l10n: docL10n),
-            data: data);
+            data: data, language: language));
         if (!context.mounted) return;
         final path = await ref.read(fileSaverProvider)(
           bytes: pdf.bytes,
@@ -206,13 +201,10 @@ class WorkspaceSettingsReports {
                 workspace.invitationTemplate.trim().isNotEmpty));
           await warmLetterDocProviders(ref, 'workspace_configuration');
           if (!context.mounted || ref.read(currentWorkspaceProvider).value?.id != workspace.id) return;
-          final report = renderLetterDoc(context, ref,
-              docId: 'workspace_configuration', data: data);
-          final pdf = await letterPdfOf(ref, (report: report,
-              title: strings.title, data: data, images: configPlanImages(printed.pngs),
-              layoutXml: letterLayoutXml(ref, docId: 'workspace_configuration', l10n: l10n)),
-              kind: 'workspace_configuration',
-              pageLabel: l10n.invoicePdfPage, watermark: developmentMark(context, ref));
+          final pdf = await preparedLetterPdf(ref, prepareLetter(context, ref,
+              letter: PrintedLetter(kind: 'workspace_configuration', title: strings.title,
+                  images: configPlanImages(printed.pngs)),
+              data: data));
           if (!context.mounted) return;
           final path = await ref.read(fileSaverProvider)(
             bytes: pdf.bytes,

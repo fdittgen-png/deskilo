@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../domain/invoice_pdf_template.dart' show withOwnerTexts;
 import '../domain/invoice_report.dart';
 import '../domain/report_layout/layout_render.dart';
 import 'bank_reconciliation_words.dart';
@@ -104,7 +105,9 @@ class PreparedLetter {
 
 /// The letter that prints [data] as a document of [letter]'s kind in
 /// [language] ('' is the reader's): its design, its bands, its paper and its
-/// marks. [pageLabel] is the reader's word unless the caller gives another.
+/// marks. The texts the business wrote for its documents are added here, for a
+/// layout as for the bands. [pageLabel] is the reader's word unless the caller
+/// gives another.
 PreparedLetter prepareLetter(
   BuildContext context,
   WidgetRef ref, {
@@ -115,12 +118,13 @@ PreparedLetter prepareLetter(
 }) => PreparedLetter(
   kind: letter.kind,
   title: letter.title,
-  data: data,
+  data: withOwnerTexts(data, invoicePdfTemplateFor(ref).forLocale(language).texts),
   design: workspaceDesignOf(ref, letter.kind,
       language: language, l10n: language.isEmpty ? context.l10n : l10nForLanguage(language)),
   report: renderLetterDoc(context, ref, docId: letter.kind, data: data, language: language),
   pageLabel: pageLabel ?? context.l10n.invoicePdfPage,
   paper: kindPaperOf(ref, letter.kind),
+  images: letter.images,
   mandatoryNotices: letter.mandatoryNotices,
   watermark: developmentMark(context, ref),
 );

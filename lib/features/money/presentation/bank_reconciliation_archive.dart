@@ -14,10 +14,9 @@ import '../domain/bank/reconciliation_report.dart';
 import '../domain/seller_address.dart';
 import '../providers/bank_statement_providers.dart';
 import '../providers/money_providers.dart';
-import 'bank_reconciliation_pdf.dart';
 import 'bank_reconciliation_words.dart';
 import 'invoice_documents.dart';
-import 'report_layout_actions.dart';
+import 'prepared_letter.dart';
 
 /// Archive members for statements whose recorded movement-date span overlaps
 /// the year. This does not establish coverage of the year or a bank balance.
@@ -97,20 +96,17 @@ class BankReconciliationArchive {
           date: date.format,
         ),
       };
-      final notices = bankReconciliationNotices(words, report);
-      final rendered = renderLetterDoc(
+      final letter = prepareLetter(
         context,
         ref,
-        docId: 'bank_reconciliation',
+        letter: PrintedLetter(
+          kind: 'bank_reconciliation',
+          title: title,
+          mandatoryNotices: bankReconciliationNotices(words, report),
+        ),
         data: data,
       );
-      final pdf = await BankReconciliationPdf(context, ref).build(
-        report: rendered,
-        title: title,
-        layoutXml: letterLayoutXml(ref, docId: 'bank_reconciliation', l10n: l10n),
-        data: data,
-        mandatoryNotices: notices,
-      );
+      final pdf = await preparedLetterPdf(ref, letter);
       if (!context.mounted) {
         throw StateError('report context no longer available');
       }

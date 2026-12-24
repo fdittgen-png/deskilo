@@ -7,6 +7,7 @@ export '../domain/invoice_pdf_template.dart';
 export '../domain/report_data_letters.dart';
 export 'design_fallbacks.dart' show reportRefusedDesign;
 export 'invoice_documents.dart';
+export 'prepared_letter.dart';
 export 'report_facts_of.dart';
 export 'report_layout_actions.dart';
 export 'report_strings_l10n.dart';

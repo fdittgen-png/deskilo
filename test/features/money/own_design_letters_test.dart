@@ -15,8 +15,8 @@ import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/presentation/design_fallbacks.dart';
 import 'package:deskilo/features/money/presentation/invoice_documents.dart';
+import 'package:deskilo/features/money/presentation/prepared_letter.dart';
 import 'package:deskilo/features/money/presentation/report_kind_labels.dart';
-import 'package:deskilo/features/money/presentation/report_layout_actions.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -111,11 +111,8 @@ Future<String> _print(
 /// The agreement of a person, the way every letter of the app is printed.
 Future<List<int>> _agreement(BuildContext context, WidgetRef ref) async {
   const data = <String, Object?>{'member': 'Ana Martin', 'workspace': 'Test Space'};
-  final made = await letterDocPdf(context, ref,
-      report: renderLetterDoc(context, ref, docId: 'agreement', data: data),
-      letter: const PrintedLetter(kind: 'agreement', title: 'Agreement Ana Martin'),
-      layoutXml: letterLayoutXml(ref, docId: 'agreement', l10n: context.l10n),
-      data: data);
+  final made = await preparedLetterPdf(ref, prepareLetter(context, ref,
+      letter: const PrintedLetter(kind: 'agreement', title: 'Agreement Ana Martin'), data: data));
   return made.bytes;
 }
 

@@ -97,24 +97,17 @@ Future<void> sendMemberAgreement(
         reference: requireWorkspaceTaxReference(ref),
         memberTerms: memberTermsFor(ref, member.id),
       );
-      final report = renderLetterDoc(
+      final letter = prepareLetter(
         context,
         ref,
-        docId: 'agreement',
-        data: data,
-        language: language,
-      );
-      final pdf = await letterDocPdf(
-        context,
-        ref,
-        report: report,
         letter: PrintedLetter(
           kind: 'agreement',
           title: '${docL10n.reportDocAgreement} $sentName',
         ),
-        layoutXml: letterLayoutXml(ref, docId: 'agreement', language: language, l10n: docL10n),
         data: data,
+        language: language,
       );
+      final pdf = await preparedLetterPdf(ref, letter);
       await ref.read(fileSharerProvider)(
         bytes: pdf.bytes,
         fileName: pdf.fileName,
