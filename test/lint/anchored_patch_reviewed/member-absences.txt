@@ -1,0 +1,4 @@
+# Restates session_exception_save from the live definition after 1331, with its leaders and places: the text pg_get_functiondef
+# answers, compared line by line, and four lines more after the exception of the date is written. A date moved to, or a person
+# put onto, a time they are away is refused. pgTAP 978 runs the earlier rules, 980 the new one.
+session_exception_save@1341

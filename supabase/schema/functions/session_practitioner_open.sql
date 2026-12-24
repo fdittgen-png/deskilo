@@ -2,6 +2,15 @@
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.session_practitioner_open(p_workspace_id uuid, p_practitioner_id uuid, p_day date)
  RETURNS tstzmultirange
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select public.session_practitioner_open(p_workspace_id, p_practitioner_id, p_day, true)
+$function$
+
+CREATE OR REPLACE FUNCTION public.session_practitioner_open(p_workspace_id uuid, p_practitioner_id uuid, p_day date, p_less_away boolean)
+ RETURNS tstzmultirange
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
@@ -36,7 +45,7 @@ begin
     end if;
   end loop;
   v_open := v_open - v_shut;
-  if isempty(v_open) then
+  if isempty(v_open) or not p_less_away then
     return v_open;
   end if;
   -- the time away is asked once, from the first opening of the day to its last closing
