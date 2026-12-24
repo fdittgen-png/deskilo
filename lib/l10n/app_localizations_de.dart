@@ -17220,10 +17220,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expenseCategoryAdd => 'Neue Kategorie';
 
   @override
+  String get expenseCategoryBadVatRate =>
+      'Geben Sie einen Satz zwischen 0 und 100 ein.';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Vorgegeben';
 
   @override
   String get expenseCategoryCoffee => 'Kaffee & Küche';
+
+  @override
+  String get expenseCategoryDeductible =>
+      'Üblicher abziehbarer Anteil (%), optional';
+
+  @override
+  String get expenseCategoryDeductibleHint =>
+      'Wie viel dieser USt das Unternehmen abzieht. Leer: alles.';
 
   @override
   String get expenseCategoryEditTitle => 'Kategorie bearbeiten';
@@ -17279,6 +17291,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expenseCategorySupplies => 'Verbrauchsmaterial';
+
+  @override
+  String get expenseCategoryVatRate => 'Üblicher USt-Satz (%), optional';
+
+  @override
+  String get expenseCategoryVatRateHint =>
+      'Wird auf einer hier abgelegten Lieferantenrechnung eingetragen. Leer: der Regelsatz des Unternehmens.';
 
   @override
   String get expenseInvalidAmount => 'Geben Sie einen Betrag über null ein.';
@@ -39119,12 +39138,37 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vorgeschlagen aus der letzten Rechnung dieses Lieferanten';
 
   @override
+  String get purchaseBillChanged =>
+      'Dieser Entwurf wurde inzwischen von jemandem geändert. Es wurde nichts gespeichert, und Ihre Eingaben sind noch da.';
+
+  @override
+  String get purchaseBillDateMissing =>
+      'Diese Rechnung hat noch kein Datum. Sie braucht das Datum, das auf dem Papier steht, bevor sie gesendet werden kann.';
+
+  @override
+  String get purchaseBillEditTitle => 'Lieferantenrechnung bearbeiten';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Bestellung $reference';
   }
 
   @override
+  String get purchaseBillLinesKept =>
+      'Ihre eingegebenen Zeilen stehen weiter neben denen der Bestellung. Entfernen Sie, was doppelt berechnet würde.';
+
+  @override
+  String get purchaseBillLoadAgain => 'Neu laden und meine Eingaben verwerfen';
+
+  @override
+  String get purchaseBillMore => 'Mehr zu dieser Zeile';
+
+  @override
   String get purchaseBillNoCategory => 'Keine Kategorie';
+
+  @override
+  String get purchaseBillNoDraft =>
+      'Diese Rechnung wurde inzwischen eingereicht und ist kein Entwurf mehr. Ihre Eingaben wurden nicht gespeichert.';
 
   @override
   String get purchaseBillNoOrder => 'Keine Bestellung';
@@ -39142,6 +39186,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Bestellung, die diese Rechnung abrechnet: ihre Beträge werden übernommen und bleiben änderbar';
 
   @override
+  String get purchaseBillReadFailed =>
+      'Der Entwurf konnte nicht gelesen werden. Es wurde nichts geändert; versuchen Sie es noch einmal.';
+
+  @override
   String get purchaseBillSectionAccounting => 'Buchhaltung';
 
   @override
@@ -39152,6 +39200,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchaseBillSectionSupplier => 'Lieferant und Beleg';
+
+  @override
+  String get purchaseBillTaxHelper =>
+      'Nur, wenn der Beleg um einen Cent abweicht. Leer: aus dem Satz berechnet.';
+
+  @override
+  String purchaseBillTaxRange(String low, String high) {
+    return 'Bei diesem Satz liegt die Steuer zwischen $low und $high.';
+  }
+
+  @override
+  String purchaseBillVatLine(String rate, String tax, String deductible) {
+    return 'USt. $rate · $tax · abziehbar $deductible';
+  }
+
+  @override
+  String get purchaseBillVatUndecided =>
+      'Wählen Sie einen Steuersatz oder „Keine USt.“.';
 
   @override
   String get purchaseCategoryAll => 'Alle Kategorien';
@@ -40019,6 +40085,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesPurposeReview => 'Zu prüfen';
+
+  @override
+  String get purchasesPurposeService => 'Eingekaufte Dienstleistung';
 
   @override
   String get purchasesPurposeStock => 'Handelsware zum Weiterverkauf';

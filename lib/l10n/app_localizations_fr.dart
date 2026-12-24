@@ -17238,10 +17238,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get expenseCategoryAdd => 'Nouvelle catégorie';
 
   @override
+  String get expenseCategoryBadVatRate => 'Saisissez un taux entre 0 et 100.';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Intégrée';
 
   @override
   String get expenseCategoryCoffee => 'Café et cuisine';
+
+  @override
+  String get expenseCategoryDeductible =>
+      'Part déductible habituelle (%), facultative';
+
+  @override
+  String get expenseCategoryDeductibleHint =>
+      'La part de cette TVA que l\'entreprise déduit. Vide : la totalité.';
 
   @override
   String get expenseCategoryEditTitle => 'Modifier la catégorie';
@@ -17296,6 +17307,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get expenseCategorySupplies => 'Fournitures';
+
+  @override
+  String get expenseCategoryVatRate => 'Taux de TVA habituel (%), facultatif';
+
+  @override
+  String get expenseCategoryVatRateHint =>
+      'Rempli sur une facture fournisseur classée ici. Vide : le taux normal de l\'entreprise.';
 
   @override
   String get expenseInvalidAmount => 'Saisissez un montant supérieur à zéro.';
@@ -39169,12 +39187,37 @@ class AppLocalizationsFr extends AppLocalizations {
       'Proposée d\'après la dernière facture de ce fournisseur';
 
   @override
+  String get purchaseBillChanged =>
+      'Quelqu\'un a modifié ce brouillon entre-temps. Rien n\'a été enregistré, et vos saisies sont toujours là.';
+
+  @override
+  String get purchaseBillDateMissing =>
+      'Cette facture n\'a pas encore de date. Il lui faut la date inscrite sur le papier avant de pouvoir être envoyée.';
+
+  @override
+  String get purchaseBillEditTitle => 'Modifier la facture du fournisseur';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Bon de commande $reference';
   }
 
   @override
+  String get purchaseBillLinesKept =>
+      'Les lignes que vous avez saisies restent à côté de celles de la commande. Supprimez ce qui serait compté deux fois.';
+
+  @override
+  String get purchaseBillLoadAgain => 'Recharger et abandonner mes saisies';
+
+  @override
+  String get purchaseBillMore => 'Plus de détails sur cette ligne';
+
+  @override
   String get purchaseBillNoCategory => 'Sans catégorie';
+
+  @override
+  String get purchaseBillNoDraft =>
+      'Cette facture a été envoyée entre-temps et n\'est plus un brouillon. Vos saisies n\'ont pas été enregistrées.';
 
   @override
   String get purchaseBillNoOrder => 'Aucune commande';
@@ -39192,6 +39235,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La commande que cette facture règle : ses montants sont repris et restent modifiables';
 
   @override
+  String get purchaseBillReadFailed =>
+      'Le brouillon n\'a pas pu être lu. Rien n\'a été modifié ; réessayez.';
+
+  @override
   String get purchaseBillSectionAccounting => 'Comptabilité';
 
   @override
@@ -39202,6 +39249,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchaseBillSectionSupplier => 'Fournisseur et document';
+
+  @override
+  String get purchaseBillTaxHelper =>
+      'Seulement si le document diffère d’un centime. Vide : calculée d’après le taux.';
+
+  @override
+  String purchaseBillTaxRange(String low, String high) {
+    return 'À ce taux, la TVA est comprise entre $low et $high.';
+  }
+
+  @override
+  String purchaseBillVatLine(String rate, String tax, String deductible) {
+    return 'TVA $rate · $tax · déductible $deductible';
+  }
+
+  @override
+  String get purchaseBillVatUndecided =>
+      'Choisissez un taux de TVA, ou l’absence de TVA.';
 
   @override
   String get purchaseCategoryAll => 'Toutes les catégories';
@@ -40066,6 +40131,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesPurposeReview => 'À vérifier';
+
+  @override
+  String get purchasesPurposeService => 'Prestation achetée';
 
   @override
   String get purchasesPurposeStock => 'Marchandises à revendre';

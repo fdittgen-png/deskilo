@@ -17150,10 +17150,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get expenseCategoryAdd => 'Nueva categoría';
 
   @override
+  String get expenseCategoryBadVatRate => 'Introduzca un tipo entre 0 y 100.';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Integrada';
 
   @override
   String get expenseCategoryCoffee => 'Café y cocina';
+
+  @override
+  String get expenseCategoryDeductible =>
+      'Parte deducible habitual (%), opcional';
+
+  @override
+  String get expenseCategoryDeductibleHint =>
+      'Cuánto de ese IVA deduce la empresa. Vacío: todo.';
 
   @override
   String get expenseCategoryEditTitle => 'Editar la categoría';
@@ -17208,6 +17219,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get expenseCategorySupplies => 'Material';
+
+  @override
+  String get expenseCategoryVatRate => 'Tipo de IVA habitual (%), opcional';
+
+  @override
+  String get expenseCategoryVatRateHint =>
+      'Se rellena en una factura de proveedor archivada aquí. Vacío: el tipo general de la empresa.';
 
   @override
   String get expenseInvalidAmount => 'Introduzca un importe mayor que cero.';
@@ -38987,12 +39005,37 @@ class AppLocalizationsEs extends AppLocalizations {
       'Propuesta a partir de la última factura de este proveedor';
 
   @override
+  String get purchaseBillChanged =>
+      'Alguien ha cambiado este borrador entretanto. No se ha guardado nada y sus datos siguen aquí.';
+
+  @override
+  String get purchaseBillDateMissing =>
+      'Esta factura todavía no tiene fecha. Necesita la fecha que figura en el papel antes de poder enviarse.';
+
+  @override
+  String get purchaseBillEditTitle => 'Editar la factura del proveedor';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Pedido de compra $reference';
   }
 
   @override
+  String get purchaseBillLinesKept =>
+      'Las líneas que usted escribió siguen junto a las del pedido. Elimine lo que se cobraría dos veces.';
+
+  @override
+  String get purchaseBillLoadAgain => 'Volver a cargar y descartar mis datos';
+
+  @override
+  String get purchaseBillMore => 'Más sobre esta línea';
+
+  @override
   String get purchaseBillNoCategory => 'Sin categoría';
+
+  @override
+  String get purchaseBillNoDraft =>
+      'Esta factura se ha enviado entretanto y ya no es un borrador. Sus datos no se han guardado.';
 
   @override
   String get purchaseBillNoOrder => 'Ningún pedido';
@@ -39010,6 +39053,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'El pedido que cobra esta factura: sus importes se toman y siguen editables';
 
   @override
+  String get purchaseBillReadFailed =>
+      'No se ha podido leer el borrador. No se ha cambiado nada; inténtelo de nuevo.';
+
+  @override
   String get purchaseBillSectionAccounting => 'Contabilidad';
 
   @override
@@ -39020,6 +39067,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchaseBillSectionSupplier => 'Proveedor y documento';
+
+  @override
+  String get purchaseBillTaxHelper =>
+      'Solo si el documento difiere en un céntimo. Vacío: calculado con el tipo.';
+
+  @override
+  String purchaseBillTaxRange(String low, String high) {
+    return 'Con este tipo, el IVA está entre $low y $high.';
+  }
+
+  @override
+  String purchaseBillVatLine(String rate, String tax, String deductible) {
+    return 'IVA $rate · $tax · deducible $deductible';
+  }
+
+  @override
+  String get purchaseBillVatUndecided =>
+      'Elija un tipo de IVA o indique que no lleva IVA.';
 
   @override
   String get purchaseCategoryAll => 'Todas las categorías';
@@ -39882,6 +39947,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchasesPurposeReview => 'Por revisar';
+
+  @override
+  String get purchasesPurposeService => 'Servicio comprado';
 
   @override
   String get purchasesPurposeStock => 'Mercancías para reventa';

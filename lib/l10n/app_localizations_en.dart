@@ -17033,10 +17033,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseCategoryAdd => 'New category';
 
   @override
+  String get expenseCategoryBadVatRate => 'Enter a rate between 0 and 100.';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Built in';
 
   @override
   String get expenseCategoryCoffee => 'Coffee & kitchen';
+
+  @override
+  String get expenseCategoryDeductible =>
+      'Usual deductible share (%), optional';
+
+  @override
+  String get expenseCategoryDeductibleHint =>
+      'How much of that VAT the business deducts. Empty: all of it.';
 
   @override
   String get expenseCategoryEditTitle => 'Edit the category';
@@ -17091,6 +17102,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expenseCategorySupplies => 'Supplies';
+
+  @override
+  String get expenseCategoryVatRate => 'Usual VAT rate (%), optional';
+
+  @override
+  String get expenseCategoryVatRateHint =>
+      'Filled in on a supplier\'s bill filed here. Empty: the business\'s standard rate.';
 
   @override
   String get expenseInvalidAmount => 'Enter an amount above zero.';
@@ -38723,12 +38741,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'Proposed from this supplier\'s last bill';
 
   @override
+  String get purchaseBillChanged =>
+      'Somebody changed this draft meanwhile. Nothing was saved, and your entries are still here.';
+
+  @override
+  String get purchaseBillDateMissing =>
+      'This bill has no date yet. It needs the date that stands on the paper before it can be sent.';
+
+  @override
+  String get purchaseBillEditTitle => 'Edit the supplier\'s bill';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Purchase order $reference';
   }
 
   @override
+  String get purchaseBillLinesKept =>
+      'The lines you typed were kept beside those of the order. Remove what would be charged twice.';
+
+  @override
+  String get purchaseBillLoadAgain => 'Load it again and drop my entries';
+
+  @override
+  String get purchaseBillMore => 'More about this line';
+
+  @override
   String get purchaseBillNoCategory => 'No category';
+
+  @override
+  String get purchaseBillNoDraft =>
+      'This bill was sent meanwhile, so it is no draft any more. What you entered was not saved.';
 
   @override
   String get purchaseBillNoOrder => 'No order';
@@ -38746,6 +38789,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The order this bill charges: its amounts are taken and stay editable';
 
   @override
+  String get purchaseBillReadFailed =>
+      'The draft could not be read. Nothing was changed; try again.';
+
+  @override
   String get purchaseBillSectionAccounting => 'Accounting';
 
   @override
@@ -38756,6 +38803,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseBillSectionSupplier => 'Supplier and document';
+
+  @override
+  String get purchaseBillTaxHelper =>
+      'Only where the paper differs by a cent. Empty: worked out from the rate.';
+
+  @override
+  String purchaseBillTaxRange(String low, String high) {
+    return 'At this rate the VAT is between $low and $high.';
+  }
+
+  @override
+  String purchaseBillVatLine(String rate, String tax, String deductible) {
+    return 'VAT $rate · $tax · deductible $deductible';
+  }
+
+  @override
+  String get purchaseBillVatUndecided => 'Choose a VAT rate, or \"No VAT\".';
 
   @override
   String get purchaseCategoryAll => 'All categories';
@@ -39618,6 +39682,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesPurposeReview => 'Needs review';
+
+  @override
+  String get purchasesPurposeService => 'Service bought';
 
   @override
   String get purchasesPurposeStock => 'Goods for resale';

@@ -90,5 +90,25 @@
   "expenseCategoryScheduled": "Spese pianificate",
   "@expenseCategoryScheduled": {
     "description": "#4512 expense categories: the built-in category scheduled occurrences are filed under"
+  },
+  "expenseCategoryVatRate": "Aliquota IVA abituale (%), facoltativa",
+  "@expenseCategoryVatRate": {
+    "description": "expense categories: the usual VAT rate of an expense category"
+  },
+  "expenseCategoryVatRateHint": "Compilata su una fattura fornitore archiviata qui. Vuoto: l'aliquota ordinaria dell'azienda.",
+  "@expenseCategoryVatRateHint": {
+    "description": "expense categories: what the usual VAT rate of a category does"
+  },
+  "expenseCategoryDeductible": "Quota detraibile abituale (%), facoltativa",
+  "@expenseCategoryDeductible": {
+    "description": "expense categories: the usual deductible share of an expense category"
+  },
+  "expenseCategoryDeductibleHint": "Quanto di questa IVA l'azienda detrae. Vuoto: tutta.",
+  "@expenseCategoryDeductibleHint": {
+    "description": "expense categories: what the usual deductible share of a category does"
+  },
+  "expenseCategoryBadVatRate": "Inserisca un'aliquota tra 0 e 100.",
+  "@expenseCategoryBadVatRate": {
+    "description": "expense categories: a usual VAT rate outside 0 to 100"
   }
 }

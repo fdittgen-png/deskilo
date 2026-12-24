@@ -14,6 +14,7 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../providers/money_providers.dart';
 import 'line_unit_picker.dart';
+import 'purchase_bill_lines.dart' show billLineKey;
 
 /// The item, quantity and unit of a bill line, as typed: [itemId] null
 /// buys no item.
@@ -24,7 +25,11 @@ class PurchaseItemFields extends ConsumerStatefulWidget {
     super.key,
     required this.workspaceId,
     required this.entry,
+    this.index = 0,
   });
+
+  /// Which line of the bill the fields belong to; the first keeps the plain keys.
+  final int index;
 
   /// The business whose units the line picks from (#4471).
   final String workspaceId;
@@ -77,7 +82,7 @@ class _PurchaseItemFieldsState extends ConsumerState<PurchaseItemFields> {
     if (standIn != null) return standIn;
     final items = itemsRead.requireValue;
     final itemField = AppDropdownField<String?>(
-      key: const ValueKey('purchase-item'),
+      key: ValueKey(billLineKey('purchase-item', widget.index)),
       label: l10n.purchasesItem,
       value: itemId,
       items: [(null, l10n.purchasesNoItem), for (final i in items) (i.id, i.name)],
@@ -91,9 +96,9 @@ class _PurchaseItemFieldsState extends ConsumerState<PurchaseItemFields> {
         itemField,
         if (itemId != null) ...[
           AppTextField(
-            key: const ValueKey('purchase-quantity'),
+            key: ValueKey(billLineKey('purchase-quantity', widget.index)),
             // #4065 — the bill form's summary moves the focus here.
-            fieldKey: 'quantity',
+            fieldKey: billLineKey('quantity', widget.index),
             controller: _quantity,
             label: l10n.purchasesQuantity,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -101,7 +106,7 @@ class _PurchaseItemFieldsState extends ConsumerState<PurchaseItemFields> {
           ),
           // #4471 — the unit is one of the business's units of measure, never typed.
           LineUnitPicker(use: LineUnitUse.buy, 
-            key: const ValueKey('purchase-unit'),
+            key: ValueKey(billLineKey('purchase-unit', widget.index)),
             workspaceId: widget.workspaceId,
             value: unit,
             label: l10n.purchasesUnit,

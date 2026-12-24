@@ -26095,6 +26095,12 @@ abstract class AppLocalizations {
   /// **'New category'**
   String get expenseCategoryAdd;
 
+  /// expense categories: a usual VAT rate outside 0 to 100
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a rate between 0 and 100.'**
+  String get expenseCategoryBadVatRate;
+
   /// #4512 expense categories: expenseCategoryBuiltInMark
   ///
   /// In en, this message translates to:
@@ -26106,6 +26112,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coffee & kitchen'**
   String get expenseCategoryCoffee;
+
+  /// expense categories: the usual deductible share of an expense category
+  ///
+  /// In en, this message translates to:
+  /// **'Usual deductible share (%), optional'**
+  String get expenseCategoryDeductible;
+
+  /// expense categories: what the usual deductible share of a category does
+  ///
+  /// In en, this message translates to:
+  /// **'How much of that VAT the business deducts. Empty: all of it.'**
+  String get expenseCategoryDeductibleHint;
 
   /// #4512 expense categories: expenseCategoryEditTitle
   ///
@@ -26208,6 +26226,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supplies'**
   String get expenseCategorySupplies;
+
+  /// expense categories: the usual VAT rate of an expense category
+  ///
+  /// In en, this message translates to:
+  /// **'Usual VAT rate (%), optional'**
+  String get expenseCategoryVatRate;
+
+  /// expense categories: what the usual VAT rate of a category does
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in on a supplier\'s bill filed here. Empty: the business\'s standard rate.'**
+  String get expenseCategoryVatRateHint;
 
   /// #1449 expense_rules
   ///
@@ -60220,17 +60250,59 @@ abstract class AppLocalizations {
   /// **'Proposed from this supplier\'s last bill'**
   String get purchaseBillCategoryProposed;
 
+  /// Shown in the form when the draft was saved by someone else since it was opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody changed this draft meanwhile. Nothing was saved, and your entries are still here.'**
+  String get purchaseBillChanged;
+
+  /// Said when a draft bill without a date is sent for approval; a button Edit stands beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'This bill has no date yet. It needs the date that stands on the paper before it can be sent.'**
+  String get purchaseBillDateMissing;
+
+  /// Title of the form of a supplier's bill when a saved draft is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the supplier\'s bill'**
+  String get purchaseBillEditTitle;
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:
   /// **'Purchase order {reference}'**
   String purchaseBillForOrder(String reference);
 
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'The lines you typed were kept beside those of the order. Remove what would be charged twice.'**
+  String get purchaseBillLinesKept;
+
+  /// Button beside that message: fills the form with the draft as it is now.
+  ///
+  /// In en, this message translates to:
+  /// **'Load it again and drop my entries'**
+  String get purchaseBillLoadAgain;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'More about this line'**
+  String get purchaseBillMore;
+
   /// #5201 Bill dialog: the category choice that files the bill under none.
   ///
   /// In en, this message translates to:
   /// **'No category'**
   String get purchaseBillNoCategory;
+
+  /// Said when the form of a draft closes because somebody sent or decided the bill meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'This bill was sent meanwhile, so it is no draft any more. What you entered was not saved.'**
+  String get purchaseBillNoDraft;
 
   /// #3307 goods receipts
   ///
@@ -60256,6 +60328,12 @@ abstract class AppLocalizations {
   /// **'The order this bill charges: its amounts are taken and stay editable'**
   String get purchaseBillOrderHint;
 
+  /// A saved draft bill could not be read to be edited or loaded again.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft could not be read. Nothing was changed; try again.'**
+  String get purchaseBillReadFailed;
+
   /// #4065 — a heading of the supplier-bill form.
   ///
   /// In en, this message translates to:
@@ -60279,6 +60357,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supplier and document'**
   String get purchaseBillSectionSupplier;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'Only where the paper differs by a cent. Empty: worked out from the rate.'**
+  String get purchaseBillTaxHelper;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'At this rate the VAT is between {low} and {high}.'**
+  String purchaseBillTaxRange(String low, String high);
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate} · {tax} · deductible {deductible}'**
+  String purchaseBillVatLine(String rate, String tax, String deductible);
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a VAT rate, or \"No VAT\".'**
+  String get purchaseBillVatUndecided;
 
   /// Purchase list: the category filter's choice that shows every purchase.
   ///
@@ -61684,6 +61786,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needs review'**
   String get purchasesPurposeReview;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'Service bought'**
+  String get purchasesPurposeService;
 
   /// #2576 equipment register: what a purchase line is for
   ///

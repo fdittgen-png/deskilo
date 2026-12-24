@@ -9703,11 +9703,23 @@
   "@expenseCategoryAdd": {
     "description": "#4512 expense categories: expenseCategoryAdd"
   },
+  "expenseCategoryBadVatRate": "Introduzca un tipo entre 0 y 100.",
+  "@expenseCategoryBadVatRate": {
+    "description": "expense categories: a usual VAT rate outside 0 to 100"
+  },
   "expenseCategoryBuiltInMark": "Integrada",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
   },
   "expenseCategoryCoffee": "Café y cocina",
+  "expenseCategoryDeductible": "Parte deducible habitual (%), opcional",
+  "@expenseCategoryDeductible": {
+    "description": "expense categories: the usual deductible share of an expense category"
+  },
+  "expenseCategoryDeductibleHint": "Cuánto de ese IVA deduce la empresa. Vacío: todo.",
+  "@expenseCategoryDeductibleHint": {
+    "description": "expense categories: what the usual deductible share of a category does"
+  },
   "expenseCategoryEditTitle": "Editar la categoría",
   "@expenseCategoryEditTitle": {
     "description": "#4512 expense categories: expenseCategoryEditTitle"
@@ -9767,6 +9779,14 @@
     "description": "#4512 expense categories: the built-in category scheduled occurrences are filed under"
   },
   "expenseCategorySupplies": "Material",
+  "expenseCategoryVatRate": "Tipo de IVA habitual (%), opcional",
+  "@expenseCategoryVatRate": {
+    "description": "expense categories: the usual VAT rate of an expense category"
+  },
+  "expenseCategoryVatRateHint": "Se rellena en una factura de proveedor archivada aquí. Vacío: el tipo general de la empresa.",
+  "@expenseCategoryVatRateHint": {
+    "description": "expense categories: what the usual VAT rate of a category does"
+  },
   "expenseInvalidAmount": "Introduzca un importe mayor que cero.",
   "expenseInvalidDeductible": "Introduzca una parte entre 0 y 100.",
   "@expenseInvalidDeductible": {
@@ -21198,16 +21218,65 @@
   "purchaseBankFrom": "Registrada desde el movimiento bancario del {day}: {amount}",
   "purchaseBankPaidBy": "Pagada con el movimiento bancario del {day}: {amount}",
   "purchaseBillCategoryProposed": "Propuesta a partir de la última factura de este proveedor",
+  "purchaseBillChanged": "Alguien ha cambiado este borrador entretanto. No se ha guardado nada y sus datos siguen aquí.",
+  "purchaseBillDateMissing": "Esta factura todavía no tiene fecha. Necesita la fecha que figura en el papel antes de poder enviarse.",
+  "purchaseBillEditTitle": "Editar la factura del proveedor",
   "purchaseBillForOrder": "Pedido de compra {reference}",
+  "purchaseBillLinesKept": "Las líneas que usted escribió siguen junto a las del pedido. Elimine lo que se cobraría dos veces.",
+  "@purchaseBillLinesKept": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillLoadAgain": "Volver a cargar y descartar mis datos",
+  "purchaseBillMore": "Más sobre esta línea",
+  "@purchaseBillMore": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseBillNoCategory": "Sin categoría",
+  "purchaseBillNoDraft": "Esta factura se ha enviado entretanto y ya no es un borrador. Sus datos no se han guardado.",
   "purchaseBillNoOrder": "Ningún pedido",
   "purchaseBillOptional": "{label} (opcional)",
   "purchaseBillOrder": "Pedido de compra",
   "purchaseBillOrderHint": "El pedido que cobra esta factura: sus importes se toman y siguen editables",
+  "purchaseBillReadFailed": "No se ha podido leer el borrador. No se ha cambiado nada; inténtelo de nuevo.",
   "purchaseBillSectionAccounting": "Contabilidad",
   "purchaseBillSectionAmount": "Importe e impuesto",
   "purchaseBillSectionDescription": "Descripción y artículo",
   "purchaseBillSectionSupplier": "Proveedor y documento",
+  "purchaseBillTaxHelper": "Solo si el documento difiere en un céntimo. Vacío: calculado con el tipo.",
+  "@purchaseBillTaxHelper": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxRange": "Con este tipo, el IVA está entre {low} y {high}.",
+  "@purchaseBillTaxRange": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatLine": "IVA {rate} · {tax} · deducible {deductible}",
+  "@purchaseBillVatLine": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "tax": {
+        "type": "String"
+      },
+      "deductible": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatUndecided": "Elija un tipo de IVA o indique que no lleva IVA.",
+  "@purchaseBillVatUndecided": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseCategoryAll": "Todas las categorías",
   "purchaseCategoryNone": "Ninguna compra en esta categoría.",
   "purchaseCategoryNotChanged": "La categoría no se ha cambiado. Inténtelo de nuevo.",
@@ -21744,6 +21813,10 @@
   "purchasesPurposeReview": "Por revisar",
   "@purchasesPurposeReview": {
     "description": "#2576 equipment register: what a purchase line is for"
+  },
+  "purchasesPurposeService": "Servicio comprado",
+  "@purchasesPurposeService": {
+    "description": "The form of a supplier's bill"
   },
   "purchasesPurposeStock": "Mercancías para reventa",
   "@purchasesPurposeStock": {

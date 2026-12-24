@@ -20,6 +20,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'purchase_bill_form_kit.dart';
+
 const _coffee = ServiceItem(
   id: 'svc-coffee',
   workspaceId: 'ws',
@@ -34,6 +36,7 @@ Widget _app(FakePurchaseRepository repo, {required bool figures}) => _scope([
   memberLabelsProvider.overrideWithValue({}),
   spaceCurrencyProvider.overrideWithValue('EUR'),
   servicesProvider.overrideWith((ref) async => const [_coffee]),
+  vatRatesProvider.overrideWith((ref) async => billRates),
   pickableUnitsProvider.overrideWith(
     (ref, workspaceId) => const [LineUnit(code: 'piece'), LineUnit(code: 'kg'), LineUnit(code: 'h')],
   ),
@@ -114,6 +117,10 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('purchase-add-bill')));
     await _step(tester);
     await tester.enterText(find.byKey(const ValueKey('purchase-gross')), '30');
+    // the item stands with what a bill rarely needs
+    await tester.ensureVisible(find.byKey(const ValueKey('purchase-line-more')));
+    await tester.tap(find.byKey(const ValueKey('purchase-line-more')));
+    await _step(tester);
     await tester.ensureVisible(find.byKey(const ValueKey('purchase-item')));
     await tester.tap(find.byKey(const ValueKey('purchase-item')));
     await _step(tester);

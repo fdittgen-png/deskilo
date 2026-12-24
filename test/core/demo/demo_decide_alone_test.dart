@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../features/money/purchase_bill_form_kit.dart';
 import '../../helpers/demo_journey.dart';
 
 void main() {
@@ -48,7 +49,7 @@ void main() {
       final id = await purchases.saveDraft(
         'ws-1',
         'draft-$reference',
-        PurchaseBillDraft(
+        oneLineBill(
           grossCents: 4200,
           supplierId: 'demo-supplier-cleaning',
           reference: reference,

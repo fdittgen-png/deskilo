@@ -36,6 +36,9 @@ enum TaskSize {
   /// A form: a side panel at the desk, the page behind it readable.
   standard,
 
+  /// A form with a table of lines: a wide centred dialog where the window has room for it.
+  wide,
+
   /// A choice with long lists to read: a page on a phone, a wide side panel
   /// from the medium class on, the page behind it readable.
   review,
