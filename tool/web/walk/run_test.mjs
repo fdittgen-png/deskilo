@@ -241,6 +241,9 @@ await test('a control is found by its whole name first, by the name of a field w
   const listed = [node('Customers', 0, { role: 'switch' }), node('Customers', 0, { role: 'checkbox' }), node('Customers', 900)];
   assert.deepEqual(controlOf(listed, 'Customers', { opens: true }).map((n) => n.y), [900]);
   assert.deepEqual(controlOf(listed.slice(0, 2), 'Customers', { opens: true }), []);
+  const behind = [node('More. Set: Tax', 0), node('Tax', 60, { role: 'switch' })];
+  assert.deepEqual(controlOf(behind, 'Tax', { sets: true }).map((n) => n.y), [60]);
+  assert.deepEqual(controlOf(behind.slice(0, 1), 'Tax', { sets: true }), []);
   const tall = [node('Sales', 260, { role: 'cell', height: 105 }), node('More', 261, { height: 35 }), node('More', 370)];
   assert.deepEqual(controlOf(tall, 'More', { beside: 'Sales' }).map((n) => n.y), [261]);
 });

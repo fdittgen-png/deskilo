@@ -91,14 +91,15 @@ const SET = new Set(['checkbox', 'switch', 'radio']);
  * the menu has a "Setup" in several groups. With [nth] only the one at that place among those named alike. With [exact]
  * only those of just that name: the page has a filter "To deliver" long before the button "Deliver" further down is built.
  * With [opens] nothing that is only switched or ticked: the list of functions has a switch named like the page it adds.
+ * With [sets] only what is switched or ticked: a button may name the switch behind it, "More … Set: The price includes tax".
  */
-export function controlOf(all, words, { beside, below, nth, exact, opens } = {}) {
+export function controlOf(all, words, { beside, below, nth, exact, opens, sets } = {}) {
   const lc = words.toLowerCase();
   // a field says its name on one line and what is chosen in it on the next
   const match = (n) => { const text = n.text.toLowerCase(); return text === lc ? 0 : text.split('\n').includes(lc) ? 1 : 2; };
   const rank = (n) => match(n) * 2 + (CONTROLS.has(n.role) ? 0 : 1);
   const found = saying(all, words).filter((n) => (CONTROLS.has(n.role) || n.taps) && !n.wide && (!exact || match(n) < 2)
-    && !(opens && SET.has(n.role)))
+    && !(opens && SET.has(n.role)) && !(sets && !SET.has(n.role)))
     .sort((a, b) => rank(a) - rank(b) || Number(b.shown ?? 0) - Number(a.shown ?? 0));
   if (below) {
     const head = controlOf(all, below)[0];
@@ -446,10 +447,10 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
   }
 
   /** Waits for the control named [words] to be usable, brings it into view and clicks it; the options: controlOf. */
-  async function tap(words, { timeout = 20000, beside, below, nth, exact, opens } = {}) {
+  async function tap(words, { timeout = 20000, beside, below, nth, exact, opens, sets } = {}) {
     let seen = false;
     const look = async () => {
-      const named = controlOf(await nodes(), words, { beside, below, nth, exact, opens });
+      const named = controlOf(await nodes(), words, { beside, below, nth, exact, opens, sets });
       seen ||= named.length > 0;
       return named.find((n) => !n.off);
     };
@@ -482,9 +483,9 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
 
   /** Puts the switch named [label] on or off; one that already stands so is left alone. */
   async function set(label, on, { nth } = {}) {
-    const now = async () => controlOf(await nodes(), label, { nth })[0];
+    const now = async () => controlOf(await nodes(), label, { nth, sets: true })[0];
     if ((await until(now, 'no switch "' + label + '"', 20000)).on === on) return;
-    await tap(label, { nth });
+    await tap(label, { nth, sets: true });
     await until(async () => ((await now())?.on === on ? true : null), 'the switch "' + label + '" does not move', 5000);
   }
 
@@ -507,13 +508,19 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
 
   /**
    * The amount that belongs to [label], as cents: after it in the same words, else the nearest one to its right. With
-   * [before] the one that stands before it in the same words ("177.60 already settled").
+   * [before] the one that stands before it in the same words ("177.60 already settled"). With [after] only what is said
+   * after those words: a column of the lines may be headed like the sum under them.
    */
-  async function amount(label, { timeout = 20000, before = false } = {}) {
+  async function amount(label, { timeout = 20000, before = false, after } = {}) {
     return until(async () => {
       const all = await nodes();
       const named = saying(all, label);
       if (before) return named.map((n) => centsBefore(n.text, label)).find((cents) => cents != null) ?? null;
+      if (after) {
+        const rest = (n) => n.text.slice(n.text.toLowerCase().indexOf(after.toLowerCase()) + after.length);
+        return named.filter((n) => n.text.toLowerCase().includes(after.toLowerCase()))
+          .map((n) => centsAfter(rest(n), label)).find((cents) => cents != null) ?? null;
+      }
       for (const n of named) {
         const cents = centsAfter(n.text, label);
         if (cents != null) return cents;
