@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Stating the VAT of an approved bill, and asking which bills a return leaves out before it is filed.
-import 'package:flutter/foundation.dart' show listEquals;
-
 import '../../../core/ids/request_id.dart';
 import '../domain/purchase_tax_repository.dart';
 
@@ -23,7 +21,8 @@ class StatePurchaseTax {
     final same =
         before != null &&
         (before.workspaceId, before.purchaseId, before.date) == (workspaceId, purchaseId, date) &&
-        listEquals(before.lines, lines);
+        before.lines.length == lines.length &&
+        lines.indexed.every((line) => before.lines[line.$1] == line.$2);
     if (before != null && !same) _requestId = newRequestId();
     _attempted = (workspaceId: workspaceId, purchaseId: purchaseId, date: date, lines: List.of(lines));
     await _taxes.stateTax(workspaceId, purchaseId, lines: lines, requestId: _requestId, originalDate: date);
