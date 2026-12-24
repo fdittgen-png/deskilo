@@ -45,6 +45,11 @@ outputs:
 runs:
   using: composite
   steps:
+    # 24 Dec: Linux hands out the stack's ports (54320 to 54329) to any outgoing connection, such as the pull of an
+    # image. A start then failed three times in a row with "failed to bind host port 0.0.0.0:54322/tcp: address already
+    # in use". Reserved before the first pull, they stay free for the stack.
+    - shell: bash
+      run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
     # #3144 — the Supabase images come from GHCR, pulled as this job (its
     # own token), not anonymously: anonymous Docker Hub ("Data limit
     # exceeded", four database runs lost on 2026-10-31) and anonymous ECR
