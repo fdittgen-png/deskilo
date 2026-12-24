@@ -38,9 +38,13 @@ mixin DemoBankLineReturns on DemoBankLinePairs {
       l.invoiceId == null &&
       (l.status == BankLineStatus.open || l.status == BankLineStatus.reconciled);
 
-  /// Money in still open and carrying nothing.
+  /// Money in still open and carrying nothing, a supplier's refund neither.
   bool _back(StoredBankLine l) =>
-      l.isMoneyIn && l.status == BankLineStatus.open && l.payments.isEmpty && l.pairedLine == null;
+      l.isMoneyIn &&
+      l.status == BankLineStatus.open &&
+      l.payments.isEmpty &&
+      l.supplierMoney.refunds.isEmpty &&
+      l.pairedLine == null;
 
   bool _fits(StoredBankLine out, StoredBankLine back) =>
       out.currency == back.currency &&
