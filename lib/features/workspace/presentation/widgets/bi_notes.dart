@@ -2,10 +2,7 @@
 //
 // The two sorts of note a figure of the analysis has: the one line that stays under it because the figure would be read
 // wrongly without it, and how it is counted, which the page says once for all its figures.
-import 'package:intl/intl.dart';
-
 import '../../../../core/i18n/app_format.dart';
-import '../../../../core/time/workspace_time.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_contract.dart';
@@ -34,20 +31,17 @@ List<String> biMeaning(
 ];
 
 /// What the comparison with another period cannot say, the weightiest first.
-List<String> _comparisonNotes(BiResult result, AppLocalizations l10n, String locale) {
+List<String> _comparisonNotes(BiResult result, AppLocalizations l10n, AppFormat format) {
   final compared = result.total.compared;
   final period = result.comparedPeriod;
-  final label = period == null ? '' : biPeriodLabel(period, l10n, locale);
+  final label = period == null ? '' : biPeriodLabel(period, l10n, format.locale);
   final since = compared?.historySince;
   final unqualified = compared != null &&
       [...result.total.current.quality, ...compared.quality]
           .any((q) => q == KpiQuality.partial || q == KpiQuality.stale);
   return [
     if (compared != null && compared.quality.contains(KpiQuality.notRecorded))
-      l10n.biComparedNotRecorded(
-        label,
-        since == null ? '' : DateFormat.yMMMd(locale).format(WorkspaceTime.wall(since)),
-      )
+      l10n.biComparedNotRecorded(label, since == null ? '' : format.date(since))
     else if (compared != null && compared.quality.contains(KpiQuality.partial))
       l10n.biComparedPartial(label),
     if (unqualified) l10n.biComparisonUnqualified,
@@ -64,7 +58,7 @@ List<String> _comparisonNotes(BiResult result, AppLocalizations l10n, String loc
   AppFormat format,
 ) {
   final m = result.total.current;
-  final comparison = _comparisonNotes(result, l10n, format.locale);
+  final comparison = _comparisonNotes(result, l10n, format);
   final under = view.note(m, l10n, format.locale) ?? comparison.firstOrNull;
   final counted = [
     ...view.counted(m, l10n, format.locale),

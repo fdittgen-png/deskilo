@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // How the invoiced and the collected money read on the analysis page.
-import 'package:intl/intl.dart';
-
-import '../../../../core/time/workspace_time.dart';
+import '../../../../core/i18n/app_format.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_contract.dart';
@@ -23,12 +21,11 @@ List<String> _financeCounted(BiMeasure m, AppLocalizations l10n, bool invoiced) 
 List<String> _financeDetails(
   BiMeasure m,
   AppLocalizations l10n,
-  String locale,
+  AppFormat format,
   bool invoiced,
 ) {
   final k = _finance(m);
   if (k == null) return const [];
-  final date = DateFormat.yMMMd(locale);
   return [
     if (invoiced)
       l10n.biFinanceInvoicedDefinition
@@ -37,8 +34,8 @@ List<String> _financeDetails(
     l10n.biFinanceNotProfit,
     l10n.biFinanceSameAsReport,
     if (k.lastChangeAt case final last?)
-      l10n.biFinanceLastChange(date.format(WorkspaceTime.wall(last))),
-    l10n.biFinanceComputed(date.format(WorkspaceTime.wall(k.computedAt))),
+      l10n.biFinanceLastChange(format.date(last)),
+    l10n.biFinanceComputed(format.date(k.computedAt)),
   ];
 }
 
@@ -57,7 +54,7 @@ final financeModuleViews = <String, BiModuleView>{
     },
     note: (m, l10n, locale) => biMeaning(m, l10n).firstOrNull,
     counted: (m, l10n, locale) => _financeCounted(m, l10n, true),
-    details: (m, l10n, format) => _financeDetails(m, l10n, format.locale, true),
+    details: (m, l10n, format) => _financeDetails(m, l10n, format, true),
   ),
   'finance.collected': BiModuleView(
     title: (l10n) => l10n.biFinanceCollected,
@@ -69,6 +66,6 @@ final financeModuleViews = <String, BiModuleView>{
     },
     note: (m, l10n, locale) => biMeaning(m, l10n).firstOrNull,
     counted: (m, l10n, locale) => _financeCounted(m, l10n, false),
-    details: (m, l10n, format) => _financeDetails(m, l10n, format.locale, false),
+    details: (m, l10n, format) => _financeDetails(m, l10n, format, false),
   ),
 };

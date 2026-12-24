@@ -103,7 +103,7 @@ class _BiHowCountedState extends ConsumerState<BiHowCounted> {
       final read = _reads[module.id];
       if (read?.settled case final result?) {
         said.add((view.title(l10n), biNotesOf(view, result, l10n, format).counted));
-      } else if (read == null || !read.hasError) {
+      } else if (read == null || read.isLoading) {
         reading = true;
       }
     }
@@ -114,7 +114,7 @@ class _BiHowCountedState extends ConsumerState<BiHowCounted> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _Toggle(open: _open, onTap: () => setState(() => _open = !_open)),
+          _Toggle(open: _open, turn: () => setState(() => _open = !_open)),
           if (_open) _Lines(said: said),
           if (_open && reading) const LoadingView(),
         ],
@@ -125,10 +125,12 @@ class _BiHowCountedState extends ConsumerState<BiHowCounted> {
 
 /// The section's button: it names the section and says whether it is open.
 class _Toggle extends StatelessWidget {
-  const _Toggle({required this.open, required this.onTap});
+  const _Toggle({required this.open, required this.turn});
 
   final bool open;
-  final VoidCallback onTap;
+
+  /// Opens the closed section and closes the open one.
+  final VoidCallback turn;
 
   @override
   Widget build(BuildContext context) => MergeSemantics(
@@ -137,7 +139,7 @@ class _Toggle extends StatelessWidget {
       expanded: open,
       child: InkWell(
         key: const ValueKey('bi-how-counted'),
-        onTap: onTap,
+        onTap: turn,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),
           child: Row(
