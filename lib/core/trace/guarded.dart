@@ -9,6 +9,7 @@ import '../data/app_failure_from.dart';
 import '../failure/app_failure.dart';
 import '../failure/problem_report.dart';
 import '../l10n/context_l10n.dart';
+import '../realtime/saved_to.dart';
 import '../ui/app_snack.dart';
 import '../validation/pending_validation.dart';
 import 'referenced_invoice_unknown.dart';
@@ -168,12 +169,19 @@ Future<String?> guardSubmit(
 /// sheet says under its fields (or the caller shows). The one place a save
 /// catches, so a screen never writes its own try/catch. [requestId] as in
 /// [runGuarded].
+///
+/// [saves] are the tables the form writes. After a success their reads are
+/// repeated, and the answer comes when the ones on the screen are there, at
+/// the latest after [savedReadsWait]: the form closes over a page that shows
+/// what was saved, or that shows it is still reading. A form that names no
+/// tables refreshes its page itself.
 Future<String?> guardSave({
   required String domain,
   required String message,
   required Future<void> Function() action,
   required String Function(Object error) problem,
   String? requestId,
+  SavedTables? saves,
 }) async {
   final what = message.replaceFirst(RegExp(r'\s+failed$'), '');
   TraceLogger.instance.log(TraceLevel.info, domain, '$what — started');
@@ -183,6 +191,7 @@ Future<String?> guardSave({
     await (requestId == null ? action() : sentRequests.send(requestId, action));
     TraceLogger.instance.log(TraceLevel.info, domain, '$what — done');
     if (watched != null) watcher?.ended(watched);
+    await saves?.readAgain();
     return null;
   } on Object catch (e, st) {
     if (watched != null) watcher?.ended(watched, error: e);
