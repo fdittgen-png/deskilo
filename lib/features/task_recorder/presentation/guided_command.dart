@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import '../../../core/observe/task_observer.dart';
-import '../application/recorder_controller.dart';
+import '../application/app_recorder.dart';
 
 /// A guarded command a guide saw: the attempt it was told, and the
 /// recording's own token when one was live.

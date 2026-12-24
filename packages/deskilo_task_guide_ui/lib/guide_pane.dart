@@ -1,11 +1,26 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// The guide's localized step pane and clickable contents.
-part of 'guide_host.dart';
+//
+// The guide's pane: the step, what stands in its way, what the reader may do,
+// and the list of all steps. It decides nothing: every button tells the host.
 
-class _Pane extends ConsumerWidget {
-  const _Pane({
-    required this.session,
+import 'package:deskilo_task_recording/guide_run.dart';
+import 'package:deskilo_task_recording/task_guide.dart';
+import 'package:flutter/material.dart';
+
+import 'guide_words.dart';
+import 'src/guide_progress.dart';
+import 'src/guide_sizes.dart';
+
+/// The pane that shows [run] and offers what the reader may do now.
+class GuidePane extends StatelessWidget {
+  /// A pane for [run] in the host's [words].
+  const GuidePane({
     required this.run,
+    required this.words,
+    required this.pageOf,
+    required this.entry,
+    required this.pausedFor,
+    required this.canResume,
     required this.blocked,
     required this.targetMissing,
     required this.targetTwice,
@@ -14,118 +29,135 @@ class _Pane extends ConsumerWidget {
     required this.onToggleSteps,
     required this.onShowMe,
     required this.onOpenStep,
-    required this.canOpenPage,
     required this.onMinimize,
+    required this.onBack,
+    required this.onSkip,
+    required this.onDone,
+    required this.onResume,
+    required this.onStop,
+    required this.onClose,
+    super.key,
   });
 
-  final GuideSessionState session;
+  /// The reader's way through the guide so far.
   final GuideRun run;
+
+  /// Every sentence of the pane.
+  final GuideWords words;
+
+  /// The page a step is on; null when nothing says so.
+  final String? Function(GuideStep step) pageOf;
+
+  /// The page the current step's button opens: its own, or the list to choose
+  /// a record from. Null where there is nothing to open; no button then.
+  final String? entry;
+
+  /// The host's name for the reason of a pause, for the key of its notice.
+  final String? pausedFor;
+
+  /// Whether a paused guide can go on here.
+  final bool canResume;
+
+  /// Something else on the screen has to be answered first.
   final bool blocked;
+
+  /// The control of the step is not on the page.
   final bool targetMissing;
 
-  /// The person sees more than one control of the step's name.
+  /// The reader sees more than one control of the step's name.
   final bool targetTwice;
 
   /// The step speaks about a record that is not open.
   final bool recordClosed;
+
+  /// Whether the list of all steps is open.
   final bool showSteps;
+
+  /// Opens or closes the list of all steps.
   final VoidCallback onToggleSteps;
+
+  /// Points at the control of the step; null when there is no step.
   final VoidCallback? onShowMe;
+
+  /// Goes to a step and opens its page.
   final ValueChanged<GuideStep> onOpenStep;
-  final bool canOpenPage;
+
+  /// Folds the pane into the circle.
   final VoidCallback onMinimize;
 
-  /// Why the guide waits, and where it goes on.
-  String _pausedText(AppLocalizations l10n) => switch (session) {
-    GuideSessionState(pauseReason: GuidePauseReason.featureOff) =>
-      l10n.guideHostPausedFeature,
-    GuideSessionState(
-      pauseReason: GuidePauseReason.businessChanged,
-      :final business?,
-      :final elsewhere,
-    ) =>
-      elsewhere == null
-          ? l10n.guideHostPausedBack(business)
-          : l10n.guideHostPausedBusiness(business, elsewhere),
-    _ => l10n.guideHostPausedScope,
-  };
+  /// Goes to the step before.
+  final VoidCallback onBack;
 
+  /// Goes on without the step.
+  final VoidCallback onSkip;
+
+  /// Says that a step nobody can check is done.
+  final VoidCallback onDone;
+
+  /// Goes on after a pause.
+  final VoidCallback onResume;
+
+  /// Ends the guide before its last step.
+  final VoidCallback onStop;
+
+  /// Puts an ended guide away.
+  final VoidCallback onClose;
+
+  /// What the reader has to know about the guide or the step now.
   List<Widget> _notices(
-    BuildContext context,
     GuideStep? step, {
     required bool ended,
     required bool waiting,
   }) {
-    final l10n = context.l10n;
-    final steps = run.guide.steps;
     final inRecovery = step?.isAdvice ?? false;
     return [
       if (ended)
         _Notice(
           'guide-host-${run.state.name}',
           switch (run) {
-            GuideRun(state: GuideRunState.stopped) => l10n.guideHostStopped,
+            GuideRun(state: GuideRunState.stopped) => words.stopped,
             GuideRun(:final leftOut) when leftOut > 0 =>
-              l10n.guideHostGoneThrough(leftOut),
-            _ => l10n.guideHostCompleted,
+              words.goneThrough(leftOut),
+            _ => words.completed,
           },
         )
       else if (run.state == GuideRunState.paused)
         _Notice(
-          'guide-host-paused-${session.pauseReason?.name ?? 'other'}',
-          _pausedText(l10n),
+          'guide-host-paused-${pausedFor ?? 'other'}',
+          words.paused,
         )
       else if (blocked)
-        _Notice('guide-host-blocked', l10n.guideHostBlocked),
+        _Notice('guide-host-blocked', words.blocked),
       if (!ended && run.state == GuideRunState.running && !blocked) ...[
-        if (step != null &&
-            guideStepRoute(steps, step) == null &&
-            onShowMe != null)
-          _Notice(
-            'guide-host-no-destination',
-            l10n.guideHostDestinationMissing,
-          ),
-        if (inRecovery) _Notice('guide-host-recovery', l10n.guideHostRecovery),
+        if (step != null && pageOf(step) == null && onShowMe != null)
+          _Notice('guide-host-no-destination', words.noDestination),
+        if (inRecovery) _Notice('guide-host-recovery', words.recovery),
         if (run.uncertain)
-          _Notice('guide-host-uncertain', l10n.guideHostUncertain),
-        if (waiting) _Notice('guide-host-waiting', l10n.guideHostWaiting),
-        if (!waiting) ?_pointing(l10n, step?.destination),
+          _Notice('guide-host-uncertain', words.uncertain),
+        if (waiting) _Notice('guide-host-waiting', words.waiting),
+        if (!waiting) ?_pointing(step?.destination),
       ],
     ];
   }
 
   /// Why nothing on the page is pointed at, or null when something is.
-  Widget? _pointing(AppLocalizations l10n, String? page) {
+  Widget? _pointing(String? page) {
     if (recordClosed && page != null) {
-      return _Notice('guide-host-open-record', guideOpenRecordText(l10n, page));
+      return _Notice('guide-host-open-record', words.openRecord(page));
     }
-    if (targetTwice) return _Notice('guide-host-twice', l10n.guideHostTwice);
+    if (targetTwice) return _Notice('guide-host-twice', words.severalControls);
     if (!targetMissing) return null;
-    return _Notice('guide-host-not-on-screen', l10n.guideHostNotOnScreen);
+    return _Notice('guide-host-not-on-screen', words.notOnScreen);
   }
 
-  /// The page that the button of [step] opens: its own, or the list to
-  /// choose the record from while that is not open.
-  String? _entry(List<GuideStep> steps, GuideStep step) {
-    final route = guideStepRoute(steps, step);
-    return route != null && recordClosed ? pageCatalogue.entryOf(route) : route;
-  }
-
-  Widget _header(
-    BuildContext context,
-    TextTheme text,
-    GuideSession notifier, {
-    required bool ended,
-  }) {
-    final l10n = context.l10n;
-    final guide = run.guide;
-    return Row(
+  /// The title of the guide, and what puts it away.
+  Widget _header(TextTheme text, {required bool ended}) => Row(
     children: [
       Expanded(
         child: Semantics(
           header: true,
           child: Text(
-            guide.title ?? (l10n.guideHostTitle),
+            run.guide.title ?? words.untitled,
             style: text.titleSmall,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
@@ -135,74 +167,65 @@ class _Pane extends ConsumerWidget {
       if (!ended)
         IconButton(
           key: const ValueKey('guide-host-minimize'),
-          tooltip: l10n.guideHostMinimize,
+          tooltip: words.minimize,
           icon: const Icon(Icons.minimize_rounded),
           onPressed: onMinimize,
         ),
       if (ended)
         IconButton(
           key: const ValueKey('guide-host-close'),
-          tooltip: l10n.guideHostClose,
+          tooltip: words.close,
           icon: const Icon(Icons.close),
-          onPressed: notifier.close,
+          onPressed: onClose,
         )
       else
         IconButton(
           key: const ValueKey('guide-host-stop'),
-          tooltip: l10n.guideHostStop,
+          tooltip: words.stop,
           icon: const Icon(Icons.stop_circle_outlined),
-          onPressed: notifier.stop,
+          onPressed: onStop,
         ),
     ],
   );
-  }
 
-  Widget _actionRow(
-    BuildContext context,
-    GuideSession notifier,
-    GuideStep? step, {
-    required int mainIndex,
-    required bool waiting,
-  }) {
-    final l10n = context.l10n;
+  /// The buttons for the step, or for the pause.
+  Widget _actionRow(GuideStep? step, {required bool waiting}) {
     return Wrap(
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.xs,
+      spacing: GuideSizes.gap,
+      runSpacing: GuideSizes.tight,
       alignment: WrapAlignment.end,
       children: [
         if (run.state == GuideRunState.paused) ...[
-          if (session.canResume)
+          if (canResume)
             FilledButton(
               key: const ValueKey('guide-host-resume'),
-              onPressed: notifier.resume,
-              child: Text(l10n.guideHostResume),
+              onPressed: onResume,
+              child: Text(words.resume),
             ),
         ] else ...[
           TextButton(
             key: const ValueKey('guide-host-back'),
-            onPressed: mainIndex > 0 && !waiting
-                ? notifier.back
-                : null,
-            child: Text(l10n.guideHostBack),
+            onPressed: guideStepIndex(run) > 0 && !waiting ? onBack : null,
+            child: Text(words.back),
           ),
           if (step != null && !waiting)
             TextButton(
               key: const ValueKey('guide-host-skip'),
-              onPressed: notifier.skip,
-              child: Text(guideSkipLabel(l10n, step)),
+              onPressed: onSkip,
+              child: Text(words.skip(step)),
             ),
           if (!blocked)
             FilledButton.icon(
               key: const ValueKey('guide-host-show-me'),
               onPressed: onShowMe,
               icon: const Icon(Icons.near_me_outlined),
-              label: Text(l10n.guideHostShowMe),
+              label: Text(words.showMe),
             ),
           if (step != null && step.kind != GuideStepKind.perform)
             FilledButton(
               key: const ValueKey('guide-host-done'),
-              onPressed: notifier.acknowledge,
-              child: Text(l10n.guideHostDone),
+              onPressed: onDone,
+              child: Text(words.done),
             ),
         ],
       ],
@@ -210,48 +233,35 @@ class _Pane extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    // #3828 -- a guide's steps read in the app's words: fetch them (once), and build again when they are there.
-    ref.watch(uiLabelsReadyProvider);
-    final l10n = context.l10n;
+  Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final notifier = ref.read(guideSessionProvider.notifier);
-    final guide = run.guide;
-    final steps = guide.steps;
+    final steps = run.guide.steps;
     final step = run.current;
-    final mainIndex = step == null
-        ? steps.length
-        : steps.indexWhere(
-            (s) => s.id == step.id || s.recovery.any((r) => r.id == step.id),
-          );
     final ended =
         run.state == GuideRunState.completed ||
         run.state == GuideRunState.stopped;
     final waiting =
         step != null && run.statusOf(step.id) == GuideStepStatus.waiting;
 
-    final notices = _notices(context, step, ended: ended, waiting: waiting);
+    final notices = _notices(step, ended: ended, waiting: waiting);
 
     return Material(
       key: const ValueKey('guide-host'),
       elevation: 6,
-      borderRadius: AppRadius.xlAll,
+      borderRadius: GuideSizes.paneCorners,
       clipBehavior: Clip.antiAlias,
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(GuideSizes.inset),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _header(context, text, notifier, ended: ended),
+            _header(text, ended: ended),
             Row(
               children: [
                 if (!ended)
                   Text(
-                    l10n.guideHostStepOf(
-                          (mainIndex + 1).clamp(1, steps.length),
-                          steps.length,
-                        ),
+                    words.stepOf(guideStepNumber(run), steps.length),
                     key: const ValueKey('guide-host-progress'),
                     style: text.labelMedium,
                   ),
@@ -260,41 +270,36 @@ class _Pane extends ConsumerWidget {
                   key: const ValueKey('guide-host-steps'),
                   onPressed: onToggleSteps,
                   icon: Icon(showSteps ? Icons.expand_less : Icons.list),
-                  label: Text(l10n.guideHostSteps),
+                  label: Text(words.allSteps),
                 ),
               ],
             ),
             if (step != null && !ended) ...[
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: GuideSizes.gap),
               Semantics(
                 liveRegion: true,
                 child: Text(
-                  guideStepText(l10n, step),
+                  words.step(step),
                   key: ValueKey('guide-host-step-${step.id}'),
                   style: text.bodyLarge,
                 ),
               ),
             ],
-            if (step != null &&
-                !ended &&
-                canOpenPage &&
-                _entry(steps, step) != null)
+            if (entry case final page? when step != null && !ended)
               TextButton.icon(
                 key: const ValueKey('guide-host-go-to-page'),
                 onPressed: blocked || run.state != GuideRunState.running
                     ? null
                     : () => onOpenStep(step),
                 icon: const Icon(Icons.open_in_new, size: 16),
-                label: Text(
-                  guideDestinationLabel(l10n, _entry(steps, step)!),
-                ),
+                label: Text(words.page(page)),
               ),
             for (final n in notices) ...[
-              const SizedBox(height: AppSpacing.xs),
+              const SizedBox(height: GuideSizes.tight),
               n,
             ],
             if (!ended) ...[
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: GuideSizes.gap),
               LinearProgressIndicator(
                 value: steps.isEmpty
                     ? 0
@@ -313,14 +318,16 @@ class _Pane extends ConsumerWidget {
             if (showSteps)
               _StepList(
                 run: run,
+                words: words,
+                pageOf: pageOf,
                 onOpen:
                     run.state == GuideRunState.running && !waiting && !blocked
                     ? onOpenStep
                     : null,
               ),
             if (!ended) ...[
-              const SizedBox(height: AppSpacing.sm),
-              _actionRow(context, notifier, step, mainIndex: mainIndex, waiting: waiting),
+              const SizedBox(height: GuideSizes.gap),
+              _actionRow(step, waiting: waiting),
             ],
           ],
         ),
@@ -329,9 +336,11 @@ class _Pane extends ConsumerWidget {
   }
 }
 
+/// One sentence the reader has to know, set apart from the step.
 class _Notice extends StatelessWidget {
   const _Notice(this.id, this.text);
 
+  /// The key it is found by.
   final String id;
   final String text;
 
@@ -342,10 +351,10 @@ class _Notice extends StatelessWidget {
       key: ValueKey(id),
       decoration: BoxDecoration(
         color: scheme.secondaryContainer,
-        borderRadius: AppRadius.mdAll,
+        borderRadius: GuideSizes.noticeCorners,
       ),
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.sm),
+        padding: const EdgeInsets.all(GuideSizes.gap),
         child: Text(text, style: TextStyle(color: scheme.onSecondaryContainer)),
       ),
     );
@@ -354,9 +363,18 @@ class _Notice extends StatelessWidget {
 
 /// Every step and its status, readable by a screen reader.
 class _StepList extends StatelessWidget {
-  const _StepList({required this.run, this.onOpen});
+  const _StepList({
+    required this.run,
+    required this.words,
+    required this.pageOf,
+    this.onOpen,
+  });
 
   final GuideRun run;
+  final GuideWords words;
+  final String? Function(GuideStep step) pageOf;
+
+  /// Goes to a step; null while the guide cannot go anywhere.
   final ValueChanged<GuideStep>? onOpen;
 
   /// One sign for each state, so none is told from another by words alone.
@@ -371,15 +389,6 @@ class _StepList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    String status(GuideStepStatus s) => switch (s) {
-      GuideStepStatus.pending => l10n.guideHostStatusPending,
-      GuideStepStatus.waiting => l10n.guideHostStatusWaiting,
-      GuideStepStatus.done => l10n.guideHostStatusDone,
-      GuideStepStatus.acknowledged => l10n.guideHostStatusAcknowledged,
-      GuideStepStatus.skipped => l10n.guideHostStatusSkipped,
-      GuideStepStatus.passed => l10n.guideHostStatusPassed,
-    };
     final current = run.current?.id;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxHeight: 240),
@@ -397,27 +406,24 @@ class _StepList extends StatelessWidget {
                 child: Text('${run.guide.steps.indexOf(s) + 1}'),
               ),
               subtitle: Text(
-                (guideStepRoute(run.guide.steps, s) == null
-                        ? null
-                        : guideDestinationLabel(
-                            l10n,
-                            guideStepRoute(run.guide.steps, s)!,
-                          )) ??
-                    (l10n.guideHostDestinationMissing),
+                switch (pageOf(s)) {
+                  final page? => words.page(page),
+                  null => words.noDestination,
+                },
               ),
               selected: s.id == current,
               title: Text(
-                guideStepText(l10n, s),
+                words.step(s),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
               trailing: Tooltip(
-                message: status(run.statusOf(s.id)),
+                message: words.status(run.statusOf(s.id)),
                 // The icon carries the name; said once is enough.
                 excludeFromSemantics: true,
                 child: Icon(
                   _statusIcon(run.statusOf(s.id)),
-                  semanticLabel: status(run.statusOf(s.id)),
+                  semanticLabel: words.status(run.statusOf(s.id)),
                 ),
               ),
             ),

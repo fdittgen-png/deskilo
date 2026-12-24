@@ -115,6 +115,10 @@ dependencies:
   # contracts); the host supplies the action catalogue.
   deskilo_task_recording:
     path: packages/deskilo_task_recording
+  # What a running task guide shows (pane, circle, ring); the app supplies
+  # the words and does what is asked.
+  deskilo_task_guide_ui:
+    path: packages/deskilo_task_guide_ui
   # App-icon badge counter (#426): pending confirmations on the launcher
   # icon (Android launchers, iOS, macOS).
   app_badge_plus: ^1.2.4

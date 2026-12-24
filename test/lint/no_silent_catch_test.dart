@@ -132,7 +132,7 @@ const _warnWithoutErrorCeiling = <String, int>{
   'features/money': 12,
   'features/profile': 1,
   'features/reservations': 1,
-  'features/task_recorder': 35,
+  'features/task_recorder': 28, // the recorder's controller tells its host's log
   'features/workspace': 6,
 };
 
