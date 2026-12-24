@@ -1277,6 +1277,7 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 - Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide ([reglas de validación](help:user.validation.overview)).
 - Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva o un gasto se recupera donde usted lo hizo; al cancelar una reserva se retira también su solicitud.
 - Si usted es el propietario y nadie más puede decidir, la solicitud ofrece **Decidirlo usted mismo**, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.
+- En un lado de prueba que nunca fue real, el propietario decide su propia solicitud aunque otra persona pudiera hacerlo: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - Una reserva, un pago, un servicio o la eliminación de un registro de uso que usted introduce para una persona con cuenta espera a esa persona, también si está en pausa o se ha ido. La solicitud lo dice, y usted puede recuperarla.
 - Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
@@ -1530,6 +1531,8 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 - Encuentra a las personas que han elegido ser localizables: cada persona decide en **Quién puede iniciar una conversación conmigo**.
 - En un grupo, toque su nombre para ver los miembros; un administrador puede añadir o quitar personas, cambiarle el nombre o permitir que solo escriban los administradores (**Solo los admins pueden escribir**). Cualquiera puede **Salir del grupo**.
 - Un mensaje largo está limitado a 4000 caracteres.
+- Un espacio aparece una sola vez. Si usted solo comparte su lado de prueba, su nombre lleva la marca **DEV**, igual que cada conversación dentro de él.
+- Quien gestiona los miembros lee también cuántas personas del espacio no tienen cuenta: no reciben mensajes. **Invitarlas** las muestra en una lista, **Escribir un correo** abre su propio programa de correo con las direcciones en copia oculta.
 
 **Véase también:** [Solicitudes de mensaje](help:user.collaborate.message-requests)
 
@@ -2822,6 +2825,7 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 - Elija el **Pedido de compra** de la factura y sus importes parten de lo que la mercancía aceptada deja por facturar, descontadas las facturas anteriores; mientras no se haya aceptado nada, del total del pedido. Corríjalos según el papel. En **Comparación con el pedido**, una línea que factura más de lo aceptado ofrece **Tomar la cantidad aceptada** mientras registra la factura.
 - Otra persona decide una factura que usted registró o envió: su página muestra **A la espera de:** y los nombres de quienes pueden.
 - Si nadie más puede decidir, decide usted: el botón dice **Aprobar (usted es la única persona que puede)**. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. La decisión queda en la página de la factura, en **Decidido por la única persona que podía**, y en los eventos. En cuanto una segunda persona puede decidir, su próxima factura la espera.
+- En un lado de prueba que nunca fue real, el propietario aprueba y paga en solitario su propia factura, aunque otra persona pudiera hacerlo. La página dice quién decidiría en el lado real: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - **Permitírselo hasta un importe**, en una factura en espera, abre el ajuste **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Por debajo, usted decide sobre sus propias facturas, notas de crédito y reembolsos, si tiene el derecho. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere otra persona, salvo que usted sea la única.
 - Cada documento muestra por separado su aprobación, su liquidación (**Sin pagar**, **Saldado en parte**, **Saldado**, **Nada adeudado**) y su estado contable.
 - Registrar una factura requiere **Registrar facturas de proveedor**. Decidirla requiere **Aprobar gastos**.
@@ -4877,7 +4881,7 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 **Pasos**
 
 1. Abra **Datos maestros** y toque **Horario**.
-2. Toque **Añadir una clase a la semana**, elija la **Clase**, el **Profesional**, la **Sala** y el **Día**, y la hora.
+2. Toque **Añadir una clase a la semana**, elija la **Clase**, los **Docentes y organizadores** (o el **Profesional**, cuando una sola persona dirige cada clase), la **Sala** y el **Día**, y la hora.
 3. Revise **Duración en minutos** y **Plazas** (tomadas de la clase) y el **Primer día**, y guarde: la página dice cuántas sesiones se crearon.
 
 **Conviene saber**
@@ -4915,6 +4919,22 @@ Un curso es una serie de sesiones que se reservan y se pagan como una sola cosa:
 - Un precio nuevo vale para quien reserve después. Quien ya reservó conserva el importe que aceptó.
 
 **Véase también:** [Reservar un curso](help:user.sessions.course) · [Lista de asistencia](help:user.sessions.roster)
+
+#### Docentes y organizadores
+
+Varias personas pueden dirigir una clase juntas: docentes, que la dan, y organizadores, que reciben a las personas y registran su llegada.
+
+1. En **Horario**, abra la clase y vaya a **Docentes y organizadores**.
+2. En **Añadir**, toque a la persona. Quien da esta clase entra como docente, cualquier otra persona como organizador.
+3. Elija **Docente** u **Organizador** junto a cada nombre y ponga el orden con las flechas. En primer lugar va un docente: **Dirige la clase**.
+4. Guarde.
+
+- Quien reserva lee los nombres en este orden, los de quienes aceptaron ser nombrados.
+- Un organizador encuentra la clase entre las suyas, lee su lista de asistencia y registra las llegadas. La nota de la clase y las fichas de los clientes quedan para los docentes.
+- Una fecha puede tener sus propias personas y plazas: toque la clase en el **Planificador semanal**, cambie **Docentes y organizadores** o **Plazas**, toque **Añadir al borrador** y luego **Publicar**. **Usar los docentes y organizadores del horario** y **Usar las plazas del horario** devuelven a la fecha lo que dice el horario.
+- Para cerrar una fecha a las reservas, ponga en **Plazas** el número de las ya reservadas. Nadie más puede reservar, y quien lo pida espera una plaza.
+
+**Véase también:** [Profesionales](help:user.sessions.practitioners) · [Lista de asistencia](help:user.sessions.roster)
 
 ### Bonos y membresías
 
@@ -7742,6 +7762,7 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 **Conviene saber**
 
 - **Por correo** envía la factura al correo de contacto del cliente, y **Volver a enviar** la envía una vez más. Un correo aceptado por el proveedor no prueba que se haya leído.
+- Desde el lado de prueba la factura le llega a usted, no al cliente, y la página lo dice antes de enviar: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - En pausa, no sale ningún recordatorio hasta que la reanude.
 - La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita.
 - Un cliente que dice haber pagado espera su respuesta: compruebe su banco y después **Confirmar el pago** o **No recibido**. Solo quien puede decidirlo ahora tiene estos botones; los demás leen **Espera una segunda aprobación**.
@@ -8291,6 +8312,9 @@ Está a punto de cambiar precios, reglas o el plano y quiere ver antes el efecto
 - El interruptor **Tipo de espacio** en [Ajustes](app:/settings) (bajo **Gobernanza**) indica de qué clase es un espacio. Solo lo ven los propietarios.
 - Declarar un espacio de producción plantea **¿Declarar este espacio de producción?**: el banner desaparece y los documentos pierden su marca de agua. Las facturas ya emitidas conservan la marca de agua que tenían.
 - Declare producción solo cuando las facturas que salen del espacio se deban realmente.
+- **Decidir como segunda persona (lado de prueba)**: en un lado de prueba que nunca fue real, su propietario toma las decisiones que esperan a una segunda persona: una solicitud, una factura de proveedor, un pago, un crédito, un abono. La página dice quién decidiría en el lado real, y el historial indica que se decidió en solitario en el lado de prueba. Un espacio que fue real sigue pidiendo a su segunda persona, también después de pasarlo a prueba.
+- Una factura, un recordatorio o un pedido que usted envía por correo desde el lado de prueba le llega a usted, nunca al cliente ni al proveedor. Su asunto empieza por [Test], y la página lo dice antes de enviar. Una notificación del lado de prueba dice al principio que es una prueba.
+- Bajo el interruptor **Tipo de espacio**, el lado de prueba de un par dice qué contiene. **Mostrar aquí nombres inventados** sustituye en la pantalla los nombres, las direcciones y las fotos por otros inventados, solo en este lado; nada de lo guardado cambia.
 - Al invitar a alguien, puede elegir si también accede al espacio de producción: **Espacio de prueba** o **Espacio de producción**. En ambos casos se une al espacio de prueba.
 
 **Véase también:** [Un espacio tiene dos caras](help:user.advanced.environments)

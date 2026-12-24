@@ -160,6 +160,8 @@ void main() {
       limitUnits: 0,
       checkerUnits: 0,
       settingsOn: true,
+      testSide: false,
+      practises: false,
       now: DateTime(2026, 7, 10),
     );
     final records = <DemoSoleRecord>[];

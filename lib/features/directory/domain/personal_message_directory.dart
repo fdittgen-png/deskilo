@@ -42,18 +42,23 @@ enum RelationshipStatus {
 /// own live fact asserted while its source is enrolled, else null (the
 /// screen then shows a neutral label).
 class DirectoryWorkspace {
-  const DirectoryWorkspace({required this.networkId, this.name});
+  const DirectoryWorkspace({required this.networkId, this.name, this.testSide = false});
 
   factory DirectoryWorkspace.decode(JsonReader r) {
     final name = r.stringOrNull('permitted_name');
     return DirectoryWorkspace(
       networkId: r.string('network_id'),
       name: name == null || name.trim().isEmpty ? null : name,
+      testSide: r.stringOrNull('environment') == 'dev',
     );
   }
 
   final String networkId;
   final String? name;
+
+  /// Whether it is the test side of a business, listed because I do not share its live side. A server that does not say
+  /// the side yet, and a business of another installation, leave it unmarked.
+  final bool testSide;
 }
 
 /// One person I may write to, as an account of the personal home. [name]

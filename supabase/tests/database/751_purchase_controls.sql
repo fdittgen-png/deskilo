@@ -13,7 +13,7 @@ select ('00000000-0000-4000-8000-0000049680'||suffix)::uuid,'00000000-0000-0000-
  'authenticated','authenticated',suffix||'@controls.test','',now(),now(),now()
   from unnest(array['a1','a2','a9']) suffix;
 insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,role_permissions,feature_flags) values
- ('00000000-0000-4000-8000-0000049680b1','Controls','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000049680a1','dev',
+ ('00000000-0000-4000-8000-0000049680b1','Controls','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000049680a1','prod',
   '{"member":["approveExpenses","viewFinances"]}',
   '{"moneyTab":true,"services":true,"purchases":true,"purchaseOrders":true}');
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin,status) values

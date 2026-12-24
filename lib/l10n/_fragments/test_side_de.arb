@@ -1,0 +1,122 @@
+{
+  "@@locale": "de",
+  "testSideMailToYou": "Testseite: Das geht an Sie, nicht an {name}.",
+  "@testSideMailToYou": {
+    "description": "One mail from the test side; name is the customer or supplier",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideMailsToYou": "Testseite: Diese E-Mails gehen an Sie, nicht an die Kunden.",
+  "@testSideMailsToYou": {
+    "description": "Several mails from the test side in one press"
+  },
+  "testSideDecide": "Als zweite Person entscheiden (Testseite)",
+  "@testSideDecide": {
+    "description": "Button: the owner decides their own request on the test side"
+  },
+  "testSideAction": "{action} als zweite Person (Testseite)",
+  "@testSideAction": {
+    "description": "A decision on one's own on the test side; action is the button's word (Approve, Release)",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideLiveDecides": "Auf der Live-Seite entscheidet eine andere Person: {who}",
+  "@testSideLiveDecides": {
+    "description": "Who would take the decision on the live side; who is one or more names",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideDecidedAlone": "allein entschieden auf der Testseite",
+  "@testSideDecidedAlone": {
+    "description": "Mark beside a decision in the history of a document"
+  },
+  "testSideHistoryTitle": "Allein entschieden",
+  "@testSideHistoryTitle": {
+    "description": "Heading of the decisions taken alone on a document of the test side"
+  },
+  "testSideEventSoleDecision": "{actor} hat auf der Testseite allein entschieden: {what} · {amount}",
+  "@testSideEventSoleDecision": {
+    "description": "Line of the event of a decision taken alone on the test side (amount arrives formatted)",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideEventSoleDecisionPlain": "{actor} hat auf der Testseite allein entschieden: {what}",
+  "@testSideEventSoleDecisionPlain": {
+    "description": "The same line without an amount",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideHoldsTitle": "Was die Testseite enthält",
+  "@testSideHoldsTitle": {
+    "description": "Heading of what the test side of a business holds"
+  },
+  "testSideHoldsSetup": "Die Einrichtung vom Tag, an dem diese Seite angelegt wurde, mit den Zahlungsangaben auf den Rechnungen",
+  "@testSideHoldsSetup": {
+    "description": "First line"
+  },
+  "testSideHoldsPeople": "Dieselben Personen mit einem Konto, unter ihrem echten Namen",
+  "@testSideHoldsPeople": {
+    "description": "Second line"
+  },
+  "testSideHoldsNobodyElse": "Keine Kunden, keine Lieferanten und niemand ohne Konto",
+  "@testSideHoldsNobodyElse": {
+    "description": "Third line"
+  },
+  "testSideInventedNames": "Hier erfundene Namen zeigen",
+  "@testSideInventedNames": {
+    "description": "Switch: filming mode of the test side"
+  },
+  "testSideInventedNamesHint": "Drehmodus der Testseite: Namen, Adressen und Fotos auf dem Bildschirm sind erfunden. Gespeichert wird nichts anderes.",
+  "@testSideInventedNamesHint": {
+    "description": "Below that switch"
+  },
+  "testSideInventedNamesFailed": "Die Namen konnten nicht umgestellt werden. Versuchen Sie es erneut.",
+  "@testSideInventedNamesFailed": {
+    "description": "Shown when switching the invented names of the test side failed; the switch goes back."
+  },
+  "withoutAccountLine": "{count, plural, one{1 Person hat kein Konto und bekommt hier keine Nachrichten.} other{{count} Personen haben kein Konto und bekommen hier keine Nachrichten.}}",
+  "@withoutAccountLine": {
+    "description": "People of a business who have no account",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withoutAccountInvite": "Einladen",
+  "@withoutAccountInvite": {
+    "description": "Button: opens the list of these people"
+  },
+  "withoutAccountMail": "E-Mail schreiben",
+  "@withoutAccountMail": {
+    "description": "Button: opens the person's own mail program with the addresses as blind copies"
+  },
+  "withoutAccountNoAddress": "Für keine dieser Personen ist eine E-Mail-Adresse hinterlegt.",
+  "@withoutAccountNoAddress": {
+    "description": "Shown instead of an e-mail when none of these people has an address"
+  }
+}

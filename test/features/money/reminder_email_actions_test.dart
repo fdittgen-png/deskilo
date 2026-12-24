@@ -8,17 +8,23 @@
 // invoice's own currency, never the sender's on a guess; one attempt id per
 // press, reused when the person retries it.
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
+import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/features/money/domain/reminder_evidence.dart';
 import 'package:deskilo/features/money/domain/reminder_mail.dart';
 import 'package:deskilo/features/money/presentation/reminder_email_actions.dart';
 import 'package:deskilo/features/money/presentation/widgets/reminder_evidence_list.dart';
 import 'package:deskilo/features/money/providers/reminder_mail_providers.dart';
+import 'package:deskilo/features/workspace/providers/test_side_mail_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/test_side.dart';
 
 final _invoice = Invoice(
   id: 'inv-1',
@@ -124,6 +130,7 @@ Future<void> _pump(
   _Mail mail, {
   bool emailOn = true,
   bool filming = false,
+  List<Override> side = const [],
   required Future<void> Function(BuildContext, WidgetRef) onTap,
 }) async {
   await tester.pumpWidget(
@@ -134,6 +141,7 @@ Future<void> _pump(
           if (emailOn) reminderEmailKey,
           if (filming) recordingPrivacyKey,
         }),
+        ...side,
       ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -195,6 +203,38 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('reminder-channel-email')));
     await tester.pumpAndSettle();
     expect(chosen, ReminderChannel.email);
+  });
+
+  testWidgets('from the test side the channel list says that the reminder comes to the sender', (tester) async {
+    await _pump(
+      tester,
+      _Mail(),
+      side: onSide('dev', schema: testSideMailsSince),
+      onTap: (c, r) async {
+        // read before the list opens, as the page behind it does
+        await r.read(currentWorkspaceProvider.future);
+        if (c.mounted) await ReminderEmailFlow(c, r).choose(_invoice);
+      },
+    );
+    expect(find.text(l10n.testSideMailToYou(_invoice.clientName)), findsOneWidget);
+    expect(find.text(l10n.reminderEmailTo('ana@customer.test')), findsOneWidget);
+  });
+
+  testWidgets('filmed on the test side, the sheet names the invented customer, never the real one', (tester) async {
+    final real = _invoice.copyWith(memberName: 'Clara Realname');
+    await _pump(
+      tester,
+      _Mail(),
+      filming: true,
+      side: onSide('dev', schema: testSideMailsSince),
+      onTap: (c, r) async {
+        await r.read(currentWorkspaceProvider.future);
+        if (c.mounted) await ReminderEmailFlow(c, r).choose(real);
+      },
+    );
+    final invented = recordingName(real.memberId, real.clientName);
+    expect(find.textContaining('Realname'), findsNothing);
+    expect(find.text(l10n.testSideMailToYou(invented)), findsOneWidget);
   });
 
   testWidgets('filmed: the page shows an invented address, and the letter leaves for the invoice as ever', (

@@ -48,6 +48,8 @@ void wireEventPeople(
           rights: effectivePermissions(m, workspace(), custom: roles.grantedTo(m.id)),
         ),
     ])
+    ..testSide = (() => space.testSideIds.contains(workspaceId))
+    ..practises = (() => space.practisesAlone(workspaceId))
     ..purchasesOn = (() => demoKeepsPurchases(workspace()?.featureFlags ?? const {}))
     ..inputVatOn = (() => demoDeductsVat(workspace()?.featureFlags ?? const {}));
 }

@@ -194,10 +194,13 @@ class ThreadRefsWorkspacePicker extends StatelessWidget {
   );
 }
 
-/// A thread's header title: who or what it is about, and where.
+/// A thread's header title: who or what it is about, and where; marked when that is a test side.
 class ThreadTitle extends StatelessWidget {
-  const ThreadTitle(this.title, this.subtitle, {super.key});
+  const ThreadTitle(this.title, this.subtitle, {this.workspaceId, super.key});
   final String title, subtitle;
+
+  /// The business of the conversation; null for one between two people, or on another server.
+  final String? workspaceId;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -205,11 +208,7 @@ class ThreadTitle extends StatelessWidget {
     children: [
       Text(title, overflow: TextOverflow.ellipsis),
       if (subtitle.isNotEmpty)
-        Text(
-          subtitle,
-          style: Theme.of(context).textTheme.bodySmall,
-          overflow: TextOverflow.ellipsis,
-        ),
+        ConversationPlace(subtitle, workspaceId: workspaceId, style: Theme.of(context).textTheme.bodySmall),
     ],
   );
 }

@@ -49,6 +49,7 @@ class ContextThreadScreen extends ConsumerStatefulWidget {
     required this.title,
     this.subtitle = '',
     this.source = '',
+    this.workspaceId,
     this.peer,
     this.onBack,
     this.onClose,
@@ -63,6 +64,9 @@ class ContextThreadScreen extends ConsumerStatefulWidget {
   final String title;
   final String subtitle;
   final String source;
+
+  /// The business the conversation belongs to, on this server; its test side is marked in the title.
+  final String? workspaceId;
 
   /// The other person of an account conversation — who a reply goes to.
   final String? peer;
@@ -416,7 +420,7 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
       appBar: AppBar(
         automaticallyImplyLeading: widget.onClose == null,
         leading: widget.onBack == null ? null : ThreadBack(widget.onBack!),
-        title: ThreadTitle(widget.title, widget.subtitle),
+        title: ThreadTitle(widget.title, widget.subtitle, workspaceId: widget.workspaceId),
         actions: [
           if (_isGroup && _contextId.isNotEmpty)
             IconButton(

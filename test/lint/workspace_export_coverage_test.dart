@@ -879,6 +879,9 @@ const Map<String, Set<String>> _notExportedColumns = {
     // waits for an administrator: a to-do of this space, recomputed when the
     // language is saved; the language itself is exported.
     'document_language_confirmed',
+    // Since when this business was live for the first time: a copy starts its
+    // own life, so it is live from the day it is made live itself.
+    'live_since',
     // The birth record `installation id:local id` (#2561): stamped by the
     // host the row was born on and recomputable from it; a workbook that
     // moves between installations must not carry it as data.

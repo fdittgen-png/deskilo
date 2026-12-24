@@ -13,16 +13,21 @@ import '../../../features/directory/domain/public_workspace.dart';
 import '../../../features/directory/providers/personal_directory_providers.dart';
 import '../../settings/setting_defaults.g.dart';
 
-/// The demonstration's reader: [reachable] and [groups] at every call.
+/// The demonstration's reader: [reachable], [groups] and which businesses are [testSides], at every call.
 Override demoPersonalDirectory(
   List<ReachablePerson> Function() reachable,
-  List<DirectoryGroup> Function() groups,
-) => personalMessageDirectoryRepositoryProvider.overrideWith(
+  List<DirectoryGroup> Function() groups, {
+  Set<String> Function() testSides = _noTestSides,
+}) => personalMessageDirectoryRepositoryProvider.overrideWith(
   (ref) => FakePersonalMessageDirectoryRepository(
     reachable: reachable,
     groupsOf: groups,
+    testSides: testSides,
   ),
 );
+
+/// No business is on its test side.
+Set<String> _noTestSides() => const {};
 
 /// Tests use it directly for a home without the reader.
 @visibleForTesting
@@ -31,12 +36,16 @@ class FakePersonalMessageDirectoryRepository
   FakePersonalMessageDirectoryRepository({
     required this.reachable,
     this.groupsOf = _noGroups,
+    this.testSides = _noTestSides,
     this.pageSize = SettingDefaults.personalMessageDirectoryPageSize,
   });
 
   /// Who the persona may write to, one row per shared space.
   final List<ReachablePerson> Function() reachable;
   final List<DirectoryGroup> Function() groupsOf;
+
+  /// The businesses of [reachable] that are on their test side.
+  final Set<String> Function() testSides;
   final int pageSize;
 
   /// When set, every read fails with it (a home that refuses or lacks the
@@ -75,7 +84,7 @@ class FakePersonalMessageDirectoryRepository
     };
     final all = [
       for (final id in names.keys.toList()..sort())
-        DirectoryWorkspace(networkId: id, name: names[id]),
+        DirectoryWorkspace(networkId: id, name: names[id], testSide: testSides().contains(id)),
     ];
     return _slice(all, (w) => w.networkId, after);
   }
