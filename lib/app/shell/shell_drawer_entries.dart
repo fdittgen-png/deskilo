@@ -12,7 +12,7 @@ import '../../core/l10n/lexicon.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/shortcuts/shortcut_scope.dart';
 import '../../features/sessions/domain/studio_pages.dart' show feePageFeatures, mayManageFees;
-import '../../features/task_recorder/presentation/route_classification.dart'
+import '../../features/task_recorder/presentation/recorder_addresses.dart'
     show businessTaskWizardRoute;
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';

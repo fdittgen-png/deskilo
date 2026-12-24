@@ -10,7 +10,7 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'recorder_store.dart';
+import 'recorder_log.dart';
 
 /// A file per recording under `<app support>/task_recordings`.
 class FileRecorderLogBackend implements RecorderLogBackend {
@@ -185,25 +185,37 @@ class PrefsRecorderLogBackend implements RecorderLogBackend, RecorderLogLeftover
     await _remove(prefs, '$_prefix$key');
   }
 
+  @override
+  Future<bool> hasLeftovers() async => _leftovers(await _prefs).isNotEmpty;
+
   /// Deletes every further append whose log is gone: a tab that did not know
-  /// of the deletion wrote it. The first line of a log is written before and
-  /// deleted after all others, so none of a living recording is taken.
+  /// of the deletion wrote it.
   @override
   Future<void> removeLeftovers() async {
     final prefs = await _prefs;
     await prefs.reload();
-    final kept = prefs.getKeys();
-    for (final k in kept.toList()) {
-      final slash = k.lastIndexOf('/');
-      if (!k.startsWith(_prefix) || slash < 0) continue;
-      final log = k.substring(0, slash);
-      if (!recorderKeyPattern.hasMatch(log.substring(_prefix.length)) ||
-          int.tryParse(k.substring(slash + 1)) == null ||
-          kept.contains(log)) {
-        continue;
-      }
+    for (final k in _leftovers(prefs)) {
       await _remove(prefs, k);
     }
+  }
+
+  /// The storage keys of further appends whose log is gone. The first line of a
+  /// log is written before and deleted after all others, so none of a living
+  /// recording is among them.
+  static List<String> _leftovers(SharedPreferences prefs) {
+    final kept = prefs.getKeys();
+    return [
+      for (final k in kept)
+        if (k.lastIndexOf('/') case final slash
+            when slash >= 0 &&
+                k.startsWith(_prefix) &&
+                int.tryParse(k.substring(slash + 1)) != null &&
+                recorderKeyPattern.hasMatch(
+                  k.substring(_prefix.length, slash),
+                ) &&
+                !kept.contains(k.substring(0, slash)))
+          k,
+    ];
   }
 
   /// Deletes the further appends of [key], the last one first.

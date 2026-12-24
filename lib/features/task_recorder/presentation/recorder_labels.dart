@@ -19,7 +19,7 @@ import '../../workspace/presentation/screens/roles_screen_labels.dart'
 import '../domain/action_registry.dart';
 import '../domain/recorder_value.dart';
 import 'recorder_target_vocabulary.dart';
-import 'ui_label_words.dart';
+import 'ui_labels.g.dart';
 
 /// The sentence for a registered action; null for one this build does
 /// not describe.

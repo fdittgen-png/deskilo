@@ -20,8 +20,7 @@ import '../core/ui/kit/page_title.dart';
 import '../core/ui/system_insets_guard.dart';
 import '../features/profile/providers/personal_appearance_providers.dart';
 import '../features/profile/providers/presence_providers.dart';
-import '../features/task_recorder/presentation/widgets/recording_indicator.dart';
-import '../features/task_recorder/providers/recorder_providers.dart' show expiredRecordingsGoneProvider;
+import '../features/task_recorder/presentation/recorder_gate.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/presentation/widgets/setup_return_bar.dart';
 import '../features/workspace/providers/workspace_providers.dart';
@@ -79,7 +78,7 @@ class DeskiloApp extends ConsumerWidget {
       ..watch(notificationTapRoutingProvider)
       // Recordings past their time go once after the start. Listened to, not
       // watched: its answer changes nothing on the screen.
-      ..listen(expiredRecordingsGoneProvider, (_, _) {})
+      ..listen(recordingsCleanedProvider, (_, _) {})
       ..watch(diagnosticsReportingProvider); // #4416 errors, #4731 form timings: as the person and business allow
     // Motion pass (#611): the `uiAnimations` flag decides route
     // transitions (baked into the theme) and, via [MotionSettings] in
@@ -133,11 +132,11 @@ class DeskiloApp extends ConsumerWidget {
         // ink-blue and no strip; a space wears its brand and, when it is
         // one, the #917 development strip.
         child: DemoControls(
-          // #1865 — the task-recording indicator. Out of the start-up
-          // path: it renders its child alone until the recorder screen
-          // was opened in this run, awaits nothing, and adds nothing
-          // while no recording is live.
-          child: RecordingIndicator(
+          // #1865 — where the recorder's live layer comes over the app.
+          // Out of the start-up path: it renders its child alone until the
+          // recorder is opened or a guide starts in this run, and keeps
+          // nobody waiting while the layer is fetched.
+          child: RecorderFrame(
             router: router,
             child: RecordingBanner(
             // #2559 C1 -- tells the native app-switcher cover which frame
