@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The words of the standard letter, apart from its layouts. Pure Dart: the app fills them from its translations, the
+// command line prints the English ones.
+
+/// The words a default layout needs, in the reader's language.
+class LetterStrings {
+  const LetterStrings({
+    this.invoice = 'Invoice',
+    this.proforma = 'Proforma',
+    this.statement = 'Statement',
+    this.agreement = 'Financial agreement',
+    this.payments = 'Payments report',
+    this.usage = 'Consumption report',
+    this.status = 'Workspace status',
+    this.sites = 'Also at',
+    this.reminder = 'Reminder',
+    this.issuedOn = 'Issued on',
+    this.dueOn = 'Due on',
+    this.orderRef = 'Order',
+    this.serviceRef = 'Service',
+    this.description = 'Description',
+    this.qty = 'Qty',
+    this.unitPrice = 'Unit price',
+    this.total = 'Total',
+    this.paymentsLabel = 'Payments',
+    this.balance = 'Balance due',
+    this.regards = 'Kind regards',
+    this.page = 'Page',
+    this.records = 'What was consumed',
+    this.creditNote = 'Credit note',
+    this.replaces = 'Replaces',
+    this.net = 'Net',
+    this.vat = 'VAT',
+    this.vatNumber = 'VAT number',
+    this.purchaseOrder = 'Purchase order',
+    this.expectedOn = 'Expected delivery',
+    this.quote = 'Quote',
+    this.validUntil = 'Valid until',
+    this.order = 'Order confirmation',
+    this.orderedOn = 'Ordered on',
+    this.wantedBy = 'Wanted by',
+    this.shipsOn = 'Ships on',
+    this.listPrice = 'List price',
+    this.orderDiscount = 'Order discount',
+    this.fromQuote = 'Quote',
+    this.deliveryNote = 'Delivery note',
+    this.deliveredOn = 'Delivered on',
+    this.deliveredFor = 'For',
+    this.left = 'Left to deliver',
+    this.invoiceTotal = 'Invoice total',
+    this.paidSoFar = 'Paid so far',
+    this.credited = 'Credited',
+    this.remaining = 'Remaining to pay',
+    this.statusNet = 'Net',
+    this.paymentReference = 'Payment reference',
+    this.memberNumber = 'Member number',
+  });
+
+  final String invoice, proforma, statement, agreement, payments, usage, status,
+      sites,
+      reminder, issuedOn, dueOn, orderRef, serviceRef, description, qty, unitPrice, total,
+      paymentsLabel,
+      balance, regards, page, records, creditNote, replaces, net, vat, vatNumber,
+      purchaseOrder, expectedOn, quote, validUntil, deliveryNote, deliveredOn, deliveredFor, left,
+      // #4623 — the order confirmation
+      order, orderedOn, wantedBy, shipsOn, listPrice, orderDiscount, fromQuote,
+      // #4892 — what an invoice still owes once something was paid or credited
+      invoiceTotal, paidSoFar, credited, remaining,
+      // the status report's net figure, never a balance due
+      statusNet,
+      // #5209 — the label of the invoice's own payment reference
+      paymentReference,
+      // the label of the customer's own member number
+      memberNumber;
+}

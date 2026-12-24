@@ -12,77 +12,11 @@ import 'package:deskilo_document_model/paper.dart';
 import 'address_window.dart';
 import 'invoice_pdf_template.dart';
 import 'report_kind.dart';
+import 'report_letter_strings.dart';
 import 'report_order_heading.dart';
 import 'report_till_layouts.dart';
 
-/// The words a default layout needs, in the reader's language.
-class LetterStrings {
-  const LetterStrings({
-    this.invoice = 'Invoice',
-    this.proforma = 'Proforma',
-    this.statement = 'Statement',
-    this.agreement = 'Financial agreement',
-    this.payments = 'Payments report',
-    this.usage = 'Consumption report',
-    this.status = 'Workspace status',
-    this.sites = 'Also at',
-    this.reminder = 'Reminder',
-    this.issuedOn = 'Issued on',
-    this.dueOn = 'Due on',
-    this.orderRef = 'Order',
-    this.serviceRef = 'Service',
-    this.description = 'Description',
-    this.qty = 'Qty',
-    this.unitPrice = 'Unit price',
-    this.total = 'Total',
-    this.paymentsLabel = 'Payments',
-    this.balance = 'Balance due',
-    this.regards = 'Kind regards',
-    this.page = 'Page',
-    this.records = 'What was consumed',
-    this.creditNote = 'Credit note',
-    this.replaces = 'Replaces',
-    this.net = 'Net',
-    this.vat = 'VAT',
-    this.vatNumber = 'VAT number',
-    this.purchaseOrder = 'Purchase order',
-    this.expectedOn = 'Expected delivery',
-    this.quote = 'Quote',
-    this.validUntil = 'Valid until',
-    this.order = 'Order confirmation',
-    this.orderedOn = 'Ordered on',
-    this.wantedBy = 'Wanted by',
-    this.shipsOn = 'Ships on',
-    this.listPrice = 'List price',
-    this.orderDiscount = 'Order discount',
-    this.fromQuote = 'Quote',
-    this.deliveryNote = 'Delivery note',
-    this.deliveredOn = 'Delivered on',
-    this.deliveredFor = 'For',
-    this.left = 'Left to deliver',
-    this.invoiceTotal = 'Invoice total',
-    this.paidSoFar = 'Paid so far',
-    this.credited = 'Credited',
-    this.remaining = 'Remaining to pay',
-    this.statusNet = 'Net',
-    this.paymentReference = 'Payment reference',
-  });
-
-  final String invoice, proforma, statement, agreement, payments, usage, status,
-      sites,
-      reminder, issuedOn, dueOn, orderRef, serviceRef, description, qty, unitPrice, total,
-      paymentsLabel,
-      balance, regards, page, records, creditNote, replaces, net, vat, vatNumber,
-      purchaseOrder, expectedOn, quote, validUntil, deliveryNote, deliveredOn, deliveredFor, left,
-      // #4623 — the order confirmation
-      order, orderedOn, wantedBy, shipsOn, listPrice, orderDiscount, fromQuote,
-      // #4892 — what an invoice still owes once something was paid or credited
-      invoiceTotal, paidSoFar, credited, remaining,
-      // the status report's net figure, never a balance due
-      statusNet,
-      // #5209 — the label of the invoice's own payment reference
-      paymentReference;
-}
+export 'report_letter_strings.dart';
 
 /// The kinds a person receives — the ones the standard binds.
 bool isPersonFacingKind(String kindId) =>
@@ -90,6 +24,11 @@ bool isPersonFacingKind(String kindId) =>
         'purchase_order', 'quote', 'order', 'delivery_note'}
         .contains(kindId) ||
     RegExp(r'^r\d+$').hasMatch(kindId);
+
+/// Whether the standard letter carries a complete body of its own for [kindId], with the document's reference, dates and
+/// addresses. The letter of any other kind is a frame, filled with the body of the shipped bands.
+bool letterHasOwnBody(String kindId) =>
+    const {'invoice', 'proforma', 'purchase_order', 'quote', 'order', 'delivery_note'}.contains(kindId);
 
 /// The layout a document renders with: the owner's positioned design
 /// for the kind wins; a kind the owner designed as BANDS keeps them;
@@ -175,7 +114,7 @@ String defaultLetterLayoutXml(String kindId, LetterStrings s,
       <col w="18%" align="right"/>
       <row bold="true"><cell>$description</cell><cell>$colQty</cell><cell>$colUnit</cell><cell>$colTotal</cell></row>
       {% for line in lines %}
-      <row><cell>{% if line.no != nil and line.no != "" %}{{ line.no }} {% endif %}{{ line.label }}{% if line.track_ids != nil and line.track_ids != "" %} ({{ line.track_ids }}){% endif %}</cell><cell>{{ line.qty }}</cell><cell>{{ line.unit_price }}${_listPriceBeside(kindId, s)}</cell><cell>{{ line.amount }}</cell></row>
+      <row><cell>{% if line.no != nil and line.no != "" %}{{ line.no }} {% endif %}{{ line.label }}{% if line.track_ids != nil and line.track_ids != "" %} ({{ line.track_ids }}){% endif %}${_lineDays(kindId, s)}</cell><cell>{{ line.qty }}</cell><cell>{{ line.unit_price }}${_listPriceBeside(kindId, s)}</cell><cell>{{ line.amount }}</cell></row>
       {% endfor %}
     </table>''';
   const simpleLines = '''
@@ -197,12 +136,12 @@ String defaultLetterLayoutXml(String kindId, LetterStrings s,
   final body = switch (kindId) {
     'invoice' || 'proforma' => '''
     <text style="heading">{% if credit_note %}${_esc(s.creditNote)}{% elsif proforma %}${_esc(s.proforma)}{% else %}$title{% endif %} {{ number }}</text>
-    <text style="small">$issuedOn {{ issued }}</text>
+    <text style="small">$issuedOn {{ issued }}{% if issued_by != "" %} · {{ issued_by }}{% endif %}</text>
     {% if replaces != "" %}<text style="small">${_esc(s.replaces)} {{ replaces }}</text>{% endif %}
     {% if due_date != "" %}<text style="small">$dueOn {{ due_date }}</text>{% endif %}
     {% if usage_sites != "" %}<text style="small">$sites {{ usage_sites }}</text>{% endif %}
     <text style="small">{{ period }}</text>
-    {% if client_vat_id != "" %}<text style="small">${_esc(s.vatNumber)}: {{ client_vat_id }}</text>{% endif %}
+    {% if client_vat_id != "" %}<text style="small">${_esc(s.vatNumber)}: {{ client_vat_id }}</text>{% endif %}{% if client_member_number != "" %}<text style="small">${_esc(s.memberNumber)}: {{ client_member_number }}</text>{% endif %}
     {% if client_legal_id != "" %}<text style="small">{{ client_legal_id }}</text>{% endif %}
     {% if purchase_order != "" %}<text style="small">$orderRef {{ purchase_order }}</text>{% endif %}
     {% if buyer_reference != "" %}<text style="small">$serviceRef {{ buyer_reference }}</text>{% endif %}
@@ -330,7 +269,7 @@ $body
 
   <footer height="30mm">
     <rule/>
-    {% if special_mentions != "" %}<text style="small">{{ special_mentions }}</text>{% endif %}
+    {% if special_mentions != "" %}<text style="small">{{ special_mentions }}</text>{% endif %}{% if insurance != "" %}<text style="small">{{ insurance }}</text>{% endif %}
     <columns>
       <column>
         <text style="small">{{ workspace }}</text>
@@ -385,6 +324,13 @@ String _listPriceBeside(String kindId, LetterStrings s) => kindId != 'order'
     ? ''
     : '{% if line.list_price != nil and line.list_price != "" %} (${_esc(s.listPrice)} {{ line.list_price }}'
     '{% if line.discount != "" %}, −{{ line.discount }}{% endif %}){% endif %}';
+
+/// After the label of an order's line: the day it is wanted by and the day it ships, where the order's own days do not
+/// stand for them. Nothing in any other kind, whose lines have no such days.
+String _lineDays(String kindId, LetterStrings s) => kindId != 'order'
+    ? ''
+    : '{% if line.wanted != nil and line.wanted != "" %} · ${_esc(s.wantedBy)} {{ line.wanted }}{% endif %}'
+    '{% if line.shipped != nil and line.shipped != "" %} · ${_esc(s.shipsOn)} {{ line.shipped }}{% endif %}';
 
 /// The two columns of a totals table: the label and its amount.
 const _valueColumns = '''

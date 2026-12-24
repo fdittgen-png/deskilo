@@ -441,5 +441,45 @@
   "@reportFieldMeaningSpecialMentions": {
     "description": "#966 report guide: meaning of special_mentions"
   },
-  "reportFieldMeaningDeclarationNote": "La mise en garde de la déclaration : vérifier avant de déposer"
+  "reportFieldMeaningDeclarationNote": "La mise en garde de la déclaration : vérifier avant de déposer",
+  "reportFieldMeaningEntitlement": "Les demi-journées utilisées sur celles que le mois comprend (facture mensuelle)",
+  "@reportFieldMeaningEntitlement": {
+    "description": "Report guide: meaning of entitlement"
+  },
+  "reportFieldMeaningServices": "Les services du mois, chacun avec son montant (facture mensuelle)",
+  "@reportFieldMeaningServices": {
+    "description": "Report guide: meaning of services"
+  },
+  "reportFieldMeaningServicesTotal": "Ce que coûtent ensemble les services du mois (facture mensuelle)",
+  "@reportFieldMeaningServicesTotal": {
+    "description": "Report guide: meaning of services_total"
+  },
+  "reportFieldMeaningPackages": "Les forfaits de jours achetés dans le mois, chacun avec son montant (facture mensuelle)",
+  "@reportFieldMeaningPackages": {
+    "description": "Report guide: meaning of packages"
+  },
+  "reportFieldMeaningOpenPositions": "Ce qui attend encore une validation, avec son montant (facture mensuelle)",
+  "@reportFieldMeaningOpenPositions": {
+    "description": "Report guide: meaning of open_positions"
+  },
+  "reportFieldMeaningPaymentsCredits": "Chaque paiement et crédit du mois, avec sa date et son montant (facture mensuelle)",
+  "@reportFieldMeaningPaymentsCredits": {
+    "description": "Report guide: meaning of payments_credits"
+  },
+  "reportFieldMeaningInvoicedSeparately": "Frais sur une facture à part, avec son numéro ; dans aucun total du mois",
+  "@reportFieldMeaningInvoicedSeparately": {
+    "description": "Report guide: meaning of invoiced_separately"
+  },
+  "reportFieldMeaningBalanceState": "Où en est le solde : réglé, à régler ou non vérifié (facture mensuelle)",
+  "@reportFieldMeaningBalanceState": {
+    "description": "Report guide: meaning of balance_state"
+  },
+  "reportFieldMeaningBalanceAmount": "Le solde avec son signe : en dessous de zéro, c’est ce qui reste à payer (facture mensuelle)",
+  "@reportFieldMeaningBalanceAmount": {
+    "description": "Report guide: meaning of balance_amount"
+  },
+  "reportFieldMeaningBalanceNote": "Ce que le solde ne comprend pas tant qu’un document attend sa vérification (facture mensuelle)",
+  "@reportFieldMeaningBalanceNote": {
+    "description": "Report guide: meaning of balance_note"
+  }
 }
