@@ -219,7 +219,12 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
 
   /// The invoicing sheet, which reads the order and the list again once the invoice is issued.
   Future<void> _invoice(String workspaceId, CustomerOrder order) =>
-      OrderInvoicing.show(context, workspaceId: workspaceId, order: order);
+      OrderInvoicing.show(
+        context,
+        workspaceId: workspaceId,
+        order: order,
+        deliveriesOn: MoneyViewData.gates(ref).goodsDeliveryOn,
+      );
 
   /// Opens the delivery over what is left of [order], as the section of its goods does.
   Future<void> _deliver(String workspaceId, CustomerOrder order) {

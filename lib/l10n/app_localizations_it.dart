@@ -45950,6 +45950,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get salesGoOnEditing => 'Continua a modificare';
 
   @override
+  String salesLinesStillToDeliver(String left, String ordered) {
+    return '$left righe su $ordered ancora da consegnare';
+  }
+
+  @override
   String salesNextStepByOthers(String step) {
     return 'Prossimo passo: «$step». Può farlo chi è autorizzato a emettere fatture.';
   }
@@ -45967,6 +45972,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String salesRevisionTotalPlain(String revision, String total) {
     return 'Revisione $revision: $total';
+  }
+
+  @override
+  String salesStillToDeliver(String left, String ordered) {
+    return '$left di $ordered ancora da consegnare';
   }
 
   @override

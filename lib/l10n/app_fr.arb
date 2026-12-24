@@ -25551,10 +25551,12 @@
   "salesAmendedOrder": "Révision {draft} · brouillon, non confirmé. La révision {current} est en vigueur.",
   "salesAmendedQuote": "Révision {draft} · brouillon, non envoyé. Le client a la révision {current}.",
   "salesGoOnEditing": "Continuer la modification",
+  "salesLinesStillToDeliver": "{left} lignes sur {ordered} encore à livrer",
   "salesNextStepByOthers": "Étape suivante : « {step} ». Une personne autorisée à émettre des factures peut le faire.",
   "salesRevisionInDraft": "Révision {revision} en brouillon",
   "salesRevisionTotal": "Révision {revision} : {total} TTC",
   "salesRevisionTotalPlain": "Révision {revision} : {total}",
+  "salesStillToDeliver": "{left} sur {ordered} encore à livrer",
   "salesTaxWorksheetCsv": "Feuille de taxe de vente (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"

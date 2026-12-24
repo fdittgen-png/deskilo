@@ -14,6 +14,7 @@ import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -83,6 +84,7 @@ Future<_Desk> _open(
       customerOrderRepositoryProvider.overrideWithValue(orders),
       billingCustomerRepositoryProvider.overrideWithValue(FakeBillingCustomerRepository()),
       billingCustomersReadableProvider.overrideWithValue(true),
+      goodsDeliveriesProvider.overrideWith((ref, _) async => const []),
       myPermissionsProvider.overrideWithValue(permissions),
       enabledFeaturesSyncProvider.overrideWithValue(const {
         WorkspaceFeature.customerQuotes,
@@ -216,6 +218,15 @@ void main() {
     expect(find.text(_en.quoteDecisionNote('PO 77 by phone')), findsOneWidget);
   });
 
+  testWidgets('the check of the invoice of a quote says what of its goods is still to deliver', (tester) async {
+    await _open(tester, quotePage, seed: (d) => _quote(d, const [_mugs], accepted: true));
+    await tester.tap(find.descendant(of: find.byType(AppBar), matching: find.text(_en.quoteConvert)));
+    await _settle(tester);
+    await tester.tap(_key('quote-convert-check'));
+    await _settle(tester);
+    expect(tester.widget<Text>(_key('quote-convert-accepted')).data, endsWith('\n20 of 20 still to deliver'));
+  });
+
   testWidgets('accepted services are invoiced first', (tester) async {
     await _open(tester, quotePage, seed: (d) => _quote(d, const [_advice], accepted: true));
     expect(_filled(tester), _en.quoteConvert);
@@ -245,6 +256,25 @@ void main() {
       await tester.tap(_key('order-deliver'));
       await _settle(tester);
       expect(find.byType(TextField), findsWidgets, reason: 'the delivery sheet is open');
+    });
+
+    /// The line of the agreed total in the check of the invoice of an order of [lines].
+    Future<String> checked(WidgetTester tester, List<StandaloneLine> lines) async {
+      await _open(tester, orderPage, seed: (d) => confirmed(d, lines));
+      await tester.tap(find.descendant(of: find.byType(AppBar), matching: find.text(_en.orderInvoice)));
+      await _settle(tester);
+      await tester.tap(_key('order-invoice-check'));
+      await _settle(tester);
+      return tester.widget<Text>(_key('order-invoice-accepted')).data!;
+    }
+
+    testWidgets('its invoice, before the goods left: the check says how much is still to deliver, and asks nothing', (tester) async {
+      expect(await checked(tester, const [_mugs]), endsWith('\n20 of 20 still to deliver'));
+      expect(tester.widget<FilledButton>(_key('order-invoice-issue')).onPressed, isNotNull);
+    });
+
+    testWidgets('the check of an order of services says nothing of delivery', (tester) async {
+      expect(await checked(tester, const [_advice]), isNot(contains('deliver')));
     });
 
     testWidgets('of services alone is invoiced first and says nothing of delivery', (tester) async {

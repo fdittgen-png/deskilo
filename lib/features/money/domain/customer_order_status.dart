@@ -242,21 +242,38 @@ OrderStanding? orderStanding(CustomerOrder order, {required bool deliveriesOn}) 
   if (!stands || !order.movesGoods || delivery?.state == OrderDeliveryState.unknown) return null;
   final goods = delivery?.lines ?? const <OrderDeliveryLine>[];
   if (goods.isEmpty) return OrderStanding(payment: order.payment, invoice: order.invoice);
-  final units = {
-    for (final line in order.current?.lines ?? const <StandaloneLine>[])
-      ?line.lineId: (line.unitCode, line.unitLabel),
-  };
-  // a line whose unit is not known is not added to another
-  final oneUnit = goods.length == 1 || (goods.map((l) => units[l.lineId]).toSet().length == 1 && units[goods.first.lineId] != null);
-  ExactQuantity sum(ExactQuantity Function(OrderDeliveryLine) of) =>
-      goods.fold(ExactQuantity.zero, (total, line) => total + of(line));
+  final count = countGoods([
+    for (final l in goods) (lineId: l.lineId, ordered: l.ordered, delivered: l.delivered, left: l.left),
+  ], order.current?.lines ?? const []);
   return OrderStanding(
-    delivered: oneUnit ? sum((l) => l.delivered).text : '${goods.where((l) => l.left.isZero).length}',
-    ordered: oneUnit ? sum((l) => l.ordered).text : '${goods.length}',
-    left: oneUnit ? sum((l) => l.left).text : '${goods.where((l) => !l.left.isZero).length}',
-    countsLines: !oneUnit,
+    delivered: count.delivered,
+    ordered: count.ordered,
+    left: count.left,
+    countsLines: count.countsLines,
     allDelivered: order.closed != null || goods.every((l) => l.left.isZero),
     invoice: order.invoice,
     payment: order.payment,
+  );
+}
+
+/// How much of the goods of a quote or an order left and how much stays: pieces of one unit, or whole lines while
+/// [countsLines].
+typedef GoodsCount = ({String delivered, String ordered, String left, bool countsLines});
+
+/// Counts [goods], whose units the document's [lines] name: goods in different units are never added up, their lines are
+/// counted.
+GoodsCount countGoods(
+  List<({String lineId, ExactQuantity ordered, ExactQuantity delivered, ExactQuantity left})> goods,
+  Iterable<StandaloneLine> lines,
+) {
+  final units = {for (final line in lines) ?line.lineId: (line.unitCode, line.unitLabel)};
+  // a line whose unit is not known is not added to another
+  final oneUnit = goods.length == 1 || (goods.map((l) => units[l.lineId]).toSet().length == 1 && units[goods.first.lineId] != null);
+  String sum(Iterable<ExactQuantity> parts) => parts.fold(ExactQuantity.zero, (total, part) => total + part).text;
+  return (
+    delivered: oneUnit ? sum(goods.map((l) => l.delivered)) : '${goods.where((l) => l.left.isZero).length}',
+    ordered: oneUnit ? sum(goods.map((l) => l.ordered)) : '${goods.length}',
+    left: oneUnit ? sum(goods.map((l) => l.left)) : '${goods.where((l) => !l.left.isZero).length}',
+    countsLines: !oneUnit,
   );
 }

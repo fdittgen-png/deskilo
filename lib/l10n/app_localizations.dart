@@ -70871,6 +70871,12 @@ abstract class AppLocalizations {
   /// **'Go on editing'**
   String get salesGoOnEditing;
 
+  /// the check of an invoice made from a quote or an order, its goods in different units: how many of the lines have not left yet
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {ordered} lines still to deliver'**
+  String salesLinesStillToDeliver(String left, String ordered);
+
   /// told on a quote or an order to a person without the right to issue invoices; step is the words of the button, e.g. Create the order
   ///
   /// In en, this message translates to:
@@ -70894,6 +70900,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Revision {revision}: {total}'**
   String salesRevisionTotalPlain(String revision, String total);
+
+  /// the check of an invoice made from a quote or an order: how much of its goods has not left yet
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {ordered} still to deliver'**
+  String salesStillToDeliver(String left, String ordered);
 
   /// #2362 sales tax: salesTaxWorksheetCsv
   ///

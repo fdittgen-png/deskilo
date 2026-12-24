@@ -18,5 +18,7 @@
   "orderStandToPay": "{number}, {amount} zu zahlen",
   "orderStandDone": "Erledigt",
   "quoteDecisionNote": "Notiz: {note}",
-  "salesRevisionTotalPlain": "Revision {revision}: {total}"
+  "salesRevisionTotalPlain": "Revision {revision}: {total}",
+  "salesStillToDeliver": "{left} von {ordered} noch zu liefern",
+  "salesLinesStillToDeliver": "{left} von {ordered} Positionen noch zu liefern"
 }

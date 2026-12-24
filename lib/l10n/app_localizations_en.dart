@@ -45553,6 +45553,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salesGoOnEditing => 'Go on editing';
 
   @override
+  String salesLinesStillToDeliver(String left, String ordered) {
+    return '$left of $ordered lines still to deliver';
+  }
+
+  @override
   String salesNextStepByOthers(String step) {
     return 'Next step: “$step”. Someone who may issue invoices can do it.';
   }
@@ -45570,6 +45575,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String salesRevisionTotalPlain(String revision, String total) {
     return 'Revision $revision: $total';
+  }
+
+  @override
+  String salesStillToDeliver(String left, String ordered) {
+    return '$left of $ordered still to deliver';
   }
 
   @override

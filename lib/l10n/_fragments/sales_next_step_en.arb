@@ -172,5 +172,29 @@
         "type": "String"
       }
     }
+  },
+  "salesStillToDeliver": "{left} of {ordered} still to deliver",
+  "@salesStillToDeliver": {
+    "description": "the check of an invoice made from a quote or an order: how much of its goods has not left yet",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "salesLinesStillToDeliver": "{left} of {ordered} lines still to deliver",
+  "@salesLinesStillToDeliver": {
+    "description": "the check of an invoice made from a quote or an order, its goods in different units: how many of the lines have not left yet",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -8463,6 +8463,7 @@ const List<String> uiKeyPatterns = [
   'order-contact-of-{}',
   'order-contact-{}',
   'order-currency-{}',
+  'order-event-delivery-{}',
   'order-event-{}',
   'order-line-{}',
   'order-line-{}-address-field',

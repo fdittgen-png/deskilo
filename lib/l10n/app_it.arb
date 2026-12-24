@@ -25551,10 +25551,12 @@
   "salesAmendedOrder": "Revisione {draft} · bozza, non confermata. È in vigore la revisione {current}.",
   "salesAmendedQuote": "Revisione {draft} · bozza, non inviata. Il cliente ha la revisione {current}.",
   "salesGoOnEditing": "Continua a modificare",
+  "salesLinesStillToDeliver": "{left} righe su {ordered} ancora da consegnare",
   "salesNextStepByOthers": "Prossimo passo: «{step}». Può farlo chi è autorizzato a emettere fatture.",
   "salesRevisionInDraft": "Revisione {revision} in bozza",
   "salesRevisionTotal": "Revisione {revision}: {total} IVA inclusa",
   "salesRevisionTotalPlain": "Revisione {revision}: {total}",
+  "salesStillToDeliver": "{left} di {ordered} ancora da consegnare",
   "salesTaxWorksheetCsv": "Foglio della sales tax (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"

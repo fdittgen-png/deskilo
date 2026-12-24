@@ -78,6 +78,20 @@ String? orderStandingText(BuildContext context, CustomerOrder o, {required bool 
   return [?goods, money].join(' · ');
 }
 
+/// What of [order]'s goods its invoice is issued before, as a line of the invoice's check; null when nothing is left to
+/// deliver or nothing is said of its goods.
+String? orderStillToDeliver(AppLocalizations l10n, CustomerOrder order, {required bool deliveriesOn}) =>
+    switch (orderStanding(order, deliveriesOn: deliveriesOn)) {
+      OrderStanding(allDelivered: false, :final delivered?, :final ordered?, :final left?, :final countsLines) =>
+        stillToDeliverText(l10n, (delivered: delivered, ordered: ordered, left: left, countsLines: countsLines)),
+      _ => null,
+    };
+
+/// How much of the goods in [count] is still to deliver.
+String stillToDeliverText(AppLocalizations l10n, GoodsCount count) => count.countsLines
+    ? l10n.salesLinesStillToDeliver(count.left, count.ordered)
+    : l10n.salesStillToDeliver(count.left, count.ordered);
+
 /// The state of [o] in its list: the draft of an amended order, else where the order stands, else its stored state.
 StatusChip orderRowChip(BuildContext context, CustomerOrder o, {required bool deliveriesOn}) {
   final l10n = context.l10n;

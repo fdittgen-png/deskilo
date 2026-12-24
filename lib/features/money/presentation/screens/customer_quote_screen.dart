@@ -37,11 +37,11 @@ import '../../application/customer_quote_commands.dart';
 import '../../domain/customer_order.dart' show OrderRefusal;
 import '../../domain/customer_quote.dart';
 import '../../domain/delivery_destination.dart';
-import '../../domain/goods_delivery.dart';
 import '../../domain/order_next_step.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/customer_quote_providers.dart';
+import '../../providers/goods_delivery_providers.dart';
 import '../goods_delivery_section.dart';
 import '../orders/order_text.dart';
 import '../quote_print.dart';
@@ -155,7 +155,20 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
     required bool convert,
   }) async {
     final done = convert
-        ? await QuoteConversion.show(context, workspaceId: workspaceId, quote: quote)
+        ? await QuoteConversion.show(
+            context,
+            workspaceId: workspaceId,
+            quote: quote,
+            deliveries: MoneyViewData.gates(ref).goodsDeliveryOn
+                ? ref
+                      .read(goodsDeliveriesProvider((
+                        workspaceId: workspaceId,
+                        source: GoodsDeliverySource.quote,
+                        sourceId: quote.id,
+                      )))
+                      .value
+                : null,
+          )
         : await QuoteDecisionSheet.show(context, workspaceId: workspaceId, quote: quote);
     if (!done || !mounted) return;
     ref
