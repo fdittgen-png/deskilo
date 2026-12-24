@@ -214,7 +214,7 @@ class OrderSupplyLineBlock extends StatelessWidget {
         Text(
           offer.totalCents == null || offer.currency == null
               ? l10n.orderSupplyBuysUnpriced(quantity)
-              : l10n.orderSupplyBuys(quantity, format.moneyIn(offer.currency!).formatMinor(offer.totalCents!)),
+              : l10n.orderSupplyBuys(quantity, format.moneyIn(offer.currency).formatMinor(offer.totalCents!)),
         ),
         Text(_arrivalText(l10n, format, offer)),
         if (against != null) Text(against),
