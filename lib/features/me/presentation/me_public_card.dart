@@ -10,11 +10,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_dial.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/private_value.dart';
 import '../domain/visibility.dart';
 import '../providers/me_providers.dart';
-import 'kit/me_dial.dart';
-import 'kit/me_tokens.dart';
 import 'visibility_labels.dart';
 
 class MePublicCard extends ConsumerStatefulWidget {

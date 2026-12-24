@@ -17,6 +17,8 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../directory/application/place_at_address.dart';
 import '../../directory/domain/public_workspace.dart';
 import '../../directory/presentation/directory_screen.dart';
@@ -24,8 +26,6 @@ import '../../directory/presentation/public_workspace_view.dart';
 import '../../directory/providers/directory_providers.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
 import '../providers/me_calendar_providers.dart';
-import 'kit/me_peek.dart';
-import 'kit/me_tokens.dart';
 
 /// The places this session opened in the peek, by `<source>/<id>`: shown at once when the address names one again.
 final _peekedPlacesProvider = Provider<Map<String, PublicWorkspace>>(

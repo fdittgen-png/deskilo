@@ -1,6 +1,5 @@
 {
   "debt": {
-    "lib/features/me/presentation/kit/me_command_bar.dart::showAppDialog>_Bar": 1,
     "lib/features/me/presentation/linked_spaces_section.dart::showAppSheet>inline": 1,
     "lib/features/me/presentation/linked_visibility_card.dart::showAppDialog>inline": 2,
     "lib/features/me/presentation/me_calendar_feed_sheet.dart::showAppDialog>inline": 1,

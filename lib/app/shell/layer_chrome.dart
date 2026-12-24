@@ -13,7 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/me/presentation/kit/me_tokens.dart';
+import '../../core/ui/me_kit/me_theme.dart';
+import '../../core/ui/me_kit/me_tokens.dart';
 import '../../features/me/providers/personal_shell_providers.dart';
 import '../route_classes.dart';
 import '../theme.dart';

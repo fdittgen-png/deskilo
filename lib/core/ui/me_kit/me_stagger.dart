@@ -6,7 +6,7 @@
 // every item is there at once.
 import 'package:flutter/material.dart';
 
-import '../../../../core/motion/motion.dart';
+import '../../motion/motion.dart';
 import 'me_tokens.dart';
 
 class MeStagger extends StatefulWidget {

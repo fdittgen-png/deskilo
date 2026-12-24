@@ -407,7 +407,7 @@
       "lib/features/reservations/presentation/widgets/month_grid.dart": 1
     },
     "colorLiteral": {
-      "lib/features/me/presentation/kit/me_tokens.dart": 28,
+      "lib/core/ui/me_kit/me_tokens.dart": 28,
 
       "lib/features/money/presentation/widgets/report_page_designer.dart": 1,
 
@@ -422,7 +422,7 @@
     "fontWeight": {
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
 
-      "lib/features/me/presentation/kit/me_tokens.dart": 3,
+      "lib/core/ui/me_kit/me_tokens.dart": 3,
 
       "lib/features/members/presentation/widgets/directory_member_row.dart": 1,
 
@@ -557,7 +557,7 @@
 
       "lib/features/editor/presentation/widgets/space_properties_sheet.dart": 1,
 
-      "lib/features/me/presentation/kit/me_tokens.dart": 6,
+      "lib/core/ui/me_kit/me_tokens.dart": 6,
 
       "lib/features/search/presentation/search_palette.dart": 1,
 
@@ -597,7 +597,7 @@
 
       "lib/features/directory/presentation/directory_map_pins.dart": 1,
 
-      "lib/features/me/presentation/kit/me_tokens.dart": 5,
+      "lib/core/ui/me_kit/me_tokens.dart": 5,
 
       "lib/features/members/presentation/widgets/directory_member_row.dart": 1,
 

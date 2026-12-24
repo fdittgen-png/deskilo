@@ -9,9 +9,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/me_calendar.dart';
 import '../providers/me_calendar_providers.dart';
-import 'kit/me_tokens.dart';
 import 'me_calendar_style.dart';
 
 class MeCalendarItemPeek extends ConsumerWidget {

@@ -9,7 +9,8 @@ import 'package:deskilo/core/theme/contrast.dart';
 import 'package:deskilo/core/theme/contrast_audit.dart';
 import 'package:deskilo/core/theme/entity_hues.dart';
 import 'package:deskilo/core/theme/personal_theme.dart';
-import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
+import 'package:deskilo/core/ui/me_kit/me_theme.dart';
+import 'package:deskilo/core/ui/me_kit/me_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

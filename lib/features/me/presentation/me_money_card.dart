@@ -11,7 +11,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/privacy/private_values.dart';
 import '../../../core/theme/personal_theme.dart';
-import 'kit/me_tokens.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import 'personal_overview_sections.dart';
 
 /// What the Money card shows, read by its caller from the person's documents.

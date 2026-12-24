@@ -5,13 +5,13 @@
 // layer's semantic table (PersonalTheme): [MeTokens.personal] is that table in Me's colours, which the Me layer's theme
 // carries, so every Me page that already asks PersonalTheme.of gets Me's colours and a workspace page keeps its own.
 //
-// Every pair is measured, not hoped: test/features/me/kit/me_tokens_test runs the contrast audit over the text pairs, the
+// Every pair is measured, not hoped: test/core/ui/me_kit/me_tokens_test runs the contrast audit over the text pairs, the
 // component pairs, the accent gradient and the eight source hues, in both schemes.
 import 'package:flutter/material.dart';
 
-import '../../../../core/motion/motion.dart' show motionDuration;
-import '../../../../core/theme/entity_hues.dart';
-import '../../../../core/theme/personal_theme.dart';
+import '../../motion/motion.dart' show motionDuration;
+import '../../theme/entity_hues.dart';
+import '../../theme/personal_theme.dart';
 
 /// The Me layer's colours, light and dark (§5.1).
 @immutable
@@ -211,9 +211,12 @@ abstract final class MeSpace {
 
 /// The radii (§5.3).
 abstract final class MeRadius {
+  /// An entry: a date of the calendar, a conversation, a message.
+  static const double entry = 8;
   static const double control = 12;
   static const double card = 20;
   static const double panel = 28;
+  static const BorderRadius entryAll = BorderRadius.all(Radius.circular(entry));
   static const BorderRadius controlAll = BorderRadius.all(Radius.circular(control));
   static const BorderRadius cardAll = BorderRadius.all(Radius.circular(card));
   static const BorderRadius panelAll = BorderRadius.all(Radius.circular(panel));
@@ -254,6 +257,21 @@ abstract final class MeLayout {
 
   /// A destination of the phone's floating bar.
   static const double barItemHeight = 56;
+
+  /// The line that names a page and holds its tools.
+  static const double headHeight = 64;
+
+  /// What a page is searched with, where it stands open beside the page's name.
+  static const double searchWidth = 280;
+
+  /// An entry of a list is at least this tall.
+  static const double entryHeight = 56;
+
+  /// Where an entry says when it is: the hours of the calendar's list.
+  static const double timeWidth = 48;
+
+  /// A face, or a sign in its place, in front of an entry.
+  static const double faceSize = 40;
 
   /// The person's avatar in a header and on the rail; on the dock's head, beside the greeting.
   static const double avatarRadius = 16;
@@ -314,13 +332,6 @@ abstract final class MeMotion {
   static Duration standardOf(BuildContext context) => motionDuration(context, standard);
   static Duration emphasisOf(BuildContext context) => motionDuration(context, emphasis);
   static Duration celebrateOf(BuildContext context) => motionDuration(context, celebrate);
-}
-
-/// The Me layer's theme over [base]: the personal layer's derivation in Me's colours, with [MeTokens] beside it.
-ThemeData meThemeFrom(ThemeData base) {
-  final t = MeTokens.forBrightness(base.brightness);
-  final derived = personalThemeFrom(base, tokens: t.personal);
-  return derived.copyWith(extensions: [...derived.extensions.values, t]);
 }
 
 /// #4921 -- Me's type weights: the display weight of a headline (bold and round, the young voice of Me), the label

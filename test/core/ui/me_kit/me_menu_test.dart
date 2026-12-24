@@ -2,7 +2,7 @@
 //
 // Me's menu in the peek, at 390 and 1440: each entry is reached and chosen with the keyboard alone, a screen reader
 // hears which entry holds and which cannot be used, and closing the menu chooses nothing.
-import 'package:deskilo/features/me/presentation/kit/me_menu.dart';
+import 'package:deskilo/core/ui/me_kit/me_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -15,13 +15,13 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/business_capacities.dart';
 import '../domain/personal_workspace_refs.dart';
 import '../providers/business_capacities_provider.dart';
 import '../providers/me_providers.dart';
 import 'business_capacity_words.dart';
-import 'kit/me_peek.dart';
-import 'kit/me_tokens.dart';
 import 'known_business_peek.dart';
 
 /// The section: its title, the rows or why there are none, and what the list leaves out.

@@ -25,6 +25,9 @@ import '../../../core/shortcuts/bare_keys_switch.dart';
 import '../../../core/shortcuts/shortcut_scope.dart';
 import '../../../core/theme/personal_theme.dart';
 import '../../../core/ui/kit/page_bar.dart';
+import '../../../core/ui/me_kit/me_item_keys.dart';
+import '../../../core/ui/me_kit/me_page.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../directory/presentation/messenger/conversation_pane.dart';
 import '../../directory/providers/conversation_pane_providers.dart';
 import '../../directory/providers/messenger_providers.dart';
@@ -32,11 +35,9 @@ import '../../profile/presentation/widgets/personal_avatar.dart';
 import '../providers/me_calendar_providers.dart' show meCalendarFeedFollowsProvider;
 import '../providers/me_providers.dart' show meHiddenFunctionsProvider;
 import '../providers/personal_return_providers.dart';
-import 'kit/me_dock.dart';
-import 'kit/me_item_keys.dart';
-import 'kit/me_tokens.dart';
 import 'me_account_tab.dart';
 import 'me_commands.dart';
+import 'me_dock.dart';
 import 'me_shell.dart';
 
 /// The Confidentiality-and-account utility at `/me/account`: the account
@@ -72,6 +73,9 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
   /// Branches opened so far: Messages polls on its own once opened, and
   /// before then only its badge refreshes.
   late final Set<int> _visited = {widget.navigationShell.currentIndex};
+
+  /// The frame around the pages, whose menu a page's head opens.
+  final _frame = GlobalKey<ScaffoldState>(debugLabel: 'me-frame');
 
   @override
   void initState() {
@@ -181,35 +185,21 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
         _ => 0,
       };
 
-  /// The phone's header: the Personal badge, the destination's name and the person's avatar.
-  PreferredSizeWidget _header(PersonalLayout layout, {required String title, required bool avatarPage}) {
-    final theme = Theme.of(context);
-    final t = MeTokens.of(context);
-    return AppBar(
-      toolbarHeight: PersonalShellMetrics.headerHeightFor(layout, theme.platform),
-      backgroundColor: t.canvas,
-      shape: const Border(),
-      title: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const _MeScopeBadge(),
-          const SizedBox(height: MeSpace.s1),
-          Text(
-            title,
-            style: theme.textTheme.headlineSmall?.copyWith(color: t.text).meDisplay,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
-      ),
-      actions: [
-        Padding(
-          padding: const EdgeInsets.only(right: MeSpace.s2),
-          child: MeAvatarMenu(entries: _menu(), selected: avatarPage),
-        ),
-      ],
-    );
-  }
+  /// The page, with what the dock says where there is room for one: the door to the other pages, the Personal badge and
+  /// the person's avatar stand in the page's own head on a phone.
+  Widget _page(PersonalLayout layout, {required bool docked, required bool avatarPage}) => MePageScope(
+        start: layout == PersonalLayout.menu
+            ? IconButton(
+                key: const ValueKey('me-open-menu'),
+                tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
+                icon: const Icon(Icons.menu_rounded),
+                onPressed: () => _frame.currentState?.openDrawer(),
+              )
+            : null,
+        above: docked ? null : const _MeScopeBadge(),
+        end: docked ? null : MeAvatarMenu(entries: _menu(), selected: avatarPage),
+        child: widget.navigationShell,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -254,8 +244,6 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
         ref.watch(conversationSelectionProvider) != null &&
         !messengerSplits(body);
     final nested = MeTab.destinationOf(widget.path).path != widget.path || focused;
-    // The calendar brings its own header (its period and its actions); the bar stays, it is a destination.
-    final ownHeader = branch == MeTab.calendar;
     final t = MeTokens.of(context);
     // #4921 S8 -- Me answers its keys and Ctrl K (⌘K) wherever the keyboard is in it
     return ShortcutHost(
@@ -265,12 +253,11 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
       onSearch: () => unawaited(MeCommands(context, ref, tabs: tabs, open: _open).show()),
       handlers: _keys(tabs),
       // the keys arrive before anything in Me has the keyboard
-      child: Focus(autofocus: true, skipTraversal: true, child: Scaffold(
+      child: Focus(autofocus: true, skipTraversal: true, child: KeyedSubtree(
       key: const ValueKey('me-shell'),
+      child: Scaffold(
+      key: _frame,
       backgroundColor: t.canvas,
-      appBar: nested || docked || ownHeader
-          ? null
-          : _header(layout, title: avatarPage ? l10n.meAvatarMenu : branch.destinationLabel(l10n), avatarPage: avatarPage),
       drawer: layout == PersonalLayout.menu
           ? Drawer(
               key: const ValueKey('me-drawer'),
@@ -297,7 +284,7 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
               child: ConstrainedBox(
                 key: const ValueKey('me-canvas'),
                 constraints: const BoxConstraints(maxWidth: MeLayout.canvasMaxWidth),
-                child: shell,
+                child: _page(layout, docked: docked, avatarPage: avatarPage),
               ),
             ),
           ),
@@ -314,7 +301,7 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
               onOpen: _open,
             )
           : null,
-    )),
+    ))),
     );
   }
 }

@@ -1,0 +1,94 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// How every control of Me looks (docs/design/ME_DESIGN_LANGUAGE.md §5.6). It is said once, in the theme the Me layer wears,
+// so a page that was written for a business and is shown in Me too is drawn like Me's own pages.
+import 'package:flutter/material.dart';
+
+import '../../theme/personal_theme.dart';
+import 'me_tokens.dart';
+
+/// The Me layer's theme over [base]: the personal layer's derivation in Me's colours, with [MeTokens] beside it. What is
+/// chosen is tinted in the accent with the accent's words, a button is a pill, a sign has no frame, and a bar lies on the
+/// canvas.
+ThemeData meThemeFrom(ThemeData base) {
+  final t = MeTokens.forBrightness(base.brightness);
+  final derived = personalThemeFrom(base, tokens: t.personal), text = derived.textTheme;
+  const pill = StadiumBorder();
+  WidgetStateProperty<T> chosen<T>(T on, T off) =>
+      WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? on : off);
+  final floating = WidgetStatePropertyAll<OutlinedBorder>(
+    RoundedRectangleBorder(borderRadius: MeRadius.controlAll, side: BorderSide(color: t.decorativeBorder)),
+  );
+  return derived.copyWith(
+    extensions: [...derived.extensions.values, t],
+    // a page that brings a bar of its own stands under the same head as every other
+    appBarTheme: derived.appBarTheme.copyWith(
+      backgroundColor: t.canvas,
+      shape: const Border(),
+      toolbarHeight: MeLayout.headHeight,
+      titleTextStyle: text.titleLarge?.copyWith(color: t.text).meDisplay,
+    ),
+    filledButtonTheme: const FilledButtonThemeData(style: ButtonStyle(shape: WidgetStatePropertyAll(pill))),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        shape: pill,
+        foregroundColor: t.text,
+        side: BorderSide(color: t.interactiveBorder),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(shape: pill, foregroundColor: t.accent)),
+    iconButtonTheme: IconButtonThemeData(
+      style: IconButton.styleFrom(
+        foregroundColor: t.secondaryText,
+        // drawn smaller than the room it takes, which is a full target
+        minimumSize: const Size.square(MeSpace.s10),
+        tapTargetSize: MaterialTapTargetSize.padded,
+        shape: const CircleBorder(),
+      ),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: ButtonStyle(
+        backgroundColor: chosen(t.accentTint, t.surface),
+        foregroundColor: chosen(t.accent, t.text),
+        iconColor: chosen(t.accent, t.secondaryText),
+        side: WidgetStatePropertyAll(BorderSide(color: t.interactiveBorder)),
+      ),
+    ),
+    chipTheme: derived.chipTheme.copyWith(
+      shape: pill,
+      backgroundColor: t.surface,
+      selectedColor: t.accentTint,
+      showCheckmark: false,
+      padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2, vertical: MeSpace.s1 + MeSpace.hair),
+      iconTheme: IconThemeData(color: t.secondaryText, size: MeSpace.s4),
+      labelStyle: text.labelLarge?.copyWith(
+        color: WidgetStateColor.resolveWith((states) => states.contains(WidgetState.selected) ? t.accent : t.text),
+      ),
+      side: WidgetStateBorderSide.resolveWith(
+        (states) => BorderSide(color: states.contains(WidgetState.selected) ? t.accent : t.interactiveBorder),
+      ),
+    ),
+    badgeTheme: derived.badgeTheme.copyWith(backgroundColor: t.accent, textColor: t.onAccent),
+    progressIndicatorTheme: derived.progressIndicatorTheme.copyWith(
+      color: t.accent,
+      linearTrackColor: t.subtle,
+      circularTrackColor: MeTokens.none,
+    ),
+    dialogTheme: derived.dialogTheme.copyWith(
+      backgroundColor: t.surface,
+      shape: const RoundedRectangleBorder(borderRadius: MeRadius.panelAll),
+    ),
+    bottomSheetTheme: derived.bottomSheetTheme.copyWith(
+      backgroundColor: t.surface,
+      modalBackgroundColor: t.surface,
+      dragHandleColor: t.interactiveBorder,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(MeRadius.panel)),
+      ),
+    ),
+    popupMenuTheme: derived.popupMenuTheme.copyWith(color: t.surface, shape: floating.value),
+    menuTheme: MenuThemeData(
+      style: MenuStyle(backgroundColor: WidgetStatePropertyAll(t.surface), shape: floating),
+    ),
+  );
+}

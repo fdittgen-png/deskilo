@@ -13,6 +13,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/scoped_messenger.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -23,7 +24,6 @@ import '../providers/business_capacities_provider.dart';
 import '../providers/me_providers.dart';
 import 'business_capacity_words.dart';
 import 'ending_acts.dart';
-import 'kit/me_tokens.dart';
 import 'visibility_labels.dart';
 
 /// The detail of [business], closed by its own button, Esc or a tap beside it.

@@ -6,9 +6,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/search_field.dart';
-import '../../../../core/ui/open_modal.dart';
+import '../form_kit.dart';
+import '../kit/search_field.dart';
+import '../open_modal.dart';
 import 'me_tokens.dart';
 
 /// One thing the bar can do.

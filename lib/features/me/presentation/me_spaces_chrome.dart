@@ -11,7 +11,7 @@ import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/ui/kit/search_field.dart';
-import 'kit/me_menu.dart';
+import '../../../core/ui/me_kit/me_menu.dart';
 
 /// Search, sort and a new group, on one line.
 class MeSpacesToolbar extends StatelessWidget {

@@ -15,6 +15,8 @@ import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/kit/tile_row.dart';
+import '../../../core/ui/me_kit/me_item_keys.dart';
+import '../../../core/ui/me_kit/me_stagger.dart';
 import '../../workspace/domain/workspace.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -22,8 +24,6 @@ import '../domain/my_waiting.dart';
 import '../domain/space_pairs.dart';
 import '../providers/my_waiting_provider.dart';
 import '../providers/space_prefs_provider.dart';
-import 'kit/me_item_keys.dart';
-import 'kit/me_stagger.dart';
 import 'me_needs_actions.dart';
 import 'personal_overview_sections.dart';
 

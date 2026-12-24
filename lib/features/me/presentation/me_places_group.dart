@@ -11,10 +11,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/storage/space_prefs_store.dart';
+import '../../../core/ui/me_kit/me_stagger.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../application/personal_spaces_view.dart';
 import '../providers/space_prefs_provider.dart';
-import 'kit/me_stagger.dart';
-import 'kit/me_tokens.dart';
 import 'me_space_group_actions.dart';
 import 'me_spaces_chrome.dart';
 

@@ -13,6 +13,15 @@ const Map<String, int> _ceilings = {
   'kit_card': 0,
 };
 
+const _meKit = 'lib/core/ui/me_kit';
+
+/// Who reads the Me kit.
+const _readers = [
+  'lib/features/me/presentation/',
+  'lib/features/directory/presentation/messenger/',
+  'lib/app/shell/layer_chrome.dart',
+];
+
 void main() {
   test('Me presentation imports no workspace records table or kit card (only falls)', () {
     final files = handWrittenDartFiles('lib/features/me/presentation');
@@ -27,8 +36,21 @@ void main() {
     }
   });
 
+  // #5540 -- one language for all of Me needs one kit, and a kit read by a page of a business makes that page a second
+  // Me: it is read by Me, by the messenger, which is a page of Me kept beside the directory, and by the frame that puts
+  // Me's theme on.
+  test('only the pages of Me and the messenger read the Me kit', () {
+    final reader = RegExp("(?:import|export) '[^']*me_kit/");
+    final elsewhere = [
+      for (final f in handWrittenDartFiles('lib'))
+        if (f.path.replaceAll(r'\', '/') case final path)
+          if (!_readers.any(path.startsWith) && !path.startsWith(_meKit) && reader.hasMatch(f.readAsStringSync())) path,
+    ];
+    expect(elsewhere, isEmpty, reason: 'a page of a business is drawn with lib/core/ui/kit (DESIGN_SYSTEM.md)');
+  });
+
   test('the Me kit itself never imports the workspace page bar', () {
-    final kit = handWrittenDartFiles('lib/features/me/presentation/kit');
+    final kit = handWrittenDartFiles(_meKit);
     expect(kit, isNotEmpty);
     for (final f in kit) {
       expect(f.readAsStringSync(), isNot(contains('kit/page_bar.dart')), reason: f.path);

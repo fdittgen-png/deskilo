@@ -13,7 +13,7 @@
 import 'dart:async';
 
 import 'package:deskilo/features/directory/domain/messenger.dart';
-import 'package:deskilo/features/me/presentation/kit/me_dock.dart';
+import 'package:deskilo/features/me/presentation/me_dock.dart';
 import 'package:deskilo/features/me/presentation/me_shell.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:flutter/material.dart';

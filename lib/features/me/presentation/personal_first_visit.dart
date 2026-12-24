@@ -19,6 +19,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/filled_field.dart';
 import '../../../core/ui/kit/status_chip.dart';
 import '../../../core/ui/kit/tile_row.dart';
+import '../../../core/ui/me_kit/me_card.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../profile/domain/profile.dart';
 import '../../profile/providers/profile_providers.dart';
@@ -31,7 +32,6 @@ import '../domain/greeting.dart';
 import '../domain/my_spaces.dart';
 import '../domain/personal_workspace_refs.dart';
 import '../providers/me_providers.dart';
-import 'kit/me_card.dart';
 import 'me_shell.dart';
 import 'personal_overview_attention.dart';
 

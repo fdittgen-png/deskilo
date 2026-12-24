@@ -19,7 +19,7 @@
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
-import 'package:deskilo/features/me/presentation/kit/me_dock.dart';
+import 'package:deskilo/features/me/presentation/me_dock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';

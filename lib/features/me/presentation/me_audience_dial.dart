@@ -7,9 +7,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/me_kit/me_dial.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/visibility.dart';
-import 'kit/me_dial.dart';
-import 'kit/me_tokens.dart';
 import 'visibility_labels.dart';
 
 class MeAudienceDial extends StatelessWidget {

@@ -5,8 +5,8 @@
 // peek. Classes are one of Discover's pills, and their directory opens in the same peek (#4921 S9). Every fake is set
 // here. A link to a place opens it in a fresh app, read from its source; one no longer listed says so (#4992).
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
+import 'package:deskilo/core/ui/me_kit/me_tokens.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
-import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/sessions/providers/class_directory_provider.dart';

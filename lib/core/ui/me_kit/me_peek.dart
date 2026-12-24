@@ -6,9 +6,9 @@
 // times it is asked for while it is open.
 import 'package:flutter/material.dart';
 
-import '../../../../core/ui/adaptive/window_class.dart';
-import '../../../../core/ui/app_sheet.dart';
-import '../../../../core/ui/open_modal.dart';
+import '../adaptive/window_class.dart';
+import '../app_sheet.dart';
+import '../open_modal.dart';
 import 'me_tokens.dart';
 
 abstract final class MePeek {
