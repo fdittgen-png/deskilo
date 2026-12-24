@@ -15,8 +15,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/codes/pg_code.dart';
-import '../../../../core/data/server_error.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -260,10 +258,10 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
 
   /// Why a saved order was not marked as sent, in words that say what helps: an e-mail of it that has no outcome yet, a change
   /// made elsewhere, no connection, a missing right; else to press again.
-  static String _whyNotSent(AppLocalizations l10n, Object refusal) => switch (serverErrorCode(refusal)) {
-    PgCode.objectNotInPrerequisiteState => l10n.purchaseOrderSendDecideFirst,
-    PgCode.serializationFailure => l10n.refusalChangedMeanwhile,
-    _ =>
+  static String _whyNotSent(AppLocalizations l10n, Object refusal) => switch (NotSentReason.of(refusal)) {
+    NotSentReason.mailUndecided => l10n.purchaseOrderSendDecideFirst,
+    NotSentReason.changedMeanwhile => l10n.refusalChangedMeanwhile,
+    null =>
       serverAnswerText(l10n, refusal) ??
           (isTransientNetworkFailure(refusal) ? l10n.errorOffline : knownRefusalText(l10n, refusal) ?? l10n.purchaseOrderSendAgain),
   };

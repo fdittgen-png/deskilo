@@ -90,6 +90,21 @@ void main() {
   const credit = MatchBill(id: 'c-1', reference: 'CN-3', stateWire: 'approved', approved: true, credit: true, grossCents: 500, currency: 'EUR', lines: []);
   const withdrawn = MatchBill(id: 'w-1', reference: 'R-70', stateWire: 'cancelled', withdrawn: true, grossCents: 900, currency: 'EUR', lines: []);
 
+  test('a stored bill says its number, its state, its currency and what its lines come to with VAT', () {
+    final read = MatchBill.fromJson(const {
+      'id': 'b-1',
+      'kind': 'bill',
+      'state': 'approved',
+      'original_reference': 'R-77',
+      'currency': 'EUR',
+      'purchase_lines': [
+        {'line_no': 1, 'description': 'Coffee', 'service_id': null, 'quantity': 2, 'unit': 'kg', 'gross_cents': 4800, 'net_cents': 4000, 'tax_cents': 800, 'recognition_kind': 'operating'},
+        {'line_no': 2, 'description': 'Tea', 'service_id': null, 'quantity': 1, 'unit': 'kg', 'gross_cents': 1200, 'net_cents': 1000, 'tax_cents': 200, 'recognition_kind': 'operating'},
+      ],
+    });
+    expect((read.reference, read.stateWire, read.currency, read.grossCents), ('R-77', 'approved', 'EUR', 6000));
+  });
+
   testWidgets('an order without a bill names none and offers to record it', (tester) async {
     await show(tester, holding(const []));
     expect(find.byType(ListTile), findsNothing);
