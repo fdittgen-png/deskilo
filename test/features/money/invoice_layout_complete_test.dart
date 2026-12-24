@@ -153,6 +153,20 @@ void main() {
       expect(pdf, isNot(contains('factur-x.xml')));
     });
 
+    testWidgets('a voided invoice printed by $design says so in a sentence before its lines', (tester) async {
+      final words = _wordsOf(await _print(tester, _invoice(voided: true), design));
+      expect(words, contains('voided on'));
+      expect(words.indexOf('voided on'), lessThan(words.indexOf(design == 'an own layout' ? 'MYDESIGN' : 'month')));
+      expect(_wordsOf(await _print(tester, _invoice(), design)), isNot(contains('voided on')));
+    });
+
+    testWidgets('a detailed invoice printed by $design ends on its attendance, then its signature', (tester) async {
+      final words = _wordsOf(await _print(tester, _invoice(detailed: true), design));
+      expect(words, contains('Attendancedesk'));
+      expect(words.indexOf('Attendancedesk'), lessThan(words.indexOf('aaaaaaaa')));
+      expect(_wordsOf(await _print(tester, _invoice(), design)), isNot(contains('Attendancedesk')));
+    });
+
     testWidgets('a regrouped invoice printed by $design is followed by the invoices behind it', (tester) async {
       final words = _wordsOf(await _print(tester, _invoice(), design, annexInvoices: [_invoice(number: 'INV-2026-0003')]));
       expect(words, contains('INV-2026-0003'));

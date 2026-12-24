@@ -31,6 +31,7 @@ import '../../plan/providers/accessory_providers.dart';
 import '../../plan/providers/floor_plan_providers.dart';
 import '../domain/invoice_line_text.dart';
 import '../domain/invoice_pdf.dart';
+import '../domain/invoice_pdf_sheet.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_data.dart';
@@ -354,6 +355,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   );
   if (layoutXml != null) {
     final request = printedWith(null);
+    final sheet = InvoiceSheet.primary(request, pw.ThemeData.withFont(base: baseFont, bold: boldFont));
     final bytes = await tryLayoutPdf(
       layoutXml: layoutXml,
       data: withOwnerTexts(reportData, template.texts),
@@ -371,7 +373,8 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
         signature: proforma ? '' : invoice.signature,
         lastPage: qrPage,
         newDocument: () => invoicePdfDocument(request),
-        additionalBody: [if (code != null) NamedDrawing(paymentCodeName, code)],
+        leadingBody: sheet.legalBefore,
+        additionalBody: [if (code != null) NamedDrawing(paymentCodeName, code), ...sheet.legalAfter],
         paper: paper,
         // #3853 — an issued invoice is dated by its issue, a proforma by now
         datedAt: proforma ? null : invoice.issuedAt,

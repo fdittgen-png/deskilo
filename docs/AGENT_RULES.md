@@ -828,8 +828,9 @@ engines coexist on purpose — a workspace moves one document at a time.
 
 What the law asks of an invoice stands **outside every design**, and both
 engines take it from the same `InvoicePdfRequest`: the file with its author,
-its colour profile and `factur-x.xml` (`invoicePdfDocument`), the stamp and
-the signature. A design cannot leave them out, so whatever is added to one
+its colour profile and `factur-x.xml` (`invoicePdfDocument`), the stamp, the
+sentence on a voided invoice (`InvoiceSheet.legalBefore`), the detail pages
+(`legalAfter`) and the signature. A design cannot leave them out, so whatever is added to one
 engine is added to the other. `invoice_layout_complete_test.dart` prints an
 invoice by the bands, by the standard letter and by an own layout.
 

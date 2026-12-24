@@ -357,17 +357,7 @@ Future<Uint8List> buildInvoicePdf(InvoicePdfRequest request) async {
     base: request.baseFont,
     bold: request.boldFont,
   );
-  InvoiceSheet(
-    request,
-    theme,
-    invoice: request.invoice,
-    proforma: request.proforma,
-    copy: request.copy,
-    report: request.report,
-    dateLabel: request.dateLabel,
-    periodLabel: request.periodLabel,
-    primary: true,
-  ).addTo(doc);
+  InvoiceSheet.primary(request, theme).addTo(doc);
   if (request.qrBillPage != null) doc.addPage(request.qrBillPage!);
   // The regrouped invoices behind this one, each stamped with where it
   // went. They are documentation, so they carry no report bands and are

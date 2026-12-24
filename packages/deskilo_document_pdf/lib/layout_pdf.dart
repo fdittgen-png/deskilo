@@ -41,6 +41,8 @@ Future<Uint8List> buildLayoutPdf({
   String watermark = '',
   String signatureLabel = '',
   String signature = '',
+  // what stands before the body and after it in every design; a [NamedDrawing] stands where the design places it
+  List<pw.Widget> leadingBody = const [],
   List<pw.Widget> additionalBody = const [],
   // the file the pages go into, with its own metadata and attachments; null makes a plain one with the title
   pw.Document Function()? newDocument,
@@ -81,7 +83,7 @@ Future<Uint8List> buildLayoutPdf({
           pageFormat: format,
           theme: theme,
           margin: pw.EdgeInsets.fromLTRB(margin, marginTop, margin, marginBottom),
-          build: (context) => _rollColumn(document, ctx, place, contentH, under),
+          build: (context) => _rollColumn(document, ctx, place, contentH, leadingBody, under),
         )
       : pw.MultiPage(
       pageTheme: pw.PageTheme(
@@ -99,6 +101,7 @@ Future<Uint8List> buildLayoutPdf({
       ),
       build: (context) => [
         ...place.recipientInFlow(),
+        ...leadingBody,
         ...ctx.children(document.body.children, height: contentH),
         ...under,
         if (signature.isNotEmpty) ...[
@@ -134,12 +137,13 @@ PdfPageFormat _measureOf(PdfPageFormat format, Paper paper) =>
 
 /// #4481 -- a till roll is one page as long as what it carries: its header, the body and its footer in one column.
 pw.Widget _rollColumn(LayoutDocument document, _Box ctx, RecipientPlacement place, double contentH,
-        List<pw.Widget> additionalBody) =>
+        List<pw.Widget> leadingBody, List<pw.Widget> additionalBody) =>
     pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.stretch,
       children: [
         ctx.zone(document.header),
         ...place.recipientInFlow(),
+        ...leadingBody,
         ...ctx.children(document.body.children, height: contentH),
         ...additionalBody,
         ctx.zone(document.footer, bottomAligned: true),

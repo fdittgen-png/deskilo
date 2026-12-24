@@ -43,6 +43,7 @@ class LayoutPrint {
     this.watermark = '',
     this.signatureLabel = '',
     this.signature = '',
+    this.leadingBody = const [],
     this.additionalBody = const [],
     this.newDocument,
     this.lastPage,
@@ -55,6 +56,10 @@ class LayoutPrint {
   final String watermark;
   final String signatureLabel;
   final String signature;
+
+  /// What stands before the design's body and after it, whatever the design
+  /// says; after it, a [NamedDrawing] the design places stands there instead.
+  final List<pw.Widget> leadingBody;
   final List<pw.Widget> additionalBody;
 
   /// Makes the file the pages go into, with its author, its colour profile
@@ -105,6 +110,7 @@ Future<Uint8List?> tryLayoutPdf({
       watermark: print.watermark,
       signatureLabel: print.signatureLabel,
       signature: print.signature,
+      leadingBody: print.leadingBody,
       additionalBody: print.additionalBody,
       newDocument: print.newDocument,
       lastPage: print.lastPage,
