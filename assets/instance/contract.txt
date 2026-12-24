@@ -6247,7 +6247,7 @@ routine public.party_link_tells_target() -> trigger | function | definer | volat
 routine public.party_links_asked_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a07a13f9fc77
 routine public.party_links_v1(p_workspace_id uuid, p_kind text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b8b724ac50e1
 routine public.passes_ending_on(p_workspace_id uuid, p_today date) -> TABLE(entitlement_id uuid, member_id uuid, pass text, sessions_left integer, valid_until date) | function | definer | stable | exec:service_role | body:12158452aa68
-routine public.passes_ending_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4b6da021fde4
+routine public.passes_ending_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:aeb8a9a24b40
 routine public.pay_bill_from_bank_line_v1(p_line_id uuid, p_obligation_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3d918f161358
 routine public.payment_attempt_notice(p_workspace_id uuid, p_intent uuid, p_reason text) -> void | function | definer | volatile | exec:service_role | body:e7822668fb03
 routine public.payment_attempt_notice_end(p_intent uuid, p_how text) -> void | function | definer | volatile | exec:service_role | body:bc290c167684

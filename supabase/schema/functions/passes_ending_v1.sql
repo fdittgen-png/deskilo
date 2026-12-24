@@ -18,6 +18,6 @@ begin
              'pass', p.pass, 'sessions_left', p.sessions_left, 'valid_until', p.valid_until)
              order by p.valid_until nulls last, p.sessions_left, p.entitlement_id), '[]'::jsonb)
       from public.passes_ending_on(p_workspace_id, public.workspace_today(p_workspace_id)) p
-      join public.members m on m.id = p.member_id));
+      join public.members m on m.id = p.member_id and m.status = 'active'));
 end
 $function$
