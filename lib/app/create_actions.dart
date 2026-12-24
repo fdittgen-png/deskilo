@@ -27,6 +27,7 @@ import '../features/workspace/presentation/widgets/invite_sheet.dart';
 import '../features/workspace/providers/overview_new_actions.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import '../l10n/app_localizations.dart';
+import 'address_party.dart';
 
 typedef _F = WorkspaceFeature;
 typedef _P = WorkspacePermission;
@@ -68,17 +69,35 @@ typedef _Who = ({
 NewAction _action(AppLocalizations l10n, String id, String label, void Function(BuildContext at) run) =>
     NewAction(id: id, label: label, words: newActionWords(l10n, id), run: run);
 
+/// Whom the page the person is on is about. Asked of the router: [at] may be the context of a window over the page.
+AddressParty? _partyOf(BuildContext at) => addressParty(GoRouter.of(at).state.uri);
+
 /// What is sold: an invoice, a quote, a sales order.
 List<NewAction> _saleActions(_Who who, WidgetRef appRef) {
   final (:l10n, :features, :rights, workspaceId: _) = who;
   if (!rights.contains(_P.issueInvoices)) return const [];
   return [
     if (features.contains(_F.invoicing))
-      _action(l10n, 'new-invoice', l10n.invoiceCreate, (at) => unawaited(NewInvoiceOpener(appRef).open(at))),
+      _action(
+        l10n,
+        'new-invoice',
+        l10n.invoiceCreate,
+        (at) => unawaited(NewInvoiceOpener(appRef).open(at, customerId: _partyOf(at)?.customer)),
+      ),
     if (features.contains(_F.customerQuotes))
-      _action(l10n, 'new-quote', l10n.quotesNew, (at) => at.go(Routes.moneyQuoteNew)),
+      _action(
+        l10n,
+        'new-quote',
+        l10n.quotesNew,
+        (at) => at.go(Routes.moneyQuoteNewFor(_partyOf(at)?.customer)),
+      ),
     if (features.contains(_F.salesOrders))
-      _action(l10n, 'new-order', l10n.ordersNewSales, (at) => at.go(Routes.moneyOrderNew)),
+      _action(
+        l10n,
+        'new-order',
+        l10n.ordersNewSales,
+        (at) => at.go(Routes.moneyOrderNewFor(_partyOf(at)?.customer)),
+      ),
   ];
 }
 
@@ -96,7 +115,9 @@ List<NewAction> _purchaseActions(_Who who, WidgetRef appRef) {
         l10n,
         'new-purchase-order',
         l10n.stockEmptyOrder,
-        (at) => unawaited(PurchaseOrderSheet(at, appRef).open(workspaceId: workspaceId)),
+        (at) => unawaited(
+          PurchaseOrderSheet(at, appRef).open(workspaceId: workspaceId, supplierId: _partyOf(at)?.supplier),
+        ),
       ),
   ];
 }

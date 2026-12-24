@@ -41,12 +41,15 @@ import 'money_view_data.dart';
 /// Where the page goes when it is closed with nothing behind it.
 const String _ordersAddress = '/money/purchase-orders';
 
-/// The page of a new order, or of the draft [orderId].
+/// The page of a new order, to [supplierId] when one is named, or of the draft [orderId].
 class PurchaseOrderPage extends ConsumerStatefulWidget {
-  const PurchaseOrderPage({this.orderId, super.key});
+  const PurchaseOrderPage({this.orderId, this.supplierId, super.key});
 
   /// The draft to edit; null starts a new order.
   final String? orderId;
+
+  /// The supplier a new order starts with; one the picker does not offer chooses nobody.
+  final String? supplierId;
 
   @override
   ConsumerState<PurchaseOrderPage> createState() => _PurchaseOrderPageState();
@@ -180,6 +183,7 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
         workspaceId: workspaceId,
       );
       if (order != null) _readArticles(order.id);
+      if (order == null) _startWith(widget.supplierId);
     }
     final form = _form!;
     final locale = appFormatOf(context).locale;
@@ -215,6 +219,20 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
         },
       ),
     );
+  }
+
+  /// Chooses [supplierId] in the new order as a choice by hand does, once its form is shown.
+  void _startWith(String? supplierId) {
+    if (supplierId == null || !_suppliers.any((s) => s.id == supplierId)) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final form = _form;
+      if (!mounted || form == null || form.supplierId != null) return;
+      unawaited(
+        form.chooseSupplier(context, ref, supplierId, () {
+          if (mounted) setState(() {});
+        }),
+      );
+    });
   }
 
   /// Reads what the supplier's articles say of the lines of the stored order [orderId], once its form is shown.

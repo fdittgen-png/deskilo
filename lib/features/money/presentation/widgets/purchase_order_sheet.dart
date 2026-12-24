@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart';
 
 /// Opens the purchase order form.
@@ -19,13 +20,13 @@ class PurchaseOrderSheet {
   final BuildContext context;
   final WidgetRef ref;
 
-  /// The address of the page that edits [orderId], or starts a new order.
-  static String addressOf(String? orderId) => orderId == null
-      ? '/money/purchase-orders/new'
+  /// The address of the page that edits [orderId], or starts a new order, to [supplierId] when one is named.
+  static String addressOf(String? orderId, {String? supplierId}) => orderId == null
+      ? Routes.purchaseOrderNewFor(supplierId)
       : '/money/purchase-orders/${Uri.encodeComponent(orderId)}/edit';
 
-  /// Opens the form for a new order, or for the draft [order]. True once
+  /// Opens the form for a new order, with [supplierId] chosen when one is named, or for the draft [orderId]. True once
   /// the server has it.
-  Future<bool> open({required String workspaceId, String? orderId}) async =>
-      await showLongTask<bool>(context, address: addressOf(orderId)) ?? false;
+  Future<bool> open({required String workspaceId, String? orderId, String? supplierId}) async =>
+      await showLongTask<bool>(context, address: addressOf(orderId, supplierId: supplierId)) ?? false;
 }

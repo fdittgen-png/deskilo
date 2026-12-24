@@ -236,6 +236,33 @@ abstract final class Routes {
     path: invoicingStandaloneNew,
     queryParameters: {'customer': customerId, 'rental': reservationIds.isEmpty ? 'due' : reservationIds},
   ).toString();
+
+  /// The query that names, in the address of a page or of a new document, the customer it is about: an id, never a name.
+  static const customerQuery = 'customer';
+
+  /// The query that names the supplier a new purchase order goes to: an id, never a name.
+  static const supplierQuery = 'supplier';
+
+  /// The customers with the record of [customerId] open.
+  static String moneyCustomer(String customerId) => _about(moneyCustomers, customerQuery, customerId);
+
+  /// A new quote, for [customerId] when somebody is named.
+  static String moneyQuoteNewFor(String? customerId) => _about(moneyQuoteNew, customerQuery, customerId);
+
+  /// A new sales order, for [customerId] when somebody is named.
+  static String moneyOrderNewFor(String? customerId) => _about(moneyOrderNew, customerQuery, customerId);
+
+  /// A new invoice for goods or services, for [customerId] when somebody is named.
+  static String invoicingStandaloneNewFor(String? customerId) =>
+      _about(invoicingStandaloneNew, customerQuery, customerId);
+
+  /// A new purchase order, to [supplierId] when one is named.
+  static String purchaseOrderNewFor(String? supplierId) => _about(purchaseOrderNew, supplierQuery, supplierId);
+
+  /// [path] with [id] under [key]; the plain path when nobody is named.
+  static String _about(String path, String key, String? id) =>
+      id == null ? path : Uri(path: path, queryParameters: {key: id}).toString();
+
   static String mcpConfirm(String id) =>
       '/mcp/confirm/${Uri.encodeComponent(id)}';
   static String member(String memberId) => '/member/$memberId';
