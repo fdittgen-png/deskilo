@@ -20,27 +20,31 @@ pw.MultiPage reportFlowPage({
   bool numberFirstPage = false,
 }) {
   final flow = PageFlow.on(pageTheme);
-  List<pw.Widget> strip(pw.Context context) =>
-      continuation?.call(context) ??
-      [
-        PdfText(documentTitle, style: const pw.TextStyle(fontSize: 9)),
-        pw.Divider(),
-      ];
+  List<pw.Widget> strip(pw.Context context) => continuation?.call(context) ?? _titleStrip(documentTitle);
   return pw.MultiPage(
     pageTheme: pageTheme,
     maxPages: endlessPages,
-    header: (context) {
-      flow.turn(context);
-      return pw.Column(
-        crossAxisAlignment: pw.CrossAxisAlignment.stretch,
-        mainAxisSize: pw.MainAxisSize.min,
-        children: context.pageNumber == 1 ? firstHeader(context) : strip(context),
-      );
-    },
+    header: (context) => _headOf(flow, context, context.pageNumber == 1 ? firstHeader(context) : strip(context)),
     footer: (context) => reportPageFooter(context,
         content: footer(context), pageLabel: pageLabel,
         numberFirstPage: numberFirstPage),
     build: (context) => flow.fit(context, body(context),
         head: strip(context), foot: [...footer(context), pageNumberBand()]),
+  );
+}
+
+/// The strip of the pages after the first when the document brings none: its title over a line.
+List<pw.Widget> _titleStrip(String documentTitle) => [
+      PdfText(documentTitle, style: const pw.TextStyle(fontSize: 9)),
+      pw.Divider(),
+    ];
+
+/// The [content] at the head of a new page, which [flow] counts.
+pw.Widget _headOf(PageFlow flow, pw.Context context, List<pw.Widget> content) {
+  flow.turn(context);
+  return pw.Column(
+    crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+    mainAxisSize: pw.MainAxisSize.min,
+    children: content,
   );
 }
