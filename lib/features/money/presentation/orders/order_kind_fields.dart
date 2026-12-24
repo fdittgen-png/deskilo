@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/order_project_choice.dart';
@@ -36,7 +38,9 @@ typedef OrderProjects = ({
   final change = scope.typeFixed ? null : onChanged;
   final read = projects.read;
   // a sales order says that it is for no project where there is one it could be for, or the projects are not known
-  final asksProject = !scope.typeFixed && read != null && (read.hasError || (read.value?.isNotEmpty ?? false));
+  // #4414 kept: only whether the field stands; it shows the failure itself
+  final unread = read?.hasError ?? false;
+  final asksProject = !scope.typeFixed && (unread || (read?.value?.isNotEmpty ?? false));
   return (
     // recorder-key-exempt: hands the callback on to its keyed field
     type: _OrderTypePicker(header: header, onChanged: change, fixed: scope.typeFixed, offersProject: read != null),
@@ -155,7 +159,7 @@ class _ProjectPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final read = projects.read;
-    final unread = read?.hasError ?? false;
+    final failure = read?.error;
     final known = read?.value ?? const <OrderProjectChoice>[]; // empty-ok: nothing read is nothing to choose, and the field says which it is
     final current = header.projectId;
     final change = onChanged;
@@ -172,7 +176,7 @@ class _ProjectPicker extends StatelessWidget {
       ],
       itemKey: (id) => ValueKey('order-project-${id == _none ? 'none' : id}'),
       helper: switch (current) {
-        _ when unread => l10n.orderProjectUnread,
+        _ when failure != null => l10n.orderProjectUnread,
         final id? when id == projects.proposedId => l10n.orderProjectProposed,
         null when known.isEmpty => l10n.orderProjectNone,
         _ => null,
@@ -183,17 +187,10 @@ class _ProjectPicker extends StatelessWidget {
               id == null || id == _none ? header.withKind(OrderType.sales) : header.withKind(OrderType.project, projectId: id),
             ),
     );
-    if (!unread) return field;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+    if (failure == null) return field;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: AppSpacing.sm, children: [
       field,
-      Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: TextButton(
-          key: const ValueKey('order-projects-retry'),
-          onPressed: projects.readAgain,
-          child: Text(l10n.commonRetry),
-        ),
-      ),
+      ReadFailureBanner(error: failure, onRetry: projects.readAgain, retryKey: const ValueKey('order-projects-retry')),
     ]);
   }
 }

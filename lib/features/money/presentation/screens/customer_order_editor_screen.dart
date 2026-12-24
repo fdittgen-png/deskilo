@@ -319,6 +319,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     _form.header = _form.proposal.on(
       _form.header,
       customer: _form.oneTime.on ? null : _form.doc.subject,
+      // #4414 kept: what a failed read leaves to propose; the project field shows the failure
       projects: projects == null || projects.hasError ? null : projects.value,
       day: today,
     );
