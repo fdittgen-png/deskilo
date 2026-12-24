@@ -6645,6 +6645,15 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditNotePageTitle": "Gutschrift {number}",
+  "@creditNotePageTitle": {
+    "description": "the title of the page of one credit note, with its number",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "creditOffAsk": "Eine Gutschrift berichtigt eine ausgestellte Rechnung und senkt den offenen Betrag. Gutschriften für Ihr Unternehmen einschalten und fortfahren?",
   "creditOffEntry": "Gutschrift ausstellen (ausgeschaltet)",
   "creditOffSwitch": "Einschalten und fortfahren",

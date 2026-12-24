@@ -6645,6 +6645,15 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditNotePageTitle": "Avoir {number}",
+  "@creditNotePageTitle": {
+    "description": "the title of the page of one credit note, with its number",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "creditOffAsk": "Un avoir corrige une facture émise et réduit le reste à payer. Activer les avoirs pour votre entreprise et continuer ?",
   "creditOffEntry": "Émettre un avoir (désactivé)",
   "creditOffSwitch": "Activer et continuer",

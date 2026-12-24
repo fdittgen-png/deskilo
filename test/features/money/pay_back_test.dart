@@ -193,6 +193,12 @@ void main() {
     expect(page.mounted, isFalse, reason: 'the page beneath was built anew');
   }
 
+  testWidgets('the page is titled credit note, never invoice', (tester) async {
+    await pump(tester);
+    expect(find.text('Credit note ${note.number}'), findsOneWidget);
+    expect(find.text('Invoice ${note.number}'), findsNothing);
+  });
+
   testWidgets('whole: the form proposes all that is due, today, by transfer', (tester) async {
     await pump(tester);
     await open(tester);

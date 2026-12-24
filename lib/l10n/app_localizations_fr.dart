@@ -12685,6 +12685,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get creditMoveTitle => 'Déplacer ce paiement';
 
   @override
+  String creditNotePageTitle(String number) {
+    return 'Avoir $number';
+  }
+
+  @override
   String get creditOffAsk =>
       'Un avoir corrige une facture émise et réduit le reste à payer. Activer les avoirs pour votre entreprise et continuer ?';
 

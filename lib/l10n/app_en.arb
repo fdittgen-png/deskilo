@@ -16753,6 +16753,15 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditNotePageTitle": "Credit note {number}",
+  "@creditNotePageTitle": {
+    "description": "the title of the page of one credit note, with its number",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "creditOffAsk": "A credit note corrects an issued invoice and lowers what is still to pay. Switch credit notes on for your business and go on?",
   "@creditOffAsk": {
     "description": "Credit note: question to someone who may switch the feature on"

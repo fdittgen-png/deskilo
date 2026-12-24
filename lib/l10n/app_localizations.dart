@@ -18949,6 +18949,12 @@ abstract class AppLocalizations {
   /// **'Move this payment'**
   String get creditMoveTitle;
 
+  /// the title of the page of one credit note, with its number
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note {number}'**
+  String creditNotePageTitle(String number);
+
   /// Credit note: question to someone who may switch the feature on
   ///
   /// In en, this message translates to:

@@ -8,6 +8,15 @@
       }
     }
   },
+  "creditNotePageTitle": "Credit note {number}",
+  "@creditNotePageTitle": {
+    "description": "the title of the page of one credit note, with its number",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePageOpenOf": "open of {total} · due {date}",
   "@invoicePageOpenOf": {
     "description": "#3587 R1-d under the amount",

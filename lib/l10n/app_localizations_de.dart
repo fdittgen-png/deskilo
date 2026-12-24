@@ -12674,6 +12674,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get creditMoveTitle => 'Diese Zahlung verschieben';
 
   @override
+  String creditNotePageTitle(String number) {
+    return 'Gutschrift $number';
+  }
+
+  @override
   String get creditOffAsk =>
       'Eine Gutschrift berichtigt eine ausgestellte Rechnung und senkt den offenen Betrag. Gutschriften für Ihr Unternehmen einschalten und fortfahren?';
 

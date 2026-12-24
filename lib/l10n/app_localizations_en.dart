@@ -12551,6 +12551,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditMoveTitle => 'Move this payment';
 
   @override
+  String creditNotePageTitle(String number) {
+    return 'Credit note $number';
+  }
+
+  @override
   String get creditOffAsk =>
       'A credit note corrects an issued invoice and lowers what is still to pay. Switch credit notes on for your business and go on?';
 

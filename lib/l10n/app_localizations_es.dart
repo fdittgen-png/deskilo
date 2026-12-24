@@ -12629,6 +12629,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get creditMoveTitle => 'Mover este pago';
 
   @override
+  String creditNotePageTitle(String number) {
+    return 'Nota de crédito $number';
+  }
+
+  @override
   String get creditOffAsk =>
       'Una factura rectificativa corrige una factura emitida y reduce lo que queda por pagar. ¿Activar las rectificativas para su empresa y continuar?';
 

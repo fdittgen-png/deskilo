@@ -12650,6 +12650,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get creditMoveTitle => 'Sposta questo pagamento';
 
   @override
+  String creditNotePageTitle(String number) {
+    return 'Nota di credito $number';
+  }
+
+  @override
   String get creditOffAsk =>
       'Una nota di credito corregge una fattura emessa e riduce quanto resta da pagare. Attivare le note di credito per la Sua azienda e continuare?';
 
