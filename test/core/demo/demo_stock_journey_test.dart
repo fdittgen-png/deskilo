@@ -142,14 +142,14 @@ void main() {
   testWidgets('the address of a new count opens the counts with the count asked, the plain one does not', (tester) async {
     final (_, container) = await _open(tester, persona: DemoPersona.owner, to: '/stock');
     container.read(routerProvider).go('/stock/counts');
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(_path(container), '/stock/counts');
     expect(find.byKey(const ValueKey('stock-count-observed')), findsNothing);
 
     container.read(routerProvider).go('/stock');
-    await tester.pumpAndSettle();
+    await _settle(tester);
     container.read(routerProvider).go(Routes.stockCountsAdd);
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(_path(container), '/stock/counts');
     expect(find.byKey(const ValueKey('stock-count-observed')), findsOneWidget);
   });
