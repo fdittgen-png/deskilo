@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 448,
-            "columns": 7206,
+            "tables": 451,
+            "columns": 7247,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1234
+            "foreignKeys": 1240
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "c0d9c43a517d5849574bd7204f2b2ca62a176a7b23196551e19b5af5169bdbb3",
+        "checksum": "98c52403217afd451808ecd812922a38f1d66a786abd8990c4211930981a82c7",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1347,
+        "schemaMarker": 1350,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -1142,6 +1142,18 @@
                     "definition": "CHECK ((audience = ANY (ARRAY['nobody'::text, 'my_spaces'::text, 'chosen_spaces'::text, 'signed_in'::text])))"
                 },
                 {
+                    "name": "account_field_audience_busy_times",
+                    "type": "check",
+                    "columns": [
+                        "field",
+                        "audience"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((field <> 'busy_times'::text) OR (audience = ANY (ARRAY['nobody'::text, 'chosen_spaces'::text]))))"
+                },
+                {
                     "name": "account_field_audience_field_check",
                     "type": "check",
                     "columns": [
@@ -1150,7 +1162,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((field = ANY (ARRAY['identity'::text, 'about'::text, 'contact_channels'::text, 'presence'::text, 'reachability'::text])))"
+                    "definition": "CHECK ((field = ANY (ARRAY['identity'::text, 'about'::text, 'contact_channels'::text, 'presence'::text, 'reachability'::text, 'busy_times'::text])))"
                 },
                 {
                     "name": "account_field_audience_pkey",
@@ -1303,7 +1315,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((field = ANY (ARRAY['identity'::text, 'about'::text, 'contact_channels'::text, 'presence'::text, 'reachability'::text])))"
+                    "definition": "CHECK ((field = ANY (ARRAY['identity'::text, 'about'::text, 'contact_channels'::text, 'presence'::text, 'reachability'::text, 'busy_times'::text])))"
                 },
                 {
                     "name": "account_field_audience_spaces_local_key",
@@ -15901,6 +15913,479 @@
         },
         {
             "kind": "table",
+            "name": "client_record_disposals",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "record_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 3
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "action",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "cause",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "retention_policy_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "retention_policy_version",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "disposed_by_member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "disposed_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "client_record_disposals_member",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX client_record_disposals_member ON public.client_record_disposals USING btree (workspace_id, member_id)"
+                },
+                {
+                    "name": "client_record_disposals_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX client_record_disposals_pkey ON public.client_record_disposals USING btree (id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "client_record_disposals_action_check",
+                    "type": "check",
+                    "columns": [
+                        "action"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((action = ANY (ARRAY['anonymise'::text, 'erase'::text, 'archive'::text])))"
+                },
+                {
+                    "name": "client_record_disposals_cause_check",
+                    "type": "check",
+                    "columns": [
+                        "cause"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((cause = ANY (ARRAY['policy'::text, 'membership_erasure'::text])))"
+                },
+                {
+                    "name": "client_record_disposals_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "client_record_disposals_record",
+                    "type": "check",
+                    "columns": [
+                        "record_id",
+                        "cause"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((record_id IS NOT NULL) OR (cause = 'membership_erasure'::text)))"
+                },
+                {
+                    "name": "client_record_disposals_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "client_record_disposals_workspace_id_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "client_record_exports",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "exported_by_member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "reason",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "revision_ids",
+                    "type": "uuid[]",
+                    "default": "'{}'::uuid[]",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "exported_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "client_record_exports_member",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX client_record_exports_member ON public.client_record_exports USING btree (workspace_id, member_id)"
+                },
+                {
+                    "name": "client_record_exports_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX client_record_exports_pkey ON public.client_record_exports USING btree (id)"
+                },
+                {
+                    "name": "client_record_exports_workspace_id_request_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX client_record_exports_workspace_id_request_id_key ON public.client_record_exports USING btree (workspace_id, request_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "client_record_exports_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "client_record_exports_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(btrim(reason)) >= 1) AND (char_length(btrim(reason)) <= 500)))"
+                },
+                {
+                    "name": "client_record_exports_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "client_record_exports_workspace_id_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "client_record_exports_workspace_id_request_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "request_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, request_id)"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "client_record_holds",
             "schema": "public",
             "columns": [
@@ -16533,6 +17018,13 @@
                     "unique": true,
                     "primary": true,
                     "definition": "CREATE UNIQUE INDEX client_record_reads_pkey ON public.client_record_reads USING btree (id)"
+                },
+                {
+                    "name": "client_record_reads_reader",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX client_record_reads_reader ON public.client_record_reads USING btree (workspace_id, reader_member_id, read_at, id)"
                 }
             ],
             "constraints": [
@@ -16567,7 +17059,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((read_kind = ANY (ARRAY['record'::text, 'records'::text, 'consents'::text])))"
+                    "definition": "CHECK ((read_kind = ANY (ARRAY['record'::text, 'records'::text, 'consents'::text, 'export'::text])))"
                 },
                 {
                     "name": "client_record_reads_workspace_id_fkey",
@@ -16663,13 +17155,13 @@
                 {
                     "name": "member_id",
                     "type": "uuid",
-                    "notNull": true,
+                    "notNull": false,
                     "position": 3
                 },
                 {
                     "name": "purpose",
                     "type": "text",
-                    "notNull": true,
+                    "notNull": false,
                     "position": 4
                 },
                 {
@@ -16700,7 +17192,7 @@
                 {
                     "name": "author_member_id",
                     "type": "uuid",
-                    "notNull": true,
+                    "notNull": false,
                     "position": 9
                 },
                 {
@@ -16754,6 +17246,12 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 17
+                },
+                {
+                    "name": "erase_asked_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 18
                 }
             ],
             "indexes": [
@@ -16780,6 +17278,20 @@
                 }
             ],
             "constraints": [
+                {
+                    "name": "client_records_anonymised",
+                    "type": "check",
+                    "columns": [
+                        "state",
+                        "member_id",
+                        "purpose",
+                        "author_member_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (\nCASE\n    WHEN (state = 'anonymised'::text) THEN (num_nonnulls(member_id, purpose, author_member_id) = 0)\n    ELSE (num_nonnulls(member_id, purpose, author_member_id) = 3)\nEND)"
+                },
                 {
                     "name": "client_records_category_check",
                     "type": "check",
@@ -16880,7 +17392,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((state = ANY (ARRAY['active'::text, 'archived'::text])))"
+                    "definition": "CHECK ((state = ANY (ARRAY['active'::text, 'archived'::text, 'anonymised'::text])))"
                 },
                 {
                     "name": "client_records_workspace_id_author_member_id_fkey",
@@ -97232,6 +97744,173 @@
                     "definition": "FOREIGN KEY (workspace_id, service_id) REFERENCES services(workspace_id, id) ON DELETE CASCADE",
                     "references": {
                         "table": "services",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "session_practitioner_travel",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "practitioner_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "minutes",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "session_practitioner_travel_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX session_practitioner_travel_pkey ON public.session_practitioner_travel USING btree (practitioner_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "session_practitioner_travel_minutes",
+                    "type": "check",
+                    "columns": [
+                        "minutes"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((minutes >= 1) AND (minutes <= 240)))"
+                },
+                {
+                    "name": "session_practitioner_travel_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "practitioner_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (practitioner_id)"
+                },
+                {
+                    "name": "session_practitioner_travel_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_practitioner_travel_workspace_id_practitioner_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "practitioner_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, practitioner_id) REFERENCES session_practitioners(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "session_practitioners",
                         "schema": "public",
                         "columns": [
                             "workspace_id",
