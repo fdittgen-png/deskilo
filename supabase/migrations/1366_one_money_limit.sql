@@ -64,33 +64,6 @@ returns bigint language sql stable security definer set search_path to 'public' 
 $function$;
 revoke execute on function public.purchase_gross_functional(uuid, uuid) from public, anon, authenticated;
 
--- The smallest amount in the currency of the document p_purchase_id that is no longer below what the member
--- p_member_id decides alone; 0 when nothing is, because the limit is 0 or the document has no rate that counts for them.
-create or replace function public.purchase_own_limit_in_document(p_purchase_id uuid, p_member_id uuid)
-returns bigint language sql stable security definer set search_path to 'public' as $function$
-  select case
-      when d.currency = w.currency_code or m.minor = 0 then m.minor
-      when x.rate is null then 0
-      -- the division is cut after some decimals, so the amount found and the one before it are asked again; an app
-      -- counts exactly up to the number at the end
-      else least(case when round(c.cents * f.factor) < m.minor then c.cents + 1
-                      when round((c.cents - 1) * f.factor) >= m.minor then c.cents - 1
-                      else c.cents end, 9007199254740991)::bigint end
-    from public.purchase_documents d
-    join public.workspaces w on w.id = d.workspace_id
-    cross join lateral (select public.workspace_limit_minor(d.workspace_id, 'purchase.single_approval_below_units') as minor) m
-    left join public.document_exchange_rates x
-      on x.workspace_id = d.workspace_id and x.document_kind = 'purchase' and x.document_id = d.id
-     and x.currency = d.currency and x.functional_currency = w.currency_code
-     and public.rate_counts_for_limit(x, p_member_id)
-    cross join lateral (select x.rate * power(10::numeric, public.currency_minor_digits(w.currency_code)
-                                                           - public.currency_minor_digits(d.currency)) as factor) f
-    -- an amount is rounded, so it reaches the limit half a smallest unit before it
-    cross join lateral (select ceil((m.minor - 0.5) / f.factor) as cents) c
-   where d.id = p_purchase_id;
-$function$;
-revoke execute on function public.purchase_own_limit_in_document(uuid, uuid) from public, anon, authenticated;
-
 -- Whether the payable p_ob is so large that the business wants another person to pay it than p_member_id, who approved
 -- it. The limit 0 switches the rule off; a payable whose amount is not known counts as large.
 create or replace function public.purchase_needs_other_payer(p_ob public.purchase_obligations, p_member_id uuid)
@@ -260,37 +233,18 @@ $n$),
      $o$  v_units bigint;
 $o$,
      $n$$n$),
-    (19, 'public.purchase_detail_v1(uuid, uuid)',
-     $o$        'below_cents', case when d.currency = (select w.currency_code from public.workspaces w where w.id = p_workspace_id)
-                            then public.purchase_own_limit_units(p_workspace_id) * power(10, public.currency_minor_digits(d.currency))::bigint
-                            else 0 end)$o$,
-     $n$        'below_cents', public.purchase_own_limit_in_document(d.id, v_me))$n$),
-    -- the recorder of a rate goes with its value: a draft saved with the rate it has keeps both, and a credit note at the
-    -- rate of its bill has the recorder of that rate
-    (20, 'public.purchase_exchange_rate_write(uuid, uuid, uuid, jsonb)',
-     $o$  v_row public.document_exchange_rates;
-$o$,
-     $n$  v_row public.document_exchange_rates;
-  v_recorder uuid;
-$n$),
-    (21, 'public.purchase_exchange_rate_write(uuid, uuid, uuid, jsonb)',
+    -- the recorder of a rate goes with its value: a draft saved with the rate it has keeps both
+    (19, 'public.purchase_exchange_rate_write(uuid, uuid, uuid, jsonb)',
      $o$  insert into public.document_exchange_rates
     (workspace_id,$o$,
      $n$  if (v_row.currency, v_row.functional_currency, v_row.rate, v_row.rate_date, v_row.source)
      = (v_doc.currency, v_space, v_rate, v_day, v_source) then
     return v_row;
   end if;
-  select x.recorded_by_member_id into v_recorder from public.document_exchange_rates x
-   where x.workspace_id = p_workspace_id and x.document_kind = 'purchase' and x.document_id = v_doc.original_document_id
-     and (x.currency, x.functional_currency, x.rate, x.rate_date, x.source) = (v_doc.currency, v_space, v_rate, v_day, v_source);
-  if not found then v_recorder := p_member_id; end if;
   insert into public.document_exchange_rates
     (workspace_id,$n$),
-    (22, 'public.purchase_exchange_rate_write(uuid, uuid, uuid, jsonb)',
-     $o$v_rate, v_day, v_source, p_member_id)$o$,
-     $n$v_rate, v_day, v_source, v_recorder)$n$),
     -- who calls the command states the rate, also when it is the one already there
-    (23, 'public.record_purchase_exchange_rate_v1(uuid, uuid, numeric, date, text)',
+    (20, 'public.record_purchase_exchange_rate_v1(uuid, uuid, numeric, date, text)',
      $o$  return jsonb_build_object($o$,
      $n$  update public.document_exchange_rates set recorded_by_member_id = v_me
    where id = v_row.id and recorded_by_member_id is distinct from v_me;

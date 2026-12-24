@@ -13,7 +13,6 @@ declare
   v_day date;
   v_source text := nullif(p_rate ->> 'source', '');
   v_row public.document_exchange_rates;
-  v_recorder uuid;
 begin
   select * into v_doc from public.purchase_documents
    where id = p_purchase_id and workspace_id = p_workspace_id
@@ -48,14 +47,10 @@ begin
      = (v_doc.currency, v_space, v_rate, v_day, v_source) then
     return v_row;
   end if;
-  select x.recorded_by_member_id into v_recorder from public.document_exchange_rates x
-   where x.workspace_id = p_workspace_id and x.document_kind = 'purchase' and x.document_id = v_doc.original_document_id
-     and (x.currency, x.functional_currency, x.rate, x.rate_date, x.source) = (v_doc.currency, v_space, v_rate, v_day, v_source);
-  if not found then v_recorder := p_member_id; end if;
   insert into public.document_exchange_rates
     (workspace_id, document_kind, document_id, currency, functional_currency, rate, rate_date,
      source, recorded_by_member_id)
-  values (p_workspace_id, 'purchase', v_doc.id, v_doc.currency, v_space, v_rate, v_day, v_source, v_recorder)
+  values (p_workspace_id, 'purchase', v_doc.id, v_doc.currency, v_space, v_rate, v_day, v_source, p_member_id)
   on conflict (workspace_id, document_kind, document_id) do update
     set currency = excluded.currency, functional_currency = excluded.functional_currency,
         rate = excluded.rate, rate_date = excluded.rate_date, source = excluded.source,
