@@ -121,10 +121,6 @@ const _allowed = <String, Map<String, Allowed>>{
       1,
       'the English source sentence of an obligation, not a localized value',
     ),
-    'lib/features/task_recorder/presentation/guide_host/guide_step_text.dart': (
-      1,
-      'a URL path segment named as a step, ASCII by construction',
-    ),
   },
 };
 

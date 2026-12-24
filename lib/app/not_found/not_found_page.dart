@@ -6,9 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/context_l10n.dart';
+import '../../core/navigation/routes.dart' show kHomeAddress;
 import '../../core/theme/app_spacing.dart';
 import '../../core/ui/kit/page_bar.dart';
-import '../route_classes.dart' show kDefaultHome;
 
 class NotFoundPage extends StatelessWidget {
   const NotFoundPage({super.key, required this.address});
@@ -51,7 +51,7 @@ class NotFoundPage extends StatelessWidget {
               const SizedBox(height: AppSpacing.lg),
               FilledButton(
                 key: const ValueKey('not-found-home'),
-                onPressed: () => context.go(kDefaultHome),
+                onPressed: () => context.go(kHomeAddress),
                 child: Text(l10n.notFoundHome),
               ),
             ],

@@ -51,7 +51,7 @@ void main() {
     final id = await purchases.saveDraft(
       space,
       'draft-$reference',
-      PurchaseBillDraft(grossCents: 4200, supplierId: 'supplier-of-$space', reference: reference),
+      PurchaseBillDraft(grossCents: 4200, supplierId: 'supplier-of-$space', reference: reference, originalDate: DateTime(2026, 1, 5)),
     );
     await purchases.submitBill(space, id, (await purchases.fetchDetail(space, id)).revision, 'submit-$reference');
     return id;

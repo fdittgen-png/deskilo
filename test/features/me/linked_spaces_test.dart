@@ -192,7 +192,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(router.state.uri.path, '/me');
     await tester.tap(
-      find.byKey(const ValueKey('linked-space-continue-identity')),
+      find.byKey(const ValueKey('snack-way-out')),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('identity-connect-continue')));
@@ -214,7 +214,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('linked-space-open')));
     await tester.pumpAndSettle();
     await tester.tap(
-      find.byKey(const ValueKey('linked-space-continue-identity')),
+      find.byKey(const ValueKey('snack-way-out')),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('identity-connect-continue')));
@@ -236,7 +236,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(SnackBar), findsOneWidget);
     expect(
-      find.byKey(const ValueKey('linked-space-continue-identity')),
+      find.byKey(const ValueKey('snack-way-out')),
       findsNothing,
     );
   });

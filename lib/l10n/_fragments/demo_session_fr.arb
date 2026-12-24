@@ -137,6 +137,10 @@
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
   },
+  "demoEntryNoStorage": "La démo n'a pas pu s'ouvrir : ce navigateur n'autorise pas la page à retenir que la démo est ouverte. Autorisez les données de site pour cette page, puis réessayez. Votre espace n'a pas changé.",
+  "@demoEntryNoStorage": {
+    "description": "The demo did not start because the browser refuses the page its tab storage, without which a reload would show the live app behind the demo. Says what the person can change."
+  },
   "demoProviderPageTitle": "Page de paiement (démonstration)",
   "demoProviderPageBody": "Cette page tient lieu de celle d'un prestataire de paiement : rien n'est débité et rien ne quitte cet appareil. Choisissez la réponse du prestataire.",
   "demoProviderPagePay": "Payer",

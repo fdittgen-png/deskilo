@@ -39,7 +39,7 @@ Vous voulez une vue d’ensemble avant de choisir quoi que ce soit. DesKilo regr
 
 - Un nouvel espace démarre avec un ensemble raisonnable de fonctionnalités activées ; vous n’avez pas à les décider une par une. Désactiver une fonctionnalité arrête seulement les nouvelles opérations et ne supprime rien.
 - Une fonctionnalité qui en nécessite une autre l’active avec elle, et l’écran nomme ce qui s’est activé. Voir [Un interrupteur de fonctionnalité](help:user.features.switch).
-- Les fonctionnalités marquées alpha ou bêta demandent votre consentement quand vous les activez.
+- Les fonctionnalités marquées alpha demandent votre consentement quand vous les activez. Celles en bêta portent une petite marque et ne demandent rien.
 
 **Voir aussi :** [Activer et désactiver des fonctionnalités](help:user.features.processes)
 

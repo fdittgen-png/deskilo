@@ -284,6 +284,11 @@ void main() {
     expect(ok.purchases.single.id, 'pd-1');
     expect(ok.purchases.single.lines.map((l) => l.grossCents), [120, 60]);
     expect(ok.purchases.single.dated, DateTime(2026, 3, 10));
+    final booked = _answer();
+    ((booked['purchases']! as List)[0]! as Map)
+      ..['original_date'] = null
+      ..['booked_on'] = '2026-04-02';
+    expect(_parse(booked).purchases.single.dated, DateTime(2026, 4, 2), reason: 'the day the ledger books it');
     _refused(_answer()..remove('purchases'), AccountingSourceFailure.inconsistent);
     final a = _answer();
     ((a['totals']! as Map)['purchases']! as Map)['gross_cents'] = 170;

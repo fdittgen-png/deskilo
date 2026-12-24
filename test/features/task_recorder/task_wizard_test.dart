@@ -78,7 +78,8 @@ void main() {
     final h = await _pump(tester);
     await tester.tap(_key('task-wizard-make-guide-${h.recordingId}'));
     await tester.pumpAndSettle();
-    expect(_key('task-wizard-guide-added'), findsOneWidget);
+    expect(find.text('Added to My guides.'), findsOneWidget);
+    expect(_key('task-wizard-guide-added-edit'), findsOneWidget);
     final kept = await h.guides.list();
     expect(kept, hasLength(1));
     expect(kept.single.guide.title, 'Book a desk');

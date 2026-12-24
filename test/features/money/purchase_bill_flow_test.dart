@@ -39,6 +39,7 @@ PurchaseDetail _bill({
     reference: 'NC-1',
     currency: 'EUR',
     grossCents: 14400,
+    originalDate: DateTime(2026, 10, 12),
   ),
   revision: 1,
   lines: const [

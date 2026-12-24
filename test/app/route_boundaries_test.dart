@@ -158,7 +158,7 @@ void main() {
       profile.fetchFailing = false;
       await tester.tap(find.text('Try again'));
       await tester.pumpAndSettle();
-      expect(router.state.uri.toString(), '/reserve');
+      expect(router.state.uri.toString(), '/calendar', reason: 'their start page');
     });
   });
 }

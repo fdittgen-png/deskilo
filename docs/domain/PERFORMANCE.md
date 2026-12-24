@@ -191,7 +191,7 @@ suite's fakes behind the repositories:
 | `returning_entry` | a person with two spaces opens the app on B → B's Reserve hub, as B's member |
 | `first_signup` | sign-up → the server's e-mail → consent once → onboarding |
 | `invitation_join` | an invitation link from outside → read-only review → ONE Join → the waiting room → approved → the space |
-| `owner_first_booking` | the suggested set-up → Create → the Get started card → a first booking the repository holds |
+| `owner_first_booking` | the suggested set-up → Create → the start page → Reserve and its Get started card → a first booking the repository holds |
 | `byo_signin` | an organisation's server code → verified by a probe → saved → restart → a native sign-in there |
 | `pending_leave_return` | a pending member leaves the waiting room for Profiles, and asks for then gives up assistant eligibility by link → back in the waiting room each time |
 | `wizard_keyboard_back_edit` | the creation wizard with the soft keyboard up, Escape to close the open list and again to go back, an edit, forward → both answers in the space created |

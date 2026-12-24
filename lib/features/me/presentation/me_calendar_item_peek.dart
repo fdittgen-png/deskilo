@@ -80,7 +80,7 @@ class MeCalendarItemPeek extends StatelessWidget {
               const SizedBox(height: MeSpace.s5),
               line(
                 Icons.label_outline,
-                meCalendarKindLabel(l10n, item.kind),
+                meCalendarItemKind(l10n, item),
                 'me-calendar-peek-kind',
               ),
               line(

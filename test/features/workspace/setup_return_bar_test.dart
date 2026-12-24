@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:deskilo/app/entry_resumption.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
+import 'package:deskilo/core/ui/adaptive/task_surface.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_guide_screen.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/setup_return_bar.dart';
@@ -73,6 +74,15 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('setup-guide-next-places')));
     await tester.pumpAndSettle();
     expect(find.text('editor'), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-return-bar')), findsOneWidget);
+
+    // a task over the page takes the bar with it: it stands outside the navigator, where no barrier covers it
+    unawaited(showTask<void>(tester.element(find.text('editor')), size: TaskSize.review, builder: (_) => const Text('task')));
+    await tester.pumpAndSettle();
+    expect(find.text('task'), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-return-bar')), findsNothing);
+    Navigator.of(tester.element(find.text('task'))).pop();
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('setup-return-bar')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('setup-return')));

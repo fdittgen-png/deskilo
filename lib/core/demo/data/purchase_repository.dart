@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:async' show FutureOr;
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show FxRate;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
@@ -46,6 +47,18 @@ class FakePurchaseRepository extends DemoPurchaseBook
 
   @override
   final String functionalCurrency;
+
+  /// The tax of these documents, stated afterwards and listed; joined with the space's money.
+  late PurchaseTaxRepository taxes;
+
+  /// The approved documents as their detail reads.
+  List<PurchaseDetail> approvedDocuments() => [
+    for (final d in held)
+      if (d.summary.state == PurchaseState.approved) _reads.detail(workspaceId ?? '', d.summary.id),
+  ];
+
+  /// The recorded rate of each document in another currency.
+  Map<String, FxRate> get fxRates => {for (final e in exchangeRates.entries) e.key: e.value.fxRate};
 
   /// The demo space: two approved claims of the demo members, one untouched
   /// and one part-paid, so the To-pay tab, a payment and a reversal can all
@@ -273,7 +286,7 @@ class FakePurchaseRepository extends DemoPurchaseBook
       workspaceId,
       i < 0 ? null : billStep(held[i], approve: approve),
       message: 'another person must decide a purchase you submitted',
-      record: () => _recordOf(held[i], approve ? SoleDecisionKind.billApproved : SoleDecisionKind.billRejected),
+      record: () => recordOf(held[i], approve ? SoleDecisionKind.billApproved : SoleDecisionKind.billRejected),
       act: () {
         final state = _documents.decide(purchaseId, revision, approve: approve);
         if (approve) {
@@ -286,7 +299,7 @@ class FakePurchaseRepository extends DemoPurchaseBook
   }
 
   /// The document [d] as a decision taken alone names it.
-  DemoSoleRecord _recordOf(PurchaseDetail d, SoleDecisionKind what) => (
+  DemoSoleRecord recordOf(PurchaseDetail d, SoleDecisionKind what) => (
     what: what,
     amountCents: d.grossCents,
     currency: d.summary.currency.isEmpty ? functionalCurrency : d.summary.currency,
@@ -343,7 +356,7 @@ class FakePurchaseRepository extends DemoPurchaseBook
       workspaceId,
       i < 0 ? null : creditStep(held[i]),
       message: 'another person must apply a credit note you captured',
-      record: () => _recordOf(held[i], SoleDecisionKind.creditApplied),
+      record: () => recordOf(held[i], SoleDecisionKind.creditApplied),
       act: () => _settlements.applyCreditNote(purchaseId, revision),
     );
   }

@@ -36,12 +36,6 @@ begin
       left join public.services sv on sv.id = s.service_id
      where (mine.id is not null or g.account_id is not null) and b.state <> 'cancelled' and s.state <> 'cancelled' and s.starts_at < p_to and s.ends_at > p_from
     union all
-    select 'teaching', s.id, s.workspace_id, true, s.starts_at, s.ends_at, coalesce(sv.name, ''), s.state, null, null, null
-      from public.sessions s join public.session_practitioners p on p.id = s.practitioner_id
-      join mine on mine.id = p.member_id
-      left join public.services sv on sv.id = s.service_id
-     where s.state <> 'cancelled' and s.starts_at < p_to and s.ends_at > p_from
-    union all
     select 'request', e.id, e.workspace_id, true, e.created_at, null, e.type || '.' || e.action, e.status, null, null, null
       from public.events e join mine on mine.id = e.actor_member_id
      where e.status = 'pending' and e.created_at >= p_from and e.created_at < p_to
@@ -81,17 +75,67 @@ begin
                                     and not public.account_blocked_between(mt.organiser, p_me)))
        and mt.starts_at < p_to and mt.ends_at > p_from
   ),
+  -- the project books the person may read, with their business's clock, and whether a partner's work is theirs to read
+  books as (
+    select mine.workspace_id, w.timezone, public.member_has_permission(mine.id, 'managePurchases') as purchases
+      from mine join public.workspaces w on w.id = mine.workspace_id
+     where public.project_book_readable_by(mine.id)
+  ),
+  -- what a project puts on a calendar: its work, at its hour or for the whole day, its first day and its last. The id is the
+  -- project's, which a tap opens; the key names the entry or the day, so it stays when the date moves.
+  project_dates as (
+    select e.project, b.workspace_id, b.timezone, e.at_time, e.minutes, e.day, e.label as title, 'entry'::text as state,
+           'project:' || e.id::text as key
+      from public.project_entries e join books b on b.workspace_id = e.workspace_id
+     where e.supplier is null or b.purchases
+    union all
+    select p.id, b.workspace_id, b.timezone, null, null, p.starts, p.title, 'first', 'project:' || p.id::text || ':first'
+      from public.freelance_projects p join books b on b.workspace_id = p.workspace_id
+    union all
+    select p.id, b.workspace_id, b.timezone, null, null, p.ends, p.title, 'last', 'project:' || p.id::text || ':last'
+      from public.freelance_projects p join books b on b.workspace_id = p.workspace_id
+     where p.ends is not null
+  ),
+  dated as (
+    select it.*, null::text as role, false as all_day, null::date as own_day, it.kind || ':' || it.id::text as key from items it
+    union all
+    -- the classes the person leads, each once; teaching one comes before organising it
+    select 'teaching', s.id, s.workspace_id, true, s.starts_at, s.ends_at, coalesce(sv.name, ''), s.state, null, null, null,
+           led.role, false, null, 'teaching:' || s.id::text
+      from (select l.session_id, max(l.role) as role from mine
+              join public.session_practitioners p on p.member_id = mine.id
+              join public.session_leaders l on l.practitioner_id = p.id
+             group by l.session_id) led
+      join public.sessions s on s.id = led.session_id
+      left join public.services sv on sv.id = s.service_id
+     where s.state <> 'cancelled' and s.starts_at < p_to and s.ends_at > p_from
+    union all
+    select 'project', d.project, d.workspace_id, true, d.at_time, d.at_time + make_interval(mins => d.minutes), d.title, d.state,
+           null, null, null, null, false, null, d.key
+      from project_dates d
+     where d.at_time is not null and d.at_time < p_to and d.at_time + make_interval(mins => d.minutes) > p_from
+    union all
+    -- An all-day date is a day, not an hour. The period is the reader's, whose clock is not known here: every day that can
+    -- touch it between the clocks of UTC-12 and UTC+14 is answered with its day, and the reader keeps the days of theirs.
+    select 'project', d.project, d.workspace_id, true, d.day::timestamp at time zone d.timezone, null, d.title, d.state,
+           null, null, null, null, true, d.day, d.key
+      from project_dates d
+     where d.at_time is null
+       and (d.day::timestamp at time zone 'UTC') - make_interval(hours => 14) < p_to
+       and (d.day::timestamp at time zone 'UTC') + make_interval(hours => 36) > p_from
+  ),
   page as (
-    select it.*, it.kind || ':' || it.id::text as key from items it
-     where p_after_at is null or (it.at, it.kind || ':' || it.id::text) > (p_after_at, coalesce(p_after_key, ''))
-     order by it.at, it.kind || ':' || it.id::text
+    select it.* from dated it
+     where p_after_at is null or (it.at, it.key) > (p_after_at, coalesce(p_after_key, ''))
+     order by it.at, it.key
      limit v_limit + 1
   )
   select coalesce(jsonb_agg(jsonb_build_object(
            'kind', p.kind, 'id', p.id, 'business_id', p.workspace_id, 'business', coalesce(w.name, ''), 'member', p.member,
            'at', p.at, 'until', p.until, 'title', p.title, 'state', p.state, 'amount_minor', p.amount_minor,
            'currency', p.currency, 'number', p.number, 'key', p.key,
-           'day', (p.at at time zone coalesce(w.timezone, 'UTC'))::date) order by p.at, p.key), '[]'::jsonb),
+           'role', p.role, 'all_day', p.all_day,
+           'day', coalesce(p.own_day, (p.at at time zone coalesce(w.timezone, 'UTC'))::date)) order by p.at, p.key), '[]'::jsonb),
          count(*)
     into v_items, v_count
     from page p left join public.workspaces w on w.id = p.workspace_id;

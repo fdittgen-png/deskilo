@@ -11712,17 +11712,25 @@
   "@businessExampleVatRegistered": {
     "description": "#3283 a business example under the setup question vat_registered."
   },
-  "businessKindAndMore": "{count, plural, one{{list} and 1 more} other{{list} and {count} more}}",
-  "@businessKindAndMore": {
-    "description": "#3550 a shortened list: {list} is the first names, {count} how many more",
+  "businessKindBetaOnce": "These functions are in beta: tell us when something is wrong.",
+  "@businessKindBetaOnce": {
+    "description": "once above the lists of the kind sheet: the functions are in beta"
+  },
+  "businessKindBrings": "Ticked as well, because {feature} needs it: {features}",
+  "@businessKindBrings": {
+    "description": "after ticking {feature}: the functions ticked with it because it needs them",
     "placeholders": {
-      "list": {
+      "feature": {
         "type": "String"
       },
-      "count": {
-        "type": "int"
+      "features": {
+        "type": "String"
       }
     }
+  },
+  "businessKindComesOn": "Comes on",
+  "@businessKindComesOn": {
+    "description": "heading of the functions that come on with the kind, a box each"
   },
   "businessKindConsentLater": "You can switch these on later in Features.",
   "@businessKindConsentLater": {
@@ -11760,13 +11768,50 @@
   "@businessKindDescStudio": {
     "description": "#3550 the one-line description of the business kind 'studio'"
   },
+  "businessKindFallsWith": "Not switched on without {feature}: {features}",
+  "@businessKindFallsWith": {
+    "description": "after unticking {feature} among those that come on: the functions unticked with it",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      },
+      "features": {
+        "type": "String"
+      }
+    }
+  },
   "businessKindFlagsMoved": "Nothing was saved: the features changed since you opened this. Look at the choice again and confirm it.",
   "@businessKindFlagsMoved": {
     "description": "#3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved"
   },
+  "businessKindGoesOff": "Goes off",
+  "@businessKindGoesOff": {
+    "description": "heading of the functions that go off with the kind, a box each"
+  },
+  "businessKindGoesWith": "Goes off together with {feature}: {features}",
+  "@businessKindGoesWith": {
+    "description": "after ticking {feature} among those that go off: the functions that go off with it",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      },
+      "features": {
+        "type": "String"
+      }
+    }
+  },
   "businessKindHidesNeverDeletes": "Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.",
   "@businessKindHidesNeverDeletes": {
     "description": "#4619 the kind sheet: switching off hides, never deletes"
+  },
+  "businessKindInvoicesWait": "Invoices wait until this app can use the national channel of {country}.",
+  "@businessKindInvoicesWait": {
+    "description": "after what works: invoices of this country wait for its national channel",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
   },
   "businessKindKeepPlaces": "{floors, plural, one{Keep place booking: the floor and its bookings stay as they are} other{Keep place booking: the {floors} floors and their bookings stay as they are}}",
   "@businessKindKeepPlaces": {
@@ -11774,6 +11819,18 @@
     "placeholders": {
       "floors": {
         "type": "int"
+      }
+    }
+  },
+  "businessKindListAnd": "{list} and {last}",
+  "@businessKindListAnd": {
+    "description": "the last joint of a list inside a sentence",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
       }
     }
   },
@@ -11809,20 +11866,16 @@
   "@businessKindNameStudio": {
     "description": "#3550 the name of the business kind 'studio'"
   },
-  "businessKindNoBookingYet": "Booking of classes and appointments is not part of this version. Today you get: your services with prices, invoices, online payment, messages and your public page.",
-  "@businessKindNoBookingYet": {
-    "description": "#3550 under the proposal of a kind without places: what this version does not do yet, and what it gives today"
-  },
   "businessKindNoChange": "The features stay as they are.",
   "@businessKindNoChange": {
     "description": "#3550 the proposal of a kind that changes no feature"
   },
-  "businessKindPlacesOff": "{count, plural, one{everything about places — seats, floor plan, kiosk, rooms (1 feature)} other{everything about places — seats, floor plan, kiosk, rooms ({count} features)}}",
-  "@businessKindPlacesOff": {
-    "description": "#3550 what a kind without places switches off, in one phrase; {count} features in all",
+  "businessKindNoTill": "There is no till for {country} yet.",
+  "@businessKindNoTill": {
+    "description": "the kind proposes a till and the country has none yet",
     "placeholders": {
-      "count": {
-        "type": "int"
+      "country": {
+        "type": "String"
       }
     }
   },
@@ -11834,23 +11887,21 @@
   "@businessKindSavedFlagsRefused": {
     "description": "#4168 the freelancer business kind and its review"
   },
-  "businessKindShowAll": "Show all",
-  "@businessKindShowAll": {
-    "description": "#3550 the disclosure that lists every feature name of the proposal"
+  "businessKindShopTypeNotSaved": "The kind of business is saved. The type of shop is not: your server is older than this app. Choose the type again once the server is updated.",
+  "@businessKindShopTypeNotSaved": {
+    "description": "an older server saved the kind and refused the type of shop"
   },
-  "businessKindSwitchesOff": "Switches off: {features}",
-  "@businessKindSwitchesOff": {
-    "description": "#3550 the proposal's sentence of features it switches off; {features} is a list or the places phrase",
+  "businessKindStaysOn": "Stays on",
+  "@businessKindStaysOn": {
+    "description": "heading of the functions that are on today, are not part of the kind and stay on; names only"
+  },
+  "businessKindStaysWith": "Stays on together with {feature}: {features}",
+  "@businessKindStaysWith": {
+    "description": "after unticking {feature} among those that go off: the functions that stay on with it",
     "placeholders": {
-      "features": {
+      "feature": {
         "type": "String"
-      }
-    }
-  },
-  "businessKindSwitchesOn": "Switches on: {features}",
-  "@businessKindSwitchesOn": {
-    "description": "#3550 the proposal's sentence of features it switches on; {features} is a list of feature names",
-    "placeholders": {
+      },
       "features": {
         "type": "String"
       }
@@ -11859,6 +11910,22 @@
   "businessKindTitle": "What kind of business is it?",
   "@businessKindTitle": {
     "description": "#3550 the kind chooser's title, in settings and the setup guide"
+  },
+  "businessKindUse": "Use this",
+  "@businessKindUse": {
+    "description": "the one button of the kind sheet: uses the kind with the ticked functions"
+  },
+  "businessKindWorksHere": "{count, plural, one{{features} works here.} other{{features} work here.}}",
+  "@businessKindWorksHere": {
+    "description": "the functions of the kind that work in a country whose invoices wait",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "features": {
+        "type": "String"
+      }
+    }
   },
   "businessLinkAlreadyDecided": "This request was already answered. The list shows where it stands.",
   "@businessLinkAlreadyDecided": {
@@ -12671,6 +12738,14 @@
         "type": "String"
       }
     }
+  },
+  "calendarSessionYouOrganise": "You organise it",
+  "@calendarSessionYouOrganise": {
+    "description": "on a class of the person's calendar: they organise it"
+  },
+  "calendarSessionYouTeach": "You teach it",
+  "@calendarSessionYouTeach": {
+    "description": "on a class of the person's calendar: they teach it"
   },
   "calendarShowOnPlan": "Show on plan",
   "@calendarShowOnPlan": {
@@ -13667,13 +13742,55 @@
   "@clientServicesNone": {
     "description": "booking for a client: the business offers no class and no appointment"
   },
+  "closedPageFunctionOff": "{function} is switched off.",
+  "@closedPageFunctionOff": {
+    "description": "the same notice while the name of the business is not known yet",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "closedPageFunctionOffAskOwner": "{function} is switched off. Ask the owner.",
+  "@closedPageFunctionOffAskOwner": {
+    "description": "the same notice while the name of the business is not known yet",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "closedPageFunctionOffIn": "{function} is switched off in {business}.",
+  "@closedPageFunctionOffIn": {
+    "description": "the notice on a person's start page after they asked for a page whose function the business switched off",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "closedPageFunctionOffInAskOwner": "{function} is switched off in {business}. Ask the owner.",
+  "@closedPageFunctionOffInAskOwner": {
+    "description": "the notice of a switched-off function for a person who may not switch it on",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "closedPageNotOpen": "This page isn't open to you.",
   "@closedPageNotOpen": {
     "description": "#4866 the notice on a person's start page after they asked for a page their role does not open"
   },
-  "closedPageSwitchedOff": "This function is switched off in this business.",
-  "@closedPageSwitchedOff": {
-    "description": "#4866 the notice on a person's start page after they asked for a page whose function the business switched off"
+  "closedPageSwitchOn": "Switch it on",
+  "@closedPageSwitchOn": {
+    "description": "the button of that notice for a person who may switch it on: it opens the Features page on that function"
   },
   "closureDayImportedFrom": "Imported from {source} ({year}, {region}), last confirmed {date}",
   "@closureDayImportedFrom": {
@@ -16841,9 +16958,14 @@
   "@datevProfileNone": {
     "description": "#4532 accounting export profiles: datevProfileNone"
   },
-  "datevProfileNotKept": "The numbers were used for this export but not kept.",
+  "datevProfileNotKept": "The numbers were used for this export but not kept. {why}",
   "@datevProfileNotKept": {
-    "description": "#4532 accounting export profiles: datevProfileNotKept"
+    "description": "After a DATEV export: the numbers the person asked to keep were not kept, and why.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
   },
   "datevVoucherLinks": "Include the invoice PDFs and link them from each row (Beleglink)",
   "@datevVoucherLinks": {
@@ -17067,6 +17189,10 @@
   "demoEntryFailed": "The demo could not be opened. Your workspace is unchanged.",
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
+  },
+  "demoEntryNoStorage": "The demo could not be opened: this browser does not let the page keep a note that the demo is open. Allow site data for this page, then try again. Your workspace is unchanged.",
+  "@demoEntryNoStorage": {
+    "description": "The demo did not start because the browser refuses the page its tab storage, without which a reload would show the live app behind the demo. Says what the person can change."
   },
   "demoEntryPreparing": "Opening the demo…",
   "@demoEntryPreparing": {
@@ -21861,6 +21987,18 @@
       }
     }
   },
+  "eventPurchaseTaxQualified": "{actor} stated the VAT of bill {reference}",
+  "@eventPurchaseTaxQualified": {
+    "description": "A line of the activity log: somebody stated the VAT of an approved supplier's bill afterwards. reference is the bill's own number.",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "eventQuotaRequested": "{actor} requests {halfDays, plural, one{1 extra half-day} other{{halfDays} extra half-days}} for {period}",
   "@eventQuotaRequested": {
     "description": "Feed line of a quota-extension request event",
@@ -22453,6 +22591,10 @@
   "eventTypePrivacyIncident": "Privacy incident",
   "@eventTypePrivacyIncident": {
     "description": "Shown as the text in event labels (events)."
+  },
+  "eventTypePurchaseTaxQualified": "VAT of a bill stated",
+  "@eventTypePurchaseTaxQualified": {
+    "description": "The name of a kind of entry in the activity log: somebody stated the VAT of an approved supplier's bill afterwards."
   },
   "eventTypeQuota": "Extra half-days",
   "@eventTypeQuota": {
@@ -23418,6 +23560,50 @@
         "type": "String"
       }
     }
+  },
+  "exportFixAgain": "Enter the details again",
+  "@exportFixAgain": {
+    "description": "Button of a refused accounting export: asks the questions of the export again."
+  },
+  "exportFixClosed": "{why} The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.",
+  "@exportFixClosed": {
+    "description": "Follows the reason of a refused accounting export when the page that would put it right does not open for the reader, so that no button is shown.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFixCustomers": "Open the billing customers",
+  "@exportFixCustomers": {
+    "description": "Button of a refused accounting export: opens the billing customers."
+  },
+  "exportFixNone": "{why} Nothing you enter in the app changes this. Report it at {url} or write to {email}.",
+  "@exportFixNone": {
+    "description": "Follows the reason of a refused accounting export that only the makers of the app can put right, so that no button is shown.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFixPaymentMethods": "Open the payment instructions",
+  "@exportFixPaymentMethods": {
+    "description": "Button of a refused accounting export: opens the payment instructions, where the bank account is entered."
+  },
+  "exportFixPurchases": "Open the purchases",
+  "@exportFixPurchases": {
+    "description": "Button of a refused accounting export: opens the purchases, where an exchange rate is recorded."
+  },
+  "exportFixSuppliers": "Open the suppliers",
+  "@exportFixSuppliers": {
+    "description": "Button of a refused accounting export: opens the list of suppliers."
   },
   "exportImportedVia": "{products} {count, plural, one{imports} other{import}} this file: choose “{format}” below.",
   "@exportImportedVia": {
@@ -26007,6 +26193,22 @@
   "@featuresTitle": {
     "description": "App-bar title of the owner feature-management screen and its settings tile"
   },
+  "featuresTogetherFind": "Find a function",
+  "@featuresTogetherFind": {
+    "description": "the search field in it"
+  },
+  "featuresTogetherIntro": "Tick the functions you want. What they need comes on with them.",
+  "@featuresTogetherIntro": {
+    "description": "under that title"
+  },
+  "featuresTogetherNone": "Every function this business can use is on.",
+  "@featuresTogetherNone": {
+    "description": "its text when no function is off"
+  },
+  "featuresTogetherTitle": "Switch on together",
+  "@featuresTogetherTitle": {
+    "description": "Features page: the button and the title of the task that switches several functions on with one press"
+  },
   "featuresViewProcesses": "Processes",
   "@featuresViewProcesses": {
     "description": "#1327 the process-first overview of the Features screen"
@@ -28047,6 +28249,26 @@
   "@guideActionSelectResource": {
     "description": "#1867 live guide host"
   },
+  "guideAdviceAdd": "Add advice",
+  "@guideAdviceAdd": {
+    "description": "The guides and their editor: guideAdviceAdd"
+  },
+  "guideAdviceDelete": "Delete the advice",
+  "@guideAdviceDelete": {
+    "description": "The guides and their editor: guideAdviceDelete"
+  },
+  "guideAdviceDeleted": "Advice deleted.",
+  "@guideAdviceDeleted": {
+    "description": "The guides and their editor: guideAdviceDeleted"
+  },
+  "guideAdviceEdit": "Edit the advice",
+  "@guideAdviceEdit": {
+    "description": "The guides and their editor: guideAdviceEdit"
+  },
+  "guideAdviceTitle": "If it is refused",
+  "@guideAdviceTitle": {
+    "description": "The guides and their editor: guideAdviceTitle"
+  },
   "guideBookingRefusedRecovery": "The booking was refused (the place is taken or a rule forbids it). Choose another place or period, then confirm again.",
   "@guideBookingRefusedRecovery": {
     "description": "#1867 live guide host"
@@ -28058,6 +28280,73 @@
   "guideBuiltinBookingIntro": "This guide shows how to book a place: choose the day and the period, pick a place, then confirm. Nothing is booked until you confirm.",
   "@guideBuiltinBookingIntro": {
     "description": "#1867 live guide host"
+  },
+  "guideDraftContinue": "Go on editing",
+  "@guideDraftContinue": {
+    "description": "The guides and their editor: guideDraftContinue"
+  },
+  "guideDraftOpen": "Not kept yet: {name}",
+  "@guideDraftOpen": {
+    "description": "The guides and their editor: guideDraftOpen",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guideEditAddNote": "Add a note below",
+  "@guideEditAddNote": {
+    "description": "The guides and their editor: guideEditAddNote"
+  },
+  "guideEditDelete": "Delete the step",
+  "@guideEditDelete": {
+    "description": "The guides and their editor: guideEditDelete"
+  },
+  "guideEditDeleted": "Step deleted.",
+  "@guideEditDeleted": {
+    "description": "The guides and their editor: guideEditDeleted"
+  },
+  "guideEditFull": "A guide takes {max, plural, one{{max} step} other{{max} steps}} at most. Delete one first.",
+  "@guideEditFull": {
+    "description": "The guides and their editor: guideEditFull",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "guideEditJoin": "Join with the next step",
+  "@guideEditJoin": {
+    "description": "The guides and their editor: guideEditJoin"
+  },
+  "guideEditJoined": "Steps joined.",
+  "@guideEditJoined": {
+    "description": "The guides and their editor: guideEditJoined"
+  },
+  "guideEditMoveDown": "Move down",
+  "@guideEditMoveDown": {
+    "description": "The guides and their editor: guideEditMoveDown"
+  },
+  "guideEditMoveUp": "Move up",
+  "@guideEditMoveUp": {
+    "description": "The guides and their editor: guideEditMoveUp"
+  },
+  "guideEditMoved": "Step moved.",
+  "@guideEditMoved": {
+    "description": "The guides and their editor: guideEditMoved"
+  },
+  "guideEditNoteAdded": "Note added.",
+  "@guideEditNoteAdded": {
+    "description": "The guides and their editor: guideEditNoteAdded"
+  },
+  "guideEditTooLong": "Together the words are longer than {max, plural, one{{max} character} other{{max} characters}}. Shorten one of the steps first.",
+  "@guideEditTooLong": {
+    "description": "The guides and their editor: guideEditTooLong",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "guideHostBack": "Back",
   "@guideHostBack": {
@@ -28304,6 +28593,10 @@
   "@guideHostTitle": {
     "description": "#1867 live guide host"
   },
+  "guideHostTwice": "This is on the page more than once. Choose the one you mean.",
+  "@guideHostTwice": {
+    "description": "The guides and their editor: guideHostTwice"
+  },
   "guideHostUncertain": "The answer did not arrive. Check whether it happened before trying again.",
   "@guideHostUncertain": {
     "description": "#1867 live guide host"
@@ -28311,6 +28604,10 @@
   "guideHostWaiting": "Waiting for the result…",
   "@guideHostWaiting": {
     "description": "#1867 live guide host"
+  },
+  "guidePageUnnamed": "another page",
+  "@guidePageUnnamed": {
+    "description": "Said of a page whose own title is not known to a guide, as in: Open: another page"
   },
   "guideRecordKind": "{kind, select, bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
   "@guideRecordKind": {
@@ -28320,6 +28617,37 @@
         "type": "String"
       }
     }
+  },
+  "guideSecondBody": "“{running}” is not finished. Which guide goes on?",
+  "@guideSecondBody": {
+    "description": "The guides and their editor: guideSecondBody",
+    "placeholders": {
+      "running": {
+        "type": "String"
+      }
+    }
+  },
+  "guideSecondKeep": "Go on with “{name}”",
+  "@guideSecondKeep": {
+    "description": "The guides and their editor: guideSecondKeep",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guideSecondStart": "Start “{name}”",
+  "@guideSecondStart": {
+    "description": "The guides and their editor: guideSecondStart",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guideSecondTitle": "Another guide is running",
+  "@guideSecondTitle": {
+    "description": "The guides and their editor: guideSecondTitle"
   },
   "guideStart": "Start the guide",
   "@guideStart": {
@@ -39823,6 +40151,10 @@
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
   },
+  "meCalendarAllDay": "All day",
+  "@meCalendarAllDay": {
+    "description": "in place of the hour of an item that takes the day"
+  },
   "meCalendarBusinessFilter": "Business",
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
@@ -39967,6 +40299,10 @@
   "meCalendarKindMeeting": "Meeting",
   "@meCalendarKindMeeting": {
     "description": "#4735 M3 a date of the calendar: a meeting"
+  },
+  "meCalendarKindOrganising": "Class you organise",
+  "@meCalendarKindOrganising": {
+    "description": "an item's kind: a class the person organises and does not teach"
   },
   "meCalendarKindReminder": "Reminder received",
   "@meCalendarKindReminder": {
@@ -48966,9 +49302,9 @@
   "@preferencesWorkspaceOnly": {
     "description": "Shown as the title in preference scope controls (profile)."
   },
-  "priceGrossHint": "Gross price — what the member pays; VAT is part of it.",
+  "priceGrossHint": "Price, VAT included",
   "@priceGrossHint": {
-    "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
+    "description": "Helper under a price field of a business that charges VAT: the price typed there includes it. A business without VAT shows no helper."
   },
   "priceUnitDays": "{count, plural, one{{count} day} other{{count} days}}",
   "@priceUnitDays": {
@@ -61343,6 +61679,10 @@
   "@sessionPlannerBookedNotNotified": {
     "description": "#3636 the planner: after Publish, with the session notices off, the people moved or called off were not told"
   },
+  "sessionPlannerBookedNotNotifiedClients": "Clients are not notified: notices are off.",
+  "@sessionPlannerBookedNotNotifiedClients": {
+    "description": "The same warning in a business whose people are clients (a practice, a salon): kind_words.dart"
+  },
   "sessionPlannerBookedQuestion": "Somebody booked this class. What becomes of them?",
   "@sessionPlannerBookedQuestion": {
     "description": "#3636 the planner: the question a change to a booked class asks"
@@ -63537,7 +63877,7 @@
   "@settingHintBusinessMoreKinds": {
     "description": "Settings editor: the hint under the further kinds setting (#3549)."
   },
-  "settingHintBusinessShopType": "Grocery, bakery, butcher, florist or corner shop. It changes the words and examples the app shows, never what it does.",
+  "settingHintBusinessShopType": "Grocery, bakery, butcher, florist, corner shop, wholesale or another shop. It changes the words and examples the app shows, never what it does.",
   "@settingHintBusinessShopType": {
     "description": "#4365 G16 the shop business kind"
   },
@@ -68025,6 +68365,14 @@
   "@shopTypeGrocery": {
     "description": "#4365 G16 the shop business kind"
   },
+  "shopTypeOther": "Another shop",
+  "@shopTypeOther": {
+    "description": "a type of shop: none of the named ones; what a new shop starts with"
+  },
+  "shopTypeWholesale": "Wholesale",
+  "@shopTypeWholesale": {
+    "description": "a type of shop: sells to other businesses"
+  },
   "shortcutClose": "Close",
   "@shortcutClose": {
     "description": "#3610 a line of the keys overlay: what the key does"
@@ -68258,7 +68606,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}",
+  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}",
   "@soleDecisionWhat": {
     "description": "What was decided alone",
     "placeholders": {
@@ -76021,6 +76369,10 @@
   "@taskWizardGuideName": {
     "description": "Task wizard: taskWizardGuideName"
   },
+  "taskWizardGuideNotDeleted": "The guide could not be deleted.",
+  "@taskWizardGuideNotDeleted": {
+    "description": "The guides and their editor: taskWizardGuideNotDeleted"
+  },
   "taskWizardGuideNotSaved": "The guide could not be kept.",
   "@taskWizardGuideNotSaved": {
     "description": "Task wizard: taskWizardGuideNotSaved"
@@ -76064,6 +76416,18 @@
   "taskWizardUnavailable": "The task recorder is turned off in this workspace: guides can be read and edited here, but not followed.",
   "@taskWizardUnavailable": {
     "description": "Task wizard: taskWizardUnavailable"
+  },
+  "taskWizardUnreadableGuide": "A guide that cannot be read",
+  "@taskWizardUnreadableGuide": {
+    "description": "The guides and their editor: taskWizardUnreadableGuide"
+  },
+  "taskWizardUnreadableGuideBody": "A newer version of the app may still be able to read it. Once deleted, it cannot be brought back.",
+  "@taskWizardUnreadableGuideBody": {
+    "description": "The guides and their editor: taskWizardUnreadableGuideBody"
+  },
+  "taskWizardUnreadableGuideHint": "It may come from a newer version of the app. It stays until you delete it.",
+  "@taskWizardUnreadableGuideHint": {
+    "description": "The guides and their editor: taskWizardUnreadableGuideHint"
   },
   "taskWorkbenchAccepted": "Accepted: .json and .deskilo-task.zip, up to {megabytes} MB.",
   "@taskWorkbenchAccepted": {

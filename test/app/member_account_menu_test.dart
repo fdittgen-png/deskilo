@@ -128,7 +128,8 @@ void main() {
       await _pump(
         tester,
         _repo(flag: true, rolePermissions: const {
-          'member': ['workspaceSettings'],
+          // The booking opens the plan for them, where the bar with the gear is.
+          'member': ['workspaceSettings', 'makeReservations'],
         }),
       );
 

@@ -25,27 +25,58 @@ void walkElements(Object? Function(Element e) visit, {Element? from, bool Functi
   }
 }
 
-/// #1867 — the mounted control the recorder would name [target] (its key or its pattern), on the route on top;
-/// null when it is not on screen, or not once. The live guide points at it; it never guesses another one.
-Element? controlNamed(String target) {
-  Element? found;
-  var matches = 0;
+/// The mounted controls the recorder would name [target] (its key or its pattern), on the route on top. One that is
+/// there once counts wherever it is scrolled to. Of several only those a person can see count: one is the control
+/// that is meant, more than one is for the person to choose from.
+List<Element> controlsNamed(String target) {
+  final found = <Element>[];
   var seen = 0;
   walkElements(
     (e) {
       final key = e.widget.key;
       if (key is ValueKey<String> && (key.value == target || nameOfUiKey(key.value) == target)) {
         final route = ModalRoute.of(e);
-        if (route == null || route.isCurrent) {
-          found = e;
-          matches++;
-        }
+        // A name inside a control of the same name is that one control.
+        if ((route == null || route.isCurrent) && !found.any((outer) => _holds(outer, e))) found.add(e);
       }
       return ++seen < 40000;
     },
     skip: (w) => (w is TickerMode && !w.enabled) || (w is Offstage && w.offstage),
   );
-  return matches == 1 ? found : null;
+  return found.length < 2 ? found : found.where(_canBeSeen).toList();
+}
+
+/// The one control [target] means; null when it is not on screen or cannot be told from another. The live guide
+/// points at it; it never guesses.
+Element? controlNamed(String target) => switch (controlsNamed(target)) {
+  [final only] => only,
+  _ => null,
+};
+
+/// Whether [inner] stands inside [outer].
+bool _holds(Element outer, Element inner) {
+  var inside = false;
+  inner.visitAncestorElements((e) {
+    inside = identical(e, outer);
+    return !inside;
+  });
+  return inside;
+}
+
+/// Whether [e] takes room on the screen, and nothing around it hides it.
+bool _canBeSeen(Element e) {
+  final box = e.renderObject;
+  if (box is! RenderBox || !box.attached || !box.hasSize || box.size.isEmpty) return false;
+  final view = View.of(e);
+  final screen = Offset.zero & (view.physicalSize / view.devicePixelRatio);
+  if (!(box.localToGlobal(Offset.zero) & box.size).overlaps(screen)) return false;
+  var shown = true;
+  e.visitAncestorElements((parent) {
+    final w = parent.widget;
+    if ((w is Visibility && !w.visible) || (w is Opacity && w.opacity == 0)) shown = false;
+    return shown;
+  });
+  return shown;
 }
 
 /// The innermost gesture detector under the pointer that handles taps: the hit render objects are matched to

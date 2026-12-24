@@ -44,6 +44,8 @@ mixin CalendarItemOpening<T extends ConsumerStatefulWidget> on ConsumerState<T> 
         }
         // Alerts live in the calendar now: show them there.
         showAlerts();
+      case SessionLink(:final id, roster: true): // whoever leads the class opens who comes
+        unawaited(context.push(Routes.sessionRosterOf(id)));
       case SessionLink(:final id, :final staff): // #3636 the timetable for who runs the class, else the classes
         unawaited(
           context.push(

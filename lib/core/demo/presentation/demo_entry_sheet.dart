@@ -16,10 +16,14 @@ import '../../../features/auth/providers/auth_providers.dart';
 import '../../../features/kiosk/providers/kiosk_mode.dart';
 import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../../features/workspace/providers/workspace_providers.dart';
+import '../../failure/problem_report.dart';
 import '../../l10n/context_l10n.dart';
 import '../../theme/app_spacing.dart';
+import '../../trace/guarded.dart';
+import '../../trace/refusal_action.dart';
 import '../../trace/trace_logger.dart';
 import '../../ui/app_sheet.dart';
+import '../../ui/app_snack.dart';
 import '../../ui/loading_view.dart';
 import '../demo_entry.dart';
 import '../demo_link.dart';
@@ -160,23 +164,16 @@ abstract final class _Failure {
     final l10n = context.l10n;
     final reload = demoNeedsReload(ref, error);
     final page = ref.read(demoPageProvider);
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(
-        content: Text(reload ? l10n.demoNewVersion : l10n.demoEntryFailed),
-        action: reload
-            ? SnackBarAction(
-                key: const ValueKey('demo-entry-reload'),
-                label: l10n.demoReloadPage,
-                onPressed: page.reload,
-              )
-            : SnackBarAction(
-                key: const ValueKey('demo-entry-retry'),
-                label: l10n.commonRetry,
-                onPressed: () {
-                  if (context.mounted) unawaited(retry());
-                },
-              ),
-      ),
+    AppSnack.error(
+      context,
+      reload
+          ? l10n.demoNewVersion
+          : guardedFailureText(l10n, error, otherwise: causeUnknown(l10n, l10n.demoEntryFailed)),
+      wayOut: reload
+          ? RefusalAction.run(l10n.demoReloadPage, page.reload)
+          : RefusalAction.run(l10n.commonRetry, () {
+              if (context.mounted) unawaited(retry());
+            }),
     );
   }
 
@@ -187,8 +184,7 @@ abstract final class _Failure {
     final marker = ref.read(demoReloadMarkerProvider);
     if (marker == null || marker.arm()) return true;
     if (context.mounted) {
-      ScaffoldMessenger.maybeOf(context)
-          ?.showSnackBar(SnackBar(content: Text(context.l10n.demoEntryFailed)));
+      AppSnack.error(context, context.l10n.demoEntryNoStorage);
     }
     return false;
   }

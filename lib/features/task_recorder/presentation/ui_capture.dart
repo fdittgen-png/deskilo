@@ -132,6 +132,10 @@ class UiCapture implements GuardedCommandWatcher {
   /// #1867 — the one mounted control the recorder would name [target], on the route on top; null otherwise.
   static Element? findControl(String target) => controlNamed(target);
 
+  /// Whether a person sees more than one control named [target], so that only
+  /// they can say which one is meant.
+  static bool seesSeveral(String target) => controlsNamed(target).length > 1;
+
   // ── taps ────────────────────────────────────────────────────────────
 
   void onPointerDown(PointerDownEvent e) => _downs[e.pointer] = (

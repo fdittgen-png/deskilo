@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/loading_view.dart';
 import 'illustration_renderer.dart';
 import 'storyboard.dart';
@@ -115,9 +116,7 @@ class _StoryboardPreviewState extends State<StoryboardPreview> {
               widget.onChanged(edit(sb));
             } on StoryboardEditException catch (e, st) {
               TraceLogger.instance.log(TraceLevel.debug, 'task_recorder', 'storyboard_preview: StoryboardEditException handled', error: e, stackTrace: st);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(l.taskExportStoryboardOrderRefused)),
-              );
+              AppSnack.error(context, l.taskExportStoryboardOrderRefused);
             }
           },
         );

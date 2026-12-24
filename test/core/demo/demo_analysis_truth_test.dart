@@ -280,6 +280,24 @@ void main() {
     }
   });
 
+  test('the first figures hold what the stock sold, and a second persona reads the same ones', () async {
+    final visit = DemoFixture.build();
+    final now = visit.seededAt;
+    final month = yearMonth(now.year, now.month);
+    Future<int?> invoiced() async {
+      final (container, _) = await _open(visit, 'ws-1');
+      final read = await container.read(financeKpiRepositoryProvider).summary('ws-1', fromMonth: month, toMonth: month);
+      return read.invoicedMinor;
+    }
+
+    final before = visit.money.invoices.length;
+    final first = await invoiced();
+    expect(visit.money.invoices.length, greaterThan(before), reason: 'nobody read the stock, yet its sales are in');
+    final after = visit.money.invoices.length;
+    expect(await invoiced(), first);
+    expect(visit.money.invoices, hasLength(after), reason: 'a second seed writes nothing twice');
+  });
+
   group('every analysis of the catalogue has a Demo answer', () {
     for (final (name, id) in _spaces) {
       test('in $name', () async {

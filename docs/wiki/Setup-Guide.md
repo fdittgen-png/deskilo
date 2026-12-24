@@ -80,13 +80,14 @@ You want the app to match your business before you set anything up. The first st
 
 1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), or take the first step of the setup guide.
 2. Tap **What kind of business is it?** and choose a kind. If the business is several things, tick further kinds under **It is also… (optional)**.
-3. Read what it **Switches on** and **Switches off**, then tap **Save**. **Show all** lists every feature.
+3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Then tap **Use this**.
 
 **Good to know**
 
-- Nothing changes until **Save**. Choosing a kind later proposes again and never switches anything silently.
+- Nothing changes until **Use this**; then the kind, the type of shop and the functions are saved together. Choosing a kind later proposes again and never switches anything silently.
 - **Coworking space** proposes its places and what its first day needs. What a business already has is not proposed again.
-- A feature not yet reviewed as stable is switched on only if you tick it; otherwise switch it on later in **Features**.
+- Most functions are in **Beta**. The app says so once above the list and asks nothing more; only an **Alpha** function has a box of its own that you tick yourself.
+- What your country does not have yet is named before you agree: a till that is missing, or invoices that wait for the national channel. What you keep is named under **Stays on**.
 - Every kind gets what its first day needs: services with categories and prices, **Billing customers**, monthly invoices and **Standalone invoices**, **Credit notes for invoices**, **VAT management**, **Purchases** and **Supplies from expenses**. A **Studio**, a **Practice**, a **Salon** and a **Service business** also get online payment, messages and a public page.
 - A **Studio**, a **Practice** and a **Salon** also propose **Classes and appointments**, **Session passes**, **Appointments** and **Session notices**; a studio **Classes on request** and **Room reservations** too. A studio offers its services as classes first, a practice or a salon as appointments ([Offered as a session](User-Guide#offered-as-a-session)).
 - With **Classes and appointments** on, members book the classes of the timetable ([Classes](User-Guide#classes)), whole courses, each with its title, its number of sessions and its price ([A course on the timetable](User-Guide#a-course-on-the-timetable)), and, with **Appointments** on, a free time ([Appointments](User-Guide#book-an-appointment)); you can also book for a client ([Book for a client](User-Guide#book-for-a-client)). With **Session passes** on, you sell passes, trials and single sessions with their invoice ([Passes and memberships](User-Guide#passes-and-memberships)).
@@ -135,7 +136,7 @@ You want to see a whole setup for a business without places, from the kind to th
 
 **Steps**
 
-1. **What kind of business is it?** Choose **Practice**. The proposal switches places off and keeps invoicing, online payment, messages and the public page on. Tap **Save**.
+1. **What kind of business is it?** Choose **Practice**. The proposal switches places off and keeps invoicing, online payment, messages and the public page on. Tap **Use this**.
 2. **Name, country and time zone.** Name it *Lindner Beratung*, country Germany, currency EUR, time zone Europe/Berlin (see [Country, currency, time zone and language](#country-currency-time-zone-and-language)).
 3. **Opening hours** and **What members may do.** The practice's clients are its members: set the days it is open and what a client may see of their own account. There is no **Places on the plan** step.
 4. **Services.** List what the practice sells, each with a name, a price and the VAT rate (see [A service](User-Guide#a-service)). There is no **Prices and plans** step: a service has its own price.
@@ -192,7 +193,7 @@ You want a picture of the whole before you choose anything. DesKilo groups its f
 
 - A new space starts with a sensible set of features on; you do not have to decide on them one by one. Switching a feature off stops new business only and deletes nothing.
 - A feature that needs another one switches it on with it, and the screen names what came on. See [A feature switch](User-Guide#a-feature-switch).
-- Features marked alpha or beta ask for your consent when you switch them on.
+- Features marked alpha ask for your consent when you switch them on. Beta features carry a small mark and ask nothing.
 
 **See also:** [Switch features on and off](User-Guide#switch-whole-processes-on-or-off)
 
@@ -674,15 +675,15 @@ At the time of writing most features read **Unreviewed**, eighteen read **Beta**
 
 *What the app asks*
 
-1. Flip the switch of an **Alpha** or **Beta** feature.
+1. Flip the switch of an **Alpha** feature.
 2. The app asks **Switch on an experimental feature?** and says: "Not yet reviewed as stable: … It may change and has known limits. Switch on only if this space accepts that."
 3. It names the stage of each feature and the features that would come on with it because they are needed.
 4. Tap **Switch on** to accept, or **Cancel**: nothing is written.
 
 **Good to know**
 
-- **Unreviewed** features do not ask. Only **Alpha** and **Beta** ask.
-- The question is asked on a single switch. A whole-process **Switch on** shows what it will switch on, but does not ask this question: switch **Beta** features one by one.
+- Only **Alpha** features ask. **Beta** features carry a small mark beside their name and come on at once.
+- To switch several features on in one go, tap **Switch on together** on the page Features, tick them and tap **Switch on**. What they need comes on with them. If somebody changed the features meanwhile, nothing is switched and the app says so.
 - Beta features at the time of writing include **Invoices**, **Online payments**, **VAT management**, **Carnets**, **Shared expenses**, **Usage records**, **Booking policies**, **Series booking**, **Booking gate**, **Booking deletion requests**, **Finances in four faces**, **Supplies from expenses**, **Validators by role or person**, **Chained validations**, **Auto check-in/out at day end**, **Data export (Excel)**, **E-invoice delivery to customers** and **Demo workspace**. Read each feature's limits with **More** before you rely on it for money.
 - Several of these are Core and already on in a new space. They start on without the question; it appears only when you switch one back on.
 - **Maturity** narrows the list to one stage, which is a quick way to see everything experimental that your space already uses.

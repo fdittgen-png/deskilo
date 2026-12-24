@@ -32,7 +32,7 @@ Future<AccountingFormat?> showAccountingExportSheet(
   required List<AccountingFormat> formats,
   List<String> notices = const [],
   Map<String, FormatRefusal> refusals = const {},
-  ValueChanged<BookStep>? onFix,
+  ValueChanged<ExportFix>? onFix,
 }) async {
   if (formats.isEmpty) return null;
   final l10n = context.l10n;
@@ -94,7 +94,7 @@ Future<AccountingFormat?> showAccountingExportSheet(
 }
 
 /// One format: its name, what the file claims, and, where it cannot be made,
-/// why, with a button to the step that puts it right.
+/// why, with a button to the page that puts it right.
 class AccountingFormatTile extends StatelessWidget {
   const AccountingFormatTile({
     super.key,
@@ -110,18 +110,18 @@ class AccountingFormatTile extends StatelessWidget {
   final VoidCallback onChosen;
   final FormatRefusal? refusal;
 
-  /// Opens the step that fixes [refusal].
-  final ValueChanged<BookStep>? onFix;
+  /// Opens the page that fixes [refusal].
+  final ValueChanged<ExportFix>? onFix;
 
-  /// Why the file cannot be made, and the way to the step that fixes it.
+  /// Why the file cannot be made, and the way to the page that fixes it.
   List<Widget> _refused(AppLocalizations l10n, Color error) => [
-    if (refusal case (:final why, :final step)) ...[
+    if (refusal case (:final why, :final fix)) ...[
       Text(why, key: ValueKey('accounting-export-why-${format.id}'), style: TextStyle(color: error)),
-      if (step != null && onFix != null)
+      if (fix != null && onFix != null)
         TextButton(
           key: ValueKey('accounting-export-fix-${format.id}'),
-          onPressed: () => onFix!(step),
-          child: Text(step == BookStep.keeper ? l10n.booksFixKeeper : l10n.booksFixAccounts),
+          onPressed: () => onFix!(fix),
+          child: Text(fix.label(l10n)),
         ),
     ],
   ];

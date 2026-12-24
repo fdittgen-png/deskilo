@@ -44,6 +44,7 @@ Future<GoRouter> pumpApp(
         profile: profile,
         workspace: workspace,
         entryIntent: store,
+        opensOnPlan: false,
       ),
       child: const DeskiloApp(),
     ),
@@ -176,7 +177,7 @@ void main() {
         auth: FakeAuthRepository.signedIn(),
         store: store,
       );
-      expect(location(router), '/reserve');
+      expect(location(router), '/calendar', reason: 'their own start page');
       expect(store.value, isNull, reason: 'the draft is cleared, not kept');
       expect(container.read(entryIntentsProvider), isNull);
     });

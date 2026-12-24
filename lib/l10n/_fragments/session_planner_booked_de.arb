@@ -10,5 +10,6 @@
   "sessionPlannerBookedCalledOffBody": "Für die Gebuchten abgesagt, jede Person mit dem erstattet, was ihr Platz gekostet hat:",
   "refusalSessionBookedMoveRemoved": "Ein aus dem Stundenplan genommener Kurs kann nicht mit den Gebuchten verlegt werden: Lassen Sie ihn bestehen oder sagen Sie ihn für sie ab.",
   "refusalSessionBookedUnknown": "Ein gebuchter Kurs wird beibehalten, verlegt oder abgesagt: Wählen Sie eine der drei Antworten.",
-  "sessionPlannerBookedNotNotified": "Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet."
+  "sessionPlannerBookedNotNotified": "Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet.",
+  "sessionPlannerBookedNotNotifiedClients": "Die Kundschaft wird nicht benachrichtigt: Die Hinweise sind ausgeschaltet."
 }

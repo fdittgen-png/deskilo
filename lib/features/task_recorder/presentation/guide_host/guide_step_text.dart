@@ -17,6 +17,7 @@ import '../../domain/recording_reference.dart';
 import '../../domain/safe_payload.dart' show RecordedMeTab;
 import '../recorder_labels.dart';
 import '../ui_label_words.dart';
+import 'guide_page_titles.dart';
 
 export '../../guide/guide_destination.dart' show guideStepRoute;
 
@@ -136,30 +137,8 @@ String guideDestinationLabel(AppLocalizations l10n, String route) {
     };
     return '${l10n.meTabMe} · $tab';
   }
-  final key = const {
-    '/reserve': 'shellReserveButton',
-    '/calendar': 'tabCalendar',
-    '/members': 'membersTitle',
-    '/directory': 'directoryTitle',
-    '/discover': 'meTabDiscover',
-    '/messages': 'messagesTitle',
-    '/money': 'tabMoney',
-    '/features': 'featuresTitle',
-    '/roles': 'rolesTitle',
-    '/validation': 'validationTitle',
-    '/settings': 'settingsTitle',
-    '/workspace-settings': 'workspaceSettingsTitle',
-  }[uri.path];
-  final label = key == null ? null : uiLabel(l10n, key);
-  if (label != null) return label;
-  return uri.path
-      .split('/')
-      .where((part) => part.isNotEmpty)
-      .map((part) {
-        final words = part.replaceAll('-', ' ');
-        return '${words[0].toUpperCase()}${words.substring(1)}';
-      })
-      .join(' › ');
+  final title = guidePageTitles[uri.path];
+  return (title == null ? null : uiLabel(l10n, title)) ?? l10n.guidePageUnnamed;
 }
 
 /// Asks the reader to open the record that a step on [page] means: a guide
