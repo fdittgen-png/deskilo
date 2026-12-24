@@ -204,9 +204,8 @@ class PurchaseDetailView extends ConsumerWidget {
         PurchaseNotice(notice),
         if (isBill) PurchaseBillStateLine(workspaceId: workspaceId, detail: detail),
         PurchaseStatusChips(workspaceId: workspaceId, detail: detail),
-        if (s.state == PurchaseState.draft &&
-            s.kind != PurchaseKind.memberReceipt)
-          Text(l10n.purchasesDraftNote),
+        // a credit note is applied to its bill, never sent for approval: its own section says who can
+        if (isBill && s.state == PurchaseState.draft) Text(l10n.purchasesDraftNote),
         if (s.legacy) Text(l10n.purchasesLegacyTag),
         if (approval case final scoped?) ...[
           const PurchaseApprovalEvidenceNote(), // #5002

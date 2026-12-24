@@ -10796,6 +10796,53 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jemand hat dies geändert, seit Sie es geöffnet haben. Öffnen Sie es neu, um die Änderung zu sehen.';
 
   @override
+  String get clientRecordExportKept =>
+      'Der Grund wird mit dem Export aufbewahrt, und der Kunde kann ihn im Export seiner eigenen Daten lesen.';
+
+  @override
+  String get clientRecordExportNotDelivered =>
+      'Die Datei wurde weder gespeichert noch übergeben. Exportieren Sie erneut, um sie zu erhalten: Es bleibt ein einziger Export.';
+
+  @override
+  String get clientRecordExportNotReached =>
+      'Es wurde keine Datei erstellt: Die Antwort kam nicht an. Exportieren Sie erneut: Es bleibt ein einziger Export.';
+
+  @override
+  String get clientRecordExportOpen => 'Akte für den Kunden exportieren';
+
+  @override
+  String get clientRecordExportReason => 'Grund';
+
+  @override
+  String get clientRecordExportReasonRequired =>
+      'Geben Sie den Grund an, in höchstens 500 Zeichen.';
+
+  @override
+  String get clientRecordGroundAdministrator => 'als Aktenverwaltung';
+
+  @override
+  String get clientRecordGroundAppointmentUpcoming =>
+      'ein bevorstehender Termin';
+
+  @override
+  String get clientRecordGroundAppointmentWindow => 'ein vergangener Termin';
+
+  @override
+  String get clientRecordGroundAssignment => 'dem Kunden zugewiesen';
+
+  @override
+  String get clientRecordGroundAuthor => 'als Verfasser';
+
+  @override
+  String get clientRecordGroundConsentStaff => 'erfasst Einwilligungen';
+
+  @override
+  String get clientRecordGroundSubject => 'der Kunde selbst';
+
+  @override
+  String get clientRecordGroundUnknown => 'ein anderer Grund';
+
+  @override
   String get clientRecordNotReached =>
       'Nicht gespeichert: die Antwort kam nicht an. Speichern Sie erneut: nichts wird doppelt festgehalten.';
 
@@ -10824,6 +10871,58 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get clientRecordPurposeRequired =>
       'Nennen Sie den Zweck, in höchstens 200 Zeichen.';
+
+  @override
+  String get clientRecordReadKindConsents => 'Hat die Einwilligungen geöffnet';
+
+  @override
+  String get clientRecordReadKindExport =>
+      'Hat die Akte für den Kunden exportiert';
+
+  @override
+  String get clientRecordReadKindRecord => 'Hat eine Akte geöffnet';
+
+  @override
+  String get clientRecordReadKindRecords => 'Hat die Liste der Akten geöffnet';
+
+  @override
+  String get clientRecordReadKindUnknown => 'Ein anderer Zugriff';
+
+  @override
+  String clientRecordReadRevisions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Notizfassungen',
+      one: '1 Notizfassung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clientRecordReaderErased =>
+      'Eine Person, deren Konto gelöscht wurde';
+
+  @override
+  String get clientRecordReadsClientUnnamed => 'Ein Kunde';
+
+  @override
+  String get clientRecordReadsHint =>
+      'Personen, Zeiten und Gründe; nie, was in einer Akte steht.';
+
+  @override
+  String get clientRecordReadsMore => 'Frühere Zugriffe anzeigen';
+
+  @override
+  String get clientRecordReadsNone => 'Bisher hat niemand etwas gelesen.';
+
+  @override
+  String clientRecordReadsOfReader(String name) {
+    return 'Was $name gelesen hat';
+  }
+
+  @override
+  String get clientRecordReadsOpen => 'Wer die Akte dieses Kunden gelesen hat';
 
   @override
   String get clientRecordReviewNeeded =>
