@@ -62,6 +62,7 @@ void main() {
     ('versioned_build_test.mjs', 7),
     ('build_layout_test.mjs', 4),
     ('earlier_builds_test.mjs', 10),
+    ('demo_smoke_test.mjs', 13),
   ]) {
     test('the web builds side by side: $script', () {
       final node = Process.runSync('node', ['--version']);

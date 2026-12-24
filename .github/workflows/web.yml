@@ -229,6 +229,19 @@ jobs:
           node tool/web/first_load_trace.mjs --json "$RUNNER_TEMP/web_trace.json"
           node tool/web/size_budget_check.mjs --trace "$RUNNER_TEMP/web_trace.json"
 
+      - name: Try the Demo in this build
+        # Every business with each of its people, and a tab that stays open
+        # over a publication. Not on a pull request: that build is published
+        # by nobody. An older commit, published again, has no such script.
+        if: env.WEB_REQUIRED == 'true' && github.event_name != 'pull_request' && hashFiles('tool/web/demo_smoke.mjs') != ''
+        timeout-minutes: 12
+        run: |
+          if [ -z "${BROWSER_EXECUTABLE:-}" ]; then
+            browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
+            if [ -n "$browser" ]; then export BROWSER_EXECUTABLE="$browser"; fi
+          fi
+          node tool/web/demo_smoke.mjs
+
       - uses: actions/upload-artifact@v7
         if: env.WEB_REQUIRED == 'true'
         with:

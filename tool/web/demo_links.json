@@ -1,0 +1,28 @@
+{
+  "links": [
+    {"space":"pezenas","business":"Atelier du Marché","persona":"owner","to":"/workspace-overview"},
+    {"space":"pezenas","business":"Atelier du Marché","persona":"admin","to":"/calendar"},
+    {"space":"pezenas","business":"Atelier du Marché","persona":"member","to":"/reserve"},
+    {"space":"leipzig","business":"Kontorhaus Plagwitz","persona":"owner","to":"/reserve"},
+    {"space":"leipzig","business":"Kontorhaus Plagwitz","persona":"member","to":"/calendar"},
+    {"space":"london","business":"Camden Yard Cowork","persona":"owner","to":"/calendar"},
+    {"space":"london","business":"Camden Yard Cowork","persona":"admin","to":"/reserve"},
+    {"space":"london","business":"Camden Yard Cowork","persona":"member","to":"/money"},
+    {"space":"new-york","business":"Hudson Cooperative Workspaces","persona":"owner","to":"/workspace-overview"},
+    {"space":"new-york","business":"Hudson Cooperative Workspaces","persona":"admin","to":"/money"},
+    {"space":"new-york","business":"Hudson Cooperative Workspaces","persona":"member","to":"/reserve"},
+    {"space":"zurich","business":"Limmat Cowork Zurich","persona":"owner","to":"/money"},
+    {"space":"zurich","business":"Limmat Cowork Zurich","persona":"admin","to":"/workspace-overview"},
+    {"space":"zurich","business":"Limmat Cowork Zurich","persona":"member","to":"/calendar"},
+    {"space":"milan","business":"Navigli Coworking Milano","persona":"owner","to":"/calendar"},
+    {"space":"milan","business":"Navigli Coworking Milano","persona":"admin","to":"/reserve"},
+    {"space":"milan","business":"Navigli Coworking Milano","persona":"member","to":"/money"},
+    {"space":"practice","business":"Lindner Beratung","persona":"owner","to":"/money"},
+    {"space":"practice","business":"Lindner Beratung","persona":"member","to":"/calendar"},
+    {"space":"freelancer","business":"Kessler Conseil","persona":"member","to":"/money"},
+    {"space":"shop","business":"Épicerie du Marché","persona":"member","to":"/workspace-overview"},
+    {"space":"studio","business":"Studio Brighton","persona":"owner","to":"/calendar"},
+    {"space":"pilates","business":"Emil Brandt Pilates","persona":"member","to":"/calendar"}
+  ],
+  "old_tab": {"space":"pezenas","business":"Atelier du Marché","persona":"owner","to":"/members"}
+}

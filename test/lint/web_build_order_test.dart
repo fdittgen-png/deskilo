@@ -28,6 +28,7 @@ void main() {
       'node tool/web/task_offline_probe.mjs',
       'node tool/web/first_load_trace.mjs',
       'node tool/web/size_budget_check.mjs',
+      'node tool/web/demo_smoke.mjs',
       r'deskilo-web-${{ steps.source.outputs.sha }}',
       'node tool/web/earlier_builds.mjs plan',
       'node tool/web/earlier_builds.mjs publish',
@@ -56,7 +57,7 @@ void main() {
   });
 
   test('a commit from before the folders can still be built and published', () {
-    for (final script in const ['versioned_build.mjs', 'earlier_builds.mjs']) {
+    for (final script in const ['versioned_build.mjs', 'demo_smoke.mjs', 'earlier_builds.mjs']) {
       final step = _steps().singleWhere((s) => s.contains('node tool/web/$script'));
       expect(step, contains("hashFiles('tool/web/$script') != ''"));
     }
