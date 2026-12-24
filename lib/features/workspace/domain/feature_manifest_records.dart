@@ -29,6 +29,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     surface: FeatureSurface.members,
     tier: FeatureTier.platform,
     defaultOn: false,
-    since: 1353,
+    since: 1356,
   ),
 };
