@@ -475,5 +475,6 @@
   "stockEditUnitsNotSaved": "L'article a été enregistré, mais ses unités n'ont pas été modifiées.",
   "@stockEditUnitsNotSaved": {
     "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
-  }
+  },
+  "stockPlaceKindOther": "Autre type d’emplacement"
 }

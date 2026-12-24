@@ -13,12 +13,14 @@
   "stockCostUnknown": "Coste no registrado",
   "stockEmpty": "Todavía no hay nada en existencias.",
   "stockEmptyFiltered": "Nada coincide con estos filtros.",
-  "stockMovementsEmpty": "Todavía no hay movimientos.",
+  "stockEmptyCount": "Introducir lo que hay en sus estanterías",
+  "stockEmptyOrder": "Nuevo pedido de compra",
+  "stockMovementsEmpty": "Aquí aparecerá cada entrega, traslado, venta y corrección de su mercancía.",
   "stockReadFailed": "No se pudieron leer las existencias. Nada se muestra como vacío: inténtelo de nuevo.",
   "stockMovementNotFound": "Este movimiento no existe, o no tiene permiso para verlo.",
   "stockQuantityWithUnit": "{quantity} {unit}",
   "stockQuantityPieces": "{count, plural, one{{quantity} pieza} other{{quantity} piezas}}",
   "stockLotTitle": "Lote",
   "stockPlaceLoss": "Pérdida",
-  "stockPlaceInTransit": "En tránsito"
+  "stockPlaceInTransit": "En camino"
 }

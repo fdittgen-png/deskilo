@@ -70,6 +70,15 @@ Future<void> _act(WidgetTester tester, String rowKey, String action) async {
 
 const _manage = {WorkspacePermission.viewStock, WorkspacePermission.manageStock};
 
+/// The places without the shelf that is the wine's home: closed since.
+class _ShelfClosed extends FakeItemConfig {
+  @override
+  Future<List<StockPlaceConfig>> places(String workspaceId) async => [
+    for (final p in await super.places(workspaceId))
+      if (p.id != 'p-S4') p,
+  ];
+}
+
 void main() {
   for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1440, 900))]) {
     group('on a $name', () {
@@ -126,7 +135,7 @@ void main() {
           expect(text.contains(part), true, reason: part);
         }
         expect(said('i-Tea').contains(_en.stockRegistryNoHome), true, reason: 'an item with no home place says so');
-        expect(find.byKey(const ValueKey('stock-item-badge-i-Tea')), findsOneWidget, reason: 'and carries the badge');
+        expect(find.byKey(const ValueKey('stock-item-badge-i-Tea')), findsNothing, reason: 'which is no warning');
         expect(find.byKey(const ValueKey('stock-item-badge-i-Wine')), findsNothing);
         await openStockItem(tester, 'i-Wine');
         final overview = find.byKey(const ValueKey('stock-item-section-overview'));
@@ -218,6 +227,15 @@ void main() {
         await _settle(tester);
         expect(find.text(_en.stockReasonHomeInvalid), findsOneWidget);
         expect(find.byKey(const ValueKey('stock-home-save')), findsOneWidget);
+      });
+
+      testWidgets('a home place that is no longer in use stays the choice until another is made', (tester) async {
+        final registry = FakeItemRegistry();
+        await _open(tester, _ShelfClosed(), size, held: _manage, registry: registry);
+        await _act(tester, 'i-Wine', 'stock-home-i-Wine');
+        expect(tester.takeException(), isNull);
+        final field = find.byKey(const ValueKey('stock-home-place'));
+        expect(find.descendant(of: field, matching: find.text('MAIN-SALES-A03-B02-S4')), findsOneWidget);
       });
 
       testWidgets('a person who may only look sees no editor', (tester) async {

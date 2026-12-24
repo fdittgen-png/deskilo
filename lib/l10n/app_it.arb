@@ -30662,7 +30662,9 @@
     "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Non c’è ancora nulla in magazzino.",
+  "stockEmptyCount": "Inserisci ciò che è sui suoi scaffali",
   "stockEmptyFiltered": "Nulla corrisponde a questi filtri.",
+  "stockEmptyOrder": "Nuovo ordine di acquisto",
   "stockEnteredLabel": "Inserito",
   "stockExpiryAny": "Qualsiasi",
   "@stockExpiryAny": {
@@ -30764,7 +30766,6 @@
   "stockItemAddOpenServices": "Apri servizi",
   "stockItemAddTitle": "Aggiungi un articolo",
   "stockItemAttentionLow": "Scorta bassa",
-  "stockItemAttentionNoPlace": "Senza ubicazione",
   "stockItemAttentionNoPrice": "Senza prezzo",
   "stockItemEditDetails": "Modifica l’articolo",
   "stockItemEditGroup": "Modifica il gruppo",
@@ -30810,7 +30811,7 @@
   "stockItemSectionSuppliers": "Articoli del fornitore",
   "stockItemSectionVariants": "Varianti",
   "stockItemSeeWhere": "Tutte le ubicazioni",
-  "stockItemsEmpty": "Nessun articolo per ora. Un articolo è un servizio che tiene in magazzino: scelga Aggiungi un articolo.",
+  "stockItemsEmpty": "Nessun articolo per ora. Aggiunga ciò che vende o tiene in magazzino.",
   "@stockItemsEmpty": {
     "description": "the stock pages and group (#4299)"
   },
@@ -30818,7 +30819,7 @@
   "@stockItemsIntro": {
     "description": "the stock pages and group (#4299)"
   },
-  "stockItemsSelectHint": "Selezioni un articolo per agire su di esso",
+  "stockItemsSelectHint": "Spunti un articolo per agire su di esso",
   "stockItemsTitle": "Articoli",
   "@stockItemsTitle": {
     "description": "the stock pages and group (#4299)"
@@ -31047,7 +31048,7 @@
   },
   "stockMovementNotFound": "Questo movimento non esiste, oppure non ha il permesso di vederlo.",
   "stockMovementTitle": "Movimento",
-  "stockMovementsEmpty": "Ancora nessun movimento.",
+  "stockMovementsEmpty": "Qui comparirà ogni consegna, trasferimento, vendita e correzione della sua merce.",
   "stockNoLot": "Senza lotto",
   "stockOrderNothingInStock": "Nulla di questo ordine è a magazzino.",
   "stockPlaceActive": "In uso",
@@ -31066,7 +31067,7 @@
   "@stockPlaceEditTitle": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockPlaceInTransit": "In transito",
+  "stockPlaceInTransit": "In viaggio",
   "stockPlaceKind": "Tipo di ubicazione",
   "@stockPlaceKind": {
     "description": "#4169 the stock editors: a label or message"
@@ -31077,6 +31078,7 @@
   "@stockPlaceKindBin": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceKindOther": "Altro tipo di ubicazione",
   "stockPlaceKindShelf": "Scaffale",
   "@stockPlaceKindShelf": {
     "description": "#4169 the stock editors: a label or message"
@@ -31623,7 +31625,7 @@
   "stockRegistryHomePlace": "Ubicazione abituale",
   "stockRegistryHomeTitle": "Ubicazione abituale di {item}",
   "stockRegistryMore": "Mostra altri",
-  "stockRegistryNoHome": "nessuna ubicazione abituale",
+  "stockRegistryNoHome": "Nessuna ubicazione abituale",
   "stockRegistryOnHand": "{quantity} disponibili",
   "stockRegistryPlaceFilter": "Ubicazione abituale",
   "stockRegistrySearch": "Cerchi un articolo per nome, codice a barre o indirizzo",

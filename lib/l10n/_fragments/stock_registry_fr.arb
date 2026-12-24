@@ -6,7 +6,7 @@
   "stockRegistryCostHidden": "coût non affiché",
   "stockRegistryCostUnknown": "coût inconnu",
   "stockRegistryHome": "rangé en {address}",
-  "stockRegistryNoHome": "pas d’emplacement de rangement",
+  "stockRegistryNoHome": "Pas d’emplacement de rangement",
   "stockRegistryOnHand": "{quantity} en stock",
   "stockRegistryHomePlace": "Emplacement de rangement",
   "stockRegistryHomeTitle": "Emplacement de rangement de {item}",

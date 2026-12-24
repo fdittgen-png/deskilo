@@ -13,12 +13,14 @@
   "stockCostUnknown": "Coût non enregistré",
   "stockEmpty": "Rien n’est encore en stock.",
   "stockEmptyFiltered": "Rien ne correspond à ces filtres.",
-  "stockMovementsEmpty": "Aucun mouvement pour l’instant.",
+  "stockEmptyCount": "Saisir ce qui est sur vos étagères",
+  "stockEmptyOrder": "Nouveau bon de commande",
+  "stockMovementsEmpty": "Chaque livraison, transfert, vente et correction de vos marchandises apparaîtra ici.",
   "stockReadFailed": "Le stock n’a pas pu être lu. Rien n’est affiché comme vide : réessayez.",
   "stockMovementNotFound": "Ce mouvement n’existe pas, ou vous n’avez pas le droit de le voir.",
   "stockQuantityWithUnit": "{quantity} {unit}",
   "stockQuantityPieces": "{count, plural, =0{{quantity} pièce} one{{quantity} pièce} other{{quantity} pièces}}",
   "stockLotTitle": "Lot",
   "stockPlaceLoss": "Perte",
-  "stockPlaceInTransit": "En transit"
+  "stockPlaceInTransit": "En route"
 }

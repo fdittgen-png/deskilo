@@ -3698,12 +3698,13 @@ Si une étape est refusée parce que la prestation a évolué entre-temps, elle 
 
 Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qui touche aux articles et au stock s'y trouve, et ne se règle que là. Ses pages de tous les jours sont directement sous son nom ; **Rapports** réunit la valeur du stock et le rapport de péremption, et **Paramétrage** les emplacements, les unités de manutention, les groupes d'articles et les réglages du stock.
 
-- **Stock** montre ce qui est en stock par article, variante, lot et emplacement, avec la quantité exacte.
-- **Mouvements** est le journal de chaque mouvement ; ouvrez-en un pour voir ce qui a bougé, tel que stocké et tel que saisi.
+- **Stock** montre ce qui est en stock par article, variante, lot et emplacement, avec la quantité exacte. La page a deux onglets, **En stock** et **Mouvements**. **Mouvements** est le journal de chaque mouvement ; ouvrez-en un pour voir ce qui a bougé, tel que stocké et tel que saisi.
 - **Transferts** montre les marchandises en route entre deux sites ; c'est là que vous déplacez des marchandises, réceptionnez ce qui est arrivé et sortez des marchandises.
 - **Articles** est le registre des articles : les réglages de stock de chacun, ses variantes et ses articles fournisseur.
 - **Emplacements** réunit les sites, zones, étagères et bacs avec leurs adresses.
 - **Réglages du stock** garde tous les paramètres du stock sur une page : les fonctions du stock avec leurs interrupteurs, et les règles du stock. Un réglage du stock trouvé ailleurs renvoie ici. Chaque règle se change avec son propre droit (la plupart avec **Modifier les réglages de l'espace**, les règles de comptage et de péremption avec **Entrer et sortir des marchandises du stock**) ; une règle que vous ne pouvez pas changer montre sa valeur et nomme le droit qui la change.
+
+**Quand rien n’est encore en stock.** Sans emplacement ou sans article, la page **Stock** propose **Ajouter votre premier emplacement** et **Ajouter votre premier article**. Avec les deux, elle dit *Rien n’est encore en stock.* et propose deux façons de commencer. **Saisir ce qui est sur vos étagères** ouvre un nouveau comptage de stock : choisissez l’article et l’emplacement, saisissez la quantité qui s’y trouve et enregistrez-la. Une fois le comptage appliqué, les marchandises sont en stock. Un article suivi par lot ou avec des variantes entre plutôt par une livraison. **Nouveau bon de commande** commande des marchandises à un fournisseur. Chaque bouton n’apparaît que là où sa fonction est activée (*Inventaires de stock*, *Commander auprès des fournisseurs*) et où votre rôle le permet. L’onglet vide **Mouvements** dit *Chaque livraison, transfert, vente et correction de vos marchandises apparaîtra ici.*
 
 **Déplacer des marchandises.** Sur **Transferts**, **Déplacer des marchandises** prend un article d'un emplacement pour le mettre sur un autre. Deux emplacements d'un même site déplacent les marchandises immédiatement ; des emplacements de sites différents les chargent « en route », et elles y restent, visibles sur **Transferts**, jusqu'à leur réception par l'autre site. **Réceptionner** sur un chargement en prend tout ou partie sur un emplacement du site de destination ; ce que vous laissez de côté reste en route. Une quantité est exacte telle que vous la saisissez, et une demande de plus que le stock disponible est refusée en entier : rien ne bouge.
 
@@ -3753,11 +3754,12 @@ Les **seuils de réapprovisionnement** (sous les deux listes) font qu’un artic
 
 Vous voulez une seule liste qui dise, pour chaque article et chaque variante, ce que c’est, ce que cela coûte et se vend, où c’est rangé et combien il y en a.
 
-Ouvrez **Stock → Articles**. Chaque article montre son nom, puis son prix, ce qui est en stock et son emplacement de rangement, et un badge quand l’article attend quelque chose : *Stock bas*, *Sans prix* ou *Sans emplacement*. Sur un téléphone, chaque article est une carte ; sur une tablette tenue à l’horizontale ou un ordinateur, les articles forment un tableau aux colonnes **Nom**, **Prix**, **En stock**, **Emplacement de rangement**, **Groupe** et **Statut**, trié d’un clic sur **Nom**, **Prix** ou **En stock**. Ouvrez un article pour tout voir et tout modifier ([La page d’un article](help:user.money.stock.item)), ou agissez depuis la liste ([Agir sur un article depuis la liste](help:user.money.stock.actions)).
+Ouvrez **Stock → Articles**. Chaque article montre son nom, son prix, ce qui est en stock et son emplacement de rangement, et un badge quand l’article attend quelque chose : *Stock bas* ou *Sans prix*. Sur un téléphone, chaque article est une carte ; sur une tablette tenue à l’horizontale ou un ordinateur, les articles forment un tableau aux colonnes **Nom**, **Prix TTC**, **TVA**, **En stock**, **Emplacement de rangement**, **Groupe** et **Statut**, trié d’un clic sur **Nom**, **Prix TTC** ou **En stock**. Une entreprise qui ne facture pas de TVA voit **Prix** et aucune colonne **TVA**. Un seul clic sur un article l’ouvre, pour tout voir et tout modifier ([La page d’un article](help:user.money.stock.item)) ; vous pouvez aussi agir depuis la liste ([Agir sur un article depuis la liste](help:user.money.stock.actions)).
 
-- **Filtrez** par un emplacement pour voir ce qui y est rangé et dans les emplacements en dessous, ou choisissez la puce *Sans emplacement de rangement* pour voir ce qui en attend encore un.
+- **Filtrez** par un emplacement pour voir ce qui y est rangé et dans les emplacements en dessous, ou choisissez la puce *Sans emplacement de rangement* pour voir ce qui n’en a pas. La puce n’apparaît que tant que vous avez plus d’un emplacement, tout comme le *Pas d’emplacement de rangement* en gris sur un article : ce n’est pas un avertissement.
 - **Recherchez** par nom, code-barres ou adresse. Saisir ou scanner un code-barres dans la recherche et valider ouvre cet article.
 - Les longues listes se chargent par pages : choisissez *Afficher plus*.
+- Tant qu’il n’y a aucun article, la page dit *Aucun article pour l’instant. Ajoutez ce que vous vendez ou tenez en stock.* et propose **Ajouter un article**.
 - Le dernier coût connu n’apparaît sur la page de l’article que si votre rôle peut voir les finances ou gérer les achats ; sinon elle indique *coût non affiché*. Un coût qu’aucune livraison n’a encore donné reste *coût inconnu*, jamais zéro.
 
 ### Agir sur un article depuis la liste
@@ -3767,13 +3769,13 @@ Ouvrez **Stock → Articles**. Chaque article montre son nom, puis son prix, ce 
 Vous voulez changer une chose d’un article — son prix, son emplacement, son groupe — sans ouvrir sa page.
 
 - **Sur un téléphone**, chaque carte se termine par une rangée de puces, chacune une icône et un mot : **Modifier** (nom, prix et TVA), **Emplacement**, **Groupe**, **Puces**, **Réglages**, **Variantes** et **Fournisseurs**. Faites glisser la rangée de côté quand elle ne tient pas. Une puce ouvre le même éditeur que la page de l’article ; touchez la carte elle-même pour ouvrir la page.
-- **Sur une tablette tenue à l’horizontale ou un ordinateur**, cliquez une ligne pour la sélectionner : elle est mise en évidence et cochée. La barre au-dessus du tableau nomme alors l’article et propose **Modifier le nom, le prix et la TVA**, **Emplacement**, **Groupe**, **Puces**, **Réglages du stock**, **Variantes**, **Articles fournisseur** et **Ouvrir**. Les flèches déplacent la sélection ; Entrée ou un double clic ouvre l’article à côté de la liste ; **Effacer la sélection** le relâche.
-- Sans sélection, la barre dit *Sélectionnez un article pour agir dessus* et propose **Ajouter un article**. La recherche, l’emplacement et *Sans emplacement de rangement* sont à sa gauche.
+- **Sur une tablette tenue à l’horizontale ou un ordinateur**, cochez la case au début d’une ligne. La barre au-dessus du tableau nomme alors l’article et propose **Modifier l’article**, **Emplacement**, **Groupe**, **Puces**, **Réglages du stock**, **Variantes**, **Articles fournisseur** et **Ouvrir**. La case ne fait que choisir l’article pour la barre ; un clic ailleurs sur la ligne ouvre l’article à côté de la liste. Les flèches parcourent les lignes, Espace en coche une et Entrée l’ouvre ; **Effacer la sélection** retire la coche. Les mêmes actions figurent dans le menu de chaque ligne : cliquez sur ses trois points, ou faites un clic droit sur la ligne.
+- Si rien n’est coché, la barre dit *Cochez un article pour agir dessus* et propose **Ajouter un article**. La recherche, l’emplacement et *Sans emplacement de rangement* sont à sa gauche.
 
 **Bon à savoir**
 
-- Seul ce que votre rôle permet est proposé : sur un téléphone les autres puces n’apparaissent pas, celui qui peut seulement voir le stock n’en a donc aucune ; sur un ordinateur elles sont grisées. **Modifier le nom, le prix et la TVA** demande le droit de gérer les prestations, le reste celui de gérer le stock.
-- Après un enregistrement, la liste relit l’article : la ligne reste sélectionnée et montre ses nouvelles valeurs.
+- Seul ce que votre rôle permet est proposé : sur un téléphone et dans le menu d’une ligne, les autres actions n’apparaissent pas, celui qui peut seulement voir le stock n’en a donc aucune ; dans la barre, sur un ordinateur, elles sont grisées. **Modifier l’article** demande le droit de gérer les services ou celui de gérer le stock, le reste celui de gérer le stock.
+- Après un enregistrement, la liste relit l’article : la ligne reste cochée et montre ses nouvelles valeurs.
 - **Groupe** et **Puces** apparaissent là où l’entreprise utilise les groupes d’articles et les puces.
 
 **Voir aussi:** [Le registre des articles](help:user.money.stock.registry) · [La page d’un article](help:user.money.stock.item)
@@ -3784,9 +3786,9 @@ Vous voulez changer une chose d’un article — son prix, son emplacement, son 
 
 Vous voulez tout ce qui concerne un article au même endroit, et modifier chaque partie là où vous la lisez.
 
-Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** : il s’ouvre comme une page à part. Sur une tablette tenue à l’horizontale ou un ordinateur, double-cliquez sa ligne, appuyez sur Entrée ou choisissez **Ouvrir** : il s’ouvre à côté de la liste, qui garde sa recherche, ses filtres et sa sélection. Chaque partie de la page a sa propre action, nommée d’après ce qu’elle modifie :
+Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** : il s’ouvre comme une page à part. Sur une tablette tenue à l’horizontale ou un ordinateur, cliquez sur sa ligne ou appuyez sur Entrée : il s’ouvre à côté de la liste, qui garde sa recherche, ses filtres et la coche. L’adresse nomme l’article ouvert : un lien ou un rechargement ouvre le même, et revenir en arrière le ferme. Chaque partie de la page a sa propre action, nommée d’après ce qu’elle modifie :
 
-- **Aperçu** : le prix, la TVA, l’unité, le code-barres et le dernier coût connu. **Modifier le nom, le prix et la TVA** ouvre le formulaire **Modifier l’article**.
+- **Aperçu** : le prix, la TVA, l’unité, le code-barres et le dernier coût connu. **Modifier l’article** ouvre le formulaire du même nom.
 - **Stock** : ce qui est en stock et l’emplacement de rangement, de l’article ou de chaque variante, et **Où il se trouve** : les premiers emplacements qui le contiennent (**Voir tous les emplacements** les montre tous). **Changer l’emplacement de rangement** dit où l’article est rangé : son allée, son étagère ou son bac. C’est un conseil pour le rangement, l’inventaire et le prélèvement : le stock peut être ailleurs, et le changer ne déplace rien. **Modifier les unités, les codes et le suivi** ouvre les réglages du stock de l’article.
 - **Groupe et puces**, là où l’entreprise les utilise : le groupe de l’article. **Changer de groupe** le déplace et montre d’où vient chaque réglage ; **Modifier les puces** lie ou retire ses puces.
 - **Variantes** : les variantes en vente, avec leurs propres prix. **Modifier les variantes** en ajoute ou les change.
@@ -3802,7 +3804,7 @@ Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** 
 
 **Bon à savoir**
 
-- **Modifier le nom, le prix et la TVA** demande le droit de gérer les services ; toute autre action, le droit de gérer le stock. Qui peut seulement voir le stock lit l’aperçu, le stock et les variantes, sans aucune action.
+- **Modifier l’article** demande le droit de gérer les services ou celui de gérer le stock ; toute autre action, le droit de gérer le stock. Qui peut seulement voir le stock lit l’aperçu, le stock et les variantes, sans aucune action.
 - **Unité de vente** et **Unité d'achat**, dans l'éditeur de l'article, sont les unités dans lesquelles une ligne démarre. Laissées vides, elles suivent le groupe de l'article en direct : le champ indique *Groupe : <unité>*. Celle que vous choisissez est celle de l'article, et **Reprendre celle du groupe** la rend. L'unité de stock est figée dès que le stock a bougé dans cette unité.
 - Les badges en haut de la page disent ce que l’article attend encore.
 - Après un enregistrement, la page montre aussitôt la nouvelle valeur, la liste aussi.
@@ -10005,7 +10007,7 @@ Vous vendez des marchandises ou tenez un stock, et voulez savoir où mettre arti
 
 | # | À faire | Où le trouver ensuite |
 |---|---|---|
-| 1 | Activez **Stock : articles, emplacements, livraisons, mouvements** (sous **Services**). | Un groupe **Stock** apparaît dans le menu : Stock, Mouvements, Transferts et Articles tout de suite, Emplacements et Réglages du stock sous **Paramétrage**. |
+| 1 | Activez **Stock : articles, emplacements, livraisons, mouvements** (sous **Services**). | Un groupe **Stock** apparaît dans le menu : Stock (avec son onglet Mouvements), Transferts et Articles tout de suite, Emplacements et Réglages du stock sous **Paramétrage**. |
 | 2 | Ajoutez votre premier emplacement : **Stock → Paramétrage → Emplacements → Ajouter un emplacement** (par exemple le magasin principal, puis les étagères qu’il contient). | **Stock → Paramétrage → Emplacements** |
 | 3 | Ajoutez votre premier article : **Stock → Articles → Ajouter un article**. Un article est un service que vous tenez en stock : choisissez-le et ses réglages de stock s’ouvrent avec le réglage déjà activé (son unité, ses unités de conditionnement, ses codes). Ajoutez d’abord le service sous **Services** s’il n’existe pas. | **Stock → Articles** |
 | 4 | Activez **Achats** et **Commander aux fournisseurs** pour commander des marchandises, puis **Réception en stock** pour ranger une livraison depuis sa commande. | **Achats et fournisseurs → Commandes**, puis **Enregistrer la livraison** |

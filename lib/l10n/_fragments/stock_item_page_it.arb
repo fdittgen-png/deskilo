@@ -21,8 +21,7 @@
   "stockItemEditSuppliers": "Modifica gli articoli del fornitore",
   "stockItemAttentionLow": "Scorta bassa",
   "stockItemAttentionNoPrice": "Senza prezzo",
-  "stockItemAttentionNoPlace": "Senza ubicazione",
   "stockItemFilterAll": "Tutti gli articoli",
   "stockItemFilterNoHome": "Senza ubicazione abituale",
-  "stockItemsSelectHint": "Selezioni un articolo per agire su di esso"
+  "stockItemsSelectHint": "Spunti un articolo per agire su di esso"
 }

@@ -56791,7 +56791,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockEmpty => 'Rien n’est encore en stock.';
 
   @override
+  String get stockEmptyCount => 'Saisir ce qui est sur vos étagères';
+
+  @override
   String get stockEmptyFiltered => 'Rien ne correspond à ces filtres.';
+
+  @override
+  String get stockEmptyOrder => 'Nouveau bon de commande';
 
   @override
   String get stockEnteredLabel => 'Saisi';
@@ -56915,9 +56921,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemAttentionLow => 'Stock bas';
-
-  @override
-  String get stockItemAttentionNoPlace => 'Sans emplacement';
 
   @override
   String get stockItemAttentionNoPrice => 'Sans prix';
@@ -57069,14 +57072,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemsEmpty =>
-      'Aucun article pour l’instant. Un article est un service que vous tenez en stock : choisissez Ajouter un article.';
+      'Aucun article pour l’instant. Ajoutez ce que vous vendez ou tenez en stock.';
 
   @override
   String get stockItemsIntro =>
       'Les articles que l\'entreprise tient et vend : les réglages, les variantes et les articles fournisseur de chacun.';
 
   @override
-  String get stockItemsSelectHint => 'Sélectionnez un article pour agir dessus';
+  String get stockItemsSelectHint => 'Cochez un article pour agir dessus';
 
   @override
   String get stockItemsTitle => 'Articles';
@@ -57300,7 +57303,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockMovementTitle => 'Mouvement';
 
   @override
-  String get stockMovementsEmpty => 'Aucun mouvement pour l’instant.';
+  String get stockMovementsEmpty =>
+      'Chaque livraison, transfert, vente et correction de vos marchandises apparaîtra ici.';
 
   @override
   String get stockNoLot => 'Sans lot';
@@ -57322,7 +57326,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockPlaceEditTitle => 'Emplacement';
 
   @override
-  String get stockPlaceInTransit => 'En transit';
+  String get stockPlaceInTransit => 'En route';
 
   @override
   String get stockPlaceKind => 'Type d’emplacement';
@@ -57335,6 +57339,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockPlaceKindBin => 'Bac';
+
+  @override
+  String get stockPlaceKindOther => 'Autre type d’emplacement';
 
   @override
   String get stockPlaceKindShelf => 'Étagère';
@@ -58015,7 +58022,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockRegistryMore => 'Afficher plus';
 
   @override
-  String get stockRegistryNoHome => 'pas d’emplacement de rangement';
+  String get stockRegistryNoHome => 'Pas d’emplacement de rangement';
 
   @override
   String stockRegistryOnHand(String quantity) {
