@@ -140,6 +140,12 @@ Future<(ProviderContainer, RecorderController, GoRouter)> _pumpHarness(
   return (c, controller, router);
 }
 
+/// Taps the control with [key] and lets the app come to rest.
+Future<void> _tap(WidgetTester tester, String key) async {
+  await tester.tap(find.byKey(ValueKey(key)));
+  await tester.pumpAndSettle();
+}
+
 Future<TaskRecording> _stop(
   WidgetTester tester,
   ProviderContainer c,
@@ -209,8 +215,7 @@ void main() {
     tester,
   ) async {
     final (c, controller, _) = await _pumpHarness(tester);
-    await tester.tap(find.byKey(const ValueKey('me-help')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'me-help');
     final r = await _stop(tester, c, controller);
     final attempt = r.steps.singleWhere((s) => s.isAttempt);
     expect(attempt.action, RecorderActions.uiCommand);
@@ -224,12 +229,10 @@ void main() {
   testWidgets('a guide points at the button that saved, after the text that '
       'was typed for it', (tester) async {
     final (c, controller, _) = await _pumpHarness(tester);
-    await tester.tap(find.byKey(const ValueKey('drawer-members')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'drawer-members');
     // As on a phone: the field keeps the focus while the button is pressed.
     await tester.enterText(find.byKey(const ValueKey('me-workspaces')), 'x');
-    await tester.tap(find.byKey(const ValueKey('me-help')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'me-help');
     final guide = compileGuide(await _stop(tester, c, controller));
     expect(
       [for (final s in guide.steps) (s.action, pageCatalogue.controlOf(s))],
