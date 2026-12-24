@@ -16605,6 +16605,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String eventPurchaseHoldEnded(String credit, String bill) {
+    return 'L’avoir $credit a levé le blocage de la facture $bill.';
+  }
+
+  @override
   String eventPurchaseTaxQualified(String actor, String reference) {
     return '$actor a indiqué la TVA de la facture $reference';
   }
@@ -16967,6 +16972,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Incident de confidentialité';
+
+  @override
+  String get eventTypePurchaseHoldEnded => 'Blocage d’une facture levé';
 
   @override
   String get eventTypePurchaseTaxQualified => 'TVA de la facture indiquée';
@@ -17865,6 +17873,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportSheetNamePurchaseOrders => 'Bons de commande';
+
+  @override
+  String get exportSheetNamePurchaseSupplierCredits =>
+      'Dû par les fournisseurs';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Extensions de quota';

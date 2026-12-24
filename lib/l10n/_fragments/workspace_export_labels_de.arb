@@ -37,6 +37,7 @@
   "exportSheetNameTaxExemptionCertificates": "Freistellungsbescheinigungen",
   "exportSheetNamePurchaseDocuments": "Einkaufsbelege",
   "exportSheetNamePurchaseLines": "Einkaufszeilen",
+  "exportSheetNamePurchaseSupplierCredits": "Von Lieferanten geschuldet",
   "exportSheetNamePurchaseObligations": "Zu zahlende Beträge",
   "exportSheetNamePurchaseOrders": "Bestellungen",
   "exportSheetNamePurchaseOrderLines": "Bestellpositionen",

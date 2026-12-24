@@ -9,6 +9,8 @@
   "decideHistoryLine": "{what} · {amount}",
   "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} billTaxStated{IVA de una factura indicado} requestAccepted{Solicitud propia aceptada} requestDeclined{Solicitud propia rechazada} other{Decidido}}",
   "eventTypeSoleDecision": "Decidido a solas",
+  "eventTypePurchaseHoldEnded": "Retención de una factura terminada",
+  "eventPurchaseHoldEnded": "La nota de crédito {credit} terminó la retención de la factura {bill}.",
   "eventTypePurchaseTaxQualified": "IVA de una factura indicado",
   "eventPurchaseTaxQualified": "{actor} ha indicado el IVA de la factura {reference}",
   "eventSoleDecision": "{actor} ha decidido por ser la única persona que podía: {what} · {amount}",

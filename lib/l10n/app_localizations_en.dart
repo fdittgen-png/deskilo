@@ -16413,6 +16413,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventPurchaseHoldEnded(String credit, String bill) {
+    return 'Credit note $credit ended the hold on bill $bill.';
+  }
+
+  @override
   String eventPurchaseTaxQualified(String actor, String reference) {
     return '$actor stated the VAT of bill $reference';
   }
@@ -16762,6 +16767,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Privacy incident';
+
+  @override
+  String get eventTypePurchaseHoldEnded => 'Hold on a bill ended';
 
   @override
   String get eventTypePurchaseTaxQualified => 'VAT of a bill stated';
@@ -17653,6 +17661,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetNamePurchaseOrders => 'Purchase orders';
+
+  @override
+  String get exportSheetNamePurchaseSupplierCredits => 'Owed by suppliers';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Quota extensions';

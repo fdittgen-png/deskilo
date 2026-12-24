@@ -87,6 +87,7 @@ const Map<String, List<String>> _viewers = {
   'payment_terms_change': ['paymentTermsEdit', 'viewNegotiations'],
   'price_negotiation': ['viewNegotiations'],
   'privacy_incident': ['managePrivacy'],
+  'purchase_hold_ended': ['viewFinances', 'approveExpenses'],
   'purchase_tax_qualified': ['viewFinances', 'approveExpenses'],
   'quota': ['manageReservations', 'viewFinances', 'issueInvoices'],
   'refund': ['viewFinances', 'issueInvoices'],
