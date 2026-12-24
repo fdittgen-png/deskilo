@@ -259,7 +259,6 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
       locale: workspace?.defaultLocale ?? '', reference: options.reference);
   final language = locale.language;
   final l10n = l10nForLanguage(language);
-  final localeName = language;
   final proforma = options.proforma;
   final template = options.template.forLocale(language);
   final formatLocale = locale.formatLocale;
@@ -295,7 +294,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     settledIn: options.settledIn,
     development: workspace?.isDevelopment ?? false,
     l10n: l10n,
-    localeName: localeName,
+    localeName: language,
   );
   final stem = _invoiceFileStem(invoice, proforma: proforma, periodLabel: periodLabel, l10n: l10n);
   // Not the file's name: it holds the customer's, which has no place in a trace.
@@ -303,14 +302,14 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   final layoutXml = invoiceLayoutXmlOf(invoice, options, template, features, l10n);
   // #3852 — the paper frozen at issue; an invoice issued before it, A4.
   final paper = Paper.fromWire(invoice.paper) ?? Paper.a4;
-  final dateFormat = DateFormat.yMMMd(localeName);
+  final dateFormat = DateFormat.yMMMd(language);
   final annexes = invoiceAnnexesOf(
     context,
     invoice,
     options.annexInvoices,
     dateFormat,
     l10n: l10n,
-    localeName: localeName,
+    localeName: language,
   );
   // #2360 — a Swiss seller's invoice ends on the QR-bill its customer pays with.
   final qrPage = await swissQrPageFor(
@@ -366,12 +365,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
       print: LayoutPrint(
         documentTitle: strings.titleLine(invoice.number),
         pageLabel: strings.page,
-        watermark: invoiceWatermark(
-          strings,
-          proforma: proforma,
-          voided: invoice.isVoided,
-          copy: options.copy,
-        ),
+        watermark: invoiceWatermark(strings, proforma: proforma, voided: invoice.isVoided, copy: options.copy),
         signatureLabel: strings.signature,
         signature: proforma ? '' : invoice.signature,
         lastPage: qrPage,
