@@ -17,6 +17,9 @@ import '../../helpers/mock_providers.dart';
 
 Finder _key(String k) => find.byKey(ValueKey(k));
 
+/// The page's own scaffold, inside the desk's page area.
+Finder get _page => find.descendant(of: _key('desk-page'), matching: find.byType(Scaffold)).first;
+
 /// The notice's visible card: its outer box spans the room around it too.
 Finder get _card => find.descendant(of: find.byType(SnackBar), matching: find.byType(Material)).first;
 
@@ -27,7 +30,7 @@ Future<void> _pump(WidgetTester tester, {required Size size, bool narrowed = fal
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(deskRailCollapsed: InMemoryShellFlagStore(narrowed)),
+      overrides: standardTestOverrides(deskRailCollapsed: InMemoryShellFlagStore(value: narrowed)),
       child: const DeskiloApp(),
     ),
   );
@@ -49,7 +52,7 @@ void main() {
       tester,
     ) async {
       await _pump(tester, size: Size(width.toDouble(), 900), narrowed: narrowed);
-      final page = tester.element(pageScaffold());
+      final page = tester.element(_page);
       var saved = 0;
       AppSnack.success(page, 'The supplier is saved.');
       unawaited(

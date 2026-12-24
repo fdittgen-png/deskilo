@@ -191,6 +191,44 @@ void main() {
     });
   }
 
+  for (final width in [390.0, 1440.0]) {
+    testWidgets('at ${width.round()} a notice with two buttons has them together ${width < 600 ? 'under' : 'beside'} '
+        'the sentence', (tester) async {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      const sentence = 'Saved to Documents/Invoices/2026-0012 Table Saint-Paul.pdf.';
+      final pressed = <String>[];
+      await pumpHost(
+        tester,
+        (context) => AppSnack.success(
+          context,
+          sentence,
+          action: SnackBarAction(label: 'Open', onPressed: () => pressed.add('open')),
+          secondaryAction: SnackBarAction(label: 'Show in folder', onPressed: () => pressed.add('folder')),
+        ),
+      );
+      await showAndSettle(tester);
+      expect(tester.takeException(), isNull);
+      final said = tester.getRect(find.text(sentence));
+      final folder = tester.getRect(find.widgetWithText(SnackBarAction, 'Show in folder'));
+      final open = tester.getRect(find.widgetWithText(SnackBarAction, 'Open'));
+      expect(open.center.dy, folder.center.dy);
+      expect(open.left, greaterThanOrEqualTo(folder.right));
+      expect(said.width, greaterThan(200));
+      if (width < 600) {
+        expect(folder.top, greaterThanOrEqualTo(said.bottom));
+      } else {
+        expect(folder.left, greaterThanOrEqualTo(said.right));
+      }
+      await tester.tap(find.text('Show in folder'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(pressed, ['folder']);
+      expect(find.byType(SnackBar), findsNothing);
+    });
+  }
+
   group('a refusal with its way out', () {
     const sentence = 'The number of the business is missing.';
 
