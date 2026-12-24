@@ -47,8 +47,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # The build runs a third-party action, so it holds no write access and keeps no credentials;
-  # the job that pushes runs only GitHub's own actions.
+  # The build runs a third-party action, and the package is tried in a browser that a third-party
+  # library drives: neither job holds write access or keeps credentials. The job that pushes runs
+  # only GitHub's own actions.
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -120,7 +121,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -131,6 +132,7 @@ jobs:
         with:
           ref: ${{ env.SITE_BRANCH }}
           path: site
+          persist-credentials: false
 
       # The site builder and the smoke script follow the dispatched workflow revision
       # even when the caller deliberately builds an older application ref.
@@ -200,12 +202,44 @@ jobs:
           path: deskilo-site.zip
           retention-days: 30
 
+      # The branch as the next job commits it. Hidden files stay out: git's own folder, and
+      # .gitignore, which no step here changes.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site-branch
+          path: site
+          retention-days: 1
+
+  publish:
+    needs: [build, package]
+    if: inputs.push == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SITE_BRANCH }}
+          path: site
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-branch
+          path: tried
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: deskilo-site-${{ needs.build.outputs.sha }}
+
       - name: Commit the package to the branch
-        if: inputs.push == true
         env:
           SOURCE_SHA: ${{ needs.build.outputs.sha }}
         run: |
           set -euo pipefail
+          # The folders are exchanged whole: what the tried package no longer has leaves the branch.
+          rm -rf site/public site/build site/web
+          cp -R tried/. site/
           cd site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -215,7 +249,6 @@ jobs:
           git push origin "HEAD:$SITE_BRANCH"
 
       - name: Attach the zip to the rolling release
-        if: inputs.push == true
         env:
           GH_TOKEN: ${{ github.token }}
           # this job's working directory is not a clone (the branch is in site/)

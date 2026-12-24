@@ -60,15 +60,25 @@ void main() {
       'source/tool/task_tool_manifest.dart build/web',
       'actions/upload-artifact',
     ]);
-    expect(build['permissions'], {'contents': 'read'}, reason: 'it runs an action of somebody else');
-    _expectInOrder(_stepsOf(jobs['package'] as YamlMap).join('\n'), const [
+    final package = jobs['package'] as YamlMap;
+    for (final job in [build, package]) {
+      expect(job['permissions'], {'contents': 'read'}, reason: 'it runs a program of somebody else');
+    }
+    _expectInOrder(_stepsOf(package).join('\n'), const [
       'node source/tool/site/build_site.mjs --web web --out site/public',
       'bash source/scripts/godaddy_site_smoke.sh',
       'bash source/scripts/godaddy_site_smoke_refuses.sh',
       'node --test source/tool/web/two_builds_test.mjs',
       'node source/tool/web/task_offline_probe.mjs --site site/public --base /app/',
-      'git push origin',
+      'actions/upload-artifact',
     ]);
+    final publish = jobs['publish'] as YamlMap;
+    expect(publish['needs'], ['build', 'package'], reason: 'nothing is pushed that was not tried');
+    expect(publish['if'], 'inputs.push == true');
+    final steps = _stepsOf(publish);
+    _expectInOrder(steps.join('\n'), const ['name: site-branch', 'git push origin', 'gh release upload']);
+    expect(steps.where((s) => s.contains('uses: ') && !s.contains('uses: actions/')), isEmpty);
+    expect(steps.where((s) => s.contains('npm ') || s.contains('npx ')), isEmpty);
   });
 
   test('only the build may read earlier runs, and it may write nothing', () {
