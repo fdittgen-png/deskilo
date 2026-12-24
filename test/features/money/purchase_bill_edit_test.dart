@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // A draft bill is opened again: the form holds everything it says, and saves it over its revision.
+import 'package:deskilo/core/realtime/invalidation_registry.dart';
+import 'package:deskilo/core/realtime/realtime_wiring.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_bill_date_missing.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_decision_bar.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
+import 'package:deskilo/features/money/providers/realtime_invalidations.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,6 +50,17 @@ Future<(BillPurchases, String)> _page(WidgetTester tester, PurchaseBillDraft dra
   purchases.sent.clear();
   await pumpBill(tester, _Page(id), purchases: purchases, orders: orders, size: size, scale: scale);
   return (purchases, id);
+}
+
+/// Purchases that count how often the rate of a bill was read.
+class _CountedRates extends BillPurchases {
+  int reads = 0;
+
+  @override
+  Future<DocumentExchangeRate?> fetchExchangeRate(String workspaceId, String purchaseId) {
+    reads++;
+    return super.fetchExchangeRate(workspaceId, purchaseId);
+  }
 }
 
 /// Orders that cannot say which of them a bill charges.
@@ -130,6 +144,43 @@ void main() {
     await tapBill(tester, 'purchase-save');
     expect((purchases.sent.single.currency, purchases.sent.single.exchangeRate), ('CHF', rate));
     expect((await purchases.fetchExchangeRate('ws', id))?.entry, rate);
+  });
+
+  testWidgets('the rate on the page is read again once the draft was saved', (tester) async {
+    final purchases = _CountedRates();
+    final id = await purchases.saveDraft(
+      'ws',
+      'first',
+      oneLineBill(
+        grossCents: 48000,
+        taxCents: 0,
+        supplierId: 's-1',
+        originalDate: DateTime(2026, 12, 5),
+        currency: 'CHF',
+        exchangeRate: ExchangeRateEntry(rate: ExactDecimal.parse('1.0657'), rateDate: DateTime(2026, 12, 4), source: 'manual'),
+      ),
+    );
+    await pumpBill(
+      tester,
+      Column(
+        children: [
+          _Page(id),
+          Consumer(
+            builder: (_, ref, _) {
+              ref.watch(purchaseExchangeRateProvider((workspaceId: 'ws', purchaseId: id)));
+              return const SizedBox.shrink();
+            },
+          ),
+        ],
+      ),
+      purchases: purchases,
+      overrides: [invalidationLookupProvider.overrideWithValue((table, {scopes}) => InvalidationRegistry(moneyInvalidations).lookup(table))],
+    );
+    await tapBill(tester, 'purchase-edit');
+    await typeBill(tester, 'purchase-reference', 'F-8');
+    final before = purchases.reads;
+    await tapBill(tester, 'purchase-save');
+    expect(purchases.reads, before + 1);
   });
 
   testWidgets('a draft from a bank line stays its bill, which the form does not name', (tester) async {

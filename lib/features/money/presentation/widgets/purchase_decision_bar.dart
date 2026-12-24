@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
@@ -68,11 +69,10 @@ class PurchaseDecisionBar extends ConsumerWidget {
     );
     final draft = saved;
     if (!ok || draft == null || !context.mounted) return;
+    final saves = SavedTables(ref, const ['purchase_documents']);
     if (await showPurchaseBillDialog(context, workspaceId, saved: draft) != true || !context.mounted) return;
     _refresh(ref);
-    ref
-      ..invalidate(billMatchProvider)
-      ..invalidate(purchaseExchangeRateProvider);
+    await saves.readAgain();
   }
 
   /// Says that the bill has no date yet and leads to where it is given.

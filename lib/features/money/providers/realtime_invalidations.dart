@@ -80,6 +80,7 @@ final moneyInvalidations = [
       purchaseDecisionProvider,
       supplierBalancesProvider,
       supplierPayablesPageProvider,
+      purchaseExchangeRateProvider,
     ],
   ),
   InvalidationContribution(
