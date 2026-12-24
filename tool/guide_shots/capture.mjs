@@ -98,17 +98,15 @@ for (const lang of langs) {
     await sleep(page, 2500);
     persona = null;
   }
-  // The demo bar's chip is not a menu: each tap moves to the next persona
-  // (owner -> member -> administrator -> kiosk tablet -> owner) and the chip
-  // names the one in use.
-  const CYCLE = ['owner', 'member', 'admin', 'kiosk'];
+  // The demo bar names the person in use; a tap there unfolds all four, and a tap on one of them folds them again.
   async function setPersona(p) {
-    for (let i = 0; i < CYCLE.length && persona !== p; i++) {
-      await click(t(PERSONA[persona]));
-      await sleep(page, 3500);
-      persona = CYCLE[(CYCLE.indexOf(persona) + 1) % CYCLE.length];
-    }
-    if (persona !== p) throw new Error(`could not switch to ${p}`);
+    if (persona === p) return;
+    if (!PERSONA[p]) throw new Error(`no such person: ${p}`);
+    await click(t(PERSONA[persona]));
+    await sleep(page, 900);
+    await click(t(PERSONA[p]));
+    await sleep(page, 3500);
+    persona = p;
   }
   async function run(steps) {
     for (const s of steps) {
@@ -161,8 +159,10 @@ for (const lang of langs) {
   }
   // A form that is still loading is work in progress: wait for the spinners
   // to go and for two renders, 700 ms apart, to come out byte-identical.
+  // The pointer waits in a corner: where it rests, a control says its name over the picture.
   async function settle(keepTips = false) {
     if (!keepTips) await clearTips();
+    await page.mouse.move(1, 1);
     await app.settle();
   }
   // Grow the window until the screen no longer scrolls, so a long form is
