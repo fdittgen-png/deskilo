@@ -164,7 +164,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
         if (!command.effectiveFrom.isAfter(t.effectiveFrom)) {
           throw StateError('a new term starts after the one in force');
         }
-        terms.add(_settled(l.id, leaseTermWith(t, effectiveTo: addCalendarDays(command.effectiveFrom, -1))));
+        terms.add(_settled(l.id, _termWith(t, effectiveTo: addCalendarDays(command.effectiveFrom, -1))));
       } else {
         terms.add(t);
       }
@@ -201,7 +201,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     }
     final terms = [
       for (final t in l.terms)
-        _settled(l.id, leaseTermWith(t, effectiveTo: t.effectiveTo ?? command.effectiveEnd)),
+        _settled(l.id, _termWith(t, effectiveTo: t.effectiveTo ?? command.effectiveEnd)),
     ];
     return _put(
       _copy(
@@ -322,7 +322,7 @@ class DemoLeasePeriods {
       );
       due = next(due);
     }
-    return leaseTermWith(
+    return _termWith(
       term,
       occurrencesDone: term.occurrencesDone + _periods.periodsOf(term.id).length - before.length,
     );
@@ -330,7 +330,7 @@ class DemoLeasePeriods {
 }
 
 /// [term] with another last day or another number of periods, the rest as it is.
-LeaseTerm leaseTermWith(LeaseTerm term, {DateTime? effectiveTo, int? occurrencesDone}) => LeaseTerm(
+LeaseTerm _termWith(LeaseTerm term, {DateTime? effectiveTo, int? occurrencesDone}) => LeaseTerm(
   id: term.id,
   kind: term.kind,
   label: term.label,
