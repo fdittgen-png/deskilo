@@ -13,6 +13,8 @@ export type FeedItem = {
   start: string;
   end?: string | null;
   day?: string | null;
+  /** Whether the date is a day without an hour. */
+  all_day?: boolean | null;
   title?: string | null;
   business?: string | null;
 };
@@ -107,14 +109,15 @@ export function fold(line: string): string[] {
   return pieces;
 }
 
-/** The feed: one VCALENDAR, a VEVENT per date; a date without an end is a whole day. */
+/** The feed: one VCALENDAR, a VEVENT per date; a day without an hour, and a date without an end, is a whole day. */
 export function calendarText(items: FeedItem[], now: Date): string {
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DesKilo//Calendar//EN", "CALSCALE:GREGORIAN"];
   const stamp = instant(now.toISOString());
   for (const item of items) {
     lines.push("BEGIN:VEVENT", `UID:${item.uid}`, `DTSTAMP:${stamp}`);
-    if (item.end) {
-      lines.push(`DTSTART:${instant(item.start)}`, `DTEND:${instant(item.end)}`);
+    const timed = item.end && !item.all_day;
+    if (timed) {
+      lines.push(`DTSTART:${instant(item.start)}`, `DTEND:${instant(item.end!)}`);
     } else if (item.day) {
       lines.push(`DTSTART;VALUE=DATE:${day(item.day)}`, `DTEND;VALUE=DATE:${day(item.day, 1)}`);
     } else {
@@ -122,7 +125,7 @@ export function calendarText(items: FeedItem[], now: Date): string {
     }
     lines.push(`SUMMARY:${escapeText(item.title ?? "")}`);
     if (item.business) lines.push(`LOCATION:${escapeText(item.business)}`);
-    lines.push(item.end ? "TRANSP:OPAQUE" : "TRANSP:TRANSPARENT", "END:VEVENT");
+    lines.push(timed ? "TRANSP:OPAQUE" : "TRANSP:TRANSPARENT", "END:VEVENT");
   }
   lines.push("END:VCALENDAR");
   return lines.flatMap(fold).map((l) => l + "\r\n").join("");

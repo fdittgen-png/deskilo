@@ -12672,6 +12672,14 @@
       }
     }
   },
+  "calendarSessionYouOrganise": "You organise it",
+  "@calendarSessionYouOrganise": {
+    "description": "on a class of the person's calendar: they organise it"
+  },
+  "calendarSessionYouTeach": "You teach it",
+  "@calendarSessionYouTeach": {
+    "description": "on a class of the person's calendar: they teach it"
+  },
   "calendarShowOnPlan": "Show on plan",
   "@calendarShowOnPlan": {
     "description": "Reservation detail sheet button jumping to the Plan tab with the seat's level shown and the seat highlighted (#182)"
@@ -21912,6 +21920,18 @@
       }
     }
   },
+  "eventPurchaseTaxQualified": "{actor} stated the VAT of bill {reference}",
+  "@eventPurchaseTaxQualified": {
+    "description": "A line of the activity log: somebody stated the VAT of an approved supplier's bill afterwards. reference is the bill's own number.",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "eventQuotaRequested": "{actor} requests {halfDays, plural, one{1 extra half-day} other{{halfDays} extra half-days}} for {period}",
   "@eventQuotaRequested": {
     "description": "Feed line of a quota-extension request event",
@@ -22504,6 +22524,10 @@
   "eventTypePrivacyIncident": "Privacy incident",
   "@eventTypePrivacyIncident": {
     "description": "Shown as the text in event labels (events)."
+  },
+  "eventTypePurchaseTaxQualified": "VAT of a bill stated",
+  "@eventTypePurchaseTaxQualified": {
+    "description": "The name of a kind of entry in the activity log: somebody stated the VAT of an approved supplier's bill afterwards."
   },
   "eventTypeQuota": "Extra half-days",
   "@eventTypeQuota": {
@@ -28142,6 +28166,26 @@
   "@guideActionSelectResource": {
     "description": "#1867 live guide host"
   },
+  "guideAdviceAdd": "Add advice",
+  "@guideAdviceAdd": {
+    "description": "The guides and their editor: guideAdviceAdd"
+  },
+  "guideAdviceDelete": "Delete the advice",
+  "@guideAdviceDelete": {
+    "description": "The guides and their editor: guideAdviceDelete"
+  },
+  "guideAdviceDeleted": "Advice deleted.",
+  "@guideAdviceDeleted": {
+    "description": "The guides and their editor: guideAdviceDeleted"
+  },
+  "guideAdviceEdit": "Edit the advice",
+  "@guideAdviceEdit": {
+    "description": "The guides and their editor: guideAdviceEdit"
+  },
+  "guideAdviceTitle": "If it is refused",
+  "@guideAdviceTitle": {
+    "description": "The guides and their editor: guideAdviceTitle"
+  },
   "guideBookingRefusedRecovery": "The booking was refused (the place is taken or a rule forbids it). Choose another place or period, then confirm again.",
   "@guideBookingRefusedRecovery": {
     "description": "#1867 live guide host"
@@ -28153,6 +28197,73 @@
   "guideBuiltinBookingIntro": "This guide shows how to book a place: choose the day and the period, pick a place, then confirm. Nothing is booked until you confirm.",
   "@guideBuiltinBookingIntro": {
     "description": "#1867 live guide host"
+  },
+  "guideDraftContinue": "Go on editing",
+  "@guideDraftContinue": {
+    "description": "The guides and their editor: guideDraftContinue"
+  },
+  "guideDraftOpen": "Not kept yet: {name}",
+  "@guideDraftOpen": {
+    "description": "The guides and their editor: guideDraftOpen",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guideEditAddNote": "Add a note below",
+  "@guideEditAddNote": {
+    "description": "The guides and their editor: guideEditAddNote"
+  },
+  "guideEditDelete": "Delete the step",
+  "@guideEditDelete": {
+    "description": "The guides and their editor: guideEditDelete"
+  },
+  "guideEditDeleted": "Step deleted.",
+  "@guideEditDeleted": {
+    "description": "The guides and their editor: guideEditDeleted"
+  },
+  "guideEditFull": "A guide takes {max, plural, one{{max} step} other{{max} steps}} at most. Delete one first.",
+  "@guideEditFull": {
+    "description": "The guides and their editor: guideEditFull",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "guideEditJoin": "Join with the next step",
+  "@guideEditJoin": {
+    "description": "The guides and their editor: guideEditJoin"
+  },
+  "guideEditJoined": "Steps joined.",
+  "@guideEditJoined": {
+    "description": "The guides and their editor: guideEditJoined"
+  },
+  "guideEditMoveDown": "Move down",
+  "@guideEditMoveDown": {
+    "description": "The guides and their editor: guideEditMoveDown"
+  },
+  "guideEditMoveUp": "Move up",
+  "@guideEditMoveUp": {
+    "description": "The guides and their editor: guideEditMoveUp"
+  },
+  "guideEditMoved": "Step moved.",
+  "@guideEditMoved": {
+    "description": "The guides and their editor: guideEditMoved"
+  },
+  "guideEditNoteAdded": "Note added.",
+  "@guideEditNoteAdded": {
+    "description": "The guides and their editor: guideEditNoteAdded"
+  },
+  "guideEditTooLong": "Together the words are longer than {max, plural, one{{max} character} other{{max} characters}}. Shorten one of the steps first.",
+  "@guideEditTooLong": {
+    "description": "The guides and their editor: guideEditTooLong",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "guideHostBack": "Back",
   "@guideHostBack": {
@@ -28399,6 +28510,10 @@
   "@guideHostTitle": {
     "description": "#1867 live guide host"
   },
+  "guideHostTwice": "This is on the page more than once. Choose the one you mean.",
+  "@guideHostTwice": {
+    "description": "The guides and their editor: guideHostTwice"
+  },
   "guideHostUncertain": "The answer did not arrive. Check whether it happened before trying again.",
   "@guideHostUncertain": {
     "description": "#1867 live guide host"
@@ -28406,6 +28521,10 @@
   "guideHostWaiting": "Waiting for the result…",
   "@guideHostWaiting": {
     "description": "#1867 live guide host"
+  },
+  "guidePageUnnamed": "another page",
+  "@guidePageUnnamed": {
+    "description": "Said of a page whose own title is not known to a guide, as in: Open: another page"
   },
   "guideRecordKind": "{kind, select, bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
   "@guideRecordKind": {
@@ -28415,6 +28534,37 @@
         "type": "String"
       }
     }
+  },
+  "guideSecondBody": "“{running}” is not finished. Which guide goes on?",
+  "@guideSecondBody": {
+    "description": "The guides and their editor: guideSecondBody",
+    "placeholders": {
+      "running": {
+        "type": "String"
+      }
+    }
+  },
+  "guideSecondKeep": "Go on with “{name}”",
+  "@guideSecondKeep": {
+    "description": "The guides and their editor: guideSecondKeep",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guideSecondStart": "Start “{name}”",
+  "@guideSecondStart": {
+    "description": "The guides and their editor: guideSecondStart",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guideSecondTitle": "Another guide is running",
+  "@guideSecondTitle": {
+    "description": "The guides and their editor: guideSecondTitle"
   },
   "guideStart": "Start the guide",
   "@guideStart": {
@@ -39918,6 +40068,10 @@
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
   },
+  "meCalendarAllDay": "All day",
+  "@meCalendarAllDay": {
+    "description": "in place of the hour of an item that takes the day"
+  },
   "meCalendarBusinessFilter": "Business",
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
@@ -40062,6 +40216,10 @@
   "meCalendarKindMeeting": "Meeting",
   "@meCalendarKindMeeting": {
     "description": "#4735 M3 a date of the calendar: a meeting"
+  },
+  "meCalendarKindOrganising": "Class you organise",
+  "@meCalendarKindOrganising": {
+    "description": "an item's kind: a class the person organises and does not teach"
   },
   "meCalendarKindReminder": "Reminder received",
   "@meCalendarKindReminder": {
@@ -68313,7 +68471,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}",
+  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}",
   "@soleDecisionWhat": {
     "description": "What was decided alone",
     "placeholders": {
@@ -76076,6 +76234,10 @@
   "@taskWizardGuideName": {
     "description": "Task wizard: taskWizardGuideName"
   },
+  "taskWizardGuideNotDeleted": "The guide could not be deleted.",
+  "@taskWizardGuideNotDeleted": {
+    "description": "The guides and their editor: taskWizardGuideNotDeleted"
+  },
   "taskWizardGuideNotSaved": "The guide could not be kept.",
   "@taskWizardGuideNotSaved": {
     "description": "Task wizard: taskWizardGuideNotSaved"
@@ -76119,6 +76281,18 @@
   "taskWizardUnavailable": "The task recorder is turned off in this workspace: guides can be read and edited here, but not followed.",
   "@taskWizardUnavailable": {
     "description": "Task wizard: taskWizardUnavailable"
+  },
+  "taskWizardUnreadableGuide": "A guide that cannot be read",
+  "@taskWizardUnreadableGuide": {
+    "description": "The guides and their editor: taskWizardUnreadableGuide"
+  },
+  "taskWizardUnreadableGuideBody": "A newer version of the app may still be able to read it. Once deleted, it cannot be brought back.",
+  "@taskWizardUnreadableGuideBody": {
+    "description": "The guides and their editor: taskWizardUnreadableGuideBody"
+  },
+  "taskWizardUnreadableGuideHint": "It may come from a newer version of the app. It stays until you delete it.",
+  "@taskWizardUnreadableGuideHint": {
+    "description": "The guides and their editor: taskWizardUnreadableGuideHint"
   },
   "taskWorkbenchAccepted": "Accepted: .json and .deskilo-task.zip, up to {megabytes} MB.",
   "@taskWorkbenchAccepted": {

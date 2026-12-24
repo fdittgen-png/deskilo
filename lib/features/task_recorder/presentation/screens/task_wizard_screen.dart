@@ -17,7 +17,6 @@
 
 import 'dart:async';
 
-import 'package:deskilo_task_recording/task_guide.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,20 +28,22 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/row_menu.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/stored_guide.dart';
 import '../../domain/stored_recording.dart';
 import '../../guide/builtin_guides.dart';
-import '../../guide/guide_codec.dart';
 import '../../guide/guide_destination.dart';
-import '../../guide/guide_session.dart';
+import '../../providers/guide_drafts.dart';
 import '../../providers/recorder_providers.dart';
 import '../recorder_labels.dart';
 import '../recorder_pages.dart';
 import '../route_classification.dart';
+import '../start_guide.dart';
 import 'guide_draft_screen.dart';
 import 'recording_review_screen.dart';
 import 'task_wizard/task_wizard_add_guide.dart';
@@ -84,7 +85,7 @@ class TaskWizardScreen extends ConsumerWidget {
                     title: Text(builtinGuideTitle(l10n, g)),
                     trailing: FilledButton.tonal(
                       key: ValueKey('task-wizard-start-builtin-${g.name}'),
-                      onPressed: () => _start(context, ref, builtinGuide(l10n, g)),
+                      onPressed: () => startGuide(context, ref, builtinGuide(l10n, g)),
                       child: Text(l10n.guideStart),
                     ),
                   ),
@@ -145,30 +146,40 @@ class TaskWizardScreen extends ConsumerWidget {
   }
 }
 
-/// Starts [guide] on the live app, or says why it cannot.
-void _start(BuildContext context, WidgetRef ref, TaskGuide guide) {
-  final l10n = context.l10n;
-  final decoded = decodeGuideText(encodeGuideText(guide));
-  if (!decoded.runnable) {
-    AppSnack.error(context, l10n.guideStartNotRunnable);
-    return;
-  }
-  if (!ref.read(guideSessionProvider.notifier).start(decoded.guide!)) {
-    AppSnack.error(context, l10n.guideStartRefused);
-    return;
-  }
-  // Back to the app, where the guide is followed.
-  Navigator.of(context).popUntil((route) => route.isFirst);
-}
-
+/// The guides of the person: what is being edited, what is kept, and what
+/// cannot be read. A failed read is said as such, never as "none".
 class _MyGuides extends ConsumerWidget {
   const _MyGuides();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final drafts = ref.watch(guideDraftsProvider).values;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final draft in drafts) _DraftTile(draft: draft),
+        AsyncReadBody<GuideLibrary>.part(
+          value: ref.watch(myGuidesProvider),
+          onRetry: () => ref.invalidate(myGuidesProvider),
+          retryKey: const ValueKey('task-wizard-guides-retry'),
+          isEmpty: (library) =>
+              library.guides.isEmpty && library.unreadable.isEmpty,
+          data: (library) => _library(context, ref, library, drafts.isEmpty),
+        ),
+      ],
+    );
+  }
+
+  /// The kept guides, or with [alone] and none kept the way to the first one.
+  Widget _library(
+    BuildContext context,
+    WidgetRef ref,
+    GuideLibrary library,
+    bool alone,
+  ) {
     final l10n = context.l10n;
-    final guides = ref.watch(myGuidesProvider).value ?? const <StoredGuide>[];
-    if (guides.isEmpty) {
+    if (library.guides.isEmpty && library.unreadable.isEmpty) {
+      if (!alone) return const SizedBox.shrink();
       return Builder(
         builder: (line) => TaskWizardEmptyLine(
           key: const ValueKey('task-wizard-no-guides'),
@@ -180,7 +191,49 @@ class _MyGuides extends ConsumerWidget {
       );
     }
     return Column(
-      children: [for (final stored in guides) _GuideTile(stored: stored)],
+      children: [
+        for (final stored in library.guides) _GuideTile(stored: stored),
+        for (final guide in library.unreadable)
+          ListTile(
+            key: ValueKey('task-wizard-unreadable-${guide.id}'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.error_outline),
+            title: Text(l10n.taskWizardUnreadableGuide),
+            subtitle: Text(l10n.taskWizardUnreadableGuideHint),
+            trailing: IconButton(
+              key: ValueKey('task-wizard-delete-unreadable-${guide.id}'),
+              tooltip: l10n.taskWizardDeleteGuide,
+              icon: const Icon(Icons.delete_outline),
+              onPressed: () => _GuideTile.delete(
+                context,
+                ref,
+                guide.id,
+                body: l10n.taskWizardUnreadableGuideBody,
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// A guide with changes that were not kept, to go on with.
+class _DraftTile extends StatelessWidget {
+  const _DraftTile({required this.draft});
+
+  final GuideDraft draft;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return ListTile(
+      key: ValueKey('task-wizard-draft-${draft.id}'),
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.edit_note),
+      title: Text(l10n.guideDraftOpen(draft.guide.title ?? l10n.guideHostTitle)),
+      subtitle: Text(l10n.guideDraftContinue),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => guideDraftPage.open<void>(context, GuideDraftScreen.open(draft)),
     );
   }
 }
@@ -214,7 +267,7 @@ class _GuideTile extends ConsumerWidget {
                   (step) => guideStepRoute(guide.steps, step) == null,
                 )
                 ? _edit(context, ref)
-                : _start(context, ref, guide),
+                : startGuide(context, ref, guide),
             child: Text(l10n.guideStart),
           ),
           RowMenu(
@@ -251,16 +304,27 @@ class _GuideTile extends ConsumerWidget {
     ref.invalidate(myGuidesProvider);
   }
 
-  Future<void> _delete(BuildContext context, WidgetRef ref) async {
+  Future<void> _delete(BuildContext context, WidgetRef ref) => delete(
+    context,
+    ref,
+    stored.id,
+    body: context.l10n.taskWizardDeleteGuideBody,
+  );
+
+  /// Deletes the library guide [id] after one question, which says [body].
+  static Future<void> delete(
+    BuildContext context,
+    WidgetRef ref,
+    String id, {
+    required String body,
+  }) async {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
     final ok = await showAppDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
         title: Text(l10n.taskWizardDeleteGuide),
-        content: Text(
-          l10n.taskWizardDeleteGuideBody,
-        ),
+        content: Text(body),
         actions: [
           TextButton(
             key: const ValueKey('task-wizard-delete-cancel'),
@@ -275,9 +339,19 @@ class _GuideTile extends ConsumerWidget {
         ],
       ),
     );
-    if (ok != true) return;
-    await ref.read(guideStoreProvider)?.delete(stored.id);
-    ref.invalidate(myGuidesProvider);
+    if (ok != true || !context.mounted) return;
+    try {
+      await ref.read(guideStoreProvider)?.delete(id);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('recorder', 'guide not deleted (${e.runtimeType})', error: e, stackTrace: st);
+      if (context.mounted) AppSnack.error(context, l10n.taskWizardGuideNotDeleted);
+      return;
+    }
+    if (!context.mounted) return;
+    // Changes of a deleted guide have nothing to be kept in.
+    ref
+      ..read(guideDraftsProvider.notifier).drop(id)
+      ..invalidate(myGuidesProvider);
   }
 }
 
@@ -287,8 +361,22 @@ class _Recordings extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final recordings =
-        ref.watch(myRecordingsProvider).value ?? const <StoredRecording>[];
+    return AsyncReadBody<List<StoredRecording>>.part(
+      value: ref.watch(myRecordingsProvider),
+      onRetry: () => ref.invalidate(myRecordingsProvider),
+      retryKey: const ValueKey('task-wizard-recordings-retry'),
+      isEmpty: (recordings) => recordings.isEmpty,
+      data: (recordings) => _list(context, ref, l10n, recordings),
+    );
+  }
+
+  /// The recordings, or the way to the first one.
+  Widget _list(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+    List<StoredRecording> recordings,
+  ) {
     if (recordings.isEmpty) {
       return TaskWizardEmptyLine(
         key: const ValueKey('task-wizard-no-recordings'),

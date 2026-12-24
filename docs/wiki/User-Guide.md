@@ -395,6 +395,8 @@ One calendar holds the dates of every business you are connected to: your bookin
 4. Narrow the dates with **Business** (or **All businesses**) and with **Bookings & presence**, **Alerts & messages** or **Money**.
 5. Tap a date. In a business you belong to, that business opens. An invoice or a reminder another business sent you opens in **My finances**, as you received it.
 
+A class you lead shows once, as **Class you teach** or **Class you organise**. In a business whose projects you may read, the dates of its projects show too: work with an hour at that hour, other work and the first and last day of a project as **All day**, **First day** or **Last day** at the head of the day. Each gives the title and the business, never an amount or a customer. **Projects** narrows the calendar to them, and opening one leads to the project in its business. Your calendar address passes on such days as dates without an hour, and leaves them out while it shows only when you are busy.
+
 On a wide screen (a tablet on its side or a computer), the businesses and the groups stand on the left, the week, the month or the agenda fills the middle, and the day you pick is listed on the right. Click a date to see it there with its business, its time and, for a document received, its number and amount, then open it from there. The keys T (today), ← and → (the previous and the next period), W (week) and M (month) work on this page.
 
 **Your calendar elsewhere.** The download button at the top saves the dates on screen as a calendar file (.ics) that Outlook, Apple Calendar or Google Calendar imports, every date in full. To keep another calendar up to date instead, tap **Subscribe from another calendar** and **Make my address**: it shows **Busy times only** (when you are taken, called "Busy", and nothing else) unless you choose **Every date in full**. The address is shown once: **Copy the address** and add it to your other calendar as a subscription. It follows what changes here. **New address** replaces it (the current one stops working), and **Remove the address** ends it. Switching an address in use to **Every date in full**, **New address** and **Remove the address** each ask first, saying what changes.
@@ -9130,7 +9132,7 @@ You want to capture what you do, so it can become a document or a guide.
 
 **Good to know**
 
-- A recording lasts up to 500 steps or 30 minutes, and is deleted from the device after 30 days. A file you exported stays where you saved it.
+- A recording lasts up to 500 steps or 30 minutes, and is deleted from the device after 30 days. A file you exported stays where you saved it. It goes the next time the app starts, not while you look at the list. One that cannot be read stays in the list until you delete it.
 - Each step names the screen, the action and what the app answered, such as **Booked** or **Refused**.
 - Sign-in, payment, messages and other protected screens leave only a marker.
 - If you move to another account or workspace, the recording ends.
@@ -9244,11 +9246,13 @@ A guide reads badly, or a step points to the wrong page. Fix it in the draft.
 1. In the [Task wizard](https://fdittgen-png.github.io/deskilo/#/task-wizard), tap **Edit** beside your guide.
 2. On a step, tap **Write the words** and type your own text.
 3. Under **Step destination**, choose the page the step refers to. Tap **Open & highlight** to check.
-4. Switch **The reader may skip it** on for a step that is optional.
-5. Tap **Save the changes**.
+4. Use the buttons on a step to move it up or down, add a note below, join it with the next step or delete it. Under **If it is refused**, write what the reader should do then. **Undo** takes the last change back.
+5. Switch **The reader may skip it** on for a step that is optional.
+6. Tap **Save the changes**.
 
 **Good to know**
 
+- Leaving with changes asks first. **Start the guide** and **Open & highlight** keep your changes: the [Task wizard](https://fdittgen-png.github.io/deskilo/#/task-wizard) lists them under **Not kept yet**. Closing the app loses them, so tap **Save the changes** when you are done.
 - A step marked **An instruction still to be written** needs your words. **A step the recorder cannot describe** and **Do this step yourself** are done by the reader.
 - Steps on protected screens, such as payment, ask the reader to do them alone.
 - You cannot make a guide expect an outcome its action does not have; that part is fixed.

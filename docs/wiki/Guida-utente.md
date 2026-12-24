@@ -395,6 +395,8 @@ Un solo calendario riunisce le date di tutte le attività a cui è collegato: le
 4. Restringa con **Attività** (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**.
 5. Tocchi una data. In un'attività di cui è membro, questa si apre. Una fattura o un sollecito di un'altra attività si apre in **Le mie finanze**, come l'ha ricevuto.
 
+Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Lezione che organizza**. In un'attività di cui può leggere i progetti compaiono anche le loro date: il lavoro con un orario a quell'ora, l'altro lavoro e il primo e l'ultimo giorno di un progetto in cima alla giornata, come **Tutto il giorno**, **Primo giorno** o **Ultimo giorno**. Ognuna indica il titolo e l'attività, mai un importo o un cliente. **Progetti** restringe il calendario a queste date, e aprirne una porta al progetto nella sua attività. L'indirizzo del suo calendario trasmette questi giorni come date senza orario, e li omette finché mostra solo quando è occupato.
+
 Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i gruppi stanno a sinistra, la settimana, il mese o l'agenda occupano il centro, e il giorno scelto è elencato a destra. Faccia clic su una data per vederla lì con la sua attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì. I tasti T (oggi), ← e → (il periodo precedente e quello successivo), W (settimana) e M (mese) funzionano in questa pagina.
 
 **Il Suo calendario altrove.** Il pulsante di download in alto salva le date sullo schermo come file di calendario (.ics) che Outlook, Calendario Apple o Google Calendar importano, ogni data per intero. Per tenere aggiornato un altro calendario, tocchi **Si abboni da un altro calendario** e **Crea il mio indirizzo**: mostra **Solo orari occupati** (quando è impegnato, con la parola «Occupato», e nient'altro), a meno che non scelga **Ogni data per intero**. L'indirizzo viene mostrato una sola volta: **Copia l'indirizzo** e lo aggiunga come abbonamento nell'altro calendario. Segue ciò che cambia qui. **Nuovo indirizzo** lo sostituisce (quello attuale smette di funzionare) e **Rimuovi l'indirizzo** lo chiude. Passare un indirizzo in uso a tutti i dettagli, crearne uno nuovo o rimuoverlo chiede prima conferma, dicendo cosa cambia.
@@ -9130,7 +9132,7 @@ Vuole catturare ciò che fa, perché diventi un documento o una guida.
 
 **Da sapere**
 
-- Una registrazione dura fino a 500 passaggi o 30 minuti e viene eliminata dal dispositivo dopo 30 giorni. Un file esportato resta dove l'ha salvato.
+- Una registrazione dura fino a 500 passaggi o 30 minuti e viene eliminata dal dispositivo dopo 30 giorni. Un file esportato resta dove l'ha salvato. Viene eliminata al successivo avvio dell’app, non mentre guarda l’elenco. Una registrazione illeggibile resta nell’elenco finché non la elimina.
 - Ogni passaggio indica la schermata, l'azione e ciò che l'app ha risposto, come **Prenotato** o **Rifiutato**.
 - Accesso, pagamento, messaggi e altre schermate protette lasciano soltanto un segnaposto.
 - Se passa a un altro account o a un altro spazio, la registrazione termina.
@@ -9244,11 +9246,13 @@ Una guida si legge male, oppure un passaggio rimanda alla pagina sbagliata. La c
 1. Nella [Procedura guidata delle attività](https://fdittgen-png.github.io/deskilo/#/task-wizard), tocchi **Modifica** accanto alla Sua guida.
 2. Su un passaggio, tocchi **Scrivi il testo** e digiti il Suo testo.
 3. Sotto **Destinazione del passaggio**, scelga la pagina a cui il passaggio si riferisce. Tocchi **Apri ed evidenzia** per verificare.
-4. Attivi **Il lettore può saltarlo** per un passaggio facoltativo.
-5. Tocchi **Salva le modifiche**.
+4. Con i pulsanti di un passaggio può spostarlo su o giù, aggiungere una nota sotto, unirlo al passaggio successivo o eliminarlo. In **Se viene rifiutato** scriva che cosa fare in quel caso. **Annulla** ripristina l’ultima modifica.
+5. Attivi **Il lettore può saltarlo** per un passaggio facoltativo.
+6. Tocchi **Salva le modifiche**.
 
 **Da sapere**
 
+- Uscendo con modifiche viene prima chiesta conferma. Avviare la guida o mostrare un passaggio conserva le modifiche: l'[Assistente attività](https://fdittgen-png.github.io/deskilo/#/task-wizard) le elenca in **Non ancora salvata**. Chiudendo l’app si perdono; le salvi alla fine.
 - Un passaggio contrassegnato **Un'istruzione ancora da scrivere** richiede le Sue parole. **Un passaggio che il registratore non sa descrivere** ed **Esegua questo passaggio da sé** li esegue il lettore.
 - I passaggi su schermate protette, come il pagamento, chiedono al lettore di eseguirli da solo.
 - Non può far attendere a una guida un esito che la sua azione non ha; quella parte è fissa.

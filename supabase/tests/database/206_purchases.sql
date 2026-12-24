@@ -322,7 +322,7 @@ select ok((pg_temp.as_json(pg_temp.u(3), format(
 -- ── G: supplier bills ──────────────────────────────────────────────────
 select set_config('t.bill', pg_temp.as_json(pg_temp.u(1), format(
   'select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)', current_setting('t.a'), 'a0000000-0000-4000-8000-000000000020',
-  jsonb_build_object('kind', 'bill', 'supplier_id', '00000000-0000-4000-8000-0000257300a1', 'original_reference', 'F-2026-7',
+  jsonb_build_object('kind', 'bill', 'original_date', public.workspace_today(current_setting('t.a')::uuid), 'supplier_id', '00000000-0000-4000-8000-0000257300a1', 'original_reference', 'F-2026-7',
     'due_on', '2026-11-30', 'lines', jsonb_build_array(jsonb_build_object('description', 'Rent', 'gross_cents', 90000)))::text))::text, true);
 select is(current_setting('t.bill')::jsonb ->> 'state', 'draft', 'G: golden: the owner captures a supplier bill as a draft');
 select set_config('t.pb', current_setting('t.bill')::jsonb ->> 'purchase_id', true);

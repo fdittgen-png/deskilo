@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/calendar/calendar_item.dart';
 import '../../../../core/calendar/calendar_kind_labels.dart';
+import '../../../../core/calendar/class_role.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/status_colors.dart';
@@ -90,6 +91,7 @@ class CalendarItemRow extends ConsumerWidget {
         [
           time,
           if (memberName.isNotEmpty) memberName,
+          ?_roleLabel(l10n, item.role),
           ?_statusLabel(l10n, item, ref.watch(waitingBookingIdsProvider)),
         ].join(' · '),
       ),
@@ -101,6 +103,13 @@ class CalendarItemRow extends ConsumerWidget {
       onTap: onTap,
     );
   }
+
+  /// How the person leads the class of the row, in words; null when they do not.
+  String? _roleLabel(AppLocalizations l10n, ClassRole? role) => switch (role) {
+    ClassRole.teacher => l10n.calendarSessionYouTeach,
+    ClassRole.organiser => l10n.calendarSessionYouOrganise,
+    null => null,
+  };
 
   /// `type.action` from the server, read the way the feed reads it: the
   /// type's own name and a verb — never the wire words.
