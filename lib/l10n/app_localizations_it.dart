@@ -35046,6 +35046,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get newFromCodeLabel => 'Codice DesKilo';
+
+  @override
   String get newFromCodeNoAnswer =>
       'Non è arrivata alcuna risposta. Il collegamento potrebbe essere stato chiesto. Prema di nuovo: nulla viene aggiunto due volte.';
 

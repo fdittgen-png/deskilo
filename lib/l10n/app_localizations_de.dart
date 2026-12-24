@@ -35089,6 +35089,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get newFromCodeLabel => 'DesKilo-Code';
+
+  @override
   String get newFromCodeNoAnswer =>
       'Es kam keine Antwort. Die Verknüpfung ist vielleicht angefragt. Bitte drücken Sie erneut: Es wird nichts doppelt angelegt.';
 

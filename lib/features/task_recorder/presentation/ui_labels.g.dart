@@ -13775,6 +13775,7 @@ Map<String, _Getter> _part22() => {
   'nationalChannelsDayNeeded': (l) => l.nationalChannelsDayNeeded,
   'negotiationCardTitle': (l) => l.negotiationCardTitle,
   'negotiationProposeTitle': (l) => l.negotiationProposeTitle,
+  'newFromCodeLabel': (l) => l.newFromCodeLabel,
   'newMemberDefaultsUnset': (l) => l.newMemberDefaultsUnset,
   'onboardingSummaryBillingOn': (l) => l.onboardingSummaryBillingOn,
   'orderAdvanceHint': (l) => l.orderAdvanceHint,

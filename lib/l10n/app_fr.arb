@@ -19193,6 +19193,7 @@
   "newFromCodeField": "Cette entreprise est-elle sur DesKilo ? Saisissez son code",
   "newFromCodeHelp": "Le nom vient avec le code. Les autres informations suivent quand l’entreprise confirme le lien.",
   "newFromCodeKnown": "{name} est déjà présent.",
+  "newFromCodeLabel": "Code DesKilo",
   "newFromCodeNoAnswer": "Aucune réponse n’est arrivée. Le lien est peut-être demandé. Veuillez appuyer à nouveau : rien n’est ajouté deux fois.",
   "newFromCodeWaits": "{name} est ajouté. Le lien attend une réponse.",
   "newGroupCreate": "Créer le groupe",

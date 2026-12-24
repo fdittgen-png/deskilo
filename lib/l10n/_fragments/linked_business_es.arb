@@ -61,6 +61,7 @@
   "linkedRentalsSpan": "Desde {from} hasta {until}",
   "linkedRentalsNoCharge": "aún sin cargo",
   "newFromCodeField": "¿Está en DesKilo? Introduzca su código",
+  "newFromCodeLabel": "Código de DesKilo",
   "newFromCodeHelp": "El nombre llega con el código. Los demás datos siguen cuando la empresa confirma el vínculo.",
   "newFromCodeAsk": "Solicitar el vínculo",
   "newFromCodeBad": "Este código no funciona. No se ha añadido nada.",

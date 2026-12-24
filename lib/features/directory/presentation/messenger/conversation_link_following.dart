@@ -69,7 +69,7 @@ mixin ConversationLinkFollowing<T extends ConsumerStatefulWidget>
         if (!readAgain) {
           readAgain = true;
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) ref.invalidate(messengerInboxProvider);
+            if (mounted) readInboxAgain(ref);
           });
           return;
         }

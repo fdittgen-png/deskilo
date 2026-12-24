@@ -25,6 +25,9 @@ const newQuoteId = 'new';
 /// #4623 -- the id an order's editor is opened with for an order not yet made (`Routes.moneyOrderNew`).
 const newOrderId = 'new';
 
+/// The address parameter that names the customer a page is opened for.
+const _customerQuery = 'customer';
+
 abstract final class Routes {
   /// The task wizard: guides, recordings and tools in one place.
   static const taskWizard = '/task-wizard';
@@ -237,15 +240,12 @@ abstract final class Routes {
     queryParameters: {'customer': customerId, 'rental': reservationIds.isEmpty ? 'due' : reservationIds},
   ).toString();
 
-  /// The address parameter that names the customer a page is opened for.
-  static const customerQuery = 'customer';
-
   /// The page at [path] for [customerId]: a new quote, order or invoice of that customer, or its orders.
   static String forCustomer(String path, String customerId) =>
-      Uri(path: path, queryParameters: {customerQuery: customerId}).toString();
+      Uri(path: path, queryParameters: {_customerQuery: customerId}).toString();
 
   /// The customer the address [uri] names; null when it names none.
-  static String? customerOf(Uri uri) => switch (uri.queryParameters[customerQuery]) {
+  static String? customerOf(Uri uri) => switch (uri.queryParameters[_customerQuery]) {
     final id? when id.isNotEmpty => id,
     _ => null,
   };

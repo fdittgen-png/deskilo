@@ -46198,7 +46198,7 @@
   },
   "newFromCodeField": "Are they on DesKilo? Enter their code",
   "@newFromCodeField": {
-    "description": "The first field of a new customer or supplier: the link code that business gave."
+    "description": "The question over the first field of a new customer or supplier: the link code that business gave."
   },
   "newFromCodeHelp": "Their name comes with the code. The other details follow when they confirm the link.",
   "@newFromCodeHelp": {
@@ -46212,6 +46212,10 @@
         "type": "String"
       }
     }
+  },
+  "newFromCodeLabel": "DesKilo code",
+  "@newFromCodeLabel": {
+    "description": "The label of the field under that question: the link code of the other business. Short, it stands on the field's line."
   },
   "newFromCodeNoAnswer": "No answer came. The link may have been asked for. Please press again: nothing is added twice.",
   "@newFromCodeNoAnswer": {

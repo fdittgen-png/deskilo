@@ -53906,7 +53906,7 @@ abstract class AppLocalizations {
   /// **'This code does not work. Nothing was added.'**
   String get newFromCodeBad;
 
-  /// The first field of a new customer or supplier: the link code that business gave.
+  /// The question over the first field of a new customer or supplier: the link code that business gave.
   ///
   /// In en, this message translates to:
   /// **'Are they on DesKilo? Enter their code'**
@@ -53923,6 +53923,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} is already here.'**
   String newFromCodeKnown(String name);
+
+  /// The label of the field under that question: the link code of the other business. Short, it stands on the field's line.
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo code'**
+  String get newFromCodeLabel;
 
   /// Under the code field: the request got no answer.
   ///

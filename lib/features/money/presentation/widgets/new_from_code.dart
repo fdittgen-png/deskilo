@@ -86,13 +86,16 @@ class NewFromCode {
     return null;
   }
 
-  /// The field, and what a typed code means; [onChanged] redraws the form.
+  /// The question, the field under it, and what a typed code means; [onChanged] redraws the form. The question stands over
+  /// the field because it is longer than a field's label may be on a phone with large text.
   List<Widget> widgets(AppLocalizations l10n, VoidCallback onChanged, {bool enabled = true, bool showProblem = false}) => [
+    Text(l10n.newFromCodeField, key: const ValueKey('new-from-code-question')),
+    const FormGap.small(),
     AppTextField(
       key: const ValueKey('new-from-code'),
       controller: _code,
       fieldKey: fieldKey,
-      label: l10n.newFromCodeField,
+      label: l10n.newFromCodeLabel,
       helper: typed ? l10n.newFromCodeHelp : null,
       error: showProblem ? _problem : null,
       enabled: enabled,

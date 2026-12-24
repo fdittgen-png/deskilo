@@ -61,6 +61,7 @@
   "linkedRentalsSpan": "Du {from} au {until}",
   "linkedRentalsNoCharge": "pas encore de frais",
   "newFromCodeField": "Cette entreprise est-elle sur DesKilo ? Saisissez son code",
+  "newFromCodeLabel": "Code DesKilo",
   "newFromCodeHelp": "Le nom vient avec le code. Les autres informations suivent quand l’entreprise confirme le lien.",
   "newFromCodeAsk": "Demander le lien",
   "newFromCodeBad": "Ce code ne fonctionne pas. Rien n’a été ajouté.",
