@@ -44516,6 +44516,12 @@ abstract class AppLocalizations {
   /// **'Choose a variant'**
   String get lineAskVariant;
 
+  /// Under a line whose price is not for one unit but for several.
+  ///
+  /// In en, this message translates to:
+  /// **'The price is for {quantity} units'**
+  String lineBaseQuantity(String quantity);
+
   /// #5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now
   ///
   /// In en, this message translates to:
@@ -44527,6 +44533,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {quote}'**
   String lineFromQuoteOnly(String quote);
+
+  /// The same button while the part is open.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the details of this line'**
+  String get lineLess;
+
+  /// The button at a line of a quote, an order or an invoice that opens what the line has beyond its row.
+  ///
+  /// In en, this message translates to:
+  /// **'More about this line'**
+  String get lineMore;
+
+  /// Named in the tooltip of the button when the line says whether a part of it may be delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial delivery'**
+  String get lineMoreParts;
+
+  /// The same button where the closed part holds something; what lists the names of the fields.
+  ///
+  /// In en, this message translates to:
+  /// **'More about this line. Set: {what}'**
+  String lineMoreSet(String what);
 
   /// #4996 a save refused while a line number is refused
   ///

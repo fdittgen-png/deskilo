@@ -16598,6 +16598,7 @@
   "lineAskText": "Geben Sie einen Text ein",
   "lineAskUnit": "Wählen Sie eine Einheit",
   "lineAskVariant": "Wählen Sie eine Variante",
+  "lineBaseQuantity": "Der Preis gilt für {quantity} Einheiten",
   "lineFromQuote": "Aus Angebot {quote}, Position {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -16619,6 +16620,10 @@
       }
     }
   },
+  "lineLess": "Einzelheiten dieser Position schließen",
+  "lineMore": "Mehr zu dieser Position",
+  "lineMoreParts": "Teillieferung",
+  "lineMoreSet": "Mehr zu dieser Position. Angegeben: {what}",
   "lineNumberFix": "Zuerst die Positionsnummern korrigieren",
   "@lineNumberFix": {
     "description": "#4996 a save refused while a line number is refused"

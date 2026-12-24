@@ -29027,6 +29027,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lineAskVariant => 'Elija una variante';
 
   @override
+  String lineBaseQuantity(String quantity) {
+    return 'El precio es por $quantity unidades';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Del presupuesto $quote, línea $line';
   }
@@ -29034,6 +29039,20 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String lineFromQuoteOnly(String quote) {
     return 'Del presupuesto $quote';
+  }
+
+  @override
+  String get lineLess => 'Cerrar los detalles de esta línea';
+
+  @override
+  String get lineMore => 'Más sobre esta línea';
+
+  @override
+  String get lineMoreParts => 'Entrega parcial';
+
+  @override
+  String lineMoreSet(String what) {
+    return 'Más sobre esta línea. Indicado: $what';
   }
 
   @override

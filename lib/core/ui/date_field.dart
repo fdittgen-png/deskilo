@@ -22,6 +22,7 @@ import '../trace/trace_logger.dart';
 import 'adaptive/task_surface.dart';
 import 'app_date_picker.dart';
 import 'form_kit.dart';
+import 'kit/headed_field.dart';
 
 export '../format/date_input.dart' show DateInputProblem, DateRead;
 
@@ -218,7 +219,8 @@ class _AppDateFieldState extends State<AppDateField> {
     final date = read.date;
     final material = MaterialLocalizations.of(context);
     final key = widget.key;
-    return Focus(
+    final headed = HeadedField.of(context);
+    return HeadedField.named(context, label: widget.label, child: Focus(
       skipTraversal: true,
       canRequestFocus: false,
       onFocusChange: (has) => setState(() => _left = _left || !has),
@@ -241,8 +243,9 @@ class _AppDateFieldState extends State<AppDateField> {
         onSubmitted: widget.onSubmitted,
         inputFormatters: [_DateTidy()],
         decoration: InputDecoration(
-          labelText: widget.label,
-          helperText: date == null
+          labelText: headed ? null : widget.label,
+          isDense: headed ? true : null,
+          helperText: headed ? null : date == null
               ? widget.helper
               : context.l10n.dateFieldReadAs(
                   DateFormat.yMMMMEEEEd(_locale).format(date),
@@ -273,7 +276,7 @@ class _AppDateFieldState extends State<AppDateField> {
           ),
         ),
       ),
-    );
+    ));
   }
 }
 

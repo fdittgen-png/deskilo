@@ -16598,6 +16598,7 @@
   "lineAskText": "Saisissez un texte",
   "lineAskUnit": "Choisissez une unité",
   "lineAskVariant": "Choisissez une variante",
+  "lineBaseQuantity": "Le prix vaut pour {quantity} unités",
   "lineFromQuote": "Du devis {quote}, ligne {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -16619,6 +16620,10 @@
       }
     }
   },
+  "lineLess": "Fermer les détails de cette ligne",
+  "lineMore": "Plus sur cette ligne",
+  "lineMoreParts": "Livraison partielle",
+  "lineMoreSet": "Plus sur cette ligne. Renseigné : {what}",
   "lineNumberFix": "Corrigez d'abord les numéros de ligne",
   "@lineNumberFix": {
     "description": "#4996 a save refused while a line number is refused"

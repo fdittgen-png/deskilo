@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show TextInputFormatter;
 
 import 'form_kit.dart' show FormErrorsScope;
+import 'kit/headed_field.dart';
 
 /// One text field of a form, styled by the theme.
 ///
@@ -151,14 +152,14 @@ class AppTextField extends StatelessWidget {
     );
   }
 
-  InputDecoration _decoration(String? shown) => InputDecoration(
-    labelText: label.isEmpty ? null : label,
+  InputDecoration _decoration(String? shown, {bool headed = false}) => InputDecoration(
+    labelText: label.isEmpty || headed ? null : label,
     hintText: hint,
     hintMaxLines: 2,
     prefixIcon: prefixIcon,
     prefixText: prefixText,
     filled: filled ? true : null,
-    isDense: dense || bare ? true : null,
+    isDense: dense || bare || headed ? true : null,
     border: bare ? InputBorder.none : null,
     helperText: helper,
     helperMaxLines: 3,
@@ -211,7 +212,7 @@ class AppTextField extends StatelessWidget {
         decoration: _decoration(shown),
       );
     }
-    return TextField(
+    return HeadedField.named(context, label: label, child: TextField(
       controller: controller,
       readOnly: readOnly,
       onTap: onTap,
@@ -234,7 +235,7 @@ class AppTextField extends StatelessWidget {
       buildCounter: _count,
       onChanged: changed,
       onSubmitted: onSubmitted,
-      decoration: _decoration(shown),
-    );
+      decoration: _decoration(shown, headed: HeadedField.of(context)),
+    ));
   }
 }

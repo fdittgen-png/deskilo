@@ -29160,6 +29160,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lineAskVariant => 'Choisissez une variante';
 
   @override
+  String lineBaseQuantity(String quantity) {
+    return 'Le prix vaut pour $quantity unités';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Du devis $quote, ligne $line';
   }
@@ -29167,6 +29172,20 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String lineFromQuoteOnly(String quote) {
     return 'Du devis $quote';
+  }
+
+  @override
+  String get lineLess => 'Fermer les détails de cette ligne';
+
+  @override
+  String get lineMore => 'Plus sur cette ligne';
+
+  @override
+  String get lineMoreParts => 'Livraison partielle';
+
+  @override
+  String lineMoreSet(String what) {
+    return 'Plus sur cette ligne. Renseigné : $what';
   }
 
   @override
