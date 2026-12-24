@@ -29386,6 +29386,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lineAskVariant => 'Elija una variante';
 
   @override
+  String lineBaseQuantity(String quantity) {
+    return 'El precio es por $quantity unidades';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Del presupuesto $quote, línea $line';
   }
@@ -29393,6 +29398,20 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String lineFromQuoteOnly(String quote) {
     return 'Del presupuesto $quote';
+  }
+
+  @override
+  String get lineLess => 'Cerrar los detalles de esta línea';
+
+  @override
+  String get lineMore => 'Más sobre esta línea';
+
+  @override
+  String get lineMoreParts => 'Entrega parcial';
+
+  @override
+  String lineMoreSet(String what) {
+    return 'Más sobre esta línea. Indicado: $what';
   }
 
   @override
@@ -29519,6 +29538,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get linePricesUnchecked =>
       'Borrador guardado, pero no se pudieron volver a leer sus precios. Guárdelo de nuevo antes de continuar.';
+
+  @override
+  String lineServiceUnitNotOffered(String unit) {
+    return 'El servicio se vende en «$unit», una unidad que su empresa no ofrece. La línea cuenta piezas.';
+  }
+
+  @override
+  String get lineServiceUnread =>
+      'El servicio está guardado. No se pudo volver a leer la lista de servicios: elija el servicio más tarde en la línea.';
 
   @override
   String get lineUnitAddConversion => 'Añadir una conversión…';
@@ -34912,6 +34940,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Fijado por la fecha del pedido: bórrela para dar a cada línea la suya';
 
   @override
+  String get orderMoreAbout => 'Más sobre este pedido';
+
+  @override
   String get orderNoCustomers =>
       'Añada primero un cliente facturado: un pedido se toma de uno de ellos.';
 
@@ -34994,6 +35025,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get orderProjectNone =>
       'El libro de proyectos aún no tiene ningún proyecto.';
+
+  @override
+  String get orderProjectNotFor => 'Para ningún proyecto';
+
+  @override
+  String get orderProjectProposed =>
+      'El único proyecto en curso de este cliente. Elija «Para ningún proyecto» si el pedido no es para ninguno.';
+
+  @override
+  String get orderProjectUnread =>
+      'No se han podido leer los proyectos, por lo que no se propone ninguno.';
 
   @override
   String get orderRestClose => 'Cerrar el resto';

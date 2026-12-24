@@ -16694,6 +16694,7 @@
   "lineAskText": "Geben Sie einen Text ein",
   "lineAskUnit": "Wählen Sie eine Einheit",
   "lineAskVariant": "Wählen Sie eine Variante",
+  "lineBaseQuantity": "Der Preis gilt für {quantity} Einheiten",
   "lineFromQuote": "Aus Angebot {quote}, Position {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -16715,6 +16716,10 @@
       }
     }
   },
+  "lineLess": "Einzelheiten dieser Position schließen",
+  "lineMore": "Mehr zu dieser Position",
+  "lineMoreParts": "Teillieferung",
+  "lineMoreSet": "Mehr zu dieser Position. Angegeben: {what}",
   "lineNumberFix": "Zuerst die Positionsnummern korrigieren",
   "@lineNumberFix": {
     "description": "#4996 a save refused while a line number is refused"
@@ -16922,6 +16927,16 @@
   "@linePricesUnchecked": {
     "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
   },
+  "lineServiceUnitNotOffered": "Die Leistung wird in „{unit}“ verkauft, einer Einheit, die Ihr Betrieb nicht anbietet. Die Zeile zählt Stück.",
+  "@lineServiceUnitNotOffered": {
+    "description": "Under the unit of a line whose service is sold in a unit the business does not offer",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "lineServiceUnread": "Die Leistung ist gespeichert. Die Liste der Leistungen konnte nicht neu gelesen werden: Wählen Sie die Leistung später in der Position aus.",
   "lineUnitAddConversion": "Umrechnung hinzufügen…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"
@@ -19432,6 +19447,7 @@
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
+  "orderMoreAbout": "Mehr zu diesem Auftrag",
   "orderNoCustomers": "Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.",
   "orderNoInvoiceYet": "Ein bestätigter Auftrag ist keine Rechnung: Nichts ist geschuldet oder gebucht, bevor er in Rechnung gestellt wird.",
   "orderNotAllowedAction": "Sie dürfen das mit Aufträgen in diesem Unternehmen nicht tun.",
@@ -19453,6 +19469,9 @@
   "orderPaymentVoid": "Rechnung storniert",
   "orderProjectLine": "Projekt: {title}",
   "orderProjectNone": "Das Projektbuch enthält noch kein Projekt.",
+  "orderProjectNotFor": "Nicht für ein Projekt",
+  "orderProjectProposed": "Das einzige laufende Projekt dieses Kunden. Wählen Sie „Nicht für ein Projekt“, wenn der Auftrag zu keinem gehört.",
+  "orderProjectUnread": "Die Projekte konnten nicht gelesen werden, daher wird keines vorgeschlagen.",
   "orderRestClose": "Rest abschließen",
   "orderRestClosed": "Abgeschlossen",
   "orderRestClosedBecause": "Rest abgeschlossen: {reason}",

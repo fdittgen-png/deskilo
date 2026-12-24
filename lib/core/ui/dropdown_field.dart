@@ -9,6 +9,7 @@
 import 'package:flutter/material.dart';
 
 import 'form_kit.dart' show FormErrorsScope;
+import 'kit/headed_field.dart';
 
 /// One value of [T] chosen from [items], with a [hint] while none is and an
 /// [error] under the field (or, with [fieldKey], the form's error for it).
@@ -71,17 +72,20 @@ class AppDropdownField<T> extends StatelessWidget {
     final shown = error ?? scope?.errors[fieldKey];
     final change = onChanged;
     final describe = details;
-    return DropdownButtonFormField<T>(
+    final headed = HeadedField.of(context);
+    return HeadedField.named(context, label: label, child: DropdownButtonFormField<T>(
       isExpanded: true,
       initialValue: value,
       focusNode: fieldKey == null ? null : scope?.focusNodeFor?.call(fieldKey!),
       decoration: InputDecoration(
-        labelText: label,
+        labelText: headed ? null : label,
+        isDense: headed ? true : null,
+        contentPadding: headed ? HeadedField.padding : null,
         errorText: shown,
         errorMaxLines: 4,
         helperText: helper,
         helperMaxLines: 5,
-        suffixIcon: help,
+        suffixIcon: headed ? null : help,
       ),
       hint: hint == null ? null : Text(hint!),
       validator: validator,
@@ -113,7 +117,7 @@ class AppDropdownField<T> extends StatelessWidget {
               if (scope != null && shown != null && error == null) scope.onEdit(fieldKey!);
               change(v);
             },
-    );
+    ));
   }
 }
 

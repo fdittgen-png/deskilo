@@ -17,5 +17,9 @@
   "orderReturnExceeds": "Un reso riprende solo righe dell'ordine reso, e non più di quanto consegnato e non ancora reso.",
   "orderTypeFactType": "il tipo di ordine",
   "orderTypeFactReturns": "l'ordine reso",
-  "orderTypeFactProject": "il progetto"
+  "orderTypeFactProject": "il progetto",
+  "orderProjectNotFor": "Per nessun progetto",
+  "orderProjectProposed": "L'unico progetto in corso di questo cliente. Scelga «Per nessun progetto» se l'ordine non ne riguarda nessuno.",
+  "orderProjectUnread": "Non è stato possibile leggere i progetti, quindi non ne viene proposto nessuno.",
+  "orderMoreAbout": "Altro su questo ordine"
 }

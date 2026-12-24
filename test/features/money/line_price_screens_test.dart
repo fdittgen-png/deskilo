@@ -38,6 +38,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/open_line.dart';
 import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
@@ -222,6 +223,7 @@ void main() {
         tester,
       ) async {
         final setup = await _open(tester, screen);
+        await openLine(tester, 0);
         expect(_fact(tester, source), _lessText(tester));
         expect(_reset, findsNothing);
         expect(find.text(_why(tester)), findsNothing);
@@ -250,6 +252,7 @@ void main() {
 
       testWidgets('keeps the typed price when the configured one is unread or missing, and says which', (tester) async {
         final setup = await _open(tester, screen);
+        await openLine(tester, 0);
         await _type(tester, 'standalone-line-0-price', '47');
         setup.prices.down = true;
         await _tap(tester, _reset);
@@ -269,6 +272,7 @@ void main() {
 
       testWidgets('goes no further while the save took a price nobody saw; the next press does', (tester) async {
         final setup = await _open(tester, screen);
+        await openLine(tester, 0);
         setup.prices.answer = _list;
         await _tap(tester, finish);
         final f = _format(tester);
@@ -323,6 +327,7 @@ void main() {
         prices.answer = _list;
       },
     );
+    await openLine(tester, 0);
     Future<StandaloneLine> stored() async =>
         (await setup.orders.orderById(setup.workspaceId, 'order-1')).draft!.lines.single;
     final save = find.byKey(const ValueKey('order-save-draft'));

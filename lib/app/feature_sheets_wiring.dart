@@ -26,6 +26,7 @@ import '../features/members/presentation/widgets/client_records_tab.dart';
 import '../features/members/providers/client_record_providers.dart';
 import '../features/money/domain/line_unit.dart';
 import '../features/money/domain/line_variant.dart';
+import '../features/money/domain/order_project_choice.dart';
 import '../features/money/domain/supplier_item_terms.dart';
 import '../features/money/presentation/expense_category_names.dart';
 import '../features/money/presentation/invoicing/credit_goods_places_seam.dart';
@@ -38,7 +39,7 @@ import '../features/money/presentation/widgets/money_settings_rows.dart';
 import '../features/money/providers/agreed_articles_provider.dart' show agreedArticleSaverProvider;
 import '../features/money/providers/billing_customer_names.dart';
 import '../features/money/providers/book_profile_providers.dart' show holdRetentionPoliciesProvider;
-import '../features/money/providers/customer_order_providers.dart' show orderProjectChoicesProvider;
+import '../features/money/providers/customer_order_providers.dart' show orderProjectChoicesProvider, orderProjectsReadAgainProvider;
 import '../features/money/providers/expense_category_providers.dart';
 import '../features/money/providers/item_rates_provider.dart';
 import '../features/money/providers/item_variants_provider.dart';
@@ -231,9 +232,16 @@ final List<Override> featureSheetsFromApp = [
   }),
   // The projects a project order may name: the project book's (money never imports the projects).
   orderProjectChoicesProvider.overrideWith((ref, workspaceId) async {
+    // a failure is handed on at once: the book's own next tries would hold its future back
+    final read = ref.watch(projectBookProvider(workspaceId));
+    if (read.error case final error?) Error.throwWithStackTrace(error, read.stackTrace ?? StackTrace.empty);
     final book = await ref.watch(projectBookProvider(workspaceId).future);
-    return [for (final p in book.projects) (id: p.id, title: p.title)];
+    return [
+      for (final p in book.projects)
+        OrderProjectChoice(id: p.id, title: p.title, customerId: p.customer, starts: p.starts, ends: p.ends),
+    ];
   }),
+  orderProjectsReadAgainProvider.overrideWith((ref) => (workspaceId) => ref.invalidate(projectBookProvider(workspaceId))),
   // #4479 — the VAT rates an item is under, its own or its group's (money never imports the stock).
   itemRatesInForceProvider.overrideWith((ref, workspaceId) async {
     if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockItemGroups)) return const {};

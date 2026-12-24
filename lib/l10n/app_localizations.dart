@@ -45092,6 +45092,12 @@ abstract class AppLocalizations {
   /// **'Choose a variant'**
   String get lineAskVariant;
 
+  /// Under a line whose price is not for one unit but for several (the quantity arrives formatted).
+  ///
+  /// In en, this message translates to:
+  /// **'The price is for {quantity} units'**
+  String lineBaseQuantity(String quantity);
+
   /// #5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now
   ///
   /// In en, this message translates to:
@@ -45103,6 +45109,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {quote}'**
   String lineFromQuoteOnly(String quote);
+
+  /// The same button while the part is open.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the details of this line'**
+  String get lineLess;
+
+  /// The button at a line of a quote, an order or an invoice that opens what the line has beyond its row.
+  ///
+  /// In en, this message translates to:
+  /// **'More about this line'**
+  String get lineMore;
+
+  /// Named in the tooltip of the button when the line says whether a part of it may be delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial delivery'**
+  String get lineMoreParts;
+
+  /// The same button where the closed part holds something; what lists the names of the fields.
+  ///
+  /// In en, this message translates to:
+  /// **'More about this line. Set: {what}'**
+  String lineMoreSet(String what);
 
   /// #4996 a save refused while a line number is refused
   ///
@@ -45289,6 +45319,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Draft saved, but its prices could not be read back. Save it again before you go on.'**
   String get linePricesUnchecked;
+
+  /// Under the unit of a line whose service is sold in a unit the business does not offer
+  ///
+  /// In en, this message translates to:
+  /// **'The service is sold in “{unit}”, a unit your business does not offer. The line counts pieces.'**
+  String lineServiceUnitNotOffered(String unit);
+
+  /// A message after a new service was made from a line, when the list of services could not be read again
+  ///
+  /// In en, this message translates to:
+  /// **'The service is saved. The list of services could not be read again: choose the service in the line later.'**
+  String get lineServiceUnread;
 
   /// #4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet
   ///
@@ -53942,6 +53984,12 @@ abstract class AppLocalizations {
   /// **'Set by the order\'s day: clear that day to give each line its own'**
   String get orderLineDateSetByOrder;
 
+  /// the heading over what an order says beside its first card: currency, payment method, discount, delivery, contact
+  ///
+  /// In en, this message translates to:
+  /// **'More about this order'**
+  String get orderMoreAbout;
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -54067,6 +54115,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The project book holds no project yet.'**
   String get orderProjectNone;
+
+  /// the choice of an order's project field that names none
+  ///
+  /// In en, this message translates to:
+  /// **'Not for a project'**
+  String get orderProjectNotFor;
+
+  /// under the project field when the editor proposed the customer's one running project
+  ///
+  /// In en, this message translates to:
+  /// **'The only project running for this customer. Choose \"Not for a project\" if the order is for none.'**
+  String get orderProjectProposed;
+
+  /// under the project field when the project book could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The projects could not be read, so none is proposed.'**
+  String get orderProjectUnread;
 
   /// Action and form title: ends an order of which a part came
   ///

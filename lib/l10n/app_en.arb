@@ -38723,6 +38723,15 @@
   "@lineAskVariant": {
     "description": "under an empty variant"
   },
+  "lineBaseQuantity": "The price is for {quantity} units",
+  "@lineBaseQuantity": {
+    "description": "Under a line whose price is not for one unit but for several (the quantity arrives formatted).",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
   "lineFromQuote": "From {quote}, line {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -38740,6 +38749,27 @@
     "description": "#5077 a fact of an order line: the quotation it came from, when that quotation's line number is not known",
     "placeholders": {
       "quote": {
+        "type": "String"
+      }
+    }
+  },
+  "lineLess": "Close the details of this line",
+  "@lineLess": {
+    "description": "The same button while the part is open."
+  },
+  "lineMore": "More about this line",
+  "@lineMore": {
+    "description": "The button at a line of a quote, an order or an invoice that opens what the line has beyond its row."
+  },
+  "lineMoreParts": "Partial delivery",
+  "@lineMoreParts": {
+    "description": "Named in the tooltip of the button when the line says whether a part of it may be delivered."
+  },
+  "lineMoreSet": "More about this line. Set: {what}",
+  "@lineMoreSet": {
+    "description": "The same button where the closed part holds something; what lists the names of the fields.",
+    "placeholders": {
+      "what": {
         "type": "String"
       }
     }
@@ -38950,6 +38980,19 @@
   "linePricesUnchecked": "Draft saved, but its prices could not be read back. Save it again before you go on.",
   "@linePricesUnchecked": {
     "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
+  },
+  "lineServiceUnitNotOffered": "The service is sold in “{unit}”, a unit your business does not offer. The line counts pieces.",
+  "@lineServiceUnitNotOffered": {
+    "description": "Under the unit of a line whose service is sold in a unit the business does not offer",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "lineServiceUnread": "The service is saved. The list of services could not be read again: choose the service in the line later.",
+  "@lineServiceUnread": {
+    "description": "A message after a new service was made from a line, when the list of services could not be read again"
   },
   "lineUnitAddConversion": "Add a conversion…",
   "@lineUnitAddConversion": {
@@ -46020,6 +46063,10 @@
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
+  "orderMoreAbout": "More about this order",
+  "@orderMoreAbout": {
+    "description": "the heading over what an order says beside its first card: currency, payment method, discount, delivery, contact"
+  },
   "orderNoCustomers": "Add a billing customer first: an order is taken from one.",
   "@orderNoCustomers": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -46136,6 +46183,18 @@
   "orderProjectNone": "The project book holds no project yet.",
   "@orderProjectNone": {
     "description": "under the project picker when the business has no project yet"
+  },
+  "orderProjectNotFor": "Not for a project",
+  "@orderProjectNotFor": {
+    "description": "the choice of an order's project field that names none"
+  },
+  "orderProjectProposed": "The only project running for this customer. Choose \"Not for a project\" if the order is for none.",
+  "@orderProjectProposed": {
+    "description": "under the project field when the editor proposed the customer's one running project"
+  },
+  "orderProjectUnread": "The projects could not be read, so none is proposed.",
+  "@orderProjectUnread": {
+    "description": "under the project field when the project book could not be read"
   },
   "orderRestClose": "Close the rest",
   "@orderRestClose": {

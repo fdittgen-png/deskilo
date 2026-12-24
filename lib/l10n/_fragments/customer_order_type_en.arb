@@ -89,5 +89,21 @@
   "orderTypeFactProject": "the project",
   "@orderTypeFactProject": {
     "description": "what an incomplete order lacks: the project of a project order"
+  },
+  "orderProjectNotFor": "Not for a project",
+  "@orderProjectNotFor": {
+    "description": "the choice of an order's project field that names none"
+  },
+  "orderProjectProposed": "The only project running for this customer. Choose \"Not for a project\" if the order is for none.",
+  "@orderProjectProposed": {
+    "description": "under the project field when the editor proposed the customer's one running project"
+  },
+  "orderProjectUnread": "The projects could not be read, so none is proposed.",
+  "@orderProjectUnread": {
+    "description": "under the project field when the project book could not be read"
+  },
+  "orderMoreAbout": "More about this order",
+  "@orderMoreAbout": {
+    "description": "the heading over what an order says beside its first card: currency, payment method, discount, delivery, contact"
   }
 }
