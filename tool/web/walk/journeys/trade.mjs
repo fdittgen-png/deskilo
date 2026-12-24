@@ -159,7 +159,8 @@ async function sell(owner, t) {
       await app.see(t('salesAtOnceDone'));
     });
   });
-  await owner.expectAmount(fixedWords(t('invoicePageOpenOf')), INVOICE);
+  // the order is the page one comes back to, and it says what its invoice still asks for
+  await owner.expectAmount(fixedWords(t('orderPaymentUnpaid')), INVOICE);
 }
 
 export default {
