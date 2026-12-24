@@ -62,7 +62,7 @@ void main() {
       expect(parsed.kindId, kind.id);
       final second = buildReportDesignFile(
         kind: kind,
-        language: parsed.language,
+        language: parsed.language ?? '',
         workspaceName: 'Test Space',
         bands: parsed.bands,
         exportedAt: at,
