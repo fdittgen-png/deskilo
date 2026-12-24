@@ -42010,6 +42010,137 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa versione dell’app non sa dire che cosa verrebbe fatto. Qui non si può scegliere.';
 
   @override
+  String get recordHoldInPlace =>
+      'Questo blocco era già in vigore. Non è stato aggiunto nulla.';
+
+  @override
+  String get recordHoldNotReached =>
+      'La risposta non è arrivata. Invii di nuovo: conta una sola volta.';
+
+  @override
+  String get recordHoldOnBusiness => 'Tutte le schede clienti dell’attività';
+
+  @override
+  String get recordHoldOnOther => 'Qualcosa che questa app non conosce ancora';
+
+  @override
+  String get recordHoldPlace => 'Metti un blocco';
+
+  @override
+  String get recordHoldPlaceBusiness => 'Blocca tutte le schede';
+
+  @override
+  String get recordHoldPlaceBusinessSays =>
+      'Finché questo blocco è in vigore, non viene eliminato nulla di nessun cliente, anche se scaduto.';
+
+  @override
+  String get recordHoldPlaceSays =>
+      'Questa scheda non viene eliminata finché il blocco è in vigore.';
+
+  @override
+  String recordHoldPlacedBy(String name, String day) {
+    return 'Messo da $name il $day';
+  }
+
+  @override
+  String recordHoldPlacedByNobody(String day) {
+    return 'Messo il $day da qualcuno il cui nome non è più noto';
+  }
+
+  @override
+  String get recordHoldRecordGone =>
+      'Non c’è più nulla da bloccare: la scheda è stata eliminata nel frattempo.';
+
+  @override
+  String get recordHoldRelease => 'Togli il blocco';
+
+  @override
+  String get recordHoldReleaseSays =>
+      'Toglierlo non elimina nulla. Una scheda scaduta che nessun blocco conserva può poi essere scelta per l’eliminazione.';
+
+  @override
+  String get recordHoldReleased => 'Questo blocco è già stato tolto.';
+
+  @override
+  String get recordHoldWhy => 'Perché è conservata';
+
+  @override
+  String get recordHoldWhyGone => 'Nessun blocco conserva più questa scheda.';
+
+  @override
+  String get recordHoldWhyTitle => 'Che cosa conserva questa scheda';
+
+  @override
+  String get recordHoldsIntro =>
+      'Un blocco impedisce di eliminare una scheda cliente finché qualcuno non lo toglie. Chi amministra le schede clienti vede i blocchi.';
+
+  @override
+  String get recordHoldsMore => 'Mostra altri blocchi';
+
+  @override
+  String get recordHoldsNone => 'Nessun blocco è in vigore.';
+
+  @override
+  String get recordHoldsOldServer =>
+      'I blocchi e l’assegnazione di una politica non sono disponibili qui: prima va aggiornato il server dell’attività.';
+
+  @override
+  String get recordHoldsTitle => 'Blocchi in vigore';
+
+  @override
+  String get recordPolicyChanged =>
+      'Qualcuno ha modificato questa scheda nel frattempo, quindi nessuna politica è stata assegnata. La pagina la mostra ora com’è.';
+
+  @override
+  String get recordPolicyEndAnonymise => 'Alla fine viene resa anonima';
+
+  @override
+  String get recordPolicyEndArchive => 'Alla fine viene archiviata';
+
+  @override
+  String get recordPolicyEndErase => 'Alla fine viene cancellata';
+
+  @override
+  String get recordPolicyErasing =>
+      'Questa scheda segue l’iscrizione cancellata del suo cliente: non le viene assegnata alcuna politica.';
+
+  @override
+  String recordPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Conserva una scheda per $months mesi',
+      one: 'Conserva una scheda per $months mese',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordPolicyName => 'Assegna una politica';
+
+  @override
+  String get recordPolicyNeeded => 'Scelga una politica.';
+
+  @override
+  String get recordPolicyNone =>
+      'Nessuna politica in vigore conserva schede di questo tipo.';
+
+  @override
+  String get recordPolicyNoneOpen => 'Apri le politiche di conservazione';
+
+  @override
+  String get recordPolicyNoneWho =>
+      'Chi può modificare le impostazioni dell’attività definisce le politiche di conservazione.';
+
+  @override
+  String get recordPolicyRefused =>
+      'Questa politica non conserva più schede di questo tipo. Ne scelga un’altra.';
+
+  @override
+  String get recordPolicySays =>
+      'Assegnare una politica non elimina nulla. Da quel momento è la politica a dire quando la scheda scade.';
+
+  @override
   String get recordedPaymentsColMatched => 'Abbinato il';
 
   @override

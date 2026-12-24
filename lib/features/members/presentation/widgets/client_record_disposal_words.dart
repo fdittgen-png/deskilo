@@ -7,15 +7,15 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/client_record.dart';
 import '../../domain/client_record_disposal.dart';
 
-/// The client of [record]: their name, an invented one while the app is [filmed], or that there is none left.
-String disposalClientName(AppLocalizations l10n, DisposalRecord record, {required bool filmed}) => switch (record.memberName) {
+/// The client [memberId] of a record: their [name], an invented one while the app is [filmed], or that there is none left.
+String disposalClientName(AppLocalizations l10n, String memberId, String name, {required bool filmed}) => switch (name) {
   '' => l10n.recordDisposalNoName,
-  final name when filmed => recordingName(record.memberId, name),
-  final name => name,
+  _ when filmed => recordingName(memberId, name),
+  _ => name,
 };
 
-/// The kind of [record] with the day it was created, [day] in words.
-String disposalKindText(AppLocalizations l10n, DisposalRecord record, String day) => switch (record.category) {
+/// The kind of a record of [category] with the day it was created, [day] in words.
+String disposalKindText(AppLocalizations l10n, ClientRecordCategory category, String day) => switch (category) {
   ClientRecordCategory.operational => l10n.recordDisposalKindOrdinary(day),
   ClientRecordCategory.sensitive => l10n.recordDisposalKindSensitive(day),
   ClientRecordCategory.unknown => l10n.recordDisposalKindOther(day),

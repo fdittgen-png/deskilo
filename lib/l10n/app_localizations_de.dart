@@ -42074,6 +42074,137 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Version der App kann nicht sagen, was geschehen würde. Hier nicht auswählbar.';
 
   @override
+  String get recordHoldInPlace =>
+      'Diese Sperre bestand schon. Es kam nichts hinzu.';
+
+  @override
+  String get recordHoldNotReached =>
+      'Die Antwort kam nicht an. Senden Sie es erneut: Es zählt nur einmal.';
+
+  @override
+  String get recordHoldOnBusiness => 'Alle Kundenakten des Unternehmens';
+
+  @override
+  String get recordHoldOnOther => 'Etwas, das diese App noch nicht kennt';
+
+  @override
+  String get recordHoldPlace => 'Sperre setzen';
+
+  @override
+  String get recordHoldPlaceBusiness => 'Alle Akten sperren';
+
+  @override
+  String get recordHoldPlaceBusinessSays =>
+      'Solange diese Sperre besteht, wird von keinem Kunden etwas ausgesondert, auch wenn es fällig ist.';
+
+  @override
+  String get recordHoldPlaceSays =>
+      'Diese Akte wird nicht ausgesondert, solange die Sperre besteht.';
+
+  @override
+  String recordHoldPlacedBy(String name, String day) {
+    return 'Gesetzt von $name am $day';
+  }
+
+  @override
+  String recordHoldPlacedByNobody(String day) {
+    return 'Gesetzt am $day von jemandem, dessen Name nicht mehr bekannt ist';
+  }
+
+  @override
+  String get recordHoldRecordGone =>
+      'Es gibt nichts mehr zu bewahren: Die Akte wurde inzwischen ausgesondert.';
+
+  @override
+  String get recordHoldRelease => 'Sperre aufheben';
+
+  @override
+  String get recordHoldReleaseSays =>
+      'Das Aufheben sondert nichts aus. Eine fällige Akte, die keine Sperre mehr bewahrt, kann danach zum Aussondern gewählt werden.';
+
+  @override
+  String get recordHoldReleased => 'Diese Sperre wurde schon aufgehoben.';
+
+  @override
+  String get recordHoldWhy => 'Warum sie bewahrt wird';
+
+  @override
+  String get recordHoldWhyGone => 'Keine Sperre bewahrt diese Akte mehr.';
+
+  @override
+  String get recordHoldWhyTitle => 'Was diese Akte bewahrt';
+
+  @override
+  String get recordHoldsIntro =>
+      'Eine Aufbewahrungssperre schützt eine Kundenakte vor dem Aussondern, bis jemand sie aufhebt. Wer die Kundenakten verwaltet, sieht die Sperren.';
+
+  @override
+  String get recordHoldsMore => 'Weitere Sperren anzeigen';
+
+  @override
+  String get recordHoldsNone => 'Es besteht keine Aufbewahrungssperre.';
+
+  @override
+  String get recordHoldsOldServer =>
+      'Aufbewahrungssperren und das Zuweisen einer Richtlinie stehen hier nicht bereit: Der Server des Unternehmens muss zuerst aktualisiert werden.';
+
+  @override
+  String get recordHoldsTitle => 'Aufbewahrungssperren';
+
+  @override
+  String get recordPolicyChanged =>
+      'Jemand hat diese Akte inzwischen geändert, daher wurde keine Richtlinie zugewiesen. Die Seite zeigt sie jetzt, wie sie ist.';
+
+  @override
+  String get recordPolicyEndAnonymise => 'Am Ende wird sie anonym gemacht';
+
+  @override
+  String get recordPolicyEndArchive => 'Am Ende wird sie archiviert';
+
+  @override
+  String get recordPolicyEndErase => 'Am Ende wird sie gelöscht';
+
+  @override
+  String get recordPolicyErasing =>
+      'Diese Akte geht mit der gelöschten Mitgliedschaft ihres Kunden: Ihr wird keine Richtlinie zugewiesen.';
+
+  @override
+  String recordPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Bewahrt eine Akte $months Monate',
+      one: 'Bewahrt eine Akte $months Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordPolicyName => 'Richtlinie zuweisen';
+
+  @override
+  String get recordPolicyNeeded => 'Wählen Sie eine Richtlinie.';
+
+  @override
+  String get recordPolicyNone =>
+      'Keine geltende Richtlinie bewahrt Akten dieser Art.';
+
+  @override
+  String get recordPolicyNoneOpen => 'Aufbewahrungsrichtlinien öffnen';
+
+  @override
+  String get recordPolicyNoneWho =>
+      'Wer die Einstellungen des Unternehmens ändern darf, legt die Aufbewahrungsrichtlinien fest.';
+
+  @override
+  String get recordPolicyRefused =>
+      'Diese Richtlinie bewahrt keine Akten dieser Art mehr. Wählen Sie eine andere.';
+
+  @override
+  String get recordPolicySays =>
+      'Das Zuweisen sondert nichts aus. Von da an bestimmt die Richtlinie, wann die Akte fällig wird.';
+
+  @override
   String get recordedPaymentsColMatched => 'Zugeordnet am';
 
   @override

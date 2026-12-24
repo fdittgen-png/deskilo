@@ -64853,6 +64853,216 @@ abstract class AppLocalizations {
   /// **'This version of the app cannot tell what would be done. It cannot be chosen here.'**
   String get recordDisposalWillOther;
 
+  /// This hold was already in place. Nothing was added.
+  ///
+  /// In en, this message translates to:
+  /// **'This hold was already in place. Nothing was added.'**
+  String get recordHoldInPlace;
+
+  /// The answer did not come. Send it again: it counts only once.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not come. Send it again: it counts only once.'**
+  String get recordHoldNotReached;
+
+  /// All client records of the business
+  ///
+  /// In en, this message translates to:
+  /// **'All client records of the business'**
+  String get recordHoldOnBusiness;
+
+  /// Something this app does not know yet
+  ///
+  /// In en, this message translates to:
+  /// **'Something this app does not know yet'**
+  String get recordHoldOnOther;
+
+  /// Place a hold
+  ///
+  /// In en, this message translates to:
+  /// **'Place a hold'**
+  String get recordHoldPlace;
+
+  /// Place a hold on all records
+  ///
+  /// In en, this message translates to:
+  /// **'Place a hold on all records'**
+  String get recordHoldPlaceBusiness;
+
+  /// While this hold stands, nothing of any client is disposed of, whatever is due.
+  ///
+  /// In en, this message translates to:
+  /// **'While this hold stands, nothing of any client is disposed of, whatever is due.'**
+  String get recordHoldPlaceBusinessSays;
+
+  /// This record is not disposed of while the hold stands.
+  ///
+  /// In en, this message translates to:
+  /// **'This record is not disposed of while the hold stands.'**
+  String get recordHoldPlaceSays;
+
+  /// Placed by {name} on {day}
+  ///
+  /// In en, this message translates to:
+  /// **'Placed by {name} on {day}'**
+  String recordHoldPlacedBy(String name, String day);
+
+  /// Placed on {day} by somebody whose name is no longer known
+  ///
+  /// In en, this message translates to:
+  /// **'Placed on {day} by somebody whose name is no longer known'**
+  String recordHoldPlacedByNobody(String day);
+
+  /// There is nothing left to hold: the record was disposed of in the meantime.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing left to hold: the record was disposed of in the meantime.'**
+  String get recordHoldRecordGone;
+
+  /// Release the hold
+  ///
+  /// In en, this message translates to:
+  /// **'Release the hold'**
+  String get recordHoldRelease;
+
+  /// The release disposes of nothing. A record that is due and that no hold keeps can then be chosen for disposal.
+  ///
+  /// In en, this message translates to:
+  /// **'The release disposes of nothing. A record that is due and that no hold keeps can then be chosen for disposal.'**
+  String get recordHoldReleaseSays;
+
+  /// This hold was released already.
+  ///
+  /// In en, this message translates to:
+  /// **'This hold was released already.'**
+  String get recordHoldReleased;
+
+  /// Why it is kept
+  ///
+  /// In en, this message translates to:
+  /// **'Why it is kept'**
+  String get recordHoldWhy;
+
+  /// No hold keeps this record any more.
+  ///
+  /// In en, this message translates to:
+  /// **'No hold keeps this record any more.'**
+  String get recordHoldWhyGone;
+
+  /// What keeps this record
+  ///
+  /// In en, this message translates to:
+  /// **'What keeps this record'**
+  String get recordHoldWhyTitle;
+
+  /// A hold keeps a client record from being disposed of until somebody releases it. Whoever administers the client records sees the holds.
+  ///
+  /// In en, this message translates to:
+  /// **'A hold keeps a client record from being disposed of until somebody releases it. Whoever administers the client records sees the holds.'**
+  String get recordHoldsIntro;
+
+  /// Show more holds
+  ///
+  /// In en, this message translates to:
+  /// **'Show more holds'**
+  String get recordHoldsMore;
+
+  /// No hold is in place.
+  ///
+  /// In en, this message translates to:
+  /// **'No hold is in place.'**
+  String get recordHoldsNone;
+
+  /// Holds and the naming of a policy are not offered here: the server of the business has to be updated first.
+  ///
+  /// In en, this message translates to:
+  /// **'Holds and the naming of a policy are not offered here: the server of the business has to be updated first.'**
+  String get recordHoldsOldServer;
+
+  /// Holds in place
+  ///
+  /// In en, this message translates to:
+  /// **'Holds in place'**
+  String get recordHoldsTitle;
+
+  /// Somebody changed this record in the meantime, so no policy was named. The page now shows it as it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody changed this record in the meantime, so no policy was named. The page now shows it as it is.'**
+  String get recordPolicyChanged;
+
+  /// At the end it is made anonymous
+  ///
+  /// In en, this message translates to:
+  /// **'At the end it is made anonymous'**
+  String get recordPolicyEndAnonymise;
+
+  /// At the end it is archived
+  ///
+  /// In en, this message translates to:
+  /// **'At the end it is archived'**
+  String get recordPolicyEndArchive;
+
+  /// At the end it is erased
+  ///
+  /// In en, this message translates to:
+  /// **'At the end it is erased'**
+  String get recordPolicyEndErase;
+
+  /// This record goes with the erased membership of its client: no policy is named for it.
+  ///
+  /// In en, this message translates to:
+  /// **'This record goes with the erased membership of its client: no policy is named for it.'**
+  String get recordPolicyErasing;
+
+  /// How long a policy keeps a record
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, one{Keeps a record for {months} month} other{Keeps a record for {months} months}}'**
+  String recordPolicyMonths(int months);
+
+  /// Name a policy
+  ///
+  /// In en, this message translates to:
+  /// **'Name a policy'**
+  String get recordPolicyName;
+
+  /// Choose a policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a policy.'**
+  String get recordPolicyNeeded;
+
+  /// No policy in force keeps records of this kind.
+  ///
+  /// In en, this message translates to:
+  /// **'No policy in force keeps records of this kind.'**
+  String get recordPolicyNone;
+
+  /// Open the retention policies
+  ///
+  /// In en, this message translates to:
+  /// **'Open the retention policies'**
+  String get recordPolicyNoneOpen;
+
+  /// Whoever may change the settings of the business sets the retention policies.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever may change the settings of the business sets the retention policies.'**
+  String get recordPolicyNoneWho;
+
+  /// This policy no longer keeps records of this kind. Choose another one.
+  ///
+  /// In en, this message translates to:
+  /// **'This policy no longer keeps records of this kind. Choose another one.'**
+  String get recordPolicyRefused;
+
+  /// Naming a policy disposes of nothing. From then on the policy says when the record is due.
+  ///
+  /// In en, this message translates to:
+  /// **'Naming a policy disposes of nothing. From then on the policy says when the record is due.'**
+  String get recordPolicySays;
+
   /// #3627 payments table column: the day the payment was matched to its invoice
   ///
   /// In en, this message translates to:
