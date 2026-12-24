@@ -66,7 +66,10 @@ begin
          cross join lateral public.vat_tax_point_policy(public.purchase_tax_country(d.supplier_snapshot, s.country_code, w.country_code)) p
          where w.id = d.workspace_id and p.standard = 'receipt'),
     'credit_applied', d.kind = 'credit_note' and exists (
-        select 1 from public.purchase_settlement_allocations a where a.workspace_id = d.workspace_id and a.credit_document_id = d.id),
+        select 1 from public.purchase_settlement_allocations a where a.workspace_id = d.workspace_id and a.credit_document_id = d.id
+        union all
+        select 1 from public.purchase_supplier_credits c where c.workspace_id = d.workspace_id and c.credit_document_id = d.id),
+    'credit', case when v_wide then public.purchase_credit_note_json(d.id) end,
     'settlements', coalesce((select jsonb_agg(jsonb_build_object('day', x.day, 'amount_cents', x.amount_cents) order by x.recorded, x.allocation_id)
         from public.purchase_settlements(d.workspace_id, d.id) x where v_wide), '[]'::jsonb));
 end;

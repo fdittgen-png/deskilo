@@ -37,7 +37,8 @@ begin
   if a.id is null then raise exception 'unknown allocation'; end if;
   select * into o from public.purchase_obligations
    where id = a.obligation_id and workspace_id = p_workspace_id for update;
-  if a.kind <> 'payment' then raise exception 'only a payment can be reversed'; end if;
+  -- what a supplier owes, used for a bill, is given back; a note set against its own bill stays
+  if a.kind <> 'payment' and not (a.kind = 'credit' and a.supplier_credit_id is not null) then raise exception 'only a payment can be reversed'; end if;
   if o.creditor_member_id = v_me then
     -- the amount compared is the whole claim, so that a payment in parts is judged as one
     v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents, o.currency);
@@ -65,9 +66,9 @@ begin
   end if;
   insert into public.purchase_settlement_allocations
     (workspace_id, obligation_id, payment_id, kind, amount_cents, original_allocation_id,
-     ledger_entry_id, reason, request_id, actor_member_id)
+     credit_document_id, supplier_credit_id, ledger_entry_id, reason, request_id, actor_member_id)
   values (o.workspace_id, o.id, a.payment_id, 'reversal', -a.amount_cents, a.id,
-          v_ledger, left(btrim(p_reason), 300), p_request_id, v_me)
+          a.credit_document_id, a.supplier_credit_id, v_ledger, left(btrim(p_reason), 300), p_request_id, v_me)
   returning id into v_alloc;
   update public.outgoing_payments set state = 'reversed', revision = revision + 1
    where id = a.payment_id;

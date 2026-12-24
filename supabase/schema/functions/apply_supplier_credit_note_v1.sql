@@ -15,7 +15,13 @@ declare
   o public.purchase_obligations;
   v_amount bigint;
   v_paid bigint;
+  v_settles bigint;
+  v_noted bigint;
   v_alloc uuid;
+  v_owed uuid;
+  v_ended boolean := false;
+  v_agrees boolean;
+  v_expected bigint;
   v_result jsonb;
   v_rule text;
 begin
@@ -66,7 +72,7 @@ begin
    where purchase_id = b.id and workspace_id = p_workspace_id and creditor_kind = 'supplier'
    for update;
   if o.id is null then perform public.refuse('DKG11', '{"field": "original_document_id", "reason": "no_payable"}'::jsonb, 'the bill has no payable'); end if;
-  if o.state <> 'open' then perform public.refuse('DKD01', null, 'this payable is not open'); end if;
+  if o.state not in ('open', 'held') then perform public.refuse('DKD01', jsonb_build_object('state', o.state), 'this payable is not open'); end if;
 
   select coalesce(sum(gross_cents), 0) into v_amount
     from public.purchase_lines where purchase_id = d.id;
@@ -75,21 +81,52 @@ begin
   select coalesce(sum(a.amount_cents), 0) into v_paid
     from public.purchase_settlement_allocations a
    where a.workspace_id = o.workspace_id and a.obligation_id = o.id;
-  if v_amount > o.amount_cents - v_paid then
-    perform public.refuse('DKG11', '{"field": "lines", "reason": "too_much"}'::jsonb, 'the credit note exceeds what remains of the payable');
+  select coalesce(sum(l.gross_cents), 0) into v_noted
+    from public.purchase_documents n join public.purchase_lines l on l.purchase_id = n.id
+   where n.workspace_id = p_workspace_id and n.original_document_id = b.id and n.kind = 'credit_note' and n.state = 'approved';
+  if v_noted + v_amount > o.amount_cents then
+    perform public.refuse('DKG11', jsonb_build_object('field', 'lines', 'reason', 'too_much', 'left_cents', o.amount_cents - v_noted),
+      'the credit note is larger than its bill, with the notes before it');
   end if;
+  -- up to what remains it settles the bill; the supplier owes the rest
+  v_settles := least(v_amount, greatest(o.amount_cents - v_paid, 0));
 
   update public.purchase_documents
      set state = 'approved', decided_by_member_id = v_me, decided_at = now(),
          submitted_by_member_id = d.submitter_member_id,
          supplier_snapshot = b.supplier_snapshot, recipient_snapshot = b.recipient_snapshot
    where id = d.id;
-  insert into public.purchase_settlement_allocations
-    (workspace_id, obligation_id, kind, amount_cents, credit_document_id,
-     request_id, actor_member_id)
-  values (o.workspace_id, o.id, 'credit', v_amount, d.id, p_request_id, v_me)
-  returning id into v_alloc;
+  if v_settles > 0 then
+    insert into public.purchase_settlement_allocations
+      (workspace_id, obligation_id, kind, amount_cents, credit_document_id,
+       request_id, actor_member_id)
+    values (o.workspace_id, o.id, 'credit', v_settles, d.id, p_request_id, v_me)
+    returning id into v_alloc;
+  end if;
+  if v_amount > v_settles then
+    insert into public.purchase_supplier_credits (workspace_id, supplier_id, credit_document_id, currency, amount_cents)
+    values (o.workspace_id, d.supplier_id, d.id, d.currency, v_amount - v_settles)
+    returning id into v_owed;
+  end if;
+  if o.state = 'held' and o.hold_reason = 'variance' then
+    -- one comparison of an order's bills at a time, as when a bill is approved
+    perform 1 from public.purchase_orders where id = b.purchase_order_id and workspace_id = p_workspace_id for update;
+    select x.agrees, x.expected_cents into v_agrees, v_expected from public.purchase_variance(b.id) x;
+    v_ended := coalesce(v_agrees, false);
+    update public.purchase_obligations
+       set hold_expected_cents = coalesce(v_expected, hold_expected_cents),
+           state = case when v_ended then 'open' else state end,
+           release_reason = case when v_ended then left(d.original_reference, 300) else release_reason end,
+           released_by_member_id = case when v_ended then v_me else released_by_member_id end,
+           released_at = case when v_ended then now() else released_at end
+     where id = o.id;
+  end if;
   update public.purchase_obligations set revision = revision + 1 where id = o.id;
+  if v_ended then
+    perform public.record_applied_event(p_workspace_id, 'purchase_hold_ended', v_me, v_me,
+      jsonb_build_object('purchase_id', b.id, 'reference', b.original_reference, 'credit_id', d.id,
+        'credit_reference', d.original_reference, 'amount_cents', v_amount, 'currency', d.currency));
+  end if;
   if v_rule in ('sole', 'test_side') then
     perform public.record_sole_decision(p_workspace_id, v_me, 'credit_applied', v_amount, d.currency, d.id);
   end if;
@@ -97,7 +134,8 @@ begin
   select public.purchase_obligation_json(po) into v_result
     from public.purchase_obligations po where po.id = o.id;
   v_result := jsonb_build_object('allocation_id', v_alloc, 'purchase_id', d.id,
-                                 'state', 'approved', 'obligation', v_result);
+                                 'state', 'approved', 'obligation', v_result, 'hold_ended', v_ended,
+                                 'supplier_credit_id', v_owed, 'credit', public.purchase_credit_note_json(d.id));
   return public.purchase_request_end(p_workspace_id, p_request_id, 'apply_credit', v_digest, v_result);
 end;
 $function$
