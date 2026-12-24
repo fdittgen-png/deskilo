@@ -9,7 +9,6 @@
 // Pure Dart: no Flutter, no l10n.
 library;
 
-import '../../../core/codes/decision_waits.dart';
 import 'purchase.dart';
 
 /// Where the document stands as a document.
@@ -173,7 +172,7 @@ BillState billStateOf(PurchaseSummary bill, List<PurchaseObligation>? claims, {D
     PurchaseState.rejected => const BillState(BillStateKind.rejected),
     PurchaseState.cancelled => const BillState(BillStateKind.cancelled),
     PurchaseState.unknown => const BillState(BillStateKind.unknown),
-    PurchaseState.approved => _owedState([
+    PurchaseState.approved => owedStateOf([
       for (final c in claims ?? const <PurchaseObligation>[])
         if (c.state != ObligationState.cancelled) c,
     ], dueOn),
@@ -181,7 +180,7 @@ BillState billStateOf(PurchaseSummary bill, List<PurchaseObligation>? claims, {D
 }
 
 /// The state of an approved bill that made the space owe [claims].
-BillState _owedState(List<PurchaseObligation> claims, DateTime? dueOn) {
+BillState owedStateOf(List<PurchaseObligation> claims, [DateTime? dueOn]) {
   if (claims.isEmpty) return const BillState(BillStateKind.approved);
   final left = claims.fold<int>(0, (sum, c) => sum + c.remainingCents);
   for (final c in claims) {

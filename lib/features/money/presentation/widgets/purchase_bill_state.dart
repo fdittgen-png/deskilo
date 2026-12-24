@@ -14,28 +14,35 @@ import '../../providers/purchase_approval_provider.dart';
 import '../own_decision_words.dart';
 import 'purchase_labels.dart';
 
-/// The word for [state] of the document [doc], the same on its page, in the list and on the supplier's page.
-String billStateWord(AppLocalizations l10n, BillState state, PurchaseSummary doc) => switch (state.kind) {
+/// The word for [state], the same on the page of the bill, in the list and on the supplier's page. [doc] gives the words
+/// of a document that is no bill, or whose state this app does not know.
+String billStateWord(AppLocalizations l10n, BillState state, {PurchaseSummary? doc}) => switch (state.kind) {
   BillStateKind.onHold => l10n.purchasesClaimHeld,
   BillStateKind.toPay => l10n.cashHubToPay,
   BillStateKind.paid => l10n.billStatePaid,
   BillStateKind.settledByCredit => l10n.billStateSettledByCredit,
-  BillStateKind.otherDocument when doc.kind == PurchaseKind.creditNote => switch (doc.state) {
+  BillStateKind.draft => l10n.purchasesStateDraft,
+  BillStateKind.waiting => l10n.purchasesStatePending,
+  BillStateKind.approved => l10n.purchasesStateApproved,
+  BillStateKind.rejected => l10n.purchasesStateRejected,
+  BillStateKind.cancelled => l10n.purchasesStateCancelled,
+  BillStateKind.otherDocument when doc != null && doc.kind == PurchaseKind.creditNote => switch (doc.state) {
     PurchaseState.draft => l10n.supplierCreditNoteStateWaiting,
     PurchaseState.approved => l10n.supplierCreditNoteStateApplied,
     _ => purchaseStateLabel(l10n, doc.state, wire: doc.stateWire),
   },
-  _ => purchaseStateLabel(l10n, doc.state, wire: doc.stateWire),
+  BillStateKind.unknown || BillStateKind.otherDocument =>
+    purchaseStateLabel(l10n, doc?.state ?? PurchaseState.unknown, wire: doc?.stateWire ?? ''),
 };
 
 /// [billStateWord] with what belongs to it: why a bill is held, what is left and when it is due, the day it was paid,
 /// what the supplier owes.
-String billStateText(AppLocalizations l10n, AppFormat format, BillState state, PurchaseSummary doc) {
-  String amount(int cents) => format.moneyIn(doc.currency).formatMinor(cents);
+String billStateText(AppLocalizations l10n, AppFormat format, BillState state, {required String currency, PurchaseSummary? doc}) {
+  String amount(int cents) => format.moneyIn(currency).formatMinor(cents);
   String day(DateTime d) => format.dates(DateShape.date).format(d);
   if (state.paidOn case final paid?) return l10n.billStatePaidOn(day(paid));
   return [
-    billStateWord(l10n, state, doc),
+    billStateWord(l10n, state, doc: doc),
     if (state.expectedCents case final expected?) l10n.billStateHeldBecause(amount(expected)),
     if (state.kind == BillStateKind.toPay)
       if (state.leftCents case final left?)
@@ -46,7 +53,7 @@ String billStateText(AppLocalizations l10n, AppFormat format, BillState state, P
 }
 
 /// The sign beside the words, so that a state is never told by colour alone.
-IconData billStateIcon(BillStateKind kind) => switch (kind) {
+IconData _stateIcon(BillStateKind kind) => switch (kind) {
   BillStateKind.draft => Icons.edit_outlined,
   BillStateKind.waiting => Icons.hourglass_empty,
   BillStateKind.onHold => Icons.pause_circle_outline,
@@ -74,7 +81,7 @@ class BillStateMark extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     spacing: AppSpacing.xs,
     children: [
-      Icon(billStateIcon(kind), size: 18),
+      Icon(_stateIcon(kind), size: 18),
       Flexible(
         child: Text(text, style: style, maxLines: maxLines, overflow: maxLines == null ? null : TextOverflow.ellipsis),
       ),
@@ -93,10 +100,11 @@ class PurchaseBillStateLine extends ConsumerWidget {
   DecisionWaits? _waits(WidgetRef ref) {
     if (detail.summary.state != PurchaseState.pending) return null;
     final read = ref.watch(purchaseDecisionProvider((workspaceId: workspaceId, purchaseId: detail.summary.id)));
-    // An answer being read again may no longer hold, and a failure is said by the section with the buttons.
-    if (read.isLoading || read.hasError) return null;
-    final decision = read.requireValue;
-    return decision.canApprove ? null : decision.waits;
+    return switch (read) {
+      AsyncData(isLoading: false, :final value) when !value.canApprove => value.waits,
+      // An answer being read again may no longer hold, and a failure is said by the section with the buttons.
+      _ => null,
+    };
   }
 
   @override
@@ -109,7 +117,7 @@ class PurchaseBillStateLine extends ConsumerWidget {
         BillStateMark(
           key: const ValueKey('purchase-state'),
           kind: state.kind,
-          text: billStateText(l10n, appFormatOf(context), state, detail.summary),
+          text: billStateText(l10n, appFormatOf(context), state, currency: detail.summary.currency, doc: detail.summary),
           style: Theme.of(context).textTheme.titleSmall,
         ),
         if (state.waits case final waits?)

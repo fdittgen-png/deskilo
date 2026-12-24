@@ -116,6 +116,7 @@ class PurchaseSummary {
     this.taxCents,
     this.receipts = 0,
     this.taxMissing = false,
+    this.purpose,
   });
 
   /// A table row (lines embedded as `purchase_lines`) or a detail document
@@ -128,10 +129,12 @@ class PurchaseSummary {
     int? net = 0;
     int? tax = 0;
     var taxMissing = false;
+    final purposes = <PurchasePurpose>{};
     for (final key in const ['purchase_lines', 'lines']) {
       for (final l in r.listOrAbsent(key)) {
         final line = JsonReader.of(l, context: 'purchase line');
         gross += line.integer('gross_cents');
+        if (line.stringOrNull('recognition_kind') case final kind?) purposes.add(PurchasePurpose.fromWire(kind));
         final n = line.intOrNull('net_cents');
         final t = line.intOrNull('tax_cents');
         net = net == null || n == null ? null : net + n;
@@ -143,6 +146,7 @@ class PurchaseSummary {
       grossCents: gross,
       netCents: net,
       taxCents: tax,
+      purpose: purposes.singleOrNull,
       receipts: r.listOrAbsent('purchase_sources').length,
       taxMissing: taxMissing && PurchaseKind.of(r.stringOrNull('kind')) != PurchaseKind.memberReceipt && r.stringOr('legacy_qualification', 'none') == 'none',
       id: r.string('id'),
@@ -171,6 +175,9 @@ class PurchaseSummary {
 
   /// Whether a bill or credit note has a line with VAT whose rate or deductible share nobody stated.
   final bool taxMissing;
+
+  /// What the document is for; null when its lines differ or do not say it.
+  final PurchasePurpose? purpose;
   final PurchaseKind kind;
   final PurchaseState state;
 
@@ -219,6 +226,7 @@ class PurchaseSummary {
     taxCents: taxCents,
     receipts: receipts,
     taxMissing: taxMissing,
+    purpose: purpose,
   );
 
   /// The day the document is dated: the supplier's, else when it came in.
@@ -331,6 +339,7 @@ class PurchaseDetail {
       taxCents: taxPartial ? null : taxCents,
       receipts: sources.length,
       taxMissing: purchaseTaxProblem(this)?.blocksLedger ?? false,
+      purpose: {for (final l in lines) l.purpose}.singleOrNull,
     );
   }
 }
