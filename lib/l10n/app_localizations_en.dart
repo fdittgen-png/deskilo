@@ -16435,6 +16435,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The operator\'s backups — expire on their rotation';
 
   @override
+  String get erasureStoreClientRecords =>
+      'The space keeps what it must keep by its own duty';
+
+  @override
   String get erasureStoreDeviceCaches =>
       'Copies on your devices — cleared when you sign out of each';
 
