@@ -232,12 +232,16 @@ void retryReservationsAcrossWindow(WidgetRef ref, DateTime start, DateTime end) 
   }
 }
 
+/// Which server the bookings are on: a reservation id is unique to a
+/// backend, so the two together identify the booking wherever a calendar
+/// file is imported — and only a digest of them ever leaves the device.
+final installationProvider = FutureProvider<String>((ref) async {
+  final host = (await ref.watch(activeBackendProvider.future)).host.trim();
+  return host.isEmpty ? 'deskilo' : host;
+});
+
 /// #1643 — the calendar-file command, wired to the seams it needs so the
 /// button that asks for a file resolves no repository of its own.
-///
-/// The installation is the backend HOST: a reservation id is unique to a
-/// backend, so the two together identify the booking wherever the file
-/// is imported — and only a digest of them ever leaves the device.
 ///
 /// Kept alive: the command holds closures that read providers through
 /// this `ref` when the member taps Save, long after the preview future
@@ -248,12 +252,11 @@ Future<CalendarFiles> calendarFiles(Ref ref) async {
   final reservations = ref.watch(reservationRepositoryProvider);
   final clock = ref.watch(clockProvider);
   final write = ref.watch(fileSaverProvider);
-  final endpoint = await ref.watch(activeBackendProvider.future);
-  final host = endpoint.host.trim();
+  final installation = await ref.watch(installationProvider.future);
   return CalendarFiles(
     reservations: reservations,
     clock: clock,
-    installation: host.isEmpty ? 'deskilo' : host,
+    installation: installation,
     targetNames: () => ref.read(targetNamesProvider.future),
     workspaceName: () async =>
         (await ref.read(currentWorkspaceProvider.future))?.name ?? '',

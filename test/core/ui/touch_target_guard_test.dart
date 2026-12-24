@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #211 (epic #205): touch-target guard for the compact header controls.
-// Each audited surface (Reserve hub, Calendar tab incl. the day timeline,
-// Reserve hub) is pumped with every chip row visible (two levels +
-// half-day granularity) and every interactive header element is measured.
+// Each audited surface (Reserve hub, the calendar) is pumped with every chip
+// row visible (two levels + half-day granularity) and every interactive
+// header element is measured.
 //
 // Floors: [kMinInteractiveDimension] (48dp) is the Material minimum
 // interactive size — IconButtons and SegmentedButtons own their whole hit
@@ -23,6 +23,7 @@ import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 import '../../helpers/screens/day_timeline.dart' show addSecondLevel;
+import '../../helpers/screens/desk_calendar.dart' show goTo;
 
 /// Pragmatic chip floor — see the header comment for the rationale.
 const double _chipFloor = 44;
@@ -100,28 +101,6 @@ void main() {
   });
 
   testWidgets(
-      'Calendar tab: month navigation, Mine/Everyone, the view toggle and '
-      'the timeline level chips all meet the touch-target floors',
-      (tester) async {
-    await pumpApp(tester);
-    await tester.tap(find.text('Calendar'));
-    await tester.pumpAndSettle();
-
-    expect(
-      find.byKey(const ValueKey('calendar-view-switch')),
-      findsOneWidget,
-    );
-    expectTouchTargets(tester, surface: 'calendar list');
-
-    // Timeline view adds the day timeline's own level-chip row.
-    await tester.tap(find.byIcon(Icons.view_timeline_outlined));
-    await tester.pumpAndSettle();
-
-    expect(find.byType(ChoiceChip), findsAtLeastNWidgets(2));
-    expectTouchTargets(tester, surface: 'calendar timeline');
-  });
-
-  testWidgets(
       'Reserve hub: date pills, half-day window chips, level chips and the '
       'Plan/Day/Week toggle all meet the touch-target floors',
       (tester) async {
@@ -141,12 +120,14 @@ void main() {
     expectTouchTargets(tester, surface: 'reserve hub');
   });
 
-  testWidgets(
-      'Calendar hub (#718): the selector, the kind chips and the shield '
-      'meet the touch-target floors', (tester) async {
-    await pumpApp(tester, flags: const {});
-    await tapNavIcon(tester, Icons.calendar_month_outlined);
-    expect(find.byKey(const ValueKey('calendar-date-button')), findsOneWidget);
-    expectTouchTargets(tester, surface: 'calendar hub');
-  });
+  for (final view in const ['day', 'week', 'month']) {
+    testWidgets('the calendar by $view: its tabs, its line of controls and its days meet the touch-target floors', (
+      tester,
+    ) async {
+      await pumpApp(tester, flags: const {});
+      await goTo(tester, '/calendar?view=$view');
+      expect(find.byKey(const ValueKey('calendar-tabs')), findsOneWidget);
+      expectTouchTargets(tester, surface: 'the calendar by $view');
+    });
+  }
 }

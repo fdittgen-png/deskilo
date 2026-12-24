@@ -14,7 +14,7 @@ import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/screens/inbox_screen.dart';
 import '../../features/workspace/presentation/screens/workspace_overview_screen.dart';
-import '../desk_calendar/desk_calendar_branch.dart';
+import '../calendar/business_calendar_page.dart';
 import '../resource_agenda/resource_agenda.dart';
 import '../route_access.dart';
 import '../route_env.dart';
@@ -73,9 +73,7 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
         GoRoute(
           path: '/calendar',
           redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.calendarTab])),
-          // #718 — the hub when the feature is on, the classic
-          // reservations calendar when it is off; picked per build.
-          builder: (context, state) => DeskCalendarBranch(query: state.uri.queryParameters),
+          builder: (context, state) => BusinessCalendarPage(query: state.uri.queryParameters),
         ),
       ],
     ),
@@ -117,7 +115,7 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
             key: ValueKey(state.uri.query),
             resource: state.uri.queryParameters[_resourceParam],
             initialDay: DateTime.tryParse(state.uri.queryParameters[_dayParam] ?? ''),
-            agenda: resourceAgendaOn,
+            agenda: (day, resource) => ResourceAgenda(day, resource: resource),
           ),
         ),
       ],

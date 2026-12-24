@@ -78,26 +78,36 @@ fi
 # 22 Dec (Dev3): this file opens the whole app in many cases and needs 3.6 GB alone, just over the small lane's limit, so it
 # ended without a verdict. It goes to the long lane, which books more and keeps its own limits. No limit was raised.
 case " $* " in *nested_languages_test.dart*) small=0 ;; esac
-SMALL_LOCK=${GUARD_SMALL_LOCK_DIR:-/tmp/deskilo-guarded-small.lock}
+# Two places since 24 Dec (Coordinator): with one, the 650 small runs of eight hours stood in line for each other (1,541
+# minutes for 5 to 30 seconds of work each) while half of the memory budget lay free. ram.py still decides what the memory
+# holds; the level here only keeps out a run that the small lane's own limit (40 %) would stop at once.
+SMALL_PLACES=("${GUARD_SMALL_LOCK_DIR:-/tmp/deskilo-guarded-small.lock}" "${GUARD_SMALL_LOCK2_DIR:-/tmp/deskilo-guarded-small-2.lock}")
 lane=long
 if [[ ${GUARD_NO_LOCK:-0} != 1 && $small == 1 ]]; then
   waited=0
   while (( waited < 600 )); do
-    if mkdir "$SMALL_LOCK" 2>/dev/null; then
+    SMALL_LOCK=""
+    for place in "${SMALL_PLACES[@]}"; do
+      if mkdir "$place" 2>/dev/null; then SMALL_LOCK=$place; break; fi
+      holder=$(cat "$place/pid" 2>/dev/null)
+      if [[ -n "$holder" ]] && ! kill -0 "$holder" 2>/dev/null; then   # the holder died without releasing
+        rm -rf "$place"
+        if mkdir "$place" 2>/dev/null; then SMALL_LOCK=$place; break; fi
+      fi
+    done
+    if [[ -n "$SMALL_LOCK" ]]; then
       free_pct=$(sysctl -n kern.memorystatus_level 2>/dev/null || echo 0)
       disk_gb=$(df -g / | awk 'NR==2 {print $4}')
-      if (( free_pct >= ${SMALL_MIN_FREE:-60} && disk_gb >= ${SMALL_MIN_DISK_GB:-10} )); then
+      if (( free_pct >= ${SMALL_MIN_FREE:-45} && disk_gb >= ${SMALL_MIN_DISK_GB:-10} )); then
         echo $$ > "$SMALL_LOCK/pid"; echo "$PWD ${small_args[*]:0:3}" > "$SMALL_LOCK/what"
         trap 'rm -rf "$SMALL_LOCK"' EXIT
         lane=small; break
       fi
       rm -rf "$SMALL_LOCK"
-      echo "guarded-flutter-test: small lane refused (free ${free_pct}% < ${SMALL_MIN_FREE:-60}% or disk ${disk_gb} GB < ${SMALL_MIN_DISK_GB:-10} GB): joining the long queue" >&2
+      echo "guarded-flutter-test: small lane refused (free ${free_pct}% < ${SMALL_MIN_FREE:-45}% or disk ${disk_gb} GB < ${SMALL_MIN_DISK_GB:-10} GB): joining the long queue" >&2
       break
     fi
-    holder=$(cat "$SMALL_LOCK/pid" 2>/dev/null)
-    if [[ -n "$holder" ]] && ! kill -0 "$holder" 2>/dev/null; then rm -rf "$SMALL_LOCK"; continue; fi
-    sleep 5; waited=$((waited + 5))
+    sleep 3; waited=$((waited + 3))
   done
 fi
 if [[ $lane == small ]]; then
@@ -155,7 +165,9 @@ elif [[ ${GUARD_NO_LOCK:-0} != 1 ]]; then
 fi
 
 # Last step before the start, after every lock: whoever holds memory must not wait for anything else.
-need=4500; [[ $lane == small ]] && need=3400
+# 24 Dec (Coordinator): a small run books 2900 MB, no longer 3400 (900 looks at small runs: half use up to 2400, nine of
+# ten up to 3000, the most was 4000): with the source rules at 1200 two of them fit into the 7 GB, which stay as they are.
+need=4500; [[ $lane == small ]] && need=2900
 if ! python3 "$HOME/.claude/lane-tools/ram.py" take "tests-$lane" "$need" $$ "${GUARD_RAM_WAIT:-1500}" >&2; then
   echo "GUARD: killed the test run — no room in memory for $need MB; nothing was run, no verdict."
   exit 99

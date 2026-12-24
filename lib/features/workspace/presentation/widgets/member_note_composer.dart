@@ -10,6 +10,7 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/kit/composer_field.dart';
+import '../../../../core/ui/kit/filled_sign_button.dart';
 import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/member_note.dart';
@@ -183,9 +184,9 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
           padding: EdgeInsets.all(AppSpacing.sm),
           child: ProgressMark(),
         )
-      : IconButton.filled(
+      : FilledSignButton(
           key: const ValueKey('member-note-send'),
-          icon: const Icon(Icons.send),
+          icon: Icons.send,
           tooltip: l10n.memberNoteSend,
           onPressed: _send,
         );
@@ -389,9 +390,9 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
                 ],
               ),
             ),
-            IconButton.filled(
+            FilledSignButton(
               key: const ValueKey('member-note-send'),
-              icon: const Icon(Icons.send),
+              icon: Icons.send,
               tooltip: l10n.memberNoteSend,
               onPressed: _sending ? null : _send,
             ),

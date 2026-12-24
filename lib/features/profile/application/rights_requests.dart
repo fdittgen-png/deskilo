@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/trace/trace_logger.dart';
 import '../domain/rights_request.dart';
+import '../providers/erasure_beside_seam.dart';
 import '../providers/profile_providers.dart';
 
 /// A random v4 UUID for one submission: a retry after a lost answer
@@ -45,8 +46,12 @@ Future<RightsRequest> submitRightsRequest(
   return request;
 }
 
-Future<ErasurePreview> _previewErasure(WidgetRef ref, String workspaceId) =>
-    ref.read(memberProfileRepositoryProvider).previewMyErasure(workspaceId);
+/// What the server's preview names, and beside it what the features of the app know of.
+Future<ErasurePreview> _previewErasure(WidgetRef ref, String workspaceId) async {
+  final beside = ref.read(erasureBesideProvider)?.call(ref, workspaceId);
+  final named = await ref.read(memberProfileRepositoryProvider).previewMyErasure(workspaceId);
+  return beside == null ? named : named.and(await beside);
+}
 
 /// The preview, or null when the server cannot give one (an older
 /// server, a membership already left): erasure then asks as it always did.

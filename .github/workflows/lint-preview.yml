@@ -106,7 +106,13 @@ jobs:
         env:
           TEST_COVERAGE: "off"
           PART: ${{ matrix.part }}
-        run: bash scripts/test_shard_run.sh "preview$PART"
+        run: |
+          # A wide selection brings the screens of the whole Demo into every part. With four processes the runner of such
+          # a part had 199 MB left on 24 Dec 2026 and was stopped, which is reported as a shutdown that names no test.
+          if [ "$(wc -l < shard/files.txt)" -gt 300 ]; then
+            export TEST_CONCURRENCY=3 TEST_BUNDLES_PER_CORE=3
+          fi
+          bash scripts/test_shard_run.sh "preview$PART"
       - name: The verdict and the failing tests
         if: always()
         env:

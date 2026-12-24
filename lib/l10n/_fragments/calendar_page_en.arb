@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "calendarTabMine": "My calendar",
+  "@calendarTabMine": {
+    "description": "calendar: the tab with the reader own dates in this business"
+  },
+  "calendarEntryRemindedAt": "Reminder sent at {time}",
+  "@calendarEntryRemindedAt": {
+    "description": "calendar: beside a booking, when its member was reminded of it",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
+}

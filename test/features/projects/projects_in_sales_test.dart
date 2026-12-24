@@ -8,13 +8,13 @@
 import 'package:deskilo/app/shell/shell_drawer_entries.dart';
 import 'package:deskilo/app/shell/shell_sales_entries.dart';
 import 'package:deskilo/core/navigation/routes.dart';
-import 'package:deskilo/features/calendar/presentation/screens/calendar_hub_screen.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
+import '../../helpers/screens/business_calendar.dart';
 
 /// The Sales entries offered for [features] and [permissions], and where a
 /// tap on each goes.
@@ -89,7 +89,7 @@ void main() {
   });
 
   testWidgets('the calendar offers no Projects button any more', (tester) async {
-    await pumpApp(tester, const CalendarHubScreen());
+    await pumpBusinessCalendar(tester, query: '?board=mine');
     expect(find.byKey(const ValueKey('projects-button')), findsNothing);
     expect(find.byIcon(Icons.work_outline), findsNothing);
   });

@@ -19,6 +19,7 @@ import '../../../../money/presentation/widgets/invoice_detail_sheet.dart';
 import '../../../../money/providers/money_face_controller.dart';
 import '../../../../money/providers/money_focus_controller.dart';
 import '../../../../money/providers/money_providers.dart';
+import '../../../../reservations/presentation/widgets/reference_open.dart' show openReservationById;
 import '../../../../workspace/presentation/widgets/conversation_thread.dart';
 import '../../../../workspace/presentation/widgets/note_record_open.dart';
 
@@ -32,7 +33,8 @@ mixin CalendarItemOpening<T extends ConsumerStatefulWidget> on ConsumerState<T> 
   }) async {
     switch (item.link) {
       case ReservationLink(:final id):
-        unawaited(context.push(Routes.reservation(id)));
+        // over the calendar, so that closing it gives the calendar back
+        await openReservationById(context, ref, id);
       case ConversationLink(:final id):
         await showConversationThread(context, ref, conversationId: id);
       case EventLink(:final id):
@@ -46,14 +48,11 @@ mixin CalendarItemOpening<T extends ConsumerStatefulWidget> on ConsumerState<T> 
         showAlerts();
       case SessionLink(:final id, roster: true): // whoever leads the class opens who comes
         unawaited(context.push(Routes.sessionRosterOf(id)));
-      case SessionLink(:final id, :final staff): // #3636 the timetable for who runs the class, else the classes
-        unawaited(
-          context.push(
-            staff
-                ? '/calendar?board=sessions&day=${businessDayOf(ref.read(businessCalendarProvider), item.at).toIso8601String().split('T').first}'
-                : '${Routes.sessionBooking}?session=$id',
-          ),
-        );
+      case SessionLink(staff: true):
+        // the classes are a tab of the same calendar, not a page on top of it
+        context.go(Routes.calendarSessionsOn(businessDayOf(ref.read(businessCalendarProvider), item.at)));
+      case SessionLink(:final id):
+        unawaited(context.push('${Routes.sessionBooking}?session=$id'));
       case ProjectLink(:final id): // #5012 the project's record
         openRecordFrom(context, Routes.moneyProject(id));
       case LedgerLink(:final period):

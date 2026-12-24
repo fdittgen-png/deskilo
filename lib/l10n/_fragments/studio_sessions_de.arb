@@ -125,7 +125,6 @@
     "description": "#3632 a session booking refused"
   },
   "sessionTimetableTitle": "Stundenplan",
-  "sessionTimetableSubtitle": "Die wöchentlichen Kurse und die Sitzungen, die sie für die kommenden Wochen anlegen.",
   "sessionTimetableAdd": "Kurs zur Woche hinzufügen",
   "sessionTimetableOpenCalendar": "Kurskalender öffnen",
   "sessionBookingTeacherNotNamed": "Fachkraft nicht genannt",
@@ -250,10 +249,6 @@
   "@sessionBookingTitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingSubtitle": "{weeks, plural, one{Die Kurse der nächsten Woche.} other{Die Kurse der nächsten {weeks} Wochen.}} Buchen Sie einen Platz, setzen Sie sich auf die Warteliste eines vollen Kurses oder stornieren Sie.",
-  "@sessionBookingSubtitle": {
-    "description": "#3632 the booking page"
-  },
   "sessionBookingNone": "{weeks, plural, one{In der nächsten Woche ist kein Kurs geplant.} other{In den nächsten {weeks} Wochen ist kein Kurs geplant.}}",
   "@sessionBookingNone": {
     "description": "#3632 the booking page"
@@ -368,11 +363,6 @@
   "sessionPlannerTitle": "Wochenplanung",
   "sessionPlannerOnline": "Online-Kurse",
   "sessionPlannerRoomBooked": "Raum gebucht",
-  "sessionPlannerLoading": "Die Kurse werden geladen…",
-  "@sessionPlannerLoading": {
-    "description": "Said by a screen reader while the planner reads its classes"
-  },
-  "sessionPlannerEmpty": "Noch keine Räume oder Fachkräfte zum Planen.",
   "sessionPlannerCancelled": "Abgesagt",
   "calendarBoardPlaces": "Plätze",
   "calendarBoardSessions": "Kurse",
@@ -404,22 +394,9 @@
   "sessionPlannerCopied": "{count, plural, one{{count} Kurs in den Entwurf kopiert} other{{count} Kurse in den Entwurf kopiert}}",
   "sessionPlannerNothingToCopy": "Die letzte Woche hat keinen Kurs, den ihr Stundenplan nicht ohnehin wiederbringt.",
   "sessionPlannerChangeCopied": "Kopiert: {service}, {date} {time}",
-  "sessionPlannerDayEmpty": "An diesem Tag kein Kurs.",
-  "sessionBookingColumnDay": "Tag",
-  "@sessionBookingColumnDay": {
-    "description": "#4689 the classes table at the desk: the column of the day"
-  },
-  "sessionBookingColumnTime": "Uhrzeit",
-  "@sessionBookingColumnTime": {
-    "description": "#4689 the classes table at the desk: the column of the start and end time"
-  },
   "sessionBookingColumnClass": "Kurs",
   "@sessionBookingColumnClass": {
     "description": "#4689 the classes table at the desk: the column of the class"
-  },
-  "sessionBookingColumnPlaces": "Plätze",
-  "@sessionBookingColumnPlaces": {
-    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
   },
   "refusalSessionRoomPlaceBooked": "Der Platz des Raums ist zu dieser Zeit gebucht.",
   "@refusalSessionRoomPlaceBooked": {
@@ -462,13 +439,10 @@
       }
     }
   },
-  "sessionTimetableDayCount": "{count, plural, =0{Kein Kurs} one{{count} Kurs} other{{count} Kurse}}",
   "sessionTimetableAddShort": "Hinzufügen",
-  "sessionTimetableAddOn": "Einen Kurs am {day} hinzufügen",
   "sessionPlannerKeptTitle": "Gebuchte Termine unverändert",
   "sessionPlannerKeptBody": "Jemand hat diese Termine gebucht, daher behalten sie ihre alte Uhrzeit, ihren Raum und ihre Fachkraft. Ändern Sie sie einzeln, wenn sie sich auch ändern sollen.",
   "sessionPlannerPublishedCount": "{count, plural, =0{Kein Kurs an diesen Tagen veröffentlicht} one{1 Kurs an diesen Tagen veröffentlicht} other{{count} Kurse an diesen Tagen veröffentlicht}}",
-  "sessionPlannerAllColumns": "Alle",
   "sessionResourceChanged": "Jemand anderes hat dies inzwischen geändert; nichts wurde gespeichert. Schließen Sie es und öffnen Sie es erneut, um den aktuellen Stand zu sehen.",
   "sessionHoursEndOfDay": "Mitternacht",
   "sessionHoursUntilEndOfDay": "Bis zum Ende des Tages",

@@ -2,7 +2,7 @@
 //
 // #3626 (desk M7) — what New booking at the desk reads of the workspace to
 // build the booking sheet for a place: the booking rules, the gate, who may be
-// booked for, and the window the clicked cell asks for.
+// booked for, and the window the board asks for.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -24,7 +24,10 @@ import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'desk_calendar.dart';
 
-/// The workspace's rules for a booking made from the grid.
+/// The times a person drew on a board.
+typedef DrawnTimes = ({DateTime start, DateTime end});
+
+/// The workspace's rules for a booking made on a board.
 class DeskBookingForm {
   DeskBookingForm._({
     required this.workspaceId,
@@ -38,7 +41,7 @@ class DeskBookingForm {
     required this.allowSeries,
     required this.maxSeriesDays,
     required this.day,
-    required this.at,
+    required this.drawn,
   });
 
   final String workspaceId;
@@ -54,13 +57,13 @@ class DeskBookingForm {
   /// The workspace's `max_series_days`; null while the booking rules cannot be read.
   final int? maxSeriesDays;
 
-  /// The cell's day, and the instant it named (a day grid) when it did.
+  /// The day asked for, and the times where some were drawn.
   final DateTime day;
-  final DateTime? at;
+  final DrawnTimes? drawn;
 
-  /// The form for a cell on [day] (at [at]); null before the workspace and its
-  /// booking rules are read: there is nothing to judge a window against.
-  static DeskBookingForm? read(WidgetRef ref, DateTime day, DateTime? at) {
+  /// The form for [day] and the times [drawn] on it; null before the workspace
+  /// and its booking rules are read: there is nothing to judge a window against.
+  static DeskBookingForm? read(WidgetRef ref, DateTime day, DrawnTimes? drawn) {
     final workspace = ref.read(currentWorkspaceProvider).value;
     final granularity = ref.read(bookingGranularityProvider).settled;
     if (workspace == null || granularity == null) return null;
@@ -88,21 +91,21 @@ class DeskBookingForm {
       allowSeries: features.contains(WorkspaceFeature.seriesBooking),
       maxSeriesDays: ref.read(bookingPoliciesProvider).value?.maxSeriesDays,
       day: day,
-      at: at,
+      drawn: drawn,
     );
   }
 
-  /// The window [place] is booked in: the clicked instant on a minute grid,
-  /// the canonical day period under a day-based granularity.
+  /// The window [place] is booked in: the times drawn, or the canonical day
+  /// period under a day-based granularity.
   HalfDayWindow windowOf(DeskPlace place) {
     final rules = ReserveWindowRules(granularity);
-    final instant = at != null && !granularity.isDayBased ? at : null;
+    final drawn = granularity.isDayBased ? null : this.drawn;
     final asked = rules.effectiveWindow(
       selectedDay: day,
       now: now,
       preferredPeriod: period,
-      start: instant,
-      end: instant == null ? null : rules.defaultEndFor(instant),
+      start: drawn?.start,
+      end: drawn?.end,
     );
     return rules.resourceWindow(
       place.seat?.slotMinutes,

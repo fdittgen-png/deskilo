@@ -20,6 +20,12 @@ enum MemberPageSection {
 
   /// The member's payment terms.
   paymentTerms,
+
+  /// Since when and on what terms the member is employed.
+  employment,
+
+  /// The member's time away, asked for and ended by whoever manages the members.
+  absences,
 }
 
 /// What the page's decisions read: the member, the viewer's standing and
@@ -39,6 +45,8 @@ class MemberPageFacts {
     this.negotiationsOn = false,
     this.rolesOn = false,
     this.paymentTermsOn = false,
+    this.seesEmployment = false,
+    this.managesAbsences = false,
   });
 
   /// The page is the viewer's own.
@@ -67,6 +75,18 @@ class MemberPageFacts {
   final bool negotiationsOn;
   final bool rolesOn;
   final bool paymentTermsOn;
+
+  /// The viewer reads at least a part of the member's employment.
+  final bool seesEmployment;
+
+  /// The business keeps absences and the viewer holds manageMembers.
+  final bool managesAbsences;
+
+  /// Whether the member's absences stand on the page: one's own are in Me, and the server takes them for active members.
+  bool get offersAbsences => managesAbsences && !isSelf && !memberIsKiosk && memberActive;
+
+  /// Whether the employment stands on the page.
+  bool get offersEmployment => seesEmployment && !memberIsKiosk;
 }
 
 /// The gated sections [f]'s viewer sees.
@@ -89,4 +109,6 @@ Set<MemberPageSection> memberPageSections(MemberPageFacts f) => {
     MemberPageSection.roles,
   if (f.paymentTermsOn && (f.isSelf || f.canAdmin))
     MemberPageSection.paymentTerms,
+  if (f.offersEmployment) MemberPageSection.employment,
+  if (f.offersAbsences) MemberPageSection.absences,
 };

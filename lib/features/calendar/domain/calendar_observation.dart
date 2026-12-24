@@ -36,6 +36,3 @@ String? calendarOpenedKind(CalendarItem item) => switch (item.link) {
   SessionLink() => 'session',
   ProjectLink() => 'project',
 };
-
-/// Which way a step through the dates went.
-String calendarDirection(int delta) => delta < 0 ? 'previous' : 'next';

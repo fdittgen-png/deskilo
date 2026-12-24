@@ -16,6 +16,7 @@
 //     regional formats), demonstrated by being on.
 import 'dart:async';
 
+import 'package:deskilo/app/desk_members/demo_employment.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/data/server_error.dart';
 import 'package:deskilo/core/demo/data/asset_valuation_repository.dart';
@@ -78,6 +79,7 @@ import 'package:deskilo/core/demo/seed/demo_organisation_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_order_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_room_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_session_facts.dart' show demoStudioDaliaMemberId;
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show DemoAppointments, demoHireRules, demoPractitionerEngagements, demoSessionProducts, demoStudioHire, demoStudioZone, demoTreatmentRoomId;
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_valuation_seed.dart';
@@ -88,6 +90,8 @@ import 'package:deskilo/features/directory/domain/offer_comparison.dart' show co
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/presentation/event_destination.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
+import 'package:deskilo/features/members/data/in_memory_employment_repository.dart';
+import 'package:deskilo/features/members/domain/employment_overview.dart';
 import 'package:deskilo/features/money/domain/accounting_connection.dart';
 import 'package:deskilo/features/money/domain/accounting_export_profile.dart' show DatevProfileSettings;
 import 'package:deskilo/features/money/domain/asset_valuation.dart';
@@ -1917,6 +1921,34 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         return false;
       } on PostgrestException {
         return quote is RoomHirePriced && quote.terms.amountMinor == 5400 && read.terms?.amountMinor == 5400;
+      }
+    },
+  ),
+  // The employees: two terms and one to come, somebody without an account, and nobody added up who has no amount.
+  WorkspaceFeature.employees: _state(
+    _owner,
+    'Chiara is employed on her second terms, a third begin in two months; Elise has given no bank account; Ada, who '
+        'manages the pay, reads both, and to whoever holds no right over pay the list is refused',
+    (w) async {
+      final now = w.f.money.clock();
+      final today = demoDateOf(now);
+      InMemoryEmploymentRepository as(EmploymentReach reach) =>
+          demoEmployment(
+            now: () => now,
+            today: () => today,
+            currencyOf: (_) => 'EUR',
+            reach: (_) => reach,
+            currency: 'EUR',
+            longEmployed: demoStudioDaliaMemberId,
+          );
+      final all = await as(EmploymentReach.whole).all(demoFirstSpaceId);
+      final chiara = all.singleWhere((e) => e.memberId == demoEmployee);
+      final elise = all.singleWhere((e) => e.memberId == demoEmployeeWithoutAccount);
+      try {
+        await as(EmploymentReach.none).all(demoFirstSpaceId);
+        return false;
+      } on PostgrestException {
+        return chiara.terms!.length == 3 && chiara.nextChange != null && chiara.accountGiven && !elise.accountGiven;
       }
     },
   ),

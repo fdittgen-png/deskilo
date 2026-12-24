@@ -10,20 +10,10 @@
   "reservationEndEarlyButton": "Früher beenden",
   "reservationEndEarlyAheadOnly": "Wählen Sie eine Zeit, die noch bevorsteht und vor dem aktuellen Ende liegt.",
   "@@locale": "de",
-  "calendarMineTab": "Meine",
-  "calendarEveryoneTab": "Alle",
-  "calendarNoReservations": "Keine Reservierungen an diesem Tag.",
   "calendarCancelOccurrence": "Diesen Termin stornieren",
   "calendarCancelFollowing": "Diesen und folgende stornieren",
-  "calendarPreviousMonth": "Vorheriger Monat",
-  "calendarNextMonth": "Nächster Monat",
-  "calendarReservationActions": "Aktionen zur Reservierung",
   "calendarShowOnPlan": "Auf dem Plan anzeigen",
-  "calendarListView": "Listenansicht",
-  "calendarTimelineView": "Zeitleistenansicht",
-  "calendarTimelineEmpty": "Keine Reservierungen auf dieser Etage an diesem Tag.",
   "calendarAllLevels": "Alle Etagen",
-  "calendarTimelineAllEmpty": "Auf keiner Etage gibt es an diesem Tag Reservierungen.",
   "calendarLevelCollapsed": "{level}, eingeklappt",
   "calendarLevelExpanded": "{level}, ausgeklappt",
   "calendarWhoCanSee": "Wer sieht das",
@@ -159,11 +149,9 @@
   "calendarEventStatusExpired": "abgelaufen",
   "accessKindNegotiations": "Preisverhandlungen",
   "accessRuleNegotiations": "Sie, die Inhaber und die Finanz-Admins: {people}. Jeder Zugriff durch jemand anderen steht unten im Protokoll.",
-  "calendarViewAgenda": "Agenda",
   "calendarViewWeek": "Woche",
   "calendarToday": "Heute",
   "calendarTomorrow": "Morgen",
-  "calendarYesterday": "Gestern",
   "calendarKindDue": "Fällige Zahlungen",
   "calendarKindScheduled": "Geplante Ausgaben",
   "calendarDueTitle": "Zahlung fällig · {number}",
@@ -194,24 +182,6 @@
   "calendarGroupBookings": "Buchungen & Anwesenheit",
   "calendarGroupActivity": "Hinweise & Nachrichten",
   "calendarGroupMoney": "Finanzen",
-  "calendarAgendaEmpty": "{days, plural, one{Nichts geplant am nächsten Tag.} other{Nichts geplant in den nächsten {days} Tagen.}}",
-  "@calendarAgendaEmpty": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarAgendaRange": "{days, plural, one{Nächster Tag} other{Nächste {days} Tage}}",
-  "@calendarAgendaRange": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarWeekEmpty": "Nichts in dieser Woche.",
-  "calendarDayEmpty": "Nichts an diesem Tag.",
   "calendarKindValidation": "Freigaben",
   "calendarValidationValidated": "Freigegeben: {what}",
   "calendarValidationRefused": "Abgelehnt: {what}",

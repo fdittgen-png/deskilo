@@ -2,11 +2,8 @@
 //
 // #4069 — the Demo walked on a phone and at the desk: the directory's
 // search finds Ada by part of her name, her page shows her next bookings
-// and "All bookings (14 upcoming)", and that link opens the calendar filtered to her
-// (the phone's hub names her as whose calendar it is; the desk's member
-// filter holds her).
-import 'package:deskilo/app/desk_calendar/desk_filter_row.dart';
-import 'package:deskilo/core/ui/calendar/calendar_kind_chips.dart';
+// and "All bookings (14 upcoming)", and that link opens the calendar filtered to her,
+// which says so under its line of controls.
 import 'package:deskilo/core/ui/kit/kit_metrics.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
@@ -55,28 +52,15 @@ Future<String> _toAdasBookings(WidgetTester tester, Size size) async {
 }
 
 void main() {
-  testWidgets('on a phone: search, her page, her bookings in the calendar', (
-    tester,
-  ) async {
-    await _toAdasBookings(tester, const Size(390, 844));
-    expect(
-      tester
-          .widget<CalendarKindChips>(find.byType(CalendarKindChips))
-          .memberLabel,
-      _ada,
-      reason: 'whose calendar it is',
-    );
-  });
-
-  testWidgets('at the desk: search, her page, the calendar filtered to her', (
-    tester,
-  ) async {
-    final id = await _toAdasBookings(tester, const Size(1440, 900));
-    expect(
-      find.byKey(ValueKey('desk-filter-field-member-$id')),
-      findsOneWidget,
-      reason: 'the member filter holds her',
-    );
-    expect(find.byKey(deskFilterKey('member')), findsOneWidget);
-  });
+  for (final (where, size) in const [('on a phone', Size(390, 844)), ('at the desk', Size(1440, 900))]) {
+    testWidgets('$where: search, her page, her bookings in the calendar', (tester) async {
+      final id = await _toAdasBookings(tester, size);
+      expect(locationOf(tester), contains('member=$id'));
+      expect(
+        find.descendant(of: find.byKey(const ValueKey('board-filter-member')), matching: find.textContaining(_ada)),
+        findsOneWidget,
+        reason: 'whose bookings these are',
+      );
+    });
+  }
 }

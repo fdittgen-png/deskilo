@@ -145,8 +145,7 @@ String helpHintAnchor(HelpHintId id) => switch (id) {
 List<HelpTip> helpHintTips(AppLocalizations l10n, HelpHintId id) {
   final t = l10n;
   return switch (id) {
-    // The live plan lives in Reserve now: the same scenarios.
-    HelpHintId.plan => helpHintTips(l10n, HelpHintId.reserve),
+    HelpHintId.plan => helpHintTips(l10n, HelpHintId.reserve), // the live plan lives in Reserve now
     HelpHintId.reserve => [
       HelpTip(t.tipReserveBook),
       HelpTip(t.tipReserveAhead),
@@ -161,8 +160,9 @@ List<HelpTip> helpHintTips(AppLocalizations l10n, HelpHintId id) {
     ],
     HelpHintId.calendar => [
       HelpTip(t.tipCalendarViews, feature: 'calendarViews'),
+      HelpTip(t.tipCalendarMove, feature: 'placeBooking'),
       HelpTip(t.tipCalendarKinds),
-      HelpTip(t.tipCalendarMine),
+      HelpTip(t.tipCalendarFile, feature: 'calendarFileExport'),
       HelpTip(t.tipCalendarAlerts, feature: 'eventsTab'),
       HelpTip(t.tipCalendarMoney, route: '/money'),
     ],

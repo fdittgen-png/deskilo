@@ -16,6 +16,8 @@ signed-out on  /auth -> (open)
 signed-out on  /availability -> /auth
 signed-out on  /badge-kiosks -> /auth
 signed-out on  /bi -> /auth
+signed-out on  /bi/classes -> /auth
+signed-out on  /bi/passes -> /auth
 signed-out on  /bi/report/:id -> /auth
 signed-out on  /billing -> /auth
 signed-out on  /business-privacy -> /auth
@@ -77,6 +79,8 @@ signed-out on  /member/:memberId -> /auth
 signed-out on  /members -> /auth
 signed-out on  /members/:id -> /auth
 signed-out on  /members/client-records/disposal -> /auth
+signed-out on  /members/employees -> /auth
+signed-out on  /members/employees/:id -> /auth
 signed-out on  /members/managed -> /auth
 signed-out on  /members/plans -> /auth
 signed-out on  /members/plans/:id -> /auth
@@ -249,6 +253,8 @@ signed-out off /auth -> (open)
 signed-out off /availability -> /auth
 signed-out off /badge-kiosks -> /auth
 signed-out off /bi -> /auth
+signed-out off /bi/classes -> /auth
+signed-out off /bi/passes -> /auth
 signed-out off /bi/report/:id -> /auth
 signed-out off /billing -> /auth
 signed-out off /business-privacy -> /auth
@@ -310,6 +316,8 @@ signed-out off /member/:memberId -> /auth
 signed-out off /members -> /auth
 signed-out off /members/:id -> /auth
 signed-out off /members/client-records/disposal -> /auth
+signed-out off /members/employees -> /auth
+signed-out off /members/employees/:id -> /auth
 signed-out off /members/managed -> /auth
 signed-out off /members/plans -> /auth
 signed-out off /members/plans/:id -> /auth
@@ -482,6 +490,8 @@ no-space on  /auth -> /me
 no-space on  /availability -> /me
 no-space on  /badge-kiosks -> /me
 no-space on  /bi -> /me
+no-space on  /bi/classes -> /me
+no-space on  /bi/passes -> /me
 no-space on  /bi/report/:id -> /me
 no-space on  /billing -> /me
 no-space on  /business-privacy -> /me
@@ -543,6 +553,8 @@ no-space on  /member/:memberId -> /me
 no-space on  /members -> /me
 no-space on  /members/:id -> /me
 no-space on  /members/client-records/disposal -> /me
+no-space on  /members/employees -> /me
+no-space on  /members/employees/:id -> /me
 no-space on  /members/managed -> /me
 no-space on  /members/plans -> /me
 no-space on  /members/plans/:id -> /me
@@ -715,6 +727,8 @@ no-space off /auth -> /me
 no-space off /availability -> /me
 no-space off /badge-kiosks -> /me
 no-space off /bi -> /me
+no-space off /bi/classes -> /me
+no-space off /bi/passes -> /me
 no-space off /bi/report/:id -> /me
 no-space off /billing -> /me
 no-space off /business-privacy -> /me
@@ -776,6 +790,8 @@ no-space off /member/:memberId -> /me
 no-space off /members -> /me
 no-space off /members/:id -> /me
 no-space off /members/client-records/disposal -> /me
+no-space off /members/employees -> /me
+no-space off /members/employees/:id -> /me
 no-space off /members/managed -> /me
 no-space off /members/plans -> /me
 no-space off /members/plans/:id -> /me
@@ -948,6 +964,8 @@ member on  /auth -> /reserve
 member on  /availability -> /reserve
 member on  /badge-kiosks -> /reserve
 member on  /bi -> /reserve
+member on  /bi/classes -> /reserve
+member on  /bi/passes -> /reserve
 member on  /bi/report/:id -> /reserve
 member on  /billing -> /reserve
 member on  /business-privacy -> (open)
@@ -1009,6 +1027,8 @@ member on  /member/:memberId -> (open)
 member on  /members -> /reserve
 member on  /members/:id -> /reserve
 member on  /members/client-records/disposal -> /reserve
+member on  /members/employees -> /reserve
+member on  /members/employees/:id -> /reserve
 member on  /members/managed -> /reserve
 member on  /members/plans -> /reserve
 member on  /members/plans/:id -> /reserve
@@ -1181,6 +1201,8 @@ member off /auth -> /messages
 member off /availability -> /messages
 member off /badge-kiosks -> /messages
 member off /bi -> /messages
+member off /bi/classes -> /messages
+member off /bi/passes -> /messages
 member off /bi/report/:id -> /messages
 member off /billing -> /messages
 member off /business-privacy -> (open)
@@ -1242,6 +1264,8 @@ member off /member/:memberId -> /messages
 member off /members -> /messages
 member off /members/:id -> /messages
 member off /members/client-records/disposal -> /messages
+member off /members/employees -> /messages
+member off /members/employees/:id -> /messages
 member off /members/managed -> /messages
 member off /members/plans -> /messages
 member off /members/plans/:id -> /messages
@@ -1414,6 +1438,8 @@ admin on  /auth -> /calendar
 admin on  /availability -> /calendar
 admin on  /badge-kiosks -> (open)
 admin on  /bi -> /calendar
+admin on  /bi/classes -> /calendar
+admin on  /bi/passes -> /calendar
 admin on  /bi/report/:id -> /calendar
 admin on  /billing -> /calendar
 admin on  /business-privacy -> (open)
@@ -1475,6 +1501,8 @@ admin on  /member/:memberId -> (open)
 admin on  /members -> (open)
 admin on  /members/:id -> (open)
 admin on  /members/client-records/disposal -> /calendar
+admin on  /members/employees -> /calendar
+admin on  /members/employees/:id -> /calendar
 admin on  /members/managed -> (open)
 admin on  /members/plans -> (open)
 admin on  /members/plans/:id -> (open)
@@ -1648,6 +1676,8 @@ admin off /auth -> /messages
 admin off /availability -> /messages
 admin off /badge-kiosks -> /messages
 admin off /bi -> /messages
+admin off /bi/classes -> /messages
+admin off /bi/passes -> /messages
 admin off /bi/report/:id -> /messages
 admin off /billing -> /messages
 admin off /business-privacy -> (open)
@@ -1709,6 +1739,8 @@ admin off /member/:memberId -> /messages
 admin off /members -> (open)
 admin off /members/:id -> (open)
 admin off /members/client-records/disposal -> /messages
+admin off /members/employees -> /messages
+admin off /members/employees/:id -> /messages
 admin off /members/managed -> /members
 admin off /members/plans -> /members
 admin off /members/plans/:id -> /members
@@ -1881,6 +1913,8 @@ owner on  /auth -> /calendar
 owner on  /availability -> (open)
 owner on  /badge-kiosks -> (open)
 owner on  /bi -> /calendar
+owner on  /bi/classes -> /calendar
+owner on  /bi/passes -> /calendar
 owner on  /bi/report/:id -> /calendar
 owner on  /billing -> (open)
 owner on  /business-privacy -> (open)
@@ -1942,6 +1976,8 @@ owner on  /member/:memberId -> (open)
 owner on  /members -> (open)
 owner on  /members/:id -> (open)
 owner on  /members/client-records/disposal -> /calendar
+owner on  /members/employees -> /calendar
+owner on  /members/employees/:id -> /calendar
 owner on  /members/managed -> (open)
 owner on  /members/plans -> (open)
 owner on  /members/plans/:id -> (open)
@@ -2115,6 +2151,8 @@ owner off /auth -> /messages
 owner off /availability -> /messages
 owner off /badge-kiosks -> /messages
 owner off /bi -> /messages
+owner off /bi/classes -> /messages
+owner off /bi/passes -> /messages
 owner off /bi/report/:id -> /messages
 owner off /billing -> /messages
 owner off /business-privacy -> (open)
@@ -2176,6 +2214,8 @@ owner off /member/:memberId -> /messages
 owner off /members -> (open)
 owner off /members/:id -> (open)
 owner off /members/client-records/disposal -> /messages
+owner off /members/employees -> /messages
+owner off /members/employees/:id -> /messages
 owner off /members/managed -> /members
 owner off /members/plans -> /members
 owner off /members/plans/:id -> /members

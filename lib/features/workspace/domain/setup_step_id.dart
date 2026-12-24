@@ -49,6 +49,8 @@ enum SetupStepId {
   spaceRental('space_rental'),
   // #4182 — the client records
   clientRecords('client_records'),
+  // the rights over pay and the employment of each person
+  employees('employees'),
 
   /// A step this app does not know.
   unknown('');

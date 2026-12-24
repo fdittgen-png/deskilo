@@ -19,20 +19,24 @@ import 'me_meeting_guests.dart';
 /// The form's fields, by the key each shows its problem under.
 const _title = 'title', _place = 'place', _link = 'link', _note = 'note', _times = 'times';
 
-/// Opens the form for a new meeting on [day], or for [meeting] (which the person organises), set through [commands] at
-/// the time [now] tells; true when it was set.
+/// Opens the form for a new meeting on [day] or over the [span] drawn on the calendar, or for [meeting] (which the person
+/// organises), set through [commands] at the time [now] tells; true when it was set.
 Future<bool> showMeMeetingForm(
   BuildContext context,
   MeMeetingCommands commands, {
   required DateTime Function() now,
   DateTime? day,
+  ({DateTime start, DateTime end})? span,
   MeMeeting? meeting,
 }) {
   final l10n = context.l10n;
   // the times on the person's own wall clock, as their calendar shows them
   final wall = personalFormatOf(context).wall;
-  final start = meeting == null ? _nextHour(wall(now()), day) : wall(meeting.startsAt);
-  final end = meeting == null ? start.add(meMeetingDefaultLength) : wall(meeting.endsAt);
+  final (start, end) = switch ((meeting, span)) {
+    (final m?, _) => (wall(m.startsAt), wall(m.endsAt)),
+    (_, final drawn?) => (wall(drawn.start), wall(drawn.end)),
+    _ => (_nextHour(wall(now()), day), _nextHour(wall(now()), day).add(meMeetingDefaultLength)),
+  };
   final fields = FormControllers({
     _title: meeting?.title ?? '',
     _place: meeting?.place ?? '',

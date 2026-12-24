@@ -19,6 +19,6 @@
   "appointmentMoveTo": "Mover al {when}",
   "appointmentMoved": "Su cita se ha movido. Su anticipo y su precio la siguen.",
   "meCommitmentKindAppointment": "Cita",
-  "refusalSessionAppointmentNotMovable": "Solo se puede mover una cita que aún no ha pasado.",
-  "refusalSessionAppointmentTooLate": "La cancelación gratuita ha terminado: esta cita ya no se puede mover."
+  "refusalSessionAppointmentNotMovable": "Solo se puede cambiar una reserva que aún no ha pasado.",
+  "refusalSessionAppointmentTooLate": "La cancelación gratuita ha terminado: esta reserva ya no se puede cambiar."
 }

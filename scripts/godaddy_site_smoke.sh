@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Smoke the preserved GoDaddy server and its actual package, without touching a host.
+# The last step asks for every file FILES.txt of the package lists and compares its digest.
 set -euo pipefail
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# shellcheck source=scripts/site_entry_scripts.sh
+. "$here/site_entry_scripts.sh"
 site=${1:?usage: godaddy_site_smoke.sh site-dir source-sha}
 source_sha=${2:?usage: godaddy_site_smoke.sh site-dir source-sha}
 [[ "$source_sha" =~ ^[0-9a-f]{40}$ ]] || { echo 'invalid source SHA' >&2; exit 1; }
@@ -50,9 +54,7 @@ if ! grep -Fq '<base href="/app/">' "$scratch/index.html"; then
 fi
 # The host lets browsers keep a script or a stylesheet for 31 days: only an address
 # that carries the build brings a returning visitor the new one.
-tr '\n' ' ' < "$scratch/index.html" | grep -oE '<(script|link)[[:space:]][^>]*>' \
-  | sed -nE "s/.*[[:space:]](src|href)=[\"']([^\"']+)[\"'].*/\2/p" \
-  | grep -E '^[^?#]*\.(css|m?js)([?#]|$)' > "$scratch/named.txt" || true
+entry_scripts "$scratch/index.html" > "$scratch/named.txt"
 [ -s "$scratch/named.txt" ] || { echo 'the app entry names no script' >&2; exit 1; }
 while IFS= read -r name; do
   [[ "$name" == *"?v=$source_sha" ]] || { echo "$name: the app entry names it without the commit $source_sha" >&2; exit 1; }
@@ -78,4 +80,7 @@ fi
 [ "$(curl -fsS --max-time 5 "$base/healthz")" = ok ]
 code=$(curl -sS --max-time 5 -o /dev/null -w '%{http_code}' "$base/app/asset-that-does-not-exist.js")
 [ "$code" = 404 ] || { echo "missing asset: expected 404, got $code" >&2; exit 1; }
+curl -fsS --max-time 5 "$base/FILES.txt" > "$scratch/files.txt" || { echo 'the package serves no FILES.txt' >&2; exit 1; }
+cmp -s "$site/public/FILES.txt" "$scratch/files.txt" || { echo 'the served FILES.txt is not the one of the package' >&2; exit 1; }
+node "$here/../tool/site/check_files.mjs" --base "$base" --list "$site/public/FILES.txt" --note "$scratch/build.txt"
 echo "GoDaddy package smoke passed for $source_sha; host deployment not checked."

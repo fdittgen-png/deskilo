@@ -27,9 +27,10 @@ void main() {
   // 49→50 (2026-12-18): #4356 bookOwnAppointments — a practitioner books an appointment for their own client.
   // 50→51 (2026-12-21): reserveRooms — a practitioner reserves a room for themselves.
   // 51→52 (2026-12-24): auditClientRecords — the list of who read a client's record, nobody's by default but the owner's.
-  test('the catalog carries 52 permissions, wire names equal to Dart names',
+  // 52→54 (2026-12-24): viewPay and managePay — the terms and the bank accounts of the employed, the owner's side's by default.
+  test('the catalog carries 54 permissions, wire names equal to Dart names',
       () {
-    expect(WorkspacePermission.values, hasLength(52));
+    expect(WorkspacePermission.values, hasLength(54));
     for (final p in WorkspacePermission.values) {
       expect(p.wireName, p.name);
     }

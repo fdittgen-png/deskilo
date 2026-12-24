@@ -37,46 +37,30 @@ class DayTimeline extends ConsumerStatefulWidget {
     super.key,
     required this.day,
     required this.reservations,
-    required this.everyone,
     required this.myMemberId,
     required this.onReservationTap,
-    this.showFreeSeats = false,
-    this.onFreeSeatTap,
-    this.onFreeSeatTapAt,
+    required this.onFreeSeatTapAt,
     this.dayOpen = true,
   });
 
   /// The selected local day (any instant within it).
   final DateTime day;
 
-  /// Already filtered like the list: active + Mine/Everyone applied.
-  /// May span the whole month; the timeline clips to [day] itself.
+  /// The bookings that hold a place. May span the whole month; the timeline
+  /// clips to [day] itself.
   final List<Reservation> reservations;
-
-  /// Whether the Everyone filter is active — controls whether
-  /// occupant names are drawn inside the blocks (parity with the list's
-  /// subtitle).
-  final bool everyone;
 
   /// The signed-in member — their blocks open [onReservationTap].
   final String? myMemberId;
 
-  /// Tap on one of MY blocks (detail sheet, list parity). Blocks of other
-  /// members show an occupant snackbar instead.
+  /// Tap on one of MY blocks. Blocks of other members show an occupant
+  /// snackbar instead.
   final void Function(Reservation reservation) onReservationTap;
 
-  /// Availability mode (the Reserve hub): every seat row renders even
-  /// without reservations — a free row IS the availability — instead of
-  /// collapsing to the empty hint.
-  final bool showFreeSeats;
-
-  /// Tap on a seat row's free area — the hub books the selected window
-  /// on that seat. Null (the calendar) keeps rows passive.
-  final void Function(Seat seat)? onFreeSeatTap;
-
-  /// #2631 — the same tap with the INSTANT the finger landed on (the hour of
-  /// a meeting room's track); wins over [onFreeSeatTap] where both are set.
-  final void Function(Seat seat, DateTime at)? onFreeSeatTapAt;
+  /// Tap on a seat row's free area, with the INSTANT the finger landed on
+  /// (#2631). Every seat has its row, booked or not: a free row IS the
+  /// availability.
+  final void Function(Seat seat, DateTime at) onFreeSeatTapAt;
 
   /// #814 — the workspace is closed on [day]: no free-area tap books
   /// anything, and every track reads muted like a blocked seat.
@@ -344,12 +328,8 @@ class _DayTimelineState extends ConsumerState<DayTimeline> {
           _addLevel(rows, level, plan, dayReservations, names));
     }
 
-    // Free mode keeps rows even when nothing is booked — the hint only
-    // fires when there are NO rows at all (no seats anywhere).
-    if (visibleReservations.isEmpty &&
-        (!widget.showFreeSeats || rows.tracks.length <= 1)) {
-      return TimelineEmptyHint(allLevels: allLevels);
-    }
+    // A free day keeps its rows; the ruler alone means no seat anywhere.
+    if (rows.tracks.length <= 1) return TimelineEmptyHint(allLevels: allLevels);
     // Concatenating per-level lists loses the global start order the
     // auto-scroll relies on — restore it.
     visibleReservations.sort((a, b) => a.startsAt.compareTo(b.startsAt));
@@ -392,14 +372,9 @@ class _DayTimelineState extends ConsumerState<DayTimeline> {
             (r.levelId != null && r.levelId == plan.levelId))
         .toList();
 
-    // Same per-level rule as single-level mode: nothing to show without
-    // seats or without a visible reservation that day. In all-levels
-    // mode such a level is skipped entirely (#221); the overall empty
-    // hint below fires only when EVERY level came up empty.
-    if (plan.seats.isEmpty ||
-        (!widget.showFreeSeats && levelReservations.isEmpty)) {
-      return const [];
-    }
+    // A level without seats is skipped entirely (#221); the empty hint
+    // fires only when EVERY level came up without any.
+    if (plan.seats.isEmpty) return const [];
 
     final collapsed = level != null && _collapsedLevels.contains(level.id);
     if (level != null) {
@@ -467,16 +442,11 @@ class _DayTimelineState extends ConsumerState<DayTimeline> {
     Map<String, String> names,
     double rowHeight,
   ) {
-    final onFreeSeatTap = widget.onFreeSeatTap;
-    final onFreeSeatTapAt = widget.onFreeSeatTapAt;
     return TimelineTrack(
       seatId: seat.id,
       height: rowHeight,
       blocked: _blockedDuring(seat) || !widget.dayOpen,
-      onFreeTap: onFreeSeatTap == null ? null : () => onFreeSeatTap(seat),
-      onFreeTapAt: onFreeSeatTapAt == null
-          ? null
-          : (dx) => onFreeSeatTapAt(seat, _instantAt(dx)),
+      onFreeTapAt: (dx) => widget.onFreeSeatTapAt(seat, _instantAt(dx)),
       blocks: [for (final r in blocks) _block(r, names)],
     );
   }
@@ -493,7 +463,7 @@ class _DayTimelineState extends ConsumerState<DayTimeline> {
       width: width,
       own: reservation.memberId == widget.myMemberId,
       occupant: names[reservation.memberId] ?? '',
-      showOccupant: widget.everyone && width > 40,
+      showOccupant: width > 40,
       onOpen: () => _onBlockTap(reservation),
     );
   }

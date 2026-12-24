@@ -57,6 +57,11 @@ const _demoToWorkspace = 'demo_m';
 /// UX about 2,410 (about 13). A new file under a moved folder follows it.
 const _coreToReservations = ['test/a11y/', 'test/app/shell/'];
 const _coreToUx = ['test/app/desk_measures_test.dart'];
+
+/// The tests of the calendar board, moved by measured memory: with them, three
+/// processes left the runner of core 594 MB at its lowest on 24 Dec 2026, while
+/// the runner of the other features stayed above 4 GB in the same runs.
+const _coreToRest = ['test/app/calendar/', 'test/core/ui/board/'];
 const _coreRoots = [
   'test/core/',
   'test/app/',
@@ -75,6 +80,7 @@ String shardOf(String path) {
   }
   if (under(_coreToReservations)) return reservationsShard;
   if (under(_coreToUx)) return gate2Shard;
+  if (under(_coreToRest)) return restShard;
   if (under(_coreRoots)) return coreShard;
   if (under(_uxToMoney)) return moneyShard;
   if (under(_uxToMoney2)) return money2Shard;

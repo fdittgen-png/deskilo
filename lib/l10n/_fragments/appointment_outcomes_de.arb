@@ -19,6 +19,6 @@
   "appointmentMoveTo": "Auf {when} verschieben",
   "appointmentMoved": "Ihr Termin wurde verschoben. Seine Anzahlung und sein Preis gehen mit.",
   "meCommitmentKindAppointment": "Termin",
-  "refusalSessionAppointmentNotMovable": "Nur ein bevorstehender Termin kann verschoben werden.",
-  "refusalSessionAppointmentTooLate": "Die kostenlose Stornierung ist vorbei: dieser Termin kann nicht mehr verschoben werden."
+  "refusalSessionAppointmentNotMovable": "Nur eine bevorstehende Buchung kann verschoben werden.",
+  "refusalSessionAppointmentTooLate": "Die kostenlose Stornierung ist vorbei, deshalb kann diese Buchung nicht mehr verschoben werden."
 }

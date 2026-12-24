@@ -1,15 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3648 — the month grid, the week strip and a date picker opened from a
-// screen all start the week on the same day: the reader's format locale's
-// (Sunday in en_US, Monday in de_DE and fr_FR, Saturday in ar_EG), or the
-// day they chose. The picker returns the day that was tapped.
+// #3648 — a board, the week strip and a date picker opened from a screen all
+// start the week on the same day: the reader's format locale's (Sunday in
+// en_US, Monday in de_DE and fr_FR, Saturday in ar_EG), or the day they
+// chose. The picker returns the day that was tapped.
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/i18n/week_start.dart';
 import 'package:deskilo/core/ui/app_date_picker.dart';
-import 'package:deskilo/core/ui/calendar/calendar_month_grid.dart';
 import 'package:deskilo/core/ui/calendar/calendar_week_strip.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -17,9 +16,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
+import 'package:schedule_board/schedule_board.dart';
 
-/// 2026-11-01 is a Sunday: the day whose column tells the first day.
-final _firstOfNovember = DateTime(2026, 11);
+/// In November 2026, whose first is a Sunday: the day whose column tells the first day of the week.
 final _thursday = DateTime(2026, 11, 12);
 
 typedef _Case = ({String name, String locale, WeekStartPref pref, int first});
@@ -48,7 +47,7 @@ void main() {
   setUpAll(initializeDateFormatting);
 
   for (final c in _cases) {
-    testWidgets('${c.name}: grid, strip and picker agree', (tester) async {
+    testWidgets('${c.name}: board, strip and picker agree', (tester) async {
       tester.view.physicalSize = const Size(900, 1800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -58,6 +57,8 @@ void main() {
       final expectedColumn = (DateTime.sunday - first + 7) % 7;
 
       DateTime? picked;
+      final month = BoardController(anchor: Day.of(2026, 11, 12), period: BoardPeriod.month, firstWeekday: first);
+      addTearDown(month.dispose);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [appFormatProvider.overrideWithValue(format)],
@@ -70,12 +71,9 @@ void main() {
               body: Builder(
                 builder: (context) => ListView(
                   children: [
-                    CalendarMonthGrid(
-                      month: _firstOfNovember,
-                      selectedDay: _thursday,
-                      today: _thursday,
-                      groupsByDay: const {},
-                      onSelect: (_) {},
+                    SizedBox(
+                      height: 700,
+                      child: ScheduleBoard<void>(controller: month, items: const []),
                     ),
                     CalendarWeekStrip(
                       weekStart: startOfWeek(_thursday, first),
@@ -103,14 +101,12 @@ void main() {
         ),
       );
 
-      // The month grid: the Sunday the 1st sits where the week puts it.
+      // The board's month: the Sunday the 1st sits where the week puts it.
+      final board = find.byType(ScheduleBoard<void>);
       expect(
-        _columnOfFirst(
-          tester,
-          (d) => find.byKey(CalendarMonthGrid.cellKey(DateTime(2026, 11, d))),
-        ),
+        _columnOfFirst(tester, (d) => find.descendant(of: board, matching: find.text('$d')).first),
         expectedColumn,
-        reason: 'month grid',
+        reason: 'month',
       );
 
       // The week strip: its leftmost pill is the first day of the week.

@@ -1,19 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3626 (desk M7) — the desk calendar without a widget: the address a view and
-// a booking have, the days a view spans, the filter's rules, the rows a grid
-// draws, how the opening hours are laid across the room, and what a month
-// cell lists before it says "N more".
+// The places of a business without a widget: the filter's rules, the rows a
+// board has and their order, and the file of the bookings.
 import 'package:deskilo/app/desk_calendar/bookings_csv.dart';
 import 'package:deskilo/app/desk_calendar/desk_calendar.dart';
-import 'package:deskilo/app/desk_calendar/desk_grid_rows.dart' show deskPlaceLabel;
-import 'package:deskilo/app/desk_calendar/desk_metrics.dart';
-import 'package:deskilo/app/desk_calendar/desk_month_grid.dart';
 import 'package:deskilo/features/plan/domain/floor_plan.dart';
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
-import 'package:deskilo/l10n/app_localizations.dart';
-import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 
 Reservation _r(
@@ -52,91 +45,6 @@ Seat _seat(String id, {ResourceKind kind = ResourceKind.seat, String? name}) => 
 );
 
 void main() {
-  final today = DateTime(2026, 11, 12);
-
-  group('the address', () {
-    test('names the view, the day, the mode and the open booking', () {
-      final a = DeskCalendarAddress.parse(const {
-        'view': 'month',
-        'day': '2026-11-05',
-        'mode': 'table',
-        'res': 'r-7',
-      }, today: today);
-      expect(a.view, DeskView.month);
-      expect(a.day, DateTime(2026, 11, 5));
-      expect(a.mode, DeskMode.table);
-      expect(a.reservationId, 'r-7');
-      expect(
-        DeskCalendarAddress.parse(
-          Uri.parse(a.location).queryParameters,
-          today: today,
-        ).location,
-        a.location,
-      );
-    });
-
-    test('anything missing or malformed reads as a week around today', () {
-      for (final q in [
-        const <String, String>{},
-        const {'view': 'year', 'day': '2026-02-30', 'mode': '?', 'res': ''},
-      ]) {
-        final a = DeskCalendarAddress.parse(q, today: today);
-        expect((a.view, a.day, a.mode, a.reservationId), (
-          DeskView.week,
-          today,
-          DeskMode.grid,
-          null,
-        ));
-      }
-    });
-
-    // #4056 — the desk's own Alerts view.
-    test('the alerts address is the Alerts view', () {
-      expect(
-        DeskCalendarAddress.parse(const {'view': 'alerts'}, today: today).mode,
-        DeskMode.alerts,
-      );
-    });
-
-    test('closing the booking leaves the rest of the address', () {
-      final a = DeskCalendarAddress.parse(const {
-        'view': 'day',
-        'res': 'r-1',
-      }, today: today).copyWith(closeReservation: true);
-      expect(a.location, contains('view=day'));
-      expect(a.location, isNot(contains('res=')));
-    });
-  });
-
-  group('the span', () {
-    test('a day, a week in the reader\'s week, a month', () {
-      final d = DateTime(2026, 11, 12); // a Thursday
-      expect(deskSpanOf(DeskView.day, d, DateTime.monday), (
-        from: d,
-        to: DateTime(2026, 11, 13),
-      ));
-      expect(deskSpanOf(DeskView.week, d, DateTime.monday).from, DateTime(2026, 11, 9));
-      expect(deskSpanOf(DeskView.week, d, DateTime.sunday).from, DateTime(2026, 11, 8));
-      expect(deskSpanOf(DeskView.month, d, DateTime.monday), (
-        from: DateTime(2026, 11),
-        to: DateTime(2026, 12),
-      ));
-    });
-
-    test('the arrows step by the view; a month keeps the day or its last', () {
-      expect(shiftDeskAnchor(DeskView.day, DateTime(2026, 11, 30), 1), DateTime(2026, 12));
-      expect(shiftDeskAnchor(DeskView.week, DateTime(2026, 11, 12), -1), DateTime(2026, 11, 5));
-      expect(shiftDeskAnchor(DeskView.month, DateTime(2026, 1, 31), 1), DateTime(2026, 2, 28));
-    });
-
-    test('a month grid is whole weeks from the first to the last day', () {
-      final weeks = deskMonthWeeks(DateTime(2026, 11, 12), DateTime.monday);
-      expect(weeks.first.first, DateTime(2026, 10, 26));
-      expect(weeks.last.last, DateTime(2026, 12, 6));
-      expect(weeks.every((w) => w.length == 7), isTrue);
-    });
-  });
-
   group('the filter', () {
     final from = DateTime.utc(2026, 11, 12);
     final to = DateTime.utc(2026, 11, 13);
@@ -213,7 +121,7 @@ void main() {
     );
   });
 
-  test('#4815 the places read in order, and a place named by a number alone says its kind', () {
+  test('#4815 the places read in order', () {
     final plan = FloorPlan(
       levelId: 'L1',
       offices: const [],
@@ -228,42 +136,6 @@ void main() {
       levelOf: const {},
     );
     expect(rows.map((p) => p.name), ['2', '10', '15']);
-    final l10n = lookupAppLocalizations(const Locale('en'));
-    expect(deskPlaceLabel(l10n, rows.first), '${l10n.spaceKindSeat} 2');
-    expect(deskPlaceLabel(l10n, rows[1]), '${l10n.reserveParkingStandard} 10');
-  });
-
-  group('the opening hours across the room', () {
-    const hour = DeskCalendarMetrics.minHourWidth;
-
-    test('they fit the room by default, without a sideways scroll', () {
-      final s = deskDayScale(room: 900, minutes: 9 * 60);
-      expect(s.scrolls, isFalse);
-      expect(s.width, closeTo(900, 0.01));
-    });
-
-    test('a day too long to fit keeps a usable hour and scrolls', () {
-      final s = deskDayScale(room: 900, minutes: 24 * 60);
-      expect(s.scrolls, isTrue);
-      expect(s.pixelsPerMinute * 60, closeTo(hour, 0.01));
-      expect(s.width, closeTo(hour * 24, 0.01));
-    });
-
-    test('zoom widens the hours and brings the scroll', () {
-      final fit = deskDayScale(room: 900, minutes: 9 * 60);
-      final zoomed = deskDayScale(room: 900, minutes: 9 * 60, zoom: 2);
-      expect(zoomed.pixelsPerMinute, closeTo(fit.pixelsPerMinute * 2, 0.0001));
-      expect(zoomed.scrolls, isTrue);
-    });
-  });
-
-  test('a month cell lists what fits and keeps its last line for the rest', () {
-    expect(deskMonthLines(DeskCalendarMetrics.monthCellMin), 1);
-    expect(deskMonthSplit(1, 1), (shown: 1, hidden: 0));
-    expect(deskMonthSplit(2, 1), (shown: 0, hidden: 2));
-    expect(deskMonthSplit(5, 3), (shown: 2, hidden: 3));
-    expect(deskMonthSplit(3, 3), (shown: 3, hidden: 0));
-    expect(deskMonthSplit(4, 0), (shown: 0, hidden: 4));
   });
 
   test('the bookings file has the table\'s columns and guards a formula', () {

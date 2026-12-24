@@ -51,7 +51,9 @@ WindowedFigureReader windowedFigureReader(Ref ref) =>
           ref.read(costAllocationRepositoryProvider).summary(workspaceId, fromMonth: fromMonth, toMonth: toMonth),
         BiWindowedFigure.memberships ||
         BiWindowedFigure.overdueReceivables ||
-        BiWindowedFigure.pendingActions => current(),
+        BiWindowedFigure.pendingActions ||
+        BiWindowedFigure.classPlaces ||
+        BiWindowedFigure.passesEnding => current(),
         BiWindowedFigure.customers =>
           ref.read(customerKpiRepositoryProvider).quality(workspaceId, fromMonth: fromMonth, toMonth: toMonth),
         BiWindowedFigure.vendors =>

@@ -29,7 +29,7 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/core/demo/seed/demo_city_workflow_seed.dart:97` | label | Bruno · card | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_city_workflow_seed.dart:106` | title | House rules | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_city_workflow_seed.dart:113` | title | Printing and workspace guide | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_freelancer_seed.dart:239` | label | Standard | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_freelancer_seed.dart:238` | label | Standard | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_french_reporting_seed.dart:50` | title | Welcome kit and day pass | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_french_reporting_seed.dart:52` | label | Welcome kit | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_french_reporting_seed.dart:53` | label | Day pass | core/demo | KEEP_NON_UI_LITERAL |
@@ -47,14 +47,14 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/core/demo/seed/demo_network_seed.dart:476` | title | Billing | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_new_york_seed.dart:203` | title | Branded tote bags · $period | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_new_york_seed.dart:207` | label | Branded tote bag | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_people_seed.dart:147` | label | Ada · QR | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_people_seed.dart:155` | label | Bruno · card | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_people_seed.dart:163` | label | Chiara · old card | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_people_seed.dart:172` | label | Chiara · QR | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_people_seed.dart:187` | title | House rules | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_people_seed.dart:195` | title | Wi-Fi and printer guide | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_people_seed.dart:203` | title | Insurance certificate | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_people_seed.dart:294` | title | Studio team | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_people_seed.dart:149` | label | Ada · QR | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_people_seed.dart:157` | label | Bruno · card | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_people_seed.dart:165` | label | Chiara · old card | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_people_seed.dart:174` | label | Chiara · QR | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_people_seed.dart:189` | title | House rules | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_people_seed.dart:197` | title | Wi-Fi and printer guide | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_people_seed.dart:205` | title | Insurance certificate | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_people_seed.dart:296` | title | Studio team | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_practice_seed.dart:207` | title | Beratung | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_second_space_money_seed.dart:150` | label | Halbtage | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_second_space_seed.dart:330` | title | Hausordnung | core/demo | KEEP_NON_UI_LITERAL |

@@ -19,7 +19,7 @@
   "featureLess": "Menos",
   "featuresTitle": "Funciones",
   "featureCalendarTab": "Pestaña Calendario",
-  "featureCalendarTabDesc": "Vista mensual de reservas y días de cierre.",
+  "featureCalendarTabDesc": "Reservas y días de cierre por horas, por plaza o como lista.",
   "featureEventsTab": "Pestaña Eventos",
   "featureEventsTabDesc": "Actividad y confirmaciones pendientes.",
   "featureMoneyTab": "Extracto y saldo",
@@ -141,7 +141,7 @@
   "@featureCalendarHubTitle": {
     "description": "#718/#719"
   },
-  "featureCalendarHubDesc": "El calendario muestra todo lo fechado — reservas, registros, avisos, mensajes, facturas, pagos, consumos, recordatorios — para un día o un periodo, cada fila abre su origen. Desactivado: solo reservas.",
+  "featureCalendarHubDesc": "Mi calendario muestra todo lo fechado — reservas, registros, avisos, mensajes, facturas, pagos, consumos, recordatorios — cada entrada abre su origen. Desactivado: solo reservas.",
   "@featureCalendarHubDesc": {
     "description": "#718/#719"
   },
@@ -191,7 +191,7 @@
   "featureBookingGateTitle": "Guarda de reserva",
   "featureBookingGateDesc": "Cada superficie de reserva — plano, vistas de día, semana y mes, hoja de reserva, quiosco, escaneo QR o NFC — comprueba los parámetros de disponibilidad antes de ofrecer una franja y nombra el motivo cuando no puede; los días cerrados se dibujan cerrados en cada vista, una leyenda nombra los estados de los puestos, y los admins pueden dar salida a un miembro donde la regla lo permite.",
   "featureCalendarViewsTitle": "Vistas del calendario",
-  "featureCalendarViewsDesc": "La pestaña Calendario como agenda, semana y mes: marcadores por día según el tipo, días cerrados dibujados cerrados, cabeceras Hoy / Mañana, vencimientos de pago y gastos programados en el feed. Desactivado: el simple selector de día o rango sobre el feed.",
+  "featureCalendarViewsDesc": "Mi calendario por día, semana, mes o como lista: los días de cierre se muestran cerrados, y los vencimientos de pago y gastos programados están entre las entradas. Desactivado: solo la lista.",
   "featureMessagesHubTitle": "Mensajes, renovados",
   "featureMessagesHubDesc": "Una sola barra de bandeja (Todos / No leídos / Archivados y búsqueda), fijar, silenciar, archivar y marcar como no leído en un hilo, la conversación como página completa con separadores de fecha, un menú adjuntar y un borrador guardado en el compositor, una persona abierta con un toque. Desactivado: la bandeja de dos barras y el hilo en hoja.",
   "featureReportDesignerTitle": "Diseñador de informes",

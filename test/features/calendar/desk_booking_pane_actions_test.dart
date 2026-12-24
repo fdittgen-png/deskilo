@@ -8,14 +8,15 @@
 // with no door to a sheet that only lists them: someone else's booking shows
 // one, Show on plan. The week keeps its seven days beside the booking; where
 // the window cannot hold both, the booking is a page, and closing it gives
-// back the week as it was, its cell focused.
-import 'package:deskilo/app/desk_calendar/desk_booking_chip.dart';
+// back the week as it was, with the keyboard.
 import 'package:deskilo/app/desk_calendar/desk_booking_pane.dart';
-import 'package:deskilo/app/desk_calendar/desk_week_grid.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:schedule_board/schedule_board.dart';
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/demo_journey.dart';
 import '../../helpers/screens/desk_calendar.dart';
 
@@ -129,33 +130,24 @@ void main() {
     );
   });
 
-  for (final size in const [Size(1440, 900), Size(1024, 768)]) {
-    testWidgets('#4054 — at ${size.width.toInt()} with the full sidebar the '
-        'booking is a page; closing it gives back the week as it was, its '
-        'cell focused', (tester) async {
+  for (final size in const [Size(1024, 768), Size(900, 800)]) {
+    testWidgets('#4054 — at ${size.width.toInt()} the booking is a page; '
+        'closing it gives back the week as it was, with the keyboard', (tester) async {
       final journey = await _open(tester, _mine, size: size);
       expect(find.byKey(const ValueKey('desk-booking-page')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('desk-booking-pane-close')));
       await tester.pumpAndSettle();
 
       // Opened from its cell, as a person does, with the week scrolled.
-      final cell = find.byKey(deskBookingKey(_mine));
+      final cell = boardItem(_mine);
       await tester.ensureVisible(cell);
       await tester.pumpAndSettle();
-      double offset() => tester
-          .state<ScrollableState>(
-            find
-                .descendant(
-                  of: find.byKey(deskWeekScrollKey),
-                  matching: find.byType(Scrollable),
-                )
-                .first,
-          )
-          .position
-          .pixels;
+      double offset() =>
+          Scrollable.of(tester.element(cell), axis: Axis.vertical).position.pixels;
       final scrolled = offset();
       final week = locationOf(tester);
-      await tester.tap(cell);
+      // with a mouse: the first finger on a board makes its rows higher
+      await tester.tap(cell, kind: PointerDeviceKind.mouse);
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('desk-booking-page')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('desk-booking-pane-close')));
@@ -164,28 +156,29 @@ void main() {
       expect(find.byKey(const ValueKey('desk-booking-page')), findsNothing);
       expect(locationOf(tester), week, reason: 'the same week and view');
       expect(offset(), scrolled, reason: 'the same scroll position');
-      final focused = FocusManager.instance.primaryFocus?.context;
-      expect(focused, isNotNull);
       expect(
-        focused!.widget.key == deskBookingKey(_mine) ||
-            find
-                .ancestor(
-                  of: find.byElementPredicate((e) => e == focused),
-                  matching: cell,
-                )
-                .evaluate()
-                .isNotEmpty,
-        isTrue,
-        reason: 'the booking\'s cell has the keyboard again',
+        find
+            .descendant(
+              of: find.byType(ScheduleBoard<Reservation>),
+              matching: find.byElementPredicate(
+                (e) => e == FocusManager.instance.primaryFocus?.context,
+              ),
+            )
+            .evaluate(),
+        isNotEmpty,
+        reason: 'the board has the keyboard again',
       );
       expect(_dayOf(_mine, journey), isNotEmpty);
     });
   }
 
-  testWidgets('#4054 — at 1920 the week keeps its seven days beside the '
-      'booking', (tester) async {
-    await _open(tester, _mine, size: const Size(1920, 1080));
-    expect(find.byKey(const ValueKey('desk-booking-page')), findsNothing);
-    expect(find.byType(DeskBookingPane), findsOneWidget);
-  });
+  for (final size in const [Size(1152, 800), Size(1440, 900), Size(1920, 1080)]) {
+    testWidgets('#4054 — at ${size.width.toInt()} the booking stands beside '
+        'the week', (tester) async {
+      await _open(tester, _mine, size: size);
+      expect(find.byKey(const ValueKey('desk-booking-page')), findsNothing);
+      expect(find.byType(DeskBookingPane), findsOneWidget);
+      expect(boardItem(_mine), findsOneWidget);
+    });
+  }
 }

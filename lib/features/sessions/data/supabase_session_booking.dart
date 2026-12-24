@@ -170,6 +170,21 @@ class SupabaseSessionBooking implements SessionBookingPort {
       );
 
   @override
+  Future<SessionBookingAnswer> move(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+    required String sessionId,
+  }) async => SessionBookingAnswer.fromJson(
+    await _client.rpc<Object?>('session_move_booking_v1', params: {
+      'p_workspace_id': workspaceId,
+      'p_request_id': requestId,
+      'p_booking_id': bookingId,
+      'p_session_id': sessionId,
+    }),
+  );
+
+  @override
   Future<SessionBookingAnswer> checkIn(String workspaceId, {required String requestId, required String bookingId}) async =>
       SessionBookingAnswer.fromJson(
         await _client.rpc<Object?>('session_check_in_me_v1', params: {

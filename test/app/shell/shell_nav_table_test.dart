@@ -8,6 +8,7 @@
 // role's order.
 import 'package:deskilo/app/shell/shell_destinations.dart';
 import 'package:deskilo/features/workspace/domain/bi_modules.dart';
+import 'package:deskilo/features/workspace/domain/kpi_classes.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -129,18 +130,21 @@ void main() {
     );
   });
 
-  test('without places the capacity indicators are not shown; sales, '
+  test('without places the capacity of the places is not shown; classes, sales, '
       'purchases, cash and people stay', () {
-    Set<String> areas(Map<String, bool> flags) => {
-      for (final m in visibleBiModules(
-        effectiveFeatures(resolveEnabledFeatures(flags)),
-        WorkspacePermission.values.toSet(),
-      ))
-        m.area.name,
-    };
+    List<BiModule> shown(Map<String, bool> flags) => visibleBiModules(
+      effectiveFeatures(resolveEnabledFeatures(flags)),
+      WorkspacePermission.values.toSet(),
+    ).toList();
+    Set<String> areas(Map<String, bool> flags) => {for (final m in shown(flags)) m.area.name};
     final everything = {for (final f in WorkspaceFeature.values) f.name: true};
     expect(areas(everything), contains('capacity'));
-    final noPlaces = areas({...everything, 'placeBooking': false});
+    // A business that gives classes without renting places out still fills the places of its classes.
+    expect(
+      [for (final m in shown({...everything, 'placeBooking': false})) if (m.area.name == 'capacity') m.id],
+      [classPlacesKpiId],
+    );
+    final noPlaces = areas({...everything, 'placeBooking': false, 'sessions': false});
     expect(noPlaces, isNot(contains('capacity')));
     expect(noPlaces, containsAll(areas(everything).difference({'capacity'})));
   });
