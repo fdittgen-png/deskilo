@@ -51,9 +51,26 @@ LayoutDocument renderLayoutDocument(
   try {
     rendered = Template.parse(xml, data: seeded).render();
   } catch (e, st) {
-    throw LayoutException(LayoutError.liquid, '$e', cause: e, stackTrace: st);
+    throw LayoutException(LayoutError.liquid, '$e', place: _brokenTag(xml, seeded), cause: e, stackTrace: st);
   }
   return parseLayoutXml(rendered, strict: strict);
+}
+
+/// Every placeholder and condition of a layout; one that is not closed runs to the end of its line.
+final RegExp _tags = RegExp(r'\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}|\{[{%][^\n]*');
+
+/// The first placeholder or condition of [xml] that Liquid cannot read. The engine names line 1 for every fault, so each
+/// one is tried by itself.
+String _brokenTag(String xml, Map<String, Object?> data) {
+  for (final tag in _tags.allMatches(xml)) {
+    try {
+      Template.parse(tag[0]!, data: data).render();
+    } on Object {
+      // trace-exempt: the failure is the answer; the engine's own error travels with the refusal.
+      return layoutExcerpt(tag[0]!);
+    }
+  }
+  return LayoutXml.root;
 }
 
 /// [text] as the text of an element or of a quoted attribute.

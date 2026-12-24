@@ -39,5 +39,95 @@
   "reportLayoutFileTypeLabel": "XML",
   "@reportLayoutFileTypeLabel": {
     "description": "File-picker type label for layout files (#875)"
+  },
+  "reportLayoutErrorMalformed": "Il layout non è leggibile: il suo XML non è corretto vicino a «{place}».",
+  "@reportLayoutErrorMalformed": {
+    "description": "Refusal of a layout import: the XML of the layout stops being XML; {place} is the line",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorNotALayout": "Il file non contiene un layout. Inizia con «{place}».",
+  "@reportLayoutErrorNotALayout": {
+    "description": "Refusal of a layout import: the file holds another element than a layout; {place} is its name",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorVersion": "Il layout non è leggibile: la versione «{place}» non è conosciuta qui. Aggiorni DesKilo e lo importi di nuovo.",
+  "@reportLayoutErrorVersion": {
+    "description": "Refusal of a layout import: the layout is of a version this app does not read; {place} is the version",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorElement": "Il layout non è leggibile: «{place}» non è un elemento di un layout.",
+  "@reportLayoutErrorElement": {
+    "description": "Refusal of a layout import: {place} is the path of an element no layout has",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorAttribute": "Il layout non è leggibile: in «{place}» un attributo è sconosciuto, manca o ha un valore errato.",
+  "@reportLayoutErrorAttribute": {
+    "description": "Refusal of a layout import: {place} is the path of an attribute that is unknown, missing or wrong",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorUnit": "Il layout non è leggibile: «{place}» non è una lunghezza. Usi mm, cm, px, pt o %.",
+  "@reportLayoutErrorUnit": {
+    "description": "Refusal of a layout import: {place} is the attribute with a length that cannot be read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLiquid": "Il layout non è leggibile: il segnaposto o la condizione «{place}» non è corretto.",
+  "@reportLayoutErrorLiquid": {
+    "description": "Refusal of a layout import: {place} is the placeholder or condition Liquid cannot read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorTooTall": "Il layout non si può stampare: «{place}» è più alto di una pagina.",
+  "@reportLayoutErrorTooTall": {
+    "description": "Refusal of a layout import: {place} is the element that is taller than a page",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLooseText": "Il layout non è leggibile: questo testo sta fuori da ogni elemento e non verrebbe stampato: «{place}».",
+  "@reportLayoutErrorLooseText": {
+    "description": "Refusal of a layout import: {place} is the path and the text that stands outside every element",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorDoubled": "Il layout non è leggibile: «{place}» può comparire una sola volta.",
+  "@reportLayoutErrorDoubled": {
+    "description": "Refusal of a layout import: {place} is the path of the zone that stands there twice",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }

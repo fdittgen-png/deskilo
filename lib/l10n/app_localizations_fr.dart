@@ -43943,6 +43943,56 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportLayoutBands => 'Bandes';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'La mise en page est illisible : à « $place », un attribut est inconnu, manquant ou a une valeur incorrecte.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'La mise en page est illisible : « $place » ne peut y figurer qu’une fois.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'La mise en page est illisible : « $place » n’est pas un élément d’une mise en page.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'La mise en page est illisible : la variable ou la condition « $place » n’est pas correcte.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'La mise en page est illisible : ce texte est en dehors de tout élément et ne serait pas imprimé : « $place ».';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'La mise en page est illisible : son XML n’est pas correct près de « $place ».';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'Le fichier ne contient pas de mise en page. Il commence par « $place ».';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'La mise en page ne peut pas être imprimée : « $place » est plus haut qu’une page.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'La mise en page est illisible : « $place » n’est pas une longueur. Utilisez mm, cm, px, pt ou %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'La mise en page est illisible : la version « $place » n’est pas connue ici. Mettez DesKilo à jour, puis importez-la de nouveau.';
+  }
+
+  @override
   String get reportLayoutExport => 'Exporter le XML';
 
   @override

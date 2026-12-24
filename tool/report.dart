@@ -23,6 +23,7 @@ import 'package:deskilo/features/money/domain/report_conformance.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_layout/layout_render.dart';
 import 'package:deskilo/features/money/domain/report_layout/pdf_geometry.dart';
+import 'package:deskilo/features/money/domain/report_layout_file.dart';
 import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
 import 'package:deskilo/features/money/domain/report_till_layouts.dart';
 import 'package:deskilo_document_model/layout_model.dart';
@@ -76,7 +77,9 @@ usage: dart run tool/report.dart <command> [options]
 Future<int> _render(_Args args, {required bool check}) async {
   final path = args.positional.firstOrNull;
   if (path == null) return _usage();
-  final xml = File(path).readAsStringSync();
+  // An exported file is taken as it is: the layout inside it is what is drawn.
+  final written = File(path).readAsStringSync();
+  final xml = layoutTextOf(written) ?? written;
   final kindId = args.option('kind') ?? 'invoice';
   final kind = reportKindById(kindId, reminderLevels: kMaxReminderLevels);
   if (kind == null) {

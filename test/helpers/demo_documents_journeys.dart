@@ -272,6 +272,7 @@ Future<bool> exchangeAction() async {
   );
   final layoutBack = parseReportLayoutFile(
     layoutFile,
+    sample: sampleReportData(englishL10n),
     expectedKind: reportKindById('usage'),
   );
   return allHold({

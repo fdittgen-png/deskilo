@@ -54,8 +54,8 @@ void _refuseIn(XmlElement element, String path) {
 void _refuseLooseText(XmlElement element, String path) {
   for (final node in element.children) {
     if (node is! XmlText && node is! XmlCDATA) continue;
-    final text = node.value?.trim() ?? '';
+    final text = layoutExcerpt(node.value ?? '');
     if (text.isEmpty) continue;
-    throw LayoutException(LayoutError.looseText, '$path: ${text.split('\n').first.trim()}');
+    throw LayoutException(LayoutError.looseText, '$path: $text');
   }
 }

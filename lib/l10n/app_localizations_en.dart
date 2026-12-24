@@ -43454,6 +43454,56 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportLayoutBands => 'Bands';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'The layout cannot be read: at \"$place\" an attribute is unknown, missing or has a wrong value.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'The layout cannot be read: \"$place\" may stand in it only once.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'The layout cannot be read: \"$place\" is not an element of a layout.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'The layout cannot be read: the placeholder or condition \"$place\" is not correct.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'The layout cannot be read: this text stands outside every element and would not print: \"$place\".';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'The layout cannot be read: its XML is not correct near \"$place\".';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'The file does not hold a layout. It begins with \"$place\".';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'The layout cannot be printed: \"$place\" is taller than a page.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'The layout cannot be read: \"$place\" is not a length. Use mm, cm, px, pt or %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'The layout cannot be read: version \"$place\" is not known here. Update DesKilo, then import it again.';
+  }
+
+  @override
   String get reportLayoutExport => 'Export XML';
 
   @override

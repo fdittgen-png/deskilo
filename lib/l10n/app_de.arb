@@ -24073,6 +24073,96 @@
   "@reportLayoutBands": {
     "description": "Chip: this document is drawn by its bands (#875)"
   },
+  "reportLayoutErrorAttribute": "Das Layout ist nicht lesbar: Bei „{place}“ ist ein Attribut unbekannt, fehlt oder hat einen falschen Wert.",
+  "@reportLayoutErrorAttribute": {
+    "description": "Refusal of a layout import: {place} is the path of an attribute that is unknown, missing or wrong",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorDoubled": "Das Layout ist nicht lesbar: „{place}“ darf darin nur einmal stehen.",
+  "@reportLayoutErrorDoubled": {
+    "description": "Refusal of a layout import: {place} is the path of the zone that stands there twice",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorElement": "Das Layout ist nicht lesbar: „{place}“ ist kein Element eines Layouts.",
+  "@reportLayoutErrorElement": {
+    "description": "Refusal of a layout import: {place} is the path of an element no layout has",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLiquid": "Das Layout ist nicht lesbar: Der Platzhalter oder die Bedingung „{place}“ stimmt nicht.",
+  "@reportLayoutErrorLiquid": {
+    "description": "Refusal of a layout import: {place} is the placeholder or condition Liquid cannot read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLooseText": "Das Layout ist nicht lesbar: Dieser Text steht außerhalb jedes Elements und würde nicht gedruckt: „{place}“.",
+  "@reportLayoutErrorLooseText": {
+    "description": "Refusal of a layout import: {place} is the path and the text that stands outside every element",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorMalformed": "Das Layout ist nicht lesbar: Sein XML stimmt nicht bei „{place}“.",
+  "@reportLayoutErrorMalformed": {
+    "description": "Refusal of a layout import: the XML of the layout stops being XML; {place} is the line",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorNotALayout": "Die Datei enthält kein Layout. Sie beginnt mit „{place}“.",
+  "@reportLayoutErrorNotALayout": {
+    "description": "Refusal of a layout import: the file holds another element than a layout; {place} is its name",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorTooTall": "Das Layout kann nicht gedruckt werden: „{place}“ ist höher als eine Seite.",
+  "@reportLayoutErrorTooTall": {
+    "description": "Refusal of a layout import: {place} is the element that is taller than a page",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorUnit": "Das Layout ist nicht lesbar: „{place}“ ist keine Länge. Verwenden Sie mm, cm, px, pt oder %.",
+  "@reportLayoutErrorUnit": {
+    "description": "Refusal of a layout import: {place} is the attribute with a length that cannot be read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorVersion": "Das Layout ist nicht lesbar: Die Version „{place}“ ist hier nicht bekannt. Aktualisieren Sie DesKilo und importieren Sie die Datei noch einmal.",
+  "@reportLayoutErrorVersion": {
+    "description": "Refusal of a layout import: the layout is of a version this app does not read; {place} is the version",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "reportLayoutExport": "XML exportieren",
   "@reportLayoutExport": {
     "description": "Button: export the layout as XML (#875)"

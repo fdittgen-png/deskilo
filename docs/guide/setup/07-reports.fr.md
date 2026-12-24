@@ -217,6 +217,7 @@ Une personne technique vous aide, et une conception doit être modifiée ou épr
 **Bon à savoir**
 
 - L'échange de conceptions est une fonction (**Exporter et importer les maquettes**), parmi les fonctions de rapports de [Fonctionnalités](app:/features). Activez-la d'abord.
+- Une mise en page positionnée a son propre fichier : **Exporter le XML** et **Importer un XML**. Elle revient exactement comme elle a été écrite, avec ses boucles et ses conditions. Une mise en page illisible est refusée, et l'app nomme l'endroit de l'erreur.
 - L'outil a besoin du code source de l'app ; il est destiné à la personne qui fait tourner votre installation, pas à un usage quotidien.
 
 **Voir aussi:** [L'éditeur de rapports](help:user.money.reports.editor) · [Le modèle PDF de facture](help:user.money.reports.invoice-template)

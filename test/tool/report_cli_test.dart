@@ -15,6 +15,8 @@ import 'dart:io';
 
 import 'package:deskilo/features/money/domain/configuration_report_bands.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
+import 'package:deskilo/features/money/domain/report_kind.dart';
+import 'package:deskilo/features/money/domain/report_layout_file.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/pdf_text.dart';
@@ -111,6 +113,21 @@ void main() {
     expect(checked.stderr, contains('/text/@colour'));
     final rendered = await _run(['render', design.path, '--out', '${out.path}/rendered.pdf']);
     expect(rendered.exitCode, 0, reason: '${rendered.stderr}');
+  }, timeout: const Timeout(Duration(minutes: 3)));
+
+  test('check takes a file as the app exports it', () async {
+    final out = Directory.systemTemp.createTempSync('report-cli');
+    final exported = File('${out.path}/exported.xml')
+      ..writeAsStringSync(buildReportLayoutFile(
+        kind: reportKindById('invoice')!,
+        language: '',
+        workspaceName: 'Atelier',
+        layoutXml: File(_sample).readAsStringSync(),
+        exportedAt: DateTime.utc(2026, 12, 23),
+      ));
+    final result = await _run(['check', exported.path, '--out', '${out.path}/exported.pdf']);
+    expect(result.exitCode, 0, reason: '${result.stdout}\n${result.stderr}');
+    expect(result.stdout, contains('CONFORMS'));
   }, timeout: const Timeout(Duration(minutes: 3)));
 
   // #3981 — ink at 60 mm outside the Letter field, and a sixth address

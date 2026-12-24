@@ -39,5 +39,95 @@
   "reportLayoutFileTypeLabel": "XML",
   "@reportLayoutFileTypeLabel": {
     "description": "File-picker type label for layout files (#875)"
+  },
+  "reportLayoutErrorMalformed": "La mise en page est illisible : son XML n’est pas correct près de « {place} ».",
+  "@reportLayoutErrorMalformed": {
+    "description": "Refusal of a layout import: the XML of the layout stops being XML; {place} is the line",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorNotALayout": "Le fichier ne contient pas de mise en page. Il commence par « {place} ».",
+  "@reportLayoutErrorNotALayout": {
+    "description": "Refusal of a layout import: the file holds another element than a layout; {place} is its name",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorVersion": "La mise en page est illisible : la version « {place} » n’est pas connue ici. Mettez DesKilo à jour, puis importez-la de nouveau.",
+  "@reportLayoutErrorVersion": {
+    "description": "Refusal of a layout import: the layout is of a version this app does not read; {place} is the version",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorElement": "La mise en page est illisible : « {place} » n’est pas un élément d’une mise en page.",
+  "@reportLayoutErrorElement": {
+    "description": "Refusal of a layout import: {place} is the path of an element no layout has",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorAttribute": "La mise en page est illisible : à « {place} », un attribut est inconnu, manquant ou a une valeur incorrecte.",
+  "@reportLayoutErrorAttribute": {
+    "description": "Refusal of a layout import: {place} is the path of an attribute that is unknown, missing or wrong",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorUnit": "La mise en page est illisible : « {place} » n’est pas une longueur. Utilisez mm, cm, px, pt ou %.",
+  "@reportLayoutErrorUnit": {
+    "description": "Refusal of a layout import: {place} is the attribute with a length that cannot be read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLiquid": "La mise en page est illisible : la variable ou la condition « {place} » n’est pas correcte.",
+  "@reportLayoutErrorLiquid": {
+    "description": "Refusal of a layout import: {place} is the placeholder or condition Liquid cannot read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorTooTall": "La mise en page ne peut pas être imprimée : « {place} » est plus haut qu’une page.",
+  "@reportLayoutErrorTooTall": {
+    "description": "Refusal of a layout import: {place} is the element that is taller than a page",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLooseText": "La mise en page est illisible : ce texte est en dehors de tout élément et ne serait pas imprimé : « {place} ».",
+  "@reportLayoutErrorLooseText": {
+    "description": "Refusal of a layout import: {place} is the path and the text that stands outside every element",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorDoubled": "La mise en page est illisible : « {place} » ne peut y figurer qu’une fois.",
+  "@reportLayoutErrorDoubled": {
+    "description": "Refusal of a layout import: {place} is the path of the zone that stands there twice",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }

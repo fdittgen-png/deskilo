@@ -67577,6 +67577,66 @@ abstract class AppLocalizations {
   /// **'Bands'**
   String get reportLayoutBands;
 
+  /// Refusal of a layout import: {place} is the path of an attribute that is unknown, missing or wrong
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: at \"{place}\" an attribute is unknown, missing or has a wrong value.'**
+  String reportLayoutErrorAttribute(String place);
+
+  /// Refusal of a layout import: {place} is the path of the zone that stands there twice
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: \"{place}\" may stand in it only once.'**
+  String reportLayoutErrorDoubled(String place);
+
+  /// Refusal of a layout import: {place} is the path of an element no layout has
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: \"{place}\" is not an element of a layout.'**
+  String reportLayoutErrorElement(String place);
+
+  /// Refusal of a layout import: {place} is the placeholder or condition Liquid cannot read
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: the placeholder or condition \"{place}\" is not correct.'**
+  String reportLayoutErrorLiquid(String place);
+
+  /// Refusal of a layout import: {place} is the path and the text that stands outside every element
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: this text stands outside every element and would not print: \"{place}\".'**
+  String reportLayoutErrorLooseText(String place);
+
+  /// Refusal of a layout import: the XML of the layout stops being XML; {place} is the line
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: its XML is not correct near \"{place}\".'**
+  String reportLayoutErrorMalformed(String place);
+
+  /// Refusal of a layout import: the file holds another element than a layout; {place} is its name
+  ///
+  /// In en, this message translates to:
+  /// **'The file does not hold a layout. It begins with \"{place}\".'**
+  String reportLayoutErrorNotALayout(String place);
+
+  /// Refusal of a layout import: {place} is the element that is taller than a page
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be printed: \"{place}\" is taller than a page.'**
+  String reportLayoutErrorTooTall(String place);
+
+  /// Refusal of a layout import: {place} is the attribute with a length that cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: \"{place}\" is not a length. Use mm, cm, px, pt or %.'**
+  String reportLayoutErrorUnit(String place);
+
+  /// Refusal of a layout import: the layout is of a version this app does not read; {place} is the version
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: version \"{place}\" is not known here. Update DesKilo, then import it again.'**
+  String reportLayoutErrorVersion(String place);
+
   /// Button: export the layout as XML (#875)
   ///
   /// In en, this message translates to:

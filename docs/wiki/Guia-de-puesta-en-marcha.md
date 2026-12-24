@@ -2208,6 +2208,7 @@ Una persona técnica le ayuda y hay que editar o comprobar un diseño fuera de l
 **Conviene saber**
 
 - El intercambio de diseños es una función (**Exportar e importar diseños de informe**), entre las funciones de informes de [Funciones](https://fdittgen-png.github.io/deskilo/#/features). Actívela primero.
+- Un diseño posicionado tiene su propio archivo: **Exportar XML** e **Importar XML**. Vuelve exactamente como se escribió, con sus bucles y condiciones. Un diseño que no se puede leer se rechaza, y la aplicación indica el lugar del error.
 - La herramienta necesita el código fuente de la aplicación; es para la persona que gestiona su instalación, no para el uso diario.
 
 **Véase también:** [El editor de informes](Guia-de-usuario#el-editor-de-informes) · [La plantilla PDF de factura](Guia-de-usuario#la-plantilla-pdf-de-factura)

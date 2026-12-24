@@ -43834,6 +43834,56 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportLayoutBands => 'Bande';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'Il layout non è leggibile: in «$place» un attributo è sconosciuto, manca o ha un valore errato.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'Il layout non è leggibile: «$place» può comparire una sola volta.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'Il layout non è leggibile: «$place» non è un elemento di un layout.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'Il layout non è leggibile: il segnaposto o la condizione «$place» non è corretto.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'Il layout non è leggibile: questo testo sta fuori da ogni elemento e non verrebbe stampato: «$place».';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'Il layout non è leggibile: il suo XML non è corretto vicino a «$place».';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'Il file non contiene un layout. Inizia con «$place».';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'Il layout non si può stampare: «$place» è più alto di una pagina.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'Il layout non è leggibile: «$place» non è una lunghezza. Usi mm, cm, px, pt o %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'Il layout non è leggibile: la versione «$place» non è conosciuta qui. Aggiorni DesKilo e lo importi di nuovo.';
+  }
+
+  @override
   String get reportLayoutExport => 'Esporta XML';
 
   @override

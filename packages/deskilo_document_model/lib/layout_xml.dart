@@ -7,6 +7,8 @@
 // strict: an element or unit the vocabulary lacks is an error, not a
 // silent skip — a design that says something the engine cannot draw
 // must say so before it is imported, not on paper.
+import 'dart:math' show max;
+
 import 'package:xml/xml.dart';
 
 import 'address_window_kind.dart';
@@ -33,11 +35,11 @@ void _checkBounds(XmlElement root) {
     final (element, depth) = pending.removeLast();
     if (depth > layoutMaxDepth) {
       throw const LayoutException(
-          LayoutError.malformed, 'elements are nested too deeply');
+          LayoutError.malformed, 'elements are nested too deeply', place: LayoutXml.root);
     }
     if (++count > layoutMaxElements) {
       throw const LayoutException(
-          LayoutError.malformed, 'the layout has too many elements');
+          LayoutError.malformed, 'the layout has too many elements', place: LayoutXml.root);
     }
     for (final child in element.childElements) {
       pending.add((child, depth + 1));
@@ -54,30 +56,32 @@ void _checkBounds(XmlElement root) {
 LayoutDocument parseLayoutXml(String source, {bool strict = false}) {
   if (source.length > layoutMaxSourceLength) {
     throw const LayoutException(
-        LayoutError.malformed, 'the layout is larger than the reader accepts');
+        LayoutError.malformed, 'the layout is larger than the reader accepts', place: LayoutXml.root);
   }
   final XmlDocument doc;
   try {
     doc = XmlDocument.parse(source);
   } on XmlException catch (e, st) {
     throw LayoutException(LayoutError.malformed, e.message,
-        cause: e, stackTrace: st);
+        place: _lineOf(e), cause: e, stackTrace: st);
   }
   _checkBounds(doc.rootElement);
   final root = doc.rootElement;
   if (root.name.local != LayoutXml.root) {
     throw LayoutException(
-        LayoutError.notALayout, '<${root.name.local}> is not <report-layout>');
+        LayoutError.notALayout, '<${root.name.local}> is not <report-layout>',
+        place: '<${root.name.local}>');
   }
   final version = root.getAttribute(LayoutXml.attrVersion) ?? LayoutXml.version;
   if (version != LayoutXml.version) {
-    throw LayoutException(LayoutError.unsupportedVersion, 'version $version');
+    throw LayoutException(LayoutError.unsupportedVersion, 'version $version', place: version);
   }
   final page = root.getAttribute(LayoutXml.attrPage) ?? 'A4';
   if (!LayoutDocument.pageFormats.contains(page)) {
     throw LayoutException(
         LayoutError.badAttribute,
-        'page="$page" is not one of ${LayoutDocument.pageFormats.join(', ')}');
+        'page="$page" is not one of ${LayoutDocument.pageFormats.join(', ')}',
+        place: '${LayoutXml.root}/@${LayoutXml.attrPage}="$page"');
   }
   final margin = Length.tryParse(root.getAttribute(LayoutXml.attrMargin),
           attribute: 'report-layout/@margin') ??
@@ -122,6 +126,21 @@ LayoutDocument parseLayoutXml(String source, {bool strict = false}) {
   );
 }
 
+/// The line at which the XML of a layout stops being XML, as the place of the refusal: the parser speaks of offsets and
+/// in English, and after a loop its line numbers are not those of the file.
+String _lineOf(XmlException error) {
+  if (error case XmlFormatException(:final buffer?, :final position?)) {
+    final before = buffer.substring(0, position);
+    final from = max(before.lastIndexOf('\n') + 1, position - 40);
+    final line = layoutExcerpt(buffer.substring(from));
+    if (line.isNotEmpty) return line;
+    // the end of the text: the last line with words
+    final said = before.trimRight();
+    if (said.isNotEmpty) return layoutExcerpt(said.substring(said.lastIndexOf('\n') + 1));
+  }
+  return LayoutXml.root;
+}
+
 LayoutZone _zone(XmlElement e, String path) => LayoutZone(
       height: Length.tryParse(e.getAttribute(LayoutXml.attrHeight),
           attribute: '$path/@height'),
@@ -134,7 +153,8 @@ LayoutRecipient _recipient(XmlElement e, String path) {
   final frame = _frame(e, path);
   if (window == null && frame.isEmpty) {
     throw LayoutException(LayoutError.badAttribute,
-        '$path needs window="fr|din|off" or x/y/w/h');
+        '$path needs window="fr|din|off" or x/y/w/h',
+        place: '$path/@${LayoutXml.attrWindow}');
   }
   return LayoutRecipient(
     window: switch (window) {
@@ -169,7 +189,8 @@ LayoutElement _element(XmlElement e, String path) {
     LayoutXml.image => LayoutImage(
         openMarkup(e.getAttribute(LayoutXml.attrName) ??
             (throw LayoutException(
-                LayoutError.badAttribute, '$path needs name="…"'))),
+                LayoutError.badAttribute, '$path needs name="…"',
+                place: '$path/@${LayoutXml.attrName}'))),
         fit: _enum(e, LayoutXml.attrFit, LayoutFit.values, path,
             fallback: LayoutFit.contain),
         align: _enum(e, LayoutXml.attrAlign, LayoutAlign.values, path,
@@ -231,7 +252,8 @@ LayoutTable _table(XmlElement e, String path, LayoutFrame frame) {
         ];
         if (columns.isNotEmpty && cells.length > columns.length) {
           throw LayoutException(LayoutError.badAttribute,
-              '$p has ${cells.length} cells for ${columns.length} columns');
+              '$p has ${cells.length} cells for ${columns.length} columns',
+              place: '$p: ${cells.length} <cell>, ${columns.length} <col>');
         }
         rows.add(LayoutRow(cells, bold: _bool(c, LayoutXml.attrBold, p)));
       default:
@@ -261,7 +283,8 @@ T _enum<T extends Enum>(
     if (v.name == raw) return v;
   }
   throw LayoutException(LayoutError.badAttribute,
-      '$path/@$attr="$raw" is not one of ${values.map((v) => v.name).join('|')}');
+      '$path/@$attr="$raw" is not one of ${values.map((v) => v.name).join('|')}',
+      place: '$path/@$attr="$raw"');
 }
 
 bool _bool(XmlElement e, String attr, String path) {
@@ -270,7 +293,8 @@ bool _bool(XmlElement e, String attr, String path) {
     null || 'false' => false,
     'true' => true,
     _ => throw LayoutException(
-        LayoutError.badAttribute, '$path/@$attr="$raw" is not true|false'),
+        LayoutError.badAttribute, '$path/@$attr="$raw" is not true|false',
+        place: '$path/@$attr="$raw"'),
   };
 }
 

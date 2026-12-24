@@ -43899,6 +43899,56 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportLayoutBands => 'Bänder';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'Das Layout ist nicht lesbar: Bei „$place“ ist ein Attribut unbekannt, fehlt oder hat einen falschen Wert.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'Das Layout ist nicht lesbar: „$place“ darf darin nur einmal stehen.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'Das Layout ist nicht lesbar: „$place“ ist kein Element eines Layouts.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'Das Layout ist nicht lesbar: Der Platzhalter oder die Bedingung „$place“ stimmt nicht.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'Das Layout ist nicht lesbar: Dieser Text steht außerhalb jedes Elements und würde nicht gedruckt: „$place“.';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'Das Layout ist nicht lesbar: Sein XML stimmt nicht bei „$place“.';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'Die Datei enthält kein Layout. Sie beginnt mit „$place“.';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'Das Layout kann nicht gedruckt werden: „$place“ ist höher als eine Seite.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'Das Layout ist nicht lesbar: „$place“ ist keine Länge. Verwenden Sie mm, cm, px, pt oder %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'Das Layout ist nicht lesbar: Die Version „$place“ ist hier nicht bekannt. Aktualisieren Sie DesKilo und importieren Sie die Datei noch einmal.';
+  }
+
+  @override
   String get reportLayoutExport => 'XML exportieren';
 
   @override
