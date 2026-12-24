@@ -70281,10 +70281,6 @@
   "@setupAdditionReportDesignDesc": {
     "description": "#3704 its sentence"
   },
-  "setupAdditionSessions": "Classes and appointments",
-  "@setupAdditionSessions": {
-    "description": "setup additions: the name of 'Classes and appointments'"
-  },
   "setupAdditionSessionsDesc": "Classes on a timetable and appointments at free times, booked by your customers, and the passes that pay for them.",
   "@setupAdditionSessionsDesc": {
     "description": "setup additions: what 'Classes and appointments' lets the business do"

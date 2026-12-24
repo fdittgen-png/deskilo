@@ -29260,7 +29260,6 @@
   "setupAdditionQuotesDesc": "Una oferta para un cliente que se convierte en factura una vez aceptada.",
   "setupAdditionReportDesign": "Diseño de documentos",
   "setupAdditionReportDesignDesc": "Sus propios diseños y textos para facturas y cartas.",
-  "setupAdditionSessions": "Clases y citas",
   "setupAdditionSessionsDesc": "Clases según un horario y citas en las horas libres, reservadas por sus clientes, y los bonos con los que se pagan.",
   "setupAdditionSites": "Varias direcciones",
   "setupAdditionSitesDesc": "Cada dirección con sus propios datos y su registro, y documentos que nombran la que les corresponde.",

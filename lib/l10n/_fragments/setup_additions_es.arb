@@ -12,7 +12,6 @@
   "setupAdditionReportDesignDesc": "Sus propios diseños y textos para facturas y cartas.",
   "setupAdditionStock": "Existencias",
   "setupAdditionStockDesc": "Mercancías en existencias: lotes, recuentos, etiquetas y entregas.",
-  "setupAdditionSessions": "Clases y citas",
   "setupAdditionSessionsDesc": "Clases según un horario y citas en las horas libres, reservadas por sus clientes, y los bonos con los que se pagan.",
   "setupAdditionTeachers": "Salas y honorarios de los profesores",
   "setupAdditionTeachersDesc": "Los profesores reservan una sala, también para su propio trabajo, y lo que gana un profesor autónomo se convierte en una liquidación al mes.",

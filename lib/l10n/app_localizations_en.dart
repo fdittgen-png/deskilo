@@ -53523,9 +53523,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your own layouts and texts for invoices and letters.';
 
   @override
-  String get setupAdditionSessions => 'Classes and appointments';
-
-  @override
   String get setupAdditionSessionsDesc =>
       'Classes on a timetable and appointments at free times, booked by your customers, and the passes that pay for them.';
 

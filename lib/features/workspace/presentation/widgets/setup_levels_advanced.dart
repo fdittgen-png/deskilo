@@ -143,7 +143,7 @@ final Map<String, (String Function(AppLocalizations) name, String Function(AppLo
   'guest_passes': ((l) => l.setupAdditionGuestPasses, (l) => l.setupAdditionGuestPassesDesc),
   'report_design': ((l) => l.setupAdditionReportDesign, (l) => l.setupAdditionReportDesignDesc),
   'stock': ((l) => l.setupAdditionStock, (l) => l.setupAdditionStockDesc),
-  'sessions': ((l) => l.setupAdditionSessions, (l) => l.setupAdditionSessionsDesc),
+  'sessions': ((l) => l.featureSessionsTitle, (l) => l.setupAdditionSessionsDesc),
   'teachers': ((l) => l.setupAdditionTeachers, (l) => l.setupAdditionTeachersDesc),
   'member_invoices': ((l) => l.setupAdditionMemberInvoices, (l) => l.setupAdditionMemberInvoicesDesc),
   'quotes': ((l) => l.setupAdditionQuotes, (l) => l.setupAdditionQuotesDesc),

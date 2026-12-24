@@ -54098,9 +54098,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eigene Layouts und Texte für Rechnungen und Briefe.';
 
   @override
-  String get setupAdditionSessions => 'Kurse und Termine';
-
-  @override
   String get setupAdditionSessionsDesc =>
       'Kurse nach Stundenplan und Termine zu freien Zeiten, von Ihren Kunden gebucht, und die Karten, mit denen sie bezahlt werden.';
 

@@ -137,7 +137,8 @@ void main() {
     final repo = await _pump(tester, flags: const {'placeBooking': false, 'kioskMode': false, 'carnets': false});
     final expected = _planFor(repo, SetupPreset.complet);
     await tester.tap(find.byKey(const ValueKey('setup-preset-complet')));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     expect(
       tester.widget<AppCompactDropdown<String>>(find.byKey(const ValueKey('setup-level-bookings'))).value,
       'none',
@@ -148,10 +149,12 @@ void main() {
     expect(isOn('carnets'), isFalse);
     expect(isOn('member_invoices'), isTrue);
     await tester.tap(find.byKey(const ValueKey('setup-levels-apply')));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     if (expected.switchOff.isNotEmpty) {
       await tester.tap(find.byKey(const ValueKey('setup-levels-confirm-off-yes')));
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
     }
     expect(repo.flagWrites, [expected.flags]);
     for (final key in ['placeBooking', 'kioskMode', 'carnets', 'sessions']) {

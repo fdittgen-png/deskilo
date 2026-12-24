@@ -12,7 +12,6 @@
   "setupAdditionReportDesignDesc": "Your own layouts and texts for invoices and letters.",
   "setupAdditionStock": "Stock",
   "setupAdditionStockDesc": "Goods kept in stock: lots, counts, labels and deliveries.",
-  "setupAdditionSessions": "Classes and appointments",
   "setupAdditionSessionsDesc": "Classes on a timetable and appointments at free times, booked by your customers, and the passes that pay for them.",
   "setupAdditionTeachers": "Teachers’ rooms and fees",
   "setupAdditionTeachersDesc": "Teachers reserve a room, also for their own work, and what a freelance teacher earns becomes one statement a month.",
@@ -72,9 +71,6 @@
   },
   "@setupAdditionStockDesc": {
     "description": "#3704 its sentence"
-  },
-  "@setupAdditionSessions": {
-    "description": "setup additions: the name of 'Classes and appointments'"
   },
   "@setupAdditionSessionsDesc": {
     "description": "setup additions: what 'Classes and appointments' lets the business do"

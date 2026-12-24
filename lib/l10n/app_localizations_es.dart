@@ -53944,9 +53944,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sus propios diseños y textos para facturas y cartas.';
 
   @override
-  String get setupAdditionSessions => 'Clases y citas';
-
-  @override
   String get setupAdditionSessionsDesc =>
       'Clases según un horario y citas en las horas libres, reservadas por sus clientes, y los bonos con los que se pagan.';
 

@@ -2333,7 +2333,6 @@ Map<String, _Getter> _part3() => {
   'settlementSummaryHint': (l) => l.settlementSummaryHint,
   'setupAdditionPremisesDesc': (l) => l.setupAdditionPremisesDesc,
   'setupAdditionQuotes': (l) => l.setupAdditionQuotes,
-  'setupAdditionSessions': (l) => l.setupAdditionSessions,
   'setupApprovalsApplyFailed': (l) => l.setupApprovalsApplyFailed,
   'setupApprovalsFlowRequestBody': (l) => l.setupApprovalsFlowRequestBody,
   'setupBasicsPreviewDate': (l) => l.setupBasicsPreviewDate,

@@ -12,6 +12,8 @@
 // processes (setup_process.dart), a level and a choice of levels (setup_level.dart), each process's levels as data
 // (levels/), the quick starts (setup_presets.dart), and the rules that read a level table (setup_level_rules.dart).
 
+import 'package:meta/meta.dart';
+
 import 'levels/setup_level_table.dart';
 import 'setup_level.dart';
 import 'setup_level_rules.dart';
@@ -37,6 +39,7 @@ const _rules = SetupLevelRules(setupLevels);
 
 /// What [vector] lacks: each level whose [SetupLevel.needs] the vector
 /// does not meet, as `process.level → process.minimum`.
+@visibleForTesting
 List<String> setupVectorGaps(SetupLevelVector vector) => _rules.gaps(vector);
 
 /// What choosing [vector] over [current] would lack anew. A business whose stored features already leave a gap is not

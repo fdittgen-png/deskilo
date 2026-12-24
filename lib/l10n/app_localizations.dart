@@ -82629,12 +82629,6 @@ abstract class AppLocalizations {
   /// **'Your own layouts and texts for invoices and letters.'**
   String get setupAdditionReportDesignDesc;
 
-  /// setup additions: the name of 'Classes and appointments'
-  ///
-  /// In en, this message translates to:
-  /// **'Classes and appointments'**
-  String get setupAdditionSessions;
-
   /// setup additions: what 'Classes and appointments' lets the business do
   ///
   /// In en, this message translates to:

@@ -21572,7 +21572,6 @@ const Set<String> uiLabelKeys = {
   'setupAdditionQuotesDesc',
   'setupAdditionReportDesign',
   'setupAdditionReportDesignDesc',
-  'setupAdditionSessions',
   'setupAdditionSessionsDesc',
   'setupAdditionSites',
   'setupAdditionSitesDesc',

@@ -54031,9 +54031,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'I Suoi layout e testi per fatture e lettere.';
 
   @override
-  String get setupAdditionSessions => 'Lezioni e appuntamenti';
-
-  @override
   String get setupAdditionSessionsDesc =>
       'Lezioni secondo un orario e appuntamenti nelle ore libere, prenotati dai Suoi clienti, e i carnet con cui si pagano.';
 

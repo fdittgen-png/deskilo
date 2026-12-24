@@ -54181,9 +54181,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vos propres mises en page et textes pour les factures et les lettres.';
 
   @override
-  String get setupAdditionSessions => 'Cours et rendez-vous';
-
-  @override
   String get setupAdditionSessionsDesc =>
       'Des cours selon un planning et des rendez-vous aux heures libres, réservés par vos clients, et les cartes qui les paient.';
 
