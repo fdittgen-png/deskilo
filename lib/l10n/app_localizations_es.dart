@@ -6137,6 +6137,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biGroupNone => 'Sin agrupar';
 
   @override
+  String get biHowCounted => 'Cómo se cuenta';
+
+  @override
   String get biIncompatible =>
       'El servidor define ahora esta cifra de otra forma que la que conoce esta versión de la aplicación: actualice la aplicación para verla.';
 
@@ -36548,6 +36551,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get overviewAllIndicators => 'Todos los indicadores';
 
   @override
+  String overviewAppointmentsAhead(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Citas, próximos $days días',
+      one: 'Citas de hoy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overviewAppointmentsDefinition =>
+      'Las citas que tienen lugar hoy y los días siguientes. Una cancelada no cuenta.';
+
+  @override
+  String get overviewAppointmentsTitle => 'Próximas citas';
+
+  @override
   String overviewAttentionAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -36601,6 +36622,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get overviewCopyTo => 'Guardar como informe';
 
   @override
+  String get overviewCounterToday => 'Ventas de hoy';
+
+  @override
+  String get overviewCounterTodayDefinition =>
+      'Las ventas terminadas hoy en la caja. Una corrección no es una venta.';
+
+  @override
   String get overviewCurrentState =>
       'Cifra de hoy: no se guarda historial para un periodo pasado.';
 
@@ -36647,6 +36675,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las personas activas con un plan superior a 0 o una membresía del estudio en curso, cada una contada una vez. Quien está en pausa o se ha ido no cuenta, ni tampoco una membresía que no ha empezado o que ha terminado. El número de personas de al lado incluye a todas las que están activas.';
 
   @override
+  String get overviewMoreFigures => 'Más cifras';
+
+  @override
   String overviewMoveEarlier(String title) {
     return 'Adelantar $title';
   }
@@ -36668,6 +36699,24 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get overviewNoPinned =>
       'No hay ningún mosaico fijado: fije las cifras que quiere ver aquí primero.';
+
+  @override
+  String get overviewOpenPayablesDefinition =>
+      'Lo que la empresa aún debe por sus compras, a proveedores y a su propia gente.';
+
+  @override
+  String get overviewOpenQuotes => 'Presupuestos abiertos';
+
+  @override
+  String get overviewOpenQuotesDefinition =>
+      'Los presupuestos enviados que siguen siendo válidos y aún no tienen respuesta.';
+
+  @override
+  String get overviewOpenReceivables => 'Pendiente de cobro';
+
+  @override
+  String get overviewOpenReceivablesDefinition =>
+      'Lo que los clientes deben hoy por todas las facturas abiertas, vencidas o no. Lo que usted devuelve no se incluye.';
 
   @override
   String overviewOverdueBasis(int count, String unknown, String held) {
@@ -36783,6 +36832,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get overviewReadFailed => 'No se pudo leer';
+
+  @override
+  String get overviewStockBelowMinimum => 'Artículos por reponer';
+
+  @override
+  String get overviewStockBelowMinimumDefinition =>
+      'Los artículos que están en el nivel de pedido o por debajo de él.';
 
   @override
   String get overviewThisMonth => 'Este mes';
@@ -48063,6 +48119,102 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String salesAtOnceWithVat(String amount) {
     return '$amount IVA incl.';
+  }
+
+  @override
+  String salesContributionDelivered(
+    String quantity,
+    String each,
+    String total,
+  ) {
+    return 'Entregado: $quantity a $each = $total';
+  }
+
+  @override
+  String salesContributionGaps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Incompleto: falta un coste o un precio en $count líneas.',
+      one: 'Incompleto: falta un coste o un precio en $count línea.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String salesContributionLineCurrencyFor(String quantity) {
+    return '$quantity: coste en otra moneda';
+  }
+
+  @override
+  String get salesContributionLineNoCost => 'Ningún coste registrado';
+
+  @override
+  String salesContributionLineNoCostFor(String quantity) {
+    return '$quantity: ningún coste registrado';
+  }
+
+  @override
+  String get salesContributionLineOpen => 'Aún sin terminar';
+
+  @override
+  String get salesContributionLineUnit => 'Una unidad no se puede convertir';
+
+  @override
+  String salesContributionMissing(String item, String quantity) {
+    return 'Incompleto: no hay ningún coste registrado para $quantity de $item.';
+  }
+
+  @override
+  String salesContributionMissingItem(String item) {
+    return 'Incompleto: no hay ningún coste registrado para $item.';
+  }
+
+  @override
+  String salesContributionNet(String amount) {
+    return 'Venta neta $amount';
+  }
+
+  @override
+  String get salesContributionNote =>
+      'Sin transporte, mano de obra ni impuestos. Solo lo lee quien puede ver los costes.';
+
+  @override
+  String salesContributionOther(String quantity, String each, String total) {
+    return '$quantity a $each = $total';
+  }
+
+  @override
+  String salesContributionOtherCurrency(String item, String quantity) {
+    return 'Incompleto: el coste de $quantity de $item está en otra moneda.';
+  }
+
+  @override
+  String salesContributionStock(String quantity, String each, String total) {
+    return 'En existencias: $quantity a $each = $total';
+  }
+
+  @override
+  String salesContributionSum(String amount, String percent) {
+    return '$amount, $percent de la venta neta';
+  }
+
+  @override
+  String salesContributionSupplier(String quantity, String each, String total) {
+    return 'Por comprar: $quantity a $each = $total';
+  }
+
+  @override
+  String get salesContributionTitle => 'Margen estimado';
+
+  @override
+  String salesContributionUnfinished(String item) {
+    return 'Incompleto: la línea $item aún no está terminada.';
+  }
+
+  @override
+  String salesContributionUnread(String item) {
+    return 'Incompleto: una unidad de $item no se puede convertir.';
   }
 
   @override

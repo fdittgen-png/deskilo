@@ -11,6 +11,7 @@
 library;
 
 import 'bi_modules_classes.dart';
+import 'bi_modules_first_figures.dart';
 import 'bi_modules_purchasing.dart';
 import 'bi_query.dart';
 import 'kpi_contract.dart';
@@ -46,6 +47,7 @@ class BiModule {
     this.groupings = const {},
     this.drill,
     this.alsoRequires = const <WorkspaceFeature>{},
+    this.shownWith = const <WorkspaceFeature>{},
   });
 
   /// Stable id — the KPI id when the module shows one KPI.
@@ -80,6 +82,9 @@ class BiModule {
   /// them again.
   final Set<WorkspaceFeature> alsoRequires;
 
+  /// Pages that show the module: one of them is on, or it is nowhere. Empty when [feature] brings its own page.
+  final Set<WorkspaceFeature> shownWith;
+
   /// Why [context] cannot be answered by this module; empty when it can.
   Set<BiUnsupported> unsupported(BiQueryContext context) => {
     if (!grains.contains(context.grain)) BiUnsupported.grain,
@@ -107,6 +112,7 @@ class BiDrill {
     this.carriesPeriod = false,
     this.carriesLevel = false,
     this.fromTile = false,
+    this.query = const {},
   });
 
   final String route;
@@ -119,19 +125,25 @@ class BiDrill {
   /// Whether a tile of the Overview opens the source itself: the list says more about the figure than its analysis.
   final bool fromTile;
 
+  /// What the source shows of itself, such as a board; [route] stays the plain path the rules of the routes know.
+  final Map<String, String> query;
+
+  /// [route] with its [query].
+  String get address => query.isEmpty ? route : Uri(path: route, queryParameters: query).toString();
+
   /// The query parameter naming the level a figure was narrowed to.
   static const levelParameter = 'level';
 
-  /// The address to open for a figure of [period], narrowed to [levelId]
-  /// when the figure was and the source can be. Only months and the ids a
-  /// screen already knows travel; nothing private rides in a URL.
+  /// The address to open for a figure of [period], narrowed to [levelId] when the figure was and the source can be.
+  /// Only months and the ids a screen already knows travel; nothing private rides in a URL.
   String target(BiPeriod period, {String? levelId}) {
-    if (!carriesPeriod) return route;
+    if (!carriesPeriod) return address;
     final first = BiPeriod(BiGrain.month, period.year, period.startMonth);
     final last = first.shift(period.grain.months - 1);
     return Uri(
       path: route,
       queryParameters: {
+        ...query,
         'from': first.wire,
         'to': last.wire,
         if (carriesLevel && levelId != null) levelParameter: levelId,
@@ -168,11 +180,10 @@ const biModules = <BiModule>[
   BiModule(
     id: 'finance.invoiced',
     area: BiArea.finance,
-    feature: WorkspaceFeature.workspaceStatus,
-    permissions: {
-      WorkspacePermission.viewAnalytics,
-      WorkspacePermission.viewFinances,
-    },
+    feature: WorkspaceFeature.invoicing,
+    // Invoicing alone opens no analysis: a business that switched both pages off keeps them off.
+    shownWith: {WorkspaceFeature.workspaceOverview, WorkspaceFeature.workspaceStatus},
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewFinances},
     // #2578 — the invoices that make the figure, for its months.
     drill: BiDrill(
       route: '/invoice-register',
@@ -184,10 +195,7 @@ const biModules = <BiModule>[
     id: biCollectedModuleId,
     area: BiArea.finance,
     feature: WorkspaceFeature.workspaceStatus,
-    permissions: {
-      WorkspacePermission.viewAnalytics,
-      WorkspacePermission.viewFinances,
-    },
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewFinances},
     drill: BiDrill(
       route: '/money/payments',
       permission: WorkspacePermission.viewFinances,
@@ -200,10 +208,7 @@ const biModules = <BiModule>[
     id: 'purchases.ap_outstanding',
     area: BiArea.finance,
     feature: WorkspaceFeature.purchaseAnalytics,
-    permissions: {
-      WorkspacePermission.viewAnalytics,
-      WorkspacePermission.viewFinances,
-    },
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewFinances},
     // #2577 — the purchases page: the documents behind the figure.
     drill: BiDrill(
       route: '/money/purchases',
@@ -449,6 +454,7 @@ const biModules = <BiModule>[
   // #3294 steps 2-4 — the vendor, sales and item figures (bi_modules_purchasing.dart).
   ...purchasingBiModules,
   ...classBiModules,
+  ...firstFigureBiModules,
 ];
 
 /// #3294 — the invoices behind a customer figure, for its months.
@@ -478,6 +484,7 @@ List<BiModule> visibleBiModules(
   for (final m in biModules)
     if (features.contains(m.feature) &&
         features.containsAll(m.alsoRequires) &&
+        (m.shownWith.isEmpty || m.shownWith.any(features.contains)) &&
         permissions.containsAll(m.permissions))
       m,
 ];

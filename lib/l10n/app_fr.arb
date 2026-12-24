@@ -3352,6 +3352,7 @@
   "biGrainQuarter": "Trimestre",
   "biGroupBy": "Regrouper par",
   "biGroupNone": "Sans regroupement",
+  "biHowCounted": "Comment c'est compté",
   "biIncompatible": "Le serveur définit désormais cet indicateur autrement que ne le connaît cette version de l'application : mettez l'application à jour pour le voir.",
   "biInvalidAddress": "Cette adresse demande une analyse qui n’existe pas ; rien n’a été lu.",
   "biItemMethodAverage": "coût moyen",
@@ -19875,6 +19876,9 @@
     "description": "#2583 C2 overview layout"
   },
   "overviewAllIndicators": "Tous les indicateurs",
+  "overviewAppointmentsAhead": "{days, plural, one{Rendez-vous, {days} jour} other{Rendez-vous, {days} prochains jours}}",
+  "overviewAppointmentsDefinition": "Les rendez-vous d’aujourd’hui et des jours suivants. Un rendez-vous annulé ne compte pas.",
+  "overviewAppointmentsTitle": "Rendez-vous à venir",
   "overviewAttentionAll": "{count, plural, one{Tout ({count})} other{Tout ({count})}}",
   "overviewClassPlacesAhead": "Places réservées, {days, plural, one{{days} prochain jour} other{{days} prochains jours}}",
   "overviewClassPlacesDefinition": "Les cours prévus {days, plural, one{du {days} prochain jour} other{des {days} prochains jours}}, aujourd'hui compris : combien de leurs places sont prises. Les cours annulés et les rendez-vous ne comptent pas.",
@@ -19897,6 +19901,8 @@
   "@overviewCopyTo": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewCounterToday": "Ventes du jour",
+  "overviewCounterTodayDefinition": "Les ventes terminées aujourd’hui à la caisse. Une correction n’est pas une vente.",
   "overviewCurrentState": "Chiffre du jour : aucun historique n'en est gardé pour une période passée.",
   "overviewCustomize": "Personnaliser",
   "@overviewCustomize": {
@@ -19932,6 +19938,7 @@
     "description": "#2583 C2 overview layout"
   },
   "overviewMembershipsDefinition": "Les personnes actives qui ont une formule supérieure à 0 ou un abonnement du studio en cours, chacune comptée une fois. Une personne en pause ou partie ne compte pas, ni un abonnement qui n'a pas commencé ou qui est terminé. Le nombre de personnes indiqué à côté comprend toutes celles qui sont actives.",
+  "overviewMoreFigures": "Autres chiffres",
   "overviewMoveEarlier": "Avancer {title}",
   "@overviewMoveEarlier": {
     "description": "#2583 C2 overview layout",
@@ -19957,6 +19964,11 @@
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewOpenPayablesDefinition": "Ce que l’entreprise doit encore sur ses achats, aux fournisseurs et à ses propres membres.",
+  "overviewOpenQuotes": "Devis en attente",
+  "overviewOpenQuotesDefinition": "Les devis envoyés, encore valables et sans réponse.",
+  "overviewOpenReceivables": "Reste à encaisser",
+  "overviewOpenReceivablesDefinition": "Ce que les clients doivent aujourd’hui sur toutes les factures ouvertes, échues ou non. Ce que vous remboursez n’en fait pas partie.",
   "overviewOverdueBasis": "{count, plural, one{{count} facture échue ; {unknown} sans échéance prouvée et {held} suspendues, à part} other{{count} factures échues ; {unknown} sans échéance prouvée et {held} suspendues, à part}}",
   "overviewOverdueDefinition": "Ce que les membres doivent encore sur les factures émises dont l'échéance prouvée est dépassée, après avoirs, paiements partiels et pertes, selon les règles de relance. Une facture sans échéance prouvée, ou suspendue, est comptée à part et n'entre pas dans le montant.",
   "overviewOverdueTitle": "Créances échues",
@@ -19979,6 +19991,8 @@
   "overviewPlacesRooms": "Salles de réunion",
   "overviewPlacesSeats": "Places",
   "overviewReadFailed": "Lecture impossible",
+  "overviewStockBelowMinimum": "Articles à recommander",
+  "overviewStockBelowMinimumDefinition": "Les articles au niveau de réapprovisionnement ou en dessous.",
   "overviewThisMonth": "Ce mois-ci",
   "overviewTilePosition": "{title}, tuile {position} sur {count}",
   "@overviewTilePosition": {
@@ -26364,6 +26378,25 @@
   "salesAtOnceOfQuote": "Commande, livraison de {lines, plural, one{{lines} ligne} other{{lines} lignes}} aujourd'hui depuis {place}, facture {total}",
   "salesAtOnceOrderMissing": "La commande n'a pas été créée. {why}",
   "salesAtOnceWithVat": "{amount} TTC",
+  "salesContributionDelivered": "Livré : {quantity} à {each} = {total}",
+  "salesContributionGaps": "{count, plural, one{Incomplet : il manque un coût ou un prix à {count} ligne.} other{Incomplet : il manque un coût ou un prix à {count} lignes.}}",
+  "salesContributionLineCurrencyFor": "{quantity} : coût dans une autre devise",
+  "salesContributionLineNoCost": "Aucun coût enregistré",
+  "salesContributionLineNoCostFor": "{quantity} : aucun coût enregistré",
+  "salesContributionLineOpen": "Pas encore terminée",
+  "salesContributionLineUnit": "Une unité ne peut pas être convertie",
+  "salesContributionMissing": "Incomplet : aucun coût n’est enregistré pour {quantity} de {item}.",
+  "salesContributionMissingItem": "Incomplet : aucun coût n’est enregistré pour {item}.",
+  "salesContributionNet": "Vente nette {amount}",
+  "salesContributionNote": "Sans transport, main-d’œuvre ni taxes. Seules les personnes qui peuvent voir les coûts lisent ceci.",
+  "salesContributionOther": "{quantity} à {each} = {total}",
+  "salesContributionOtherCurrency": "Incomplet : le coût de {quantity} de {item} est dans une autre devise.",
+  "salesContributionStock": "En stock : {quantity} à {each} = {total}",
+  "salesContributionSum": "{amount}, {percent} de la vente nette",
+  "salesContributionSupplier": "À acheter : {quantity} à {each} = {total}",
+  "salesContributionTitle": "Marge estimée",
+  "salesContributionUnfinished": "Incomplet : la ligne {item} n’est pas encore terminée.",
+  "salesContributionUnread": "Incomplet : une unité de {item} ne peut pas être convertie.",
   "salesGoOnEditing": "Continuer la modification",
   "salesLinesStillToDeliver": "{left} lignes sur {ordered} encore à livrer",
   "salesNextStepByOthers": "Étape suivante : « {step} ». Une personne autorisée à émettre des factures peut le faire.",

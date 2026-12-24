@@ -39,6 +39,7 @@ import '../../domain/customer_order.dart' show OrderRefusal;
 import '../../domain/customer_quote.dart';
 import '../../domain/delivery_destination.dart';
 import '../../domain/order_next_step.dart';
+import '../../domain/sales_contribution.dart' show SalesContributionSource;
 import '../../providers/all_at_once_providers.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
@@ -47,6 +48,7 @@ import '../../providers/goods_delivery_providers.dart';
 import '../goods_delivery_section.dart';
 import '../orders/all_at_once_sheet.dart';
 import '../orders/order_text.dart';
+import '../orders/sales_contribution_section.dart';
 import '../quote_print.dart';
 import '../quotes/quote_conversion_sheet.dart';
 import '../quotes/quote_decision_sheet.dart';
@@ -444,6 +446,8 @@ class _Content extends ConsumerWidget {
             workspaceId: workspaceId,
             canFollow: _canFollow(ref),
           ),
+          if (quote.status != QuoteStatus.cancelled && shown.lines.any((l) => l.suppliesGoods))
+            SalesContributionSection(workspaceId: workspaceId, source: SalesContributionSource.quote, id: quote.id),
         ],
         // #4561 — an accepted quote's goods may leave before the invoice
         if (shown != null &&

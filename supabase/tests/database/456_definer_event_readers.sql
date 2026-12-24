@@ -62,6 +62,8 @@ insert into listed (sig, reason) values
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on (the joiner''s own request)'),
   ('kpi_item_margins(uuid,text,text)',
    'sums of service charges under the figures'' own reading right (kpi_readable); no row, type or content'),
+  ('kpi_open_receivables(uuid,text,text)',
+   'one amount per currency under the right to the finances (kpi_overview_scope); no row, type or content'),
   ('kpi_pending_actions_current(uuid,text,text)',
    'one aggregate count under the analytics right (kpi_overview_scope); no row, type or content'),
   ('lease_apply_actor(uuid)',

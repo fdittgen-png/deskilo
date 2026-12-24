@@ -502,14 +502,24 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
 
 1. Apra [Panoramica](app:/workspace-overview).
 2. Legga **Da fare**: ciò che La aspetta, e una riga che conta le richieste che nessuno ha ancora deciso nello spazio. «Niente la aspetta» significa che non c'è nulla.
-3. Legga **Indicatori chiave**, raggruppati in **Capacità**, **Vendite**, **Acquisti**, **Cassa** e **Persone**. Tocchi un riquadro per aprire il punto da cui viene la sua cifra.
-4. Tocchi **Personalizzi** per fissare i riquadri che vuole, nel Suo ordine.
-5. Tocchi **Tutti gli indicatori** per la pagina di analisi completa.
+3. Legga **Indicatori chiave**: le quattro cifre che dicono di più sul Suo tipo di attività vengono per prime. Tocchi un riquadro per aprire il punto da cui viene la sua cifra.
+4. Tocchi **Altre cifre** per le altre, raggruppate in **Capacità**, **Vendite**, **Acquisti**, **Cassa** e **Persone**.
+5. Tocchi **Personalizzi** per fissare i riquadri che vuole, nel Suo ordine.
+6. Tocchi **Tutti gli indicatori** per la pagina di analisi completa.
 
 **Da sapere**
 
 - In un’attività senza luoghi la pagina inizia con **La sua attività**: **Fatturare a un cliente**, **Preventivi**, **Clienti**, **Fatture** e **Me**, ciascuno solo quando la sua funzione è attiva e il suo ruolo può usarla.
 - Vede solo le cifre che il Suo ruolo può leggere. Una cifra che non è stato possibile leggere lo dice e offre **Riprova**; una che lo spazio non può conoscere mostra **Non disponibile**. Nessuna delle due è mai zero.
+- Le prime quattro dipendono dal tipo di attività scelto:
+  - Studio: **Posti prenotati nei prossimi giorni**, **Carnet in scadenza**, **Fatturato**, **Ancora da incassare**.
+  - Ambulatorio e salone: **Prossimi appuntamenti**, **Ancora da incassare**, **Fatturato**, **Da pagare**.
+  - Negozio: **Vendite di oggi**, **Articoli da riordinare**, **Da pagare**, **Ancora da incassare**.
+  - Libero professionista e impresa di servizi: **Fatturato**, **Ancora da incassare**, **Preventivi aperti**, **Da pagare**.
+  - Spazio di coworking, e attività senza un tipo scelto: **Occupazione dei posti**, **Iscrizioni attive**, **Fatturato**, **Ancora da incassare**.
+- Una cifra la cui funzione è disattivata, che il Suo ruolo non può leggere o che non ha risposta non è tra le quattro: la successiva per il Suo tipo di attività prende il suo posto. Quella senza risposta sta sotto **Altre cifre** e dice perché.
+- I riquadri che fissa vengono prima delle quattro, e ciascuno vi compare una sola volta.
+- Come si conta una cifra si legge nella pagina di analisi, sotto **Come si conta**.
 - **Iscrizioni attive** conta le persone attive con un piano superiore a 0 o un abbonamento dello studio in corso, ciascuna una volta; il numero di persone attive è indicato sotto. **Crediti scaduti** esclude le fatture senza scadenza provata o in sospeso e le conta a parte. Sono cifre di oggi: non se ne conserva lo storico.
 - **Entrate in banca** e **Uscite dalla banca** sommano i conti della stessa valuta. Con più conti, i giroconti tra i Suoi conti restano esclusi, e il riquadro lo dice. Due valute stanno su due righe e non si sommano mai. **Parziale** significa che per alcuni giorni manca l'estratto conto.
 - **Posti prenotati, prossimi 7 giorni** conta i posti occupati delle lezioni da oggi, senza le lezioni annullate e gli appuntamenti. **Carnet in scadenza** conta i carnet in corso a cui restano poche lezioni o pochi giorni; il riquadro dice quanti. Ciascuno apre il proprio elenco ed è presente solo se il Suo ruolo può aprire quell'elenco e la funzione è attiva.
@@ -3644,6 +3654,8 @@ Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'alt
 **Dal preventivo accettato alla fattura pagata.** La pagina di un preventivo e quella di un ordine offrono il passo successivo nel pulsante pieno e, accanto, un altro passo possibile. Un preventivo inviato offre **Registrare la risposta**. Un preventivo accettato con beni offre **Creare l'ordine** finché gli ordini di vendita sono attivi, con **Fatturare questo preventivo** accanto; uno di soli servizi offre prima **Fatturare questo preventivo**. Un ordine confermato con beni da consegnare offre, per esempio, **Consegna · restano 12 di 20**, con **Fatturare questo ordine** accanto; quando non resta nulla, o per soli servizi, offre **Fatturare questo ordine**. Un ordine fatturato e consegnato offre **Aprire la fattura**. Chi non può emettere fatture non trova un pulsante per questi passi: la pagina nomina il successivo e dice chi può farlo.
 
 **Quando manca merce.** Quando un ordine chiede più merce di quanta ne ha, la sua pagina mostra sotto le righe la scheda **Ancora necessario**, anche su una bozza: lo vede prima di confermare. Per ogni riga a cui manca qualcosa dice quanto resta da consegnare e quanto è a magazzino o in arrivo, per esempio **Mancano ancora 8 su 12: 4 a magazzino**. Quanto è promesso ad altri ordini viene tolto per primo. Chi può acquistare vede inoltre, per ogni fornitore registrato sull'articolo, quanto c'è da acquistare, a quale prezzo e il giorno in cui arriverebbe rispetto al giorno desiderato; per gli altri dice quanto costano in più o in meno del primo e quanti giorni prima o dopo arrivano. Ne scelga uno per riga e prema **Crea bozza d'ordine**: viene creata una bozza per ogni fornitore scelto, non si ordina né si invia nulla, e da allora la scheda dice che cosa è già in una bozza. Chi non può acquistare legge solo le quantità, senza fornitore né prezzo. Nulla viene riservato, e l'ordine si può confermare comunque. La scheda è per chi può vedere il magazzino o acquistare, finché **Magazzino: articoli, posizioni, consegne, movimenti** è attivo; per creare la bozza servono anche **Ordinare ai fornitori** e **Punti di riordino**.
+
+**Quanto renderebbe un preventivo o un ordine.** Chi può vedere i costi trova una riga chiusa **Margine stimato** nella pagina di un preventivo e di un ordine che vende merce. Chiusa non mostra alcuna cifra, ed è di nuovo chiusa ogni volta che apre la pagina, perché un cliente può trovarsi accanto a Lei. Aperta dice per esempio **252,00 €, 46,7 % della vendita netta**, e sotto la vendita netta, che cosa viene dal Suo magazzino e a quale costo, che cosa è già consegnato e che cosa resta da acquistare dal fornitore preferito. Trasporto, manodopera e imposte non sono compresi. Quando manca un costo dice **Incompleto** e nomina la merce; allora non dà né una somma né una percentuale. Registri il costo al ricevimento o un prezzo sull'articolo del fornitore, e la riga è completa. Non viene mai stampata né inviata, e chi non può vedere i costi non la trova.
 
 **Consegnare, poi fatturare.** Il modulo della consegna comincia con il giorno e il luogo da cui partono i beni, per esempio **Oggi · da MAIN**: una consegna si fa oggi, dal luogo da cui vende la Sua attività (un'impostazione dello spazio). Quando tutto è partito, i beni stanno sotto **Consegnato** invece che sotto **Da consegnare**. Può fatturare prima: **Controllare la fattura** dice allora sotto il totale concordato che cosa non è ancora partito, per esempio **126 di 126 ancora da consegnare**. Non La ferma.
 
@@ -8595,6 +8607,8 @@ Guarda come funziona lo spazio.
 - Vede solo le analisi che ha il permesso di leggere.
 - Incassato sono i pagamenti abbinati alle fatture. Non è un utile: nelle cifre non ci sono costi.
 - Il periodo in corso è parziale; le sue cifre cambiano ancora.
+- Sotto una cifra c'è al massimo una riga: quella che ne cambia il significato, per esempio che il periodo non è finito o che qualcosa non è contato.
+- **Come si conta**, in fondo alla pagina, apre tutto il resto: prima, una sola volta, ciò che le cifre hanno in comune, poi le note proprie di ogni cifra sotto il suo nome. Il PDF stampa le note con ogni cifra.
 
 **Vedi anche:** [La schermata Fatturazione](help:user.invoicing.hub)
 

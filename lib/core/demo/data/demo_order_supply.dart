@@ -85,7 +85,7 @@ class DemoOrderSupply {
   String? _draftOf(Set<String?> items) {
     final drafts = {
       for (final l in _purchases.openLines)
-        if (l.draft && items.contains(l.itemId) && _inStock(l.itemId, l.unit, l.left) != null) l.orderId,
+        if (l.draft && items.contains(l.itemId) && inStock(l.itemId, l.unit, l.left) != null) l.orderId,
     };
     return drafts.length == 1 ? drafts.single : null;
   }
@@ -97,7 +97,7 @@ class DemoOrderSupply {
     if (outlook.unread > _unreadDrafts(item)) return null;
     var others = outlook.promised;
     for (final n in own) {
-      final need = _inStock(item, n.unit, n.left);
+      final need = inStock(item, n.unit, n.left);
       if (need == null) return null;
       // the promises hold this very order once it is confirmed
       if (promised) others -= need;
@@ -108,10 +108,24 @@ class DemoOrderSupply {
     return _Pool(_atLeastZero(free), _atLeastZero(way), outlook.inDrafts);
   }
 
+  /// What lies free of [item] for the lines [own] of one document: what the real places hold less what other orders were
+  /// promised, never below zero. The promises hold [own] too once the order is confirmed ([promised]).
+  Future<ExactQuantity> freeFor(String item, List<DemoGoodsNeed> own, {required bool promised}) async {
+    final outlook = DemoStockOutlook(_ledger, orders: _purchases, promised: _promises);
+    var others = (await outlook.of(item, allPlaces: true)).promised;
+    for (final n in own) {
+      if (promised && n.itemId == item) others -= inStock(item, n.unit, n.left) ?? ExactQuantity.zero;
+    }
+    return _atLeastZero(_held(item) - others);
+  }
+
+  /// The unit [item] is counted in; null for an item the ledger does not know.
+  String? unitOf(String item) => _ledger.itemOf(item)?.unit;
+
   /// The line [n] with its part of [pool]; without one, only what is left of it is told, in its own unit.
   Future<OrderSupplyLine> _lineOf(DemoGoodsNeed n, _Pool? pool, {required bool buys}) async {
     final item = n.itemId;
-    final need = item == null ? null : _inStock(item, n.unit, n.left);
+    final need = item == null ? null : inStock(item, n.unit, n.left);
     if (item == null || need == null || pool == null) {
       return OrderSupplyLine(lineId: n.lineId, itemId: item, variantId: n.variantId, unit: n.unit ?? '', left: n.left);
     }
@@ -133,7 +147,7 @@ class DemoOrderSupply {
   }
 
   /// [quantity] of [item] in its stock unit; null when [unit] cannot be read.
-  ExactQuantity? _inStock(String item, String? unit, ExactQuantity quantity) =>
+  ExactQuantity? inStock(String item, String? unit, ExactQuantity quantity) =>
       unit == null || unit.isEmpty || unit == _ledger.itemOf(item)?.unit
       ? quantity
       : _ledger.inInventoryUnit(item, unit, quantity);
@@ -151,7 +165,7 @@ class DemoOrderSupply {
 
   /// The lines of purchase drafts for [item] in a unit that cannot be read: they add nothing and hide no figure.
   int _unreadDrafts(String item) => _purchases.openLines
-      .where((l) => l.draft && l.itemId == item && _inStock(item, l.unit, l.left) == null)
+      .where((l) => l.draft && l.itemId == item && inStock(item, l.unit, l.left) == null)
       .length;
 
   /// The earliest day of what is on order of [item]; null when no order names one.
@@ -211,7 +225,7 @@ class DemoOrderSupply {
   /// [needed] in whole purchase units of [a]; as it is when the article is bought in the stock unit.
   ExactQuantity _inPurchaseUnits(DemoArticle a, ExactQuantity needed) {
     final one = ExactQuantity.parse('1');
-    final each = a.inStockUnit ? null : _inStock(a.itemId, a.unit, one);
+    final each = a.inStockUnit ? null : inStock(a.itemId, a.unit, one);
     if (each == null) return needed;
     final whole = (needed.micro + each.micro - BigInt.one) ~/ each.micro;
     return ExactQuantity.fromMicro(whole * one.micro);

@@ -15,6 +15,7 @@ import 'pickable_units_provider.dart';
 import 'purchase_approval_provider.dart';
 import 'purchase_order_providers.dart';
 import 'purchase_providers.dart';
+import 'sales_contribution_providers.dart';
 import 'standalone_invoice_providers.dart' show invoiceServicesProvider;
 import 'supplier_balance_provider.dart';
 import 'supplier_item_terms_provider.dart';
@@ -121,6 +122,11 @@ final moneyInvalidations = [
   ),
   // What an order needs changes with the orders, with what left on deliveries and with what suppliers were asked for.
   InvalidationContribution(const ['customer_orders', 'goods_deliveries', 'purchase_orders'], [orderSupplyProvider]),
+  // What a document is estimated to earn changes with it, with the goods that move and with what an article costs.
+  InvalidationContribution(
+    const ['customer_quotes', 'customer_orders', 'goods_deliveries', 'stock_movements', 'supplier_item_mappings'],
+    [salesContributionProvider],
+  ),
   InvalidationContribution(const ['goods_deliveries'], [goodsDeliveriesProvider]),
   InvalidationContribution(
     const ['billing_customers'],

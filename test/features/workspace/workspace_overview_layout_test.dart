@@ -28,6 +28,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/overview_more.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/unavailable_kpi_repository.dart';
 
@@ -165,6 +166,7 @@ Future<void> _pump(
     overrides: _overrides(views, designer: designer),
   );
   await tester.pumpAndSettle();
+  await openMoreFigures(tester);
 }
 
 Future<void> _tap(WidgetTester tester, String key) async {

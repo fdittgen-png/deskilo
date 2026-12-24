@@ -10,21 +10,23 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_customers.dart';
 import 'bi_module_section.dart';
+import 'bi_notes.dart';
 
 CustomerQualityKpi? _kpi(BiMeasure m) => m.detail as CustomerQualityKpi?;
 
 String _count(num? v, String locale, String? currency) =>
     v == null ? '—' : NumberFormat.decimalPattern(locale).format(v);
 
-/// What every customer card says about its period and its amounts.
-List<String> _notes(BiMeasure m, AppLocalizations l10n) => [
-  if (m.reasons.contains('currency_mix')) l10n.biFinanceCurrencyMix,
-  if (m.reasons.contains('amount_not_exact')) l10n.biFinanceNotExact,
-  if (m.reasons.contains('period_not_over')) l10n.biFinancePartial,
-  if (m.reasons.contains('dunning_off')) l10n.biCustomerDunningOff,
-  if (m.reasons.contains('nothing_to_share')) l10n.biCustomerNothingToShare,
-  if (m.reasons.contains('net_not_proven')) l10n.biCustomerNetNotProven,
-];
+/// What changes the meaning of a customer figure, the weightiest first.
+List<String> _meaning(BiMeasure m, AppLocalizations l10n) => biMeaning(
+  m,
+  l10n,
+  dash: [
+    if (m.reasons.contains('dunning_off')) l10n.biCustomerDunningOff,
+    if (m.reasons.contains('nothing_to_share')) l10n.biCustomerNothingToShare,
+  ],
+  leftOut: [if (m.reasons.contains('net_not_proven')) l10n.biCustomerNetNotProven],
+);
 
 String _cohortName(PaymentCohort c, AppLocalizations l10n) => switch (c) {
   PaymentCohort.onTime => l10n.biCustomerCohortOnTime,
@@ -57,7 +59,8 @@ final customerModuleViews = <String, BiModuleView>{
       ),
       null => '',
     },
-    notes: (m, l10n, locale) => _notes(m, l10n),
+    note: (m, l10n, locale) => _meaning(m, l10n).firstOrNull,
+    counted: (m, l10n, locale) => _meaning(m, l10n).skip(1).toList(),
     details: (m, l10n, format) => switch (_kpi(m)) {
       final k? => [
         l10n.biCustomerPaymentDefinition,
@@ -98,7 +101,8 @@ final customerModuleViews = <String, BiModuleView>{
       ),
       null => '',
     },
-    notes: (m, l10n, locale) => _notes(m, l10n),
+    note: (m, l10n, locale) => _meaning(m, l10n).firstOrNull,
+    counted: (m, l10n, locale) => _meaning(m, l10n).skip(1).toList(),
     details: (m, l10n, format) => switch (_kpi(m)) {
       final k? => [
         l10n.biCustomerDunningDefinition,
@@ -125,7 +129,8 @@ final customerModuleViews = <String, BiModuleView>{
       ),
       null => '',
     },
-    notes: (m, l10n, locale) => _notes(m, l10n),
+    note: (m, l10n, locale) => _meaning(m, l10n).firstOrNull,
+    counted: (m, l10n, locale) => _meaning(m, l10n).skip(1).toList(),
     details: (m, l10n, format) => [l10n.biCustomerCreditDefinition],
     rowLabel: (row, l10n, locale) => switch (DateTime.tryParse(
       '${row.key}-01',
@@ -147,8 +152,9 @@ final customerModuleViews = <String, BiModuleView>{
       ),
       null => '',
     },
-    notes: (m, l10n, locale) => [
-      ..._notes(m, l10n),
+    note: (m, l10n, locale) => _meaning(m, l10n).firstOrNull,
+    counted: (m, l10n, locale) => [
+      ..._meaning(m, l10n).skip(1),
       if (_kpi(m) case final k? when !k.namesVisible)
         l10n.biCustomerNamesHidden,
     ],

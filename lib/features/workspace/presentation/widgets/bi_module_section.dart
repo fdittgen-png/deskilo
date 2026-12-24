@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #1923 B — one module on the Web-BI page: its own loading, refusal and
-// failure, the figure, the comparison, what the data cannot know, the
-// rows as a table or a chart (the SAME rows, the same formatted values),
-// how it is computed and where it comes from. A section that fails
-// fails alone; an undefined figure is a dash and a reason, never a 0.
+// failure, the figure, the comparison, the one line that changes its
+// meaning, the rows as a table or a chart (the SAME rows, the same
+// formatted values) and where it comes from; how it is counted is the
+// page's (BiHowCounted). A section that fails fails alone; an undefined figure is a dash and a reason, never a 0.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,7 +15,6 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/workspace_time.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -29,7 +28,9 @@ import 'bi_bank_views.dart';
 import 'bi_customer_views.dart';
 import 'bi_dashboard.dart';
 import 'bi_figure_parts.dart';
+import 'bi_finance_views.dart';
 import 'bi_item_views.dart';
+import 'bi_notes.dart';
 import 'bi_overview_views.dart';
 import 'bi_purchase_views.dart';
 import 'bi_result_views.dart';
@@ -46,7 +47,8 @@ class BiModuleView {
     required this.title,
     required this.value,
     required this.basis,
-    required this.notes,
+    required this.note,
+    required this.counted,
     required this.details,
     this.action,
     this.tile,
@@ -62,15 +64,23 @@ class BiModuleView {
   final String Function(BiMeasure m, AppLocalizations l10n, String locale)
   basis;
 
-  /// What the current figure cannot know or does not count.
+  /// The one line that stays under the figure, because the figure would be
+  /// read wrongly without it (it ends today, it is partial, something is
+  /// left out); null when there is none.
+  final String? Function(BiMeasure m, AppLocalizations l10n, String locale)
+  note;
+
+  /// How the figure is counted, and what [note] had no room for: the page
+  /// says it once under "How this is counted", paper prints it with [note].
   final List<String> Function(
     BiMeasure m,
     AppLocalizations l10n,
     String locale,
   )
-  notes;
+  counted;
 
-  /// How it is computed. It reads the reader's [AppFormat] (locale and
+  /// Its definition and what it is made of, on the page only, after
+  /// [counted]. It reads the reader's [AppFormat] (locale and
   /// clock preference), not a bare locale: a time in it follows the
   /// person's clock.
   final List<String> Function(
@@ -123,8 +133,6 @@ String biPercentCell(num? v, String locale, String? currency) => v == null
 
 SeatCapacityKpi? _seat(BiMeasure m) => m.detail as SeatCapacityKpi?;
 
-FinanceSummaryKpi? _finance(BiMeasure m) => m.detail as FinanceSummaryKpi?;
-
 /// An amount in [currency]; a dash when it is unknown or has no
 /// currency — never a default euro (#1924).
 String biMoneyCell(num? v, String locale, String? currency) =>
@@ -132,42 +140,13 @@ String biMoneyCell(num? v, String locale, String? currency) =>
     ? '—'
     : MoneyFormat(currency, locale: locale).formatMinor(v.toInt());
 
-List<String> _financeNotes(
-  BiMeasure m,
-  AppLocalizations l10n,
-  bool invoiced,
-) => [
-  if (m.reasons.contains('currency_mix'))
-    l10n.biFinanceCurrencyMix,
-  if (m.reasons.contains('amount_not_exact'))
-    l10n.biFinanceNotExact,
-  if (m.reasons.contains('period_not_over'))
-    l10n.biFinancePartial,
-  if (m.quality.contains(KpiQuality.knownZero))
-    if (invoiced) l10n.biFinanceInvoicedZero else l10n.biFinanceCollectedZero,
+/// What changes the meaning of the seat figure: why there is none, or which
+/// time and which places it does not count.
+List<String> _seatMeaning(BiMeasure m, AppLocalizations l10n, String locale) => [
+  if (_seat(m) case final k?)
+    for (final line in capacityKpiNotes(k, l10n, locale))
+      if (line != l10n.capacityKpiKnownZero) line,
 ];
-
-List<String> _financeDetails(
-  BiMeasure m,
-  AppLocalizations l10n,
-  String locale,
-  bool invoiced,
-) {
-  final k = _finance(m);
-  if (k == null) return const [];
-  final date = DateFormat.yMMMd(locale);
-  return [
-    if (invoiced)
-      l10n.biFinanceInvoicedDefinition
-    else
-      l10n.biFinanceCollectedDefinition,
-    l10n.biFinanceNotProfit,
-    l10n.biFinanceSameAsReport,
-    if (k.lastChangeAt case final last?)
-      l10n.biFinanceLastChange(date.format(WorkspaceTime.wall(last))),
-    l10n.biFinanceComputed(date.format(WorkspaceTime.wall(k.computedAt))),
-  ];
-}
 
 /// The views of the registered modules (conformance-tested).
 final biModuleViews = <String, BiModuleView>{
@@ -178,40 +157,18 @@ final biModuleViews = <String, BiModuleView>{
       final k? => capacityKpiRatioLine(k, l10n, locale),
       null => '',
     },
-    notes: (m, l10n, locale) => switch (_seat(m)) {
-      final k? => capacityKpiNotes(k, l10n, locale),
-      null => const [],
-    },
+    note: (m, l10n, locale) => _seatMeaning(m, l10n, locale).firstOrNull,
+    counted: (m, l10n, locale) => [
+      ..._seatMeaning(m, l10n, locale).skip(1),
+      if (_seat(m) case final k? when k.hasValue && k.quality.contains(KpiQuality.knownZero))
+        l10n.capacityKpiKnownZero,
+    ],
     details: (m, l10n, format) => switch (_seat(m)) {
       final k? => capacityKpiDetails(k, l10n, format),
       null => const [],
     },
   ),
-  'finance.invoiced': BiModuleView(
-    title: (l10n) => l10n.biFinanceInvoiced,
-    value: biMoneyCell,
-    basis: (m, l10n, locale) => m.unknown ? '' : switch (_finance(m)) {
-      final k? =>
-        l10n.biFinanceInvoicedBasis(
-              k.invoices,
-              biMoneyCell(k.creditNotesMinor, locale, k.currency),
-            ),
-      null => '',
-    },
-    notes: (m, l10n, locale) => _financeNotes(m, l10n, true),
-    details: (m, l10n, format) => _financeDetails(m, l10n, format.locale, true),
-  ),
-  'finance.collected': BiModuleView(
-    title: (l10n) => l10n.biFinanceCollected,
-    value: biMoneyCell,
-    basis: (m, l10n, locale) => m.unknown ? '' : switch (_finance(m)) {
-      final k? =>
-        l10n.biFinanceCollectedBasis(k.matches),
-      null => '',
-    },
-    notes: (m, l10n, locale) => _financeNotes(m, l10n, false),
-    details: (m, l10n, format) => _financeDetails(m, l10n, format.locale, false),
-  ),
+  ...financeModuleViews,
   ...purchaseModuleViews,
   ...overviewModuleViews,
   ...customerModuleViews,
@@ -394,26 +351,11 @@ class _Result extends ConsumerWidget {
     final compared = total.compared;
     final small = theme.textTheme.bodySmall;
     String amount(num v) => view.value(v, locale, result.currency);
-    String since(BiMeasure m) => m.historySince == null
-        ? ''
-        : DateFormat.yMMMd(locale).format(WorkspaceTime.wall(m.historySince!));
     final comparedLabel = comparedPeriod == null
         ? ''
         : biPeriodLabel(comparedPeriod, l10n, locale);
 
-    final notes = <String>[
-      ...view.notes(total.current, l10n, locale),
-      if (compared != null && compared.quality.contains(KpiQuality.notRecorded))
-        l10n.biComparedNotRecorded(comparedLabel, since(compared))
-      else if (compared != null &&
-          compared.quality.contains(KpiQuality.partial))
-        l10n.biComparedPartial(comparedLabel),
-      if (compared != null && [...total.current.quality, ...compared.quality]
-          .any((q) => q == KpiQuality.partial || q == KpiQuality.stale))
-        l10n.biComparisonUnqualified,
-      if (exposureDiffers(total))
-        l10n.biExposureDiffers,
-    ];
+    final note = biNotesOf(view, result, l10n, appFormatOf(context)).under;
     final drill = module.drill;
     final mayDrill =
         drill != null &&
@@ -458,28 +400,13 @@ class _Result extends ConsumerWidget {
             ),
           ),
         ],
-        for (final note in notes)
+        if (note != null)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.xs),
-            child: Text(note, style: small),
+            child: Text(note, key: const ValueKey('bi-note'), style: small),
           ),
         const SizedBox(height: AppSpacing.sm),
         if (query.view != BiView.dashboard) _rows(context, query.view),
-        ExpansionTile(
-          key: const ValueKey('bi-explain'),
-          tilePadding: EdgeInsets.zero,
-          title: Text(l10n.capacityKpiExplain),
-          children: [
-            for (final line in view.details(total.current, l10n, appFormatOf(context)))
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                  child: Text(line, style: small),
-                ),
-              ),
-          ],
-        ),
         if (drill != null)
           if (mayDrill) TextButton.icon(
                   key: const ValueKey('bi-drill'),

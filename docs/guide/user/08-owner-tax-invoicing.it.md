@@ -1643,6 +1643,8 @@ Guarda come funziona lo spazio.
 - Vede solo le analisi che ha il permesso di leggere.
 - Incassato sono i pagamenti abbinati alle fatture. Non è un utile: nelle cifre non ci sono costi.
 - Il periodo in corso è parziale; le sue cifre cambiano ancora.
+- Sotto una cifra c'è al massimo una riga: quella che ne cambia il significato, per esempio che il periodo non è finito o che qualcosa non è contato.
+- **Come si conta**, in fondo alla pagina, apre tutto il resto: prima, una sola volta, ciò che le cifre hanno in comune, poi le note proprie di ogni cifra sotto il suo nome. Il PDF stampa le note con ogni cifra.
 
 **Vedi anche:** [La schermata Fatturazione](help:user.invoicing.hub)
 
