@@ -18805,6 +18805,7 @@ const Set<String> uiLabelKeys = {
   'purchasesApplyCreditAction',
   'purchasesApproveAction',
   'purchasesApprovedDone',
+  'purchasesApprovedHeld',
   'purchasesClaimCancelled',
   'purchasesClaimHeld',
   'purchasesClaimsTitle',
