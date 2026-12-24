@@ -1,4 +1,4 @@
 # restates calendar_items (1085, patched since) from its snapshot (supabase/schema/functions, pg_get_functiondef of the
 # replayed schema), which carries every patch; against it the change is the classes a person leads, the role, and the way to
 # the roster. pgTAP 686 runs the classes' part, the other calendar files the rest.
-calendar_items@1333
+calendar_items@1335
