@@ -69134,7 +69134,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceDeskTransparencyHelper =>
-      'Verringere die Deckkraft der Tische, damit das Hintergrundfoto der Etage durchscheint.';
+      'Verringern Sie die Deckkraft der Tische, damit das Hintergrundfoto der Etage durchscheint.';
 
   @override
   String get workspaceDeskTransparencyTitle => 'Tisch-Transparenz';

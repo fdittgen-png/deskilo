@@ -9928,15 +9928,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get calendarAlertsCountUnknown =>
-      'Alertas: no se pudo leer cuántas esperan';
+      'Avisos: no se pudo leer cuántos esperan';
 
   @override
   String calendarAlertsNew(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Alertas, $count nuevas',
-      one: 'Alertas, $count nueva',
+      other: 'Avisos, $count nuevos',
+      one: 'Avisos, $count nuevo',
     );
     return '$_temp0';
   }
@@ -10080,7 +10080,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get calendarFilters => 'Filtros';
 
   @override
-  String get calendarGroupActivity => 'Alertas y mensajes';
+  String get calendarGroupActivity => 'Avisos y mensajes';
 
   @override
   String get calendarGroupBookings => 'Reservas y presencia';
@@ -23972,7 +23972,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta solicitud de inicio de sesión no está disponible. Vuelva al destino y empiece de nuevo.';
 
   @override
-  String get inboxAlertsTab => 'Alertas';
+  String get inboxAlertsTab => 'Avisos';
 
   @override
   String get inboxChatsTab => 'Chats';
@@ -56051,7 +56051,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String shellOverflowNews(String more) {
-    return '$more, alertas nuevas';
+    return '$more, avisos nuevos';
   }
 
   @override
@@ -65643,7 +65643,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tipCalendarAlerts =>
-      'Para atender las alertas y las decisiones que le esperan: abra «Avisos».';
+      'Para atender los avisos y las decisiones que le esperan: abra «Avisos».';
 
   @override
   String get tipCalendarFile =>
@@ -65767,7 +65767,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tipMessagesAlerts =>
-      'Para atender alertas y decisiones que le esperan: abra «Avisos» en el calendario.';
+      'Para atender avisos y decisiones que le esperan: abra «Avisos» en el calendario.';
 
   @override
   String get tipMessagesUnread =>
@@ -68902,7 +68902,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get workspaceDeskTransparencyHelper =>
-      'Reduce la opacidad de las mesas para que se vea la foto de fondo de la planta.';
+      'Reduzca la opacidad de las mesas para que se vea la foto de fondo de la planta.';
 
   @override
   String get workspaceDeskTransparencyTitle => 'Transparencia de mesas';

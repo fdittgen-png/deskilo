@@ -372,7 +372,7 @@ In questo capitolo:
 
 Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più cose di quanto sembri.
 
-<p><img src="images/setup-place-country.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-country.it.b800f8256.jpg" width="280"></p>
 
 *Che cosa determina ciascuna scelta*
 
@@ -1229,7 +1229,7 @@ Vuole un invito che suoni come il suo spazio, nella lingua di chi lo riceve. Ogn
 
 <p><img src="images/setup-people-invite.it.b8fa17aa9.jpg" width="280"></p>
 
-<p><img src="images/setup-people-invitation-message--message.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-people-invitation-message--message.it.b800f8256.jpg" width="280"></p>
 
 **Passaggi**
 

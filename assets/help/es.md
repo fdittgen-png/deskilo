@@ -375,7 +375,7 @@ Un solo calendario reúne las fechas de todas las empresas con las que está vin
 1. En Yo, abra el menú y elija **Calendario** (también en **Avanzado** en Yo › Yo).
 2. Elija **Día**, **3 días**, **Semana** o **Mes**, como **Calendario** o como **Lista**, y avance con las flechas o **Hoy**.
 3. Cada fecha nombra su empresa, con el color de esta. Una reunión que usted aún no ha respondido lleva **Aún sin confirmar**, una anulada **Cancelado**.
-4. Afine con **Empresa** (o **Todas las empresas**) y con **Reservas y presencia**, **Alertas y mensajes** o **Finanzas**.
+4. Afine con **Empresa** (o **Todas las empresas**) y con **Reservas y presencia**, **Avisos y mensajes** o **Finanzas**.
 5. Toque una fecha para leer su empresa, su hora y, para un documento recibido, su número y su importe, y ábrala desde allí: en su empresa, o en **Mis finanzas** cuando se la envió otra empresa.
 
 Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase que organiza**. En una empresa cuyos proyectos puede leer, aparecen también sus fechas: el trabajo con hora, a esa hora; el demás trabajo y el primer y el último día de un proyecto, al principio del día, como **Todo el día**, **Primer día** o **Último día**. Cada una indica el título y la empresa, nunca un importe ni un cliente. **Proyectos** limita el calendario a ellas, y al abrir una se llega al proyecto en su empresa. La dirección de su calendario transmite esos días como fechas sin hora, y los omite mientras solo muestra cuándo está ocupado.
@@ -1076,7 +1076,7 @@ Lo que espera una confirmación:
 
 Usted quiere todo lo que tiene fecha en un solo lugar: sus reservas, clases, avisos, mensajes y pagos pendientes. El Calendario muestra cada cosa en su día y a su hora, y cada entrada abre su origen.
 
-![](assets/help/images/user-reserve-calendar.es.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -1100,7 +1100,7 @@ Usted quiere todo lo que tiene fecha en un solo lugar: sus reservas, clases, avi
 
 Usted quiere ver un día, una semana o un mes de un vistazo, o leerlos como lista.
 
-![](assets/help/images/user-reserve-calendar-views.es.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-views.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -1147,7 +1147,7 @@ Sus planes han cambiado. Tome la reserva en el Calendario y póngala donde debe 
 
 Se le ha pedido que confirme algo. El número en **Avisos** del Calendario dice cuántas decisiones le esperan.
 
-![](assets/help/images/user-reserve-calendar-decisions.es.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-decisions.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -1168,7 +1168,7 @@ Se le ha pedido que confirme algo. El número en **Avisos** del Calendario dice 
 
 Usted solo busca reservas, o una sola sala. **Filtros** muestra lo que necesita y deja fuera el resto.
 
-![](assets/help/images/user-reserve-calendar-filters.es.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-filters.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -1190,7 +1190,7 @@ Usted solo busca reservas, o una sola sala. **Filtros** muestra lo que necesita 
 
 Usted quiere una reserva, o todo lo que hay en la pantalla, en el calendario de su teléfono o de su ordenador. La app escribe un archivo de calendario estándar que Google, Outlook, Apple y otros importan.
 
-![](assets/help/images/user-reserve-calendar-file.es.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-file.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -1297,7 +1297,7 @@ Usted quiere ver lo que ha ocurrido en el espacio y lo que espera una respuesta.
 
 **Pasos**
 
-1. Toque **Eventos** en la barra superior (el icono de bandeja con un número), o abra [Eventos](app:/events) desde el menú. La página se abre en **Alertas**.
+1. Toque **Eventos** en la barra superior (el icono de bandeja con un número), o abra [Eventos](app:/events) desde el menú. La página se abre en **Avisos**.
 2. Lea **Por decidir** arriba del todo: las solicitudes que le necesitan. Lo que espera a otra persona está plegado bajo **A la espera de otras personas**; tóquelo para ver a quién.
 3. Lea el flujo de debajo. Cada fila dice lo que ha ocurrido; un reloj de arena significa pendiente, una marca verde significa confirmado. Las filas de dinero muestran quién las validó y cuándo.
 4. Toque **Filtrar** y acote el flujo con los chips: **Todos**, **Mensajes**, **Reserva**, **Registros**, **Dinero**, **Miembros**, y después **No leídos** o **Leído**.
@@ -1560,7 +1560,7 @@ Usted quiere todas sus conversaciones en una sola lista, sea cual sea el espacio
 - Solo las personas de una conversación pueden abrirla; los propietarios y administradores de un espacio no pueden leerla. Los mensajes no están cifrados de extremo a extremo: quien gestiona el servidor donde vive una conversación puede acceder a ella técnicamente. Vea [Sus datos, sus derechos](help:user.privacy.consent).
 - Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca azul cuando se lee.
 - Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
-- Desde el espacio, **Abrir mi mensajería** (en Alertas) conduce hasta aquí.
+- Desde el espacio, **Abrir mi mensajería** (en Avisos) conduce hasta aquí.
 
 **Véase también:** [Escribir a un miembro](help:user.collaborate.contact) · [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
 
@@ -4884,7 +4884,7 @@ Usted quiere activar o desactivar una sola función.
 
 Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y quiere que la aplicación se adapte. La guía de configuración lo pregunta en su primer paso; aquí puede cambiarlo más tarde.
 
-![](assets/help/images/user-workspace-settings--business-kind.es.jpg)
+![](assets/help/images/user-workspace-settings--business-kind.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -4913,7 +4913,7 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 Usted quiere que el espacio sepa dónde está establecido. **Espacio** muestra la lista de sus secciones: en un ordenador, la lista queda junto a la sección que está leyendo; en un teléfono, primero viene la lista y una sección se abre en su lugar.
 
-![](assets/help/images/user-workspace-settings--country.es.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--country.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -4935,7 +4935,7 @@ Usted quiere que el espacio sepa dónde está establecido. **Espacio** muestra l
 
 Usted quiere que los precios y los días se cuenten como los cuenta su espacio.
 
-![](assets/help/images/user-workspace-settings--currency-timezone.es.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--currency-timezone.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -4956,7 +4956,7 @@ Usted quiere que los precios y los días se cuenten como los cuenta su espacio.
 
 Usted quiere que las invitaciones y los documentos hablen el idioma de su comunidad.
 
-![](assets/help/images/user-workspace-settings--language.es.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--language.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -4977,7 +4977,7 @@ Usted quiere que las invitaciones y los documentos hablen el idioma de su comuni
 
 Usted quiere que sus facturas y cartas se impriman en el papel que usa su país.
 
-![](assets/help/images/user-workspace-settings--paper.es.jpg)
+![](assets/help/images/user-workspace-settings--paper.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -5665,7 +5665,7 @@ Una empresa puede llevar sus registros de privacidad: sus **Políticas de conser
 
 Sus artículos, presupuestos y facturas se miden en unidades, y algunas se convierten en otras: 1 km son 1000 m. Cada negocio empieza con las habituales (pieza, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); usted añade las suyas, por ejemplo una bobina de cable de 50 m.
 
-![](assets/help/images/user-workspace-settings--units.es.jpg)
+![](assets/help/images/user-workspace-settings--units.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -5830,7 +5830,7 @@ Dirige dos negocios o más y quiere ver de un vistazo cómo está cada uno hoy. 
 
 Usted quiere su dirección postal en el papel que envía el espacio.
 
-![](assets/help/images/user-workspace-settings--address.es.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--address.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -5850,7 +5850,7 @@ Usted quiere su dirección postal en el papel que envía el espacio.
 
 Usted quiere que los miembros encuentren el grupo de WhatsApp de su comunidad.
 
-![](assets/help/images/user-workspace-settings-community--whatsapp-group.es.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-community--whatsapp-group.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -5871,7 +5871,7 @@ Usted quiere que los miembros encuentren el grupo de WhatsApp de su comunidad.
 
 Usted quiere que las invitaciones suenen como usted, en cada idioma que use.
 
-![](assets/help/images/user-workspace-settings-community--invitation-message.es.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-community--invitation-message.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -5894,7 +5894,7 @@ Usted quiere que las invitaciones suenen como usted, en cada idioma que use.
 
 Usted quiere que todos los que se unan empiecen con la misma suscripción y la misma regla para cuando se agoten sus días.
 
-![](assets/help/images/user-workspace-settings-members--defaults.es.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-members--defaults.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -5939,7 +5939,7 @@ Un estudio planifica en pasos de cinco minutos, una oficina reserva por medias j
 
 Usted quiere que la app use sus palabras: otro nombre para un asiento, para un estado en el plano, para una pestaña.
 
-![](assets/help/images/user-workspace-settings-wording.es.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-wording.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -5962,7 +5962,7 @@ Usted quiere que la app use sus palabras: otro nombre para un asiento, para un e
 
 Usted quiere que la app vista su color. Elija uno y la app deriva de él sus temas claro y oscuro.
 
-![](assets/help/images/user-workspace-settings-colours--colours.es.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--colours.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -5985,7 +5985,7 @@ Usted quiere que la app vista su color. Elija uno y la app deriva de él sus tem
 
 Usted quiere que su espacio se distinga fácilmente de los demás a los que pertenece una persona.
 
-![](assets/help/images/user-workspace-settings-colours--pattern.es.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--pattern.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -6005,7 +6005,7 @@ Usted quiere que su espacio se distinga fácilmente de los demás a los que pert
 
 Usted quiere una pequeña marca que represente al espacio: letras sobre un color, o su propio logotipo.
 
-![](assets/help/images/user-workspace-settings-colours--branding.es.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--branding.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -6027,7 +6027,7 @@ Usted quiere una pequeña marca que represente al espacio: letras sobre un color
 
 Usted dibujó el plano sobre una fotografía y quiere que la sala se transparente a través del mobiliario.
 
-![](assets/help/images/user-workspace-settings-appearance--desk-transparency.es.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-appearance--desk-transparency.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -6050,7 +6050,7 @@ Usted quiere que las personas ajenas a su espacio lo encuentren y vean lo que of
 
 Seleccione **Equipamiento** y **Accesibilidad** solo para datos que pueda confirmar. Una opción sin marcar no publica información sobre ese dato; no significa que el negocio sea inaccesible. El **Horario de apertura** sigue los días, las horas y la zona horaria configurados para un negocio con plazas reservables. Use **Editar disponibilidad** para cambiarlos. Hasta que se configuren, la página muestra **No publicado**. Un negocio sin plazas reservables puede escribir una nota sobre sus horarios habituales en su propia zona horaria. Son horarios regulares, no una promesa de disponibilidad en tiempo real ni una lista de cierres. Guardar otro campo conserva estos datos; desmarcar una opción la elimina de la lista publicada.
 
-![](assets/help/images/user-workspace-settings-public-page.es.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-public-page.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -6300,7 +6300,7 @@ Usted quiere algunos documentos para todos y otros solo para la junta.
 
 Usted quiere un archivo con el plano y los ajustes, para guardarlo como copia de seguridad, reutilizarlo o llevarlo a otro espacio.
 
-![](assets/help/images/user-workspace-settings-tools--tools.es.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-tools--tools.es.b800f8256.jpg)
 
 **Pasos**
 
@@ -9729,7 +9729,7 @@ En este capítulo:
 
 Usted quiere que el espacio sepa dónde vive. Estas cuatro elecciones determinan más cosas de las que parece.
 
-![](assets/help/images/setup-place-country.es.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-country.es.b800f8256.jpg)
 
 *Qué determina cada elección*
 
@@ -10560,7 +10560,7 @@ Usted quiere una invitación que suene a su espacio, en el idioma de quien la re
 
 ![](assets/help/images/setup-people-invite.es.b8fa17aa9.jpg)
 
-![](assets/help/images/setup-people-invitation-message--message.es.b8fa17aa9.jpg)
+![](assets/help/images/setup-people-invitation-message--message.es.b800f8256.jpg)
 
 **Pasos**
 

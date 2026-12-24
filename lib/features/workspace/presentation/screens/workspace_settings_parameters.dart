@@ -265,6 +265,7 @@ class WorkspaceParameterTiles {
                   const SizedBox(height: AppSpacing.xs),
                   Wrap(
                     spacing: 6,
+                    runSpacing: 6,
                     children: [
                       for (final entry in WorkspaceSettingsForm.languages.entries)
                         ChoiceChip(

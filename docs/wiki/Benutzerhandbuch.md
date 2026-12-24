@@ -1146,7 +1146,7 @@ Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Na
 
 Sie möchten einen Tag, eine Woche oder einen Monat auf einen Blick sehen oder als Liste lesen.
 
-<p><img src="images/user-reserve-calendar-views.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-views.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -1217,7 +1217,7 @@ Sie wurden gebeten, etwas zu bestätigen. Die Zahl an **Hinweise** im Kalender s
 
 Sie suchen nur Buchungen oder nur einen Raum. **Filter** zeigt, was Sie brauchen, und lässt den Rest weg.
 
-<p><img src="images/user-reserve-calendar-filters.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-filters.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -1240,7 +1240,7 @@ Sie suchen nur Buchungen oder nur einen Raum. **Filter** zeigt, was Sie brauchen
 
 Sie möchten eine Buchung, oder alles auf dem Bildschirm, im Kalender Ihres Smartphones oder Computers haben. Die App schreibt eine Standard-Kalenderdatei, die Google, Outlook, Apple und andere importieren.
 
-<p><img src="images/user-reserve-calendar-file.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-file.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -5122,7 +5122,7 @@ Sie möchten eine einzelne Funktion ein- oder ausschalten.
 
 Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space und möchten, dass die App dazu passt. Der Einrichtungsleitfaden fragt es im ersten Schritt; hier können Sie es später ändern.
 
-<p><img src="images/user-workspace-settings--business-kind.de.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--business-kind.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -5152,7 +5152,7 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 Sie möchten, dass der Space weiß, wo er seinen Sitz hat. **Workspace** zeigt die Liste seiner Abschnitte: Am Computer bleibt die Liste neben dem Abschnitt stehen, den Sie lesen; auf dem Telefon kommt zuerst die Liste, und ein Abschnitt öffnet sich an ihrer Stelle.
 
-<p><img src="images/user-workspace-settings--country.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--country.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -5175,7 +5175,7 @@ Sie möchten, dass der Space weiß, wo er seinen Sitz hat. **Workspace** zeigt d
 
 Sie möchten, dass Preise und Tage so gezählt werden, wie Ihr Space zählt.
 
-<p><img src="images/user-workspace-settings--currency-timezone.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--currency-timezone.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -5197,7 +5197,7 @@ Sie möchten, dass Preise und Tage so gezählt werden, wie Ihr Space zählt.
 
 Sie möchten, dass Einladungen und Dokumente die Sprache Ihrer Gemeinschaft sprechen.
 
-<p><img src="images/user-workspace-settings--language.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--language.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -5219,7 +5219,7 @@ Sie möchten, dass Einladungen und Dokumente die Sprache Ihrer Gemeinschaft spre
 
 Sie möchten, dass Ihre Rechnungen und Briefe auf dem Papier gedruckt werden, das Ihr Land verwendet.
 
-<p><img src="images/user-workspace-settings--paper.de.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--paper.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -5942,7 +5942,7 @@ Ein Unternehmen kann seine Datenschutzverzeichnisse führen: seine **Aufbewahrun
 
 Ihre Artikel, Angebote und Rechnungen werden in Einheiten gemessen, und manche Einheiten rechnen sich in andere um: 1 km sind 1000 m. Jeder Betrieb beginnt mit den üblichen Einheiten (Stück, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); eigene ergänzen Sie selbst, etwa eine Kabeltrommel zu 50 m.
 
-<p><img src="images/user-workspace-settings--units.de.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--units.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6113,7 +6113,7 @@ Sie führen zwei oder mehr Unternehmen und wollen auf einen Blick sehen, wo jede
 
 Sie möchten Ihre Postadresse auf dem Papier, das der Space verschickt.
 
-<p><img src="images/user-workspace-settings--address.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--address.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6134,7 +6134,7 @@ Sie möchten Ihre Postadresse auf dem Papier, das der Space verschickt.
 
 Sie möchten, dass Mitglieder die WhatsApp-Gruppe Ihrer Gemeinschaft finden.
 
-<p><img src="images/user-workspace-settings-community--whatsapp-group.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-community--whatsapp-group.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6156,7 +6156,7 @@ Sie möchten, dass Mitglieder die WhatsApp-Gruppe Ihrer Gemeinschaft finden.
 
 Sie möchten, dass Einladungen nach Ihnen klingen, in jeder Sprache, die Sie nutzen.
 
-<p><img src="images/user-workspace-settings-community--invitation-message.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-community--invitation-message.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6180,7 +6180,7 @@ Sie möchten, dass Einladungen nach Ihnen klingen, in jeder Sprache, die Sie nut
 
 Sie möchten, dass alle, die beitreten, mit demselben Abonnement und derselben Regel beginnen, wenn ihre Tage aufgebraucht sind.
 
-<p><img src="images/user-workspace-settings-members--defaults.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-members--defaults.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6227,7 +6227,7 @@ Ein Studio plant in Schritten von fünf Minuten, ein Büro bucht halbe Tage. Sag
 
 Sie möchten, dass die App Ihre Wörter verwendet: einen anderen Namen für einen Platz, für einen Status auf dem Plan, für einen Tab.
 
-<p><img src="images/user-workspace-settings-wording.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-wording.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6251,7 +6251,7 @@ Sie möchten, dass die App Ihre Wörter verwendet: einen anderen Namen für eine
 
 Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leitet daraus ihr helles und ihr dunkles Design ab.
 
-<p><img src="images/user-workspace-settings-colours--colours.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--colours.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6275,7 +6275,7 @@ Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leit
 
 Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, denen eine Person angehört.
 
-<p><img src="images/user-workspace-settings-colours--pattern.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--pattern.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6296,7 +6296,7 @@ Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, d
 
 Sie möchten ein kleines Zeichen, das für den Space steht: Buchstaben auf einer Farbe oder Ihr eigenes Logo.
 
-<p><img src="images/user-workspace-settings-colours--branding.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--branding.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6319,7 +6319,7 @@ Sie möchten ein kleines Zeichen, das für den Space steht: Buchstaben auf einer
 
 Sie haben den Plan über ein Foto gezeichnet und möchten, dass der Raum durch die Möbel scheint.
 
-<p><img src="images/user-workspace-settings-appearance--desk-transparency.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-appearance--desk-transparency.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6343,7 +6343,7 @@ Sie möchten, dass Menschen außerhalb Ihres Spaces ihn finden und sehen, was er
 
 Wählen Sie **Ausstattung** und **Barrierefreiheit** nur für Angaben, die Sie bestätigen können. Eine nicht angekreuzte Option veröffentlicht keine Information zu diesem Punkt; sie bedeutet nicht, dass der Betrieb unzugänglich ist. Die **Öffnungszeiten** folgen den konfigurierten Wochentagen, Arbeitszeiten und der Zeitzone eines Betriebs mit buchbaren Plätzen. Ändern Sie diese über **Verfügbarkeit bearbeiten**. Solange sie nicht konfiguriert sind, steht dort **Nicht veröffentlicht**. Ein Betrieb ohne buchbare Plätze kann seine üblichen Zeiten als Text in der eigenen Zeitzone angeben. Das sind regelmäßige Öffnungszeiten, keine Zusage aktueller Verfügbarkeit und kein Schließkalender. Das Speichern anderer Felder erhält diese Angaben; das Abwählen entfernt eine Angabe aus der veröffentlichten Liste.
 
-<p><img src="images/user-workspace-settings-public-page.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-public-page.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6606,7 +6606,7 @@ Sie möchten manche Dokumente für alle und manche nur für den Vorstand.
 
 Sie möchten eine Datei mit Etagenplan und Einstellungen, als Sicherung, zur Wiederverwendung oder zum Umzug in einen anderen Space.
 
-<p><img src="images/user-workspace-settings-tools--tools.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-tools--tools.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 

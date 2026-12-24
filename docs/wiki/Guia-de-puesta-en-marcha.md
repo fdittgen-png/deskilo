@@ -372,7 +372,7 @@ En este capítulo:
 
 Usted quiere que el espacio sepa dónde vive. Estas cuatro elecciones determinan más cosas de las que parece.
 
-<p><img src="images/setup-place-country.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-country.es.b800f8256.jpg" width="280"></p>
 
 *Qué determina cada elección*
 
@@ -1229,7 +1229,7 @@ Usted quiere una invitación que suene a su espacio, en el idioma de quien la re
 
 <p><img src="images/setup-people-invite.es.b8fa17aa9.jpg" width="280"></p>
 
-<p><img src="images/setup-people-invitation-message--message.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-people-invitation-message--message.es.b800f8256.jpg" width="280"></p>
 
 **Pasos**
 

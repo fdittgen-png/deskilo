@@ -1076,7 +1076,7 @@ Che cosa attende una conferma:
 
 Vuole tutto ciò che ha una data in un unico posto: le Sue prenotazioni, le lezioni, gli avvisi, i messaggi, i pagamenti in scadenza. Il Calendario mostra ogni cosa nel suo giorno e alla sua ora, e ogni voce apre la propria origine.
 
-![](assets/help/images/user-reserve-calendar.it.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -1100,7 +1100,7 @@ Vuole tutto ciò che ha una data in un unico posto: le Sue prenotazioni, le lezi
 
 Vuole vedere un giorno, una settimana o un mese a colpo d'occhio, oppure leggerli come elenco.
 
-![](assets/help/images/user-reserve-calendar-views.it.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-views.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -1147,7 +1147,7 @@ I Suoi piani sono cambiati. Prenda la prenotazione nel Calendario e la metta dov
 
 Le è stato chiesto di confermare qualcosa. Il numero su **Avvisi** nel Calendario dice quante decisioni La aspettano.
 
-![](assets/help/images/user-reserve-calendar-decisions.it.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-decisions.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -1168,7 +1168,7 @@ Le è stato chiesto di confermare qualcosa. Il numero su **Avvisi** nel Calendar
 
 Cerca solo prenotazioni, oppure una sola sala. **Filtri** mostra ciò che Le serve e lascia fuori il resto.
 
-![](assets/help/images/user-reserve-calendar-filters.it.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-filters.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -1190,7 +1190,7 @@ Cerca solo prenotazioni, oppure una sola sala. **Filtri** mostra ciò che Le ser
 
 Vuole una prenotazione, o tutto ciò che è sullo schermo, nel calendario del Suo telefono o del Suo computer. L'app scrive un file di calendario standard che Google, Outlook, Apple e altri importano.
 
-![](assets/help/images/user-reserve-calendar-file.it.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-file.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -4884,7 +4884,7 @@ Vuole attivare o disattivare una singola funzionalità.
 
 Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworking e vuole che l’app si adatti. La guida di configurazione lo chiede al primo passo; qui può cambiarlo più tardi.
 
-![](assets/help/images/user-workspace-settings--business-kind.it.jpg)
+![](assets/help/images/user-workspace-settings--business-kind.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -4913,7 +4913,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 Vuole che lo spazio sappia dove ha sede. **Spazio di lavoro** mostra l'elenco delle sue sezioni: su un computer l'elenco resta accanto alla sezione che sta leggendo; su un telefono viene prima l'elenco e una sezione si apre al suo posto.
 
-![](assets/help/images/user-workspace-settings--country.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--country.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -4935,7 +4935,7 @@ Vuole che lo spazio sappia dove ha sede. **Spazio di lavoro** mostra l'elenco de
 
 Vuole che i prezzi e i giorni siano contati come li conta il suo spazio.
 
-![](assets/help/images/user-workspace-settings--currency-timezone.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--currency-timezone.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -4956,7 +4956,7 @@ Vuole che i prezzi e i giorni siano contati come li conta il suo spazio.
 
 Vuole che gli inviti e i documenti parlino la lingua della sua comunità.
 
-![](assets/help/images/user-workspace-settings--language.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--language.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -4977,7 +4977,7 @@ Vuole che gli inviti e i documenti parlino la lingua della sua comunità.
 
 Vuole che le sue fatture e lettere siano stampate sulla carta che usa il suo paese.
 
-![](assets/help/images/user-workspace-settings--paper.it.jpg)
+![](assets/help/images/user-workspace-settings--paper.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -5665,7 +5665,7 @@ Un’attività può tenere i propri registri della privacy: le sue **Politiche d
 
 I suoi articoli, preventivi e fatture sono misurati in unità, e alcune unità si convertono in altre: 1 km sono 1000 m. Ogni attività parte con quelle usuali (pezzo, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); lei aggiunge le sue, per esempio una matassa di cavo da 50 m.
 
-![](assets/help/images/user-workspace-settings--units.it.jpg)
+![](assets/help/images/user-workspace-settings--units.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -5830,7 +5830,7 @@ Gestisce due o più attività e vuole vedere a colpo d'occhio a che punto è cia
 
 Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
-![](assets/help/images/user-workspace-settings--address.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--address.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -5850,7 +5850,7 @@ Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
 Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
 
-![](assets/help/images/user-workspace-settings-community--whatsapp-group.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-community--whatsapp-group.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -5871,7 +5871,7 @@ Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
 
 Vuole che gli inviti suonino come Lei, in ogni lingua che usa.
 
-![](assets/help/images/user-workspace-settings-community--invitation-message.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-community--invitation-message.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -5894,7 +5894,7 @@ Vuole che gli inviti suonino come Lei, in ogni lingua che usa.
 
 Vuole che chiunque si unisca inizi con lo stesso abbonamento e con la stessa regola per quando i suoi giorni finiscono.
 
-![](assets/help/images/user-workspace-settings-members--defaults.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-members--defaults.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -5939,7 +5939,7 @@ Uno studio pianifica a passi di cinque minuti, un ufficio prenota mezze giornate
 
 Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sulla piantina, per una scheda.
 
-![](assets/help/images/user-workspace-settings-wording.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-wording.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -5962,7 +5962,7 @@ Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sul
 
 Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chiaro e scuro.
 
-![](assets/help/images/user-workspace-settings-colours--colours.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--colours.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -5985,7 +5985,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 
 Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona appartiene.
 
-![](assets/help/images/user-workspace-settings-colours--pattern.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--pattern.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -6005,7 +6005,7 @@ Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona ap
 
 Vuole un piccolo segno che rappresenti lo spazio: lettere su un colore, oppure il suo logo.
 
-![](assets/help/images/user-workspace-settings-colours--branding.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--branding.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -6027,7 +6027,7 @@ Vuole un piccolo segno che rappresenti lo spazio: lettere su un colore, oppure i
 
 Ha disegnato la piantina sopra una fotografia e vuole che la stanza si veda attraverso i mobili.
 
-![](assets/help/images/user-workspace-settings-appearance--desk-transparency.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-appearance--desk-transparency.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -6050,7 +6050,7 @@ Vuole che chi è fuori dal suo spazio lo trovi e veda che cosa offre.
 
 Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi confermare. Una casella non selezionata non pubblica informazioni su quel punto; non significa che l’attività sia inaccessibile. Gli **Orari di apertura** seguono giorni, orari di lavoro e fuso configurati per un’attività con posti prenotabili. Usa **Modifica disponibilità** per cambiarli. Finché non sono configurati, la pagina indica **Non pubblicato**. Un’attività senza posti prenotabili può scrivere una nota sugli orari abituali nel proprio fuso. Sono orari regolari, non una promessa di disponibilità in tempo reale né un elenco di chiusure. Salvare un altro campo conserva queste informazioni; deselezionare una voce la rimuove dall’elenco pubblicato.
 
-![](assets/help/images/user-workspace-settings-public-page.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-public-page.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -6300,7 +6300,7 @@ Vuole alcuni documenti per tutti e alcuni solo per il consiglio.
 
 Vuole un file con la piantina e le impostazioni, da conservare come copia di sicurezza, da riutilizzare o da trasferire in un altro spazio.
 
-![](assets/help/images/user-workspace-settings-tools--tools.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-tools--tools.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -9729,7 +9729,7 @@ In questo capitolo:
 
 Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più cose di quanto sembri.
 
-![](assets/help/images/setup-place-country.it.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-country.it.b800f8256.jpg)
 
 *Che cosa determina ciascuna scelta*
 
@@ -10560,7 +10560,7 @@ Vuole un invito che suoni come il suo spazio, nella lingua di chi lo riceve. Ogn
 
 ![](assets/help/images/setup-people-invite.it.b8fa17aa9.jpg)
 
-![](assets/help/images/setup-people-invitation-message--message.it.b8fa17aa9.jpg)
+![](assets/help/images/setup-people-invitation-message--message.it.b800f8256.jpg)
 
 **Passaggi**
 

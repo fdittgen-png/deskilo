@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:schedule_board_core/schedule_board_core.dart';
 
@@ -81,7 +83,11 @@ class AgendaLine<T> extends StatelessWidget {
         child: Row(
           children: [
             SizedBox(
-              width: BoardLook.grown(context, 48),
+              // the same for every line, and never less than a word of "all day" needs: none is cut in two
+              width: math.max(
+                BoardLook.grown(context, 48),
+                BoardLook.widthOf(context, quiet, words.allDay.split(' ')),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: span == null

@@ -13,7 +13,7 @@
   "tipCalendarKinds": "Para ver solo algunas entradas, como las reservas: abra «Filtros». Cada elección queda como un chip sobre los días; su cruz la quita.",
   "tipCalendarMove": "Para mover una reserva: arrástrela a su nueva hora; en el teléfono, manténgala pulsada primero. Tire de su final para alargarla. «Deshacer» lo revierte.",
   "tipCalendarFile": "Para tener estas fechas en el calendario de su teléfono u ordenador: «Guardar como archivo de calendario».",
-  "tipCalendarAlerts": "Para atender las alertas y las decisiones que le esperan: abra «Avisos».",
+  "tipCalendarAlerts": "Para atender los avisos y las decisiones que le esperan: abra «Avisos».",
   "tipCalendarMoney": "Para ver el dinero detrás de un pago: toque su fila; sus finanzas se abren en ese pago.",
   "tipEventsDecide": "Para responder a una solicitud que le espera: toque «Aceptar» o «Rechazar»; está arriba del todo.",
   "tipEventsTopic": "Para ver un solo tema: toque su chip —mensajes, reservas, entradas, dinero o miembros.",
@@ -95,5 +95,5 @@
   "tipPrivacyConsent": "Para releer lo que aceptó: abra sus derechos y su consentimiento.",
   "tipMessagesWrite": "Para escribir a alguien o crear un grupo: abra su mensajería y toque el lápiz.",
   "tipMessagesUnread": "Para ver lo que aún no ha leído: toque «No leídos» en su mensajería.",
-  "tipMessagesAlerts": "Para atender alertas y decisiones que le esperan: abra «Avisos» en el calendario."
+  "tipMessagesAlerts": "Para atender avisos y decisiones que le esperan: abra «Avisos» en el calendario."
 }
