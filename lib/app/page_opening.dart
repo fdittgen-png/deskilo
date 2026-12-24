@@ -25,6 +25,8 @@ const _functions = <String, Set<WorkspaceFeature>>{
   Routes.moneySuppliers: {WorkspaceFeature.supplyExpenses},
   Routes.moneyPurchases: {WorkspaceFeature.purchases},
   Routes.moneyCustomers: {WorkspaceFeature.billingCustomers},
+  Routes.billing: {WorkspaceFeature.moneyTab},
+  Routes.documents: {WorkspaceFeature.documents},
   '/report-editor': {WorkspaceFeature.reportDesigner},
 };
 

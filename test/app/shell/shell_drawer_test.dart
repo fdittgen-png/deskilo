@@ -240,6 +240,47 @@ void main() {
     expect(find.text('Accounting & VAT'), findsNothing);
   });
 
+  for (final (who, rights, offered) in const [
+    ('who designs documents', {WorkspacePermission.designDocuments}, true),
+    ('who keeps the links of the document library', {WorkspacePermission.manageDocuments}, false),
+    ('who does both', {WorkspacePermission.designDocuments, WorkspacePermission.manageDocuments}, true),
+    ('who does neither', {WorkspacePermission.useMessages}, false),
+  ]) {
+    testWidgets('$who: the menu offers the report templates only with the '
+        'right to save them', (tester) async {
+      final workspace = FakeWorkspaceRepository.withWorkspace(
+        featureFlags: const {'customRoles': true, 'invoicePdfTemplate': true, 'reportDesigner': true},
+      )..myMember = const Member(
+          id: 'member-1',
+          workspaceId: 'ws-1',
+          userId: 'user-1',
+          isAdmin: false,
+          isOwner: false,
+          status: MemberStatus.active,
+        );
+      final roles = FakeWorkspaceRoles()
+        ..callerMemberId = 'member-1'
+        ..roles.add(WorkspaceRole(
+          id: 'role-d',
+          key: 'designs',
+          names: const {'en': 'Designs'},
+          permissions: rights,
+        ))
+        ..assignments['role-d'] = ['member-1'];
+      await _pump(tester, web: true, workspace: workspace, roles: roles);
+      await tester.tap(find.byTooltip('Open navigation menu'));
+      await tester.pumpAndSettle();
+      // A group without an entry draws nothing, its heading included.
+      expect(find.descendant(of: menuGroup('reporting'), matching: find.byType(Text)),
+          offered ? findsWidgets : findsNothing);
+      if (!offered) return;
+      await _reveal(tester, 'drawer-reports-templates');
+      await tester.tap(find.byKey(const ValueKey('drawer-reports-templates')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('reports-templates')), findsOneWidget);
+    });
+  }
+
   testWidgets('native keeps the bar and has no drawer', (tester) async {
     await _pump(tester, web: false);
     expect(find.byType(ShellBottomBar), findsOneWidget);

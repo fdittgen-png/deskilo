@@ -94,6 +94,20 @@ void main() {
     );
   });
 
+  test('the designer opens for who may save a design, not for who only keeps '
+      'the links of the document library', () {
+    const design = WorkspacePermission.designDocuments;
+    const links = WorkspacePermission.manageDocuments;
+    expect(mayOpen('/report-editor', {design}), isTrue);
+    expect(mayOpen('/report-editor', {design, links}), isTrue);
+    expect(mayOpen('/report-editor', {links}), isFalse);
+    expect(mayOpen('/report-editor', const {}), isFalse);
+    for (final path in ['/documents', '/library']) {
+      expect(mayOpen(path, {links}), isTrue, reason: path);
+      expect(mayOpen(path, {design}), isFalse, reason: path);
+    }
+  });
+
   test('a secretary opens the members screens and not the money ones', () {
     expect(mayOpen('/members', secretary), isTrue);
     expect(mayOpen('/invoicing/wizard', secretary), isFalse);
