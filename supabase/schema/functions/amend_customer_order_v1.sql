@@ -18,6 +18,9 @@ begin
   if v_o.status <> 'confirmed' then
     raise exception 'only a confirmed order is amended' using errcode = 'DKQ03';
   end if;
+  if v_o.closed_at is not null then
+    raise exception 'the rest of this order is closed' using errcode = 'DKQ16', detail = 'closed';
+  end if;
   if exists (select 1 from public.customer_order_revisions r where r.order_id = v_o.id and r.status = 'draft') then
     raise exception 'an amendment is already open' using errcode = 'DKQ03';
   end if;

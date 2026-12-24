@@ -45,27 +45,33 @@ class InkAt {
       'p$page (${xMm.toStringAsFixed(1)}, ${yMm.toStringAsFixed(1)}) mm';
 }
 
-/// Inflates every page content stream in [bytes], in page order.
+/// The drawing of every page in [bytes], inflated and in page order.
+///
+/// Only what a page names as its content is read. What merely looks like a drawing is none: the bytes of an embedded
+/// font hold the letters of an operator by chance in one file of six, and such a font would count as a page.
 @visibleForTesting
 List<String> pageStreams(Uint8List bytes) {
   final raw = String.fromCharCodes(bytes);
-  final out = <String>[];
-  for (final match in RegExp(r'stream\r?\n').allMatches(raw)) {
-    final end = raw.indexOf('endstream', match.end);
-    if (end < 0) continue;
-    try {
-      final text = String.fromCharCodes(
-          zlib.decode(bytes.sublist(match.end, end)));
-      // Content streams draw; font and metadata streams do not.
-      if (text.contains('Td') || text.contains(' cm')) out.add(text);
-    } on Object catch (e, st) {
-      // trace-exempt: a font program or an embedded file is not deflate
-      // — an expected miss while walking every stream, not a failure.
-      assert(st.toString().isNotEmpty, 'a caught error has a stack');
-      continue;
-    }
+  final starts = {
+    for (final m in RegExp(r'^(\d+) 0 obj\b', multiLine: true).allMatches(raw)) int.parse(m.group(1)!): m.end,
+  };
+  String headOf(int id) => raw.substring(starts[id]!).split(RegExp(r'\bstream\r?\n|\bendobj\b')).first;
+  String drawingOf(int id) {
+    final from = raw.indexOf(RegExp(r'\n'), raw.indexOf('stream', starts[id]!)) + 1;
+    final data = bytes.sublist(from, raw.indexOf('endstream', from));
+    return String.fromCharCodes(headOf(id).contains('/FlateDecode') ? zlib.decode(data) : data);
   }
-  return out;
+
+  final tree = starts.keys.map(headOf).firstWhere((head) => RegExp(r'/Type\s*/Pages\b').hasMatch(head));
+  return [
+    for (final page in _named(tree, 'Kids')) _named(headOf(page), 'Contents').map(drawingOf).join('\n'),
+  ];
+}
+
+/// The objects that [key] names in the dictionary [head], one or a list of them.
+Iterable<int> _named(String head, String key) {
+  final value = RegExp('/$key\\s*(\\[[^\\]]*\\]|\\d+ 0 R)').firstMatch(head)?.group(1) ?? '';
+  return RegExp(r'(\d+) 0 R').allMatches(value).map((m) => int.parse(m.group(1)!));
 }
 
 /// Every text run in the document, as sheet coordinates on [paper] (#3852).
