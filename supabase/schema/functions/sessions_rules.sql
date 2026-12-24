@@ -18,8 +18,8 @@ begin
   if v_service.offered_as = 'appointment' and new.capacity <> 1 then
     raise exception 'an appointment holds one person' using errcode = 'DKO01', detail = 'appointment_capacity';
   end if;
-  if new.room_id is null and coalesce(v_service.delivery, 'on_site') <> 'online' then
-    raise exception 'a session on site has its room' using errcode = 'DKO01', detail = 'room_required';
+  if new.room_id is null and v_service.offered_as = 'appointment' and coalesce(v_service.delivery, 'on_site') <> 'online' then
+    raise exception 'an appointment on site has its room' using errcode = 'DKO01', detail = 'room_required';
   end if;
   if not exists (select 1 from public.session_practitioner_services ps
                   where ps.practitioner_id = new.practitioner_id and ps.service_id = new.service_id) then
