@@ -74,6 +74,17 @@ class StandaloneLineForm {
 
   /// What the server named as missing from this line, and the way to its fields.
   final asking = LineAsking();
+
+  /// Whether the person opened or closed what the line has beyond its row; null while they did neither. It goes with the
+  /// line when the lines move.
+  final more = ValueNotifier<bool?>(null);
+
+  /// Where the line's own day stands on the page: the field keeps what is typed in it when it moves between the row and
+  /// the opened part.
+  final dayPlace = GlobalKey();
+
+  /// The quantity the unit price is for, as the line was opened with; one on a new line.
+  String get baseQuantity => (_from ?? _newLine).baseQuantity;
   String unit;
   bool gross;
   String? rateId;
@@ -235,6 +246,7 @@ class StandaloneLineForm {
     price.dispose();
     tags.dispose();
     lineNo.dispose();
+    more.dispose();
     asking.dispose();
   }
 

@@ -50,6 +50,7 @@ import '../standalone/document_composer.dart';
 import '../standalone/line_asks.dart';
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart';
+import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import '../standalone/standalone_line_form.dart' show StandaloneLineForm;
 import 'money_view_data.dart';
@@ -369,13 +370,26 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           onChanged: () => _edited(workspaceId),
           pricing: _pricesOf(workspaceId),
           lineFacts: (line) => _lineFacts(l10n, line),
-          // the day each line is wanted by, and whether a part of it may be delivered
-          lineFields: (i, line) => OrderLineFields(
+          // the day each line is wanted by, locked while the order's own day is set
+          lineDay: (
+            ofDocument: doc.endDate,
+            field: (i, line) => LineWantedField(
+              key: ValueKey('order-line-$i-wanted-by'),
+              line: line,
+              fieldKey: 'order-line-$i-wanted-by-field',
+              documentDay: doc.endDate,
+              lockedReason: l10n.orderLineDateSetByOrder,
+              locked: _form.busy,
+              onChanged: _form.changed,
+            ),
+          ),
+          // where the goods of a line go, and whether a part of them may be delivered
+          lineFields: (i, line) => line.itemId == null ? null : OrderLineFields(
             key: ValueKey('order-line-$i-fields'),
             index: i,
             line: line,
             workspaceId: workspaceId,
-            order: (subjectId: doc.subject, wantedOn: doc.endDate, header: _form.header),
+            order: (subjectId: doc.subject, header: _form.header),
             locked: _form.busy,
             onChanged: _form.changed,
           ),

@@ -7,13 +7,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/headed_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/line_numbering.dart';
 import '../../domain/standalone_invoice.dart';
 import 'document_composer.dart';
-import 'line_facts.dart';
 import 'standalone_line_form.dart';
 
 /// Why a typed number is refused, in words.
@@ -133,7 +132,7 @@ extension NumberedLines on CommercialDocumentDraft {
   }
 }
 
-/// The number of line [index], its move up and down controls and, trailing, the facts of the line.
+/// The number of line [index] and its move up and down controls, for the head of its card or the end of its row.
 class LineNumberBar extends StatelessWidget {
   const LineNumberBar({
     super.key,
@@ -142,7 +141,8 @@ class LineNumberBar extends StatelessWidget {
     required this.index,
     required this.enabled,
     required this.onChanged,
-    this.facts = const [],
+    required this.width,
+    this.onEnter,
   });
 
   final String keyPrefix;
@@ -151,8 +151,11 @@ class LineNumberBar extends StatelessWidget {
   final bool enabled;
   final VoidCallback onChanged;
 
-  /// What the screen knows of the line (where it comes from...), shown after the controls.
-  final List<LineFact> facts;
+  /// How wide the field of the number is.
+  final double width;
+
+  /// What Enter in the number does; null: it only ends the typing.
+  final VoidCallback? onEnter;
 
   @override
   Widget build(BuildContext context) {
@@ -163,13 +166,14 @@ class LineNumberBar extends StatelessWidget {
       if (draft.moveLine(index, delta)) onChanged();
     }
 
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.sm),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 160,
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      // level with the fields of the row under headings; beside a field with its own label, in the middle of it
+      crossAxisAlignment: HeadedField.of(context) ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+      children: [
+        Flexible(
+          child: SizedBox(
+            width: width,
             child: AppTextField(
               key: ValueKey('$keyPrefix-line-$index-no'),
               controller: draft.lines[index].lineNo,
@@ -182,34 +186,30 @@ class LineNumberBar extends StatelessWidget {
               counter: false,
               enabled: enabled,
               onChanged: (_) => onChanged(),
+              onSubmitted: switch (onEnter) {
+                final enter? => (_) => enter(),
+                null => null,
+              },
             ),
           ),
-          IconButton(
-            key: ValueKey('$keyPrefix-line-$index-up'),
-            tooltip: l.lineNumberMoveUp(number),
-            onPressed: enabled && index > 0 ? () => move(-1) : null,
-            icon: const Icon(Icons.arrow_upward),
-          ),
-          IconButton(
-            key: ValueKey('$keyPrefix-line-$index-down'),
-            tooltip: l.lineNumberMoveDown(number),
-            onPressed: enabled && index < draft.lines.length - 1
-                ? () => move(1)
-                : null,
-            icon: const Icon(Icons.arrow_downward),
-          ),
-          if (facts.isNotEmpty) ...[
-            const SizedBox(width: AppSpacing.sm),
-            // beside the controls, level with the number field's text
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.md),
-                child: LineFactsArea(key: ValueKey('$keyPrefix-line-$index-facts'), facts: facts),
-              ),
-            ),
-          ],
-        ],
-      ),
+        ),
+        IconButton(
+          key: ValueKey('$keyPrefix-line-$index-up'),
+          visualDensity: VisualDensity.compact,
+          tooltip: l.lineNumberMoveUp(number),
+          onPressed: enabled && index > 0 ? () => move(-1) : null,
+          icon: const Icon(Icons.arrow_upward),
+        ),
+        IconButton(
+          key: ValueKey('$keyPrefix-line-$index-down'),
+          visualDensity: VisualDensity.compact,
+          tooltip: l.lineNumberMoveDown(number),
+          onPressed: enabled && index < draft.lines.length - 1
+              ? () => move(1)
+              : null,
+          icon: const Icon(Icons.arrow_downward),
+        ),
+      ],
     );
   }
 }

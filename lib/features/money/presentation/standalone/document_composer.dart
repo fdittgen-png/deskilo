@@ -29,6 +29,7 @@ import 'document_customer_field.dart';
 import 'document_terms_field.dart';
 import 'line_facts.dart';
 import 'line_pricing.dart';
+import 'line_table.dart';
 import 'numbered_lines.dart';
 import 'rental_line_card.dart';
 import 'standalone_line_editor.dart';
@@ -58,6 +59,14 @@ class CommercialDocumentDraft {
   /// #4996 -- the lines the last insert or move renumbered to make room: each one's number before and after.
   List<({String from, String to})> renumbered = const [];
 
+  /// Whether the lines showed days of their own: once they did they go on, so that no field leaves a day half typed.
+  bool _daysShown = false;
+
+  /// Whether each line shows its own day beside [ofDocument], the day of the whole document: none is set there, and a
+  /// line has one.
+  bool showsDays(DateTime? ofDocument) =>
+      _daysShown = ofDocument == null && (_daysShown || lines.any((line) => line.requestedOn != null));
+
   /// How many rentals the last change of the customer took off the document (`rental_line_card.dart`).
   int rentalsTakenOff = 0;
 
@@ -84,6 +93,7 @@ class CommercialDocumentDraft {
     for (final l in lines) {
       l.dispose();
     }
+    _daysShown = false;
     lines
       ..clear()
       ..addAll([for (final line in from) StandaloneLineForm(from: line), if (from.isEmpty) StandaloneLineForm()]);
@@ -169,6 +179,7 @@ class DocumentComposer extends ConsumerWidget {
     this.customerOverride,
     this.lineFacts,
     this.lineFields,
+    this.lineDay,
     this.pricing,
     this.priceFacts,
     this.dateField,
@@ -199,12 +210,15 @@ class DocumentComposer extends ConsumerWidget {
   /// Shown in place of the customer picker, full width, for a customer entered on the document itself.
   final Widget? customerOverride;
 
-  /// The facts the screen knows of each line (an order line's quote...), shown in the line's facts area; null: none.
+  /// The facts the screen knows of each line (an order line's quote...), shown in the opened part of the line; null: none.
   final LineFactsOf<StandaloneLineForm>? lineFacts;
 
-  /// The fields a screen adds to line [index] (an order line's day wanted), shown under its number and facts; null:
-  /// none.
+  /// The fields a screen adds to line [index] (where its goods go), shown in the opened part of the line; null: none.
   final Widget? Function(int index, StandaloneLineForm line)? lineFields;
+
+  /// The day each line is wanted by: the day of the whole document, and the field of one line, which is a column of the
+  /// table while the lines have days of their own; null where the document has none.
+  final ({DateTime? ofDocument, Widget Function(int index, StandaloneLineForm line) field})? lineDay;
 
   /// The configured prices of the document's lines; null: none are asked for.
   final LinePricing? pricing;
@@ -283,6 +297,7 @@ class DocumentComposer extends ConsumerWidget {
     final makesServices = featureOn(keys, 'services', byDefault: true) && MoneyViewData.mayManageServices(ref);
     final namesPieces = pieces && featureOn(keys, 'stockTags', byDefault: false);
     final units = ref.watch(lineUnitOfferProvider((workspaceId: workspaceId, itemId: null, supplierId: null, use: LineUnitUse.sell, builtIn: const <LineUnit>[]))).units;
+    final dated = lineDay != null && draft.showsDays(lineDay?.ofDocument);
     final typed = onReferenceChanged ?? () {};
     // #4712 -- the payment-term profiles the document may name
     final terms = documentTermsOffer(ref, workspaceId);
@@ -330,8 +345,17 @@ class DocumentComposer extends ConsumerWidget {
               else
                 FieldPair(first: customer, second: payment),
               const FormGap(),
-              _dates(),
-              if (dateField case final field?) ...[const FormGap(), field],
+              if (dateField case final field?)
+                // three dates on one line where each is as wide as in a pair
+                FieldPair(
+                  labels: (words.endLabel, words.endLabel),
+                  minRoom: FieldPairMetrics.pairMinWidth * 1.5 + AppSpacing.lg,
+                  firstFlex: 2,
+                  first: _dates(),
+                  second: field,
+                )
+              else
+                _dates(),
               const FormGap(),
               if (words.orderLabel case final orderLabel?)
                 FieldPair(
@@ -358,8 +382,8 @@ class DocumentComposer extends ConsumerWidget {
         const FormGap.small(),
         if (draft.rentalsTakenOff > 0) RentalsTakenOffNote(count: draft.rentalsTakenOff),
         ?linesLead,
-        for (final (i, line) in draft.lines.indexed) ...[
-          _lineHead(i, line),
+        _tableHead(dated: dated, taxed: noVat == null && rates.isNotEmpty, noVat: noVat),
+        for (final (i, line) in draft.lines.indexed)
           if (line.rental case final rental?)
             RentalLineCard(
               key: ValueKey('$p-line-rental-$i'),
@@ -383,7 +407,15 @@ class DocumentComposer extends ConsumerWidget {
             units: units,
             workspaceId: workspaceId,
             pricing: pricing,
-            priceFacts: priceFacts?.call(line) ?? const [],
+            priceFacts: [...?lineFacts?.call(line), ...?priceFacts?.call(line)],
+            factsKey: '$p-line-$i-facts',
+            number: draft.numberStep == null ? null : (width, onEnter) => _number(i, width, onEnter),
+            day: switch (lineDay) {
+              final day? => KeyedSubtree(key: line.dayPlace, child: day.field(i, line)),
+              null => null,
+            },
+            dated: dated,
+            more: lineFields?.call(i, line),
             noVat: noVat,
             enabled: !locked,
             onChanged: onChanged,
@@ -394,7 +426,6 @@ class DocumentComposer extends ConsumerWidget {
                   }
                 : null,
           )),
-        ],
         const FormGap.small(),
         OutlinedButton.icon(
           key: ValueKey('$p-add-line'),
@@ -412,35 +443,33 @@ class DocumentComposer extends ConsumerWidget {
     );
   }
 
-  /// What stands above line [i]'s editor: its head ([_lineTop]) and, under it, the fields the screen adds to the line.
-  Widget _lineHead(int i, StandaloneLineForm line) {
-    final top = _lineTop(i, line);
-    final fields = lineFields?.call(i, line);
-    if (fields == null) return top;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [top, const FormGap.small(), fields, const FormGap.small()],
-    );
-  }
-
-  /// Line [i]'s number, its move controls and its facts for a quotation or an order (#4996), else its facts alone,
-  /// else nothing.
-  Widget _lineTop(int i, StandaloneLineForm line) {
-    final p = words.keyPrefix;
-    final facts = lineFacts?.call(line) ?? const <LineFact>[];
-    if (draft.numberStep != null) {
-      return LineNumberBar(
-        key: ValueKey('$p-line-number-$i'),
-        keyPrefix: p,
-        draft: draft,
-        index: i,
-        enabled: !locked,
-        onChanged: onChanged,
-        facts: facts,
+  /// The headings above the lines where they are rows of a table, under the reason why the business charges no VAT;
+  /// nothing where they are cards, which name their own fields.
+  Widget _tableHead({required bool dated, required bool taxed, required String? noVat}) => LayoutBuilder(
+    builder: (context, box) {
+      final table = LineTable.of(context, box.maxWidth, numbered: draft.numberStep != null, dated: dated);
+      if (!table.rows || draft.lines.every((line) => line.rental != null)) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: AppSpacing.sm, children: [
+          if (noVat != null) Text(context.l10n.standaloneNoVatCharged(noVat), key: ValueKey('${words.keyPrefix}-lines-no-vat')),
+          LineTableHead(key: ValueKey('${words.keyPrefix}-lines-head'), table: table, taxed: taxed),
+        ]),
       );
-    }
-    return LineFactsArea(key: ValueKey('$p-line-$i-facts'), facts: facts);
-  }
+    },
+  );
+
+  /// The number of line [i] and its arrows, in a field [width] wide, for a quotation or an order.
+  Widget _number(int i, double width, VoidCallback? onEnter) => LineNumberBar(
+    key: ValueKey('${words.keyPrefix}-line-number-$i'),
+    keyPrefix: words.keyPrefix,
+    draft: draft,
+    index: i,
+    enabled: !locked,
+    onChanged: onChanged,
+    width: width,
+    onEnter: onEnter,
+  );
 
   /// The document's two dates, side by side.
   Widget _dates() => FieldPair(
