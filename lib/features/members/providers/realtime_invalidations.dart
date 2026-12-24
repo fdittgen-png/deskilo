@@ -7,6 +7,7 @@ import 'client_record_disposal_providers.dart';
 import 'client_record_hold_providers.dart';
 import 'client_record_providers.dart';
 import 'directory_providers.dart';
+import 'employment_providers.dart';
 
 final membersInvalidations = [
   InvalidationContribution(
@@ -22,5 +23,9 @@ final membersInvalidations = [
   InvalidationContribution(
     const ['client_record_holds'],
     [clientRecordDisposalPreviewProvider, clientRecordHoldsProvider],
+  ),
+  InvalidationContribution(
+    const ['employment_terms', 'employee_bank_revisions'],
+    [employmentOfProvider, employeesProvider],
   ),
 ];

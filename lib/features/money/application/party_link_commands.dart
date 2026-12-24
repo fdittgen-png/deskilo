@@ -6,6 +6,7 @@
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../domain/business_link.dart';
 import '../domain/party_link.dart';
 
 class PartyLinkCommands {
@@ -36,8 +37,13 @@ class PartyLinkCommands {
   }
 
   /// An admin of the business asked confirms or refuses.
-  Future<CommandOutcome<void>> decide(String linkId, {required bool accept}) =>
-      runCommand(() => _repository.decide(linkId, accept: accept), what: 'party link not answered');
+  /// [mirror] is the opposite direction, confirmed with the same decision.
+  Future<CommandOutcome<MirrorOutcome>> decide(
+    String linkId, {
+    required bool accept,
+    MirrorChoice mirror = const MirrorChoice.none(),
+  }) =>
+      runCommand(() => _repository.decide(linkId, accept: accept, mirror: mirror), what: 'party link not answered');
 
   /// Either side ends a link.
   Future<CommandOutcome<void>> revoke(String linkId) =>

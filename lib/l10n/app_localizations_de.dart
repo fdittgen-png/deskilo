@@ -16517,6 +16517,306 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Bild ist zu schwer für ein Zeichen, das mit 28 Pixeln angezeigt wird.';
 
   @override
+  String get employeesAdd => 'Person hinzufügen';
+
+  @override
+  String get employeesColDue => 'Fälligkeitstag';
+
+  @override
+  String get employeesColSince => 'Seit';
+
+  @override
+  String get employeesGiven => 'Angegeben';
+
+  @override
+  String get employeesMissing => 'Fehlt';
+
+  @override
+  String get employeesNone => 'Noch niemand hat Anstellungsbedingungen.';
+
+  @override
+  String employeesTotal(String amount) {
+    return 'Zusammen $amount im Monat';
+  }
+
+  @override
+  String employeesWithoutAmount(String names) {
+    return 'Nicht in der Summe, Betrag nicht angegeben: $names';
+  }
+
+  @override
+  String employmentAbsenceAskFor(String name) {
+    return 'Abwesenheit für $name beantragen';
+  }
+
+  @override
+  String employmentAbsenceBackDone(String name) {
+    return 'Die Abwesenheit von $name ist zu Ende.';
+  }
+
+  @override
+  String employmentAbsenceBackFor(String name) {
+    return '$name ist zurück';
+  }
+
+  @override
+  String get employmentAbsenceBackLead => 'Die Abwesenheit endet jetzt.';
+
+  @override
+  String employmentAbsenceExtendFor(String name) {
+    return '$name bleibt länger weg';
+  }
+
+  @override
+  String get employmentAbsenceExtendOpenLead =>
+      'Die Abwesenheit hat noch kein Ende. Geben Sie an, wann wieder nachgesehen wird.';
+
+  @override
+  String get employmentAbsenceNone => 'Keine Abwesenheit besteht oder wartet.';
+
+  @override
+  String employmentAbsenceReportFor(String name) {
+    return '$name jetzt abwesend melden';
+  }
+
+  @override
+  String employmentAbsenceReported(String name) {
+    return '$name ist abwesend gemeldet.';
+  }
+
+  @override
+  String employmentAbsenceSeen(String name) {
+    return '$name sieht das unter Ich. Den Grund lesen $name und wer entscheidet.';
+  }
+
+  @override
+  String employmentAbsenceWithdrawFor(String name) {
+    return 'Abwesenheit von $name zurückziehen';
+  }
+
+  @override
+  String get employmentAbsenceWithdrawLead =>
+      'Diese Tage zählen nicht mehr als Abwesenheit.';
+
+  @override
+  String get employmentAccountEdit => 'Bankkonto angeben';
+
+  @override
+  String get employmentAccountGiven => 'Bankkonto angegeben';
+
+  @override
+  String get employmentAccountMissing => 'Bankkonto fehlt';
+
+  @override
+  String get employmentAccountSaved => 'Das Bankkonto ist gespeichert';
+
+  @override
+  String get employmentAccountUnchecked =>
+      'Dieses Konto hat die Prüfung nicht bestanden. Vergleichen Sie es mit der Angabe der Person.';
+
+  @override
+  String get employmentAdd => 'Anstellungsbedingungen hinzufügen';
+
+  @override
+  String get employmentAmount => 'Monatlicher Betrag';
+
+  @override
+  String get employmentAmountHelper =>
+      'Wie ihn das Lohnbüro angibt. Leer lassen, wenn er nicht bekannt ist.';
+
+  @override
+  String get employmentAmountMissing => 'Betrag nicht angegeben';
+
+  @override
+  String get employmentBasis => 'Lohngrundlage';
+
+  @override
+  String get employmentBasisHelper => 'In den Worten des Lohnbüros';
+
+  @override
+  String employmentBasisIs(String basis) {
+    return 'Grundlage: $basis';
+  }
+
+  @override
+  String get employmentBic => 'BIC';
+
+  @override
+  String get employmentChanged =>
+      'Jemand hat das inzwischen geändert. Es wurde neu gelesen, Ihre Eingaben bleiben: vergleichen Sie sie und speichern Sie noch einmal.';
+
+  @override
+  String get employmentCorrect => 'Diese Bedingungen berichtigen';
+
+  @override
+  String get employmentCurrency => 'Währung';
+
+  @override
+  String get employmentDayMissing => 'Bitte den Tag angeben';
+
+  @override
+  String get employmentDueDay => 'Fälligkeitstag im Monat';
+
+  @override
+  String get employmentDueDayWrong => 'Ein Tag von 1 bis 31';
+
+  @override
+  String employmentDueOn(int day) {
+    return 'Fällig am $day. des Monats';
+  }
+
+  @override
+  String get employmentEnd => 'Beschäftigung beenden';
+
+  @override
+  String get employmentEndLead =>
+      'Der Verlauf bleibt. Nach diesem Tag ist die Person nicht mehr beschäftigt.';
+
+  @override
+  String employmentEndTakesBack(String terms) {
+    return 'Das wird zurückgenommen: $terms';
+  }
+
+  @override
+  String employmentEndsOpen(String day) {
+    return 'Die laufenden Bedingungen enden am $day.';
+  }
+
+  @override
+  String get employmentHistory => 'Verlauf';
+
+  @override
+  String employmentHistoryBy(String when, String name) {
+    return 'Geschrieben am $when von $name';
+  }
+
+  @override
+  String employmentHistoryCarried(String when) {
+    return 'Am $when vom Schalter für die Beschäftigung übernommen';
+  }
+
+  @override
+  String get employmentHolder => 'Kontoinhaber';
+
+  @override
+  String get employmentIbanMissing => 'Bitte die IBAN angeben';
+
+  @override
+  String get employmentLastDayHelper =>
+      'Leer lassen, solange ihn niemand kennt.';
+
+  @override
+  String get employmentLost =>
+      'Es kam keine Antwort. Speichern Sie noch einmal: es wird nicht doppelt geschrieben.';
+
+  @override
+  String employmentMonthly(String amount) {
+    return '$amount im Monat';
+  }
+
+  @override
+  String get employmentNext => 'Nächste Änderung';
+
+  @override
+  String employmentNextEnd(String day) {
+    return 'Die Beschäftigung endet am $day';
+  }
+
+  @override
+  String employmentNextFrom(String day, String terms) {
+    return 'Ab $day: $terms';
+  }
+
+  @override
+  String get employmentNextNone => 'Keine Änderung geplant';
+
+  @override
+  String get employmentNoAccount => 'Es gibt kein Konto mehr';
+
+  @override
+  String get employmentNotToday => 'Heute nicht beschäftigt';
+
+  @override
+  String get employmentNumber => 'Personalnummer';
+
+  @override
+  String employmentNumberIs(String number) {
+    return 'Personalnummer: $number';
+  }
+
+  @override
+  String employmentPeriod(String from, String day) {
+    return '$from, bis $day';
+  }
+
+  @override
+  String get employmentRefusedAccount =>
+      'Der Inhaber, die IBAN oder der BIC ist zu lang.';
+
+  @override
+  String get employmentRefusedAmount =>
+      'Der Betrag passt nicht. Er ist null oder mehr, in einer Währung.';
+
+  @override
+  String get employmentRefusedClosed => 'Diese Seite ist für Sie geschlossen.';
+
+  @override
+  String get employmentRefusedDates =>
+      'Die Tage passen nicht: Bedingungen haben einen ersten Tag und enden danach.';
+
+  @override
+  String get employmentRefusedDetails =>
+      'Die Lohngrundlage, die Personalnummer oder der Fälligkeitstag passt nicht.';
+
+  @override
+  String get employmentRefusedEnd =>
+      'Keine Bedingungen dieser Person dauern über diesen Tag hinaus.';
+
+  @override
+  String get employmentRefusedErased =>
+      'Diese Person hat ihre Mitgliedschaft gelöscht. Für sie wird kein Konto geführt.';
+
+  @override
+  String get employmentRefusedOverlap =>
+      'Diese Tage überschneiden sich mit anderen Bedingungen derselben Person.';
+
+  @override
+  String get employmentRefusedRequest =>
+      'Das wurde bereits mit anderen Eingaben gesendet. Schließen Sie das Formular, sehen Sie sich den aktuellen Stand an und beginnen Sie neu.';
+
+  @override
+  String get employmentRefusedSwitch =>
+      'Diese Beschäftigung hat Tage oder einen Betrag. Ändern Sie sie auf der Seite der Beschäftigung.';
+
+  @override
+  String get employmentRefusedTerm => 'Diese Bedingungen gibt es nicht mehr.';
+
+  @override
+  String get employmentRefusedUnknown => 'Das wurde nicht gespeichert.';
+
+  @override
+  String get employmentSaved => 'Die Beschäftigung ist gespeichert';
+
+  @override
+  String employmentSince(String day) {
+    return 'Seit $day';
+  }
+
+  @override
+  String get employmentSinceUnknown => 'Beginn nicht bekannt';
+
+  @override
+  String employmentTakenBack(String terms) {
+    return 'Zurückgenommen: $terms';
+  }
+
+  @override
+  String get employmentTitle => 'Beschäftigung';
+
+  @override
+  String get employmentToday => 'Heute';
+
+  @override
   String get engagementBilledOn => 'Abgerechnet auf';
 
   @override
@@ -16901,6 +17201,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get erasureStoreDeviceCaches =>
       'Kopien auf Ihren Geräten — beim Abmelden auf jedem gelöscht';
+
+  @override
+  String get erasureStoreEmployeeBankAccount =>
+      'Das Bankkonto für Ihren Lohn, mit jedem früheren';
+
+  @override
+  String get erasureStoreEmploymentTerms =>
+      'Ihre Anstellungsbedingungen, die der Betrieb behält';
 
   @override
   String get erasureStoreHeldAnswers =>
@@ -19250,6 +19558,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureEinvoiceCustomerDeliveryTitle =>
       'E-Rechnungszustellung an Kunden';
+
+  @override
+  String get featureEmployeesDesc =>
+      'Hält fest, seit wann jemand angestellt ist, zu welchen monatlichen Bedingungen und mit welchem Bankkonto, mit jeder Änderung. Wer den Lohn sieht, ist ein eigenes Recht. Von hier aus wird nichts gezahlt.';
+
+  @override
+  String get featureEmployeesTitle => 'Beschäftigte';
 
   @override
   String get featureEnvironmentPairs => 'Umgebungspaare';
@@ -37576,6 +37891,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die kaufmännische Vereinbarung eines Mitglieds vorschlagen oder ändern.';
 
   @override
+  String get permAllowsManagePay =>
+      'Die Anstellungsbedingungen aller Beschäftigten festhalten, berichtigen und beenden sowie ihre Bankkonten sehen und ändern.';
+
+  @override
   String get permAllowsManagePrivacy =>
       'Über Datenschutzanfragen der Mitglieder entscheiden und bei einem Vorfall benachrichtigt werden.';
 
@@ -37666,6 +37985,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die kaufmännische Vereinbarung eines Mitglieds lesen.';
 
   @override
+  String get permAllowsViewPay =>
+      'Die Anstellungsbedingungen aller Beschäftigten mit den Beträgen sehen und ob ein Bankkonto angegeben ist. Das Konto selbst wird nicht gezeigt.';
+
+  @override
   String get permAllowsViewPersonalData =>
       'E-Mails, verwaltete Identitäten und Postdaten der Mitglieder lesen.';
 
@@ -37751,6 +38074,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get permManageNegotiations => 'Geschäftsvereinbarungen verwalten';
+
+  @override
+  String get permManagePay => 'Lohn verwalten';
 
   @override
   String get permManagePrivacy =>
@@ -37848,6 +38174,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get permViewNegotiations => 'Geschäftsvereinbarungen einsehen';
+
+  @override
+  String get permViewPay => 'Lohn einsehen';
 
   @override
   String get permViewPersonalData => 'Persönliche Daten der Mitglieder lesen';
@@ -43492,6 +43821,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionDepositUnsupported =>
       'Dieser Termin verlangt eine Anzahlung, und hier kann keine Anzahlung in Rechnung gestellt werden. Buchen Sie eine Leistung ohne Anzahlung oder wenden Sie sich an das Unternehmen.';
+
+  @override
+  String get refusalSessionEmployeeWithoutTerms =>
+      'Für diese Person gelten am ersten Tag des Einsatzes keine Anstellungsbedingungen';
 
   @override
   String get refusalSessionEngagementDates =>
@@ -53337,6 +53670,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupDraftSaving => 'Entwurf wird gespeichert…';
 
   @override
+  String get setupEmployeesNoRight =>
+      'Sie haben noch keines der beiden Rechte. Die Seite der Beschäftigten öffnet sich, sobald Ihre Rolle eines davon hat.';
+
+  @override
+  String get setupEmployeesOpen => 'Beschäftigte öffnen';
+
+  @override
+  String get setupEmployeesRoles => 'Rollen öffnen';
+
+  @override
   String setupGoalBecause(String milestone) {
     return 'Weil Ihr Ziel lautet: $milestone.';
   }
@@ -54809,6 +55152,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Rechnungen über die E-Rechnungsplattform senden.';
 
   @override
+  String get setupStepHintEmployees =>
+      'Inhaber und Mitinhaber sehen und verwalten Löhne. Entscheiden Sie auf der Rollenseite, wer sie sonst einsehen oder verwalten darf. Geben Sie danach für jede Person an, seit wann sie beschäftigt ist, zu welchen Bedingungen und auf welches Bankkonto.';
+
+  @override
   String get setupStepHintFirstBooking =>
       'Einen Platz buchen, wie es ein Mitglied tun würde.';
 
@@ -54976,6 +55323,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupStepTitleEinvoicing => 'E-Rechnung';
+
+  @override
+  String get setupStepTitleEmployees => 'Beschäftigte und Lohnrechte';
 
   @override
   String get setupStepTitleFirstBooking => 'Eine erste Buchung';

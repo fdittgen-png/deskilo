@@ -6,22 +6,9 @@
 // nothing.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/failure/app_failure.dart';
+import 'business_link.dart';
 
-/// Where a link stands.
-enum BillingPartyLinkState {
-  requested,
-  confirmed,
-  refused,
-  revoked;
-
-  /// The wire word; an unknown word reads as [requested], which grants nothing.
-  static BillingPartyLinkState fromWire(Object? word) => switch (word) {
-    'confirmed' => confirmed,
-    'refused' => refused,
-    'revoked' => revoked,
-    _ => requested,
-  };
-}
+export 'business_link.dart';
 
 /// One of the seller's links, as the seller reads it.
 class BillingPartyLink {
@@ -82,7 +69,11 @@ class AskedBillingPartyLink {
     required this.requestedAt,
     this.decidedAt,
     this.revokedAt,
+    this.match,
   });
+
+  /// The own record that carries the asking business's tax number, for whoever manages those records.
+  final LinkMatch? match;
 
 
   final String id;
@@ -215,7 +206,12 @@ abstract class BillingPartyLinkRepository {
   Future<void> revokeCode(String codeId);
 
   /// An admin of the business asked confirms ([accept]) or refuses.
-  Future<void> decide(String linkId, {required bool accept});
+  /// [mirror] is the opposite direction, confirmed with the same decision.
+  Future<MirrorOutcome> decide(
+    String linkId, {
+    required bool accept,
+    MirrorChoice mirror = const MirrorChoice.none(),
+  });
 
   /// Either side ends a link.
   Future<void> revoke(String linkId);

@@ -5685,6 +5685,33 @@ Hat jemand die Akte inzwischen geändert, sagt die Seite das und zeigt sie neu. 
 - Was nicht erfasst ist: Kopien außerhalb von DesKilo, etwa exportierte Dateien und Ausdrucke, und Sicherungen, bis sie ablaufen.
 - Der Betrieb legt seine Fristen fest und steht für sie ein. DesKilo schlägt keine vor.
 
+<!-- anchor: user.members.employment -->
+### Beschäftigung und Beschäftigte
+
+**Zielgruppe:** Inhaber · Administrator:in
+Ist die Funktion „Beschäftigte“ eingeschaltet, steht im Datensatz eines Mitglieds der Abschnitt **Beschäftigung** an der Stelle des Schalters. Er zeigt die Bedingungen von heute, die **nächste Änderung**, den **Verlauf** und ob ein **Bankkonto** angegeben ist. Von hier wird nichts gezahlt oder gebucht, und die App rechnet kein Brutto, kein Netto und keine Steuer: Der Betrag ist der, den das Lohnbüro angibt.
+
+**Wer was liest**
+
+- Du liest deine eigenen Bedingungen und dein eigenes Bankkonto.
+- „Lohn einsehen“ liest die Bedingungen aller und ob ein Konto angegeben ist.
+- „Lohn verwalten“ liest die Bedingungen und die Konten und ändert sie.
+- Ein Inhaber, dessen Rolle keines der beiden Rechte hat, liest nur, ob ein Konto angegeben ist.
+- Sonst hat niemand den Abschnitt.
+
+**Eine Beschäftigung ändern** (mit „Lohn verwalten“)
+
+- **Anstellungsbedingungen hinzufügen** ab einem Tag. Noch offene Bedingungen enden am Tag davor; das Formular sagt es, bevor du speicherst.
+- **Diese Bedingungen berichtigen**, wenn etwas falsch angegeben wurde.
+- **Beschäftigung beenden** mit ihrem letzten Tag. Bedingungen, die später beginnen würden, werden zurückgenommen; das Formular nennt sie.
+- **Bankkonto angeben** oder sagen, dass es keines mehr gibt. Ein Konto, das die Prüfung nicht besteht, bleibt und ist gekennzeichnet.
+
+Der Verlauf behält jede Fassung. Ein Betrag, den niemand angegeben hat, heißt „Betrag nicht angegeben“ und zählt nie als null. Hat jemand anderes die Beschäftigung geändert, während du geschrieben hast, sagt es das Formular, liest neu und behält deine Eingaben.
+
+**Die Seite Beschäftigte** steht im Menü für alle, die eines der beiden Rechte haben. Sie führt für jede Person auf: seit wann, Betrag, Grundlage, Fälligkeitstag, Konto und nächste Änderung, mit einer Summe je Währung. Wer keinen Betrag hat, wird neben der Summe genannt.
+
+**Abwesenheiten** stehen im selben Datensatz für alle, die Mitglieder verwalten dürfen, solange die Abwesenheiten eingeschaltet sind: eine Abwesenheit für diese Person beantragen, sie jetzt abwesend melden und das beenden, wenn sie zurück ist. Die Person sieht es unter Ich. Der Grund steht nicht im Datensatz.
+
 <!-- anchor: user.sessions.roster -->
 ### Teilnehmerliste
 

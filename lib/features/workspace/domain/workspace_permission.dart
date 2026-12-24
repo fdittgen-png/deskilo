@@ -205,7 +205,15 @@ enum WorkspacePermission {
 
   /// The list of who read a client's record: who, when, on what ground and which revisions. It opens that list and
   /// nothing else, no record and no note. Never an admin default, and not held by whoever administers the records.
-  auditClientRecords;
+  auditClientRecords,
+
+  /// Reads the terms of everybody employed, with the amounts, and whether a bank account is given, never the account.
+  /// Not an admin default: the owner's side holds it.
+  viewPay,
+
+  /// States, corrects and ends the terms of everybody employed, and reads and states their bank accounts. Not an admin
+  /// default: the owner's side holds it.
+  managePay;
 
   /// The wire name — identical to the Dart name, pinned by test.
   String get wireName => name;

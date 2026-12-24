@@ -84,6 +84,8 @@ const Set<String> workspacePermissionKeys = {
   'bookOwnAppointments',
   'reserveRooms',
   'auditClientRecords',
+  'viewPay',
+  'managePay',
 };
 
 /// The surfaces, for the app's list of all.

@@ -21791,6 +21791,446 @@
   "@emblemTooHeavy": {
     "description": "#1289 emblem: still too heavy after re-encoding"
   },
+  "employeesAdd": "Add a person",
+  "@employeesAdd": {
+    "description": "opens the employment of somebody who has none yet"
+  },
+  "employeesColDue": "Due day",
+  "@employeesColDue": {
+    "description": "heading of the column of the employees' table that names the day of the month the pay is due"
+  },
+  "employeesColSince": "Since",
+  "@employeesColSince": {
+    "description": "heading of the column of the employees' table that names the first day of the terms in force"
+  },
+  "employeesGiven": "Given",
+  "@employeesGiven": {
+    "description": "the account is given, in the table"
+  },
+  "employeesMissing": "Missing",
+  "@employeesMissing": {
+    "description": "the account is missing, in the table"
+  },
+  "employeesNone": "Nobody has terms of employment yet.",
+  "@employeesNone": {
+    "description": "the empty table"
+  },
+  "employeesTotal": "{amount} a month in all",
+  "@employeesTotal": {
+    "description": "the monthly amounts of everybody employed today in one currency, added; {amount} arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "employeesWithoutAmount": "Not in the total, amount not given: {names}",
+  "@employeesWithoutAmount": {
+    "description": "who has no amount",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentAbsenceAskFor": "Ask for time away for {name}",
+  "@employmentAbsenceAskFor": {
+    "description": "title of the sheet for somebody else",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentAbsenceBackDone": "The absence of {name} is over.",
+  "@employmentAbsenceBackDone": {
+    "description": "said after somebody else's absence was ended",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentAbsenceBackFor": "{name} is back",
+  "@employmentAbsenceBackFor": {
+    "description": "title of the sheet that ends the absence of somebody else",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentAbsenceBackLead": "The absence ends now.",
+  "@employmentAbsenceBackLead": {
+    "description": "lead of the sheet that ends the absence of somebody else"
+  },
+  "employmentAbsenceExtendFor": "{name} stays away longer",
+  "@employmentAbsenceExtendFor": {
+    "description": "the sheet that makes somebody else's absence longer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentAbsenceExtendOpenLead": "The absence has no end yet. Say when to look at it again.",
+  "@employmentAbsenceExtendOpenLead": {
+    "description": "the lead of the sheet that moves the next look at somebody else's absence"
+  },
+  "employmentAbsenceNone": "No absence stands or waits.",
+  "@employmentAbsenceNone": {
+    "description": "the person has no open absence"
+  },
+  "employmentAbsenceReportFor": "Report {name} away now",
+  "@employmentAbsenceReportFor": {
+    "description": "title of the sheet for somebody else",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentAbsenceReported": "{name} is reported away.",
+  "@employmentAbsenceReported": {
+    "description": "said after somebody else was reported away",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentAbsenceSeen": "{name} sees this in Me. The reason is read by {name} and by whoever decides.",
+  "@employmentAbsenceSeen": {
+    "description": "lead of the sheets for somebody else",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentAbsenceWithdrawFor": "Withdraw the absence of {name}",
+  "@employmentAbsenceWithdrawFor": {
+    "description": "the sheet that withdraws somebody else's absence",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentAbsenceWithdrawLead": "These days no longer count as an absence.",
+  "@employmentAbsenceWithdrawLead": {
+    "description": "the lead of the sheet that withdraws somebody else's absence"
+  },
+  "employmentAccountEdit": "State the bank account",
+  "@employmentAccountEdit": {
+    "description": "button and title: state the account"
+  },
+  "employmentAccountGiven": "Bank account given",
+  "@employmentAccountGiven": {
+    "description": "an account is given"
+  },
+  "employmentAccountMissing": "Bank account missing",
+  "@employmentAccountMissing": {
+    "description": "no account is given"
+  },
+  "employmentAccountSaved": "The bank account is saved",
+  "@employmentAccountSaved": {
+    "description": "after a change of the account"
+  },
+  "employmentAccountUnchecked": "This account did not pass the check. Compare it with the person's own statement.",
+  "@employmentAccountUnchecked": {
+    "description": "the IBAN check failed"
+  },
+  "employmentAdd": "Add terms",
+  "@employmentAdd": {
+    "description": "button and title: add terms from a day"
+  },
+  "employmentAmount": "Monthly amount",
+  "@employmentAmount": {
+    "description": "form field and column"
+  },
+  "employmentAmountHelper": "As the pay office states it. Leave it empty if it is not known.",
+  "@employmentAmountHelper": {
+    "description": "helper of the amount"
+  },
+  "employmentAmountMissing": "Amount not given",
+  "@employmentAmountMissing": {
+    "description": "no amount was stated; it is not zero"
+  },
+  "employmentBasis": "Pay basis",
+  "@employmentBasis": {
+    "description": "form field and column"
+  },
+  "employmentBasisHelper": "In the words of the pay office",
+  "@employmentBasisHelper": {
+    "description": "helper of the basis"
+  },
+  "employmentBasisIs": "Basis: {basis}",
+  "@employmentBasisIs": {
+    "description": "the pay basis in the pay office's words",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentBic": "BIC",
+  "@employmentBic": {
+    "description": "form field"
+  },
+  "employmentChanged": "Somebody changed this in the meantime. It has been read again and your entries are kept: compare them and save again.",
+  "@employmentChanged": {
+    "description": "refusal: another revision was written"
+  },
+  "employmentCorrect": "Correct these terms",
+  "@employmentCorrect": {
+    "description": "button and title: correct terms"
+  },
+  "employmentCurrency": "Currency",
+  "@employmentCurrency": {
+    "description": "form field"
+  },
+  "employmentDayMissing": "State the day",
+  "@employmentDayMissing": {
+    "description": "a day is required"
+  },
+  "employmentDueDay": "Due day of the month",
+  "@employmentDueDay": {
+    "description": "form field"
+  },
+  "employmentDueDayWrong": "A day from 1 to 31",
+  "@employmentDueDayWrong": {
+    "description": "the due day does not fit"
+  },
+  "employmentDueOn": "Due on day {day} of the month",
+  "@employmentDueOn": {
+    "description": "the day of the month the pay is due [not a count: day]",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "employmentEnd": "End the employment",
+  "@employmentEnd": {
+    "description": "button and title: end the employment"
+  },
+  "employmentEndLead": "The history stays. After this day the person is no longer employed.",
+  "@employmentEndLead": {
+    "description": "lead of the sheet that ends the employment"
+  },
+  "employmentEndTakesBack": "This is taken back: {terms}",
+  "@employmentEndTakesBack": {
+    "description": "terms that would begin after the end",
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentEndsOpen": "The terms that run now end on {day}.",
+  "@employmentEndsOpen": {
+    "description": "said before new terms are saved; the last day of the open ones",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentHistory": "History",
+  "@employmentHistory": {
+    "description": "every revision of the terms"
+  },
+  "employmentHistoryBy": "Written on {when} by {name}",
+  "@employmentHistoryBy": {
+    "description": "who wrote a revision",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentHistoryCarried": "Taken over on {when} from the employment switch",
+  "@employmentHistoryCarried": {
+    "description": "a revision nobody wrote",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentHolder": "Account holder",
+  "@employmentHolder": {
+    "description": "form field"
+  },
+  "employmentIbanMissing": "State the IBAN",
+  "@employmentIbanMissing": {
+    "description": "the IBAN is required unless there is no account"
+  },
+  "employmentLastDayHelper": "Leave it empty while nobody knows it.",
+  "@employmentLastDayHelper": {
+    "description": "helper of the last day"
+  },
+  "employmentLost": "No answer came. Save again: it is not written twice.",
+  "@employmentLost": {
+    "description": "a lost answer"
+  },
+  "employmentMonthly": "{amount} a month",
+  "@employmentMonthly": {
+    "description": "the monthly amount of the terms in force; {amount} arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentNext": "Next change",
+  "@employmentNext": {
+    "description": "heading and column of the next change"
+  },
+  "employmentNextEnd": "The employment ends on {day}",
+  "@employmentNextEnd": {
+    "description": "the last day of the employment",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentNextFrom": "From {day}: {terms}",
+  "@employmentNextFrom": {
+    "description": "coming terms",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "terms": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentNextNone": "No change is planned",
+  "@employmentNextNone": {
+    "description": "no coming terms and no end"
+  },
+  "employmentNoAccount": "There is no account any more",
+  "@employmentNoAccount": {
+    "description": "switch of the account sheet"
+  },
+  "employmentNotToday": "Not employed today",
+  "@employmentNotToday": {
+    "description": "no terms hold today"
+  },
+  "employmentNumber": "Employee number",
+  "@employmentNumber": {
+    "description": "form field"
+  },
+  "employmentNumberIs": "Employee number: {number}",
+  "@employmentNumberIs": {
+    "description": "the employee number the pay office uses; {number} is a reference, never counted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentPeriod": "{from}, until {day}",
+  "@employmentPeriod": {
+    "description": "a start sentence and the last day of the terms",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentRefusedAccount": "The holder, the IBAN or the BIC is too long.",
+  "@employmentRefusedAccount": {
+    "description": "refusal account_details"
+  },
+  "employmentRefusedAmount": "The amount does not fit. It is zero or more, in a currency.",
+  "@employmentRefusedAmount": {
+    "description": "refusal employment_amount"
+  },
+  "employmentRefusedClosed": "This page is closed to you.",
+  "@employmentRefusedClosed": {
+    "description": "refusal DKN01"
+  },
+  "employmentRefusedDates": "The days do not fit: terms have a first day and end after it.",
+  "@employmentRefusedDates": {
+    "description": "refusal employment_dates"
+  },
+  "employmentRefusedDetails": "The pay basis, the employee number or the due day does not fit.",
+  "@employmentRefusedDetails": {
+    "description": "refusal employment_details"
+  },
+  "employmentRefusedEnd": "No terms of this person last beyond that day.",
+  "@employmentRefusedEnd": {
+    "description": "refusal employment_nothing_to_end"
+  },
+  "employmentRefusedErased": "This person erased their membership. No account is kept for them.",
+  "@employmentRefusedErased": {
+    "description": "refusal account_erased"
+  },
+  "employmentRefusedOverlap": "These days overlap other terms of the same person.",
+  "@employmentRefusedOverlap": {
+    "description": "refusal employment_overlap"
+  },
+  "employmentRefusedRequest": "This was already sent with other entries. Close the form, look at the current state and start again.",
+  "@employmentRefusedRequest": {
+    "description": "refusal DKG07, DKG31"
+  },
+  "employmentRefusedSwitch": "This employment has dates or an amount. Change it on the employment page.",
+  "@employmentRefusedSwitch": {
+    "description": "refusal employment_page"
+  },
+  "employmentRefusedTerm": "These terms do not exist any more.",
+  "@employmentRefusedTerm": {
+    "description": "refusal employment_term_unknown"
+  },
+  "employmentRefusedUnknown": "That was not saved.",
+  "@employmentRefusedUnknown": {
+    "description": "a refusal this app does not know"
+  },
+  "employmentSaved": "The employment is saved",
+  "@employmentSaved": {
+    "description": "after a change of the terms"
+  },
+  "employmentSince": "Since {day}",
+  "@employmentSince": {
+    "description": "since when terms hold",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentSinceUnknown": "Start not known",
+  "@employmentSinceUnknown": {
+    "description": "nobody stated since when"
+  },
+  "employmentTakenBack": "Taken back: {terms}",
+  "@employmentTakenBack": {
+    "description": "a revision that took terms back",
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      }
+    }
+  },
+  "employmentTitle": "Employment",
+  "@employmentTitle": {
+    "description": "title of the employment section and page"
+  },
+  "employmentToday": "Today",
+  "@employmentToday": {
+    "description": "heading of the terms in force today"
+  },
   "engagementBilledOn": "Billed on",
   "@engagementBilledOn": {
     "description": "service engagements (#4178)"
@@ -22298,6 +22738,14 @@
   "erasureStoreDeviceCaches": "Copies on your devices — cleared when you sign out of each",
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"
+  },
+  "erasureStoreEmployeeBankAccount": "The bank account your pay goes to, with every earlier one",
+  "@erasureStoreEmployeeBankAccount": {
+    "description": "the erasure preview: removed with the membership"
+  },
+  "erasureStoreEmploymentTerms": "Your terms of employment, which the business keeps",
+  "@erasureStoreEmploymentTerms": {
+    "description": "the erasure preview: kept by the business"
   },
   "erasureStoreHeldAnswers": "Answers under a retention hold the space documented",
   "@erasureStoreHeldAnswers": {
@@ -25557,6 +26005,14 @@
   "featureEinvoiceCustomerDeliveryTitle": "E-invoice delivery to customers",
   "@featureEinvoiceCustomerDeliveryTitle": {
     "description": "Features screen: e-invoice customer delivery flag name (#568)"
+  },
+  "featureEmployeesDesc": "Keeps since when somebody is employed, on what monthly terms and to which bank account, with every change. Who sees pay is a right of its own. Nothing is paid from here.",
+  "@featureEmployeesDesc": {
+    "description": "what the feature does"
+  },
+  "featureEmployeesTitle": "Employees",
+  "@featureEmployeesTitle": {
+    "description": "the feature's name: dated employment terms and bank details"
   },
   "featureEnvironmentPairs": "Environment pairs",
   "@featureEnvironmentPairs": {
@@ -49519,6 +49975,10 @@
   "@permAllowsManageNegotiations": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsManagePay": "State, correct and end the employment terms of everybody employed, and see and change their bank accounts.",
+  "@permAllowsManagePay": {
+    "description": "one line of what the right allows"
+  },
   "permAllowsManagePrivacy": "Decide members' data rights requests and be told of a privacy incident.",
   "@permAllowsManagePrivacy": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
@@ -49610,6 +50070,10 @@
   "permAllowsViewNegotiations": "Read a member's commercial agreement.",
   "@permAllowsViewNegotiations": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
+  },
+  "permAllowsViewPay": "See the employment terms of everybody employed, with the amounts, and whether a bank account is given. It does not show the account.",
+  "@permAllowsViewPay": {
+    "description": "one line of what the right allows"
   },
   "permAllowsViewPersonalData": "Read members' e-mails, managed identities and postal data.",
   "@permAllowsViewPersonalData": {
@@ -49718,6 +50182,10 @@
   "permManageNegotiations": "Manage commercial agreements",
   "@permManageNegotiations": {
     "description": "Shown as the text in roles screen labels (workspace)."
+  },
+  "permManagePay": "Manage pay",
+  "@permManagePay": {
+    "description": "the right to write employment terms and bank accounts"
   },
   "permManagePrivacy": "Handle personal data and rights requests",
   "@permManagePrivacy": {
@@ -49842,6 +50310,10 @@
   "permViewNegotiations": "View commercial agreements",
   "@permViewNegotiations": {
     "description": "Shown as the text in roles screen labels (workspace)."
+  },
+  "permViewPay": "See pay",
+  "@permViewPay": {
+    "description": "the right to read employment terms"
   },
   "permViewPersonalData": "Read members' personal data",
   "@permViewPersonalData": {
@@ -57031,6 +57503,10 @@
   "refusalSessionDepositUnsupported": "This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.",
   "@refusalSessionDepositUnsupported": {
     "description": "#3637 a booking refused: no deposit can be invoiced here (the country, or the invoices it needs are off)"
+  },
+  "refusalSessionEmployeeWithoutTerms": "This person has no terms of employment on the first day of the engagement",
+  "@refusalSessionEmployeeWithoutTerms": {
+    "description": "a practitioner's engagement as an employee needs employment terms in force on its first day"
   },
   "refusalSessionEngagementDates": "An engagement ends after it starts",
   "@refusalSessionEngagementDates": {
@@ -69228,6 +69704,18 @@
   "@setupDraftSaving": {
     "description": "#2869 setup drafts: while a setup step's draft is being saved"
   },
+  "setupEmployeesNoRight": "You hold neither right yet. The page of the employees opens once your role has one of them.",
+  "@setupEmployeesNoRight": {
+    "description": "said in the setup step to a reader without a right over pay"
+  },
+  "setupEmployeesOpen": "Open the employees",
+  "@setupEmployeesOpen": {
+    "description": "the button of the setup step to the page of the employees"
+  },
+  "setupEmployeesRoles": "Open the roles",
+  "@setupEmployeesRoles": {
+    "description": "the button of the setup step to the page where a role gets a right"
+  },
   "setupGoalBecause": "Because your goal is {milestone}.",
   "@setupGoalBecause": {
     "description": "#3076 — the check page says which goal decides what stops opening.",
@@ -71065,6 +71553,10 @@
   "@setupStepHintEinvoicing": {
     "description": "#3485 setupStepHint: the label for case 'einvoicing'."
   },
+  "setupStepHintEmployees": "Owners and co-owners see and manage pay. Decide on the roles page who else may see it or manage it. Then state for each person since when they are employed, on what terms and to which bank account.",
+  "@setupStepHintEmployees": {
+    "description": "setupStepHint: the label for case 'employees'."
+  },
   "setupStepHintFirstBooking": "Book a place the way a member would.",
   "@setupStepHintFirstBooking": {
     "description": "#3485 setupStepHint: the label for case 'first_booking'."
@@ -71259,6 +71751,10 @@
   "setupStepTitleEinvoicing": "E-invoicing",
   "@setupStepTitleEinvoicing": {
     "description": "#3485 setupStepTitle: the label for case 'einvoicing'."
+  },
+  "setupStepTitleEmployees": "Employees and pay rights",
+  "@setupStepTitleEmployees": {
+    "description": "setupStepTitle: the label for case 'employees'."
   },
   "setupStepTitleFirstBooking": "A first booking",
   "@setupStepTitleFirstBooking": {

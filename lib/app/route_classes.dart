@@ -431,6 +431,8 @@ const List<RouteRule> routeRules = [
   RouteRule('/members/client-records/disposal', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.reading),
   RouteRule('/members', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work), // #3618
   RouteRule('/members/plans', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work), // #3618; #3943: before '/members/:id', which would take 'plans'
+  RouteRule('/members/employees', RouteClass.workspace, namesRole: true, place: 'drawer-employees', measure: PageMeasure.work),
+  RouteRule('/members/employees/:id', RouteClass.workspace, namesRole: true, place: 'drawer-employees', measure: PageMeasure.work),
   RouteRule('/members/plans/:id', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work), // #3618
   RouteRule('/members/:id', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work), // #3618
   RouteRule('/editor', RouteClass.workspace, place: 'drawer-setup-guide', measure: PageMeasure.work),

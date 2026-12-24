@@ -93,6 +93,7 @@ const demoMainSpaceMarkedDone = {
   'notifications',
   'limits',
   'session_rules',
+  'employees',
 };
 
 /// The setup guide of the demo's spaces, each from its [spaces] sources;

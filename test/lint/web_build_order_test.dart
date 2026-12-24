@@ -37,6 +37,7 @@ void main() {
       'cp build/web/index.html build/web/404.html',
       'dart run tool/task_tool_manifest.dart',
       'node tool/web/task_offline_probe.mjs',
+      'node tool/web/task_offline_probe.mjs --site build/web',
       'node tool/web/first_load_trace.mjs',
       'node tool/web/size_budget_check.mjs',
       'node tool/web/demo_smoke.mjs',
@@ -59,12 +60,35 @@ void main() {
       'source/tool/task_tool_manifest.dart build/web',
       'actions/upload-artifact',
     ]);
-    expect(build['permissions'], {'contents': 'read'}, reason: 'it runs an action of somebody else');
+    for (final job in ['build', 'package', 'browser']) {
+      expect((jobs[job] as YamlMap)['permissions'], {'contents': 'read'}, reason: '$job publishes nothing');
+    }
     _expectInOrder(_stepsOf(jobs['package'] as YamlMap).join('\n'), const [
       'node source/tool/site/build_site.mjs --web web --out site/public',
       'bash source/scripts/godaddy_site_smoke.sh',
-      'git push origin',
+      'bash source/scripts/godaddy_site_smoke_refuses.sh',
+      'name: site-branch',
     ]);
+    _expectInOrder(_stepsOf(jobs['browser'] as YamlMap).join('\n'), const [
+      'name: site-branch',
+      'node --test source/tool/web/two_builds_test.mjs',
+      'node source/tool/web/task_offline_probe.mjs --site site/public --base /app/',
+    ]);
+    final publish = jobs['publish'] as YamlMap;
+    expect(publish['needs'], ['build', 'package', 'browser'], reason: 'nothing is pushed that was not tried');
+    expect(publish['if'], 'inputs.push == true');
+    _expectInOrder(_stepsOf(publish).join('\n'), const [
+      'name: site-branch',
+      'git add -A -- public build web',
+      'git push origin',
+      'gh release upload',
+    ]);
+    // A library of somebody else may alter what stands in its own job: it never stands where the package is made or pushed.
+    for (final job in ['package', 'publish']) {
+      final steps = _stepsOf(jobs[job] as YamlMap);
+      expect(steps.where((s) => s.contains('uses: ') && !s.contains('uses: actions/')), isEmpty, reason: job);
+      expect(steps.where((s) => s.contains('npm ') || s.contains('npx ')), isEmpty, reason: job);
+    }
   });
 
   test('only the build may read earlier runs, and it may write nothing', () {

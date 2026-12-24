@@ -375,6 +375,9 @@ const List<SetupStep> setupSteps = [
     required: false,
     estimateMinutes: 2,
   ),
+  // Terms are read by few, so the server proves nothing here and the owner says when the step is done.
+  SetupStep('employees', group: SetupGroup.run, milestone: SetupMilestone.live, route: '/setup/step/employees',
+      evidence: 'manual', feature: WorkspaceFeature.employees, required: false),
   // ── Grow: invoices, tax, accounting ─────────────────────────────────
   SetupStep(
     'legal_identity',

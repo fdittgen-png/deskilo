@@ -22,6 +22,7 @@ import 'event_session_room_line.dart';
 import 'event_sole_decision_line.dart';
 import 'event_stock_low_line.dart';
 import 'event_timetable_request_line.dart';
+import 'link_answer_line.dart';
 
 // #1306 — the sentences a pending decision is shown with, shared by the
 // events face and the calendar, which carries the decisions when the
@@ -314,7 +315,7 @@ String _otherLine(
   EventType.supplierPartyLink => _supplierPartyLine(l10n, event, actor),
   EventType.memberRolesLeft => _memberRolesLeftLine(l10n, event, actor),
   EventType.soleDecision => soleDecisionLine(l10n, event, actor, currency),
-  EventType.partyLinkRequested => _untilEnded(event, l10n.eventPartyLinkRequested, l10n.eventBillingPartyLinkEnded),
+  EventType.partyLinkRequested => linkAnswerLine(l10n, event) ?? _untilEnded(event, l10n.eventPartyLinkRequested, l10n.eventBillingPartyLinkEnded),
   EventType.sessionBooked => l10n.eventSessionBooked,
   EventType.sessionReminder => l10n.eventSessionReminder,
   EventType.sessionPlaceOffered => l10n.eventSessionPlaceOffered,
@@ -353,7 +354,7 @@ String _einvoiceOutcomeUnknownLine(AppLocalizations l10n, WorkspaceEvent event) 
 /// nobody: who asks is read on the links screen, by an admin.
 String _billingPartyLinkLine(AppLocalizations l10n, WorkspaceEvent event) {
   final line = l10n.eventBillingPartyLinkRequested;
-  return _untilEnded(event, line, l10n.eventBillingPartyLinkEnded);
+  return linkAnswerLine(l10n, event) ?? _untilEnded(event, line, l10n.eventBillingPartyLinkEnded);
 }
 
 /// #4690 — who left, and each role that stays without them: a teacher with their future classes, a supplier.
