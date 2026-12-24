@@ -20,6 +20,7 @@ const pages = 'https://fdittgen-png.github.io/deskilo/';
 const plain = {
   'index.html': `<base href="/app/"><a href="${pages}">app</a><script src="flutter_bootstrap.js" async></script>`,
   'flutter_bootstrap.js': `start("${pages}");`,
+  'boot_status.js': `report("${pages}")`,
   'flutter.js': 'loader',
   'manifest.json': `{"start_url":"${pages}"}`,
   'version.json': '{"version":"3.0.0"}',
@@ -88,7 +89,7 @@ test('the information pages name their own scripts and stylesheets with the buil
 
 test('the files the offline copy has a checksum of are not touched', () => withBuild({}, (dir) => {
   assert.equal(build(dir).status, 0);
-  for (const path of ['index.html', 'flutter_bootstrap.js', 'flutter.js', 'manifest.json', 'version.json', 'main.dart.js',
+  for (const path of ['index.html', 'boot_status.js', 'flutter_bootstrap.js', 'flutter.js', 'manifest.json', 'version.json', 'main.dart.js',
     'assets/assets/help/en.json', 'canvaskit/canvaskit.js']) {
     assert.equal(served(dir, path), plain[path], path);
   }

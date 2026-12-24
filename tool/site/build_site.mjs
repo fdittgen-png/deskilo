@@ -109,7 +109,7 @@ function filesIn(dir, below = '') {
 
 /// Whether the offline copy of the app holds a checksum of [path]: such a file is never rewritten.
 const isPinned = (path) => /^(assets|canvaskit|icons)\//.test(path) ||
-  ['index.html', 'manifest.json', 'version.json', 'flutter_bootstrap.js', 'flutter.js'].includes(path);
+  ['index.html', 'boot_status.js', 'manifest.json', 'version.json', 'flutter_bootstrap.js', 'flutter.js'].includes(path);
 
 /// Whether [path] is a text that may name an address: the program and the engine are not.
 const hasLinks = (path) => /\.(html|css|json|txt)$/.test(path) ||
