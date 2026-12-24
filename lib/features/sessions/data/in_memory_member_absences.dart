@@ -12,6 +12,9 @@ import '../domain/member_absences.dart';
 /// Who asks, and what they may do in the business.
 typedef AbsenceReader = ({String memberId, bool manages, bool plans, bool decides});
 
+/// An absence that stands before anybody asks, with its reason.
+typedef KeptAbsence = ({MemberAbsence absence, AbsenceKind kind});
+
 /// The absences of one business in memory.
 class InMemoryMemberAbsences implements MemberAbsencePort {
   InMemoryMemberAbsences({
@@ -21,32 +24,49 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
     this.practitionerOf = _noPractitioner,
     this.sessionsOf = _noSessions,
     this.middayOf = _noMidday,
-  });
+    this.startOf = _asItIs,
+    this.dayOf = _dayHere,
+    List<KeptAbsence> starting = const [],
+  }) : _kept = [for (final s in starting) s.absence],
+       _kinds = {for (final s in starting) s.absence.id: s.kind};
 
   final DateTime Function() now;
 
-  /// Whoever uses the app.
-  final AbsenceReader Function() reader;
+  /// Whoever uses the app; another one where the store is kept while the person changes.
+  AbsenceReader Function() reader;
 
   /// The name of a member.
-  final String Function(String memberId) personOf;
+  String Function(String memberId) personOf;
 
   /// Who a member is to the classes.
   final String? Function(String memberId) practitionerOf;
 
   /// The sessions a member leads that touch a time, still to come.
-  final Future<List<TouchedSession>> Function(String memberId, DateTime from, DateTime? to) sessionsOf;
+  Future<List<TouchedSession>> Function(String memberId, DateTime from, DateTime? to) sessionsOf;
 
   /// The middle of a member's own hours on a day; null when they do not work then.
   final DateTime? Function(String memberId, DateTime day) middayOf;
+
+  /// When a day of the business begins, and the day of the business an instant falls on. Without them the device's.
+  final DateTime Function(DateTime day) startOf;
+  final DateTime Function(DateTime instant) dayOf;
+
+  /// Files the request to be away as [asked] says, up to [until], and answers its id; [extended] when these are more
+  /// days of an absence that stands.
+  String Function(MemberAbsence asked, {required DateTime lastDay, required DateTime until, required bool extended})? onAsked;
+
+  /// Takes back what still waits for an answer about an absence.
+  void Function(String absenceId)? onUnasked;
 
   static String _noName(String _) => '';
   static String? _noPractitioner(String _) => null;
   static Future<List<TouchedSession>> _noSessions(String _, DateTime _, DateTime? _) async => const [];
   static DateTime? _noMidday(String _, DateTime _) => null;
+  static DateTime _asItIs(DateTime day) => DateTime(day.year, day.month, day.day);
+  static DateTime _dayHere(DateTime at) => DateTime(at.year, at.month, at.day);
 
-  final List<MemberAbsence> _kept = [];
-  final Map<String, AbsenceKind> _kinds = {};
+  final List<MemberAbsence> _kept;
+  final Map<String, AbsenceKind> _kinds;
   final Map<String, ({String digest, MemberAbsence answer})> _answers = {};
 
   /// The absences whose reason was asked for, in that order, a refused question included.
@@ -101,6 +121,7 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
     ({DateTime at, DateTime day})? end,
     DateTime? reviewOn,
     DateTime? askedUntil,
+    String? eventId,
     bool unanswered = false,
   }) => _keep(
     MemberAbsence(
@@ -113,9 +134,14 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
       lastDay: end?.day ?? a.lastDay,
       reviewOn: reviewOn,
       askedUntil: askedUntil,
+      eventId: eventId,
       unanswered: unanswered,
     ),
   );
+
+  /// Files the request for [a] up to [lastDay] and answers its id.
+  String? _ask(MemberAbsence a, DateTime lastDay, DateTime until, {bool extended = false}) =>
+      onAsked?.call(a, lastDay: lastDay, until: until, extended: extended);
 
   @override
   Future<MemberAbsence> request(String workspaceId, {required String requestId, required AbsenceWish wish}) async {
@@ -124,8 +150,8 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
     return _once(requestId, 'ask|$person|${wish.key}', () {
       if (part != AbsencePart.day && absenceDay(first) != absenceDay(last)) _refuse(AbsenceRefusal.part);
       if (last.isBefore(first)) _refuse(AbsenceRefusal.dates);
-      var from = DateTime(first.year, first.month, first.day);
-      var to = addCalendarDays(DateTime(last.year, last.month, last.day), 1);
+      var from = startOf(first);
+      var to = startOf(addCalendarDays(last, 1));
       if (part != AbsencePart.day) {
         final middle = middayOf(person, first);
         if (middle == null) _refuse(AbsenceRefusal.noHours);
@@ -134,17 +160,16 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
       if (!to.isAfter(now())) _refuse(AbsenceRefusal.past);
       final id = 'absence-$requestId';
       _kinds[id] = kind;
-      return _keep(
-        MemberAbsence(
-          id: id,
-          memberId: person,
-          state: AbsenceState.requested,
-          startsAt: from,
-          endsAt: to,
-          firstDay: first,
-          lastDay: last,
-        ),
+      final asked = MemberAbsence(
+        id: id,
+        memberId: person,
+        state: AbsenceState.requested,
+        startsAt: from,
+        endsAt: to,
+        firstDay: first,
+        lastDay: last,
       );
+      return _changed(asked, eventId: _ask(asked, last, to));
     });
   }
 
@@ -157,7 +182,7 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
   }) async {
     final person = _personFor(memberId);
     return _once(requestId, 'report|$person|${kind.wire}', () {
-      final today = DateTime(now().year, now().month, now().day);
+      final today = dayOf(now());
       final id = 'absence-$requestId';
       _kinds[id] = kind;
       return _keep(
@@ -184,12 +209,13 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
     return _once(requestId, 'extend|$absenceId|${absenceDay(until)}', () {
       switch (a.state) {
         case AbsenceState.inForce:
-          if (!until.isAfter(now())) _refuse(AbsenceRefusal.earlier);
+          if (!until.isAfter(dayOf(now()))) _refuse(AbsenceRefusal.earlier);
           return _changed(a, reviewOn: until);
         case AbsenceState.approved when !a.overAt(now()):
-          if (!addCalendarDays(until, 1).isAfter(a.endsAt!)) _refuse(AbsenceRefusal.earlier);
+          final end = startOf(addCalendarDays(until, 1));
+          if (!end.isAfter(a.endsAt!)) _refuse(AbsenceRefusal.earlier);
           if (a.askedUntil != null) _refuse(AbsenceRefusal.asked);
-          return _changed(a, askedUntil: until);
+          return _changed(a, askedUntil: until, eventId: _ask(a, until, end, extended: true));
         case AbsenceState.approved || AbsenceState.ended:
           _refuse(AbsenceRefusal.over);
         case _:
@@ -205,7 +231,8 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
       if (!a.takesTime && a.state != AbsenceState.ended) _refuse(AbsenceRefusal.settled);
       if (a.startsAt.isAfter(now())) _refuse(AbsenceRefusal.notBegun);
       if (a.overAt(now())) _refuse(AbsenceRefusal.over);
-      return _changed(a, state: AbsenceState.ended, end: (at: now(), day: DateTime(now().year, now().month, now().day)));
+      onUnasked?.call(absenceId);
+      return _changed(a, state: AbsenceState.ended, end: (at: now(), day: dayOf(now())));
     });
   }
 
@@ -213,7 +240,10 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
   Future<MemberAbsence> withdraw(String workspaceId, {required String requestId, required String absenceId}) async {
     final a = _changeable(absenceId);
     return _once(requestId, 'withdraw|$absenceId', () {
-      if (a.withdrawableAt(now()) || a.state == AbsenceState.withdrawn) return _changed(a, state: AbsenceState.withdrawn);
+      if (a.withdrawableAt(now()) || a.state == AbsenceState.withdrawn) {
+        onUnasked?.call(absenceId);
+        return _changed(a, state: AbsenceState.withdrawn);
+      }
       _refuse(a.takesTime ? AbsenceRefusal.begun : AbsenceRefusal.settled);
     });
   }
@@ -224,11 +254,25 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
   /// Lets the time to answer run out: nobody said yes, and nobody said no.
   void letLapse(String absenceId) => _answer(absenceId, approve: false, unanswered: true);
 
+  /// The request about [absenceId] was taken back where the requests are listed: the absence is withdrawn, or keeps the
+  /// end it had.
+  void takeBack(String absenceId) {
+    final a = _kept.firstWhere((a) => a.id == absenceId);
+    _changed(a, state: a.state == AbsenceState.requested ? AbsenceState.withdrawn : null);
+  }
+
+  /// Whether the absence [absenceId] is kept here.
+  bool keeps(String absenceId) => _kept.any((a) => a.id == absenceId);
+
+  /// Whether [memberId] is away at any time between [from] and [to].
+  bool isAway(String memberId, DateTime from, DateTime to) =>
+      _kept.any((a) => a.memberId == memberId && a.takesTime && a.meets(from, to));
+
   /// Settles the open question of [absenceId].
   void _answer(String absenceId, {required bool approve, bool unanswered = false}) {
     final a = _kept.firstWhere((a) => a.id == absenceId);
     if (a.askedUntil case final until?) {
-      _changed(a, end: approve ? (at: addCalendarDays(until, 1), day: until) : null);
+      _changed(a, end: approve ? (at: startOf(addCalendarDays(until, 1)), day: until) : null);
     } else {
       _changed(a, state: approve ? AbsenceState.approved : AbsenceState.declined, unanswered: unanswered);
     }
@@ -252,6 +296,7 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
       lastDay: whole ? a.lastDay : null,
       reviewOn: whole ? a.reviewOn : null,
       askedUntil: whole ? a.askedUntil : null,
+      eventId: whole ? a.eventId : null,
       unanswered: whole && a.unanswered,
       mine: mine,
     );
@@ -274,7 +319,7 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
     if (!a.takesTime && a.state != AbsenceState.requested) return const [];
     // the days only asked for are shown to whoever may know of them
     final until = shown.askedUntil;
-    return sessionsOf(a.memberId, a.startsAt, until == null ? a.endsAt : addCalendarDays(until, 1));
+    return sessionsOf(a.memberId, a.startsAt, until == null ? a.endsAt : startOf(addCalendarDays(until, 1)));
   }
 
   @override

@@ -43,6 +43,7 @@ import '../routing/demo_routing_features.dart'
         closureDaysProvider,
         currentWorkspaceProvider,
         enabledFeaturesSyncProvider,
+        eventsProvider,
         invoicesProvider,
         memberNamesProvider,
         myMemberProvider,
@@ -55,6 +56,7 @@ import '../seed/demo_studio_course.dart';
 import '../seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
 import '../seed/demo_studio_history_seed.dart';
 import '../seed/demo_studio_leaders.dart';
+import 'demo_absences.dart';
 import 'demo_class_week.dart';
 import 'demo_money.dart';
 import 'demo_session_clients.dart';
@@ -122,8 +124,15 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   )),
   sessionNoteSeedProvider.overrideWith((ref) => demoSessionNotes(money(ref).clock(), SessionNote.new)), // #5253
   // #3637 -- the appointments, booked into the same book as the classes
-  appointmentPortProvider.overrideWith((ref) => DemoAppointments(money(ref), _demoSessionBookingOf(money(ref),
-      money(ref).clock))..deposits.outcomes.keptTreatment = (ws) => keptTreatment(ref, ws)),
+  appointmentPortProvider.overrideWith((ref) =>
+      _demoAppointmentsOf(money(ref))..deposits.outcomes.keptTreatment = (ws) => keptTreatment(ref, ws)),
+  // the time people are away, and the requests for a substitute: events of the business that whoever decides answers
+  memberAbsencePortProvider.overrideWith((ref) => _demoAbsences(ref, money(ref))),
+  sessionSubstitutePortProvider.overrideWith((ref) => switch ((ref.watch(sessionRosterPortProvider), money(ref).eventRepository)) {
+    (final DemoSessionRoster roster, final events?) => DemoSessionSubstitute(roster, events,
+        me: () => ref.read(myMemberProvider).value?.id ?? '', filed: () => ref.container.invalidate(eventsProvider)),
+    _ => throw StateError('the Demo keeps its rosters and its requests in memory'),
+  }),
   // #5348 -- the desk's reassignment, on the same appointments
   appointmentReassignPortProvider.overrideWith((ref) => switch (ref.watch(appointmentPortProvider)) {
     final DemoAppointments a => a,
@@ -209,6 +218,51 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   // the reference business sells session passes: the end of one is offered too
   sessionNoticeChoicesPortProvider.overrideWith((ref) => InMemorySessionNoticeChoices(passes: true)),
 ];
+
+/// The appointments of each Demo business, by its book: one that is handed to somebody else stays theirs while a visitor
+/// changes whom they look through.
+final _appointmentsOf = Expando<DemoAppointments>('demo appointments');
+
+/// The appointments of the business whose money is [money]; nobody is offered a time at which its practitioner is away.
+DemoAppointments _demoAppointmentsOf(DemoMoney money) {
+  final book = _demoSessionBookingOf(money, money.clock);
+  return _appointmentsOf[book] ??= DemoAppointments(money, book)
+    ..away = (practitionerId, from, to) => switch (_practitioners(demoClassesOf(money).workspaceId)
+        .where((p) => p.id == practitionerId).firstOrNull?.memberId) {
+      final memberId? => demoAbsenceStoreOf(money).isAway(memberId, from, to),
+      null => false,
+    };
+}
+
+/// The absences kept for the business whose money is [money], told who reads them and what they may do.
+DemoMemberAbsences _demoAbsences(Ref ref, DemoMoney money) {
+  final ws = demoClassesOf(money).workspaceId;
+  bool holds(WorkspacePermission p) => ref.read(myPermissionsProvider).contains(p);
+  // kept warm: the list names a person who gives no session at once
+  ref.listen(memberNamesProvider, (_, _) => ref.container.invalidate(absencesProvider));
+  final store = demoAbsenceStoreOf(money);
+  ref.onDispose(() => store
+    ..filed = null
+    ..answered = null);
+  return store
+    ..reader = (() => (
+      memberId: ref.read(myMemberProvider).value?.id ?? '',
+      manages: holds(WorkspacePermission.manageMembers),
+      plans: holds(WorkspacePermission.manageServices),
+      decides: holds(WorkspacePermission.manageMembers),
+    ))
+    ..personOf = ((id) => _practitioners(ws).where((p) => p.memberId == id).firstOrNull?.displayName ??
+        ref.read(memberNamesProvider).value?[id] ?? '')
+    ..sessionsOf = ((memberId, from, to) async {
+      final names = holds(WorkspacePermission.viewRoster) || holds(WorkspacePermission.manageServices)
+          ? await ref.read(memberNamesProvider.future)
+          : null;
+      return demoSessionsTouched(money, _demoAppointmentsOf(money), memberId: memberId, from: from, to: to,
+          nameOf: names == null ? null : (id) => names[id] ?? '');
+    })
+    ..filed = (() => ref.container.invalidate(eventsProvider))
+    ..answered = (() => ref.container.invalidate(absencesProvider));
+}
 
 /// The timetable of the business whose money is [money] and whose clock is that of [zone], which starts with the Demo's own;
 /// a course put on it is booked in the same book as the classes, and steps over the business's closed days.
