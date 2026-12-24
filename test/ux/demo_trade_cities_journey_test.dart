@@ -51,17 +51,17 @@ void main() {
     await _settle(tester);
 
     const spaces = [
-      ('ws-2', 'Kontorhaus Plagwitz', null, 'Europe/Berlin'),
-      ('ws-5', 'Limmat Cowork Zurich', 'CHF', 'Europe/Zurich'),
-      ('ws-6', 'Navigli Coworking Milano', 'EUR', 'Europe/Rome'),
+      ('ws-2', 'Kontorhaus Plagwitz', null, 'Europe/Berlin', '/calendar'),
+      ('ws-5', 'Limmat Cowork Zurich', 'CHF', 'Europe/Zurich', '/workspace-overview'),
+      ('ws-6', 'Navigli Coworking Milano', 'EUR', 'Europe/Rome', '/workspace-overview'),
     ];
-    for (final (id, name, _, _) in spaces) {
+    for (final (id, name, _, _, _) in spaces) {
       expect(find.text(name, skipOffstage: false), findsOneWidget, reason: name);
       expect(find.byKey(ValueKey('me-space-$id'), skipOffstage: false),
           findsOneWidget);
     }
 
-    for (final (id, name, currency, zone) in spaces) {
+    for (final (id, name, currency, zone, start) in spaces) {
       router.go('/me');
       await _settle(tester);
       final tile = find.byKey(ValueKey('me-space-$id'));
@@ -71,8 +71,10 @@ void main() {
       await tester.tap(tile);
       await _settle(tester);
       // No refusal: the shell is in the space the tile names.
-      expect(router.routeInformationProvider.value.uri.path, '/reserve',
-          reason: name);
+      expect(router.routeInformationProvider.value.uri.path, start,
+          reason: '$name: its first main activity');
+      router.go('/reserve');
+      await _settle(tester);
       expect(_text('($zone)'), isTrue, reason: '$name: the shell is on its clock');
 
       router.go('/invoices');

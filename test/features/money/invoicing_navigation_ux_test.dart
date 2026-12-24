@@ -32,7 +32,8 @@ Future<void> _pump(
       overrides: [
         ...standardTestOverrides(money: money, workspace: workspace),
         if (permissions != null)
-          myPermissionsProvider.overrideWithValue(permissions),
+          // like every member they may book a place, so the app opens on the plan
+          myPermissionsProvider.overrideWithValue({WorkspacePermission.makeReservations, ...permissions}),
       ],
       child: const DeskiloApp(),
     ),

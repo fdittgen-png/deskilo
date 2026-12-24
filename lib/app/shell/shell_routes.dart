@@ -18,7 +18,6 @@ import '../desk_calendar/desk_calendar_branch.dart';
 import '../resource_agenda/resource_agenda.dart';
 import '../route_access.dart';
 import '../route_env.dart';
-import 'shell_destinations.dart';
 import 'shell_screen.dart';
 
 /// The reserve hub's address: the place to open and the day to show.
@@ -109,10 +108,10 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
           // stays visible and functional on the hub. #3550 — a business
           // without places has no hub: it lands on the messages.
           path: '/reserve',
-          // #3551 — every "home" entry goes through here: a business without
-          // places opens where its landing rule says, not on a fallback.
+          // #3551 — old links and bookmarks name the plan: a business without
+          // places opens them on its start page, not on a fallback.
           redirect: (context, state) => env.mounted && !env.featureEnabled(WorkspaceFeature.placeBooking)
-              ? landingRouteFor(env.enabledFeatures)
+              ? env.withoutPlaces()
               : env.guard(const RouteAccess(features: [WorkspaceFeature.placeBooking]))(context, state),
           builder: (context, state) => ReserveScreen(
             key: ValueKey(state.uri.query),

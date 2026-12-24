@@ -445,6 +445,7 @@
 <ul>
 <li>Los destinos aparecen y desaparecen según las funciones que el propietario haya activado y según su rol. Un miembro sin más no ve ninguno de los grupos de administración.</li>
 <li>El menú y la barra empiezan por sus actividades principales, en el orden en que trabaja su rol: un miembro empieza por <strong>Reservar</strong>, luego el <strong>Calendario</strong> y las clases; el equipo empieza por el <strong>Calendario</strong>, luego <strong>Reservar</strong>, las clases y la caja; los propietarios empiezan por el resumen. Donde el menú muestra también <strong>Clases y citas</strong>, las clases que se reservan se llaman <strong>Reservar una clase</strong>: la página lleva ese nombre y es la primera página del grupo, así que su ruta se lee <strong>Clases y citas › Reservar una clase</strong>. Con <strong>Actividad principal primero</strong> activada, la empresa elige en la configuración cuál va primero para su equipo y para sus miembros.</li>
+<li>Un negocio se abre en la primera de estas actividades, entre por donde entre: desde <strong>Me</strong>, desde <strong>Mis negocios</strong>, después de crearlo o de unirse a él, o al iniciar la aplicación. Quien dirige un negocio con el resumen activado empieza por el resumen; sin él, por la siguiente actividad que tenga el negocio. Un enlace que usted abre va primero, igual que la última página que dejó en este dispositivo.</li>
 <li>Si su espacio tiene activados los Eventos, <strong>Eventos</strong>, arriba a la derecha (el icono de bandeja con un contador), reúne lo ocurrido y lo que espera su decisión; cuando el Calendario contiene las alertas, use su vista <strong>Alertas</strong>. <strong>Escanear un código de espacio</strong> y <strong>Editar espacio</strong> aparecen en la pantalla Reservar cuando puede usarlos.</li>
 <li>En una ventana ancha, el menú permanece abierto como barra lateral. Una ventana estrecha o un texto ampliado usan el menú ☰.</li>
 <li>En las apps para teléfonos y ordenadores, <a href="#estilo-de-navegaci%C3%B3n">Estilo de navegación</a> en Ajustes le permite elegir la barra inferior clásica con el botón redondo <strong>Reservar</strong>. Deslice esa barra hacia abajo para una vista de pantalla completa; deslice hacia arriba, o mantenga pulsado el botón <strong>Reservar</strong>, para recuperarla. Un navegador usa siempre el menú.</li>
@@ -464,7 +465,7 @@
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
-<li>Un negocio sin lugares se abre en <strong>Su negocio</strong>: <strong>Facturar a un cliente</strong>, <strong>Presupuestos</strong>, <strong>Clientes</strong>, <strong>Facturas</strong> y <strong>Me</strong>, cada uno solo cuando su función está activada y su rol puede usarla.</li>
+<li>En un negocio sin lugares, la página empieza por <strong>Su negocio</strong>: <strong>Facturar a un cliente</strong>, <strong>Presupuestos</strong>, <strong>Clientes</strong>, <strong>Facturas</strong> y <strong>Me</strong>, cada uno solo cuando su función está activada y su rol puede usarla.</li>
 <li>Solo ve las cifras que su rol puede leer. Una cifra que no pudo leerse muestra <strong>No disponible</strong>, nunca cero.</li>
 <li><strong>Membresías activas</strong> cuenta membresías, no personas. <strong>Cobros vencidos</strong> deja fuera las facturas sin vencimiento probado o en espera y las cuenta aparte. Ambas son cifras de hoy: no se guarda historial.</li>
 <li><strong>Personalizar</strong> requiere el derecho a leer las cifras del espacio y el diseñador de informes.</li>
@@ -3399,7 +3400,8 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Active una función y aparece cada parte de ella: la pestaña, el botón, el enlace. Desactívela y no queda ninguna, ni siquiera un enlace guardado.</li>
 <li>Una función que necesita otra queda bajo ella con <strong>Requiere</strong> y dice <strong>Esperando a la función de arriba: actívela y esta vuelve a funcionar.</strong> mientras la principal está desactivada. Su propia elección se conserva.</li>
 <li>Activar una función también puede activar lo que necesita. La app se lo indica.</li>
-<li>Una función que aún no se ha revisado como estable le pide confirmar primero: puede cambiar y tiene límites conocidos.</li>
+<li>Una función en <strong>Alfa</strong> le pide confirmar primero: puede cambiar y tiene límites conocidos. Una función <strong>Beta</strong> lleva una pequeña marca y se activa enseguida.</li>
+<li>Para activar varias de una vez, pulse <strong>Activar juntas</strong>, márquelas y pulse <strong>Activar</strong>. Todas se activan en un paso, con lo que necesitan, o ninguna.</li>
 <li>Lo que ya está hecho se queda hecho. Una factura emitida mientras una función estaba activada conserva lo que dice.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.features.processes">Activar o desactivar procesos enteros</a></p>
@@ -3409,7 +3411,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ol>
 <li>Abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/workspace-settings">Espacio</a>.</li>
 <li>Toque <strong>¿Qué tipo de negocio es?</strong>, elija un tipo y, si el negocio es varias cosas, marque otros tipos debajo (opcional).</li>
-<li>Lea lo que <strong>Activa</strong> y <strong>Desactiva</strong> y toque <strong>Guardar</strong>.</li>
+<li>Lea las listas <strong>Se activa</strong> y <strong>Se desactiva</strong>, desmarque lo que no quiera y pulse <strong>Usar esto</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
@@ -3420,7 +3422,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <p>Con <strong>Clases y citas</strong>, los miembros reservan las clases del horario (<a href="#user.sessions.booking">Clases</a>) y, con <strong>Citas</strong>, una hora libre (<a href="#user.sessions.appointments">Citas</a>); también puede reservar para un cliente (<a href="#user.sessions.book-for-client">Reservar para un cliente</a>). Con <strong>Bonos de sesiones</strong>, vende bonos, pruebas y sesiones sueltas con su factura (<a href="#bonos-y-membres%C3%ADas">Bonos y membresías</a>).</p>
 </li>
 <li>
-<p>Un tipo sin plazas desactiva todo lo relativo a plazas — asientos, plano, quiosco, salas. <strong>Mostrar todo</strong> lista cada función.</p>
+<p>Un tipo sin plazas desactiva todo lo relativo a plazas — asientos, plano, quiosco, salas. Lo que se queda figura en <strong>Sigue activado</strong>.</p>
 </li>
 <li>
 <p>Nada cambia hasta <strong>Guardar</strong>; <strong>Cancelar</strong> lo deja todo como está. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.</p>
@@ -3435,7 +3437,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <p><strong>Autónomo</strong> es para una persona que vende servicios a clientes: mantiene los lugares desactivados y activa la facturación, los clientes de facturación, los presupuestos y las compras, nunca un proveedor, mensajes ni una página pública.</p>
 </li>
 <li>
-<p><strong>Tienda</strong> es para un negocio que compra, guarda en stock y vende mercancías. Mantiene los lugares desactivados y propone el stock (recepción, salida, lotes por fecha, puntos de reposición), los servicios como catálogo, las compras y los pedidos. También elige el <strong>tipo de tienda</strong> — comestibles, panadería, carnicería, floristería o tienda de barrio: cambia las palabras y los ejemplos, nunca lo que hace la aplicación. Si vende al peso, active <strong>Las mercancías se venden al peso</strong> en los ajustes del stock: un artículo nuevo se propone entonces en kilogramos. La caja (<strong>Tickets de caja</strong>, <strong>Sesiones de caja y cierre del día</strong>) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja; las etiquetas RFID se ofrecen, nunca se proponen.</p>
+<p><strong>Tienda</strong> es para un negocio que compra, guarda en stock y vende mercancías. Mantiene los lugares desactivados y propone el stock (recepción, salida, lotes por fecha, puntos de reposición), los servicios como catálogo, las compras y los pedidos. También elige el <strong>tipo de tienda</strong> — comestibles, panadería, carnicería, floristería, tienda de barrio, venta al por mayor u otra tienda: cambia las palabras y los ejemplos, nunca lo que hace la aplicación. Si vende al peso, active <strong>Las mercancías se venden al peso</strong> en los ajustes del stock: un artículo nuevo se propone entonces en kilogramos. La caja (<strong>Tickets de caja</strong>, <strong>Sesiones de caja y cierre del día</strong>) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja; las etiquetas RFID se ofrecen, nunca se proponen.</p>
 </li>
 <li>
 <p>Me nombra el tipo que cada uno de sus negocios eligió, junto a su país y su moneda.</p>

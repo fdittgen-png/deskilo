@@ -33,13 +33,14 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 
 1. Öffnen Sie [Workspace](app:/workspace-settings) oder gehen Sie den ersten Schritt des Einrichtungsleitfadens.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?** und wählen Sie eine Art. Ist das Unternehmen mehreres, kreuzen Sie unter **Es ist auch … (optional)** weitere Arten an.
-3. Lesen Sie, was die Art **Schaltet ein** und **Schaltet aus**, und tippen Sie dann auf **Speichern**. **Alle anzeigen** listet jede Funktion.
+3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Tippen Sie dann auf **Das nehmen**.
 
 **Gut zu wissen**
 
-- Bis **Speichern** ändert sich nichts. Eine später gewählte Art schlägt neu vor und schaltet nie etwas stillschweigend um.
+- Bis **Das nehmen** ändert sich nichts; dann werden die Art, die Art des Ladens und die Funktionen zusammen gespeichert. Eine später gewählte Art schlägt neu vor und schaltet nie etwas stillschweigend um.
 - **Coworking-Space** schlägt seine Plätze vor und was der erste Tag braucht. Was ein Unternehmen schon hat, wird nicht noch einmal vorgeschlagen.
-- Eine Funktion, die noch nicht als stabil geprüft ist, wird nur eingeschaltet, wenn Sie sie ankreuzen; sonst schalten Sie sie später unter **Funktionen** ein.
+- Die meisten Funktionen sind in der **Beta**. Die App sagt es einmal über der Liste und fragt nicht weiter; nur eine Funktion in **Alpha** hat ein eigenes Kästchen, das Sie selbst ankreuzen.
+- Was es in Ihrem Land noch nicht gibt, steht da, bevor Sie zustimmen: eine fehlende Kasse oder Rechnungen, die auf den nationalen Kanal warten. Was Sie behalten, steht unter **Bleibt an**.
 - Jede Art erhält, was ihr erster Tag braucht: Leistungen mit Kategorien und Preisen, **Rechnungskunden**, Monatsrechnungen und **Einzelrechnungen**, **Gutschriften zu Rechnungen**, **USt-Verwaltung**, **Einkäufe** und **Vorräte aus Ausgaben**. **Studio**, **Praxis**, **Salon** und **Dienstleistungsunternehmen** erhalten außerdem Online-Zahlung, Nachrichten und eine öffentliche Seite.
 - **Studio**, **Praxis** und **Salon** schlagen außerdem **Kurse und Termine**, **Sitzungskarten**, **Termine** und **Hinweise zu Einheiten** vor; ein Studio dazu **Kurse auf Anfrage** und **Raumreservierungen**. Ein Studio bietet seine Leistungen zuerst als Kurse an, eine Praxis oder ein Salon als Termine ([Als Sitzung angeboten](help:user.money.services.session)).
 - Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](help:user.sessions.booking)), ganze Kursreihen, jede mit ihrem Titel, der Anzahl ihrer Termine und ihrem Preis ([Eine Kursreihe im Stundenplan](help:user.sessions.timetable.course)), und mit **Termine** eine freie Zeit ([Termine](help:user.sessions.appointments)); Sie können auch für einen Kunden buchen ([Für einen Kunden buchen](help:user.sessions.book-for-client)). Mit **Sitzungskarten** verkaufen Sie Mehrfachkarten, Probestunden und Einzeltermine mit ihrer Rechnung ([Karten und Mitgliedschaften](help:user.sessions.products)).
@@ -88,7 +89,7 @@ Sie möchten eine ganze Einrichtung für ein Unternehmen ohne Plätze sehen, von
 
 **Schritte**
 
-1. **Was für ein Unternehmen ist es?** Wählen Sie **Praxis**. Der Vorschlag schaltet Plätze aus und lässt Rechnungsstellung, Online-Zahlung, Nachrichten und die öffentliche Seite eingeschaltet. Tippen Sie auf **Speichern**.
+1. **Was für ein Unternehmen ist es?** Wählen Sie **Praxis**. Der Vorschlag schaltet Plätze aus und lässt Rechnungsstellung, Online-Zahlung, Nachrichten und die öffentliche Seite eingeschaltet. Tippen Sie auf **Das nehmen**.
 2. **Name, Land und Zeitzone.** Nennen Sie sie *Lindner Beratung*, Land Deutschland, Währung EUR, Zeitzone Europe/Berlin (siehe [Land, Währung, Zeitzone und Sprache](help:setup.place.where)).
 3. **Öffnungszeiten** und **Was Mitglieder dürfen.** Die Kunden der Praxis sind ihre Mitglieder: Legen Sie die Öffnungstage fest und was ein Kunde von seinem eigenen Konto sieht. Einen Schritt **Plätze auf dem Plan** gibt es nicht.
 4. **Leistungen.** Listen Sie auf, was die Praxis verkauft, jeweils mit Name, Preis und Steuersatz (siehe [Eine Leistung](help:user.money.services.overview)). Einen Schritt **Preise und Tarife** gibt es nicht: Eine Leistung hat ihren eigenen Preis.

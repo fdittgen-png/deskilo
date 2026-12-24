@@ -9,7 +9,9 @@
   "shopTypeFlorist": "Blumenladen",
   "shopTypeCornerShop": "Späti",
   "settingLabelBusinessShopType": "Art des Ladens",
-  "settingHintBusinessShopType": "Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen oder Späti. Es ändert die Wörter und Beispiele der App, nie ihr Verhalten.",
+  "settingHintBusinessShopType": "Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen, Späti, Großhandel oder ein anderer Laden. Es ändert die Wörter und Beispiele der App, nie ihr Verhalten.",
   "settingLabelStockWeighedGoods": "Ware wird nach Gewicht verkauft",
-  "settingHintStockWeighedGoods": "An: Ein neuer Lagerartikel wird in Kilogramm statt in Stück vorgeschlagen (Metzgerei, Bäckerei, Theke). Jeder Artikel kann weiterhin eine andere Einheit erhalten."
+  "settingHintStockWeighedGoods": "An: Ein neuer Lagerartikel wird in Kilogramm statt in Stück vorgeschlagen (Metzgerei, Bäckerei, Theke). Jeder Artikel kann weiterhin eine andere Einheit erhalten.",
+  "shopTypeWholesale": "Großhandel",
+  "shopTypeOther": "Anderer Laden"
 }

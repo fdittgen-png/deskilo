@@ -108,21 +108,6 @@ void main() {
     );
   });
 
-  test('the landing follows the places, then the overview', () {
-    expect(landingRouteFor(_all), '/reserve');
-    expect(
-      landingRouteFor(_without(WorkspaceFeature.placeBooking)),
-      '/workspace-overview',
-    );
-    expect(
-      landingRouteFor(
-        _without(WorkspaceFeature.placeBooking)
-          ..remove(WorkspaceFeature.workspaceOverview),
-      ),
-      '/messages',
-    );
-  });
-
   test('the centre action: the booking, a new invoice, or none', () {
     expect(shellCenterActionFor(_all, _owner), ShellCenterAction.reserve);
     expect(

@@ -33,6 +33,9 @@ enum BusinessKindOutcome {
   /// #3713 -- nothing was written, the kind included: the stored features moved
   /// since the proposal was planned. The owner reviews it again.
   flagsMoved,
+
+  /// The kind and its features are saved; the type of shop is not: the server is older than this app.
+  shopTypeNotSaved,
 }
 
 /// The profile the owner reviewed is no longer the kind's profile.
@@ -52,27 +55,40 @@ class BusinessKindCommands {
   final WorkspaceRepository _workspaces;
   final SettingsAdmin _settings;
 
-  /// #4365 -- the type of shop of a business that is a shop: words and examples only.
-  Future<void> saveShopType(String workspaceId, String type) => _settings.setValue(
-    workspaceId: workspaceId,
-    key: businessShopTypeKey,
-    value: type,
-  );
+  /// Stores the type of shop [type] by itself, for a server that does not take it with the kind; false when it refuses
+  /// (it does while the business does not edit its settings, and for a type it does not know).
+  Future<bool> _saveShopTypeAlone(String workspaceId, String type) async {
+    try {
+      await _settings.setValue(workspaceId: workspaceId, key: businessShopTypeKey, value: type);
+      return true;
+    } on Exception catch (e, st) {
+      TraceLogger.instance.warn('workspace', 'the type of shop was not stored after the kind', error: e, stackTrace: st);
+      return false;
+    }
+  }
 
-  /// Saves [kind] and [moreKinds] for [workspaceId], then writes [flags]
+  /// [BusinessKindOutcome.applied], once [shopType] is stored too: by itself when the server did not take it.
+  Future<BusinessKindOutcome> _applied(String workspaceId, String? shopType, {required bool stored}) async =>
+      stored || shopType == null || await _saveShopTypeAlone(workspaceId, shopType)
+      ? BusinessKindOutcome.applied
+      : BusinessKindOutcome.shopTypeNotSaved;
+
+  /// Saves the kind [reviewed] and [moreKinds] for [workspaceId], then writes [flags]
   /// (the confirmed part of the proposal) conditioned on [raw], the stored
   /// set it was planned on. [reviewed] is the kind's profile as the owner saw
   /// it: when the registry now holds another version or content, nothing is
   /// written and [BusinessKindProfileChanged] is thrown. When the flags moved
-  /// meanwhile the kind stays saved and the result says so.
+  /// meanwhile the kind stays saved and the result says so. [shopType] is the type
+  /// of shop when it moved, stored in the same request.
   Future<BusinessKindOutcome> save(
     String workspaceId, {
-    required String kind,
     required List<String> moreKinds,
     required Map<String, bool> flags,
     required Set<WorkspaceFeature> raw,
     required BusinessKind reviewed,
+    String? shopType,
   }) async {
+    final kind = reviewed.code;
     final byKey = WorkspaceFeature.values.asNameMap();
     final expected = {
       for (final key in flags.keys) key: raw.contains(byKey[key]),
@@ -91,6 +107,7 @@ class BusinessKindCommands {
         ),
         flags: flags,
         expected: expected,
+        shopType: shopType,
       );
       if (applied.flagsMoved) return BusinessKindOutcome.flagsMoved;
       if (applied.kindRefused) {
@@ -98,7 +115,7 @@ class BusinessKindCommands {
       }
       return applied.flagsRefused
           ? BusinessKindOutcome.kindSavedFlagsRefused
-          : BusinessKindOutcome.applied;
+          : await _applied(workspaceId, shopType, stored: applied.shopTypeStored);
     } on BusinessKindApplyUnsupported catch (e, st) {
       TraceLogger.instance.log(TraceLevel.debug, 'workspace', 'business_kind_commands: BusinessKindApplyUnsupported handled', error: e, stackTrace: st);
       // fall through to the earlier writers
@@ -108,13 +125,13 @@ class BusinessKindCommands {
       throw BusinessKindProfileChanged(kind);
     }
     await _kinds.setKind(workspaceId, kind: kind, moreKinds: moreKinds);
-    if (flags.isEmpty) return BusinessKindOutcome.applied;
+    if (flags.isEmpty) return _applied(workspaceId, shopType, stored: false);
     try {
       await _workspaces.setFeatureFlags(workspaceId, flags, expected: expected);
     } on FeatureFlagsConflict catch (e, st) {
       TraceLogger.instance.log(TraceLevel.debug, 'workspace', 'business_kind_commands: FeatureFlagsConflict handled', error: e, stackTrace: st);
       return BusinessKindOutcome.kindSavedFlagsRefused;
     }
-    return BusinessKindOutcome.applied;
+    return _applied(workspaceId, shopType, stored: false);
   }
 }

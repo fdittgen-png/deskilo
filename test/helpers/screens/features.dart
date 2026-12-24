@@ -89,9 +89,8 @@ SwitchListTile switchTitled(WidgetTester tester, String title) =>
       ),
     );
 
-/// #2519 — every shipped feature is beta, and switching a beta feature ON
-/// asks for consent first (#1851): accept it when it is asked, do nothing
-/// when it is not. A switch OFF never asks.
+/// Says yes to the question a switch asks, when it asks one: an alpha feature going on, or a feature others need going
+/// off. A beta feature asks nothing.
 Future<void> acceptOptInIfAsked(WidgetTester tester) async {
   await tester.pumpAndSettle();
   // #4876 -- switching off what others need asks first; the opt-in asks

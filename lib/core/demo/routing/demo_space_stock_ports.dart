@@ -2,6 +2,7 @@
 //
 // #4718 -- the stock ports of the business being looked at, each over that business's own goods ledger (#4161, #4365),
 // and the trace of a lot or a till's sold line back through it (#4432, #4436).
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../data/demo_stock_cycle_counts.dart';
@@ -19,6 +20,16 @@ import '../demo_space_pick.dart';
 import '../demo_unit_overrides.dart';
 import 'demo_routing_features.dart';
 import 'demo_space_stock_kit.dart';
+
+/// What a figure over the open business's money waits for: opening its stock writes the sales and credits it is seeded
+/// with, and a business may open on its overview, before any page read the stock. Null where a business keeps none.
+Future<void>? demoStockSeeded(Ref ref) {
+  if (demoOpenSpace(ref) case DemoSpaceKey.home || DemoSpaceKey.shop) {
+    final stock = ref.watch(stockQueriesProvider);
+    return stock is DemoStockQueries ? stock.ready : null;
+  }
+  return null;
+}
 
 /// #4161 — the reference business keeps a small shop stock, and so does the shop (#4365): each its own goods ledger in
 /// memory, made when first read and kept for the session; the reference business's purchase orders, deliveries and

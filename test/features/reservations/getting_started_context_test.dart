@@ -21,6 +21,7 @@ import 'package:deskilo/features/auth/presentation/screens/auth_screen.dart';
 import 'package:deskilo/features/reservations/application/getting_started_hint.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -45,6 +46,8 @@ Workspace _space(String id, String name) => Workspace(
       timezone: 'Europe/Berlin',
       inviteCode: 'CODE-$id',
       environment: 'prod',
+      // The rights every member has, so the app opens on the plan.
+      rolePermissions: everydayMatrix(),
     );
 
 /// Two workspaces; A's membership answers only when the test says so.

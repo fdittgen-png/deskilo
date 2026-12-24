@@ -21,10 +21,10 @@ import 'package:meta/meta.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../core/backend/backend_settings.dart';
+import '../core/navigation/routes.dart' show kHomeAddress;
 import '../core/trace/trace_logger.dart';
 import '../features/auth/providers/auth_providers.dart';
 import '../features/workspace/providers/active_workspace_providers.dart';
-import 'route_classes.dart' show kDefaultHome;
 import 'router.dart';
 
 part 'demo_visit.g.dart';
@@ -140,6 +140,6 @@ class DemoVisit extends _$DemoVisit {
     final restore = origin != null && now != null && origin.identity == now;
     ref
         .read(routerProvider)
-        .go(restore ? origin.route ?? kDefaultHome : kDefaultHome);
+        .go(restore ? origin.route ?? kHomeAddress : kHomeAddress);
   }
 }

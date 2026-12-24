@@ -178,7 +178,7 @@ void main() {
       expect(notificationLocation('member_mention'), '/messages');
       expect(notificationLocation('invoice_reminder'), '/invoices');
       expect(notificationLocation('reservation_cancelled'), '/reserve');
-      expect(notificationLocation('from_a_newer_server'), '/reserve');
+      expect(notificationLocation('from_a_newer_server'), '/');
     });
   });
 }
