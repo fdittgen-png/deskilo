@@ -55169,31 +55169,31 @@ abstract class AppLocalizations {
   /// An offer without a lead time
   ///
   /// In en, this message translates to:
-  /// **'arrival unknown'**
+  /// **'Arrival unknown'**
   String get orderSupplyArrivalUnknown;
 
   /// The day an offer arrives
   ///
   /// In en, this message translates to:
-  /// **'arrives {day}'**
+  /// **'Arrives {day}'**
   String orderSupplyArrives(String day);
 
   /// An offer that arrives before the wanted day
   ///
   /// In en, this message translates to:
-  /// **'arrives {day}, {count, plural, one{{count} day} other{{count} days}} before the wanted day'**
+  /// **'Arrives {day}, {count, plural, one{{count} day} other{{count} days}} before the wanted day'**
   String orderSupplyArrivesEarly(int count, String day);
 
   /// An offer that arrives after the wanted day
   ///
   /// In en, this message translates to:
-  /// **'arrives {day}, {count, plural, one{{count} day} other{{count} days}} late'**
+  /// **'Arrives {day}, {count, plural, one{{count} day} other{{count} days}} late'**
   String orderSupplyArrivesLate(int count, String day);
 
   /// An offer that arrives on the wanted day
   ///
   /// In en, this message translates to:
-  /// **'arrives {day}, on the wanted day'**
+  /// **'Arrives {day}, on the wanted day'**
   String orderSupplyArrivesOnTime(String day);
 
   /// What an offer brings and its total; every quantity and amount arrives formatted
@@ -55349,7 +55349,7 @@ abstract class AppLocalizations {
   /// An offer that costs what the first one costs
   ///
   /// In en, this message translates to:
-  /// **'same price'**
+  /// **'Same price'**
   String get orderSupplySamePrice;
 
   /// Title of the card of an order that names what of its goods is missing

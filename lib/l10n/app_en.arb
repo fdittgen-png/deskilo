@@ -47214,11 +47214,11 @@
       }
     }
   },
-  "orderSupplyArrivalUnknown": "arrival unknown",
+  "orderSupplyArrivalUnknown": "Arrival unknown",
   "@orderSupplyArrivalUnknown": {
     "description": "An offer without a lead time"
   },
-  "orderSupplyArrives": "arrives {day}",
+  "orderSupplyArrives": "Arrives {day}",
   "@orderSupplyArrives": {
     "description": "The day an offer arrives",
     "placeholders": {
@@ -47227,7 +47227,7 @@
       }
     }
   },
-  "orderSupplyArrivesEarly": "arrives {day}, {count, plural, one{{count} day} other{{count} days}} before the wanted day",
+  "orderSupplyArrivesEarly": "Arrives {day}, {count, plural, one{{count} day} other{{count} days}} before the wanted day",
   "@orderSupplyArrivesEarly": {
     "description": "An offer that arrives before the wanted day",
     "placeholders": {
@@ -47239,7 +47239,7 @@
       }
     }
   },
-  "orderSupplyArrivesLate": "arrives {day}, {count, plural, one{{count} day} other{{count} days}} late",
+  "orderSupplyArrivesLate": "Arrives {day}, {count, plural, one{{count} day} other{{count} days}} late",
   "@orderSupplyArrivesLate": {
     "description": "An offer that arrives after the wanted day",
     "placeholders": {
@@ -47251,7 +47251,7 @@
       }
     }
   },
-  "orderSupplyArrivesOnTime": "arrives {day}, on the wanted day",
+  "orderSupplyArrivesOnTime": "Arrives {day}, on the wanted day",
   "@orderSupplyArrivesOnTime": {
     "description": "An offer that arrives on the wanted day",
     "placeholders": {
@@ -47491,7 +47491,7 @@
   "@orderSupplyOpenOrders": {
     "description": "Link to the list when several drafts hold the goods"
   },
-  "orderSupplySamePrice": "same price",
+  "orderSupplySamePrice": "Same price",
   "@orderSupplySamePrice": {
     "description": "An offer that costs what the first one costs"
   },

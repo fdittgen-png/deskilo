@@ -35728,11 +35728,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get orderSupplyArrivalUnknown => 'llegada desconocida';
+  String get orderSupplyArrivalUnknown => 'Llegada desconocida';
 
   @override
   String orderSupplyArrives(String day) {
-    return 'llega el $day';
+    return 'Llega el $day';
   }
 
   @override
@@ -35743,7 +35743,7 @@ class AppLocalizationsEs extends AppLocalizations {
       other: '$count días',
       one: '$count día',
     );
-    return 'llega el $day, $_temp0 antes del día deseado';
+    return 'Llega el $day, $_temp0 antes del día deseado';
   }
 
   @override
@@ -35754,12 +35754,12 @@ class AppLocalizationsEs extends AppLocalizations {
       other: '$count días',
       one: '$count día',
     );
-    return 'llega el $day, con $_temp0 de retraso';
+    return 'Llega el $day, con $_temp0 de retraso';
   }
 
   @override
   String orderSupplyArrivesOnTime(String day) {
-    return 'llega el $day, el día deseado';
+    return 'Llega el $day, el día deseado';
   }
 
   @override
@@ -35926,7 +35926,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderSupplyOpenOrders => 'Abrir los pedidos a proveedores';
 
   @override
-  String get orderSupplySamePrice => 'mismo precio';
+  String get orderSupplySamePrice => 'Mismo precio';
 
   @override
   String get orderSupplyTitle => 'Aún necesario';

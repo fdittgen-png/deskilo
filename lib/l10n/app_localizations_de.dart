@@ -35846,7 +35846,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String orderSupplyArrives(String day) {
-    return 'kommt am $day';
+    return 'Kommt am $day';
   }
 
   @override
@@ -35857,7 +35857,7 @@ class AppLocalizationsDe extends AppLocalizations {
       other: '$count Tage',
       one: '$count Tag',
     );
-    return 'kommt am $day, $_temp0 vor dem gewünschten Tag';
+    return 'Kommt am $day, $_temp0 vor dem gewünschten Tag';
   }
 
   @override
@@ -35868,12 +35868,12 @@ class AppLocalizationsDe extends AppLocalizations {
       other: '$count Tage',
       one: '$count Tag',
     );
-    return 'kommt am $day, $_temp0 zu spät';
+    return 'Kommt am $day, $_temp0 zu spät';
   }
 
   @override
   String orderSupplyArrivesOnTime(String day) {
-    return 'kommt am $day, am gewünschten Tag';
+    return 'Kommt am $day, am gewünschten Tag';
   }
 
   @override
@@ -36041,7 +36041,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderSupplyOpenOrders => 'Bestellungen öffnen';
 
   @override
-  String get orderSupplySamePrice => 'gleicher Preis';
+  String get orderSupplySamePrice => 'Gleicher Preis';
 
   @override
   String get orderSupplyTitle => 'Fehlt noch';

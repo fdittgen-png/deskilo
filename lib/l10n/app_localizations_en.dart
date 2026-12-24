@@ -35491,11 +35491,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get orderSupplyArrivalUnknown => 'arrival unknown';
+  String get orderSupplyArrivalUnknown => 'Arrival unknown';
 
   @override
   String orderSupplyArrives(String day) {
-    return 'arrives $day';
+    return 'Arrives $day';
   }
 
   @override
@@ -35506,7 +35506,7 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$count days',
       one: '$count day',
     );
-    return 'arrives $day, $_temp0 before the wanted day';
+    return 'Arrives $day, $_temp0 before the wanted day';
   }
 
   @override
@@ -35517,12 +35517,12 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$count days',
       one: '$count day',
     );
-    return 'arrives $day, $_temp0 late';
+    return 'Arrives $day, $_temp0 late';
   }
 
   @override
   String orderSupplyArrivesOnTime(String day) {
-    return 'arrives $day, on the wanted day';
+    return 'Arrives $day, on the wanted day';
   }
 
   @override
@@ -35686,7 +35686,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderSupplyOpenOrders => 'Open the purchase orders';
 
   @override
-  String get orderSupplySamePrice => 'same price';
+  String get orderSupplySamePrice => 'Same price';
 
   @override
   String get orderSupplyTitle => 'Still needed';
