@@ -587,7 +587,7 @@
   "@masterDataSessionTimetableDesc": {
     "description": "#3631 the timetable: masterDataSessionTimetableDesc"
   },
-  "settingLabelSessionsBookingOpensDays": "Classes: booking opens (days before)",
+  "settingLabelSessionsBookingOpensDays": "Classes: booking opens before the start by",
   "@settingLabelSessionsBookingOpensDays": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -595,7 +595,7 @@
   "@settingHintSessionsBookingOpensDays": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsBookingClosesMinutes": "Classes: booking closes (minutes before)",
+  "settingLabelSessionsBookingClosesMinutes": "Classes: booking closes before the start by",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -603,7 +603,7 @@
   "@settingHintSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsCancelDeadlineHours": "Classes: cancel in time until (hours before)",
+  "settingLabelSessionsCancelDeadlineHours": "Classes: cancelling in time ends before the start by",
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -643,7 +643,7 @@
   "@settingHintSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsWaitingPromoteUntilMinutes": "Classes: a freed place moves someone in until (minutes before)",
+  "settingLabelSessionsWaitingPromoteUntilMinutes": "Classes: the waiting list stops moving up before the start by",
   "@settingLabelSessionsWaitingPromoteUntilMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -667,7 +667,7 @@
   "@settingHintSessionsMinParticipants": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsMinParticipantsCheckHours": "Classes: the smallest class is checked (hours before)",
+  "settingLabelSessionsMinParticipantsCheckHours": "Classes: the smallest class is checked before the start by",
   "@settingLabelSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
   },

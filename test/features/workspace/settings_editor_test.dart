@@ -153,6 +153,18 @@ final _highValue = SettingDefinition(
   editPermission: 'workspaceSettings',
 );
 
+/// A share whose unit only its key says, as the registry ships the largest discount on an order.
+final _share = SettingDefinition(
+  key: 'sales.max_order_discount_percent',
+  type: SettingType.integer,
+  defaultValue: 10,
+  min: 0,
+  max: 100,
+  group: 'billing',
+  scopes: {SettingScope.workspace},
+  editPermission: 'workspaceSettings',
+);
+
 /// A task opening: a few bounded frames, never an open-ended settle (#4660).
 Future<void> _frames(WidgetTester tester) async {
   for (var i = 0; i < 10; i++) {
@@ -381,6 +393,36 @@ void main() {
       final said = [settingLabel(_en, d.key), ...settingSearchTexts(_en, d)].join(' ').toLowerCase();
       expect(said, contains('approve'), reason: d.key);
     }
+  });
+
+  test('outside Technical no name speaks the language of the program', () {
+    final program = RegExp(r'\b(batch|rows|horizon|budget|attempts?|currency units)\b', caseSensitive: false);
+    expect(
+      [
+        for (final d in shippedSettings())
+          if (settingSectionOf(d) != SettingSection.technical && program.hasMatch(settingLabel(_en, d.key)))
+            '${d.key}: ${settingLabel(_en, d.key)}',
+      ],
+      isEmpty,
+    );
+  });
+
+  for (final locale in AppLocalizations.supportedLocales) {
+    test('in $locale no name ends with a unit in brackets: the value beside it says it', () {
+      final l10n = lookupAppLocalizations(locale);
+      expect(
+        [
+          for (final d in shippedSettings())
+            if (settingLabel(l10n, d.key).trimRight().endsWith(')')) '${d.key}: ${settingLabel(l10n, d.key)}',
+        ],
+        isEmpty,
+      );
+    });
+  }
+
+  testWidgets('a share the registry gives no unit says percent beside its value', (tester) async {
+    await _pump(tester, defs: [_share]);
+    expect(find.text('10 percent'), findsOneWidget);
   });
 
   test('the proof: the dunning delay is the registry\'s, and changing it moves the next reminder',

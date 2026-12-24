@@ -3,7 +3,7 @@
   "purchasesNoItem": "Aucun article",
   "purchasesQuantity": "Quantité",
   "purchasesUnit": "Unité (p. ex. carton, rame)",
-  "settingLabelPurchaseItemCostMethod": "Comment le coût unitaire d’un article est lu dans les marges",
+  "settingLabelPurchaseItemCostMethod": "Le coût d’un article dans les marges est",
   "settingHintPurchaseItemCostMethod": "average : tous les achats approuvés de l’article jusqu’à la fin de la période, pondérés par leurs unités. last : le dernier achat daté d’ici là. Aucune pièce n’est modifiée, seulement les marges.",
   "biItemPricesTitle": "Prix des articles par fournisseur",
   "biItemPricesBasis": "{lines} lignes d’achat de {items} articles",

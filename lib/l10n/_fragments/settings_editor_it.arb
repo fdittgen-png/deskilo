@@ -28,7 +28,7 @@
   "@settingGroupDunning": {
     "description": "#2484 settings: Settings group title."
   },
-  "settingLabelDunningFirstAfterDays": "Giorni per pagare prima del primo sollecito",
+  "settingLabelDunningFirstAfterDays": "Il primo sollecito è previsto dopo",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },

@@ -15,7 +15,7 @@
   "@purchasesUnit": {
     "description": "#3294 step 4 items on purchase lines"
   },
-  "settingLabelPurchaseItemCostMethod": "How an item's unit cost is read in the margins",
+  "settingLabelPurchaseItemCostMethod": "The cost of an item in the margins is",
   "@settingLabelPurchaseItemCostMethod": {
     "description": "#3294 step 4 items on purchase lines"
   },

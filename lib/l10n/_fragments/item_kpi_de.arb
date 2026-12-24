@@ -3,7 +3,7 @@
   "purchasesNoItem": "Kein Artikel",
   "purchasesQuantity": "Menge",
   "purchasesUnit": "Einheit (z. B. Karton, Ries)",
-  "settingLabelPurchaseItemCostMethod": "Wie die Stückkosten eines Artikels in den Margen gelesen werden",
+  "settingLabelPurchaseItemCostMethod": "Die Kosten eines Artikels in den Margen sind",
   "settingHintPurchaseItemCostMethod": "average: jeder genehmigte Kauf des Artikels bis zum Ende des Zeitraums, nach Stückzahl gewichtet. last: der letzte Kauf bis dahin. Es ändert keinen Beleg, nur die Margen.",
   "biItemPricesTitle": "Artikelpreise nach Lieferant",
   "biItemPricesBasis": "{lines} Einkaufspositionen von {items} Artikeln",

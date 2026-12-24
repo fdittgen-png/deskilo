@@ -15,7 +15,7 @@
   "refusalCounterKept": "Dies bleibt so, wie es erfasst wurde, und kann jetzt nicht geändert werden.",
   "refusalCounterGoods": "Waren können hier nicht verkauft oder zurückgenommen werden: Das Warenbuch ist aus, oder es gibt keinen Ort, von dem sie genommen oder an den sie zurückgelegt werden.",
   "refusalCounterTenderState": "Diese Kartenfreigabe ist noch offen, unbekannt oder schon abgeschlossen: Fragen Sie beim Anbieter nach, statt erneut anzufragen.",
-  "settingLabelCounterBlindCount": "Die Schublade blind zählen",
+  "settingLabelCounterBlindCount": "Die Zählung zeigt den erwarteten Betrag nicht",
   "settingHintCounterBlindCount": "Solange eine Sitzung offen ist, sieht die Kasse das erwartete Bargeld nicht: Sie zählt die Schublade und sieht die Differenz nach dem Abschluss. Wer die Finanzen sehen darf, sieht es immer.",
   "settingLabelCounterCountByDenomination": "Nach Stückelung zählen",
   "settingHintCounterCountByDenomination": "Wechselgeld und gezählte Schublade werden nach Stückelung angegeben (wie viele von jedem Schein und jeder Münze) statt als Summe. Die Zahlen müssen den Betrag ergeben.",
@@ -25,7 +25,7 @@
   "refusalCounterCashEntry": "Diese Bargeldbuchung wird nicht angenommen: Der Grund steht nicht auf der Liste, der Betrag liegt über Ihrer Grenze, oder die Zahlen ergeben nicht den Betrag.",
   "refusalCounterDayClose": "Der Tag kann nicht abgeschlossen werden: Eine Kasse ist noch offen, oder der Tag ist schon abgeschlossen.",
   "refusalCounterDayOpen": "Der Tag dieser Kasse ist schon abgeschlossen: Sie wird morgen wieder geöffnet.",
-  "settingLabelCounterOfflineMaxMinutes": "Längste Offline-Zeit (Minuten)",
+  "settingLabelCounterOfflineMaxMinutes": "Die Kasse darf ohne Verbindung verkaufen für",
   "@settingLabelCounterOfflineMaxMinutes": {
     "description": "#4373 setting label"
   },
@@ -33,7 +33,7 @@
   "@settingHintCounterOfflineMaxMinutes": {
     "description": "#4373 setting hint"
   },
-  "settingLabelCounterOfflineMaxSales": "Höchstzahl Offline-Verkäufe je Kassensitzung",
+  "settingLabelCounterOfflineMaxSales": "Verkäufe ohne Verbindung je Kassensitzung höchstens",
   "@settingLabelCounterOfflineMaxSales": {
     "description": "#4373 setting label"
   },
@@ -41,7 +41,7 @@
   "@settingHintCounterOfflineMaxSales": {
     "description": "#4373 setting hint"
   },
-  "settingLabelCounterOfflinePriceTolerance": "Erlaubte Preisabweichung offline (%)",
+  "settingLabelCounterOfflinePriceTolerance": "Der Preis eines Verkaufs ohne Verbindung darf abweichen um",
   "@settingLabelCounterOfflinePriceTolerance": {
     "description": "#4373 setting label"
   },

@@ -63,7 +63,7 @@
   "@refusalCounterTenderState": {
     "description": "#4185 refusal"
   },
-  "settingLabelCounterBlindCount": "Count the drawer blind",
+  "settingLabelCounterBlindCount": "The count does not show what is expected",
   "@settingLabelCounterBlindCount": {
     "description": "#4367 setting label/hint or refusal"
   },
@@ -103,7 +103,7 @@
   "@refusalCounterDayOpen": {
     "description": "#4367 setting label/hint or refusal"
   },
-  "settingLabelCounterOfflineMaxMinutes": "Longest offline period (minutes)",
+  "settingLabelCounterOfflineMaxMinutes": "The till may sell without a connection for",
   "@settingLabelCounterOfflineMaxMinutes": {
     "description": "#4373 setting label"
   },
@@ -111,7 +111,7 @@
   "@settingHintCounterOfflineMaxMinutes": {
     "description": "#4373 setting hint"
   },
-  "settingLabelCounterOfflineMaxSales": "Most offline sales per till session",
+  "settingLabelCounterOfflineMaxSales": "Sales without a connection per till session at most",
   "@settingLabelCounterOfflineMaxSales": {
     "description": "#4373 setting label"
   },
@@ -119,7 +119,7 @@
   "@settingHintCounterOfflineMaxSales": {
     "description": "#4373 setting hint"
   },
-  "settingLabelCounterOfflinePriceTolerance": "Price difference allowed offline (%)",
+  "settingLabelCounterOfflinePriceTolerance": "The price of a sale without a connection may differ by",
   "@settingLabelCounterOfflinePriceTolerance": {
     "description": "#4373 setting label"
   },

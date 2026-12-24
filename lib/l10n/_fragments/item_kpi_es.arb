@@ -3,7 +3,7 @@
   "purchasesNoItem": "Ningún artículo",
   "purchasesQuantity": "Cantidad",
   "purchasesUnit": "Unidad (p. ej. caja, resma)",
-  "settingLabelPurchaseItemCostMethod": "Cómo se lee el coste unitario de un artículo en los márgenes",
+  "settingLabelPurchaseItemCostMethod": "El coste de un artículo en los márgenes es",
   "settingHintPurchaseItemCostMethod": "average: todas las compras aprobadas del artículo hasta el final del periodo, ponderadas por sus unidades. last: la última compra fechada hasta entonces. No cambia ningún documento, solo los márgenes.",
   "biItemPricesTitle": "Precios de artículos por proveedor",
   "biItemPricesBasis": "{lines} líneas de compra de {items} artículos",

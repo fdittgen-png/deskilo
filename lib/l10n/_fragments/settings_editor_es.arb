@@ -28,7 +28,7 @@
   "@settingGroupDunning": {
     "description": "#2484 settings: Settings group title."
   },
-  "settingLabelDunningFirstAfterDays": "Días para pagar antes del primer recordatorio",
+  "settingLabelDunningFirstAfterDays": "El primer recordatorio está previsto después de",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },

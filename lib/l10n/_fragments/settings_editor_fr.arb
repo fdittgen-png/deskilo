@@ -28,7 +28,7 @@
   "@settingGroupDunning": {
     "description": "#2484 settings: Settings group title."
   },
-  "settingLabelDunningFirstAfterDays": "Jours pour payer avant la première relance",
+  "settingLabelDunningFirstAfterDays": "La première relance est prévue après",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },

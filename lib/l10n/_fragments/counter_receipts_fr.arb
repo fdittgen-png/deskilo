@@ -15,7 +15,7 @@
   "refusalCounterKept": "Ceci reste tel qu'il a été enregistré et ne peut pas être modifié maintenant.",
   "refusalCounterGoods": "Les marchandises ne peuvent pas être vendues ou reprises ici : le registre des marchandises est désactivé, ou il n'y a pas de lieu d'où les prendre ou où les remettre.",
   "refusalCounterTenderState": "Cette autorisation par carte est encore ouverte, inconnue ou déjà réglée : interrogez le prestataire au lieu de redemander.",
-  "settingLabelCounterBlindCount": "Compter le tiroir à l'aveugle",
+  "settingLabelCounterBlindCount": "Le comptage ne montre pas le montant attendu",
   "settingHintCounterBlindCount": "Tant qu'une session est ouverte, la caisse ne voit pas les espèces attendues : elle compte le tiroir et voit l'écart après la fermeture. Qui peut voir les finances le voit toujours.",
   "settingLabelCounterCountByDenomination": "Compter par coupures",
   "settingHintCounterCountByDenomination": "Le fond de caisse et le tiroir compté sont donnés par coupures (combien de chaque billet et pièce) plutôt qu'en total. Les nombres doivent correspondre au montant.",
@@ -25,7 +25,7 @@
   "refusalCounterCashEntry": "Cette écriture d'espèces n'est pas acceptée : le motif n'est pas dans la liste, le montant dépasse votre limite, ou les nombres ne correspondent pas.",
   "refusalCounterDayClose": "La journée ne peut pas être clôturée : une caisse est encore ouverte, ou la journée est déjà clôturée.",
   "refusalCounterDayOpen": "La journée de cette caisse est déjà clôturée : elle sera ouverte à nouveau demain.",
-  "settingLabelCounterOfflineMaxMinutes": "Durée maximale hors ligne (minutes)",
+  "settingLabelCounterOfflineMaxMinutes": "La caisse peut vendre sans connexion pendant",
   "@settingLabelCounterOfflineMaxMinutes": {
     "description": "#4373 setting label"
   },
@@ -33,7 +33,7 @@
   "@settingHintCounterOfflineMaxMinutes": {
     "description": "#4373 setting hint"
   },
-  "settingLabelCounterOfflineMaxSales": "Nombre maximal de ventes hors ligne par session de caisse",
+  "settingLabelCounterOfflineMaxSales": "Ventes sans connexion par session de caisse, au plus",
   "@settingLabelCounterOfflineMaxSales": {
     "description": "#4373 setting label"
   },
@@ -41,7 +41,7 @@
   "@settingHintCounterOfflineMaxSales": {
     "description": "#4373 setting hint"
   },
-  "settingLabelCounterOfflinePriceTolerance": "Écart de prix toléré hors ligne (%)",
+  "settingLabelCounterOfflinePriceTolerance": "Le prix d'une vente sans connexion peut différer de",
   "@settingLabelCounterOfflinePriceTolerance": {
     "description": "#4373 setting label"
   },

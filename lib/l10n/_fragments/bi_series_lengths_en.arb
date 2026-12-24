@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "settingLabelBiSeriesMonths": "Monthly evolution length",
+  "settingLabelBiSeriesMonths": "A chart by month shows",
   "@settingLabelBiSeriesMonths": {
     "description": "#2578 settings: Setting label."
   },
@@ -8,7 +8,7 @@
   "@settingHintBiSeriesMonths": {
     "description": "#2578 settings: Setting hint."
   },
-  "settingLabelBiSeriesQuarters": "Quarterly evolution length",
+  "settingLabelBiSeriesQuarters": "A chart by quarter shows",
   "@settingLabelBiSeriesQuarters": {
     "description": "#2578 settings: Setting label."
   },
@@ -16,7 +16,7 @@
   "@settingHintBiSeriesQuarters": {
     "description": "#2578 settings: Setting hint."
   },
-  "settingLabelBiSeriesYears": "Yearly evolution length",
+  "settingLabelBiSeriesYears": "A chart by year shows",
   "@settingLabelBiSeriesYears": {
     "description": "#2578 settings: Setting label."
   },

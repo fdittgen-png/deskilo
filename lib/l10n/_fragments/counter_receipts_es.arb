@@ -15,7 +15,7 @@
   "refusalCounterKept": "Esto queda tal como se registró y ahora no se puede cambiar.",
   "refusalCounterGoods": "Aquí no se pueden vender ni recuperar mercancías: el libro de mercancías está desactivado, o no hay un lugar de donde tomarlas o donde devolverlas.",
   "refusalCounterTenderState": "Esta autorización de tarjeta sigue abierta, es desconocida o ya está resuelta: consulte al proveedor en lugar de pedirla otra vez.",
-  "settingLabelCounterBlindCount": "Contar el cajón a ciegas",
+  "settingLabelCounterBlindCount": "El recuento no muestra el importe esperado",
   "settingHintCounterBlindCount": "Mientras una sesión está abierta, la caja no ve el efectivo esperado: cuenta el cajón y ve la diferencia después del cierre. Quien puede ver las finanzas siempre lo ve.",
   "settingLabelCounterCountByDenomination": "Contar por denominaciones",
   "settingHintCounterCountByDenomination": "El fondo y el cajón contado se dan por denominaciones (cuántos de cada billete y moneda) en lugar de un total. Las cuentas deben sumar el importe.",
@@ -25,7 +25,7 @@
   "refusalCounterCashEntry": "Este apunte de efectivo no se acepta: el motivo no está en la lista, el importe supera su límite, o las cuentas no suman.",
   "refusalCounterDayClose": "No se puede cerrar el día: una caja sigue abierta, o el día ya está cerrado.",
   "refusalCounterDayOpen": "El día de esta caja ya está cerrado: se abrirá de nuevo mañana.",
-  "settingLabelCounterOfflineMaxMinutes": "Tiempo máximo sin conexión (minutos)",
+  "settingLabelCounterOfflineMaxMinutes": "La caja puede vender sin conexión durante",
   "@settingLabelCounterOfflineMaxMinutes": {
     "description": "#4373 setting label"
   },
@@ -33,7 +33,7 @@
   "@settingHintCounterOfflineMaxMinutes": {
     "description": "#4373 setting hint"
   },
-  "settingLabelCounterOfflineMaxSales": "Máximo de ventas sin conexión por sesión de caja",
+  "settingLabelCounterOfflineMaxSales": "Ventas sin conexión por sesión de caja, como máximo",
   "@settingLabelCounterOfflineMaxSales": {
     "description": "#4373 setting label"
   },
@@ -41,7 +41,7 @@
   "@settingHintCounterOfflineMaxSales": {
     "description": "#4373 setting hint"
   },
-  "settingLabelCounterOfflinePriceTolerance": "Diferencia de precio admitida sin conexión (%)",
+  "settingLabelCounterOfflinePriceTolerance": "El precio de una venta sin conexión puede variar en",
   "@settingLabelCounterOfflinePriceTolerance": {
     "description": "#4373 setting label"
   },

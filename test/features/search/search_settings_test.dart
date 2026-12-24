@@ -192,7 +192,7 @@ void main() {
     await _pump(tester);
     await _find(tester, 'approve below');
     final said = _said(tester, 'setting:$_approve');
-    expect(said.first, contains('one person may decide'));
+    expect(said.first, contains('One person may approve a bill'));
     expect(said.last, startsWith('0 currency units · '));
   });
 

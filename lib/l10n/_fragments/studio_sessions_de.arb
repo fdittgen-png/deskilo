@@ -157,7 +157,7 @@
   "sessionTimetableDurationRange": "Von {min} bis {max} Minuten.",
   "sessionTimetableRefusedOn": "{words} ({day})",
   "masterDataSessionTimetableDesc": "Die wöchentlichen Kurse und ihre Sitzungen.",
-  "settingLabelSessionsBookingOpensDays": "Kurse: Buchung öffnet (Tage vorher)",
+  "settingLabelSessionsBookingOpensDays": "Kurse: Buchung öffnet vor dem Beginn",
   "@settingLabelSessionsBookingOpensDays": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -165,7 +165,7 @@
   "@settingHintSessionsBookingOpensDays": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsBookingClosesMinutes": "Kurse: Buchung schließt (Minuten vorher)",
+  "settingLabelSessionsBookingClosesMinutes": "Kurse: Buchung schließt vor dem Beginn",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -173,7 +173,7 @@
   "@settingHintSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsCancelDeadlineHours": "Kurse: rechtzeitig stornieren bis (Stunden vorher)",
+  "settingLabelSessionsCancelDeadlineHours": "Kurse: rechtzeitig stornieren vor dem Beginn",
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -213,7 +213,7 @@
   "@settingHintSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsWaitingPromoteUntilMinutes": "Kurse: ein freier Platz rückt jemanden nach bis (Minuten vorher)",
+  "settingLabelSessionsWaitingPromoteUntilMinutes": "Kurse: Nachrücken von der Warteliste endet vor dem Beginn",
   "@settingLabelSessionsWaitingPromoteUntilMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -237,7 +237,7 @@
   "@settingHintSessionsMinParticipants": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsMinParticipantsCheckHours": "Kurse: die Mindestgröße wird geprüft (Stunden vorher)",
+  "settingLabelSessionsMinParticipantsCheckHours": "Kurse: Prüfung der Mindestgröße vor dem Beginn",
   "@settingLabelSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
   },

@@ -177,7 +177,7 @@
   "@suppliersSavedOpen": {
     "description": "#2863 supplier lookup"
   },
-  "settingLabelPurchaseSupplierLookupTimeoutSeconds": "Supplier lookup wait (seconds)",
+  "settingLabelPurchaseSupplierLookupTimeoutSeconds": "A supplier lookup gives up after",
   "@settingLabelPurchaseSupplierLookupTimeoutSeconds": {
     "description": "#2863 supplier lookup"
   },

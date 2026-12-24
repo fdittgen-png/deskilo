@@ -48,7 +48,7 @@ class SettingAbout extends ConsumerWidget {
     final lines = [
       ?settingHint(l10n, d.key),
       if (range) ?settingRangeText(l10n, d, appFormatOf(context).money),
-      if (d.floor != null) l10n.settingFloorNote('${d.floor}', settingUnitLabel(l10n, d.unit)),
+      if (d.floor != null) l10n.settingFloorNote('${d.floor}', settingUnitLabel(l10n, d.shownUnit)),
       settingOriginLabel(l10n, set.originOf(d.key)),
       if (withheldBy != null) l10n.settingEditWithheld(permissionLabel(l10n, withheldBy!)),
       if (!d.editable) l10n.labelWithValue(l10n.settingGuardrail, d.note.isEmpty ? l10n.settingGuardrailFallback : d.note),
@@ -88,7 +88,7 @@ class SettingAbout extends ConsumerWidget {
       action: () async => versions = await ref.read(settingsSourceProvider).history(workspaceId, definition.key),
     );
     if (!read || !context.mounted) return;
-    final unit = settingUnitLabel(l10n, definition.unit);
+    final unit = settingUnitLabel(l10n, definition.shownUnit);
     await showTask<void>(
       context,
       size: TaskSize.standard,

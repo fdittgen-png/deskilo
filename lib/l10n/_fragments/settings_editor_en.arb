@@ -28,7 +28,7 @@
   "@settingGroupDunning": {
     "description": "#2484 settings: Settings group title."
   },
-  "settingLabelDunningFirstAfterDays": "Days to pay before the first reminder",
+  "settingLabelDunningFirstAfterDays": "The first reminder is due after",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },

@@ -82,7 +82,7 @@ void main() {
     expect(_value('dunning.first_after_days'), findsOneWidget);
     Rect text(String key, int at) =>
         tester.getRect(find.descendant(of: _value(key), matching: find.byType(Text)).at(at));
-    const short = 'sales.partial_delivery', long = 'dunning.first_after_days';
+    const short = 'sales.partial_delivery', long = 'quotes.line_number_step';
     expect(text(short, 0).top, text(short, 1).top);
     expect(text(short, 0).right, lessThan(text(short, 1).left));
     expect(text(long, 1).top, greaterThanOrEqualTo(text(long, 0).bottom), reason: 'too long for one line: the value under the name');

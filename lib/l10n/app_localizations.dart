@@ -80490,7 +80490,7 @@ abstract class AppLocalizations {
   /// #2380 Settings: the window of a suggestion by amount.
   ///
   /// In en, this message translates to:
-  /// **'Invoice window for a payment without reference'**
+  /// **'A payment without a reference may match invoices of the last'**
   String get settingLabelBankMatchWindowDays;
 
   /// #2578 BI settings
@@ -80532,19 +80532,19 @@ abstract class AppLocalizations {
   /// #2578 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Monthly evolution length'**
+  /// **'A chart by month shows'**
   String get settingLabelBiSeriesMonths;
 
   /// #2578 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Quarterly evolution length'**
+  /// **'A chart by quarter shows'**
   String get settingLabelBiSeriesQuarters;
 
   /// #2578 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Yearly evolution length'**
+  /// **'A chart by year shows'**
   String get settingLabelBiSeriesYears;
 
   /// #2486 settings: Setting label.
@@ -80562,13 +80562,13 @@ abstract class AppLocalizations {
   /// #2486 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Check-in reminder lead time'**
+  /// **'The reminder to check in comes before the start by'**
   String get settingLabelBookingCheckInReminderLeadMinutes;
 
   /// #2486 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Check-in reminder horizon'**
+  /// **'A device prepares check-in reminders for the next'**
   String get settingLabelBookingCheckInReminderLookaheadDays;
 
   /// #2486 settings: Setting label.
@@ -80580,13 +80580,13 @@ abstract class AppLocalizations {
   /// #2486 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Shortest on-the-spot stay'**
+  /// **'A stay taken on the spot lasts at least'**
   String get settingLabelBookingWalkUpFloorMinutes;
 
   /// #2486 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'On-the-spot stay'**
+  /// **'A stay taken on the spot lasts'**
   String get settingLabelBookingWalkUpWindowMinutes;
 
   /// Settings editor: the label of the setting that says what kind of business the workspace is (#3549).
@@ -80682,7 +80682,7 @@ abstract class AppLocalizations {
   /// #4367 setting label/hint or refusal
   ///
   /// In en, this message translates to:
-  /// **'Count the drawer blind'**
+  /// **'The count does not show what is expected'**
   String get settingLabelCounterBlindCount;
 
   /// #4932 till commissioning
@@ -80742,19 +80742,19 @@ abstract class AppLocalizations {
   /// #4373 setting label
   ///
   /// In en, this message translates to:
-  /// **'Longest offline period (minutes)'**
+  /// **'The till may sell without a connection for'**
   String get settingLabelCounterOfflineMaxMinutes;
 
   /// #4373 setting label
   ///
   /// In en, this message translates to:
-  /// **'Most offline sales per till session'**
+  /// **'Sales without a connection per till session at most'**
   String get settingLabelCounterOfflineMaxSales;
 
   /// #4373 setting label
   ///
   /// In en, this message translates to:
-  /// **'Price difference allowed offline (%)'**
+  /// **'The price of a sale without a connection may differ by'**
   String get settingLabelCounterOfflinePriceTolerance;
 
   /// #4367 setting label/hint or refusal
@@ -80772,7 +80772,7 @@ abstract class AppLocalizations {
   /// #4454 the setting counter.terminal_operator_minutes in the business settings
   ///
   /// In en, this message translates to:
-  /// **'Board cashier: minutes'**
+  /// **'A cashier stays signed in at a board for'**
   String get settingLabelCounterTerminalOperatorMinutes;
 
   /// #4454 the setting counter.terminal_pair_attempts in the business settings
@@ -80790,7 +80790,7 @@ abstract class AppLocalizations {
   /// #4932 till commissioning
   ///
   /// In en, this message translates to:
-  /// **'TSE outage cutoff (hours)'**
+  /// **'The till goes on without its TSE for'**
   String get settingLabelCounterTseOutageCutoffHours;
 
   /// #2488 Setting label.
@@ -80808,13 +80808,13 @@ abstract class AppLocalizations {
   /// #2486 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Directory look-ahead'**
+  /// **'The list of members shows who comes in the next'**
   String get settingLabelDirectoryUpcomingWindowDays;
 
   /// #2484 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Days to pay before the first reminder'**
+  /// **'The first reminder is due after'**
   String get settingLabelDunningFirstAfterDays;
 
   /// #5145 Settings: the largest supplier e-invoice the inbox reads.
@@ -80826,7 +80826,7 @@ abstract class AppLocalizations {
   /// #4325 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'E-invoice attempt left half-way'**
+  /// **'An e-invoice that was not sent is reported after'**
   String get settingLabelEinvoiceStuckAttemptMinutes;
 
   /// #2563 C2 answer wait: settingLabelFederationAnswerWaitSeconds
@@ -80940,7 +80940,7 @@ abstract class AppLocalizations {
   /// #2487 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Message edit window'**
+  /// **'A sent message can be changed for'**
   String get settingLabelMessagingEditWindowMinutes;
 
   /// #2485 settings: Settings group title.
@@ -81042,7 +81042,7 @@ abstract class AppLocalizations {
   /// #2486 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Online window'**
+  /// **'Somebody counts as online for'**
   String get settingLabelPresenceOnlineWindowMinutes;
 
   /// #3098 settings: Setting label.
@@ -81060,19 +81060,19 @@ abstract class AppLocalizations {
   /// #3294 step 4 items on purchase lines
   ///
   /// In en, this message translates to:
-  /// **'How an item\'s unit cost is read in the margins'**
+  /// **'The cost of an item in the margins is'**
   String get settingLabelPurchaseItemCostMethod;
 
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Payments a second person records from (currency units)'**
+  /// **'A second person records payments from'**
   String get settingLabelPurchasePaymentChecker;
 
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Amount below which one person may decide their own bills and reimbursements (currency units)'**
+  /// **'One person may approve a bill below'**
   String get settingLabelPurchaseSingleApproval;
 
   /// #2863 supplier lookup
@@ -81084,37 +81084,37 @@ abstract class AppLocalizations {
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
-  /// **'Supplier lookup wait (seconds)'**
+  /// **'A supplier lookup gives up after'**
   String get settingLabelPurchaseSupplierLookupTimeoutSeconds;
 
   /// #4968 purchase controls
   ///
   /// In en, this message translates to:
-  /// **'Bill variance tolerance'**
+  /// **'A bill may differ from its order by'**
   String get settingLabelPurchaseVarianceTolerance;
 
   /// #4291 label of the setting quotes.default_validity_days
   ///
   /// In en, this message translates to:
-  /// **'Default validity of a quote'**
+  /// **'A new quote is valid for'**
   String get settingLabelQuoteDefaultValidity;
 
   /// #4996 label of the setting quotes.line_number_step
   ///
   /// In en, this message translates to:
-  /// **'Line number step of quotes and orders'**
+  /// **'Lines of quotes and orders are numbered in steps of'**
   String get settingLabelQuoteLineNumberStep;
 
   /// #4291 label of the setting quotes.max_validity_days
   ///
   /// In en, this message translates to:
-  /// **'Longest validity of a quote'**
+  /// **'A quote may be valid for at most'**
   String get settingLabelQuoteMaxValidity;
 
   /// #2487 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Recent export window'**
+  /// **'An export of the data counts as recent for'**
   String get settingLabelReadinessRecentExportDays;
 
   /// #2378 records location
@@ -81144,7 +81144,7 @@ abstract class AppLocalizations {
   /// #2571 retention settings
   ///
   /// In en, this message translates to:
-  /// **'Record retention, US state (years)'**
+  /// **'The US state asks to keep records for'**
   String get settingLabelRetentionUsYears;
 
   /// Name of the setting: how the goods of a new quote or order change hands.
@@ -81162,7 +81162,7 @@ abstract class AppLocalizations {
   /// the name of the setting sales.max_order_discount_percent
   ///
   /// In en, this message translates to:
-  /// **'Largest discount on an order (%)'**
+  /// **'Largest discount on an order'**
   String get settingLabelSalesMaxOrderDiscount;
 
   /// the name of the setting sales.partial_delivery
@@ -81210,13 +81210,13 @@ abstract class AppLocalizations {
   /// Shown as a text in settings labels (workspace).
   ///
   /// In en, this message translates to:
-  /// **'Workspace badge failure ceiling'**
+  /// **'Wrong PINs that pause the badges for everybody'**
   String get settingLabelSecurityBadgeWorkspaceFailureLimit;
 
   /// #2485 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Invitation validity'**
+  /// **'An invitation is valid for'**
   String get settingLabelSecurityInvitationExpiryDays;
 
   /// #3637 the setting: the buffer after an appointment
@@ -81234,7 +81234,7 @@ abstract class AppLocalizations {
   /// #3637 the setting: the share of the price asked as a deposit
   ///
   /// In en, this message translates to:
-  /// **'Appointments: deposit (% of the price)'**
+  /// **'Appointments: deposit, as a share of the price'**
   String get settingLabelSessionsAppointmentDepositPercent;
 
   /// #3637 the setting: how long a time is held while its deposit is paid
@@ -81258,31 +81258,31 @@ abstract class AppLocalizations {
   /// #3635 settings: label of sessions.attendance_close_minutes
   ///
   /// In en, this message translates to:
-  /// **'Classes: attendance closes (minutes after)'**
+  /// **'Classes: attendance stays open after the end for'**
   String get settingLabelSessionsAttendanceCloseMinutes;
 
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
-  /// **'Classes: booking closes (minutes before)'**
+  /// **'Classes: booking closes before the start by'**
   String get settingLabelSessionsBookingClosesMinutes;
 
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
-  /// **'Classes: booking opens (days before)'**
+  /// **'Classes: booking opens before the start by'**
   String get settingLabelSessionsBookingOpensDays;
 
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
-  /// **'Classes: cancel in time until (hours before)'**
+  /// **'Classes: cancelling in time ends before the start by'**
   String get settingLabelSessionsCancelDeadlineHours;
 
   /// #3635 settings: label of sessions.check_in_opens_minutes
   ///
   /// In en, this message translates to:
-  /// **'Classes: check-in opens (minutes before)'**
+  /// **'Classes: check-in opens before the start by'**
   String get settingLabelSessionsCheckInOpensMinutes;
 
   /// The setting: how many class places with an unpaid pass one person may hold at once.
@@ -81354,7 +81354,7 @@ abstract class AppLocalizations {
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
-  /// **'Classes: the smallest class is checked (hours before)'**
+  /// **'Classes: the smallest class is checked before the start by'**
   String get settingLabelSessionsMinParticipantsCheckHours;
 
   /// #3632 a booking rule in the settings
@@ -81384,7 +81384,7 @@ abstract class AppLocalizations {
   /// label of the setting sessions.request_close_hours
   ///
   /// In en, this message translates to:
-  /// **'Classes: requests close before the start'**
+  /// **'Classes: requests close before the start by'**
   String get settingLabelSessionsRequestCloseHours;
 
   /// label of the setting sessions.request_deciders
@@ -81480,7 +81480,7 @@ abstract class AppLocalizations {
   /// #3635 settings: label of sessions.self_check_in_minutes
   ///
   /// In en, this message translates to:
-  /// **'Classes: self check-in (minutes before)'**
+  /// **'Classes: self check-in opens before the start by'**
   String get settingLabelSessionsSelfCheckInMinutes;
 
   /// #3632 a booking rule in the settings
@@ -81492,7 +81492,7 @@ abstract class AppLocalizations {
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
-  /// **'Classes: a freed place moves someone in until (minutes before)'**
+  /// **'Classes: the waiting list stops moving up before the start by'**
   String get settingLabelSessionsWaitingPromoteUntilMinutes;
 
   /// #4293 the places of the stock: a label, a message or a setting
@@ -81510,25 +81510,25 @@ abstract class AppLocalizations {
   /// #4295 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Cycle count: high-value threshold'**
+  /// **'Goods count as valuable from'**
   String get settingLabelStockCycleCountHighValueMinor;
 
   /// #4295 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Cycle count: overdue after'**
+  /// **'A count past its due date is reported after'**
   String get settingLabelStockCycleCountOverdueDays;
 
   /// #4431 setting label
   ///
   /// In en, this message translates to:
-  /// **'Expiry report: look ahead'**
+  /// **'The expiry report looks ahead'**
   String get settingLabelStockExpiryHorizonDays;
 
   /// #4361 setting label/hint
   ///
   /// In en, this message translates to:
-  /// **'Default count cycle (days)'**
+  /// **'Goods are counted every'**
   String get settingLabelStockGroupDefaultCountDays;
 
   /// #4361 setting label/hint
@@ -81570,7 +81570,7 @@ abstract class AppLocalizations {
   /// #4362/#4359 setting label/hint
   ///
   /// In en, this message translates to:
-  /// **'Days before a retired tag is bound again'**
+  /// **'A retired tag can be used again after'**
   String get settingLabelStockTagRebindGraceDays;
 
   /// #4365 G16 the shop business kind
@@ -81624,7 +81624,7 @@ abstract class AppLocalizations {
   /// #2487 retention settings
   ///
   /// In en, this message translates to:
-  /// **'VAT-number check freshness'**
+  /// **'A checked VAT number counts for'**
   String get settingLabelVatViesEvidenceDays;
 
   /// #5145 Settings: the largest configuration file a restore reads.

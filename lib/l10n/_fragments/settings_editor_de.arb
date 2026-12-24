@@ -28,7 +28,7 @@
   "@settingGroupDunning": {
     "description": "#2484 settings: Settings group title."
   },
-  "settingLabelDunningFirstAfterDays": "Tage zum Bezahlen vor der ersten Mahnung",
+  "settingLabelDunningFirstAfterDays": "Die erste Mahnung ist fällig nach",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },

@@ -28456,7 +28456,7 @@
   },
   "settingLabelBankImportMaxBytes": "Tamaño máximo de un extracto bancario",
   "settingLabelBankImportMaxLines": "Movimientos por extracto bancario",
-  "settingLabelBankMatchWindowDays": "Ventana de facturas para un pago sin referencia",
+  "settingLabelBankMatchWindowDays": "Un pago sin referencia se compara con facturas de los últimos",
   "settingLabelBiBatchMaxRequests": "Cifras por lectura de informe",
   "@settingLabelBiBatchMaxRequests": {
     "description": "#2578 BI settings"
@@ -28475,9 +28475,9 @@
   "@settingLabelBiReportMaxVisuals": {
     "description": "#2579 report limits"
   },
-  "settingLabelBiSeriesMonths": "Longitud de la evolución mensual",
-  "settingLabelBiSeriesQuarters": "Longitud de la evolución trimestral",
-  "settingLabelBiSeriesYears": "Longitud de la evolución anual",
+  "settingLabelBiSeriesMonths": "Un gráfico por meses muestra",
+  "settingLabelBiSeriesQuarters": "Un gráfico por trimestres muestra",
+  "settingLabelBiSeriesYears": "Un gráfico por años muestra",
   "settingLabelBillingMaxAdvanceDays": "Antelación de la factura de suscripción",
   "@settingLabelBillingMaxAdvanceDays": {
     "description": "#2486 settings: Setting label."
@@ -28486,11 +28486,11 @@
   "@settingLabelBookingCheckInLeewayMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingCheckInReminderLeadMinutes": "Antelación del recordatorio de registro",
+  "settingLabelBookingCheckInReminderLeadMinutes": "El recordatorio de registro precede al inicio en",
   "@settingLabelBookingCheckInReminderLeadMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingCheckInReminderLookaheadDays": "Horizonte del recordatorio de registro",
+  "settingLabelBookingCheckInReminderLookaheadDays": "Un dispositivo prepara los recordatorios de los próximos",
   "@settingLabelBookingCheckInReminderLookaheadDays": {
     "description": "#2486 settings: Setting label."
   },
@@ -28498,11 +28498,11 @@
   "@settingLabelBookingIntentLedgerCap": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingWalkUpFloorMinutes": "Estancia inmediata más corta",
+  "settingLabelBookingWalkUpFloorMinutes": "Una estancia tomada en el momento dura al menos",
   "@settingLabelBookingWalkUpFloorMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingWalkUpWindowMinutes": "Estancia inmediata",
+  "settingLabelBookingWalkUpWindowMinutes": "Una estancia tomada en el momento dura",
   "@settingLabelBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },
@@ -28524,7 +28524,7 @@
   "settingLabelCalendarViewWide": "Primera vista en el ordenador",
   "settingLabelCalendarWeekdays": "Días de una semana",
   "settingLabelClientRecordsAccessWindowMonths": "Expedientes de clientes: meses tras la última cita",
-  "settingLabelCounterBlindCount": "Contar el cajón a ciegas",
+  "settingLabelCounterBlindCount": "El recuento no muestra el importe esperado",
   "settingLabelCounterCommissioningMode": "Puesta en servicio de las cajas",
   "settingLabelCounterCountByDenomination": "Contar por denominaciones",
   "settingLabelCounterCustomerlessSales": "Ventas sin cliente nombrado",
@@ -28537,36 +28537,36 @@
   "settingLabelCounterLayoutCashierReorder": "Los cajeros reordenan las teclas",
   "settingLabelCounterLayoutMaxCells": "Tamaño del diseño de caja",
   "settingLabelCounterMaxDiscount": "Descuento máximo en la caja",
-  "settingLabelCounterOfflineMaxMinutes": "Tiempo máximo sin conexión (minutos)",
+  "settingLabelCounterOfflineMaxMinutes": "La caja puede vender sin conexión durante",
   "@settingLabelCounterOfflineMaxMinutes": {
     "description": "#4373 setting label"
   },
-  "settingLabelCounterOfflineMaxSales": "Máximo de ventas sin conexión por sesión de caja",
+  "settingLabelCounterOfflineMaxSales": "Ventas sin conexión por sesión de caja, como máximo",
   "@settingLabelCounterOfflineMaxSales": {
     "description": "#4373 setting label"
   },
-  "settingLabelCounterOfflinePriceTolerance": "Diferencia de precio admitida sin conexión (%)",
+  "settingLabelCounterOfflinePriceTolerance": "El precio de una venta sin conexión puede variar en",
   "@settingLabelCounterOfflinePriceTolerance": {
     "description": "#4373 setting label"
   },
   "settingLabelCounterPaidOutLimit": "Mayor salida sin autorización",
   "settingLabelCounterSellingPlace": "Lugar desde el que vende la caja",
-  "settingLabelCounterTerminalOperatorMinutes": "Cajero de un dispositivo: minutos",
+  "settingLabelCounterTerminalOperatorMinutes": "Un cajero sigue conectado a un terminal de caja durante",
   "settingLabelCounterTerminalPairAttempts": "Código de conexión de un dispositivo: intentos",
   "settingLabelCounterTerminalPairMinutes": "Código de conexión de un dispositivo: minutos",
-  "settingLabelCounterTseOutageCutoffHours": "Plazo de avería de la TSE (horas)",
+  "settingLabelCounterTseOutageCutoffHours": "La caja sigue sin su TSE durante",
   "settingLabelDirectoryGeocoderUrl": "Servicio de búsqueda de direcciones",
   "settingLabelDirectoryTileUrlTemplate": "Servidor de teselas del mapa",
-  "settingLabelDirectoryUpcomingWindowDays": "Vista previa del directorio",
+  "settingLabelDirectoryUpcomingWindowDays": "El directorio muestra quién viene en los próximos",
   "@settingLabelDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelDunningFirstAfterDays": "Días para pagar antes del primer recordatorio",
+  "settingLabelDunningFirstAfterDays": "El primer recordatorio está previsto después de",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
   "settingLabelEinvoiceInboxMaxBytes": "Tamaño máximo de una factura electrónica de proveedor",
-  "settingLabelEinvoiceStuckAttemptMinutes": "Intento de factura electrónica interrumpido",
+  "settingLabelEinvoiceStuckAttemptMinutes": "Una factura electrónica sin enviar se avisa después de",
   "settingLabelFederationAnswerWaitSeconds": "Espera de respuesta entre servidores",
   "settingLabelFederationFactDrainBatch": "Hechos de pertenencia enviados por minuto",
   "settingLabelFederationRetentionHours": "Conservación de los intercambios entre servidores",
@@ -28606,7 +28606,7 @@
   },
   "settingLabelMenuMemberFirstActivity": "Menú: lo que los miembros ven primero",
   "settingLabelMenuStaffFirstActivity": "Menú: lo que el equipo ve primero",
-  "settingLabelMessagingEditWindowMinutes": "Plazo para editar un mensaje",
+  "settingLabelMessagingEditWindowMinutes": "Un mensaje enviado se puede cambiar durante",
   "@settingLabelMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting label."
   },
@@ -28647,37 +28647,37 @@
   "settingLabelPersonalReservationMaxWindowDays": "Tope del periodo de las reservas",
   "settingLabelPersonalReservationPageSize": "Reservas por página",
   "settingLabelPersonalReservationWindowDays": "Periodo de las reservas",
-  "settingLabelPresenceOnlineWindowMinutes": "Ventana en línea",
+  "settingLabelPresenceOnlineWindowMinutes": "Una persona cuenta como en línea durante",
   "@settingLabelPresenceOnlineWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },
   "settingLabelPresenceResyncAfterAwayMinutes": "Releer tras una ausencia",
   "settingLabelPrivacyMemberSelfService": "Los miembros exportan y borran ellos mismos sus datos",
-  "settingLabelPurchaseItemCostMethod": "Cómo se lee el coste unitario de un artículo en los márgenes",
-  "settingLabelPurchasePaymentChecker": "Pagos que registra una segunda persona desde (unidades monetarias)",
+  "settingLabelPurchaseItemCostMethod": "El coste de un artículo en los márgenes es",
+  "settingLabelPurchasePaymentChecker": "Una segunda persona registra los pagos desde",
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchaseSingleApproval": "Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)",
+  "settingLabelPurchaseSingleApproval": "Una sola persona puede aprobar una factura de menos de",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
   "settingLabelPurchaseSupplierLookupPerMinute": "Búsquedas de proveedores por persona y minuto",
-  "settingLabelPurchaseSupplierLookupTimeoutSeconds": "Espera de la búsqueda de proveedores (segundos)",
-  "settingLabelPurchaseVarianceTolerance": "Tolerancia de desviación de facturas",
-  "settingLabelQuoteDefaultValidity": "Validez predeterminada de un presupuesto",
+  "settingLabelPurchaseSupplierLookupTimeoutSeconds": "La búsqueda de un proveedor se abandona después de",
+  "settingLabelPurchaseVarianceTolerance": "Una factura puede diferir de su pedido en",
+  "settingLabelQuoteDefaultValidity": "Un presupuesto nuevo es válido durante",
   "@settingLabelQuoteDefaultValidity": {
     "description": "#4291 label of the setting quotes.default_validity_days"
   },
-  "settingLabelQuoteLineNumberStep": "Paso de los números de línea de presupuestos y pedidos",
+  "settingLabelQuoteLineNumberStep": "Las líneas de presupuestos y pedidos se numeran en pasos de",
   "@settingLabelQuoteLineNumberStep": {
     "description": "#4996 label of the setting quotes.line_number_step"
   },
-  "settingLabelQuoteMaxValidity": "Validez máxima de un presupuesto",
+  "settingLabelQuoteMaxValidity": "Un presupuesto puede ser válido como máximo",
   "@settingLabelQuoteMaxValidity": {
     "description": "#4291 label of the setting quotes.max_validity_days"
   },
-  "settingLabelReadinessRecentExportDays": "Ventana de exportación reciente",
+  "settingLabelReadinessRecentExportDays": "Una exportación de los datos cuenta como reciente durante",
   "@settingLabelReadinessRecentExportDays": {
     "description": "#2487 settings: Setting label."
   },
@@ -28685,13 +28685,13 @@
   "settingLabelRecordsHostingCountry": "País donde esta instalación conserva sus datos",
   "settingLabelRecordsInvoiceOriginalsSweep": "PDF de facturas sin referencia",
   "settingLabelReportsDesignImportMaxBytes": "Tamaño máximo de un archivo de diseño de documento",
-  "settingLabelRetentionUsYears": "Conservación en EE. UU., estado (años)",
+  "settingLabelRetentionUsYears": "El estado de EE. UU. pide conservar los registros durante",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
   "settingLabelSalesDefaultDeliveryMode": "Entrega de la mercancía en presupuestos y pedidos nuevos",
   "settingLabelSalesDeliveryCharges": "Cobrar la entrega",
-  "settingLabelSalesMaxOrderDiscount": "Descuento máximo de un pedido (%)",
+  "settingLabelSalesMaxOrderDiscount": "Descuento máximo de un pedido",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
@@ -28708,31 +28708,31 @@
   },
   "settingLabelSecurityBadgePinMinLength": "PIN de tarjeta: longitud mínima",
   "settingLabelSecurityBadgeSigninWhere": "El acceso con credencial funciona en",
-  "settingLabelSecurityBadgeWorkspaceFailureLimit": "Límite de fallos de tarjeta del espacio",
-  "settingLabelSecurityInvitationExpiryDays": "Validez de una invitación",
+  "settingLabelSecurityBadgeWorkspaceFailureLimit": "PIN erróneos que suspenden las credenciales para todos",
+  "settingLabelSecurityInvitationExpiryDays": "Una invitación es válida durante",
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
   "settingLabelSessionsAppointmentBufferAfterMinutes": "Citas: tiempo libre después",
   "settingLabelSessionsAppointmentBufferBeforeMinutes": "Citas: tiempo libre antes",
-  "settingLabelSessionsAppointmentDepositPercent": "Citas: anticipo (% del precio)",
+  "settingLabelSessionsAppointmentDepositPercent": "Citas: anticipo, como parte del precio",
   "settingLabelSessionsAppointmentHoldMinutes": "Citas: tiempo reservado mientras se paga el anticipo",
   "settingLabelSessionsAppointmentMaxUnpaidDeposits": "Citas: anticipos sin pagar por persona",
   "settingLabelSessionsAppointmentStepMinutes": "Citas: intervalo entre horas libres",
-  "settingLabelSessionsAttendanceCloseMinutes": "Clases: cierre de la asistencia (minutos después)",
-  "settingLabelSessionsBookingClosesMinutes": "Clases: cierre de reservas (minutos antes)",
+  "settingLabelSessionsAttendanceCloseMinutes": "Clases: la asistencia sigue abierta tras el final durante",
+  "settingLabelSessionsBookingClosesMinutes": "Clases: cierre de reservas antes del inicio",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsBookingOpensDays": "Clases: apertura de reservas (días antes)",
+  "settingLabelSessionsBookingOpensDays": "Clases: apertura de reservas antes del inicio",
   "@settingLabelSessionsBookingOpensDays": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsCancelDeadlineHours": "Clases: cancelar a tiempo hasta (horas antes)",
+  "settingLabelSessionsCancelDeadlineHours": "Clases: cancelar a tiempo antes del inicio",
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsCheckInOpensMinutes": "Clases: apertura del registro (minutos antes)",
+  "settingLabelSessionsCheckInOpensMinutes": "Clases: apertura del registro antes del inicio",
   "settingLabelSessionsClassMaxUnpaidPurchases": "Clases: plazas sin pagar que una persona puede reservar",
   "settingLabelSessionsClassReholdCooldownMinutes": "Clases: espera antes de reservar de nuevo una clase",
   "settingLabelSessionsFeeOnConfirm": "Honorarios: al confirmar una liquidación",
@@ -28753,7 +28753,7 @@
   "@settingLabelSessionsMinParticipants": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsMinParticipantsCheckHours": "Clases: el mínimo se comprueba (horas antes)",
+  "settingLabelSessionsMinParticipantsCheckHours": "Clases: comprobación del mínimo antes del inicio",
   "@settingLabelSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -28783,24 +28783,24 @@
   "settingLabelSessionsRoomReserveNoticeMinutes": "Salas: aviso mínimo",
   "settingLabelSessionsRoomReserveOwnWork": "Salas: abiertas al trabajo propio de un profesional",
   "settingLabelSessionsRoomReserveUntilMinute": "Salas: trabajo propio hasta",
-  "settingLabelSessionsSelfCheckInMinutes": "Clases: registro propio (minutos antes)",
+  "settingLabelSessionsSelfCheckInMinutes": "Clases: apertura del registro propio antes del inicio",
   "settingLabelSessionsWaitingList": "Clases: lista de espera en una clase completa",
   "@settingLabelSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsWaitingPromoteUntilMinutes": "Clases: una plaza liberada se asigna hasta (minutos antes)",
+  "settingLabelSessionsWaitingPromoteUntilMinutes": "Clases: la lista de espera deja de avanzar antes del inicio",
   "@settingLabelSessionsWaitingPromoteUntilMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
   "settingLabelStockAddressSeparator": "Separador en la dirección de una ubicación",
   "settingLabelStockAllowNegative": "Las existencias pueden bajar de cero",
-  "settingLabelStockCycleCountHighValueMinor": "Recuento cíclico: umbral de alto valor",
-  "settingLabelStockCycleCountOverdueDays": "Recuento cíclico: vencido tras",
-  "settingLabelStockExpiryHorizonDays": "Informe de caducidad: horizonte",
+  "settingLabelStockCycleCountHighValueMinor": "Los artículos se consideran valiosos desde",
+  "settingLabelStockCycleCountOverdueDays": "Un recuento vencido se avisa después de",
+  "settingLabelStockExpiryHorizonDays": "El informe de caducidad abarca los próximos",
   "@settingLabelStockExpiryHorizonDays": {
     "description": "#4431 setting label"
   },
-  "settingLabelStockGroupDefaultCountDays": "Ciclo de recuento por defecto (días)",
+  "settingLabelStockGroupDefaultCountDays": "Los artículos se cuentan cada",
   "settingLabelStockGroupDefaultTagMode": "Modo de etiqueta por defecto de los artículos",
   "settingLabelStockInvoiceSalePlace": "Lugar del que salen los bienes vendidos en factura",
   "@settingLabelStockInvoiceSalePlace": {
@@ -28810,7 +28810,7 @@
   "settingLabelStockRepeatedScan": "Un código escaneado de nuevo",
   "settingLabelStockTagReadMaxTags": "Máximo de etiquetas por lectura masiva",
   "settingLabelStockTagReadUnitAsQuantity": "Una pieza leída en un traslado cuenta como una de su artículo",
-  "settingLabelStockTagRebindGraceDays": "Días antes de reutilizar una etiqueta retirada",
+  "settingLabelStockTagRebindGraceDays": "Una etiqueta retirada se puede reutilizar después de",
   "settingLabelStockWeighedGoods": "Las mercancías se venden al peso",
   "settingLabelTraceReportMaxBytes": "Tamaño máximo de un informe de error",
   "settingLabelTraceReportRetentionDays": "Conservar los informes de error durante",
@@ -28819,7 +28819,7 @@
   "settingLabelTraceTimingsBatchMax": "Tiempos de formularios por envío",
   "settingLabelTraceTimingsPerHour": "Tiempos de formularios por persona y hora",
   "settingLabelTraceTimingsRetentionDays": "Conservar los tiempos de formularios",
-  "settingLabelVatViesEvidenceDays": "Vigencia de la comprobación del NIF-IVA",
+  "settingLabelVatViesEvidenceDays": "Un NIF-IVA comprobado vale durante",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },

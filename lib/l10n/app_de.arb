@@ -28456,7 +28456,7 @@
   },
   "settingLabelBankImportMaxBytes": "Größte Kontoauszugsdatei",
   "settingLabelBankImportMaxLines": "Bewegungen je Kontoauszug",
-  "settingLabelBankMatchWindowDays": "Rechnungsfenster für eine Zahlung ohne Referenz",
+  "settingLabelBankMatchWindowDays": "Zahlung ohne Referenz: Vergleich mit Rechnungen der letzten",
   "settingLabelBiBatchMaxRequests": "Kennzahlen je Berichtsabruf",
   "@settingLabelBiBatchMaxRequests": {
     "description": "#2578 BI settings"
@@ -28475,9 +28475,9 @@
   "@settingLabelBiReportMaxVisuals": {
     "description": "#2579 report limits"
   },
-  "settingLabelBiSeriesMonths": "Länge der Monatsentwicklung",
-  "settingLabelBiSeriesQuarters": "Länge der Quartalsentwicklung",
-  "settingLabelBiSeriesYears": "Länge der Jahresentwicklung",
+  "settingLabelBiSeriesMonths": "Ein Diagramm nach Monaten zeigt",
+  "settingLabelBiSeriesQuarters": "Ein Diagramm nach Quartalen zeigt",
+  "settingLabelBiSeriesYears": "Ein Diagramm nach Jahren zeigt",
   "settingLabelBillingMaxAdvanceDays": "Vorlauf der Abo-Rechnung",
   "@settingLabelBillingMaxAdvanceDays": {
     "description": "#2486 settings: Setting label."
@@ -28486,11 +28486,11 @@
   "@settingLabelBookingCheckInLeewayMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingCheckInReminderLeadMinutes": "Vorlauf der Check-in-Erinnerung",
+  "settingLabelBookingCheckInReminderLeadMinutes": "Die Check-in-Erinnerung kommt vor dem Beginn",
   "@settingLabelBookingCheckInReminderLeadMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingCheckInReminderLookaheadDays": "Horizont der Check-in-Erinnerung",
+  "settingLabelBookingCheckInReminderLookaheadDays": "Ein Gerät plant Check-in-Erinnerungen für die nächsten",
   "@settingLabelBookingCheckInReminderLookaheadDays": {
     "description": "#2486 settings: Setting label."
   },
@@ -28498,11 +28498,11 @@
   "@settingLabelBookingIntentLedgerCap": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingWalkUpFloorMinutes": "Kürzester spontaner Aufenthalt",
+  "settingLabelBookingWalkUpFloorMinutes": "Ein spontaner Aufenthalt dauert mindestens",
   "@settingLabelBookingWalkUpFloorMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingWalkUpWindowMinutes": "Spontaner Aufenthalt",
+  "settingLabelBookingWalkUpWindowMinutes": "Ein spontaner Aufenthalt dauert",
   "@settingLabelBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },
@@ -28524,7 +28524,7 @@
   "settingLabelCalendarViewWide": "Erste Ansicht am Computer",
   "settingLabelCalendarWeekdays": "Tage einer Woche",
   "settingLabelClientRecordsAccessWindowMonths": "Kundenakten: Monate nach dem letzten Termin",
-  "settingLabelCounterBlindCount": "Die Schublade blind zählen",
+  "settingLabelCounterBlindCount": "Die Zählung zeigt den erwarteten Betrag nicht",
   "settingLabelCounterCommissioningMode": "Inbetriebnahme der Kassen",
   "settingLabelCounterCountByDenomination": "Nach Stückelung zählen",
   "settingLabelCounterCustomerlessSales": "Verkäufe ohne genannten Kunden",
@@ -28537,36 +28537,36 @@
   "settingLabelCounterLayoutCashierReorder": "Kassierer ordnen die Tasten",
   "settingLabelCounterLayoutMaxCells": "Größe des Kassenlayouts",
   "settingLabelCounterMaxDiscount": "Größter Rabatt an der Kasse",
-  "settingLabelCounterOfflineMaxMinutes": "Längste Offline-Zeit (Minuten)",
+  "settingLabelCounterOfflineMaxMinutes": "Die Kasse darf ohne Verbindung verkaufen für",
   "@settingLabelCounterOfflineMaxMinutes": {
     "description": "#4373 setting label"
   },
-  "settingLabelCounterOfflineMaxSales": "Höchstzahl Offline-Verkäufe je Kassensitzung",
+  "settingLabelCounterOfflineMaxSales": "Verkäufe ohne Verbindung je Kassensitzung höchstens",
   "@settingLabelCounterOfflineMaxSales": {
     "description": "#4373 setting label"
   },
-  "settingLabelCounterOfflinePriceTolerance": "Erlaubte Preisabweichung offline (%)",
+  "settingLabelCounterOfflinePriceTolerance": "Der Preis eines Verkaufs ohne Verbindung darf abweichen um",
   "@settingLabelCounterOfflinePriceTolerance": {
     "description": "#4373 setting label"
   },
   "settingLabelCounterPaidOutLimit": "Größte Entnahme ohne Freigabe",
   "settingLabelCounterSellingPlace": "Ort, von dem die Kasse verkauft",
-  "settingLabelCounterTerminalOperatorMinutes": "Kassierer eines Geräts: Minuten",
+  "settingLabelCounterTerminalOperatorMinutes": "Ein Kassierer bleibt an einem Kassenterminal angemeldet für",
   "settingLabelCounterTerminalPairAttempts": "Verbindungscode eines Geräts: Versuche",
   "settingLabelCounterTerminalPairMinutes": "Verbindungscode eines Geräts: Minuten",
-  "settingLabelCounterTseOutageCutoffHours": "Frist bei TSE-Ausfall (Stunden)",
+  "settingLabelCounterTseOutageCutoffHours": "Die Kasse verkauft ohne ihre TSE weiter für",
   "settingLabelDirectoryGeocoderUrl": "Adresssuchdienst",
   "settingLabelDirectoryTileUrlTemplate": "Kachelserver der Karte",
-  "settingLabelDirectoryUpcomingWindowDays": "Vorschau im Verzeichnis",
+  "settingLabelDirectoryUpcomingWindowDays": "Das Mitgliederverzeichnis zeigt, wer kommt, in den nächsten",
   "@settingLabelDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelDunningFirstAfterDays": "Tage zum Bezahlen vor der ersten Mahnung",
+  "settingLabelDunningFirstAfterDays": "Die erste Mahnung ist fällig nach",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
   "settingLabelEinvoiceInboxMaxBytes": "Größte Lieferanten-E-Rechnungsdatei",
-  "settingLabelEinvoiceStuckAttemptMinutes": "Unterbrochener E-Rechnungsversuch",
+  "settingLabelEinvoiceStuckAttemptMinutes": "Eine nicht gesendete E-Rechnung wird gemeldet nach",
   "settingLabelFederationAnswerWaitSeconds": "Wartezeit auf Antwort im Server-Austausch",
   "settingLabelFederationFactDrainBatch": "Mitgliedschaftsfakten pro Minute",
   "settingLabelFederationRetentionHours": "Aufbewahrung des Server-Austauschs",
@@ -28606,7 +28606,7 @@
   },
   "settingLabelMenuMemberFirstActivity": "Menü: was Mitglieder zuerst sehen",
   "settingLabelMenuStaffFirstActivity": "Menü: was das Team zuerst sieht",
-  "settingLabelMessagingEditWindowMinutes": "Bearbeitungsfenster für Nachrichten",
+  "settingLabelMessagingEditWindowMinutes": "Eine gesendete Nachricht lässt sich ändern für",
   "@settingLabelMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting label."
   },
@@ -28647,37 +28647,37 @@
   "settingLabelPersonalReservationMaxWindowDays": "Obergrenze des Reservierungszeitraums",
   "settingLabelPersonalReservationPageSize": "Reservierungen je Seite",
   "settingLabelPersonalReservationWindowDays": "Zeitraum der Reservierungen",
-  "settingLabelPresenceOnlineWindowMinutes": "Online-Fenster",
+  "settingLabelPresenceOnlineWindowMinutes": "Eine Person gilt als online für",
   "@settingLabelPresenceOnlineWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },
   "settingLabelPresenceResyncAfterAwayMinutes": "Nach Abwesenheit neu laden",
   "settingLabelPrivacyMemberSelfService": "Mitglieder exportieren und löschen ihre Daten selbst",
-  "settingLabelPurchaseItemCostMethod": "Wie die Stückkosten eines Artikels in den Margen gelesen werden",
-  "settingLabelPurchasePaymentChecker": "Zahlungen, die eine zweite Person erfasst, ab (Währungseinheiten)",
+  "settingLabelPurchaseItemCostMethod": "Die Kosten eines Artikels in den Margen sind",
+  "settingLabelPurchasePaymentChecker": "Eine zweite Person erfasst Zahlungen ab",
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchaseSingleApproval": "Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)",
+  "settingLabelPurchaseSingleApproval": "Eine Person darf Rechnungen allein genehmigen unter",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
   "settingLabelPurchaseSupplierLookupPerMinute": "Lieferantensuchen pro Person und Minute",
-  "settingLabelPurchaseSupplierLookupTimeoutSeconds": "Wartezeit der Lieferantensuche (Sekunden)",
-  "settingLabelPurchaseVarianceTolerance": "Toleranz für Rechnungsabweichungen",
-  "settingLabelQuoteDefaultValidity": "Standardgültigkeit eines Angebots",
+  "settingLabelPurchaseSupplierLookupTimeoutSeconds": "Die Lieferantensuche bricht ab nach",
+  "settingLabelPurchaseVarianceTolerance": "Eine Rechnung darf von ihrer Bestellung abweichen um",
+  "settingLabelQuoteDefaultValidity": "Ein neues Angebot gilt für",
   "@settingLabelQuoteDefaultValidity": {
     "description": "#4291 label of the setting quotes.default_validity_days"
   },
-  "settingLabelQuoteLineNumberStep": "Schrittweite der Positionsnummern von Angeboten und Aufträgen",
+  "settingLabelQuoteLineNumberStep": "Positionen von Angeboten und Aufträgen zählen in Schritten von",
   "@settingLabelQuoteLineNumberStep": {
     "description": "#4996 label of the setting quotes.line_number_step"
   },
-  "settingLabelQuoteMaxValidity": "Längste Gültigkeit eines Angebots",
+  "settingLabelQuoteMaxValidity": "Ein Angebot gilt höchstens",
   "@settingLabelQuoteMaxValidity": {
     "description": "#4291 label of the setting quotes.max_validity_days"
   },
-  "settingLabelReadinessRecentExportDays": "Zeitfenster für aktuelle Exporte",
+  "settingLabelReadinessRecentExportDays": "Ein Export der Daten gilt als aktuell für",
   "@settingLabelReadinessRecentExportDays": {
     "description": "#2487 settings: Setting label."
   },
@@ -28685,13 +28685,13 @@
   "settingLabelRecordsHostingCountry": "Land, in dem diese Installation ihre Daten aufbewahrt",
   "settingLabelRecordsInvoiceOriginalsSweep": "Nicht referenzierte Rechnungs-PDFs",
   "settingLabelReportsDesignImportMaxBytes": "Größte Berichtsentwurfsdatei",
-  "settingLabelRetentionUsYears": "Aufbewahrung in den USA, Bundesstaat (Jahre)",
+  "settingLabelRetentionUsYears": "Der US-Bundesstaat verlangt die Aufbewahrung für",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
   "settingLabelSalesDefaultDeliveryMode": "Übergabe der Ware bei neuen Angeboten und Aufträgen",
   "settingLabelSalesDeliveryCharges": "Lieferung berechnen",
-  "settingLabelSalesMaxOrderDiscount": "Höchster Rabatt auf einen Auftrag (%)",
+  "settingLabelSalesMaxOrderDiscount": "Höchster Rabatt auf einen Auftrag",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
@@ -28708,31 +28708,31 @@
   },
   "settingLabelSecurityBadgePinMinLength": "Kürzeste Badge-PIN",
   "settingLabelSecurityBadgeSigninWhere": "Anmeldung per Ausweis funktioniert auf",
-  "settingLabelSecurityBadgeWorkspaceFailureLimit": "Grenze für Badge-Fehlversuche im Bereich",
-  "settingLabelSecurityInvitationExpiryDays": "Gültigkeit einer Einladung",
+  "settingLabelSecurityBadgeWorkspaceFailureLimit": "Falsche PINs, nach denen Badges für alle gesperrt sind",
+  "settingLabelSecurityInvitationExpiryDays": "Eine Einladung gilt für",
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
   "settingLabelSessionsAppointmentBufferAfterMinutes": "Termine: freigehaltene Zeit danach",
   "settingLabelSessionsAppointmentBufferBeforeMinutes": "Termine: freigehaltene Zeit davor",
-  "settingLabelSessionsAppointmentDepositPercent": "Termine: Anzahlung (% des Preises)",
+  "settingLabelSessionsAppointmentDepositPercent": "Termine: Anzahlung als Anteil am Preis",
   "settingLabelSessionsAppointmentHoldMinutes": "Termine: Reservierung, solange die Anzahlung bezahlt wird",
   "settingLabelSessionsAppointmentMaxUnpaidDeposits": "Termine: unbezahlte Anzahlungen pro Person",
   "settingLabelSessionsAppointmentStepMinutes": "Termine: Abstand zwischen freien Zeiten",
-  "settingLabelSessionsAttendanceCloseMinutes": "Kurse: Anwesenheit schließt (Minuten danach)",
-  "settingLabelSessionsBookingClosesMinutes": "Kurse: Buchung schließt (Minuten vorher)",
+  "settingLabelSessionsAttendanceCloseMinutes": "Kurse: Anwesenheit bleibt nach dem Ende offen für",
+  "settingLabelSessionsBookingClosesMinutes": "Kurse: Buchung schließt vor dem Beginn",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsBookingOpensDays": "Kurse: Buchung öffnet (Tage vorher)",
+  "settingLabelSessionsBookingOpensDays": "Kurse: Buchung öffnet vor dem Beginn",
   "@settingLabelSessionsBookingOpensDays": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsCancelDeadlineHours": "Kurse: rechtzeitig stornieren bis (Stunden vorher)",
+  "settingLabelSessionsCancelDeadlineHours": "Kurse: rechtzeitig stornieren vor dem Beginn",
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsCheckInOpensMinutes": "Kurse: Erfassung öffnet (Minuten vorher)",
+  "settingLabelSessionsCheckInOpensMinutes": "Kurse: Erfassung öffnet vor dem Beginn",
   "settingLabelSessionsClassMaxUnpaidPurchases": "Kurse: unbezahlte Plätze, die eine Person halten darf",
   "settingLabelSessionsClassReholdCooldownMinutes": "Kurse: Wartezeit, bevor erneut ein Kurs gehalten wird",
   "settingLabelSessionsFeeOnConfirm": "Honorare: beim Bestätigen einer Abrechnung",
@@ -28753,7 +28753,7 @@
   "@settingLabelSessionsMinParticipants": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsMinParticipantsCheckHours": "Kurse: die Mindestgröße wird geprüft (Stunden vorher)",
+  "settingLabelSessionsMinParticipantsCheckHours": "Kurse: Prüfung der Mindestgröße vor dem Beginn",
   "@settingLabelSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -28783,24 +28783,24 @@
   "settingLabelSessionsRoomReserveNoticeMinutes": "Räume: Vorlauf",
   "settingLabelSessionsRoomReserveOwnWork": "Räume: offen für eigene Arbeit eines Behandlers",
   "settingLabelSessionsRoomReserveUntilMinute": "Räume: eigene Arbeit bis",
-  "settingLabelSessionsSelfCheckInMinutes": "Kurse: Selbsterfassung (Minuten vorher)",
+  "settingLabelSessionsSelfCheckInMinutes": "Kurse: Selbsterfassung öffnet vor dem Beginn",
   "settingLabelSessionsWaitingList": "Kurse: ein voller Kurs führt eine Warteliste",
   "@settingLabelSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsWaitingPromoteUntilMinutes": "Kurse: ein freier Platz rückt jemanden nach bis (Minuten vorher)",
+  "settingLabelSessionsWaitingPromoteUntilMinutes": "Kurse: Nachrücken von der Warteliste endet vor dem Beginn",
   "@settingLabelSessionsWaitingPromoteUntilMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
   "settingLabelStockAddressSeparator": "Trennzeichen in einer Lagerort-Adresse",
   "settingLabelStockAllowNegative": "Bestand darf unter null fallen",
-  "settingLabelStockCycleCountHighValueMinor": "Permanente Inventur: Schwelle für hohen Wert",
-  "settingLabelStockCycleCountOverdueDays": "Permanente Inventur: überfällig nach",
-  "settingLabelStockExpiryHorizonDays": "Verfallsbericht: Vorausschau",
+  "settingLabelStockCycleCountHighValueMinor": "Waren gelten als wertvoll ab",
+  "settingLabelStockCycleCountOverdueDays": "Eine fällige Zählung wird gemeldet nach",
+  "settingLabelStockExpiryHorizonDays": "Der Verfallsbericht zeigt die nächsten",
   "@settingLabelStockExpiryHorizonDays": {
     "description": "#4431 setting label"
   },
-  "settingLabelStockGroupDefaultCountDays": "Standard-Zählzyklus (Tage)",
+  "settingLabelStockGroupDefaultCountDays": "Artikel werden gezählt alle",
   "settingLabelStockGroupDefaultTagMode": "Standard-Etikettenmodus der Artikel",
   "settingLabelStockInvoiceSalePlace": "Ort, von dem auf Rechnung verkaufte Waren abgehen",
   "@settingLabelStockInvoiceSalePlace": {
@@ -28810,7 +28810,7 @@
   "settingLabelStockRepeatedScan": "Ein erneut gescannter Code",
   "settingLabelStockTagReadMaxTags": "Höchstzahl Etiketten je Massenlesung",
   "settingLabelStockTagReadUnitAsQuantity": "Ein gelesenes Stück in einer Umlagerung zählt als eins seines Artikels",
-  "settingLabelStockTagRebindGraceDays": "Tage, bevor ein entferntes Etikett neu vergeben wird",
+  "settingLabelStockTagRebindGraceDays": "Ein entferntes Etikett ist wieder verwendbar nach",
   "settingLabelStockWeighedGoods": "Ware wird nach Gewicht verkauft",
   "settingLabelTraceReportMaxBytes": "Größter Fehlerbericht",
   "settingLabelTraceReportRetentionDays": "Fehlerberichte aufbewahren für",
@@ -28819,7 +28819,7 @@
   "settingLabelTraceTimingsBatchMax": "Formularzeiten pro Sendung",
   "settingLabelTraceTimingsPerHour": "Formularzeiten pro Person und Stunde",
   "settingLabelTraceTimingsRetentionDays": "Formularzeiten aufbewahren",
-  "settingLabelVatViesEvidenceDays": "Aktualität der USt-IdNr.-Prüfung",
+  "settingLabelVatViesEvidenceDays": "Eine geprüfte USt-IdNr. gilt für",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
