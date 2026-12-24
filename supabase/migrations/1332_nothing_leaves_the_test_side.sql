@@ -58,6 +58,13 @@ comment on function public.workspaces_keep_live_since() is
 create trigger workspaces_keep_live_since before insert or update on public.workspaces
   for each row execute function public.workspaces_keep_live_since();
 
+-- What a template does with the new column: nothing, it belongs to the history of one business.
+-- BEGIN TEMPLATE FIELD ROWS (dart run tool/build_template_field_registry_sql.dart)
+insert into public.template_field_entries (field_id, entry) values
+('workspace.live_since', '{"entity":"workspace","type":"date","portability":"never","absent":"inherit","reason":"when this space first went live: history, never a setting","process":"operations"}')
+on conflict (field_id) do update set entry = excluded.entry;
+-- END TEMPLATE FIELD ROWS
+
 create or replace function public.practises_alone(p_workspace_id uuid)
 returns boolean language sql stable security definer set search_path to 'public'
 as $function$
