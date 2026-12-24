@@ -14,6 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/open_line.dart';
+
 const _consulting = InvoiceService(id: 'consulting', name: 'Consulting', priceCents: 45000, durationMinutes: 480);
 const _halfDay = InvoiceService(id: 'half', name: 'Half a day', priceCents: 24000, durationMinutes: 240);
 const _hour = InvoiceService(id: 'hour', name: 'Coaching', priceCents: 6000, durationMinutes: 60);
@@ -61,6 +63,7 @@ Future<BuildContext> _pump(WidgetTester tester, StandaloneLineForm form, {List<L
 
 /// Picks [name] in the choice with [key].
 Future<void> _pick(WidgetTester tester, String key, String name) async {
+  await openLine(tester, 0);
   await tester.tap(find.byKey(ValueKey(key)));
   await tester.pumpAndSettle();
   await tester.tap(find.text(name).last);

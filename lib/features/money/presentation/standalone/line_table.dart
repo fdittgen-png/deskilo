@@ -24,7 +24,7 @@ class LineTable {
   static const double _probe = 14;
 
   // content-fit: a page of 768 less its margins holds every column and a readable text
-  static const double _rowMinRoom = 768 - 2 * AppSpacing.md;
+  static const double _rowMinRoom = 768 - 2 * AppSpacing.lg;
   // content-fit: the controls of a line fit behind its total and leave the text its width
   static const double _endMinRoom = 940;
   // content-fit: the same with the day each line is wanted by

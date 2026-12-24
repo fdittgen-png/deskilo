@@ -29,6 +29,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/open_line.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/replacing_overrides.dart';
 import '../../helpers/unit_line_prices.dart';
@@ -81,6 +82,7 @@ Future<BuildContext> _pump(WidgetTester tester, StandaloneLineForm form, {requir
 }
 
 Future<void> _choose(WidgetTester tester, String name) async {
+  await openLine(tester, 0);
   await tester.tap(find.byKey(const ValueKey('standalone-line-0-goods')));
   await tester.pumpAndSettle();
   await tester.tap(find.text(name).last);
@@ -175,6 +177,7 @@ void _customer(WidgetTester tester, String id) =>
 
 /// Picks the item called [name] on the first line of the invoice.
 Future<void> _pickGoods(WidgetTester tester, String name) async {
+  await openLine(tester, 0);
   await _settle(tester);
   final field = tester.widget<AppDropdownField<String?>>(find.byKey(const ValueKey('standalone-line-0-goods')));
   field.onChanged!(field.items.firstWhere((i) => i.$2 == name).$1);
@@ -335,7 +338,7 @@ void main() {
   });
 
   for (final width in const [390.0, 768.0, 1440.0]) {
-    testWidgets('at ${width.toInt()} px the line is one card with price and unit side by side', (tester) async {
+    testWidgets('at ${width.toInt()} px the quantity and its unit stand side by side, and the price beside them where there is room', (tester) async {
       await loadSheetFonts(always: true);
       await _openInvoice(tester, size: Size(width, 1800));
       expect(tester.takeException(), isNull);
@@ -346,12 +349,13 @@ void main() {
       final unit = tester.getRect(find.byKey(const ValueKey('standalone-line-0-unit')));
       expect(card.top, greaterThan(customer.bottom));
       expect(card.right, lessThanOrEqualTo(width));
-      expect((price.top - unit.top).abs(), lessThan(2), reason: 'side by side');
-      expect(unit.left, greaterThan(price.right));
+      expect((quantity.top - unit.top).abs(), lessThan(2), reason: 'side by side');
+      expect(unit.left, greaterThan(quantity.right));
       if (width == 390) {
         expect(price.top, greaterThan(quantity.bottom), reason: 'under the quantity on a phone');
       } else {
         expect((quantity.top - price.top).abs(), lessThan(2), reason: 'one row with room for it');
+        expect(price.left, greaterThan(unit.right));
       }
     });
   }

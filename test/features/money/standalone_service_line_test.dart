@@ -16,6 +16,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/open_line.dart';
+
 const _coaching = InvoiceService(id: 'svc-coaching', name: 'Coaching', priceCents: 12000, vatRateId: 'rate-red', supply: 'general');
 const _desk = InvoiceService(id: 'svc-desk', name: 'Desk day', priceCents: 1500);
 const _mugs = InvoiceGoodsItem(id: 'item-mugs', name: 'Mugs', unit: 'piece');
@@ -62,6 +64,7 @@ Future<BuildContext> _pump(WidgetTester tester, StandaloneLineForm form, {requir
 }
 
 Future<void> _pick(WidgetTester tester, String key, String name) async {
+  await openLine(tester, 0);
   await tester.tap(find.byKey(ValueKey(key)));
   await tester.pumpAndSettle();
   await tester.tap(find.text(name).last);
@@ -133,6 +136,7 @@ void main() {
         );
         addTearDown(form.dispose);
         final context = await _pump(tester, form, size: size);
+        await openLine(tester, 0);
         expect(find.byKey(const ValueKey('standalone-line-0-service')), findsOneWidget);
         expect(form.toLine(context).toWire()['service_id'], 'svc-old');
         await tester.tap(find.byKey(const ValueKey('standalone-line-0-service')));

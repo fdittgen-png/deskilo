@@ -29,6 +29,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/open_line.dart';
 import '../../helpers/pump_app.dart';
 
 const _ws = 'ws-1';
@@ -212,6 +213,7 @@ void main() {
     final orders = _orders(customers)
       ..seedDraft(_ws, subjectId: 'c-1', lines: const [_beans], orderedOn: _now);
     await _pump(tester, const CustomerOrderEditorScreen(orderId: 'order-2'), customers: customers, orders: orders);
+    await openLine(tester, 0);
     expect(find.text(byGroup), findsNWidgets(2), reason: 'on the order and on its line');
 
     await _tap(tester, const ValueKey('order-partial-delivery'));
@@ -351,6 +353,7 @@ void main() {
     final orders = _orders(customers)
       ..seedDraft(_ws, subjectId: 'c-1', lines: const [_beans], orderedOn: _now);
     await _pump(tester, const CustomerOrderEditorScreen(orderId: 'order-2'), customers: customers, orders: orders, deliveries: false);
+    await openLine(tester, 0);
     expect(find.byKey(const ValueKey('order-line-0-wanted-by-field')), findsOneWidget, reason: 'the editor is open');
     expect(find.text(_en.partialDeliveryField), findsNothing);
 
