@@ -12,7 +12,7 @@
 //             this map, so an older base map cannot miss them
 //   every     lib/core/**, lib/l10n/**, any non-Dart file under lib/,
 //   shard     pubspec.*, analysis_options*, tool/**, scripts/**,
-//             packages/**, assets/**, l10n.yaml, build.yaml, dart_test.yaml,
+//             packages/**, assets/**, build.yaml, dart_test.yaml,
 //             .flutter-version and test/flutter_test_config.dart: a change
 //             that can reach every test. That says nothing about the database
 //             jobs: they join by the classifier's verdict, as on a pull request
@@ -67,7 +67,6 @@ String? fullReason(String path) {
   const files = {
     'pubspec.yaml',
     'pubspec.lock',
-    'l10n.yaml',
     'build.yaml',
     'dart_test.yaml',
     '.flutter-version',

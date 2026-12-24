@@ -112,7 +112,7 @@ The first check installs Gitleaks 8.30.1 from a versioned archive with a committ
 **Gradle** (#3473): the Android workflows restore the pinned Gradle distribution through [`.github/actions/gradle-cache`](https://github.com/fdittgen-png/deskilo/blob/master/.github/actions/gradle-cache/action.yml). `scripts/install_gradle.sh` compares the cached archive with `distributionSha256Sum` of `gradle-wrapper.properties` on every run (the wrapper checks that digest only when it downloads), then rebuilds the wrapper's own directory from the verified archive; a bad cached archive is downloaded again, a bad download is refused. The dependency cache (`~/.gradle/caches`) is an availability optimisation, not an integrity control: `android-boot` (saved on `master`) and the F-Droid PR gate restore it; no workflow whose output is installed or signed (`dev-apk`, Play, F-Droid release) restores it, they take the verified distribution only. A ref that does not hold the cache action builds without it, with a warning.
 
 1. Resolves dependencies with the pinned SDK and lockfile-keyed package cache.
-2. Runs `dart run tool/build_arb.dart` and `flutter gen-l10n`, rejecting uncommitted localization drift.
+2. Runs `dart run tool/build_arb.dart` and `dart run tool/build_l10n.dart`, rejecting uncommitted localization drift.
 3. Runs `scripts/generated_drift.sh` around `build_runner`, rejecting changed `.g.dart` or `.freezed.dart` output.
 4. Tests the push transport package. Separately resolves, analyzes with fatal infos, and tests the pure-Dart document model, PDF, document editor, task recording, and asset gzip packages.
 5. Runs `dart analyze --fatal-infos` for the app tree.

@@ -544,11 +544,11 @@ Strings live in **38 per-feature fragments** under `lib/l10n/_fragments/<feature
 
 `accessories · auth · availability · badges · bill · bill_pdf · billing · calendar · common · consumption · coowner · developer · directory · editor · events · features · help · invite · invoice · joinflow · kiosk · language · level · members · money · plan · profile · profiles · quota · reserve · services · social · space · theme · validation · validation_settings · vat · workspace · workspace_xml`
 
-`dart run tool/build_arb.dart` merges them into the aggregated `lib/l10n/app_<locale>.arb` that `flutter gen-l10n` consumes. **The merge fails on duplicate keys across fragments of the same locale**, so two features can never silently shadow each other's strings.
+`dart run tool/build_arb.dart` merges them into the aggregated `lib/l10n/app_<locale>.arb` that `flutter gen-l10n` consumes, called by `dart run tool/build_l10n.dart`: that tool also writes the loading part, so that the web app fetches every language but English when it is needed. **The merge fails on duplicate keys across fragments of the same locale**, so two features can never silently shadow each other's strings.
 
 ```bash
 dart run tool/build_arb.dart   # merge fragments → app_<locale>.arb
-flutter gen-l10n               # always run afterwards
+dart run tool/build_l10n.dart  # always run afterwards
 ```
 
 ### The rules
@@ -661,7 +661,7 @@ The methodology is inherited 1:1 from tankstellen/Sparkilo. `docs/AGENT_RULES.md
 2. Branch `feat/<slug>` off `master`.
 3. **Write the failing test first.**
 4. Model in `domain/` (freezed) → seam in the repository interface → Supabase impl in `data/` → provider → screen.
-5. New strings → all five ARB fragments → `dart run tool/build_arb.dart && flutter gen-l10n`.
+5. New strings → all five ARB fragments → `dart run tool/build_arb.dart && dart run tool/build_l10n.dart`.
 6. New tables/RPCs → numbered migration with RLS + revokes; update the fake repository.
 7. If the surface belongs to a `WorkspaceFeature`: gate it at **both** layers and add a widget test for the hidden entry **and** the bounced deep link.
 8. `flutter analyze && flutter test` green locally, then PR with the template.
@@ -670,7 +670,7 @@ The methodology is inherited 1:1 from tankstellen/Sparkilo. `docs/AGENT_RULES.md
 
 ```bash
 flutter pub get
-dart run tool/build_arb.dart && flutter gen-l10n      # localizations
+dart run tool/build_arb.dart && dart run tool/build_l10n.dart      # localizations
 dart run build_runner build --delete-conflicting-outputs   # riverpod/freezed/json
 ```
 
@@ -745,7 +745,7 @@ The workflows live in `.github/workflows/` and all pin `FLUTTER_VERSION`. `dart 
 Runs on push to `master` and on every pull request. Concurrency group `ci-${{ github.ref }}`, cancel-in-progress on PRs only. `ubuntu-latest`, 20-minute timeout.
 
 1. `flutter pub get`
-3. **l10n gate** — `dart run tool/build_arb.dart && flutter gen-l10n`, then `git diff --exit-code -- lib/l10n`. Any drift fails with an actionable error naming HARD RULE #4.
+3. **l10n gate** — `dart run tool/build_arb.dart && dart run tool/build_l10n.dart`, then `git diff --exit-code -- lib/l10n`. Any drift fails with an actionable error naming HARD RULE #4.
 4. **Analyze** — `flutter analyze` (lib + test)
 5. **Tests with coverage** — `flutter test --coverage`
 6. **Coverage gate** — `scripts/coverage_gate.sh`, per layer (above)

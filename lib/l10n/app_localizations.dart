@@ -5,11 +5,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
-import 'app_localizations_de.dart';
+import 'app_localizations_de.dart' deferred as in_de;
 import 'app_localizations_en.dart';
-import 'app_localizations_es.dart';
-import 'app_localizations_fr.dart';
-import 'app_localizations_it.dart';
+import 'app_localizations_es.dart' deferred as in_es;
+import 'app_localizations_fr.dart' deferred as in_fr;
+import 'app_localizations_it.dart' deferred as in_it;
 
 // ignore_for_file: type=lint
 
@@ -106340,7 +106340,10 @@ class _AppLocalizationsDelegate
 
   @override
   Future<AppLocalizations> load(Locale locale) {
-    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+    final inMemory = loadedAppLocalizations(locale);
+    return inMemory != null
+        ? SynchronousFuture<AppLocalizations>(inMemory)
+        : loadAppLocalizations(locale);
   }
 
   @override
@@ -106351,25 +106354,69 @@ class _AppLocalizationsDelegate
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
-AppLocalizations lookupAppLocalizations(Locale locale) {
-  // Lookup logic when only language code is specified.
-  switch (locale.languageCode) {
-    case 'de':
-      return AppLocalizationsDe();
-    case 'en':
-      return AppLocalizationsEn();
-    case 'es':
-      return AppLocalizationsEs();
-    case 'fr':
-      return AppLocalizationsFr();
-    case 'it':
-      return AppLocalizationsIt();
-  }
+/// The languages in memory (tool/build_l10n.dart). English is part of the
+/// program, the others are entered when they are first asked for.
+final Map<String, AppLocalizations> _inMemory = <String, AppLocalizations>{
+  'en': AppLocalizationsEn(),
+};
 
-  throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
-  );
+/// Runs before each fetch in a test; null in the app.
+Future<void> Function(String languageCode)? _beforeFetch;
+
+/// The strings in the language of [locale], fetched when they are not in memory
+/// yet. Throws when they cannot be fetched; the next call then asks again.
+Future<AppLocalizations> loadAppLocalizations(Locale locale) async {
+  final language = locale.languageCode;
+  final known = _inMemory[language];
+  if (known != null) return known;
+  if (!AppLocalizations.delegate.isSupported(locale)) throw _unsupported(locale);
+  await _beforeFetch?.call(language);
+  final AppLocalizations fetched;
+  switch (language) {
+    case 'de':
+      await in_de.loadLibrary();
+      fetched = in_de.AppLocalizationsDe();
+    case 'es':
+      await in_es.loadLibrary();
+      fetched = in_es.AppLocalizationsEs();
+    case 'fr':
+      await in_fr.loadLibrary();
+      fetched = in_fr.AppLocalizationsFr();
+    case 'it':
+      await in_it.loadLibrary();
+      fetched = in_it.AppLocalizationsIt();
+    default:
+      throw _unsupported(locale);
+  }
+  return _inMemory[language] = fetched;
 }
+
+/// The strings in the language of [locale] when they are in memory, else null:
+/// for a place that cannot wait and has something to say without them.
+AppLocalizations? loadedAppLocalizations(Locale locale) =>
+    _inMemory[locale.languageCode];
+
+/// The strings in the language of [locale], at once. For tests, which have
+/// every language in memory before they begin; the app waits with
+/// [loadAppLocalizations].
+@visibleForTesting
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  final known = _inMemory[locale.languageCode];
+  if (known != null) return known;
+  if (!AppLocalizations.delegate.isSupported(locale)) throw _unsupported(locale);
+  throw StateError('"$locale" is not in memory: loadAppLocalizations waits for it.');
+}
+
+/// Leaves English alone in memory, as when the web app starts. [beforeFetch]
+/// then runs before each fetch: what it throws is a fetch that fails, what it
+/// waits for is a slow one.
+@visibleForTesting
+void forgetFetchedLanguages({
+  Future<void> Function(String languageCode)? beforeFetch,
+}) {
+  _inMemory.removeWhere((language, _) => language != 'en');
+  _beforeFetch = beforeFetch;
+}
+
+FlutterError _unsupported(Locale locale) =>
+    FlutterError('The app has no strings in "$locale".');
