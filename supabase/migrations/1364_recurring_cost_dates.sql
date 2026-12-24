@@ -17,7 +17,8 @@
 --   * change_business_contract_v1 gives a contract another price from a period on; end_business_contract_v1 ends it on
 --     a day. Both keep the contract's identity (contract_id) and every period a bill is matched to.
 --   * cancel_expense_schedule ends a person's own schedule; a contract has its own command.
---   * Whoever manages the purchases reads the contracts of the business and their periods.
+--   * Whoever manages the purchases reads the contracts of the business itself and their periods. The costs of leases
+--     and rented rooms are read as before.
 --   * Rent and Subscriptions join the categories every business starts with.
 --
 -- Nothing here writes a payment, an invoice, a tax amount or an entry on a member's account.
@@ -523,21 +524,35 @@ grant execute on function public.cancel_expense_schedule(uuid) to authenticated;
 
 -- ── who reads ───────────────────────────────────────────────────────────────────────────────────────────
 
+-- Whether the caller reads a schedule as a contract of the business itself: they manage the purchases of its business,
+-- and it is no lease's and no rented room's. The policies below ask it, as they may not look into their own table;
+-- false for a schedule that does not exist.
+create or replace function public.reads_business_contract(p_schedule_id uuid)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select exists (select 1 from public.expense_schedules s
+                  where s.id = p_schedule_id and s.origin = 'workspace_contract'
+                    and public.has_permission(s.workspace_id, 'managePurchases'))
+     and public.is_business_contract(p_schedule_id);
+$fn$;
+revoke execute on function public.reads_business_contract(uuid) from public, anon;
+grant execute on function public.reads_business_contract(uuid) to authenticated;
+
 -- A person reads their own schedules, whoever approves expenses or views the finances those of the business, and
--- whoever manages the purchases the contracts the business pays, whoever made them.
+-- whoever manages the purchases the contracts of the business itself, whoever made them. The origin and the right are
+-- asked first, so that few rows need the look at the contract.
 alter policy expense_schedules_select on public.expense_schedules using (
   exists (select 1 from public.members m where m.id = member_id and m.user_id = (select auth.uid()))
   or public.has_permission(workspace_id, 'approveExpenses')
   or public.has_permission(workspace_id, 'viewFinances')
-  or (origin = 'workspace_contract' and public.has_permission(workspace_id, 'managePurchases')));
+  or (origin = 'workspace_contract' and public.has_permission(workspace_id, 'managePurchases')
+      and public.reads_business_contract(id)));
 
 -- The periods are read as their schedules are.
 alter policy expense_occurrences_select on public.expense_occurrences using (
   exists (select 1 from public.members m where m.id = member_id and m.user_id = (select auth.uid()))
   or public.has_permission(workspace_id, 'approveExpenses')
   or public.has_permission(workspace_id, 'viewFinances')
-  or (public.has_permission(workspace_id, 'managePurchases')
-      and exists (select 1 from public.expense_schedules s where s.id = schedule_id and s.origin = 'workspace_contract')));
+  or (public.has_permission(workspace_id, 'managePurchases') and public.reads_business_contract(schedule_id)));
 
 -- ── the categories every business starts with ───────────────────────────────────────────────────────────
 

@@ -3,7 +3,7 @@
 -- the core by hand, so the expected values below hold on any day the file runs. Money: 24.99 a month from 22 June is
 -- six periods by 21 December, 149.94, the next on 22 December.
 begin;
-select plan(72);
+select plan(74);
 
 create function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
 begin
@@ -400,26 +400,42 @@ select is(pg_temp.periods(current_setting('t.l2')::uuid, '2026-04-30'), '01-31=5
   'L: a settlement of 200.00 against 110.00 of advances has its period of 90.00 when it returns');
 
 -- ── M: who reads ────────────────────────────────────────────────────────
--- the contract of section B, made by the owner, with its five periods, and the own schedule of the member 2 with one period
+-- the contract of section B, made by the owner, with its five periods; the own schedule of the member 2 with one period;
+-- the lease of section L with its two rents; and a rented room with two periods
 do $m$ begin
   insert into public.expense_schedules (id, workspace_id, member_id, title, amount_cents, starts_on, unit, every, status, next_due)
   select pg_temp.u(9020), workspace_id, id, 'Own outlay', 700, '2026-06-01', 'month', 1, 'ended', null
     from public.members where user_id = pg_temp.u(2) and workspace_id = current_setting('t.a')::uuid;
   insert into public.expense_occurrences (schedule_id, workspace_id, member_id, due_on, amount_cents)
   select id, workspace_id, member_id, '2026-06-01', 700 from public.expense_schedules where id = pg_temp.u(9020);
+  insert into public.levels (id, workspace_id, name, kind) values (pg_temp.u(9030), current_setting('t.a')::uuid, 'Rented', 'external');
+  insert into public.offices (id, workspace_id, level_id, name, x, y, w, h)
+  values (pg_temp.u(9031), current_setting('t.a')::uuid, pg_temp.u(9030), 'Studio', 0, 0, 10, 10);
+  insert into public.room_rentals (id, workspace_id, office_id, supplier_id, available_from, available_until, cost_kind, cost_cents,
+    period, currency, status)
+  values (pg_temp.u(9032), current_setting('t.a')::uuid, pg_temp.u(9031), pg_temp.u(8014), '2026-06-01', '2026-07-31', 'fixed_per_period',
+    30000, 'month', 'EUR', 'active');
 end $m$;
--- what the person [p_user] reads of the contract and of the own schedule, each as schedules/periods
+-- what the person [p_user] reads, as schedules/periods: the contract, the own schedule, the lease, the room
 create function pg_temp.reads(p_user int) returns text language sql as $$
-  select pg_temp.say(pg_temp.u(p_user), format('select concat_ws('' '',
-    (select count(*) from public.expense_schedules where id = %1$L) || ''/'' || (select count(*) from public.expense_occurrences where schedule_id = %1$L),
-    (select count(*) from public.expense_schedules where id = %2$L) || ''/'' || (select count(*) from public.expense_occurrences where schedule_id = %2$L))',
-    pg_temp.u(9001), pg_temp.u(9020)));
+  select pg_temp.say(pg_temp.u(p_user), format('select string_agg(
+      (select count(*) from public.expense_schedules s where coalesce(s.contract_id, s.id) = x.id) || ''/'' ||
+      (select count(*) from public.expense_occurrences o where o.schedule_id = any (x.schedules)), '' '' order by x.n)
+    from (values %s) x (n, id, schedules)',
+    (select string_agg(format('(%s, %L::uuid, %L::uuid[])', c.n, c.id,
+              (select array_agg(s.id) from public.expense_schedules s where coalesce(s.contract_id, s.id) = c.id)), ', ' order by c.n)
+       from (values (1, pg_temp.u(9001)), (2, pg_temp.u(9020)), (3, current_setting('t.l')::uuid), (4, pg_temp.u(9032))) c (n, id))));
 $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
-select is(pg_temp.reads(4), '1/5 0/0', 'M: who manages the purchases reads the contract another person made, and not a colleague''s own schedule');
-select is(pg_temp.reads(5), '0/0 0/0', 'M: a member without such a right reads neither');
-select is(pg_temp.reads(3), '0/0 0/0', 'M: nor does another business');
-select is(pg_temp.reads(2), '1/5 1/1', 'M: who approves expenses reads both, as before');
+select is(pg_temp.reads(4), '2/5 0/0 0/0 0/0', 'M: who manages the purchases reads the contracts of the business, whoever made them, and no other schedule');
+select is(pg_temp.reads(5), '0/0 0/0 0/0 0/0', 'M: a member without such a right reads none');
+select is(pg_temp.reads(3), '0/0 0/0 0/0 0/0', 'M: nor does another business');
+select is(pg_temp.reads(2), '2/5 1/1 2/5 1/2', 'M: who approves expenses reads them all, with the lease and the room');
+select is(pg_temp.reads(1), '2/5 1/1 2/5 1/2', 'M: so does the owner');
+select is((select string_agg(pg_temp.say(pg_temp.u(x.usr), format('select public.reads_business_contract(%L)::text', x.id)), ' ' order by x.n)
+  from (values (1, 4, pg_temp.u(9001)), (2, 4, (select id from public.expense_schedules where contract_id = pg_temp.u(9032))),
+               (3, 4, pg_temp.u(9999)), (4, 5, pg_temp.u(9001)), (5, 3, pg_temp.u(9001))) x (n, usr, id)),
+  'true false false false false', 'M: the rule answers yes for a contract of the business to who manages its purchases, no in every other case');
 
 select is((select count(*) from public.ledger_entries), (select ledger from seed), 'N: no entry was written on any member''s account');
 
