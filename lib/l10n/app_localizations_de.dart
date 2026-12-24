@@ -12796,8 +12796,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get datevProfileNone => 'Nummern eintippen';
 
   @override
-  String get datevProfileNotKept =>
-      'Die Nummern wurden für diesen Export verwendet, aber nicht festgehalten.';
+  String datevProfileNotKept(String why) {
+    return 'Die Nummern wurden für diesen Export verwendet, aber nicht festgehalten. $why';
+  }
 
   @override
   String get datevVoucherLinks =>
@@ -17709,15 +17710,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exportFixAgain => 'Angaben erneut eingeben';
 
   @override
-  String get exportFixClosed =>
-      'Die Seite, auf der dies eingegeben wird, ist für Sie geschlossen: Ihre Funktion ist ausgeschaltet, oder sie verlangt ein Recht, das Sie nicht haben.';
+  String exportFixClosed(String why) {
+    return '$why Die Seite, auf der dies eingegeben wird, ist für Sie geschlossen: Ihre Funktion ist ausgeschaltet, oder sie verlangt ein Recht, das Sie nicht haben.';
+  }
 
   @override
   String get exportFixCustomers => 'Rechnungskunden öffnen';
 
   @override
-  String exportFixNone(String url, String email) {
-    return 'Keine Eingabe in der App ändert das. Melden Sie es unter $url oder schreiben Sie an $email.';
+  String exportFixNone(String why, String url, String email) {
+    return '$why Keine Eingabe in der App ändert das. Melden Sie es unter $url oder schreiben Sie an $email.';
   }
 
   @override

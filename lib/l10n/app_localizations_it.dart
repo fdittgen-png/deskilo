@@ -12766,8 +12766,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get datevProfileNone => 'Digitare i numeri';
 
   @override
-  String get datevProfileNotKept =>
-      'I numeri sono stati usati per questa esportazione ma non conservati.';
+  String datevProfileNotKept(String why) {
+    return 'I numeri sono stati usati per questa esportazione ma non conservati. $why';
+  }
 
   @override
   String get datevVoucherLinks =>
@@ -17676,15 +17677,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get exportFixAgain => 'Inserire di nuovo i dati';
 
   @override
-  String get exportFixClosed =>
-      'La pagina in cui si inserisce questo dato è chiusa per lei: la sua funzione è disattivata oppure richiede un diritto che lei non ha.';
+  String exportFixClosed(String why) {
+    return '$why La pagina in cui si inserisce questo dato è chiusa per lei: la sua funzione è disattivata oppure richiede un diritto che lei non ha.';
+  }
 
   @override
   String get exportFixCustomers => 'Aprire i clienti fatturati';
 
   @override
-  String exportFixNone(String url, String email) {
-    return 'Nessun dato inserito nell\'app cambia questo. Lo segnali su $url o scriva a $email.';
+  String exportFixNone(String why, String url, String email) {
+    return '$why Nessun dato inserito nell\'app cambia questo. Lo segnali su $url o scriva a $email.';
   }
 
   @override

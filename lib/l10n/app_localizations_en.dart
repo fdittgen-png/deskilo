@@ -12671,8 +12671,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get datevProfileNone => 'Type the numbers';
 
   @override
-  String get datevProfileNotKept =>
-      'The numbers were used for this export but not kept.';
+  String datevProfileNotKept(String why) {
+    return 'The numbers were used for this export but not kept. $why';
+  }
 
   @override
   String get datevVoucherLinks =>
@@ -17519,15 +17520,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportFixAgain => 'Enter the details again';
 
   @override
-  String get exportFixClosed =>
-      'The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.';
+  String exportFixClosed(String why) {
+    return '$why The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.';
+  }
 
   @override
   String get exportFixCustomers => 'Open the billing customers';
 
   @override
-  String exportFixNone(String url, String email) {
-    return 'Nothing you enter in the app changes this. Report it at $url or write to $email.';
+  String exportFixNone(String why, String url, String email) {
+    return '$why Nothing you enter in the app changes this. Report it at $url or write to $email.';
   }
 
   @override

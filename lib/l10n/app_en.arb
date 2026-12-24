@@ -16883,9 +16883,14 @@
   "@datevProfileNone": {
     "description": "#4532 accounting export profiles: datevProfileNone"
   },
-  "datevProfileNotKept": "The numbers were used for this export but not kept.",
+  "datevProfileNotKept": "The numbers were used for this export but not kept. {why}",
   "@datevProfileNotKept": {
-    "description": "#4532 accounting export profiles: datevProfileNotKept"
+    "description": "After a DATEV export: the numbers the person asked to keep were not kept, and why.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
   },
   "datevVoucherLinks": "Include the invoice PDFs and link them from each row (Beleglink)",
   "@datevVoucherLinks": {
@@ -23469,18 +23474,26 @@
   "@exportFixAgain": {
     "description": "Button of a refused accounting export: asks the questions of the export again."
   },
-  "exportFixClosed": "The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.",
+  "exportFixClosed": "{why} The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.",
   "@exportFixClosed": {
-    "description": "Follows the reason of a refused accounting export when the page that would put it right does not open for the reader, so that no button is shown."
+    "description": "Follows the reason of a refused accounting export when the page that would put it right does not open for the reader, so that no button is shown.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
   },
   "exportFixCustomers": "Open the billing customers",
   "@exportFixCustomers": {
     "description": "Button of a refused accounting export: opens the billing customers."
   },
-  "exportFixNone": "Nothing you enter in the app changes this. Report it at {url} or write to {email}.",
+  "exportFixNone": "{why} Nothing you enter in the app changes this. Report it at {url} or write to {email}.",
   "@exportFixNone": {
     "description": "Follows the reason of a refused accounting export that only the makers of the app can put right, so that no button is shown.",
     "placeholders": {
+      "why": {
+        "type": "String"
+      },
       "url": {
         "type": "String"
       },

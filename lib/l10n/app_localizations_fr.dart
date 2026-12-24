@@ -12806,8 +12806,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get datevProfileNone => 'Saisir les numéros';
 
   @override
-  String get datevProfileNotKept =>
-      'Les numéros ont servi à cet export mais n’ont pas été conservés.';
+  String datevProfileNotKept(String why) {
+    return 'Les numéros ont servi à cet export mais n’ont pas été conservés. $why';
+  }
 
   @override
   String get datevVoucherLinks =>
@@ -17730,15 +17731,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportFixAgain => 'Saisir à nouveau les informations';
 
   @override
-  String get exportFixClosed =>
-      'La page où cela se saisit vous est fermée : sa fonction est désactivée, ou elle demande un droit que vous n\'avez pas.';
+  String exportFixClosed(String why) {
+    return '$why La page où cela se saisit vous est fermée : sa fonction est désactivée, ou elle demande un droit que vous n\'avez pas.';
+  }
 
   @override
   String get exportFixCustomers => 'Ouvrir les clients facturés';
 
   @override
-  String exportFixNone(String url, String email) {
-    return 'Aucune saisie dans l\'application n\'y change rien. Signalez-le sur $url ou écrivez à $email.';
+  String exportFixNone(String why, String url, String email) {
+    return '$why Aucune saisie dans l\'application n\'y change rien. Signalez-le sur $url ou écrivez à $email.';
   }
 
   @override

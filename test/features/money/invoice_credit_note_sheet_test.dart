@@ -621,7 +621,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('invoice-credit-submit')));
       await _frames(tester);
       await tester.tap(find.byKey(const ValueKey('invoice-action-unknown-close')));
-      await tester.pumpAndSettle();
+      await _frames(tester);
       expect(find.textContaining('it is not known whether'), findsOneWidget);
       expect(find.textContaining('Nothing was saved'), findsNothing);
     }

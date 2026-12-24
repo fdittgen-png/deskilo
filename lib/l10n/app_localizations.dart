@@ -19183,11 +19183,11 @@ abstract class AppLocalizations {
   /// **'Type the numbers'**
   String get datevProfileNone;
 
-  /// #4532 accounting export profiles: datevProfileNotKept
+  /// After a DATEV export: the numbers the person asked to keep were not kept, and why.
   ///
   /// In en, this message translates to:
-  /// **'The numbers were used for this export but not kept.'**
-  String get datevProfileNotKept;
+  /// **'The numbers were used for this export but not kept. {why}'**
+  String datevProfileNotKept(String why);
 
   /// DATEV export dialog (#2375): include the invoice PDFs, linked from each row
   ///
@@ -27046,8 +27046,8 @@ abstract class AppLocalizations {
   /// Follows the reason of a refused accounting export when the page that would put it right does not open for the reader, so that no button is shown.
   ///
   /// In en, this message translates to:
-  /// **'The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.'**
-  String get exportFixClosed;
+  /// **'{why} The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.'**
+  String exportFixClosed(String why);
 
   /// Button of a refused accounting export: opens the billing customers.
   ///
@@ -27058,8 +27058,8 @@ abstract class AppLocalizations {
   /// Follows the reason of a refused accounting export that only the makers of the app can put right, so that no button is shown.
   ///
   /// In en, this message translates to:
-  /// **'Nothing you enter in the app changes this. Report it at {url} or write to {email}.'**
-  String exportFixNone(String url, String email);
+  /// **'{why} Nothing you enter in the app changes this. Report it at {url} or write to {email}.'**
+  String exportFixNone(String why, String url, String email);
 
   /// Button of a refused accounting export: opens the payment instructions, where the bank account is entered.
   ///

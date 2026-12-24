@@ -123,9 +123,9 @@ RefusalAction? exportWayOut(BuildContext context, ExportFix? fix, {VoidCallback?
 String exportRefusalText(BuildContext context, String why, {required ExportFix? fix, required bool forMakers}) {
   final l10n = context.l10n;
   return switch (fix) {
-    null when forMakers => '$why ${l10n.exportFixNone(ProblemReport.issuesUrl, ProblemReport.contact)}',
+    null when forMakers => l10n.exportFixNone(why, ProblemReport.issuesUrl, ProblemReport.contact),
     null || ExportFix.again => why,
-    _ => openExportFix(context, fix) == null ? '$why ${l10n.exportFixClosed}' : why,
+    _ => openExportFix(context, fix) == null ? l10n.exportFixClosed(why) : why,
   };
 }
 

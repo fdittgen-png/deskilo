@@ -120,6 +120,6 @@
   "exportFixCustomers": "Ouvrir les clients facturés",
   "exportFixPaymentMethods": "Ouvrir les instructions de paiement",
   "exportFixAgain": "Saisir à nouveau les informations",
-  "exportFixClosed": "La page où cela se saisit vous est fermée : sa fonction est désactivée, ou elle demande un droit que vous n'avez pas.",
-  "exportFixNone": "Aucune saisie dans l'application n'y change rien. Signalez-le sur {url} ou écrivez à {email}."
+  "exportFixClosed": "{why} La page où cela se saisit vous est fermée : sa fonction est désactivée, ou elle demande un droit que vous n'avez pas.",
+  "exportFixNone": "{why} Aucune saisie dans l'application n'y change rien. Signalez-le sur {url} ou écrivez à {email}."
 }

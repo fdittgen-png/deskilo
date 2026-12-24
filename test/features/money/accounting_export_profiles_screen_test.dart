@@ -93,7 +93,7 @@ void main() {
         await _tap(tester, const ValueKey('export-profile-save'));
         final id = (await repo.profiles('ws-1')).single.id;
         if (size.width >= 600) {
-          expect(find.byTooltip('More actions for The whole business, Consultant 1234567, client 12345'), findsOneWidget);
+          expect(find.byTooltip('More actions for The whole business: Consultant 1234567, client 12345'), findsOneWidget);
         }
 
         await _tap(tester, ValueKey('export-profile-open-$id'));

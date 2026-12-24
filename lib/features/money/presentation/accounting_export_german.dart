@@ -320,7 +320,7 @@ extension GermanAccountingExports on AccountingExportRun {
     ref.invalidate(accountingExportProfilesProvider(workspace.id));
     if (problem != null) {
       if (context.mounted) {
-        AppSnack.error(context, '${l10n.datevProfileNotKept} ${exportProfileProblemText(l10n, problem)}');
+        AppSnack.error(context, l10n.datevProfileNotKept(exportProfileProblemText(l10n, problem)));
       }
       return datev.profileId;
     }

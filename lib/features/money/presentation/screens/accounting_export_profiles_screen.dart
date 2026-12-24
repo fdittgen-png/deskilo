@@ -172,7 +172,10 @@ class _Profiles extends ConsumerWidget {
       onRetry: () => ref.invalidate(accountingExportProfilesProvider(workspaceId)),
       keyOf: (p) => p.id,
       // an issuer may have retired profiles beside the active one: the numbers tell them apart
-      nameOf: (p) => '${issuer(p)}, ${l10n.accountingExportProfileSummary(p.settings.consultantNumber, p.settings.clientNumber)}',
+      nameOf: (p) => l10n.labelWithValue(
+        issuer(p),
+        l10n.accountingExportProfileSummary(p.settings.consultantNumber, p.settings.clientNumber),
+      ),
       searchText: (p) => '${issuer(p)} ${p.settings.consultantNumber} ${p.settings.clientNumber}',
       onOpen: (p) {
         if (!p.retired) unawaited(_Editor.open(context, ref, workspaceId, p));

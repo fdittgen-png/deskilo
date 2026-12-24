@@ -6871,7 +6871,7 @@
   "@datevProfileNone": {
     "description": "#4532 accounting export profiles: datevProfileNone"
   },
-  "datevProfileNotKept": "I numeri sono stati usati per questa esportazione ma non conservati.",
+  "datevProfileNotKept": "I numeri sono stati usati per questa esportazione ma non conservati. {why}",
   "@datevProfileNotKept": {
     "description": "#4532 accounting export profiles: datevProfileNotKept"
   },
@@ -9974,9 +9974,9 @@
   "exportColumnNameY": "Y",
   "exportDenmarkRegisteredSystem": "Danimarca: la legge richiede un sistema di contabilità digitale registrato, e DesKilo non lo è. Trasmetta le sue fatture a un sistema registrato ({systems}) o consegni al suo commercialista l’esportazione standard SAF-T DK che esso produce. Nessun file qui adempie da solo a questo obbligo.",
   "exportFixAgain": "Inserire di nuovo i dati",
-  "exportFixClosed": "La pagina in cui si inserisce questo dato è chiusa per lei: la sua funzione è disattivata oppure richiede un diritto che lei non ha.",
+  "exportFixClosed": "{why} La pagina in cui si inserisce questo dato è chiusa per lei: la sua funzione è disattivata oppure richiede un diritto che lei non ha.",
   "exportFixCustomers": "Aprire i clienti fatturati",
-  "exportFixNone": "Nessun dato inserito nell'app cambia questo. Lo segnali su {url} o scriva a {email}.",
+  "exportFixNone": "{why} Nessun dato inserito nell'app cambia questo. Lo segnali su {url} o scriva a {email}.",
   "exportFixPaymentMethods": "Aprire le istruzioni di pagamento",
   "exportFixPurchases": "Aprire gli acquisti",
   "exportFixSuppliers": "Aprire i fornitori",
