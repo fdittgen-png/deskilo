@@ -10,6 +10,8 @@ What a running task guide shows, as Flutter widgets for any host. Internal,
   buttons, and the list of all steps.
 - `GuideBubble` and `GuideBubbleMenu` (`guide_bubble.dart`,
   `guide_bubble_menu.dart`): the circle the pane folds into, and its menu.
+- `guideMenuActions` (`guide_menu_actions.dart`): what that menu offers, read
+  from the pane, so that both always offer the same.
 - `GuideAttention` (`guide_attention.dart`): the ring, the arrow and the flash
   that lead the eye to one control.
 - `GuideWords` (`guide_words.dart`): every sentence the widgets show or read

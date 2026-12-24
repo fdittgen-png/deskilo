@@ -490,11 +490,6 @@ class RecorderController {
     );
   });
 
-  /// [raw] as the vocabulary of the host lets a step keep it: only the fields
-  /// [declared] names, only their known values.
-  SafePayload _minimized(Set<String> declared, Map<String, Object?> raw) =>
-      SafePayload.minimize(declared, raw, fields: registry.safeFields);
-
   /// Releases the stream. The controller is unusable afterwards.
   Future<void> dispose() async {
     await _drain();

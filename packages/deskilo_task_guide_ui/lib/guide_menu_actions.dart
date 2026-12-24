@@ -1,28 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import 'package:deskilo_task_guide_ui/deskilo_task_guide_ui.dart';
+import 'package:deskilo_task_recording/guide_run.dart';
 import 'package:deskilo_task_recording/task_guide.dart';
 import 'package:flutter/material.dart';
 
-import '../../guide/app_guides.dart';
-import '../../guide/guide_session.dart';
+import 'guide_bubble_menu.dart';
+import 'guide_pane.dart';
+import 'src/guide_progress.dart';
 
-/// What the circle's menu offers for [run]: the pane's own actions, under the
-/// same conditions as its buttons. [entry] is the page the step's button
-/// opens, null where there is none.
-List<GuideBubbleAction> guideMenuActions({
-  required GuideWords words,
-  required GuideRun run,
-  required GuideSession session,
-  required int mainIndex,
-  required bool canResume,
-  required bool blocked,
-  required String? entry,
+/// What the circle's menu offers while [pane] is folded away: the pane's own
+/// actions, under the same conditions as its buttons, and [onUnfold], which
+/// opens the pane again.
+List<GuideBubbleAction> guideMenuActions(
+  GuidePane pane, {
   required VoidCallback onUnfold,
-  required ValueChanged<GuideStep> onOpenStep,
 }) {
+  final GuidePane(:run, :words, :entry) = pane;
   final step = run.current;
-  final steps = run.guide.steps;
   final running = run.state == GuideRunState.running;
   final waiting =
       step != null && run.statusOf(step.id) == GuideStepStatus.waiting;
@@ -31,58 +25,58 @@ List<GuideBubbleAction> guideMenuActions({
       id: 'open',
       icon: Icons.open_in_full,
       label: words.restore(
-        (mainIndex + 1).clamp(1, steps.length),
-        steps.length,
+        guideStepNumber(run),
+        run.guide.steps.length,
       ),
       perform: onUnfold,
     ),
-    if (run.state == GuideRunState.paused && canResume)
+    if (run.state == GuideRunState.paused && pane.canResume)
       GuideBubbleAction(
         id: 'resume',
         icon: Icons.play_arrow,
         label: words.resume,
-        perform: session.resume,
+        perform: pane.onResume,
       ),
-    if (running && step != null && !blocked)
+    if (running && step != null && !pane.blocked)
       GuideBubbleAction(
         id: 'show-me',
         icon: Icons.near_me_outlined,
         label: words.showMe,
-        perform: () => onOpenStep(step),
+        perform: () => pane.onOpenStep(step),
       ),
-    if (running && step != null && !blocked && entry != null)
+    if (running && step != null && !pane.blocked && entry != null)
       GuideBubbleAction(
         id: 'go-to-page',
         icon: Icons.open_in_new,
         label: words.page(entry),
-        perform: () => onOpenStep(step),
+        perform: () => pane.onOpenStep(step),
       ),
     if (running && step != null && step.kind != GuideStepKind.perform)
       GuideBubbleAction(
         id: 'done',
         icon: Icons.check,
         label: words.done,
-        perform: session.acknowledge,
+        perform: pane.onDone,
       ),
     if (running && step != null && !waiting)
       GuideBubbleAction(
         id: 'skip',
         icon: Icons.skip_next,
         label: words.skip(step),
-        perform: session.skip,
+        perform: pane.onSkip,
       ),
-    if (running && mainIndex > 0 && !waiting)
+    if (running && guideStepIndex(run) > 0 && !waiting)
       GuideBubbleAction(
         id: 'back',
         icon: Icons.undo,
         label: words.back,
-        perform: session.back,
+        perform: pane.onBack,
       ),
     GuideBubbleAction(
       id: 'stop',
       icon: Icons.stop_circle_outlined,
       label: words.stop,
-      perform: session.stop,
+      perform: pane.onStop,
     ),
   ];
 }

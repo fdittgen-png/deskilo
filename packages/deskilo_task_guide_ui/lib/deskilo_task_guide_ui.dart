@@ -7,5 +7,7 @@
 export 'guide_attention.dart';
 export 'guide_bubble.dart';
 export 'guide_bubble_menu.dart';
+export 'guide_menu_actions.dart';
 export 'guide_pane.dart';
 export 'guide_words.dart';
+export 'src/guide_progress.dart' show guideStepNumber;

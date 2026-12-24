@@ -76,8 +76,7 @@ void main() {
   late List<String> told;
   setUp(() => told = []);
 
-  Future<void> show(
-    WidgetTester tester,
+  GuidePane pane(
     GuideRun run, {
     String? pausedFor,
     bool canResume = true,
@@ -86,35 +85,33 @@ void main() {
     bool targetTwice = false,
     bool recordClosed = false,
     bool showSteps = false,
-  }) => tester.pumpWidget(
+  }) => GuidePane(
+    run: run,
+    words: const InventedWords(),
+    pageOf: (s) => s.destination,
+    entry: run.current?.destination,
+    pausedFor: pausedFor,
+    canResume: canResume,
+    blocked: blocked,
+    targetMissing: targetMissing,
+    targetTwice: targetTwice,
+    recordClosed: recordClosed,
+    showSteps: showSteps,
+    onToggleSteps: () => told.add('steps'),
+    onShowMe: () => told.add('show-me'),
+    onOpenStep: (s) => told.add('open ${s.id}'),
+    onMinimize: () => told.add('minimize'),
+    onBack: () => told.add('back'),
+    onSkip: () => told.add('skip'),
+    onDone: () => told.add('done'),
+    onResume: () => told.add('resume'),
+    onStop: () => told.add('stop'),
+    onClose: () => told.add('close'),
+  );
+
+  Future<void> show(WidgetTester tester, GuidePane pane) => tester.pumpWidget(
     MaterialApp(
-      home: Scaffold(
-        body: SingleChildScrollView(
-          child: GuidePane(
-            run: run,
-            words: const InventedWords(),
-            pageOf: (s) => s.destination,
-            entry: run.current?.destination,
-            pausedFor: pausedFor,
-            canResume: canResume,
-            blocked: blocked,
-            targetMissing: targetMissing,
-            targetTwice: targetTwice,
-            recordClosed: recordClosed,
-            showSteps: showSteps,
-            onToggleSteps: () => told.add('steps'),
-            onShowMe: () => told.add('show-me'),
-            onOpenStep: (s) => told.add('open ${s.id}'),
-            onMinimize: () => told.add('minimize'),
-            onBack: () => told.add('back'),
-            onSkip: () => told.add('skip'),
-            onDone: () => told.add('done'),
-            onResume: () => told.add('resume'),
-            onStop: () => told.add('stop'),
-            onClose: () => told.add('close'),
-          ),
-        ),
-      ),
+      home: Scaffold(body: SingleChildScrollView(child: pane)),
     ),
   );
 
@@ -122,7 +119,7 @@ void main() {
     tester,
   ) async {
     final run = _run();
-    await show(tester, run);
+    await show(tester, pane(run));
     expect(find.text('w-untitled'), findsOneWidget);
     expect(find.text('w-do g1'), findsOneWidget);
     expect(find.text('w-step 1/3'), findsOneWidget);
@@ -132,7 +129,7 @@ void main() {
     expect(_key('close'), findsNothing);
 
     // A command nobody can say is done; the author's title stands above.
-    await show(tester, _run(title: 'Ordering')..acknowledge());
+    await show(tester, pane(_run(title: 'Ordering')..acknowledge()));
     expect(find.text('Ordering'), findsOneWidget);
     expect(find.text('w-do g2'), findsOneWidget);
     expect(_key('done'), findsNothing);
@@ -144,13 +141,13 @@ void main() {
   ) async {
     final run = _run()..acknowledge();
     final token = run.onAction(_order);
-    await show(tester, run);
+    await show(tester, pane(run));
     expect(_key('waiting'), findsOneWidget);
     expect(_key('skip'), findsNothing);
     expect(tester.widget<TextButton>(_key('back')).onPressed, isNull);
 
     run.onOutcome(_refused, token: token);
-    await show(tester, run);
+    await show(tester, pane(run));
     expect(find.text('w-do g2r1'), findsOneWidget);
     expect(find.text('w-recovery'), findsOneWidget);
     expect(_key('waiting'), findsNothing);
@@ -159,15 +156,15 @@ void main() {
   testWidgets('why nothing is pointed at is said, one reason at a time', (
     tester,
   ) async {
-    await show(tester, _run(), recordClosed: true, targetTwice: true);
+    await show(tester, pane(_run(), recordClosed: true, targetTwice: true));
     expect(find.text('w-open-record /store'), findsOneWidget);
     expect(find.text('w-several'), findsNothing);
-    await show(tester, _run(), targetTwice: true, targetMissing: true);
+    await show(tester, pane(_run(), targetTwice: true, targetMissing: true));
     expect(find.text('w-several'), findsOneWidget);
     expect(find.text('w-not-on-screen'), findsNothing);
-    await show(tester, _run(), targetMissing: true);
+    await show(tester, pane(_run(), targetMissing: true));
     expect(find.text('w-not-on-screen'), findsOneWidget);
-    await show(tester, _run(), blocked: true, targetMissing: true);
+    await show(tester, pane(_run(), blocked: true, targetMissing: true));
     expect(find.text('w-blocked'), findsOneWidget);
     expect(find.text('w-not-on-screen'), findsNothing);
     expect(_key('show-me'), findsNothing);
@@ -179,14 +176,14 @@ void main() {
     tester,
   ) async {
     final run = _run()..pause();
-    await show(tester, run, pausedFor: 'nightfall');
+    await show(tester, pane(run, pausedFor: 'nightfall'));
     expect(_key('paused-nightfall'), findsOneWidget);
     expect(find.text('w-paused'), findsOneWidget);
     expect(_key('done'), findsNothing);
     await tester.tap(_key('resume'));
     expect(told, ['resume']);
 
-    await show(tester, run, canResume: false);
+    await show(tester, pane(run, canResume: false));
     expect(_key('paused-other'), findsOneWidget);
     expect(_key('resume'), findsNothing);
   });
@@ -197,24 +194,24 @@ void main() {
     final all = _run()..acknowledge();
     all.onOutcome(_ordered, token: all.onAction(_order));
     all.acknowledge();
-    await show(tester, all);
+    await show(tester, pane(all));
     expect(find.text('w-completed'), findsOneWidget);
     expect(_key('stop'), findsNothing);
     expect(_key('minimize'), findsNothing);
     await tester.tap(_key('close'));
     expect(told, ['close']);
 
-    await show(tester, _run()..acknowledge()..skip()..acknowledge());
+    await show(tester, pane(_run()..acknowledge()..skip()..acknowledge()));
     expect(find.text('w-left-out 1'), findsOneWidget);
 
-    await show(tester, _run()..stop());
+    await show(tester, pane(_run()..stop()));
     expect(find.text('w-stopped'), findsOneWidget);
     expect(_key('back'), findsNothing);
   });
 
   testWidgets('every button tells the host', (tester) async {
     // Back from the second step, so that every button of a step is there.
-    await show(tester, _run()..acknowledge()..skip());
+    await show(tester, pane(_run()..acknowledge()..skip()));
     expect(find.text('w-no-destination'), findsOneWidget);
     for (final name in [
       'minimize',
@@ -237,7 +234,7 @@ void main() {
       'done',
     ]);
     told.clear();
-    await show(tester, _run());
+    await show(tester, pane(_run()));
     await tester.tap(_key('go-to-page'));
     expect(told, ['open g1']);
   });
@@ -246,7 +243,7 @@ void main() {
     tester,
   ) async {
     final run = _run()..acknowledge();
-    await show(tester, run, showSteps: true);
+    await show(tester, pane(run, showSteps: true));
     final list = _key('step-list');
     Finder inList(Finder f) => find.descendant(of: list, matching: f);
     expect(inList(find.text('w-page /store')), findsNWidgets(2));
@@ -258,8 +255,46 @@ void main() {
 
     // While a command waits for its answer, no other step can be opened.
     run.onAction(_order);
-    await show(tester, run, showSteps: true);
+    await show(tester, pane(run, showSteps: true));
     await tester.tap(_key('list-g3'));
     expect(told, ['open g3']);
+  });
+
+  test('the circle\'s menu offers what the pane would', () {
+    List<String> ids(GuidePane pane) => [
+      for (final a in guideMenuActions(pane, onUnfold: () => told.add('unfold')))
+        a.id,
+    ];
+    final second = _run()..acknowledge();
+    expect(ids(pane(_run())), [
+      'open',
+      'show-me',
+      'go-to-page',
+      'done',
+      'skip',
+      'stop',
+    ]);
+    expect(ids(pane(second)), [
+      'open',
+      'show-me',
+      'go-to-page',
+      'skip',
+      'back',
+      'stop',
+    ]);
+    expect(ids(pane(second, blocked: true)), ['open', 'skip', 'back', 'stop']);
+    second.onAction(_order); // waits for its answer
+    expect(ids(pane(second)), ['open', 'show-me', 'go-to-page', 'stop']);
+    final paused = _run()..pause();
+    expect(ids(pane(paused)), ['open', 'resume', 'stop']);
+    expect(ids(pane(paused, canResume: false)), ['open', 'stop']);
+
+    for (final a in guideMenuActions(
+      pane(_run()),
+      onUnfold: () => told.add('unfold'),
+    )) {
+      a.perform();
+    }
+    expect(told, ['unfold', 'open g1', 'open g1', 'done', 'skip', 'stop']);
   });
 }

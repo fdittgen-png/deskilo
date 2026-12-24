@@ -114,6 +114,11 @@ extension _RecorderPersistence on RecorderController {
     return _page ?? pages.pageOfSurface(surface);
   }
 
+  /// [raw] as the vocabulary of the host lets a step keep it: only the fields
+  /// [declared] names, only their known values.
+  SafePayload _minimized(Set<String> declared, Map<String, Object?> raw) =>
+      SafePayload.minimize(declared, raw, fields: registry.safeFields);
+
   /// Milliseconds since the start of the recording.
   int _elapsed() => max(0, _clock() - _startMs);
 

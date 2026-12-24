@@ -40,7 +40,6 @@ import '../../guide/guide_session.dart';
 import '../ui_capture.dart';
 import '../ui_label_words.dart' show uiLabelsReadyProvider;
 import 'app_guide_words.dart';
-import 'guide_menu_actions.dart';
 import 'guide_page.dart';
 
 /// The layer above the navigator that shows the running guide.
@@ -281,6 +280,40 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
         : route;
   }
 
+  /// The pane for [run], and what each of its buttons does here.
+  GuidePane _pane(
+    GuideSessionState session,
+    GuideRun run,
+    GuideWords words, {
+    required bool blocked,
+  }) {
+    final notifier = ref.read(guideSessionProvider.notifier);
+    final step = run.current;
+    return GuidePane(
+      run: run,
+      words: words,
+      pageOf: (s) => guideStepRoute(run.guide.steps, s),
+      entry: _entry(run, step),
+      pausedFor: session.pauseReason?.name,
+      canResume: session.canResume,
+      blocked: blocked,
+      targetTwice: _twice,
+      targetMissing: _anchor != null && _targetSearched && _target == null,
+      recordClosed: _closed = _recordClosed(step),
+      showSteps: _showSteps,
+      onToggleSteps: () => setState(() => _showSteps = !_showSteps),
+      onShowMe: step == null ? null : () => _openStep(step),
+      onOpenStep: _openStep,
+      onMinimize: () => setState(() => _minimized = true),
+      onBack: notifier.back,
+      onSkip: notifier.skip,
+      onDone: notifier.acknowledge,
+      onResume: notifier.resume,
+      onStop: notifier.stop,
+      onClose: notifier.close,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(guideSessionProvider);
@@ -299,7 +332,6 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
     // again when they are there.
     ref.watch(uiLabelsReadyProvider);
     final words = AppGuideWords(context.l10n, session);
-    final notifier = ref.read(guideSessionProvider.notifier);
     final step = run.current;
     final live = run.state == GuideRunState.running;
     _follow(live && step != null ? pageCatalogue.controlOf(step) : null);
@@ -310,14 +342,9 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
         run.state == GuideRunState.stopped;
     // An ended guide always shows its pane: the result and Close live there.
     final minimized = _minimized && !ended;
-    final steps = run.guide.steps;
-    final mainIndex = step == null
-        ? steps.length
-        : steps.indexWhere(
-            (s) => s.id == step.id || s.recovery.any((r) => r.id == step.id),
-          );
     return LayoutBuilder(
       builder: (context, box) {
+        final pane = _pane(session, run, words, blocked: blocked);
         // Above the app's bottom navigation (its centre button included),
         // and at the top whenever the control it points at would be under
         // the pane: the guide never hides the app it guides.
@@ -326,7 +353,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
         final dockTop =
             target != null &&
             target.bottom > box.maxHeight - bottomClearance - paneEstimate;
-        final pane = SafeArea(
+        final docked = SafeArea(
           top: dockTop,
           bottom: !dockTop,
           child: Align(
@@ -347,31 +374,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
                   // The layer sits above the navigator: its own Overlay lets
                   // the pane's tooltips show.
                   child: Overlay.wrap(
-                    child: GuidePane(
-                      run: run,
-                      words: words,
-                      pageOf: (s) => guideStepRoute(steps, s),
-                      entry: _entry(run, step),
-                      pausedFor: session.pauseReason?.name,
-                      canResume: session.canResume,
-                      blocked: blocked,
-                      targetTwice: _twice,
-                      targetMissing:
-                          _anchor != null && _targetSearched && target == null,
-                      recordClosed: _closed = _recordClosed(step),
-                      showSteps: _showSteps,
-                      onToggleSteps: () =>
-                          setState(() => _showSteps = !_showSteps),
-                      onShowMe: step == null ? null : () => _openStep(step),
-                      onOpenStep: _openStep,
-                      onMinimize: () => setState(() => _minimized = true),
-                      onBack: notifier.back,
-                      onSkip: notifier.skip,
-                      onDone: notifier.acknowledge,
-                      onResume: notifier.resume,
-                      onStop: notifier.stop,
-                      onClose: notifier.close,
-                    ),
+                    child: pane,
                   ),
                 ),
               ),
@@ -406,8 +409,8 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
                 words: words,
                 position: bubbleAt,
                 bounds: box.biggest,
-                current: (mainIndex + 1).clamp(1, steps.length),
-                total: steps.length,
+                current: guideStepNumber(run),
+                total: run.guide.steps.length,
                 onMove: (p) => setState(() {
                   _bubble = p;
                   _bubbleMenu = false;
@@ -420,15 +423,8 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
                     bubble: bubbleAt,
                     bounds: box.biggest,
                     actions: guideMenuActions(
-                      words: words,
-                      run: run,
-                      session: notifier,
-                      mainIndex: mainIndex,
-                      canResume: session.canResume,
-                      blocked: blocked,
-                      entry: _entry(run, step),
+                      pane,
                       onUnfold: () => setState(() => _minimized = false),
-                      onOpenStep: _openStep,
                     ),
                     onDismiss: () => setState(() => _bubbleMenu = false),
                   ),
@@ -439,7 +435,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
                 right: 0,
                 top: dockTop ? 0 : null,
                 bottom: dockTop ? null : bottomClearance,
-                child: pane,
+                child: docked,
               ),
           ],
         );

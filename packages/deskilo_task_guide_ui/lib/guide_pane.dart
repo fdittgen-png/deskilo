@@ -8,6 +8,7 @@ import 'package:deskilo_task_recording/task_guide.dart';
 import 'package:flutter/material.dart';
 
 import 'guide_words.dart';
+import 'src/guide_progress.dart';
 import 'src/guide_sizes.dart';
 
 /// The pane that shows [run] and offers what the reader may do now.
@@ -188,11 +189,7 @@ class GuidePane extends StatelessWidget {
   );
 
   /// The buttons for the step, or for the pause.
-  Widget _actionRow(
-    GuideStep? step, {
-    required int mainIndex,
-    required bool waiting,
-  }) {
+  Widget _actionRow(GuideStep? step, {required bool waiting}) {
     return Wrap(
       spacing: GuideSizes.gap,
       runSpacing: GuideSizes.tight,
@@ -208,7 +205,7 @@ class GuidePane extends StatelessWidget {
         ] else ...[
           TextButton(
             key: const ValueKey('guide-host-back'),
-            onPressed: mainIndex > 0 && !waiting ? onBack : null,
+            onPressed: guideStepIndex(run) > 0 && !waiting ? onBack : null,
             child: Text(words.back),
           ),
           if (step != null && !waiting)
@@ -240,11 +237,6 @@ class GuidePane extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final steps = run.guide.steps;
     final step = run.current;
-    final mainIndex = step == null
-        ? steps.length
-        : steps.indexWhere(
-            (s) => s.id == step.id || s.recovery.any((r) => r.id == step.id),
-          );
     final ended =
         run.state == GuideRunState.completed ||
         run.state == GuideRunState.stopped;
@@ -269,10 +261,7 @@ class GuidePane extends StatelessWidget {
               children: [
                 if (!ended)
                   Text(
-                    words.stepOf(
-                      (mainIndex + 1).clamp(1, steps.length),
-                      steps.length,
-                    ),
+                    words.stepOf(guideStepNumber(run), steps.length),
                     key: const ValueKey('guide-host-progress'),
                     style: text.labelMedium,
                   ),
@@ -338,7 +327,7 @@ class GuidePane extends StatelessWidget {
               ),
             if (!ended) ...[
               const SizedBox(height: GuideSizes.gap),
-              _actionRow(step, mainIndex: mainIndex, waiting: waiting),
+              _actionRow(step, waiting: waiting),
             ],
           ],
         ),
