@@ -53,6 +53,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> sessionsFeatureManifest = {
     surface: FeatureSurface.calendar,
     tier: FeatureTier.platform,
     defaultOn: false,
-    since: 1341,
+    since: 1342,
   ),
 };

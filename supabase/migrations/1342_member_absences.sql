@@ -869,7 +869,7 @@ begin
     $n$  perform public.customer_addresses_erase(p_workspace_id, v_me.id);
   perform public.member_absences_erase(p_workspace_id, v_me.id);$n$);
   if v_def is null then
-    raise exception '1341: erase_my_membership anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1342: erase_my_membership anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -1012,4 +1012,4 @@ revoke execute on function public.setup_level_catalogue() from public, anon, aut
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1341);
+select public.set_deskilo_schema_version(1342);
