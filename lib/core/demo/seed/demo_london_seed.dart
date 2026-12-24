@@ -29,6 +29,7 @@ import '../demo_persona.dart';
 import '../demo_space_ids.dart';
 import 'demo_city_people_seed.dart';
 import 'demo_flags.dart';
+import 'demo_history_seed.dart' show demoMembershipLine;
 
 export '../demo_space_ids.dart' show demoLondonSpaceId;
 
@@ -219,9 +220,9 @@ void seedLondonMoney(DemoMoney money, DateTime now) {
       period: period,
       title: period,
       lines: [
-        InvoiceLine(
-          label: period,
-          amountCents: netCents + vat,
+        demoMembershipLine(
+          netCents + vat,
+          percent: demoCast.singleWhere((p) => p.memberId == memberId).subscriptionPct,
           vatPercent: percent,
         ),
       ],
