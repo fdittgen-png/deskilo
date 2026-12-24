@@ -424,4 +424,4 @@ end
 $patch$;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1343);
+select public.set_deskilo_schema_version(1344);
