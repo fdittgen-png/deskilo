@@ -251,7 +251,7 @@
 
       "lib/features/money/presentation/invoice_followup_actions.dart": 4,
 
-      "lib/features/money/presentation/invoice_pdf_actions.dart": 3,
+      "lib/features/money/presentation/invoice_pdf_actions.dart": 2,
 
       "lib/features/money/presentation/report_actions.dart": 2,
 
@@ -291,7 +291,7 @@
 
       "lib/features/money/presentation/widgets/invoice_issue_runner.dart": 1,
 
-      "lib/features/money/presentation/widgets/invoice_template_editor_actions.dart": 2,
+      "lib/features/money/presentation/widgets/invoice_template_editor_actions.dart": 1,
 
       "lib/features/money/presentation/widgets/payment_terms_card.dart": 1,
 
@@ -768,7 +768,7 @@
     {"id":"lib/features/money/presentation/invoice_einvoice_actions.dart#sendEInvoice(BuildContext context,WidgetRef ref,Invoice invoice,{required InvoiceParty seller,required InvoiceParty buyer,required String iban,required String workspaceId,String environment,String destination,String provider})","cog":8,"cyc":6,"len":64,"params":10},
     {"id":"lib/features/money/presentation/invoice_journey.dart#InvoiceJourney.of({required Invoice invoice,required InvoiceMatch? match,required ({int count, DateTime last})? reminder,required DunningRules rules,required BusinessMoment at,InvoiceJourneyFacts facts,String replacedByNumber})","cog":9,"cyc":16,"len":63,"params":7},
     {"id":"lib/features/money/presentation/report_design_actions.dart#exportReportDesign(BuildContext context,WidgetRef ref,{required ReportKind kind,required String language,required String workspaceName,required ReportBands bands,required DateTime exportedAt})","cog":3,"cyc":3,"len":37,"params":7},
-    {"id":"lib/features/money/presentation/report_layout_design_actions.dart#exportReportLayout(BuildContext context,WidgetRef ref,{required ReportKind kind,required String language,required String workspaceName,required String layoutXml,required DateTime exportedAt,Map<String, String> texts})","cog":3,"cyc":3,"len":36,"params":8},
+    {"id":"lib/features/money/presentation/report_layout_design_actions.dart#exportReportLayout(BuildContext context,WidgetRef ref,{required ReportKind kind,required String language,required String workspaceName,required String layoutXml,required DateTime exportedAt,Map<String, String> texts})","cog":3,"cyc":3,"len":34,"params":8},
     {"id":"lib/features/money/presentation/screens/money_member_documents.dart#MoneyMemberDocuments._letterData(String docId,String period,AppLocalizations docL10n,String language,({String id, String name, int pct}) who,{AgreementFacts? agreement,PaymentsFacts? payments})","cog":1,"cyc":4,"len":27,"params":7},
     {"id":"lib/features/money/presentation/usage_report_data.dart#usageReportData(BuildContext context,WidgetRef ref,{required String period,required String memberId,required String memberName,AppLocalizations? l10nOverride,String? localeName})","cog":6,"cyc":24,"len":97,"params":7},
     {"id":"lib/features/money/presentation/widgets/book_profile_sheet.dart#_BookProfileSheetState.build(BuildContext context)","cog":23,"cyc":25,"len":152,"params":1},

@@ -69,11 +69,15 @@ part '../widgets/account_settings_tiles.dart';
 
 /// App settings. Sign-out lives here; more sections arrive with their Epics.
 class SettingsScreen extends ConsumerStatefulWidget {
-  const SettingsScreen({super.key, this.masterDataOpens, this.membershipPlan});
+  const SettingsScreen({super.key, this.masterDataOpens, this.membersEntry, this.membershipPlan});
 
   /// #4737 -- whether the business's master data opens for these features and rights: the router's own rule, so
   /// the business tab lists Master data exactly where the menu does.
   final bool Function(Set<WorkspaceFeature> features, Set<WorkspacePermission> held)? masterDataOpens;
+
+  /// The page about the members the menu opens for this person, with its title; wired by the app.
+  final ({String route, String title})? Function(
+    AppLocalizations l10n, Set<WorkspaceFeature> features, Set<WorkspacePermission> held)? membersEntry;
 
   /// #4844 -- the member's plan and this month's allowance, no amounts: the first row of My membership.
   final Widget Function(String memberId)? membershipPlan;
@@ -163,6 +167,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         isOwner: myMember?.isOwner ?? false,
         hasTwin: ref.watch(currentWorkspaceProvider).value?.pairId.isNotEmpty ?? false,
         masterData: widget.masterDataOpens?.call(features, perms) ?? false,
+        members: widget.membersEntry?.call(l10n, features, perms),
       ));
     final scope = workspaceTiles.isEmpty ? 0 : _scope;
     return DefaultTabController(key: ValueKey(workspaceTiles.isNotEmpty),

@@ -26458,10 +26458,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceTemplateIntroLabel => 'Intro (above the billed-to block)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Issue an invoice first — the preview renders your newest one.';
-
-  @override
   String get invoiceTemplatePresets => 'Templates';
 
   @override
@@ -41765,6 +41761,137 @@ class AppLocalizationsEn extends AppLocalizations {
       'This version of the app cannot tell what would be done. It cannot be chosen here.';
 
   @override
+  String get recordHoldInPlace =>
+      'This hold was already in place. Nothing was added.';
+
+  @override
+  String get recordHoldNotReached =>
+      'The answer did not come. Send it again: it counts only once.';
+
+  @override
+  String get recordHoldOnBusiness => 'All client records of the business';
+
+  @override
+  String get recordHoldOnOther => 'Something this app does not know yet';
+
+  @override
+  String get recordHoldPlace => 'Place a hold';
+
+  @override
+  String get recordHoldPlaceBusiness => 'Place a hold on all records';
+
+  @override
+  String get recordHoldPlaceBusinessSays =>
+      'While this hold stands, nothing of any client is disposed of, whatever is due.';
+
+  @override
+  String get recordHoldPlaceSays =>
+      'This record is not disposed of while the hold stands.';
+
+  @override
+  String recordHoldPlacedBy(String name, String day) {
+    return 'Placed by $name on $day';
+  }
+
+  @override
+  String recordHoldPlacedByNobody(String day) {
+    return 'Placed on $day by somebody whose name is no longer known';
+  }
+
+  @override
+  String get recordHoldRecordGone =>
+      'There is nothing left to hold: the record was disposed of in the meantime.';
+
+  @override
+  String get recordHoldRelease => 'Release the hold';
+
+  @override
+  String get recordHoldReleaseSays =>
+      'The release disposes of nothing. A record that is due and that no hold keeps can then be chosen for disposal.';
+
+  @override
+  String get recordHoldReleased => 'This hold was released already.';
+
+  @override
+  String get recordHoldWhy => 'Why it is kept';
+
+  @override
+  String get recordHoldWhyGone => 'No hold keeps this record any more.';
+
+  @override
+  String get recordHoldWhyTitle => 'What keeps this record';
+
+  @override
+  String get recordHoldsIntro =>
+      'A hold keeps a client record from being disposed of until somebody releases it. Whoever administers the client records sees the holds.';
+
+  @override
+  String get recordHoldsMore => 'Show more holds';
+
+  @override
+  String get recordHoldsNone => 'No hold is in place.';
+
+  @override
+  String get recordHoldsOldServer =>
+      'Holds and the naming of a policy are not offered here: the server of the business has to be updated first.';
+
+  @override
+  String get recordHoldsTitle => 'Holds in place';
+
+  @override
+  String get recordPolicyChanged =>
+      'Somebody changed this record in the meantime, so no policy was named. The page now shows it as it is.';
+
+  @override
+  String get recordPolicyEndAnonymise => 'At the end it is made anonymous';
+
+  @override
+  String get recordPolicyEndArchive => 'At the end it is archived';
+
+  @override
+  String get recordPolicyEndErase => 'At the end it is erased';
+
+  @override
+  String get recordPolicyErasing =>
+      'This record goes with the erased membership of its client: no policy is named for it.';
+
+  @override
+  String recordPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Keeps a record for $months months',
+      one: 'Keeps a record for $months month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordPolicyName => 'Name a policy';
+
+  @override
+  String get recordPolicyNeeded => 'Choose a policy.';
+
+  @override
+  String get recordPolicyNone =>
+      'No policy in force keeps records of this kind.';
+
+  @override
+  String get recordPolicyNoneOpen => 'Open the retention policies';
+
+  @override
+  String get recordPolicyNoneWho =>
+      'Whoever may change the settings of the business sets the retention policies.';
+
+  @override
+  String get recordPolicyRefused =>
+      'This policy no longer keeps records of this kind. Choose another one.';
+
+  @override
+  String get recordPolicySays =>
+      'Naming a policy disposes of nothing. From then on the policy says when the record is due.';
+
+  @override
   String get recordedPaymentsColMatched => 'Matched on';
 
   @override
@@ -44063,6 +44190,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'That file is not a DesKilo report design.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'This document is always printed from its bands. A layout cannot be used for it.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'That design is for a report this workspace does not have.';
 
@@ -44078,6 +44209,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportDesignExport => 'Export this design';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'This file is the design for $language. Import it there?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'The design that stands there is replaced. Undo brings it back.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -44085,6 +44225,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportDesignImported => 'Design imported. Save to keep it.';
+
+  @override
+  String get reportDesignNoticeEmptied =>
+      'Every band is empty. The document prints as if it had no design of its own.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'The proforma prints the design of the invoice. Your first change makes a design of its own.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'This language prints the design of the default language. Your first change makes a design for this language.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'The layout of this document prints it. These standard bands print only when the layout cannot be used.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'The standard letter prints this document. Your first change replaces it by your own design.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'This is the standard design. Your first change makes it your own.';
 
   @override
   String get reportDesignerDesign => 'Design';
@@ -44710,6 +44874,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'The workspace\'s address, or the document site\'s';
 
   @override
+  String get reportFileLanguageConfirm => 'Import there';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'This file is for $language. The report editor does not offer that language.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => 'Import into another language?';
+
+  @override
   String get reportGuideInsertField => 'Insert a field…';
 
   @override
@@ -44773,6 +44948,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportImageUpload => 'Upload image';
 
   @override
+  String reportImageUploadForbidden(String right) {
+    return 'The picture was not stored. That takes the right “$right”; an owner of the space can grant it in Role management.';
+  }
+
+  @override
   String reportImagesBringFailed(String names) {
     return 'These pictures were not changed and are stored as they were: $names';
   }
@@ -44814,7 +44994,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportLayoutBands => 'Bands';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'The layout cannot be read: at \"$place\" an attribute is unknown, missing or has a wrong value.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'The layout cannot be read: \"$place\" may stand in it only once.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'The layout cannot be read: \"$place\" is not an element of a layout.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'The layout cannot be read: the placeholder or condition \"$place\" is not correct.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'The layout cannot be read: this text stands outside every element and would not print: \"$place\".';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'The layout cannot be read: its XML is not correct near \"$place\".';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'The file does not hold a layout. It begins with \"$place\".';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'The layout cannot be printed: \"$place\" is taller than a page.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'The layout cannot be read: \"$place\" is not a length. Use mm, cm, px, pt or %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'The layout cannot be read: version \"$place\" is not known here. Update DesKilo, then import it again.';
+  }
+
+  @override
   String get reportLayoutExport => 'Export XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'This file is the layout for $language. Import it there?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'The layout that stands there is replaced. Undo brings it back.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';
@@ -44826,10 +45065,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportLayoutImported => 'Layout imported. Save to keep it.';
 
   @override
-  String get reportLayoutPreview => 'Page preview';
+  String get reportLayoutInherited =>
+      'This language has no layout of its own: the layout of the default language is printed.';
 
   @override
   String get reportLayoutRemove => 'Remove layout (use bands)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'This document is then printed without this layout. Undo brings it back.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Remove';
+
+  @override
+  String get reportLayoutRemoveTitle => 'Remove the layout?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'The layout of this document is replaced. Undo brings it back.';
 
   @override
   String get reportLayoutSubtitle =>

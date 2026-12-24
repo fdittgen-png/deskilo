@@ -79,7 +79,7 @@ const Map<String, String> _trueInvoices = {
   'invoicing/reminder_queue_screen.dart': 'the letters of the queue; its list is drawn from the receivables',
   'invoicing/reminder_queue_mail.dart': 'the e-mails of the queue',
   'widgets/template_live_data.dart': 'the printed example of a template',
-  'widgets/invoice_template_editor_actions.dart': 'the printed example of a template',
+  'widgets/report_draft_documents.dart': 'the printed example of a template',
   'widgets/bank_import_preview_flow.dart': 'matches the words of the bank with the true names',
 };
 

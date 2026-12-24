@@ -5640,6 +5640,21 @@ Hacer anónimo y borrar no se pueden deshacer.
 
 Si la respuesta no llega, la página dice que no conoce el resultado. Preguntar otra vez: es la misma eliminación y nada se hace dos veces.
 
+**Conservar un expediente: la retención**
+
+Una retención impide eliminar expedientes hasta que alguien la levanta. Vale para un expediente o para todos los expedientes de clientes del negocio. La página muestra las vigentes debajo de los expedientes, primero la de todo el negocio: quién la puso, cuándo y por qué, y de un expediente su cliente, su tipo, su día y su estado. Quien administra los expedientes de clientes las ve, las pone y las levanta; no se muestran a nadie más.
+
+- **Poner:** toca **Poner una retención** junto a un expediente, o **Retener todos los expedientes** debajo de la lista, y escribe el motivo. La de todos los expedientes detiene la eliminación para todos los clientes mientras dure, venza lo que venza.
+- **Ver por qué:** toca **Por qué se conserva** junto a un expediente retenido.
+- **Levantar:** toca **Levantar la retención** y escribe el motivo. Levantarla no elimina nada; un expediente vencido que ninguna otra retención conserva se puede elegir después. Si alguien la levantó antes, la página lo dice.
+
+**Asignar una política a un expediente por revisar**
+
+1. Junto al expediente, toca **Asignar una política**. Se muestran las políticas en vigor para expedientes de su tipo, cada una con sus meses y lo que ocurre al final.
+2. Elige una y confirma. Asignarla no elimina nada; desde entonces la política dice cuándo vence el expediente.
+
+Si alguien cambió el expediente entretanto, la página lo dice y lo muestra de nuevo. Si ninguna política encaja, la fija quien puede cambiar los ajustes del negocio en **Políticas de conservación**.
+
 **Conviene saber**
 
 - Nada se elimina solo. Una eliminación empieza siempre con una persona en esta página.

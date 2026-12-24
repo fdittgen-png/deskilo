@@ -81,7 +81,7 @@ widget boundary. `invoiceReportData`, `legalMentionData`,
 | `domain/report_data.dart` | `legalMentionData`, `invoiceReportData`, `clientAddressOf`, `siteNameOf`… — pure |
 | `domain/report_data_letters.dart` | statement / agreement / payments / workspace / reminder builders — pure, take a `*Facts` |
 | `domain/report_facts.dart` | the facts values; `presentation/report_facts_of.dart` fills them from the ref (the ONLY provider reads) |
-| `presentation/invoice_documents.dart` | document GENERATION: `buildInvoicePdfFile`, `buildFacturXFile`, `buildReminderPdfFile`, `letterDocPdf`, `renderLetterDoc`, `invoicePdfTemplateFor`, `memberTermsFor`, `l10nForLanguage` |
+| `presentation/invoice_documents.dart` | document GENERATION: `buildInvoicePdfFile`, `buildFacturXFile`, `buildReminderPdfFile`, `prepareLetter` and `preparedLetterPdf` (in `prepared_letter.dart`), `renderLetterDoc`, `invoicePdfTemplateFor`, `memberTermsFor`, `l10nForLanguage` |
 | `presentation/invoice_actions.dart` | the dialogs and the actions the buttons run — nothing else |
 | `presentation/widgets/template_live_data.dart` | what the designer previews a design against |
 A new builder is a pure function in `domain/`, with its facts gatherer

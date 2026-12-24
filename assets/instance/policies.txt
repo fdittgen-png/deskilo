@@ -1005,11 +1005,14 @@ storage.objects.avatars_update
 storage.objects.bank_originals_insert
 storage.objects.bank_originals_select
 storage.objects.floor_plans_delete
+storage.objects.floor_plans_delete_designs
 storage.objects.floor_plans_delete_sites
 storage.objects.floor_plans_insert
+storage.objects.floor_plans_insert_designs
 storage.objects.floor_plans_insert_sites
 storage.objects.floor_plans_select
 storage.objects.floor_plans_update
+storage.objects.floor_plans_update_designs
 storage.objects.floor_plans_update_sites
 storage.objects.invoice_originals_insert
 storage.objects.invoice_originals_select

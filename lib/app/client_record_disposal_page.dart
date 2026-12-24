@@ -5,13 +5,17 @@
 // outcome of a disposal is not known the page says so and offers nothing but to ask for it again.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../core/navigation/routes.dart';
 import '../core/state/settled_value.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/ui/async_read_body.dart';
 import '../core/ui/loading_view.dart';
 import '../features/members/presentation/widgets/client_record_disposal_body.dart';
+import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/providers/workspace_providers.dart';
+import 'route_access.dart';
 
 /// The page of the disposal, for whoever administers the client records of the selected business.
 class ClientRecordDisposalPage extends ConsumerWidget {
@@ -22,10 +26,14 @@ class ClientRecordDisposalPage extends ConsumerWidget {
     final read = ref.watch(currentWorkspaceProvider);
     final workspace = read.settled;
     if (workspace != null) {
+      final maySetPolicies =
+          ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.privacyRecords) &&
+          mayOpen(Routes.settingsRetentionPolicies, ref.watch(myPermissionsProvider));
       return ClientRecordDisposalBody(
         key: ValueKey('record-disposal-of-${workspace.id}'),
         workspaceId: workspace.id,
         timezone: workspace.timezone,
+        onPolicies: maySetPolicies ? () => context.push(Routes.settingsRetentionPolicies) : null,
       );
     }
     return Scaffold(

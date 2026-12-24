@@ -1539,7 +1539,7 @@ admin on  /plan -> /reserve
 admin on  /privacy -> (open)
 admin on  /profiles -> (open)
 admin on  /projects -> /calendar
-admin on  /report-editor -> (open)
+admin on  /report-editor -> /calendar
 admin on  /reports -> (open)
 admin on  /res/:id -> (open)
 admin on  /reservations/period -> /calendar

@@ -34,10 +34,10 @@ class _RecordFacts extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          disposalClientName(l10n, record, filmed: ref.watch(recordingPrivacyProvider)),
+          disposalClientName(l10n, record.memberId, record.memberName, filmed: ref.watch(recordingPrivacyProvider)),
           style: Theme.of(context).textTheme.titleSmall,
         ),
-        Text(disposalKindText(l10n, record, created)),
+        Text(disposalKindText(l10n, record.category, created)),
         if (record.state == ClientRecordState.archived) Text(l10n.clientRecordArchived),
         if (record.policyName.isNotEmpty && version != null) Text(l10n.recordDisposalPolicy(record.policyName, version)),
         ...lines,
@@ -48,7 +48,7 @@ class _RecordFacts extends ConsumerWidget {
 
 /// A record that is due, with its tick where it can be chosen.
 class DueRecordRow extends StatelessWidget {
-  const DueRecordRow({super.key, required this.due, required this.today, required this.timezone, this.chosen, this.onChosen});
+  const DueRecordRow({super.key, required this.due, required this.today, required this.timezone, this.chosen, this.onChosen, this.actions = const []});
 
   final DueRecord due;
 
@@ -61,6 +61,9 @@ class DueRecordRow extends StatelessWidget {
 
   /// Takes the choice; null while it cannot be chosen.
   final ValueChanged<bool>? onChosen;
+
+  /// What else can be done with the record, under its facts.
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -84,8 +87,9 @@ class DueRecordRow extends StatelessWidget {
           ),
       ],
     );
-    return MergeSemantics(
-      child: InkWell(
+    return _WithActions(
+      actions: actions,
+      facts: InkWell(
         key: ValueKey('record-disposal-row-${due.record.recordId}'),
         onTap: choose == null ? null : () => choose(!(chosen ?? false)),
         child: Padding(
@@ -110,17 +114,21 @@ class DueRecordRow extends StatelessWidget {
 
 /// A record a person has to look at, with the reason.
 class ReviewRecordRow extends StatelessWidget {
-  const ReviewRecordRow({super.key, required this.review, required this.timezone});
+  const ReviewRecordRow({super.key, required this.review, required this.timezone, this.actions = const []});
 
   final ReviewRecord review;
   final String? timezone;
 
+  /// What can be done with the record, under its facts.
+  final List<Widget> actions;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-      child: MergeSemantics(
+    return _WithActions(
+      actions: actions,
+      facts: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
         child: _RecordFacts(
           record: review.record,
           timezone: timezone,
@@ -132,6 +140,23 @@ class ReviewRecordRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The [facts] of a record, read out as one, and its [actions] under them, each a button of its own.
+class _WithActions extends StatelessWidget {
+  const _WithActions({required this.facts, required this.actions});
+
+  final Widget facts;
+  final List<Widget> actions;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      MergeSemantics(child: facts),
+      if (actions.isNotEmpty) Wrap(spacing: AppSpacing.sm, children: actions),
+    ],
+  );
 }
 
 /// A record that was chosen, with [said] of what became of it.

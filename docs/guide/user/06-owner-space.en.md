@@ -1053,6 +1053,21 @@ Making anonymous and erasing cannot be taken back.
 
 If the answer does not arrive, the page says that it does not know the outcome. Ask again: it is the same disposal and nothing is done twice.
 
+**Keep a record: the hold**
+
+A hold keeps records from being disposed of until somebody releases it. It stands on one record, or on all client records of the business. The page lists the holds in place below the records, the one on the whole business first: who placed it, when and why, and of a record its client, kind, day and state. Whoever administers the client records sees the holds, places them and releases them; nobody else is shown one.
+
+- **Place a hold:** tap **Place a hold** at a record, or **Place a hold on all records** below the list, and write the reason. A hold on all records stops the disposal for every client while it stands, whatever is due.
+- **See why:** tap **Why it is kept** at a record a hold keeps.
+- **Release it:** tap **Release the hold** and write the reason. The release itself disposes of nothing; a record that is due and that no other hold keeps can then be chosen. If somebody else released it first, the page says so.
+
+**Name a policy for a record to review**
+
+1. At the record, tap **Name a policy**. The policies in force for records of its kind are shown, each with its months and what happens at the end.
+2. Choose one and confirm. Naming a policy disposes of nothing; from then on it says when the record is due.
+
+If somebody changed the record in the meantime, the page says so and shows it anew. If no policy fits, whoever may change the settings of the business sets one under **Retention policies**.
+
 **Good to know**
 
 - Nothing is disposed of by itself. A disposal always starts with a person on this page.

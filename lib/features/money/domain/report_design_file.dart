@@ -48,6 +48,9 @@ abstract final class _ReportDesignSchema {
   static const String keyBody = 'body';
   static const String keyFooter = 'footer';
   static const String keyContinuation = 'continuation';
+
+  /// Never written: only read to refuse a layout where none can print.
+  static const String keyLayout = 'layout';
 }
 
 /// Why an import was refused. Each one is a separate sentence to the
@@ -68,8 +71,11 @@ enum ReportDesignError {
   /// A design for one report imported into another.
   wrongKind,
 
-  /// The `design` block is missing or is not three strings.
+  /// The `design` block is missing, or a band in it is not a string.
   invalidDesign,
+
+  /// A layout for a report that is only ever printed from its bands.
+  takesNoLayout,
 }
 
 class ReportDesignException implements Exception {
@@ -91,8 +97,8 @@ class ReportDesignFile {
 
   final String kindId;
 
-  /// '' for the base design, otherwise the language it overlays.
-  final String language;
+  /// '' for the base design, otherwise the language it overlays; null when the file names none.
+  final String? language;
   final ReportBands bands;
 }
 
@@ -104,9 +110,10 @@ class ReportDesignFile {
 @visibleForTesting
 Map<String, Object> reportDesignInstructions() => {
       'summary':
-          'This file is one report design from DesKilo. Edit the three '
-              'strings under "design" and import the file back into the '
-              'same report. Everything under "howToEdit" is documentation '
+          'This file is one report design from DesKilo. Edit the '
+              'strings under "design" ("header", "body", "footer" and '
+              '"continuation", the strip at the top of page 2 and after) '
+              'and import the file back into the same report. Everything under "howToEdit" is documentation '
               'regenerated on every export: changing it has no effect.',
       'bands': {
         'header': 'Fixed at the top of the FIRST page: the letterhead, '
@@ -256,6 +263,10 @@ ReportDesignFile parseReportDesignFile(
     throw ReportDesignException(
         ReportDesignError.invalidDesign, 'design is not an object');
   }
+  // The file has no field for a layout, so one that somebody wrote into it would be lost without a word.
+  if (!kind.takesLayout && design[_ReportDesignSchema.keyLayout] != null) {
+    throw ReportDesignException(ReportDesignError.takesNoLayout, kind.id);
+  }
   String band(String key) {
     final value = design[key];
     if (value == null) return '';
@@ -269,7 +280,7 @@ ReportDesignFile parseReportDesignFile(
   final language = decoded[_ReportDesignSchema.keyLanguage];
   return ReportDesignFile(
     kindId: kind.id,
-    language: language is String ? language : '',
+    language: language is String ? language : null,
     bands: ReportBands(
       header: band(_ReportDesignSchema.keyHeader),
       body: band(_ReportDesignSchema.keyBody),

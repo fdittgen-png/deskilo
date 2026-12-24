@@ -30,18 +30,17 @@ Future<Uint8List?> readReportImage(
 }) async {
   final Uint8List bytes;
   try {
-    bytes = await retryTransient('report image', download, delays: delays);
-  } on StorageException catch (e, st) {
-    final status = int.tryParse(e.statusCode ?? '');
-    if (status == 404 || e.error == 'not_found') return null;
-    throw ReportImageFailure(
-      status == 401 || status == 403
-          ? ReportImageFailureKind.forbidden
-          : ReportImageFailureKind.unavailable,
+    bytes = await _onBucket(
       name,
-      e,
-      st,
+      () => retryTransient('report image', download, delays: delays),
+      (e) => switch (int.tryParse(e.statusCode ?? '')) {
+        401 || 403 => ReportImageFailureKind.forbidden,
+        _ => ReportImageFailureKind.unavailable,
+      },
     );
+  } on ReportImageFailure catch (e, st) {
+    if (e.cause case StorageException(statusCode: '404') || StorageException(error: 'not_found')) return null;
+    Error.throwWithStackTrace(e, st);
   } on Object catch (e, st) {
     throw ReportImageFailure(ReportImageFailureKind.unavailable, name, e, st);
   }
@@ -51,6 +50,34 @@ Future<Uint8List?> readReportImage(
   return bytes;
 }
 
+/// Stores image [name] through [upload]. The bucket's own refusal, for a person
+/// without the right to design, comes out as [ReportImageFailureKind.forbidden];
+/// every other failure stays what it was.
+Future<void> writeReportImage(String name, Future<void> Function() upload) => _onBucket(
+  name,
+  upload,
+  // The status alone does not say it: an expired session answers 403 too.
+  (e) => e.message.contains('row-level security') ? ReportImageFailureKind.forbidden : null,
+);
+
+/// Runs [action] on the bucket for image [name]. An answer of the bucket that
+/// [kindOf] gives a kind comes out as a [ReportImageFailure] of it, with its
+/// cause; one without a kind, and any other failure, passes as it is.
+Future<T> _onBucket<T>(
+  String name,
+  Future<T> Function() action,
+  ReportImageFailureKind? Function(StorageException error) kindOf,
+) async {
+  try {
+    return await action();
+  } on StorageException catch (e, st) {
+    final kind = kindOf(e);
+    if (kind == null) rethrow;
+    throw ReportImageFailure(kind, name, e, st);
+  }
+}
+
+/// Whether [b] starts like a png, a jpeg, a gif or a webp.
 bool _looksLikeImage(Uint8List b) {
   bool at(int i, List<int> sig) {
     if (b.length < i + sig.length) return false;

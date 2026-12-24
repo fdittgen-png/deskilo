@@ -14717,7 +14717,6 @@
   "invoiceTemplateHeaderLabel": "Banda di intestazione",
   "invoiceTemplateHint": "Tre bande di report rese sul PDF — l'XML della fattura elettronica non viene mai toccato. Condizioni e cicli Liquid, poi markup di riga:",
   "invoiceTemplateIntroLabel": "Introduzione (sopra il blocco del destinatario)",
-  "invoiceTemplateNoPreview": "Emetta prima una fattura — l'anteprima usa la più recente.",
   "invoiceTemplatePresets": "Modelli",
   "invoiceTemplatePreview": "Anteprima",
   "invoiceTemplateQuickPreview": "Anteprima rapida",
@@ -22899,6 +22898,41 @@
   "recordDisposalWillArchive": "Sarà archiviata",
   "recordDisposalWillErase": "Sarà cancellata",
   "recordDisposalWillOther": "Questa versione dell’app non sa dire che cosa verrebbe fatto. Qui non si può scegliere.",
+  "recordHoldInPlace": "Questo blocco era già in vigore. Non è stato aggiunto nulla.",
+  "recordHoldNotReached": "La risposta non è arrivata. Invii di nuovo: conta una sola volta.",
+  "recordHoldOnBusiness": "Tutte le schede clienti dell’attività",
+  "recordHoldOnOther": "Qualcosa che questa app non conosce ancora",
+  "recordHoldPlace": "Metti un blocco",
+  "recordHoldPlaceBusiness": "Blocca tutte le schede",
+  "recordHoldPlaceBusinessSays": "Finché questo blocco è in vigore, non viene eliminato nulla di nessun cliente, anche se scaduto.",
+  "recordHoldPlaceSays": "Questa scheda non viene eliminata finché il blocco è in vigore.",
+  "recordHoldPlacedBy": "Messo da {name} il {day}",
+  "recordHoldPlacedByNobody": "Messo il {day} da qualcuno il cui nome non è più noto",
+  "recordHoldRecordGone": "Non c’è più nulla da bloccare: la scheda è stata eliminata nel frattempo.",
+  "recordHoldRelease": "Togli il blocco",
+  "recordHoldReleaseSays": "Toglierlo non elimina nulla. Una scheda scaduta che nessun blocco conserva può poi essere scelta per l’eliminazione.",
+  "recordHoldReleased": "Questo blocco è già stato tolto.",
+  "recordHoldWhy": "Perché è conservata",
+  "recordHoldWhyGone": "Nessun blocco conserva più questa scheda.",
+  "recordHoldWhyTitle": "Che cosa conserva questa scheda",
+  "recordHoldsIntro": "Un blocco impedisce di eliminare una scheda cliente finché qualcuno non lo toglie. Chi amministra le schede clienti vede i blocchi.",
+  "recordHoldsMore": "Mostra altri blocchi",
+  "recordHoldsNone": "Nessun blocco è in vigore.",
+  "recordHoldsOldServer": "I blocchi e l’assegnazione di una politica non sono disponibili qui: prima va aggiornato il server dell’attività.",
+  "recordHoldsTitle": "Blocchi in vigore",
+  "recordPolicyChanged": "Qualcuno ha modificato questa scheda nel frattempo, quindi nessuna politica è stata assegnata. La pagina la mostra ora com’è.",
+  "recordPolicyEndAnonymise": "Alla fine viene resa anonima",
+  "recordPolicyEndArchive": "Alla fine viene archiviata",
+  "recordPolicyEndErase": "Alla fine viene cancellata",
+  "recordPolicyErasing": "Questa scheda segue l’iscrizione cancellata del suo cliente: non le viene assegnata alcuna politica.",
+  "recordPolicyMonths": "{months, plural, one{Conserva una scheda per {months} mese} other{Conserva una scheda per {months} mesi}}",
+  "recordPolicyName": "Assegna una politica",
+  "recordPolicyNeeded": "Scelga una politica.",
+  "recordPolicyNone": "Nessuna politica in vigore conserva schede di questo tipo.",
+  "recordPolicyNoneOpen": "Apri le politiche di conservazione",
+  "recordPolicyNoneWho": "Chi può modificare le impostazioni dell’attività definisce le politiche di conservazione.",
+  "recordPolicyRefused": "Questa politica non conserva più schede di questo tipo. Ne scelga un’altra.",
+  "recordPolicySays": "Assegnare una politica non elimina nulla. Da quel momento è la politica a dire quando la scheda scade.",
   "recordedPaymentsColMatched": "Abbinato il",
   "recordedPaymentsEmpty": "Nessun pagamento è stato abbinato a una fattura in questo periodo.",
   "recordedPaymentsMore": "Mostra altri pagamenti",
@@ -23950,13 +23984,54 @@
   "reportDesignErrorInvalidDesign": "Questo file non contiene alcun modello leggibile.",
   "reportDesignErrorMalformed": "Questo file non è JSON leggibile.",
   "reportDesignErrorNotADesign": "Questo file non è un modello di report DesKilo.",
+  "reportDesignErrorTakesNoLayout": "Questo documento viene sempre stampato a partire dalle sue bande. Un layout non può essere usato.",
+  "@reportDesignErrorTakesNoLayout": {
+    "description": "Refusal of a file that brings a layout for a document printed from its bands only"
+  },
   "reportDesignErrorUnknownKind": "Questo modello riguarda un report che questo spazio non ha.",
   "reportDesignErrorVersion": "Questo modello viene da una versione più recente di DesKilo.",
   "reportDesignErrorWrongKind": "Questo modello appartiene a un altro report. Lo apra e lo importi lì.",
   "reportDesignExport": "Esporta questo modello",
+  "reportDesignFileLanguageBody": "Questo file è il modello per la lingua «{language}». Vuole importarlo in quella lingua?",
+  "@reportDesignFileLanguageBody": {
+    "description": "Question before a design file is imported into another language than the one on the screen: {language} is the one the file names",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignFileLanguageReplaces": "Il modello presente lì viene sostituito. Annulla lo riporta.",
+  "@reportDesignFileLanguageReplaces": {
+    "description": "Second paragraph of the question before a design file is imported into another language, when that language has a design"
+  },
   "reportDesignFileTypeLabel": "JSON",
   "reportDesignImport": "Importa un modello",
   "reportDesignImported": "Modello importato. Salvi per conservarlo.",
+  "reportDesignNoticeEmptied": "Tutte le bande sono vuote. Il documento viene stampato come se non avesse un modello proprio.",
+  "@reportDesignNoticeEmptied": {
+    "description": "Report editor, when every band of the open document was emptied"
+  },
+  "reportDesignNoticeInvoice": "La proforma stampa il modello della fattura. La Sua prima modifica le dà un modello proprio.",
+  "@reportDesignNoticeInvoice": {
+    "description": "Report editor, above a proforma without a design of its own"
+  },
+  "reportDesignNoticeLanguage": "Questa lingua stampa il modello della lingua predefinita. La Sua prima modifica crea un modello per questa lingua.",
+  "@reportDesignNoticeLanguage": {
+    "description": "Report editor, above a document in a language that has no design of its own"
+  },
+  "reportDesignNoticeLayout": "Il layout di questo documento lo stampa. Queste bande standard vengono stampate solo se il layout non è utilizzabile.",
+  "@reportDesignNoticeLayout": {
+    "description": "Report editor, above the bands of a document whose own layout prints it"
+  },
+  "reportDesignNoticeLetter": "La lettera standard stampa questo documento. La Sua prima modifica la sostituisce con il Suo modello.",
+  "@reportDesignNoticeLetter": {
+    "description": "Report editor, above a document that the shipped letter layout prints"
+  },
+  "reportDesignNoticeStandard": "Questo è il modello standard. La Sua prima modifica lo rende Suo.",
+  "@reportDesignNoticeStandard": {
+    "description": "Report editor, above a document nobody has designed yet"
+  },
   "reportDesignerDesign": "Progetto",
   "@reportDesignerDesign": {
     "description": "Report page designer: the editable-fields mode (#548)"
@@ -24577,6 +24652,23 @@
   "@reportFieldMeaningWorkspaceAddress": {
     "description": "#966 report guide: meaning of workspace_address"
   },
+  "reportFileLanguageConfirm": "Importa in quella lingua",
+  "@reportFileLanguageConfirm": {
+    "description": "Button of the question before a file is imported into the language it names"
+  },
+  "reportFileLanguageNotOffered": "Questo file è per la lingua «{language}». L’editor dei report non offre questa lingua.",
+  "@reportFileLanguageNotOffered": {
+    "description": "Refusal of a design or layout file: {language} is the language it names, which the report editor does not have",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportFileLanguageTitle": "Importare in un’altra lingua?",
+  "@reportFileLanguageTitle": {
+    "description": "Title of the question before a design or layout file is imported into the language it names, which is not the one on the screen"
+  },
   "reportGuideInsertField": "Inserisci un campo…",
   "@reportGuideInsertField": {
     "description": "#966 report guide: reportGuideInsertField"
@@ -24654,6 +24746,17 @@
   "@reportImageUpload": {
     "description": "Report WYSIWYG editor + image library (#488)"
   },
+  "reportImageUploadForbidden": "L'immagine non è stata salvata. Serve il permesso «{right}»; un proprietario dello spazio può concederlo in Gestione dei ruoli.",
+  "@reportImageUploadForbidden": {
+    "description": "Notice when the server refuses to store a picture of the image library of the reports.",
+    "placeholders": {
+      "right": {
+        "type": "String",
+        "example": "Design the documents",
+        "description": "The name of the right that is missing, as the page of the roles shows it (permDesignDocuments)."
+      }
+    }
+  },
   "reportImagesBringFailed": "Queste immagini non sono state modificate e restano salvate come prima: {names}",
   "reportImagesBringToPrint": "Porta alla dimensione di stampa",
   "reportImagesBringing": "Le immagini vengono portate alla dimensione di stampa…",
@@ -24679,9 +24782,112 @@
   "@reportLayoutBands": {
     "description": "Chip: this document is drawn by its bands (#875)"
   },
+  "reportLayoutErrorAttribute": "Il layout non è leggibile: in «{place}» un attributo è sconosciuto, manca o ha un valore errato.",
+  "@reportLayoutErrorAttribute": {
+    "description": "Refusal of a layout import: {place} is the path of an attribute that is unknown, missing or wrong",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorDoubled": "Il layout non è leggibile: «{place}» può comparire una sola volta.",
+  "@reportLayoutErrorDoubled": {
+    "description": "Refusal of a layout import: {place} is the path of the zone that stands there twice",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorElement": "Il layout non è leggibile: «{place}» non è un elemento di un layout.",
+  "@reportLayoutErrorElement": {
+    "description": "Refusal of a layout import: {place} is the path of an element no layout has",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLiquid": "Il layout non è leggibile: il segnaposto o la condizione «{place}» non è corretto.",
+  "@reportLayoutErrorLiquid": {
+    "description": "Refusal of a layout import: {place} is the placeholder or condition Liquid cannot read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLooseText": "Il layout non è leggibile: questo testo sta fuori da ogni elemento e non verrebbe stampato: «{place}».",
+  "@reportLayoutErrorLooseText": {
+    "description": "Refusal of a layout import: {place} is the path and the text that stands outside every element",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorMalformed": "Il layout non è leggibile: il suo XML non è corretto vicino a «{place}».",
+  "@reportLayoutErrorMalformed": {
+    "description": "Refusal of a layout import: the XML of the layout stops being XML; {place} is the line",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorNotALayout": "Il file non contiene un layout. Inizia con «{place}».",
+  "@reportLayoutErrorNotALayout": {
+    "description": "Refusal of a layout import: the file holds another element than a layout; {place} is its name",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorTooTall": "Il layout non si può stampare: «{place}» è più alto di una pagina.",
+  "@reportLayoutErrorTooTall": {
+    "description": "Refusal of a layout import: {place} is the element that is taller than a page",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorUnit": "Il layout non è leggibile: «{place}» non è una lunghezza. Usi mm, cm, px, pt o %.",
+  "@reportLayoutErrorUnit": {
+    "description": "Refusal of a layout import: {place} is the attribute with a length that cannot be read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorVersion": "Il layout non è leggibile: la versione «{place}» non è conosciuta qui. Aggiorni DesKilo e lo importi di nuovo.",
+  "@reportLayoutErrorVersion": {
+    "description": "Refusal of a layout import: the layout is of a version this app does not read; {place} is the version",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "reportLayoutExport": "Esporta XML",
   "@reportLayoutExport": {
     "description": "Button: export the layout as XML (#875)"
+  },
+  "reportLayoutFileLanguageBody": "Questo file è il layout per la lingua «{language}». Vuole importarlo in quella lingua?",
+  "@reportLayoutFileLanguageBody": {
+    "description": "Question before a layout file is imported into another language than the one on the screen: {language} is the one the file names",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutFileLanguageReplaces": "Il layout presente lì viene sostituito. Annulla lo riporta.",
+  "@reportLayoutFileLanguageReplaces": {
+    "description": "Second paragraph of the question before a layout file is imported into another language, when that language has a layout"
   },
   "reportLayoutFileTypeLabel": "XML",
   "@reportLayoutFileTypeLabel": {
@@ -24695,13 +24901,29 @@
   "@reportLayoutImported": {
     "description": "Snack after a successful import; save is still required (#875)"
   },
-  "reportLayoutPreview": "Anteprima pagina",
-  "@reportLayoutPreview": {
-    "description": "Button: open the page-true preview of the layout (#875)"
+  "reportLayoutInherited": "Questa lingua non ha un layout proprio: viene stampato il layout della lingua predefinita.",
+  "@reportLayoutInherited": {
+    "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"
   },
   "reportLayoutRemove": "Rimuovi il layout (bande)",
   "@reportLayoutRemove": {
     "description": "Button: remove the layout so the bands print again (#875)"
+  },
+  "reportLayoutRemoveBody": "Questo documento viene poi stampato senza questo layout. Annulla lo riporta.",
+  "@reportLayoutRemoveBody": {
+    "description": "Question before a layout is removed: what happens then"
+  },
+  "reportLayoutRemoveConfirm": "Rimuovi",
+  "@reportLayoutRemoveConfirm": {
+    "description": "Button of the question before a layout is removed"
+  },
+  "reportLayoutRemoveTitle": "Rimuovere il layout?",
+  "@reportLayoutRemoveTitle": {
+    "description": "Title of the question before a layout is removed"
+  },
+  "reportLayoutReplaceBody": "Il layout di questo documento viene sostituito. Annulla lo riporta.",
+  "@reportLayoutReplaceBody": {
+    "description": "Question before an imported layout replaces the one that stands there"
   },
   "reportLayoutSubtitle": "Un layout indica dove si trova ogni elemento, in mm, cm, px o %. Lo esporti, lo modifichi, lo verifichi con `dart run tool/report.dart check`, lo reimporti. Quando esiste un layout è quello che si stampa; lo rimuova e tornano a stamparsi le bande.",
   "@reportLayoutSubtitle": {
