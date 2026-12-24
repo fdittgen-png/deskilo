@@ -5319,6 +5319,41 @@ Die Kundenakte eines Kunden hält Notizen zu ihm für einen Zweck fest, und die 
 - Die Aktenverwaltung kann die **Akte für den Kunden exportieren**, zum Beispiel wenn der Kunde darum bittet. Geben Sie den Grund an: Er wird aufbewahrt, und der Kunde kann ihn im Export seiner eigenen Daten lesen. Die Datei (JSON) enthält die Akten, jede Fassung der Notizen, die Einwilligungen und die Zuweisungen. Sie lässt weg und sagt es auch: ob das Unternehmen eine Akte länger aufbewahren muss und wer sie gelesen hat. Jeder Export steht in der Liste, wer gelesen hat.
 - Eine exportierte, gedruckte oder weitergegebene Datei liegt außerhalb von DesKilo: Was hier später geändert oder entfernt wird, ändert diese Kopien nicht.
 
+### Kundenakten aussondern
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die Seite ist für alle da, die die Kundenakten verwalten, solange die Kundenakten eingeschaltet sind. Die Zeile „Kundenakten, deren Aufbewahrungsrichtlinie abgelaufen ist“ steht auf der Mitgliederseite und auf der Datenschutzseite.
+
+Eine Akte, die das Ende ihrer Aufbewahrungsrichtlinie erreicht hat, ist **fällig**. Die Seite führt auf, was heute nach dem Tag des Betriebs fällig ist: um wessen Akte es geht, ihre Art, wann sie angelegt wurde, nach welcher Richtlinie und Fassung sie aufbewahrt wird, was mit ihr geschieht und seit wann sie fällig ist. Was in einer Akte steht, zeigt sie nie. Wurde eine Mitgliedschaft gelöscht, sind auch die Akten über diese Person fällig.
+
+**Was jede Handlung tut**
+
+- **Anonym gemacht:** der Inhalt und die Verbindung zum Kunden werden entfernt. Von einer anonym gemachten Akte bleiben ihre Art, die Richtlinie, nach der sie aufbewahrt wurde, und der Tag, an dem sie angelegt wurde.
+- **Gelöscht:** die Akte wird mit allem, was darin steht, entfernt.
+- **Archiviert:** die Akte bleibt und ist lesbar, wird aber nicht mehr geändert.
+
+Anonym machen und Löschen lassen sich nicht zurücknehmen.
+
+**Schritte**
+
+1. Seite öffnen. Vorab ist nichts gewählt.
+2. Akten ankreuzen oder alle wählen, die gezeigt werden und gehen können.
+3. Auf die Schaltfläche tippen. Die Rückfrage nennt für jede Handlung die Zahl der Akten. Bestätigen.
+4. Lesen, was aus jeder Akte wurde: erledigt, unverändert mit dem Grund, oder fehlgeschlagen. Jede Akte wird in diesem Moment noch einmal geprüft: eine, die sich seither geändert hat, gesperrt oder nicht mehr fällig ist, bleibt, wie sie ist.
+
+Kommt keine Antwort an, sagt die Seite, dass sie das Ergebnis nicht kennt. Noch einmal fragen: es ist dieselbe Aussonderung, und nichts geschieht zweimal.
+
+**Gut zu wissen**
+
+- Nichts wird von selbst ausgesondert. Eine Aussonderung beginnt immer mit einem Menschen auf dieser Seite.
+- Ein späterer Tag zeigt, was bis dahin fällig wird. Diese Ansicht blickt nur voraus; aussondern lässt sich aus ihr nichts.
+- Eine Akte, die eine **Aufbewahrungssperre** bewahrt, wird gezeigt und sagt das. Sie lässt sich nicht wählen und bleibt, solange die Sperre besteht.
+- **Zu prüfen** führt die Akten auf, die keine Richtlinie aussondert, jede mit ihrem Grund: sie nennt keine Richtlinie, ihre Richtlinie ist zurückgezogen, noch nicht in Kraft, wurde seither geändert oder nennt keine Frist.
+- Was nach einer Aussonderung bleibt: die Einwilligungen, die Liste, wer eine Akte geöffnet hat, und der Eintrag, dass ausgesondert wurde.
+- Was nicht erfasst ist: Kopien außerhalb von DesKilo, etwa exportierte Dateien und Ausdrucke, und Sicherungen, bis sie ablaufen.
+- Der Betrieb legt seine Fristen fest und steht für sie ein. DesKilo schlägt keine vor.
+
 ### Teilnehmerliste
 
 **Zielgruppe:** Administrator:in · Inhaber

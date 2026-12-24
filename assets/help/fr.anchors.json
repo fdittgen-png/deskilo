@@ -256,6 +256,7 @@
   "user.sessions.notices": "Avis que je reçois",
   "user.sessions.appointments": "Prendre rendez-vous",
   "user.members.client-records": "Tenir le dossier client d’un client",
+  "user.members.client-record-disposal": "Éliminer des dossiers clients",
   "user.sessions.roster": "Liste d'appel",
   "user.sessions.reserve-room": "Réserver une salle",
   "user.sessions.room-hire": "Louer une salle pour ses propres clients",
