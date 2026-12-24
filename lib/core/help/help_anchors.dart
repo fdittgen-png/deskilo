@@ -318,6 +318,7 @@ abstract final class HelpAnchor {
   static const sessionBookForClient = 'user.sessions.book-for-client'; // #4356
   /// The studio's customers table.
   static const sessionCustomers = 'user.sessions.customers';
+  static const workspaceOverview = 'user.start.workspace-overview';
   /// What a freelance teacher earns, and the statement of a month.
   static const sessionFees = 'user.sessions.fees';
   /// A freelance teacher's own confirmed statements.

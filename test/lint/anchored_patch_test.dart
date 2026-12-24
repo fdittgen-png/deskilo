@@ -661,9 +661,9 @@ const _patchCeiling = 2;
 /// falls to the ceiling leaves the list. A NEW patch of one of these restates it instead (from the live definition).
 const _overPatchCeiling = <String, int>{
   'apply_workspace_template': 4,
-  // 1357 adds two figures and keeps version 1 of a third for an app already installed. That app knows a refusal of the
-  // batch by 42501 alone; a restatement has to refuse with a DK code, which it would show as a broken read. 1358 adds
-  // six figures the same way, for the same app.
+  // 1358 adds two figures and keeps version 1 of a third for an app already installed. That app knows a refusal of the
+  // batch by 42501 alone; a restatement has to refuse with a DK code, which it would show as a broken read. 1361
+  // adds six figures the same way, for the same app.
   'bi_query_batch_v1': 4,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
   'create_sample_data': 3,

@@ -10,6 +10,7 @@ import '../data/fake_party_links.dart';
 import '../data/supplier_repository.dart';
 import '../demo_fixture.dart';
 import '../demo_space_ids.dart';
+import 'demo_freelancer_notices.dart';
 import 'demo_freelancer_seed.dart';
 import 'demo_session_seed.dart' show demoSessionPractitioners;
 
