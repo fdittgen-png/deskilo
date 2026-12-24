@@ -4,6 +4,7 @@
 // (only a draft bill or receipt, at its revision), then approved, standing as a payable to its supplier, or
 // rejected; and the documents a scenario hands the space already approved or waiting.
 import '../../../codes/dk_code.dart';
+import '../book_profile_repository.dart' show demoDayOf;
 import '../purchase_receipt_line.dart';
 import 'demo_purchase_book.dart';
 import 'demo_purchase_rules.dart';
@@ -146,6 +147,12 @@ class DemoPurchaseDocuments {
         d.revision != revision) {
       throw StateError('only a draft bill or receipt can be submitted');
     }
+    if (d.summary.kind == PurchaseKind.bill) {
+      if (d.summary.originalDate == null) {
+        throw demoFieldRefused('original_date', 'missing', 'a bill needs its date');
+      }
+      demoRefuseTaxOffRate(d);
+    }
     _b.held[i] = demoInState(d, PurchaseState.pending);
     _b.requests[requestId] = purchaseId;
     return d.summary.kind;
@@ -165,6 +172,7 @@ class DemoPurchaseDocuments {
     final state = approve ? PurchaseState.approved : PurchaseState.rejected;
     _b.held[i] = demoInState(d, state);
     if (approve) {
+      _b.approvedOn[purchaseId] = demoDayOf(_b.clock());
       _b.payables.insert(
         0,
         demoSupplierPayable(

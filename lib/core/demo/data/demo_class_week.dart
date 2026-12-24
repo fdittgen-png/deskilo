@@ -307,15 +307,14 @@ class DemoClassRosters implements RosterCourses {
 
 /// What a place costs in each class of the book, by the prices of the services, and what the people hold.
 class DemoPlacePayments extends InMemoryPlacePayments {
-  DemoPlacePayments(this.book, {required super.currency, required super.prices}) : super(passes: demoRosterPasses);
+  /// With [held] the passes are the ones the desk's store keeps, else those of today's rosters.
+  DemoPlacePayments(this.book, {required super.currency, required super.prices, super.held})
+    : super(passes: demoRosterPasses);
 
   final DemoSessionBooking book;
 
   /// The service of a session: the prices are kept by it.
   String _serviceOf(String sessionId) => book.sessionOf(sessionId)?.serviceId ?? '';
-
-  @override
-  PlacePayment placeOf(String sessionId, String memberId) => super.placeOf(_serviceOf(sessionId), memberId);
 
   @override
   int priceOf(String sessionId) => super.priceOf(_serviceOf(sessionId));
@@ -334,6 +333,13 @@ class DemoSessionRoster extends InMemorySessionRoster {
   });
 
   final DemoSessionBooking book;
+
+  /// Every class with its places, for a reader who cannot wait: before the first walk, the ones the Demo starts with.
+  @override
+  Iterable<SessionRoster> get sessions {
+    if (!book.isWalked) book.startNow();
+    return super.sessions;
+  }
 
   @override
   Future<List<RosterDaySession>> day(

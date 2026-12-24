@@ -14,6 +14,7 @@
 // No Flutter, no client, no provider: the facts arrive as functions.
 import 'package:meta/meta.dart';
 
+import '../navigation/routes.dart' show kHomeAddress;
 import '../trace/trace_logger.dart';
 
 /// The reference version this build reads (send-push `REFERENCE_VERSION`).
@@ -135,7 +136,8 @@ String notificationLocation(String kind) => switch (kind) {
       'pending_request' => '/pending',
       'member_note' || 'member_mention' => '/messages',
       'invoice_reminder' || 'invoice_issued' => '/invoices',
-      _ => '/reserve',
+      'reservation_cancelled' => '/reserve',
+      _ => kHomeAddress,
     };
 
 /// Why a tap opens the neutral landing instead of the record.

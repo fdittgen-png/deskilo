@@ -11,21 +11,23 @@ import '../demo_clock.dart' show demoDateOf;
 /// none).
 typedef DemoPassSold = ({String name, int priceMinor, String currency, String serviceId});
 
-/// Issues the invoice of [sold] to [holderId] in [money]'s books, one line at its price with VAT, due today.
-Future<void> issueDemoPassInvoice(
+/// Issues the invoice of [sold] to [holderId] in [money]'s books, one line at its price with VAT, due today;
+/// answers its id, whose payment makes the pass active.
+Future<String> issueDemoPassInvoice(
   DemoMoney money,
   String workspaceId, {
   required String requestId,
   required String holderId,
   required DemoPassSold sold,
 }) async {
-  await issueDemoInvoiceLine(
+  final issued = await issueDemoInvoiceLine(
     money,
     workspaceId,
     requestId: 'pass-$requestId',
     memberId: holderId,
     line: (description: sold.name, minor: sold.priceMinor, currency: sold.currency, serviceId: sold.serviceId),
   );
+  return issued.invoiceId;
 }
 
 /// Issues an invoice with the one [line] to [memberId] in the Demo's own invoices, by the commands

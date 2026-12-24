@@ -43,6 +43,7 @@ import '../routing/demo_routing_features.dart'
         closureDaysProvider,
         currentWorkspaceProvider,
         enabledFeaturesSyncProvider,
+        invoicesProvider,
         memberNamesProvider,
         myMemberProvider,
         myPermissionsProvider;
@@ -58,6 +59,7 @@ import 'demo_session_clients.dart';
 import 'demo_session_courses.dart';
 import 'demo_session_fees.dart';
 import 'demo_session_notes.dart';
+import 'money/demo_payment_apply.dart' show demoSettledByPayment;
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
 /// The rate cards of a Demo business, as its rentals keep them.
@@ -140,10 +142,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
           for (final s in demoSessionRosters(clock()).sessions)
             if (demoSessionRosters(clock()).mine.contains(s.sessionId)) demoTodayClassId(s.sessionId, s.startsAt),
       },
-      payments: DemoPlacePayments(book, currency: currency, prices: {
-        for (final s in money(ref).services)
-          if (s.session.offeredAs?.wire == 'class') s.id: s.priceCents,
-      }),
+      payments: _demoPlacePayments(ref, book, money(ref), currency),
       tellsMoney: () => ref.read(myPermissionsProvider).any(
         (p) => p == WorkspacePermission.manageBilling || p == WorkspacePermission.manageServices))
       // a class is one's own for each of its leaders, whether they teach or organise it
@@ -234,13 +233,12 @@ List<Override> _demoDeskOverrides(DemoMoney Function(Ref ref) money) => [
     final roster = _demoRosterOf(ref);
     final clients = _demoClientsOf(ref);
     return demoDeskCustomersPort(money(ref).clock(), made: () => clients.made, rosters: () => roster.sessions,
-        sold: _demoDeskTasksOf(ref).holdingsOf);
+        sold: _demoDeskTasksOf(ref).holdingsOf, own: (ws) => _demoOwnClients(ref, roster, ws));
   }),
   deskTasksPortProvider.overrideWith((ref) {
     final books = money(ref);
-    return InMemorySessionDeskTasks(
-      today: () => demoDateOf(books.clock()),
-      invoice: (ws, {required requestId, required holderId, required product}) => issueDemoPassInvoice(
+    return _demoDeskStore(ref, books, (ws, {required requestId, required holderId, required product}) async {
+      final id = await issueDemoPassInvoice(
         books,
         ws,
         requestId: requestId,
@@ -251,15 +249,15 @@ List<Override> _demoDeskOverrides(DemoMoney Function(Ref ref) money) => [
           currency: product.currency,
           serviceId: product.catalogueItemId ?? '',
         ),
-      ),
-      products: (ws) => ref.read(sessionProductRepositoryProvider).products(ws),
-      invoicesOn: () => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.standaloneInvoicing),
-    );
+      );
+      // the server tells an open app of a new invoice; here nobody else does
+      ref.invalidate(invoicesProvider);
+      return id;
+    });
   }),
   // #3633 -- what each person holds in the reference business
   sessionHoldingsPortProvider.overrideWith((ref) {
-    final now = money(ref).clock();
-    return _demoHoldings(DateTime(now.year, now.month, now.day), _demoDeskTasksOf(ref));
+    return _demoHoldings(demoDateOf(money(ref).clock()), _demoDeskTasksOf(ref));
   }),
 ];
 
@@ -478,12 +476,139 @@ InMemorySessionDeskTasks _demoDeskTasksOf(Ref ref) => switch (ref.watch(deskTask
   _ => throw StateError('the Demo keeps its sales in memory'),
 };
 
-/// What each person holds on [today]: the reference business's holdings, and what the desk gave them since.
+/// What pays the places in the classes of [book], in [currency]: the passes of the desk's store. A test's own port keeps
+/// none, and the rosters then keep theirs.
+InMemoryPlacePayments _demoPlacePayments(
+  Ref ref,
+  DemoSessionBooking book,
+  DemoMoney money,
+  String currency,
+) => DemoPlacePayments(
+  book,
+  currency: currency,
+  prices: {
+    for (final s in money.services)
+      if (s.session.offeredAs?.wire == 'class') s.id: s.priceCents,
+  },
+  held: switch (ref.watch(deskTasksPortProvider)) {
+    final InMemorySessionDeskTasks t => t,
+    _ => null,
+  },
+);
+
+/// What the people of one Demo business hold, by its money: kept while a visitor changes whom they look through.
+final _deskStores = Expando<InMemorySessionDeskTasks>('demo desk holdings');
+
+/// The desk's tasks over the holdings of the business whose money is [books], for the person who looks: their rights are
+/// asked on every task. A sale writes [invoice], and its pass counts once those books hold it as paid.
+InMemorySessionDeskTasks _demoDeskStore(Ref ref, DemoMoney books, Future<String> Function(
+  String workspaceId, {
+  required String requestId,
+  required String holderId,
+  required SessionProduct product,
+}) invoice) {
+  Future<List<SessionProduct>> products(String ws) => ref.read(sessionProductRepositoryProvider).products(ws);
+  bool invoicesOn() => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.standaloneInvoicing);
+  DateTime today() => demoDateOf(books.clock());
+  bool paid(String invoiceId) => _demoInvoicePaid(books, invoiceId);
+  var store = _deskStores[books];
+  if (store == null) {
+    store = _deskStores[books] = InMemorySessionDeskTasks(
+      products: products,
+      invoicesOn: invoicesOn,
+      invoice: invoice,
+      today: today,
+      paid: paid,
+    );
+    demoTodayUses(books.clock()).forEach(store.placed);
+  }
+  return store
+    ..products = products
+    ..invoicesOn = invoicesOn
+    ..invoice = invoice
+    ..seed = ((memberId, day) =>
+        demoHeldBy(memberId, day, made: _demoClientsRead(ref).any((c) => c.memberId == memberId)))
+    ..rights = (() async => (
+      held: await _demoRights(ref),
+      passesOn: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionPasses),
+    ))
+    // the rosters read this store in turn: they are asked for when a use is given back, not depended on
+    ..upcoming = ((sessionId, memberId) => switch (ref.container.read(sessionRosterPortProvider)) {
+      final InMemorySessionRoster r => r.sessions.any((s) => s.sessionId == sessionId &&
+          s.startsAt.isAfter(books.clock()) && s.places.any((p) => p.memberId == memberId &&
+              (p.state == RosterPlaceState.booked || p.state == RosterPlaceState.held))),
+      _ => false,
+    });
+}
+
+/// The rights of the person who looks, once their membership and their business are read: until then the app knows none.
+Future<Set<WorkspacePermission>> _demoRights(Ref ref) async {
+  // kept open while they are read: with nobody listening the rights would be dropped, and be none again
+  final rights = ref.container.listen(myPermissionsProvider, (_, _) {});
+  try {
+    // the membership is that of the business open: read after it
+    await ref.container.read(currentWorkspaceProvider.future);
+    await ref.container.read(myMemberProvider.future);
+    return rights.read();
+  } finally {
+    rights.close();
+  }
+}
+
+/// The clients made at the desk of the Demo since it started.
+List<SessionClient> _demoClientsRead(Ref ref) => switch (ref.read(sessionClientsPortProvider)) {
+  final InMemorySessionClients c => c.made,
+  _ => const [],
+};
+
+/// Whether the invoice [id] is paid in [books], as the server asks before a pass counts: by a confirmed payment of its
+/// whole amount, with its credit notes, or with the rest given up. A part paid leaves it open.
+bool _demoInvoicePaid(DemoMoney books, String id) {
+  final invoice = books.invoices.where((i) => i.id == id).firstOrNull;
+  final match = books.invoiceMatchesStore[id];
+  if (invoice == null || match == null || match.pending) return false;
+  return match.paidCents >= invoice.totalCents || match.writeoffAt != null || demoSettledByPayment(books, invoice);
+}
+
+/// The people of the practitioner who looks at [workspaceId], as the server scopes them: those of the classes on
+/// [roster] they teach and of their appointments; null for whoever books for anyone, who reads every customer. Whoever
+/// has no right to a roster, a check-in or their own appointments is refused.
+Future<({Map<String, String> people, bool Function(String sessionId) teaches})?> _demoOwnClients(
+  Ref ref,
+  InMemorySessionRoster roster,
+  String workspaceId,
+) async {
+  final held = await _demoRights(ref);
+  if (_booksForAnyone(ref)) return null;
+  if (!held.contains(WorkspacePermission.viewRoster) &&
+      !held.contains(WorkspacePermission.checkInSessions) &&
+      !held.contains(WorkspacePermission.bookOwnAppointments)) {
+    throw demoSessionRefusal(DkCode.dkn01, '');
+  }
+  final me = demoPractitionerOf(workspaceId, (await ref.read(myMemberProvider.future))?.id);
+  final appointed = switch (ref.read(appointmentPortProvider)) {
+    final DemoAppointments a when me != null => await a.clientsOf(workspaceId, me),
+    _ => const <String>{},
+  };
+  final names = await ref.read(memberNamesProvider.future);
+  return (
+    people: {
+      for (final id in appointed) id: names[id] ?? '',
+      for (final s in roster.sessions)
+        if (roster.teaches(s.sessionId))
+          for (final p in s.places) p.memberId: p.person,
+    },
+    teaches: roster.teaches,
+  );
+}
+
+/// What each person holds: the entitlements of the desk's store, and the subscriptions seeded on [today].
 InMemorySessionHoldings _demoHoldings(DateTime today, InMemorySessionDeskTasks tasks) {
-  final kept = demoSessionHoldings(today);
+  final subscriptions = demoSessionHoldings(today).subscriptions;
   return InMemorySessionHoldings((_, memberId) => SessionHoldings(
-    entitlements: [...kept.entitlements, ...tasks.givenTo(memberId)],
-    subscriptions: kept.subscriptions,
+    entitlements: tasks.heldBy(memberId),
+    // a client of the desk has no subscription: the membership seeded is the Demo's person's
+    subscriptions: tasks.heldBy(memberId).any((e) => e.id == 'demo-held-membership') ? subscriptions : const [],
   ));
 }
 
@@ -539,6 +664,9 @@ class DemoSessionBooking implements SessionBookingPort {
     final week = _week!;
     _hold(week, await week.classes());
   }
+
+  /// Whether its classes are there: the timetable was walked, or nobody but the reader puts any.
+  bool get isWalked => _week == null || _walked.isNotEmpty;
 
   /// The classes the Demo starts with, at once, for a reader who cannot wait for the first walk; the walk follows.
   void startNow() {

@@ -257,6 +257,12 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
 
   /// #2357 — the basis the fake prepares on (the server reads the space's).
   VatTaxPointBasis vatReturnBasis = VatTaxPointBasis.invoiceDate;
+  /// The periods whose return is filed.
+  List<VatPeriodLock> get filedPeriods => vatPeriodLocksOf(vatDeclarations);
+
+  /// The input VAT of the space's expenses and bills, for the return; none until its purchases are joined.
+  Iterable<VatInputAmount> Function() inputVat = () => const [];
+
   /// #2357 (0406) — what each filed return declared (`vat_return_entries`).
   final List<VatDeclaredAmount> vatDeclared = [];
 

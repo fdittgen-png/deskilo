@@ -5,28 +5,47 @@
 // an invoice. The invoice is a number only: the Demo's books are not touched from here.
 import '../domain/roster_payment.dart';
 
+/// What people hold, where a store beside the rosters keeps it: a place paid by a pass is a use of that pass there.
+abstract interface class HeldPasses {
+  /// How many classes [memberId] can still take from what they hold now.
+  int classesLeftOf(String memberId);
+
+  /// Takes a class in [sessionId] from what [memberId] holds; null when nothing they hold pays for one.
+  PlacePaidBy? takeClass(String memberId, {String? sessionId});
+
+  /// The place of [memberId] was cancelled: the last class taken comes back to what paid for it.
+  void returnClass(String memberId);
+}
+
 /// The prices of the classes and the passes of the people, beside the rosters in memory.
 class InMemoryPlacePayments {
   /// [prices] by session, in minor units of [currency] (a class without one is free); [passes] the classes left by member.
-  InMemoryPlacePayments({required this.currency, required Map<String, int> prices, Map<String, int> passes = const {}})
-    : _prices = {...prices},
+  /// With [held] the passes are the ones that store keeps, and [passes] is not read.
+  InMemoryPlacePayments({
+    required this.currency,
+    required Map<String, int> prices,
+    Map<String, int> passes = const {},
+    this.held,
+  }) : _prices = {...prices},
       _passes = {...passes};
 
   final String currency;
+  final HeldPasses? held;
   final Map<String, int> _prices;
   final Map<String, int> _passes;
   int _invoices = 0;
 
   /// What a place of [memberId] in [sessionId] made at the desk or the door owes: paid by a pass held, else open.
   PlacePayment placeOf(String sessionId, String memberId) {
-    final price = _prices[sessionId] ?? 0;
+    final price = priceOf(sessionId);
     if (price == 0) return PlacePayment(currency: currency);
-    final paid = _take(memberId);
+    final paid = _take(memberId, sessionId);
     return PlacePayment(currency: currency, openMinor: paid == null ? price : null, paidBy: paid);
   }
 
   /// One class from what [memberId] holds, or null when nothing is left.
-  PlacePaidBy? _take(String memberId) {
+  PlacePaidBy? _take(String memberId, [String? sessionId]) {
+    if (held case final store?) return store.takeClass(memberId, sessionId: sessionId);
     final left = _passes[memberId] ?? 0;
     if (left == 0) return null;
     _passes[memberId] = left - 1;
@@ -38,21 +57,26 @@ class InMemoryPlacePayments {
 
   /// The place [payment] of [memberId] was cancelled: the class its pass gave comes back.
   void cancelled(String memberId, PlacePayment? payment) {
-    if (payment?.paidBy?.kind == PlacePaidKind.pass) sold(memberId, 1);
+    if (payment?.paidBy?.kind != PlacePaidKind.pass) return;
+    if (held case final store?) return store.returnClass(memberId);
+    sold(memberId, 1);
   }
 
   /// What a place in [sessionId] costs; 0 for a free class.
   int priceOf(String sessionId) => _prices[sessionId] ?? 0;
 
   /// How many classes [memberId] has left on what they hold.
-  int leftOf(String? memberId) => _passes[memberId] ?? 0;
+  int leftOf(String? memberId) => switch (held) {
+    final store? => memberId == null ? 0 : store.classesLeftOf(memberId),
+    null => _passes[memberId] ?? 0,
+  };
 
   /// Whether [memberId] holds a class that would pay a place.
-  bool holds(String memberId) => (_passes[memberId] ?? 0) > 0;
+  bool holds(String memberId) => leftOf(memberId) > 0;
 
-  /// What pays an open place of [memberId] by [how]; null when they hold nothing to take.
-  PlacePaidBy? pay(String memberId, SettleHow how) => switch (how) {
-    SettleHow.pass => _take(memberId),
+  /// What pays an open place of [memberId], in [sessionId], by [how]; null when they hold nothing to take.
+  PlacePaidBy? pay(String memberId, SettleHow how, {String? sessionId}) => switch (how) {
+    SettleHow.pass => _take(memberId, sessionId),
     SettleHow.invoice => PlacePaidBy(PlacePaidKind.invoice, number: 'INV-${++_invoices}'),
   };
 }

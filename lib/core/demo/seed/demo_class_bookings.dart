@@ -137,6 +137,15 @@ Map<String, List<RosterPlace>> demoTodayPlaces(DateTime now, {String currency = 
     if (demoTodayClassId(s.sessionId, s.startsAt) case final id) id: s.places,
 };
 
+/// The session of today's classes each use of a pass paid for, by the use's id.
+Map<String, String> demoTodayUses(DateTime now) {
+  final starts = {for (final s in demoSessionRosters(now).sessions) s.sessionId: s.startsAt};
+  return {
+    for (final MapEntry(key: use, value: roster) in demoRosterUses.entries)
+      if (starts[roster] case final at?) use: demoTodayClassId(roster, at),
+  };
+}
+
 /// The session of the timetable the roster [rosterId], which starts at [startsAt], is of.
 String demoTodayClassId(String rosterId, DateTime startsAt) =>
     demoSessionIdOf(demoTodayEntryId(rosterId), demoReferenceDateOf(startsAt));

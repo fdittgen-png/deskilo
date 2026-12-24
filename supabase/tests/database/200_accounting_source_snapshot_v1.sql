@@ -125,19 +125,19 @@ select is((select (j#>>'{totals,repartitions,amount_cents}')::int from sn_got), 
 select is((pg_temp.snap('ws')#>>'{totals,ledger,sum_cents}')::int, 18000, 'a retry reads the same totals');
 
 -- refusals
-select throws_ok($$ select pg_temp.snap('wx') $$, '42501', 'accounting_source_snapshot_v1: not allowed',
+select throws_ok($$ select pg_temp.snap('wx') $$, 'DKN01', 'accounting_source_snapshot_v1: not allowed',
   'the owner of W may not read the source of another workspace');
 select pg_temp.act_as('up');
-select throws_ok($$ select pg_temp.snap('ws') $$, '42501', 'accounting_source_snapshot_v1: not allowed',
+select throws_ok($$ select pg_temp.snap('ws') $$, 'DKN01', 'accounting_source_snapshot_v1: not allowed',
   'a plain member without viewFinances is refused');
 select pg_temp.act_as('ux');
-select throws_ok($$ select pg_temp.snap('ws') $$, '42501', 'accounting_source_snapshot_v1: not allowed',
+select throws_ok($$ select pg_temp.snap('ws') $$, 'DKN01', 'accounting_source_snapshot_v1: not allowed',
   'a member of another workspace is refused');
 select lives_ok($$ select pg_temp.snap('wx') $$, 'the other workspace owner reads their own source');
 select is((pg_temp.snap('wx')#>>'{totals,ledger,sum_cents}')::int, 777, 'and only their own ledger is in it');
 select pg_temp.act_as('uo');
 select throws_ok($$ select public.accounting_source_snapshot_v1(pg_temp.g('ws'), date '2025-01-01', date '2026-12-31') $$,
-  '22023', 'accounting_source_snapshot_v1: the period must be at most one year', 'a period over one year is refused');
+  'DKN02', 'accounting_source_snapshot_v1: the period must be at most one year', 'a period over one year is refused');
 reset role;
 set local role anon;
 select throws_ok($$ select public.accounting_source_snapshot_v1('00000000-0000-4000-8000-000000000000'::uuid, date '2026-01-01', date '2026-12-31') $$,

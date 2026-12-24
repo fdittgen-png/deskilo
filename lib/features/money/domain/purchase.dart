@@ -2,13 +2,17 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'document_exchange_rate.dart';
 import 'purchase_bill_category.dart';
+import 'purchase_booking.dart';
 import 'purchase_draft.dart';
+import 'purchase_line.dart';
 import 'purchase_obligation.dart';
 
 export 'document_exchange_rate.dart';
 export 'own_decision.dart';
 export 'purchase_bill_category.dart';
+export 'purchase_booking.dart';
 export 'purchase_draft.dart';
+export 'purchase_line.dart';
 export 'purchase_match.dart';
 export 'purchase_obligation.dart';
 
@@ -55,106 +59,6 @@ enum PurchaseState {
 
   static PurchaseState of(String? s) =>
       values.firstWhere((v) => v != unknown && v.name == s, orElse: () => unknown);
-}
-
-/// One line of a document. A null `taxCents` is "the document did not say",
-/// never zero; a stated zero is a different, valid value.
-/// #2576/#4418 -- what a purchase line is for, decoded once from its
-/// `recognition_kind`, in the order the forms offer it.
-enum PurchasePurpose {
-  operating('operating'),
-  stock('stock'),
-  asset('asset'),
-  prepayment('prepayment'),
-  deposit('deposit'),
-
-  /// Nobody classified it yet, or a newer server named a purpose this app
-  /// does not know (#3730): it asks for a review and books as an expense.
-  unresolved('unresolved');
-
-  const PurchasePurpose(this.wire);
-
-  /// The name the server stores.
-  final String wire;
-
-  /// [raw] as this app reads it; a purpose it does not know is [unresolved].
-  static PurchasePurpose fromWire(String? raw) {
-    for (final p in values) {
-      if (p.wire == raw) return p;
-    }
-    return unresolved;
-  }
-}
-
-class PurchaseLine {
-  const PurchaseLine({
-    required this.lineNo,
-    required this.description,
-    required this.grossCents,
-    this.netCents,
-    this.taxCents,
-    this.taxRatePercent,
-    this.recoverableTaxCents,
-    this.recognitionKind = 'unresolved',
-    this.costSiteId,
-    this.resourceKind,
-    this.resourceId,
-    this.placeName = '',
-    this.serviceId,
-    this.quantity = 1,
-    this.unit = '',
-  });
-
-  factory PurchaseLine.fromJson(Object? raw) {
-    final r = JsonReader.of(raw, context: 'purchase line');
-    return PurchaseLine(
-      lineNo: r.integer('line_no'),
-      description: r.stringOr('description'),
-      grossCents: r.integer('gross_cents'),
-      netCents: r.intOrNull('net_cents'),
-      taxCents: r.intOrNull('tax_cents'),
-      taxRatePercent: r.doubleOrNull('tax_rate_percent'),
-      recoverableTaxCents: r.intOrNull('recoverable_tax_cents'),
-      recognitionKind: r.stringOr('recognition_kind', 'unresolved'),
-      costSiteId: r.stringOrNull('cost_site_id'),
-      resourceKind: r.stringOrNull('resource_kind'),
-      resourceId: r.stringOrNull('resource_id'),
-      placeName: r.stringOr('place_name'),
-      serviceId: r.stringOrNull('service_id'),
-      quantity: r.doubleOrNull('quantity') ?? 1,
-      unit: r.stringOr('unit'),
-    );
-  }
-
-  final int lineNo;
-  final String description;
-  final int grossCents;
-  final int? netCents;
-  final int? taxCents;
-  final double? taxRatePercent;
-  final int? recoverableTaxCents;
-  final String recognitionKind;
-
-  /// [recognitionKind] as this app reads it.
-  PurchasePurpose get purpose => PurchasePurpose.fromWire(recognitionKind);
-
-  /// #2573 — where the cost belongs: a site of the space, and/or one of its
-  /// levels, offices, desks or seats (a resource names its site); null when
-  /// the line names none.
-  final String? costSiteId;
-  final String? resourceKind;
-  final String? resourceId;
-
-  /// The name of that place as the server read it; '' when there is none.
-  final String placeName;
-
-  /// #3294 — the catalogue item the line bought (a service or a supply of
-  /// the space), how many of it and in what unit; null buys no item.
-  final String? serviceId;
-  final double quantity;
-  final String unit;
-
-  bool get taxStated => taxCents != null;
 }
 
 /// The evidence behind a document: the expense event it came from, a
@@ -283,6 +187,26 @@ class PurchaseSummary {
   /// #3615 — the evidence filed with it (a receipt, a scan, an e-invoice).
   final int receipts;
 
+  /// This document with the supplier's date [day].
+  PurchaseSummary withOriginalDate(DateTime day) => PurchaseSummary(
+    id: id,
+    kind: kind,
+    state: state,
+    stateWire: stateWire,
+    category: category,
+    reference: reference,
+    currency: currency,
+    grossCents: grossCents,
+    receivedOn: receivedOn,
+    originalDate: day,
+    legacy: legacy,
+    supplierId: supplierId,
+    categoryId: categoryId,
+    netCents: netCents,
+    taxCents: taxCents,
+    receipts: receipts,
+  );
+
   /// The day the document is dated: the supplier's, else when it came in.
   DateTime? get dated => originalDate ?? receivedOn;
 }
@@ -298,6 +222,7 @@ class PurchaseDetail {
     this.supplierName,
     this.supplierNumber,
     this.dueOn,
+    this.booking = const PurchaseBooking(),
   });
 
   factory PurchaseDetail.fromJson(Object? raw) {
@@ -314,6 +239,7 @@ class PurchaseDetail {
       supplierName: supplier?.stringOrNull('name'),
       supplierNumber: supplier?.stringOrNull('supplier_number'),
       dueOn: DateTime.tryParse(r.stringOr('due_on')),
+      booking: PurchaseBooking.fromJson(raw),
     );
   }
 
@@ -327,6 +253,12 @@ class PurchaseDetail {
   final String? supplierName;
   final String? supplierNumber;
   final DateTime? dueOn;
+
+  /// What the books take from the document beside its lines.
+  final PurchaseBooking booking;
+
+  /// The day the document is booked and its tax counts; null while none is known.
+  DateTime? get bookedOn => booking.bookedOn ?? summary.originalDate ?? summary.receivedOn;
 
   int get grossCents => lines.fold(0, (sum, l) => sum + l.grossCents);
 

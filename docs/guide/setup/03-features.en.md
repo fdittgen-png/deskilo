@@ -165,15 +165,15 @@ At the time of writing most features read **Unreviewed**, eighteen read **Beta**
 
 *What the app asks*
 
-1. Flip the switch of an **Alpha** or **Beta** feature.
+1. Flip the switch of an **Alpha** feature.
 2. The app asks **Switch on an experimental feature?** and says: "Not yet reviewed as stable: … It may change and has known limits. Switch on only if this space accepts that."
 3. It names the stage of each feature and the features that would come on with it because they are needed.
 4. Tap **Switch on** to accept, or **Cancel**: nothing is written.
 
 **Good to know**
 
-- **Unreviewed** features do not ask. Only **Alpha** and **Beta** ask.
-- The question is asked on a single switch. A whole-process **Switch on** shows what it will switch on, but does not ask this question: switch **Beta** features one by one.
+- Only **Alpha** features ask. **Beta** features carry a small mark beside their name and come on at once.
+- To switch several features on in one go, tap **Switch on together** on the page Features, tick them and tap **Switch on**. What they need comes on with them. If somebody changed the features meanwhile, nothing is switched and the app says so.
 - Beta features at the time of writing include **Invoices**, **Online payments**, **VAT management**, **Carnets**, **Shared expenses**, **Usage records**, **Booking policies**, **Series booking**, **Booking gate**, **Booking deletion requests**, **Finances in four faces**, **Supplies from expenses**, **Validators by role or person**, **Chained validations**, **Auto check-in/out at day end**, **Data export (Excel)**, **E-invoice delivery to customers** and **Demo workspace**. Read each feature's limits with **More** before you rely on it for money.
 - Several of these are Core and already on in a new space. They start on without the question; it appears only when you switch one back on.
 - **Maturity** narrows the list to one stage, which is a quick way to see everything experimental that your space already uses.

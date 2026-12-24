@@ -42,6 +42,7 @@ final billingCustomersProvider = FutureProvider.autoDispose
     .family<List<BillingParty>, String>(
       (ref, workspaceId) => _shownCustomers(ref, ref.watch(billingCustomerRepositoryProvider).fetch(workspaceId)),
       retry: (_, _) => null,
+      name: 'billingCustomersProvider',
     );
 
 /// The customers of [read] as a page may show them: each under its invented name while the app is being filmed.
@@ -69,6 +70,7 @@ final billingCustomersWithOneTimeProvider = FutureProvider.autoDispose
         return _shownCustomers(ref, ref.watch(billingCustomerRepositoryProvider).fetch(workspaceId, includeOneTime: true));
       },
       retry: (_, _) => null,
+      name: 'billingCustomersWithOneTimeProvider',
     );
 
 /// What a form may be filled from of the customers [read]: only a list that belongs to recording as it is switched now,
@@ -95,6 +97,7 @@ final billingCustomersAsSentProvider = FutureProvider.autoDispose
         return ref.watch(billingCustomerRepositoryProvider).fetch(key.workspaceId, includeOneTime: key.oneTime);
       },
       retry: (_, _) => null,
+      name: 'billingCustomersAsSentProvider',
     );
 
 /// #4164 B2 -- the billing-access grants (the seller's invitation, the

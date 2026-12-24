@@ -27,6 +27,10 @@ insert into public.suppliers (id, workspace_id, supplier_number, name, status) v
 create function pg_temp.u(p text) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-0000033072' || p)::uuid;
 $$;
+-- the business's day, for a person who may not ask for it
+create function pg_temp.today() returns date language sql security definer as $$
+  select public.workspace_today(pg_temp.u('b1'));
+$$;
 create function pg_temp.as_user(p_user text, p_sql text) returns jsonb language plpgsql as $$
 declare v jsonb;
 begin
@@ -102,10 +106,10 @@ select is(pg_temp.as_user('a2', $q$select to_jsonb(count(*)) from public.purchas
 
 -- ── the bill that charges the order ───────────────────────────────────
 select set_config('t.bill', (pg_temp.as_user('a1', format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)',
-  pg_temp.u('b1'), gen_random_uuid(), jsonb_build_object('kind', 'bill', 'supplier_id', pg_temp.u('f1'),
+  pg_temp.u('b1'), gen_random_uuid(), jsonb_build_object('kind', 'bill', 'original_date', pg_temp.today(), 'supplier_id', pg_temp.u('f1'),
     'payer_kind', 'unpaid', 'lines', jsonb_build_array(jsonb_build_object('gross_cents', 4300)))))) ->> 'purchase_id', true);
 select set_config('t.other', (pg_temp.as_user('a1', format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)',
-  pg_temp.u('b1'), gen_random_uuid(), jsonb_build_object('kind', 'bill', 'supplier_id', pg_temp.u('f2'),
+  pg_temp.u('b1'), gen_random_uuid(), jsonb_build_object('kind', 'bill', 'original_date', pg_temp.today(), 'supplier_id', pg_temp.u('f2'),
     'payer_kind', 'unpaid', 'lines', jsonb_build_array(jsonb_build_object('gross_cents', 100)))))) ->> 'purchase_id', true);
 select is(pg_temp.as_user('a1', format('select public.link_purchase_to_order_v1(%L, %L, %L)',
     pg_temp.u('b1'), current_setting('t.bill'), current_setting('t.o')::jsonb ->> 'id')) ->> 'purchase_order_id',

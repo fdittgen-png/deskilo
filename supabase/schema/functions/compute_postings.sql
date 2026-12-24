@@ -8,7 +8,8 @@ CREATE OR REPLACE FUNCTION public.compute_postings(p_workspace_id uuid, p_issuer
 AS $function$
 declare
   v_country text;
-  v_postings jsonb := '[]'::jsonb;
+  -- the entries, joined into one value at the end: adding each to one growing jsonb value takes time by their square
+  v_postings jsonb[] := '{}';
   v_blockers jsonb := '{}'::jsonb;
   i record;
   m record;
@@ -35,11 +36,14 @@ declare
   v_unqualified boolean;
   v_tz text;
   v_points jsonb;
-  v_deferred uuid[];
+  v_deferred jsonb; -- {invoice id: true}, the invoices whose tax waits
+  v_waiting jsonb; -- {line id: true}, the bought services whose tax waits
+  v_out jsonb; -- {purchase id: true}, the bills whose tax is not stated or does not follow from its rate
+  v_new jsonb;
   v_vat_role text;
   rel record;
   v_space text;
-  v_converted jsonb;
+  v_converted jsonb[];
   v_entry record;
   v_fx public.document_exchange_rates;
   -- the days of the periods closed while the books counted in UTC
@@ -98,12 +102,15 @@ begin
      where inv.workspace_id = p_workspace_id
        and (inv.site_id = p_issuer_site_id or (inv.site_id is null and v_default))
        and inv.voided_at is null and coalesce(inv.kind, '') <> 'settlement'
+  ), late as (
+    select docs.id
+      from docs left join pts on pts.id = docs.id
+     where docs.vat <> 0
+     group by docs.id, docs.vat
+    having coalesce(bool_or(pts.vat <> 0 and pts.d <> docs.issued), false)
+        or coalesce(sum(pts.vat) filter (where pts.d = docs.issued), 0) <> docs.vat
   )
-  select coalesce(array_agg(docs.id), '{}') into v_deferred
-    from docs
-   where docs.vat <> 0
-     and (exists (select 1 from pts where pts.id = docs.id and pts.vat <> 0 and pts.d <> docs.issued)
-          or coalesce((select sum(pts.vat) from pts where pts.id = docs.id and pts.d = docs.issued), 0) <> docs.vat);
+  select coalesce(jsonb_object_agg(late.id, true), '{}'::jsonb) into v_deferred from late;
 
   -- ── the documents of the period ───────────────────────────────────────
   for i in
@@ -138,7 +145,7 @@ begin
         from jsonb_array_elements(coalesce(i.vat_totals, '[]'::jsonb)) with ordinality x(e, n)
        order by n
     loop
-      v_vat_role := case when i.id = any(v_deferred) then 'vat_pending' else 'vat_output' end;
+      v_vat_role := case when v_deferred ? i.id::text then 'vat_pending' else 'vat_output' end;
       v_lines := v_lines || public.posting_sale_lines(p_issuer_site_id, v_day, t.grp, t.net, t.vat, v_vat_role,
         public.posting_goods_part(i.lines, t.percent, t.category));
     end loop;
@@ -146,12 +153,12 @@ begin
       v_lines := v_lines || public.posting_sale_lines(p_issuer_site_id, v_day, null, i.total_cents, 0, 'vat_output',
         public.posting_goods_part(i.lines, null, null));
     end if;
-    v_postings := v_postings || public.posting_entry('sales',
-      case when i.total_cents < 0 then 'credit_note' else 'invoice' end, v_day, i.id, i.number, i.currency, v_lines);
+    v_postings := array_append(v_postings, public.posting_entry('sales',
+      case when i.total_cents < 0 then 'credit_note' else 'invoice' end, v_day, i.id, i.number, i.currency, v_lines) -> 0);
     if v_paid <> 0 then
-      v_postings := v_postings || public.posting_entry('bank', 'receipt', v_day, i.id, i.number, i.currency,
+      v_postings := array_append(v_postings, public.posting_entry('bank', 'receipt', v_day, i.id, i.number, i.currency,
         public.posting_line(p_issuer_site_id, 'bank', null, v_day, v_paid, true)
-        || public.posting_line(p_issuer_site_id, 'customers', null, v_day, v_paid, false));
+        || public.posting_line(p_issuer_site_id, 'customers', null, v_day, v_paid, false)) -> 0);
     end if;
     -- A netted expense credit (v_spent) books nothing here (0524): the
     -- member's receipt booked the expense against the member's account
@@ -225,15 +232,15 @@ begin
   loop
     v_day := public.posting_day(m.matched_at, v_tz, v_utc_days);
     if v_day between p_from and p_to and m.bank <> 0 then
-      v_postings := v_postings || (select case when m.facts is null then public.posting_bank_entry(p_workspace_id, m.id, y.entry)
-                                               else jsonb_build_array((y.entry -> 0) || m.facts) end from (select public.posting_entry('bank',
+      v_new := public.posting_entry('bank',
         case when m.bank < 0 then 'refund' else 'receipt' end, v_day, m.id, m.number, m.currency,
         public.provider_clearing_lines(p_issuer_site_id, v_day, m.bank, m.clearing)
-        || public.posting_line(p_issuer_site_id, 'customers', null, v_day, m.bank, false)) as entry) y);
+        || public.posting_line(p_issuer_site_id, 'customers', null, v_day, m.bank, false));
+      v_new := case when m.facts is null then public.posting_bank_entry(p_workspace_id, m.id, v_new) -> 0
+                    else (v_new -> 0) || m.facts end;
       -- a further part says which one it is; every other entry stays as it was
-      if m.part > 1 then
-        v_postings := jsonb_set(v_postings, '{-1,part}', to_jsonb(m.part));
-      end if;
+      if m.part > 1 then v_new := v_new || jsonb_build_object('part', m.part); end if;
+      v_postings := array_append(v_postings, v_new);
     end if;
     v_rest := coalesce(m.writeoff_cents, m.total_cents - m.paid);
     v_day := public.posting_day(m.writeoff_at, v_tz, v_utc_days);
@@ -259,7 +266,7 @@ begin
         -- A deferred invoice's unpaid tax never left vat_pending (0526).
         v_lines := v_lines
           || public.posting_line(p_issuer_site_id, 'write_off', null, v_day, v_part - v_tax, true)
-          || case when m.id = any(v_deferred)
+          || case when v_deferred ? m.id::text
                   then public.posting_line(p_issuer_site_id, 'vat_pending', null, v_day, v_tax, true)
                   else public.posting_line(p_issuer_site_id, 'vat_output', t.grp, v_day, v_tax, true) end;
       end loop;
@@ -267,33 +274,46 @@ begin
         v_lines := public.posting_line(p_issuer_site_id, 'write_off', null, v_day, v_rest, true);
       end if;
       v_lines := v_lines || public.posting_line(p_issuer_site_id, 'customers', null, v_day, v_rest, false);
-      v_postings := v_postings || public.posting_entry('other', 'write_off', v_day, m.id, m.number, m.currency, v_lines);
+      v_postings := array_append(v_postings, public.posting_entry('other', 'write_off', v_day, m.id, m.number, m.currency, v_lines) -> 0);
     end if;
   end loop;
 
   -- ── a provider's fee and payout through its clearing account (0698) ──
   if v_default then
-    v_postings := v_postings
-      || public.provider_settlement_postings(p_workspace_id, p_issuer_site_id, p_from, p_to, v_country, v_tz, v_space);
+    v_postings := v_postings || array(select x.e from jsonb_array_elements(
+      public.provider_settlement_postings(p_workspace_id, p_issuer_site_id, p_from, p_to, v_country, v_tz, v_space))
+      with ordinality x(e, n) order by x.n);
   end if;
 
   -- ── the output tax released on its tax points (0521) ──────────────────
+  -- An entry of a further payment carries the number of that payment, counted as recorded, like the refunds above: a
+  -- payment recorded later with an earlier day leaves the others their numbers. Several payments of one day are one
+  -- entry with the lowest number; tax that comes due without a payment follows the payments before it.
   for rel in
+    with due as (
     select (e ->> 'id')::uuid as id, (e ->> 'on')::date as d, inv.number, inv.currency,
            nullif(public.posting_rate_group(v_country, (e ->> 'percent')::numeric,
                                             coalesce(e ->> 'category', 'S'), (e ->> 'on')::date), '') as grp,
            sum((e ->> 'vat')::bigint)::bigint as vat
       from jsonb_array_elements(v_points) e
       join public.invoices inv on inv.id = (e ->> 'id')::uuid
-     where (e ->> 'id')::uuid = any(v_deferred)
+     where v_deferred ? (e ->> 'id')
        and (e ->> 'on')::date between p_from and p_to
      group by 1, 2, 3, 4, 5
     having sum((e ->> 'vat')::bigint) <> 0
+    )
+    select due.id, due.d, due.number, due.currency, due.grp, due.vat,
+           coalesce(min(n.part) filter (where n.day = due.d),
+                    1 + coalesce(max(n.part) filter (where n.day < due.d), 0)) as part
+      from due left join public.invoice_payment_numbers(p_workspace_id, v_deferred) n on n.invoice_id = due.id
+     group by 1, 2, 3, 4, 5, 6
      order by 2, 3, 5
   loop
-    v_postings := v_postings || public.posting_entry('other', 'vat_release', rel.d, rel.id, rel.number, rel.currency,
+    v_new := public.posting_entry('other', 'vat_release', rel.d, rel.id, rel.number, rel.currency,
       public.posting_line(p_issuer_site_id, 'vat_pending', null, rel.d, rel.vat, true)
-      || public.posting_line(p_issuer_site_id, 'vat_output', rel.grp, rel.d, rel.vat, false));
+      || public.posting_line(p_issuer_site_id, 'vat_output', rel.grp, rel.d, rel.vat, false)) -> 0;
+    if rel.part > 1 then v_new := v_new || jsonb_build_object('part', rel.part); end if;
+    v_postings := array_append(v_postings, v_new);
   end loop;
 
   -- ── purchases and the money paid on them (0519, 0524) ─────────────────
@@ -301,24 +321,35 @@ begin
   -- books it. A supplier's bill is owed to `suppliers`; a member's receipt
   -- is credited to the member's account (`customers`), which an invoice
   -- later nets or a reimbursement pays.
+  -- A bill or credit note without a date is booked on the day it was approved.
+  -- The deductible tax of a bought service that comes due with the money
+  -- (`purchase_tax_lines`) waits on `vat_pending` until the bill is settled.
   if v_default then
+    select coalesce(jsonb_object_agg(tl.line_id, true) filter (where tl.waits and tl.reason is null), '{}'::jsonb),
+           coalesce(jsonb_object_agg(tl.purchase_id, true) filter (where tl.reason in ('no_rate', 'no_share', 'tax_not_rate')), '{}'::jsonb)
+      into v_waiting, v_out from public.purchase_tax_lines(p_workspace_id) tl;
     for d in
-      select pd.* from public.purchase_documents pd
+      select pd.*, public.purchase_day(pd, v_tz) as day from public.purchase_documents pd
        where pd.workspace_id = p_workspace_id and pd.state = 'approved'
          and (pd.kind = 'member_receipt'
               or (pd.kind in ('bill', 'credit_note')
                   and exists (select 1 from public.purchase_obligations o
-                               where o.purchase_id = pd.id and o.creditor_kind = 'supplier')))
-         and coalesce(pd.original_date, pd.received_on) between p_from and p_to
-       order by coalesce(pd.original_date, pd.received_on), pd.original_reference
+                               where o.purchase_id = pd.id and o.creditor_kind = 'supplier'))
+              -- a credit note is not owed: it is set against its bill
+              or (pd.kind = 'credit_note'
+                  and exists (select 1 from public.purchase_settlement_allocations a
+                               where a.credit_document_id = pd.id)))
+         and public.purchase_day(pd, v_tz) between p_from and p_to
+       order by public.purchase_day(pd, v_tz), pd.original_reference
     loop
-      v_day := coalesce(d.original_date, d.received_on);
+      v_day := d.day;
       v_sign := case when d.kind = 'credit_note' then -1 else 1 end;
       v_lines := '[]'::jsonb;
       v_gross := 0;
       -- A taxed line whose deductible share is not qualified yet is never
-      -- guessed: the bill waits, named.
-      v_unqualified := exists (select 1 from public.purchase_lines q
+      -- guessed: the bill waits, named. So does a supplier's bill whose tax
+      -- has no rate or does not follow from it, which the return leaves out.
+      v_unqualified := v_out ? d.id::text or exists (select 1 from public.purchase_lines q
                                 where q.purchase_id = d.id and coalesce(q.tax_cents, 0) <> 0
                                   and q.recoverable_tax_cents is null);
       if v_unqualified then
@@ -345,17 +376,19 @@ begin
             when 'deposit' then 'deposits'
             else 'expenses' end, null, v_day,
                                                   v_sign * (v_net + v_tax - v_rec), true);
-        if v_rec <> 0 then
+        if v_rec <> 0 and v_waiting ? pl.id::text then
+          v_lines := v_lines || public.posting_line(p_issuer_site_id, 'vat_pending', null, v_day, v_sign * v_rec, true);
+        elsif v_rec <> 0 then
           v_lines := v_lines || public.posting_line(p_issuer_site_id, 'vat_input', v_grp, v_day, v_sign * v_rec, true);
         end if;
       end loop;
       v_lines := v_lines || public.posting_line(p_issuer_site_id,
         case when d.kind = 'member_receipt' then 'customers' else 'suppliers' end,
         null, v_day, v_sign * v_gross, false);
-      v_postings := v_postings || public.posting_entry('purchases',
+      v_postings := array_append(v_postings, public.posting_entry('purchases',
         case when d.kind = 'member_receipt' then 'member_receipt'
              when v_sign < 0 then 'supplier_credit_note' else 'supplier_bill' end,
-        v_day, d.id, d.original_reference, d.currency, v_lines);
+        v_day, d.id, d.original_reference, d.currency, v_lines) -> 0);
     end loop;
 
     for pay in
@@ -372,7 +405,7 @@ begin
        order by 5, a.created_datetime, a.id
     loop
       if pay.paid_on between p_from and p_to then
-        v_postings := v_postings || jsonb_build_array((public.posting_entry('bank',
+        v_postings := array_append(v_postings, (public.posting_entry('bank',
           case when pay.creditor_kind = 'member' then 'reimbursement' else 'supplier_payment' end,
           pay.paid_on, pay.id, pay.original_reference, pay.currency,
           public.posting_line(p_issuer_site_id,
@@ -381,6 +414,27 @@ begin
           || public.posting_line(p_issuer_site_id, 'bank', null, pay.paid_on, pay.amount, false)) -> 0)
           || public.bank_line_out_facts(p_workspace_id, pay.payment_id));
       end if;
+    end loop;
+
+    -- ── the tax of bought services released as the bill is settled ──────
+    -- One entry per settlement day and rate group, in the currency of the
+    -- business, with the number of the settlement it follows.
+    for rel in
+      select r.purchase_id as id, r.tax_point as d, pd.original_reference as number, r.part,
+             nullif(public.posting_rate_group(v_country, r.percent, 'S', r.tax_point), '') as grp,
+             sum(r.deductible_cents)::bigint as vat
+        from public.purchase_tax_points(p_workspace_id) r
+        join public.purchase_documents pd on pd.id = r.purchase_id
+       where r.released and r.tax_point between p_from and p_to
+       group by 1, 2, 3, 4, 5
+      having sum(r.deductible_cents) <> 0
+       order by 2, 3, 1, 5
+    loop
+      v_new := public.posting_entry('other', 'vat_release', rel.d, rel.id, rel.number, v_space,
+        public.posting_line(p_issuer_site_id, 'vat_input', rel.grp, rel.d, rel.vat, true)
+        || public.posting_line(p_issuer_site_id, 'vat_pending', null, rel.d, rel.vat, false)) -> 0;
+      if rel.part > 1 then v_new := v_new || jsonb_build_object('part', rel.part); end if;
+      v_postings := array_append(v_postings, v_new);
     end loop;
   end if;
 
@@ -398,18 +452,18 @@ begin
        order by a.tax_point, a.expense_id
     loop
       v_grp := public.posting_rate_group(v_country, t.percent, 'S', t.tax_point);
-      v_postings := v_postings || public.posting_entry('purchases', 'acquisition_tax', t.tax_point,
+      v_postings := array_append(v_postings, public.posting_entry('purchases', 'acquisition_tax', t.tax_point,
         t.expense_id, left(t.expense_id::text, 8),
         (select ws.currency_code from public.workspaces ws where ws.id = p_workspace_id),
         public.posting_line(p_issuer_site_id, 'vat_input', v_grp, t.tax_point, t.deductible, true)
         || public.posting_line(p_issuer_site_id, 'expenses', null, t.tax_point, t.owed - t.deductible, true)
-        || public.posting_line(p_issuer_site_id, 'vat_output', v_grp, t.tax_point, t.owed, false));
+        || public.posting_line(p_issuer_site_id, 'vat_output', v_grp, t.tax_point, t.owed, false)) -> 0);
     end loop;
   end if;
 
   -- ── what no issuer answers for: taken out, counted and named ──────────
   if not isempty(v_unissued) then
-    select coalesce(jsonb_agg(e.p order by e.n) filter (where not e.left_out), '[]'::jsonb),
+    select coalesce(array_agg(e.p order by e.n) filter (where not e.left_out), '{}'),
            count(distinct e.p ->> 'document_id') filter (where e.left_out),
            (array_agg(coalesce(nullif(e.p ->> 'document_number', ''), e.p ->> 'document_id')
                       order by e.p ->> 'date', e.n) filter (where e.left_out))[1]
@@ -419,7 +473,7 @@ begin
                    and not exists (select 1 from public.invoices inv
                                     where inv.id = (x.p ->> 'document_id')::uuid
                                       and inv.site_id = p_issuer_site_id) as left_out
-              from jsonb_array_elements(v_postings) with ordinality x(p, n)) e;
+              from unnest(v_postings) with ordinality x(p, n)) e;
     if v_n > 0 then
       v_blockers := v_blockers || jsonb_build_object('documents_without_issuer',
         jsonb_build_object('block', 'documents_without_issuer', 'subject', v_grp, 'count', v_n));
@@ -433,12 +487,12 @@ begin
   -- names its original currency and rate. Without a recorded rate the
   -- entry blocks, named `reference (currency)`. An invoice is issued in the
   -- space's currency and passes as it is.
-  v_converted := '[]'::jsonb;
-  for v_entry in select p from jsonb_array_elements(v_postings) p loop
+  v_converted := '{}';
+  for v_entry in select x.p from unnest(v_postings) with ordinality x(p, n) order by x.n loop
     if v_entry.p ->> 'currency' = v_space
        or v_entry.p ->> 'kind' not in ('supplier_bill', 'supplier_credit_note', 'member_receipt',
                                  'supplier_payment', 'reimbursement') then
-      v_converted := v_converted || jsonb_build_array(v_entry.p);
+      v_converted := array_append(v_converted, v_entry.p);
       continue;
     end if;
     select * into v_fx from public.document_exchange_rates x
@@ -452,7 +506,7 @@ begin
         jsonb_build_object('block', 'missingRate', 'subject', v_grp));
       continue;
     end if;
-    v_converted := v_converted || jsonb_build_array(
+    v_converted := array_append(v_converted,
       public.posting_at_rate(v_entry.p, v_space, v_fx.rate, v_fx.rate_date, v_fx.source));
   end loop;
   v_postings := v_converted;
@@ -460,7 +514,7 @@ begin
   -- ── what blocks, each named once ──────────────────────────────────────
   select v_blockers || coalesce(jsonb_object_agg(b ->> 'block' || ':' || (b ->> 'subject'), b), '{}'::jsonb)
     into v_blockers
-    from jsonb_array_elements(v_postings) p, jsonb_array_elements(p -> 'lines') l,
+    from unnest(v_postings) p, jsonb_array_elements(p -> 'lines') l,
          lateral (select l -> 'blocked' as b) q
    where l ? 'blocked';
 
@@ -472,7 +526,7 @@ begin
                 where not l ? 'blocked'), '[]'::jsonb))
              order by (p ->> 'date'), array_position(array['sales', 'bank', 'purchases', 'other'], p ->> 'journal'),
                       (p ->> 'document_number'), coalesce((p ->> 'part')::bigint, 1))
-        from jsonb_array_elements(v_postings) p), '[]'::jsonb),
+        from unnest(v_postings) p), '[]'::jsonb),
     'blockers', coalesce((select jsonb_agg(v order by k) from jsonb_each(v_blockers) e(k, v)), '[]'::jsonb));
 end;
 $function$

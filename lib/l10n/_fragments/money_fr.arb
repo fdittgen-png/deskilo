@@ -210,9 +210,9 @@
   "@billingNewPackage": {
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
-  "priceGrossHint": "Prix TTC — ce que paie le membre ; la TVA en fait partie.",
+  "priceGrossHint": "Prix, TVA comprise",
   "@priceGrossHint": {
-    "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
+    "description": "Helper under a price field of a business that charges VAT: the price typed there includes it. A business without VAT shows no helper."
   },
   "vatShareAmount": "dont TVA {amount}",
   "@vatShareAmount": {

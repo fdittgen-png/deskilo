@@ -24,6 +24,7 @@ import '../../domain/event_decision.dart';
 import '../../domain/notification_feed.dart';
 import '../../domain/workspace_event.dart';
 import '../../providers/attention_providers.dart';
+import '../../providers/decided_here_provider.dart';
 import '../../providers/event_providers.dart';
 import '../../providers/notification_filter_providers.dart';
 import '../event_labels.dart';
@@ -307,11 +308,18 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
 
     EventFeedFacts? facts;
     if (eventsAsync case AsyncData(value: final all) when all.isNotEmpty || notes.isNotEmpty) {
-      final pendingForMe = eventsAwaitingDecisionBy(myMember, all,
+      final asked = eventsAwaitingDecisionBy(myMember, all,
           policies: policies, decisions: decisions, alone: alone);
+      // what was decided here stands nowhere until the lists say what became of it
+      ref.watch(decidedHereProvider);
+      final decided = ref.read(decidedHereProvider.notifier);
+      final pendingForMe = [
+        for (final event in asked)
+          if (!decided.holds(event.id, all, decisions)) event,
+      ];
       final feed = buildNotificationFeed(
         events: all
-            .where((e) => !pendingForMe.contains(e))
+            .where((e) => !asked.contains(e))
             .toList(),
         notes: notes,
         unreadNoteIds: unreadIds,

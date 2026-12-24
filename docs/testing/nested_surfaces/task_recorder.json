@@ -1,7 +1,6 @@
 {
   "debt": {
     "lib/features/task_recorder/presentation/recording_export.dart::showAppDialog>inline": 1,
-    "lib/features/task_recorder/presentation/screens/guide_draft_screen.dart::showTask>_TextDialog": 1,
     "lib/features/task_recorder/presentation/screens/recording_review_screen.dart::showAppDialog>inline": 1,
     "lib/features/task_recorder/presentation/screens/task_recorder_screen.dart::showTask>_NoteDialog": 1,
     "lib/features/task_recorder/presentation/screens/task_wizard/task_wizard_add_guide.dart::showChoiceMenu>inline": 1,

@@ -10,5 +10,6 @@
   "sessionPlannerBookedCalledOffBody": "Canceladas para las personas inscritas, reembolsadas de lo que costó su plaza:",
   "refusalSessionBookedMoveRemoved": "Una clase retirada del horario no puede moverse con las personas inscritas: manténgala o cancélela para ellas.",
   "refusalSessionBookedUnknown": "Una clase reservada se mantiene, se mueve o se cancela: elija una de las tres respuestas.",
-  "sessionPlannerBookedNotNotified": "Los miembros no reciben aviso: los avisos están desactivados."
+  "sessionPlannerBookedNotNotified": "Los miembros no reciben aviso: los avisos están desactivados.",
+  "sessionPlannerBookedNotNotifiedClients": "Los clientes no reciben aviso: los avisos están desactivados."
 }

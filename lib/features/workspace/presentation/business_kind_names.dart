@@ -38,7 +38,7 @@ String? businessKindChipLabel(AppLocalizations l10n, String code) =>
       null => null,
     };
 
-/// #4365 -- the name of a type of shop (`grocery`, `bakery`, `butcher`, `florist`, `corner_shop`).
+/// #4365 -- the name of a type of shop (`grocery`, `bakery`, `butcher`, `florist`, `corner_shop`, `wholesale`, `other`).
 String shopTypeLabel(AppLocalizations l10n, String type) =>
     switch (ShopType.fromWire(type)) {
       ShopType.bakery => l10n.shopTypeBakery,
@@ -46,4 +46,6 @@ String shopTypeLabel(AppLocalizations l10n, String type) =>
       ShopType.florist => l10n.shopTypeFlorist,
       ShopType.cornerShop => l10n.shopTypeCornerShop,
       ShopType.grocery => l10n.shopTypeGrocery,
+      ShopType.wholesale => l10n.shopTypeWholesale,
+      ShopType.other => l10n.shopTypeOther,
     };

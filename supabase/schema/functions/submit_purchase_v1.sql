@@ -60,6 +60,10 @@ begin
     if v_doc.payer_kind <> 'unpaid' then
       raise exception 'only a bill still to be paid goes to approval';
     end if;
+    if v_doc.original_date is null then
+      perform public.refuse('DKG11', '{"field": "original_date", "reason": "missing"}'::jsonb, 'a bill needs its date');
+    end if;
+    perform public.purchase_check_rates(v_doc.id);
     select count(*), coalesce(sum(gross_cents), 0) into v_lines, v_gross
       from public.purchase_lines where purchase_id = v_doc.id;
     if v_lines = 0 or v_gross <= 0 then raise exception 'a bill needs an amount'; end if;

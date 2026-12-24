@@ -12,8 +12,13 @@
 //     reversed): Dr `suppliers` / Cr `bank` on the day it was paid. A credit
 //     note applied to the payable and an offset move no money and book
 //     nothing here.
-//   * a taxed line whose deductible share is not qualified yet blocks its
-//     bill (unclassifiedTax, named by the reference): never guessed.
+//   * the tax of a bought service that comes due with the money waits on
+//     `vat_pending`; each day the bill is settled releases its share
+//     (purchase_tax_points.dart). A credit note set against a bill is settled
+//     that day too.
+//   * a taxed line without a rate or a deductible share, or with a tax off
+//     its rate, blocks its bill (unclassifiedTax, named by the reference):
+//     never guessed.
 //
 // A member's receipt (0524) is the same entry credited to the member's
 // account (`customers`) instead of `suppliers`; the invoice that later nets
@@ -28,6 +33,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'posting_rules.dart';
 import 'purchase.dart';
+import 'purchase_tax_points.dart';
 
 /// The postings of [purchases] on [book]. [groupOf] names the rate group of
 /// a line's tax rate. A document in another currency than [functional] is
@@ -42,9 +48,10 @@ List<Posting> purchasePostingsOf({
   for (final d in purchases)
     if (d.summary.state == PurchaseState.approved &&
         (d.summary.kind == PurchaseKind.memberReceipt ||
+            d.booking.creditApplied ||
             d.obligations.any(
               (o) => o.creditorKind == CreditorKind.supplier,
-            )))
+            ))) ...[
       ...?_inBookCurrency(
         d,
         [?_bill(d, book, groupOf), ..._payments(d, book)],
@@ -52,7 +59,55 @@ List<Posting> purchasePostingsOf({
         functional,
         rates[d.summary.id],
       ),
+      ..._released(d, book, groupOf, functional, rates[d.summary.id]),
+    ],
 ];
+
+/// The tax of the bought services of [d] released as the document is
+/// settled: one entry per day and rate group, in the currency of the books.
+/// It carries the number of the settlement it follows.
+List<Posting> _released(
+  PurchaseDetail d,
+  PostingBook book,
+  String Function(double) groupOf,
+  String? functional,
+  FxRate? rate,
+) {
+  final sums = <(DateTime, int, String), int>{};
+  for (final t in purchaseTaxPointsOf(d, functional: functional, rate: rate)) {
+    if (!t.released) continue;
+    final key = (t.on, t.part, groupOf(t.percent));
+    sums[key] = (sums[key] ?? 0) + t.deductibleCents;
+  }
+  final currency = functional ?? d.summary.currency;
+  return [
+    for (final MapEntry(key: (on, part, group), value: tax) in sums.entries)
+      if (tax != 0)
+        Posting(
+          journal: PostingJournal.other,
+          date: on,
+          kind: PostingKind.vatRelease,
+          part: part,
+          documentId: d.summary.id,
+          documentNumber: d.summary.reference,
+          lines: [
+            ?postingLine(
+              BookRole.vatInput,
+              book.code(BookRole.vatInput, on, qualifier: group.isEmpty ? null : group),
+              AccountingAmount(currency, tax),
+              debitSide: true,
+              qualifier: group.isEmpty ? null : group,
+            ),
+            ?postingLine(
+              BookRole.vatPending,
+              book.code(BookRole.vatPending, on),
+              AccountingAmount(currency, tax),
+              debitSide: false,
+            ),
+          ],
+        ),
+  ];
+}
 
 /// [postings] of [d] in [functional] currency; null (and [d] named on
 /// [book]) when [d] is in another currency and has no recorded [rate].
@@ -99,13 +154,14 @@ Posting? _bill(
   PostingBook book,
   String Function(double) groupOf,
 ) {
-  final day = d.summary.originalDate ?? d.summary.receivedOn;
+  final day = d.bookedOn;
   if (day == null) return null;
-  // A taxed line whose deductible share is not qualified yet is never
-  // guessed: the bill waits, named.
+  // Tax that is not stated whole is never guessed: the bill waits, named.
   if (d.lines.any(
-    (l) => (l.taxCents ?? 0) != 0 && l.recoverableTaxCents == null,
-  )) {
+        (l) => (l.taxCents ?? 0) != 0 && l.recoverableTaxCents == null,
+      ) ||
+      countsPurchaseTax(d) &&
+          (purchaseTaxProblem(d)?.blocksLedger ?? false)) {
     book.block(PostingBlock.unclassifiedTax, d.summary.reference);
     return null;
   }
@@ -128,13 +184,21 @@ Posting? _bill(
         debitSide: true,
       ),
       if (recoverable != 0)
-        ?postingLine(
-          BookRole.vatInput,
-          book.code(BookRole.vatInput, day, qualifier: group),
-          _amount(d, sign * recoverable),
-          debitSide: true,
-          qualifier: group,
-        ),
+        if (purchaseTaxWaits(d, l))
+          ?postingLine(
+            BookRole.vatPending,
+            book.code(BookRole.vatPending, day),
+            _amount(d, sign * recoverable),
+            debitSide: true,
+          )
+        else
+          ?postingLine(
+            BookRole.vatInput,
+            book.code(BookRole.vatInput, day, qualifier: group),
+            _amount(d, sign * recoverable),
+            debitSide: true,
+            qualifier: group,
+          ),
     ]);
   }
   final member = d.summary.kind == PurchaseKind.memberReceipt;

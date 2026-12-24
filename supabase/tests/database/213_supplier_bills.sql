@@ -114,7 +114,7 @@ end;
 $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 create function pg_temp.bill(p_ref text, p_gross int) returns text language sql as $$
-  select jsonb_build_object('kind', 'bill', 'supplier_id', '00000000-0000-4000-8000-0000257600a1',
+  select jsonb_build_object('kind', 'bill', 'original_date', public.workspace_today(current_setting('t.a')::uuid), 'supplier_id', '00000000-0000-4000-8000-0000257600a1',
     'original_reference', p_ref, 'due_on', '2026-12-15', 'payer_kind', 'unpaid',
     'lines', jsonb_build_array(jsonb_build_object('description', 'Cleaning', 'gross_cents', p_gross,
       'net_cents', p_gross * 5 / 6, 'tax_cents', p_gross - p_gross * 5 / 6, 'tax_rate_percent', 20)))::text;
@@ -157,7 +157,7 @@ select ok((pg_temp.call(pg_temp.u(1), format('select public.save_purchase_draft_
   (pg_temp.bill('NC-1', 14400)::jsonb || jsonb_build_object('purchase_id', current_setting('t.p1')))::text))::text) like '%only a draft can be edited%',
   'A: a bill awaiting approval cannot be edited');
 select set_config('t.nosup', pg_temp.call(pg_temp.u(1), format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)',
-  current_setting('t.a'), pg_temp.rq(5), jsonb_build_object('kind', 'bill', 'lines', jsonb_build_array(jsonb_build_object('gross_cents', 500)))::text))::text, true);
+  current_setting('t.a'), pg_temp.rq(5), jsonb_build_object('kind', 'bill', 'original_date', public.workspace_today(current_setting('t.a')::uuid), 'lines', jsonb_build_array(jsonb_build_object('gross_cents', 500)))::text))::text, true);
 select ok((pg_temp.call(pg_temp.u(1), format('select public.submit_purchase_v1(%L, %L, 1, %L)', current_setting('t.a'), current_setting('t.nosup')::jsonb ->> 'purchase_id', pg_temp.rq(6)))::text) like '%needs its supplier%',
   'A: a bill without its supplier is not submitted');
 select set_config('t.cn', pg_temp.call(pg_temp.u(1), format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)',

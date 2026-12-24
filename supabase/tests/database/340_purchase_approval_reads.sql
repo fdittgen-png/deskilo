@@ -50,7 +50,7 @@ select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-00000000
 set local role authenticated;
 select is((select count(*)::int from public.purchase_documents where id='00000000-0000-4000-8000-0000000034a7'),0,'approver-only retains no wide table access');
 select is((select count(*)::int from public.purchase_documents where id='00000000-0000-4000-8000-0000000034ac'),0,'unrelated receipt is not listed for approver-only reader');
-select throws_ok($$select public.purchase_detail_v1('00000000-0000-4000-8000-0000000034a3','00000000-0000-4000-8000-0000000034ac')$$,'P0001','unknown purchase','unrelated receipt detail remains denied');
+select throws_ok($$select public.purchase_detail_v1('00000000-0000-4000-8000-0000000034a3','00000000-0000-4000-8000-0000000034ac')$$,'DKG11','unknown purchase','unrelated receipt detail remains denied');
 reset role;
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000000034a1","role":"authenticated"}',true);
 set local role authenticated;
@@ -59,7 +59,7 @@ reset role;
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000000034a2","role":"authenticated"}',true);
 set local role authenticated;
 
-select throws_ok($$select public.purchase_detail_v1('00000000-0000-4000-8000-0000000034a3','00000000-0000-4000-8000-0000000034a7')$$,'P0001','unknown purchase','ordinary detail remains restricted');
+select throws_ok($$select public.purchase_detail_v1('00000000-0000-4000-8000-0000000034a3','00000000-0000-4000-8000-0000000034a7')$$,'DKG11','unknown purchase','ordinary detail remains restricted');
 select is((public.purchase_approval_page_v1('00000000-0000-4000-8000-0000000034a3')->>'count')::int,1,'only other person bill actionable with default threshold');
 select is(public.purchase_approval_detail_v1('00000000-0000-4000-8000-0000000034a3','00000000-0000-4000-8000-0000000034a7')->>'can_reject','true','other person bill can be rejected');
 select is((select array_agg(k order by k) from jsonb_object_keys(public.purchase_approval_detail_v1('00000000-0000-4000-8000-0000000034a3','00000000-0000-4000-8000-0000000034a7')->'detail') k),

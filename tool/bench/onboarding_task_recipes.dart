@@ -9,6 +9,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/shell/shell_bottom_bar.dart';
+import 'package:deskilo/app/shell/shell_center_button.dart';
 import 'package:deskilo/core/ui/master_data_offer_list.dart';
 import 'package:deskilo/features/me/presentation/me_shell.dart';
 import 'package:deskilo/features/plan/presentation/widgets/plan_canvas.dart';
@@ -63,7 +64,9 @@ Future<Boundary> _createSpace(RecipeProbe probe) {
 
 /// What a new owner passes through. #2869 — the setup guide opens over
 /// Reserve, so Reserve is seen again when its back arrow returns there.
-const _ownerStops = ['/me', '/onboarding', '/reserve', '/setup'];
+/// The pages a new owner may stand on: the business opens on its calendar, its
+/// first main activity, under the setup guide, and the plan is asked for.
+const _ownerStops = ['/me', '/onboarding', '/calendar', '/setup', '/reserve'];
 
 Future<void> _pastTheGuide(RecipeProbe probe) async {
   await probe.arrive(
@@ -74,8 +77,8 @@ Future<void> _pastTheGuide(RecipeProbe probe) async {
 }
 
 /// A new owner takes the suggested set-up, creates the space, meets its
-/// setup guide over Reserve (#2869), goes back to Reserve and books the
-/// first seat through the Get started card's hub. The plan the
+/// setup guide over their start page (#2869), goes back to it, opens Reserve
+/// and books the first seat through the Get started card's hub. The plan the
 /// template sets up server-side is seeded under the id the creation will
 /// answer with. [dismiss] swaps the booking for "Not now" — the control
 /// that a dismissed card is not a completed task.
@@ -87,7 +90,7 @@ Future<RecipeRun> ownerFirstBooking(
   final meter = BackendMeter();
   final run = RecipeRun('owner_first_booking', meter)
     ..stops.addAll(_ownerStops)
-    ..allowedReturns.add('/reserve');
+    ..allowedReturns.add('/calendar');
   sizeView(tester, const Size(800, 1400));
   final ws = (workspace ?? MeteredWorkspace.new)(meter)
     ..openWeekdays[kCreatedSpace] = const [1, 2, 3, 4, 5, 6, 7];
@@ -112,6 +115,9 @@ Future<RecipeRun> ownerFirstBooking(
     await probe.arrive('confirm', () => probe.shows(_create));
     await _createSpace(probe);
     await _pastTheGuide(probe);
+    final reserve = find.byType(ShellCenterButton);
+    await probe.arrive('start_page', () => probe.shows(reserve));
+    await probe.choose(reserve);
     await probe.arrive(
       'first_usable',
       () => probe.shows(_canvas) && probe.shows(_card),
@@ -264,7 +270,7 @@ Future<RecipeRun> wizardKeyboardBackEdit(
   final meter = BackendMeter();
   final run = RecipeRun('wizard_keyboard_back_edit', meter)
     ..stops.addAll(_ownerStops)
-    ..allowedReturns.add('/reserve');
+    ..allowedReturns.add('/calendar');
   const size = Size(400, 800);
   sizeView(tester, size);
   if (!motion) {

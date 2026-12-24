@@ -22,8 +22,8 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
-const _beta = FeatureAssessment(
-  maturity: FeatureMaturity.beta,
+const _alpha = FeatureAssessment(
+  maturity: FeatureMaturity.alpha,
   rationale: 'fixture',
   evidence: ['booking'],
 );
@@ -133,7 +133,7 @@ void main() {
               assessments: {
                 for (final f in WorkspaceFeature.values)
                   f: const FeatureAssessment.unreviewed('fixture'),
-                _child: _beta,
+                _child: _alpha,
               },
             ), overrides: standardTestOverrides(workspace: workspace));
       await tester.pumpAndSettle();
@@ -156,7 +156,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('feature-opt-in-stage-0')),
-          matching: find.textContaining(l10n.featureMaturityBeta),
+          matching: find.textContaining(l10n.featureMaturityAlpha),
         ),
         findsOneWidget,
       );
