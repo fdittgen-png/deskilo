@@ -2,15 +2,20 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../money/domain/billing_customer.dart';
 import '../../money/providers/billing_customer_providers.dart';
 import '../../money/providers/supplier_providers.dart';
 import '../domain/project.dart';
 
+/// The names the projects show for the customers [all], by subject id: the active ones.
+Map<String, String> projectCustomerNames(List<BillingParty> all) => {
+  for (final c in all)
+    if (!c.archived) c.subjectId: c.displayName,
+};
+
 /// The active billing customers of a workspace, name by subject id.
 final projectCustomerNamesProvider = Provider.autoDispose.family<AsyncValue<Map<String, String>>, String>(
-  (ref, workspace) => ref.watch(billingCustomersProvider(workspace)).whenData(
-    (all) => {for (final c in all) if (!c.archived) c.subjectId: c.displayName},
-  ),
+  (ref, workspace) => ref.watch(billingCustomersProvider(workspace)).whenData(projectCustomerNames),
 );
 
 /// The active suppliers of a workspace, name by supplier id.

@@ -7998,6 +7998,10 @@
   "@biGroupNone": {
     "description": "#1923 B Web-BI toolbar and module section"
   },
+  "biHowCounted": "How this is counted",
+  "@biHowCounted": {
+    "description": "The button at the end of the analysis page that opens, once for all figures, how they are counted"
+  },
   "biIncompatible": "The server now defines this figure differently from what this version of the app knows: update the app to see it.",
   "@biIncompatible": {
     "description": "#2578 a batched figure answered for another version, unit, date basis or coverage of its metric"
@@ -26788,6 +26792,14 @@
   "featurePrivacyRecordsTitle": "Privacy records",
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
+  },
+  "featureProjectScheduleDesc": "Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.",
+  "@featureProjectScheduleDesc": {
+    "description": "calendar: description of the feature that plans a project's tasks and shows its critical path"
+  },
+  "featureProjectScheduleTitle": "Project schedule",
+  "@featureProjectScheduleTitle": {
+    "description": "calendar: name of the feature that plans a project's tasks and shows its critical path"
   },
   "featurePromotionsDesc": "An item may carry a promotional price with a start and an end date. While the business's own date is within them, the till, a quote or an invoice line and the price tag take the promotional price; a receipt or an invoice keeps the price it charged.",
   "@featurePromotionsDesc": {
@@ -47235,6 +47247,328 @@
   "@orderStatusOpen": {
     "description": "sales orders: the state of an order that was not confirmed yet (stored as draft)"
   },
+  "orderSupplyAgainstEarlier": "{price}, {count, plural, one{{count} day} other{{count} days}} earlier",
+  "@orderSupplyAgainstEarlier": {
+    "description": "An offer against the first one, earlier",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyAgainstLater": "{price}, {count, plural, one{{count} day} other{{count} days}} later",
+  "@orderSupplyAgainstLater": {
+    "description": "An offer against the first one, later",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyAgainstSameDay": "{price}, on the same day",
+  "@orderSupplyAgainstSameDay": {
+    "description": "An offer against the first one; price is one of the three texts above",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyArrivalUnknown": "Arrival unknown",
+  "@orderSupplyArrivalUnknown": {
+    "description": "An offer without a lead time"
+  },
+  "orderSupplyArrives": "Arrives {day}",
+  "@orderSupplyArrives": {
+    "description": "The day an offer arrives",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyArrivesEarly": "Arrives {day}, {count, plural, one{{count} day} other{{count} days}} before the wanted day",
+  "@orderSupplyArrivesEarly": {
+    "description": "An offer that arrives before the wanted day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyArrivesLate": "Arrives {day}, {count, plural, one{{count} day} other{{count} days}} late",
+  "@orderSupplyArrivesLate": {
+    "description": "An offer that arrives after the wanted day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyArrivesOnTime": "Arrives {day}, on the wanted day",
+  "@orderSupplyArrivesOnTime": {
+    "description": "An offer that arrives on the wanted day",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyBuys": "{quantity} for {total}",
+  "@orderSupplyBuys": {
+    "description": "What an offer brings and its total; every quantity and amount arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyBuysUnpriced": "{quantity}, no price recorded",
+  "@orderSupplyBuysUnpriced": {
+    "description": "What an offer brings when its article has no price; every quantity and amount arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyDraftsCreated": "{count, plural, one{Draft order {numbers} created. Nothing was ordered or sent.} other{Draft orders {numbers} created. Nothing was ordered or sent.}}",
+  "@orderSupplyDraftsCreated": {
+    "description": "Notice after drafts were made, with their numbers; numbers is one reference or several",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyInDrafts": "{count, plural, one{{quantity} stands in a purchase draft already.} other{{quantity} stand in a purchase draft already.}}",
+  "@orderSupplyInDrafts": {
+    "description": "How much of what is needed purchase drafts hold; every quantity and amount arrives formatted, count is 1 for exactly one, else 2",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyLess": "{amount} less",
+  "@orderSupplyLess": {
+    "description": "What an offer costs less than the first one; every quantity and amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyMake": "{count, plural, one{Create purchase draft} other{Create {count} purchase drafts}}",
+  "@orderSupplyMake": {
+    "description": "Button: one purchase draft per supplier of the chosen offers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderSupplyMore": "{amount} more",
+  "@orderSupplyMore": {
+    "description": "What an offer costs more than the first one; every quantity and amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNeeded": "{needed} of {left} still needed",
+  "@orderSupplyNeeded": {
+    "description": "What a line needs when nothing is there or on its way; every quantity and amount arrives formatted",
+    "placeholders": {
+      "needed": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNeededStock": "{needed} of {left} still needed: {stock} in stock",
+  "@orderSupplyNeededStock": {
+    "description": "What a line needs, with what is in stock; every quantity and amount arrives formatted",
+    "placeholders": {
+      "needed": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNeededStockWay": "{needed} of {left} still needed: {stock} in stock, {count, plural, one{{way} on its way} other{{way} on their way}}",
+  "@orderSupplyNeededStockWay": {
+    "description": "What a line needs, with stock and what is on its way, no day known; every quantity and amount arrives formatted, count is 1 for exactly one, else 2",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      },
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNeededStockWayDay": "{needed} of {left} still needed: {stock} in stock, {count, plural, one{{way} on its way} other{{way} on their way}}, first on {day}",
+  "@orderSupplyNeededStockWayDay": {
+    "description": "What a line needs, with stock, what is on its way and the first day; every quantity and amount arrives formatted, count is 1 for exactly one, else 2",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      },
+      "way": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNeededWay": "{needed} of {left} still needed: {count, plural, one{{way} on its way} other{{way} on their way}}",
+  "@orderSupplyNeededWay": {
+    "description": "What a line needs, with what is on its way, no day known; every quantity and amount arrives formatted, count is 1 for exactly one, else 2",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      },
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNeededWayDay": "{needed} of {left} still needed: {count, plural, one{{way} on its way} other{{way} on their way}}, first on {day}",
+  "@orderSupplyNeededWayDay": {
+    "description": "What a line needs, with what is on its way and the first day; every quantity and amount arrives formatted, count is 1 for exactly one, else 2",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      },
+      "way": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNoItem": "No item is chosen for this line yet, so what is missing cannot be worked out.",
+  "@orderSupplyNoItem": {
+    "description": "A goods line of a draft that names no item yet"
+  },
+  "orderSupplyNoSupplier": "No supplier is recorded for this item.",
+  "@orderSupplyNoSupplier": {
+    "description": "An item nobody sells"
+  },
+  "orderSupplyNotMade": "No purchase draft was made for {supplier}: {why}",
+  "@orderSupplyNotMade": {
+    "description": "Which supplier’s draft was refused, and why",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNotRead": "What is still needed could not be read.",
+  "@orderSupplyNotRead": {
+    "description": "The card could not be read; Try again stands beside it"
+  },
+  "orderSupplyNoticeWith": "{created} {unpriced}.",
+  "@orderSupplyNoticeWith": {
+    "description": "The notice of the drafts, then how many lines need a price",
+    "placeholders": {
+      "created": {
+        "type": "String"
+      },
+      "unpriced": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyOpenDraft": "Open the draft",
+  "@orderSupplyOpenDraft": {
+    "description": "Link to the one purchase draft"
+  },
+  "orderSupplyOpenItem": "Open the item",
+  "@orderSupplyOpenItem": {
+    "description": "Link to the item, where a supplier is recorded"
+  },
+  "orderSupplyOpenOrders": "Open the purchase orders",
+  "@orderSupplyOpenOrders": {
+    "description": "Link to the list when several drafts hold the goods"
+  },
+  "orderSupplySamePrice": "Same price",
+  "@orderSupplySamePrice": {
+    "description": "An offer that costs what the first one costs"
+  },
+  "orderSupplyTitle": "Still needed",
+  "@orderSupplyTitle": {
+    "description": "Title of the card of an order that names what of its goods is missing"
+  },
+  "orderSupplyUnread": "The stock of this item is counted in another unit, so what is missing cannot be worked out.",
+  "@orderSupplyUnread": {
+    "description": "A line whose unit cannot be converted"
+  },
   "orderTypeAll": "All types",
   "@orderTypeAll": {
     "description": "the choice of the order list's kind filter that shows every kind"
@@ -47315,6 +47649,10 @@
   "ordersNew": "New order",
   "@ordersNew": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "ordersNewSales": "New sales order",
+  "@ordersNewSales": {
+    "description": "the menu New and the search, where a purchase order stands beside it: starts a new order of a customer"
   },
   "ordersRemainingEmpty": "Nothing is left to deliver.",
   "@ordersRemainingEmpty": {
@@ -47638,6 +47976,23 @@
   "@overviewAllIndicators": {
     "description": "#2583 the workspace overview"
   },
+  "overviewAppointmentsAhead": "{days, plural, one{Appointments today} other{Appointments, next {days} days}}",
+  "@overviewAppointmentsAhead": {
+    "description": "A figure the Overview puts first for a kind of business",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewAppointmentsDefinition": "The appointments that take place today and on the days after it. A cancelled one is not counted.",
+  "@overviewAppointmentsDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewAppointmentsTitle": "Appointments ahead",
+  "@overviewAppointmentsTitle": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
   "overviewAttentionAll": "{count, plural, one{All ({count})} other{All ({count})}}",
   "@overviewAttentionAll": {
     "description": "Overview, under the first lines of what needs the person: the button that opens the whole list, with its number of lines",
@@ -47698,6 +48053,14 @@
   "@overviewCopyTo": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewCounterToday": "Sales today",
+  "@overviewCounterToday": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewCounterTodayDefinition": "The sales finished at the till today. A correction is not a sale.",
+  "@overviewCounterTodayDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
   "overviewCurrentState": "Today's figure: no history of it is kept for a past period.",
   "@overviewCurrentState": {
     "description": "#2583 the overview's own figures"
@@ -47754,6 +48117,10 @@
   "@overviewMembershipsDefinition": {
     "description": "#2583 the overview's own figures"
   },
+  "overviewMoreFigures": "More figures",
+  "@overviewMoreFigures": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
   "overviewMoveEarlier": "Move {title} earlier",
   "@overviewMoveEarlier": {
     "description": "#2583 C2 overview layout",
@@ -47787,6 +48154,26 @@
   "overviewNoPinned": "No tile is pinned: pin the figures you want to see here first.",
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
+  },
+  "overviewOpenPayablesDefinition": "What the business still owes on its purchases, to suppliers and to its own people.",
+  "@overviewOpenPayablesDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewOpenQuotes": "Open quotes",
+  "@overviewOpenQuotes": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewOpenQuotesDefinition": "The quotes sent, still valid and not yet answered.",
+  "@overviewOpenQuotesDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewOpenReceivables": "Still to be paid",
+  "@overviewOpenReceivables": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewOpenReceivablesDefinition": "What customers owe today on every open invoice, due or not. What you pay back is not part of it.",
+  "@overviewOpenReceivablesDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
   },
   "overviewOverdueBasis": "{count, plural, one{1 invoice overdue; {unknown} without a proven due date and {held} on hold, apart} other{{count} invoices overdue; {unknown} without a proven due date and {held} on hold, apart}}",
   "@overviewOverdueBasis": {
@@ -47903,6 +48290,14 @@
   "overviewReadFailed": "Could not be read",
   "@overviewReadFailed": {
     "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "overviewStockBelowMinimum": "Goods to order again",
+  "@overviewStockBelowMinimum": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewStockBelowMinimumDefinition": "The goods at or under the level at which you order them again.",
+  "@overviewStockBelowMinimumDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
   },
   "overviewThisMonth": "This month",
   "@overviewThisMonth": {
@@ -52523,6 +52918,70 @@
   "profilesTitle": "Profiles",
   "@profilesTitle": {
     "description": "Profile switcher screen (#89): one profile per workspace membership"
+  },
+  "projectScheduleChangeTask": "Change task",
+  "@projectScheduleChangeTask": {
+    "description": "calendar: title of the form of a task of a project schedule"
+  },
+  "projectScheduleDaysProblem": "Enter a whole number from 0 to 2000.",
+  "@projectScheduleDaysProblem": {
+    "description": "calendar: problem under the field of the working days of a task"
+  },
+  "projectScheduleDoneProblem": "Give both days, the end not before the beginning.",
+  "@projectScheduleDoneProblem": {
+    "description": "calendar: problem under the days a finished task really took"
+  },
+  "projectScheduleFieldAfter": "Starts after",
+  "@projectScheduleFieldAfter": {
+    "description": "calendar: field: the task that has to end before this one starts"
+  },
+  "projectScheduleFieldDays": "Working days",
+  "@projectScheduleFieldDays": {
+    "description": "calendar: field: how many working days a task takes"
+  },
+  "projectScheduleFieldDaysHelp": "0 makes it a milestone.",
+  "@projectScheduleFieldDaysHelp": {
+    "description": "calendar: help under the field of the working days of a task"
+  },
+  "projectScheduleFieldDoneFrom": "Really began on",
+  "@projectScheduleFieldDoneFrom": {
+    "description": "calendar: field: the day a finished task really began"
+  },
+  "projectScheduleFieldDoneTo": "Really ended on",
+  "@projectScheduleFieldDoneTo": {
+    "description": "calendar: field: the day a finished task really ended"
+  },
+  "projectScheduleFieldNotBefore": "Not before",
+  "@projectScheduleFieldNotBefore": {
+    "description": "calendar: field: the first day a task may start on"
+  },
+  "projectScheduleFieldPhase": "Phase",
+  "@projectScheduleFieldPhase": {
+    "description": "calendar: field: the heading a task of a project stands under"
+  },
+  "projectScheduleFieldPromised": "Promised for",
+  "@projectScheduleFieldPromised": {
+    "description": "calendar: field: the day a milestone was promised to the customer for"
+  },
+  "projectScheduleFieldTitle": "What is to be done",
+  "@projectScheduleFieldTitle": {
+    "description": "calendar: field: the name of a task of a project schedule"
+  },
+  "projectScheduleNewTask": "New task",
+  "@projectScheduleNewTask": {
+    "description": "calendar: button and title: adds a task to a project schedule"
+  },
+  "projectScheduleNone": "No task yet. With the first ones you see when the project can end.",
+  "@projectScheduleNone": {
+    "description": "calendar: said on the page of a project schedule without a task"
+  },
+  "projectScheduleRemove": "Remove task",
+  "@projectScheduleRemove": {
+    "description": "calendar: button in the form of a task: takes it out of the schedule. It can be undone"
+  },
+  "projectScheduleTitle": "Schedule",
+  "@projectScheduleTitle": {
+    "description": "calendar: title and button of the page with the tasks of a project on their days"
   },
   "projectsAddKind": "+ {kind}",
   "@projectsAddKind": {
@@ -62178,6 +62637,185 @@
       }
     }
   },
+  "salesContributionDelivered": "Delivered: {quantity} at {each} = {total}",
+  "@salesContributionDelivered": {
+    "description": "Goods that already left, how many at what cost of one, and the product; everything arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "each": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionGaps": "{count, plural, one{Not complete: {count} line lacks a cost or a price.} other{Not complete: {count} lines lack a cost or a price.}}",
+  "@salesContributionGaps": {
+    "description": "In place of the estimate: how many lines lack a cost or a price",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "salesContributionLineCurrencyFor": "{quantity}: cost in another currency",
+  "@salesContributionLineCurrencyFor": {
+    "description": "Under the name of a line: the part whose cost is in another currency; quantity arrives formatted, with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionLineNoCost": "No cost recorded",
+  "@salesContributionLineNoCost": {
+    "description": "Under the name of a line without a recorded cost"
+  },
+  "salesContributionLineNoCostFor": "{quantity}: no cost recorded",
+  "@salesContributionLineNoCostFor": {
+    "description": "Under the name of a line: the part without a recorded cost; quantity arrives formatted, with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionLineOpen": "Not finished yet",
+  "@salesContributionLineOpen": {
+    "description": "Under the name of a line of a draft that is not finished"
+  },
+  "salesContributionLineUnit": "A unit cannot be converted",
+  "@salesContributionLineUnit": {
+    "description": "Under the name of a line whose unit cannot be converted"
+  },
+  "salesContributionMissing": "Not complete: no cost is recorded for {quantity} of {item}.",
+  "@salesContributionMissing": {
+    "description": "In place of the estimate: goods without a recorded cost; quantity arrives formatted, with its unit",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionMissingItem": "Not complete: no cost is recorded for {item}.",
+  "@salesContributionMissingItem": {
+    "description": "In place of the estimate: a line without a recorded cost, such as a service",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionNet": "Net sale {amount}",
+  "@salesContributionNet": {
+    "description": "The net sale the estimate starts from; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionNote": "Without freight, labour and tax. Only people who may see costs read this.",
+  "@salesContributionNote": {
+    "description": "Small text under the title"
+  },
+  "salesContributionOther": "{quantity} at {each} = {total}",
+  "@salesContributionOther": {
+    "description": "Goods whose origin the app does not know yet, how many at what cost of one, and the product; everything arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "each": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionOtherCurrency": "Not complete: the cost of {quantity} of {item} is in another currency.",
+  "@salesContributionOtherCurrency": {
+    "description": "In place of the estimate: goods whose cost is in another currency; quantity arrives formatted, with its unit",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionStock": "On hand: {quantity} at {each} = {total}",
+  "@salesContributionStock": {
+    "description": "Goods taken from the stock, how many at what cost of one, and the product; everything arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "each": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionSum": "{amount}, {percent} of the net sale",
+  "@salesContributionSum": {
+    "description": "The estimate; both arrive formatted, percent with its sign",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionSupplier": "To buy: {quantity} at {each} = {total}",
+  "@salesContributionSupplier": {
+    "description": "Goods still to buy from the supplier, how many at what cost of one, and the product; everything arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "each": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionTitle": "Estimated contribution",
+  "@salesContributionTitle": {
+    "description": "Title of the closed line on a quote and an order that says what it is estimated to earn"
+  },
+  "salesContributionUnfinished": "Not complete: the line {item} is not finished yet.",
+  "@salesContributionUnfinished": {
+    "description": "In place of the estimate: a line of a draft that lacks its quantity, price, unit or item",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionUnread": "Not complete: a unit of {item} cannot be converted.",
+  "@salesContributionUnread": {
+    "description": "In place of the estimate: a unit that cannot be converted",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
   "salesGoOnEditing": "Go on editing",
   "@salesGoOnEditing": {
     "description": "button: opens the editor on the draft of an amended quote or order"
@@ -62634,6 +63272,14 @@
       }
     }
   },
+  "searchFunctionOff": "off",
+  "@searchFunctionOff": {
+    "description": "a found function: it is switched off"
+  },
+  "searchFunctionOn": "on",
+  "@searchFunctionOn": {
+    "description": "a found function: it is switched on"
+  },
   "searchHint": "A page, an action, a member, an invoice…",
   "@searchHint": {
     "description": "#3610 search (Ctrl/Cmd+K): searchHint"
@@ -62675,9 +63321,378 @@
   "@searchRecordUnreadable": {
     "description": "#3610 search (Ctrl/Cmd+K): searchRecordUnreadable"
   },
+  "searchRecordWhere": "{kind} · {who}",
+  "@searchRecordWhere": {
+    "description": "a found record: what it is, then the customer or the supplier it is for (Quote · Atelier Lumi)",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingSaved": "Saved: {what}",
+  "@searchSettingSaved": {
+    "description": "a value changed from the search was saved: its name and new value",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingWhere": "{value} · {group}",
+  "@searchSettingWhere": {
+    "description": "a found setting: its value, then its group",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
   "searchTextClear": "Clear the text",
   "@searchTextClear": {
     "description": "a records table or a search field"
+  },
+  "searchWordsActionInvite": "add person, colleague, team",
+  "@searchWordsActionInvite": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"Invite a member\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewCustomer": "client, contact, buyer",
+  "@searchWordsActionNewCustomer": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New customer\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewInvoice": "bill, charge",
+  "@searchWordsActionNewInvoice": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New invoice\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewItem": "product, article, goods",
+  "@searchWordsActionNewItem": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New item\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewOrder": "sell, job, commission",
+  "@searchWordsActionNewOrder": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New sales order\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewProject": "job, assignment, engagement",
+  "@searchWordsActionNewProject": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New project\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewPurchase": "bill, expense, receipt",
+  "@searchWordsActionNewPurchase": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New purchase\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewPurchaseOrder": "buy, restock, supplies",
+  "@searchWordsActionNewPurchaseOrder": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New purchase order\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewQuote": "offer, estimate, proposal",
+  "@searchWordsActionNewQuote": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New quote\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewSupplier": "vendor, seller, creditor",
+  "@searchWordsActionNewSupplier": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New supplier\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionAccountingBook": "bookkeeping, ledger, accountant",
+  "@searchWordsFunctionAccountingBook": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Accounting book\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionAccountingExportProfiles": "fec",
+  "@searchWordsFunctionAccountingExportProfiles": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Accounting export profiles\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionBadgeSignIn": "card, key, access",
+  "@searchWordsFunctionBadgeSignIn": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Sign in with a badge\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionBankImport": "reconciliation, incoming payments",
+  "@searchWordsFunctionBankImport": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bank statements\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionBillingCustomers": "client, address book",
+  "@searchWordsFunctionBillingCustomers": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Billing customers\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionCalendarFileExport": "ical, outlook",
+  "@searchWordsFunctionCalendarFileExport": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Calendar file of a booking\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionCounterReceipts": "cash register, shop, sell",
+  "@searchWordsFunctionCounterReceipts": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Counter receipts\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionCounterTillSessions": "cash up, end of day",
+  "@searchWordsFunctionCounterTillSessions": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Till sessions and day close\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionCustomRoles": "rights, who may",
+  "@searchWordsFunctionCustomRoles": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Roles this space defines\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionCustomerQuotes": "estimate",
+  "@searchWordsFunctionCustomerQuotes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customer quotes\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionDocuments": "files, contracts, folder",
+  "@searchWordsFunctionDocuments": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Document library\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionDunning": "unpaid, overdue, chase",
+  "@searchWordsFunctionDunning": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Payment reminders\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionEmployees": "staff, salary, wages, payroll, work contract",
+  "@searchWordsFunctionEmployees": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Employees\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionInvoiceCreditNotes": "refund, cancel an invoice",
+  "@searchWordsFunctionInvoiceCreditNotes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Credit notes for invoices\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionMemberDataExport": "delete my data",
+  "@searchWordsFunctionMemberDataExport": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Export & erasure\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionMultiSite": "branch, second shop",
+  "@searchWordsFunctionMultiSite": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Sites\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionNfcBadges": "key, access",
+  "@searchWordsFunctionNfcBadges": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"RFID / NFC badges\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionOnlinePayments": "card, stripe, mollie",
+  "@searchWordsFunctionOnlinePayments": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Online payments\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionParking": "car",
+  "@searchWordsFunctionParking": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Parking\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionPaymentReminders": "unpaid, overdue, chase",
+  "@searchWordsFunctionPaymentReminders": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Automatic payment reminders\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionProjectSchedule": "gantt, timeline, deadline, to-do list",
+  "@searchWordsFunctionProjectSchedule": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Project schedule\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionPromotions": "sale, special offer",
+  "@searchWordsFunctionPromotions": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Promotional prices\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionPublicHolidays": "bank holiday, closed days",
+  "@searchWordsFunctionPublicHolidays": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Public holidays\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionPurchaseOrders": "buy, reorder",
+  "@searchWordsFunctionPurchaseOrders": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Order from suppliers\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionRoleManagement": "rights, who may, permissions",
+  "@searchWordsFunctionRoleManagement": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Role management\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSalesOrders": "order confirmation",
+  "@searchWordsFunctionSalesOrders": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Sales orders\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSessionAppointments": "consultation, treatment",
+  "@searchWordsFunctionSessionAppointments": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Appointments\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSessionPasses": "punch card, credits, ten classes",
+  "@searchWordsFunctionSessionPasses": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Session passes\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSessionRoomHire": "rent a room",
+  "@searchWordsFunctionSessionRoomHire": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Room hire\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSessions": "lesson, timetable, yoga",
+  "@searchWordsFunctionSessions": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Classes and appointments\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSpaceRental": "rent a room",
+  "@searchWordsFunctionSpaceRental": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Renting out spaces\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionStockManagement": "inventory, warehouse, products",
+  "@searchWordsFunctionStockManagement": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Stock: items, places, deliveries, moves\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionStockReorder": "low stock, run out",
+  "@searchWordsFunctionStockReorder": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Reorder points\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSubscriptionInvoices": "recurring, every month",
+  "@searchWordsFunctionSubscriptionInvoices": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Subscription invoices\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSupplyExpenses": "receipt, pay back",
+  "@searchWordsFunctionSupplyExpenses": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Supplies from expenses\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionWorkingHours": "opening hours, closed",
+  "@searchWordsFunctionWorkingHours": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Working hours\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionWorkspaceBranding": "logo, look",
+  "@searchWordsFunctionWorkspaceBranding": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Workspace colours\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingBookingCheckInLeewayMinutes": "arrive early",
+  "@searchWordsSettingBookingCheckInLeewayMinutes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Check-in opens before the start\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCalendarHours": "opening hours, day starts",
+  "@searchWordsSettingCalendarHours": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Hours shown\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCalendarWeekdays": "weekend, saturday, sunday",
+  "@searchWordsSettingCalendarWeekdays": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Days of a week\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingClientRecordsAccessWindowMonths": "notes, health",
+  "@searchWordsSettingClientRecordsAccessWindowMonths": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Client records: months after the last appointment\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCounterBlindCount": "cash up, close the till, end of day",
+  "@searchWordsSettingCounterBlindCount": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Count the drawer blind\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCounterCustomerlessSales": "walk-in, anonymous",
+  "@searchWordsSettingCounterCustomerlessSales": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Sales without a named customer\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCounterFiscalYearStartMonth": "financial year, accounting year",
+  "@searchWordsSettingCounterFiscalYearStartMonth": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Month the fiscal year starts in\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCounterMaxDiscountPercent": "rebate, cash register",
+  "@searchWordsSettingCounterMaxDiscountPercent": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Largest discount at the till\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCounterPaidOutLimitMinor": "petty cash, money out of the drawer",
+  "@searchWordsSettingCounterPaidOutLimitMinor": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Largest paid-out without approval\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingDunningFirstAfterDays": "unpaid, overdue, late payment, chase",
+  "@searchWordsSettingDunningFirstAfterDays": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Days to pay before the first reminder\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingLocaleDefaultCurrency": "euro, pound, dollar",
+  "@searchWordsSettingLocaleDefaultCurrency": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Default currency\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingMenuMemberFirstActivity": "home page, start page",
+  "@searchWordsSettingMenuMemberFirstActivity": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Menu: what members see first\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingMenuStaffFirstActivity": "home page, start page",
+  "@searchWordsSettingMenuStaffFirstActivity": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Menu: what the staff see first\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingPurchaseItemCostMethod": "profit",
+  "@searchWordsSettingPurchaseItemCostMethod": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"How an item's unit cost is read in the margins\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingPurchasePaymentCheckerFromUnits": "four eyes, pay a supplier",
+  "@searchWordsSettingPurchasePaymentCheckerFromUnits": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Payments a second person records from (currency units)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingPurchaseSingleApprovalBelowUnits": "sign, signature, four eyes",
+  "@searchWordsSettingPurchaseSingleApprovalBelowUnits": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Amount below which one person may decide their own bills and reimbursements (currency units)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingQuotesDefaultValidityDays": "offer, valid until",
+  "@searchWordsSettingQuotesDefaultValidityDays": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Default validity of a quote\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingQuotesMaxValidityDays": "valid until",
+  "@searchWordsSettingQuotesMaxValidityDays": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Longest validity of a quote\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSalesDefaultDeliveryMode": "pick up, collect, shipping",
+  "@searchWordsSettingSalesDefaultDeliveryMode": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"How goods of new quotes and orders change hands\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSalesDeliveryCharges": "shipping, postage",
+  "@searchWordsSettingSalesDeliveryCharges": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Charge for delivery\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSalesMaxOrderDiscountPercent": "rebate, price reduction",
+  "@searchWordsSettingSalesMaxOrderDiscountPercent": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Largest discount on an order (%)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSalesPartialDelivery": "back order, rest later",
+  "@searchWordsSettingSalesPartialDelivery": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Deliver orders in parts\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSecurityBadgeLockoutFailures": "blocked",
+  "@searchWordsSettingSecurityBadgeLockoutFailures": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Badge PIN attempts before a lock\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSecurityBadgePinMinLength": "password, code",
+  "@searchWordsSettingSecurityBadgePinMinLength": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Shortest badge PIN\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSecurityInvitationExpiryDays": "invite, link, new member",
+  "@searchWordsSettingSecurityInvitationExpiryDays": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Invitation validity\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsAppointmentDepositPercent": "down payment, prepayment",
+  "@searchWordsSettingSessionsAppointmentDepositPercent": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Appointments: deposit (% of the price)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsBookingOpensDays": "sign up, register, in advance",
+  "@searchWordsSettingSessionsBookingOpensDays": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: booking opens (days before)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsCancelDeadlineHours": "call off, cancellation",
+  "@searchWordsSettingSessionsCancelDeadlineHours": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: cancel in time until (hours before)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsFeePeriod": "coach, pay, salary",
+  "@searchWordsSettingSessionsFeePeriod": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Teachers’ fees: one statement for\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsLateCancelCost": "penalty, fee, absent",
+  "@searchWordsSettingSessionsLateCancelCost": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: what a late cancellation costs\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsNoShowCost": "penalty, fee, absent",
+  "@searchWordsSettingSessionsNoShowCost": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: what a booking nobody came to costs\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsReminderLeadMinutes": "alert, notification",
+  "@searchWordsSettingSessionsReminderLeadMinutes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: remind a person who booked\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsSelfCheckInMinutes": "arrive, presence",
+  "@searchWordsSettingSessionsSelfCheckInMinutes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: self check-in (minutes before)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsWaitingList": "queue, sold out",
+  "@searchWordsSettingSessionsWaitingList": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: a full class keeps a waiting list\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingStockAllowNegative": "sold out, oversell, minus",
+  "@searchWordsSettingStockAllowNegative": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Stock may go below zero\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingStockPriceRounding": "cents, round up",
+  "@searchWordsSettingStockPriceRounding": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Price rounding\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingStockWeighedGoods": "scales",
+  "@searchWordsSettingStockWeighedGoods": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Goods are sold by weight\"; words a person would type, not a translation"
   },
   "seatDayAhead": "Ahead",
   "@seatDayAhead": {
@@ -68852,6 +69867,23 @@
   "@settingServicePick": {
     "description": "a setting that names a service: the field to pick it"
   },
+  "settingSwitchOnAndChange": "Switch on and change",
+  "@settingSwitchOnAndChange": {
+    "description": "button: switches the function on and goes on to the value"
+  },
+  "settingSwitchedOff": "Changing single values is switched off",
+  "@settingSwitchedOff": {
+    "description": "one setting opened while the function that changes single values is off"
+  },
+  "settingSwitchedOffWho": "The owner of the business can switch it on, or a person with the right “{right}”.",
+  "@settingSwitchedOffWho": {
+    "description": "who can switch the changing of single values on; right = the name of the right",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingUnitAttempts": "attempts",
   "@settingUnitAttempts": {
     "description": "#2485 settings: Unit."
@@ -68959,6 +69991,22 @@
   "settingUnitYears": "years",
   "@settingUnitYears": {
     "description": "#2571 retention settings"
+  },
+  "settingUseStandard": "Use the standard value",
+  "@settingUseStandard": {
+    "description": "button in the sheet of one setting: puts the standard value into the field"
+  },
+  "settingValueWithUnit": "{value} {unit}",
+  "@settingValueWithUnit": {
+    "description": "a setting's value with its unit",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "settingVersionLine": "{value} {unit} · from {from}",
   "@settingVersionLine": {

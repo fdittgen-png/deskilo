@@ -10,6 +10,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/cache/read_failure.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -26,6 +27,7 @@ import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/record_pane_bar.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../money/presentation/screens/purchases_desk.dart' show purchaseDocPath;
+import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/project.dart';
 import '../domain/project_draft.dart';
@@ -217,6 +219,9 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
             contacts: contacts,
             onAdd: edit,
             onInvoice: () => _invoice(w, project),
+            onSchedule: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.projectSchedule)
+                ? () => unawaited(context.push(Routes.projectSchedule(project.id)))
+                : null,
             onEdit: current && !_busy ? () => _edit(w, ProjectKind.project, ProjectEditorScope(book: book, active: project.id), project, change: true) : null,
             actions: ProjectEntryActions(
               logTime: (e) => edit(ProjectKind.time, event: e),

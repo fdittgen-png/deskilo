@@ -24,6 +24,47 @@ Future<SuppliersCompared> suppliersToCompare(WidgetRef ref, String workspaceId) 
   return (existing: sent, labelOf: (Supplier s) => labels[s.id] ?? s.number);
 }
 
+/// Makes a new supplier of [workspaceId], from the field that picks one and from the search.
+class NewSupplierFlow {
+  const NewSupplierFlow(this._ref, {required this.workspaceId});
+
+  final WidgetRef _ref;
+  final String workspaceId;
+
+  /// Opens the form and gives the id of the supplier that was made, or of the one already there that the form met; null
+  /// when the form was left.
+  Future<String?> add(BuildContext context) async {
+    final reference = workspaceTaxReference(_ref);
+    if (reference == null) {
+      AppSnack.error(context, context.l10n.workspaceTaxContextNotReady);
+      return null;
+    }
+    final command = _ref.read(supplierCommandProvider);
+    final compared = await suppliersToCompare(_ref, workspaceId);
+    if (!context.mounted) return null;
+    final lookupOn = MoneyViewData.gates(_ref).supplierLookupOn;
+    final result = await showSupplierDialog(
+      context,
+      null,
+      reference: reference,
+      business: (country: MoneyViewData.homeCountry(_ref), lookupWorkspaceId: lookupOn ? workspaceId : null),
+      compared: compared,
+      onSave: (draft) => command.save(workspaceId, draft),
+    );
+    if (!context.mounted) return null;
+    switch (result) {
+      case null:
+        return null;
+      case SupplierDialogOpenExisting(:final supplier):
+        return supplier.id;
+      case SupplierDialogSaved(:final id):
+        _ref.invalidate(suppliersProvider(workspaceId));
+        await _ref.read(suppliersProvider(workspaceId).future);
+        return id;
+    }
+  }
+}
+
 /// A field that picks a supplier of [workspaceId], drawn by [builder] with the way to a new one: null for whoever may not
 /// add one.
 class WithNewSupplier extends ConsumerWidget {
@@ -41,33 +82,7 @@ class WithNewSupplier extends ConsumerWidget {
 
   /// Opens the form of a new supplier and hands on the id to choose, unless the form was left.
   Future<void> _add(BuildContext context, WidgetRef ref) async {
-    final reference = workspaceTaxReference(ref);
-    if (reference == null) {
-      AppSnack.error(context, context.l10n.workspaceTaxContextNotReady);
-      return;
-    }
-    final command = ref.read(supplierCommandProvider);
-    final compared = await suppliersToCompare(ref, workspaceId);
-    if (!context.mounted) return;
-    final lookupOn = MoneyViewData.gates(ref).supplierLookupOn;
-    final result = await showSupplierDialog(
-      context,
-      null,
-      reference: reference,
-      business: (country: MoneyViewData.homeCountry(ref), lookupWorkspaceId: lookupOn ? workspaceId : null),
-      compared: compared,
-      onSave: (draft) => command.save(workspaceId, draft),
-    );
-    if (!context.mounted) return;
-    switch (result) {
-      case null:
-        return;
-      case SupplierDialogOpenExisting(:final supplier):
-        onMade(supplier.id);
-      case SupplierDialogSaved(:final id):
-        ref.invalidate(suppliersProvider(workspaceId));
-        await ref.read(suppliersProvider(workspaceId).future);
-        if (context.mounted) onMade(id);
-    }
+    final id = await NewSupplierFlow(ref, workspaceId: workspaceId).add(context);
+    if (id != null && context.mounted) onMade(id);
   }
 }

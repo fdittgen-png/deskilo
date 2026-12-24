@@ -10,5 +10,46 @@
   "searchRecordUnreadable": "Questa scheda non si può aprire: non esiste o non può leggerla.",
   "searchFieldName": "Cerca ({shortcut})",
   "searchKindBookingToday": "Prenotazione di oggi",
-  "searchKindGuide": "Guida"
+  "searchKindGuide": "Guida",
+  "searchSettingWhere": "{value} · {group}",
+  "@searchSettingWhere": {
+    "description": "a found setting: its value, then its group",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingSaved": "Salvato: {what}",
+  "@searchSettingSaved": {
+    "description": "a value changed from the search was saved: its name and new value",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "searchFunctionOn": "attiva",
+  "@searchFunctionOn": {
+    "description": "a found function: it is switched on"
+  },
+  "searchRecordWhere": "{kind} · {who}",
+  "@searchRecordWhere": {
+    "description": "a found record: what it is, then the customer or the supplier it is for (Quote · Atelier Lumi)",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "searchFunctionOff": "non attiva",
+  "@searchFunctionOff": {
+    "description": "a found function: it is switched off"
+  }
 }

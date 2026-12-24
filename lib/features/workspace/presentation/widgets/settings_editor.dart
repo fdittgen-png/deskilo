@@ -218,7 +218,7 @@ class _SettingTile extends ConsumerWidget {
                 child: Text(switch ((places, services)) {
                   (final places?, _) => placeSettingText(l10n, '$value', places),
                   (_, final services?) => serviceSettingText(l10n, '$value', services),
-                  _ => settingNowText(l10n, d, value, _valueText(context, value), money),
+                  _ => settingNowText(l10n, d, value, plainSettingValue(context, value), money),
                 }),
               ),
               IconButton(
@@ -277,26 +277,14 @@ class _SettingTile extends ConsumerWidget {
     );
   }
 
-  Future<void> _edit(BuildContext context, WidgetRef ref, Object current) async {
-    final d = definition;
-    if (d.key == settingKeyInvoiceSalePlace && workspaceId != null) {
-      final commands = ref.read(settingsCommandsProvider);
-      final places = await ref.read(settingPlacesProvider(workspaceId!).future);
-      if (!context.mounted) return;
-      final picked = await showSettingPlaceSheet(context, commands, definition: d, workspaceId: workspaceId!, places: places, current: '$current');
-      if (picked) ref..invalidate(settingsSetProvider(workspaceId))..invalidate(currentSettingsProvider);
-      return;
-    }
-    if (d.key == settingKeyRoomHireService && workspaceId != null) {
-      final services = await ref.read(settingServicesProvider(workspaceId!).future);
-      if (!context.mounted) return;
-      final commands = ref.read(settingsCommandsProvider);
-      final picked = await showSettingServiceSheet(context, commands, definition: d, workspaceId: workspaceId!, services: services, current: '$current');
-      if (picked) ref..invalidate(settingsSetProvider(workspaceId))..invalidate(currentSettingsProvider);
-      return;
-    }
-    await SettingEditSheet.open(context, ref, definition: d, workspaceId: workspaceId, current: current);
-  }
+  /// Changes this setting from [current], with the control it needs.
+  Future<void> _edit(BuildContext context, WidgetRef ref, Object current) => SettingEditSheet.openFor(
+    context,
+    ref,
+    definition: definition,
+    workspaceId: workspaceId,
+    current: current,
+  );
 }
 
 /// Opens the editor of [scope] in a full-height sheet: the two entry points
@@ -324,11 +312,3 @@ Future<void> showSettingsEditorSheet(
         ],
       ),
     );
-
-/// #4652 -- a rule's value in words: yes or no, a number as the reader writes it, anything else as it is stored.
-String _valueText(BuildContext context, Object? value) => switch (value) {
-  true => context.l10n.compareYes,
-  false => context.l10n.compareNo,
-  final num n => appFormatOf(context).number(n),
-  _ => '$value',
-};

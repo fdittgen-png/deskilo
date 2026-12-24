@@ -3352,6 +3352,7 @@
   "biGrainQuarter": "Quartal",
   "biGroupBy": "Gruppieren nach",
   "biGroupNone": "Keine Gruppierung",
+  "biHowCounted": "So wird gezählt",
   "biIncompatible": "Der Server definiert diese Kennzahl inzwischen anders, als diese App-Version sie kennt: Aktualisieren Sie die App, um sie zu sehen.",
   "biInvalidAddress": "Diese Adresse verlangt eine Analyse, die es nicht gibt; es wurde nichts gelesen.",
   "biItemMethodAverage": "Durchschnittskosten",
@@ -11044,6 +11045,8 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featureProjectScheduleDesc": "Planen Sie die Aufgaben eines Projekts und was worauf wartet. Das Diagramm zeigt die Meilensteine, das Ende und den Weg, der es bestimmt.",
+  "featureProjectScheduleTitle": "Projektzeitplan",
   "featurePromotionsDesc": "Ein Artikel kann einen Aktionspreis mit Beginn und Ende tragen. Solange das Datum des Unternehmens dazwischen liegt, nehmen die Kasse, eine Angebots- oder Rechnungszeile und das Preisschild den Aktionspreis; ein Beleg oder eine Rechnung behält den berechneten Preis.",
   "@featurePromotionsDesc": {
     "description": "#4681 promotional prices: featurePromotionsDesc"
@@ -19672,6 +19675,38 @@
   "orderStatusConfirmed": "Bestätigt",
   "orderStatusInvoiced": "In Rechnung gestellt",
   "orderStatusOpen": "Offen",
+  "orderSupplyAgainstEarlier": "{price}, {count, plural, one{{count} Tag} other{{count} Tage}} früher",
+  "orderSupplyAgainstLater": "{price}, {count, plural, one{{count} Tag} other{{count} Tage}} später",
+  "orderSupplyAgainstSameDay": "{price}, am selben Tag",
+  "orderSupplyArrivalUnknown": "Ankunft unbekannt",
+  "orderSupplyArrives": "Kommt am {day}",
+  "orderSupplyArrivesEarly": "Kommt am {day}, {count, plural, one{{count} Tag} other{{count} Tage}} vor dem gewünschten Tag",
+  "orderSupplyArrivesLate": "Kommt am {day}, {count, plural, one{{count} Tag} other{{count} Tage}} zu spät",
+  "orderSupplyArrivesOnTime": "Kommt am {day}, am gewünschten Tag",
+  "orderSupplyBuys": "{quantity} für {total}",
+  "orderSupplyBuysUnpriced": "{quantity}, kein Preis hinterlegt",
+  "orderSupplyDraftsCreated": "{count, plural, one{Bestellentwurf {numbers} erstellt. Es wurde nichts bestellt oder gesendet.} other{Bestellentwürfe {numbers} erstellt. Es wurde nichts bestellt oder gesendet.}}",
+  "orderSupplyInDrafts": "{count, plural, one{{quantity} steht schon in einem Bestellentwurf.} other{{quantity} stehen schon in einem Bestellentwurf.}}",
+  "orderSupplyLess": "{amount} weniger",
+  "orderSupplyMake": "{count, plural, one{Bestellentwurf erstellen} other{{count} Bestellentwürfe erstellen}}",
+  "orderSupplyMore": "{amount} mehr",
+  "orderSupplyNeeded": "{needed} von {left} fehlen noch",
+  "orderSupplyNeededStock": "{needed} von {left} fehlen noch: {stock} im Lager",
+  "orderSupplyNeededStockWay": "{needed} von {left} fehlen noch: {stock} im Lager, {count, plural, one{{way} unterwegs} other{{way} unterwegs}}",
+  "orderSupplyNeededStockWayDay": "{needed} von {left} fehlen noch: {stock} im Lager, {count, plural, one{{way} unterwegs} other{{way} unterwegs}}, die ersten am {day}",
+  "orderSupplyNeededWay": "{needed} von {left} fehlen noch: {count, plural, one{{way} unterwegs} other{{way} unterwegs}}",
+  "orderSupplyNeededWayDay": "{needed} von {left} fehlen noch: {count, plural, one{{way} unterwegs} other{{way} unterwegs}}, die ersten am {day}",
+  "orderSupplyNoItem": "Für diese Zeile ist noch kein Artikel gewählt, deshalb lässt sich nicht ausrechnen, was fehlt.",
+  "orderSupplyNoSupplier": "Für diesen Artikel ist kein Lieferant hinterlegt.",
+  "orderSupplyNotMade": "Für {supplier} wurde kein Bestellentwurf erstellt: {why}",
+  "orderSupplyNotRead": "Was noch fehlt, konnte nicht gelesen werden.",
+  "orderSupplyNoticeWith": "{created} {unpriced}.",
+  "orderSupplyOpenDraft": "Entwurf öffnen",
+  "orderSupplyOpenItem": "Artikel öffnen",
+  "orderSupplyOpenOrders": "Bestellungen öffnen",
+  "orderSupplySamePrice": "Gleicher Preis",
+  "orderSupplyTitle": "Fehlt noch",
+  "orderSupplyUnread": "Der Bestand dieses Artikels wird in einer anderen Einheit gezählt, deshalb lässt sich nicht ausrechnen, was fehlt.",
   "orderTypeAll": "Alle Arten",
   "orderTypeFactProject": "das Projekt",
   "orderTypeFactReturns": "der zurückgegebene Auftrag",
@@ -19692,6 +19727,7 @@
     "description": "#5077 sales orders: the filter chip of the orders list that keeps the late orders (goods left to deliver past their day)"
   },
   "ordersNew": "Neuer Auftrag",
+  "ordersNewSales": "Neuer Kundenauftrag",
   "ordersRemainingEmpty": "Es ist nichts mehr zu liefern.",
   "ordersRemainingLeft": "Offen",
   "ordersRemainingLine": "Zeile",
@@ -19771,6 +19807,9 @@
     "description": "#2583 C2 overview layout"
   },
   "overviewAllIndicators": "Alle Kennzahlen",
+  "overviewAppointmentsAhead": "{days, plural, one{Termine heute} other{Termine, nächste {days} Tage}}",
+  "overviewAppointmentsDefinition": "Die Termine, die heute und an den Tagen danach stattfinden. Ein abgesagter zählt nicht.",
+  "overviewAppointmentsTitle": "Kommende Termine",
   "overviewAttentionAll": "{count, plural, one{Alle ({count})} other{Alle ({count})}}",
   "overviewClassPlacesAhead": "Gebuchte Plätze, {days, plural, one{nächster {days} Tag} other{nächste {days} Tage}}",
   "overviewClassPlacesDefinition": "Die angesetzten Kurse {days, plural, one{des nächsten {days} Tages} other{der nächsten {days} Tage}}, heute eingeschlossen: wie viele ihrer Plätze belegt sind. Abgesagte Kurse und Termine zählen nicht.",
@@ -19793,6 +19832,8 @@
   "@overviewCopyTo": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewCounterToday": "Verkäufe heute",
+  "overviewCounterTodayDefinition": "Die heute an der Kasse abgeschlossenen Verkäufe. Eine Korrektur ist kein Verkauf.",
   "overviewCurrentState": "Heutiger Wert: für einen vergangenen Zeitraum wird kein Verlauf gespeichert.",
   "overviewCustomize": "Anpassen",
   "@overviewCustomize": {
@@ -19828,6 +19869,7 @@
     "description": "#2583 C2 overview layout"
   },
   "overviewMembershipsDefinition": "Die aktiven Personen mit einem Plan über 0 oder einer laufenden Mitgliedschaft des Studios, jede einmal gezählt. Wer pausiert oder ausgetreten ist, zählt nicht, ebenso wenig eine Mitgliedschaft, die noch nicht begonnen hat oder vorbei ist. Die Zahl der Personen daneben umfasst alle, die aktiv sind.",
+  "overviewMoreFigures": "Weitere Zahlen",
   "overviewMoveEarlier": "{title} nach vorn",
   "@overviewMoveEarlier": {
     "description": "#2583 C2 overview layout",
@@ -19853,6 +19895,11 @@
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewOpenPayablesDefinition": "Was das Unternehmen für seine Einkäufe noch schuldet, an Lieferanten und an die eigenen Leute.",
+  "overviewOpenQuotes": "Offene Angebote",
+  "overviewOpenQuotesDefinition": "Die gesendeten Angebote, die noch gelten und noch nicht beantwortet sind.",
+  "overviewOpenReceivables": "Noch zu bezahlen",
+  "overviewOpenReceivablesDefinition": "Was Kundinnen und Kunden heute auf alle offenen Rechnungen schulden, fällig oder nicht. Was Sie zurückzahlen, gehört nicht dazu.",
   "overviewOverdueBasis": "{count, plural, one{1 Rechnung überfällig; {unknown} ohne belegte Fälligkeit und {held} angehalten, gesondert} other{{count} Rechnungen überfällig; {unknown} ohne belegte Fälligkeit und {held} angehalten, gesondert}}",
   "overviewOverdueDefinition": "Was Mitglieder auf ausgestellte Rechnungen nach ihrer belegten Fälligkeit noch schulden, nach Gutschriften, Teilzahlungen und Abschreibungen, nach den Mahnregeln. Eine Rechnung ohne belegte Fälligkeit oder mit Mahnsperre wird gesondert gezählt und ist nicht im Betrag.",
   "overviewOverdueTitle": "Überfällige Forderungen",
@@ -19875,6 +19922,8 @@
   "overviewPlacesRooms": "Besprechungsräume",
   "overviewPlacesSeats": "Plätze",
   "overviewReadFailed": "Konnte nicht gelesen werden",
+  "overviewStockBelowMinimum": "Waren zum Nachbestellen",
+  "overviewStockBelowMinimumDefinition": "Die Waren, die den Bestand erreicht oder unterschritten haben, ab dem Sie nachbestellen.",
   "overviewThisMonth": "Dieser Monat",
   "overviewTilePosition": "{title}, Kachel {position} von {count}",
   "@overviewTilePosition": {
@@ -21590,6 +21639,22 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Profile",
+  "projectScheduleChangeTask": "Aufgabe ändern",
+  "projectScheduleDaysProblem": "Geben Sie eine ganze Zahl von 0 bis 2000 ein.",
+  "projectScheduleDoneProblem": "Geben Sie beide Tage an, das Ende nicht vor dem Beginn.",
+  "projectScheduleFieldAfter": "Beginnt nach",
+  "projectScheduleFieldDays": "Arbeitstage",
+  "projectScheduleFieldDaysHelp": "0 macht daraus einen Meilenstein.",
+  "projectScheduleFieldDoneFrom": "Wirklich begonnen am",
+  "projectScheduleFieldDoneTo": "Wirklich beendet am",
+  "projectScheduleFieldNotBefore": "Nicht vor",
+  "projectScheduleFieldPhase": "Phase",
+  "projectScheduleFieldPromised": "Zugesagt für",
+  "projectScheduleFieldTitle": "Was zu tun ist",
+  "projectScheduleNewTask": "Neue Aufgabe",
+  "projectScheduleNone": "Noch keine Aufgabe. Mit den ersten sehen Sie, wann das Projekt enden kann.",
+  "projectScheduleRemove": "Aufgabe entfernen",
+  "projectScheduleTitle": "Zeitplan",
   "projectsAddKind": "+ {kind}",
   "projectsAmount": "Verwenden Sie einen positiven Betrag mit höchstens zwei Nachkommastellen",
   "projectsCategoryNotListed": "{category} · keine Kategorie",
@@ -26245,6 +26310,25 @@
   "salesAtOnceOfQuote": "Auftrag, Lieferung von {lines, plural, one{{lines} Position} other{{lines} Positionen}} heute ab {place}, Rechnung {total}",
   "salesAtOnceOrderMissing": "Der Auftrag wurde nicht angelegt. {why}",
   "salesAtOnceWithVat": "{amount} inkl. USt.",
+  "salesContributionDelivered": "Geliefert: {quantity} zu je {each} = {total}",
+  "salesContributionGaps": "{count, plural, one{Nicht vollständig: In {count} Zeile fehlen Kosten oder ein Preis.} other{Nicht vollständig: In {count} Zeilen fehlen Kosten oder ein Preis.}}",
+  "salesContributionLineCurrencyFor": "{quantity}: Kosten in einer anderen Währung",
+  "salesContributionLineNoCost": "Keine Kosten erfasst",
+  "salesContributionLineNoCostFor": "{quantity}: keine Kosten erfasst",
+  "salesContributionLineOpen": "Noch nicht fertig",
+  "salesContributionLineUnit": "Eine Einheit lässt sich nicht umrechnen",
+  "salesContributionMissing": "Nicht vollständig: Für {quantity} von {item} sind keine Kosten erfasst.",
+  "salesContributionMissingItem": "Nicht vollständig: Für {item} sind keine Kosten erfasst.",
+  "salesContributionNet": "Nettoverkauf {amount}",
+  "salesContributionNote": "Ohne Fracht, Arbeit und Steuer. Nur wer Kosten sehen darf, liest das.",
+  "salesContributionOther": "{quantity} zu je {each} = {total}",
+  "salesContributionOtherCurrency": "Nicht vollständig: Die Kosten für {quantity} von {item} sind in einer anderen Währung.",
+  "salesContributionStock": "Auf Lager: {quantity} zu je {each} = {total}",
+  "salesContributionSum": "{amount}, {percent} vom Nettoverkauf",
+  "salesContributionSupplier": "Einzukaufen: {quantity} zu je {each} = {total}",
+  "salesContributionTitle": "Geschätzter Deckungsbeitrag",
+  "salesContributionUnfinished": "Nicht vollständig: Die Zeile {item} ist noch nicht fertig.",
+  "salesContributionUnread": "Nicht vollständig: Eine Einheit von {item} lässt sich nicht umrechnen.",
   "salesGoOnEditing": "Weiter bearbeiten",
   "salesLinesStillToDeliver": "{left} von {ordered} Positionen noch zu liefern",
   "salesNextStepByOthers": "Nächster Schritt: „{step}“. Das kann, wer Rechnungen ausstellen darf.",
@@ -26397,6 +26481,14 @@
   "searchActionInvite": "Mitglied einladen",
   "searchActionNewPurchase": "Neuer Einkauf",
   "searchFieldName": "Suchen ({shortcut})",
+  "searchFunctionOff": "aus",
+  "@searchFunctionOff": {
+    "description": "a found function: it is switched off"
+  },
+  "searchFunctionOn": "an",
+  "@searchFunctionOn": {
+    "description": "a found function: it is switched on"
+  },
   "searchHint": "Eine Seite, eine Aktion, ein Mitglied, eine Rechnung…",
   "searchKindAction": "Aktion",
   "searchKindBookingToday": "Buchung heute",
@@ -26406,7 +26498,124 @@
   "searchNothing": "Nichts gefunden für „{query}“.",
   "searchRecent": "Zuletzt geöffnet",
   "searchRecordUnreadable": "Dieser Eintrag lässt sich nicht öffnen: Es gibt ihn nicht, oder Sie dürfen ihn nicht lesen.",
+  "searchRecordWhere": "{kind} · {who}",
+  "@searchRecordWhere": {
+    "description": "a found record: what it is, then the customer or the supplier it is for (Quote · Atelier Lumi)",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingSaved": "Gespeichert: {what}",
+  "@searchSettingSaved": {
+    "description": "a value changed from the search was saved: its name and new value",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingWhere": "{value} · {group}",
+  "@searchSettingWhere": {
+    "description": "a found setting: its value, then its group",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
   "searchTextClear": "Text löschen",
+  "searchWordsActionInvite": "neue person, kollege, team",
+  "searchWordsActionNewCustomer": "klient, auftraggeber, käufer",
+  "searchWordsActionNewInvoice": "abrechnen, berechnen",
+  "searchWordsActionNewItem": "produkt, ware, gegenstand",
+  "searchWordsActionNewOrder": "verkauf, bestellung",
+  "searchWordsActionNewProject": "vorhaben, mandat, einsatz",
+  "searchWordsActionNewPurchase": "ausgabe, beleg, eingangsrechnung",
+  "searchWordsActionNewPurchaseOrder": "einkaufen, nachbestellen, ware",
+  "searchWordsActionNewQuote": "offerte, kostenvoranschlag, preisvorschlag",
+  "searchWordsActionNewSupplier": "kreditor, verkäufer, händler",
+  "searchWordsFunctionAccountingBook": "steuerberater, hauptbuch",
+  "searchWordsFunctionAccountingExportProfiles": "buchhalter, fec",
+  "searchWordsFunctionBadgeSignIn": "karte, schlüssel, zugang, einloggen",
+  "searchWordsFunctionBankImport": "bankabgleich, zahlungseingang, umsätze",
+  "searchWordsFunctionBillingCustomers": "adressbuch, kundenkartei, debitoren",
+  "searchWordsFunctionCalendarFileExport": "ical, outlook, google kalender",
+  "searchWordsFunctionCounterReceipts": "registrierkasse, laden, verkaufen, kassenbon",
+  "searchWordsFunctionCounterTillSessions": "kassensturz, feierabend",
+  "searchWordsFunctionCustomRoles": "rechte, wer darf",
+  "searchWordsFunctionCustomerQuotes": "kostenvoranschlag, offerte, preisangebot",
+  "searchWordsFunctionDocuments": "dateien, verträge, ordner",
+  "searchWordsFunctionDunning": "überfällig, unbezahlt, zahlungsverzug",
+  "searchWordsFunctionEmployees": "mitarbeiter, personal, gehalt, arbeitsvertrag",
+  "searchWordsFunctionInvoiceCreditNotes": "rückerstattung, geld zurück, rechnung stornieren",
+  "searchWordsFunctionMemberDataExport": "daten löschen, konto löschen",
+  "searchWordsFunctionMultiSite": "filiale, zweigstelle, zweites geschäft",
+  "searchWordsFunctionNfcBadges": "schlüssel, zugang, chip, ausweis",
+  "searchWordsFunctionOnlinePayments": "kreditkarte, stripe, mollie",
+  "searchWordsFunctionParking": "auto, stellplatz, garage",
+  "searchWordsFunctionPaymentReminders": "überfällig, unbezahlt, mahnung",
+  "searchWordsFunctionProjectSchedule": "gantt, balkenplan, termine, abgabe",
+  "searchWordsFunctionPromotions": "sonderangebot, rabatt, schlussverkauf",
+  "searchWordsFunctionPublicHolidays": "geschlossen, ruhetag, weihnachten",
+  "searchWordsFunctionPurchaseOrders": "einkaufen, einkauf, nachbestellen",
+  "searchWordsFunctionRoleManagement": "rechte, berechtigungen, wer darf",
+  "searchWordsFunctionSalesOrders": "auftragsbestätigung, bestellung, vorbestellung",
+  "searchWordsFunctionSessionAppointments": "behandlung, beratung, sprechstunde",
+  "searchWordsFunctionSessionPasses": "zehnerkarte, mehrfachkarte, guthaben",
+  "searchWordsFunctionSessionRoomHire": "raum mieten, kursraum, studio mieten",
+  "searchWordsFunctionSessions": "stundenplan, unterricht, yoga, training",
+  "searchWordsFunctionSpaceRental": "raum mieten, saal",
+  "searchWordsFunctionStockManagement": "inventar, inventur, produkte",
+  "searchWordsFunctionStockReorder": "nachbestellen, ausverkauft",
+  "searchWordsFunctionSubscriptionInvoices": "monatlich, wiederkehrend, jeden monat",
+  "searchWordsFunctionSupplyExpenses": "beleg, quittung, auslagen, erstatten",
+  "searchWordsFunctionWorkingHours": "öffnungszeiten, geschlossen, geöffnet",
+  "searchWordsFunctionWorkspaceBranding": "logo, aussehen, design",
+  "searchWordsSettingBookingCheckInLeewayMinutes": "früher kommen, zu früh, ankommen",
+  "searchWordsSettingCalendarHours": "öffnungszeiten, tagesbeginn, uhrzeit",
+  "searchWordsSettingCalendarWeekdays": "wochenende, samstag, sonntag",
+  "searchWordsSettingClientRecordsAccessWindowMonths": "notizen, gesundheit, patient, kartei",
+  "searchWordsSettingCounterBlindCount": "kassensturz, kasse schließen, kasse machen, tagesende",
+  "searchWordsSettingCounterCustomerlessSales": "laufkundschaft, anonym, barverkauf",
+  "searchWordsSettingCounterFiscalYearStartMonth": "wirtschaftsjahr, buchungsjahr, rechnungsjahr",
+  "searchWordsSettingCounterMaxDiscountPercent": "nachlass, preisnachlass, registrierkasse",
+  "searchWordsSettingCounterPaidOutLimitMinor": "portokasse, bargeld entnehmen, geld aus der kasse, barauszahlung",
+  "searchWordsSettingDunningFirstAfterDays": "überfällig, unbezahlt, zahlungsverzug, mahnen",
+  "searchWordsSettingLocaleDefaultCurrency": "euro, franken, pfund, dollar",
+  "searchWordsSettingMenuMemberFirstActivity": "startseite, hauptseite, erste seite",
+  "searchWordsSettingMenuStaffFirstActivity": "startseite, hauptseite, erste seite",
+  "searchWordsSettingPurchaseItemCostMethod": "durchschnittspreis, einkaufspreis, gewinn",
+  "searchWordsSettingPurchasePaymentCheckerFromUnits": "vier augen, zahlung freigeben, lieferanten bezahlen, überweisung",
+  "searchWordsSettingPurchaseSingleApprovalBelowUnits": "freigabe, unterschreiben, vier augen, abzeichnen",
+  "searchWordsSettingQuotesDefaultValidityDays": "kostenvoranschlag, offerte, gültig bis",
+  "searchWordsSettingQuotesMaxValidityDays": "kostenvoranschlag, offerte, gültig bis",
+  "searchWordsSettingSalesDefaultDeliveryMode": "abholen, abholung, versand",
+  "searchWordsSettingSalesDeliveryCharges": "versandkosten, lieferkosten, porto",
+  "searchWordsSettingSalesMaxOrderDiscountPercent": "nachlass, preisnachlass, prozente",
+  "searchWordsSettingSalesPartialDelivery": "teillieferung, nachlieferung, rückstand",
+  "searchWordsSettingSecurityBadgeLockoutFailures": "gesperrt, blockiert",
+  "searchWordsSettingSecurityBadgePinMinLength": "passwort, kennwort, code, geheimzahl",
+  "searchWordsSettingSecurityInvitationExpiryDays": "einladen, link, neues mitglied",
+  "searchWordsSettingSessionsAppointmentDepositPercent": "vorauszahlung, vorkasse, im voraus",
+  "searchWordsSettingSessionsBookingOpensDays": "anmelden, anmeldung, im voraus, einschreiben",
+  "searchWordsSettingSessionsCancelDeadlineHours": "absagen, abmelden, stornofrist",
+  "searchWordsSettingSessionsFeePeriod": "trainer, lohn, gehalt, vergütung",
+  "searchWordsSettingSessionsLateCancelCost": "strafe, gebühr, kurzfristig absagen",
+  "searchWordsSettingSessionsNoShowCost": "nicht erschienen, gefehlt, strafe, gebühr",
+  "searchWordsSettingSessionsReminderLeadMinutes": "benachrichtigung, hinweis",
+  "searchWordsSettingSessionsSelfCheckInMinutes": "anwesenheit, ankommen, einchecken",
+  "searchWordsSettingSessionsWaitingList": "ausgebucht, warteschlange, nachrücken",
+  "searchWordsSettingStockAllowNegative": "ausverkauft, nicht auf lager, minus",
+  "searchWordsSettingStockPriceRounding": "aufrunden, abrunden, cent, glatter preis",
+  "searchWordsSettingStockWeighedGoods": "waage, abwiegen, lose ware",
   "seatDayAhead": "Später",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -28809,6 +29018,23 @@
   "settingServiceGone": "Die gewählte Leistung wird nicht mehr angeboten. Wählen Sie eine andere.",
   "settingServiceNone": "Keine Leistung gewählt",
   "settingServicePick": "Leistung wählen",
+  "settingSwitchOnAndChange": "Einschalten und ändern",
+  "@settingSwitchOnAndChange": {
+    "description": "button: switches the function on and goes on to the value"
+  },
+  "settingSwitchedOff": "Das Ändern einzelner Werte ist ausgeschaltet",
+  "@settingSwitchedOff": {
+    "description": "one setting opened while the function that changes single values is off"
+  },
+  "settingSwitchedOffWho": "Einschalten kann es der Inhaber des Unternehmens oder eine Person mit dem Recht „{right}“.",
+  "@settingSwitchedOffWho": {
+    "description": "who can switch the changing of single values on; right = the name of the right",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingUnitAttempts": "Versuche",
   "@settingUnitAttempts": {
     "description": "#2485 settings: Unit."
@@ -28883,6 +29109,22 @@
   "settingUnitYears": "Jahre",
   "@settingUnitYears": {
     "description": "#2571 retention settings"
+  },
+  "settingUseStandard": "Standardwert einsetzen",
+  "@settingUseStandard": {
+    "description": "button in the sheet of one setting: puts the standard value into the field"
+  },
+  "settingValueWithUnit": "{value} {unit}",
+  "@settingValueWithUnit": {
+    "description": "a setting's value with its unit",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "settingVersionLine": "{value} {unit} · ab {from}",
   "@settingVersionLine": {

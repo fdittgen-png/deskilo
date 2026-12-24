@@ -13,8 +13,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/navigation_style.dart';
+import '../../core/theme/app_spacing.dart';
 import '../../core/ui/adaptive/window_class.dart';
 import '../../core/ui/kit/form_scroll.dart';
+import '../../core/ui/kit/kit_metrics.dart';
 import '../route_classes.dart';
 import 'desk_navigation.dart';
 import 'desk_page_entry.dart';
@@ -87,8 +89,9 @@ class DeskScaffold extends ConsumerWidget {
     final collapsed = ref.watch(deskRailCollapsedProvider).value ?? false;
     final rail = !large || collapsed;
     // The window's title is the app's (window_title.dart, #3605).
-    return Scaffold(
-      body: _FocusLeavesEmptyPages(
+    return _NoticesBesideForms(
+      navigation: rail ? railWidth : sidebarWidth,
+      child: _FocusLeavesEmptyPages(
         child: FocusTraversalGroup(
         policy: OrderedTraversalPolicy(),
         child: Row(
@@ -158,6 +161,41 @@ class DeskScaffold extends ConsumerWidget {
         ),
       ),
       ),
+    );
+  }
+}
+
+/// The desk's Scaffold, which shows the notices of every page. The frame stands around all that opens over a page, so its
+/// notices are drawn over an open form too: here they stand beside the navigation, at the foot of the page, and end where
+/// a form beside the page begins, so that its buttons stay free.
+class _NoticesBesideForms extends StatelessWidget {
+  const _NoticesBesideForms({required this.navigation, required this.child});
+
+  /// How wide the navigation is.
+  final double navigation;
+
+  final Widget child;
+
+  /// Room for a sentence in two or three lines: a narrow window keeps it, and the notice then reaches a little into the
+  /// form, where no button stands.
+  static const double _leastWidth = 320;
+
+  /// The insets of a notice in a window as wide as [window].
+  EdgeInsets _insets(double window) {
+    final start = navigation + AppSpacing.md;
+    final free = window - start - AppSpacing.md - KitMetrics.taskPanelWidth;
+    final width = free.clamp(_leastWidth, KitMetrics.taskDialogMaxWidth);
+    return EdgeInsets.fromLTRB(start, AppSpacing.xs, window - start - width, AppSpacing.md);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final notices = theme.snackBarTheme.copyWith(insetPadding: _insets(MediaQuery.sizeOf(context).width));
+    return Theme(
+      data: theme.copyWith(snackBarTheme: notices),
+      // The pages keep the theme as it was: a page that shows its own notices has the whole of its width for them.
+      child: Scaffold(body: Theme(data: theme, child: child)),
     );
   }
 }

@@ -140,7 +140,8 @@ void main() {
     // sessionFreelanceFees: asked for.
     // memberAbsences: asked for.
     // employees: asked for.
-    expect(onCount, featureManifest.length - 112);
+    // projectSchedule: asked for.
+    expect(onCount, featureManifest.length - 113);
   });
 
   testWidgets(

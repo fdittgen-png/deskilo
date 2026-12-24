@@ -1090,6 +1090,29 @@ You make a project for a customer, record the work done on it, and see what it s
 
 **See also:** [Issue an invoice](help:user.invoicing.new-invoice)
 
+<!-- anchor: user.invoicing.project-schedule -->
+### Plan a project
+
+**Audience:** Owner · Billing administrator
+
+You want to know when a project can end, and which task decides it. The schedule draws the tasks, what waits for what, and the milestones.
+
+**Steps**
+
+1. Open a project and tap **Schedule**.
+2. Tap **New task**. Say **What is to be done** and how many **Working days** it takes; 0 makes it a milestone. Under **Starts after**, choose the tasks it waits for.
+3. Read above the chart when the project ends. A task marked **Decides the end date** moves the end with every day it takes longer; the others show their **Days to spare**.
+4. Drag a task to another day, pull its end, or drag it onto another task to start after that one. Everything that waits for it follows while you hold it. **Undo** takes the change back.
+
+**Good to know**
+
+- Work is planned on the days your business is open. **Not before** keeps a task from starting too early.
+- A milestone can carry the day you **Promised for**; when it moves later, the chart keeps showing that day. The **End** of the project is its **Deadline** in the chart.
+- When a task is done, enter **Really began on** and **Really ended on**: what waits for it is planned from these days.
+- The schedule is there once **Project schedule** is on, under [Features](app:/features). **Save as calendar file** hands its days to Outlook, Apple Calendar or Google Calendar.
+
+**See also:** [Run a customer project](help:user.invoicing.projects) · [Day, week, month and list in the Calendar](help:user.reserve.calendar-views)
+
 <!-- anchor: user.invoicing.open -->
 ### Follow one invoice
 
@@ -1620,6 +1643,8 @@ You look at how the workspace performs.
 - You only see analyses you are allowed to read.
 - Collected is payments matched to invoices. It is not a profit: no costs are in the figure.
 - The current period is partial; its figures still change.
+- Under a figure stands at most one line: the one that changes its meaning, for example that the period is not over or that something is left out.
+- **How this is counted**, at the end of the page, opens everything else: what the figures share first, once, then each figure's own notes under its name. The PDF prints the notes with each figure.
 
 **See also:** [The Invoicing screen](help:user.invoicing.hub)
 

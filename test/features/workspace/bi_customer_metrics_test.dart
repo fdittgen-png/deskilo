@@ -406,7 +406,7 @@ void main() {
       }
       final hidden = customerQualityFromJson(_row(names: false));
       expect(
-        view.notes(
+        view.counted(
           customerMeasure(hidden, 'customers.concentration'),
           l10n,
           'en',

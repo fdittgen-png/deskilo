@@ -11,6 +11,7 @@ import { assertLocal, endOf, failureReport, faultsOf, fixedWords, messageIn, sta
 import { Person } from './person.mjs';
 import { measureForm, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
 import { lineOf, redOf, resultIn, tableOf } from './summary.mjs';
+import { ALLOWED, sumOf, taskLines, turnsVerdict } from './turns.mjs';
 import { arrive, costOf, enterBusiness, visitOverview } from './ways.mjs';
 
 const run = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run.mjs');
@@ -541,6 +542,94 @@ await test('a visit to the Overview is counted whole, and too many calls or none
   assert.equal(await visit(99), 'well');
   assert.equal(await visit(100), 'expected from 1 to 99 calls, seen 100 calls');
   assert.equal(await visit(0), 'expected from 1 to 99 calls, seen 0 calls');
+});
+
+/**
+ * A person at a page of the app with a driver that tells of every turn; [says] lists the controls and fields of that page,
+ * and [at] is where the person is, which a test changes as a press would.
+ */
+function trader(says, at = { page: '/#/orders', sheet: null }) {
+  const page = {
+    evaluate: async (f) => (/location/.test(String(f)) ? { ...at } : says),
+    waitForTimeout: async () => {}, mouse: { click: async () => at.press?.(), move: async () => {}, wheel: async () => {} },
+    keyboard: { press: async () => {} }, viewportSize: () => ({ width: 1440, height: 900 }),
+    locator: () => ({ count: async () => 1, fill: async () => {}, inputValue: async () => '' }),
+  };
+  const person = new Person({ who: 'owner', email: '', password: '',
+    app: { ...appDriver(() => page, { did: (turn) => person.did(turn) }), idle: async () => {} } });
+  return { person, at };
+}
+
+await test('a task counts what is typed, chosen and pressed, and the pages and sheets that open; what is only read costs nothing', async () => {
+  const { person, at } = trader([node('Quantity', 100, { role: 'field' }), node('Item', 200), node('Mugs', 300), node('Save', 400), node('Total 12.00', 500, { role: '' })]);
+  at.press = () => { at.sheet = 'menu'; }; // a press outside of a task is not counted, nor what it opened
+  await person.step('looks around', (app) => app.tap('Save'));
+  at.press = undefined;
+  await person.task('I bought mugs.', async () => {
+    await person.step('orders', async (app) => {
+      await app.choose('Item', 'Mugs');
+      await app.fill('Quantity', '8');
+      await app.press('Tab');
+      at.press = () => { at.page = '/#/orders/7'; at.sheet = 'delivery'; };
+      await app.tap('Save');
+    });
+    at.press = () => { at.sheet = null; };
+    await person.step('closes the sheet and reads', async (app) => { await app.tap('Save'); await app.amount('Total'); await app.see('Mugs'); });
+  });
+  assert.deepEqual(person.tasks, [{
+    who: 'owner', task: 'I bought mugs.', whole: true, steps: [
+      { step: 'orders', typed: 1, chosen: 1, pressed: 1, pages: 1, sheets: 1 },
+      { step: 'closes the sheet and reads', typed: 0, chosen: 0, pressed: 1, pages: 0, sheets: 0 },
+    ],
+  }]);
+});
+
+await test('a task in which a step failed is told and not judged, and a task does not start inside another', async () => {
+  const { person } = trader([node('Save', 100)]);
+  person.goOn = async () => {}; // the journey goes on
+  await person.task('It is paid.', () => person.step('pays', () => { throw new Error('no'); }));
+  assert.equal(person.tasks[0].whole, false);
+  assert.deepEqual(turnsVerdict(person.tasks, {}, { ended: false }).faults, []);
+  assert.deepEqual(taskLines(turnsVerdict(person.tasks, {}, { ended: false })), ['task "It is paid.": a step of it failed, so it is not judged']);
+  await assert.rejects(person.task('One.', () => person.task('Two.', () => {})), /"Two\." starts before "One\." is over/);
+});
+
+await test('a task with one press too many is refused and named with the step; one that costs less asks for the lower number', () => {
+  const walked = (steps) => [{ who: 'owner', task: 'The goods arrived.', whole: true, steps: steps.map((s) => ({ ...sumOf([]), ...s })) }];
+  const may = { 'The goods arrived.': { aim: { pressed: 1 }, steps: { 'opens the delivery': { pressed: 1, sheets: 1 }, 'records it': { pressed: 1 } } } };
+  const same = walked([{ step: 'opens the delivery', pressed: 1, sheets: 1 }, { step: 'reads', }, { step: 'records it', pressed: 1 }]);
+  const says = (steps) => turnsVerdict(steps, may).faults.map((f) => f.says);
+  assert.deepEqual(says(same), []);
+  const dearer = walked([{ step: 'opens the delivery', pressed: 1, sheets: 1 }, { step: 'says where', chosen: 1 }, { step: 'records it', pressed: 2 }]);
+  assert.deepEqual(says(dearer), ['"The goods arrived." costs more than allowed: 1 choice instead of 0, 3 presses instead of 2; '
+    + '"says where" was added: 1 choice; "records it" asks for more: 2 presses']);
+  assert.equal(turnsVerdict(dearer, may).faults[0].entry, '"The goods arrived.":{"aim":{"pressed":1},"steps":'
+    + '{"opens the delivery":{"pressed":1,"sheets":1},"says where":{"chosen":1},"records it":{"pressed":2}}}');
+  assert.deepEqual(says(walked([{ step: 'records it', pressed: 1 }])), ['"The goods arrived." costs less than allowed: '
+    + '1 press instead of 2, 0 sheets instead of 1; write the lower number']);
+  assert.deepEqual(turnsVerdict(same, {}).faults.map((f) => f.says), ['"The goods arrived." is not in task_costs.json yet']);
+  assert.deepEqual(says([]), ['"The goods arrived." is in task_costs.json, and no step walks it: take it out']);
+  assert.deepEqual(turnsVerdict([], may, { ended: false }).faults, []);
+  assert.deepEqual(taskLines(turnsVerdict(same, may)), ['task "The goods arrived.": 2 presses, 1 sheet; aim: 1 press']);
+});
+
+await test('the cost of a task turns a journey red, and the table of the night shows it with its aim until it is reached', () => {
+  const sizes = { faults: [], open: [], over: [] };
+  const goods = (pressed) => [{ who: 'owner', task: 'The goods arrived.', whole: true, steps: [{ step: 'records it', ...sumOf([]), pressed }] }];
+  const may = { 'The goods arrived.': { aim: { pressed: 1 }, steps: { 'records it': { pressed: 2 } } } };
+  const night = (pressed) => ({ ...endOf({}, [], sizes, 0, turnsVerdict(goods(pressed), may)), seconds: 60 });
+  assert.deepEqual([night(2).red, night(3).red, night(3).stepsRed, night(3).note], [false, true, false, '1 of the cost of a task']);
+  const line = lineOf('trade', night(3), night(3));
+  assert.deepEqual([line.state, line.step, line.expected, line.seen], ['red', 'cost of its tasks', 'every task costs what is allowed', '1 of cost, below']);
+  const table = tableOf([line], [night(3)]);
+  assert.match(table, /\| The goods arrived\. \| 0 \| 0 \| 3 \| 0 \| 0 \| 1 press \|/);
+  assert.match(table, /### Tasks that cost more or less than allowed\n\n- "The goods arrived\." costs more than allowed: 3 presses instead of 2/);
+  assert.match(tableOf([], [night(1)]), /\| 1 \| 0 \| 0 \| reached \|/);
+  assert.doesNotMatch(tableOf([], [{ ...night(2), turns: undefined }]), /What a task costs/);
+});
+
+await test('every task that may cost something belongs to a journey that is still there', async () => {
+  for (const name of Object.keys(ALLOWED)) assert.equal((await import('./journeys/' + name + '.mjs')).default.name, name);
 });
 
 console.log('browser walk: ' + passed + ' cases passed');

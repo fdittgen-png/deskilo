@@ -1,0 +1,338 @@
+{
+  "searchWordsSettingPurchaseSingleApprovalBelowUnits": "sign, signature, four eyes",
+  "@searchWordsSettingPurchaseSingleApprovalBelowUnits": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Amount below which one person may decide their own bills and reimbursements (currency units)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingPurchasePaymentCheckerFromUnits": "four eyes, pay a supplier",
+  "@searchWordsSettingPurchasePaymentCheckerFromUnits": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Payments a second person records from (currency units)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingDunningFirstAfterDays": "unpaid, overdue, late payment, chase",
+  "@searchWordsSettingDunningFirstAfterDays": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Days to pay before the first reminder\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingQuotesDefaultValidityDays": "offer, valid until",
+  "@searchWordsSettingQuotesDefaultValidityDays": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Default validity of a quote\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingQuotesMaxValidityDays": "valid until",
+  "@searchWordsSettingQuotesMaxValidityDays": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Longest validity of a quote\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSalesMaxOrderDiscountPercent": "rebate, price reduction",
+  "@searchWordsSettingSalesMaxOrderDiscountPercent": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Largest discount on an order (%)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCounterMaxDiscountPercent": "rebate, cash register",
+  "@searchWordsSettingCounterMaxDiscountPercent": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Largest discount at the till\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCounterPaidOutLimitMinor": "petty cash, money out of the drawer",
+  "@searchWordsSettingCounterPaidOutLimitMinor": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Largest paid-out without approval\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCounterBlindCount": "cash up, close the till, end of day",
+  "@searchWordsSettingCounterBlindCount": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Count the drawer blind\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCounterCustomerlessSales": "walk-in, anonymous",
+  "@searchWordsSettingCounterCustomerlessSales": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Sales without a named customer\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCounterFiscalYearStartMonth": "financial year, accounting year",
+  "@searchWordsSettingCounterFiscalYearStartMonth": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Month the fiscal year starts in\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSalesDeliveryCharges": "shipping, postage",
+  "@searchWordsSettingSalesDeliveryCharges": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Charge for delivery\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSalesDefaultDeliveryMode": "pick up, collect, shipping",
+  "@searchWordsSettingSalesDefaultDeliveryMode": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"How goods of new quotes and orders change hands\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSalesPartialDelivery": "back order, rest later",
+  "@searchWordsSettingSalesPartialDelivery": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Deliver orders in parts\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingStockAllowNegative": "sold out, oversell, minus",
+  "@searchWordsSettingStockAllowNegative": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Stock may go below zero\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingStockWeighedGoods": "scales",
+  "@searchWordsSettingStockWeighedGoods": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Goods are sold by weight\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingStockPriceRounding": "cents, round up",
+  "@searchWordsSettingStockPriceRounding": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Price rounding\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingPurchaseItemCostMethod": "profit",
+  "@searchWordsSettingPurchaseItemCostMethod": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"How an item's unit cost is read in the margins\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingBookingCheckInLeewayMinutes": "arrive early",
+  "@searchWordsSettingBookingCheckInLeewayMinutes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Check-in opens before the start\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCalendarHours": "opening hours, day starts",
+  "@searchWordsSettingCalendarHours": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Hours shown\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCalendarWeekdays": "weekend, saturday, sunday",
+  "@searchWordsSettingCalendarWeekdays": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Days of a week\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsCancelDeadlineHours": "call off, cancellation",
+  "@searchWordsSettingSessionsCancelDeadlineHours": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: cancel in time until (hours before)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsLateCancelCost": "penalty, fee, absent",
+  "@searchWordsSettingSessionsLateCancelCost": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: what a late cancellation costs\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsNoShowCost": "penalty, fee, absent",
+  "@searchWordsSettingSessionsNoShowCost": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: what a booking nobody came to costs\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsBookingOpensDays": "sign up, register, in advance",
+  "@searchWordsSettingSessionsBookingOpensDays": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: booking opens (days before)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsWaitingList": "queue, sold out",
+  "@searchWordsSettingSessionsWaitingList": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: a full class keeps a waiting list\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsReminderLeadMinutes": "alert, notification",
+  "@searchWordsSettingSessionsReminderLeadMinutes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: remind a person who booked\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsAppointmentDepositPercent": "down payment, prepayment",
+  "@searchWordsSettingSessionsAppointmentDepositPercent": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Appointments: deposit (% of the price)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsFeePeriod": "coach, pay, salary",
+  "@searchWordsSettingSessionsFeePeriod": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Teachers’ fees: one statement for\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSessionsSelfCheckInMinutes": "arrive, presence",
+  "@searchWordsSettingSessionsSelfCheckInMinutes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: self check-in (minutes before)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSecurityInvitationExpiryDays": "invite, link, new member",
+  "@searchWordsSettingSecurityInvitationExpiryDays": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Invitation validity\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSecurityBadgePinMinLength": "password, code",
+  "@searchWordsSettingSecurityBadgePinMinLength": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Shortest badge PIN\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSecurityBadgeLockoutFailures": "blocked",
+  "@searchWordsSettingSecurityBadgeLockoutFailures": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Badge PIN attempts before a lock\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingLocaleDefaultCurrency": "euro, pound, dollar",
+  "@searchWordsSettingLocaleDefaultCurrency": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Default currency\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingClientRecordsAccessWindowMonths": "notes, health",
+  "@searchWordsSettingClientRecordsAccessWindowMonths": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Client records: months after the last appointment\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingMenuMemberFirstActivity": "home page, start page",
+  "@searchWordsSettingMenuMemberFirstActivity": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Menu: what members see first\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingMenuStaffFirstActivity": "home page, start page",
+  "@searchWordsSettingMenuStaffFirstActivity": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Menu: what the staff see first\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionDunning": "unpaid, overdue, chase",
+  "@searchWordsFunctionDunning": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Payment reminders\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionPaymentReminders": "unpaid, overdue, chase",
+  "@searchWordsFunctionPaymentReminders": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Automatic payment reminders\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionWorkingHours": "opening hours, closed",
+  "@searchWordsFunctionWorkingHours": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Working hours\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionPublicHolidays": "bank holiday, closed days",
+  "@searchWordsFunctionPublicHolidays": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Public holidays\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionOnlinePayments": "card, stripe, mollie",
+  "@searchWordsFunctionOnlinePayments": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Online payments\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionInvoiceCreditNotes": "refund, cancel an invoice",
+  "@searchWordsFunctionInvoiceCreditNotes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Credit notes for invoices\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionPurchaseOrders": "buy, reorder",
+  "@searchWordsFunctionPurchaseOrders": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Order from suppliers\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionCustomerQuotes": "estimate",
+  "@searchWordsFunctionCustomerQuotes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customer quotes\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSalesOrders": "order confirmation",
+  "@searchWordsFunctionSalesOrders": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Sales orders\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSupplyExpenses": "receipt, pay back",
+  "@searchWordsFunctionSupplyExpenses": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Supplies from expenses\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionStockManagement": "inventory, warehouse, products",
+  "@searchWordsFunctionStockManagement": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Stock: items, places, deliveries, moves\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionStockReorder": "low stock, run out",
+  "@searchWordsFunctionStockReorder": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Reorder points\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionCounterReceipts": "cash register, shop, sell",
+  "@searchWordsFunctionCounterReceipts": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Counter receipts\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionCounterTillSessions": "cash up, end of day",
+  "@searchWordsFunctionCounterTillSessions": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Till sessions and day close\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionBillingCustomers": "client, address book",
+  "@searchWordsFunctionBillingCustomers": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Billing customers\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionBankImport": "reconciliation, incoming payments",
+  "@searchWordsFunctionBankImport": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bank statements\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionAccountingBook": "bookkeeping, ledger, accountant",
+  "@searchWordsFunctionAccountingBook": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Accounting book\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionAccountingExportProfiles": "fec",
+  "@searchWordsFunctionAccountingExportProfiles": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Accounting export profiles\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSessionPasses": "punch card, credits, ten classes",
+  "@searchWordsFunctionSessionPasses": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Session passes\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSessions": "lesson, timetable, yoga",
+  "@searchWordsFunctionSessions": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Classes and appointments\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSessionAppointments": "consultation, treatment",
+  "@searchWordsFunctionSessionAppointments": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Appointments\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSpaceRental": "rent a room",
+  "@searchWordsFunctionSpaceRental": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Renting out spaces\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSessionRoomHire": "rent a room",
+  "@searchWordsFunctionSessionRoomHire": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Room hire\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionNfcBadges": "key, access",
+  "@searchWordsFunctionNfcBadges": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"RFID / NFC badges\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionBadgeSignIn": "card, key, access",
+  "@searchWordsFunctionBadgeSignIn": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Sign in with a badge\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionMemberDataExport": "delete my data",
+  "@searchWordsFunctionMemberDataExport": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Export & erasure\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionEmployees": "staff, salary, wages, payroll, work contract",
+  "@searchWordsFunctionEmployees": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Employees\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionSubscriptionInvoices": "recurring, every month",
+  "@searchWordsFunctionSubscriptionInvoices": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Subscription invoices\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionPromotions": "sale, special offer",
+  "@searchWordsFunctionPromotions": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Promotional prices\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionProjectSchedule": "gantt, timeline, deadline, to-do list",
+  "@searchWordsFunctionProjectSchedule": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Project schedule\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionParking": "car",
+  "@searchWordsFunctionParking": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Parking\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionMultiSite": "branch, second shop",
+  "@searchWordsFunctionMultiSite": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Sites\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionDocuments": "files, contracts, folder",
+  "@searchWordsFunctionDocuments": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Document library\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionRoleManagement": "rights, who may, permissions",
+  "@searchWordsFunctionRoleManagement": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Role management\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionCustomRoles": "rights, who may",
+  "@searchWordsFunctionCustomRoles": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Roles this space defines\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionCalendarFileExport": "ical, outlook",
+  "@searchWordsFunctionCalendarFileExport": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Calendar file of a booking\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionWorkspaceBranding": "logo, look",
+  "@searchWordsFunctionWorkspaceBranding": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Workspace colours\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewInvoice": "bill, charge",
+  "@searchWordsActionNewInvoice": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New invoice\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewQuote": "offer, estimate, proposal",
+  "@searchWordsActionNewQuote": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New quote\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewOrder": "sell, job, commission",
+  "@searchWordsActionNewOrder": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New sales order\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewPurchase": "bill, expense, receipt",
+  "@searchWordsActionNewPurchase": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New purchase\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewPurchaseOrder": "buy, restock, supplies",
+  "@searchWordsActionNewPurchaseOrder": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New purchase order\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewCustomer": "client, contact, buyer",
+  "@searchWordsActionNewCustomer": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New customer\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewSupplier": "vendor, seller, creditor",
+  "@searchWordsActionNewSupplier": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New supplier\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewItem": "product, article, goods",
+  "@searchWordsActionNewItem": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New item\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewProject": "job, assignment, engagement",
+  "@searchWordsActionNewProject": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New project\"; words a person would type, not a translation"
+  },
+  "searchWordsActionInvite": "add person, colleague, team",
+  "@searchWordsActionInvite": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"Invite a member\"; words a person would type, not a translation"
+  }
+}

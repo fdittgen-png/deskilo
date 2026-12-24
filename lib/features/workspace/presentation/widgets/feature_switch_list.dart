@@ -7,7 +7,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../domain/feature_lifecycle.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_schema_providers.dart';
@@ -45,7 +44,6 @@ class FeatureSwitchList extends ConsumerWidget {
         enabled: raw,
         feature: feature,
         value: value,
-        assessments: featureAssessments,
       ),
     );
   }

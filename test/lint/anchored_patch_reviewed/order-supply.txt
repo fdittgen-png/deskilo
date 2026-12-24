@@ -1,0 +1,4 @@
+# restates create_replenishment_draft_v1 (1272) from its snapshot (supabase/schema/functions, pg_get_functiondef of the
+# replayed schema); the change is the article a line may name (mapping_id) instead of the preferred one. pgTAP 498 runs it
+# without the key, 991 with it.
+create_replenishment_draft_v1@1359

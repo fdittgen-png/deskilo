@@ -24,6 +24,7 @@ import 'kpi_classes.dart';
 import 'kpi_contract.dart';
 
 export 'kpi_classes.dart';
+export 'kpi_first_figures.dart';
 
 /// The module id of the active memberships.
 const activeMembershipsKpiId = 'people.active_memberships_current';
@@ -97,6 +98,9 @@ const overviewKpis = <KpiDefinition>[
   ...classKpis,
 ];
 
+/// One currency's part of an amount: several currencies stand beside each other and are never added.
+typedef OverviewAmount = ({String currency, int minor});
+
 /// One current-state figure as the server returned it: a count, or an
 /// amount in minor units with its count; null when unknown.
 class OverviewFigure {
@@ -114,6 +118,7 @@ class OverviewFigure {
     this.days,
     this.maxSessions,
     this.maxDays,
+    this.amounts = const [],
   });
 
   final int? value;
@@ -137,6 +142,13 @@ class OverviewFigure {
   /// Passes ending only: with at most how many classes, or how many days left, a pass counts.
   final int? maxSessions;
   final int? maxDays;
+
+  /// An amount of today: one per currency; empty for a count.
+  final List<OverviewAmount> amounts;
+
+  /// Whether the answer is one amount in each of several currencies, so that [value] is null and still nothing is
+  /// missing.
+  bool get severalCurrencies => amounts.length > 1;
   final Set<KpiQuality> quality;
   final List<String> reasons;
   final DateTime computedAt;
@@ -165,6 +177,7 @@ OverviewFigure overviewFigureFromJson(Map<String, Object?> json) {
     days: r.intOrNull('days'),
     maxSessions: r.intOrNull('max_sessions'),
     maxDays: r.intOrNull('max_days'),
+    amounts: [for (final a in r.listOrAbsent('amounts')) ?_amountOf(a)],
     quality: {
       for (final q in r.strings('quality'))
         kpiQualityOf(q) ?? KpiQuality.unavailable,
@@ -173,6 +186,13 @@ OverviewFigure overviewFigureFromJson(Map<String, Object?> json) {
     reasons: [...r.strings('reasons'), if (inexact) 'amount_not_exact', if (peopleOnly) 'older_server'],
     computedAt: r.dateTime('computed_at'),
   );
+}
+
+/// One currency of an answer; null for an amount that cannot travel exactly.
+OverviewAmount? _amountOf(Object? raw) {
+  final a = JsonReader.of(raw, context: 'kpi_overview amount');
+  final minor = exactMinor(a.raw('amount_minor'));
+  return minor == null ? null : (currency: a.stringOr('currency'), minor: minor);
 }
 
 /// Reads the overview's figures (#2583). Every call is authorized there.

@@ -3,6 +3,10 @@
 // #5061 -- a setting's value as a person reads it: a choice by its name, never its code ("add_one"); an amount the
 // registry keeps in minor units of the business currency as money ("€500.00", never "50,000 currency units"). The
 // stored value and how it is typed do not change.
+import 'package:flutter/widgets.dart';
+
+import '../../../core/i18n/format_controller.dart';
+import '../../../core/l10n/context_l10n.dart';
 import '../../../core/settings/settings.dart';
 import '../../../l10n/app_localizations.dart';
 import 'calendar_setting_words.dart';
@@ -43,6 +47,26 @@ String settingChoiceLabel(AppLocalizations l10n, String key, String value) => sw
         calendarChoiceLabel(l10n, key, value) ??
         value,
 };
+
+/// #4652 -- a rule's [value] in words, without its unit: yes or no, a number as the reader writes it, anything else as
+/// it is stored.
+String plainSettingValue(BuildContext context, Object? value) => switch (value) {
+  true => context.l10n.compareYes,
+  false => context.l10n.compareNo,
+  final num n => appFormatOf(context).number(n),
+  _ => '$value',
+};
+
+/// The [value] of [d] alone, as it stands in a list of values: an amount as money, a choice by its name, anything else
+/// with its unit. Empty when nothing is set.
+String settingValueText(BuildContext context, SettingDefinition d, Object? value) {
+  final l10n = context.l10n;
+  if (isMinorMoneySetting(d) && value is num) return appFormatOf(context).money(value.toInt());
+  final shown = d.type == SettingType.choice ? settingChoiceLabel(l10n, d.key, '$value') : plainSettingValue(context, value);
+  final unit = settingUnitLabel(l10n, d.unit);
+  // the unit of a text names what is typed (an address), and says nothing beside it
+  return unit.isEmpty || shown.isEmpty || d.type == SettingType.text ? shown : l10n.settingValueWithUnit(shown, unit);
+}
 
 /// "Now: …" of [d]: an amount as money, a choice by its name, anything else as [shown] with its unit.
 String settingNowText(AppLocalizations l10n, SettingDefinition d, Object? value, String shown, MinorMoney money) {

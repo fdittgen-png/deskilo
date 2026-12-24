@@ -16,6 +16,7 @@ import '../../features/money/providers/line_price_provider.dart';
 import '../../features/money/providers/premises_lease_providers.dart';
 import '../../features/money/providers/rental_charge_providers.dart';
 import '../../features/money/providers/room_rental_providers.dart';
+import '../../features/money/providers/sales_contribution_providers.dart';
 import '../../features/money/providers/service_fulfilment_providers.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
@@ -49,7 +50,7 @@ import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
 import 'routing/demo_routing_features.dart' show goodsOnDeliveryProvider;
-import 'routing/demo_space_stock_ports.dart' show demoStockSeeded;
+import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks;
 import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
@@ -152,10 +153,14 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
         ..goodsLeaveWithInvoice = demoGoodsLeaveWithInvoice(on: ref.watch(goodsOnDeliveryProvider))
         // the seed's deliveries are part of what an order says was delivered
         ..deliveriesSeeded = demoDeliveriesSeeded(ref)
+        // what its goods lack, from the business's own stock
+        ..supplyOf = demoSupplyOf(ref, fixture)
         ..linePrices = ref.watch(linePriceReaderProvider)
         // the largest discount on an order, as the space's settings say
         ..discountMost = (() => orderDiscountMost(ref.read(activeSettingsProvider))),
     ),
+    // what its documents are estimated to earn, from its own stock and articles
+    salesContributionReaderProvider.overrideWith((ref) => demoContributionOf(ref, fixture)),
     // #4178 — each space reads its own engagements.
     serviceFulfilmentRepositoryProvider.overrideWith(
       (ref) => demoServiceFulfilments(fixture, demoOpenSpace(ref)),
@@ -293,4 +298,26 @@ List<Override> _kpiOverrides(
       );
     }),
   ];
+}
+
+/// What customers owe the business [workspaceId], by currency, as its page of open invoices says it.
+Future<List<({String currency, int minor})>> demoOpenReceivables(Ref ref, String workspaceId) async => [
+  for (final r in (await ref.read(businessReceivablesRepositoryProvider).summary(workspaceId)).rows)
+    (currency: r.currency, minor: r.receivableCents),
+];
+
+/// What the business [workspaceId] owes its suppliers and its own people, by creditor, as its page of purchases says it.
+Future<List<({String currency, int minor})>> demoOpenPayables(Ref ref, String workspaceId) async {
+  final payables = ref.read(businessPayablesRepositoryProvider);
+  return [
+    for (final s in await payables.supplierBalances(workspaceId)) (currency: s.currency, minor: s.remainingCents),
+    for (final p in (await payables.memberReimbursements(workspaceId)).rows)
+      (currency: p.currency, minor: p.remainingCents),
+  ];
+}
+
+/// How many quotes of [workspaceId] are sent, still valid and not answered, as its page of quotes marks them.
+Future<int> demoOpenQuotes(Ref ref, String workspaceId) async {
+  final all = await ref.read(customerQuoteRepositoryProvider).quotes(workspaceId);
+  return all.where((q) => q.status == .sent && !q.expired).length;
 }

@@ -6154,6 +6154,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biGroupNone => 'Keine Gruppierung';
 
   @override
+  String get biHowCounted => 'So wird gezählt';
+
+  @override
   String get biIncompatible =>
       'Der Server definiert diese Kennzahl inzwischen anders, als diese App-Version sie kennt: Aktualisieren Sie die App, um sie zu sehen.';
 
@@ -20225,6 +20228,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featurePrivacyRecordsTitle => 'Datenschutzverzeichnisse';
+
+  @override
+  String get featureProjectScheduleDesc =>
+      'Planen Sie die Aufgaben eines Projekts und was worauf wartet. Das Diagramm zeigt die Meilensteine, das Ende und den Weg, der es bestimmt.';
+
+  @override
+  String get featureProjectScheduleTitle => 'Projektzeitplan';
 
   @override
   String get featurePromotionsDesc =>
@@ -35861,6 +35871,242 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderStatusOpen => 'Offen';
 
   @override
+  String orderSupplyAgainstEarlier(int count, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return '$price, $_temp0 früher';
+  }
+
+  @override
+  String orderSupplyAgainstLater(int count, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return '$price, $_temp0 später';
+  }
+
+  @override
+  String orderSupplyAgainstSameDay(String price) {
+    return '$price, am selben Tag';
+  }
+
+  @override
+  String get orderSupplyArrivalUnknown => 'Ankunft unbekannt';
+
+  @override
+  String orderSupplyArrives(String day) {
+    return 'Kommt am $day';
+  }
+
+  @override
+  String orderSupplyArrivesEarly(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return 'Kommt am $day, $_temp0 vor dem gewünschten Tag';
+  }
+
+  @override
+  String orderSupplyArrivesLate(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return 'Kommt am $day, $_temp0 zu spät';
+  }
+
+  @override
+  String orderSupplyArrivesOnTime(String day) {
+    return 'Kommt am $day, am gewünschten Tag';
+  }
+
+  @override
+  String orderSupplyBuys(String quantity, String total) {
+    return '$quantity für $total';
+  }
+
+  @override
+  String orderSupplyBuysUnpriced(String quantity) {
+    return '$quantity, kein Preis hinterlegt';
+  }
+
+  @override
+  String orderSupplyDraftsCreated(int count, String numbers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Bestellentwürfe $numbers erstellt. Es wurde nichts bestellt oder gesendet.',
+      one:
+          'Bestellentwurf $numbers erstellt. Es wurde nichts bestellt oder gesendet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderSupplyInDrafts(int count, String quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$quantity stehen schon in einem Bestellentwurf.',
+      one: '$quantity steht schon in einem Bestellentwurf.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderSupplyLess(String amount) {
+    return '$amount weniger';
+  }
+
+  @override
+  String orderSupplyMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Bestellentwürfe erstellen',
+      one: 'Bestellentwurf erstellen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderSupplyMore(String amount) {
+    return '$amount mehr';
+  }
+
+  @override
+  String orderSupplyNeeded(String needed, String left) {
+    return '$needed von $left fehlen noch';
+  }
+
+  @override
+  String orderSupplyNeededStock(String needed, String left, String stock) {
+    return '$needed von $left fehlen noch: $stock im Lager';
+  }
+
+  @override
+  String orderSupplyNeededStockWay(
+    int count,
+    String needed,
+    String left,
+    String stock,
+    String way,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way unterwegs',
+      one: '$way unterwegs',
+    );
+    return '$needed von $left fehlen noch: $stock im Lager, $_temp0';
+  }
+
+  @override
+  String orderSupplyNeededStockWayDay(
+    int count,
+    String needed,
+    String left,
+    String stock,
+    String way,
+    String day,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way unterwegs',
+      one: '$way unterwegs',
+    );
+    return '$needed von $left fehlen noch: $stock im Lager, $_temp0, die ersten am $day';
+  }
+
+  @override
+  String orderSupplyNeededWay(
+    int count,
+    String needed,
+    String left,
+    String way,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way unterwegs',
+      one: '$way unterwegs',
+    );
+    return '$needed von $left fehlen noch: $_temp0';
+  }
+
+  @override
+  String orderSupplyNeededWayDay(
+    int count,
+    String needed,
+    String left,
+    String way,
+    String day,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way unterwegs',
+      one: '$way unterwegs',
+    );
+    return '$needed von $left fehlen noch: $_temp0, die ersten am $day';
+  }
+
+  @override
+  String get orderSupplyNoItem =>
+      'Für diese Zeile ist noch kein Artikel gewählt, deshalb lässt sich nicht ausrechnen, was fehlt.';
+
+  @override
+  String get orderSupplyNoSupplier =>
+      'Für diesen Artikel ist kein Lieferant hinterlegt.';
+
+  @override
+  String orderSupplyNotMade(String supplier, String why) {
+    return 'Für $supplier wurde kein Bestellentwurf erstellt: $why';
+  }
+
+  @override
+  String get orderSupplyNotRead =>
+      'Was noch fehlt, konnte nicht gelesen werden.';
+
+  @override
+  String orderSupplyNoticeWith(String created, String unpriced) {
+    return '$created $unpriced.';
+  }
+
+  @override
+  String get orderSupplyOpenDraft => 'Entwurf öffnen';
+
+  @override
+  String get orderSupplyOpenItem => 'Artikel öffnen';
+
+  @override
+  String get orderSupplyOpenOrders => 'Bestellungen öffnen';
+
+  @override
+  String get orderSupplySamePrice => 'Gleicher Preis';
+
+  @override
+  String get orderSupplyTitle => 'Fehlt noch';
+
+  @override
+  String get orderSupplyUnread =>
+      'Der Bestand dieses Artikels wird in einer anderen Einheit gezählt, deshalb lässt sich nicht ausrechnen, was fehlt.';
+
+  @override
   String get orderTypeAll => 'Alle Arten';
 
   @override
@@ -35918,6 +36164,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ordersNew => 'Neuer Auftrag';
+
+  @override
+  String get ordersNewSales => 'Neuer Kundenauftrag';
 
   @override
   String get ordersRemainingEmpty => 'Es ist nichts mehr zu liefern.';
@@ -36153,6 +36402,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get overviewAllIndicators => 'Alle Kennzahlen';
 
   @override
+  String overviewAppointmentsAhead(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Termine, nächste $days Tage',
+      one: 'Termine heute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overviewAppointmentsDefinition =>
+      'Die Termine, die heute und an den Tagen danach stattfinden. Ein abgesagter zählt nicht.';
+
+  @override
+  String get overviewAppointmentsTitle => 'Kommende Termine';
+
+  @override
   String overviewAttentionAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -36205,6 +36472,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get overviewCopyTo => 'Als Bericht speichern';
 
   @override
+  String get overviewCounterToday => 'Verkäufe heute';
+
+  @override
+  String get overviewCounterTodayDefinition =>
+      'Die heute an der Kasse abgeschlossenen Verkäufe. Eine Korrektur ist kein Verkauf.';
+
+  @override
   String get overviewCurrentState =>
       'Heutiger Wert: für einen vergangenen Zeitraum wird kein Verlauf gespeichert.';
 
@@ -36251,6 +36525,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die aktiven Personen mit einem Plan über 0 oder einer laufenden Mitgliedschaft des Studios, jede einmal gezählt. Wer pausiert oder ausgetreten ist, zählt nicht, ebenso wenig eine Mitgliedschaft, die noch nicht begonnen hat oder vorbei ist. Die Zahl der Personen daneben umfasst alle, die aktiv sind.';
 
   @override
+  String get overviewMoreFigures => 'Weitere Zahlen';
+
+  @override
   String overviewMoveEarlier(String title) {
     return '$title nach vorn';
   }
@@ -36272,6 +36549,24 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get overviewNoPinned =>
       'Keine Kachel angeheftet: Heften Sie die Kennzahlen an, die Sie hier zuerst sehen möchten.';
+
+  @override
+  String get overviewOpenPayablesDefinition =>
+      'Was das Unternehmen für seine Einkäufe noch schuldet, an Lieferanten und an die eigenen Leute.';
+
+  @override
+  String get overviewOpenQuotes => 'Offene Angebote';
+
+  @override
+  String get overviewOpenQuotesDefinition =>
+      'Die gesendeten Angebote, die noch gelten und noch nicht beantwortet sind.';
+
+  @override
+  String get overviewOpenReceivables => 'Noch zu bezahlen';
+
+  @override
+  String get overviewOpenReceivablesDefinition =>
+      'Was Kundinnen und Kunden heute auf alle offenen Rechnungen schulden, fällig oder nicht. Was Sie zurückzahlen, gehört nicht dazu.';
 
   @override
   String overviewOverdueBasis(int count, String unknown, String held) {
@@ -36387,6 +36682,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get overviewReadFailed => 'Konnte nicht gelesen werden';
+
+  @override
+  String get overviewStockBelowMinimum => 'Waren zum Nachbestellen';
+
+  @override
+  String get overviewStockBelowMinimumDefinition =>
+      'Die Waren, die den Bestand erreicht oder unterschritten haben, ab dem Sie nachbestellen.';
 
   @override
   String get overviewThisMonth => 'Dieser Monat';
@@ -39973,6 +40275,58 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get profilesTitle => 'Profile';
+
+  @override
+  String get projectScheduleChangeTask => 'Aufgabe ändern';
+
+  @override
+  String get projectScheduleDaysProblem =>
+      'Geben Sie eine ganze Zahl von 0 bis 2000 ein.';
+
+  @override
+  String get projectScheduleDoneProblem =>
+      'Geben Sie beide Tage an, das Ende nicht vor dem Beginn.';
+
+  @override
+  String get projectScheduleFieldAfter => 'Beginnt nach';
+
+  @override
+  String get projectScheduleFieldDays => 'Arbeitstage';
+
+  @override
+  String get projectScheduleFieldDaysHelp =>
+      '0 macht daraus einen Meilenstein.';
+
+  @override
+  String get projectScheduleFieldDoneFrom => 'Wirklich begonnen am';
+
+  @override
+  String get projectScheduleFieldDoneTo => 'Wirklich beendet am';
+
+  @override
+  String get projectScheduleFieldNotBefore => 'Nicht vor';
+
+  @override
+  String get projectScheduleFieldPhase => 'Phase';
+
+  @override
+  String get projectScheduleFieldPromised => 'Zugesagt für';
+
+  @override
+  String get projectScheduleFieldTitle => 'Was zu tun ist';
+
+  @override
+  String get projectScheduleNewTask => 'Neue Aufgabe';
+
+  @override
+  String get projectScheduleNone =>
+      'Noch keine Aufgabe. Mit den ersten sehen Sie, wann das Projekt enden kann.';
+
+  @override
+  String get projectScheduleRemove => 'Aufgabe entfernen';
+
+  @override
+  String get projectScheduleTitle => 'Zeitplan';
 
   @override
   String projectsAddKind(String kind) {
@@ -47659,6 +48013,104 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String salesContributionDelivered(
+    String quantity,
+    String each,
+    String total,
+  ) {
+    return 'Geliefert: $quantity zu je $each = $total';
+  }
+
+  @override
+  String salesContributionGaps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Nicht vollständig: In $count Zeilen fehlen Kosten oder ein Preis.',
+      one: 'Nicht vollständig: In $count Zeile fehlen Kosten oder ein Preis.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String salesContributionLineCurrencyFor(String quantity) {
+    return '$quantity: Kosten in einer anderen Währung';
+  }
+
+  @override
+  String get salesContributionLineNoCost => 'Keine Kosten erfasst';
+
+  @override
+  String salesContributionLineNoCostFor(String quantity) {
+    return '$quantity: keine Kosten erfasst';
+  }
+
+  @override
+  String get salesContributionLineOpen => 'Noch nicht fertig';
+
+  @override
+  String get salesContributionLineUnit =>
+      'Eine Einheit lässt sich nicht umrechnen';
+
+  @override
+  String salesContributionMissing(String item, String quantity) {
+    return 'Nicht vollständig: Für $quantity von $item sind keine Kosten erfasst.';
+  }
+
+  @override
+  String salesContributionMissingItem(String item) {
+    return 'Nicht vollständig: Für $item sind keine Kosten erfasst.';
+  }
+
+  @override
+  String salesContributionNet(String amount) {
+    return 'Nettoverkauf $amount';
+  }
+
+  @override
+  String get salesContributionNote =>
+      'Ohne Fracht, Arbeit und Steuer. Nur wer Kosten sehen darf, liest das.';
+
+  @override
+  String salesContributionOther(String quantity, String each, String total) {
+    return '$quantity zu je $each = $total';
+  }
+
+  @override
+  String salesContributionOtherCurrency(String item, String quantity) {
+    return 'Nicht vollständig: Die Kosten für $quantity von $item sind in einer anderen Währung.';
+  }
+
+  @override
+  String salesContributionStock(String quantity, String each, String total) {
+    return 'Auf Lager: $quantity zu je $each = $total';
+  }
+
+  @override
+  String salesContributionSum(String amount, String percent) {
+    return '$amount, $percent vom Nettoverkauf';
+  }
+
+  @override
+  String salesContributionSupplier(String quantity, String each, String total) {
+    return 'Einzukaufen: $quantity zu je $each = $total';
+  }
+
+  @override
+  String get salesContributionTitle => 'Geschätzter Deckungsbeitrag';
+
+  @override
+  String salesContributionUnfinished(String item) {
+    return 'Nicht vollständig: Die Zeile $item ist noch nicht fertig.';
+  }
+
+  @override
+  String salesContributionUnread(String item) {
+    return 'Nicht vollständig: Eine Einheit von $item lässt sich nicht umrechnen.';
+  }
+
+  @override
   String get salesGoOnEditing => 'Weiter bearbeiten';
 
   @override
@@ -48019,6 +48471,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get searchFunctionOff => 'aus';
+
+  @override
+  String get searchFunctionOn => 'an';
+
+  @override
   String get searchHint =>
       'Eine Seite, eine Aktion, ein Mitglied, eine Rechnung…';
 
@@ -48050,7 +48508,340 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Eintrag lässt sich nicht öffnen: Es gibt ihn nicht, oder Sie dürfen ihn nicht lesen.';
 
   @override
+  String searchRecordWhere(String kind, String who) {
+    return '$kind · $who';
+  }
+
+  @override
+  String searchSettingSaved(String what) {
+    return 'Gespeichert: $what';
+  }
+
+  @override
+  String searchSettingWhere(String value, String group) {
+    return '$value · $group';
+  }
+
+  @override
   String get searchTextClear => 'Text löschen';
+
+  @override
+  String get searchWordsActionInvite => 'neue person, kollege, team';
+
+  @override
+  String get searchWordsActionNewCustomer => 'klient, auftraggeber, käufer';
+
+  @override
+  String get searchWordsActionNewInvoice => 'abrechnen, berechnen';
+
+  @override
+  String get searchWordsActionNewItem => 'produkt, ware, gegenstand';
+
+  @override
+  String get searchWordsActionNewOrder => 'verkauf, bestellung';
+
+  @override
+  String get searchWordsActionNewProject => 'vorhaben, mandat, einsatz';
+
+  @override
+  String get searchWordsActionNewPurchase => 'ausgabe, beleg, eingangsrechnung';
+
+  @override
+  String get searchWordsActionNewPurchaseOrder =>
+      'einkaufen, nachbestellen, ware';
+
+  @override
+  String get searchWordsActionNewQuote =>
+      'offerte, kostenvoranschlag, preisvorschlag';
+
+  @override
+  String get searchWordsActionNewSupplier => 'kreditor, verkäufer, händler';
+
+  @override
+  String get searchWordsFunctionAccountingBook => 'steuerberater, hauptbuch';
+
+  @override
+  String get searchWordsFunctionAccountingExportProfiles => 'buchhalter, fec';
+
+  @override
+  String get searchWordsFunctionBadgeSignIn =>
+      'karte, schlüssel, zugang, einloggen';
+
+  @override
+  String get searchWordsFunctionBankImport =>
+      'bankabgleich, zahlungseingang, umsätze';
+
+  @override
+  String get searchWordsFunctionBillingCustomers =>
+      'adressbuch, kundenkartei, debitoren';
+
+  @override
+  String get searchWordsFunctionCalendarFileExport =>
+      'ical, outlook, google kalender';
+
+  @override
+  String get searchWordsFunctionCounterReceipts =>
+      'registrierkasse, laden, verkaufen, kassenbon';
+
+  @override
+  String get searchWordsFunctionCounterTillSessions =>
+      'kassensturz, feierabend';
+
+  @override
+  String get searchWordsFunctionCustomRoles => 'rechte, wer darf';
+
+  @override
+  String get searchWordsFunctionCustomerQuotes =>
+      'kostenvoranschlag, offerte, preisangebot';
+
+  @override
+  String get searchWordsFunctionDocuments => 'dateien, verträge, ordner';
+
+  @override
+  String get searchWordsFunctionDunning =>
+      'überfällig, unbezahlt, zahlungsverzug';
+
+  @override
+  String get searchWordsFunctionEmployees =>
+      'mitarbeiter, personal, gehalt, arbeitsvertrag';
+
+  @override
+  String get searchWordsFunctionInvoiceCreditNotes =>
+      'rückerstattung, geld zurück, rechnung stornieren';
+
+  @override
+  String get searchWordsFunctionMemberDataExport =>
+      'daten löschen, konto löschen';
+
+  @override
+  String get searchWordsFunctionMultiSite =>
+      'filiale, zweigstelle, zweites geschäft';
+
+  @override
+  String get searchWordsFunctionNfcBadges => 'schlüssel, zugang, chip, ausweis';
+
+  @override
+  String get searchWordsFunctionOnlinePayments => 'kreditkarte, stripe, mollie';
+
+  @override
+  String get searchWordsFunctionParking => 'auto, stellplatz, garage';
+
+  @override
+  String get searchWordsFunctionPaymentReminders =>
+      'überfällig, unbezahlt, mahnung';
+
+  @override
+  String get searchWordsFunctionProjectSchedule =>
+      'gantt, balkenplan, termine, abgabe';
+
+  @override
+  String get searchWordsFunctionPromotions =>
+      'sonderangebot, rabatt, schlussverkauf';
+
+  @override
+  String get searchWordsFunctionPublicHolidays =>
+      'geschlossen, ruhetag, weihnachten';
+
+  @override
+  String get searchWordsFunctionPurchaseOrders =>
+      'einkaufen, einkauf, nachbestellen';
+
+  @override
+  String get searchWordsFunctionRoleManagement =>
+      'rechte, berechtigungen, wer darf';
+
+  @override
+  String get searchWordsFunctionSalesOrders =>
+      'auftragsbestätigung, bestellung, vorbestellung';
+
+  @override
+  String get searchWordsFunctionSessionAppointments =>
+      'behandlung, beratung, sprechstunde';
+
+  @override
+  String get searchWordsFunctionSessionPasses =>
+      'zehnerkarte, mehrfachkarte, guthaben';
+
+  @override
+  String get searchWordsFunctionSessionRoomHire =>
+      'raum mieten, kursraum, studio mieten';
+
+  @override
+  String get searchWordsFunctionSessions =>
+      'stundenplan, unterricht, yoga, training';
+
+  @override
+  String get searchWordsFunctionSpaceRental => 'raum mieten, saal';
+
+  @override
+  String get searchWordsFunctionStockManagement =>
+      'inventar, inventur, produkte';
+
+  @override
+  String get searchWordsFunctionStockReorder => 'nachbestellen, ausverkauft';
+
+  @override
+  String get searchWordsFunctionSubscriptionInvoices =>
+      'monatlich, wiederkehrend, jeden monat';
+
+  @override
+  String get searchWordsFunctionSupplyExpenses =>
+      'beleg, quittung, auslagen, erstatten';
+
+  @override
+  String get searchWordsFunctionWorkingHours =>
+      'öffnungszeiten, geschlossen, geöffnet';
+
+  @override
+  String get searchWordsFunctionWorkspaceBranding => 'logo, aussehen, design';
+
+  @override
+  String get searchWordsSettingBookingCheckInLeewayMinutes =>
+      'früher kommen, zu früh, ankommen';
+
+  @override
+  String get searchWordsSettingCalendarHours =>
+      'öffnungszeiten, tagesbeginn, uhrzeit';
+
+  @override
+  String get searchWordsSettingCalendarWeekdays =>
+      'wochenende, samstag, sonntag';
+
+  @override
+  String get searchWordsSettingClientRecordsAccessWindowMonths =>
+      'notizen, gesundheit, patient, kartei';
+
+  @override
+  String get searchWordsSettingCounterBlindCount =>
+      'kassensturz, kasse schließen, kasse machen, tagesende';
+
+  @override
+  String get searchWordsSettingCounterCustomerlessSales =>
+      'laufkundschaft, anonym, barverkauf';
+
+  @override
+  String get searchWordsSettingCounterFiscalYearStartMonth =>
+      'wirtschaftsjahr, buchungsjahr, rechnungsjahr';
+
+  @override
+  String get searchWordsSettingCounterMaxDiscountPercent =>
+      'nachlass, preisnachlass, registrierkasse';
+
+  @override
+  String get searchWordsSettingCounterPaidOutLimitMinor =>
+      'portokasse, bargeld entnehmen, geld aus der kasse, barauszahlung';
+
+  @override
+  String get searchWordsSettingDunningFirstAfterDays =>
+      'überfällig, unbezahlt, zahlungsverzug, mahnen';
+
+  @override
+  String get searchWordsSettingLocaleDefaultCurrency =>
+      'euro, franken, pfund, dollar';
+
+  @override
+  String get searchWordsSettingMenuMemberFirstActivity =>
+      'startseite, hauptseite, erste seite';
+
+  @override
+  String get searchWordsSettingMenuStaffFirstActivity =>
+      'startseite, hauptseite, erste seite';
+
+  @override
+  String get searchWordsSettingPurchaseItemCostMethod =>
+      'durchschnittspreis, einkaufspreis, gewinn';
+
+  @override
+  String get searchWordsSettingPurchasePaymentCheckerFromUnits =>
+      'vier augen, zahlung freigeben, lieferanten bezahlen, überweisung';
+
+  @override
+  String get searchWordsSettingPurchaseSingleApprovalBelowUnits =>
+      'freigabe, unterschreiben, vier augen, abzeichnen';
+
+  @override
+  String get searchWordsSettingQuotesDefaultValidityDays =>
+      'kostenvoranschlag, offerte, gültig bis';
+
+  @override
+  String get searchWordsSettingQuotesMaxValidityDays =>
+      'kostenvoranschlag, offerte, gültig bis';
+
+  @override
+  String get searchWordsSettingSalesDefaultDeliveryMode =>
+      'abholen, abholung, versand';
+
+  @override
+  String get searchWordsSettingSalesDeliveryCharges =>
+      'versandkosten, lieferkosten, porto';
+
+  @override
+  String get searchWordsSettingSalesMaxOrderDiscountPercent =>
+      'nachlass, preisnachlass, prozente';
+
+  @override
+  String get searchWordsSettingSalesPartialDelivery =>
+      'teillieferung, nachlieferung, rückstand';
+
+  @override
+  String get searchWordsSettingSecurityBadgeLockoutFailures =>
+      'gesperrt, blockiert';
+
+  @override
+  String get searchWordsSettingSecurityBadgePinMinLength =>
+      'passwort, kennwort, code, geheimzahl';
+
+  @override
+  String get searchWordsSettingSecurityInvitationExpiryDays =>
+      'einladen, link, neues mitglied';
+
+  @override
+  String get searchWordsSettingSessionsAppointmentDepositPercent =>
+      'vorauszahlung, vorkasse, im voraus';
+
+  @override
+  String get searchWordsSettingSessionsBookingOpensDays =>
+      'anmelden, anmeldung, im voraus, einschreiben';
+
+  @override
+  String get searchWordsSettingSessionsCancelDeadlineHours =>
+      'absagen, abmelden, stornofrist';
+
+  @override
+  String get searchWordsSettingSessionsFeePeriod =>
+      'trainer, lohn, gehalt, vergütung';
+
+  @override
+  String get searchWordsSettingSessionsLateCancelCost =>
+      'strafe, gebühr, kurzfristig absagen';
+
+  @override
+  String get searchWordsSettingSessionsNoShowCost =>
+      'nicht erschienen, gefehlt, strafe, gebühr';
+
+  @override
+  String get searchWordsSettingSessionsReminderLeadMinutes =>
+      'benachrichtigung, hinweis';
+
+  @override
+  String get searchWordsSettingSessionsSelfCheckInMinutes =>
+      'anwesenheit, ankommen, einchecken';
+
+  @override
+  String get searchWordsSettingSessionsWaitingList =>
+      'ausgebucht, warteschlange, nachrücken';
+
+  @override
+  String get searchWordsSettingStockAllowNegative =>
+      'ausverkauft, nicht auf lager, minus';
+
+  @override
+  String get searchWordsSettingStockPriceRounding =>
+      'aufrunden, abrunden, cent, glatter preis';
+
+  @override
+  String get searchWordsSettingStockWeighedGoods =>
+      'waage, abwiegen, lose ware';
 
   @override
   String get seatDayAhead => 'Später';
@@ -52991,6 +53782,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingServicePick => 'Leistung wählen';
 
   @override
+  String get settingSwitchOnAndChange => 'Einschalten und ändern';
+
+  @override
+  String get settingSwitchedOff =>
+      'Das Ändern einzelner Werte ist ausgeschaltet';
+
+  @override
+  String settingSwitchedOffWho(String right) {
+    return 'Einschalten kann es der Inhaber des Unternehmens oder eine Person mit dem Recht „$right“.';
+  }
+
+  @override
   String get settingUnitAttempts => 'Versuche';
 
   @override
@@ -53070,6 +53873,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingUnitYears => 'Jahre';
+
+  @override
+  String get settingUseStandard => 'Standardwert einsetzen';
+
+  @override
+  String settingValueWithUnit(String value, String unit) {
+    return '$value $unit';
+  }
 
   @override
   String settingVersionLine(String value, String unit, String from) {

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3626 (desk M7) — the cases of the calendar's guards at a desk, shared by
-// its three test files. Each case starts the whole Demo; one file holding all
-// of them grew past the memory a single test process is allowed, so the files
-// take a few cases each.
+// its test files. Each case starts the whole Demo; one file holding all of
+// them grew past the memory a single test process is allowed, so the files
+// take two pages each.
 import 'dart:io';
 
 import 'package:deskilo/core/ui/adaptive/window_class.dart';
@@ -21,9 +21,9 @@ import 'experience_guards.dart';
 const calendarGuardPages = [
   ('week', PageKind.dashboard, '?board=places&view=week'),
   ('day', PageKind.dashboard, '?board=places&view=day'),
-  ('mine', PageKind.dashboard, '?board=mine&view=week'),
   ('month', PageKind.dashboard, '?board=places&view=month'),
   ('bookings', PageKind.records, '?board=places&view=week&mode=list'),
+  ('mine', PageKind.dashboard, '?board=mine&view=week'),
   ('classes', PageKind.dashboard, '?board=sessions&view=week'),
 ];
 

@@ -9111,6 +9111,12 @@ abstract class AppLocalizations {
   /// **'No grouping'**
   String get biGroupNone;
 
+  /// The button at the end of the analysis page that opens, once for all figures, how they are counted
+  ///
+  /// In en, this message translates to:
+  /// **'How this is counted'**
+  String get biHowCounted;
+
   /// #2578 a batched figure answered for another version, unit, date basis or coverage of its metric
   ///
   /// In en, this message translates to:
@@ -31200,6 +31206,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy records'**
   String get featurePrivacyRecordsTitle;
+
+  /// calendar: description of the feature that plans a project's tasks and shows its critical path
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.'**
+  String get featureProjectScheduleDesc;
+
+  /// calendar: name of the feature that plans a project's tasks and shows its critical path
+  ///
+  /// In en, this message translates to:
+  /// **'Project schedule'**
+  String get featureProjectScheduleTitle;
 
   /// #4681 promotional prices: featurePromotionsDesc
   ///
@@ -55202,6 +55220,222 @@ abstract class AppLocalizations {
   /// **'Open'**
   String get orderStatusOpen;
 
+  /// An offer against the first one, earlier
+  ///
+  /// In en, this message translates to:
+  /// **'{price}, {count, plural, one{{count} day} other{{count} days}} earlier'**
+  String orderSupplyAgainstEarlier(int count, String price);
+
+  /// An offer against the first one, later
+  ///
+  /// In en, this message translates to:
+  /// **'{price}, {count, plural, one{{count} day} other{{count} days}} later'**
+  String orderSupplyAgainstLater(int count, String price);
+
+  /// An offer against the first one; price is one of the three texts above
+  ///
+  /// In en, this message translates to:
+  /// **'{price}, on the same day'**
+  String orderSupplyAgainstSameDay(String price);
+
+  /// An offer without a lead time
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival unknown'**
+  String get orderSupplyArrivalUnknown;
+
+  /// The day an offer arrives
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives {day}'**
+  String orderSupplyArrives(String day);
+
+  /// An offer that arrives before the wanted day
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives {day}, {count, plural, one{{count} day} other{{count} days}} before the wanted day'**
+  String orderSupplyArrivesEarly(int count, String day);
+
+  /// An offer that arrives after the wanted day
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives {day}, {count, plural, one{{count} day} other{{count} days}} late'**
+  String orderSupplyArrivesLate(int count, String day);
+
+  /// An offer that arrives on the wanted day
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives {day}, on the wanted day'**
+  String orderSupplyArrivesOnTime(String day);
+
+  /// What an offer brings and its total; every quantity and amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} for {total}'**
+  String orderSupplyBuys(String quantity, String total);
+
+  /// What an offer brings when its article has no price; every quantity and amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity}, no price recorded'**
+  String orderSupplyBuysUnpriced(String quantity);
+
+  /// Notice after drafts were made, with their numbers; numbers is one reference or several
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Draft order {numbers} created. Nothing was ordered or sent.} other{Draft orders {numbers} created. Nothing was ordered or sent.}}'**
+  String orderSupplyDraftsCreated(int count, String numbers);
+
+  /// How much of what is needed purchase drafts hold; every quantity and amount arrives formatted, count is 1 for exactly one, else 2
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{quantity} stands in a purchase draft already.} other{{quantity} stand in a purchase draft already.}}'**
+  String orderSupplyInDrafts(int count, String quantity);
+
+  /// What an offer costs less than the first one; every quantity and amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} less'**
+  String orderSupplyLess(String amount);
+
+  /// Button: one purchase draft per supplier of the chosen offers
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Create purchase draft} other{Create {count} purchase drafts}}'**
+  String orderSupplyMake(int count);
+
+  /// What an offer costs more than the first one; every quantity and amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} more'**
+  String orderSupplyMore(String amount);
+
+  /// What a line needs when nothing is there or on its way; every quantity and amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{needed} of {left} still needed'**
+  String orderSupplyNeeded(String needed, String left);
+
+  /// What a line needs, with what is in stock; every quantity and amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{needed} of {left} still needed: {stock} in stock'**
+  String orderSupplyNeededStock(String needed, String left, String stock);
+
+  /// What a line needs, with stock and what is on its way, no day known; every quantity and amount arrives formatted, count is 1 for exactly one, else 2
+  ///
+  /// In en, this message translates to:
+  /// **'{needed} of {left} still needed: {stock} in stock, {count, plural, one{{way} on its way} other{{way} on their way}}'**
+  String orderSupplyNeededStockWay(
+    int count,
+    String needed,
+    String left,
+    String stock,
+    String way,
+  );
+
+  /// What a line needs, with stock, what is on its way and the first day; every quantity and amount arrives formatted, count is 1 for exactly one, else 2
+  ///
+  /// In en, this message translates to:
+  /// **'{needed} of {left} still needed: {stock} in stock, {count, plural, one{{way} on its way} other{{way} on their way}}, first on {day}'**
+  String orderSupplyNeededStockWayDay(
+    int count,
+    String needed,
+    String left,
+    String stock,
+    String way,
+    String day,
+  );
+
+  /// What a line needs, with what is on its way, no day known; every quantity and amount arrives formatted, count is 1 for exactly one, else 2
+  ///
+  /// In en, this message translates to:
+  /// **'{needed} of {left} still needed: {count, plural, one{{way} on its way} other{{way} on their way}}'**
+  String orderSupplyNeededWay(
+    int count,
+    String needed,
+    String left,
+    String way,
+  );
+
+  /// What a line needs, with what is on its way and the first day; every quantity and amount arrives formatted, count is 1 for exactly one, else 2
+  ///
+  /// In en, this message translates to:
+  /// **'{needed} of {left} still needed: {count, plural, one{{way} on its way} other{{way} on their way}}, first on {day}'**
+  String orderSupplyNeededWayDay(
+    int count,
+    String needed,
+    String left,
+    String way,
+    String day,
+  );
+
+  /// A goods line of a draft that names no item yet
+  ///
+  /// In en, this message translates to:
+  /// **'No item is chosen for this line yet, so what is missing cannot be worked out.'**
+  String get orderSupplyNoItem;
+
+  /// An item nobody sells
+  ///
+  /// In en, this message translates to:
+  /// **'No supplier is recorded for this item.'**
+  String get orderSupplyNoSupplier;
+
+  /// Which supplier’s draft was refused, and why
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase draft was made for {supplier}: {why}'**
+  String orderSupplyNotMade(String supplier, String why);
+
+  /// The card could not be read; Try again stands beside it
+  ///
+  /// In en, this message translates to:
+  /// **'What is still needed could not be read.'**
+  String get orderSupplyNotRead;
+
+  /// The notice of the drafts, then how many lines need a price
+  ///
+  /// In en, this message translates to:
+  /// **'{created} {unpriced}.'**
+  String orderSupplyNoticeWith(String created, String unpriced);
+
+  /// Link to the one purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Open the draft'**
+  String get orderSupplyOpenDraft;
+
+  /// Link to the item, where a supplier is recorded
+  ///
+  /// In en, this message translates to:
+  /// **'Open the item'**
+  String get orderSupplyOpenItem;
+
+  /// Link to the list when several drafts hold the goods
+  ///
+  /// In en, this message translates to:
+  /// **'Open the purchase orders'**
+  String get orderSupplyOpenOrders;
+
+  /// An offer that costs what the first one costs
+  ///
+  /// In en, this message translates to:
+  /// **'Same price'**
+  String get orderSupplySamePrice;
+
+  /// Title of the card of an order that names what of its goods is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Still needed'**
+  String get orderSupplyTitle;
+
+  /// A line whose unit cannot be converted
+  ///
+  /// In en, this message translates to:
+  /// **'The stock of this item is counted in another unit, so what is missing cannot be worked out.'**
+  String get orderSupplyUnread;
+
   /// the choice of the order list's kind filter that shows every kind
   ///
   /// In en, this message translates to:
@@ -55303,6 +55537,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New order'**
   String get ordersNew;
+
+  /// the menu New and the search, where a purchase order stands beside it: starts a new order of a customer
+  ///
+  /// In en, this message translates to:
+  /// **'New sales order'**
+  String get ordersNewSales;
 
   /// the view of what is left to deliver, when there is nothing
   ///
@@ -55681,6 +55921,24 @@ abstract class AppLocalizations {
   /// **'All indicators'**
   String get overviewAllIndicators;
 
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Appointments today} other{Appointments, next {days} days}}'**
+  String overviewAppointmentsAhead(int days);
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'The appointments that take place today and on the days after it. A cancelled one is not counted.'**
+  String get overviewAppointmentsDefinition;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments ahead'**
+  String get overviewAppointmentsTitle;
+
   /// Overview, under the first lines of what needs the person: the button that opens the whole list, with its number of lines
   ///
   /// In en, this message translates to:
@@ -55728,6 +55986,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save as a report'**
   String get overviewCopyTo;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Sales today'**
+  String get overviewCounterToday;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'The sales finished at the till today. A correction is not a sale.'**
+  String get overviewCounterTodayDefinition;
 
   /// #2583 the overview's own figures
   ///
@@ -55813,6 +56083,12 @@ abstract class AppLocalizations {
   /// **'The active people with a plan above 0 or a running membership of the studio, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.'**
   String get overviewMembershipsDefinition;
 
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'More figures'**
+  String get overviewMoreFigures;
+
   /// #2583 C2 overview layout
   ///
   /// In en, this message translates to:
@@ -55848,6 +56124,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No tile is pinned: pin the figures you want to see here first.'**
   String get overviewNoPinned;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'What the business still owes on its purchases, to suppliers and to its own people.'**
+  String get overviewOpenPayablesDefinition;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Open quotes'**
+  String get overviewOpenQuotes;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'The quotes sent, still valid and not yet answered.'**
+  String get overviewOpenQuotesDefinition;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Still to be paid'**
+  String get overviewOpenReceivables;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'What customers owe today on every open invoice, due or not. What you pay back is not part of it.'**
+  String get overviewOpenReceivablesDefinition;
 
   /// #2583 the overview's own figures
   ///
@@ -55962,6 +56268,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not be read'**
   String get overviewReadFailed;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Goods to order again'**
+  String get overviewStockBelowMinimum;
+
+  /// A figure the Overview puts first for a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'The goods at or under the level at which you order them again.'**
+  String get overviewStockBelowMinimumDefinition;
 
   /// #2583 the workspace overview
   ///
@@ -61450,6 +61768,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profiles'**
   String get profilesTitle;
+
+  /// calendar: title of the form of a task of a project schedule
+  ///
+  /// In en, this message translates to:
+  /// **'Change task'**
+  String get projectScheduleChangeTask;
+
+  /// calendar: problem under the field of the working days of a task
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 0 to 2000.'**
+  String get projectScheduleDaysProblem;
+
+  /// calendar: problem under the days a finished task really took
+  ///
+  /// In en, this message translates to:
+  /// **'Give both days, the end not before the beginning.'**
+  String get projectScheduleDoneProblem;
+
+  /// calendar: field: the task that has to end before this one starts
+  ///
+  /// In en, this message translates to:
+  /// **'Starts after'**
+  String get projectScheduleFieldAfter;
+
+  /// calendar: field: how many working days a task takes
+  ///
+  /// In en, this message translates to:
+  /// **'Working days'**
+  String get projectScheduleFieldDays;
+
+  /// calendar: help under the field of the working days of a task
+  ///
+  /// In en, this message translates to:
+  /// **'0 makes it a milestone.'**
+  String get projectScheduleFieldDaysHelp;
+
+  /// calendar: field: the day a finished task really began
+  ///
+  /// In en, this message translates to:
+  /// **'Really began on'**
+  String get projectScheduleFieldDoneFrom;
+
+  /// calendar: field: the day a finished task really ended
+  ///
+  /// In en, this message translates to:
+  /// **'Really ended on'**
+  String get projectScheduleFieldDoneTo;
+
+  /// calendar: field: the first day a task may start on
+  ///
+  /// In en, this message translates to:
+  /// **'Not before'**
+  String get projectScheduleFieldNotBefore;
+
+  /// calendar: field: the heading a task of a project stands under
+  ///
+  /// In en, this message translates to:
+  /// **'Phase'**
+  String get projectScheduleFieldPhase;
+
+  /// calendar: field: the day a milestone was promised to the customer for
+  ///
+  /// In en, this message translates to:
+  /// **'Promised for'**
+  String get projectScheduleFieldPromised;
+
+  /// calendar: field: the name of a task of a project schedule
+  ///
+  /// In en, this message translates to:
+  /// **'What is to be done'**
+  String get projectScheduleFieldTitle;
+
+  /// calendar: button and title: adds a task to a project schedule
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get projectScheduleNewTask;
+
+  /// calendar: said on the page of a project schedule without a task
+  ///
+  /// In en, this message translates to:
+  /// **'No task yet. With the first ones you see when the project can end.'**
+  String get projectScheduleNone;
+
+  /// calendar: button in the form of a task: takes it out of the schedule. It can be undone
+  ///
+  /// In en, this message translates to:
+  /// **'Remove task'**
+  String get projectScheduleRemove;
+
+  /// calendar: title and button of the page with the tasks of a project on their days
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get projectScheduleTitle;
 
   /// Chip that adds an entry of a kind (time, sale, purchase, partner) to the open project.
   ///
@@ -73101,6 +73515,120 @@ abstract class AppLocalizations {
   /// **'{amount} incl. VAT'**
   String salesAtOnceWithVat(String amount);
 
+  /// Goods that already left, how many at what cost of one, and the product; everything arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered: {quantity} at {each} = {total}'**
+  String salesContributionDelivered(String quantity, String each, String total);
+
+  /// In place of the estimate: how many lines lack a cost or a price
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Not complete: {count} line lacks a cost or a price.} other{Not complete: {count} lines lack a cost or a price.}}'**
+  String salesContributionGaps(int count);
+
+  /// Under the name of a line: the part whose cost is in another currency; quantity arrives formatted, with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity}: cost in another currency'**
+  String salesContributionLineCurrencyFor(String quantity);
+
+  /// Under the name of a line without a recorded cost
+  ///
+  /// In en, this message translates to:
+  /// **'No cost recorded'**
+  String get salesContributionLineNoCost;
+
+  /// Under the name of a line: the part without a recorded cost; quantity arrives formatted, with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity}: no cost recorded'**
+  String salesContributionLineNoCostFor(String quantity);
+
+  /// Under the name of a line of a draft that is not finished
+  ///
+  /// In en, this message translates to:
+  /// **'Not finished yet'**
+  String get salesContributionLineOpen;
+
+  /// Under the name of a line whose unit cannot be converted
+  ///
+  /// In en, this message translates to:
+  /// **'A unit cannot be converted'**
+  String get salesContributionLineUnit;
+
+  /// In place of the estimate: goods without a recorded cost; quantity arrives formatted, with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: no cost is recorded for {quantity} of {item}.'**
+  String salesContributionMissing(String item, String quantity);
+
+  /// In place of the estimate: a line without a recorded cost, such as a service
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: no cost is recorded for {item}.'**
+  String salesContributionMissingItem(String item);
+
+  /// The net sale the estimate starts from; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Net sale {amount}'**
+  String salesContributionNet(String amount);
+
+  /// Small text under the title
+  ///
+  /// In en, this message translates to:
+  /// **'Without freight, labour and tax. Only people who may see costs read this.'**
+  String get salesContributionNote;
+
+  /// Goods whose origin the app does not know yet, how many at what cost of one, and the product; everything arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} at {each} = {total}'**
+  String salesContributionOther(String quantity, String each, String total);
+
+  /// In place of the estimate: goods whose cost is in another currency; quantity arrives formatted, with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: the cost of {quantity} of {item} is in another currency.'**
+  String salesContributionOtherCurrency(String item, String quantity);
+
+  /// Goods taken from the stock, how many at what cost of one, and the product; everything arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'On hand: {quantity} at {each} = {total}'**
+  String salesContributionStock(String quantity, String each, String total);
+
+  /// The estimate; both arrive formatted, percent with its sign
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}, {percent} of the net sale'**
+  String salesContributionSum(String amount, String percent);
+
+  /// Goods still to buy from the supplier, how many at what cost of one, and the product; everything arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'To buy: {quantity} at {each} = {total}'**
+  String salesContributionSupplier(String quantity, String each, String total);
+
+  /// Title of the closed line on a quote and an order that says what it is estimated to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated contribution'**
+  String get salesContributionTitle;
+
+  /// In place of the estimate: a line of a draft that lacks its quantity, price, unit or item
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: the line {item} is not finished yet.'**
+  String salesContributionUnfinished(String item);
+
+  /// In place of the estimate: a unit that cannot be converted
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: a unit of {item} cannot be converted.'**
+  String salesContributionUnread(String item);
+
   /// button: opens the editor on the draft of an amended quote or order
   ///
   /// In en, this message translates to:
@@ -73599,6 +74127,18 @@ abstract class AppLocalizations {
   /// **'Search ({shortcut})'**
   String searchFieldName(String shortcut);
 
+  /// a found function: it is switched off
+  ///
+  /// In en, this message translates to:
+  /// **'off'**
+  String get searchFunctionOff;
+
+  /// a found function: it is switched on
+  ///
+  /// In en, this message translates to:
+  /// **'on'**
+  String get searchFunctionOn;
+
   /// #3610 search (Ctrl/Cmd+K): searchHint
   ///
   /// In en, this message translates to:
@@ -73653,11 +74193,533 @@ abstract class AppLocalizations {
   /// **'This record cannot be opened: it does not exist or you may not read it.'**
   String get searchRecordUnreadable;
 
+  /// a found record: what it is, then the customer or the supplier it is for (Quote · Atelier Lumi)
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} · {who}'**
+  String searchRecordWhere(String kind, String who);
+
+  /// a value changed from the search was saved: its name and new value
+  ///
+  /// In en, this message translates to:
+  /// **'Saved: {what}'**
+  String searchSettingSaved(String what);
+
+  /// a found setting: its value, then its group
+  ///
+  /// In en, this message translates to:
+  /// **'{value} · {group}'**
+  String searchSettingWhere(String value, String group);
+
   /// a records table or a search field
   ///
   /// In en, this message translates to:
   /// **'Clear the text'**
   String get searchTextClear;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "Invite a member"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'add person, colleague, team'**
+  String get searchWordsActionInvite;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New customer"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'client, contact, buyer'**
+  String get searchWordsActionNewCustomer;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New invoice"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'bill, charge'**
+  String get searchWordsActionNewInvoice;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New item"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'product, article, goods'**
+  String get searchWordsActionNewItem;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New sales order"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'sell, job, commission'**
+  String get searchWordsActionNewOrder;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New project"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'job, assignment, engagement'**
+  String get searchWordsActionNewProject;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New purchase"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'bill, expense, receipt'**
+  String get searchWordsActionNewPurchase;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New purchase order"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'buy, restock, supplies'**
+  String get searchWordsActionNewPurchaseOrder;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New quote"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'offer, estimate, proposal'**
+  String get searchWordsActionNewQuote;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New supplier"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'vendor, seller, creditor'**
+  String get searchWordsActionNewSupplier;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Accounting book"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'bookkeeping, ledger, accountant'**
+  String get searchWordsFunctionAccountingBook;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Accounting export profiles"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'fec'**
+  String get searchWordsFunctionAccountingExportProfiles;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Sign in with a badge"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'card, key, access'**
+  String get searchWordsFunctionBadgeSignIn;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Bank statements"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'reconciliation, incoming payments'**
+  String get searchWordsFunctionBankImport;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Billing customers"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'client, address book'**
+  String get searchWordsFunctionBillingCustomers;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Calendar file of a booking"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'ical, outlook'**
+  String get searchWordsFunctionCalendarFileExport;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Counter receipts"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'cash register, shop, sell'**
+  String get searchWordsFunctionCounterReceipts;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Till sessions and day close"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'cash up, end of day'**
+  String get searchWordsFunctionCounterTillSessions;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Roles this space defines"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'rights, who may'**
+  String get searchWordsFunctionCustomRoles;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Customer quotes"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'estimate'**
+  String get searchWordsFunctionCustomerQuotes;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Document library"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'files, contracts, folder'**
+  String get searchWordsFunctionDocuments;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Payment reminders"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'unpaid, overdue, chase'**
+  String get searchWordsFunctionDunning;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Employees"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'staff, salary, wages, payroll, work contract'**
+  String get searchWordsFunctionEmployees;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Credit notes for invoices"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'refund, cancel an invoice'**
+  String get searchWordsFunctionInvoiceCreditNotes;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Export & erasure"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'delete my data'**
+  String get searchWordsFunctionMemberDataExport;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Sites"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'branch, second shop'**
+  String get searchWordsFunctionMultiSite;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "RFID / NFC badges"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'key, access'**
+  String get searchWordsFunctionNfcBadges;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Online payments"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'card, stripe, mollie'**
+  String get searchWordsFunctionOnlinePayments;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Parking"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'car'**
+  String get searchWordsFunctionParking;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Automatic payment reminders"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'unpaid, overdue, chase'**
+  String get searchWordsFunctionPaymentReminders;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Project schedule"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'gantt, timeline, deadline, to-do list'**
+  String get searchWordsFunctionProjectSchedule;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Promotional prices"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'sale, special offer'**
+  String get searchWordsFunctionPromotions;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Public holidays"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'bank holiday, closed days'**
+  String get searchWordsFunctionPublicHolidays;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Order from suppliers"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'buy, reorder'**
+  String get searchWordsFunctionPurchaseOrders;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Role management"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'rights, who may, permissions'**
+  String get searchWordsFunctionRoleManagement;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Sales orders"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'order confirmation'**
+  String get searchWordsFunctionSalesOrders;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Appointments"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'consultation, treatment'**
+  String get searchWordsFunctionSessionAppointments;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Session passes"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'punch card, credits, ten classes'**
+  String get searchWordsFunctionSessionPasses;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Room hire"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'rent a room'**
+  String get searchWordsFunctionSessionRoomHire;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Classes and appointments"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'lesson, timetable, yoga'**
+  String get searchWordsFunctionSessions;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Renting out spaces"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'rent a room'**
+  String get searchWordsFunctionSpaceRental;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'inventory, warehouse, products'**
+  String get searchWordsFunctionStockManagement;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Reorder points"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'low stock, run out'**
+  String get searchWordsFunctionStockReorder;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Subscription invoices"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'recurring, every month'**
+  String get searchWordsFunctionSubscriptionInvoices;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Supplies from expenses"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'receipt, pay back'**
+  String get searchWordsFunctionSupplyExpenses;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Working hours"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'opening hours, closed'**
+  String get searchWordsFunctionWorkingHours;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Workspace colours"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'logo, look'**
+  String get searchWordsFunctionWorkspaceBranding;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Check-in opens before the start"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'arrive early'**
+  String get searchWordsSettingBookingCheckInLeewayMinutes;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Hours shown"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'opening hours, day starts'**
+  String get searchWordsSettingCalendarHours;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Days of a week"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'weekend, saturday, sunday'**
+  String get searchWordsSettingCalendarWeekdays;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Client records: months after the last appointment"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'notes, health'**
+  String get searchWordsSettingClientRecordsAccessWindowMonths;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Count the drawer blind"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'cash up, close the till, end of day'**
+  String get searchWordsSettingCounterBlindCount;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Sales without a named customer"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'walk-in, anonymous'**
+  String get searchWordsSettingCounterCustomerlessSales;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Month the fiscal year starts in"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'financial year, accounting year'**
+  String get searchWordsSettingCounterFiscalYearStartMonth;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Largest discount at the till"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'rebate, cash register'**
+  String get searchWordsSettingCounterMaxDiscountPercent;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Largest paid-out without approval"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'petty cash, money out of the drawer'**
+  String get searchWordsSettingCounterPaidOutLimitMinor;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Days to pay before the first reminder"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'unpaid, overdue, late payment, chase'**
+  String get searchWordsSettingDunningFirstAfterDays;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Default currency"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'euro, pound, dollar'**
+  String get searchWordsSettingLocaleDefaultCurrency;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Menu: what members see first"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'home page, start page'**
+  String get searchWordsSettingMenuMemberFirstActivity;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Menu: what the staff see first"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'home page, start page'**
+  String get searchWordsSettingMenuStaffFirstActivity;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "How an item's unit cost is read in the margins"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'profit'**
+  String get searchWordsSettingPurchaseItemCostMethod;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Payments a second person records from (currency units)"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'four eyes, pay a supplier'**
+  String get searchWordsSettingPurchasePaymentCheckerFromUnits;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Amount below which one person may decide their own bills and reimbursements (currency units)"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'sign, signature, four eyes'**
+  String get searchWordsSettingPurchaseSingleApprovalBelowUnits;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Default validity of a quote"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'offer, valid until'**
+  String get searchWordsSettingQuotesDefaultValidityDays;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Longest validity of a quote"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'valid until'**
+  String get searchWordsSettingQuotesMaxValidityDays;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "How goods of new quotes and orders change hands"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'pick up, collect, shipping'**
+  String get searchWordsSettingSalesDefaultDeliveryMode;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Charge for delivery"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'shipping, postage'**
+  String get searchWordsSettingSalesDeliveryCharges;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Largest discount on an order (%)"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'rebate, price reduction'**
+  String get searchWordsSettingSalesMaxOrderDiscountPercent;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Deliver orders in parts"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'back order, rest later'**
+  String get searchWordsSettingSalesPartialDelivery;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Badge PIN attempts before a lock"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'blocked'**
+  String get searchWordsSettingSecurityBadgeLockoutFailures;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Shortest badge PIN"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'password, code'**
+  String get searchWordsSettingSecurityBadgePinMinLength;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Invitation validity"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'invite, link, new member'**
+  String get searchWordsSettingSecurityInvitationExpiryDays;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Appointments: deposit (% of the price)"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'down payment, prepayment'**
+  String get searchWordsSettingSessionsAppointmentDepositPercent;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: booking opens (days before)"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'sign up, register, in advance'**
+  String get searchWordsSettingSessionsBookingOpensDays;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: cancel in time until (hours before)"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'call off, cancellation'**
+  String get searchWordsSettingSessionsCancelDeadlineHours;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Teachers’ fees: one statement for"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'coach, pay, salary'**
+  String get searchWordsSettingSessionsFeePeriod;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: what a late cancellation costs"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'penalty, fee, absent'**
+  String get searchWordsSettingSessionsLateCancelCost;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: what a booking nobody came to costs"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'penalty, fee, absent'**
+  String get searchWordsSettingSessionsNoShowCost;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: remind a person who booked"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'alert, notification'**
+  String get searchWordsSettingSessionsReminderLeadMinutes;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: self check-in (minutes before)"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'arrive, presence'**
+  String get searchWordsSettingSessionsSelfCheckInMinutes;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: a full class keeps a waiting list"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'queue, sold out'**
+  String get searchWordsSettingSessionsWaitingList;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Stock may go below zero"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'sold out, oversell, minus'**
+  String get searchWordsSettingStockAllowNegative;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Price rounding"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'cents, round up'**
+  String get searchWordsSettingStockPriceRounding;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Goods are sold by weight"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'scales'**
+  String get searchWordsSettingStockWeighedGoods;
 
   /// #903 seat day timeline: seatDayAhead
   ///
@@ -81039,6 +82101,24 @@ abstract class AppLocalizations {
   /// **'Choose a service'**
   String get settingServicePick;
 
+  /// button: switches the function on and goes on to the value
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on and change'**
+  String get settingSwitchOnAndChange;
+
+  /// one setting opened while the function that changes single values is off
+  ///
+  /// In en, this message translates to:
+  /// **'Changing single values is switched off'**
+  String get settingSwitchedOff;
+
+  /// who can switch the changing of single values on; right = the name of the right
+  ///
+  /// In en, this message translates to:
+  /// **'The owner of the business can switch it on, or a person with the right “{right}”.'**
+  String settingSwitchedOffWho(String right);
+
   /// #2485 settings: Unit.
   ///
   /// In en, this message translates to:
@@ -81200,6 +82280,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'years'**
   String get settingUnitYears;
+
+  /// button in the sheet of one setting: puts the standard value into the field
+  ///
+  /// In en, this message translates to:
+  /// **'Use the standard value'**
+  String get settingUseStandard;
+
+  /// a setting's value with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'{value} {unit}'**
+  String settingValueWithUnit(String value, String unit);
 
   /// #2484 settings: A history line.
   ///

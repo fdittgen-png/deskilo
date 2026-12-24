@@ -31,6 +31,9 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   /// The one list of suppliers: the business's own, or the reference business's where a test gives none.
   List<Supplier> get _buysFrom => purchasing?.suppliers ?? [...demoPurchaseSuppliers, demoCustomerSupplier];
 
+  /// Whether the business still buys from [supplierId]: nothing of a supplier that was put away is offered.
+  bool buysFrom(String supplierId) => _buysFrom.any((s) => s.id == supplierId && s.isActive);
+
   /// Who sells an article: [wanted] where the business buys from it, else the first supplier it has (the shop has its
   /// roaster only).
   String _sellerOf(String wanted) {
@@ -498,7 +501,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       terms: terms,
     );
     if (refused != null) throw refused;
-    final id = mappingId ?? 'demo-map-${_next++}';
+    final id = mappingId ?? 'demo-map-new-${_next++}'; // the seeded articles have numbers of their own
     final revision = (old?.revision ?? 0) + 1;
     _mappings[id] = SupplierItemMapping(
       id: id, revision: revision, supplierId: supplier!, itemId: itemId!,

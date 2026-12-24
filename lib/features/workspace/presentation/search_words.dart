@@ -1,0 +1,101 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The everyday words of the search: what a person types who does not know the name of a setting or of a function
+// ("unpaid", "cash up", "refund"). One text per entry, its words separated by commas, in the reader's language. They
+// are searched and never shown.
+import '../../../l10n/app_localizations.dart';
+import '../domain/workspace_feature.dart';
+
+/// The everyday words that lead to the setting [key], or null where its name and its hint are all there is.
+String? settingWords(AppLocalizations l10n, String key) => switch (key) {
+  'booking.check_in_leeway_minutes' => l10n.searchWordsSettingBookingCheckInLeewayMinutes,
+  'calendar.hours' => l10n.searchWordsSettingCalendarHours,
+  'calendar.weekdays' => l10n.searchWordsSettingCalendarWeekdays,
+  'client_records.access_window_months' => l10n.searchWordsSettingClientRecordsAccessWindowMonths,
+  'counter.blind_count' => l10n.searchWordsSettingCounterBlindCount,
+  'counter.customerless_sales' => l10n.searchWordsSettingCounterCustomerlessSales,
+  'counter.fiscal_year_start_month' => l10n.searchWordsSettingCounterFiscalYearStartMonth,
+  'counter.max_discount_percent' => l10n.searchWordsSettingCounterMaxDiscountPercent,
+  'counter.paid_out_limit_minor' => l10n.searchWordsSettingCounterPaidOutLimitMinor,
+  'dunning.first_after_days' => l10n.searchWordsSettingDunningFirstAfterDays,
+  'locale.default_currency' => l10n.searchWordsSettingLocaleDefaultCurrency,
+  'menu.member_first_activity' => l10n.searchWordsSettingMenuMemberFirstActivity,
+  'menu.staff_first_activity' => l10n.searchWordsSettingMenuStaffFirstActivity,
+  'purchase.item_cost_method' => l10n.searchWordsSettingPurchaseItemCostMethod,
+  'purchase.payment_checker_from_units' => l10n.searchWordsSettingPurchasePaymentCheckerFromUnits,
+  'purchase.single_approval_below_units' => l10n.searchWordsSettingPurchaseSingleApprovalBelowUnits,
+  'quotes.default_validity_days' => l10n.searchWordsSettingQuotesDefaultValidityDays,
+  'quotes.max_validity_days' => l10n.searchWordsSettingQuotesMaxValidityDays,
+  _ => _settingWordsFromS(l10n, key),
+};
+
+/// The everyday words of the settings whose keys begin with the letter s.
+String? _settingWordsFromS(AppLocalizations l10n, String key) => switch (key) {
+  'sales.default_delivery_mode' => l10n.searchWordsSettingSalesDefaultDeliveryMode,
+  'sales.delivery_charges' => l10n.searchWordsSettingSalesDeliveryCharges,
+  'sales.max_order_discount_percent' => l10n.searchWordsSettingSalesMaxOrderDiscountPercent,
+  'sales.partial_delivery' => l10n.searchWordsSettingSalesPartialDelivery,
+  'security.badge_lockout_failures' => l10n.searchWordsSettingSecurityBadgeLockoutFailures,
+  'security.badge_pin_min_length' => l10n.searchWordsSettingSecurityBadgePinMinLength,
+  'security.invitation_expiry_days' => l10n.searchWordsSettingSecurityInvitationExpiryDays,
+  'sessions.appointment_deposit_percent' => l10n.searchWordsSettingSessionsAppointmentDepositPercent,
+  'sessions.booking_opens_days' => l10n.searchWordsSettingSessionsBookingOpensDays,
+  'sessions.cancel_deadline_hours' => l10n.searchWordsSettingSessionsCancelDeadlineHours,
+  'sessions.fee_period' => l10n.searchWordsSettingSessionsFeePeriod,
+  'sessions.late_cancel_cost' => l10n.searchWordsSettingSessionsLateCancelCost,
+  'sessions.no_show_cost' => l10n.searchWordsSettingSessionsNoShowCost,
+  'sessions.reminder_lead_minutes' => l10n.searchWordsSettingSessionsReminderLeadMinutes,
+  'sessions.self_check_in_minutes' => l10n.searchWordsSettingSessionsSelfCheckInMinutes,
+  'sessions.waiting_list' => l10n.searchWordsSettingSessionsWaitingList,
+  'stock.allow_negative' => l10n.searchWordsSettingStockAllowNegative,
+  'stock.price_rounding' => l10n.searchWordsSettingStockPriceRounding,
+  'stock.weighed_goods' => l10n.searchWordsSettingStockWeighedGoods,
+  _ => null,
+};
+
+/// The everyday words that lead to the function [f], or null where its name and its description are all there is.
+String? featureWords(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
+  WorkspaceFeature.accountingBook => l10n.searchWordsFunctionAccountingBook,
+  WorkspaceFeature.accountingExportProfiles => l10n.searchWordsFunctionAccountingExportProfiles,
+  WorkspaceFeature.badgeSignIn => l10n.searchWordsFunctionBadgeSignIn,
+  WorkspaceFeature.bankImport => l10n.searchWordsFunctionBankImport,
+  WorkspaceFeature.billingCustomers => l10n.searchWordsFunctionBillingCustomers,
+  WorkspaceFeature.calendarFileExport => l10n.searchWordsFunctionCalendarFileExport,
+  WorkspaceFeature.counterReceipts => l10n.searchWordsFunctionCounterReceipts,
+  WorkspaceFeature.counterTillSessions => l10n.searchWordsFunctionCounterTillSessions,
+  WorkspaceFeature.customRoles => l10n.searchWordsFunctionCustomRoles,
+  WorkspaceFeature.customerQuotes => l10n.searchWordsFunctionCustomerQuotes,
+  WorkspaceFeature.documents => l10n.searchWordsFunctionDocuments,
+  WorkspaceFeature.dunning => l10n.searchWordsFunctionDunning,
+  WorkspaceFeature.employees => l10n.searchWordsFunctionEmployees,
+  WorkspaceFeature.invoiceCreditNotes => l10n.searchWordsFunctionInvoiceCreditNotes,
+  WorkspaceFeature.memberDataExport => l10n.searchWordsFunctionMemberDataExport,
+  WorkspaceFeature.multiSite => l10n.searchWordsFunctionMultiSite,
+  WorkspaceFeature.nfcBadges => l10n.searchWordsFunctionNfcBadges,
+  WorkspaceFeature.onlinePayments => l10n.searchWordsFunctionOnlinePayments,
+  _ => _featureWordsFromP(l10n, f),
+};
+
+/// The everyday words of the functions whose names begin with the letters from p on.
+String? _featureWordsFromP(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
+  WorkspaceFeature.parking => l10n.searchWordsFunctionParking,
+  WorkspaceFeature.paymentReminders => l10n.searchWordsFunctionPaymentReminders,
+  WorkspaceFeature.projectSchedule => l10n.searchWordsFunctionProjectSchedule,
+  WorkspaceFeature.promotions => l10n.searchWordsFunctionPromotions,
+  WorkspaceFeature.publicHolidays => l10n.searchWordsFunctionPublicHolidays,
+  WorkspaceFeature.purchaseOrders => l10n.searchWordsFunctionPurchaseOrders,
+  WorkspaceFeature.roleManagement => l10n.searchWordsFunctionRoleManagement,
+  WorkspaceFeature.salesOrders => l10n.searchWordsFunctionSalesOrders,
+  WorkspaceFeature.sessionAppointments => l10n.searchWordsFunctionSessionAppointments,
+  WorkspaceFeature.sessionPasses => l10n.searchWordsFunctionSessionPasses,
+  WorkspaceFeature.sessionRoomHire => l10n.searchWordsFunctionSessionRoomHire,
+  WorkspaceFeature.sessions => l10n.searchWordsFunctionSessions,
+  WorkspaceFeature.spaceRental => l10n.searchWordsFunctionSpaceRental,
+  WorkspaceFeature.stockManagement => l10n.searchWordsFunctionStockManagement,
+  WorkspaceFeature.stockReorder => l10n.searchWordsFunctionStockReorder,
+  WorkspaceFeature.subscriptionInvoices => l10n.searchWordsFunctionSubscriptionInvoices,
+  WorkspaceFeature.supplyExpenses => l10n.searchWordsFunctionSupplyExpenses,
+  WorkspaceFeature.workingHours => l10n.searchWordsFunctionWorkingHours,
+  WorkspaceFeature.workspaceBranding => l10n.searchWordsFunctionWorkspaceBranding,
+  _ => null,
+};

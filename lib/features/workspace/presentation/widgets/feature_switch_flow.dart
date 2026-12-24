@@ -29,7 +29,8 @@ import 'feature_maturity_badge.dart';
 import 'feature_opt_in_dialog.dart';
 
 /// Switches [feature] to [value] for [workspace], whose stored set is
-/// [enabled]; [assessments] decide which features ask for consent.
+/// [enabled]; [assessments] decide which features ask for consent, the
+/// app's own unless a caller holds others.
 Future<void> switchWorkspaceFeature(
   BuildContext context,
   WidgetRef ref, {
@@ -37,7 +38,7 @@ Future<void> switchWorkspaceFeature(
   required Set<WorkspaceFeature> enabled,
   required WorkspaceFeature feature,
   required bool value,
-  required Map<WorkspaceFeature, FeatureAssessment> assessments,
+  Map<WorkspaceFeature, FeatureAssessment> assessments = featureAssessments,
 }) async {
   final l10n = context.l10n;
   // #800 — switching one ON switches on everything it NEEDS.

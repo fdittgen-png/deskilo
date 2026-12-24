@@ -89,6 +89,7 @@ const Map<String, String> _noLayoutOfItsOwn = {
   '/server-update': 'forwards to the reserve hub unless the schema is old',
   '/app-update': 'forwards to the reserve hub unless the floor is above this app',
   '/money/sales': 'forwards to /invoices (an owner, an administrator)',
+  '/money/projects/:id/schedule': '#5073 a chart and its list: project_schedule_screen_test renders them at phone and desk width',
 };
 
 /// The walk that renders each of [patterns], or null for none.

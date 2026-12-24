@@ -24,10 +24,13 @@ import '../providers/search_providers.dart';
 
 /// A page or an action search offers, and how it is opened.
 class SearchOffer {
-  const SearchOffer(this.result, this.open);
+  const SearchOffer(this.result, this.open, {this.words});
 
   final SearchResult result;
   final VoidCallback open;
+
+  /// The everyday words it is found by beside its title: searched, never shown.
+  final String? words;
 }
 
 /// What the reader may find now: the pages and actions, and the record
@@ -109,26 +112,37 @@ class _SearchPaletteState extends ConsumerState<_SearchPalette> {
   void _open(SearchResult result) {
     // Asked again now: what may be opened is what is offered this frame.
     final fixed = {for (final o in _offers.fixed) o.result.id: o};
-    final sources = {for (final s in _offers.sources) s.id};
+    final source = _offers.sources
+        .where((s) => s.id == result.source)
+        .firstOrNull;
     final offer = fixed[result.id];
     final route = result.route;
-    if (offer == null && (route == null || !sources.contains(result.source))) {
+    final task = source is SearchTaskSource ? source : null;
+    if (offer == null && task == null && (route == null || source == null)) {
       return;
     }
     ref.read(searchRecentsProvider.notifier).opened(result);
     Navigator.of(context).pop();
     if (offer != null) {
       offer.open();
+    } else if (task != null) {
+      task.open(result);
     } else {
       widget.openRoute(route!);
     }
   }
 
+  /// [r] as its [source] offers it now: a setting or a function says its
+  /// state of now, not the one it had when it was found.
+  SearchResult? _asNow(SearchResult r, SearchSource? source) =>
+      source is SearchTaskSource ? source.now(r) : r;
+
+  /// What the window lists for the text typed: the finds, or the recent items while nothing is typed.
   List<SearchResult> _results() {
     final fixed = [for (final o in _offers.fixed) o.result];
-    final sources = {for (final s in _offers.sources) s.id};
+    final sources = {for (final s in _offers.sources) s.id: s};
     bool offered(SearchResult r) => r.kind.found
-        ? sources.contains(r.source)
+        ? sources.containsKey(r.source)
         : fixed.contains(r);
     final query = _text.text.trim();
     if (query.isEmpty) {
@@ -137,7 +151,7 @@ class _SearchPaletteState extends ConsumerState<_SearchPalette> {
       return [
         for (final r in ref.watch(searchRecentsProvider))
           if (offered(r) && r.kind.found)
-            r
+            ?_asNow(r, sources[r.source])
           else if (offered(r))
             fixed[fixed.indexOf(r)],
       ];
@@ -151,8 +165,8 @@ class _SearchPaletteState extends ConsumerState<_SearchPalette> {
     // #4834 — the guide after the pages and the records; otherwise the
     // order found, the recent first.
     final found = [
-      for (final r in fixed)
-        if (searchMatches(query, [r.title, r.where])) r,
+      for (final o in _offers.fixed)
+        if (searchMatches(query, [o.result.title, o.result.where, o.words])) o.result,
       ..._records.where(offered),
     ];
     int order(SearchResult r) => r.kind == SearchKind.guide ? 1 : 0;
@@ -185,6 +199,8 @@ class _SearchPaletteState extends ConsumerState<_SearchPalette> {
     SearchKind.action => Icons.bolt_outlined,
     SearchKind.guide => Icons.menu_book_outlined,
     SearchKind.record => Icons.description_outlined,
+    SearchKind.setting => Icons.tune_outlined,
+    SearchKind.function => Icons.toggle_on_outlined,
   };
 
   @override
