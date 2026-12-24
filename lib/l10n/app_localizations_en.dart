@@ -55367,15 +55367,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get stockItemFormMore => 'More';
-
-  @override
-  String stockItemFormPartly(String saved, String open) {
-    return 'Saved: $saved. Not saved: $open.';
+  String stockItemFormPartly(String saved, String open, String reason) {
+    return 'Saved: $saved. Not saved: $open. $reason';
   }
-
-  @override
-  String get stockItemFormPrice => 'Price';
 
   @override
   String get stockItemFormPriceVat => 'Price incl. VAT';

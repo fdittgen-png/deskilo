@@ -61,7 +61,7 @@ import '../features/stock/domain/workspace_units.dart';
 import '../features/stock/presentation/credit_goods_places_impl.dart';
 import '../features/stock/presentation/purchase_order_stock_seam_impl.dart';
 import '../features/stock/presentation/stock_event_names.dart';
-import '../features/stock/presentation/stock_item_form_open.dart' show openStockItemForm;
+import '../features/stock/presentation/stock_item_form_open.dart' show StockItemForms;
 import '../features/stock/providers/stock_providers.dart';
 import '../features/stock/providers/workspace_units_providers.dart' as stock_units;
 import '../features/workspace/domain/setting_place.dart';
@@ -186,7 +186,7 @@ final List<Override> featureSheetsFromApp = [
   goodsFormOpenerProvider.overrideWith(
     (ref) => !ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement)
         ? null
-        : (context, page, {required workspaceId, required serviceId, required onServiceSettings}) => openStockItemForm(
+        : (context, page, {required workspaceId, required serviceId, required onServiceSettings}) => StockItemForms.openItem(
             context,
             page,
             workspaceId: workspaceId,

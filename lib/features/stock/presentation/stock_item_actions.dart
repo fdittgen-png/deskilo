@@ -189,7 +189,7 @@ class StockItemActions {
   /// The item in the form for goods. What only its service holds (category, promotion, the public page) is one step
   /// further, in the service editor.
   Future<void> editDetails(ServiceItem service) async {
-    await openStockItemForm(
+    await StockItemForms.openItem(
       context,
       ref,
       workspaceId: workspaceId,

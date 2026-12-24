@@ -72440,11 +72440,7 @@
       }
     }
   },
-  "stockItemFormMore": "More",
-  "@stockItemFormMore": {
-    "description": "Opens the description and the sale unit in the form of an item"
-  },
-  "stockItemFormPartly": "Saved: {saved}. Not saved: {open}.",
+  "stockItemFormPartly": "Saved: {saved}. Not saved: {open}. {reason}",
   "@stockItemFormPartly": {
     "description": "A save of an item that stopped after some of its parts; the reason follows",
     "placeholders": {
@@ -72453,12 +72449,11 @@
       },
       "open": {
         "type": "String"
+      },
+      "reason": {
+        "type": "String"
       }
     }
-  },
-  "stockItemFormPrice": "Price",
-  "@stockItemFormPrice": {
-    "description": "The label of an item's price in a business that charges no VAT"
   },
   "stockItemFormPriceVat": "Price incl. VAT",
   "@stockItemFormPriceVat": {

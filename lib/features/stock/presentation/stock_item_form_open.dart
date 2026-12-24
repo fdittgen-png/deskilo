@@ -54,8 +54,10 @@ bool _notRead(BuildContext context) {
   return false;
 }
 
-/// Opens the form for a new item; true when it was made.
-Future<bool> openNewStockItem(BuildContext context, WidgetRef ref, String workspaceId) async {
+/// Opens the form for goods.
+abstract final class StockItemForms {
+  /// Opens it for a new item; true when it was made.
+  static Future<bool> openNew(BuildContext context, WidgetRef ref, String workspaceId) async {
   final services = ref.read(stockServiceCreatorProvider);
   if (services == null) return false;
   return guardRead(
@@ -72,7 +74,7 @@ Future<bool> openNewStockItem(BuildContext context, WidgetRef ref, String worksp
         fallback: (_) => null,
       );
       if (!context.mounted) return false;
-      final made = await showStockItemForm(
+      final made = await StockItemForm.show(
         context,
         _saves(ref, services, workspaceId),
         StockItemFormSetup(
@@ -93,9 +95,9 @@ Future<bool> openNewStockItem(BuildContext context, WidgetRef ref, String worksp
   );
 }
 
-/// Opens the form for the item [itemId]; true when something of it was saved. A person who may change only a part
+/// Opens it for the item [itemId]; true when something of it was saved. A person who may change only a part
 /// sees all of it and is told who may change the rest. [onServiceSettings] opens what else its service holds.
-Future<bool> openStockItemForm(
+static Future<bool> openItem(
   BuildContext context,
   WidgetRef ref, {
   required String workspaceId,
@@ -120,7 +122,7 @@ Future<bool> openStockItemForm(
         domain: 'stock',
         message: 'the group units of an item were not read for its form',
         read: () => StockReads(commands, groups: groups).groupUnits(workspaceId, itemId),
-        fallback: (_) => GroupUnitDefaults.none,
+        fallback: (_) => GroupUnitDefaults.none, // empty-ok: the sale unit then reads as the unit itself
       );
       if (!context.mounted) return false;
       final lists = await _lists(context, services, workspaceId, keepRate: facts.vatRateId);
@@ -146,7 +148,7 @@ Future<bool> openStockItemForm(
         ),
         config: config,
       );
-      final saved = await showStockItemForm(
+      final saved = await StockItemForm.show(
         context,
         _saves(ref, services, workspaceId, itemId: itemId, start: start),
         StockItemFormSetup(
@@ -170,6 +172,7 @@ Future<bool> openStockItemForm(
     fallback: (_) => _notRead(context),
   );
 }
+}
 
 /// The stock settings and the home place of an item. Where the person may not change them ([needed] is false) a read
 /// that fails leaves them out of the form instead of closing it.
@@ -179,17 +182,11 @@ Future<({StockItemConfig config, String? home})?> _stockSide(
   String itemId, {
   required bool needed,
 }) async {
-  Future<({StockItemConfig config, String? home})?> read() async {
-    final config = await commands.item(workspaceId, itemId);
-    if (config == null) return null;
-    return (config: config, home: (await commands.homes(workspaceId, [itemId])).items[itemId]);
-  }
-
-  if (needed) return read();
+  if (needed) return readItemStock(commands, workspaceId, itemId);
   return guardRead(
     domain: 'stock',
     message: 'the stock settings of an item were not read for its form',
-    read: read,
+    read: () => readItemStock(commands, workspaceId, itemId),
     fallback: (_) => null,
   );
 }

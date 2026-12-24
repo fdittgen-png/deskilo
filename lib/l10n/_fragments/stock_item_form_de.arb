@@ -1,12 +1,10 @@
 {
   "stockItemFormPriceVat": "Preis inkl. MwSt.",
-  "stockItemFormPrice": "Preis",
   "stockItemFormBeforeVat": "{net} ohne MwSt. · MwSt. {rate}",
-  "stockItemFormMore": "Mehr",
   "stockItemFormServiceSettings": "Kategorie, Aktion und öffentliche Seite",
   "stockItemFormServicesBy": "Name, Preis, Steuersatz und Beschreibung ändert, wer die Berechtigung „{permission}“ hat.",
   "stockItemFormStockBy": "Einheit, Barcode, Heimatort und Verkaufseinheit ändert, wer die Berechtigung „{permission}“ hat.",
-  "stockItemFormPartly": "Gespeichert: {saved}. Nicht gespeichert: {open}.",
+  "stockItemFormPartly": "Gespeichert: {saved}. Nicht gespeichert: {open}. {reason}",
   "stockItemPartItem": "der neue Artikel",
   "stockItemPartService": "Name, Preis, Steuersatz und Beschreibung",
   "stockItemPartSettings": "Einheit und Barcode",

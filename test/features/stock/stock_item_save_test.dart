@@ -91,12 +91,9 @@ void main() {
     final s = _Server()..fails['settings'] = const StockConfigRefused('codes[1].code', StockRefusal.codeDuplicate);
     final save = _save(s);
     final values = _values(price: 600, barcode: 'A-2', home: 'p-1');
-    await expectLater(
-      save.save(values),
-      throwsA(isA<StockItemPartlySaved>()
-          .having((e) => e.saved, 'saved', [StockItemPart.service])
-          .having((e) => e.open, 'open', [StockItemPart.settings, StockItemPart.home])),
-    );
+    await expectLater(save.save(values), throwsA(isA<StockConfigRefused>()));
+    expect(save.saved, [StockItemPart.service]);
+    expect(save.open(values), [StockItemPart.settings, StockItemPart.home]);
     s.log.clear();
     await save.save(values);
     expect([for (final l in s.log) l.split(' ').first], ['settings', 'home']);

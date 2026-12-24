@@ -1,12 +1,10 @@
 {
   "stockItemFormPriceVat": "Prezzo IVA inclusa",
-  "stockItemFormPrice": "Prezzo",
   "stockItemFormBeforeVat": "{net} IVA esclusa · IVA {rate}",
-  "stockItemFormMore": "Altro",
   "stockItemFormServiceSettings": "Categoria, promozione e pagina pubblica",
   "stockItemFormServicesBy": "Nome, prezzo, aliquota IVA e descrizione sono modificati da chi ha il permesso «{permission}».",
   "stockItemFormStockBy": "Unità, codice a barre, ubicazione e unità di vendita sono modificati da chi ha il permesso «{permission}».",
-  "stockItemFormPartly": "Salvato: {saved}. Non salvato: {open}.",
+  "stockItemFormPartly": "Salvato: {saved}. Non salvato: {open}. {reason}",
   "stockItemPartItem": "il nuovo articolo",
   "stockItemPartService": "nome, prezzo, aliquota IVA e descrizione",
   "stockItemPartSettings": "unità e codice a barre",

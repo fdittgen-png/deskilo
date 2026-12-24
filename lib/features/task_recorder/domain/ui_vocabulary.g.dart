@@ -21981,8 +21981,6 @@ const Set<String> uiLabelKeys = {
   'stockItemFactVat',
   'stockItemFilterAll',
   'stockItemFilterNoHome',
-  'stockItemFormMore',
-  'stockItemFormPrice',
   'stockItemFormPriceVat',
   'stockItemFormServiceSettings',
   'stockItemNewBarcode',

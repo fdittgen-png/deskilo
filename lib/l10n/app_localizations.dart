@@ -85743,23 +85743,11 @@ abstract class AppLocalizations {
   /// **'{net} before VAT · VAT {rate}'**
   String stockItemFormBeforeVat(String net, String rate);
 
-  /// Opens the description and the sale unit in the form of an item
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get stockItemFormMore;
-
   /// A save of an item that stopped after some of its parts; the reason follows
   ///
   /// In en, this message translates to:
-  /// **'Saved: {saved}. Not saved: {open}.'**
-  String stockItemFormPartly(String saved, String open);
-
-  /// The label of an item's price in a business that charges no VAT
-  ///
-  /// In en, this message translates to:
-  /// **'Price'**
-  String get stockItemFormPrice;
+  /// **'Saved: {saved}. Not saved: {open}. {reason}'**
+  String stockItemFormPartly(String saved, String open, String reason);
 
   /// The label of an item's price in a business that charges VAT
   ///

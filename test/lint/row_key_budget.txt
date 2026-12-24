@@ -176,7 +176,6 @@
 2 lib/features/stock/presentation/stock_count_task_screen.dart
 2 lib/features/stock/presentation/stock_counts_screen.dart
 7 lib/features/stock/presentation/stock_cycle_plan_sheet.dart
-5 lib/features/stock/presentation/stock_item_new_sheet.dart
 2 lib/features/stock/presentation/stock_move_sheets.dart
 3 lib/features/stock/presentation/stock_place_editor.dart
 4 lib/features/stock/presentation/stock_reorder_point_sheet.dart

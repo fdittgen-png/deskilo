@@ -82,19 +82,6 @@ class StockItemValues {
   }
 }
 
-/// A save that stopped at a refusal after some of its parts went through: what is [saved], what is still [open] (the
-/// refused part first) and the [cause].
-class StockItemPartlySaved implements Exception {
-  const StockItemPartlySaved({required this.saved, required this.open, required this.cause});
-
-  final List<StockItemPart> saved;
-  final List<StockItemPart> open;
-  final Object cause;
-
-  @override
-  String toString() => 'StockItemPartlySaved(saved: $saved, open: $open, cause: $cause)';
-}
-
 /// The code the form shows as the item's barcode: the first one of the item itself in the unit it is counted in.
 StockCodeDraft? itemBarcode(StockItemConfig config) =>
     config.codes.where((c) => c.unit == null && c.variantId == null).firstOrNull;
@@ -131,17 +118,23 @@ class StockItemSave {
   /// The request each part was last sent under, with what it said: the same words again are the same request.
   final Map<StockItemPart, ({Object? said, String request})> _requests = {};
 
-  /// Saves [values]. Ends when everything is stored; throws the refusal when nothing went through, else a
-  /// [StockItemPartlySaved].
+  /// The parts of [values] that are not stored yet, the one a save stopped at first.
+  List<StockItemPart> open(StockItemValues values) => switch (_stored) {
+    final stored? => values.changedFrom(stored),
+    null => const [StockItemPart.item],
+  };
+
+  /// Saves [values]. Ends when everything is stored; a refusal is thrown as it came, and [saved] and [open] then say
+  /// what went through before it and what did not.
   Future<void> save(StockItemValues values) async {
     if (itemId == null) await _make(values);
     for (final part in values.changedFrom(_stored!)) {
       try {
         await _send(part, values);
-      } on Object catch (e) {
-        if (e is StockConfigFailure) _requests.remove(part);
-        if (saved.isEmpty) rethrow;
-        throw StockItemPartlySaved(saved: List.of(saved), open: values.changedFrom(_stored!), cause: e);
+      } on StockConfigFailure {
+        // a refusal is an answer: the next try is a new request
+        _requests.remove(part);
+        rethrow;
       }
       _stored = _stored!._with(part, values);
       if (!saved.contains(part)) saved.add(part);
@@ -160,9 +153,9 @@ class StockItemSave {
     } on StockConfigFailure {
       _sent = null;
       rethrow;
-    } on Object catch (e) {
+    } catch (e, st) {
       _sent = (values: sent.values, request: sent.request, mayBeMade: writeMayBeSaved(e));
-      rethrow;
+      Error.throwWithStackTrace(e, st);
     }
     final made = sent.values;
     _stored = StockItemValues(
@@ -252,4 +245,11 @@ class StockItemSave {
 
   /// [code] in the place of [held]: a code changed by hand is the business's own, one left alone keeps its kind.
   StockCodeDraft _code(String code, StockCodeDraft held) => code == held.code ? held : StockCodeDraft(code: code, kind: 'own');
+}
+
+/// Reads the stock settings and the home place of an item for its form; null when the item cannot be seen.
+Future<({StockItemConfig config, String? home})?> readItemStock(StockConfigCommands commands, String workspaceId, String itemId) async {
+  final config = await commands.item(workspaceId, itemId);
+  if (config == null) return null;
+  return (config: config, home: (await commands.homes(workspaceId, [itemId])).items[itemId]);
 }

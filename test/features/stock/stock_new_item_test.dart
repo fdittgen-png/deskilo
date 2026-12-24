@@ -86,7 +86,7 @@ Future<_Commands> _open(WidgetTester tester, Size size, {bool weighed = false, b
       builder: (context) => Scaffold(
         body: TextButton(
           key: const ValueKey('open'),
-          onPressed: () => showStockItemForm(
+          onPressed: () => StockItemForm.show(
             context,
             StockItemSave(services: _Creator(), commands: commands, registry: _Registry(), workspaceId: 'ws-1'),
             StockItemFormSetup(
@@ -121,7 +121,7 @@ Future<void> _frames(WidgetTester tester) async {
 
 void main() {
   // whether two labels fit side by side is asked of the letters a person sees
-  setUpAll(() => loadRealFonts());
+  setUpAll(loadRealFonts);
   for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1440, 900))]) {
     group('on a $name', () {
       testWidgets('5.00 at 20 % shows 4.17 before VAT, beside the rate; no control is lower than 48', (tester) async {
@@ -141,7 +141,7 @@ void main() {
 
       testWidgets('a business that charges no VAT sees a price and no rate, and sends none', (tester) async {
         final commands = await _open(tester, size, chargesVat: false);
-        expect(find.text(_en.stockItemFormPrice), findsOneWidget);
+        expect(find.text(_en.servicesPrice), findsOneWidget);
         expect(find.byKey(const ValueKey('stock-new-item-vat')), findsNothing);
         await tester.enterText(find.byKey(const ValueKey('stock-new-item-name')), 'Oat bar');
         await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));

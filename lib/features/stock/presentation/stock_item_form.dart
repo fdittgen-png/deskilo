@@ -88,9 +88,11 @@ class StockItemFormSetup {
 /// person cannot read them.
 typedef StockItemFormStart = ({StockItemValues values, StockItemConfig? config});
 
-/// Opens the form for a new item, or for the item [start] is; true when something was saved, also when the form was
+/// The form for goods.
+abstract final class StockItemForm {
+  /// Opens it for a new item, or for the item [start] is; true when something was saved, also when the form was
 /// left after a refusal of the rest. [onServiceSettings] opens what else the item's service holds.
-Future<bool> showStockItemForm(
+static Future<bool> show(
   BuildContext context,
   StockItemSave save,
   StockItemFormSetup setup, {
@@ -115,6 +117,13 @@ Future<bool> showStockItemForm(
   if (draft.wantsServiceSettings) await onServiceSettings?.call();
   return save.saved.isNotEmpty;
 }
+}
+
+// the fields of the form, as its controllers and its errors name them
+const _name = 'name';
+const _price = 'price';
+const _barcode = 'barcode';
+const _description = 'description';
 
 /// What is typed and chosen in one open form.
 class _ItemFormDraft {
@@ -124,10 +133,10 @@ class _ItemFormDraft {
       saleUnit = start?.values.saleUnit ?? '',
       _rate = start?.values.vatRateId,
       fields = FormControllers({
-        'name': start?.values.name ?? '',
-        'price': start == null ? '' : amountInputText(start.values.priceCents, currency: setup.currency, locale: format.locale),
-        'barcode': start?.values.barcode ?? '',
-        'description': start?.values.description ?? '',
+        _name: start?.values.name ?? '',
+        _price: start == null ? '' : amountInputText(start.values.priceCents, currency: setup.currency, locale: format.locale),
+        _barcode: start?.values.barcode ?? '',
+        _description: start?.values.description ?? '',
       }) {
     _presetHome();
   }
@@ -153,11 +162,11 @@ class _ItemFormDraft {
   bool more = false;
   bool wantsServiceSettings = false;
 
-  List<StockVatChoice> get rates => setup.vat.value ?? const [];
+  List<StockVatChoice> get rates => setup.vat.value ?? const []; // empty-ok: the form says itself that the rates were not read
 
   /// The places goods can be at, and the one the item has.
   List<StockPlaceConfig> get places {
-    final read = setup.places.value ?? const <StockPlaceConfig>[];
+    final read = setup.places.value ?? const <StockPlaceConfig>[]; // empty-ok: the form says itself that the places were not read
     final real = stockRealPlaces(read);
     return [...real, for (final p in read) if (p.id == start?.values.home && !real.contains(p)) p];
   }
@@ -173,25 +182,25 @@ class _ItemFormDraft {
 
   /// The price in minor units; an empty field is a price of nothing, null is no price.
   int? get price {
-    final text = fields.text('price').trim();
+    final text = fields.text(_price).trim();
     return text.isEmpty ? 0 : format.parseMinor(text);
   }
 
   /// The mistakes the form can see, each under its field.
   FieldErrors validate(AppLocalizations l10n) => {
-    if (fields.text('name').trim().isEmpty) 'name': l10n.stockItemNewNameRequired,
-    if (price == null) 'price': l10n.stockItemNewPriceInvalid,
+    if (fields.text(_name).trim().isEmpty) _name: l10n.stockItemNewNameRequired,
+    if (price == null) _price: l10n.stockItemNewPriceInvalid,
   };
 
   /// What a save sends. A rate left alone is sent as it is stored, the standard one of the business unnamed.
   StockItemValues get values => StockItemValues(
-    name: fields.text('name').trim(),
+    name: fields.text(_name).trim(),
     priceCents: price ?? 0,
     vatRateId: start != null ? _rate : (setup.chargesVat ? rate?.id : null),
     unit: unit,
-    barcode: fields.text('barcode').trim(),
+    barcode: fields.text(_barcode).trim(),
     home: home,
-    description: fields.text('description').trim(),
+    description: fields.text(_description).trim(),
     saleUnit: saleUnit,
   );
 
@@ -203,10 +212,9 @@ class _ItemFormDraft {
       domain: 'stock',
       message: 'an item was not saved',
       action: () => save.save(values),
-      problem: (e) => switch (e) {
-        StockItemPartlySaved(:final saved, :final open, :final cause) =>
-          '${l10n.stockItemFormPartly(_parts(l10n, saved), _parts(l10n, open))} ${stockProblemText(l10n, cause, notDone: '')}'.trim(),
-        _ => stockProblemText(l10n, e),
+      problem: (e) {
+        if (save.saved.isEmpty) return stockProblemText(l10n, e);
+        return l10n.stockItemFormPartly(_parts(l10n, save.saved), _parts(l10n, save.open(values)), stockProblemText(l10n, e, notDone: '')).trim();
       },
     );
   }
@@ -239,8 +247,8 @@ class _ItemFormDraft {
       ],
       AppTextField(
         key: const ValueKey('stock-new-item-name'),
-        controller: fields['name'],
-        fieldKey: 'name',
+        controller: fields[_name],
+        fieldKey: _name,
         label: l10n.stockItemNewName,
         autofocus: start == null,
         enabled: setup.mayServices,
@@ -249,7 +257,7 @@ class _ItemFormDraft {
       _priceAndRate(context, l10n, refresh),
       if (showStock) ...[
         const FormGap(),
-        FieldPair(first: _unit(l10n, refresh), second: _barcode(l10n)),
+        FieldPair(first: _unit(l10n, refresh), second: _barcodeField(l10n)),
         ..._home(l10n, refresh),
       ],
       const FormGap.small(),
@@ -258,7 +266,7 @@ class _ItemFormDraft {
         child: TextButton.icon(
           key: const ValueKey('stock-item-form-more'),
           icon: Icon(more ? Icons.expand_less : Icons.expand_more),
-          label: Text(l10n.stockItemFormMore),
+          label: Text(l10n.featureMore),
           onPressed: () {
             more = !more;
             refresh();
@@ -271,11 +279,11 @@ class _ItemFormDraft {
 
   /// The price with what is left of it before VAT, and beside it the rate; the price alone where none is charged.
   Widget _priceAndRate(BuildContext context, AppLocalizations l10n, VoidCallback refresh) {
-    final label = setup.chargesVat ? l10n.stockItemFormPriceVat : l10n.stockItemFormPrice;
+    final label = setup.chargesVat ? l10n.stockItemFormPriceVat : l10n.servicesPrice;
     final price = AppTextField(
       key: const ValueKey('stock-new-item-price'),
-      controller: fields['price'],
-      fieldKey: 'price',
+      controller: fields[_price],
+      fieldKey: _price,
       label: label,
       suffixText: setup.currency,
       helper: _beforeVat(l10n),
@@ -314,7 +322,7 @@ class _ItemFormDraft {
   String? _beforeVat(AppLocalizations l10n) {
     final gross = price;
     final rate = this.rate;
-    if (!setup.chargesVat || rate == null || gross == null || fields.text('price').trim().isEmpty) return null;
+    if (!setup.chargesVat || rate == null || gross == null || fields.text(_price).trim().isEmpty) return null;
     final net = save.services.beforeVat(gross, rate.percent);
     return l10n.stockItemFormBeforeVat(format.moneyIn(setup.currency).formatMinor(net), format.ratePercent(rate.percent));
   }
@@ -348,10 +356,10 @@ class _ItemFormDraft {
     );
   }
 
-  Widget _barcode(AppLocalizations l10n) => AppTextField(
+  Widget _barcodeField(AppLocalizations l10n) => AppTextField(
     key: const ValueKey('stock-new-item-barcode'),
-    controller: fields['barcode'],
-    fieldKey: 'barcode',
+    controller: fields[_barcode],
+    fieldKey: _barcode,
     label: l10n.stockItemNewBarcode,
     enabled: setup.mayStock,
   );
@@ -390,7 +398,7 @@ class _ItemFormDraft {
       const FormGap.small(),
       AppTextField(
         key: const ValueKey('stock-item-form-description'),
-        controller: fields['description'],
+        controller: fields[_description],
         label: l10n.servicesDescription,
         maxLines: 3,
         enabled: setup.mayServices,

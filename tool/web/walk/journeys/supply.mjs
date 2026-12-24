@@ -65,7 +65,7 @@ async function openShop(seller, t) {
     await app.tap(t('stockItemAddButton'));
     await app.tap(t('stockItemNewOption'));
     await app.fill(t('stockItemNewName'), item.name);
-    await app.fill(t('stockItemNewPrice', { currency: 'EUR' }), item.list);
+    await app.fill(t('stockItemFormPriceVat', { currency: 'EUR' }), item.list);
   };
   await seller.measure('Stock item', { fill: (app) => typeItem(app, GOODS[0]), button: t('stockEditSave') });
   for (const item of GOODS) {

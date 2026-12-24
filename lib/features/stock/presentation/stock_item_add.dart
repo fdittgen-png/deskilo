@@ -53,7 +53,7 @@ class StockItemAdd {
     final mayCreate = _ref.read(stockServiceCreatorProvider) != null && held.contains(WorkspacePermission.manageServices);
     final chosen = await showAppDialog<_Choice>(context: context, builder: (dialog) => _dialog(dialog, candidates, mayCreate));
     if (chosen == null || !context.mounted) return false;
-    final saved = chosen.brandNew ? await openNewStockItem(context, _ref, workspaceId) : await _existing(context, workspaceId, chosen.service!);
+    final saved = chosen.brandNew ? await StockItemForms.openNew(context, _ref, workspaceId) : await _existing(context, workspaceId, chosen.service!);
     if (saved) _ref.invalidate(stockItemsProvider(workspaceId));
     return saved;
   }

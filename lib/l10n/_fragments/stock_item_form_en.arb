@@ -3,10 +3,6 @@
   "@stockItemFormPriceVat": {
     "description": "The label of an item's price in a business that charges VAT"
   },
-  "stockItemFormPrice": "Price",
-  "@stockItemFormPrice": {
-    "description": "The label of an item's price in a business that charges no VAT"
-  },
   "stockItemFormBeforeVat": "{net} before VAT · VAT {rate}",
   "@stockItemFormBeforeVat": {
     "description": "Under the price of an item: what it is before VAT, and the rate",
@@ -18,10 +14,6 @@
         "type": "String"
       }
     }
-  },
-  "stockItemFormMore": "More",
-  "@stockItemFormMore": {
-    "description": "Opens the description and the sale unit in the form of an item"
   },
   "stockItemFormServiceSettings": "Category, promotion and public page",
   "@stockItemFormServiceSettings": {
@@ -45,7 +37,7 @@
       }
     }
   },
-  "stockItemFormPartly": "Saved: {saved}. Not saved: {open}.",
+  "stockItemFormPartly": "Saved: {saved}. Not saved: {open}. {reason}",
   "@stockItemFormPartly": {
     "description": "A save of an item that stopped after some of its parts; the reason follows",
     "placeholders": {
@@ -53,6 +45,9 @@
         "type": "String"
       },
       "open": {
+        "type": "String"
+      },
+      "reason": {
         "type": "String"
       }
     }
