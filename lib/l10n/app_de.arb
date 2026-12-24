@@ -10046,6 +10046,7 @@
   "exportSheetNamePurchaseOrderSends": "Bestellversand",
   "exportSheetNamePurchaseOrders": "Bestellungen",
   "exportSheetNamePurchaseSupplierCredits": "Von Lieferanten geschuldet",
+  "exportSheetNamePurchaseSupplierRefunds": "Rückzahlungen von Lieferanten",
   "exportSheetNameQuotaExtensions": "Kontingenterweiterungen",
   "exportSheetNameRightsRequests": "Datenschutzanfragen",
   "exportSheetNameRoomRentalFees": "Mietgebühren",

@@ -10046,6 +10046,7 @@
   "exportSheetNamePurchaseOrderSends": "Invii degli ordini",
   "exportSheetNamePurchaseOrders": "Ordini di acquisto",
   "exportSheetNamePurchaseSupplierCredits": "Dovuto dai fornitori",
+  "exportSheetNamePurchaseSupplierRefunds": "Rimborsi dai fornitori",
   "exportSheetNameQuotaExtensions": "Estensioni di quota",
   "exportSheetNameRightsRequests": "Richieste privacy",
   "exportSheetNameRoomRentalFees": "Tariffe di affitto",

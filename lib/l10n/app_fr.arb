@@ -10046,6 +10046,7 @@
   "exportSheetNamePurchaseOrderSends": "Envois de commandes",
   "exportSheetNamePurchaseOrders": "Bons de commande",
   "exportSheetNamePurchaseSupplierCredits": "Dû par les fournisseurs",
+  "exportSheetNamePurchaseSupplierRefunds": "Remboursements des fournisseurs",
   "exportSheetNameQuotaExtensions": "Extensions de quota",
   "exportSheetNameRightsRequests": "Demandes RGPD",
   "exportSheetNameRoomRentalFees": "Tarifs des locations",

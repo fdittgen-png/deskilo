@@ -17960,6 +17960,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Dû par les fournisseurs';
 
   @override
+  String get exportSheetNamePurchaseSupplierRefunds =>
+      'Remboursements des fournisseurs';
+
+  @override
   String get exportSheetNameQuotaExtensions => 'Extensions de quota';
 
   @override

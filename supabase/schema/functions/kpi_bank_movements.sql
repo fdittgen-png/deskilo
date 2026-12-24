@@ -47,7 +47,7 @@ begin
   ), lines as (
     select l.account, l.currency, to_char(l.booking_date, 'YYYY-MM') as month, l.amount_cents::bigint as amount,
            public.bank_line_status(l) as status,
-           case when l.amount_cents < 0 then public.bank_line_left_cents(l) else l.amount_cents::bigint end as left_cents
+           case when l.amount_cents < 0 then public.bank_line_left_cents(l) else l.amount_cents::bigint - public.bank_line_refunded_cents(l.id) end as left_cents
       from public.bank_statement_lines l
      where l.workspace_id = p_workspace_id and l.booking_date between v_start and v_cut
   ), per_month as (

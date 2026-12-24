@@ -17941,6 +17941,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Von Lieferanten geschuldet';
 
   @override
+  String get exportSheetNamePurchaseSupplierRefunds =>
+      'Rückzahlungen von Lieferanten';
+
+  @override
   String get exportSheetNameQuotaExtensions => 'Kontingenterweiterungen';
 
   @override

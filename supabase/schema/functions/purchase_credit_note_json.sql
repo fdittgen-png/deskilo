@@ -13,6 +13,12 @@ AS $function$
            'supplier_credit_id', c.id,
            'owed_cents', coalesce(c.amount_cents, 0),
            'left_cents', coalesce(public.purchase_supplier_credit_left(c.id), 0),
+           'refunds', coalesce((select jsonb_agg(jsonb_build_object(
+                'refund_id', r.id, 'line_id', r.line_id, 'amount_cents', r.amount_cents, 'received_on', r.received_on)
+                order by r.received_on, r.id)
+              from public.purchase_supplier_refunds r
+             where r.supplier_credit_id = c.id and r.original_refund_id is null
+               and not exists (select 1 from public.purchase_supplier_refunds b where b.original_refund_id = r.id)), '[]'::jsonb),
            'uses', coalesce((select jsonb_agg(jsonb_build_object(
                 'allocation_id', a.id, 'obligation_id', a.obligation_id, 'purchase_id', b.id, 'reference', b.original_reference,
                 'amount_cents', a.amount_cents, 'used_on', (a.created_datetime at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date)

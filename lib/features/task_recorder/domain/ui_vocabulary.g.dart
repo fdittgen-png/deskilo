@@ -13721,6 +13721,7 @@ const Set<String> uiLabelKeys = {
   'exportSheetNamePurchaseOrderSends',
   'exportSheetNamePurchaseOrders',
   'exportSheetNamePurchaseSupplierCredits',
+  'exportSheetNamePurchaseSupplierRefunds',
   'exportSheetNameQuotaExtensions',
   'exportSheetNameRightsRequests',
   'exportSheetNameRoomRentalFees',

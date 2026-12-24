@@ -10046,6 +10046,7 @@
   "exportSheetNamePurchaseOrderSends": "Envíos de pedidos",
   "exportSheetNamePurchaseOrders": "Pedidos de compra",
   "exportSheetNamePurchaseSupplierCredits": "Adeudado por proveedores",
+  "exportSheetNamePurchaseSupplierRefunds": "Reembolsos de proveedores",
   "exportSheetNameQuotaExtensions": "Ampliaciones de cuota",
   "exportSheetNameRightsRequests": "Solicitudes de privacidad",
   "exportSheetNameRoomRentalFees": "Tarifas de alquiler",

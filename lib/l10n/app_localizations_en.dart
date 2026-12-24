@@ -17747,6 +17747,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportSheetNamePurchaseSupplierCredits => 'Owed by suppliers';
 
   @override
+  String get exportSheetNamePurchaseSupplierRefunds => 'Refunds from suppliers';
+
+  @override
   String get exportSheetNameQuotaExtensions => 'Quota extensions';
 
   @override

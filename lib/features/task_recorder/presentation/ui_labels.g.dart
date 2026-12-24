@@ -779,6 +779,7 @@ Map<String, _Getter> _part1() => {
   'exportSheetNameDesks': (l) => l.exportSheetNameDesks,
   'exportSheetNamePurchaseLines': (l) => l.exportSheetNamePurchaseLines,
   'exportSheetNamePurchaseOrderLines': (l) => l.exportSheetNamePurchaseOrderLines,
+  'exportSheetNamePurchaseSupplierRefunds': (l) => l.exportSheetNamePurchaseSupplierRefunds,
   'exportSheetNameWorkspaceRoleMembers': (l) => l.exportSheetNameWorkspaceRoleMembers,
   'exportValueNameAccessible': (l) => l.exportValueNameAccessible,
   'exportValueNameExpense': (l) => l.exportValueNameExpense,

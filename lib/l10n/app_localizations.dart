@@ -27457,6 +27457,12 @@ abstract class AppLocalizations {
   /// **'Owed by suppliers'**
   String get exportSheetNamePurchaseSupplierCredits;
 
+  /// exportSheetName: the label for case 'purchase_supplier_refunds'.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds from suppliers'**
+  String get exportSheetNamePurchaseSupplierRefunds;
+
   /// #3485 exportSheetName: the label for case 'quota_extensions'.
   ///
   /// In en, this message translates to:

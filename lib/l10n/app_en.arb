@@ -23828,6 +23828,10 @@
   "@exportSheetNamePurchaseSupplierCredits": {
     "description": "exportSheetName: the label for case 'purchase_supplier_credits'."
   },
+  "exportSheetNamePurchaseSupplierRefunds": "Refunds from suppliers",
+  "@exportSheetNamePurchaseSupplierRefunds": {
+    "description": "exportSheetName: the label for case 'purchase_supplier_refunds'."
+  },
   "exportSheetNameQuotaExtensions": "Quota extensions",
   "@exportSheetNameQuotaExtensions": {
     "description": "#3485 exportSheetName: the label for case 'quota_extensions'."

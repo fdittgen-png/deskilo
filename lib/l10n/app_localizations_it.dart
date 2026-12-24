@@ -17904,6 +17904,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get exportSheetNamePurchaseSupplierCredits => 'Dovuto dai fornitori';
 
   @override
+  String get exportSheetNamePurchaseSupplierRefunds => 'Rimborsi dai fornitori';
+
+  @override
   String get exportSheetNameQuotaExtensions => 'Estensioni di quota';
 
   @override
