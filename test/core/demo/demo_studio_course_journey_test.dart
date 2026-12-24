@@ -593,10 +593,19 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      await tap('session-course-$evening');
+      // the address opens the evening's own details, over the board that shows the evening too
+      Finder inDetails(String key) => find.descendant(
+        of: find.byKey(const ValueKey('class-offer')),
+        matching: find.byKey(ValueKey(key)),
+      );
+      await tester.tap(inDetails('session-course-$evening'));
+      await tester.pumpAndSettle();
       expect(find.text('Book the course: £90.00'), findsOneWidget);
       await tap('course-submit');
-      expect(find.byKey(ValueKey('session-cancel-$evening')), findsOneWidget);
+      expect(inDetails('session-cancel-$evening'), findsOneWidget);
+      await tester.tap(find.byType(CloseButton).last);
+      await tester.pumpAndSettle();
+      expect(find.byKey(ValueKey('session-cancel-$evening')), findsOneWidget, reason: 'the board says it as well');
       await tap('course-line-${course.id}');
       expect(find.text('6 dates to come'), findsOneWidget);
       expect(find.text('£90.00 open'), findsOneWidget);
