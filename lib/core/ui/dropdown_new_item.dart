@@ -21,6 +21,7 @@ class DropdownWithNew extends StatefulWidget {
     this.fieldKey,
     this.helper,
     this.dropdownKey,
+    this.newKey,
   });
 
   final String label;
@@ -42,6 +43,9 @@ class DropdownWithNew extends StatefulWidget {
   final String? fieldKey;
   final String? helper;
   final Key? dropdownKey;
+
+  /// The key of the last choice.
+  final Key? newKey;
 
   @override
   State<DropdownWithNew> createState() => _DropdownWithNewState();
@@ -71,6 +75,7 @@ class _DropdownWithNewState extends State<DropdownWithNew> {
       label: widget.label,
       value: widget.value,
       helper: widget.helper,
+      itemKey: (id) => id == _new ? widget.newKey : null,
       items: [...widget.items, if (widget.onNew != null) (_new, widget.newLabel)],
       onChanged: widget.onChanged == null ? null : _choose,
     ),

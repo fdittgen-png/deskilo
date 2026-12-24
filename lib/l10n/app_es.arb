@@ -21159,6 +21159,10 @@
   "purchaseMatchWhole": "Esta factura no se compara con un pedido: {reason}.",
   "purchaseNeedsReview": "Por revisar",
   "purchaseOrderAddLine": "Añadir una línea",
+  "purchaseOrderAlreadyHere": "Ya está aquí",
+  "@purchaseOrderAlreadyHere": {
+    "description": "Order form: the button beside Save, for goods bought and already here (purchaseOrderAlreadyHere)"
+  },
   "purchaseOrderBadEmail": "Una dirección de correo, o déjelo vacío para imprimir",
   "purchaseOrderBadVatRate": "Un tipo de IVA de 0 a 99",
   "purchaseOrderCancel": "Anular el pedido",
@@ -21175,7 +21179,24 @@
   "purchaseOrderEmail": "Dirección de correo para enviarlo",
   "purchaseOrderExpected": "Entrega prevista",
   "purchaseOrderFreeText": "Texto libre",
+  "purchaseOrderHereNotSent": "El pedido está guardado, pero no se marcó como enviado. Márquelo aquí como enviado y registre después la entrega.",
+  "@purchaseOrderHereNotSent": {
+    "description": "Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)"
+  },
   "purchaseOrderItem": "Artículo del catálogo",
+  "purchaseOrderLastPaid": "Último pago: {amount} el {date}",
+  "@purchaseOrderLastPaid": {
+    "description": "Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the price, arrives formatted with its currency"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderLine": "Línea {n}",
   "purchaseOrderLineReceived": "{description}: {received} de {ordered} recibidos",
   "purchaseOrderMailInvalid": "Una dirección de remitente, un nombre sin < > ni comillas y, la primera vez, la clave de API",
@@ -21250,6 +21271,19 @@
     }
   },
   "purchaseOrderRefused": "El pedido no se modificó. Revise los datos e inténtelo de nuevo.",
+  "purchaseOrderRemember": "Recordar para este proveedor",
+  "@purchaseOrderRemember": {
+    "description": "Order line: a tick that keeps the new price as the supplier's article (purchaseOrderRemember)"
+  },
+  "purchaseOrderRememberFailed": "El pedido está enviado. No se pudo recordar el precio de estos artículos para el proveedor: {items}. Introdúzcalo en el artículo del proveedor.",
+  "@purchaseOrderRememberFailed": {
+    "description": "After an order was sent: the supplier articles that could not be written (purchaseOrderRememberFailed)",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderRemoveLine": "Quitar la línea",
   "purchaseOrderSave": "Guardar el borrador",
   "purchaseOrderSendArrived": "Llegó",

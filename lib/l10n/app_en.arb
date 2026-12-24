@@ -51067,6 +51067,10 @@
   "@purchaseOrderAddLine": {
     "description": "#3307 purchase orders"
   },
+  "purchaseOrderAlreadyHere": "Already here",
+  "@purchaseOrderAlreadyHere": {
+    "description": "Order form: the button beside Save, for goods bought and already here (purchaseOrderAlreadyHere)"
+  },
   "purchaseOrderBadEmail": "One e-mail address, or leave it empty to print",
   "@purchaseOrderBadEmail": {
     "description": "#3307 purchase orders"
@@ -51150,9 +51154,26 @@
   "@purchaseOrderFreeText": {
     "description": "#3307 purchase orders"
   },
+  "purchaseOrderHereNotSent": "The order is saved, but it was not marked as sent. Mark it as sent here, then record the delivery.",
+  "@purchaseOrderHereNotSent": {
+    "description": "Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)"
+  },
   "purchaseOrderItem": "Catalogue item",
   "@purchaseOrderItem": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderLastPaid": "Last paid {amount} on {date}",
+  "@purchaseOrderLastPaid": {
+    "description": "Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the price, arrives formatted with its currency"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "purchaseOrderLine": "Line {n}",
   "@purchaseOrderLine": {
@@ -51391,6 +51412,19 @@
   "purchaseOrderRefused": "The order was not changed. Check the entries and try again.",
   "@purchaseOrderRefused": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderRemember": "Remember for this supplier",
+  "@purchaseOrderRemember": {
+    "description": "Order line: a tick that keeps the new price as the supplier's article (purchaseOrderRemember)"
+  },
+  "purchaseOrderRememberFailed": "The order is sent. The price of these items could not be remembered for the supplier: {items}. Enter it on the supplier article.",
+  "@purchaseOrderRememberFailed": {
+    "description": "After an order was sent: the supplier articles that could not be written (purchaseOrderRememberFailed)",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
   },
   "purchaseOrderRemoveLine": "Remove the line",
   "@purchaseOrderRemoveLine": {

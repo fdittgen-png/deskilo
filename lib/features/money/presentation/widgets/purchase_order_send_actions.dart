@@ -19,10 +19,12 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../application/purchase_order_commands.dart';
 import '../../domain/purchase_order.dart';
+import '../../providers/agreed_articles_provider.dart' show agreedArticlesProvider;
 import '../../providers/purchase_order_providers.dart';
 import '../mail_refusal_text.dart';
 import '../purchase_order_print.dart';
 import '../sent_purchase_order.dart';
+import 'remember_agreed_articles.dart';
 import 'test_side_mail_note.dart';
 
 class PurchaseOrderSendActions extends ConsumerWidget {
@@ -93,6 +95,8 @@ class PurchaseOrderSendActions extends ConsumerWidget {
           context,
           l10n.purchaseOrderSentTo(ref.read(recordingPrivacyProvider) ? order.recipientEmail : sent!.recipient),
         );
+        final missed = await ref.read(agreedArticlesProvider.notifier).remember(workspaceId, order.id);
+        if (context.mounted) tellNotRemembered(context, missed);
       case PurchaseOrderSend(state: PurchaseOrderSendState.refused):
         AppSnack.error(
           context,
@@ -110,15 +114,20 @@ class PurchaseOrderSendActions extends ConsumerWidget {
     WidgetRef ref,
     PurchaseOrderSend send, {
     required bool delivered,
-  }) => runGuarded(
-    context,
-    domain: 'money',
-    message: 'purchase order send decision failed',
-    errorText: context.l10n.purchaseOrderRefused,
-    action: () => ref
-        .read(purchaseOrderCommandsProvider)
-        .resolveSend(workspaceId, send.id, delivered: delivered),
-  );
+  }) async {
+    final decided = await runGuarded(
+      context,
+      domain: 'money',
+      message: 'purchase order send decision failed',
+      errorText: context.l10n.purchaseOrderRefused,
+      action: () => ref
+          .read(purchaseOrderCommandsProvider)
+          .resolveSend(workspaceId, send.id, delivered: delivered),
+    );
+    if (!decided || !delivered || !context.mounted) return;
+    final missed = await ref.read(agreedArticlesProvider.notifier).remember(workspaceId, order.id);
+    if (context.mounted) tellNotRemembered(context, missed);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
