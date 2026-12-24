@@ -4,7 +4,8 @@
 // features meet: the pages of the business's navigation (the entries the
 // sidebar and the drawer show, so a page the person may not open is never
 // offered), three actions, and one record source per kind (members,
-// invoices by number, customers, suppliers; #4936 places and today's
+// invoices by number, customers, suppliers; quotes, orders, items and
+// projects, search_record_sources.dart; #4936 places and today's
 // bookings, search_place_sources.dart; #4834 the guide,
 // search_guide_source.dart) on the repositories that exist, and the values
 // and functions this person may change (search_settings_source.dart).
@@ -30,6 +31,7 @@ import '../features/workspace/providers/workspace_providers.dart';
 import 'create_actions.dart';
 import 'search_guide_source.dart';
 import 'search_place_sources.dart';
+import 'search_record_sources.dart';
 import 'search_settings_source.dart';
 import 'shell/desk_frame.dart';
 import 'shell/shell_drawer_entries.dart';
@@ -218,6 +220,7 @@ List<SearchSource> _sources(BuildContext context, WidgetRef ref) {
         features.contains(_F.purchases) &&
         perms.any({_P.viewFinances, _P.managePurchases}.contains))
       _SupplierSource(ref, wsId, l10n.purchasesSupplier),
+    ...recordSearchSources(context, ref),
     ...placeSearchSources(context, ref),
     // #4834 — the guide, for everyone, as the help is.
     guideSearchSource(context, ref),

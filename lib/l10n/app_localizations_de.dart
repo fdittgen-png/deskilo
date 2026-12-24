@@ -47583,6 +47583,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Eintrag lässt sich nicht öffnen: Es gibt ihn nicht, oder Sie dürfen ihn nicht lesen.';
 
   @override
+  String searchRecordWhere(String kind, String who) {
+    return '$kind · $who';
+  }
+
+  @override
   String searchSettingSaved(String what) {
     return 'Gespeichert: $what';
   }

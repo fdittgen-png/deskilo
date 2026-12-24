@@ -47107,6 +47107,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'This record cannot be opened: it does not exist or you may not read it.';
 
   @override
+  String searchRecordWhere(String kind, String who) {
+    return '$kind · $who';
+  }
+
+  @override
   String searchSettingSaved(String what) {
     return 'Saved: $what';
   }

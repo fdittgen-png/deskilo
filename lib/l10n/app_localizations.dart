@@ -72993,6 +72993,12 @@ abstract class AppLocalizations {
   /// **'This record cannot be opened: it does not exist or you may not read it.'**
   String get searchRecordUnreadable;
 
+  /// a found record: what it is, then the customer or the supplier it is for (Quote · Atelier Lumi)
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} · {who}'**
+  String searchRecordWhere(String kind, String who);
+
   /// a value changed from the search was saved: its name and new value
   ///
   /// In en, this message translates to:

@@ -26302,6 +26302,18 @@
   "searchNothing": "Nichts gefunden für „{query}“.",
   "searchRecent": "Zuletzt geöffnet",
   "searchRecordUnreadable": "Dieser Eintrag lässt sich nicht öffnen: Es gibt ihn nicht, oder Sie dürfen ihn nicht lesen.",
+  "searchRecordWhere": "{kind} · {who}",
+  "@searchRecordWhere": {
+    "description": "a found record: what it is, then the customer or the supplier it is for (Quote · Atelier Lumi)",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
   "searchSettingSaved": "Gespeichert: {what}",
   "@searchSettingSaved": {
     "description": "a value changed from the search was saved: its name and new value",

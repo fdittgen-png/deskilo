@@ -47430,6 +47430,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este registro no se puede abrir: no existe o no puede leerlo.';
 
   @override
+  String searchRecordWhere(String kind, String who) {
+    return '$kind · $who';
+  }
+
+  @override
   String searchSettingSaved(String what) {
     return 'Guardado: $what';
   }

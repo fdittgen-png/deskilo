@@ -47512,6 +47512,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa scheda non si può aprire: non esiste o non può leggerla.';
 
   @override
+  String searchRecordWhere(String kind, String who) {
+    return '$kind · $who';
+  }
+
+  @override
   String searchSettingSaved(String what) {
     return 'Salvato: $what';
   }

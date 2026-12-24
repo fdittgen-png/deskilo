@@ -36,6 +36,18 @@
   "@searchFunctionOn": {
     "description": "a found function: it is switched on"
   },
+  "searchRecordWhere": "{kind} · {who}",
+  "@searchRecordWhere": {
+    "description": "a found record: what it is, then the customer or the supplier it is for (Quote · Atelier Lumi)",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
   "searchFunctionOff": "aus",
   "@searchFunctionOff": {
     "description": "a found function: it is switched off"

@@ -4716,6 +4716,7 @@ const Set<String> uiKeys = {
   'purchase-match-order',
   'purchase-match-retry',
   'purchase-notice',
+  'purchase-order',
   'purchase-order-add-line',
   'purchase-order-bill-retry',
   'purchase-order-cancel-confirm',

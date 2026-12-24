@@ -47636,6 +47636,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette fiche ne peut pas être ouverte : elle n\'existe pas ou vous ne pouvez pas la lire.';
 
   @override
+  String searchRecordWhere(String kind, String who) {
+    return '$kind · $who';
+  }
+
+  @override
   String searchSettingSaved(String what) {
     return 'Enregistré : $what';
   }
