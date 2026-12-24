@@ -24,6 +24,9 @@ class DemoViewer {
   /// What the person looking may do in the open business.
   Set<WorkspacePermission> get permissions => _ref.mounted ? _ref.read(myPermissionsProvider) : const {};
 
+  /// The person looking, as a member of the open business; null while they are not known.
+  String? get memberId => _ref.mounted ? _ref.read(myMemberProvider).value?.id : null;
+
   /// The settings of the open business; null while they are not known.
   SettingsSet? get settings => _ref.mounted ? _ref.read(currentSettingsProvider).value : null;
 }

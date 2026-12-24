@@ -50,8 +50,6 @@ Future<ExactQuantity> _onHand(ProviderContainer container, String itemId) async 
 }
 
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
-
   test('goods the owner put away stand for the administrator: on the order, on its bill and on hand', () async {
     final visit = DemoVisit();
     final owner = await visit.lookAs(DemoPersona.owner);

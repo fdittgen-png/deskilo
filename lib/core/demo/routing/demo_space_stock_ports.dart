@@ -10,7 +10,6 @@ import '../data/demo_stock_trace.dart';
 import '../data/demo_stock_trace_chain.dart';
 import '../data/demo_stock_track_find.dart';
 import '../data/demo_stock_where_is.dart';
-import '../data/demo_till.dart';
 import '../data/demo_till_lots.dart' show DemoTillStock;
 import '../data/purchase_order_repository.dart';
 import '../data/purchase_repository.dart';
@@ -18,6 +17,7 @@ import '../demo_space_pick.dart';
 import '../demo_unit_overrides.dart';
 import 'demo_routing_features.dart';
 import 'demo_space_stock_kit.dart';
+import 'demo_space_till_ports.dart' show DemoTills;
 
 /// What a figure over the open business's money waits for: opening its stock writes the sales and credits it is seeded
 /// with, and a business may open on its overview, before any page read the stock. Null where a business keeps none.
@@ -92,7 +92,7 @@ List<Override> demoStockPortOverrides(DemoStocks stocks) => [
 /// backwards, and what carries a track ID: the lots, the pieces and those sales.
 List<Override> demoStockTraceOverrides(
   DemoStocks stocks,
-  DemoSpaces<DemoTill> tills,
+  DemoTills tills,
 ) => [
   // #4520 the stock from the ledger
   tillStockPortProvider.overrideWith(
@@ -101,7 +101,7 @@ List<Override> demoStockTraceOverrides(
   stockTraceChainReaderProvider.overrideWith(
     (ref) => DemoStockTraceChain(
       stocks.of(ref).ledger,
-      sold: () => demoPickSpace(ref, tills).soldLines,
+      sold: () => tills.of(ref).soldLines,
     ),
   ),
   stockTrackFinderProvider.overrideWith(
@@ -109,7 +109,7 @@ List<Override> demoStockTraceOverrides(
       stocks.of(ref).ledger,
       stocks.of(ref).expiry,
       stocks.of(ref).tags,
-      sold: () => demoPickSpace(ref, tills).soldLines,
+      sold: () => tills.of(ref).soldLines,
       held: () => ref.read(myPermissionsProvider),
     ),
   ),

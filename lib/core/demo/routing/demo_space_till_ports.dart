@@ -19,6 +19,7 @@ import '../demo_space_pick.dart';
 import 'demo_routing_features.dart';
 import 'demo_space_routing_rules.dart';
 import 'demo_space_stock_kit.dart' show DemoStocks;
+import 'demo_viewer.dart';
 
 /// #5230 -- the setting that holds a business's declaration of a fiscal register obligation.
 const _fiscalObligationKey = 'counter.fiscal_obligation';
@@ -37,40 +38,52 @@ final List<SettingVersion> demoTillDeclarationSeed = [
     ),
 ];
 
+/// The tills of a Demo session, one per business, each over its own drawer. They belong to the session's fixture, so an
+/// open shift, its sales and its cash stand whoever the visitor looks as; a Demo started over has tills of its own.
+class DemoTills {
+  DemoTills._(DemoFixture fixture)
+    : _tills = demoTills(fixture, demoSpacesOf((key) => DemoTillDrawer(currency: key.currency)));
+
+  /// The one [DemoTills] of [fixture], whichever container asks.
+  factory DemoTills.on(DemoFixture fixture) => _byFixture[fixture] ??= DemoTills._(fixture);
+
+  /// Kept beside the fixture and not in it: the fixture knows no routing.
+  static final _byFixture = Expando<DemoTills>('demo tills');
+
+  final DemoSpaces<DemoTill> _tills;
+
+  /// The till of the open business as [ref]'s container looks at it. Whatever a sale or its drawer asks of the person
+  /// and the settings is handed over again each time: any port of the till may be the first a container reads.
+  DemoTill of(Ref ref) {
+    final viewer = DemoViewer.of(ref);
+    final source = ref.read(settingsSourceProvider);
+    final till = demoPickSpace(ref, _tills)
+      // #5230 -- the readiness reads the declaration the business's settings hold, as the server does
+      ..declaration = ((ws) async =>
+          '${(await source.load(ws)).effective[_fiscalObligationKey] ?? 'register_required'}');
+    // #4367 -- the till's own drawer (the till seeds it) follows the business's settings and the person's rights
+    till.drawer!
+      ..rules = (() => switch (viewer.settings) {
+        final settings? => demoDrawerSettingsOf(settings),
+        null => demoUnsetDrawerSettings,
+      })
+      ..canSeeFinances = (() => viewer.permissions.contains(WorkspacePermission.viewFinances))
+      ..canRecordOutgoing = (() => viewer.permissions.contains(WorkspacePermission.recordOutgoingPayments))
+      ..me = (() => viewer.memberId ?? 'demo-member');
+    return till;
+  }
+}
+
 /// The till ports of the space being looked at.
-List<Override> demoTillOverrides(DemoSpaces<DemoTill> tills, DemoStocks stocks) => [
+List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks) => [
   // #4811 -- a sale's goods leave the business's own stock ledger (the till checks the ledger is its business's)
   tillPortProvider.overrideWith((ref) {
     final ledger = stocks.of(ref).ledger;
-    final settings = ref.read(settingsSourceProvider);
-    return demoPickSpace<DemoTill>(ref, tills)
-      ..goods = (() => ledger)
-      // #5230 -- the readiness reads the declaration the business's settings hold, as the server does
-      ..declaration = ((ws) async {
-        final set = await settings.load(ws);
-        return '${set.effective[_fiscalObligationKey] ?? 'register_required'}';
-      });
+    return tills.of(ref)..goods = (() => ledger);
   }),
-  counterBookPortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
-  // #4367 — the drawer follows the business's settings and the person's rights, as the server does.
-  tillDrawerPortProvider.overrideWith((ref) {
-    // the till's own drawer: the till seeds it (#4367)
-    return demoPickSpace<DemoTill>(ref, tills).drawer!
-      ..rules = (() {
-        final settings = ref.read(currentSettingsProvider).asData?.value;
-        return settings == null
-            ? demoUnsetDrawerSettings
-            : demoDrawerSettingsOf(settings);
-      })
-      ..canSeeFinances = (() => ref
-          .read(myPermissionsProvider)
-          .contains(WorkspacePermission.viewFinances))
-      ..canRecordOutgoing = (() => ref
-          .read(myPermissionsProvider)
-          .contains(WorkspacePermission.recordOutgoingPayments))
-      ..me = (() => ref.read(myMemberProvider).value?.id ?? 'demo-member');
-  }),
-  tillOfflinePortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
+  counterBookPortProvider.overrideWith((ref) => tills.of(ref)),
+  tillDrawerPortProvider.overrideWith((ref) => tills.of(ref).drawer!),
+  tillOfflinePortProvider.overrideWith((ref) => tills.of(ref)),
   // #4369 -- the German TSE, kept in memory
   tseConnectionPortProvider.overrideWithValue(DemoTseConnection()),
   dsfinvkPortProvider.overrideWithValue(DemoDsfinvk()), // #4370

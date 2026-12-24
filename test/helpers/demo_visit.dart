@@ -16,6 +16,7 @@ import 'demo_journey.dart';
 /// made as the Demo makes it. For tests that read the ports and need no page.
 class DemoVisit {
   DemoVisit() : _journey = DemoJourney.start() {
+    TestWidgetsFlutterBinding.ensureInitialized(); // the settings are read from the app's own assets
     addTearDown(() {
       _container?.dispose();
       _journey.dispose();
