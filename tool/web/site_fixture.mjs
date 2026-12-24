@@ -4,7 +4,7 @@
 // through the real tools that makes a package of it, and the server the host runs.
 import assert from 'node:assert/strict';
 import {spawn, spawnSync} from 'node:child_process';
-import {mkdirSync, writeFileSync} from 'node:fs';
+import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -47,9 +47,14 @@ const server = require('http').createServer((req, res) => {
 server.listen(process.env.PORT, () => console.log('DesKilo site on ' + server.address().port));
 `;
 
-/// The server the web host runs, from its own branch; nothing where this checkout does not know it.
-const branch = spawnSync('git', ['show', 'origin/hosting/godaddy:server.js'], {cwd: repository, encoding: 'utf8'});
-export const hostServer = branch.status === 0 ? branch.stdout : null;
+/// The server the web host runs: the file SITE_SERVER names (the workflow has the branch it lives
+/// on beside this checkout), else from that branch; nothing where this checkout does not know it.
+function readHostServer() {
+  if (process.env.SITE_SERVER) return readFileSync(process.env.SITE_SERVER, 'utf8');
+  const branch = spawnSync('git', ['show', 'origin/hosting/godaddy:server.js'], {cwd: repository, encoding: 'utf8'});
+  return branch.status === 0 ? branch.stdout : null;
+}
+export const hostServer = readHostServer();
 
 /// Runs the tool [script] of the repository with [args] for the build of [source]; a tool that fails ends the test.
 export function runTool(script, args, source = commit) {
