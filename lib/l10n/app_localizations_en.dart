@@ -40335,6 +40335,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Approved: it is now owed to the supplier';
 
   @override
+  String get purchasesApprovedHeld =>
+      'Approved. It is not to be paid yet: it differs from the goods accepted';
+
+  @override
   String purchasesClaimApplied(String number) {
     return 'Applied to invoice $number';
   }

@@ -40608,6 +40608,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchasesApprovedDone => 'Aprobada: ahora se debe al proveedor';
 
   @override
+  String get purchasesApprovedHeld =>
+      'Aprobada. Aún no se debe pagar: difiere de las mercancías aceptadas';
+
+  @override
   String purchasesClaimApplied(String number) {
     return 'Aplicado a la factura $number';
   }
