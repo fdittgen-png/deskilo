@@ -48203,6 +48203,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchWordsFunctionDunning => 'impayé, relancer';
 
   @override
+  String get searchWordsFunctionEmployees =>
+      'employé, personnel, salaire, contrat de travail';
+
+  @override
   String get searchWordsFunctionInvoiceCreditNotes =>
       'remboursement, rembourser, annuler une facture';
 

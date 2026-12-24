@@ -26471,6 +26471,7 @@
   "searchWordsFunctionCustomerQuotes": "cotización, estimación",
   "searchWordsFunctionDocuments": "archivos, contratos, carpeta",
   "searchWordsFunctionDunning": "vencido, impagado, moroso",
+  "searchWordsFunctionEmployees": "trabajador, nómina, salario, contrato de trabajo",
   "searchWordsFunctionInvoiceCreditNotes": "devolución, reembolso, anular una factura, abono",
   "searchWordsFunctionMemberDataExport": "borrar mis datos, eliminar mi cuenta",
   "searchWordsFunctionMultiSite": "sucursal, filial, segunda tienda",

@@ -48153,6 +48153,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'überfällig, unbezahlt, zahlungsverzug';
 
   @override
+  String get searchWordsFunctionEmployees =>
+      'mitarbeiter, personal, gehalt, arbeitsvertrag';
+
+  @override
   String get searchWordsFunctionInvoiceCreditNotes =>
       'rückerstattung, geld zurück, rechnung stornieren';
 

@@ -48082,6 +48082,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get searchWordsFunctionDunning => 'scaduto, non pagato, insoluto';
 
   @override
+  String get searchWordsFunctionEmployees =>
+      'personale, stipendio, salario, contratto di lavoro';
+
+  @override
   String get searchWordsFunctionInvoiceCreditNotes =>
       'rimborso, rimborsare, annullare una fattura, storno';
 

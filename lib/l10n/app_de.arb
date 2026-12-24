@@ -26471,6 +26471,7 @@
   "searchWordsFunctionCustomerQuotes": "kostenvoranschlag, offerte, preisangebot",
   "searchWordsFunctionDocuments": "dateien, verträge, ordner",
   "searchWordsFunctionDunning": "überfällig, unbezahlt, zahlungsverzug",
+  "searchWordsFunctionEmployees": "mitarbeiter, personal, gehalt, arbeitsvertrag",
   "searchWordsFunctionInvoiceCreditNotes": "rückerstattung, geld zurück, rechnung stornieren",
   "searchWordsFunctionMemberDataExport": "daten löschen, konto löschen",
   "searchWordsFunctionMultiSite": "filiale, zweigstelle, zweites geschäft",
