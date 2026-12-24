@@ -3,7 +3,6 @@
 // While a variant of an item is still to be chosen and variants have prices of their own, a line of a quote or an order
 // shows no price: the item's price would be gone after the save. Chosen, the variant's price is there.
 import 'package:deskilo/core/navigation/routes.dart';
-import 'package:deskilo/features/money/domain/line_price.dart';
 import 'package:deskilo/features/money/domain/line_variant.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/providers/item_variants_provider.dart';

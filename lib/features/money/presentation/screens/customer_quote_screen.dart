@@ -86,17 +86,20 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
     _missing = missing;
   }
 
+  /// Rests the actions while one is on its way, and takes back what the last one answered.
+  void _start() => setState(() {
+    _busy = true;
+    _said = null;
+    _missing = const [];
+    _asksForPart = false;
+  });
+
   Future<void> _run(
     String workspaceId,
     Future<CommandOutcome<Object?>> Function(CustomerQuoteCommands) act, {
     bool leave = false,
   }) async {
-    setState(() {
-      _busy = true;
-      _said = null;
-      _missing = const [];
-      _asksForPart = false;
-    });
+    _start();
     final outcome = await act(ref.read(customerQuoteCommandProvider));
     if (!mounted) return;
     ref
@@ -122,12 +125,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
 
   /// #4623 SO2 -- the order of the accepted quote: made, or the one it has; then opened.
   Future<void> _makeOrder(String workspaceId, CustomerQuote quote) async {
-    setState(() {
-      _busy = true;
-      _said = null;
-      _missing = const [];
-      _asksForPart = false;
-    });
+    _start();
     final outcome = await ref.read(customerOrderCommandProvider).fromQuote(workspaceId, quote.id);
     if (!mounted) return;
     ref

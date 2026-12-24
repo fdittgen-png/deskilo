@@ -4,8 +4,6 @@
 // day and the features it has on, each read when a price is asked for, so a change made in the Demo counts at once.
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 
-import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show myPermissionsProvider;
-
 import '../features/enabled_feature_keys.dart';
 import '../time/business_day.dart';
 import '../time/clock.dart';
@@ -20,7 +18,7 @@ DemoLinePrices demoLinePrices(Ref ref, DemoMoney money) => _OpenSpaceReader(ref,
 
 /// The open space's reader: it answers whom the server answers, and knows the variants of the space's stock.
 class _OpenSpaceReader extends DemoLinePrices implements DemoVariantChoices {
-  const _OpenSpaceReader(this._ref, super.sources);
+  const _OpenSpaceReader(this._ref, super._sources);
 
   final Ref _ref;
 
