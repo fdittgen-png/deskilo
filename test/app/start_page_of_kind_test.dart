@@ -69,6 +69,7 @@ void main() {
     ('salon', '/workspace-overview', '/calendar'),
     ('service', '/workspace-overview', '/calendar'),
     ('freelancer', '/workspace-overview', '/calendar'),
+    ('association', '/workspace-overview', '/calendar'),
     ('coworking', '/workspace-overview', '/reserve'),
   ]) {
     testWidgets('from Me, the kind $kind opens on the page its profile gives', (tester) async {

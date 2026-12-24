@@ -9414,6 +9414,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Not yet stable — switched on only if you tick it';
 
   @override
+  String get businessKindDescAssociation =>
+      'A club, an association or a cooperative with members who pay a fee and a board that decides.';
+
+  @override
   String get businessKindDescCoworking =>
       'Members book seats, desks and rooms on a floor plan.';
 
@@ -9485,6 +9489,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessKindMoreTitle => 'It is also… (optional)';
+
+  @override
+  String get businessKindNameAssociation => 'Association';
 
   @override
   String get businessKindNameCoworking => 'Coworking space';
@@ -15065,6 +15072,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discoveryKindAll => 'All kinds';
+
+  @override
+  String get discoveryKindAssociations => 'Associations';
 
   @override
   String get discoveryKindCoworking => 'Coworking';

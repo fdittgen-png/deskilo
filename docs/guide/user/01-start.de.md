@@ -477,6 +477,7 @@ Sie öffnen den Raum und möchten zuerst sehen, was auf Sie wartet, dann die Zah
   - Praxis und Salon: **Kommende Termine**, **Noch zu bezahlen**, **Fakturiert**, **Zu zahlen**.
   - Laden: **Verkäufe heute**, **Waren zum Nachbestellen**, **Zu zahlen**, **Noch zu bezahlen**.
   - Freiberufler:in und Dienstleistungsunternehmen: **Fakturiert**, **Noch zu bezahlen**, **Offene Angebote**, **Zu zahlen**.
+  - Verein: **Aktive Mitgliedschaften**, **Noch zu bezahlen**, **Wartet auf eine Entscheidung**, **Zu zahlen**.
   - Coworking-Space und ein Geschäft ohne gewählte Art: **Platzauslastung**, **Aktive Mitgliedschaften**, **Fakturiert**, **Noch zu bezahlen**.
 - Eine Zahl, deren Funktion ausgeschaltet ist, die Ihre Rolle nicht lesen darf oder die keine Antwort hat, gehört nicht zu den vier: Die nächste für Ihre Art von Geschäft rückt nach. Die ohne Antwort steht unter **Weitere Zahlen** und sagt, warum.
 - Die Kacheln, die Sie anheften, stehen vor den vier, und jede steht dort nur einmal.

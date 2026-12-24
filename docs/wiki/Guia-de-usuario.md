@@ -538,6 +538,7 @@ Abre el espacio y quiere ver primero lo que le espera, y después las cifras que
   - Consulta y salón: **Próximas citas**, **Pendiente de cobro**, **Facturado**, **Por pagar**.
   - Tienda: **Ventas de hoy**, **Artículos por reponer**, **Por pagar**, **Pendiente de cobro**.
   - Profesional independiente y empresa de servicios: **Facturado**, **Pendiente de cobro**, **Presupuestos abiertos**, **Por pagar**.
+  - Asociación: **Membresías activas**, **Pendiente de cobro**, **En espera de una decisión**, **Por pagar**.
   - Espacio de coworking, y negocio sin tipo elegido: **Ocupación de puestos**, **Membresías activas**, **Facturado**, **Pendiente de cobro**.
 - Una cifra cuya función está desactivada, que su rol no puede leer o que no tiene respuesta no está entre las cuatro: la siguiente de su tipo de negocio ocupa su lugar. La que no tiene respuesta está en **Más cifras** y dice por qué.
 - Los mosaicos que usted fija van antes de las cuatro, y cada uno aparece ahí una sola vez.
@@ -5147,6 +5148,7 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 - **Autónomo** es para una persona que vende servicios a clientes: mantiene los lugares desactivados y activa la facturación, los clientes de facturación, los presupuestos y las compras, nunca un proveedor, mensajes ni una página pública.
 - **Tienda** es para un negocio que compra, guarda en stock y vende mercancías. Mantiene los lugares desactivados y propone el stock (recepción, salida, lotes por fecha, puntos de reposición), los servicios como catálogo, las compras y los pedidos. También elige el **tipo de tienda** — comestibles, panadería, carnicería, floristería, tienda de barrio, venta al por mayor u otra tienda: cambia las palabras y los ejemplos, nunca lo que hace la aplicación. Si vende al peso, active **Las mercancías se venden al peso** en los ajustes del stock: un artículo nuevo se propone entonces en kilogramos. La caja (**Tickets de caja**, **Sesiones de caja y cierre del día**) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja; las etiquetas RFID se ofrecen, nunca se proponen.
+- **Asociación** es para un club, una asociación o una cooperativa. Mantiene los lugares desactivados y propone una cuota por socio, las facturas, las compras, los mensajes, los documentos y los eventos. Un gasto o un pago espera una decisión; quien está solo decide solo.
 - Me nombra el tipo que cada uno de sus negocios eligió, junto a su país y su moneda.
 
 **Véase también:** [Funciones](#activar-o-desactivar-procesos-enteros)

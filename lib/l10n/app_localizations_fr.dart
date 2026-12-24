@@ -9516,6 +9516,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pas encore stable — activé seulement si vous cochez';
 
   @override
+  String get businessKindDescAssociation =>
+      'Un club, une association ou une coopérative dont les membres paient une cotisation et dont un bureau décide.';
+
+  @override
   String get businessKindDescCoworking =>
       'Les membres réservent places, bureaux et salles sur un plan.';
 
@@ -9588,6 +9592,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get businessKindMoreTitle => 'C’est aussi… (facultatif)';
+
+  @override
+  String get businessKindNameAssociation => 'Association';
 
   @override
   String get businessKindNameCoworking => 'Espace de coworking';
@@ -15229,6 +15236,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get discoveryKindAll => 'Tous les types';
+
+  @override
+  String get discoveryKindAssociations => 'Associations';
 
   @override
   String get discoveryKindCoworking => 'Coworking';

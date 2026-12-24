@@ -477,6 +477,7 @@ You open the space and want to see first what needs you, then the figures you ma
   - Practice and salon: **Appointments ahead**, **Still to be paid**, **Invoiced**, **To pay**.
   - Shop: **Sales today**, **Goods to order again**, **To pay**, **Still to be paid**.
   - Freelancer and service business: **Invoiced**, **Still to be paid**, **Open quotes**, **To pay**.
+  - Association: **Active memberships**, **Still to be paid**, **Waiting for a decision**, **To pay**.
   - Coworking space, and a business that chose no kind: **Seat utilisation**, **Active memberships**, **Invoiced**, **Still to be paid**.
 - A figure whose feature is off, that your role may not read or that has no answer is not among the four: the next one of your kind of business moves up. The one without an answer stands under **More figures** and says why.
 - The tiles you pin stand before the four, and each stands there only once.

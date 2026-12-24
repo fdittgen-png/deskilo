@@ -516,6 +516,7 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
   - Ambulatorio e salone: **Prossimi appuntamenti**, **Ancora da incassare**, **Fatturato**, **Da pagare**.
   - Negozio: **Vendite di oggi**, **Articoli da riordinare**, **Da pagare**, **Ancora da incassare**.
   - Libero professionista e impresa di servizi: **Fatturato**, **Ancora da incassare**, **Preventivi aperti**, **Da pagare**.
+  - Associazione: **Iscrizioni attive**, **Ancora da incassare**, **In attesa di una decisione**, **Da pagare**.
   - Spazio di coworking, e attività senza un tipo scelto: **Occupazione dei posti**, **Iscrizioni attive**, **Fatturato**, **Ancora da incassare**.
 - Una cifra la cui funzione è disattivata, che il Suo ruolo non può leggere o che non ha risposta non è tra le quattro: la successiva per il Suo tipo di attività prende il suo posto. Quella senza risposta sta sotto **Altre cifre** e dice perché.
 - I riquadri che fissa vengono prima delle quattro, e ciascuno vi compare una sola volta.
@@ -4909,6 +4910,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 - **Libero professionista** è per una persona che vende servizi ai clienti: tiene disattivati i luoghi e attiva la fatturazione, i clienti di fatturazione, i preventivi e gli acquisti, mai un fornitore, i messaggi o una pagina pubblica.
 - **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
+- **Associazione** è per un club, un’associazione o una cooperativa. Tiene disattivati i luoghi e propone una quota per membro, le fatture, gli acquisti, i messaggi, i documenti e gli eventi. Una spesa o un pagamento attende una decisione; chi è solo decide da solo.
 - Me indica il tipo che ciascuna delle sue attività ha scelto, accanto al paese e alla valuta.
 
 **Vedi anche:** [Funzioni](help:user.features.processes)
@@ -9466,6 +9468,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 | **Libero professionista** | Una persona che vende e fattura i propri servizi: clienti, preventivi e fatture, senza locali. |
 | **Negozio** | Merce acquistata, tenuta a magazzino e venduta: un alimentari, un panificio, una macelleria, un fiorista o un negozio di quartiere. |
 | **Impresa di servizi** | Qualsiasi altra attività che vende i propri servizi. |
+| **Associazione** | Un club, un’associazione o una cooperativa con membri che pagano una quota e un direttivo che decide. |
 
 **Passaggi**
 
@@ -9483,6 +9486,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 - **Studio**, **Ambulatorio** e **Salone** propongono anche **Lezioni e appuntamenti**, **Carnet di sessioni**, **Appuntamenti** e **Avvisi di sessione**; uno studio, inoltre, **Corsi su richiesta** e **Prenotazioni delle sale**. Uno studio offre i suoi servizi prima come lezioni, un ambulatorio o un salone come appuntamenti ([Offerto come sessione](help:user.money.services.session)).
 - Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)), corsi interi, ognuno con il suo titolo, il suo numero di sessioni e il suo prezzo ([Un corso nell’orario](help:user.sessions.timetable.course)), e, con **Appuntamenti**, un’ora libera ([Appuntamenti](help:user.sessions.appointments)); può anche prenotare per un cliente ([Prenotare per un cliente](help:user.sessions.book-for-client)). Con **Carnet di sessioni**, vende carnet, prove e sessioni singole con la loro fattura ([Carnet e abbonamenti](help:user.sessions.products)).
 - **Libero professionista** e **Impresa di servizi** propongono anche **Preventivi ai clienti** e **Avanzamento dei servizi**. **Negozio** propone il magazzino, gli ordini e la cassa. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa.
+- Un’**Associazione** propone anche i messaggi, l’**Elenco dei membri**, la **Scheda membro**, la **Biblioteca documenti** e la **Scheda Eventi**, senza fornitore di pagamenti, pagina pubblica né preventivi.
 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](help:user.workspace.settings.business-kind) · [Attivare o disattivare interi processi](help:user.features.processes)
 

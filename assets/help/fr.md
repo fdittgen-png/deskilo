@@ -516,6 +516,7 @@ Vous ouvrez l'espace et voulez voir d'abord ce qui vous attend, puis les chiffre
   - Cabinet et salon : **Rendez-vous à venir**, **Reste à encaisser**, **Facturé**, **À payer**.
   - Commerce : **Ventes du jour**, **Articles à recommander**, **À payer**, **Reste à encaisser**.
   - Indépendant·e et entreprise de services : **Facturé**, **Reste à encaisser**, **Devis en attente**, **À payer**.
+  - Association : **Adhésions actives**, **Reste à encaisser**, **En attente d’une décision**, **À payer**.
   - Espace de coworking, et activité sans type choisi : **Occupation des places**, **Adhésions actives**, **Facturé**, **Reste à encaisser**.
 - Un chiffre dont la fonction est désactivée, que votre rôle ne peut pas lire ou qui n'a pas de réponse ne fait pas partie des quatre : le suivant pour votre type d'activité prend sa place. Celui qui n'a pas de réponse se trouve sous **Autres chiffres** et dit pourquoi.
 - Les tuiles que vous épinglez viennent avant les quatre, et chacune n'y figure qu'une fois.
@@ -4909,6 +4910,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 - **Indépendant** est pour une personne seule qui vend des services à des clients : il garde les lieux désactivés et active la facturation, les clients de facturation, les devis et les achats, jamais un prestataire, des messages ni une page publique.
 - **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse ; les puces RFID sont offertes, jamais proposées.
+- **Association** est pour un club, une association ou une coopérative. Elle garde les lieux désactivés et propose une cotisation par membre, les factures, les achats, les messages, les documents et les événements. Une dépense ou un paiement attend une décision ; qui est seul décide seul.
 - Me nomme le type que chacune de vos activités a choisi, à côté de son pays et de sa devise.
 
 **Voir aussi:** [Fonctions](help:user.features.processes)
@@ -9466,6 +9468,7 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 | **Indépendant·e** | Une personne qui vend et facture ses propres services : clients, devis et factures, sans local. |
 | **Commerce** | Des marchandises achetées, tenues en stock et vendues : une épicerie, une boulangerie, une boucherie, un fleuriste ou une supérette. |
 | **Entreprise de services** | Toute autre entreprise qui vend ses services. |
+| **Association** | Un club, une association ou une coopérative dont les membres paient une cotisation et dont un bureau décide. |
 
 **Étapes**
 
@@ -9483,6 +9486,7 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 - **Studio**, **Cabinet** et **Salon** proposent aussi **Cours et rendez-vous**, **Cartes de séances**, **Rendez-vous** et **Avis de séance** ; un studio, en plus, **Cours sur demande** et **Réservations de salles**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](help:user.money.services.session)).
 - Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](help:user.sessions.booking)), des cycles entiers, chacun avec son titre, son nombre de séances et son prix ([Un cycle dans l’emploi du temps](help:user.sessions.timetable.course)), et, avec **Rendez-vous**, une heure libre ([Rendez-vous](help:user.sessions.appointments)) ; vous pouvez aussi réserver pour un client ([Réserver pour un client](help:user.sessions.book-for-client)). Avec **Cartes de séances**, vous vendez les cartes, les essais et les séances uniques avec leur facture ([Cartes et abonnements](help:user.sessions.products)).
 - **Indépendant·e** et **Entreprise de services** proposent aussi **Devis clients** et **Suivi des prestations**. **Commerce** propose son stock, ses commandes et sa caisse. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse.
+- Une **Association** propose aussi les messages, l’**Annuaire des membres**, la **Fiche membre**, la **Bibliothèque de documents** et l’**Onglet Événements**, sans prestataire de paiement, page publique ni devis.
 
 **Voir aussi :** [Quel genre d’activité est-ce ? (Guide utilisateur)](help:user.workspace.settings.business-kind) · [Activer et désactiver des fonctions](help:user.features.processes)
 

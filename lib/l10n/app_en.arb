@@ -12417,6 +12417,10 @@
   "@businessKindConsentTitle": {
     "description": "#3550 the heading over features in beta that are switched on only when ticked"
   },
+  "businessKindDescAssociation": "A club, an association or a cooperative with members who pay a fee and a board that decides.",
+  "@businessKindDescAssociation": {
+    "description": "The line under the name of the business kind Association"
+  },
   "businessKindDescCoworking": "Members book seats, desks and rooms on a floor plan.",
   "@businessKindDescCoworking": {
     "description": "#3550 the one-line description of the business kind 'coworking'"
@@ -12514,6 +12518,10 @@
   "businessKindMoreTitle": "It is also… (optional)",
   "@businessKindMoreTitle": {
     "description": "#3550 the optional further kinds below the primary one"
+  },
+  "businessKindNameAssociation": "Association",
+  "@businessKindNameAssociation": {
+    "description": "The business kind of a club, an association or a cooperative: its name"
   },
   "businessKindNameCoworking": "Coworking space",
   "@businessKindNameCoworking": {
@@ -20068,6 +20076,10 @@
   "discoveryKindAll": "All kinds",
   "@discoveryKindAll": {
     "description": "#3554 Discover: the chip that shows businesses of every kind; also the way back from a kind with no result"
+  },
+  "discoveryKindAssociations": "Associations",
+  "@discoveryKindAssociations": {
+    "description": "The chip in Discover that narrows to associations (plural)"
   },
   "discoveryKindCoworking": "Coworking",
   "@discoveryKindCoworking": {

@@ -20,9 +20,9 @@ $$;
 select is((select feature_profile -> 'placeBooking' from public.business_kinds where code = 'coworking'),
           'true'::jsonb, 'coworking proposes its places: switching back to it restores them (1076, #4619)');
 select is((select count(*)::int from public.business_kinds
-            where code in ('studio', 'practice', 'salon', 'freelancer', 'shop', 'service')
+            where code in ('studio', 'practice', 'salon', 'freelancer', 'shop', 'service', 'association')
               and feature_profile -> 'placeBooking' = 'false'::jsonb),
-          6, 'the six other kinds switch the places off');
+          7, 'the seven other kinds switch the places off');
 select is((select count(*)::int from public.business_kinds k, jsonb_object_keys(k.feature_profile) key
             where not (public.feature_registry() ? key)),
           0, 'every key of every seeded profile is a registered flag');

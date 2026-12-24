@@ -477,6 +477,7 @@ Vous ouvrez l'espace et voulez voir d'abord ce qui vous attend, puis les chiffre
   - Cabinet et salon : **Rendez-vous à venir**, **Reste à encaisser**, **Facturé**, **À payer**.
   - Commerce : **Ventes du jour**, **Articles à recommander**, **À payer**, **Reste à encaisser**.
   - Indépendant·e et entreprise de services : **Facturé**, **Reste à encaisser**, **Devis en attente**, **À payer**.
+  - Association : **Adhésions actives**, **Reste à encaisser**, **En attente d’une décision**, **À payer**.
   - Espace de coworking, et activité sans type choisi : **Occupation des places**, **Adhésions actives**, **Facturé**, **Reste à encaisser**.
 - Un chiffre dont la fonction est désactivée, que votre rôle ne peut pas lire ou qui n'a pas de réponse ne fait pas partie des quatre : le suivant pour votre type d'activité prend sa place. Celui qui n'a pas de réponse se trouve sous **Autres chiffres** et dit pourquoi.
 - Les tuiles que vous épinglez viennent avant les quatre, et chacune n'y figure qu'une fois.

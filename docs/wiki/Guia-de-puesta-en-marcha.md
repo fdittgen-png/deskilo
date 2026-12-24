@@ -75,6 +75,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 | **Profesional independiente** | Una persona que vende y factura sus propios servicios: clientes, presupuestos y facturas, sin local. |
 | **Tienda** | Mercancías compradas, guardadas en stock y vendidas: una tienda de comestibles, una panadería, una carnicería, una floristería o una tienda de barrio. |
 | **Empresa de servicios** | Cualquier otro negocio que vende sus servicios. |
+| **Asociación** | Un club, una asociación o una cooperativa con socios que pagan una cuota y una junta que decide. |
 
 **Pasos**
 
@@ -92,6 +93,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 - **Estudio**, **Consulta** y **Salón** proponen además **Clases y citas**, **Bonos de sesiones**, **Citas** y **Avisos de sesión**; un estudio, también **Clases bajo solicitud** y **Reservas de salas**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](Guia-de-usuario#ofrecido-como-sesión)).
 - Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](Guia-de-usuario#clases)), cursos completos, cada uno con su título, su número de sesiones y su precio ([Un curso en el horario](Guia-de-usuario#un-curso-en-el-horario)), y, con **Citas**, una hora libre ([Citas](Guia-de-usuario#reservar-una-cita)); también puede reservar para un cliente ([Reservar para un cliente](Guia-de-usuario#reservar-para-un-cliente)). Con **Bonos de sesiones**, vende bonos, pruebas y sesiones sueltas con su factura ([Bonos y membresías](Guia-de-usuario#bonos-y-membresías)).
 - **Profesional independiente** y **Empresa de servicios** proponen además **Presupuestos de clientes** y **Seguimiento de servicios**. **Tienda** propone su stock, sus pedidos y su caja. La caja (**Tickets de caja**, **Sesiones de caja y cierre del día**) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja.
+- Una **Asociación** propone además los mensajes, el **Directorio de miembros**, la **Ficha de socio**, la **Biblioteca de documentos** y la **Pestaña Eventos**, sin proveedor de pagos, página pública ni presupuestos.
 
 **Véase también:** [¿Qué tipo de negocio es? (Guía de usuario)](Guia-de-usuario#qué-tipo-de-negocio-es) · [Activar o desactivar procesos enteros](Guia-de-usuario#activar-o-desactivar-procesos-enteros)
 

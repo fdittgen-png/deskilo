@@ -30,7 +30,7 @@ void main() {
         if (line.startsWith("  ('") && line.contains('{"placeBooking"'))
           line.split("'")[1]: jsonDecode(line.substring(line.indexOf('{'), line.lastIndexOf('}') + 1)),
     };
-    expect(server, hasLength(7));
+    expect(server, hasLength(8));
     expect(businessKindProfiles, server);
   });
 

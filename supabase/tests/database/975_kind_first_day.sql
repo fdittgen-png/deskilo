@@ -6,7 +6,7 @@
 -- A shop is walked three times: in France, where a till exists; in Portugal, where only the till is missing; and in
 -- Italy, where the shop buys and receives, and its invoice waits for the national channel. Rolled back.
 begin;
-select plan(103);
+select plan(115);
 
 -- every act of every day: ok, or the words it was refused with
 create temp table day (n serial, place text, act text, said text);
@@ -54,8 +54,8 @@ create function pg_temp.day_on(p_days int, p_time time default '10:00') returns 
   select (((now() at time zone 'Europe/Paris')::date + p_days) + p_time) at time zone 'Europe/Paris'
 $$;
 
--- the business of the day: made, given its kind, and who it is
-create function pg_temp.opens(p_place text, p_kind text, p_country text default 'FR') returns void language plpgsql as $f$
+-- the business of the day: made, given its kind, and who it is, registered for VAT with its rate or [not p_registered]
+create function pg_temp.opens(p_place text, p_kind text, p_country text default 'FR', p_registered boolean default true) returns void language plpgsql as $f$
 declare k public.business_kinds; ws text;
 begin
   select * into k from public.business_kinds where code = p_kind;
@@ -65,10 +65,11 @@ begin
   perform pg_temp.keep(p_place, 'kind stage', pg_temp.act(p_place, 'kind',
     format('select public.apply_business_kind_v1(%L, %L, %L, '''', %L, %L, %L)::text', ws, gen_random_uuid(), p_kind,
       k.profile_version, k.profile_digest, k.feature_profile)));
-  perform pg_temp.act(p_place, 'identity', format($q$update public.workspaces set vat_regime = 'vat_registered', vat_regime_confirmed_at = 'now',
+  perform pg_temp.act(p_place, 'identity', format($q$update public.workspaces set vat_regime = %L, vat_regime_confirmed_at = 'now',
       legal_id = case country_code when 'FR' then '30326504500017' else '' end,
       vat_id = case country_code when 'FR' then 'FR40303265045' when 'PT' then 'PT501964843' when 'IT' then 'IT00743110157' else '' end, street = '1 rue du Test', city = 'Paris', postal_code = '75001'
-    where id = %L returning id::text$q$, ws));
+    where id = %L returning id::text$q$, case when p_registered then 'vat_registered' else 'not_subject' end, ws));
+  if not p_registered then return; end if;
   perform pg_temp.act(p_place, 'tax rates', format('select coalesce(public.set_vat_rates(%L, %L)::text, ''saved'')', ws,
     '[{"label": "Standard", "percent": 20, "category": "S", "is_default": true}]'::jsonb));
 end
@@ -209,6 +210,22 @@ begin
   perform pg_temp.invoice(p_place);
 end
 $f$;
+-- an association: the fee, a member who pays it, the invoice of this month's fee, and an expense the board decides
+create function pg_temp.association_day(p_place text) returns void language plpgsql as $f$
+declare ws text;
+begin
+  perform pg_temp.opens(p_place, 'association', 'FR', false);
+  ws := pg_temp.g(p_place, 'ws');
+  perform pg_temp.act(p_place, 'fee', format('select coalesce(public.replace_fee_bands(%L, %L)::text, ''saved'')', ws,
+    '[{"from_pct": 0, "to_pct": 100, "fee_cents": 1000, "overage_fee_cents": 0}]'::jsonb));
+  perform pg_temp.keep(p_place, 'member', pg_temp.act(p_place, 'member', format('select public.create_managed_member(%L, %L, ''{}'', 100)::text', ws,
+    '{"first_name": "Ada", "last_name": "Member", "street": "2 rue du Test", "city": "Paris", "postal_code": "75002", "country_code": "FR"}'::jsonb)));
+  perform pg_temp.act(p_place, 'fee invoice', format('select public.request_invoice_issue_v1(%L, %L, to_char(pg_temp.today(), ''YYYY-MM''), %L)::text', ws,
+    pg_temp.g(p_place, 'member'), gen_random_uuid()));
+  perform pg_temp.keep(p_place, 'expense', pg_temp.act(p_place, 'expense', format('select public.submit_expense(%L, 2500, ''supplies'', ''Paper'')::text', ws)));
+  perform pg_temp.act(p_place, 'decision', format('select coalesce(public.respond_to_event(%L, true)::text, ''decided'')', pg_temp.g(p_place, 'expense')));
+end
+$f$;
 -- a coworking: a floor with a room, a desk and its seat, and the seat booked
 create function pg_temp.coworking_day(p_place text) returns void language plpgsql as $f$
 declare ws text; l text; o text; d text; s text;
@@ -236,6 +253,7 @@ begin
   perform pg_temp.appointment_day('salon');
   perform pg_temp.service_day('freelancer');
   perform pg_temp.service_day('service');
+  perform pg_temp.association_day('association');
   perform pg_temp.shop_day('shop', 'FR');
   perform pg_temp.till_day('shop');
   perform pg_temp.shop_day('shop without a till', 'PT');
@@ -260,9 +278,17 @@ select is(pg_temp.said(e.place, e.act), 'ok', format('%s: %s', e.place, e.act))
       (6, 'service', 'business,kind,identity,tax rates,customer,service,invoice issued'),
       (7, 'shop', 'business,kind,identity,tax rates,type of shop,supplier,article,stock kept,order,order sent,receipt,declaration,till,till opened,basket,till sale'),
       (8, 'shop without a till', 'business,kind,identity,tax rates,type of shop,supplier,article,stock kept,order,order sent,receipt,customer,service,invoice issued'),
-      (9, 'shop in Italy', 'business,kind,identity,tax rates,type of shop,supplier,article,stock kept,order,order sent,receipt,customer,service,invoice draft')) w (ord, place, acts),
+      (9, 'shop in Italy', 'business,kind,identity,tax rates,type of shop,supplier,article,stock kept,order,order sent,receipt,customer,service,invoice draft'),
+      (10, 'association', 'business,kind,identity,fee,member,fee invoice,expense,decision')) w (ord, place, acts),
       unnest(string_to_array(acts, ',')) with ordinality a (act, n)) e
  order by e.ord, e.n;
+-- the association's day ended with what it is for: the fee is on an invoice without VAT, and the expense is decided
+select is((select string_agg(i.total_cents::text, ',') from public.invoices i where i.member_id = pg_temp.g('association', 'member')::uuid),
+  '1000', 'association: one invoice, of the fee');
+select is((select count(*)::int from public.vat_rates r where r.workspace_id = pg_temp.g('association', 'ws')::uuid), 0,
+  'association: not registered for VAT, so no rate');
+select is((select e.status from public.events e where e.id = pg_temp.g('association', 'expense')::uuid), 'confirmed', 'association: the expense is approved');
+select is((select count(*)::int from public.fee_bands b where b.workspace_id = pg_temp.g('association', 'ws')::uuid), 1, 'association: one fee for everybody');
 -- the day the national channel is accepted, this line says so
 select matches(pg_temp.said('shop in Italy', 'invoice issued'), 'seller_country_unsupported', 'shop in Italy: the invoice waits for the national channel');
 

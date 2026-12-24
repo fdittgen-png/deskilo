@@ -14092,6 +14092,12 @@ abstract class AppLocalizations {
   /// **'Not yet stable — switched on only if you tick it'**
   String get businessKindConsentTitle;
 
+  /// The line under the name of the business kind Association
+  ///
+  /// In en, this message translates to:
+  /// **'A club, an association or a cooperative with members who pay a fee and a board that decides.'**
+  String get businessKindDescAssociation;
+
   /// #3550 the one-line description of the business kind 'coworking'
   ///
   /// In en, this message translates to:
@@ -14187,6 +14193,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It is also… (optional)'**
   String get businessKindMoreTitle;
+
+  /// The business kind of a club, an association or a cooperative: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Association'**
+  String get businessKindNameAssociation;
 
   /// #3550 the name of the business kind 'coworking'
   ///
@@ -22883,6 +22895,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All kinds'**
   String get discoveryKindAll;
+
+  /// The chip in Discover that narrows to associations (plural)
+  ///
+  /// In en, this message translates to:
+  /// **'Associations'**
+  String get discoveryKindAssociations;
 
   /// #3554 Discover: chip narrowing the search to coworking spaces (plural sense)
   ///

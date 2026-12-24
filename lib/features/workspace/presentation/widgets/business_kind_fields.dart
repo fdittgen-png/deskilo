@@ -27,6 +27,7 @@ String _kindDescription(AppLocalizations l10n, String code) => switch (KnownBusi
   KnownBusinessKind.freelancer => l10n.businessKindDescFreelancer,
   KnownBusinessKind.shop => l10n.businessKindDescShop,
   KnownBusinessKind.service => l10n.businessKindDescService,
+  KnownBusinessKind.association => l10n.businessKindDescAssociation,
   null => '',
 };
 
