@@ -13,7 +13,8 @@ name: Publish · GoDaddy site package
 # The result lands in two places, both always current:
 #   * the branch `hosting/godaddy` (protected, must be kept) — the host can pull it;
 #   * `deskilo-site.zip` on the rolling pre-release `godaddy-site` — unzip it on the host.
-# The package's own files (server.js, build/build-site.mjs, README) live on that branch.
+# The package's own files (server.js, package.json, README) live on that branch; what builds
+# its public/ is tool/site/build_site.mjs here, and the package carries a copy of it.
 
 on:
   workflow_dispatch:
@@ -86,7 +87,27 @@ jobs:
         run: |
           flutter pub get
           flutter build web --release --no-web-resources-cdn --pwa-strategy=none --base-href /app/
-          dart run tool/task_tool_manifest.dart
+
+      # The tools that lay out the build follow the dispatched workflow revision, so that an
+      # older commit, published again after a bad one, gets the same layout. They come after
+      # the build, which sees nothing but the chosen ref.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+
+      - name: Give the build its own folder and addresses
+        # The host lets browsers keep every script for 31 days, so a script of another build
+        # has another address. The offline list comes last: its checksums are those of the
+        # final files. It runs with the packages of the ref that was built.
+        env:
+          BUILD_SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          set -euo pipefail
+          node source/tool/web/versioned_build.mjs --dir build/web --build "$BUILD_SHA"
+          node source/tool/web/versioned_entry.mjs --dir build/web --build "$BUILD_SHA"
+          dart --packages=.dart_tool/package_config.json source/tool/task_tool_manifest.dart build/web
 
       - uses: actions/upload-artifact@v7
         with:
@@ -111,8 +132,8 @@ jobs:
           ref: ${{ env.SITE_BRANCH }}
           path: site
 
-      # The smoke script follows the dispatched workflow revision even when
-      # the caller deliberately builds an older application ref.
+      # The site builder and the smoke script follow the dispatched workflow revision
+      # even when the caller deliberately builds an older application ref.
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
@@ -125,12 +146,23 @@ jobs:
           SITE_URL: ${{ inputs.site_url }}
         run: |
           set -euo pipefail
-          node site/build/build-site.mjs --web web
+          # The folder of the build that is in the package now stays beside the new one.
+          node source/tool/site/build_site.mjs --web web --out site/public
+          # The branch shows what made it: the builder, with the one file it needs.
+          mkdir -p site/build site/web
+          cp source/tool/site/build_site.mjs site/build/build-site.mjs
+          cp source/tool/web/build_layout.mjs site/web/build_layout.mjs
           rm -f deskilo-site.zip
           (cd site && zip -qr ../deskilo-site.zip server.js package.json README.md public)
           ls -lh deskilo-site.zip
-          echo "### Package" >> "$GITHUB_STEP_SUMMARY"
-          echo "Built from \`$SOURCE_SHA\`, $(du -sh site/public | cut -f1) unpacked, $(du -h deskilo-site.zip | cut -f1) zipped. Package publication does not verify host pull, restart or live health." >> "$GITHUB_STEP_SUMMARY"
+          # The digest of the list of all served files, read back from the package itself.
+          files=$(grep -Ex 'files: [0-9]+ sha256:[0-9a-f]{64}' site/public/BUILD.txt)
+          {
+            echo "### Package"
+            echo "Built from \`$SOURCE_SHA\`, $(du -sh site/public | cut -f1) unpacked, $(du -h deskilo-site.zip | cut -f1) zipped. Package publication does not verify host pull, restart or live health."
+            echo
+            echo "\`FILES.txt\` in the package lists every served file: \`$files\`"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Smoke-test the package
         env:

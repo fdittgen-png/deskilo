@@ -111,9 +111,11 @@ class PurchaseDetailView extends ConsumerWidget {
     final l10n = context.l10n;
     final s = detail.summary;
     final isBill = s.kind == PurchaseKind.bill;
-    final supplier = detail.supplierName == null
-        ? l10n.purchasesNoSupplier
-        : '${detail.supplierNumber} · ${detail.supplierName}';
+    final supplier = switch ((detail.supplierNumber, detail.supplierName)) {
+      (_, null) => l10n.purchasesNoSupplier,
+      (null || '', final name?) => name,
+      (final number?, final name?) => '$number · $name',
+    };
     return [
       Text(l10n.labelWithValue(l10n.purchasesSupplier, supplier)),
       // a bill's number and its due day while it is to pay stand at the top already
@@ -144,7 +146,7 @@ class PurchaseDetailView extends ConsumerWidget {
           subtitle: Text(
             [
               if (line.taxStated)
-                money.formatMinor(line.taxCents!)
+                l10n.labelWithValue(l10n.purchasesTaxField, money.formatMinor(line.taxCents!))
               else
                 l10n.purchasesTaxNotStated,
               // #2573 — what it is for and where its cost belongs.

@@ -14,13 +14,24 @@ YamlMap _workflow(String name) => loadYaml(File('.github/workflows/$name').readA
 final _jobs = _workflow('web.yml')['jobs'] as YamlMap;
 
 /// The steps of the job `build`, in order, as one text each.
-List<String> _steps() => [for (final step in (_jobs['build'] as YamlMap)['steps'] as YamlList) '$step'];
+List<String> _steps() => _stepsOf(_jobs['build'] as YamlMap);
+
+/// The steps of [job], in order, as one text each.
+List<String> _stepsOf(YamlMap job) => [for (final step in job['steps'] as YamlList) '$step'];
+
+/// Fails unless [text] names each of [parts], one after the other.
+void _expectInOrder(String text, List<String> parts) {
+  var from = 0;
+  for (final part in parts) {
+    final at = text.indexOf(part, from);
+    expect(at, isNonNegative, reason: '$part is missing, or comes before its turn');
+    from = at + part.length;
+  }
+}
 
 void main() {
   test('each step of the web build comes after what it needs', () {
-    final all = _steps().join('\n');
-    var from = 0;
-    for (final part in const [
+    _expectInOrder(_steps().join('\n'), const [
       'flutter build web',
       'node tool/web/versioned_build.mjs',
       'cp build/web/index.html build/web/404.html',
@@ -33,11 +44,27 @@ void main() {
       'node tool/web/earlier_builds.mjs plan',
       'node tool/web/earlier_builds.mjs publish',
       'actions/upload-pages-artifact',
-    ]) {
-      final at = all.indexOf(part, from);
-      expect(at, isNonNegative, reason: '$part is missing, or comes before its turn');
-      from = at + part.length;
-    }
+    ]);
+  });
+
+  test('the package of the site is laid out by the tools of the dispatched revision', () {
+    final jobs = _workflow('godaddy-site.yml')['jobs'] as YamlMap;
+    final build = jobs['build'] as YamlMap;
+    _expectInOrder(_stepsOf(build).join('\n'), const [
+      r'ref: ${{ steps.source.outputs.sha }}',
+      'flutter build web',
+      r'ref: ${{ github.sha }}, path: source, persist-credentials: false',
+      'node source/tool/web/versioned_build.mjs',
+      'node source/tool/web/versioned_entry.mjs',
+      'source/tool/task_tool_manifest.dart build/web',
+      'actions/upload-artifact',
+    ]);
+    expect(build['permissions'], {'contents': 'read'}, reason: 'it runs an action of somebody else');
+    _expectInOrder(_stepsOf(jobs['package'] as YamlMap).join('\n'), const [
+      'node source/tool/site/build_site.mjs --web web --out site/public',
+      'bash source/scripts/godaddy_site_smoke.sh',
+      'git push origin',
+    ]);
   });
 
   test('only the build may read earlier runs, and it may write nothing', () {

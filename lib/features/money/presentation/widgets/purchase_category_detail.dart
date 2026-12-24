@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/expense_category.dart';
@@ -103,15 +104,19 @@ class _PurchaseCategoryDetailState extends ConsumerState<PurchaseCategoryDetail>
       ...activeExpenseCategories(all),
       if (current != null && current.retired) current,
     ];
-    return AppDropdownField<String?>(
-      key: const ValueKey('purchase-category-change'),
-      value: current?.id,
-      label: l10n.moneyExpenseCategoryLabel,
-      items: [
-        (null, l10n.purchaseBillNoCategory),
-        for (final c in offered) (c.id, expenseCategoryName(l10n, c)),
-      ],
-      onChanged: _saving ? null : _change,
+    return Padding(
+      // the field's label stands on its upper edge: room between it and the line above
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+      child: AppDropdownField<String?>(
+        key: const ValueKey('purchase-category-change'),
+        value: current?.id,
+        label: l10n.moneyExpenseCategoryLabel,
+        items: [
+          (null, l10n.purchaseBillNoCategory),
+          for (final c in offered) (c.id, expenseCategoryName(l10n, c)),
+        ],
+        onChanged: _saving ? null : _change,
+      ),
     );
   }
 }

@@ -40661,6 +40661,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchasesApprovedDone => 'Approvata: ora è dovuta al fornitore';
 
   @override
+  String get purchasesApprovedHeld =>
+      'Approvata. Non è ancora da pagare: differisce dalla merce accettata';
+
+  @override
   String purchasesClaimApplied(String number) {
     return 'Applicato alla fattura $number';
   }
