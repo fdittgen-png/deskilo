@@ -157,6 +157,13 @@ Future<void> _keys(WidgetTester tester, List<LogicalKeyboardKey> keys) async {
   await _rest(tester);
 }
 
+/// Goes by Tab to the chart, where the keyboard is at the task of today.
+Future<void> _toBoard(WidgetTester tester) async {
+  for (var i = 0; i < 30 && FocusManager.instance.primaryFocus?.debugLabel != 'board'; i++) {
+    await _keys(tester, [LogicalKeyboardKey.tab]);
+  }
+}
+
 /// Waits until a change is filed, read again and drawn.
 Future<void> _rest(WidgetTester tester) async {
   for (var i = 0; i < 6; i++) {
@@ -225,11 +232,93 @@ void main() {
     expect(find.text('Ends Thu, May 28'), findsOneWidget);
   });
 
+  testWidgets('a finger pulls at the end of the bar it chose, and of no other', (tester) async {
+    final door = await _pump(tester);
+    final design = boardEntry('Design'), by = Offset(2 * _day(tester), 0);
+    Future<void> pullsItsEnd() => _pull(
+      tester,
+      tester.getRect(design).centerRight - const Offset(2, 0),
+      by,
+      kind: PointerDeviceKind.touch,
+    );
+    await pullsItsEnd();
+    expect(door.changes, isEmpty, reason: 'a wipe over a bar nobody chose');
+
+    await _pull(
+      tester,
+      tester.getCenter(design),
+      Offset.zero,
+      kind: PointerDeviceKind.touch,
+      hold: const Duration(milliseconds: 600),
+    );
+    expect(door.changes, isEmpty, reason: 'held and let go where it was: it is chosen');
+    await pullsItsEnd();
+    final (op, sent) = door.changes.single;
+    expect((op, sent['title'], sent['days'], sent['not_before']), ('put', 'Design', 7, null));
+    expect(find.text('Ends Thu, May 28'), findsOneWidget);
+  });
+
+  testWidgets('the keyboard alone makes a task longer', (tester) async {
+    final door = await _pump(tester);
+    await _toBoard(tester);
+    await _keys(tester, [LogicalKeyboardKey.space]);
+    await _keys(tester, [LogicalKeyboardKey.shiftLeft, LogicalKeyboardKey.arrowRight]);
+    await _keys(tester, [LogicalKeyboardKey.shiftLeft, LogicalKeyboardKey.arrowRight]);
+    await _keys(tester, [LogicalKeyboardKey.enter]);
+    final (op, sent) = door.changes.single;
+    expect((op, sent['title'], sent['days'], sent['not_before']), ('put', 'Design', 7, null));
+    expect(find.text('Ends Thu, May 28'), findsOneWidget);
+  });
+
+  /// Each hand carries the pages onto the row of the photos above them.
+  Offset ontoThePhotos(WidgetTester tester) => Offset(
+    0,
+    tester.getCenter(boardEntry('Photos of the vineyard')).dy - tester.getCenter(boardEntry('Pages and texts')).dy,
+  );
+  final hands = <String, Future<void> Function(WidgetTester tester)>{
+    'a mouse': (tester) => _pull(tester, tester.getCenter(boardEntry('Pages and texts')), ontoThePhotos(tester)),
+    'a finger': (tester) => _pull(
+      tester,
+      tester.getCenter(boardEntry('Pages and texts')),
+      ontoThePhotos(tester),
+      kind: PointerDeviceKind.touch,
+      hold: const Duration(milliseconds: 600),
+    ),
+    'the keyboard': (tester) async {
+      await _toBoard(tester);
+      // from the task of today past its milestone
+      for (final key in const [
+        LogicalKeyboardKey.arrowDown,
+        LogicalKeyboardKey.arrowDown,
+        LogicalKeyboardKey.space,
+        LogicalKeyboardKey.arrowUp,
+        LogicalKeyboardKey.enter,
+      ]) {
+        await _keys(tester, [key]);
+      }
+    },
+  };
+  for (final MapEntry(key: hand, value: carries) in hands.entries) {
+    testWidgets('$hand makes a task wait for the one it is carried onto, and Undo lets it go', (tester) async {
+      final door = await _pump(tester);
+      expect(boardEntryWords(tester, 'Pages and texts'), isNot(contains('Photos of the vineyard')));
+      await carries(tester);
+      final (op, sent) = door.changes.single;
+      expect((op, sent['title']), ('put', 'Pages and texts'));
+      expect(
+        [for (final link in sent['links']! as List<ProjectRow>) (link['from'], link['to'])],
+        contains(('website-photos', 'website-pages')),
+      );
+      expect(boardEntryWords(tester, 'Pages and texts'), contains('Photos of the vineyard'));
+
+      await press(tester, find.byTooltip('Undo').first);
+      expect(boardEntryWords(tester, 'Pages and texts'), isNot(contains('Photos of the vineyard')));
+    });
+  }
+
   testWidgets('the keyboard alone moves a bar', (tester) async {
     final door = await _pump(tester);
-    for (var i = 0; i < 30 && FocusManager.instance.primaryFocus?.debugLabel != 'board'; i++) {
-      await _keys(tester, [LogicalKeyboardKey.tab]);
-    }
+    await _toBoard(tester);
     // from the task of today past its milestone
     await _keys(tester, [LogicalKeyboardKey.arrowDown]);
     await _keys(tester, [LogicalKeyboardKey.arrowDown]);
