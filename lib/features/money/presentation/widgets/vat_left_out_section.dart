@@ -17,7 +17,7 @@ import 'purchase_tax_button.dart';
 
 /// What [rows] come to in words: how many bills are left out with their VAT, each currency by itself, and how many are counted
 /// without a date.
-List<String> vatLeftOutSentences(BuildContext context, List<VatLeftOut> rows) {
+List<String> _sentences(BuildContext context, List<VatLeftOut> rows) {
   final format = appFormatOf(context);
   final out = [for (final r in rows) if (r.reason != VatLeftOutReason.noDate) r];
   final undated = {for (final r in rows) if (r.reason == VatLeftOutReason.noDate) r.purchaseId};
@@ -48,6 +48,7 @@ class VatLeftOutSection extends ConsumerWidget {
     final l10n = context.l10n;
     final key = (workspaceId: workspaceId, start: start, end: end);
     final read = ref.watch(vatLeftOutProvider(key));
+    // #4414 kept: the shared banner under a sentence that says what is not known
     if (read.hasError) {
       return Column(
         key: const ValueKey('vat-left-out-unread'),
@@ -69,7 +70,7 @@ class VatLeftOutSection extends ConsumerWidget {
       key: const ValueKey('vat-left-out'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final sentence in vatLeftOutSentences(context, rows)) Text(sentence, style: Theme.of(context).textTheme.titleSmall),
+        for (final sentence in _sentences(context, rows)) Text(sentence, style: Theme.of(context).textTheme.titleSmall),
         for (final r in rows) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(
@@ -93,38 +94,56 @@ class VatLeftOutSection extends ConsumerWidget {
   }
 }
 
-/// Asks once more before the return of [start] to [end] is filed while bills are missing from it, or while nobody could read
-/// whether there are. True when it may go on.
-Future<bool> confirmVatFiling(BuildContext context, WidgetRef ref, String workspaceId, DateTime start, DateTime end) async {
-  List<VatLeftOut>? rows;
-  try {
-    rows = await ref.read(purchaseTaxRepositoryProvider).leftOut(workspaceId, start, end);
-  } on Object catch (e, st) {
-    TraceLogger.instance.warn('money', 'what the return leaves out was not read', error: e, stackTrace: st);
+/// The question before a return is filed: every way of filing one asks it.
+class VatFilingQuestion {
+  const VatFilingQuestion(this.ref);
+
+  final WidgetRef ref;
+
+  /// Asks once more before the return of [start] to [end] is filed while bills are missing from it, or while nobody could read
+  /// whether there are. True when it may go on.
+  Future<bool> mayFile(BuildContext context, String workspaceId, DateTime start, DateTime end) async {
+    List<VatLeftOut>? rows;
+    try {
+      rows = await ref.read(statePurchaseTaxProvider).leftOut(workspaceId, start, end);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'what the return leaves out was not read', error: e, stackTrace: st);
+    }
+    if (!context.mounted) return false;
+    if (rows != null && rows.isEmpty) return true;
+    final said = rows == null ? [context.l10n.vatLeftOutUnread] : _sentences(context, rows);
+    final go = await showAppDialog<bool>(
+      context: context,
+      builder: (_) => VatFileAnywayDialog(said: said),
+    );
+    return go ?? false;
   }
-  if (!context.mounted) return false;
-  if (rows != null && rows.isEmpty) return true;
-  final said = rows == null ? [context.l10n.vatLeftOutUnread] : vatLeftOutSentences(context, rows);
-  final go = await showAppDialog<bool>(
-    context: context,
-    builder: (dialog) => AlertDialog(
-      key: const ValueKey('vat-file-anyway'),
-      scrollable: true,
-      title: Text(dialog.l10n.vatDeclMarkFiled),
-      content: Text(said.join('\n')),
-      actions: [
-        TextButton(
-          key: const ValueKey('vat-file-anyway-cancel'),
-          onPressed: () => Navigator.of(dialog).pop(false),
-          child: Text(dialog.l10n.commonCancel),
-        ),
-        FilledButton(
-          key: const ValueKey('vat-file-anyway-confirm'),
-          onPressed: () => Navigator.of(dialog).pop(true),
-          child: Text(dialog.l10n.vatFileAnyway),
-        ),
-      ],
-    ),
+}
+
+/// What is missing from the return in the sentences [said], and the choice to file it all the same.
+@visibleForTesting
+class VatFileAnywayDialog extends StatelessWidget {
+  const VatFileAnywayDialog({required this.said, super.key});
+
+  final List<String> said;
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    key: const ValueKey('vat-file-anyway'),
+    scrollable: true,
+    title: Text(context.l10n.vatDeclMarkFiled),
+    content: Text(said.join('\n')),
+    actions: [
+      TextButton(
+        key: const ValueKey('vat-file-anyway-cancel'),
+        onPressed: () => Navigator.of(context).pop(false),
+        child: Text(context.l10n.commonCancel),
+      ),
+      FilledButton(
+        key: const ValueKey('vat-file-anyway-confirm'),
+        onPressed: () => Navigator.of(context).pop(true),
+        child: Text(context.l10n.vatFileAnyway),
+      ),
+    ],
   );
-  return go ?? false;
 }

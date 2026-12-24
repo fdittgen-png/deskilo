@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../providers/credit_providers.dart';
 import 'purchase_tax_sheet.dart';
@@ -31,9 +31,9 @@ class PurchaseTaxButton extends ConsumerWidget {
     }
     return OutlinedButton.icon(
       key: ValueKey('purchase-tax-state-$purchaseId'),
-      onPressed: () => showAppSheet<void>(
-        context: context,
-        isScrollControlled: true,
+      onPressed: () => showTask<void>(
+        context,
+        size: TaskSize.standard,
         builder: (_) => PurchaseTaxSheet(workspaceId: workspaceId, purchaseId: purchaseId),
       ),
       icon: const Icon(Icons.rule_outlined, size: 18),

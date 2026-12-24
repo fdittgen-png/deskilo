@@ -63948,7 +63948,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count factures ne sont pas dans cette déclaration : TVA $tax',
-      one: '1 facture n\'est pas dans cette déclaration : TVA $tax',
+      one: '$count facture n\'est pas dans cette déclaration : TVA $tax',
     );
     return '$_temp0';
   }
@@ -63975,7 +63975,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count factures sans date sont comptées au jour de leur approbation',
-      one: '1 facture sans date est comptée au jour de son approbation',
+      one: '$count facture sans date est comptée au jour de son approbation',
     );
     return '$_temp0';
   }

@@ -63178,7 +63178,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count bills are not in this return: VAT $tax',
-      one: '1 bill is not in this return: VAT $tax',
+      one: '$count bill is not in this return: VAT $tax',
     );
     return '$_temp0';
   }
@@ -63204,7 +63204,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           '$count bills are counted without a date, on the day they were approved',
-      one: '1 bill is counted without a date, on the day it was approved',
+      one: '$count bill is counted without a date, on the day it was approved',
     );
     return '$_temp0';
   }

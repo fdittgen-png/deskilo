@@ -21,8 +21,8 @@ import '../../../../core/ui/adaptive/long_task_page.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/vat_return_documents.dart';
+import '../../providers/credit_providers.dart';
 import '../../providers/recorded_invoices.dart';
 import '../../providers/vat_declaration_providers.dart';
 import '../widgets/vat_left_out_section.dart';
@@ -65,10 +65,11 @@ class _VatReturnPageState extends ConsumerState<VatReturnPage> {
         ),
       ),
       AsyncData(value: final r?) => _Boxes(
-        leading: switch (ref.watch(currentWorkspaceProvider).value?.id) {
-          final id? => VatLeftOutSection(workspaceId: id, start: r.declaration.periodStart, end: r.declaration.periodEnd),
-          null => const SizedBox.shrink(),
-        },
+        leading: VatLeftOutSection(
+          workspaceId: ref.watch(invoicingBusinessProvider).id,
+          start: r.declaration.periodStart,
+          end: r.declaration.periodEnd,
+        ),
         boxes: r.boxes,
         chosen: _chosen,
         currency: r.declaration.currency,

@@ -98338,7 +98338,7 @@ abstract class AppLocalizations {
   /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutCount
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 bill is not in this return: VAT {tax}} other{{count} bills are not in this return: VAT {tax}}}'**
+  /// **'{count, plural, one{{count} bill is not in this return: VAT {tax}} other{{count} bills are not in this return: VAT {tax}}}'**
   String vatLeftOutCount(int count, String tax);
 
   /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutReason
@@ -98350,7 +98350,7 @@ abstract class AppLocalizations {
   /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutUndated
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 bill is counted without a date, on the day it was approved} other{{count} bills are counted without a date, on the day they were approved}}'**
+  /// **'{count, plural, one{{count} bill is counted without a date, on the day it was approved} other{{count} bills are counted without a date, on the day they were approved}}'**
   String vatLeftOutUndated(int count);
 
   /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutUnread

@@ -213,7 +213,7 @@ class _VatDeclarationsScreenState
       };
 
   /// Whether [declaration] may be filed: at once, or after the person agreed to the bills it leaves out.
-  Future<bool> _mayFile(VatDeclaration d) => confirmVatFiling(context, ref, ref.read(currentWorkspaceProvider).value?.id ?? '', d.periodStart, d.periodEnd);
+  Future<bool> _mayFile(VatDeclaration d) => VatFilingQuestion(ref).mayFile(context, ref.read(currentWorkspaceProvider).value?.id ?? '', d.periodStart, d.periodEnd);
 
   Future<void> _markFiled(VatDeclaration declaration) async {
     final l10n = context.l10n;

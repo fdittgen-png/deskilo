@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../application/purchase_commands.dart';
+import '../application/state_purchase_tax.dart';
 import '../data/supabase_purchase_repository.dart';
 import '../data/supabase_purchase_tax_repository.dart';
 import '../domain/purchase_tax_repository.dart';
@@ -23,6 +24,11 @@ final purchaseRepositoryProvider = Provider<PurchaseRepository>(
 /// The tax of an approved bill, stated afterwards, and the bills a return leaves out.
 final purchaseTaxRepositoryProvider = Provider<PurchaseTaxRepository>(
   (ref) => SupabasePurchaseTaxRepository(ref.watch(moneyClientProvider)),
+);
+
+/// Stating the VAT of a bill, one for each sheet that is open.
+final statePurchaseTaxProvider = Provider.autoDispose<StatePurchaseTax>(
+  (ref) => StatePurchaseTax(ref.watch(purchaseTaxRepositoryProvider)),
 );
 
 /// The bills the VAT return of a period leaves out, and those it counts without a date.

@@ -63863,7 +63863,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Rechnungen fehlen in dieser Meldung: Vorsteuer $tax',
-      one: '1 Rechnung fehlt in dieser Meldung: Vorsteuer $tax',
+      one: '$count Rechnung fehlt in dieser Meldung: Vorsteuer $tax',
     );
     return '$_temp0';
   }
@@ -63889,7 +63889,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Rechnungen ohne Datum zählen am Tag ihrer Genehmigung',
-      one: '1 Rechnung ohne Datum zählt am Tag ihrer Genehmigung',
+      one: '$count Rechnung ohne Datum zählt am Tag ihrer Genehmigung',
     );
     return '$_temp0';
   }

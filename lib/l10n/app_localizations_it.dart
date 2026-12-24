@@ -63764,7 +63764,7 @@ class AppLocalizationsIt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count fatture non sono in questa dichiarazione: IVA $tax',
-      one: '1 fattura non è in questa dichiarazione: IVA $tax',
+      one: '$count fattura non è in questa dichiarazione: IVA $tax',
     );
     return '$_temp0';
   }
@@ -63791,7 +63791,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           '$count fatture senza data contano nel giorno della loro approvazione',
-      one: '1 fattura senza data conta nel giorno della sua approvazione',
+      one: '$count fattura senza data conta nel giorno della sua approvazione',
     );
     return '$_temp0';
   }

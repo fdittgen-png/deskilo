@@ -6,18 +6,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase_bill_amounts.dart';
 import '../../domain/purchase_tax_repository.dart';
 import '../../domain/purchase_tax_start.dart';
+import '../../providers/business_day_provider.dart';
 import '../../providers/purchase_approval_provider.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/vat_declaration_providers.dart';
@@ -45,9 +45,8 @@ class _PurchaseTaxSheetState extends ConsumerState<PurchaseTaxSheet> {
   late final ValueNotifier<Future<_TaxForm>> _form = ValueNotifier(_read());
   final List<BillLineEntry> _entries = [];
   DateTime? _date;
-  // the request of the last attempt with what it said: the same words again are the same request
-  var _requestId = newRequestId();
-  String? _attempted;
+  /// Keeps the request of the last attempt for a retry.
+  late final _state = ref.read(statePurchaseTaxProvider);
 
   ({String workspaceId, String purchaseId}) get _key => (workspaceId: widget.workspaceId, purchaseId: widget.purchaseId);
 
@@ -127,18 +126,14 @@ class _PurchaseTaxSheetState extends ConsumerState<PurchaseTaxSheet> {
             isService: e.purpose == PurchasePurpose.operating ? e.isService : null,
           ),
     ];
-    final said = '$_date $lines';
-    if (_attempted != null && _attempted != said) _requestId = newRequestId();
-    _attempted = said;
     try {
-      await ref
-          .read(purchaseTaxRepositoryProvider)
-          .stateTax(widget.workspaceId, widget.purchaseId, lines: lines, requestId: _requestId, originalDate: _date);
-    } on PurchaseTaxRefused catch (e) {
+      await _state(widget.workspaceId, widget.purchaseId, lines, date: _date);
+    } on PurchaseTaxRefused catch (e, st) {
+      TraceLogger.instance.warn('money', 'the tax of a bill was refused', error: e, stackTrace: st);
       return _refusal(l10n, e);
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'the tax of a bill was not stated', error: e, stackTrace: st);
-      return l10n.workspaceGenericError;
+      return l10n.purchasesRefused;
     }
     if (mounted) _refresh();
     return null;
@@ -159,7 +154,7 @@ class _PurchaseTaxSheetState extends ConsumerState<PurchaseTaxSheet> {
     PurchaseTaxRefusal.notApproved => l10n.purchaseTaxNotApproved,
     PurchaseTaxRefusal.ownBill => ownDecisionRefusedText(l10n, e.waits),
     PurchaseTaxRefusal.requestReused => l10n.purchaseTaxAlreadySent,
-    PurchaseTaxRefusal.field when e.field == 'original_date' => l10n.purchaseTaxDateNeeded,
+    PurchaseTaxRefusal.field when e.isAboutDate => l10n.purchaseTaxDateNeeded,
     PurchaseTaxRefusal.field || PurchaseTaxRefusal.badPeriod => l10n.purchaseTaxFieldRefused,
   };
 
@@ -213,13 +208,12 @@ class _PurchaseTaxSheetState extends ConsumerState<PurchaseTaxSheet> {
         ),
       ],
       if (line.purpose == PurchasePurpose.operating)
-        CheckboxListTile(
+        AppSwitchRow(
           key: ValueKey(billLineKey('purchase-service', i)),
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.purchasesPurposeService),
+          title: l10n.purchasesPurposeService,
           value: e.isService,
           onChanged: (v) {
-            e.isService = v ?? false;
+            e.isService = v;
             refresh();
           },
         ),
@@ -245,12 +239,13 @@ class _PurchaseTaxSheetState extends ConsumerState<PurchaseTaxSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final today = ref.watch(clockProvider).now();
+    final today = ref.watch(businessDayProvider);
     return ValueListenableBuilder(
       valueListenable: _form,
       builder: (context, read, _) => FutureBuilder(
         future: read,
         builder: (context, answer) {
+          // #4414 kept: a read this sheet holds itself, shown by the shared banner
           if (answer.hasError && answer.connectionState == ConnectionState.done) {
             return Padding(
               padding: AppSpacing.lgAll,
@@ -274,7 +269,7 @@ class _PurchaseTaxSheetState extends ConsumerState<PurchaseTaxSheet> {
                   fieldKey: 'purchase-tax-date',
                   label: l10n.purchaseTaxDate,
                   value: _date,
-                  last: DateTime(today.year, today.month, today.day),
+                  last: today,
                   isRequired: true,
                   // recorder-key-exempt: a data callback; the field is keyed.
                   onChanged: (day) {

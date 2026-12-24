@@ -10,8 +10,8 @@
   "purchaseTaxNotApproved": "Il documento non è più approvato. La sua IVA non è stata salvata.",
   "purchaseTaxFieldRefused": "L'IVA non è stata salvata. Controlli la data, e l'aliquota, l'IVA e la quota di ogni riga.",
   "purchaseTaxAlreadySent": "Questo è già stato inviato con altri importi. Chiuda la pagina e la riapra per vedere che cosa è stato salvato.",
-  "vatLeftOutCount": "{count, plural, =1{1 fattura non è in questa dichiarazione: IVA {tax}} other{{count} fatture non sono in questa dichiarazione: IVA {tax}}}",
-  "vatLeftOutUndated": "{count, plural, =1{1 fattura senza data conta nel giorno della sua approvazione} other{{count} fatture senza data contano nel giorno della loro approvazione}}",
+  "vatLeftOutCount": "{count, plural, one{{count} fattura non è in questa dichiarazione: IVA {tax}} other{{count} fatture non sono in questa dichiarazione: IVA {tax}}}",
+  "vatLeftOutUndated": "{count, plural, one{{count} fattura senza data conta nel giorno della sua approvazione} other{{count} fatture senza data contano nel giorno della loro approvazione}}",
   "vatLeftOutReason": "{reason, select, input_vat_off{La detrazione dell'IVA è disattivata per questa attività.} no_rate{Non è indicata l'aliquota IVA.} no_share{Non è indicata la quota detraibile.} tax_not_rate{L'IVA non corrisponde alla sua aliquota.} no_exchange_rate{Manca il tasso di cambio.} no_date{Il documento non ha una data.} other{L'IVA non è indicata.}}",
   "vatLeftOutUnread": "Non è stato possibile leggere se mancano fatture in questa dichiarazione.",
   "vatFileAnyway": "Presentare comunque"

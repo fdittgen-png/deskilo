@@ -82525,7 +82525,7 @@
   "@vatKeptRate": {
     "description": "Explains that a referenced rate is deactivated, not deleted"
   },
-  "vatLeftOutCount": "{count, plural, =1{1 bill is not in this return: VAT {tax}} other{{count} bills are not in this return: VAT {tax}}}",
+  "vatLeftOutCount": "{count, plural, one{{count} bill is not in this return: VAT {tax}} other{{count} bills are not in this return: VAT {tax}}}",
   "@vatLeftOutCount": {
     "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutCount",
     "placeholders": {
@@ -82546,7 +82546,7 @@
       }
     }
   },
-  "vatLeftOutUndated": "{count, plural, =1{1 bill is counted without a date, on the day it was approved} other{{count} bills are counted without a date, on the day they were approved}}",
+  "vatLeftOutUndated": "{count, plural, one{{count} bill is counted without a date, on the day it was approved} other{{count} bills are counted without a date, on the day they were approved}}",
   "@vatLeftOutUndated": {
     "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutUndated",
     "placeholders": {
