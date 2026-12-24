@@ -2292,19 +2292,23 @@ Vous voulez décider, élément par élément, qui voit votre nom, votre présen
 **Voir aussi:** [Profil public](#publier-un-profil-public) · [Qui peut voir mes données](#confidentialité--qui-peut-voir-mes-données)
 
 <!-- anchor: user.privacy.business-sees -->
-### Ce que voit une entreprise que vous rejoignez
+### Voir quelles entreprises me connaissent
 
 **Public:** Tout le monde
 
-Vous voulez savoir ce qu'une entreprise apprend de vous quand vous demandez à la rejoindre, et une fois membre.
+Vous voulez savoir quelles entreprises vous connaissent, à quel titre et depuis quand, et quelles parties de votre profil leur parviennent.
 
 **Étapes**
 
 1. Ouvrez [Moi](https://fdittgen-png.github.io/deskilo/#/me?tab=me) et faites défiler jusqu'à **Confidentialité**.
-2. Touchez **Ce que voit une entreprise que vous rejoignez**.
+2. Allez à **Entreprises qui me connaissent**. Chaque entreprise y figure une fois, avec ce que vous êtes pour elle : **Membre**, **Demande à rejoindre**, **Intervenant**, **Accès aux factures** ou **Invité d’un cours**.
+3. Touchez une entreprise. **À quel titre elle vous connaît** donne les jours de chaque titre, **Ce qui lui parvient de votre profil** les parties qu'elle peut lire.
 
 **Bon à savoir**
 
+- Ce qui est terminé reste dans la liste, avec le jour de la fin. Si l'entreprise n'a pas enregistré le jour, la liste le dit.
+- Les parties suivent vos choix dans **Qui me voit** : changez-en un, et la liste change avec lui.
+- La liste concerne cette installation. Une réservation faite en tant qu'invité sans vous connecter n'y figure pas, et les autres installations que vous avez connectées répondent pour elles-mêmes.
 - Quand vous demandez à la rejoindre, l'entreprise voit votre nom et votre photo. Votre adresse e-mail n'accompagne pas la demande.
 - Une fois membre, tout le monde dans l'espace voit votre nom et votre photo. Votre numéro WhatsApp, votre statut et votre dernière présence suivent vos choix dans **Qui me voit**.
 - Les administrateurs qui vous facturent ou tiennent le registre des membres voient ce dont ils ont besoin pour vous facturer : nom, société, adresse, téléphone, e-mail, numéro de TVA, identifiant légal et langue préférée. Votre date d'anniversaire, si vous l'avez indiquée, n'est vue que par ceux qui tiennent le registre des membres.

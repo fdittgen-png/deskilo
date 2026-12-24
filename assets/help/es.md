@@ -2197,19 +2197,23 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 
 **Véase también:** [Perfil público](help:user.privacy.public-profile) · [Quién puede ver mis datos](help:user.privacy.visibility)
 
-### Lo que ve un negocio al que se une
+### Ver qué negocios me conocen
 
 **Público:** Todos
 
-Quiere saber qué sabe de usted un negocio cuando pide unirse y una vez que es miembro.
+Quiere saber qué negocios le conocen, en qué calidad y desde cuándo, y qué partes de su perfil les llegan.
 
 **Pasos**
 
 1. Abra [Yo](app:/me?tab=me) y baje hasta **Privacidad**.
-2. Toque **Lo que ve un negocio al que se une**.
+2. Vaya a **Negocios que me conocen**. Cada negocio aparece una vez, con lo que usted es para él: **Miembro**, **Solicitud para unirse**, **Profesional**, **Acceso a facturas** o **Invitado en una clase**.
+3. Toque un negocio. **Cómo le conoce** da los días de cada calidad; **Lo que le llega de su perfil**, las partes que puede leer.
 
 **Conviene saber**
 
+- Lo que terminó sigue en la lista, con el día en que terminó. Si el negocio no anotó el día, la lista lo dice.
+- Las partes siguen lo que elija en **Quién me ve**: si cambia algo, la lista cambia también.
+- La lista es de esta instalación. Una reserva que hizo como invitado sin iniciar sesión no está en ella, y las otras instalaciones que conectó responden por sí mismas.
 - Cuando pide unirse, el negocio ve su nombre y su foto. Su dirección de correo no se muestra con la solicitud.
 - Una vez miembro, todos en el espacio ven su nombre y su foto. Su número de WhatsApp, su estado y cuándo estuvo por última vez siguen lo que elija en **Quién me ve**.
 - Los administradores que le facturan o llevan el registro de miembros ven lo que necesitan para facturarle: nombre, empresa, dirección, teléfono, correo, número de IVA, identificador legal e idioma preferido. Su cumpleaños, si lo indicó, solo lo ven quienes llevan el registro de miembros.

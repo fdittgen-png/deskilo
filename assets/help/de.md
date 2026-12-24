@@ -2197,19 +2197,23 @@ Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, 
 
 **Siehe auch:** [Öffentliches Profil](help:user.privacy.public-profile) · [Wer meine Daten sehen kann](help:user.privacy.visibility)
 
-### Was ein Betrieb sieht, dem Sie beitreten
+### Sehen, welche Betriebe mich kennen
 
 **Zielgruppe:** Alle
 
-Sie möchten wissen, was ein Betrieb über Sie erfährt, wenn Sie den Beitritt anfragen, und sobald Sie Mitglied sind.
+Sie möchten wissen, welche Betriebe Sie kennen, in welcher Eigenschaft und seit wann, und welche Teile Ihres Profils sie erreichen.
 
 **Schritte**
 
 1. Öffnen Sie [Ich](app:/me?tab=me) und scrollen Sie zu **Datenschutz**.
-2. Tippen Sie auf **Was ein Betrieb sieht, dem Sie beitreten**.
+2. Gehen Sie zu **Betriebe, die mich kennen**. Jeder Betrieb steht dort einmal, mit dem, was Sie für ihn sind: **Mitglied**, **Beitritt angefragt**, **Fachkraft**, **Zugang zu Rechnungen** oder **Gast in einem Kurs**.
+3. Tippen Sie auf einen Betrieb. **Woher er Sie kennt** nennt die Tage jeder Eigenschaft, **Was ihn aus Ihrem Profil erreicht** die Teile, die er lesen kann.
 
 **Gut zu wissen**
 
+- Was beendet ist, bleibt in der Liste, mit dem Tag, an dem es endete. Hat der Betrieb keinen Tag festgehalten, sagt die Liste das.
+- Die Teile folgen Ihrer Wahl unter **Wer mich sieht**: Ändern Sie etwas, ändert sich die Liste mit.
+- Die Liste gilt für diese Installation. Eine Buchung, die Sie als Gast ohne Anmeldung gemacht haben, steht nicht darin, und andere Installationen, die Sie verbunden haben, antworten für sich selbst.
 - Wenn Sie den Beitritt anfragen, sieht der Betrieb Ihren Namen und Ihr Foto. Ihre E-Mail-Adresse wird mit der Anfrage nicht gezeigt.
 - Als Mitglied sehen alle im Bereich Ihren Namen und Ihr Foto. Ihre WhatsApp-Nummer, Ihr Status und wann Sie zuletzt da waren folgen Ihrer Wahl unter **Wer mich sieht**.
 - Die Administratoren, die Ihnen Rechnungen stellen oder das Mitgliederverzeichnis führen, sehen, was sie zum Abrechnen brauchen: Name, Firma, Adresse, Telefon, E-Mail, USt-IdNr., rechtliche Kennung und bevorzugte Sprache. Ihren Geburtstag sehen, wenn Sie ihn angegeben haben, nur die, die das Mitgliederverzeichnis führen.

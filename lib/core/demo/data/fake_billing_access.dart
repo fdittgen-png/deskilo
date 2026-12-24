@@ -128,6 +128,12 @@ class FakeBillingAccessRepository implements BillingAccessRepository {
         (workspaceId: r.workspaceId, subjectId: r.subjectId),
   ];
 
+  /// Every grant the account [userId] accepted, given back or not, with the business it belongs to.
+  List<({String workspaceId, BillingAccessGrant grant})> acceptedBy(String userId) => [
+    for (final r in _rows)
+      if (r.principal == userId && r.acceptedAt != null) (workspaceId: r.workspaceId, grant: r.toGrant()),
+  ];
+
   @override
   Future<List<BillingAccessGrant>> grantsOf(
     String workspaceId,
