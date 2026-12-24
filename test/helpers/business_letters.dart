@@ -38,6 +38,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'mock_providers.dart';
 import 'pdf_text.dart';
 import 'pump_app.dart';
+import 'real_async.dart';
 
 /// One letter: the prefix of the keys of its sheet, and what opens it.
 typedef BusinessLetter = ({String prefix, Future<void> Function(BuildContext context, WidgetRef ref) open});
@@ -232,13 +233,8 @@ Future<String> shareBusinessLetter(
   String kind,
   List<({List<int> bytes, String name})> shared,
 ) async {
-  await tester.runAsync(() async {
-    await tester.tap(find.byKey(ValueKey('${businessLetters[kind]!.prefix}-share')));
-    for (var i = 0; i < 100 && shared.isEmpty; i++) {
-      await tester.pump(const Duration(milliseconds: 20));
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-    }
-  });
+  await tester.tap(find.byKey(ValueKey('${businessLetters[kind]!.prefix}-share')));
+  await untilRealAndPumped(tester, () => shared.isNotEmpty, what: 'the file of the $kind');
   await tester.pumpAndSettle();
   return pdfPageLines(Uint8List.fromList(shared.single.bytes)).join('\n');
 }

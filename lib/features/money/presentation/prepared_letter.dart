@@ -65,6 +65,41 @@ class PreparedLetter {
 
   /// The word printed across every page, or ''.
   final String watermark;
+
+  /// Shows the document as it will print: its layout, or its bands. [simulated] says
+  /// that it holds sample data, [named] names the document, and [annexes] follow
+  /// it on sheets of their own, which only bands have.
+  Future<void> show(
+    BuildContext context,
+    WidgetRef ref, {
+    bool simulated = false,
+    PreviewName? named,
+    List<QuickPreviewAnnex> annexes = const [],
+  }) async {
+    final design = this.design;
+    if (design is LayoutDesign && _canBeFilled(design, this)) {
+      return showLayoutQuickPreview(
+        context,
+        ref,
+        layoutXml: design.xml,
+        data: data,
+        paper: paper,
+        details: (
+          images: images,
+          notices: mandatoryNotices,
+          pageLabel: pageLabel,
+          simulated: simulated,
+          named: named,
+        ),
+      );
+    }
+    final bands = withBankReconciliationNotices(report, mandatoryNotices)
+        .onPaper(paper ?? report.paper);
+    final pictures = await resolveReportImages(ref, bands, prepared: images);
+    if (!context.mounted) return;
+    await showReportQuickPreview(context,
+        report: bands, simulated: simulated, images: pictures, annexes: annexes, named: named);
+  }
 }
 
 /// The letter that prints [data] as a document of [letter]'s kind in
@@ -77,7 +112,6 @@ PreparedLetter prepareLetter(
   required Map<String, Object?> data,
   String language = '',
   String? pageLabel,
-  List<String> mandatoryNotices = const [],
 }) => PreparedLetter(
   kind: letter.kind,
   title: letter.title,
@@ -87,7 +121,7 @@ PreparedLetter prepareLetter(
   report: renderLetterDoc(context, ref, docId: letter.kind, data: data, language: language),
   pageLabel: pageLabel ?? context.l10n.invoicePdfPage,
   paper: kindPaperOf(ref, letter.kind),
-  mandatoryNotices: mandatoryNotices,
+  mandatoryNotices: letter.mandatoryNotices,
   watermark: developmentMark(context, ref),
 );
 
@@ -113,38 +147,6 @@ Future<({Uint8List bytes, String fileName})> preparedLetterPdf(
     watermark: letter.watermark,
   );
   return (bytes: pdf.bytes, fileName: fileName ?? pdf.fileName);
-}
-
-/// Shows [letter] as it will print: its layout, or its bands. [simulated] says
-/// that it holds sample data, [named] names the document, and [annexes] follow
-/// it on sheets of their own, which only bands have.
-Future<void> showPreparedLetter(
-  BuildContext context,
-  WidgetRef ref,
-  PreparedLetter letter, {
-  bool simulated = false,
-  PreviewName? named,
-  List<QuickPreviewAnnex> annexes = const [],
-}) async {
-  final design = letter.design;
-  if (design is LayoutDesign && _canBeFilled(design, letter)) {
-    return showLayoutQuickPreview(
-      context,
-      ref,
-      layoutXml: design.xml,
-      data: letter.data,
-      paper: letter.paper,
-      simulated: simulated,
-      named: named,
-      details: (images: letter.images, notices: letter.mandatoryNotices, pageLabel: letter.pageLabel),
-    );
-  }
-  final bands = withBankReconciliationNotices(letter.report, letter.mandatoryNotices)
-      .onPaper(letter.paper ?? letter.report.paper);
-  final images = await resolveReportImages(ref, bands, prepared: letter.images);
-  if (!context.mounted) return;
-  await showReportQuickPreview(context,
-      report: bands, simulated: simulated, images: images, annexes: annexes, named: named);
 }
 
 /// Whether [design] can be filled with what [letter] says. One that cannot is

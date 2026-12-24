@@ -30,10 +30,13 @@ import 'report_layout_actions.dart';
 /// #3852 — what a letter is: its report [kind], which decides the paper it
 /// is printed on, and its [title].
 class PrintedLetter {
-  const PrintedLetter({required this.kind, required this.title});
+  const PrintedLetter({required this.kind, required this.title, this.mandatoryNotices = const []});
 
   final String kind;
   final String title;
+
+  /// What it says whatever its design does.
+  final List<String> mandatoryNotices;
 }
 
 /// The PDF of a rendered letter document (#494).
@@ -57,6 +60,7 @@ Future<({Uint8List bytes, String fileName})> letterDocPdf(
     images: const {},
   ),
   kind: letter.kind,
+  mandatoryNotices: letter.mandatoryNotices,
   // #917 — read before the first await: the context must not be used
   // across an async gap, and the answer cannot change mid-render.
   pageLabel: context.l10n.invoicePdfPage,

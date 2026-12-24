@@ -6,9 +6,9 @@ import 'package:deskilo_document_model/paper.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
+import '../providers/money_workspace_seam.dart' show enabledFeaturesSyncProvider;
 import 'design_fallbacks.dart' show designFallbacks;
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart' show l10nForLanguage;

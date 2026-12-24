@@ -94,9 +94,8 @@ class BankReconciliationActions {
     final letter = prepareLetter(
       context,
       ref,
-      letter: PrintedLetter(kind: 'bank_reconciliation', title: title),
+      letter: PrintedLetter(kind: 'bank_reconciliation', title: title, mandatoryNotices: notices),
       data: data,
-      mandatoryNotices: notices,
     );
     await runReportActions(
       context,

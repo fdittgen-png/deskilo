@@ -32,7 +32,6 @@ import 'invoice_documents.dart';
 import 'invoice_on_screen.dart';
 import 'invoice_original_document.dart';
 import 'period_label.dart';
-import 'prepared_letter.dart';
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
 import 'sent_invoice.dart';
@@ -263,7 +262,7 @@ Future<void> quickViewInvoice(
     }
     // #3853 — what an invoice that keeps its original shows is a preview
     final keeps = invoice.keepsOriginal;
-    await showPreparedLetter(context, ref, letter, annexes: annexReports,
+    await letter.show(context, ref, annexes: annexReports,
       named: _quickViewNamed(context, ref, invoice, keeps: keeps));
     }, refresh: () => ref.invalidate(invoicesProvider));
 

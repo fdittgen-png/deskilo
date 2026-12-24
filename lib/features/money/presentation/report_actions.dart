@@ -84,7 +84,7 @@ Future<void> runReportActions(
       );
       return;
     }
-    await showPreparedLetter(context, ref, letter);
+    await letter.show(context, ref);
     return;
   }
   await runGuarded(

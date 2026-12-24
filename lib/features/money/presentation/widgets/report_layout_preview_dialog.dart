@@ -28,12 +28,18 @@ import 'report_preview_glyph_gaps.dart';
 
 /// What a document adds to its layout on screen, as its file does: its own
 /// [images] by name, the [notices] under its body and the word before a page's
-/// number.
-typedef LayoutPreviewDetails = ({Map<String, Uint8List> images, List<String> notices, String pageLabel});
+/// number. [simulated] says that the data is a sample, and [named] names the
+/// document; both read as they do over bands ([showReportQuickPreview]).
+typedef LayoutPreviewDetails = ({
+  Map<String, Uint8List> images,
+  List<String> notices,
+  String pageLabel,
+  bool simulated,
+  PreviewName? named,
+});
 
-/// Shows [layoutXml] filled with [data] as one sheet. [simulated] says that
-/// the data is a sample, and [named] names the document; both read as they do
-/// over bands ([showReportQuickPreview]).
+/// Shows [layoutXml] filled with [data] as one sheet, which a designer sees
+/// without [details] and a document with its own.
 Future<void> showLayoutQuickPreview(
   BuildContext context,
   WidgetRef ref, {
@@ -42,11 +48,10 @@ Future<void> showLayoutQuickPreview(
 
   /// #4119 -- the paper the document is printed on; null keeps the design's own.
   Paper? paper,
-  bool simulated = false,
-  PreviewName? named,
   LayoutPreviewDetails? details,
 }) async {
   final l10n = context.l10n;
+  final named = details?.named;
   LayoutDocument document;
   try {
     final made = renderLayoutDocument(layoutXml, data);
@@ -102,7 +107,7 @@ Future<void> showLayoutQuickPreview(
                 right: AppSpacing.lg,
               ),
               child: Text(
-                named?.title ?? (simulated ? l10n.reportPreviewSimulated : l10n.reportQuickView),
+                named?.title ?? ((details?.simulated ?? false) ? l10n.reportPreviewSimulated : l10n.reportQuickView),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),

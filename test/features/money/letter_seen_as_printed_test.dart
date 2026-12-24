@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/business_letters.dart';
+import '../../helpers/real_async.dart';
 
 /// A design of the business that names its logo by the role, not by its file.
 const _layout = '<report-layout><header height="60pt"><image name="logo" w="40pt" h="40pt"/></header>'
@@ -129,15 +130,11 @@ void main() {
   });
 
   testWidgets('letters the font lacks are named above a layout too', (tester) async {
-    await tester.runAsync(() async {
-      await openBusinessLetter(tester, 'quote', template: const InvoicePdfTemplate(
-          layouts: {'quote': '<report-layout><body><text>שלום</text></body></report-layout>'}));
-      await tester.tap(find.byKey(const ValueKey('quote-print-quick')));
-      for (var i = 0; i < 20; i++) {
-        await tester.pump(const Duration(milliseconds: 50));
-        await Future<void>.delayed(const Duration(milliseconds: 20));
-      }
-    });
+    await openBusinessLetter(tester, 'quote', template: const InvoicePdfTemplate(
+        layouts: {'quote': '<report-layout><body><text>שלום</text></body></report-layout>'}));
+    await tester.tap(find.byKey(const ValueKey('quote-print-quick')));
+    await untilRealAndPumped(tester, () => find.textContaining('U+05E9').evaluate().isNotEmpty,
+        what: 'the notice about the font');
     expect(find.textContaining('U+05E9'), findsOneWidget);
   });
 }
