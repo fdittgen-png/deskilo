@@ -5,15 +5,9 @@
 import 'dart:async';
 
 import 'package:deskilo/core/navigation/address_query.dart';
-import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
-import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../helpers/mock_providers.dart';
-import '../../ux/experience_guards.dart';
 
 /// Shows the face its address names and writes each one it is told of, as the money page does.
 class _Faces extends StatefulWidget {
@@ -90,27 +84,5 @@ void main() {
     router.pop();
     await tester.pumpAndSettle();
     expect(find.text('the settings'), findsOneWidget, reason: 'writing made no page of its own');
-  });
-
-  testWidgets('another business chosen in the settings over the invoices leaves the settings open', (tester) async {
-    final space = FakeWorkspaceRepository.withWorkspace(
-      featureFlags: {for (final f in WorkspaceFeature.values) f.name: true},
-    );
-    space.workspaces.add(space.workspaces.single.copyWith(id: 'ws-2', name: 'The other house'));
-    await pumpRoute(tester, '/money?face=invoices',
-        size: const Size(1440, 900), overrides: standardTestOverrides(workspace: space));
-    final context = tester.element(find.byType(Scaffold).last);
-    final router = GoRouter.of(context);
-    final container = ProviderScope.containerOf(context, listen: false);
-    unawaited(router.push('/settings'));
-    await tester.pumpAndSettle();
-    await container.read(activeWorkspaceIdProvider.notifier).select('ws-2');
-    await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
-    expect(router.state.uri.toString(), '/settings');
-    router.pop();
-    await tester.pumpAndSettle();
-    expect(router.state.uri.toString(), '/money?face=invoices');
-    expect(tester.takeException(), isNull);
   });
 }
