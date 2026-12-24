@@ -108,8 +108,10 @@ async function openStudio(owner, t) {
     await open(app, classes, t('sessionTimetableTitle'));
     await app.tap(t('sessionTimetableAdd'));
     await app.tap(entry.service);
-    await app.tap(TEACHER);
-    await app.tap(ROOM);
+    // the only teacher and the only room are chosen already; a tap on her name would find the buttons that move her or
+    // take her out
+    await app.see(TEACHER);
+    await app.see(ROOM);
     await app.tap(entry.weekday);
     await app.tap(t('sessionTimetableStartTime'));
     await pickTime(app, entry.minute);
