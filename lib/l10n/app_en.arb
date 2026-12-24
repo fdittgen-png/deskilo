@@ -45759,7 +45759,7 @@
   },
   "orderStandToPay": "{number}, {amount} to pay",
   "@orderStandToPay": {
-    "description": "where an order stands: the number of its invoice and what is still open on it",
+    "description": "where an order stands: the number of its invoice and what is still open on it; number is the invoice's reference, amount arrives formatted",
     "placeholders": {
       "number": {
         "type": "String"

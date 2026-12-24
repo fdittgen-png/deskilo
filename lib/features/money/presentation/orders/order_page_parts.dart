@@ -53,6 +53,57 @@ class OrderSummaryCard extends ConsumerWidget {
   /// The customer's name, once the customers are read.
   final String? customer;
 
+  /// The amounts: the shown revision's, or, while an amendment is written, those of the revision in force by its name.
+  List<Widget> _total(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final shown = order.shown;
+    return [
+      if (order.amendment != null && shown!.missing.isNotEmpty)
+        Text(l10n.draftTotalOpen, key: const ValueKey('order-total-open')),
+      if (order.saidTotals case final totals?)
+        Text(
+          order.amendment == null
+              ? quoteAmount(context, totals)
+              : l10n.salesRevisionTotal('${order.current!.revision}', quoteAmount(context, totals)),
+          key: const ValueKey('order-total'),
+          style: theme.textTheme.headlineMedium?.emphasised.copyWith(
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
+        )
+      else if (shown?.missing.isNotEmpty ?? false)
+        Text(l10n.draftTotalOpen, key: const ValueKey('order-total-open')),
+    ];
+  }
+
+  /// Which revision is a draft and which is in force, and what the draft comes to before VAT; nothing while no amendment
+  /// is written.
+  List<Widget> _amended(BuildContext context, TextStyle quiet) {
+    final l10n = context.l10n;
+    return [
+      if (order.amendment case final next?) ...[
+        Text(
+          l10n.salesAmendedOrder('${next.revision}', '${order.current!.revision}'),
+          key: const ValueKey('order-amendment'),
+        ),
+        if (next.missing.isEmpty)
+          Text(draftNetText(context, next.lines), key: const ValueKey('order-amendment-net'), style: quiet),
+      ],
+    ];
+  }
+
+  /// The next step and who may take it, for a person who finds no button for it.
+  Widget? _nextByOthers(BuildContext context, TextStyle quiet) {
+    final step = orderSteps(order, deliveriesOn: deliveriesOn).where((s) => s.writes).firstOrNull;
+    if (mayAct || step == null) return null;
+    final l10n = context.l10n;
+    return Text(
+      l10n.salesNextStepByOthers(orderStepLabel(l10n, order, step, deliveriesOn: deliveriesOn)),
+      key: const ValueKey('order-next-by-others'),
+      style: quiet,
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -74,41 +125,15 @@ class OrderSummaryCard extends ConsumerWidget {
             runSpacing: AppSpacing.sm,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              if (order.amendment != null && shown!.missing.isNotEmpty)
-                Text(l10n.draftTotalOpen, key: const ValueKey('order-total-open')),
-              if (order.saidTotals case final totals?)
-                Text(
-                  order.amendment == null
-                      ? quoteAmount(context, totals)
-                      : l10n.salesRevisionTotal('${order.current!.revision}', quoteAmount(context, totals)),
-                  key: const ValueKey('order-total'),
-                  style: theme.textTheme.headlineMedium?.emphasised.copyWith(
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                )
-              else if (shown?.missing.isNotEmpty ?? false)
-                Text(l10n.draftTotalOpen, key: const ValueKey('order-total-open')),
+              ..._total(context),
               orderStatusChip(l10n, order, format: appFormatOf(context), key: const ValueKey('order-status')),
               // whether its invoice was paid, read from the invoice; nothing before there is one
               ?orderPaymentChip(context, order, key: const ValueKey('order-payment')),
             ],
           ),
           if (order.saidTotals case final totals?) DocumentVatLines(totals: totals),
-          if (order.amendment case final next?) ...[
-            Text(
-              l10n.salesAmendedOrder('${next.revision}', '${order.current!.revision}'),
-              key: const ValueKey('order-amendment'),
-            ),
-            if (next.missing.isEmpty)
-              Text(draftNetText(context, next.lines), key: const ValueKey('order-amendment-net'), style: quiet),
-          ],
-          if (!mayAct)
-            if (orderSteps(order, deliveriesOn: deliveriesOn).where((s) => s.writes).firstOrNull case final step?)
-              Text(
-                l10n.salesNextStepByOthers(orderStepLabel(l10n, order, step, deliveriesOn: deliveriesOn)),
-                key: const ValueKey('order-next-by-others'),
-                style: quiet,
-              ),
+          ..._amended(context, quiet),
+          ?_nextByOthers(context, quiet),
           if (shown != null) ...[
             Text(l10n.orderOrderedOnLine(quoteDate(context, shown.orderedOn)), style: quiet),
             if (shown.requestedOn case final day?)

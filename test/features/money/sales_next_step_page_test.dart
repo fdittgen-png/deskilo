@@ -45,7 +45,6 @@ const _advice = StandaloneLine(
   unitCode: 'DAY',
   unitLabel: 'day',
   unitPrice: '450',
-  supply: 'general',
 );
 
 /// The quotes and the orders a page is opened over, and their workspace.
@@ -159,9 +158,25 @@ void main() {
       await d.quotes.amend(d.workspaceId, 'quote-1');
     });
     expect(find.text(_en.salesAmendedQuote('2', '1')), findsOneWidget);
+    expect(find.text(_en.draftTotalOpen), findsOneWidget, reason: 'the goods of the draft still lack their item');
     expect(tester.widget<Text>(_key('quote-total')).data, contains('240.00'));
     expect(_filled(tester), 'Go on editing');
     expect(find.descendant(of: find.byType(AppBar), matching: find.text('Send revision 2')), findsOneWidget);
+  });
+
+  testWidgets('sending the amended quote asks first (askQuoteSend), then the customer has revision 2', (tester) async {
+    final desk = await _open(tester, quotePage, seed: (d) async {
+      await _quote(d, const [_advice]);
+      await d.quotes.amend(d.workspaceId, 'quote-1');
+    });
+    await tester.tap(_key('quote-send'));
+    await _settle(tester);
+    expect(_key('quote-send-question'), findsOneWidget);
+    await tester.tap(_key('quote-send-confirm'));
+    await _settle(tester);
+    expect(desk.quotes.calls, contains('send'));
+    expect(_key('quote-amendment'), findsNothing);
+    expect(_filled(tester), _en.quoteRecordAnswer);
   });
 
   testWidgets('the list marks the row of an amended quote and keeps its total with VAT', (tester) async {

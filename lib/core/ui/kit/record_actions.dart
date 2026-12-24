@@ -50,7 +50,7 @@ List<Widget> recordBarActions(BuildContext context, List<RecordPageAction> actio
 
 /// The other actions at the desk, as the first lines of the More menu. None on a phone, where they are buttons.
 List<PageMoreEntry> recordMoreEntries(BuildContext context, List<RecordPageAction> actions) => [
-  if (_recordActionsInBar(context))
+  if (_recordActionsInBar(context) && actions.isNotEmpty)
     for (final a in actions.take(actions.length - 1))
       if (a.onPressed case final run? when !a.beside) PageMoreEntry(key: a.key, label: a.label, onSelected: run),
 ];

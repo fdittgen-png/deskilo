@@ -53576,7 +53576,7 @@ abstract class AppLocalizations {
   /// **'Not invoiced'**
   String get orderStandNotInvoicedAlone;
 
-  /// where an order stands: the number of its invoice and what is still open on it
+  /// where an order stands: the number of its invoice and what is still open on it; number is the invoice's reference, amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{number}, {amount} to pay'**
