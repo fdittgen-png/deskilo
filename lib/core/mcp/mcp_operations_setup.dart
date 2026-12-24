@@ -23,7 +23,7 @@ const McpOperationSpec mcpOpListSetupLevels = McpOperationSpec(
   fields: {
     'workspace_id': McpField(McpFieldType.uuid, required: true),
   },
-  output: ['processes', 'process', 'levels', 'level', 'features', 'needs', 'presets', 'preset', 'current'], group: 'setup',
+  output: ['processes', 'process', 'levels', 'level', 'features', 'needs', 'presets', 'preset', 'current', 'additions', 'addition', 'or_feature', 'for_places', 'current_additions', 'state'], group: 'setup',
 );
 
 const McpOperationSpec mcpOpExplainSetupStep = McpOperationSpec(
@@ -71,7 +71,7 @@ const McpOperationSpec mcpOpPreviewSetupLevels = McpOperationSpec(
     'client_records': McpField(McpFieldType.boolean),
     'staff': McpField(McpFieldType.boolean),
   },
-  output: ['changes', 'process', 'from', 'to', 'switch_on', 'switch_off', 'gaps', 'level', 'needs', 'ready_to_apply'], group: 'setup',
+  output: ['changes', 'process', 'from', 'to', 'switch_on', 'switch_off', 'gaps', 'level', 'needs', 'ready_to_apply', 'addition', 'feature'], group: 'setup',
 );
 
 const McpOperationSpec mcpOpApplySetupLevels = McpOperationSpec(
