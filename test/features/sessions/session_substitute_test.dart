@@ -167,7 +167,7 @@ void main() {
     Exception('SocketException: connection reset'),
     TimeoutException('no answer'),
     const PostgrestException(message: 'Bad Gateway', code: '502'),
-  ])
+  ]) {
   testWidgets('a lost answer is sent again under the same request id, and the request is made once (${lost.runtimeType})', (tester) async {
     final roster = _roster();
     final inner = InMemorySessionSubstitute(roster);
@@ -182,4 +182,5 @@ void main() {
     expect(inner.asked, hasLength(1));
     expect(_key('substitute-send'), findsNothing);
   });
+  }
 }

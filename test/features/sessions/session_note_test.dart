@@ -87,7 +87,7 @@ Finder _key(String k) => find.byKey(ValueKey(k));
 
 /// The notes, whose first answer to a save runs out of time after the note was saved.
 class _LosesFirst extends InMemorySessionNotes {
-  _LosesFirst(super.roster, {required super.rights, required super.writer});
+  _LosesFirst(super._roster, {required super.rights, required super.writer});
 
   bool _lost = false;
 

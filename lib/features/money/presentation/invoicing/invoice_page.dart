@@ -14,19 +14,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/shortcuts/app_shortcuts.dart';
 import '../../../../core/shortcuts/shortcut_scope.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
-import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/bar_title.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../../core/ui/open_modal.dart';
-import '../../../../core/ui/scoped_messenger.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/invoice_detail_facts.dart';
 import '../../application/receivables.dart';
@@ -44,19 +43,6 @@ import 'invoice_story.dart';
 import 'invoicing_reads.dart';
 import 'withdrawal_notices_card.dart';
 
-/// Opens [invoiceId]'s page over the current one, full screen; the app
-/// opens an invoice at its address (#3607, #3614).
-@visibleForTesting
-Future<void> openInvoicePage(BuildContext context, String invoiceId) =>
-    showAppDialog<void>(
-      context: context,
-      // Its own messenger: what an action says is said once, on the page,
-      // not also on the home under it.
-      builder: (_) => AppDialog.fullscreen(
-        child: ScopedMessenger(child: InvoicePage(invoiceId: invoiceId)),
-      ),
-    );
-
 /// #4094 -- the bar's title: the words and the number, or the number alone
 /// when the bar has not the width for both.
 BarTitle _numberTitle(AppLocalizations l, Invoice invoice) =>
@@ -70,13 +56,13 @@ class InvoicePage extends ConsumerWidget {
   /// Set when the page is a panel beside the list: its close button.
   final VoidCallback? onClose;
 
-  /// Whether the list of invoices has its last word. An invoice issued a moment ago is not in the list from before: while
-  /// that is read again, a missing invoice is not yet an unreadable one.
+  /// Whether [read] has its last word: a missing invoice is not yet an unreadable one while the server is asked again.
   // #4414 kept: an invoice no longer readable says so on its page
-  static bool _hasAnswered(AsyncValue<List<Invoice>> read) => read.hasError || read.hasValue && !read.isLoading;
+  static bool _hasAnswered(AsyncValue<Object?> read) => read.hasValue && !read.isLoading;
 
-  /// The page before its invoice is read, or once it cannot be: a way out.
-  Widget _waiting(BuildContext context, {required bool unreadable}) => Scaffold(
+  /// The page before its invoice is read, once it cannot be, or when reading it alone failed ([failure], which
+  /// [onRetry] reads again): a way out in every case.
+  Widget _waiting(BuildContext context, {required bool unreadable, Object? failure, required VoidCallback onRetry}) => Scaffold(
     key: ValueKey('invoice-page-$invoiceId'),
     // no invoice to name yet: the place, and the page's own close
     appBar: pageBar(
@@ -85,7 +71,9 @@ class InvoicePage extends ConsumerWidget {
       actions: [_closeButton(context)],
       impliesBack: false,
     ),
-    body: unreadable
+    body: failure != null
+        ? ListView(padding: AppSpacing.mdAll, children: [ReadFailureBanner(error: failure, onRetry: onRetry)])
+        : unreadable
         ? Center(
             child: Padding(
               padding: AppSpacing.mdAll,
@@ -118,7 +106,11 @@ class InvoicePage extends ConsumerWidget {
     final l = context.l10n;
     final read = ref.watch(shownInvoicesProvider);
     final invoices = read.value;
-    final invoice = invoices?.where((i) => i.id == invoiceId).firstOrNull;
+    final listed = invoices?.where((i) => i.id == invoiceId).firstOrNull;
+    // the list has answered without it, or not at all: the invoice alone is asked for, and the server says whether it
+    // can be read
+    final alone = listed == null && (read.hasValue || read.hasError) ? ref.watch(shownInvoiceByIdProvider(invoiceId)) : null;
+    final invoice = listed ?? alone?.value;
     // #3680 — the status is stated once the match is read (a failed read is
     // a named source that withholds actions).
     final matchRead = ref.watch(invoiceMatchesProvider);
@@ -128,20 +120,22 @@ class InvoicePage extends ConsumerWidget {
       // way out.
       return _waiting(
         context,
-        unreadable: invoice == null && _hasAnswered(read),
+        unreadable: invoice == null && alone != null && _hasAnswered(alone) && !read.isLoading,
+        failure: invoice == null && alone != null && !alone.isLoading ? alone.error : null,
+        onRetry: () => ref.invalidate(invoiceByIdProvider(invoiceId)),
       );
     }
     // #3607 — read among every invoice, so a regrouped source names the
     // settlement it went into (its number is another invoice's); then this
     // invoice's own receivable.
-    final all = ref.watch(invoicingReaderProvider).read(invoices ?? [invoice]);
+    final documents = [if (listed == null) invoice, ...?invoices];
+    final all = ref.watch(invoicingReaderProvider).read(documents);
     final receivables = [
       for (final r in all)
         if (r.invoiceId == invoice.id) r,
     ];
     final matches = matchRead.value ?? const <String, InvoiceMatch>{}; // empty-ok: a failed read is a named source; the page offers no action then
     final match = matches[invoice.id];
-    final documents = invoices ?? [invoice];
     final lifecycle = invoiceLifecycleOf(invoice, match, all: documents, matches: matches);
     final replacement = invoices
         ?.where((i) => i.replacesInvoiceId == invoice.id)
@@ -274,7 +268,7 @@ class InvoicePage extends ConsumerWidget {
         all: documents,
         matches: matches,
         dayOf: ref.watch(invoicingBusinessProvider).dayOf,
-        onOpen: (id) => openInvoicePage(context, id),
+        onOpen: (id) => openRecordOver(context, Routes.invoice(id)),
       ),
   ];
 
@@ -339,7 +333,7 @@ class InvoicePage extends ConsumerWidget {
         }
         return InkWell(
           key: const ValueKey('invoice-page-replaced-by'),
-          onTap: () => openInvoicePage(context, replacement.id),
+          onTap: () => openRecordOver(context, Routes.invoice(replacement.id)),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
             child: Text(

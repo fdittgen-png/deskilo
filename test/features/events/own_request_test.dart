@@ -3,10 +3,8 @@
 // One's own waiting request on its page, at a phone's and a desk's width: what was proposed, for whom it waits, taken
 // back (also after a failure, and not once somebody decided it), and decided by the owner nobody else can
 // decide beside. A rule for two people stays one for two and is said to be short.
-import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/l10n/app_localizations_en.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/event_visibility.dart';
 import 'package:deskilo/core/demo/data/workspace_roles_repository.dart';
 import 'package:deskilo/core/realtime/realtime_wiring.dart' show invalidationLookupProvider;
@@ -17,9 +15,11 @@ import 'package:deskilo/features/events/presentation/widgets/own_request_dialogs
 import 'package:deskilo/features/money/domain/price_negotiation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/attention_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/demo_money.dart';
 import '../../helpers/fake_event_repository.dart';

@@ -10,6 +10,8 @@
 // - a direct link to an invoice the list does not show (filtered out) opens
 //   it, and a link to one the reader cannot read says so in words, never an
 //   empty pane;
+// - an invoice that is not in the list is read by its id, and a read that failed is not "can no longer be read";
+// - a credit note and a replacement open over their invoice, and the menu goes on working;
 // - an invoice issued a moment ago waits for the list that is being read again
 //   instead of being called unreadable.
 import 'dart:async';
@@ -17,7 +19,7 @@ import 'dart:async';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/ui/loading_view.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page.dart';
-import 'package:deskilo/features/money/providers/money_providers.dart' show invoicesProvider;
+import 'package:deskilo/features/money/providers/money_providers.dart' show invoiceByIdProvider, invoicesProvider;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,6 +29,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/navigation.dart' show openReserveHub;
 
 Finder _k(String key) => find.byKey(ValueKey(key));
 
@@ -193,4 +196,98 @@ void main() {
       reason: 'the invoice itself is shown',
     );
   });
+
+  testWidgets('an invoice that is not in the list opens by its id', (tester) async {
+    final money = DemoMoney();
+    var hidden = '';
+    final (router, _) = await _pump(
+      tester,
+      const Size(1440, 900),
+      demo: money,
+      extra: [
+        invoicesProvider.overrideWith(
+          (ref) async => [
+            for (final i in await money.invoiceQueries.fetchInvoices('ws-1'))
+              if (i.id != hidden) i,
+          ],
+        ),
+      ],
+    );
+    hidden = await money.invoiceCommands.createInvoice(workspaceId: 'ws-1', memberId: 'member-1', period: '2026-01');
+    router.go('/invoices/$hidden');
+    await tester.pumpAndSettle();
+    expect(_k('invoice-page-unreadable'), findsNothing);
+    expect(
+      find.descendant(of: _k('invoice-page-$hidden'), matching: _k('invoice-page-story')),
+      findsOneWidget,
+      reason: 'the invoice itself is shown',
+    );
+  });
+
+  testWidgets('an invoice whose own read failed says so and is read again, never called unreadable', (tester) async {
+    final money = DemoMoney();
+    var fails = true;
+    final (router, id) = await _pump(
+      tester,
+      const Size(1440, 900),
+      demo: money,
+      extra: [
+        invoicesProvider.overrideWith((ref) async => const []),
+        invoiceByIdProvider.overrideWith((ref, id) async {
+          if (fails) throw TimeoutException('no answer');
+          return money.invoiceQueries.fetchInvoice('ws-1', id);
+        }),
+      ],
+    );
+    router.go('/invoices/$id');
+    await tester.pumpAndSettle();
+    final page = _k('invoice-page-$id');
+    expect(_k('invoice-page-unreadable'), findsNothing);
+    fails = false;
+    await tester.tap(find.descendant(of: page, matching: _k('inline-banner-action')));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: page, matching: _k('invoice-page-story')), findsOneWidget);
+  });
+
+  for (final (name, link) in [
+    ('a credit note opened from its invoice', 'invoice-story-credit-other'),
+    ('the invoice that replaces a cancelled one', 'invoice-page-replaced-by'),
+  ]) {
+    testWidgets('on a desk the menu works while $name is on the screen, and Back returns to the invoice', (tester) async {
+      final money = DemoMoney();
+      final credit = link.contains('credit');
+      final (router, id) = await _pump(
+        tester,
+        const Size(1440, 900),
+        demo: money,
+        extra: [
+          invoicesProvider.overrideWith((ref) async {
+            final issued = (await money.invoiceQueries.fetchInvoices('ws-1')).single;
+            final other = issued.copyWith(id: 'other', number: 'INV-OTHER');
+            return credit
+                ? [issued, other.copyWith(creditOfInvoiceId: issued.id, totalCents: -100)]
+                : [issued.copyWith(voidedAt: kTestNow), other.copyWith(replacesInvoiceId: issued.id)];
+          }),
+        ],
+      );
+      router.go('/invoices/$id');
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(_k(link));
+      await tester.tap(_k(link));
+      await tester.pumpAndSettle();
+      expect(_k('invoice-page-other'), findsOneWidget);
+      expect(router.state.uri.path, '/invoices/other');
+
+      router.pop();
+      await tester.pumpAndSettle();
+      expect(_k('invoice-page-other'), findsNothing);
+      expect(_k('invoice-page-$id'), findsOneWidget);
+
+      await tester.tap(_k(link));
+      await tester.pumpAndSettle();
+      await openReserveHub(tester);
+      expect(_k('invoice-page-other'), findsNothing, reason: 'the menu left the invoice');
+      expect(router.state.uri.path, isNot(startsWith('/invoices')));
+    });
+  }
 }
