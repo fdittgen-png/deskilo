@@ -189,6 +189,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.instanceWizard,
   // Absences: nothing to set up.
   WorkspaceFeature.memberAbsences,
+  // Project schedule: nothing to set up.
+  WorkspaceFeature.projectSchedule,
 };
 
 Set<WorkspaceFeature> _levelled() => {

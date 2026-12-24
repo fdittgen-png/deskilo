@@ -4226,6 +4226,9 @@
   "blockedPeopleTitle": "Personnes bloquées",
   "blockedUnblockFailed": "Cette personne n’a pas pu être débloquée. Réessayez.",
   "blockedUnnamed": "Personne sans nom",
+  "boardAdded": "Ajouté : {where}",
+  "boardAllDay": "Toute la journée",
+  "boardCancelled": "Annulé",
   "boardCashierAsks": "Demande un caissier",
   "boardCashierAuthorized": "Le terminal vend en votre nom jusqu'à {time}.",
   "boardCashierEnd": "Terminer",
@@ -4243,6 +4246,11 @@
   "boardCashierSoldBy": "{name} vend dessus jusqu'à {time}",
   "boardCashierSoldByUnnamed": "Un caissier vend dessus jusqu'à {time}",
   "boardCashierTitle": "Terminaux de caisse",
+  "boardCircle": "Elles s’attendraient l’une l’autre",
+  "boardClosed": "Fermé à cette heure",
+  "boardFormList": "Liste",
+  "boardFormResources": "Par emplacement",
+  "boardFormTimes": "Calendrier",
   "boardInstallBoardRefused": "Le terminal a refusé une étape de l'installation. Débranchez-le, rebranchez-le et réessayez.",
   "boardInstallDriverMissing": "Le terminal est branché, mais le pilote de sa puce USB n'est pas installé. Installez le pilote, rebranchez le terminal et réessayez.",
   "boardInstallFailed": "L'installation s'est arrêtée. Vérifiez le câble, fermez toute autre application qui utilise ce port et réessayez.",
@@ -4297,6 +4305,35 @@
   "boardInstallStepRestarting": "Redémarrage du terminal…",
   "boardInstallStepWriting": "Écriture : {percent}",
   "boardInstallVerifyFailed": "Ce qui a été écrit ne s'est pas relu à l'identique : le terminal n'a pas été redémarré dessus. Réessayez.",
+  "boardItems": "{count, plural, one{{count} élément} other{{count} éléments}}",
+  "boardMakeLonger": "Plus long",
+  "boardMakeShorter": "Plus court",
+  "boardMoveEarlier": "Plus tôt",
+  "boardMoveLater": "Plus tard",
+  "boardNextOn": "Prochaine date : {day}",
+  "boardNotAllowed": "Vous ne pouvez pas modifier ceci",
+  "boardNotPossible": "Impossible",
+  "boardNow": "Maintenant {where}",
+  "boardPast": "Ce moment est passé",
+  "boardPlanAfterDeadline": "{days, plural, one{{days} jour après l’échéance} other{{days} jours après l’échéance}}",
+  "boardPlanBeforeDeadline": "{days, plural, one{{days} jour avant l’échéance} other{{days} jours avant l’échéance}}",
+  "boardPlanChart": "Diagramme",
+  "boardPlanCircle": "Celles-ci s’attendent : {titles}",
+  "boardPlanCritical": "Détermine la date de fin",
+  "boardPlanDeadline": "Échéance",
+  "boardPlanDone": "Terminé",
+  "boardPlanEarlier": "{days, plural, one{{days} jour plus tôt} other{{days} jours plus tôt}}",
+  "boardPlanEnds": "Se termine {day}",
+  "boardPlanLater": "{days, plural, one{{days} jour plus tard} other{{days} jours plus tard}}",
+  "boardPlanPromised": "Promis au départ",
+  "boardPlanSlack": "{days, plural, one{{days} jour de marge} other{{days} jours de marge}}",
+  "boardPlanSpare": "Jours de marge",
+  "boardPlanStartsAfter": "Commence après {titles}",
+  "boardRemove": "Retirer",
+  "boardRemoved": "Retiré",
+  "boardRowsPractitioner": "Par intervenant",
+  "boardRowsProject": "Par projet",
+  "boardRowsRoom": "Par salle",
   "boardSetupBackupFailed": "La sauvegarde du terminal n'a pas pu être conservée sur cet appareil : rien n'a été écrit. Libérez de l'espace et réessayez.",
   "boardSetupBackupNote": "Avant d'écrire, l'application lit toute la mémoire du terminal dans une sauvegarde sur cet appareil. La sauvegarde contient l'identifiant de connexion du terminal et ses réglages Wi-Fi : elle est conservée chiffrée et supprimée dès que le terminal est prêt.",
   "boardSetupChip": "Puce : {chip}, révision {revision}, adresse {mac}",
@@ -4333,6 +4370,11 @@
   "boardSetupUpdate": "Mettre à jour",
   "boardSetupUpdateIntro": "Écrit un micrologiciel plus récent du même modèle sur le terminal branché sur {port}. Il garde ses réglages, son identité et toute vente non réglée.",
   "boardSetupVersionUnknown": "La version de ce terminal n'est pas connue : une mise à jour ne peut pas savoir si le paquet est plus récent. Reliez d'abord le terminal, ou installez-le.",
+  "boardTaken": "Occupé à cette heure",
+  "boardTakenBy": "Occupé : {what}",
+  "boardThreeDays": "3 jours",
+  "boardTooShort": "Trop court",
+  "boardWaiting": "Pas encore confirmé",
   "bookAccountAdd": "Ajouter un compte",
   "bookAccountCode": "Numéro de compte",
   "bookAccountCodeInvalid": "1 à 20 lettres, chiffres, points, tirets ou soulignés, commençant par une lettre ou un chiffre.",
@@ -5076,25 +5118,11 @@
   "@caTaxTitle": {
     "description": "#2361: caTaxTitle"
   },
-  "calendarAgendaEmpty": "{days, plural, =0{Rien de prévu dans les {days} prochains jours.} one{Rien de prévu dans le prochain jour.} other{Rien de prévu dans les {days} prochains jours.}}",
-  "@calendarAgendaEmpty": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarAgendaRange": "{days, plural, =0{{days} prochains jours} one{Prochain jour} other{{days} prochains jours}}",
-  "@calendarAgendaRange": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
   "calendarAlertsCountUnknown": "Alertes : le nombre en attente n’a pas pu être lu",
   "calendarAlertsNew": "{count, plural, one{Alertes, {count} nouvelle} other{Alertes, {count} nouvelles}}",
   "calendarAllLevels": "Tous les étages",
+  "calendarAskMoveText": "{title} : {where}. Les personnes concernées sont averties.",
+  "calendarAskMoveTitle": "Déplacer ?",
   "calendarBoardPlaces": "Emplacements",
   "calendarBoardSessions": "Cours",
   "calendarCancelFollowing": "Annuler celle-ci et les suivantes",
@@ -5112,8 +5140,6 @@
   "@calendarDay": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarDayEmpty": "Rien ce jour-là.",
-  "calendarDecisionsEntry": "{count, plural, one{Décisions ({count})} other{Décisions ({count})}}",
   "calendarDeskAll": "Tous",
   "calendarDeskBooking": "Détails de la réservation",
   "calendarDeskColumnFrom": "Du",
@@ -5126,16 +5152,8 @@
   "calendarDeskFilterChip": "{filter} : {value}",
   "calendarDeskFilterKind": "Type de place",
   "calendarDeskFilterLevel": "Niveau",
-  "calendarDeskFiltersCount": "{count, plural, =0{Filtres} one{Filtres · {count}} other{Filtres · {count}}}",
-  "calendarDeskFreeDay": "{place} : libre le {day}, nouvelle réservation",
-  "calendarDeskFreeSlot": "{place} : libre de {from} à {to}, nouvelle réservation",
-  "calendarDeskMissingHour": "Les horloges avancent : de {from} à {to} n’existe pas ce jour-là",
-  "calendarDeskModeTable": "Toutes les réservations",
-  "calendarDeskMore": "{count, plural, one{{count} de plus} other{{count} de plus}}",
   "calendarDeskNew": "Nouvelle réservation",
   "calendarDeskNoLevel": "Sans niveau",
-  "calendarDeskRangeLabel": "Période",
-  "calendarDeskRepeatedHour": "{time}, une seconde fois : les horloges ont reculé",
   "calendarDeskViewLabel": "Vue",
   "calendarDeskZoomIn": "Agrandir",
   "calendarDeskZoomOut": "Réduire",
@@ -5147,6 +5165,7 @@
       }
     }
   },
+  "calendarEntryRemindedAt": "Rappel envoyé à {time}",
   "calendarEventActionApproved": "approuvée",
   "calendarEventActionCancelled": "annulée",
   "calendarEventActionCreated": "créée",
@@ -5167,9 +5186,7 @@
       }
     }
   },
-  "calendarEveryoneTab": "Tout le monde",
   "calendarFilters": "Filtres",
-  "calendarFiltersClear": "Effacer",
   "calendarGroupActivity": "Alertes et messages",
   "calendarGroupBookings": "Réservations et présence",
   "calendarGroupMoney": "Finances",
@@ -5225,7 +5242,6 @@
   },
   "calendarLevelCollapsed": "{level}, réduit",
   "calendarLevelExpanded": "{level}, déplié",
-  "calendarListView": "Vue liste",
   "calendarLockedKinds": "Non visible pour vous pour ce membre : {kinds}",
   "@calendarLockedKinds": {
     "description": "#718/#719 - calendar hub",
@@ -5239,13 +5255,10 @@
   "@calendarMemberMe": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarMineTab": "Les miennes",
   "calendarNext": "Suivant",
   "@calendarNext": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarNextMonth": "Mois suivant",
-  "calendarNoReservations": "Aucune réservation ce jour-là.",
   "calendarNothingHere": "Rien à ces dates.",
   "@calendarNothingHere": {
     "description": "#718/#719 - calendar hub"
@@ -5254,12 +5267,10 @@
   "@calendarPrevious": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarPreviousMonth": "Mois précédent",
   "calendarRange": "Période",
   "@calendarRange": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarReservationActions": "Actions de la réservation",
   "calendarScheduledTitle": "Dépense programmée · {name}",
   "@calendarScheduledTitle": {
     "placeholders": {
@@ -5272,22 +5283,17 @@
   "calendarSessionYouOrganise": "Vous l’organisez",
   "calendarSessionYouTeach": "Vous le donnez",
   "calendarShowOnPlan": "Voir sur le plan",
-  "calendarTimelineAllEmpty": "Aucune réservation à aucun étage ce jour-là.",
-  "calendarTimelineEmpty": "Aucune réservation à cet étage ce jour-là.",
-  "calendarTimelineView": "Vue chronologique",
+  "calendarTabMine": "Mon calendrier",
   "calendarToday": "Aujourd'hui",
   "calendarTomorrow": "Demain",
   "calendarValidationRefused": "Refusé : {what}",
   "calendarValidationValidated": "Validé : {what}",
-  "calendarViewAgenda": "Agenda",
   "calendarViewAlerts": "Alertes",
   "calendarViewWeek": "Semaine",
-  "calendarWeekEmpty": "Rien cette semaine.",
   "calendarWhoCanSee": "Qui peut voir ceci",
   "@calendarWhoCanSee": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarYesterday": "Hier",
   "capabilityBrowserPrefer": "Préférer",
   "capabilityBrowserRequire": "Exiger",
   "capabilityBrowserTitle": "Parcourir les fonctionnalités",
@@ -5555,6 +5561,8 @@
   "classAudienceMembers": "Adhérents uniquement",
   "classAudienceOff": "Masqué",
   "classAudienceRegistered": "Tous les comptes Deskilo",
+  "classBookedMove": "{count, plural, one{{count} personne est inscrite et suit le cours.} other{{count} personnes sont inscrites et suivent le cours.}}",
+  "classBookedStay": "Les dates déjà réservées restent telles quelles.",
   "classBookedTitle": "Votre place est réservée",
   "classBookedZone": "Heures dans le fuseau horaire de l’établissement ({zone})",
   "classBuyAction": "Acheter pour ce cours",
@@ -5582,10 +5590,30 @@
   "classBuySeller": "Vendeur : {seller}",
   "classBuyTitle": "Acheter une place dans ce cours",
   "classBuyTotal": "Total : {amount}",
+  "classCancelBooked": "{count, plural, one{{count} personne est inscrite et sera remboursée.} other{{count} personnes sont inscrites et seront remboursées.}}",
+  "classCancelTitle": "Annuler {service}, {day} ?",
+  "classChangeEnded": "{service}, {day} {time} : n’a plus lieu",
+  "classChangeFrom": "{service} : {day} {time} à partir de {date}",
+  "classChangeUntil": "{service}, {day} {time} : dernier cours {date}",
+  "classDateRoster": "Liste d'appel ({booked}/{places})",
   "classDirectoryEmpty": "Aucun cours à venir.",
+  "classDraftReview": "Vérifier",
   "classFilterChosen": "{filter} : {value}",
   "classFilterNone": "Aucun cours ne correspond à ces filtres.",
+  "classFrom": "à partir du {date}",
+  "classMoveHere": "Choisir cette date",
+  "classMoveKeep": "Garder cette date",
+  "classMoveNone": "Aucune autre date de ce cours n’a de place libre. Les nouvelles dates apparaissent ici dès qu’elles sont prévues.",
+  "classMoveStart": "Changer de date",
+  "classMoveWhich": "Quelle date à la place ?",
+  "classMoved": "Déplacé au {when}.",
   "classNeedsConsent": "Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.",
+  "classNotGiven": "Non appliqué, car la salle est prise à ce moment :",
+  "classNotGivenTitle": "Certaines dates n’ont pas été modifiées",
+  "classNotPublished": "Pas encore publié",
+  "classOnce": "Seulement {day}",
+  "classOtherDates": "Autres dates",
+  "classPlacesWeekly": "Le nombre de places pour chaque semaine se modifie dans l’emploi du temps.",
   "classPriceBuyPlace": "Acheter cette place",
   "classPriceCovered": "Couvert par votre carte",
   "classPriceRefused": "{reason} Ce cours coûte {price}.",
@@ -5594,6 +5622,7 @@
   "classPublishInMe": "Publier dans Mon espace",
   "classRequiresPass": "Pass valide requis",
   "classTeacherConsent": "Ouvrir mes cours à tous les comptes Deskilo",
+  "classWeekly": "Chaque semaine à partir de {day}",
   "classWorkspacePublic": "Autoriser les cours ouverts aux utilisateurs inscrits",
   "clientClassDates": "{count, plural, =0{Aucune date à venir} one{{count} date à venir} other{{count} dates à venir}}",
   "clientClassNoDates": "Ce cours n’a aucune date à venir.",
@@ -10237,7 +10266,7 @@
   "@featureCalendarFileExportTitle": {
     "description": "#1643 calendar file: featureCalendarFileExportTitle"
   },
-  "featureCalendarHubDesc": "Le calendrier montre tout ce qui est daté — réservations, pointages, alertes, messages, factures, paiements, consommations, rappels — pour un jour ou une période, chaque ligne ouvrant sa source. Désactivé : réservations seulement.",
+  "featureCalendarHubDesc": "Mon calendrier montre tout ce qui est daté — réservations, pointages, alertes, messages, factures, paiements, consommations, rappels — chaque entrée ouvrant sa source. Désactivé : réservations seulement.",
   "@featureCalendarHubDesc": {
     "description": "#718/#719"
   },
@@ -10246,10 +10275,10 @@
     "description": "#718/#719"
   },
   "featureCalendarTab": "Onglet Calendrier",
-  "featureCalendarTabDesc": "Vue mensuelle des réservations et jours de fermeture.",
+  "featureCalendarTabDesc": "Réservations et jours de fermeture par heure, par emplacement ou en liste.",
   "featureCalendarValidationsDesc": "Chaque décision prise sur un événement apparaît dans le calendrier au moment où elle a été prise, et non au moment de l'événement : qui a validé ou refusé quoi, et quand. Un appui ouvre son historique. Désactivé : le calendrier ne porte aucune décision.",
   "featureCalendarValidationsTitle": "Validations dans le calendrier",
-  "featureCalendarViewsDesc": "L'onglet Calendrier en agenda, semaine et mois : repères par jour selon le type, jours fermés affichés fermés, en-têtes Aujourd'hui / Demain, échéances de paiement et dépenses programmées dans le fil. Désactivé : le simple sélecteur jour ou plage au-dessus du fil.",
+  "featureCalendarViewsDesc": "Mon calendrier par jour, semaine, mois ou en liste : jours de fermeture affichés fermés, échéances de paiement et dépenses programmées parmi les entrées. Désactivé : la liste seulement.",
   "featureCalendarViewsTitle": "Vues du calendrier",
   "featureCapacityKpiDesc": "Montre aux propriétaires et aux gestionnaires des réservations quelle part du temps de place offert a été réservée dans le mois, avec la façon dont c'est calculé et ce que le chiffre ne peut pas savoir.",
   "@featureCapacityKpiDesc": {
@@ -10813,6 +10842,8 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featureProjectScheduleDesc": "Planifiez les tâches d'un projet et ce qui dépend de quoi. Le diagramme montre les jalons, la fin et le chemin qui la détermine.",
+  "featureProjectScheduleTitle": "Planning de projet",
   "featurePromotionsDesc": "Un article peut porter un prix promotionnel avec une date de début et de fin. Tant que la date de l’entreprise est entre les deux, la caisse, une ligne de devis ou de facture et l’étiquette de prix prennent le prix promotionnel ; un ticket ou une facture garde le prix facturé.",
   "@featurePromotionsDesc": {
     "description": "#4681 promotional prices: featurePromotionsDesc"
@@ -12335,7 +12366,7 @@
   "helpHintAvailability": "Définissez les jours d'ouverture et les horaires, et ajoutez des jours de fermeture que personne ne peut réserver.",
   "helpHintBadges": "Émettez un badge QR imprimable ou enregistrez une carte NFC ; révoquez un badge perdu à tout moment.",
   "helpHintBadgesTopic": "badge NFC",
-  "helpHintCalendar": "Choisissez un jour ou une période : tout ce qui est daté et que vous pouvez voir, en une liste, chaque ligne ouvrant sa source.",
+  "helpHintCalendar": "Vos dates dans cette entreprise. Touchez-en une pour l’ouvrir, faites glisser une réservation pour la déplacer et choisissez en haut un jour, une semaine ou un mois.",
   "@helpHintCalendar": {
     "description": "#718/#719 - help hints"
   },
@@ -17440,8 +17471,6 @@
   "@meCalendarKindTeaching": {
     "description": "#4735 an item's kind"
   },
-  "meCalendarMore": "{count, plural, one{{count} de plus} other{{count} de plus}}",
-  "meCalendarNewOn": "Nouvelle réunion le {day}",
   "meCalendarOpenBusiness": "Ouvrir {business}",
   "meCalendarOpenReceived": "Ouvrir tel que reçu",
   "meCalendarSiteTime": "{times} à {place}",
@@ -17450,7 +17479,6 @@
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"
   },
-  "meCalendarUndo": "Annuler",
   "meCommandHint": "Lieux, personnes, un jour, une action",
   "meCommandNewMessage": "Nouveau message",
   "meCommandNoSuchDay": "« {text} » n’est pas un jour du calendrier : vérifiez le jour et le mois",
@@ -17569,7 +17597,6 @@
   "meMeetingLinkHelp": "Une adresse commençant par https://, ou rien",
   "meMeetingLinkHttps": "Le lien commence par https://.",
   "meMeetingMoveNotYours": "Seul son organisateur peut déplacer cette réunion",
-  "meMeetingMoved": "Déplacée au {day}",
   "meMeetingNew": "Nouvelle réunion",
   "meMeetingNoOneToInvite": "Personne à inviter : seules les personnes avec qui vous partagez une entreprise, et qui l'acceptent, peuvent être invitées.",
   "meMeetingNote": "Remarque",
@@ -21030,6 +21057,22 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Profils",
+  "projectScheduleChangeTask": "Modifier la tâche",
+  "projectScheduleDaysProblem": "Saisissez un nombre entier de 0 à 2000.",
+  "projectScheduleDoneProblem": "Indiquez les deux jours, la fin n'étant pas avant le début.",
+  "projectScheduleFieldAfter": "Commence après",
+  "projectScheduleFieldDays": "Jours ouvrés",
+  "projectScheduleFieldDaysHelp": "0 en fait un jalon.",
+  "projectScheduleFieldDoneFrom": "Réellement commencé le",
+  "projectScheduleFieldDoneTo": "Réellement terminé le",
+  "projectScheduleFieldNotBefore": "Pas avant",
+  "projectScheduleFieldPhase": "Phase",
+  "projectScheduleFieldPromised": "Promis pour le",
+  "projectScheduleFieldTitle": "Ce qu'il y a à faire",
+  "projectScheduleNewTask": "Nouvelle tâche",
+  "projectScheduleNone": "Aucune tâche pour l'instant. Dès les premières, vous voyez quand le projet peut se terminer.",
+  "projectScheduleRemove": "Retirer la tâche",
+  "projectScheduleTitle": "Planning",
   "projectsAddKind": "+ {kind}",
   "projectsAmount": "Utilisez un montant positif avec au plus deux décimales",
   "projectsCategoryNotListed": "{category} · pas une catégorie",
@@ -22676,10 +22719,10 @@
   "refusalSession": "Votre session a expiré. Reconnectez-vous, puis réessayez.",
   "refusalSessionAlreadyCopied": "Ce cours a déjà été copié sur ce jour.",
   "refusalSessionAppointmentCapacity": "Un rendez-vous est pour une seule personne.",
-  "refusalSessionAppointmentNotMovable": "Seul un rendez-vous à venir peut être déplacé.",
+  "refusalSessionAppointmentNotMovable": "Seule une réservation à venir peut être déplacée.",
   "refusalSessionAppointmentNotTimetabled": "Un rendez-vous ne se met pas à l'emploi du temps : il se prend dans le temps libre de l'intervenant.",
   "refusalSessionAppointmentTaken": "Ce créneau n’est plus libre. Choisissez l’un des créneaux libres suivants.",
-  "refusalSessionAppointmentTooLate": "L’annulation gratuite est terminée : ce rendez-vous ne peut plus être déplacé.",
+  "refusalSessionAppointmentTooLate": "L’annulation gratuite est terminée : cette réservation ne peut plus être déplacée.",
   "refusalSessionBookedChangeWaits": "Les séances réservées restent telles quelles pour l'instant : les déplacer ou les annuler viendra avec les messages aux personnes inscrites.",
   "refusalSessionBookedMoveRemoved": "Un cours retiré du planning ne peut pas être déplacé avec les personnes inscrites : gardez-le ou annulez-le pour elles.",
   "refusalSessionBookedUnknown": "Un cours réservé est gardé, déplacé ou annulé : choisissez l’une des trois réponses.",
@@ -22753,6 +22796,7 @@
   "refusalSessionFreezeOverlap": "Ces dates chevauchent un gel de la même carte.",
   "refusalSessionFreezePast": "Un gel commence aujourd'hui ou plus tard.",
   "refusalSessionFreezeRefused": "Cette carte ne peut pas être gelée pour ces dates.",
+  "refusalSessionFromChangesMore": "À partir d’une date, un cours peut changer d’heure, de salle et d’intervenant. Modifiez le reste dans l’emploi du temps.",
   "refusalSessionGiveBackDone": "Cette séance a déjà été rendue.",
   "refusalSessionGiveBackRefused": "La séance n'a pas pu être rendue.",
   "refusalSessionGiveBackRevoked": "Cette carte a été retirée : aucune séance ne peut y être rendue.",
@@ -22784,7 +22828,9 @@
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionOtherClass": "Une place ne peut passer qu’à une autre date du même cours. Pour un autre cours, annulez cette réservation et réservez-le.",
   "refusalSessionOwnOnly": "Vous ne pouvez réserver que vos propres rendez-vous.",
+  "refusalSessionPlaceInvoiced": "Cette place a sa propre facture : seule l’entreprise peut la déplacer. Demandez-lui de le faire.",
   "refusalSessionPlacesBooked": "{count, plural, one{{count} place est déjà réservée à cette date. Indiquez-en au moins autant.} other{{count} places sont déjà réservées à cette date. Indiquez-en au moins autant.}}",
   "refusalSessionPractitionerBusy": "Ce praticien n’est pas libre à cette heure.",
   "@refusalSessionPractitionerBusy": {
@@ -24562,7 +24608,6 @@
   "reserveViewMenu": "Vue",
   "reserveWeekView": "Semaine",
   "resourceAgendaAll": "Toutes les ressources",
-  "resourceAgendaOpen": "Réservations des ressources",
   "resourceAgendaOpenWide": "Réservations et cours",
   "resourceAgendaPartial": "Certaines ressources n'ont pas pu être chargées. La disponibilité est incomplète.",
   "resourceAgendaResource": "Place ou salle de cours",
@@ -25767,18 +25812,6 @@
   "@sessionBookingColumnClass": {
     "description": "#4689 the classes table at the desk: the column of the class"
   },
-  "sessionBookingColumnDay": "Jour",
-  "@sessionBookingColumnDay": {
-    "description": "#4689 the classes table at the desk: the column of the day"
-  },
-  "sessionBookingColumnPlaces": "Disponibilité",
-  "@sessionBookingColumnPlaces": {
-    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
-  },
-  "sessionBookingColumnTime": "Heure",
-  "@sessionBookingColumnTime": {
-    "description": "#4689 the classes table at the desk: the column of the start and end time"
-  },
   "sessionBookingFailed": "Cela n'a pas fonctionné. Réessayez.",
   "@sessionBookingFailed": {
     "description": "#3632 the booking page"
@@ -25827,7 +25860,6 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingLater": "Plus tard",
   "sessionBookingLeaveBody": "{session}\n\nVous renoncez à votre tour sur la liste.",
   "@sessionBookingLeaveBody": {
     "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
@@ -25864,10 +25896,6 @@
   },
   "sessionBookingSendAgain": "Renvoyer",
   "@sessionBookingSendAgain": {
-    "description": "#3632 the booking page"
-  },
-  "sessionBookingSubtitle": "{weeks, plural, one{Les cours sur {weeks} semaine à venir.} other{Les cours des {weeks} prochaines semaines.}} Réservez une place, inscrivez-vous sur la liste d'attente d'un cours complet, ou annulez.",
-  "@sessionBookingSubtitle": {
     "description": "#3632 the booking page"
   },
   "sessionBookingTakePlace": "Prendre la place",
@@ -26171,7 +26199,6 @@
   "sessionLeadersLast": "{before} et {last}",
   "sessionLeadersLastBeforeI": "{before} et {last}",
   "sessionLeadersLead": "Mène le cours",
-  "sessionLeadersMore": "+{more}",
   "sessionLeadersMoveDown": "Descendre {name}",
   "sessionLeadersMoveUp": "Monter {name}",
   "sessionLeadersNameOrganiser": "{name}, organisateur",
@@ -26224,7 +26251,6 @@
   "sessionNoticesSaveFailed": "Votre choix n’a pas pu être enregistré. Réessayez.",
   "sessionNoticesTitle": "Avis que je reçois",
   "sessionPlannerAddToDraft": "Ajouter au brouillon",
-  "sessionPlannerAllColumns": "Tous",
   "sessionPlannerBackToDraft": "Retour au brouillon",
   "sessionPlannerBookedCalledOffBody": "Annulés pour les personnes inscrites, chacune remboursée de ce que sa place a coûté :",
   "sessionPlannerBookedCancel": "L’annuler pour les personnes inscrites",
@@ -26251,17 +26277,11 @@
   "sessionPlannerConflictTitle": "Le brouillon n'a pas été publié",
   "sessionPlannerCopied": "{count, plural, one{{count} cours copié dans le brouillon} other{{count} cours copiés dans le brouillon}}",
   "sessionPlannerCopyWeek": "Copier la semaine dernière",
-  "sessionPlannerDayEmpty": "Aucun cours ce jour-là.",
   "sessionPlannerDiscard": "Abandonner le brouillon",
   "sessionPlannerDraftCount": "{count, plural, one{{count} modification à publier} other{{count} modifications à publier}}",
   "sessionPlannerDraftEmpty": "Aucune modification dans le brouillon. Cliquez sur un créneau libre, déplacez un cours ou appuyez sur N.",
-  "sessionPlannerEmpty": "Aucune salle ni aucun intervenant pour planifier pour l'instant.",
   "sessionPlannerKeptBody": "Quelqu'un a réservé ces dates : elles gardent leur ancienne heure, leur salle et leur intervenant. Modifiez-les une à une si elles doivent changer aussi.",
   "sessionPlannerKeptTitle": "Dates réservées gardées telles quelles",
-  "sessionPlannerLoading": "Chargement des cours…",
-  "@sessionPlannerLoading": {
-    "description": "Said by a screen reader while the planner reads its classes"
-  },
   "sessionPlannerNew": "Nouveau cours",
   "sessionPlannerNothingToCopy": "La semaine dernière n'a aucun cours que son planning ne ramène déjà.",
   "sessionPlannerOnline": "En ligne",
@@ -26786,7 +26806,6 @@
   "sessionTeacherShowName": "Montrer mon nom aux clients",
   "sessionTeacherShowNameNote": "D'ici là, les clients lisent que l'intervenant n'est pas communiqué.",
   "sessionTimetableAdd": "Ajouter un cours à la semaine",
-  "sessionTimetableAddOn": "Ajouter un cours le {day}",
   "sessionTimetableAddShort": "Ajouter",
   "sessionTimetableBookedKept": "{count, plural, one{{count} séance réservée à venir garde son heure et sa salle.} other{{count} séances réservées à venir gardent leur heure et leur salle.}}",
   "@sessionTimetableBookedKept": {
@@ -26806,7 +26825,6 @@
   "sessionTimetableClockAfter": "Heure d'après le changement",
   "sessionTimetableClockBefore": "Heure d'avant le changement",
   "sessionTimetableClockChange": "Quand l'heure change ce jour-là",
-  "sessionTimetableDayCount": "{count, plural, =0{Aucun cours} one{{count} cours} other{{count} cours}}",
   "sessionTimetableDuration": "Durée en minutes",
   "sessionTimetableDurationRange": "De {min} à {max} minutes.",
   "sessionTimetableEdit": "Modifier la ligne de l'emploi du temps",
@@ -26836,7 +26854,6 @@
     }
   },
   "sessionTimetableStarts": "Commence à {time}",
-  "sessionTimetableSubtitle": "Les cours de la semaine, et les séances qu'ils créent pour les semaines à venir.",
   "sessionTimetableTitle": "Emploi du temps",
   "sessionTimetableUntil": "Dernier jour (facultatif)",
   "sessionTimetableUntilBeforeFrom": "Le dernier jour vient après le premier.",
@@ -26846,6 +26863,18 @@
   "sessionTimetableWeeksRange": "De {min} à {max} semaines.",
   "sessionWalkInDone": "{name} est ajouté(e) et pointé(e).",
   "sessionWalkInSubmit": "Ajouter et pointer",
+  "settingChoiceCalendarAskBeforeAlways": "Toujours",
+  "settingChoiceCalendarAskBeforeNever": "Jamais",
+  "settingChoiceCalendarAskBeforeOthers": "Quand cela concerne d’autres",
+  "settingChoiceCalendarColourWhat": "Le cours ou le type d’emplacement",
+  "settingChoiceCalendarColourWhere": "La salle ou l’emplacement",
+  "settingChoiceCalendarColourWho": "La personne : qui enseigne ou a réservé",
+  "settingChoiceCalendarDensityCompact": "Compact",
+  "settingChoiceCalendarDensityRoomy": "Aéré",
+  "settingChoiceCalendarHoursDay": "Toute la journée",
+  "settingChoiceCalendarHoursOpening": "Heures d’ouverture, avec une heure avant et après",
+  "settingChoiceCalendarWeekdaysAll": "Les sept jours",
+  "settingChoiceCalendarWeekdaysOpen": "Seulement les jours d’ouverture",
   "settingChoiceCounterCommissioningModeEnforce": "Imposer",
   "settingChoiceCounterCommissioningModeWarn": "Avertir seulement",
   "settingChoiceCounterFiscalObligationNone": "Aucune obligation de caisse fiscale",
@@ -26921,6 +26950,7 @@
     "description": "#2486 settings: Settings group title."
   },
   "settingGroupBusiness": "Activité",
+  "settingGroupCalendar": "Calendrier",
   "settingGroupCompatibility": "Versions de l'application",
   "settingGroupDiagnostics": "Rapports d'erreur",
   "settingGroupDirectory": "Annuaire des membres",
@@ -27028,10 +27058,20 @@
   "settingHintBusinessKind": "Ce qu'est l'activité : un espace de coworking, un studio, un cabinet, un salon ou une autre activité de service. Elle propose les fonctionnalités et les mots dont elle a besoin ; un espace de coworking garde tout comme avant.",
   "settingHintBusinessMoreKinds": "Les autres types d'activité exercés en plus du principal, le cas échéant.",
   "settingHintBusinessShopType": "Épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce. Cela change les mots et les exemples de l’application, jamais ce qu’elle fait.",
+  "settingHintCalendarAskBefore": "Tout déplacement peut être annulé. Une question d’abord aide quand d’autres en sont avertis.",
+  "settingHintCalendarColour": "Les éléments qui l’ont en commun ont la même couleur. Le texte de l’élément le dit toujours aussi.",
+  "settingHintCalendarDensity": "Compact montre plus de la journée à la fois. Chacun peut toujours zoomer.",
+  "settingHintCalendarEditOnBoard": "Désactivé : on ouvre un élément pour le modifier et rien ne se déplace à la main.",
+  "settingHintCalendarHours": "Les heures qu’affiche une journée. Un élément en dehors est toujours affiché aussi.",
+  "settingHintCalendarNewMinutes": "La durée d’un élément créé d’un seul geste sur une heure libre.",
   "settingHintCalendarRangeDays": "Fixée par la plateforme : la période la plus longue qu’une requête de calendrier peut demander. Elle borne la requête.",
   "@settingHintCalendarRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintCalendarStepMinutes": "Les minutes dont un élément avance quand on le déplace ou l’allonge.",
+  "settingHintCalendarViewNarrow": "Ce qu’ouvre le calendrier sur un téléphone. Chacun peut changer.",
+  "settingHintCalendarViewWide": "Ce qu’ouvre le calendrier sur un grand écran. Chacun peut changer.",
+  "settingHintCalendarWeekdays": "Les jours qu’affiche une semaine. La vue d’un jour affiche n’importe quel jour.",
   "settingHintClientRecordsAccessWindowMonths": "Pendant combien de mois après son dernier rendez-vous avec un client un praticien lit encore le dossier client de ce client. 0 : seulement tant qu’un rendez-vous est à venir. Au-delà, seule une attribution par l’administrateur des dossiers ouvre le dossier.",
   "settingHintCounterBlindCount": "Tant qu'une session est ouverte, la caisse ne voit pas les espèces attendues : elle compte le tiroir et voit l'écart après la fermeture. Qui peut voir les finances le voit toujours.",
   "settingHintCounterCommissioningMode": "Avertir : une caisse non mise en service continue d'ouvrir et de vendre, le signale, et chaque session et ticket l'enregistre. Imposer : une caisse n'ouvre et ne vend que mise en service. Seul le propriétaire bascule, depuis la mise en service de la caisse, une fois les preuves ou une exemption en place.",
@@ -27409,10 +27449,20 @@
   "settingLabelBusinessKind": "Type d'activité",
   "settingLabelBusinessMoreKinds": "Aussi un type d'activité",
   "settingLabelBusinessShopType": "Type de commerce",
+  "settingLabelCalendarAskBefore": "Demander avant de déplacer",
+  "settingLabelCalendarColour": "Ce que représente une couleur",
+  "settingLabelCalendarDensity": "Place pour chaque heure",
+  "settingLabelCalendarEditOnBoard": "Modifier les éléments sur le calendrier même",
+  "settingLabelCalendarHours": "Heures affichées",
+  "settingLabelCalendarNewMinutes": "Durée d’un nouvel élément",
   "settingLabelCalendarRangeDays": "Période du calendrier",
   "@settingLabelCalendarRangeDays": {
     "description": "#2487 settings: Setting label."
   },
+  "settingLabelCalendarStepMinutes": "Pas de déplacement",
+  "settingLabelCalendarViewNarrow": "Première vue sur téléphone",
+  "settingLabelCalendarViewWide": "Première vue sur ordinateur",
+  "settingLabelCalendarWeekdays": "Jours d’une semaine",
   "settingLabelClientRecordsAccessWindowMonths": "Dossiers clients : mois après le dernier rendez-vous",
   "settingLabelCounterBlindCount": "Compter le tiroir à l'aveugle",
   "settingLabelCounterCommissioningMode": "Mise en service des caisses",
@@ -34054,10 +34104,11 @@
   "tipBadgesQr": "Pour donner un badge QR : touchez « Nouveau badge », puis « Enregistrer en PDF » pour l’imprimer.",
   "tipBadgesSignIn": "Pour vous connecter avec votre badge : activez « Me connecte » sur votre propre badge.",
   "tipCalendarAlerts": "Pour traiter les alertes et les décisions qui vous attendent : ouvrez « Alertes ».",
-  "tipCalendarKinds": "Pour ne voir qu’un type d’élément : touchez sa puce — réservations, factures, paiements… ; « Réinitialiser les filtres » réaffiche tout.",
-  "tipCalendarMine": "Pour ne voir que vos réservations : touchez « Mes réservations ».",
+  "tipCalendarFile": "Pour avoir ces dates dans l’agenda de votre téléphone ou de votre ordinateur : « Enregistrer comme fichier d'agenda ».",
+  "tipCalendarKinds": "Pour ne voir que certains éléments, par exemple les réservations : ouvrez « Filtres ». Chaque choix reste au-dessus des jours sous forme de puce ; sa croix l’enlève.",
   "tipCalendarMoney": "Pour voir l’argent derrière un paiement : touchez sa ligne — vos finances s’ouvrent sur ce paiement.",
-  "tipCalendarViews": "Pour voir une semaine ou un mois d’un coup : touchez « Semaine » ou « Mois » ; « Aujourd'hui » vous ramène.",
+  "tipCalendarMove": "Pour déplacer une réservation : faites-la glisser vers sa nouvelle heure ; sur un téléphone, appuyez d’abord longuement. Tirez sa fin pour l’allonger. « Annuler » revient en arrière.",
+  "tipCalendarViews": "Pour voir une semaine ou un mois d’un coup : choisissez « Semaine » ou « Mois » au-dessus du calendrier ; « Aujourd'hui » vous ramène.",
   "tipEditorAccessories": "Pour proposer des accessoires sur les places : configurez-les d’abord, puis choisissez-les dans « Propriétés » de chaque place.",
   "tipEditorBackground": "Pour dessiner sur un vrai plan : définissez-le sous « Image de fond ».",
   "tipEditorDraw": "Pour dessiner une pièce ou un bureau : prenez « Bureau » ou « Table » dans la barre d’outils et faites glisser sur le plan.",
@@ -34439,7 +34490,6 @@
   "uxMoneyStatementScope": "Détail mensuel pour la période sélectionnée.",
   "uxMoneyUsageScope": "Réservations et consommations du mois sélectionné.",
   "uxMoneyWorkspaceTools": "Outils financiers de l’espace",
-  "uxMyBookings": "Mes réservations",
   "uxNavFinance": "Trésorerie et comptabilité",
   "uxNavPeople": "Membres et accès",
   "uxNavReporting": "Reporting",
@@ -34458,7 +34508,6 @@
   "uxReportsTemplates": "Modèles",
   "uxReportsTitle": "Rapports",
   "uxReportsWorkspace": "Documents de l’espace",
-  "uxResetFilters": "Réinitialiser les filtres",
   "uxSettingsPersonal": "Mes réglages",
   "uxSettingsSpace": "Gérer l’espace",
   "uxTestSpace": "Espace de test",

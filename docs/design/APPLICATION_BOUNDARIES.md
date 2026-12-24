@@ -12,7 +12,7 @@ A repository read from `presentation/` is **not** a defect by itself. What #1234
 |---|---|---|
 | Booking | `reservations` | 5 |
 | Booking | `plan` | 2 |
-| Booking | `calendar` | 1 |
+| Booking | `calendar` | 0 |
 | Booking | `editor` | 3 |
 | Finance | `money` | 7 |
 | Workspace configuration | `workspace` | 24 |

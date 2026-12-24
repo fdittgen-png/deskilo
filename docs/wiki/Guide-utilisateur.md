@@ -390,20 +390,20 @@ Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes
 **Étapes**
 
 1. Dans Moi, ouvrez le menu et choisissez **Agenda** (aussi sous **Avancé** dans Moi › Moi).
-2. Choisissez la semaine, le mois ou l'agenda, et avancez avec les flèches ou **Aujourd'hui**.
-3. Touchez un jour pour lire ses dates. Chacune nomme son entreprise, dans la couleur de celle-ci.
+2. Choisissez **Jour**, **3 jours**, **Semaine** ou **Mois**, en **Calendrier** ou en **Liste**, et avancez avec les flèches ou **Aujourd'hui**.
+3. Chaque date nomme son entreprise, dans la couleur de celle-ci. Une réunion à laquelle vous n'avez pas répondu porte **Pas encore confirmé**, une réunion annulée **Annulé**.
 4. Affinez avec **Entreprise** (ou **Toutes les entreprises**) et avec **Réservations et présence**, **Alertes et messages** ou **Finances**.
-5. Touchez une date. Dans une entreprise dont vous êtes membre, elle s'ouvre. Une facture ou une relance envoyée par une autre entreprise s'ouvre dans **Mes finances**, telle que vous l'avez reçue.
+5. Touchez une date pour lire son entreprise, son heure et, pour un document reçu, son numéro et son montant, puis ouvrez-la de là : dans son entreprise, ou dans **Mes finances** quand une autre entreprise vous l'a envoyée.
 
 Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou **Cours que vous organisez**. Dans une entreprise dont vous pouvez lire les projets, leurs dates y figurent aussi : un travail avec une heure à cette heure, un autre travail ainsi que le premier et le dernier jour d'un projet en tête de la journée, comme **Toute la journée**, **Premier jour** ou **Dernier jour**. Chacune donne le titre et l'entreprise, jamais un montant ni un client. **Projets** affine l'agenda sur ces dates, et en ouvrir une mène au projet dans son entreprise. Votre adresse d'agenda transmet ces jours comme des dates sans heure, et les laisse de côté tant qu'elle montre seulement quand vous êtes occupé.
 
-Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entreprises et les groupes sont à gauche, la semaine, le mois ou l'agenda occupe le milieu, et le jour choisi est détaillé à droite. Cliquez sur une date pour la voir à droite avec son entreprise, son heure et, pour un document reçu, son numéro et son montant, puis ouvrez-la de là. Les touches T (aujourd'hui), ← et → (la période précédente et la suivante), W (semaine) et M (mois) fonctionnent sur cette page.
+**Déplacer une réunion.** Faites glisser une réunion que vous organisez vers sa nouvelle heure, ou tirez sur sa fin ; chaque invité est interrogé de nouveau. Sur un téléphone, gardez le doigt dessus jusqu'à ce qu'elle se soulève, puis déplacez-la. Toute autre date se déplace dans son entreprise. Au clavier, T va à aujourd'hui, D, W et M choisissent le jour, la semaine et le mois, A la liste ; les flèches vont d'une date à l'autre et Entrée en ouvre une.
 
 **Votre agenda ailleurs.** Le bouton de téléchargement en haut enregistre les dates affichées dans un fichier d'agenda (.ics) qu'Outlook, Calendrier Apple ou Google Agenda importent, chaque date en entier. Pour tenir un autre agenda à jour, touchez **S'abonner depuis un autre agenda** puis **Créer mon adresse** : elle montre les **Heures occupées seulement** (quand vous êtes pris, sous le mot « Occupé », et rien d'autre), sauf si vous choisissez **Chaque date en entier**. L'adresse n'est montrée qu'une fois : **Copier l'adresse**, puis ajoutez-la comme abonnement dans votre autre agenda. Elle suit ce qui change ici. **Nouvelle adresse** la remplace (l'actuelle cesse de fonctionner), et **Supprimer l'adresse** y met fin. Passer une adresse en service à tous les détails, créer une nouvelle adresse ou la supprimer demande d’abord confirmation, en disant ce qui change.
 
 **Réunions.** Pour rencontrer des personnes hors de toute entreprise, touchez **Nouvelle réunion** (l'icône de personnes en haut) : indiquez **Quoi**, le **Jour**, le **Début** et la **Fin**, **Où** ou un **Lien pour rejoindre** (une adresse commençant par https://), une **Remarque**, puis **Inviter des personnes**. Vous pouvez inviter les personnes avec qui vous partagez une entreprise et qui l'acceptent. La réunion entre dans l'agenda de chaque invité, qui l'ouvre pour l'**Accepter** ou la **Refuser** ; une réunion refusée quitte son agenda. Ouvrez une réunion que vous organisez pour voir la réponse de chaque invité, pour **Modifier la réunion** (un nouvel horaire redemande à chaque invité) ou pour l'**Annuler** : elle reste dans l'agenda de chaque invité, marquée **Annulée**, jusqu'à ce que l'invité la refuse. Un invité voit les autres invités dont il peut voir le nom, et seulement le nombre des autres. Votre adresse d'abonnement porte les réunions que vous organisez ou avez acceptées. Une réunion qui passe minuit ou dure plusieurs jours se termine le jour choisi dans **Se termine le**, une semaine au plus.
 
-**Cours.** Dans Moi › **Découvrir**, **Cours** liste les cours que vous pouvez réserver. Affinez-les avec **Cours**, **Intervenant** et **Niveau** (un filtre apparaît quand il y a un choix). **Réserver** réserve votre place aussitôt ; la confirmation nomme l’établissement, l’heure dans le fuseau horaire de cet établissement et jusqu’à quand l’annulation est sans frais, et **Ajouter à mon agenda** enregistre le cours comme fichier d’agenda. Un cours réservé garde **Ajouter à mon agenda** dans la liste ; une place sur liste d’attente n’en a pas. **Annuler la réservation** dit d’abord quel cours, dans quel établissement et quand.
+**Cours.** Dans Moi › **Découvrir**, **Cours** montre les cours que vous pouvez réserver, une semaine à la fois, en **Liste** ou en **Calendrier**. **Filtres** les réduit à un cours, un intervenant ou un niveau, quand il y a un choix. **Réserver** réserve votre place aussitôt ; la confirmation nomme l’établissement, l’heure dans le fuseau horaire de cet établissement et jusqu’à quand l’annulation est sans frais, et **Ajouter à mon agenda** enregistre le cours comme fichier d’agenda. Touchez un cours pour tout lire à son sujet et pour l’enregistrer de nouveau. **Annuler la réservation** dit d’abord quel cours, dans quel établissement et quand.
 
 **Vos cours dans votre liste.** Dans **Mes données** › **Réservations**, vos cours figurent sous vos réservations de places, dans **Cours**, avec les mêmes onglets **À venir**, **Passées** et **Annulées**, la même période et le même filtre par établissement. Chaque cours indique son jour et ses heures dans le fuseau horaire de son établissement, qui le donne, où, et où vous en êtes : réservé (avec jusqu’à quand l’annulation est sans frais), votre rang sur la liste d’attente, une place gardée pour vous jusqu’à une heure, **Suivi** ou **Manqué**. **Annuler la réservation**, **Renoncer** et **Prendre la place** agissent dans l’établissement où le cours a été lu, après avoir dit quel cours, dans quel établissement et quand ; **Garder ma place** ne change rien. Si l’établissement refuse, le cours dit pourquoi avec **Réessayer** ; si la réponse n’est pas arrivée, **Renvoyer** renvoie la même demande, jamais une seconde réservation. Un établissement dont les cours n’ont pas pu être lus le dit avec **Réessayer**. Avec un lecteur d’écran, chaque bouton nomme son cours, son jour, son heure et son établissement.
 
@@ -592,7 +592,8 @@ Dans ce chapitre :
 - [Modifier ou annuler une réservation](#modifier-ou-annuler-une-réservation)
 - [Quand une réservation attend une confirmation](#quand-une-réservation-attend-une-confirmation)
 - [L'onglet Calendrier](#longlet-calendrier)
-- [Agenda, Semaine et Mois dans le Calendrier](#agenda-semaine-et-mois-dans-le-calendrier)
+- [Jour, semaine, mois et liste dans le Calendrier](#jour-semaine-mois-et-liste-dans-le-calendrier)
+- [Déplacer ou prolonger une réservation dans le Calendrier](#déplacer-ou-prolonger-une-réservation-dans-le-calendrier)
 - [Les décisions qui vous attendent dans le Calendrier](#les-décisions-qui-vous-attendent-dans-le-calendrier)
 - [Filtrer le Calendrier](#filtrer-le-calendrier)
 - [Enregistrer une réservation dans votre propre calendrier](#enregistrer-une-réservation-dans-votre-propre-calendrier)
@@ -967,7 +968,7 @@ Vous voulez savoir pourquoi un jour ne peut pas être réservé. Votre espace es
 1. Choisissez le jour dans [Réserver](https://fdittgen-png.github.io/deskilo/#/reserve). Un jour fermé affiche une bannière, **Fermé ce jour-là**.
 2. Touchez le raccourci de la bannière, qui indique « Afficher » et le prochain jour d'ouverture, pour y aller.
 3. Dans **Mois**, les jours fermés indiquent **Fermé** ; dans **Semaine**, ils sont grisés avec une marque ; dans **Jour**, ils sont marqués comme fermés, sous l'entrée de légende **Jour fermé**.
-4. Dans le Calendrier, les jours fermés sont barrés, et la liste du jour indique **Fermé** avec la raison quand le propriétaire en a donné une.
+4. Dans le Calendrier, les jours fermés sont ombrés, et un jour que le propriétaire a fermé pour une raison la nomme.
 
 **Bon à savoir**
 
@@ -1039,7 +1040,7 @@ Vos plans ont changé. Vous pouvez déplacer une réservation, la raccourcir, la
 **Étapes**
 
 1. Ouvrez la réservation : touchez-la dans la vue **Jour** ou **Semaine**, dans le Calendrier, ou touchez **Détails** dans le message qui suit une réservation.
-2. Pour une réservation qui n'a pas commencé, touchez **Modifier l'horaire** pour choisir une autre période, ou **Annuler la réservation** pour la supprimer.
+2. Pour une réservation qui n'a pas commencé, touchez **Modifier l'horaire** pour choisir une autre période, ou **Annuler la réservation** pour la supprimer. Dans le Calendrier, vous pouvez aussi [la faire glisser vers son nouvel horaire](#déplacer-ou-prolonger-une-réservation-dans-le-calendrier).
    Une réservation de place propose aussi **Changer de place** : touchez une place libre sur le plan, et la réservation y est déplacée en une seule étape, avec son horaire. Rien n'est annulé, la place que vous aviez ne se perd donc pas en route.
 3. Pour une réservation répétée, choisissez **Annuler cette occurrence** ou **Annuler celle-ci et les suivantes**.
 4. Pour une réservation pour laquelle vous êtes pointé, **Rester plus longtemps** et **Terminer plus tôt** apparaissent lorsque les règles de l'espace autorisent une fin plus tardive ou plus précoce. Le début ne bouge pas.
@@ -1065,8 +1066,8 @@ Une réservation ou une demande indique **en attente de confirmation**. Cela ne 
 
 **Étapes**
 
-1. Regardez ce qui attend : le Calendrier le liste avec les mots **en attente de confirmation**, et une décision qui vous est adressée se trouve tout en haut. La réservation elle-même affiche **En attente d'une décision** dans le Calendrier, dans vos réservations et sur la page du membre.
-2. Si c'est à vous de décider, touchez **Accepter** ou la croix dans le Calendrier.
+1. Regardez ce qui attend : le Calendrier le liste avec les mots **en attente de confirmation**, et une décision qui vous est adressée se trouve sous **Alertes**. La réservation elle-même affiche **En attente d'une décision** dans le Calendrier, dans vos réservations et sur la page du membre.
+2. Si c'est à vous de décider, touchez-y **Accepter** ou la croix.
 3. Si vous attendez quelqu'un d'autre, rien n'est demandé de votre part ; la réponse arrive par notification et dans le Calendrier.
 
 Ce qui attend une confirmation :
@@ -1087,70 +1088,94 @@ Ce qui attend une confirmation :
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Vous voulez tout ce qui est daté au même endroit : vos réservations, vos check-ins, vos alertes, vos messages, vos paiements à venir. L'onglet Calendrier le liste par jour et chaque ligne ouvre sa source.
+Vous voulez tout ce qui est daté au même endroit : vos réservations, vos cours, vos alertes, vos messages, vos paiements à venir. Le Calendrier montre chaque élément à son jour et à son heure, et chacun ouvre sa source.
 
 <p><img src="images/user-reserve-calendar.fr.b8fa17aa9.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar). Il s'ouvre sur l'**Agenda** : les 30 prochains jours, regroupés sous **Aujourd'hui**, **Demain** et les noms des jours.
-2. Utilisez les flèches pour avancer de 30 jours à la fois, ou touchez la date pour un sélecteur de jour. Le bouton en haut à droite vous ramène à **Aujourd'hui**.
-3. Touchez une ligne pour l'ouvrir : une réservation ouvre son détail, un message sa conversation, une facture sa fiche.
-4. Réduisez la liste avec les pastilles en dessous, comme décrit dans [Filtrer le Calendrier](#filtrer-le-calendrier).
+1. Ouvrez [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar). **Mon calendrier** contient vos propres dates ; **Emplacements** montre qui a quelle place. Qui planifie les cours a aussi **Cours**.
+2. Avancez avec les flèches, ou balayez de côté sur un téléphone. **Aujourd'hui** vous ramène.
+3. Touchez un élément pour l'ouvrir : une réservation ouvre son détail, un message sa conversation, une facture sa fiche.
+4. Pour réserver, touchez un créneau libre dans **Emplacements** : **Nouvelle réservation** s'ouvre avec la place et l'heure.
 
 **Bon à savoir**
 
-- Les réservations apparaissent pour tout le monde dans l'espace, car le plan montre l'occupation à tous. Les messages et l'argent restent privés pour vous et pour les personnes que les règles de l'espace autorisent.
-- Un membre qui détient la permission sur les finances ou sur les membres peut basculer la liste sur un autre membre avec la pastille **Moi**. Ce que le serveur n'autorise pas s'affiche verrouillé, et non comme un jour vide.
-- Si vous émettez des factures depuis les Ventes, chaque jour se termine par une section **Projets** : le travail de projet qui porte une date et une heure, comme le temps saisi. Il se présente comme la ligne d'un cours et ouvre son projet. Le travail sans heure, et le projet lui-même, restent hors du Calendrier, Dans le Calendrier d'un autre membre, la section montre le travail que ce membre a saisi, prévu ou effectué. Choisissez **Projets** dans les filtres, à côté de **Cours**, pour l'afficher ou la masquer.
-- Si votre espace garde le calendrier simplifié, vous choisissez un jour ou une plage de jours au lieu des trois vues.
+- Tout le monde dans l'espace voit les réservations dans **Emplacements**, car le plan montre l'occupation à tous. Les messages et l'argent restent privés pour vous et pour les personnes que les règles de l'espace autorisent.
+- Avec la permission sur les finances ou sur les membres, vous ouvrez le calendrier d'un autre membre dans **Filtres**. Ce que le serveur n'autorise pas est nommé au-dessus des jours et ne ressemble jamais à un jour vide.
+- Si vous émettez des factures depuis les Ventes, le travail de projet qui porte une date et une heure, comme le temps saisi, figure dans le Calendrier et ouvre son projet. Le travail sans heure, et le projet lui-même, n'y figurent pas.
+- Votre espace peut limiter le Calendrier aux réservations, ou à une liste.
 
-**Voir aussi:** [Agenda, Semaine et Mois dans le Calendrier](#agenda-semaine-et-mois-dans-le-calendrier) · [Enregistrer une réservation dans votre propre calendrier](#enregistrer-une-réservation-dans-votre-propre-calendrier)
+**Voir aussi:** [Jour, semaine, mois et liste dans le Calendrier](#jour-semaine-mois-et-liste-dans-le-calendrier) · [Déplacer ou prolonger une réservation dans le Calendrier](#déplacer-ou-prolonger-une-réservation-dans-le-calendrier) · [Enregistrer une réservation dans votre propre calendrier](#enregistrer-une-réservation-dans-votre-propre-calendrier)
 
 <!-- anchor: user.reserve.calendar-views -->
-### Agenda, Semaine et Mois dans le Calendrier
+### Jour, semaine, mois et liste dans le Calendrier
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Vous voulez voir une semaine ou un mois d'un coup d'œil. Le Calendrier offre trois façons de regarder.
+Vous voulez voir un jour, une semaine ou un mois d'un coup d'œil, ou les lire en liste.
 
 <p><img src="images/user-reserve-calendar-views.fr.b8fa17aa9.jpg" width="280"></p>
 
 **Étapes**
 
-1. Choisissez **Agenda**, **Semaine** ou **Mois** dans la barre du haut. Le quatrième bouton, **Alertes**, affiche vos alertes lorsque votre espace en propose.
-2. Dans **Semaine**, touchez l'un des sept jours pour lire sa liste en dessous.
-3. Dans **Mois**, touchez un jour dans la grille. Sous chaque jour, jusqu'à trois points montrent ce qu'il contient : réservations et présence, alertes et messages, argent. Aujourd'hui est entouré.
-4. Les jours fermés sont grisés et barrés.
+1. Choisissez **Jour**, **3 jours**, **Semaine** ou **Mois** au-dessus des jours. Quand la place manque, ces choix se trouvent derrière le bouton **Vue**.
+2. Choisissez la forme : **Calendrier** place les éléments sur leurs heures, **Liste** les met les uns sous les autres et, dans **Emplacements**, **Par emplacement** donne une ligne à chaque place.
+3. Dans **Mois**, touchez un jour : sur un téléphone, ses éléments figurent sous le mois ; sur un ordinateur, le jour s'ouvre.
+4. Les jours et les heures de fermeture sont ombrés ; un jour fermé pour une raison la nomme.
 
 **Bon à savoir**
 
-- Dans **Mois**, la liste en dessous ne montre que le jour sélectionné ; dans **Semaine**, elle liste toute la semaine.
-- Les flèches avancent d'une semaine ou d'un mois, selon la vue.
+- Les éléments d'une même heure figurent côte à côte. Quand un jour en contient plus qu'il n'y a de place, un nombre indique combien ; touchez-le pour les voir tous.
 - Le Calendrier montre aussi la date d'échéance d'un paiement et chaque dépense programmée qui arrive à échéance.
+- Au clavier : T va à aujourd'hui, D, W et M choisissent le jour, la semaine et le mois, A la liste. Les flèches vont d'un élément à l'autre, et Entrée en ouvre un.
+- Maintenez Ctrl et tournez la molette de la souris pour agrandir ou réduire les heures.
 
 **Voir aussi:** [L'onglet Calendrier](#longlet-calendrier) · [Jours de fermeture et jours fériés](#jours-de-fermeture-et-jours-fériés)
+
+<!-- anchor: user.reserve.calendar-move -->
+### Déplacer ou prolonger une réservation dans le Calendrier
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Vos plans ont changé. Prenez la réservation dans le Calendrier et posez-la là où elle doit être ; rien n'est annulé en chemin.
+
+**Étapes**
+
+1. Ouvrez [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar) et affichez les jours dont vous avez besoin.
+2. Faites glisser la réservation vers son nouveau jour ou sa nouvelle heure. Sur un téléphone, gardez le doigt dessus jusqu'à ce qu'elle se soulève, puis déplacez-la.
+3. Pour l'allonger ou la raccourcir, tirez sur sa fin.
+4. Pour une autre place, choisissez **Par emplacement** dans **Emplacements** et faites glisser la réservation sur la ligne de cette place.
+5. Un message confirme le nouvel horaire. **Annuler** remet la réservation à sa place.
+
+**Bon à savoir**
+
+- Tant que vous la tenez, le Calendrier dit si elle convient. Si la place est prise ou l'espace fermé, rien ne change.
+- Vous déplacez vos propres réservations. Qui a le droit de gérer les réservations déplace celles de tous ; l'application demande d'abord, car le membre en est informé.
+- Une réservation commencée garde son début et sa place. Celle qui attend une décision et celle qui est louée restent telles quelles.
+- Au clavier : la barre d'espace prend la réservation, les flèches la portent, avec Maj sa fin seulement, la barre d'espace la pose et Échap la remet.
+
+**Voir aussi:** [Modifier ou annuler une réservation](#modifier-ou-annuler-une-réservation) · [Jour, semaine, mois et liste dans le Calendrier](#jour-semaine-mois-et-liste-dans-le-calendrier)
 
 <!-- anchor: user.reserve.calendar-decisions -->
 ### Les décisions qui vous attendent dans le Calendrier
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-On vous a demandé de confirmer quelque chose. Quand une réponse de votre part est nécessaire, elle est épinglée en haut du Calendrier, sous **À décider**.
+On vous a demandé de confirmer quelque chose. Le nombre sur **Alertes** dans le Calendrier indique combien de décisions vous attendent.
 
 <p><img src="images/user-reserve-calendar-decisions.fr.b8fa17aa9.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar). Chaque décision en attente est une carte avec un court texte et la date d'envoi.
+1. Ouvrez [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar) et choisissez **Alertes**. Chaque décision en attente est une carte avec un court texte et la date d'envoi.
 2. Lisez la carte. Elle peut indiquer le nombre de validations, par exemple 1/2 validations.
 3. Touchez **Accepter** pour approuver, ou la croix pour refuser.
-4. Ouvrez la vue **Alertes** pour voir toute la liste avec son historique.
 
 **Bon à savoir**
 
-- Le bouton **Alertes** dans la barre indique combien de décisions vous attendent.
-- Une fois que vous avez répondu, la décision quitte le haut et apparaît dans la liste avec son issue.
+- Une fois que vous avez répondu, la décision reste dans la liste avec son issue.
+- Si votre Calendrier n'a pas d'**Alertes**, les décisions figurent au-dessus de **Mon calendrier**, sous **À décider**.
 
 **Voir aussi:** [Quand une réservation attend une confirmation](#quand-une-réservation-attend-une-confirmation) · [Règles de validation](#règles-de-validation-domaine-par-domaine)
 
@@ -1159,45 +1184,43 @@ On vous a demandé de confirmer quelque chose. Quand une réponse de votre part 
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-La liste est longue et vous ne cherchez que des réservations. Les pastilles sous la barre la réduisent.
+Vous ne cherchez que des réservations, ou une seule salle. **Filtres** montre ce qu'il vous faut et laisse le reste de côté.
 
 <p><img src="images/user-reserve-calendar-filters.fr.b8fa17aa9.jpg" width="280"></p>
 
 **Étapes**
 
-1. Touchez **Mes réservations** pour ne garder que vos propres réservations. Touchez-le de nouveau pour tout voir.
-2. Ou choisissez des pastilles comme **Réservations**, **Pointages** et **Départs** ; **Tous** montre tous les types.
-3. Pour annuler vos choix, touchez **Réinitialiser les filtres**, le bouton en forme d'entonnoir.
-4. Une ligne au-dessus des pastilles répète ce que vous voyez, par exemple Moi · Réservations.
+1. Ouvrez **Mon calendrier**, **Emplacements** ou **Cours** et touchez **Filtres**.
+2. Dans **Mon calendrier**, choisissez un ou plusieurs types, comme **Réservations**, **Cours** ou **Échéances** ; **Tous** montre tous les types. Dans **Emplacements**, choisissez le niveau, le type de place, le membre ou l'état ; dans **Cours**, le cours, l'intervenant ou la salle.
+3. Ce que vous avez choisi figure au-dessus des jours. Touchez sa croix pour l'enlever.
 
 **Bon à savoir**
 
-- Plusieurs pastilles peuvent être actives en même temps.
-- Les pastilles proposées dépendent de ce que votre espace a activé, par exemple les validations.
-- Avec les cours activés, la puce **Cours** montre les cours que vous avez réservés ou attendez, avec leur salle et leur heure; qui organise les cours voit aussi tous ceux qui sont planifiés. Un cours ouvre la liste des cours, ou le planning pour qui les organise.
+- Les types proposés dépendent de ce que votre espace a activé, par exemple les validations.
+- Avec les cours activés, **Cours** montre les cours que vous avez réservés, que vous attendez ou que vous donnez, avec leur salle et leur heure. Touchez-en un pour l'ouvrir.
+- Un lien vers la page ouvre les mêmes jours dans la même vue.
 
-**Voir aussi:** [L'onglet Calendrier](#longlet-calendrier) · [Agenda, Semaine et Mois dans le Calendrier](#agenda-semaine-et-mois-dans-le-calendrier)
+**Voir aussi:** [L'onglet Calendrier](#longlet-calendrier) · [Jour, semaine, mois et liste dans le Calendrier](#jour-semaine-mois-et-liste-dans-le-calendrier)
 
 <!-- anchor: user.reserve.calendar-file -->
 ### Enregistrer une réservation dans votre propre calendrier
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Vous voulez une réservation dans le calendrier de votre téléphone ou de votre ordinateur. L'application écrit un fichier calendrier standard que Google, Outlook, Apple et d'autres savent importer.
+Vous voulez une réservation, ou tout ce qui est à l'écran, dans le calendrier de votre téléphone ou de votre ordinateur. L'application écrit un fichier calendrier standard que Google, Outlook, Apple et d'autres savent importer.
 
 <p><img src="images/user-reserve-calendar-file.fr.b8fa17aa9.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez l'une de vos propres réservations, dans la vue **Jour**, la vue **Semaine** ou le Calendrier.
-2. Touchez **Enregistrer le fichier calendrier**.
-3. Lisez l'aperçu : l'**Événement**, **Quand**, **Lieu**, **Statut** et le nom du **Fichier**. Ouvrez **Contenu du fichier** pour lire le fichier lui-même.
-4. Touchez **Enregistrer**. L'application enregistre le fichier, en général dans votre dossier de téléchargements, et vous indique où ; ouvrez-le avec votre calendrier.
+1. Pour une réservation, ouvrez-la et touchez **Enregistrer le fichier calendrier**. Lisez l'aperçu : l'**Événement**, **Quand**, **Lieu**, **Statut** et le nom du **Fichier**. Ouvrez **Contenu du fichier** pour lire le fichier lui-même.
+2. Touchez **Enregistrer**. L'application enregistre le fichier, en général dans votre dossier de téléchargements, et vous indique où ; ouvrez-le avec votre calendrier.
+3. Pour tout ce qui est à l'écran, ouvrez le [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar), choisissez les jours et les filtres, puis touchez **Enregistrer comme fichier d'agenda** dans le menu au-dessus des jours.
 
 **Bon à savoir**
 
-- Le fichier contient l'heure, le lieu, le nom de l'espace et si la réservation est confirmée ou annulée. Aucun montant, aucun nom, aucune adresse e-mail.
-- C'est un instantané : si la réservation change plus tard, un fichier déjà enregistré ne change pas.
+- Le fichier d'une réservation contient l'heure, le lieu, le nom de l'espace et si la réservation est confirmée ou annulée. Aucun montant, aucun nom, aucune adresse e-mail. Le fichier du Calendrier dit ce que dit l'écran, noms et montants compris.
+- C'est un instantané : si une réservation change plus tard, un fichier déjà enregistré ne change pas.
 - Si la réservation a changé entre l'aperçu et **Enregistrer**, rien n'est écrit et l'aperçu s'actualise.
 - Votre propriétaire peut désactiver cette fonctionnalité.
 
@@ -5202,23 +5225,16 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 
 **Bon à savoir**
 
-- Sur un grand écran, l'emploi du temps est la semaine en tableau : une colonne par jour avec ses cours dans l'ordre des heures. Un appui sur un cours l'ouvre ; **Ajouter** au bas d'un jour ajoute un cours ce jour-là, qui commence à la fin du dernier, ou, un jour sans cours, au début de la journée de travail de l'entreprise (ses heures de travail). Les semaines à l'avance et les jours de fermeture se trouvent au-dessus du tableau. Sur un téléphone, c'est la liste par jour.
+- L'emploi du temps est une semaine qui vaut pour toutes. Affichez-le en calendrier, **Par salle**, **Par intervenant** ou en **Liste**. Un appui sur un cours l'ouvre, un appui sur un créneau libre y ajoute un cours. Les semaines à l'avance et les jours de fermeture figurent au-dessus.
+- Faites glisser un cours vers un autre jour ou une autre heure, tirez sur sa fin, ou faites-le glisser vers une autre salle ou un autre intervenant. C'est enregistré aussitôt pour toutes les dates à venir, et **Annuler** le défait. Un cours donné à une seule date figure dans le Calendrier, sous **Cours**.
 - Aucune séance n'est créée un jour de fermeture ni un jour férié ; un cours du samedi ou du dimanche est créé comme les autres.
 - Touchez la ligne du haut qui dit combien de semaines à l'avance, puis **Semaines à l'avance**, pour changer combien de semaines à l'avance les séances sont créées ; chaque heure, les suivantes s'ajoutent.
 - Un intervenant ou une salle déjà occupés à cette heure sont refusés, et le message nomme le jour.
 - **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
-- Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle.
-- Sur un grand écran, **Planning de la semaine** dans **Cours et rendez-vous** montre les séances de la semaine avec les **Salles des séances** ou les **Intervenants** en colonnes et les heures vers le bas ; les flèches et **Aujourd'hui** changent de semaine. Une entreprise qui réserve aussi des places passe de l'un à l'autre avec **Emplacements** et **Cours** en haut du **Calendrier**.
-- Avec **Cours** dans le **Calendrier**, **Alertes** se trouve à côté des vues et compte ce qui attend votre décision, lorsque votre espace propose des alertes. Elles s'affichent à la place des séances ; choisissez une vue pour revenir au jour où vous étiez.
-- Dans le **Planning de la semaine**, **Projets** à côté de **Intervenants** montre le travail de projet daté à la place des cours, une colonne par jour, chaque travail comme la ligne d'un cours ; un toucher ouvre son projet. Il est proposé à qui émet des factures depuis les Ventes.
-- Dans le **Planning de la semaine**, un clic sur un créneau libre (ou N) ajoute un nouveau cours, un cours déplacé vers un autre jour, une autre heure ou une autre colonne déplace cette date, et un appui sur un cours le déplace, lui donne une autre salle ou un autre intervenant, ou annule cette date. Chaque modification va dans le **Brouillon** à côté de la semaine, où elle peut être retirée ; rien n'atteint le planning ni les personnes qui réservent avant **Publier**, qui applique toutes les modifications ou aucune. Quand une modification ne peut plus être appliquée (le cours a changé entre-temps, une salle ou un intervenant est pris), le brouillon reste tel quel et le planning nomme cette modification, pour que vous puissiez la retirer ou revenir au brouillon.
-- Après **Publier**, une date que quelqu'un avait réservée garde son ancienne heure, sa salle et son intervenant, pour qu'aucune réservation ne bouge sous les pieds de personne. Le planning liste alors ces dates sous **Dates réservées gardées telles quelles**, chacune avec son cours, son jour et son heure ; modifiez-les une à une si elles doivent changer aussi.
-- Quand un changement du brouillon touche un cours que quelqu'un a réservé, il pose la question sous sa ligne dans le **Brouillon** (et dans le formulaire de cette date) : **Garder le cours tel quel**, **Le déplacer avec les personnes inscrites** ou **L’annuler pour les personnes inscrites**. La réponse est gardée avec le changement et appliquée à **Publier**, avec le reste ou pas du tout. Déplacer garde la place de chacun et le prévient une fois, dans son compte et par notification ; annuler libère les personnes, rend ce qui a payé leur place (le cours revient sur leur carnet) et prévient chacune une fois. Un **Publier** relancé ne prévient personne deux fois et ne rembourse personne deux fois. Une date retirée du planning est gardée ou annulée, jamais déplacée. Les deux réponses fonctionnent toujours. Avec les **Avis de séance** désactivés, le déplacement ou l’annulation est appliqué quand même et personne n’est prévenu : la liste après **Publier**, qui nomme les cours gardés, déplacés et annulés, indique alors **Les membres ne sont pas prévenus : les avis sont désactivés.**
-- Sur un téléphone, le **Planning de la semaine** montre un jour sous forme de liste ; les flèches mènent au jour précédent ou suivant. Un appui sur un cours ouvre les mêmes choix (une autre heure, salle ou un autre intervenant, un autre jour de sa semaine, ou cette date annulée), qui vont dans le brouillon ; **Publier** se trouve sous la liste. Les nouveaux cours et la copie d'une semaine se font au bureau.
-- **Copier la semaine dernière** ajoute au brouillon chaque cours de la semaine précédente que le planning ne ramène pas de lui-même (un cours donné à une seule date), à l'heure et dans la salle où il a eu lieu ; chaque copie nomme le cours dont elle vient, et un cours déjà copié sur ce jour ne l'est pas une seconde fois. Les cours hebdomadaires sont laissés de côté : ils reviennent d'eux-mêmes.
+- Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle. **Retirés** liste ces cours, pour les rétablir.
 - Quand vous planifiez un cours que vous donnez et que vous n'avez pas encore accepté d'être nommé, le formulaire du cours le demande une fois : **Montrer mon nom aux clients**. Vous seul pouvez accepter.
 
-**Voir aussi:** [Intervenants](#intervenants) · [Salles des séances](#salles-des-séances)
+**Voir aussi:** [Planifier les cours dans le Calendrier](#planifier-les-cours-dans-le-calendrier) · [Intervenants](#intervenants) · [Salles des séances](#salles-des-séances)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### Un cycle dans l'emploi du temps
@@ -5248,12 +5264,35 @@ Plusieurs personnes peuvent mener un cours ensemble : des enseignants, qui le do
 4. Enregistrez.
 
 - Les personnes qui réservent lisent les noms dans cet ordre, ceux des personnes qui ont accepté d'être nommées.
-- Dans le **Planning de la semaine**, un cours montre qui le dirige et combien d'autres personnes l'animent, par exemple **+2**. Pointez-le pour lire tous les noms.
+- Dans le Calendrier, sous **Cours**, un cours nomme toutes les personnes qui l'animent, la personne responsable en premier.
 - Un organisateur trouve le cours parmi les siens, lit sa liste d'appel et pointe les arrivées. La note du cours et les fiches des clients restent aux enseignants.
-- Une date peut avoir ses propres personnes et ses propres places : touchez le cours dans le **Planning de la semaine**, changez **Enseignants et organisateurs** ou **Nombre de places**, touchez **Ajouter au brouillon**, puis **Publier**. **Reprendre les enseignants et organisateurs du planning** et **Reprendre les places du planning** rendent à la date ce que dit l'emploi du temps.
+- Une date peut avoir ses propres personnes et ses propres places : touchez le cours dans le Calendrier, sous **Cours**, changez **Enseignants et organisateurs** ou **Nombre de places**, touchez **Ajouter au brouillon**, puis **Publier**. **Reprendre les enseignants et organisateurs du planning** et **Reprendre les places du planning** rendent à la date ce que dit l'emploi du temps.
 - Pour fermer une date à la réservation, mettez son **Nombre de places** au nombre déjà réservé. Personne d'autre ne peut réserver, et qui le demande attend une place.
 
 **Voir aussi:** [Intervenants](#intervenants) · [Liste d'appel](#liste-dappel)
+
+<!-- anchor: user.sessions.planner -->
+### Planifier les cours dans le Calendrier
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une semaine n'est pas comme les autres : un enseignant est absent, une salle est prise, un cours s'ajoute. Modifiez-la dans le Calendrier ; qui réserve n'en voit rien avant votre publication.
+
+**Étapes**
+
+1. Ouvrez le [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar) et choisissez **Cours**. Affichez les jours en calendrier, **Par salle**, **Par intervenant** ou en **Liste**.
+2. Faites glisser un cours vers son nouveau jour, sa nouvelle heure, sa nouvelle salle ou son nouvel intervenant. Le Calendrier demande si seule cette date change, ou chaque semaine à partir d'elle.
+3. Touchez un créneau libre, ou **Nouveau cours**, pour en ajouter un. Touchez un cours pour changer ses personnes ou ses places à cette date, ou pour choisir **Annuler cette date**.
+4. Chaque modification figure dans le brouillon, sous les jours. Touchez **Vérifier** pour lire les modifications ou en retirer une, puis **Publier**.
+
+**Bon à savoir**
+
+- Qui a réservé la date que vous déplacez suit le cours et en est informé une fois, sauf si les **Avis de séance** sont désactivés. Sous **Vérifier**, vous pouvez choisir autrement : **Garder le cours tel quel**, **Le déplacer avec les personnes inscrites** ou **L’annuler pour les personnes inscrites**, ce qui rend ce qui a payé leur place. Une modification pour chaque semaine laisse telles quelles les dates déjà réservées.
+- **Publier** applique toutes les modifications ou aucune : si l'une ne convient plus, le brouillon reste et la nomme. Ensuite, une liste nomme les cours réservés qui ont été gardés, déplacés ou annulés, et chaque date qui n'a pas été modifiée parce que sa salle est prise.
+- **Copier la semaine dernière** ajoute chaque cours de la semaine précédente que l'emploi du temps ne ramène pas de lui-même. Un cours déjà copié n'est pas copié de nouveau.
+- **Par projet** donne à chaque projet une ligne avec son travail daté ; un appui ouvre le projet. C'est proposé à qui émet des factures depuis les Ventes.
+
+**Voir aussi:** [Emploi du temps](#emploi-du-temps) · [Réserver une salle](#réserver-une-salle) · [Jour, semaine, mois et liste dans le Calendrier](#jour-semaine-mois-et-liste-dans-le-calendrier)
 
 <!-- anchor: user.sessions.products -->
 ### Cartes et abonnements
@@ -5291,14 +5330,16 @@ Vous réservez une place dans les cours des prochaines semaines (8, sauf si l'en
 
 **Étapes**
 
-1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente. Sur un ordinateur, ils forment un tableau — le jour, l'heure, le cours, la salle, qui l'anime et les places —, et sur un téléphone chaque cours est une carte. Un cours animé par plusieurs personnes nomme toutes celles qui ont accepté d'être nommées, la personne responsable en premier ; si aucune ne l'a accepté, vous lisez **Intervenant non communiqué**. Les jours des deux prochaines semaines ont chacun leur bouton, et **Plus tard** montre les cours suivants. Une fois votre place prise, les places restantes restent affichées, avec votre propre place sur la ligne en dessous. Un cours payant affiche son prix avec sa TVA, ou **Couvert par votre carte** quand quelque chose que vous possédez le paie ; un cours gratuit ne dit rien sur l'argent.
-2. Touchez **Réserver** pour une place, ou **Liste d'attente** quand le cours est complet.
-3. Pour rendre une place, touchez **Annuler la réservation** ; sur la liste d'attente, **Quitter la liste**.
+1. Ouvrez **Cours**. Les cours à venir figurent en liste, jour par jour ; choisissez **Semaine** ou **Mois** et **Calendrier** pour les voir sur leurs heures. Chacun nomme sa salle, qui l'anime et le nombre de places restantes, ou de personnes en attente. Un cours animé par plusieurs personnes nomme toutes celles qui ont accepté d'être nommées, la personne responsable en premier ; si aucune ne l'a accepté, vous lisez **Intervenant non communiqué**. **Filtres** réduit la liste à un cours, un intervenant ou un niveau. Un cours payant affiche son prix avec sa TVA, ou **Couvert par votre carte** quand quelque chose que vous possédez le paie ; un cours gratuit ne dit rien sur l'argent.
+2. Touchez **Réserver** pour une place, ou **Liste d'attente** quand le cours est complet. Le message qui suit propose **Annuler** tant que rendre la place ne coûte rien.
+3. Pour venir à une autre date, touchez le cours, puis **Changer de date**, puis **Choisir cette date** à côté de celle que vous voulez.
+4. Pour rendre une place, touchez **Annuler la réservation** ; sur la liste d'attente, **Quitter la liste**.
 
 **Bon à savoir**
 
 - Si rien de ce que vous possédez ne paie le cours, la réservation est refusée et le message dit ce que coûte le cours. Tant que l'entreprise vend une carte pour ce cours, **Acheter cette place** se trouve à côté du message. Quand les prix n'ont pas pu être lus, la page le dit et n'en affiche aucun ; vous pouvez réserver quand même.
 - Quand une place se libère, la première personne en attente la prend. S'il faut d'abord payer, la place lui est réservée un moment : **Prendre la place** la réserve ; passé ce délai, elle va à la personne suivante.
+- **Changer de date** mène à une autre date du même cours où il reste une place, et emporte ce qui l'a payée. Votre place reste la vôtre jusqu'à ce que la nouvelle le soit. C'est proposé tant que l'annulation est sans frais.
 - Une annulation après le délai de l'entreprise est tardive : on vous le demande d'abord, et selon la règle de l'entreprise la séance utilisée peut rester décomptée. Une réservation garde la règle sous laquelle elle a été faite.
 - Si la réponse n'arrive pas, **Renvoyer** est sans risque : rien n'est réservé deux fois.
 - **Annuler la réservation** et **Quitter la liste** demandent d'abord et nomment le cours ; **Garder ma place** ne change rien.
@@ -5508,10 +5549,10 @@ Un intervenant garde une salle pour un moment, et personne d'autre n'y reçoit d
 
 **Étapes**
 
-1. Ouvrez **Liste d'appel** ou le **Planning de la semaine**, allez au jour voulu et touchez **Réserver une salle**.
+1. Ouvrez **Liste d'appel**, ou **Cours** dans le [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar), allez au jour voulu et touchez **Réserver une salle**.
 2. Dites à quoi sert la salle : **Séances de l’entreprise** ou **Les clients de l’intervenant lui-même**. Rien n'est choisi à votre place. La personne qui gère les services choisit aussi l'intervenant, ou **Ménage ou entretien** pour bloquer la salle sans personne.
 3. Réglez le jour et les heures. Toutes les salles sont listées : les libres se choisissent, les autres sont grisées avec la raison (ce qui occupe la salle et jusqu'à quand, ou une règle de l'entreprise).
-4. Choisissez une salle et touchez **Réserver**. Elle figure alors sous **Salles réservées** ce jour-là, dans le **Planning de la semaine**, et pour l'intervenant sous **Mes salles cette semaine** dans **Les miennes**.
+4. Choisissez une salle et touchez **Réserver**. Elle figure alors sous **Salles réservées** ce jour-là, dans le Calendrier sous **Cours**, et pour l'intervenant sous **Mes salles cette semaine** dans **Les miennes**.
 5. Touchez une réservation pour l'ouvrir. **Déplacer la réservation** lui donne une autre salle, un autre jour ou une autre heure ; **Annuler la réservation** libère la salle.
 6. Dans une réservation pour les séances de l'entreprise, la personne qui planifie touche **Planifier un cours ici** : le formulaire s'ouvre avec la salle, le jour, l'heure et l'intervenant déjà remplis.
 
@@ -5604,7 +5645,7 @@ L'équipe inscrit n'importe quel client à un cours à venir, ou réserve un ren
 - Une réservation que vous faites pour un client, à laquelle il n'est pas venu et qu'il n'a pas confirmée, ne vous ouvre aucun dossier client.
 - Les créneaux libres, l'acompte et les **Créneaux libres suivants** suivent les mêmes règles qu'un rendez-vous qu'une personne réserve pour elle-même.
 - Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion.
-- Au comptoir, sur une grande fenêtre, touchez un rendez-vous à venir puis **Réattribuer** pour le confier à un autre praticien à la même heure : choisissez le **Praticien** parmi ceux qui donnent le service, gardez la salle ou choisissez-en une autre libre du même type sous **Salle**, puis touchez **Réattribuer**. Le client garde la même réservation.
+- Au comptoir, sur une grande fenêtre, touchez un rendez-vous à venir puis **Réattribuer** pour le confier à un autre praticien à la même heure : choisissez le **Praticien** parmi ceux qui donnent le service, gardez la salle ou choisissez-en une autre libre du même type sous **Salle**, puis touchez **Réattribuer**. Le client garde la même réservation. Vous pouvez aussi faire glisser le rendez-vous sur la ligne de l'autre praticien.
 - Réattribuer demande **Gérer les réservations des autres** ou **Gérer les services et forfaits**. Le serveur refuse un praticien qui ne donne pas le service, qui ne travaille pas ou n'est pas libre à cette heure (il indique son prochain créneau libre), et une salle qui n'est pas libre ; rien ne change quand il refuse.
 
 <!-- anchor: user.sessions.customers -->
@@ -5937,6 +5978,28 @@ Vous voulez que chaque personne qui rejoint l'espace commence avec le même abon
 - L'abonnement propre à un membre se règle plus tard, sur la page du membre.
 
 **Voir aussi:** [L'abonnement d'un membre](#labonnement-dun-membre)
+
+<!-- anchor: user.workspace.settings.calendar -->
+### Régler les calendriers
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Un studio planifie par pas de cinq minutes, un bureau réserve à la demi-journée. Dites une fois à quoi ressemblent les calendriers de votre entreprise et quand ils demandent. Cela vaut pour le Calendrier, l'emploi du temps, les rendez-vous et les cours à réserver.
+
+**Étapes**
+
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), touchez **Valeurs des réglages** et allez à **Calendrier**.
+2. Choisissez les **Heures affichées** et les **Jours d’une semaine**, puis ce qui s'ouvre d'abord : **Première vue sur ordinateur** et **Première vue sur téléphone**.
+3. Réglez **Pas de déplacement** et **Durée d’un nouvel élément** sur les minutes de votre entreprise.
+4. Sous **Ce que représente une couleur**, choisissez si une couleur désigne le cours, la personne ou la salle.
+
+**Bon à savoir**
+
+- **Demander avant de déplacer** est d'abord sur **Quand cela concerne d’autres** : votre propre réservation se déplace aussitôt, celle d'une autre personne après une question. **Annuler** défait un déplacement.
+- Quand **Modifier les éléments sur le calendrier même** est désactivé, un élément s'ouvre pour être modifié et rien ne se déplace à la main.
+- **Place pour chaque heure** peut montrer davantage de la journée d'un coup. Sur un ordinateur, Ctrl et la molette agrandissent ou réduisent les heures pour vous seul.
+
+**Voir aussi:** [Jour, semaine, mois et liste dans le Calendrier](#jour-semaine-mois-et-liste-dans-le-calendrier) · [Emploi du temps](#emploi-du-temps)
 
 <!-- anchor: user.workspace.settings.wording -->
 ### Vocabulaire
@@ -8211,6 +8274,29 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - Pour facturer un projet, ouvrez-le et touchez **Facturer le temps et les ventes**. Son temps saisi (les heures au taux horaire) et ses ventes (une unité chacune à son prix) vont dans un brouillon de facture, chaque ligne nommée d'après le projet, le temps d'abord. Le brouillon s'ouvre pour être vérifié et émis comme toute facture. Chaque entrée nomme ensuite ce brouillon, si bien que rien n'est facturé deux fois ; un événement planifié n'est pas facturé. Le bouton s'affiche tant que le projet a du temps ou des ventes non encore facturés.
 
 **Voir aussi:** [Émettre une facture](#émettre-une-facture)
+
+<!-- anchor: user.invoicing.project-schedule -->
+### Planifier un projet
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous voulez savoir quand un projet peut se terminer, et quelle tâche en décide. Le planning dessine les tâches, ce qui dépend de quoi, et les jalons.
+
+**Étapes**
+
+1. Ouvrez un projet et touchez **Planning**.
+2. Touchez **Nouvelle tâche**. Dites **Ce qu'il y a à faire** et combien de **Jours ouvrés** il faut ; 0 en fait un jalon. Sous **Commence après**, choisissez les tâches qu'elle attend.
+3. Lisez au-dessus du diagramme quand le projet se termine. Une tâche marquée **Détermine la date de fin** déplace la fin avec chaque jour qu'elle dure en plus ; les autres montrent leurs **Jours de marge**.
+4. Faites glisser une tâche vers un autre jour, tirez sur sa fin, ou faites-la glisser sur une autre tâche pour qu'elle commence après elle. Tout ce qui l'attend suit tant que vous la tenez. **Annuler** défait la modification.
+
+**Bon à savoir**
+
+- Le travail est prévu les jours où votre entreprise est ouverte. **Pas avant** empêche une tâche de commencer trop tôt.
+- Un jalon peut porter le jour que vous avez **Promis pour le** ; s'il recule, le diagramme continue de montrer ce jour. La **Fin** du projet est son **Échéance** dans le diagramme.
+- Quand une tâche est faite, saisissez **Réellement commencé le** et **Réellement terminé le** : ce qui l'attend est planifié à partir de ces jours.
+- Le planning existe dès que **Planning de projet** est activé, sous [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features). **Enregistrer comme fichier d'agenda** transmet ses jours à Outlook, Calendrier Apple ou Google Agenda.
+
+**Voir aussi:** [Mener un projet client](#mener-un-projet-client) · [Jour, semaine, mois et liste dans le Calendrier](#jour-semaine-mois-et-liste-dans-le-calendrier)
 
 <!-- anchor: user.invoicing.open -->
 ### Suivre une facture

@@ -64,6 +64,7 @@ const List<SetupLevel> moneyLevels = [
       WorkspaceFeature.sessionRequests, // and the classes one joins on request
       WorkspaceFeature.sessionRoomReservations, // and the rooms its practitioners reserve
       WorkspaceFeature.sessionRoomHire, // and pay for, when it is for their own work
+      WorkspaceFeature.projectSchedule,
     },
   ),
 ];
