@@ -93,6 +93,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     needs: [classify]
+    # Reads the artifacts of earlier runs, publishes nothing itself.
+    permissions:
+      contents: read
+      actions: read
     # Evaluated after a classifier that failed too, so the check reports on
     # every pull request — built, or stood down with the reason. The release
     # train and a dispatch are not pull requests and always build. #3753: not
@@ -230,6 +234,32 @@ jobs:
           name: deskilo-web-${{ steps.source.outputs.sha }}
           path: build/web
           retention-days: 14
+
+      - name: Keep the earlier builds beside the new one
+        # After the artifact, which holds this build alone. A live site or an
+        # artifact that does not answer stops nothing: the summary names it.
+        if: env.WEB_REQUIRED == 'true' && inputs.deploy == true
+        shell: bash
+        env:
+          BUILD_SHA: ${{ steps.source.outputs.sha }}
+          KEEP_BUILDS: "2" # about 140 MB each; a Pages site may hold 1 GB
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          live="$RUNNER_TEMP/live_builds.json"
+          earlier="$RUNNER_TEMP/earlier"
+          mkdir -p "$earlier"
+          # The query passes by a copy of the list from before the last publication.
+          site="https://$GITHUB_REPOSITORY_OWNER.github.io/${GITHUB_REPOSITORY#*/}"
+          status=$(curl -sSL --retry 3 --retry-all-errors --max-time 30 -o "$live" -w '%{http_code}' "$site/builds.json?run=$GITHUB_RUN_ID" || true)
+          list=(--build "$BUILD_SHA" --keep "$KEEP_BUILDS" --live "$live" --status "$status")
+          node tool/web/earlier_builds.mjs plan "${list[@]}" > "$RUNNER_TEMP/earlier.txt"
+          while read -r commit run; do
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "deskilo-web-$commit" --dir "$earlier/$commit" < /dev/null \
+              || echo "::warning title=Earlier build::the artifact of $commit could not be fetched"
+          done < "$RUNNER_TEMP/earlier.txt"
+          node tool/web/earlier_builds.mjs publish "${list[@]}" --dir build/web --run "$GITHUB_RUN_ID" \
+            --trace "$RUNNER_TEMP/web_trace.json" --earlier "$earlier" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Pages artifact
         if: env.WEB_REQUIRED == 'true' && inputs.deploy == true

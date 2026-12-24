@@ -7,12 +7,14 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 
+/// The workflow [name] as a map.
+YamlMap _workflow(String name) => loadYaml(File('.github/workflows/$name').readAsStringSync()) as YamlMap;
+
+/// The jobs of the web build.
+final _jobs = _workflow('web.yml')['jobs'] as YamlMap;
+
 /// The steps of the job `build`, in order, as one text each.
-List<String> _steps() {
-  final yml = loadYaml(File('.github/workflows/web.yml').readAsStringSync()) as YamlMap;
-  final build = (yml['jobs'] as YamlMap)['build'] as YamlMap;
-  return [for (final step in build['steps'] as YamlList) '$step'];
-}
+List<String> _steps() => [for (final step in (_jobs['build'] as YamlMap)['steps'] as YamlList) '$step'];
 
 void main() {
   test('each step of the web build comes after what it needs', () {
@@ -27,11 +29,29 @@ void main() {
       'node tool/web/first_load_trace.mjs',
       'node tool/web/size_budget_check.mjs',
       r'deskilo-web-${{ steps.source.outputs.sha }}',
+      'node tool/web/earlier_builds.mjs plan',
+      'node tool/web/earlier_builds.mjs publish',
       'actions/upload-pages-artifact',
     ]) {
       final at = all.indexOf(part, from);
       expect(at, isNonNegative, reason: '$part is missing, or comes before its turn');
       from = at + part.length;
     }
+  });
+
+  test('only the build may read earlier runs, and it may write nothing', () {
+    expect((_jobs['build'] as YamlMap)['permissions'], {'contents': 'read', 'actions': 'read'});
+    expect((_jobs['deploy'] as YamlMap).containsKey('permissions'), isFalse);
+    expect((_workflow('web.yml')['permissions'] as YamlMap).containsKey('actions'), isFalse);
+    expect(
+      (_workflow('release-train.yml')['permissions'] as YamlMap)['actions'],
+      'read',
+      reason: 'a called workflow never gets more than its caller has: without it the train does not start',
+    );
+  });
+
+  test('earlier builds are fetched only for a publication', () {
+    final step = _steps().singleWhere((s) => s.contains('earlier_builds.mjs'));
+    expect(step, contains('inputs.deploy == true'));
   });
 }
