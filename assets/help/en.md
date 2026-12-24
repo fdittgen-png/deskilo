@@ -3382,7 +3382,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 - A supplier's old contact text can be made its first contact with **Make a contact of the old contact text**.
 - The roles are Orders, Invoices and payments, Delivery, Accounting and Other until you keep a list of your own.
 - A new bill from the supplier proposes its due date: the bill's date (or today) plus the days a bill is due. The purchase order and its e-mail name the preferred purchasing contact.
-- The mapping of a supplier's article to an item (**Stock → Items → Edit supplier items**) also carries what a purchase needs, all optional: a **Purchase description**, the **Net price per purchase unit** with its **Currency of the price**, the **Minimum order quantity** (a multiple of the **Order multiple**) and the **Lead time in days**. When you choose that item on an order to the supplier, an empty line starts from them: the description, the unit, the quantity raised to the minimum and the multiple, the price and, from the lead time, the expected day (the longest of the lines, else the supplier's own). What you typed stays, and the order keeps what it was started with: a later change to the article never rewrites it. A price in another currency than the order's is shown under the field and not applied.
+- The mapping of a supplier's article to an item (**Stock → Items → Edit supplier items**) also carries what a purchase needs, all optional: a **Purchase description**, the **Price before VAT** of one unit you buy in, the **Minimum order quantity** (a multiple of the **Order multiple**) and the **Lead time in days**. When you choose that item on an order to the supplier, an empty line starts from them: the description, the unit, the quantity raised to the minimum and the multiple, the price and, from the lead time, the expected day (the longest of the lines, else the supplier's own). What you typed stays, and the order keeps what it was started with: a later change to the article never rewrites it. A price in another currency than the order's is shown under the field and not applied.
 
 ### Supplier balances
 
@@ -3579,7 +3579,7 @@ Open **Sales & collections** and then **Quotes**. This is where you make an offe
 
 Choose **New quote**, pick the customer, set the dates and add the lines. **Save draft** keeps it; **Send** freezes that revision, takes the next reference from the quote series and works the amounts out from your own tax settings. A draft shows no amounts: they exist only once it is sent. A sent quote never changes: **Amend** makes another revision, and **Cancel the quote** withdraws it. An offer past its date reads as expired. Nothing is invoiced, booked or paid by a quote; invoicing an accepted one comes next.
 
-**The lines are a table.** On a computer or a tablet each line is one row: **Description**, **Quantity**, **Unit**, **Unit price**, **VAT rate** and **Total**; **Wanted by** is a column only while the lines have days of their own. On a phone each line is a card. A line you have not begun offers its item and its service at once. What else a line can have (its item, service and variant, where the goods go, **The price includes tax**, how many units the price is for, where the price comes from) opens under it with the button **More about this line**; a mark on the button says that something is set there, and a line that lacks one of these opens by itself. Tab goes through a row as you read it, and Enter in the unit price of the last line, or in its number, begins the next line. An order and an invoice without a month are written the same way.
+**The lines are a table.** On a computer or a tablet each line is one row: **Description**, **Quantity**, **Unit**, **Unit price**, **VAT rate** and **Total**; **Wanted by** is a column only while the lines have days of their own. On a phone each line is a card. A line you have not begun offers its item and its service at once. What else a line can have (its item, service and variant, where the goods go, **The price includes tax**, how many units the price is for, where the price comes from) opens under it with the button **More about this line**; a mark on the button says that something is set there, and a line that lacks one of these opens by itself. A unit price that has the VAT in it says **incl. VAT** under it. Tab goes through a row as you read it, and Enter in the unit price of the last line, or in its number, begins the next line. An order and an invoice without a month are written the same way.
 
 **A draft may wait unfinished.** **Save draft** also keeps a quote whose lines still lack a text, an item, a variant, a quantity, a price or a unit. Nothing is filled in for you: a price you leave out stays empty, it is not 0, and an item whose variants have prices of their own has no price until you choose the variant. In place of the total the quote then reads **Total once every line has a price**. The page names the first line with something missing and says what to do there; **Go to the field** takes you to it. **Send** sends nothing while a part is missing, neither in the editor nor on the quote's own page, where **Go to the field** opens the editor at that field.
 
@@ -3786,11 +3786,19 @@ You want everything about one item in one place, and to change each part where y
 
 Tap an item's card in **Stock → Items** on a phone: it opens as a page of its own. On a tablet held sideways or a computer, double-click its line, press Enter on it or choose **Open**: it opens beside the list, which keeps its search, filters and selection. Each part of the page has its own action, named for what it changes:
 
-- **Overview**: the price, the VAT, the unit, the barcode and the last known cost. **Edit name, price and VAT** opens the service's editor.
+- **Overview**: the price, the VAT, the unit, the barcode and the last known cost. **Edit name, price and VAT** opens the form **Edit item**.
 - **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. **Edit units, codes and tracking** opens the item's stock settings.
 - **Group and tags**, where the business uses them: the group the item is in. **Change group** moves it and shows where each setting comes from; **Edit tags** binds or retires its tags.
 - **Variants**: the variants on sale, with their own prices. **Edit variants** adds or changes them.
-- **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units.
+- **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units. The price stands in the currency of the supplier's orders, else in your business's own; **Other currency** changes it. The list says what each supplier charges, for example **Atelier Plume · AP-204 · €215.00 per piece · 5 days**. **Stop using this article** takes effect at once, and **Undo** takes it back: a stopped article stands under **No longer used**, proposes no price and no order, and **Use this article again** brings it back.
+
+**New item** and **Edit item** are one form. It asks the name, the **Price incl. VAT** with the **VAT rate** beside it, what the item is **Counted in**, its barcode and its home place. Under the price stands what is left before VAT, worked out as you type; a business that charges no VAT sees a price and no rate. A new item starts with the rate of the item made last, and with the only place where there is just one.
+
+- **More** shows the **Description** and the **Sale unit**, which follows the unit until you choose another. For an item already kept, **Category, promotion and public page** opens the rest of it over the form: what you typed stays, and is saved when you save the form.
+- **When only a part was saved**, the form stays open, names what is saved and what is not, and why. Press save again: only the rest is sent.
+- **When somebody else changed the item in the meantime**, the form says what is stored now. A field you had not touched takes the new value. Check the fields and save again.
+- **When the VAT rates or the places cannot be read**, the form says so and offers **Try again**.
+- **Who may change what.** Name, price, rate and description need the right to manage services, the rest the right to manage the stock. What you may not change is shown greyed out, with the right it needs.
 
 **Good to know**
 
@@ -5318,6 +5326,56 @@ A customer's client record keeps notes about them for one purpose, and the conse
 - **Who read this client's record** opens a list of who opened something, when, on what ground, what was opened and how many note revisions, the newest first; tap a line to see what that person read. Only people with the right **See who read client records** see it: the owner, and whoever the owner gives it to on the roles page. The list never says what a record holds, and it opens none.
 - The record administrator can **Export the record for the client**, for example when the client asks for it. Say why: the reason is kept, and the client can read it in the export of their own data. The file (JSON) holds the records, every version of the notes, the consents and the assignments. It leaves out, and says so, whether the business has to keep a record longer and who read it. Every export stands in the list of who read.
 - A file that was exported, printed or passed on lies outside DesKilo: what is changed or removed here later does not change those copies.
+
+### Dispose of client records
+
+**Audience:** Administrator · Owner
+
+The page is there for whoever administers the client records, while the client records are on. The line "Client records that have reached the end of their policy" stands on the members' page and on the privacy desk.
+
+A record that has reached the end of its retention policy is **due**. The page lists what is due today, by the day of the business: whose record it is, its kind, when it was created, under which policy and version it is kept, what will be done with it and since when it is due. It never shows what a record says. When somebody's membership was erased, the records about them are due as well.
+
+**What each action does**
+
+- **Made anonymous:** the content and the link to the client are removed. What stays of a record made anonymous is its kind, the policy it was kept under and the day the record was created.
+- **Erased:** the record is removed with everything in it.
+- **Archived:** the record stays and can be read, and no longer changes.
+
+Making anonymous and erasing cannot be taken back.
+
+**Steps**
+
+1. Open the page. Nothing is chosen beforehand.
+2. Tick the records, or choose all that are shown and can go.
+3. Tap the button. The question says for each action how many records it concerns. Confirm.
+4. Read what became of each record: done, left as it is with the reason, or failed. Every record is judged again at that moment: one that changed since, is held or is no longer due stays as it is.
+
+If the answer does not arrive, the page says that it does not know the outcome. Ask again: it is the same disposal and nothing is done twice.
+
+**Keep a record: the hold**
+
+A hold keeps records from being disposed of until somebody releases it. It stands on one record, or on all client records of the business. The page lists the holds in place below the records, the one on the whole business first: who placed it, when and why, and of a record its client, kind, day and state. Whoever administers the client records sees the holds, places them and releases them; nobody else is shown one.
+
+- **Place a hold:** tap **Place a hold** at a record, or **Place a hold on all records** below the list, and write the reason. A hold on all records stops the disposal for every client while it stands, whatever is due.
+- **See why:** tap **Why it is kept** at a record a hold keeps.
+- **Release it:** tap **Release the hold** and write the reason. The release itself disposes of nothing; a record that is due and that no other hold keeps can then be chosen. If somebody else released it first, the page says so.
+
+**Name a policy for a record to review**
+
+1. At the record, tap **Name a policy**. The policies in force for records of its kind are shown, each with its months and what happens at the end.
+2. Choose one and confirm. Naming a policy disposes of nothing; from then on it says when the record is due.
+
+If somebody changed the record in the meantime, the page says so and shows it anew. If no policy fits, whoever may change the settings of the business sets one under **Retention policies**.
+
+**Good to know**
+
+- Nothing is disposed of by itself. A disposal always starts with a person on this page.
+- Choose a later day to see what will be due by then. That view only looks ahead; nothing can be disposed of from it.
+- A record kept by a **hold** is shown and says so. It cannot be chosen and stays as long as the hold does.
+- **To review** lists the records no policy disposes of, each with its reason: it names no policy, its policy is retired, not in force yet, was changed since, or sets no period.
+- What stays after a disposal: the consents, the list of who opened a record, and the entry that the disposal was done.
+- What is not covered: copies outside DesKilo, such as exported files and printouts, and backups until they run out.
+- The business sets its periods and answers for them. DesKilo suggests none.
 
 ### Roster
 
@@ -11156,6 +11214,8 @@ You want a letter that looks like yours without learning a language of markup.
 
 A document is a page made of **bands**. The *header* carries your letterhead and the recipient. The *body* carries the lines. The *continuation* strip starts on page two, and the *footer* repeats on every page with your payment terms and legal mentions. You edit them in **Design** and check them in **Preview**; **Markup** shows the same bands as text for the day you need it.
 
+The designer opens on what prints today. A document nobody has designed shows the standard design, with a line above it that says so. Your first change is added to that design and makes it your own; until then nothing is stored. A language without a design of its own shows the one of the default language in the same way, a proforma the one of the invoice. Where the standard letter prints a document, your first change replaces the letter. **Reset to default** takes your own design away again: the document goes back to the standard, a language to the default language. It asks first when there is something of your own to lose, and Undo brings it back.
+
 | Piece | What it gives you | Choose it when |
 |---|---|---|
 | Presets (**Professional**, **Classic**, **Simple**, **Detailed**, **Formal letter**) | A finished design to start from. The presets differ for invoices, proformas, statements, agreements and reminders; structural documents have one shipped layout | Always: start from **Professional** and change little |
@@ -11166,6 +11226,8 @@ A document is a page made of **bands**. The *header* carries your letterhead and
 | Design exchange | A design written to a file and read back | A person or a tool outside the app edits it |
 
 Two facts keep you from surprises. The letter standard prints a recipient in the window on the right for a French space and on the left for a German one, unless you override it. And a design that fails to render never blocks a document: the built-in layout takes over. The app says so when it was your own design, and the trace on the [Developer](app:/developer) screen gives the reason with its place in the design.
+
+**Who may design.** The owner, and everyone who holds the right **Design the documents** on the page [Roles](app:/roles). The right includes the pictures: whoever holds it adds images to the library and replaces them. **Manage the document library** is a different right: it is about the links of the document library and does not open the designer.
 
 > **Careful** The wording in a design is not legal advice. Appearance and translation alone do not establish legal compliance or satisfy an electronic-invoicing obligation. What an invoice must say is decided under [Your legal identity](help:user.money.legal.identity), and confirmed by your accountant.
 
@@ -11319,6 +11381,8 @@ Someone technical is helping you, and a design must be edited or proved outside 
 **Good to know**
 
 - The design exchange is a feature (**Export and import report designs**), under the report features of [Features](app:/features). Switch it on first.
+- A positioned layout has a file of its own: **Export XML** and **Import XML**. Without a layout of its own, a document gives its standard letter to start from. The file comes back exactly as it was written, with its loops and conditions. A layout that cannot be read is refused, and the app names the place of the fault.
+- A design file and a layout file name their language. When that is not the language on the screen, the app asks once, opens that language and imports the file there. A language the editor does not offer is refused. The design file also carries the strip at the top of page 2.
 - The tool needs the source code of the app; it is for the person who runs your installation, not for daily use.
 
 **See also:** [The report editor](help:user.money.reports.editor) · [The invoice PDF template](help:user.money.reports.invoice-template)

@@ -94,6 +94,20 @@ void main() {
     );
   });
 
+  test('the designer opens for who may save a design, not for who only keeps '
+      'the links of the document library', () {
+    const design = WorkspacePermission.designDocuments;
+    const links = WorkspacePermission.manageDocuments;
+    expect(mayOpen('/report-editor', {design}), isTrue);
+    expect(mayOpen('/report-editor', {design, links}), isTrue);
+    expect(mayOpen('/report-editor', {links}), isFalse);
+    expect(mayOpen('/report-editor', const {}), isFalse);
+    for (final path in ['/documents', '/library']) {
+      expect(mayOpen(path, {links}), isTrue, reason: path);
+      expect(mayOpen(path, {design}), isFalse, reason: path);
+    }
+  });
+
   test('a secretary opens the members screens and not the money ones', () {
     expect(mayOpen('/members', secretary), isTrue);
     expect(mayOpen('/invoicing/wizard', secretary), isFalse);
@@ -181,6 +195,16 @@ void main() {
         expect(mayOpen(path, {WorkspacePermission.manageMembers}), isFalse);
       });
     }
+  });
+
+  test('the disposal of client records opens to their administrator alone, whatever else is held', () {
+    const path = '/members/client-records/disposal';
+    expect(mayOpen(path, {WorkspacePermission.administerClientRecords}), isTrue);
+    expect(mayOpen(path, const {}), isFalse);
+    expect(
+      mayOpen(path, {...WorkspacePermission.values}..remove(WorkspacePermission.administerClientRecords)),
+      isFalse,
+    );
   });
 
   group('route_access_declaration_test', () {

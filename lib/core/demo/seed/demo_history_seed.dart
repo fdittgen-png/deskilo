@@ -190,8 +190,10 @@ String demoInvoiceNumber(DateTime issued, int memberIndex) =>
     'F-${yearMonth(issued.year, issued.month)}${twoDigits(memberIndex)}';
 
 /// #4861 -- a member's monthly membership as the server bills it: the `subscription` line at its full rate (100 %), which
-/// every document words in its own language with the month of the invoice's period.
-InvoiceLine demoMembershipLine(int cents) => InvoiceLine(kind: 'subscription', label: '100', amountCents: cents);
+/// every document words in its own language with the month of the invoice's period. A business whose people pay for a
+/// part of the month names their [percent], and one that charges VAT its rate [vatPercent].
+InvoiceLine demoMembershipLine(int cents, {int percent = 100, double vatPercent = 0}) =>
+    InvoiceLine(kind: 'subscription', label: '$percent', amountCents: cents, vatPercent: vatPercent);
 
 /// A monthly bill per member for every month of the history before last
 /// month (which the story issues), one still awaiting its second instalment.

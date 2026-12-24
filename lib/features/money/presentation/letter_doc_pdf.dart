@@ -10,71 +10,56 @@
 import 'dart:typed_data';
 
 import 'package:deskilo_document_pdf/pdf_text.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../../core/files/file_names.dart';
-import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../domain/invoice_pdf.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_kind.dart';
-import 'design_fallbacks.dart' show reportRefusedLayout;
-import 'invoice_documents.dart' show developmentMark;
+import 'design_fallbacks.dart' show reportRefusedDesign;
+import 'printed_design.dart';
 import 'report_image_resolve.dart';
 import 'report_layout_actions.dart';
 
 /// #3852 — what a letter is: its report [kind], which decides the paper it
 /// is printed on, and its [title].
 class PrintedLetter {
-  const PrintedLetter({required this.kind, required this.title});
+  const PrintedLetter({
+    required this.kind,
+    required this.title,
+    this.mandatoryNotices = const [],
+    this.images = const {},
+  });
 
   final String kind;
   final String title;
+
+  /// What it says whatever its design does.
+  final List<String> mandatoryNotices;
+
+  /// Pictures drawn for this letter alone, by the name its design gives them.
+  final Map<String, Uint8List> images;
 }
 
-/// The PDF of a rendered letter document (#494).
-///
-/// #875 — with [layoutXml] and [data] the positioned engine renders the
-/// letter and [report] is only the fallback for a layout that fails.
-Future<({Uint8List bytes, String fileName})> letterDocPdf(
-  BuildContext context,
-  WidgetRef ref, {
-  required InvoiceReport report,
-  required PrintedLetter letter,
-  String? layoutXml,
-  Map<String, Object?> data = const {},
-}) => letterPdfOf(
-  ref,
-  (
-    report: report,
-    title: letter.title,
-    layoutXml: layoutXml,
-    data: data,
-    images: const {},
-  ),
-  kind: letter.kind,
-  // #917 — read before the first await: the context must not be used
-  // across an async gap, and the answer cannot change mid-render.
-  pageLabel: context.l10n.invoicePdfPage,
-  watermark: developmentMark(context, ref),
-);
-
-/// [letterDocPdf] with its words resolved: the [pageLabel], and the
-/// [watermark] a development workspace prints (#917). #2898 — the
+/// The PDF of a rendered letter document (#494), with its words resolved: the
+/// [pageLabel], and the [watermark] a development workspace prints (#917).
+/// #875 — with a layout the positioned engine renders the letter from the data,
+/// and the bands are only the fallback for a layout that fails. #2898 — the
 /// source's `images` are the document's own pictures, by the name its
 /// markup gives them, in the positioned layout and the bands alike.
 /// #3852 — both engines print it on the business's paper when its [kind]
 /// declares that paper, else on its design's own. An own layout that is
-/// refused is reported to the person, and the bands are printed.
+/// refused is reported to the person, and the bands are printed; own bands
+/// taller than a page give way to the shipped ones ([printReportBands]).
 Future<({Uint8List bytes, String fileName})> letterPdfOf(
   WidgetRef ref,
   ({
     InvoiceReport report,
     String title,
-    String? layoutXml,
+    LayoutDesign? layoutXml,
     Map<String, Object?> data,
     Map<String, Uint8List> images,
   })
@@ -85,13 +70,13 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
   String watermark = '',
 }) async {
   final (:report, :title, :layoutXml, :data, :images) = source;
-  final printed = reportKindById(kind);
+  final printed = reportKindById(kind, reminderLevels: kMaxReminderLevels);
   final paper = printed?.printedOn(businessPaperOf(ref));
   Future<pw.Font> font(String asset) async =>
       pw.Font.ttf(await rootBundle.load(asset));
   if (layoutXml != null) {
     final bytes = await tryLayoutPdf(
-      layoutXml: layoutXml,
+      layoutXml: layoutXml.xml,
       data: data,
       what: kind,
       print: LayoutPrint(
@@ -116,9 +101,9 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
     if (bytes != null) {
       return (bytes: bytes, fileName: '${safeFileSlug(title)}.pdf');
     }
-    reportRefusedLayout(ref, layoutXml);
+    reportRefusedDesign(layoutXml);
   }
-  final bytes = await buildBandedLetterPdf(
+  final bytes = await printReportBands(report, kind: kind, print: (report) async => buildBandedLetterPdf(
     report: InvoiceReport(
       header: report.header,
       body: [
@@ -141,7 +126,7 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
     baseFont: await font('assets/fonts/Roboto-Regular.ttf'),
     boldFont: await font('assets/fonts/Roboto-Bold.ttf'),
     watermark: watermark,
-  );
+  ));
   return (
     bytes: Uint8List.fromList(bytes),
     fileName: '${safeFileSlug(title)}.pdf',

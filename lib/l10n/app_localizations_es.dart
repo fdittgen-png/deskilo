@@ -26565,10 +26565,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Introducción (sobre el bloque del destinatario)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Emita primero una factura — la vista previa usa la más reciente.';
-
-  @override
   String get invoiceTemplatePresets => 'Plantillas';
 
   @override
@@ -40448,6 +40444,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchasesApprovedDone => 'Aprobada: ahora se debe al proveedor';
 
   @override
+  String get purchasesApprovedHeld =>
+      'Aprobada. Aún no se debe pagar: difiere de las mercancías aceptadas';
+
+  @override
   String purchasesClaimApplied(String number) {
     return 'Aplicado a la factura $number';
   }
@@ -41644,6 +41644,491 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get recapEmpty =>
       'No hubo inversión del sujeto pasivo en este periodo.';
+
+  @override
+  String recordDisposalAhead(String day) {
+    return 'Esto solo mira adelante, al $day. Desde aquí no se puede eliminar nada.';
+  }
+
+  @override
+  String get recordDisposalAskAgain => 'Preguntar de nuevo';
+
+  @override
+  String recordDisposalChooseAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Elegir los $count expedientes que pueden irse',
+      one: 'Elegir el expediente que puede irse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmAnonymise(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expedientes se hacen anónimos.',
+      one: '$count expediente se hace anónimo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmArchive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expedientes se archivan.',
+      one: '$count expediente se archiva.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmErase(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expedientes se borran.',
+      one: '$count expediente se borra.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalConfirmFinal =>
+      'Hacer anónimo y borrar no se pueden deshacer.';
+
+  @override
+  String get recordDisposalConfirmLeaves =>
+      'De un expediente hecho anónimo quedan su tipo, la política bajo la que se conservaba y el día en que se creó el expediente.';
+
+  @override
+  String get recordDisposalConfirmStays =>
+      'Se quedan: los consentimientos, la lista de quién leyó los expedientes y que esto se hizo.';
+
+  @override
+  String recordDisposalConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '¿Eliminar $count expedientes?',
+      one: '¿Eliminar $count expediente?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalDay => 'Vencidos el';
+
+  @override
+  String get recordDisposalDayHelper =>
+      'Hoy, o un día posterior para mirar adelante.';
+
+  @override
+  String get recordDisposalDayRefused =>
+      'Ese día ya ha pasado. Elija hoy o un día posterior.';
+
+  @override
+  String get recordDisposalDoneAnonymise => 'Hecho anónimo';
+
+  @override
+  String get recordDisposalDoneArchive => 'Archivado';
+
+  @override
+  String get recordDisposalDoneErase => 'Borrado';
+
+  @override
+  String get recordDisposalDoneOther =>
+      'Hecho, de una forma que esta versión de la aplicación no conoce';
+
+  @override
+  String recordDisposalDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vencidos: $count expedientes',
+      one: 'Vencido: $count expediente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalDueFrom(String day) {
+    return 'Vence el $day';
+  }
+
+  @override
+  String get recordDisposalDueNone => 'Ningún expediente vence ese día.';
+
+  @override
+  String recordDisposalDueSince(String day) {
+    return 'Vencido desde el $day';
+  }
+
+  @override
+  String get recordDisposalErasedMember =>
+      'Vencido porque el cliente borró su membresía';
+
+  @override
+  String get recordDisposalFailed => 'Falló: el expediente sigue como estaba';
+
+  @override
+  String get recordDisposalHeld => 'Una retención conserva este expediente';
+
+  @override
+  String get recordDisposalIntro =>
+      'Aquí ve qué expedientes de clientes han llegado al final de su política de conservación. Nada ocurre por sí solo: usted elige y confirma.';
+
+  @override
+  String recordDisposalKindOrdinary(String day) {
+    return 'Expediente ordinario, creado el $day';
+  }
+
+  @override
+  String recordDisposalKindOther(String day) {
+    return 'Expediente creado el $day';
+  }
+
+  @override
+  String recordDisposalKindSensitive(String day) {
+    return 'Expediente sensible, creado el $day';
+  }
+
+  @override
+  String get recordDisposalLeftChanged =>
+      'Dejado como está: se cambió desde que lo miró';
+
+  @override
+  String get recordDisposalLeftGone =>
+      'No se hizo nada: el expediente ya no estaba';
+
+  @override
+  String get recordDisposalLeftHeld =>
+      'Dejado como está: una retención lo conserva';
+
+  @override
+  String get recordDisposalLeftNotDue => 'Dejado como está: no ha vencido';
+
+  @override
+  String get recordDisposalLeftOther =>
+      'Dejado como está, por un motivo que esta versión de la aplicación no conoce';
+
+  @override
+  String get recordDisposalLeftReview =>
+      'Dejado como está: ahora está por revisar';
+
+  @override
+  String get recordDisposalLink =>
+      'Expedientes que han llegado al final de su política';
+
+  @override
+  String get recordDisposalNoName => 'Cliente sin nombre';
+
+  @override
+  String get recordDisposalNoPeriod => 'Su política no indica ningún plazo.';
+
+  @override
+  String get recordDisposalNoPolicy => 'No está bajo ninguna política.';
+
+  @override
+  String get recordDisposalNotCovered =>
+      'Las copias fuera de DesKilo y las copias de seguridad no están incluidas.';
+
+  @override
+  String get recordDisposalNotDone =>
+      'No se eliminó nada. Mire de nuevo la lista e inténtelo otra vez.';
+
+  @override
+  String get recordDisposalNotDoneClosed =>
+      'Esta página está cerrada para usted. No se eliminó nada.';
+
+  @override
+  String get recordDisposalOpen =>
+      'La respuesta no llegó. Aún no se sabe si los expedientes se eliminaron. Pregunte de nuevo: nada se hace dos veces.';
+
+  @override
+  String get recordDisposalOpenClosed =>
+      'Esta página ahora está cerrada para usted. No se respondió si los expedientes se eliminaron.';
+
+  @override
+  String get recordDisposalOpenRow => 'Aún no se sabe';
+
+  @override
+  String recordDisposalOutcome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Qué pasó con los $count expedientes',
+      one: 'Qué pasó con el expediente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalPolicy(String name, int version) {
+    return 'Política: $name, versión $version';
+  }
+
+  @override
+  String get recordDisposalPolicyChanged =>
+      'Su política tiene una versión más nueva que la que indica el expediente.';
+
+  @override
+  String get recordDisposalPolicyNotInForce =>
+      'Su política aún no está en vigor ese día.';
+
+  @override
+  String get recordDisposalPolicyRetired => 'Su política está retirada.';
+
+  @override
+  String recordDisposalReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Por revisar: $count expedientes',
+      one: 'Por revisar: $count expediente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalReviewIntro =>
+      'Ninguna política elimina estos expedientes tal como están. Se quedan como están.';
+
+  @override
+  String get recordDisposalReviewNone => 'No hay expedientes por revisar.';
+
+  @override
+  String get recordDisposalReviewOther =>
+      'Alguien tiene que verlo. Esta versión de la aplicación no conoce el motivo.';
+
+  @override
+  String recordDisposalRun(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Eliminar $count expedientes',
+      one: 'Eliminar $count expediente',
+      zero: 'Elija primero expedientes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalRunning =>
+      'Se están eliminando los expedientes elegidos…';
+
+  @override
+  String get recordDisposalSeeDue => 'Ver lo que vence ahora';
+
+  @override
+  String recordDisposalShown(int shown, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: 'Se muestran $shown',
+      one: 'Se muestra $shown',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total',
+      one: '$total',
+    );
+    return '$_temp0 de $_temp1.';
+  }
+
+  @override
+  String get recordDisposalTitle => 'Eliminar expedientes de clientes';
+
+  @override
+  String get recordDisposalToday => 'Volver a hoy';
+
+  @override
+  String recordDisposalTotalUntold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expedientes no están en la respuesta.',
+      one: '$count expediente no está en la respuesta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalTotals(int done, int left, int failed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done expedientes',
+      one: '$done expediente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left expedientes',
+      one: '$left expediente',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: '$failed expedientes',
+      one: '$failed expediente',
+    );
+    return 'Hechos: $_temp0. Dejados como están: $_temp1. Fallidos: $_temp2.';
+  }
+
+  @override
+  String get recordDisposalUntold => 'La respuesta no menciona este expediente';
+
+  @override
+  String get recordDisposalWillAnonymise => 'Se hará anónimo';
+
+  @override
+  String get recordDisposalWillArchive => 'Se archivará';
+
+  @override
+  String get recordDisposalWillErase => 'Se borrará';
+
+  @override
+  String get recordDisposalWillOther =>
+      'Esta versión de la aplicación no sabe decir qué se haría. No se puede elegir aquí.';
+
+  @override
+  String get recordHoldInPlace =>
+      'Esta retención ya estaba vigente. No se ha añadido nada.';
+
+  @override
+  String get recordHoldNotReached =>
+      'La respuesta no llegó. Envíelo de nuevo: solo cuenta una vez.';
+
+  @override
+  String get recordHoldOnBusiness =>
+      'Todos los expedientes de clientes del negocio';
+
+  @override
+  String get recordHoldOnOther => 'Algo que esta aplicación aún no conoce';
+
+  @override
+  String get recordHoldPlace => 'Poner una retención';
+
+  @override
+  String get recordHoldPlaceBusiness => 'Retener todos los expedientes';
+
+  @override
+  String get recordHoldPlaceBusinessSays =>
+      'Mientras esta retención esté vigente, no se elimina nada de ningún cliente, aunque haya vencido.';
+
+  @override
+  String get recordHoldPlaceSays =>
+      'Este expediente no se elimina mientras la retención esté vigente.';
+
+  @override
+  String recordHoldPlacedBy(String name, String day) {
+    return 'Puesta por $name el $day';
+  }
+
+  @override
+  String recordHoldPlacedByNobody(String day) {
+    return 'Puesta el $day por alguien cuyo nombre ya no se conoce';
+  }
+
+  @override
+  String get recordHoldRecordGone =>
+      'Ya no hay nada que retener: el expediente se eliminó entretanto.';
+
+  @override
+  String get recordHoldRelease => 'Levantar la retención';
+
+  @override
+  String get recordHoldReleaseSays =>
+      'Levantarla no elimina nada. Un expediente vencido que ninguna retención conserva puede elegirse después para su eliminación.';
+
+  @override
+  String get recordHoldReleased => 'Esta retención ya se levantó.';
+
+  @override
+  String get recordHoldWhy => 'Por qué se conserva';
+
+  @override
+  String get recordHoldWhyGone =>
+      'Ninguna retención conserva ya este expediente.';
+
+  @override
+  String get recordHoldWhyTitle => 'Qué conserva este expediente';
+
+  @override
+  String get recordHoldsIntro =>
+      'Una retención impide eliminar un expediente de cliente hasta que alguien la levante. Quien administra los expedientes de clientes ve las retenciones.';
+
+  @override
+  String get recordHoldsMore => 'Mostrar más retenciones';
+
+  @override
+  String get recordHoldsNone => 'No hay ninguna retención vigente.';
+
+  @override
+  String get recordHoldsOldServer =>
+      'Las retenciones y la asignación de una política no se ofrecen aquí: primero hay que actualizar el servidor del negocio.';
+
+  @override
+  String get recordHoldsTitle => 'Retenciones vigentes';
+
+  @override
+  String get recordPolicyChanged =>
+      'Alguien cambió este expediente entretanto, así que no se asignó ninguna política. La página lo muestra ahora como está.';
+
+  @override
+  String get recordPolicyEndAnonymise => 'Al final se hace anónimo';
+
+  @override
+  String get recordPolicyEndArchive => 'Al final se archiva';
+
+  @override
+  String get recordPolicyEndErase => 'Al final se borra';
+
+  @override
+  String get recordPolicyErasing =>
+      'Este expediente se va con la membresía borrada de su cliente: no se le asigna ninguna política.';
+
+  @override
+  String recordPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Conserva un expediente $months meses',
+      one: 'Conserva un expediente $months mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordPolicyName => 'Asignar una política';
+
+  @override
+  String get recordPolicyNeeded => 'Elija una política.';
+
+  @override
+  String get recordPolicyNone =>
+      'Ninguna política vigente conserva expedientes de este tipo.';
+
+  @override
+  String get recordPolicyNoneOpen => 'Abrir las políticas de retención';
+
+  @override
+  String get recordPolicyNoneWho =>
+      'Quien puede cambiar los ajustes del negocio define las políticas de retención.';
+
+  @override
+  String get recordPolicyRefused =>
+      'Esta política ya no conserva expedientes de este tipo. Elija otra.';
+
+  @override
+  String get recordPolicySays =>
+      'Asignar una política no elimina nada. Desde entonces, la política dice cuándo vence el expediente.';
 
   @override
   String get recordedPaymentsColMatched => 'Conciliado el';
@@ -43947,6 +44432,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ese archivo no es un diseño de informe de DesKilo.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'Este documento se imprime siempre a partir de sus bandas. No se le puede aplicar una maqueta.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'Ese diseño es de un informe que este espacio no tiene.';
 
@@ -43962,6 +44451,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportDesignExport => 'Exportar este diseño';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'Este archivo es el diseño para el idioma «$language». ¿Importarlo en ese idioma?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'El diseño que hay allí se reemplaza. Deshacer lo recupera.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -43970,6 +44468,30 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reportDesignImported =>
       'Diseño importado. Guarde para conservarlo.';
+
+  @override
+  String get reportDesignNoticeEmptied =>
+      'Todas las bandas están vacías. El documento se imprime como si no tuviera un diseño propio.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'La proforma imprime el diseño de la factura. Su primer cambio le da un diseño propio.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'Este idioma imprime el diseño del idioma predeterminado. Su primer cambio crea un diseño para este idioma.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'La maqueta de este documento lo imprime. Estas bandas estándar solo se imprimen si la maqueta no se puede usar.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'La carta estándar imprime este documento. Su primer cambio la sustituye por su propio diseño.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'Este es el diseño estándar. Su primer cambio lo convierte en el suyo.';
 
   @override
   String get reportDesignerDesign => 'Diseño';
@@ -44601,6 +45123,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'La dirección del espacio, o la de la sede del documento';
 
   @override
+  String get reportFileLanguageConfirm => 'Importar en ese idioma';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'Este archivo es para el idioma «$language». El editor de informes no ofrece ese idioma.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => '¿Importar en otro idioma?';
+
+  @override
   String get reportGuideInsertField => 'Insertar un campo…';
 
   @override
@@ -44665,6 +45198,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportImageUpload => 'Subir imagen';
 
   @override
+  String reportImageUploadForbidden(String right) {
+    return 'La imagen no se ha guardado. Para ello hace falta el permiso «$right»; un propietario del espacio puede concederlo en Gestión de roles.';
+  }
+
+  @override
   String reportImagesBringFailed(String names) {
     return 'Estas imágenes no se cambiaron y siguen guardadas como estaban: $names';
   }
@@ -44707,7 +45245,66 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportLayoutBands => 'Bandas';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'La maqueta no se puede leer: en «$place» un atributo es desconocido, falta o tiene un valor incorrecto.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'La maqueta no se puede leer: «$place» solo puede aparecer una vez.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'La maqueta no se puede leer: «$place» no es un elemento de una maqueta.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'La maqueta no se puede leer: el marcador o la condición «$place» no es correcto.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'La maqueta no se puede leer: este texto está fuera de todo elemento y no se imprimiría: «$place».';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'La maqueta no se puede leer: su XML no es correcto cerca de «$place».';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'El archivo no contiene una maqueta. Empieza por «$place».';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'La maqueta no se puede imprimir: «$place» es más alto que una página.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'La maqueta no se puede leer: «$place» no es una longitud. Use mm, cm, px, pt o %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'La maqueta no se puede leer: la versión «$place» no se conoce aquí. Actualice DesKilo e impórtela de nuevo.';
+  }
+
+  @override
   String get reportLayoutExport => 'Exportar XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'Este archivo es la maqueta para el idioma «$language». ¿Importarla en ese idioma?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'La maqueta que hay allí se reemplaza. Deshacer la recupera.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';
@@ -44720,10 +45317,25 @@ class AppLocalizationsEs extends AppLocalizations {
       'Maqueta importada. Guarde para conservarla.';
 
   @override
-  String get reportLayoutPreview => 'Vista de página';
+  String get reportLayoutInherited =>
+      'Este idioma no tiene maqueta propia: se imprime la maqueta del idioma predeterminado.';
 
   @override
   String get reportLayoutRemove => 'Quitar la maqueta (bandas)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'Este documento se imprimirá entonces sin esta maqueta. Deshacer la recupera.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Quitar';
+
+  @override
+  String get reportLayoutRemoveTitle => '¿Quitar la maqueta?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'La maqueta de este documento se reemplaza. Deshacer la recupera.';
 
   @override
   String get reportLayoutSubtitle =>
@@ -54791,6 +55403,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get standaloneInvoiceLineGross => 'El precio incluye el impuesto';
 
   @override
+  String get standaloneInvoiceLineGrossMark => 'IVA incluido';
+
+  @override
   String get standaloneInvoiceLineNewUnit => 'Nueva unidad…';
 
   @override
@@ -56017,7 +56632,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockItemAttentionNoPrice => 'Sin precio';
 
   @override
-  String get stockItemEditDetails => 'Editar nombre, precio e IVA';
+  String get stockItemEditDetails => 'Editar el artículo';
 
   @override
   String get stockItemEditGroup => 'Cambiar de grupo';
@@ -56053,6 +56668,38 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockItemFilterNoHome => 'Sin ubicación habitual';
 
   @override
+  String stockItemFormBeforeVat(String net, String rate) {
+    return '$net sin IVA · IVA $rate';
+  }
+
+  @override
+  String stockItemFormMoved(String stored) {
+    return 'Otra persona cambió este artículo mientras tanto. Guardado ahora: $stored. Compruebe los campos y guarde de nuevo.';
+  }
+
+  @override
+  String stockItemFormPartly(String saved, String open, String reason) {
+    return 'Guardado: $saved. Sin guardar: $open. $reason';
+  }
+
+  @override
+  String get stockItemFormPriceVat => 'Precio con IVA';
+
+  @override
+  String get stockItemFormServiceSettings =>
+      'Categoría, promoción y página pública';
+
+  @override
+  String stockItemFormServicesBy(String permission) {
+    return 'El nombre, el precio, el tipo de IVA y la descripción los cambia quien tiene el permiso «$permission».';
+  }
+
+  @override
+  String stockItemFormStockBy(String permission) {
+    return 'La unidad, el código de barras, la ubicación y la unidad de venta los cambia quien tiene el permiso «$permission».';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Código de barras (opcional)';
 
   @override
@@ -56069,11 +56716,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockItemNewOption => 'Crear un artículo nuevo';
-
-  @override
-  String stockItemNewPrice(String currency) {
-    return 'Precio ($currency)';
-  }
 
   @override
   String get stockItemNewPriceInvalid => 'Introduzca un precio o déjelo vacío.';
@@ -56096,6 +56738,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockItemNothingOnHand => 'No hay nada en existencias.';
+
+  @override
+  String get stockItemPartHome => 'ubicación';
+
+  @override
+  String get stockItemPartItem => 'el artículo nuevo';
+
+  @override
+  String get stockItemPartSaleUnit => 'unidad de venta';
+
+  @override
+  String get stockItemPartService =>
+      'nombre, precio, tipo de IVA y descripción';
+
+  @override
+  String get stockItemPartSettings => 'unidad y código de barras';
 
   @override
   String get stockItemPlacesTitle => 'Dónde está';
@@ -56182,6 +56840,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockMappingArticle => 'Referencia del artículo';
 
   @override
+  String stockMappingAt(String item, String supplier) {
+    return '$item de $supplier';
+  }
+
+  @override
+  String get stockMappingChangedMeanwhile =>
+      'Otra persona ha cambiado este artículo mientras tanto. No se ha sobrescrito nada. La lista lo muestra como está ahora.';
+
+  @override
+  String stockMappingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días',
+      one: '$days día',
+      zero: 'el mismo día',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stockMappingDescription => 'Descripción de compra';
 
   @override
@@ -56194,6 +56873,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockMappingMultiple => 'Múltiplo de pedido';
 
   @override
+  String stockMappingNewFor(String item) {
+    return 'Nuevo artículo del proveedor para $item';
+  }
+
+  @override
+  String get stockMappingNoLongerUsed => 'Ya no se usan';
+
+  @override
   String get stockMappingNoVariant => 'Sin variante';
 
   @override
@@ -56201,10 +56888,32 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aún no hay ningún artículo del proveedor asociado.';
 
   @override
-  String get stockMappingPrice => 'Precio neto por unidad de compra';
+  String get stockMappingNoneInUse =>
+      'No se usa ningún artículo del proveedor.';
+
+  @override
+  String get stockMappingOtherCurrency => 'Otra moneda';
+
+  @override
+  String stockMappingPrice(String unit) {
+    return 'Precio sin IVA por $unit';
+  }
 
   @override
   String get stockMappingPriceCurrency => 'Moneda del precio';
+
+  @override
+  String stockMappingPriceOf(String price, String unit) {
+    return '$price por $unit';
+  }
+
+  @override
+  String get stockMappingStop => 'Dejar de usar este artículo';
+
+  @override
+  String stockMappingStopped(String article) {
+    return '$article ya no se usa. Su precio ya no se propone.';
+  }
 
   @override
   String get stockMappingSupplier => 'Proveedor del artículo';
@@ -56226,10 +56935,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este artículo tiene una unidad propia. Elija «Del grupo del artículo» para volver a seguir al grupo.';
 
   @override
-  String get stockMappingVariant => 'Variante';
+  String get stockMappingUseAgain => 'Volver a usar este artículo';
 
   @override
-  String get stockMappingsEdit => 'Artículos del proveedor';
+  String get stockMappingUseUnchanged => 'No se ha cambiado nada.';
+
+  @override
+  String stockMappingUsedAgain(String article) {
+    return '$article se vuelve a usar.';
+  }
+
+  @override
+  String get stockMappingVariant => 'Variante';
 
   @override
   String stockMappingsTitle(String item) {
@@ -56823,6 +57540,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get stockReasonPointTwice =>
       'Este artículo ya tiene un punto de reposición en esta sede.';
+
+  @override
+  String get stockReasonPreferredTwice =>
+      'Otro artículo del proveedor de este artículo ya es el preferido. Deje de usar ese primero.';
 
   @override
   String get stockReasonPriceInvalid => 'Un precio es cero o más.';

@@ -17,6 +17,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../application/report_picture_library.dart';
+import '../../domain/report_image_failure.dart';
 import '../../providers/guest_pass_providers.dart' show currentWorkspaceProvider;
 import '../../providers/money_providers.dart';
 import 'report_image_notice.dart';
@@ -53,7 +54,8 @@ class _ReportImageDialogState extends ConsumerState<_ReportImageDialog> {
 
   /// Uploads [dropped] — or, when null, the file the picker returns; the
   /// two meet the same read, the same name and the same upload (#3623).
-  /// The picture is brought to print size before it is stored (#3984).
+  /// The picture is brought to print size before it is stored (#3984). A person
+  /// the server refuses is told which right the upload takes.
   Future<void> _upload(
     BuildContext context,
     WidgetRef ref, {
@@ -84,6 +86,11 @@ class _ReportImageDialogState extends ConsumerState<_ReportImageDialog> {
         } on ReportPictureException catch (caught, caughtStack) {
           TraceLogger.instance.log(TraceLevel.info, 'money', 'report_image_picker: ReportPictureException handled', error: caught, stackTrace: caughtStack);
           if (context.mounted) AppSnack.error(context, l10n.reportImageInvalid);
+          return;
+        } on ReportImageFailure catch (caught, caughtStack) {
+          if (caught.kind != ReportImageFailureKind.forbidden) rethrow;
+          TraceLogger.instance.log(TraceLevel.info, 'money', 'report_image_picker: upload refused', error: caught, stackTrace: caughtStack);
+          if (context.mounted) AppSnack.error(context, l10n.reportImageUploadForbidden(l10n.permDesignDocuments));
           return;
         }
         if (!context.mounted) return;

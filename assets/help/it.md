@@ -3382,7 +3382,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 - Il vecchio testo di contatto di un fornitore può diventare il suo primo contatto con **Fare un contatto dal vecchio testo di contatto**.
 - I ruoli sono Ordini, Fatture e pagamenti, Consegna, Contabilità e Altro finché non si tiene un elenco proprio.
 - Una nuova fattura del fornitore propone la sua scadenza: la data della fattura (o oggi) più i giorni di scadenza. L’ordine e la sua e-mail nominano il contatto di acquisto preferito.
-- L'associazione di un articolo del fornitore a un articolo (**Magazzino → Articoli → Modifica gli articoli del fornitore**) porta anche ciò che serve a un acquisto, tutto facoltativo: una **Descrizione di acquisto**, il **Prezzo netto per unità di acquisto** con la **Valuta del prezzo**, la **Quantità minima d'ordine** (un multiplo del **Multiplo d'ordine**) e i **Tempi di consegna in giorni**. Quando sceglie quell'articolo in un ordine al fornitore, una riga vuota parte da questi valori: la descrizione, l'unità, la quantità portata al minimo e al multiplo, il prezzo e, dai tempi di consegna, il giorno atteso (il più lungo delle righe, altrimenti quello del fornitore). Ciò che ha digitato resta, e l'ordine conserva ciò con cui è partito: una modifica successiva dell'articolo non lo riscrive mai. Un prezzo in una valuta diversa da quella dell'ordine è mostrato sotto il campo e non viene applicato.
+- L'associazione di un articolo del fornitore a un articolo (**Magazzino → Articoli → Modifica gli articoli del fornitore**) porta anche ciò che serve a un acquisto, tutto facoltativo: una **Descrizione di acquisto**, il **Prezzo senza IVA** di un'unità di acquisto, la **Quantità minima d'ordine** (un multiplo del **Multiplo d'ordine**) e i **Tempi di consegna in giorni**. Quando sceglie quell'articolo in un ordine al fornitore, una riga vuota parte da questi valori: la descrizione, l'unità, la quantità portata al minimo e al multiplo, il prezzo e, dai tempi di consegna, il giorno atteso (il più lungo delle righe, altrimenti quello del fornitore). Ciò che ha digitato resta, e l'ordine conserva ciò con cui è partito: una modifica successiva dell'articolo non lo riscrive mai. Un prezzo in una valuta diversa da quella dell'ordine è mostrato sotto il campo e non viene applicato.
 
 ### Saldi dei fornitori
 
@@ -3579,7 +3579,7 @@ Aprire **Vendite e incassi** e poi **Preventivi**. Qui si fa un'offerta a un cli
 
 Scegliere **Nuovo preventivo**, il cliente, le date e aggiungere le righe. **Salva bozza** la conserva; **Invia** congela quella revisione, prende il riferimento successivo della serie dei preventivi e calcola gli importi in base alle impostazioni fiscali proprie. Una bozza non mostra importi: esistono solo dopo l'invio. Un preventivo inviato non cambia mai: **Modifica** crea un'altra revisione e **Annulla il preventivo** lo ritira. Un'offerta oltre la sua data risulta scaduta. Un preventivo non fattura, non registra e non incassa nulla; la fatturazione di uno accettato viene dopo.
 
-**Le righe formano una tabella.** Su un computer o un tablet ogni riga sta su una linea: **Descrizione**, **Quantità**, **Unità**, **Prezzo unitario**, **Aliquota IVA** e **Totale**; **Desiderato entro il** è una colonna solo finché le righe hanno giorni propri. Su un telefono ogni riga è una scheda. Una riga non ancora iniziata offre subito il suo articolo e il suo servizio. Il resto che una riga può avere (l'articolo, il servizio e la variante, dove va la merce, **Il prezzo include l’imposta**, per quante unità vale il prezzo, da dove viene il prezzo) si apre sotto con il pulsante **Altro su questa riga**; un segno sul pulsante dice che lì è indicato qualcosa, e una riga a cui manca uno di questi dati si apre da sola. Il tasto Tab percorre la riga nell'ordine di lettura, e il tasto Invio nel prezzo unitario dell'ultima riga, o nel suo numero, inizia la successiva. Un ordine e una fattura senza mese si scrivono allo stesso modo.
+**Le righe formano una tabella.** Su un computer o un tablet ogni riga sta su una linea: **Descrizione**, **Quantità**, **Unità**, **Prezzo unitario**, **Aliquota IVA** e **Totale**; **Desiderato entro il** è una colonna solo finché le righe hanno giorni propri. Su un telefono ogni riga è una scheda. Una riga non ancora iniziata offre subito il suo articolo e il suo servizio. Il resto che una riga può avere (l'articolo, il servizio e la variante, dove va la merce, **Il prezzo include l’imposta**, per quante unità vale il prezzo, da dove viene il prezzo) si apre sotto con il pulsante **Altro su questa riga**; un segno sul pulsante dice che lì è indicato qualcosa, e una riga a cui manca uno di questi dati si apre da sola. Sotto un prezzo unitario che include l’imposta si legge **IVA inclusa**. Il tasto Tab percorre la riga nell'ordine di lettura, e il tasto Invio nel prezzo unitario dell'ultima riga, o nel suo numero, inizia la successiva. Un ordine e una fattura senza mese si scrivono allo stesso modo.
 
 **Una bozza può attendere incompleta.** **Salva bozza** conserva anche un preventivo alle cui righe manca ancora un testo, un articolo, una variante, una quantità, un prezzo o un'unità. Nulla viene inserito al Suo posto: un prezzo tralasciato resta vuoto, non è 0, e un articolo le cui varianti hanno prezzi propri non ha prezzo finché non si sceglie la variante. Al posto del totale il preventivo indica allora **Totale appena ogni riga ha un prezzo**. La pagina nomina la prima riga a cui manca qualcosa e dice che cosa fare; **Vai al campo** porta fin lì. **Invia** non invia nulla finché manca una parte, né nell'editor né nella pagina del preventivo, dove **Vai al campo** apre l'editor su quel campo.
 
@@ -3786,11 +3786,19 @@ Lei vuole tutto ciò che riguarda un articolo in un solo posto, e modificare ogn
 
 Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: si apre come una pagina a sé. Su un tablet tenuto in orizzontale o su un computer, faccia doppio clic sulla sua riga, prema Invio su di essa o scelga **Apri**: si apre accanto alla lista, che conserva la sua ricerca, i suoi filtri e la sua selezione. Ogni parte della pagina ha la sua azione, che porta il nome di ciò che modifica:
 
-- **Panoramica**: il prezzo, l’IVA, l’unità, il codice a barre e l’ultimo costo noto. **Modifica nome, prezzo e IVA** apre l’editor del servizio.
+- **Panoramica**: il prezzo, l’IVA, l’unità, il codice a barre e l’ultimo costo noto. **Modifica nome, prezzo e IVA** apre il modulo **Modifica l’articolo**.
 - **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. **Modifica unità, codici e tracciamento** apre le impostazioni di magazzino dell’articolo.
 - **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** lo sposta e mostra da dove viene ogni impostazione; **Modifica i tag** associa o ritira i suoi tag.
 - **Varianti**: le varianti in vendita, con i loro prezzi. **Modifica le varianti** ne aggiunge o le cambia.
-- **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere.
+- **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere. Il prezzo è nella valuta degli ordini a quel fornitore, altrimenti in quella della Sua attività; **Altra valuta** la cambia. L'elenco dice che cosa chiede ciascun fornitore, per esempio **Atelier Plume · AP-204 · 215,00 € per pezzo · 5 giorni**. **Non usare più questo articolo** vale subito, e **Annulla** torna indietro: un articolo così sta sotto **Non più usati**, non propone né prezzo né ordine, e **Usare di nuovo questo articolo** lo riporta in uso.
+
+**Nuovo articolo** e **Modifica l’articolo** sono un unico modulo. Chiede il nome, il **Prezzo IVA inclusa** con l’**Aliquota IVA** accanto, l’unità in cui l’articolo è **contato**, il codice a barre e la posizione abituale. Sotto il prezzo c’è quanto resta prima dell’IVA, calcolato mentre scrive; un’azienda che non applica l’IVA vede un prezzo e nessuna aliquota. Un nuovo articolo parte dall’aliquota dell’ultimo articolo creato e, se c’è una sola posizione, da quella.
+
+- **Altro** mostra la **Descrizione** e l’**Unità di vendita**, che segue l’unità finché Lei non ne sceglie un’altra. Per un articolo esistente, **Categoria, promozione e pagina pubblica** apre il resto sopra il modulo: ciò che ha scritto rimane e viene salvato con il modulo.
+- **Se è stata salvata solo una parte**, il modulo resta aperto e indica che cosa è salvato, che cosa no e perché. Salvi di nuovo: viene inviato solo il resto.
+- **Se nel frattempo qualcun altro ha modificato l’articolo**, il modulo indica che cosa è salvato ora. Un campo che Lei non ha toccato prende il nuovo valore. Controlli i campi e salvi di nuovo.
+- **Se le aliquote IVA o le posizioni non si possono leggere**, il modulo lo dice e propone **Riprova**.
+- **Chi può modificare che cosa.** Nome, prezzo, aliquota e descrizione richiedono il diritto di gestire i servizi, il resto quello di gestire le scorte. Ciò che Lei non può modificare è in grigio, con il diritto necessario.
 
 **Da sapere**
 
@@ -5318,6 +5326,56 @@ La scheda di un cliente conserva note su di lui per una finalità, e i consensi 
 - **Chi ha letto la scheda di questo cliente** apre un elenco: chi ha aperto qualcosa, quando, per quale motivo, che cosa è stato aperto e quante versioni di note, il più recente per primo; tocchi una riga per vedere che cosa ha letto quella persona. Lo vedono solo le persone con il diritto **Vedere chi ha letto le schede clienti**: il proprietario e chi lo riceve da lui nella pagina dei ruoli. L’elenco non dice mai che cosa contiene una scheda e non ne apre nessuna.
 - L’amministratore delle schede può toccare **Esporta la scheda per il cliente**, per esempio quando il cliente la chiede. Indichi il motivo: è conservato, e il cliente può leggerlo nell’esportazione dei propri dati. Il file (JSON) contiene le schede, ogni versione delle note, i consensi e le assegnazioni. Lascia fuori, e lo dice, se l’azienda deve conservare una scheda più a lungo e chi l’ha letta. Ogni esportazione sta nell’elenco di chi ha letto.
 - Un file esportato, stampato o consegnato si trova fuori da DesKilo: ciò che qui viene poi cambiato o rimosso non cambia quelle copie.
+
+### Eliminare schede clienti
+
+**Destinatari:** Amministratore · Proprietario
+
+La pagina è per chi amministra le schede dei clienti, finché sono attive. La riga «Schede arrivate al termine della loro politica» si trova nella pagina dei membri e nella pagina della privacy.
+
+Una scheda arrivata al termine della sua politica di conservazione è **scaduta**. La pagina elenca ciò che è scaduto oggi, secondo il giorno dell’attività: di chi è la scheda, il suo tipo, quando è stata creata, con quale politica e versione è conservata, che cosa ne sarà fatto e da quando è scaduta. Non mostra mai che cosa dice una scheda. Quando un’iscrizione è stata cancellata, sono scadute anche le schede su quella persona.
+
+**Che cosa fa ogni azione**
+
+- **Resa anonima:** il contenuto e il legame con il cliente vengono tolti. Di una scheda resa anonima restano il suo tipo, la politica con cui era conservata e il giorno in cui è stata creata.
+- **Cancellata:** la scheda viene tolta con tutto ciò che contiene.
+- **Archiviata:** la scheda resta e si può leggere, e non cambia più.
+
+Rendere anonimo e cancellare non si possono annullare.
+
+**Passaggi**
+
+1. Aprire la pagina. Nulla è scelto in anticipo.
+2. Spuntare le schede, o scegliere tutte quelle mostrate che possono andare.
+3. Toccare il pulsante. La domanda dice per ogni azione quante schede sono. Confermare.
+4. Leggere che cosa è stato di ogni scheda: fatto, lasciata com’è con il motivo, o non riuscito. Ogni scheda viene esaminata di nuovo in quel momento: quella cambiata nel frattempo, bloccata o non più scaduta resta com’è.
+
+Se la risposta non arriva, la pagina dice che non conosce l’esito. Chiedere di nuovo: è la stessa eliminazione e nulla avviene due volte.
+
+**Conservare una scheda: il blocco**
+
+Un blocco impedisce di eliminare schede finché qualcuno non lo toglie. Vale per una scheda o per tutte le schede clienti dell’attività. La pagina elenca i blocchi in vigore sotto le schede, prima quello di tutta l’attività: chi l’ha messo, quando e perché, e di una scheda il cliente, il tipo, il giorno e lo stato. Chi amministra le schede clienti vede i blocchi, li mette e li toglie; non sono mostrati a nessun altro.
+
+- **Mettere:** tocca **Metti un blocco** accanto a una scheda, o **Blocca tutte le schede** sotto l’elenco, e scrivi il motivo. Un blocco su tutte le schede ferma l’eliminazione per tutti i clienti finché dura, qualunque cosa sia scaduta.
+- **Vedere perché:** tocca **Perché è conservata** accanto a una scheda bloccata.
+- **Togliere:** tocca **Togli il blocco** e scrivi il motivo. Toglierlo non elimina nulla; una scheda scaduta che nessun altro blocco tiene si può scegliere dopo. Se qualcuno l’ha tolto prima, la pagina lo dice.
+
+**Assegnare una politica a una scheda da rivedere**
+
+1. Accanto alla scheda tocca **Assegna una politica**. Sono mostrate le politiche in vigore per schede del suo tipo, ognuna con i suoi mesi e ciò che accade alla fine.
+2. Scegline una e conferma. Assegnarla non elimina nulla; da allora la politica dice quando la scheda scade.
+
+Se qualcuno ha modificato la scheda nel frattempo, la pagina lo dice e la mostra di nuovo. Se nessuna politica è adatta, la definisce chi può cambiare le impostazioni dell’attività in **Politiche di conservazione**.
+
+**Da sapere**
+
+- Nulla si elimina da solo. Un’eliminazione comincia sempre con una persona su questa pagina.
+- Un giorno successivo mostra ciò che sarà scaduto entro allora. Quella vista guarda solo avanti; da lì non si può eliminare nulla.
+- Una scheda tenuta da un **blocco** è mostrata e lo dice. Non si può scegliere e resta finché dura il blocco.
+- **Da rivedere** elenca le schede che nessuna politica elimina, ognuna con il suo motivo: non nomina una politica, la sua politica è ritirata, non ancora in vigore, è cambiata nel frattempo o non fissa alcun termine.
+- Che cosa resta dopo un’eliminazione: i consensi, l’elenco di chi ha aperto una scheda e la nota che l’eliminazione è avvenuta.
+- Che cosa non è compreso: le copie fuori da DesKilo, come i file esportati e le stampe, e i backup finché non scadono.
+- L’attività fissa i suoi termini e ne risponde. DesKilo non ne propone.
 
 ### Elenco presenze
 
@@ -11156,6 +11214,8 @@ Vuole una lettera che somigli alla Sua senza imparare un linguaggio di marcatura
 
 Un documento è una pagina composta da **bande**. L'*intestazione* porta la Sua carta intestata e il destinatario. Il *corpo* porta le righe. La striscia di *continuazione* parte dalla seconda pagina, e il *piè di pagina* si ripete su ogni pagina con i Suoi termini di pagamento e le menzioni legali. Le modifica in **Progetto** e le verifica in **Anteprima**; **Markup** mostra le stesse bande come testo per il giorno in cui servirà.
 
+Il designer si apre su ciò che oggi viene stampato. Un documento che nessuno ha progettato mostra il modello standard, e una riga in alto lo dice. La Sua prima modifica si aggiunge a quel modello e lo rende Suo; fino ad allora non viene salvato nulla. Una lingua senza un modello proprio mostra allo stesso modo quello della lingua predefinita, una proforma quello della fattura. Dove la lettera standard stampa un documento, la Sua prima modifica sostituisce la lettera. **Ripristina il modello predefinito** toglie di nuovo il Suo modello: il documento torna allo standard, una lingua torna alla lingua predefinita. La domanda compare solo se c'è un modello Suo da perdere, e Annulla lo riporta.
+
 | Elemento | Che cosa Le dà | Lo scelga quando |
 |---|---|---|
 | Modelli predefiniti (**Professionale**, **Classico**, **Semplice**, **Dettagliato**, **Lettera formale**) | Un progetto finito da cui partire. I modelli differiscono per fatture, proforma, estratti conto, accordi e solleciti; i documenti strutturali hanno un solo layout fornito | Sempre: parta da **Professionale** e cambi poco |
@@ -11166,6 +11226,8 @@ Un documento è una pagina composta da **bande**. L'*intestazione* porta la Sua 
 | Scambio di modelli | Un progetto scritto in un file e riletto | Una persona o uno strumento esterno all'app lo modifica |
 
 Due fatti Le evitano sorprese. Lo standard della lettera stampa il destinatario nella finestra a destra per uno spazio francese e a sinistra per uno tedesco, salvo Sua diversa impostazione. E un progetto che non riesce a essere generato non blocca mai un documento: subentra il layout incorporato. Se era il Suo layout, l'app glielo dice; il registro della schermata [Sviluppatore](app:/developer) indica il motivo e il punto del layout.
+
+**Chi può progettare.** Il proprietario e chiunque abbia il permesso **Progettare i documenti** nella pagina [Ruoli](app:/roles). Il permesso comprende le immagini: chi lo ha aggiunge immagini alla libreria e le sostituisce. Se Lei ha soltanto **Gestire la libreria dei documenti**, si occupa dei link di quella libreria: è un altro permesso e non apre l'editor dei report.
 
 > **Attenzione** Le parole di un progetto non sono una consulenza legale. L'aspetto e la traduzione da soli non stabiliscono la conformità legale né soddisfano un obbligo di fatturazione elettronica. Ciò che una fattura deve dire si decide in [La Sua identità legale](help:user.money.legal.identity) e lo conferma il Suo commercialista.
 
@@ -11319,6 +11381,8 @@ Una persona tecnica La sta aiutando e un progetto va modificato o verificato fuo
 **Da sapere**
 
 - Lo scambio di modelli è una funzione (**Esporta e importa i modelli di report**), tra le funzioni dei report in [Funzionalità](app:/features). La attivi per prima.
+- Un layout posizionato ha un proprio file: **Esporta XML** e **Importa XML**. Senza un layout proprio, un documento fornisce la sua lettera standard come punto di partenza. Il file torna esattamente come è stato scritto, con i suoi cicli e le sue condizioni. Un layout non leggibile viene rifiutato e l'app indica il punto dell'errore.
+- Un file di modello e un file di layout indicano la propria lingua. Se non è la lingua sullo schermo, l'app chiede una sola volta, apre quella lingua e importa lì il file. Una lingua che l'editor non offre viene rifiutata. Il file di modello contiene anche la fascia in alto nella pagina 2.
 - Lo strumento richiede il codice sorgente dell'app; è per la persona che gestisce la Sua installazione, non per l'uso quotidiano.
 
 **Vedi anche:** [L'editor dei report](help:user.money.reports.editor) · [Il modello PDF della fattura](help:user.money.reports.invoice-template)

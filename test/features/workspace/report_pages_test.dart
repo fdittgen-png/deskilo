@@ -132,6 +132,53 @@ void main() {
     });
   }
 
+  const design = WorkspacePermission.designDocuments;
+  const links = WorkspacePermission.manageDocuments;
+  for (final (who, rights, offered) in const [
+    ('who designs documents', {design}, true),
+    ('who keeps the links of the document library', {links}, false),
+    ('who does both', {design, links}, true),
+    ('who does neither', <WorkspacePermission>{}, false),
+  ]) {
+    test('$who: the page Reporting and its section of the designs agree', () {
+      final sections = reportingSections(features: everyFeature, permissions: rights);
+      expect(sections, offered ? ['templates'] : isEmpty);
+      expect(workspaceReportsAvailable(everyFeature, rights), offered);
+    });
+
+    for (final (place, size) in const [
+      ('desk', Size(1440, 900)),
+      ('phone', Size(390, 844)),
+    ]) {
+      testWidgets('$who: the way to the designer at the $place', (tester) async {
+        // With a report to read, so that the page itself opens for everybody.
+        await _pump(
+          tester,
+          size: size,
+          features: everyFeature,
+          permissions: {...rights, WorkspacePermission.viewFinances},
+        );
+        final tab = find.byKey(const ValueKey('workspace-section-templates'));
+        if (place == 'phone') {
+          expect(tab, offered ? findsOneWidget : findsNothing);
+          if (offered) {
+            await tester.ensureVisible(tab);
+            await tester.pumpAndSettle();
+            await tester.tap(tab);
+            await tester.pumpAndSettle();
+          }
+        } else if (find.byKey(const ValueKey('reports-tools')).evaluate().isNotEmpty) {
+          await tester.tap(find.byKey(const ValueKey('reports-tools')));
+          await tester.pumpAndSettle();
+        }
+        expect(
+          find.byKey(const ValueKey('reports-templates')),
+          offered ? findsOneWidget : findsNothing,
+        );
+      });
+    }
+  }
+
   test('a report whose feature is off is in no list', () {
     final ids = {
       for (final p in reportPagesFor(

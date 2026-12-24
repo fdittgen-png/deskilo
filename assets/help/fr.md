@@ -3382,7 +3382,7 @@ Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son c
 - L’ancien texte de contact d’un fournisseur peut devenir son premier contact avec **Faire un contact de l’ancien texte de contact**.
 - Les rôles sont Commandes, Factures et paiements, Livraison, Comptabilité et Autre jusqu’à ce que vous teniez votre propre liste.
 - Une nouvelle facture du fournisseur propose son échéance : la date de la facture (ou aujourd’hui) plus les jours d’échéance. Le bon de commande et son e-mail nomment le contact d’achat préféré.
-- L'association d'un article du fournisseur à un article en stock (**Stock → Articles → Modifier les articles fournisseur**) porte aussi ce qu'un achat demande, le tout facultatif : une **Description d'achat**, le **Prix net par unité d'achat** avec la **Devise du prix**, la **Quantité minimale de commande** (un multiple du **Multiple de commande**) et le **Délai en jours**. Quand vous choisissez cet article sur une commande au fournisseur, une ligne vide part de ces valeurs : la description, l'unité, la quantité portée au minimum et au multiple, le prix et, d'après le délai, la date attendue (la plus longue des lignes, sinon celle du fournisseur). Ce que vous avez saisi reste, et la commande garde ce avec quoi elle a démarré : une modification ultérieure de l'article ne la réécrit jamais. Un prix dans une autre devise que celle de la commande est montré sous le champ et n'est pas appliqué.
+- L'association d'un article du fournisseur à un article en stock (**Stock → Articles → Modifier les articles fournisseur**) porte aussi ce qu'un achat demande, le tout facultatif : une **Description d'achat**, le **Prix hors TVA** d'une unité d'achat, la **Quantité minimale de commande** (un multiple du **Multiple de commande**) et le **Délai en jours**. Quand vous choisissez cet article sur une commande au fournisseur, une ligne vide part de ces valeurs : la description, l'unité, la quantité portée au minimum et au multiple, le prix et, d'après le délai, la date attendue (la plus longue des lignes, sinon celle du fournisseur). Ce que vous avez saisi reste, et la commande garde ce avec quoi elle a démarré : une modification ultérieure de l'article ne la réécrit jamais. Un prix dans une autre devise que celle de la commande est montré sous le champ et n'est pas appliqué.
 
 ### Soldes des fournisseurs
 
@@ -3579,7 +3579,7 @@ Ouvrez **Ventes et encaissements** puis **Devis**. C'est ici que vous faites une
 
 Choisissez **Nouveau devis**, le client, les dates et ajoutez les lignes. **Enregistrer le brouillon** le garde ; **Envoyer** fige cette révision, prend la référence suivante de la série des devis et calcule les montants d'après vos propres réglages fiscaux. Un brouillon n'affiche aucun montant : ils n'existent qu'une fois le devis envoyé. Un devis envoyé ne change jamais : **Modifier** crée une autre révision et **Annuler le devis** le retire. Une offre dont la date est passée est lue comme expirée. Un devis ne facture, ne comptabilise et n'encaisse rien ; la facturation d'un devis accepté vient ensuite.
 
-**Les lignes forment un tableau.** Sur un ordinateur ou une tablette, chaque ligne est une rangée : **Description**, **Quantité**, **Unité**, **Prix unitaire**, **Taux de TVA** et **Total** ; **Souhaitée pour le** n'est une colonne que si les lignes ont leurs propres jours. Sur un téléphone, chaque ligne est une carte. Une ligne que vous n'avez pas commencée propose tout de suite son article et son service. Ce qu'une ligne peut avoir d'autre (son article, son service et sa variante, où va la marchandise, **Le prix est TTC**, pour combien d'unités vaut le prix, d'où vient le prix) s'ouvre dessous avec le bouton **Plus sur cette ligne** ; une marque sur le bouton dit que quelque chose y est renseigné, et une ligne à laquelle il en manque un élément s'ouvre d'elle-même. La touche Tab parcourt la rangée dans l'ordre de lecture, et la touche Entrée dans le prix unitaire de la dernière ligne, ou dans son numéro, commence la suivante. Une commande et une facture sans mois s'écrivent de la même façon.
+**Les lignes forment un tableau.** Sur un ordinateur ou une tablette, chaque ligne est une rangée : **Description**, **Quantité**, **Unité**, **Prix unitaire**, **Taux de TVA** et **Total** ; **Souhaitée pour le** n'est une colonne que si les lignes ont leurs propres jours. Sur un téléphone, chaque ligne est une carte. Une ligne que vous n'avez pas commencée propose tout de suite son article et son service. Ce qu'une ligne peut avoir d'autre (son article, son service et sa variante, où va la marchandise, **Le prix est TTC**, pour combien d'unités vaut le prix, d'où vient le prix) s'ouvre dessous avec le bouton **Plus sur cette ligne** ; une marque sur le bouton dit que quelque chose y est renseigné, et une ligne à laquelle il en manque un élément s'ouvre d'elle-même. Sous un prix unitaire TTC, il est écrit **TVA comprise**. La touche Tab parcourt la rangée dans l'ordre de lecture, et la touche Entrée dans le prix unitaire de la dernière ligne, ou dans son numéro, commence la suivante. Une commande et une facture sans mois s'écrivent de la même façon.
 
 **Un brouillon peut attendre inachevé.** **Enregistrer le brouillon** garde aussi un devis dont les lignes n'ont pas encore de texte, d'article, de variante, de quantité, de prix ou d'unité. Rien n'est rempli à votre place : un prix que vous laissez de côté reste vide, il n'est pas de 0, et un article dont les variantes ont leurs propres prix n'a pas de prix tant que vous n'avez pas choisi la variante. À la place du total, le devis indique alors **Total dès que chaque ligne a un prix**. La page nomme la première ligne à laquelle il manque quelque chose et dit quoi y faire ; **Aller au champ** vous y conduit. **Envoyer** n'envoie rien tant qu'il manque une partie, ni dans l'éditeur ni sur la page du devis, où **Aller au champ** ouvre l'éditeur sur ce champ.
 
@@ -3786,11 +3786,19 @@ Vous voulez tout ce qui concerne un article au même endroit, et modifier chaque
 
 Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** : il s’ouvre comme une page à part. Sur une tablette tenue à l’horizontale ou un ordinateur, double-cliquez sa ligne, appuyez sur Entrée ou choisissez **Ouvrir** : il s’ouvre à côté de la liste, qui garde sa recherche, ses filtres et sa sélection. Chaque partie de la page a sa propre action, nommée d’après ce qu’elle modifie :
 
-- **Aperçu** : le prix, la TVA, l’unité, le code-barres et le dernier coût connu. **Modifier le nom, le prix et la TVA** ouvre l’éditeur du service.
+- **Aperçu** : le prix, la TVA, l’unité, le code-barres et le dernier coût connu. **Modifier le nom, le prix et la TVA** ouvre le formulaire **Modifier l’article**.
 - **Stock** : ce qui est en stock et l’emplacement de rangement, de l’article ou de chaque variante, et **Où il se trouve** : les premiers emplacements qui le contiennent (**Voir tous les emplacements** les montre tous). **Changer l’emplacement de rangement** dit où l’article est rangé : son allée, son étagère ou son bac. C’est un conseil pour le rangement, l’inventaire et le prélèvement : le stock peut être ailleurs, et le changer ne déplace rien. **Modifier les unités, les codes et le suivi** ouvre les réglages du stock de l’article.
 - **Groupe et puces**, là où l’entreprise les utilise : le groupe de l’article. **Changer de groupe** le déplace et montre d’où vient chaque réglage ; **Modifier les puces** lie ou retire ses puces.
 - **Variantes** : les variantes en vente, avec leurs propres prix. **Modifier les variantes** en ajoute ou les change.
-- **Articles fournisseur** : les articles de fournisseurs qui désignent cet article. **Modifier les articles fournisseur** en associe un autre. Un article qui ne nomme pas d'unité propre suit l'unité dans laquelle le groupe de son article l'achète ; le premier choix de la liste, **Du groupe de l'article**, ramène au groupe. **Que commander** et la commande brouillon qui en est tirée achètent dans cette unité, en unités entières.
+- **Articles fournisseur** : les articles de fournisseurs qui désignent cet article. **Modifier les articles fournisseur** en associe un autre. Un article qui ne nomme pas d'unité propre suit l'unité dans laquelle le groupe de son article l'achète ; le premier choix de la liste, **Du groupe de l'article**, ramène au groupe. **Que commander** et la commande brouillon qui en est tirée achètent dans cette unité, en unités entières. Le prix est dans la devise des commandes à ce fournisseur, sinon dans celle de votre entreprise ; **Autre devise** la change. La liste dit ce que demande chaque fournisseur, par exemple **Atelier Plume · AP-204 · 215,00 € par pièce · 5 jours**. **Ne plus utiliser cet article** prend effet aussitôt, et **Annuler** revient en arrière : un article arrêté figure sous **Plus utilisés**, ne propose ni prix ni commande, et **Utiliser de nouveau cet article** le remet en usage.
+
+**Nouvel article** et **Modifier l’article** sont un seul formulaire. Il demande le nom, le **Prix TTC** avec le **Taux de TVA** à côté, l’unité dans laquelle l’article est **compté**, son code-barres et son emplacement d’origine. Sous le prix figure ce qui reste hors TVA, calculé pendant la saisie ; une entreprise qui ne facture pas de TVA voit un prix et aucun taux. Un nouvel article commence avec le taux du dernier article créé et, s’il n’y a qu’un emplacement, avec celui-ci.
+
+- **Plus** affiche la **Description** et l’**Unité de vente**, qui suit l’unité tant que vous n’en choisissez pas une autre. Pour un article existant, **Catégorie, promotion et page publique** ouvre le reste par-dessus le formulaire : ce que vous avez saisi reste en place et est enregistré avec le formulaire.
+- **Si une partie seulement a été enregistrée**, le formulaire reste ouvert et indique ce qui est enregistré, ce qui ne l’est pas et pourquoi. Enregistrez à nouveau : seul le reste est envoyé.
+- **Si quelqu’un d’autre a modifié l’article entre-temps**, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.
+- **Si les taux de TVA ou les emplacements ne peuvent pas être lus**, le formulaire le dit et propose **Réessayer**.
+- **Qui peut modifier quoi.** Le nom, le prix, le taux et la description demandent le droit de gérer les services, le reste celui de gérer le stock. Ce que vous ne pouvez pas modifier est grisé, avec le droit nécessaire.
 
 **Bon à savoir**
 
@@ -5318,6 +5326,56 @@ Le dossier client d’un client garde des notes sur lui pour une finalité, et l
 - **Qui a lu le dossier de ce client** ouvre une liste : qui a ouvert quelque chose, quand, pour quel motif, ce qui a été ouvert et combien de versions de notes, le plus récent d’abord ; touchez une ligne pour voir ce que cette personne a lu. Seules les personnes ayant le droit **Voir qui a lu les dossiers clients** la voient : le propriétaire, et ceux à qui il le donne sur la page des rôles. La liste ne dit jamais ce que contient un dossier et n’en ouvre aucun.
 - L’administrateur des dossiers peut **Exporter le dossier pour le client**, par exemple quand le client le demande. Indiquez le motif : il est conservé, et le client peut le lire dans l’export de ses propres données. Le fichier (JSON) contient les dossiers, chaque version des notes, les consentements et les attributions. Il laisse de côté, en le disant, si l’entreprise doit garder un dossier plus longtemps et qui l’a lu. Chaque export figure dans la liste de qui a lu.
 - Un fichier exporté, imprimé ou transmis se trouve hors de DesKilo : ce qui est modifié ou supprimé ici plus tard ne change pas ces copies.
+
+### Éliminer des dossiers clients
+
+**Public:** Administrateur·rice · Propriétaire
+
+La page s’adresse à la personne qui administre les dossiers clients, tant que ces dossiers sont activés. La ligne « Dossiers clients arrivés au terme de leur politique » se trouve sur la page des membres et sur la page de confidentialité.
+
+Un dossier arrivé au terme de sa politique de conservation est **échu**. La page liste ce qui l’est aujourd’hui, selon le jour de l’établissement : de qui parle le dossier, son type, sa date de création, la politique et la version sous lesquelles il est conservé, ce qui en sera fait et depuis quand il est échu. Elle ne montre jamais le contenu d’un dossier. Quand une adhésion a été effacée, les dossiers sur cette personne sont échus eux aussi.
+
+**Ce que fait chaque action**
+
+- **Rendu anonyme :** le contenu et le lien avec le client sont retirés. D’un dossier rendu anonyme, il reste son type, la politique sous laquelle il était conservé et le jour où il a été créé.
+- **Effacé :** le dossier est retiré avec tout ce qu’il contient.
+- **Archivé :** le dossier reste lisible et ne change plus.
+
+Rendre anonyme et effacer sont irréversibles.
+
+**Étapes**
+
+1. Ouvrir la page. Rien n’est choisi d’avance.
+2. Cocher les dossiers, ou choisir tous ceux qui sont affichés et peuvent partir.
+3. Appuyer sur le bouton. La question indique pour chaque action le nombre de dossiers. Confirmer.
+4. Lire ce qu’est devenu chaque dossier : fait, laissé tel quel avec la raison, ou échoué. Chaque dossier est examiné de nouveau à ce moment : celui qui a changé depuis, qui fait l’objet d’une conservation imposée ou qui n’est plus échu reste tel quel.
+
+Si la réponse n’arrive pas, la page dit qu’elle ne connaît pas le résultat. Demander de nouveau : c’est la même élimination et rien n’est fait deux fois.
+
+**Garder un dossier : la conservation imposée**
+
+Une conservation imposée empêche d’éliminer des dossiers jusqu’à ce que quelqu’un la lève. Elle porte sur un dossier, ou sur tous les dossiers clients de l’établissement. La page liste celles en vigueur sous les dossiers, d’abord celle de tout l’établissement : qui l’a imposée, quand et pourquoi, et pour un dossier son client, son type, son jour et son état. La personne qui administre les dossiers clients les voit, les impose et les lève ; elles ne sont montrées à personne d’autre.
+
+- **Imposer :** touchez **Imposer la conservation** près d’un dossier, ou **Imposer la conservation de tous les dossiers** sous la liste, et écrivez la raison. Celle de tous les dossiers arrête l’élimination pour tous les clients tant qu’elle dure, quoi qu’il soit échu.
+- **Voir pourquoi :** touchez **Pourquoi il est gardé** près d’un dossier concerné.
+- **Lever :** touchez **Lever la conservation** et écrivez la raison. Lever n’élimine rien ; un dossier échu que rien d’autre ne garde peut ensuite être choisi. Si quelqu’un l’a levée avant vous, la page le dit.
+
+**Choisir une politique pour un dossier à revoir**
+
+1. Près du dossier, touchez **Choisir une politique**. Les politiques en vigueur pour ce type de dossier sont affichées, chacune avec ses mois et ce qui se passe à la fin.
+2. Choisissez-en une et confirmez. Ce choix n’élimine rien ; dès lors, la politique dit quand le dossier est échu.
+
+Si quelqu’un a modifié le dossier entre-temps, la page le dit et le montre à nouveau. Si aucune politique ne convient, une personne qui peut modifier les paramètres de l’établissement en définit une sous **Politiques de conservation**.
+
+**Bon à savoir**
+
+- Rien n’est éliminé tout seul. Une élimination commence toujours par une personne sur cette page.
+- Un jour ultérieur montre ce qui sera échu d’ici là. Cette vue regarde seulement en avant ; rien ne peut y être éliminé.
+- Un dossier sous **conservation imposée** est affiché et le dit. Il ne peut pas être choisi et reste aussi longtemps qu’elle dure.
+- **À revoir** liste les dossiers qu’aucune politique n’élimine, chacun avec sa raison : il ne nomme aucune politique, sa politique est retirée, pas encore en vigueur, a changé depuis, ou ne fixe aucune durée.
+- Ce qui reste après une élimination : les consentements, la liste des personnes qui ont ouvert un dossier et la mention que l’élimination a eu lieu.
+- Ce qui n’est pas couvert : les copies hors de DesKilo, comme les fichiers exportés et les impressions, et les sauvegardes jusqu’à leur expiration.
+- L’établissement fixe ses durées et en répond. DesKilo n’en propose aucune.
 
 ### Liste d'appel
 
@@ -11156,6 +11214,8 @@ Vous voulez un courrier qui vous ressemble sans apprendre un langage de balisage
 
 Un document est une page faite de **bandes**. L'*en-tête* porte votre papier à en-tête et le destinataire. Le *corps* porte les lignes. Le bandeau de *suite* commence à la page deux, et le *pied de page* se répète sur chaque page avec vos conditions de paiement et vos mentions légales. Vous les modifiez dans **Conception** et les vérifiez dans **Aperçu** ; **Balisage** montre les mêmes bandes sous forme de texte, pour le jour où vous en avez besoin.
 
+L'éditeur s'ouvre sur ce qui s'imprime aujourd'hui. Un document que personne n'a conçu montre le modèle standard, avec une ligne au-dessus qui le dit. Votre première modification s'ajoute à ce modèle et en fait le vôtre ; d'ici là, rien n'est enregistré. Une langue sans modèle propre montre de la même façon celui de la langue par défaut, une proforma celui de la facture. Quand la lettre standard imprime un document, votre première modification remplace la lettre. **Réinitialiser au modèle par défaut** retire votre propre modèle : le document revient au standard, une langue revient à la langue par défaut. La question est posée seulement si vous avez un modèle propre à perdre, et Annuler le ramène.
+
 | Élément | Ce qu'il vous apporte | À choisir quand |
 |---|---|---|
 | Modèles prêts à l'emploi (**Professionnel**, **Classique**, **Simple**, **Détaillé**, **Lettre formelle**) | Une conception terminée pour démarrer. Les modèles diffèrent pour les factures, proformas, relevés, accords et relances ; les documents structurels ont une seule mise en page fournie | Toujours : partez de **Professionnel** et changez peu de choses |
@@ -11166,6 +11226,8 @@ Un document est une page faite de **bandes**. L'*en-tête* porte votre papier à
 | Échange de conceptions | Une conception écrite dans un fichier puis relue | Une personne ou un outil extérieur à l'app la modifie |
 
 Deux faits vous évitent les surprises. La norme de courrier imprime le destinataire dans la fenêtre à droite pour un espace français et à gauche pour un espace allemand, sauf si vous la modifiez. Et une conception qui ne s'affiche pas ne bloque jamais un document : la mise en page intégrée prend le relais. Si c'était votre propre mise en page, l'application vous le dit ; le journal de l'écran [Développeur](app:/developer) donne la raison et l'endroit dans la mise en page.
+
+**Qui peut concevoir.** Le propriétaire, et toute personne qui a le droit **Concevoir les documents** sur la page [Rôles](app:/roles). Ce droit comprend les images : qui l'a ajoute des images à la bibliothèque et les remplace. **Gérer la bibliothèque de documents** est un autre droit : il concerne les liens de la bibliothèque de documents et n'ouvre pas l'éditeur de rapports.
 
 > **Attention** Les termes d'une conception ne sont pas un conseil juridique. L'apparence et la traduction ne suffisent pas à établir la conformité légale ni à satisfaire une obligation de facturation électronique. Ce qu'une facture doit mentionner se décide sous [Votre identité légale](help:user.money.legal.identity), et se confirme avec votre expert-comptable.
 
@@ -11319,6 +11381,8 @@ Une personne technique vous aide, et une conception doit être modifiée ou épr
 **Bon à savoir**
 
 - L'échange de conceptions est une fonction (**Exporter et importer les maquettes**), parmi les fonctions de rapports de [Fonctionnalités](app:/features). Activez-la d'abord.
+- Une maquette positionnée a son propre fichier : **Exporter le XML** et **Importer un XML**. Sans maquette propre, un document donne sa lettre standard comme point de départ. Le fichier revient exactement comme il a été écrit, avec ses boucles et ses conditions. Une maquette illisible est refusée, et l'app nomme l'endroit de l'erreur.
+- Un fichier de maquette, en JSON comme en XML, nomme sa langue. Quand ce n'est pas la langue à l'écran, l'application pose une seule question, ouvre cette langue et y importe le fichier. Une langue que l'éditeur ne propose pas est refusée. Le fichier JSON contient aussi le bandeau en haut de la page 2.
 - L'outil a besoin du code source de l'app ; il est destiné à la personne qui fait tourner votre installation, pas à un usage quotidien.
 
 **Voir aussi:** [L'éditeur de rapports](help:user.money.reports.editor) · [Le modèle PDF de facture](help:user.money.reports.invoice-template)

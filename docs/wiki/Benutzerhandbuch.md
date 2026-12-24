@@ -3532,7 +3532,7 @@ Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter 
 - Der alte Kontakttext eines Lieferanten kann mit **Aus dem alten Kontakttext einen Kontakt machen** sein erster Kontakt werden.
 - Die Rollen sind Bestellungen, Rechnungen und Zahlungen, Lieferung, Buchhaltung und Sonstiges, bis Sie eine eigene Liste führen.
 - Eine neue Rechnung des Lieferanten schlägt ihr Fälligkeitsdatum vor: das Rechnungsdatum (oder heute) plus die Tage bis zur Fälligkeit. Die Bestellung und ihre E-Mail nennen den bevorzugten Einkaufskontakt.
-- Die Zuordnung eines Lieferantenartikels zu einem Artikel (**Lager → Artikel → Lieferantenartikel bearbeiten**) trägt auch, was ein Einkauf braucht, alles optional: eine **Einkaufsbeschreibung**, den **Nettopreis je Einkaufseinheit** mit der **Währung des Preises**, die **Mindestbestellmenge** (ein Vielfaches des **Bestellvielfachen**) und die **Lieferzeit in Tagen**. Wählen Sie diesen Artikel in einer Bestellung beim Lieferanten, beginnt eine leere Zeile damit: Beschreibung, Einheit, die auf Mindestmenge und Vielfaches angehobene Menge, Preis und, aus der Lieferzeit, der erwartete Tag (der längste der Zeilen, sonst der des Lieferanten). Was Sie eingegeben haben, bleibt, und die Bestellung behält, womit sie begann: Eine spätere Änderung des Artikels schreibt sie nie um. Ein Preis in einer anderen Währung als der der Bestellung wird unter dem Feld gezeigt und nicht angewendet.
+- Die Zuordnung eines Lieferantenartikels zu einem Artikel (**Lager → Artikel → Lieferantenartikel bearbeiten**) trägt auch, was ein Einkauf braucht, alles optional: eine **Einkaufsbeschreibung**, den **Preis ohne MwSt.** je Einheit, in der Sie einkaufen, die **Mindestbestellmenge** (ein Vielfaches des **Bestellvielfachen**) und die **Lieferzeit in Tagen**. Wählen Sie diesen Artikel in einer Bestellung beim Lieferanten, beginnt eine leere Zeile damit: Beschreibung, Einheit, die auf Mindestmenge und Vielfaches angehobene Menge, Preis und, aus der Lieferzeit, der erwartete Tag (der längste der Zeilen, sonst der des Lieferanten). Was Sie eingegeben haben, bleibt, und die Bestellung behält, womit sie begann: Eine spätere Änderung des Artikels schreibt sie nie um. Ein Preis in einer anderen Währung als der der Bestellung wird unter dem Feld gezeigt und nicht angewendet.
 
 <!-- anchor: user.money.suppliers.balance -->
 ### Lieferantensalden
@@ -3739,7 +3739,7 @@ Der Kunde kauft wieder ein und ist einverstanden, den Betrag einer Gutschrift f�
 
 Wählen Sie **Neues Angebot**, den Kunden, die Daten und fügen Sie die Positionen hinzu. **Entwurf speichern** behält ihn; **Senden** friert diese Revision ein, nimmt die nächste Referenz der Angebotsreihe und berechnet die Beträge aus Ihren eigenen Steuereinstellungen. Ein Entwurf zeigt keine Beträge: Sie entstehen erst beim Senden. Ein gesendetes Angebot ändert sich nie: **Ändern** erzeugt eine weitere Revision, **Angebot stornieren** zieht es zurück. Ein Angebot nach seinem Datum gilt als abgelaufen. Ein Angebot berechnet, bucht und bezahlt nichts; die Rechnung zu einem angenommenen kommt danach.
 
-**Die Positionen sind eine Tabelle.** Am Computer oder Tablet ist jede Position eine Zeile: **Beschreibung**, **Menge**, **Einheit**, **Einzelpreis**, **Steuersatz** und **Gesamt**; **Gewünscht bis** ist nur dann eine Spalte, wenn die Positionen eigene Tage haben. Auf dem Telefon ist jede Position eine Karte. Eine Position, die Sie noch nicht begonnen haben, bietet Artikel und Leistung sofort an. Was eine Position sonst haben kann (Artikel, Leistung und Variante, wohin die Ware geht, **Der Preis enthält die Steuer**, für wie viele Einheiten der Preis gilt, woher der Preis kommt), öffnet die Schaltfläche **Mehr zu dieser Position** darunter; eine Markierung an der Schaltfläche zeigt, dass dort etwas angegeben ist, und eine Position, der davon etwas fehlt, öffnet sich von selbst. Die Tabulatortaste geht in Leserichtung durch die Zeile, und die Eingabetaste im Einzelpreis der letzten Position oder in ihrer Nummer beginnt die nächste. Ein Auftrag und eine Rechnung ohne Monat werden genauso geschrieben.
+**Die Positionen sind eine Tabelle.** Am Computer oder Tablet ist jede Position eine Zeile: **Beschreibung**, **Menge**, **Einheit**, **Einzelpreis**, **Steuersatz** und **Gesamt**; **Gewünscht bis** ist nur dann eine Spalte, wenn die Positionen eigene Tage haben. Auf dem Telefon ist jede Position eine Karte. Eine Position, die Sie noch nicht begonnen haben, bietet Artikel und Leistung sofort an. Was eine Position sonst haben kann (Artikel, Leistung und Variante, wohin die Ware geht, **Der Preis enthält die Steuer**, für wie viele Einheiten der Preis gilt, woher der Preis kommt), öffnet die Schaltfläche **Mehr zu dieser Position** darunter; eine Markierung an der Schaltfläche zeigt, dass dort etwas angegeben ist, und eine Position, der davon etwas fehlt, öffnet sich von selbst. Unter einem Einzelpreis, der die Steuer enthält, steht **inkl. MwSt.** Die Tabulatortaste geht in Leserichtung durch die Zeile, und die Eingabetaste im Einzelpreis der letzten Position oder in ihrer Nummer beginnt die nächste. Ein Auftrag und eine Rechnung ohne Monat werden genauso geschrieben.
 
 **Ein Entwurf darf unfertig warten.** **Entwurf speichern** behält auch ein Angebot, in dessen Positionen noch ein Text, ein Artikel, eine Variante, eine Menge, ein Preis oder eine Einheit fehlt. Nichts wird für Sie eingesetzt: Ein Preis, den Sie weglassen, bleibt leer, er ist nicht 0, und ein Artikel, dessen Varianten eigene Preise haben, hat keinen Preis, bis Sie die Variante wählen. Anstelle der Summe steht dann **Summe, sobald jede Position einen Preis hat**. Die Seite nennt die erste Position, in der etwas fehlt, und sagt, was dort zu tun ist; **Zum Feld** führt Sie hin. **Senden** sendet nichts, solange etwas fehlt, weder im Editor noch auf der eigenen Seite des Angebots; dort öffnet **Zum Feld** den Editor an diesem Feld.
 
@@ -3954,11 +3954,19 @@ Sie möchten alles über einen Artikel an einem Ort sehen und jeden Teil dort ä
 
 Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel** an: Er öffnet sich als eigene Seite. Auf einem quer gehaltenen Tablet oder einem Computer doppelklicken Sie seine Zeile, drücken auf ihr die Eingabetaste oder wählen **Öffnen**: Er öffnet sich neben der Liste, die ihre Suche, Filter und Auswahl behält. Jeder Teil der Seite hat seine eigene Aktion, benannt nach dem, was sie ändert:
 
-- **Übersicht**: Preis, MwSt., Einheit, Barcode und zuletzt bekannte Kosten. **Name, Preis und MwSt. bearbeiten** öffnet den Editor der Leistung.
+- **Übersicht**: Preis, MwSt., Einheit, Barcode und zuletzt bekannte Kosten. **Name, Preis und MwSt. bearbeiten** öffnet das Formular **Artikel bearbeiten**.
 - **Bestand**: der Bestand und der feste Lagerort des Artikels oder jeder Variante, und **Wo er liegt**: die ersten Orte, an denen er liegt (**Alle Orte ansehen** zeigt alle). **Festen Lagerort ändern** sagt, wohin der Artikel gehört: Gang, Fach oder Behälter. Es ist ein Hinweis für Einlagerung, Zählung und Kommissionierung: Bestand kann anderswo liegen, und eine Änderung bewegt nichts. **Einheiten, Codes und Verfolgung bearbeiten** öffnet die Lagereinstellungen des Artikels.
 - **Gruppe und Tags**, wo das Unternehmen sie nutzt: die Gruppe des Artikels. **Gruppe ändern** verschiebt ihn und zeigt, woher jede Einstellung kommt; **Tags bearbeiten** bindet seine Tags oder nimmt sie außer Dienst.
 - **Varianten**: die Varianten im Verkauf mit ihren eigenen Preisen. **Varianten bearbeiten** fügt welche hinzu oder ändert sie.
-- **Lieferantenartikel**: die Artikel von Lieferanten, die auf diesen Artikel verweisen. **Lieferantenartikel bearbeiten** ordnet einen weiteren zu. Ein Artikel ohne eigene Einheit folgt der Einheit, in der die Gruppe seines Artikels einkauft; die erste Wahl der Liste, **Von der Artikelgruppe**, führt zurück zur Gruppe. **Was zu bestellen ist** und der daraus erzeugte Bestellentwurf kaufen in dieser Einheit, in ganzen Einheiten.
+- **Lieferantenartikel**: die Artikel von Lieferanten, die auf diesen Artikel verweisen. **Lieferantenartikel bearbeiten** ordnet einen weiteren zu. Ein Artikel ohne eigene Einheit folgt der Einheit, in der die Gruppe seines Artikels einkauft; die erste Wahl der Liste, **Von der Artikelgruppe**, führt zurück zur Gruppe. **Was zu bestellen ist** und der daraus erzeugte Bestellentwurf kaufen in dieser Einheit, in ganzen Einheiten. Der Preis steht in der Währung der Bestellungen bei diesem Lieferanten, sonst in der Ihres Betriebs; **Andere Währung** ändert sie. Die Liste sagt, was jeder Lieferant verlangt, zum Beispiel **Atelier Plume · AP-204 · 215,00 € je Stück · 5 Tage**. **Diesen Artikel nicht mehr verwenden** gilt sofort, und **Rückgängig** nimmt es zurück: Ein solcher Artikel steht unter **Nicht mehr verwendet**, schlägt weder Preis noch Bestellung vor, und **Diesen Artikel wieder verwenden** holt ihn zurück.
+
+**Neuer Artikel** und **Artikel bearbeiten** sind ein Formular. Es fragt nach dem Namen, dem **Preis inkl. MwSt.** mit dem **Steuersatz** daneben, worin der Artikel **gezählt** wird, dem Barcode und dem Heimatort. Unter dem Preis steht, was vor der Steuer bleibt, schon während Sie tippen; ein Unternehmen, das keine MwSt. berechnet, sieht einen Preis und keinen Satz. Ein neuer Artikel beginnt mit dem Satz des zuletzt angelegten Artikels und, wenn es nur einen Ort gibt, mit diesem.
+
+- **Mehr** zeigt die **Beschreibung** und die **Verkaufseinheit**; sie folgt der Einheit, bis Sie eine andere wählen. Bei einem vorhandenen Artikel öffnet **Kategorie, Aktion und öffentliche Seite** den Rest über dem Formular: Was Sie eingegeben haben, bleibt stehen und wird mit dem Formular gespeichert.
+- **Wurde nur ein Teil gespeichert**, bleibt das Formular offen und nennt, was gespeichert ist, was nicht und warum. Speichern Sie noch einmal: Nur der Rest wird gesendet.
+- **Hat jemand anderes den Artikel inzwischen geändert**, nennt das Formular, was jetzt gespeichert ist. Ein Feld, das Sie nicht berührt haben, übernimmt den neuen Wert. Prüfen Sie die Felder und speichern Sie noch einmal.
+- **Können die Steuersätze oder die Orte nicht gelesen werden**, sagt es das Formular und bietet **Erneut versuchen** an.
+- **Wer was ändern darf.** Name, Preis, Steuersatz und Beschreibung brauchen das Recht, Leistungen zu verwalten, alles andere das Recht, den Bestand zu verwalten. Was Sie nicht ändern dürfen, ist ausgegraut, und das nötige Recht steht dabei.
 
 **Gut zu wissen**
 
@@ -5582,6 +5590,57 @@ Die Kundenakte eines Kunden hält Notizen zu ihm für einen Zweck fest, und die 
 - **Wer die Akte dieses Kunden gelesen hat** öffnet eine Liste: wer etwas geöffnet hat, wann, aus welchem Grund, was geöffnet wurde und wie viele Notizfassungen, das Neueste zuerst; tippen Sie auf eine Zeile, um zu sehen, was diese Person gelesen hat. Nur Personen mit dem Recht **Zugriffe auf Kundenakten einsehen** sehen sie: der Inhaber und wem er es auf der Rollenseite gibt. Die Liste sagt nie, was in einer Akte steht, und öffnet keine.
 - Die Aktenverwaltung kann die **Akte für den Kunden exportieren**, zum Beispiel wenn der Kunde darum bittet. Geben Sie den Grund an: Er wird aufbewahrt, und der Kunde kann ihn im Export seiner eigenen Daten lesen. Die Datei (JSON) enthält die Akten, jede Fassung der Notizen, die Einwilligungen und die Zuweisungen. Sie lässt weg und sagt es auch: ob das Unternehmen eine Akte länger aufbewahren muss und wer sie gelesen hat. Jeder Export steht in der Liste, wer gelesen hat.
 - Eine exportierte, gedruckte oder weitergegebene Datei liegt außerhalb von DesKilo: Was hier später geändert oder entfernt wird, ändert diese Kopien nicht.
+
+<!-- anchor: user.members.client-record-disposal -->
+### Kundenakten aussondern
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die Seite ist für alle da, die die Kundenakten verwalten, solange die Kundenakten eingeschaltet sind. Die Zeile „Kundenakten, deren Aufbewahrungsrichtlinie abgelaufen ist“ steht auf der Mitgliederseite und auf der Datenschutzseite.
+
+Eine Akte, die das Ende ihrer Aufbewahrungsrichtlinie erreicht hat, ist **fällig**. Die Seite führt auf, was heute nach dem Tag des Betriebs fällig ist: um wessen Akte es geht, ihre Art, wann sie angelegt wurde, nach welcher Richtlinie und Fassung sie aufbewahrt wird, was mit ihr geschieht und seit wann sie fällig ist. Was in einer Akte steht, zeigt sie nie. Wurde eine Mitgliedschaft gelöscht, sind auch die Akten über diese Person fällig.
+
+**Was jede Handlung tut**
+
+- **Anonym gemacht:** der Inhalt und die Verbindung zum Kunden werden entfernt. Von einer anonym gemachten Akte bleiben ihre Art, die Richtlinie, nach der sie aufbewahrt wurde, und der Tag, an dem sie angelegt wurde.
+- **Gelöscht:** die Akte wird mit allem, was darin steht, entfernt.
+- **Archiviert:** die Akte bleibt und ist lesbar, wird aber nicht mehr geändert.
+
+Anonym machen und Löschen lassen sich nicht zurücknehmen.
+
+**Schritte**
+
+1. Seite öffnen. Vorab ist nichts gewählt.
+2. Akten ankreuzen oder alle wählen, die gezeigt werden und gehen können.
+3. Auf die Schaltfläche tippen. Die Rückfrage nennt für jede Handlung die Zahl der Akten. Bestätigen.
+4. Lesen, was aus jeder Akte wurde: erledigt, unverändert mit dem Grund, oder fehlgeschlagen. Jede Akte wird in diesem Moment noch einmal geprüft: eine, die sich seither geändert hat, gesperrt oder nicht mehr fällig ist, bleibt, wie sie ist.
+
+Kommt keine Antwort an, sagt die Seite, dass sie das Ergebnis nicht kennt. Noch einmal fragen: es ist dieselbe Aussonderung, und nichts geschieht zweimal.
+
+**Eine Akte bewahren: die Aufbewahrungssperre**
+
+Eine Aufbewahrungssperre bewahrt Akten vor der Aussonderung, bis jemand sie aufhebt. Sie gilt für eine Akte oder für alle Kundenakten des Betriebs. Die Seite führt die bestehenden Sperren unter den Akten auf, die für den ganzen Betrieb zuerst: wer sie gesetzt hat, wann und warum, und bei einer Akte Kundin oder Kunde, Art, Tag und Zustand. Wer die Kundenakten verwaltet, sieht die Sperren, setzt sie und hebt sie auf; sonst wird niemandem eine gezeigt.
+
+- **Setzen:** Tippe bei einer Akte auf **Sperre setzen** oder unter der Liste auf **Alle Akten sperren** und schreibe den Grund. Eine Sperre für alle Akten hält die Aussonderung bei allen an, solange sie besteht, was auch fällig ist.
+- **Nachsehen:** Tippe bei einer gesperrten Akte auf **Warum sie bewahrt wird**.
+- **Aufheben:** Tippe auf **Sperre aufheben** und schreibe den Grund. Das Aufheben selbst sondert nichts aus; eine fällige Akte, die keine andere Sperre bewahrt, lässt sich danach wählen. War jemand anderes schneller, sagt die Seite das.
+
+**Einer Akte zur Prüfung eine Richtlinie zuweisen**
+
+1. Tippe bei der Akte auf **Richtlinie zuweisen**. Gezeigt werden die geltenden Richtlinien für Akten ihrer Art, jede mit ihren Monaten und dem, was am Ende geschieht.
+2. Wähle eine und bestätige. Das Zuweisen sondert nichts aus; von da an sagt die Richtlinie, wann die Akte fällig ist.
+
+Hat jemand die Akte inzwischen geändert, sagt die Seite das und zeigt sie neu. Passt keine Richtlinie, legt eine an, wer die Einstellungen des Betriebs ändern darf, unter **Aufbewahrungsrichtlinien**.
+
+**Gut zu wissen**
+
+- Nichts wird von selbst ausgesondert. Eine Aussonderung beginnt immer mit einem Menschen auf dieser Seite.
+- Ein späterer Tag zeigt, was bis dahin fällig wird. Diese Ansicht blickt nur voraus; aussondern lässt sich aus ihr nichts.
+- Eine Akte, die eine **Aufbewahrungssperre** bewahrt, wird gezeigt und sagt das. Sie lässt sich nicht wählen und bleibt, solange die Sperre besteht.
+- **Zu prüfen** führt die Akten auf, die keine Richtlinie aussondert, jede mit ihrem Grund: sie nennt keine Richtlinie, ihre Richtlinie ist zurückgezogen, noch nicht in Kraft, wurde seither geändert oder nennt keine Frist.
+- Was nach einer Aussonderung bleibt: die Einwilligungen, die Liste, wer eine Akte geöffnet hat, und der Eintrag, dass ausgesondert wurde.
+- Was nicht erfasst ist: Kopien außerhalb von DesKilo, etwa exportierte Dateien und Ausdrucke, und Sicherungen, bis sie ablaufen.
+- Der Betrieb legt seine Fristen fest und steht für sie ein. DesKilo schlägt keine vor.
 
 <!-- anchor: user.sessions.roster -->
 ### Teilnehmerliste

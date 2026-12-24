@@ -13,12 +13,15 @@ import 'lint_sources.dart';
 
 /// The calls that read the template synchronously, directly or inside.
 final _draws = RegExp(
-  r'\b(invoicePdfTemplateFor|invoiceDueAt|renderLetterDoc|letterLayoutXml)\(',
+  r'\b(invoicePdfTemplateFor|invoiceDueAt|renderLetterDoc|prepareLetter|letterLayoutXml|workspaceDesignOf)\(',
 );
 final _reads = RegExp(r'\b(readDocumentPolicies|readPolicy)\(');
 
 /// Files that draw without reading themselves, and who reads for them.
 const _gatherers = {
+  // Defines prepareLetter, whose name is looked for in every caller.
+  'lib/features/money/presentation/prepared_letter.dart':
+      'every caller of prepareLetter reads first, and is checked here',
   // Defines invoicePdfTemplateFor and invoiceDueAt; every print entry in it
   // runs under printOrRetry after readDocumentPolicies (document_policies).
   'lib/features/money/presentation/invoice_documents.dart':

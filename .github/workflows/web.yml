@@ -93,6 +93,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     needs: [classify]
+    # Reads the artifacts of earlier runs, publishes nothing itself.
+    permissions:
+      contents: read
+      actions: read
     # Evaluated after a classifier that failed too, so the check reports on
     # every pull request — built, or stood down with the reason. The release
     # train and a dispatch are not pull requests and always build. #3753: not
@@ -177,6 +181,17 @@ jobs:
           # its own cache (CacheStore); only the app shell stops being held.
           flutter build web --release --no-web-resources-cdn --pwa-strategy=none --base-href "${{ steps.base.outputs.base_href }}"
 
+      - name: Move the build into its own folder
+        # A tab that is open while the next build is published keeps asking
+        # for the parts of its own build: they lie in b/<commit>/. Before
+        # everything that reads the build, so that what is checked and kept
+        # is what is published. An older commit, published again after a bad
+        # one, has no such script: it goes out in the plain layout, alone.
+        if: env.WEB_REQUIRED == 'true' && hashFiles('tool/web/versioned_build.mjs') != ''
+        env:
+          BUILD_SHA: ${{ steps.source.outputs.sha }}
+        run: node tool/web/versioned_build.mjs --dir build/web --build "$BUILD_SHA"
+
       - name: SPA fallback for deep links
         # go_router uses real paths; a reload of /money must not 404 on a
         # static host, and Pages serves 404.html for anything it cannot
@@ -214,12 +229,51 @@ jobs:
           node tool/web/first_load_trace.mjs --json "$RUNNER_TEMP/web_trace.json"
           node tool/web/size_budget_check.mjs --trace "$RUNNER_TEMP/web_trace.json"
 
+      - name: Try the Demo in this build
+        # Every business with each of its people, and a tab that stays open
+        # over a publication. Not on a pull request: that build is published
+        # by nobody. An older commit, published again, has no such script.
+        if: env.WEB_REQUIRED == 'true' && github.event_name != 'pull_request' && hashFiles('tool/web/demo_smoke.mjs') != ''
+        timeout-minutes: 12
+        run: |
+          if [ -z "${BROWSER_EXECUTABLE:-}" ]; then
+            browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
+            if [ -n "$browser" ]; then export BROWSER_EXECUTABLE="$browser"; fi
+          fi
+          node tool/web/demo_smoke.mjs
+
       - uses: actions/upload-artifact@v7
         if: env.WEB_REQUIRED == 'true'
         with:
           name: deskilo-web-${{ steps.source.outputs.sha }}
           path: build/web
           retention-days: 14
+
+      - name: Keep the earlier builds beside the new one
+        # After the artifact, which holds this build alone. A live site or an
+        # artifact that does not answer stops nothing: the summary names it.
+        if: env.WEB_REQUIRED == 'true' && inputs.deploy == true && hashFiles('tool/web/earlier_builds.mjs') != ''
+        shell: bash
+        env:
+          BUILD_SHA: ${{ steps.source.outputs.sha }}
+          KEEP_BUILDS: "2" # about 140 MB each; a Pages site may hold 1 GB
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          live="$RUNNER_TEMP/live_builds.json"
+          earlier="$RUNNER_TEMP/earlier"
+          mkdir -p "$earlier"
+          # The query passes by a copy of the list from before the last publication.
+          site="https://$GITHUB_REPOSITORY_OWNER.github.io/${GITHUB_REPOSITORY#*/}"
+          status=$(curl -sSL --retry 3 --retry-all-errors --max-time 30 -o "$live" -w '%{http_code}' "$site/builds.json?run=$GITHUB_RUN_ID" || true)
+          list=(--build "$BUILD_SHA" --keep "$KEEP_BUILDS" --live "$live" --status "$status")
+          node tool/web/earlier_builds.mjs plan "${list[@]}" > "$RUNNER_TEMP/earlier.txt"
+          while read -r commit run; do
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "deskilo-web-$commit" --dir "$earlier/$commit" < /dev/null \
+              || echo "::warning title=Earlier build::the artifact of $commit could not be fetched"
+          done < "$RUNNER_TEMP/earlier.txt"
+          node tool/web/earlier_builds.mjs publish "${list[@]}" --dir build/web --run "$GITHUB_RUN_ID" \
+            --trace "$RUNNER_TEMP/web_trace.json" --earlier "$earlier" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Pages artifact
         if: env.WEB_REQUIRED == 'true' && inputs.deploy == true

@@ -51,15 +51,6 @@
   "@stockItemNewName": {
     "description": "#4350 a new item from the Stock page"
   },
-  "stockItemNewPrice": "Price ({currency})",
-  "@stockItemNewPrice": {
-    "description": "#4350 a new item from the Stock page",
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      }
-    }
-  },
   "stockItemNewUnit": "Counted in",
   "@stockItemNewUnit": {
     "description": "#4350 a new item from the Stock page"

@@ -307,6 +307,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/members/managed', CoverageStatus.planned, owner: '#1884', title: 'managedProfileTitle'),
   RouteCoverage('/members/privacy', CoverageStatus.planned, owner: '#1884', title: 'privacyAdminTitle'),
   RouteCoverage('/members/privacy/:id', CoverageStatus.planned, owner: '#1884', record: RecordKind.request),
+  RouteCoverage('/members/client-records/disposal', CoverageStatus.planned, owner: '#1884', title: 'recordDisposalTitle'),
   RouteCoverage.excluded('/payment-methods', ProtectedSurface.payment, title: 'paymentInstructionsTitle'),
   RouteCoverage.excluded('/legal-identity', ProtectedSurface.identity, title: 'legalIdentityTitle'),
   RouteCoverage.excluded('/deployment', ProtectedSurface.secrets, title: 'deploymentTitle'),

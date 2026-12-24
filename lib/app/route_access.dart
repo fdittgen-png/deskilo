@@ -174,13 +174,16 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/members/managed': {_P.manageMembers},
   '/members/privacy': {_P.managePrivacy, _P.viewPersonalData},
   '/members/privacy/:id': {_P.managePrivacy, _P.viewPersonalData},
+  // the client records' administrator disposes of them, with or without the rights of the privacy page
+  Routes.membersRecordDisposal: {_P.administerClientRecords},
   '/members/:id': {_P.manageMembers},
   '/money/guest-passes': {_P.issueInvoices, _P.manageServices},
   '/validation': {_P.manageValidation},
   '/invoicing/wizard': {_P.issueInvoices},
   '/invoicing/standalone/new': {_P.issueInvoices},
   '/money/repartition-wizard': {_P.issueInvoices, _P.manageBilling},
-  '/report-editor': {_P.designDocuments, _P.manageDocuments},
+  // As set_invoice_pdf_template asks: nobody works in a designer they cannot save in.
+  '/report-editor': {_P.designDocuments},
   '/billing': {_P.manageBilling},
   // #4690, as set_space_rental_fees_v1; and who prices the rooms practitioners hire (rate_card_access.dart)
   // and who keeps the lease or the rented floors

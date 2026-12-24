@@ -16,10 +16,12 @@ import 'dart:typed_data';
 
 import 'package:deskilo/features/money/domain/invoice_line_text.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf.dart';
+import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
 import 'package:deskilo/features/money/presentation/letter_doc_pdf.dart';
+import 'package:deskilo/features/money/presentation/printed_design.dart';
 import 'package:deskilo/features/money/presentation/report_layout_actions.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -197,6 +199,9 @@ Workspace _business(String country) => Workspace(
   inviteCode: '',
 );
 
+/// What stands behind a layout here: nothing of its own.
+const _noBands = BandDesign(ReportBands.empty, own: false, shipped: ReportBands.empty);
+
 /// A letter made now, through the app's letter path, for a business of
 /// [country]: its bands, or the positioned [layoutXml].
 Future<Uint8List> _letter(WidgetTester tester, String country, String kind,
@@ -218,7 +223,7 @@ Future<Uint8List> _letter(WidgetTester tester, String country, String kind,
     (
       report: const InvoiceReport(header: [], body: [ReportText(_recipient)], footer: []),
       title: kind,
-      layoutXml: layoutXml,
+      layoutXml: layoutXml == null ? null : LayoutDesign(layoutXml, own: false, onBands: _noBands),
       data: _data(_recipient),
       images: const {},
     ),

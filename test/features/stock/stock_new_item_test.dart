@@ -4,24 +4,41 @@
 // VAT rate, a unit, a barcode and a home place; saving is one command with one request id that makes the
 // service, its stock settings and its home together or not at all, so a lost answer never makes a second item
 // and a refusal leaves nothing. The mistakes the screen can see are said under their field and nothing is sent.
+import 'package:deskilo/features/stock/application/stock_item_save.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_drafts.dart';
+import 'package:deskilo/features/stock/domain/stock_registry.dart';
 import 'package:deskilo/features/stock/domain/stock_service_creator.dart';
 import 'package:deskilo/features/stock/domain/workspace_units.dart';
-import 'package:deskilo/features/stock/presentation/stock_item_new_sheet.dart';
+import 'package:deskilo/features/stock/presentation/stock_item_form.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show vatSplit;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 final _en = AppLocalizationsEn();
 
+const _rates = [(id: 'vat-std', label: 'Standard', percent: 20.0), (id: 'vat-red', label: 'Reduced', percent: 5.5)];
+
+/// The services behind the form; only the arithmetic is asked of it here.
 class _Creator implements StockServiceCreator {
   @override
-  Future<List<StockVatChoice>> vatChoices(String workspaceId) async => const [(id: 'vat-std', label: 'Standard'), (id: 'vat-red', label: 'Reduced')];
+  int beforeVat(int grossCents, double percent) => vatSplit(grossCents, percent).netCents;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
+
+class _Registry implements StockRegistry {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+const _main = StockPlaceConfig(id: 'p-main', revision: 1, kind: 'warehouse', code: 'MAIN', name: 'Main', barcode: null, parentId: null, active: true, virtual: false, addressPath: 'MAIN');
 
 /// The server's one command (#4402): the item, its settings and its home together or not at all, answered by
 /// request id.
@@ -57,27 +74,30 @@ class _Commands implements StockConfigCommands {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-Future<_Commands> _open(WidgetTester tester, Size size, {bool weighed = false}) async {
+Future<_Commands> _open(WidgetTester tester, Size size, {bool weighed = false, bool chargesVat = true, String? lastRate}) async {
   final commands = _Commands();
+  final vat = StockFormRead<StockVatChoice>(() async => _rates);
+  final places = StockFormRead<StockPlaceConfig>(() async => const [_main]);
+  await vat.read();
+  await places.read();
   await pumpApp(
     tester,
     Builder(
       builder: (context) => Scaffold(
         body: TextButton(
           key: const ValueKey('open'),
-          onPressed: () => showNewStockItemSheet(
+          onPressed: () => StockItemForm.show(
             context,
-            (creator: _Creator(), commands: commands),
-            workspaceId: 'ws-1',
-            choices: (
-              vat: const [(id: 'vat-std', label: 'Standard'), (id: 'vat-red', label: 'Reduced')],
-              places: const [
-                StockPlaceConfig(id: 'p-main', revision: 1, kind: 'warehouse', code: 'MAIN', name: 'Main', barcode: null, parentId: null, active: true, virtual: false, addressPath: 'MAIN'),
-              ],
+            StockItemSave(services: _Creator(), commands: commands, registry: _Registry(), workspaceId: 'ws-1'),
+            StockItemFormSetup(
+              vat: vat,
+              places: places,
               separator: '-',
               currency: 'EUR',
               unit: weighed ? 'kg' : 'piece',
               units: pickableUnits(builtInUnits, unitsOn: false),
+              chargesVat: chargesVat,
+              lastRate: lastRate,
             ),
           ),
           child: const Text('open'),
@@ -100,8 +120,43 @@ Future<void> _frames(WidgetTester tester) async {
 }
 
 void main() {
+  // whether two labels fit side by side is asked of the letters a person sees
+  setUpAll(loadRealFonts);
   for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1440, 900))]) {
     group('on a $name', () {
+      testWidgets('5.00 at 20 % shows 4.17 before VAT, beside the rate; no control is lower than 48', (tester) async {
+        await _open(tester, size);
+        await tester.enterText(find.byKey(const ValueKey('stock-new-item-price')), '5.00');
+        await _frames(tester);
+        expect(find.text(_en.stockItemFormPriceVat), findsOneWidget);
+        expect(find.textContaining('€4.17 before VAT'), findsOneWidget);
+        final price = tester.getRect(find.byKey(const ValueKey('stock-new-item-price')));
+        final rate = tester.getRect(find.byKey(const ValueKey('stock-new-item-vat')));
+        expect(rate.left, greaterThanOrEqualTo(price.right), reason: 'side by side');
+        for (final key in ['name', 'price', 'vat', 'unit', 'barcode', 'home', 'save']) {
+          expect(tester.getSize(find.byKey(ValueKey('stock-new-item-$key'))).height, greaterThanOrEqualTo(48), reason: key);
+        }
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('a business that charges no VAT sees a price and no rate, and sends none', (tester) async {
+        final commands = await _open(tester, size, chargesVat: false);
+        expect(find.text(_en.servicesPrice), findsOneWidget);
+        expect(find.byKey(const ValueKey('stock-new-item-vat')), findsNothing);
+        await tester.enterText(find.byKey(const ValueKey('stock-new-item-name')), 'Oat bar');
+        await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
+        await _frames(tester);
+        expect(commands.made.single.vatRateId, isNull);
+      });
+
+      testWidgets('the rate of the last item made comes first', (tester) async {
+        final commands = await _open(tester, size, lastRate: 'vat-red');
+        await tester.enterText(find.byKey(const ValueKey('stock-new-item-name')), 'Oat bar');
+        await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
+        await _frames(tester);
+        expect(commands.made.single.vatRateId, 'vat-red');
+      });
+
       testWidgets('nothing is made without a name, and a price that is no number is said under its field', (tester) async {
         final commands = await _open(tester, size);
         await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
@@ -129,10 +184,7 @@ void main() {
         await tester.enterText(find.byKey(const ValueKey('stock-new-item-name')), 'Oat bar');
         await tester.enterText(find.byKey(const ValueKey('stock-new-item-price')), '2,50');
         await tester.enterText(find.byKey(const ValueKey('stock-new-item-barcode')), '7612345678900');
-        await tester.tap(find.byKey(const ValueKey('stock-new-item-home')));
-        await _frames(tester);
-        await tester.tap(find.text('MAIN').last);
-        await _frames(tester);
+        expect(find.text('MAIN'), findsOneWidget, reason: 'the only place is preset');
         await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
         await _frames(tester);
         final item = commands.made.single;

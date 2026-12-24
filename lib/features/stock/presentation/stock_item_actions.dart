@@ -2,8 +2,8 @@
 //
 // #4483 -- what can be done to an item of the stock, declared once: the editor each action opens (the ones the
 // business already has, never a second), the key the recorder and the tests know it by, its icon and its words,
-// and whether the member's rights allow it (`manageServices` for name, price and VAT, `manageStock` for the rest, as
-// the server decides). The item's page (#4480), the phone's chips and the desk's toolbar all act through it, so an
+// and whether the member's rights allow it (`manageServices` or `manageStock` for the item's form, which says what
+// of it they may change; `manageStock` for the rest, as the server decides). The item's page (#4480), the phone's chips and the desk's toolbar all act through it, so an
 // action opens the same editor with the same key wherever it is reached, and a save reads the registry again.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,6 +22,7 @@ import '../providers/stock_providers.dart';
 import 'item_group_assign_dialog.dart';
 import 'stock_home_sheet.dart';
 import 'stock_item_editor.dart';
+import 'stock_item_form_open.dart';
 import 'stock_mapping_editor.dart';
 import 'stock_tags_dialog.dart';
 import 'stock_variants_editor.dart';
@@ -153,8 +154,8 @@ class StockItemActions {
           icon: Icons.edit_outlined,
           word: l10n.taskWizardEdit,
           label: l10n.stockItemEditDetails,
-          allowed: held.contains(WorkspacePermission.manageServices),
-          run: () => editService(service),
+          allowed: mayStock || held.contains(WorkspacePermission.manageServices),
+          run: () => editDetails(service),
         ),
       action(StockItemActionKind.home, Icons.place_outlined, (
         word: l10n.stockPlaceEditTitle,
@@ -185,13 +186,20 @@ class StockItemActions {
     ];
   }
 
-  /// Name, price and VAT in the service editor.
-  Future<void> editService(ServiceItem service) async {
-    await ServiceEditor.open(
+  /// The item in the form for goods. What only its service holds (category, promotion, the public page) is one step
+  /// further, in the service editor.
+  Future<void> editDetails(ServiceItem service) async {
+    await StockItemForms.openItem(
       context,
       ref,
       workspaceId: workspaceId,
-      service: service,
+      itemId: service.id,
+      onServiceSettings: () => ServiceEditor.openBesideGoods(
+        context,
+        ref,
+        workspaceId: workspaceId,
+        serviceId: service.id,
+      ),
     );
     if (context.mounted) _reloadStockRegistry(ref);
   }

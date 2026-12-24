@@ -6,7 +6,7 @@ Every string in `lib/` that reaches a member's eyes and does NOT come from `AppL
 
 Positions read: label, field label, field hint, field helper, field error, field counter, field prefix, field suffix, tooltip, accessibility label, title, subtitle, dismiss label, document lines, bullet list, paragraphs, the text of Text/SelectableText/TextSpan, a tooltip's message, the four snack helpers and a semantics label. Keys, paths, wire values, formats, trace text and literals made only of interpolations are not user-facing and are not listed.
 
-102 literal(s) in 24 file(s) — each a written decision below. Anything outside them fails `test/lint/l10n_audit_test.dart`.
+103 literal(s) in 25 file(s) — each a written decision below. Anything outside them fails `test/lint/l10n_audit_test.dart`.
 
 | file | symbol/widget | literal | surface | action |
 |---|---|---|---|---|
@@ -33,9 +33,9 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/core/demo/seed/demo_french_reporting_seed.dart:50` | title | Welcome kit and day pass | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_french_reporting_seed.dart:52` | label | Welcome kit | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_french_reporting_seed.dart:53` | label | Day pass | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_london_seed.dart:253` | label | Standard | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_london_seed.dart:254` | label | Reduced | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_london_seed.dart:255` | label | Zero rate | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_london_seed.dart:254` | label | Standard | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_london_seed.dart:255` | label | Reduced | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_london_seed.dart:256` | label | Zero rate | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_money_seed.dart:240` | title | Cleaning service | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_money_seed.dart:316` | label | Standard | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_money_seed.dart:319` | label | Intermediate | core/demo | KEEP_NON_UI_LITERAL |
@@ -55,7 +55,8 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/core/demo/seed/demo_people_seed.dart:195` | title | Wi-Fi and printer guide | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_people_seed.dart:203` | title | Insurance certificate | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_people_seed.dart:294` | title | Studio team | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_practice_seed.dart:201` | title | Beratung | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_practice_seed.dart:207` | title | Beratung | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_second_space_money_seed.dart:150` | label | Halbtage | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_second_space_seed.dart:330` | title | Hausordnung | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_second_space_seed.dart:337` | title | WLAN und Drucker | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/diagnostics/doctor_english.dart:60` | title | ${_probeEnglish(f[0] as DoctorProbe)} query failed | core/diagnostics | KEEP_NON_UI_LITERAL |
@@ -125,6 +126,7 @@ Positions read: label, field label, field hint, field helper, field error, field
 - **`lib/core/demo/seed/demo_calendar_seed.dart`** (4) — demo records: calendar rows as a space stores them, an event titled `type.action` as the server writes it
 - **`lib/core/demo/seed/demo_people_seed.dart`** (8) — demo records: badge labels, document titles and a group name as a space stores them
 - **`lib/core/demo/seed/demo_second_space_seed.dart`** (2) — demo records: the German space's document titles as it stores them
+- **`lib/core/demo/seed/demo_second_space_money_seed.dart`** (1) — demo records: what the German space calls Bruno's half days on the invoice it stores, not an application label
 - **`lib/core/demo/seed/demo_new_york_seed.dart`** (2) — demo records: the title and the line of the product New York sells, as an invoice stores them
 - **`lib/core/demo/seed/demo_network_seed.dart`** (2) — demo records: the page titles of a saved report as a space stores them
 - **`lib/core/demo/seed/demo_money_seed.dart`** (7) — demo records: VAT rate labels and an expense title as a space stores them, and the title of a contract the business pays (#5203)

@@ -103,7 +103,14 @@ void main() {
   testWidgets('on a phone: the records table as cards, filtered by party with its chips, the company named as one',
       (tester) async {
     await _open(tester, const Size(390, 844));
+    // the lines above the list take part of the first screen, and cards are built as they are scrolled to
+    Future<void> further() async {
+      await tester.drag(find.byKey(const ValueKey('members-member-kiosk-label-member-2')), const Offset(0, -200));
+      await tester.pumpAndSettle();
+    }
+
     // #5271 -- the kit's records table: cards on a phone
+    await further();
     expect(find.byKey(const ValueKey('records-card-member-3')), findsOneWidget);
     expect(find.byKey(const ValueKey('records-row-member-3')), findsNothing);
     expect(find.text('Company'), findsOneWidget);
@@ -121,6 +128,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('records-chip-party-company')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('members-member-kiosk-label-member-2')), findsOneWidget);
+    await further();
     expect(find.byKey(const ValueKey('members-member-kiosk-label-member-3')), findsOneWidget);
   });
 

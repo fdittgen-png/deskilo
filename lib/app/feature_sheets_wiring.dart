@@ -41,6 +41,7 @@ import '../features/money/providers/billing_customer_names.dart';
 import '../features/money/providers/book_profile_providers.dart' show holdRetentionPoliciesProvider;
 import '../features/money/providers/customer_order_providers.dart' show orderProjectChoicesProvider, orderProjectsReadAgainProvider;
 import '../features/money/providers/expense_category_providers.dart';
+import '../features/money/providers/goods_form_provider.dart';
 import '../features/money/providers/item_rates_provider.dart';
 import '../features/money/providers/item_variants_provider.dart';
 import '../features/money/providers/lease_site_names_provider.dart';
@@ -60,6 +61,7 @@ import '../features/stock/domain/workspace_units.dart';
 import '../features/stock/presentation/credit_goods_places_impl.dart';
 import '../features/stock/presentation/purchase_order_stock_seam_impl.dart';
 import '../features/stock/presentation/stock_event_names.dart';
+import '../features/stock/presentation/stock_item_form_open.dart' show StockItemForms;
 import '../features/stock/providers/stock_providers.dart';
 import '../features/stock/providers/workspace_units_providers.dart' as stock_units;
 import '../features/workspace/domain/setting_place.dart';
@@ -187,6 +189,18 @@ final List<Override> featureSheetsFromApp = [
   }),
   // #4546 — the unit a service is sold in is its own value, kept by the stock's units command (money never imports the stock).
   serviceSaleUnitProvider.overrideWith((ref, key) async => (await ref.watch(stockConfigCommandsProvider).item(key.workspaceId, key.serviceId))?.ownSale?.unit ?? ''),
+  // a service whose stock is kept is changed in the stock's form for goods (money never imports the stock)
+  goodsFormOpenerProvider.overrideWith(
+    (ref) => !ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement)
+        ? null
+        : (context, page, {required workspaceId, required serviceId, required onServiceSettings}) => StockItemForms.openItem(
+            context,
+            page,
+            workspaceId: workspaceId,
+            itemId: serviceId,
+            onServiceSettings: onServiceSettings,
+          ),
+  ),
   serviceSaleUnitSaverProvider.overrideWith(
     (ref) => ({required workspaceId, required serviceId, required unit}) async {
       final commands = ref.read(stockConfigCommandsProvider);
