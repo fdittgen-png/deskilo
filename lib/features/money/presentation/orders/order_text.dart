@@ -12,6 +12,7 @@ import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/customer_order.dart';
+import '../../domain/order_next_step.dart';
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart' show linePricesRefusalText;
@@ -51,15 +52,74 @@ StatusChip orderStatusChip(AppLocalizations l10n, CustomerOrder o, {required App
   tone: _statusTone(o.status),
 );
 
+/// Where [o] stands in words: "12 of 20 delivered · not invoiced", "Delivered · INV-0098, 288.00 to pay", "Done". Null
+/// when there is nothing to say of it. The page's first line and the list's State column both say this.
+String? orderStandingText(BuildContext context, CustomerOrder o, {required bool deliveriesOn}) {
+  final l10n = context.l10n;
+  final s = orderStanding(o, deliveriesOn: deliveriesOn);
+  if (s == null) return null;
+  if (s.done) return l10n.orderStandDone;
+  final goods = switch (s) {
+    OrderStanding(movesGoods: false) => null,
+    _ when o.closed != null => salesRestClosedText(l10n, appFormatOf(context), o.closed!.count),
+    OrderStanding(allDelivered: true) => l10n.orderStandAllDelivered,
+    OrderStanding(countsLines: true) => l10n.orderStandLinesDelivered(s.delivered!, s.ordered!),
+    _ => l10n.orderStandDelivered(s.delivered!, s.ordered!),
+  };
+  final number = s.invoice?.number ?? l10n.orderStatusInvoiced;
+  final money = switch (s.payment.state) {
+    _ when s.invoice == null => goods == null ? l10n.orderStandNotInvoicedAlone : l10n.orderStandNotInvoiced,
+    OrderPaymentState.unpaid || OrderPaymentState.partly => l10n.orderStandToPay(number, _openAmount(context, o)),
+    OrderPaymentState.paid => '$number · ${l10n.invoicingStatusPaidUndated}',
+    OrderPaymentState.voided => '$number · ${l10n.orderPaymentVoid}',
+    OrderPaymentState.credited => '$number · ${l10n.invoicingStatusCredited}',
+    OrderPaymentState.none => number,
+  };
+  return [?goods, money].join(' · ');
+}
+
+/// The state of [o] in its list: the draft of an amended order, else where the order stands, else its stored state.
+StatusChip orderRowChip(BuildContext context, CustomerOrder o, {required bool deliveriesOn}) {
+  final l10n = context.l10n;
+  final standing = orderStandingText(context, o, deliveriesOn: deliveriesOn);
+  return switch (o.amendment) {
+    final next? => StatusChip(
+      label: l10n.salesRevisionInDraft('${next.revision}'),
+      tone: statusToneOf(InvoiceStatusKind.draft),
+    ),
+    null when standing != null => StatusChip(label: standing, tone: _statusTone(o.status), whole: true),
+    null => orderStatusChip(l10n, o, format: appFormatOf(context)),
+  };
+}
+
+/// The words of the button that does [step] on [order]: the delivery says how much is left, an amended order names the
+/// revision that is confirmed.
+String orderStepLabel(AppLocalizations l10n, CustomerOrder order, SalesStep step, {required bool deliveriesOn}) =>
+    switch ((step, order.amendment)) {
+      (SalesStep.edit, null) => l10n.quoteEditDraft,
+      (SalesStep.edit, _) => l10n.salesGoOnEditing,
+      (SalesStep.confirm, final next?) => l10n.orderConfirmRevision('${next.revision}'),
+      (SalesStep.confirm, null) => l10n.orderConfirm,
+      (SalesStep.deliver, _) => switch (orderStanding(order, deliveriesOn: deliveriesOn)) {
+        OrderStanding(countsLines: true, :final left?, :final ordered?) => l10n.orderDeliverLinesLeft(left, ordered),
+        OrderStanding(:final left?, :final ordered?) => l10n.orderDeliverLeft(left, ordered),
+        _ => l10n.goodsDeliverAction,
+      },
+      (SalesStep.openInvoice, _) => l10n.quoteConvertOpenInvoice,
+      _ => l10n.orderInvoice,
+    };
+
+/// What is open on the invoice of [o], in the order's currency, which is its invoice's.
+String _openAmount(BuildContext context, CustomerOrder o) => personalFormatOf(context)
+    .moneyNamed(o.shown?.currency ?? appFormatOf(context).currencyCode)
+    .formatMinor(o.payment.openMinor);
+
 /// The state of the payment of [o]'s invoice as a chip, in the words and tones
 /// the invoices use for the same meaning; null while the order has no invoice:
 /// an order is never shown as paid, or as owing, before it is invoiced.
 StatusChip? orderPaymentChip(BuildContext context, CustomerOrder o, {Key? key}) {
   final l10n = context.l10n;
-  // what is open is in the order's currency, which is its invoice's
-  String open() => personalFormatOf(context)
-      .moneyNamed(o.shown?.currency ?? appFormatOf(context).currencyCode)
-      .formatMinor(o.payment.openMinor);
+  String open() => _openAmount(context, o);
   final (label, kind) = switch (o.payment.state) {
     OrderPaymentState.none => (null, InvoiceStatusKind.draft),
     OrderPaymentState.unpaid => (l10n.orderPaymentUnpaid(open()), InvoiceStatusKind.dueIn),

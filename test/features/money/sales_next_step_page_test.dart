@@ -1,0 +1,247 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The pages and the lists of quotes and orders offer the step that comes next, and say where the document stands.
+import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
+import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
+import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
+import 'package:deskilo/features/money/domain/customer_order.dart';
+import 'package:deskilo/features/money/domain/customer_quote.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_quotes_screen.dart';
+import 'package:deskilo/features/money/providers/billing_customer_names.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/money/providers/customer_order_providers.dart';
+import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../helpers/mock_providers.dart';
+import '../../helpers/pump_app.dart';
+
+final _en = AppLocalizationsEn();
+final _now = DateTime(2026, 10, 5);
+
+const _mugs = StandaloneLine(
+  lineId: 'mugs',
+  description: 'Mugs',
+  quantity: '20',
+  unitCode: 'C62',
+  unitLabel: 'piece',
+  unitPrice: '10',
+  supply: 'goods',
+);
+const _advice = StandaloneLine(
+  lineId: 'advice',
+  description: 'Advice',
+  quantity: '2',
+  unitCode: 'DAY',
+  unitLabel: 'day',
+  unitPrice: '450',
+  supply: 'general',
+);
+
+/// The quotes and the orders a page is opened over, and their workspace.
+typedef _Desk = ({FakeCustomerQuoteRepository quotes, FakeCustomerOrderRepository orders, String workspaceId});
+
+/// Opens [screen] at [width] over what [seed] puts there, with orders and deliveries on.
+Future<_Desk> _open(
+  WidgetTester tester,
+  Widget screen, {
+  required Future<void> Function(_Desk) seed,
+  double width = 1000,
+  Set<WorkspacePermission> permissions = const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances},
+}) async {
+  tester.view.physicalSize = Size(width, 1800);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final quotes = FakeCustomerQuoteRepository(clock: () => _now);
+  final orders = FakeCustomerOrderRepository(clock: () => _now)..quoteOf = quotes.forOrder;
+  quotes.orderOf = orders.orderOfQuote;
+  final router = GoRouter(
+    routes: [
+      GoRoute(path: '/', builder: (_, _) => const Scaffold()),
+      GoRoute(path: '/page', builder: (_, _) => screen),
+      GoRoute(path: '/money/quotes/:id/edit', builder: (_, s) => Text('edit-${s.pathParameters['id']}')),
+      GoRoute(path: '/money/orders/:id/edit', builder: (_, s) => Text('edit-${s.pathParameters['id']}')),
+    ],
+  );
+  await pumpApp(
+    tester,
+    null,
+    router: router,
+    overrides: [
+      ...standardTestOverrides(),
+      customerQuoteRepositoryProvider.overrideWithValue(quotes),
+      customerOrderRepositoryProvider.overrideWithValue(orders),
+      billingCustomerRepositoryProvider.overrideWithValue(FakeBillingCustomerRepository()),
+      billingCustomersReadableProvider.overrideWithValue(true),
+      myPermissionsProvider.overrideWithValue(permissions),
+      enabledFeaturesSyncProvider.overrideWithValue(const {
+        WorkspaceFeature.customerQuotes,
+        WorkspaceFeature.salesOrders,
+        WorkspaceFeature.goodsDelivery,
+      }),
+    ],
+  );
+  await _settle(tester);
+  final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+    // nothing on the empty first page reads the workspace
+    ..listen(currentWorkspaceProvider, (_, _) {});
+  await _settle(tester);
+  final desk = (quotes: quotes, orders: orders, workspaceId: container.read(currentWorkspaceProvider).value!.id);
+  await seed(desk);
+  router.go('/page');
+  await _settle(tester);
+  return desk;
+}
+
+/// Lets the futures and frames of one step finish.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+/// A sent quote of [lines], accepted when [accepted].
+Future<void> _quote(_Desk desk, List<StandaloneLine> lines, {bool accepted = false, String note = ''}) async {
+  desk.quotes.seedSent(
+    desk.workspaceId,
+    subjectId: 'c-1',
+    lines: lines,
+    issuedOn: _now,
+    validUntil: DateTime(2026, 11, 5),
+  );
+  if (!accepted) return;
+  await desk.quotes.recordDecision(
+    desk.workspaceId,
+    'quote-1',
+    QuoteDecisionInput(accepted: true, revision: 1, decidedOn: _now, source: 'email', evidence: note),
+  );
+}
+
+/// The words of the filled button of the page's bar.
+String _filled(WidgetTester tester) => tester
+    .widget<Text>(
+      find.descendant(
+        of: find.descendant(of: find.byType(AppBar), matching: find.byType(FilledButton)),
+        matching: find.byType(Text),
+      ),
+    )
+    .data!;
+
+Finder _key(String key) => find.byKey(ValueKey(key));
+
+void main() {
+  const quotePage = CustomerQuoteScreen(quoteId: 'quote-1');
+  const orderPage = CustomerOrderScreen(orderId: 'order-1');
+
+  testWidgets('Amend opens the editor on the draft', (tester) async {
+    final desk = await _open(tester, quotePage, seed: (d) => _quote(d, const [_mugs]));
+    await tester.tap(_key('quote-more'));
+    await _settle(tester);
+    await tester.tap(_key('quote-amend'));
+    await _settle(tester);
+    expect(desk.quotes.calls, contains('amend'));
+    expect(find.text('edit-quote-1'), findsOneWidget);
+  });
+
+  testWidgets('an amended quote says which revision the customer has, keeps its total and goes on being edited', (tester) async {
+    await _open(tester, quotePage, seed: (d) async {
+      await _quote(d, const [_mugs]);
+      await d.quotes.amend(d.workspaceId, 'quote-1');
+    });
+    expect(find.text(_en.salesAmendedQuote('2', '1')), findsOneWidget);
+    expect(tester.widget<Text>(_key('quote-total')).data, contains('240.00'));
+    expect(_filled(tester), 'Go on editing');
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Send revision 2')), findsOneWidget);
+  });
+
+  testWidgets('the list marks the row of an amended quote and keeps its total with VAT', (tester) async {
+    await _open(tester, const CustomerQuotesScreen(), seed: (d) async {
+      await _quote(d, const [_mugs]);
+      await d.quotes.amend(d.workspaceId, 'quote-1');
+    });
+    expect(find.text('Revision 2 in draft'), findsOneWidget);
+    expect(find.textContaining('240.00'), findsWidgets);
+    expect(find.textContaining('200.00'), findsNothing);
+  });
+
+  testWidgets('accepted goods become an order first, the invoice beside it; nothing to correct, no Corrections', (tester) async {
+    await _open(tester, quotePage, seed: (d) => _quote(d, const [_mugs, _advice], accepted: true, note: 'PO 77 by phone'));
+    expect(_filled(tester), _en.quoteMakeOrder);
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text(_en.quoteConvert)), findsOneWidget);
+    expect(_key('quote-more'), findsNothing);
+    expect(find.text(_en.quoteDecisionNote('PO 77 by phone')), findsOneWidget);
+  });
+
+  testWidgets('accepted services are invoiced first', (tester) async {
+    await _open(tester, quotePage, seed: (d) => _quote(d, const [_advice], accepted: true));
+    expect(_filled(tester), _en.quoteConvert);
+  });
+
+  testWidgets('without the right to issue no step is offered and the page says who can', (tester) async {
+    await _open(
+      tester,
+      quotePage,
+      permissions: const {WorkspacePermission.viewFinances},
+      seed: (d) => _quote(d, const [_mugs], accepted: true),
+    );
+    expect(find.descendant(of: find.byType(AppBar), matching: find.byType(FilledButton)), findsNothing);
+    expect(find.text(_en.salesNextStepByOthers(_en.quoteMakeOrder)), findsOneWidget);
+  });
+
+  group('an order', () {
+    /// A confirmed order of [lines].
+    Future<void> confirmed(_Desk d, List<StandaloneLine> lines) async =>
+        d.orders.seedConfirmed(d.workspaceId, subjectId: 'c-1', lines: lines, orderedOn: _now);
+
+    testWidgets('with goods left is delivered first, with what is left, and says where it stands', (tester) async {
+      await _open(tester, orderPage, seed: (d) => confirmed(d, const [_mugs]));
+      expect(_filled(tester), 'Deliver · 20 of 20 left');
+      expect(find.descendant(of: find.byType(AppBar), matching: find.text(_en.orderInvoice)), findsOneWidget);
+      expect(tester.widget<Text>(_key('order-standing')).data, '0 of 20 delivered · not invoiced');
+      await tester.tap(_key('order-deliver'));
+      await _settle(tester);
+      expect(find.byType(TextField), findsWidgets, reason: 'the delivery sheet is open');
+    });
+
+    testWidgets('of services alone is invoiced first and says nothing of delivery', (tester) async {
+      await _open(tester, orderPage, seed: (d) => confirmed(d, const [_advice]));
+      expect(_filled(tester), _en.orderInvoice);
+      expect(tester.widget<Text>(_key('order-standing')).data, 'Not invoiced');
+    });
+
+    testWidgets('being amended names both revisions and goes on being edited; its total stays', (tester) async {
+      await _open(tester, orderPage, seed: (d) async {
+        await confirmed(d, const [_mugs]);
+        await d.orders.amend(d.workspaceId, 'order-1');
+      });
+      expect(find.text(_en.salesAmendedOrder('2', '1')), findsOneWidget);
+      expect(tester.widget<Text>(_key('order-total')).data, contains('240.00'));
+      expect(_filled(tester), 'Go on editing');
+      expect(find.descendant(of: find.byType(AppBar), matching: find.text('Confirm revision 2')), findsOneWidget);
+    });
+
+    testWidgets('Amend opens the editor on the draft', (tester) async {
+      await _open(tester, orderPage, seed: (d) => confirmed(d, const [_mugs]));
+      await tester.tap(_key('order-more'));
+      await _settle(tester);
+      await tester.tap(_key('order-amend'));
+      await _settle(tester);
+      expect(find.text('edit-order-1'), findsOneWidget);
+    });
+
+    testWidgets('stands in the State column of the list as on its page', (tester) async {
+      await _open(tester, const CustomerOrdersScreen(), width: 1440, seed: (d) => confirmed(d, const [_mugs]));
+      expect(find.text('0 of 20 delivered · not invoiced'), findsOneWidget);
+    });
+  });
+}

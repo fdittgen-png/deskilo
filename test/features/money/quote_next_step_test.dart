@@ -21,7 +21,7 @@ StandaloneLine _line(String id, {String quantity = '20', String unit = 'C62', St
 );
 
 final _goods = _line('g');
-final _service = _line('s', quantity: '2', unit: 'DAY', supply: 'services');
+final _service = _line('s', quantity: '2', unit: 'DAY', supply: 'general');
 const _totals = QuoteTotals(totalCents: 28800, currency: 'EUR');
 
 QuoteRevision _offer(int revision, List<StandaloneLine> lines, {bool sent = true, List<String> missing = const []}) =>

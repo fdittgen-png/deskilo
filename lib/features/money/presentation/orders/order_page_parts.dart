@@ -18,6 +18,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/customer_order.dart';
+import '../../domain/order_next_step.dart';
 import '../order_print.dart';
 import '../payment_method_labels.dart';
 import '../quotes/document_vat_lines.dart';
@@ -33,7 +34,19 @@ import 'order_text.dart';
 /// Who ordered, how much it comes to once confirmed, and where it stands: the
 /// state is said here and nowhere else on the page.
 class OrderSummaryCard extends ConsumerWidget {
-  const OrderSummaryCard({super.key, required this.order, this.customer});
+  const OrderSummaryCard({
+    super.key,
+    required this.order,
+    required this.deliveriesOn,
+    required this.mayAct,
+    this.customer,
+  });
+
+  /// Whether goods leave on deliveries, so that the card says how much left.
+  final bool deliveriesOn;
+
+  /// Whether the person finds the next step as a button; else the card says it and who may take it.
+  final bool mayAct;
 
   final CustomerOrder order;
 
@@ -52,6 +65,8 @@ class OrderSummaryCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSpacing.sm,
         children: [
+          if (orderStandingText(context, order, deliveriesOn: deliveriesOn) case final standing?)
+            Text(standing, key: const ValueKey('order-standing'), style: theme.textTheme.titleMedium),
           if (customer case final name?)
             Text(name, key: const ValueKey('order-customer'), style: theme.textTheme.titleSmall),
           Wrap(
@@ -59,9 +74,13 @@ class OrderSummaryCard extends ConsumerWidget {
             runSpacing: AppSpacing.sm,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              if (shown?.totals case final totals?)
+              if (order.amendment != null && shown!.missing.isNotEmpty)
+                Text(l10n.draftTotalOpen, key: const ValueKey('order-total-open')),
+              if (order.saidTotals case final totals?)
                 Text(
-                  quoteAmount(context, totals),
+                  order.amendment == null
+                      ? quoteAmount(context, totals)
+                      : l10n.salesRevisionTotal('${order.current!.revision}', quoteAmount(context, totals)),
                   key: const ValueKey('order-total'),
                   style: theme.textTheme.headlineMedium?.emphasised.copyWith(
                     fontFeatures: const [FontFeature.tabularFigures()],
@@ -74,7 +93,22 @@ class OrderSummaryCard extends ConsumerWidget {
               ?orderPaymentChip(context, order, key: const ValueKey('order-payment')),
             ],
           ),
-          if (shown?.totals case final totals?) DocumentVatLines(totals: totals),
+          if (order.saidTotals case final totals?) DocumentVatLines(totals: totals),
+          if (order.amendment case final next?) ...[
+            Text(
+              l10n.salesAmendedOrder('${next.revision}', '${order.current!.revision}'),
+              key: const ValueKey('order-amendment'),
+            ),
+            if (next.missing.isEmpty)
+              Text(draftNetText(context, next.lines), key: const ValueKey('order-amendment-net'), style: quiet),
+          ],
+          if (!mayAct)
+            if (orderSteps(order, deliveriesOn: deliveriesOn).where((s) => s.writes).firstOrNull case final step?)
+              Text(
+                l10n.salesNextStepByOthers(orderStepLabel(l10n, order, step, deliveriesOn: deliveriesOn)),
+                key: const ValueKey('order-next-by-others'),
+                style: quiet,
+              ),
           if (shown != null) ...[
             Text(l10n.orderOrderedOnLine(quoteDate(context, shown.orderedOn)), style: quiet),
             if (shown.requestedOn case final day?)
