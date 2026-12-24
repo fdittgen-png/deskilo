@@ -50,10 +50,13 @@ import '../widgets/seller_facts_way.dart';
 import 'money_view_data.dart';
 
 class CustomerQuoteEditorScreen extends ConsumerStatefulWidget {
-  const CustomerQuoteEditorScreen({super.key, required this.quoteId});
+  const CustomerQuoteEditorScreen({super.key, required this.quoteId, this.showMissing = false});
 
   /// The quote being edited, or `new`.
   final String quoteId;
+
+  /// Whether the editor opens at the first part the draft still lacks.
+  final bool showMissing;
 
   @override
   ConsumerState<CustomerQuoteEditorScreen> createState() => _EditorState();
@@ -207,6 +210,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
       _form
         ..load(read.requireValue)
         ..markClean(context);
+      if (widget.showMissing) _form.doc.leadToMissingOnceBuilt();
     }
     Widget body;
     if (id == null) {

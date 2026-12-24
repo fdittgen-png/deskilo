@@ -2,7 +2,10 @@
 //
 // What an unfinished quote or order still asks for: the parts the server named as missing, each said at its field, the
 // first one named beside the actions, and the way to it.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -108,6 +111,53 @@ extension DocumentAsks on CommercialDocumentDraft {
     final first? => words('${first.index + 1}', _askWords(l, first.fact)!),
     null => null,
   };
+
+  /// Brings the first part asked for into view and puts the cursor in its field, where the field is typed in; nothing
+  /// when there is none.
+  Future<void> leadToMissing() async {
+    final first = firstAsk;
+    if (first == null) return;
+    final line = lines[first.index];
+    if (line.asking.place.currentContext case final place?) await Scrollable.ensureVisible(place);
+    line.asking.nodes[first.fact]?.requestFocus();
+  }
+
+  /// Leads to the first part asked for once the page that is being built stands: how an editor opens at that field.
+  void leadToMissingOnceBuilt() => WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(leadToMissing()));
+}
+
+/// The first part of a line that [missing], the server's names, asks for, as a sentence built by [words] from the
+/// line's place and what to do: what a page says where the draft is only shown. Null when no line lacks a part that a
+/// person fills in at its field.
+String? missingSaid(AppLocalizations l, List<String> missing, String Function(String line, String what) words) {
+  ({int line, int part})? first;
+  for (final key in missing) {
+    final named = standaloneLineMissing(key);
+    final line = int.tryParse(named?.position ?? '');
+    final part = named == null ? -1 : _parts.indexOf(named.fact);
+    if (line == null || part < 0) continue;
+    if (first == null || line < first.line || (line == first.line && part < first.part)) first = (line: line, part: part);
+  }
+  return first == null ? null : words('${first.line}', _askWords(l, _parts[first.part])!);
+}
+
+/// The button on a document's own page, under the sentence of what is missing, that opens the editor at that field.
+class MissingWay extends StatelessWidget {
+  const MissingWay({super.key, required this.address, required this.keyPrefix});
+
+  /// The editor's address, with the wish to open at what is missing.
+  final String address;
+  final String keyPrefix;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: TextButton(
+      key: ValueKey('$keyPrefix-show-missing'),
+      onPressed: () => context.go(address),
+      child: Text(context.l10n.draftShowMissing),
+    ),
+  );
 }
 
 /// The button beside a document's message that leads to the first part it still asks for; nothing when there is none.
@@ -117,15 +167,6 @@ class LeadToMissing extends StatelessWidget {
   final CommercialDocumentDraft draft;
   final String keyPrefix;
 
-  /// Brings the line into view and puts the cursor in its field, where the field is typed in.
-  Future<void> _lead() async {
-    final first = draft.firstAsk;
-    if (first == null) return;
-    final line = draft.lines[first.index];
-    if (line.asking.place.currentContext case final place?) await Scrollable.ensureVisible(place);
-    line.asking.nodes[first.fact]?.requestFocus();
-  }
-
   @override
   Widget build(BuildContext context) => draft.firstAsk == null
       ? const SizedBox.shrink()
@@ -133,7 +174,7 @@ class LeadToMissing extends StatelessWidget {
           alignment: AlignmentDirectional.centerStart,
           child: TextButton(
             key: ValueKey('$keyPrefix-show-missing'),
-            onPressed: _lead,
+            onPressed: draft.leadToMissing,
             child: Text(context.l10n.draftShowMissing),
           ),
         );

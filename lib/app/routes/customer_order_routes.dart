@@ -6,6 +6,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/list_detail_route.dart';
+import '../../core/navigation/routes.dart';
 import '../../features/money/presentation/screens/customer_order_editor_screen.dart';
 import '../../features/money/presentation/screens/customer_order_screen.dart';
 import '../../features/money/presentation/screens/customer_orders_screen.dart';
@@ -36,7 +37,10 @@ List<RouteBase> customerOrderRoutes(RouteEnv env) {
     GoRoute(
       path: '/money/orders/:id/edit',
       redirect: guard,
-      builder: (context, state) => CustomerOrderEditorScreen(orderId: state.pathParameters[_orderIdParam]!),
+      builder: (context, state) => CustomerOrderEditorScreen(
+        orderId: state.pathParameters[_orderIdParam]!,
+        showMissing: Routes.showsMissing(state.uri),
+      ),
     ),
   ];
 }

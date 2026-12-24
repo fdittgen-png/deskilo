@@ -55,10 +55,13 @@ import '../standalone/standalone_line_form.dart' show StandaloneLineForm;
 import 'money_view_data.dart';
 
 class CustomerOrderEditorScreen extends ConsumerStatefulWidget {
-  const CustomerOrderEditorScreen({super.key, required this.orderId});
+  const CustomerOrderEditorScreen({super.key, required this.orderId, this.showMissing = false});
 
   /// The order being edited, or `new`.
   final String orderId;
+
+  /// Whether the editor opens at the first part the draft still lacks.
+  final bool showMissing;
 
   @override
   ConsumerState<CustomerOrderEditorScreen> createState() => _EditorState();
@@ -222,7 +225,10 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     // The working draft is taken before the page under it is built, so the
     // bar's actions and the fields say the same order from the first frame.
     // #4414 kept: a guard on the draft taken, the failure is drawn below
-    if (read != null && read.hasValue && !read.hasError) _form.load(read.requireValue);
+    if (read != null && read.hasValue && !read.hasError) {
+      _form.load(read.requireValue);
+      if (widget.showMissing) _form.doc.leadToMissingOnceBuilt();
+    }
     final Widget body;
     if (id == null) {
       body = const SizedBox.shrink();

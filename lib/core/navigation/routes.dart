@@ -230,10 +230,17 @@ abstract final class Routes {
       '/members/managed?member=$memberId';
   static String moneyEngagement(String id) => '/money/engagements/$id';
   static String moneyOrder(String id) => '/money/orders/$id';
-  static String moneyOrderEdit(String id) => '/money/orders/$id/edit';
+  static String moneyOrderEdit(String id, {bool showMissing = false}) => '/money/orders/$id/edit${_missingQuery(showMissing)}';
   static String moneyProject(String id) => '/money/projects/$id';
   static String moneyQuote(String id) => '/money/quotes/$id';
-  static String moneyQuoteEdit(String id) => '/money/quotes/$id/edit';
+  static String moneyQuoteEdit(String id, {bool showMissing = false}) => '/money/quotes/$id/edit${_missingQuery(showMissing)}';
+
+  /// What an editor's address says so that the editor opens at the first part the draft still lacks.
+  static String _missingQuery(bool showMissing) => showMissing ? '?show=missing' : '';
+
+  /// Whether [address] asks its editor to open at the first part the draft still lacks.
+  static bool showsMissing(Uri address) => address.queryParameters['show'] == 'missing';
+
   /// #3636 -- the calendar's sessions board on [day].
   static String calendarSessionsOn(DateTime day) => '/calendar?day=${isoDay(day)}&board=sessions';
   static String sessionRosterOf(String sessionId) => '/sessions/roster/$sessionId';

@@ -50,6 +50,7 @@ import '../quotes/quote_decision_sheet.dart';
 import '../quotes/quote_page_parts.dart';
 import '../quotes/quote_text.dart';
 import '../sent_invoice.dart';
+import '../standalone/line_asks.dart';
 import '../widgets/seller_facts_way.dart';
 import 'money_view_data.dart';
 
@@ -72,6 +73,19 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
   /// The facts the last refusal named; the business's own can be entered from here.
   List<String> _missing = const [];
 
+  /// Whether [_said] names a part of a line to be filled in, so that the editor opens at its field from here.
+  bool _asksForPart = false;
+
+  /// What the page says of a quote that was not sent because [missing] is left out: the first part and its line, or the
+  /// facts themselves where no part of a line is among them.
+  void _sayMissing(List<String> missing) {
+    final l10n = context.l10n;
+    final part = missingSaid(l10n, missing, l10n.quoteNotSentMissing);
+    _asksForPart = part != null;
+    _said = part ?? quoteRefusalText(l10n, QuoteRefusal(QuoteRefusalKind.incomplete, missing: missing));
+    _missing = missing;
+  }
+
   Future<void> _run(
     String workspaceId,
     Future<CommandOutcome<Object?>> Function(CustomerQuoteCommands) act, {
@@ -81,6 +95,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
       _busy = true;
       _said = null;
       _missing = const [];
+      _asksForPart = false;
     });
     final outcome = await act(ref.read(customerQuoteCommandProvider));
     if (!mounted) return;
@@ -100,6 +115,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
         CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)) => quoteMissingFacts(refusal),
         _ => const [],
       };
+      if (_missing.isNotEmpty) _sayMissing(_missing);
     });
     if (leave && outcome is CommandDone) context.go(Routes.moneyQuotes);
   }
@@ -110,6 +126,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
       _busy = true;
       _said = null;
       _missing = const [];
+      _asksForPart = false;
     });
     final outcome = await ref.read(customerOrderCommandProvider).fromQuote(workspaceId, quote.id);
     if (!mounted) return;
@@ -233,6 +250,8 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
           'quote-send',
           l10n.quoteSend,
           () => unawaited(() async {
+            // the server would refuse it: nothing is asked and nothing is sent
+            if (draft.missing.isNotEmpty) return setState(() => _sayMissing(draft.missing));
             // #4817 -- the page sends the draft as last saved: it says so, with the lines that go out
             if (!await _confirmSend(draft)) return;
             await _run(
@@ -336,12 +355,14 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
               canIssue: canIssue,
               said: _said,
               missing: _missing,
+              asksForPart: _asksForPart,
               // entered: the refusal no longer holds, and the quote can be sent again
               onFilled: () {
                 if (!mounted) return;
                 setState(() {
                   _said = null;
                   _missing = const [];
+                  _asksForPart = false;
                 });
               },
             ),
@@ -359,6 +380,7 @@ class _Content extends ConsumerWidget {
     required this.canIssue,
     required this.said,
     required this.missing,
+    required this.asksForPart,
     required this.onFilled,
   });
 
@@ -372,6 +394,9 @@ class _Content extends ConsumerWidget {
   /// The facts [said] names, and what happens once the business's own are entered.
   final List<String> missing;
   final VoidCallback onFilled;
+
+  /// Whether [said] names a part of a line, which the editor is then opened at.
+  final bool asksForPart;
 
   /// Whether an accepted line offers its engagement: the feature is on, the
   /// person may issue, and the accepted revision is the one shown.
@@ -401,6 +426,7 @@ class _Content extends ConsumerWidget {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
+        if (asksForPart) MissingWay(address: Routes.moneyQuoteEdit(quote.id, showMissing: true), keyPrefix: 'quote'),
         QuoteSummaryCard(quote: quote, customer: names[quote.subjectId]),
         if (shown != null) ...[
           const SizedBox(height: AppSpacing.md),
