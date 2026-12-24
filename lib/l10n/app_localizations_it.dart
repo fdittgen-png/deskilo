@@ -52666,6 +52666,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get setupDraftSaving => 'Salvataggio della bozza…';
 
   @override
+  String get setupEmployeesNoRight =>
+      'Non hai ancora nessuno dei due diritti. La pagina dei dipendenti si apre appena il tuo ruolo ne ha uno.';
+
+  @override
+  String get setupEmployeesOpen => 'Apri i dipendenti';
+
+  @override
+  String get setupEmployeesRoles => 'Apri i ruoli';
+
+  @override
   String setupGoalBecause(String milestone) {
     return 'Perché il Suo obiettivo è: $milestone.';
   }
@@ -54129,6 +54139,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Inviare le fatture tramite la piattaforma di fatturazione elettronica.';
 
   @override
+  String get setupStepHintEmployees =>
+      'Dai prima a un ruolo il diritto di vedere o di gestire le paghe: all’inizio non lo ha nessuno, nemmeno un proprietario. Indica poi per ogni persona da quando è impiegata, a quali condizioni e su quale conto bancario.';
+
+  @override
   String get setupStepHintFirstBooking =>
       'Prenoti un posto come farebbe un membro.';
 
@@ -54294,6 +54308,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupStepTitleEinvoicing => 'Fatturazione elettronica';
+
+  @override
+  String get setupStepTitleEmployees => 'Dipendenti e diritti sulle paghe';
 
   @override
   String get setupStepTitleFirstBooking => 'Una prima prenotazione';

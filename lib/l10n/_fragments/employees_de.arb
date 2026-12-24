@@ -85,5 +85,10 @@
   "employmentAbsenceSeen": "{name} sieht das unter Ich. Den Grund lesen {name} und wer entscheidet.",
   "employmentAbsenceBackLead": "Die Abwesenheit endet jetzt.",
   "employmentAbsenceNone": "Keine Abwesenheit besteht oder wartet.",
-  "employeesAdd": "Person hinzufügen"
+  "employeesAdd": "Person hinzufügen",
+  "setupStepTitleEmployees": "Beschäftigte und Lohnrechte",
+  "setupStepHintEmployees": "Gib zuerst einer Rolle das Recht, Löhne einzusehen oder zu verwalten: Von Haus aus hat es niemand, auch kein Inhaber. Gib danach für jede Person an, seit wann sie beschäftigt ist, zu welchen Bedingungen und auf welches Bankkonto.",
+  "setupEmployeesRoles": "Rollen öffnen",
+  "setupEmployeesOpen": "Beschäftigte öffnen",
+  "setupEmployeesNoRight": "Du hast noch keines der beiden Rechte. Die Seite der Beschäftigten öffnet sich, sobald deine Rolle eines davon hat."
 }

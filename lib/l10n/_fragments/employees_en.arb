@@ -447,5 +447,25 @@
   "employeesAdd": "Add a person",
   "@employeesAdd": {
     "description": "opens the employment of somebody who has none yet"
+  },
+  "setupStepTitleEmployees": "Employees and pay rights",
+  "@setupStepTitleEmployees": {
+    "description": "setupStepTitle: the label for case 'employees'."
+  },
+  "setupStepHintEmployees": "First give a role the right to see or to manage pay: nobody holds either of them by default, not even an owner. Then state for each person since when they are employed, on what terms and to which bank account.",
+  "@setupStepHintEmployees": {
+    "description": "setupStepHint: the label for case 'employees'."
+  },
+  "setupEmployeesRoles": "Open the roles",
+  "@setupEmployeesRoles": {
+    "description": "the button of the setup step to the page where a role gets a right"
+  },
+  "setupEmployeesOpen": "Open the employees",
+  "@setupEmployeesOpen": {
+    "description": "the button of the setup step to the page of the employees"
+  },
+  "setupEmployeesNoRight": "You hold neither right yet. The page of the employees opens once your role has one of them.",
+  "@setupEmployeesNoRight": {
+    "description": "said in the setup step to a reader without a right over pay"
   }
 }

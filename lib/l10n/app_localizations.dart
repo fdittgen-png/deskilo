@@ -80657,6 +80657,24 @@ abstract class AppLocalizations {
   /// **'Saving draft…'**
   String get setupDraftSaving;
 
+  /// said in the setup step to a reader without a right over pay
+  ///
+  /// In en, this message translates to:
+  /// **'You hold neither right yet. The page of the employees opens once your role has one of them.'**
+  String get setupEmployeesNoRight;
+
+  /// the button of the setup step to the page of the employees
+  ///
+  /// In en, this message translates to:
+  /// **'Open the employees'**
+  String get setupEmployeesOpen;
+
+  /// the button of the setup step to the page where a role gets a right
+  ///
+  /// In en, this message translates to:
+  /// **'Open the roles'**
+  String get setupEmployeesRoles;
+
   /// #3076 — the check page says which goal decides what stops opening.
   ///
   /// In en, this message translates to:
@@ -82942,6 +82960,12 @@ abstract class AppLocalizations {
   /// **'Sending invoices through the e-invoicing platform.'**
   String get setupStepHintEinvoicing;
 
+  /// setupStepHint: the label for case 'employees'.
+  ///
+  /// In en, this message translates to:
+  /// **'First give a role the right to see or to manage pay: nobody holds either of them by default, not even an owner. Then state for each person since when they are employed, on what terms and to which bank account.'**
+  String get setupStepHintEmployees;
+
   /// #3485 setupStepHint: the label for case 'first_booking'.
   ///
   /// In en, this message translates to:
@@ -83217,6 +83241,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'E-invoicing'**
   String get setupStepTitleEinvoicing;
+
+  /// setupStepTitle: the label for case 'employees'.
+  ///
+  /// In en, this message translates to:
+  /// **'Employees and pay rights'**
+  String get setupStepTitleEmployees;
 
   /// #3485 setupStepTitle: the label for case 'first_booking'.
   ///

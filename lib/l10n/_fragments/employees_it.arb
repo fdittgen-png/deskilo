@@ -85,5 +85,10 @@
   "employmentAbsenceSeen": "{name} lo vede in Io. Il motivo lo leggono {name} e chi decide.",
   "employmentAbsenceBackLead": "L’assenza termina ora.",
   "employmentAbsenceNone": "Nessuna assenza in corso o in attesa.",
-  "employeesAdd": "Aggiungi una persona"
+  "employeesAdd": "Aggiungi una persona",
+  "setupStepTitleEmployees": "Dipendenti e diritti sulle paghe",
+  "setupStepHintEmployees": "Dai prima a un ruolo il diritto di vedere o di gestire le paghe: all’inizio non lo ha nessuno, nemmeno un proprietario. Indica poi per ogni persona da quando è impiegata, a quali condizioni e su quale conto bancario.",
+  "setupEmployeesRoles": "Apri i ruoli",
+  "setupEmployeesOpen": "Apri i dipendenti",
+  "setupEmployeesNoRight": "Non hai ancora nessuno dei due diritti. La pagina dei dipendenti si apre appena il tuo ruolo ne ha uno."
 }

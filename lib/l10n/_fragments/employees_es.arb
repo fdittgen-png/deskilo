@@ -85,5 +85,10 @@
   "employmentAbsenceSeen": "{name} lo ve en Yo. El motivo lo leen {name} y quien decide.",
   "employmentAbsenceBackLead": "La ausencia termina ahora.",
   "employmentAbsenceNone": "No hay ninguna ausencia vigente ni en espera.",
-  "employeesAdd": "Añadir una persona"
+  "employeesAdd": "Añadir una persona",
+  "setupStepTitleEmployees": "Personal empleado y derechos sobre sueldos",
+  "setupStepHintEmployees": "Primero dé a un rol el derecho de ver o de gestionar los sueldos: al principio no lo tiene nadie, ni siquiera un propietario. Después indique de cada persona desde cuándo está empleada, en qué condiciones y a qué cuenta bancaria.",
+  "setupEmployeesRoles": "Abrir los roles",
+  "setupEmployeesOpen": "Abrir el personal empleado",
+  "setupEmployeesNoRight": "Aún no tiene ninguno de los dos derechos. La página del personal se abre en cuanto su rol tenga uno de ellos."
 }

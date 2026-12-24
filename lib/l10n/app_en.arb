@@ -68318,6 +68318,18 @@
   "@setupDraftSaving": {
     "description": "#2869 setup drafts: while a setup step's draft is being saved"
   },
+  "setupEmployeesNoRight": "You hold neither right yet. The page of the employees opens once your role has one of them.",
+  "@setupEmployeesNoRight": {
+    "description": "said in the setup step to a reader without a right over pay"
+  },
+  "setupEmployeesOpen": "Open the employees",
+  "@setupEmployeesOpen": {
+    "description": "the button of the setup step to the page of the employees"
+  },
+  "setupEmployeesRoles": "Open the roles",
+  "@setupEmployeesRoles": {
+    "description": "the button of the setup step to the page where a role gets a right"
+  },
   "setupGoalBecause": "Because your goal is {milestone}.",
   "@setupGoalBecause": {
     "description": "#3076 — the check page says which goal decides what stops opening.",
@@ -70155,6 +70167,10 @@
   "@setupStepHintEinvoicing": {
     "description": "#3485 setupStepHint: the label for case 'einvoicing'."
   },
+  "setupStepHintEmployees": "First give a role the right to see or to manage pay: nobody holds either of them by default, not even an owner. Then state for each person since when they are employed, on what terms and to which bank account.",
+  "@setupStepHintEmployees": {
+    "description": "setupStepHint: the label for case 'employees'."
+  },
   "setupStepHintFirstBooking": "Book a place the way a member would.",
   "@setupStepHintFirstBooking": {
     "description": "#3485 setupStepHint: the label for case 'first_booking'."
@@ -70349,6 +70365,10 @@
   "setupStepTitleEinvoicing": "E-invoicing",
   "@setupStepTitleEinvoicing": {
     "description": "#3485 setupStepTitle: the label for case 'einvoicing'."
+  },
+  "setupStepTitleEmployees": "Employees and pay rights",
+  "@setupStepTitleEmployees": {
+    "description": "setupStepTitle: the label for case 'employees'."
   },
   "setupStepTitleFirstBooking": "A first booking",
   "@setupStepTitleFirstBooking": {

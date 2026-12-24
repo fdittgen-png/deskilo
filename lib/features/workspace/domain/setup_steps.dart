@@ -375,6 +375,17 @@ const List<SetupStep> setupSteps = [
     required: false,
     estimateMinutes: 2,
   ),
+  // The employees: which role sees or manages pay, then since when and on what terms each person is employed. What is
+  // stated about somebody is read by few, so the server proves nothing here and the owner says when it is done.
+  SetupStep(
+    'employees',
+    group: SetupGroup.run,
+    milestone: SetupMilestone.live,
+    route: '/setup/step/employees',
+    evidence: 'manual',
+    feature: WorkspaceFeature.employees,
+    required: false,
+  ),
   // ── Grow: invoices, tax, accounting ─────────────────────────────────
   SetupStep(
     'legal_identity',

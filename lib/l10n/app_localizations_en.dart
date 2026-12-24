@@ -52196,6 +52196,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupDraftSaving => 'Saving draft…';
 
   @override
+  String get setupEmployeesNoRight =>
+      'You hold neither right yet. The page of the employees opens once your role has one of them.';
+
+  @override
+  String get setupEmployeesOpen => 'Open the employees';
+
+  @override
+  String get setupEmployeesRoles => 'Open the roles';
+
+  @override
   String setupGoalBecause(String milestone) {
     return 'Because your goal is $milestone.';
   }
@@ -53649,6 +53659,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sending invoices through the e-invoicing platform.';
 
   @override
+  String get setupStepHintEmployees =>
+      'First give a role the right to see or to manage pay: nobody holds either of them by default, not even an owner. Then state for each person since when they are employed, on what terms and to which bank account.';
+
+  @override
   String get setupStepHintFirstBooking =>
       'Book a place the way a member would.';
 
@@ -53811,6 +53825,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupStepTitleEinvoicing => 'E-invoicing';
+
+  @override
+  String get setupStepTitleEmployees => 'Employees and pay rights';
 
   @override
   String get setupStepTitleFirstBooking => 'A first booking';

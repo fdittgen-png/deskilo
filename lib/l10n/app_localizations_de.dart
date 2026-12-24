@@ -52727,6 +52727,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupDraftSaving => 'Entwurf wird gespeichert…';
 
   @override
+  String get setupEmployeesNoRight =>
+      'Du hast noch keines der beiden Rechte. Die Seite der Beschäftigten öffnet sich, sobald deine Rolle eines davon hat.';
+
+  @override
+  String get setupEmployeesOpen => 'Beschäftigte öffnen';
+
+  @override
+  String get setupEmployeesRoles => 'Rollen öffnen';
+
+  @override
   String setupGoalBecause(String milestone) {
     return 'Weil Ihr Ziel lautet: $milestone.';
   }
@@ -54199,6 +54209,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Rechnungen über die E-Rechnungsplattform senden.';
 
   @override
+  String get setupStepHintEmployees =>
+      'Gib zuerst einer Rolle das Recht, Löhne einzusehen oder zu verwalten: Von Haus aus hat es niemand, auch kein Inhaber. Gib danach für jede Person an, seit wann sie beschäftigt ist, zu welchen Bedingungen und auf welches Bankkonto.';
+
+  @override
   String get setupStepHintFirstBooking =>
       'Einen Platz buchen, wie es ein Mitglied tun würde.';
 
@@ -54366,6 +54380,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupStepTitleEinvoicing => 'E-Rechnung';
+
+  @override
+  String get setupStepTitleEmployees => 'Beschäftigte und Lohnrechte';
 
   @override
   String get setupStepTitleFirstBooking => 'Eine erste Buchung';
