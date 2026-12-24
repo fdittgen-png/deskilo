@@ -14607,7 +14607,6 @@
   "invoiceTemplateHeaderLabel": "Kopfband",
   "invoiceTemplateHint": "Drei Berichtsbänder auf dem PDF — das E-Rechnungs-XML bleibt unangetastet. Liquid-Bedingungen und -Schleifen, dann Zeilen-Markup:",
   "invoiceTemplateIntroLabel": "Einleitung (über dem Empfängerblock)",
-  "invoiceTemplateNoPreview": "Stellen Sie zuerst eine Rechnung aus — die Vorschau rendert die neueste.",
   "invoiceTemplatePresets": "Vorlagen",
   "invoiceTemplatePreview": "Vorschau",
   "invoiceTemplateQuickPreview": "Schnellvorschau",
@@ -24340,10 +24339,6 @@
   "reportLayoutInherited": "Diese Sprache hat kein eigenes Layout: Gedruckt wird das Layout der Standardsprache.",
   "@reportLayoutInherited": {
     "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"
-  },
-  "reportLayoutPreview": "Seitenvorschau",
-  "@reportLayoutPreview": {
-    "description": "Button: open the page-true preview of the layout (#875)"
   },
   "reportLayoutRemove": "Layout entfernen (Bänder)",
   "@reportLayoutRemove": {

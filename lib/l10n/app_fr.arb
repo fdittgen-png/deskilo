@@ -14607,7 +14607,6 @@
   "invoiceTemplateHeaderLabel": "Bande d'en-tête",
   "invoiceTemplateHint": "Trois bandes de rapport rendues sur le PDF — le XML de facture électronique n'est jamais modifié. Conditions et boucles Liquid, puis balisage de ligne :",
   "invoiceTemplateIntroLabel": "Introduction (au-dessus du bloc destinataire)",
-  "invoiceTemplateNoPreview": "Émettez d'abord une facture — l'aperçu rend la plus récente.",
   "invoiceTemplatePresets": "Modèles",
   "invoiceTemplatePreview": "Aperçu",
   "invoiceTemplateQuickPreview": "Aperçu rapide",
@@ -24340,10 +24339,6 @@
   "reportLayoutInherited": "Cette langue n’a pas de maquette propre : la maquette de la langue par défaut est imprimée.",
   "@reportLayoutInherited": {
     "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"
-  },
-  "reportLayoutPreview": "Aperçu de la page",
-  "@reportLayoutPreview": {
-    "description": "Button: open the page-true preview of the layout (#875)"
   },
   "reportLayoutRemove": "Supprimer la maquette (bandes)",
   "@reportLayoutRemove": {

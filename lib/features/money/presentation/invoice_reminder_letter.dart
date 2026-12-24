@@ -33,7 +33,6 @@ import 'invoice_documents.dart'
         resolveMemberReportLanguage;
 import 'invoice_payment_code.dart';
 import 'printed_design.dart';
-import 'report_defaults.dart';
 import 'report_facts_of.dart';
 import 'report_image_resolve.dart';
 import 'report_layout_actions.dart';
@@ -66,7 +65,8 @@ Future<String> customerDocumentLanguage(WidgetRef ref, Invoice invoice) async {
 ///
 /// The `design` is what prints it on paper; with a layout there, the report is
 /// the bands behind it, and `data` is what the layout prints. An own band set
-/// that does not render is reported to the person when it is what prints.
+/// that does not render is reported to the person when it is what prints. The
+/// designer gives its unsaved [draft], which stands for the saved design.
 Future<({
   InvoiceReport report,
   PrintedDesign design,
@@ -81,7 +81,7 @@ reminderLetterReport(
   Invoice invoice, {
   required int level,
   required TaxReferenceSet reference,
-  ReportBands? draftBands,
+  InvoicePdfTemplate? draft,
 }) async {
   // #3850 — a reminder follows the invoice it reminds of: its frozen
   // language and conventions (a legacy invoice: the business's), so the
@@ -99,11 +99,8 @@ reminderLetterReport(
     level: level,
     reference: reference,
   );
-  final template = invoicePdfTemplateFor(ref).forLocale(language);
-  // The editor prints the bands on its screen, whatever the business saved.
-  final design = draftBands == null
-      ? workspaceDesignOf(ref, 'r$level', language: language, l10n: l10n)
-      : BandDesign(draftBands, own: true, shipped: defaultReminderBands(level, l10n));
+  final template = (draft ?? invoicePdfTemplateFor(ref)).forLocale(language);
+  final design = workspaceDesignOf(ref, 'r$level', language: language, l10n: l10n, draft: draft);
   final BandDesign(:bands, :own, shipped: shippedBands) = design.onBands;
   final texted = withOwnerTexts(data, template.texts);
   InvoiceReport shipped() => renderReportBands(bands: shippedBands, data: texted)!;
@@ -128,7 +125,7 @@ reminderLetterReport(
 /// the design [printedDesignOf] answers: a layout with the payment code where
 /// it has a place for it, or bands. A design that is refused, or bands taller
 /// than a page, give way to the ones behind: a reminder must never fail on a
-/// template. The [draftBands] of the editor stand before all of them.
+/// template. The [draft] of the designer stands for the design the business saved.
 Future<({List<int> bytes, String fileName, String title, String language})>
 buildReminderPdfFile(
   BuildContext context,
@@ -136,7 +133,7 @@ buildReminderPdfFile(
   Invoice invoice, {
   required int level,
   required TaxReferenceSet reference,
-  ReportBands? draftBands,
+  InvoicePdfTemplate? draft,
 }) async {
   // Read before any await: the context is not used across a gap.
   final mark = developmentMark(context, ref);
@@ -148,7 +145,7 @@ buildReminderPdfFile(
     invoice,
     level: level,
     reference: reference,
-    draftBands: draftBands,
+    draft: draft,
   );
   final (:title, :l10n, :design, :data, :report, language: _) = letter;
   final kind = 'r$level';

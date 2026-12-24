@@ -70,7 +70,7 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
   String watermark = '',
 }) async {
   final (:report, :title, :layoutXml, :data, :images) = source;
-  final printed = reportKindById(kind);
+  final printed = reportKindById(kind, reminderLevels: kMaxReminderLevels);
   final paper = printed?.printedOn(businessPaperOf(ref));
   Future<pw.Font> font(String asset) async =>
       pw.Font.ttf(await rootBundle.load(asset));

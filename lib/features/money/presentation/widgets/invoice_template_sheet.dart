@@ -24,6 +24,7 @@ import '../report_layout_design_actions.dart' show ReportLayoutDropZone;
 import '../screens/report_editor_screen.dart';
 import 'invoice_template_editor_actions.dart';
 import 'report_draft_actions.dart';
+import 'report_draft_documents.dart';
 import 'report_editor_dialogs.dart';
 import 'report_file_editor_actions.dart';
 import 'report_history_controls.dart';
@@ -88,7 +89,7 @@ class ReportTemplateEditor extends ConsumerStatefulWidget {
 }
 
 class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
-    with ReportDraftActions, ReportTemplateEditorActions, ReportFileEditorActions {
+    with ReportDraftActions, ReportDraftDocuments, ReportTemplateEditorActions, ReportFileEditorActions {
   @override
   late final TextEditingController editorHeader;
   @override
@@ -348,7 +349,6 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
             onExport: editorLayoutToExport == null ? null : editorExportLayout,
             onImport: editorImportLayout,
             onRemove: editorRemoveLayout,
-            onPreview: editorPreviewLayout,
           ),
         ),
       ],

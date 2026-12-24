@@ -139,23 +139,27 @@ final _invoice = Invoice(
   signature: 'f' * 64, documentLanguage: 'fr', formatLocale: 'fr',
 );
 
-/// The French business; [standard] switches the standard letter on.
-Workspace letterBusiness({bool standard = false, bool development = false}) => Workspace(
+/// The French business; [standard] switches the standard letter on, and
+/// [paper] is the paper it chose for its letters.
+Workspace letterBusiness({bool standard = false, bool development = false, String? paper}) => Workspace(
   id: 'ws-1', name: 'Atelier du Port', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris',
-  inviteCode: '', defaultLocale: 'fr', environment: development ? 'dev' : 'prod',
+  inviteCode: '', defaultLocale: 'fr', environment: development ? 'dev' : 'prod', paper: paper,
   featureFlags: {
     'invoicePdfTemplate': true, 'reportDesigner': true, 'invoicing': true, 'reportLayouts': true,
-    'letterStandard': standard,
+    'letterStandard': standard, 'dunning': true,
   },
 );
 
 /// An empty page of a business that designed [template] and uploaded
-/// [pictures], and what it hands to the person's other apps.
+/// [pictures], and what it hands to the person's other apps. It issued one
+/// invoice unless [invoiced] says otherwise.
 Future<({BuildContext context, WidgetRef ref, List<({List<int> bytes, String name})> shared})> pumpLetterBusiness(
   WidgetTester tester, {
   InvoicePdfTemplate template = InvoicePdfTemplate.empty,
   bool standard = false,
   bool development = false,
+  bool invoiced = true,
+  String? paper,
   Map<String, Uint8List> pictures = const {},
   List<Override> overrides = const [],
 }) async {
@@ -179,9 +183,9 @@ Future<({BuildContext context, WidgetRef ref, List<({List<int> bytes, String nam
         },
       ),
       currentWorkspaceProvider.overrideWith(
-          (ref) async => letterBusiness(standard: standard, development: development)),
+          (ref) async => letterBusiness(standard: standard, development: development, paper: paper)),
       invoicePdfTemplateProvider.overrideWith((ref) async => template),
-      invoicesProvider.overrideWith((ref) async => [_invoice]),
+      invoicesProvider.overrideWith((ref) async => [if (invoiced) _invoice]),
       invoiceMatchesProvider.overrideWith((ref) async => const <String, InvoiceMatch>{}),
       dunningRulesProvider.overrideWith((ref) async => const DunningRules()),
       purchaseOrdersAsSentProvider.overrideWith((ref, workspaceId) async => [_purchaseOrder]),

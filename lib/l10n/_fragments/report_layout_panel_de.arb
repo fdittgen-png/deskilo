@@ -24,10 +24,6 @@
   "@reportLayoutImport": {
     "description": "Button: import a layout XML (#875)"
   },
-  "reportLayoutPreview": "Seitenvorschau",
-  "@reportLayoutPreview": {
-    "description": "Button: open the page-true preview of the layout (#875)"
-  },
   "reportLayoutRemove": "Layout entfernen (Bänder)",
   "@reportLayoutRemove": {
     "description": "Button: remove the layout so the bands print again (#875)"

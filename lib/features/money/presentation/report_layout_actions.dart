@@ -24,6 +24,7 @@ import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/address_window.dart';
 import '../domain/invoice_issuer_country.dart';
+import '../domain/invoice_pdf_template.dart' show InvoicePdfTemplate;
 import '../domain/invoice_report.dart';
 import '../domain/pinned_pdf.dart';
 import '../domain/report_kind.dart';
@@ -81,6 +82,11 @@ class LayoutPrint {
   /// document made now.
   final DateTime? datedAt;
 }
+
+/// Why the engine refused a layout, worded as the check of a design file prints it:
+/// the class of the error, the place in the layout, and the cause where there is one.
+String layoutRefusalText(LayoutException e) =>
+    '${e.error.name}: ${e.detail}${e.cause == null ? '' : '\n\n${e.cause}'}';
 
 /// Traces that [design] ("report layout for INV-2026-0047") was refused by
 /// [e], with the place in the design, and what is done [instead].
@@ -191,14 +197,16 @@ Paper? kindPaperOf(WidgetRef ref, String kindId, {int reminderLevels = 9}) =>
 
 /// The design that prints the document [kindId] of the open workspace now, in
 /// [language] and with the words of [l10n]: [printedDesignOf] with the template,
-/// the features and the country that were read.
+/// the features and the country that were read. The designer gives its unsaved
+/// [draft], which stands for the template the business saved.
 PrintedDesign workspaceDesignOf(
   WidgetRef ref,
   String kindId, {
   required AppLocalizations l10n,
   String language = '',
+  InvoicePdfTemplate? draft,
 }) => printedDesignOf(
-  invoicePdfTemplateFor(ref),
+  draft ?? invoicePdfTemplateFor(ref),
   kindId,
   language: language,
   features: ref.read(enabledFeaturesSyncProvider),

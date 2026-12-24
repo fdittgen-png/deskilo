@@ -40157,12 +40157,6 @@ abstract class AppLocalizations {
   /// **'Intro (above the billed-to block)'**
   String get invoiceTemplateIntroLabel;
 
-  /// Invoice report editor (#470)
-  ///
-  /// In en, this message translates to:
-  /// **'Issue an invoice first — the preview renders your newest one.'**
-  String get invoiceTemplateNoPreview;
-
   /// Report UX: presets, quick preview, download (#474)
   ///
   /// In en, this message translates to:
@@ -68068,12 +68062,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This language has no layout of its own: the layout of the default language is printed.'**
   String get reportLayoutInherited;
-
-  /// Button: open the page-true preview of the layout (#875)
-  ///
-  /// In en, this message translates to:
-  /// **'Page preview'**
-  String get reportLayoutPreview;
 
   /// Button: remove the layout so the bands print again (#875)
   ///

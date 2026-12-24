@@ -34348,10 +34348,6 @@
   "@invoiceTemplateIntroLabel": {
     "description": "Invoice PDF template editor (#454)"
   },
-  "invoiceTemplateNoPreview": "Issue an invoice first — the preview renders your newest one.",
-  "@invoiceTemplateNoPreview": {
-    "description": "Invoice report editor (#470)"
-  },
   "invoiceTemplatePresets": "Templates",
   "@invoiceTemplatePresets": {
     "description": "Report UX: presets, quick preview, download (#474)"
@@ -57622,10 +57618,6 @@
   "reportLayoutInherited": "This language has no layout of its own: the layout of the default language is printed.",
   "@reportLayoutInherited": {
     "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"
-  },
-  "reportLayoutPreview": "Page preview",
-  "@reportLayoutPreview": {
-    "description": "Button: open the page-true preview of the layout (#875)"
   },
   "reportLayoutRemove": "Remove layout (use bands)",
   "@reportLayoutRemove": {

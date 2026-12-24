@@ -26279,10 +26279,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Einleitung (über dem Empfängerblock)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Stellen Sie zuerst eine Rechnung aus — die Vorschau rendert die neueste.';
-
-  @override
   String get invoiceTemplatePresets => 'Vorlagen';
 
   @override
@@ -44223,9 +44219,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportLayoutInherited =>
       'Diese Sprache hat kein eigenes Layout: Gedruckt wird das Layout der Standardsprache.';
-
-  @override
-  String get reportLayoutPreview => 'Seitenvorschau';
 
   @override
   String get reportLayoutRemove => 'Layout entfernen (Bänder)';

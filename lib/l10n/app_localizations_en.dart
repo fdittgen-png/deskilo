@@ -25999,10 +25999,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceTemplateIntroLabel => 'Intro (above the billed-to block)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Issue an invoice first — the preview renders your newest one.';
-
-  @override
   String get invoiceTemplatePresets => 'Templates';
 
   @override
@@ -43772,9 +43768,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportLayoutInherited =>
       'This language has no layout of its own: the layout of the default language is printed.';
-
-  @override
-  String get reportLayoutPreview => 'Page preview';
 
   @override
   String get reportLayoutRemove => 'Remove layout (use bands)';

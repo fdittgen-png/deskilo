@@ -227,15 +227,19 @@ class _Box {
 
   _Box inner(double? w, double? h) => _Box(w ?? this.w, h ?? this.h, images);
 
+  /// The elements of [zone], in a place of [height] where the design states one.
   Widget zone(LayoutZone zone, {double? height}) {
     if (zone.isEmpty) return SizedBox(height: height ?? 0);
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: children(zone.children, height: height ?? h),
+    );
+    if (height == null) return content;
+    // What is taller than its place runs on below it, as it does on the paper.
     return SizedBox(
       height: height,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: children(zone.children, height: height ?? h),
-      ),
+      child: OverflowBox(alignment: Alignment.topLeft, minHeight: 0, maxHeight: double.infinity, child: content),
     );
   }
 

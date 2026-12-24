@@ -14607,7 +14607,6 @@
   "invoiceTemplateHeaderLabel": "Banda di intestazione",
   "invoiceTemplateHint": "Tre bande di report rese sul PDF — l'XML della fattura elettronica non viene mai toccato. Condizioni e cicli Liquid, poi markup di riga:",
   "invoiceTemplateIntroLabel": "Introduzione (sopra il blocco del destinatario)",
-  "invoiceTemplateNoPreview": "Emetta prima una fattura — l'anteprima usa la più recente.",
   "invoiceTemplatePresets": "Modelli",
   "invoiceTemplatePreview": "Anteprima",
   "invoiceTemplateQuickPreview": "Anteprima rapida",
@@ -24340,10 +24339,6 @@
   "reportLayoutInherited": "Questa lingua non ha un layout proprio: viene stampato il layout della lingua predefinita.",
   "@reportLayoutInherited": {
     "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"
-  },
-  "reportLayoutPreview": "Anteprima pagina",
-  "@reportLayoutPreview": {
-    "description": "Button: open the page-true preview of the layout (#875)"
   },
   "reportLayoutRemove": "Rimuovi il layout (bande)",
   "@reportLayoutRemove": {

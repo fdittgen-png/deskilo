@@ -26184,10 +26184,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Introducción (sobre el bloque del destinatario)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Emita primero una factura — la vista previa usa la más reciente.';
-
-  @override
   String get invoiceTemplatePresets => 'Plantillas';
 
   @override
@@ -44068,9 +44064,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reportLayoutInherited =>
       'Este idioma no tiene maqueta propia: se imprime la maqueta del idioma predeterminado.';
-
-  @override
-  String get reportLayoutPreview => 'Vista de página';
 
   @override
   String get reportLayoutRemove => 'Quitar la maqueta (bandas)';

@@ -1022,10 +1022,6 @@
   "@invoiceTemplatePreview": {
     "description": "Invoice report editor (#470)"
   },
-  "invoiceTemplateNoPreview": "Issue an invoice first — the preview renders your newest one.",
-  "@invoiceTemplateNoPreview": {
-    "description": "Invoice report editor (#470)"
-  },
   "reminderPdfTitleFriendly": "Payment reminder",
   "@reminderPdfTitleFriendly": {
     "description": "Mahnwesen / reminder letters (#472)"

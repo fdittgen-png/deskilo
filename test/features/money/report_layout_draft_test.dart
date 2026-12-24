@@ -136,7 +136,8 @@ void main() {
       await tester.dragUntilVisible(find.byKey(_import), find.byType(Scrollable).first, const Offset(0, -300));
       expect(find.byKey(const ValueKey('report-layout-inherited')), findsOneWidget);
       expect(find.byKey(_remove), findsNothing);
-      expect(find.byKey(const ValueKey('report-layout-preview')), findsOneWidget);
+      await tap(tester, const ValueKey('invoice-template-quick-preview'));
+      expect(find.text('Base'), findsOneWidget);
     });
 
     testWidgets('removing asks first, and undo brings the layout back', (tester) async {

@@ -21,7 +21,6 @@ class ReportLayoutPanel extends StatelessWidget {
     required this.onExport,
     required this.onImport,
     required this.onRemove,
-    this.onPreview,
     this.busy = false,
     this.inherited = false,
   });
@@ -37,7 +36,6 @@ class ReportLayoutPanel extends StatelessWidget {
   final VoidCallback? onExport;
   final VoidCallback onImport;
   final VoidCallback onRemove;
-  final VoidCallback? onPreview;
   final bool busy;
 
   @override
@@ -108,13 +106,6 @@ class ReportLayoutPanel extends StatelessWidget {
                   icon: const Icon(Icons.download_outlined),
                   label: Text(l10n.reportLayoutImport),
                 ),
-                if (hasLayout && onPreview != null)
-                  OutlinedButton.icon(
-                    key: const ValueKey('report-layout-preview'),
-                    onPressed: busy ? null : onPreview,
-                    icon: const Icon(Icons.preview_outlined),
-                    label: Text(l10n.reportLayoutPreview),
-                  ),
                 if (hasLayout && !inherited)
                   TextButton.icon(
                     key: const ValueKey('report-layout-remove'),

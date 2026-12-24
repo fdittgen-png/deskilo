@@ -347,6 +347,10 @@ class InvoicePdfTemplate {
     );
   }
 
+  /// The design as [lang] has it and nothing else: a document of any language is
+  /// printed by it. The designer prints the open design with this.
+  InvoicePdfTemplate onlyIn(String lang) => InvoicePdfTemplate(translations: {lang: forLocale(lang)}).forLocale(lang);
+
   /// The ids of the report kinds this template has bands for.
   Set<String> get _kindsWithBands => {
     if (hasBands) 'invoice',
