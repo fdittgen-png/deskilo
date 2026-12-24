@@ -2,7 +2,6 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
     show CommercialOutputBlocked;
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../backend/sent_requests.dart';
@@ -110,8 +109,6 @@ Future<bool> runGuarded(
       // session ended", "someone already decided" each say what to do,
       // where the caller's generic text would only say "try again".
       final l10n = context.l10n;
-      // #4170 — a sale refused for what the main store holds links to that item's stock
-      final stockLink = isTransientNetworkFailure(e) ? null : refusalLinkOf(e);
       AppSnack.error(
         context,
         // a server that stopped names itself: the details of its answer may read like a lost connection
@@ -119,9 +116,8 @@ Future<bool> runGuarded(
             (isTransientNetworkFailure(e)
                 ? l10n.errorOffline
                 : knownRefusalText(l10n, e) ?? errorText),
-        action: stockLink == null
-            ? null
-            : SnackBarAction(label: l10n.refusalOpenStock, onPressed: () => context.go(stockLink)),
+        // a lost connection may read like a refusal: nothing was refused, so there is no way out to offer
+        wayOut: isTransientNetworkFailure(e) ? null : refusalLinkOf(l10n, e),
       );
     }
     return false;

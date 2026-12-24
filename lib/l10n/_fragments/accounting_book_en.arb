@@ -577,5 +577,49 @@
         "type": "int"
       }
     }
+  },
+  "exportFixSuppliers": "Open the suppliers",
+  "@exportFixSuppliers": {
+    "description": "Button of a refused accounting export: opens the list of suppliers."
+  },
+  "exportFixPurchases": "Open the purchases",
+  "@exportFixPurchases": {
+    "description": "Button of a refused accounting export: opens the purchases, where an exchange rate is recorded."
+  },
+  "exportFixCustomers": "Open the billing customers",
+  "@exportFixCustomers": {
+    "description": "Button of a refused accounting export: opens the billing customers."
+  },
+  "exportFixPaymentMethods": "Open the payment instructions",
+  "@exportFixPaymentMethods": {
+    "description": "Button of a refused accounting export: opens the payment instructions, where the bank account is entered."
+  },
+  "exportFixAgain": "Enter the details again",
+  "@exportFixAgain": {
+    "description": "Button of a refused accounting export: asks the questions of the export again."
+  },
+  "exportFixClosed": "{why} The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.",
+  "@exportFixClosed": {
+    "description": "Follows the reason of a refused accounting export when the page that would put it right does not open for the reader, so that no button is shown.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFixNone": "{why} Nothing you enter in the app changes this. Report it at {url} or write to {email}.",
+  "@exportFixNone": {
+    "description": "Follows the reason of a refused accounting export that only the makers of the app can put right, so that no button is shown.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      }
+    }
   }
 }

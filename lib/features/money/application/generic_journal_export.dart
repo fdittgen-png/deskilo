@@ -92,15 +92,21 @@ final class JournalRefused extends GenericJournal {
 /// not be posted: the roles to map or the documents without a rate, for the
 /// [period] named.
 final class JournalOpeningRefused extends GenericJournal {
-  const JournalOpeningRefused(this.period, this.subjects);
+  const JournalOpeningRefused(this.period, this.subjects, {this.cause});
   final FiscalYear period;
   final List<String> subjects;
+
+  /// The refusal of the opening period itself; null where it was not kept.
+  final GenericJournal? cause;
 }
 
 /// #2379 — the SAF-T Financial file was refused: each missing fact named.
 final class JournalSafTRefused extends GenericJournal {
-  const JournalSafTRefused(this.gaps);
+  const JournalSafTRefused(this.gaps, {this.standardsAsked = false});
   final List<SafTGap> gaps;
+
+  /// Whether the person confirms the standard accounts in the export itself.
+  final bool standardsAsked;
 }
 
 /// #2377 — the Swiss journal's taxed rows of these keys (`tax:standard`)
@@ -329,7 +335,7 @@ class GenericJournalExport {
         JournalWithoutIssuer(:final first) => [first],
         JournalNeedsRates(:final documents) => documents,
         _ => const <String>[],
-      });
+      }, cause: opening);
     }
     final parties = named && opening.postings.isNotEmpty
         ? await _books.fetchPostingParties(workspaceId, [

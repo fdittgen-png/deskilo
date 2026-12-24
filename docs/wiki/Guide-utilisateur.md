@@ -8489,7 +8489,7 @@ Vous remettez à votre comptable les factures et les paiements de l'année.
 - Avec le CSV comptable, les écarts ne partent qu'après que vous avez coché que vous les avez vus. Si les livres ont changé depuis la vérification, relancez-la. Son résultat est dans le dossier sous le nom `period-check.json`.
 - Chaque format dit ce qu'il prétend être. « Pour que votre comptable l’importe et le vérifie — ce n’est pas une déclaration » n'est pas une déclaration fiscale.
 - DesKilo ne tient pas de grand livre en partie double : les fichiers sont reconstruits à partir des factures et des paiements, et votre comptable les complète.
-- Un fichier est bloqué tant que les problèmes de la source ne sont pas corrigés.
+- Un fichier est bloqué tant que les problèmes de la source ne sont pas corrigés. Le message nomme ce qui manque, et son bouton ouvre la page où vous le saisissez. Sans bouton, le message dit pourquoi, par exemple que la page vous est fermée.
 - Certains formats précisent que DesKilo n'est pas un logiciel certifié dans votre pays.
 - Les documents de l'archive de l'exercice sont imprimés avec votre propre modèle de facture. Si le modèle ne peut pas être lu, aucune archive n'est enregistrée, et **Réessayer** recommence.
 

@@ -21,6 +21,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/settings/active_settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_report_definition.dart';
@@ -199,7 +200,7 @@ class _BiReportPanelState extends ConsumerState<BiReportPanel> {
   /// same request may be resent).
   Future<BiSavedView?> _write(Future<BiSavedView> Function() write) async {
     final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
+    final page = AppSnack.pageOf(context);
     BiSavedView? saved;
     BiViewFailure? refused;
     var lost = false;
@@ -229,10 +230,8 @@ class _BiReportPanelState extends ConsumerState<BiReportPanel> {
       if (!lost) _requestId = null;
       if (saved != null) _dirty = false;
     });
-    if (refused != null && refused != BiViewFailure.stale) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(biViewFailureText(l10n, refused))),
-      );
+    if (refused != null && refused != BiViewFailure.stale && page.mounted) {
+      AppSnack.error(page, biViewFailureText(l10n, refused));
     }
     return saved;
   }

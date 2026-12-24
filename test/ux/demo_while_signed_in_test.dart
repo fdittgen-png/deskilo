@@ -427,7 +427,7 @@ void main() {
     await tester.tap(find.byKey(_start));
     await _settle(tester);
 
-    expect(find.text(englishL10n.demoEntryFailed), findsOneWidget);
+    expect(find.textContaining(englishL10n.demoEntryFailed), findsOneWidget);
     expect(live.inDemo, isFalse);
     expect(live.origin, isNull, reason: 'no visit began');
     expect(live.location, '/setup');

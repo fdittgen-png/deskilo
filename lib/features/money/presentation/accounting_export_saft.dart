@@ -44,6 +44,11 @@ extension SafTFinancialExports on AccountingExportRun {
         final other? => other,
         null => const JournalNeedsLocalBook(),
       },
+      parties: switch (posted) {
+        JournalPosted(:final parties) => parties,
+        _ => const {},
+      },
+      again: askAgain,
       save: (content) => save(content, named(format.id.replaceAll('_', ' '))),
     );
   }
@@ -66,7 +71,8 @@ extension SafTFinancialExports on AccountingExportRun {
   ) async =>
       switch (buildSafTFinancial(_request(books, answers, parties, confirmed))) {
         SafTFinancialFile(:final xml) => JournalFile(xml),
-        SafTFinancialRefused(:final gaps) => JournalSafTRefused(gaps),
+        SafTFinancialRefused(:final gaps) => JournalSafTRefused(
+          gaps, standardsAsked: SafTFinancialProfile.ofFormat(format.id)!.austriaShape),
       };
 
   SafTFinancialRequest _request(

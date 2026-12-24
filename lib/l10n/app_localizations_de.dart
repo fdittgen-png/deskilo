@@ -10548,11 +10548,30 @@ class AppLocalizationsDe extends AppLocalizations {
       'Es kann noch keine Leistung gebucht werden.';
 
   @override
+  String closedPageFunctionOff(String function) {
+    return 'Die Funktion „$function“ ist ausgeschaltet.';
+  }
+
+  @override
+  String closedPageFunctionOffAskOwner(String function) {
+    return 'Die Funktion „$function“ ist ausgeschaltet. Fragen Sie den Inhaber.';
+  }
+
+  @override
+  String closedPageFunctionOffIn(String function, String business) {
+    return 'Die Funktion „$function“ ist in $business ausgeschaltet.';
+  }
+
+  @override
+  String closedPageFunctionOffInAskOwner(String function, String business) {
+    return 'Die Funktion „$function“ ist in $business ausgeschaltet. Fragen Sie den Inhaber.';
+  }
+
+  @override
   String get closedPageNotOpen => 'Diese Seite ist für Sie nicht geöffnet.';
 
   @override
-  String get closedPageSwitchedOff =>
-      'Diese Funktion ist in diesem Betrieb ausgeschaltet.';
+  String get closedPageSwitchOn => 'Einschalten';
 
   @override
   String closureDayImportedFrom(
@@ -12803,8 +12822,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get datevProfileNone => 'Nummern eintippen';
 
   @override
-  String get datevProfileNotKept =>
-      'Die Nummern wurden für diesen Export verwendet, aber nicht festgehalten.';
+  String datevProfileNotKept(String why) {
+    return 'Die Nummern wurden für diesen Export verwendet, aber nicht festgehalten. $why';
+  }
 
   @override
   String get datevVoucherLinks =>
@@ -12966,6 +12986,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get demoEntryFailed =>
       'Die Demo konnte nicht geöffnet werden. Ihr Bereich ist unverändert.';
+
+  @override
+  String get demoEntryNoStorage =>
+      'Die Demo konnte nicht geöffnet werden: Dieser Browser erlaubt der Seite nicht, sich zu merken, dass die Demo offen ist. Erlauben Sie Websitedaten für diese Seite und versuchen Sie es erneut. Ihr Bereich ist unverändert.';
 
   @override
   String get demoEntryPreparing => 'Die Demo wird geöffnet …';
@@ -17707,6 +17731,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String exportDenmarkRegisteredSystem(String systems) {
     return 'Dänemark: Das Gesetz verlangt ein registriertes digitales Buchführungssystem, und DesKilo ist keines. Übermitteln Sie Ihre Rechnungen an ein registriertes System ($systems) oder geben Sie Ihrer Buchhaltung dessen SAF-T-DK-Standardexport. Keine Datei hier erfüllt diese Pflicht allein.';
   }
+
+  @override
+  String get exportFixAgain => 'Angaben erneut eingeben';
+
+  @override
+  String exportFixClosed(String why) {
+    return '$why Die Seite, auf der dies eingegeben wird, ist für Sie geschlossen: Ihre Funktion ist ausgeschaltet, oder sie verlangt ein Recht, das Sie nicht haben.';
+  }
+
+  @override
+  String get exportFixCustomers => 'Rechnungskunden öffnen';
+
+  @override
+  String exportFixNone(String why, String url, String email) {
+    return '$why Keine Eingabe in der App ändert das. Melden Sie es unter $url oder schreiben Sie an $email.';
+  }
+
+  @override
+  String get exportFixPaymentMethods => 'Zahlungshinweise öffnen';
+
+  @override
+  String get exportFixPurchases => 'Einkäufe öffnen';
+
+  @override
+  String get exportFixSuppliers => 'Lieferanten öffnen';
 
   @override
   String exportImportedVia(String products, int count, String format) {

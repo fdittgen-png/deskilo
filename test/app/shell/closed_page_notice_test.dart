@@ -6,6 +6,8 @@
 // landing page then owns the title and the highlighted entry (#4821). Through
 // the whole app at the desk (1440), as the owner's manual test did.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/app/closed_page_notice.dart';
+import 'package:deskilo/app/route_access.dart';
 import 'package:deskilo/app/route_ownership.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/data/device_prefs.dart';
@@ -13,6 +15,8 @@ import 'package:deskilo/core/locale/locale_controller.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_roles_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,7 +25,9 @@ import 'package:go_router/go_router.dart';
 import '../../helpers/mock_providers.dart';
 
 const _notOpen = "This page isn't open to you.";
-const _switchedOff = 'This function is switched off in this business.';
+const _rolesOff = 'Role management is switched off in Test Space.';
+const _askOwner = 'Ask the owner.';
+const _switchOn = 'Switch it on';
 
 Finder _k(String key) => find.byKey(ValueKey(key));
 
@@ -39,11 +45,13 @@ Future<GoRouter> _pump(
   bool admin = false,
   Set<WorkspacePermission>? permissions,
   Set<WorkspaceFeature> off = const {},
+  double width = 1440,
 }) async {
-  tester.view.physicalSize = const Size(1440, 900);
+  tester.view.physicalSize = Size(width, 900);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
-  final features = WorkspaceFeature.values.toSet().difference(off);
+  // As the app resolves them: what stands beneath a function that is off is off too.
+  final features = effectiveFeatures(WorkspaceFeature.values.toSet().difference(off));
   final workspace = FakeWorkspaceRepository.withWorkspace(
     featureFlags: {for (final f in WorkspaceFeature.values) f.name: !off.contains(f)},
   );
@@ -62,7 +70,11 @@ Future<GoRouter> _pump(
     ),
   );
   await tester.pumpAndSettle();
-  return ProviderScope.containerOf(tester.element(find.byType(DeskiloApp))).read(routerProvider);
+  final container = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+  // The person's rights read who holds which role; where they are given above,
+  // nothing else does.
+  await container.read(workspaceRoleAssignmentsProvider.future);
+  return container.read(routerProvider);
 }
 
 Future<void> _settle(WidgetTester tester) async {
@@ -123,15 +135,132 @@ void main() {
     expect(_windowTitle(tester), startsWith(selected.single));
   });
 
-  testWidgets('a page whose function is switched off says so', (tester) async {
-    final router = await _pump(
-      tester,
-      off: {WorkspaceFeature.roleManagement},
-    );
+  testWidgets('the owner reads which function is switched off, and the notice '
+      'waits with the way to switch it on', (tester) async {
+    final router = await _pump(tester, off: {WorkspaceFeature.roleManagement});
     await _open(tester, router, '/roles');
     // The owner's start page: the overview.
     expect(currentRouteOf(router).path, '/workspace-overview');
-    expect(find.text(_switchedOff), findsOneWidget);
+    expect(find.text(_rolesOff), findsOneWidget);
     expect(find.text(_notOpen), findsNothing);
+    await tester.pump(const Duration(minutes: 1));
+    expect(find.text(_rolesOff), findsOneWidget, reason: 'it stays until it is closed');
+    expect(find.text(_switchOn), findsOneWidget);
+  });
+
+  // The person alone in their business is its owner, and an owner holds every
+  // right whatever the stored matrix says: nobody is told to ask themselves.
+  testWidgets('a person alone in their business is never told to ask somebody',
+      (tester) async {
+    final workspace = FakeWorkspaceRepository.withWorkspace();
+    expect(workspace.otherMembers, isEmpty);
+    expect(
+      effectivePermissions(
+        workspace.myMember,
+        workspace.workspaces.single.copyWith(rolePermissions: {'owner': const <String>[]}),
+      ),
+      contains(WorkspacePermission.manageConfiguration),
+    );
+    final router = await _pump(tester, off: {WorkspaceFeature.roleManagement});
+    await _open(tester, router, '/roles');
+    expect(find.textContaining(_askOwner), findsNothing);
+    expect(find.text(_switchOn), findsOneWidget);
+  });
+
+  testWidgets('the button opens Features on that function, at the desk and on a phone',
+      (tester) async {
+    for (final (width, field) in [(1440.0, 'records-filter'), (390.0, 'features-search')]) {
+      final router = await _pump(tester, off: {WorkspaceFeature.roleManagement}, width: width);
+      await _open(tester, router, '/roles');
+      await tester.tap(find.text(_switchOn));
+      await _settle(tester);
+      expect(currentRouteOf(router).path, '/features', reason: '$width');
+      final search = tester.widget<EditableText>(
+        find.descendant(of: _k(field), matching: find.byType(EditableText)),
+      );
+      expect(search.controller.text, 'Role management', reason: '$width');
+      expect(find.text(_rolesOff), findsNothing, reason: 'followed, so closed');
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
+  testWidgets('a member reads who can switch it on, without a button',
+      (tester) async {
+    final router = await _pump(
+      tester,
+      permissions: _member,
+      off: {WorkspaceFeature.membersDirectory, WorkspaceFeature.roleManagement},
+    );
+    await _open(tester, router, '/directory');
+    expect(find.text('Members directory is switched off in Test Space. $_askOwner'), findsOneWidget);
+    expect(find.text(_switchOn), findsNothing);
+    await tester.pump(const Duration(seconds: 11));
+    await _settle(tester);
+    expect(find.textContaining(_askOwner), findsNothing, reason: 'nothing to do, so it closes by itself');
+    // A page their role would not open either: switching it on helps nobody.
+    await _open(tester, router, '/roles');
+    expect(find.text(_notOpen), findsOneWidget);
+  });
+
+  testWidgets('Features itself, closed to a member, offers no way to itself',
+      (tester) async {
+    final router = await _pump(tester, permissions: _member);
+    await _open(tester, router, '/features');
+    expect(find.text(_notOpen), findsOneWidget);
+    expect(find.text(_switchOn), findsNothing);
+  });
+
+  testWidgets('a function stored on beneath one that is off: the one that is off '
+      'is named', (tester) async {
+    expect(
+      featureManifest[WorkspaceFeature.roleAssignment]!.requires,
+      WorkspaceFeature.roleManagement,
+    );
+    await _pump(tester, off: {WorkspaceFeature.roleManagement});
+    ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)))
+        .read(closedPageNoticesProvider)
+        .hold(RouteRefusal.switchedOff, feature: WorkspaceFeature.roleAssignment);
+    await _settle(tester);
+    expect(find.text(_rolesOff), findsOneWidget);
+  });
+
+  for (final width in [390.0, 768.0, 1440.0]) {
+    testWidgets('at ${width.round()} the button stands '
+        '${width < 600 ? 'under' : 'beside'} the sentence', (tester) async {
+      final router = await _pump(tester, off: {WorkspaceFeature.roleManagement}, width: width);
+      router.go('/roles');
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final said = tester.getRect(find.text(_rolesOff));
+      final button = tester.getRect(find.text(_switchOn));
+      if (width < 600) {
+        expect(button.top, greaterThanOrEqualTo(said.bottom));
+      } else {
+        expect(button.left, greaterThanOrEqualTo(said.right));
+        expect(button.center.dy, moreOrLessEquals(said.center.dy, epsilon: 4));
+      }
+      expect(button.right, lessThanOrEqualTo(width));
+    });
+  }
+
+  test('five languages name the function and the business, and say who can', () {
+    const closed = (reason: RouteRefusal.switchedOff, feature: WorkspaceFeature.vatManagement);
+    for (final (code, named, alone, ask) in [
+      ('en', 'VAT management is switched off in Atelier.', 'VAT management is switched off.', 'Ask the owner.'),
+      ('de', 'Die Funktion „USt-Verwaltung“ ist in Atelier ausgeschaltet.',
+          'Die Funktion „USt-Verwaltung“ ist ausgeschaltet.', 'Fragen Sie den Inhaber.'),
+      ('fr', 'La fonction « Gestion de la TVA » est désactivée dans Atelier.',
+          'La fonction « Gestion de la TVA » est désactivée.', 'Demandez au propriétaire.'),
+      ('es', 'La función «Gestión del IVA» está desactivada en Atelier.',
+          'La función «Gestión del IVA» está desactivada.', 'Pregunte al propietario.'),
+      ('it', 'La funzione «Gestione IVA» è disattivata in Atelier.',
+          'La funzione «Gestione IVA» è disattivata.', 'Chieda al proprietario.'),
+    ]) {
+      final l10n = lookupAppLocalizations(Locale(code));
+      expect(closedPageText(l10n, closed, business: 'Atelier', askOwner: false), named);
+      expect(closedPageText(l10n, closed, business: 'Atelier', askOwner: true), '$named $ask');
+      expect(closedPageText(l10n, closed, business: null, askOwner: false), alone, reason: 'its name not read yet');
+      expect(closedPageText(l10n, closed, business: null, askOwner: true), '$alone $ask');
+    }
   });
 }

@@ -10,6 +10,7 @@ import '../data/app_failure_from.dart';
 import '../data/server_error.dart';
 import '../failure/app_failure.dart';
 import 'feature_refusals.dart';
+import 'refusal_action.dart';
 
 /// #1305 S2 — the refusals every surface can meet, whatever it was doing.
 ///
@@ -352,11 +353,10 @@ String? _featureText(AppLocalizations l10n, Object error) {
       : FeatureRefusals.wordsFor(l10n, code, serverErrorDetails(error));
 }
 
-/// #4170 -- the page of the app a refusal points to, as the feature that
-/// owns its code says, or null.
-String? refusalLinkOf(Object error) {
+/// The way out of a refusal, worded by the feature that owns its code, or null.
+RefusalAction? refusalLinkOf(AppLocalizations l10n, Object error) {
   final code = serverErrorCode(error);
   return code == null
       ? null
-      : FeatureRefusals.linkFor(code, serverErrorDetails(error));
+      : FeatureRefusals.linkFor(l10n, code, serverErrorDetails(error));
 }
