@@ -863,14 +863,16 @@ Prenota un posto nelle lezioni delle prossime settimane (8, se l'attività non i
 
 **Passaggi**
 
-1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, chi lo conduce e i posti — e su un telefono ogni corso è una scheda. Una lezione condotta da più persone nomina tutte quelle che hanno accettato di essere mostrate, prima la responsabile; se nessuna ha accettato, si legge **Professionista non indicato**. I giorni delle prossime due settimane hanno un pulsante ciascuno, e **Più tardi** mostra le lezioni successive. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
-2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
-3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
+1. Apra **Lezioni**. Le prossime lezioni stanno in un elenco per giorno; scelga **Settimana** o **Mese** e **Calendario** per vederle sulle loro ore. Ognuna nomina la sua sala, chi la conduce e quanti posti restano o quante persone attendono. Una lezione condotta da più persone nomina tutte quelle che hanno accettato di essere mostrate, prima la responsabile; se nessuna ha accettato, si legge **Professionista non indicato**. **Filtri** restringe l'elenco a una lezione, un professionista o un livello. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
+2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo. Il messaggio che segue offre **Annulla** finché restituire il posto non costa nulla.
+3. Per venire in un'altra data, tocchi la lezione, poi **Cambia data**, poi **Scegli questa** accanto alla data che vuole.
+4. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
 
 **Da sapere**
 
 - Se nulla di ciò che possiede paga la lezione, la prenotazione viene rifiutata e il messaggio dice quanto costa. Finché l'attività vende un carnet per quella lezione, **Acquista questo posto** compare accanto al messaggio. Se non è stato possibile leggere i prezzi, la pagina lo dice e non ne mostra nessuno; può prenotare comunque.
 - Quando si libera un posto, lo prende la prima persona in attesa. Se prima bisogna pagare, il posto le è tenuto per un po': **Prendere il posto** lo prenota; trascorso quel tempo, passa alla persona successiva.
+- **Cambia data** porta a un'altra data della stessa lezione che ha ancora un posto e porta con sé ciò che l'ha pagata. Il Suo posto resta Suo finché non lo è il nuovo. È offerto finché l'annullamento è gratuito.
 - Un annullamento dopo il termine dell'attività è tardivo: le viene chiesto prima, e secondo la regola dell'attività la sessione usata può restare consumata. Una prenotazione mantiene la regola con cui è stata fatta.
 - Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
 - **Annullare la prenotazione** e **Lasciare la lista** chiedono prima e indicano la lezione; **Tenere il posto** non cambia nulla.

@@ -14,7 +14,7 @@ import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../workspace/presentation/business_board.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
-import 'class_directory_panel.dart';
+import 'class_publishing.dart';
 import 'session_timetable_board.dart';
 
 class SessionTimetableScreen extends ConsumerWidget {
@@ -35,7 +35,7 @@ class SessionTimetableScreen extends ConsumerWidget {
             tooltip: l10n.sessionTimetableOpenCalendar,
             onPressed: () => context.go(Routes.calendarSessions),
           ),
-          if (business != null) ClassDirectoryButton(workspace: business),
+          if (business != null) ClassPublishingButton(workspace: business),
           HelpDot(l10n.sessionTimetableTitle, anchor: HelpAnchor.sessionTimetable),
         ],
       ),

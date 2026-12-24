@@ -37,23 +37,6 @@ String? joinRequestText(AppLocalizations l10n, JoinRequest? request) =>
       _ => null,
     };
 
-/// The person's latest request for [session] (or for its course) among [requests]; null when they sent none.
-JoinRequest? latestJoinRequest(
-  List<JoinRequest> requests,
-  BookableSession session,
-) {
-  JoinRequest? latest;
-  for (final r in requests) {
-    if (!r.concerns(session.id, session.courseSeriesId)) continue;
-    final at = r.sentAt;
-    if (latest == null ||
-        (at != null && latest.sentAt != null && at.isAfter(latest.sentAt!))) {
-      latest = r;
-    }
-  }
-  return latest;
-}
-
 /// What the person does with a request to join that opens over a page: asking, and withdrawing.
 abstract final class JoinRequestActs {
   /// Opens the sheet that sends [memberId]'s request for [session]. The message field

@@ -863,14 +863,16 @@ Sie buchen einen Platz in den Kursen der kommenden Wochen (8, wenn das Unternehm
 
 **Schritte**
 
-1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Leitung und Plätze —, am Telefon ist jeder Kurs eine Karte. Leiten mehrere Personen einen Kurs, stehen dort alle, die ihrer Nennung zugestimmt haben, die leitende Person zuerst; hat niemand zugestimmt, steht dort **Fachkraft nicht genannt**. Die Tage der nächsten zwei Wochen haben je eine Taste, und **Später** zeigt die Kurse danach. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter. Ein Kurs mit Preis zeigt ihn mit der MwSt., oder **Von Ihrer Karte abgedeckt**, wenn etwas, das Sie besitzen, ihn bezahlt; ein kostenloser Kurs sagt nichts über Geld.
-2. Tippen Sie auf **Buchen** für einen Platz oder auf **Auf die Warteliste**, wenn der Kurs voll ist.
-3. Um einen Platz zurückzugeben, tippen Sie auf **Buchung stornieren**; auf der Warteliste auf **Liste verlassen**.
+1. Öffnen Sie **Kurse**. Die kommenden Kurse stehen als Liste nach Tagen; wählen Sie **Woche** oder **Monat** und **Kalender**, um sie auf ihren Stunden zu sehen. Jeder nennt seinen Raum, wer ihn leitet und wie viele Plätze frei sind oder wie viele Personen warten. Leiten mehrere Personen einen Kurs, stehen dort alle, die ihrer Nennung zugestimmt haben, die leitende Person zuerst; hat niemand zugestimmt, steht dort **Fachkraft nicht genannt**. **Filter** grenzt die Liste auf einen Kurs, eine Fachkraft oder eine Stufe ein. Ein Kurs mit Preis zeigt ihn mit der MwSt., oder **Von Ihrer Karte abgedeckt**, wenn etwas, das Sie besitzen, ihn bezahlt; ein kostenloser Kurs sagt nichts über Geld.
+2. Tippen Sie auf **Buchen** für einen Platz oder auf **Auf die Warteliste**, wenn der Kurs voll ist. Die Meldung danach bietet **Rückgängig** an, solange die Rückgabe des Platzes nichts kostet.
+3. Um stattdessen an einem anderen Termin zu kommen, tippen Sie auf den Kurs, dann auf **Termin wechseln** und beim gewünschten Termin auf **Hierhin wechseln**.
+4. Um einen Platz zurückzugeben, tippen Sie auf **Buchung stornieren**; auf der Warteliste auf **Liste verlassen**.
 
 **Gut zu wissen**
 
 - Bezahlt nichts, was Sie besitzen, den Kurs, wird die Buchung abgelehnt und die Meldung nennt den Preis des Kurses. Solange der Betrieb eine Karte dafür verkauft, steht **Diesen Platz kaufen** neben der Meldung. Konnten die Preise nicht gelesen werden, sagt die Seite das und zeigt keinen; buchen können Sie trotzdem.
 - Wird ein Platz frei, nimmt ihn die erste wartende Person. Muss zuerst bezahlt werden, wird der Platz eine Weile für sie gehalten: **Platz nehmen** bucht ihn; danach geht er an die nächste Person.
+- **Termin wechseln** führt zu einem anderen Termin desselben Kurses, der noch einen Platz hat, und nimmt mit, womit bezahlt wurde. Ihr Platz bleibt Ihrer, bis der neue es ist. Angeboten wird es, solange das Stornieren kostenlos ist.
 - Eine Stornierung nach der Frist des Unternehmens ist verspätet: Sie werden zuerst gefragt, und nach der Regel des Unternehmens kann die genutzte Sitzung verbraucht bleiben. Eine Buchung behält die Regel, unter der sie gemacht wurde.
 - Kommt die Antwort nicht an, ist **Erneut senden** sicher: nichts wird doppelt gebucht.
 - **Buchung stornieren** und **Liste verlassen** fragen zuerst und nennen den Kurs; **Platz behalten** ändert nichts.

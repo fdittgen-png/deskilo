@@ -45,6 +45,7 @@ import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/demo_classes.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -152,10 +153,12 @@ Future<void> _pumpBooking(
   await tester.pumpAndSettle();
 }
 
-/// What the class [id] says on the booking page: its card on a phone, its teacher's cell at the desk.
-String _said(WidgetTester tester, Size size, String id) => size == _desk
-    ? tester.widget<Text>(_key('session-teacher-$id')).data!
-    : (tester.widget<ListTile>(_key('session-$id')).subtitle! as Text).data!.split('\n')[1].split(' · ').last;
+/// Whom the line of the class [id] names on the booking page, before its room.
+String _said(WidgetTester tester, String id) {
+  const room = ', Studio A';
+  final texts = tester.widgetList<Text>(find.descendant(of: _key(id), matching: find.byType(Text)));
+  return texts.map((text) => text.data ?? '').singleWhere((words) => words.endsWith(room)).replaceFirst(room, '');
+}
 
 Map<String, Object?> _mineJson({Object? leaders}) => {
   'id': 'b-1',
@@ -285,36 +288,39 @@ void main() {
     final at = size.width.toInt();
     testWidgets('at $at the booking page names everybody to the desk, the lead first', (tester) async {
       await _pumpBooking(tester, size, _everybody);
-      expect(_said(tester, size, 'led'), 'Ana, Tom and Zoé');
-      expect(_said(tester, size, 'alone'), 'Tom', reason: 'one leader reads as one');
-      expect(_said(tester, size, 'old'), 'Ana', reason: 'a server without the leaders');
+      expect(_said(tester, 'led'), 'Ana, Tom and Zoé');
+      expect(_said(tester, 'alone'), 'Tom', reason: 'one leader reads as one');
+      expect(_said(tester, 'old'), 'Ana', reason: 'a server without the leaders');
       expect(tester.takeException(), isNull);
     });
 
     testWidgets('at $at a member is named only who agreed to be shown', (tester) async {
       await _pumpBooking(tester, size, const {'p-tom': SessionTeacher(name: 'Tom')});
-      expect(_said(tester, size, 'led'), 'Tom');
-      expect(_said(tester, size, 'old'), 'Teacher not named');
+      expect(_said(tester, 'led'), 'Tom');
+      expect(_said(tester, 'old'), 'Teacher not named');
       expect(find.textContaining('Ana'), findsNothing);
       expect(find.textContaining('Zoé'), findsNothing);
     });
 
     testWidgets('at $at a class is found by each of its teachers, and by no organiser', (tester) async {
       await _pumpBooking(tester, size, _everybody);
-      final prefix = size == _desk ? 'session-class-' : 'session-';
-      expect(_key('records-chip-practitioner-p-zoe'), findsNothing);
-      await tester.ensureVisible(_key('records-chip-practitioner-p-tom'));
-      await tester.tap(_key('records-chip-practitioner-p-tom'));
+      await pressBoardTool(tester, 'filters');
+      await tester.tap(_key('board-choice-practitioner'));
       await tester.pumpAndSettle();
-      expect(_key('${prefix}led'), findsOneWidget, reason: 'Tom teaches it beside the lead');
-      expect(_key('${prefix}alone'), findsOneWidget);
-      expect(_key('${prefix}old'), findsNothing);
+      expect(find.text('Zoé'), findsNothing);
+      await tester.tap(find.text('Tom').last);
+      await tester.pumpAndSettle();
+      await tester.tap(_key('board-filters-close'));
+      await tester.pumpAndSettle();
+      expect(_key('led'), findsOneWidget, reason: 'Tom teaches it beside the lead');
+      expect(_key('alone'), findsOneWidget);
+      expect(_key('old'), findsNothing);
     });
 
     testWidgets('at $at the filmed booking page shows no true name, nor says one', (tester) async {
       final semantics = tester.ensureSemantics();
       await _pumpBooking(tester, size, _everybody, filming: true);
-      final said = _said(tester, size, 'led');
+      final said = _said(tester, 'led');
       expect(said, contains(' and '), reason: 'three invented names');
       for (final name in const ['Ana', 'Tom', 'Zoé']) {
         expect(said, isNot(contains(name)));

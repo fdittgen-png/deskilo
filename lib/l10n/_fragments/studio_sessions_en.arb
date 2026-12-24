@@ -679,15 +679,6 @@
   "@sessionBookingTitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingSubtitle": "{weeks, plural, one{The classes of the next week.} other{The classes of the next {weeks} weeks.}} Book a place, join the waiting list of a full class, or cancel.",
-  "@sessionBookingSubtitle": {
-    "description": "#3632 the booking page",
-    "placeholders": {
-      "weeks": {
-        "type": "int"
-      }
-    }
-  },
   "sessionBookingNone": "{weeks, plural, one{No class is planned in the next week.} other{No class is planned in the next {weeks} weeks.}}",
   "@sessionBookingNone": {
     "description": "#3632 the booking page",
@@ -1048,21 +1039,9 @@
       }
     }
   },
-  "sessionBookingColumnDay": "Day",
-  "@sessionBookingColumnDay": {
-    "description": "#4689 the classes table at the desk: the column of the day"
-  },
-  "sessionBookingColumnTime": "Time",
-  "@sessionBookingColumnTime": {
-    "description": "#4689 the classes table at the desk: the column of the start and end time"
-  },
   "sessionBookingColumnClass": "Class",
   "@sessionBookingColumnClass": {
     "description": "#4689 the classes table at the desk: the column of the class"
-  },
-  "sessionBookingColumnPlaces": "Places",
-  "@sessionBookingColumnPlaces": {
-    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
   },
   "refusalSessionRoomPlaceBooked": "The room's place is booked at that time.",
   "@refusalSessionRoomPlaceBooked": {

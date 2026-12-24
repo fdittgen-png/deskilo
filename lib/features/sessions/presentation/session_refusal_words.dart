@@ -154,6 +154,8 @@ String? _reassignWords(AppLocalizations l10n, SessionBookingRefusal reason) => s
 String? _moveWords(AppLocalizations l10n, SessionBookingRefusal reason) => switch (reason) {
   SessionBookingRefusal.notMovable => l10n.refusalSessionAppointmentNotMovable,
   SessionBookingRefusal.tooLate => l10n.refusalSessionAppointmentTooLate,
+  SessionBookingRefusal.otherClass => l10n.refusalSessionOtherClass,
+  SessionBookingRefusal.placeInvoiced => l10n.refusalSessionPlaceInvoiced,
   _ => null,
 };
 

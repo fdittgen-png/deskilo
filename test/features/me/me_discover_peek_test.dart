@@ -133,7 +133,7 @@ void main() {
       await goTo(tester, router, '/me/discover');
       await tester.tap(_key('me-discover-classes'));
       await tester.pumpAndSettle();
-      expect(_inPeek(_key('class-directory-refresh')), findsOneWidget);
+      expect(_inPeek(_key('session-booking-none')), findsOneWidget);
     });
   }
 

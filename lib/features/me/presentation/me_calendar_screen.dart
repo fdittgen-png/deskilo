@@ -213,7 +213,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     await MePeek.show<void>(
       context,
       builder: (_) => ahead
-          ? classDirectoryBody(workspace: null, title: meCalendarTitleOf(context.l10n, item), booking: item.id)
+          ? ClassDirectoryPanel(booking: item.id)
           : MeCalendarItemPeek(item: item, onOpen: _whereItOpens(item)),
     );
     if (ahead && mounted) ref.invalidate(meCalendarProvider);

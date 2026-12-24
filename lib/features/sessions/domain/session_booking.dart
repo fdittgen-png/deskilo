@@ -175,6 +175,7 @@ class SessionBookingAnswer {
     this.late = false,
     this.replayed = false,
     this.heldUntil,
+    this.cancelDeadline,
     this.deposit,
   });
 
@@ -187,6 +188,7 @@ class SessionBookingAnswer {
       late: r.boolOr('late', fallback: false),
       replayed: r.boolOr('replayed', fallback: false),
       heldUntil: r.dateTimeOrNull('held_until'),
+      cancelDeadline: r.dateTimeOrNull('cancel_deadline'),
       deposit: switch (r.objectOrNull('deposit')) {
         final d? => DepositDue(
           invoiceId: d.string('invoice_id'),
@@ -207,6 +209,9 @@ class SessionBookingAnswer {
 
   /// #3637 -- until when an appointment that asks a deposit is held while it is paid; null for any other booking.
   final DateTime? heldUntil;
+
+  /// Until when the place just booked is cancelled in time; null where the business sets no deadline.
+  final DateTime? cancelDeadline;
 
   /// #3637 -- the deposit invoice to pay for a held appointment.
   final DepositDue? deposit;
@@ -255,6 +260,15 @@ abstract interface class SessionBookingPort {
 
   /// Cancels [bookingId]; a place it frees goes to the first person waiting.
   Future<SessionBookingAnswer> cancel(String workspaceId, {required String requestId, required String bookingId});
+
+  /// Moves the place [bookingId] to [sessionId], another date of the same class, in one step (`session_move_booking_v1`):
+  /// the answer is the booking of the new date.
+  Future<SessionBookingAnswer> move(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+    required String sessionId,
+  });
 
   /// #3635 -- the person checks themselves in to their own [bookingId], inside the window the business opens for it
   /// (`session_check_in_me_v1`, 1097); the answer's state is attended.

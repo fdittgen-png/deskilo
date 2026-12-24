@@ -253,10 +253,6 @@
       }
     }
   },
-  "sessionBookingLater": "Later",
-  "@sessionBookingLater": {
-    "description": "the last day chip of the class list: every class after the next two weeks"
-  },
   "sessionTeacherShowName": "Show my name to clients",
   "@sessionTeacherShowName": {
     "description": "the class form, asked once of a person who gives the class themselves and has not agreed to be named"
