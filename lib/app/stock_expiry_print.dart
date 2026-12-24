@@ -67,7 +67,7 @@ class MoneyStockExpiryPrinter implements StockExpiryPrinter {
               ref,
               report: rendered,
               letter: PrintedLetter(kind: 'stock_expiry', title: l10n.reportDocStockExpiry),
-              layoutXml: letterLayoutXml(ref, docId: 'stock_expiry'),
+              layoutXml: letterLayoutXml(ref, docId: 'stock_expiry', l10n: l10n),
               data: data,
             );
             return (bytes: pdf.bytes, fileName: 'expiry-$day.pdf');

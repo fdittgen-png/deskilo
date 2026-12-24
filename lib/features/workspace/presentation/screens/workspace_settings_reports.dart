@@ -104,7 +104,7 @@ class WorkspaceSettingsReports {
             report: report,
             letter: PrintedLetter(kind: 'workspace', title: docL10n.reportDocWorkspace),
             layoutXml: letterLayoutXml(ref,
-                docId: 'workspace', language: language),
+                docId: 'workspace', language: language, l10n: docL10n),
             data: data);
         if (!context.mounted) return;
         final path = await ref.read(fileSaverProvider)(

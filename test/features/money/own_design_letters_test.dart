@@ -114,7 +114,7 @@ Future<List<int>> _agreement(BuildContext context, WidgetRef ref) async {
   final made = await letterDocPdf(context, ref,
       report: renderLetterDoc(context, ref, docId: 'agreement', data: data),
       letter: const PrintedLetter(kind: 'agreement', title: 'Agreement Ana Martin'),
-      layoutXml: letterLayoutXml(ref, docId: 'agreement'),
+      layoutXml: letterLayoutXml(ref, docId: 'agreement', l10n: context.l10n),
       data: data);
   return made.bytes;
 }

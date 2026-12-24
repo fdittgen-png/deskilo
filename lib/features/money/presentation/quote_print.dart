@@ -129,7 +129,7 @@ class QuotePrint {
           (
             report: rendered,
             title: title,
-            layoutXml: letterLayoutXml(ref, docId: 'quote'),
+            layoutXml: letterLayoutXml(ref, docId: 'quote', language: locale.language, l10n: l10n),
             data: data,
             images: const {},
           ),

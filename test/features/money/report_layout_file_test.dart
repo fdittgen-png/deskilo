@@ -81,7 +81,7 @@ void main() {
       for (final kind in reportKinds(reminderLevels: 3)) {
         for (final country in ['FR', 'DE']) {
           final xml = resolveLayoutXmlFor(
-              template: InvoicePdfTemplate.empty, kindId: kind.id, letterStandard: true, countryCode: country);
+              template: InvoicePdfTemplate.empty, kindId: kind.id, letterStandard: true, countryCode: country, l10n: englishL10n);
           if (xml != null) roundTrip(xml, kind.id);
         }
       }

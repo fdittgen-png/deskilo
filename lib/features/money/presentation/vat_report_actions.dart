@@ -204,7 +204,7 @@ Future<void> showVatReport(
         final pdf = await letterDocPdf(context, ref,
             report: rendered,
             letter: PrintedLetter(kind: 'vat', title: title),
-            layoutXml: letterLayoutXml(ref, docId: 'vat'),
+            layoutXml: letterLayoutXml(ref, docId: 'vat', l10n: l10n),
             data: data);
         return (bytes: pdf.bytes, fileName: '${_stem(report)}.pdf');
       },

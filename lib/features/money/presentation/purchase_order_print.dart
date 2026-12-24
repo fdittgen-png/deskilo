@@ -106,7 +106,8 @@ class PurchaseOrderPrint {
       (
         report: doc.rendered,
         title: doc.title,
-        layoutXml: letterLayoutXml(ref, docId: 'purchase_order'),
+        layoutXml: letterLayoutXml(ref, docId: 'purchase_order',
+            language: _locale.language, l10n: l10nForLanguage(_locale.language)),
         data: doc.data,
         images: const {},
       ),

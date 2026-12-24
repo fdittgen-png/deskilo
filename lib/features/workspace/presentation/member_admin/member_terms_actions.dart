@@ -112,7 +112,7 @@ Future<void> sendMemberAgreement(
           kind: 'agreement',
           title: '${docL10n.reportDocAgreement} $sentName',
         ),
-        layoutXml: letterLayoutXml(ref, docId: 'agreement', language: language),
+        layoutXml: letterLayoutXml(ref, docId: 'agreement', language: language, l10n: docL10n),
         data: data,
       );
       await ref.read(fileSharerProvider)(

@@ -135,7 +135,7 @@ class OrderPrint {
           (
             report: rendered,
             title: title,
-            layoutXml: letterLayoutXml(ref, docId: 'order'),
+            layoutXml: letterLayoutXml(ref, docId: 'order', language: locale.language, l10n: l10n),
             data: data,
             images: const {},
           ),

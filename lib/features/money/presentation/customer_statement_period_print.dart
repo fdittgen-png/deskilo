@@ -150,7 +150,7 @@ class CustomerStatementPeriodPrint {
           ref,
           report: rendered,
           letter: PrintedLetter(kind: 'customer_statement_period', title: title),
-          layoutXml: letterLayoutXml(ref, docId: 'customer_statement_period'),
+          layoutXml: letterLayoutXml(ref, docId: 'customer_statement_period', language: language, l10n: l10n),
           data: data,
         );
         return (

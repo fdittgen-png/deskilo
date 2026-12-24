@@ -88,7 +88,7 @@ class _State extends ConsumerState<WorkspaceStatusScreen> {
           ref,
           report: report,
           letter: PrintedLetter(kind: 'status', title: title),
-          layoutXml: letterLayoutXml(ref, docId: 'status'),
+          layoutXml: letterLayoutXml(ref, docId: 'status', l10n: l10n),
           data: data,
         );
         return (bytes: pdf.bytes, fileName: pdf.fileName);

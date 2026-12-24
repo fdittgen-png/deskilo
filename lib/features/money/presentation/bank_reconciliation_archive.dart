@@ -107,7 +107,7 @@ class BankReconciliationArchive {
       final pdf = await BankReconciliationPdf(context, ref).build(
         report: rendered,
         title: title,
-        layoutXml: letterLayoutXml(ref, docId: 'bank_reconciliation'),
+        layoutXml: letterLayoutXml(ref, docId: 'bank_reconciliation', l10n: l10n),
         data: data,
         mandatoryNotices: notices,
       );

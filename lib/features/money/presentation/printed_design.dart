@@ -3,7 +3,6 @@
 // The one answer to "which design prints this document". The file, the screen
 // and the designer ask here, so none of them can show a design that another
 // does not print.
-import '../../../core/l10n/context_l10n.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/report_kind.dart';
@@ -55,15 +54,15 @@ class BandDesign extends PrintedDesign {
 /// without a design of its own takes the invoice's, in the same order.
 ///
 /// Without the layouts among the [features], bands print. [countryCode] is the seller's, which decides the words of its tax
-/// and the side of the address window. The words are those of [l10n]; without
-/// it a shipped design speaks English.
+/// and the side of the address window. A shipped design speaks the words of
+/// [l10n], the language the document is written in.
 PrintedDesign printedDesignOf(
   InvoicePdfTemplate template,
   String kindId, {
   required String language,
   required Set<WorkspaceFeature> features,
   required String countryCode,
-  AppLocalizations? l10n,
+  required AppLocalizations l10n,
 }) {
   final seen = template.forLocale(language);
   ReportKind? kindOf(String id) => reportKindById(id, reminderLevels: kMaxReminderLevels);
@@ -75,7 +74,7 @@ PrintedDesign printedDesignOf(
   // The kinds whose design may print this document, its own before the other.
   final lenders = [kindId, if (kindOf(kindId)?.slot is ReportProformaSlot) 'invoice'];
   final designed = lenders.map(ownBandsOf).where((bands) => bands.hasBands).firstOrNull;
-  final shipped = defaultBandsForDoc(kindId, l10n ?? englishL10n);
+  final shipped = defaultBandsForDoc(kindId, l10n);
   final onBands = BandDesign(designed ?? shipped, own: designed != null, shipped: shipped);
   if (!features.contains(WorkspaceFeature.reportLayouts)) return onBands;
   for (final id in lenders) {

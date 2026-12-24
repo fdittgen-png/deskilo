@@ -108,7 +108,7 @@ class BookReportPrint {
           ref,
           report: rendered,
           letter: PrintedLetter(kind: kindId, title: title),
-          layoutXml: letterLayoutXml(ref, docId: kindId),
+          layoutXml: letterLayoutXml(ref, docId: kindId, l10n: l10n),
           data: full,
         );
         return (bytes: pdf.bytes, fileName: '$stem.pdf');

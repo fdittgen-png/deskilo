@@ -195,8 +195,8 @@ Paper? kindPaperOf(WidgetRef ref, String kindId, {int reminderLevels = 9}) =>
 PrintedDesign workspaceDesignOf(
   WidgetRef ref,
   String kindId, {
+  required AppLocalizations l10n,
   String language = '',
-  AppLocalizations? l10n,
 }) => printedDesignOf(
   invoicePdfTemplateFor(ref),
   kindId,
@@ -211,8 +211,8 @@ PrintedDesign workspaceDesignOf(
 LayoutDesign? letterLayoutXml(
   WidgetRef ref, {
   required String docId,
+  required AppLocalizations l10n,
   String language = '',
-  AppLocalizations? l10n,
 }) => switch (workspaceDesignOf(ref, docId, language: language, l10n: l10n)) {
   final LayoutDesign layout => layout,
   BandDesign() => null,

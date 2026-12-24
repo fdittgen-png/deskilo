@@ -88,7 +88,7 @@ class DeliveryNotePrint {
           (
             report: rendered,
             title: title,
-            layoutXml: letterLayoutXml(ref, docId: 'delivery_note'),
+            layoutXml: letterLayoutXml(ref, docId: 'delivery_note', language: locale.language, l10n: l10n),
             data: data,
             images: const {},
           ),

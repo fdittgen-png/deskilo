@@ -117,7 +117,7 @@ class CustomerStatementPrint {
           ref,
           report: rendered,
           letter: PrintedLetter(kind: 'customer_statement', title: title),
-          layoutXml: letterLayoutXml(ref, docId: 'customer_statement'),
+          layoutXml: letterLayoutXml(ref, docId: 'customer_statement', language: language, l10n: l10n),
           data: data,
         );
         return (
