@@ -31,6 +31,7 @@ import 'package:deskilo_document_model/layout_units.dart';
 import 'package:deskilo_document_model/layout_xml.dart';
 import 'package:deskilo_document_model/paper.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:xml/xml.dart' show XmlException;
 
 Future<void> main(List<String> argv) async {
   final args = _Args(argv);
@@ -49,6 +50,10 @@ Future<void> main(List<String> argv) async {
     // say what caused it — never a Dart stack for an XML mistake.
     stderr.writeln('LAYOUT ERROR (${e.error.name}): ${e.detail}');
     if (e.cause != null) stderr.writeln('  caused by: ${e.cause}');
+    exit(2);
+  } on XmlException catch (e) {
+    // the file around the layout, when it is no XML
+    stderr.writeln('LAYOUT ERROR (malformed): $e');
     exit(2);
   }
 }
@@ -95,8 +100,8 @@ Future<int> _render(_Args args, {required bool check}) async {
       ByteData.sublistView(File('$fonts/$file').readAsBytesSync()));
 
   // What printing passes over in silence, a check says: an unknown attribute, loose text, a second zone, an open block.
-  if (check) refuseTextBesideLayout(written);
   final document = renderLayoutDocument(xml, data, strict: check);
+  if (check) refuseTextBesideLayout(written);
   final bytes = await buildLayoutPdf(
     document: document,
     data: data,

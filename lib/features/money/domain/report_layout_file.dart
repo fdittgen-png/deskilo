@@ -191,17 +191,8 @@ XmlDocument _envelopeOf(String content, ({int start, int end})? span) => XmlDocu
     span == null ? content : content.replaceRange(span.start, span.end, '<${LayoutXml.root}/>'));
 
 /// Refuses text that stands in the file [content] beside its layout, for a check that reads the layout alone. A layout
-/// without a file around it has none.
-void refuseTextBesideLayout(String content) {
-  final XmlDocument doc;
-  try {
-    doc = _envelopeOf(content, _layoutSpan(content));
-  } on XmlException catch (e, st) {
-    // trace-exempt: re-thrown as the refusal the check prints, with the parser's own error and stack in it.
-    throw LayoutException(LayoutError.malformed, e.message, cause: e, stackTrace: st);
-  }
-  _refuseTextBeside(doc.rootElement);
-}
+/// without a file around it has none. A file that is no XML is an [XmlException].
+void refuseTextBesideLayout(String content) => _refuseTextBeside(_envelopeOf(content, _layoutSpan(content)).rootElement);
 
 /// Refuses text or a condition that stands straight in the envelope [root]: only the layout is stored, so an import would
 /// lose it without a word.

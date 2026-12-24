@@ -46,6 +46,16 @@ void main() {
   });
   tearDownAll(() => _build.deleteSync(recursive: true));
 
+  test('check refuses a text beside the layout of a file, and render accepts it', () async {
+    final file = File('${_build.path}/beside.xml')
+      ..writeAsStringSync('<deskilo-report-layout>Thank you<report-layout><body><text>a</text></body></report-layout>'
+          '</deskilo-report-layout>');
+    final checked = await _run(['check', file.path]);
+    expect(checked.exitCode, 2);
+    expect(checked.stderr, contains('Thank you'));
+    expect((await _run(['render', file.path])).exitCode, 0);
+  });
+
   test('the runner imports no Flutter and no generated l10n', () {
     final src = File('tool/report.dart').readAsStringSync();
     expect(src, isNot(contains("package:flutter")),
