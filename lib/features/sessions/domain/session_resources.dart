@@ -211,7 +211,7 @@ class PractitionerDraft {
     this.serviceIds = const {},
     this.hours = const [],
     this.exceptions = const [],
-    this.travelMinutes = 0,
+    this.travelMinutes,
     this.engagements = const EngagementChanges(),
   });
 
@@ -221,8 +221,9 @@ class PractitionerDraft {
   final List<WeeklyHours> hours;
   final List<HoursException> exceptions;
 
-  /// The minutes needed between two places ([SessionResourceLimits.travelMinutesMax] at most).
-  final int travelMinutes;
+  /// The minutes needed between two places ([SessionResourceLimits.travelMinutesMax] at most); null leaves them as they
+  /// are, so that a server from before them still saves the rest.
+  final int? travelMinutes;
 
   /// #4352 -- the engagements the sheet ends and adds, saved with the practitioner in one transaction.
   final EngagementChanges engagements;

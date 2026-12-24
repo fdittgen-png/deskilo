@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/sessions/data/supabase_session_resources.dart';
+import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -47,6 +48,32 @@ void main() {
     for (final code in [PgCode.pgrstTableNotFound, PgCode.undefinedTable]) {
       expect(await _read({'code': code, 'message': 'no table', 'details': null, 'hint': null}, status: 404), {'p-ana': 0, 'p-tom': 0});
     }
+  });
+
+  test('a save names the minutes only when they are given', () async {
+    final sent = <Map<String, Object?>>[];
+    final client = SupabaseClient(
+      'http://localhost',
+      'key',
+      httpClient: MockClient((request) async {
+        final saving = request.url.pathSegments.last == 'session_practitioner_save_v1';
+        if (saving) sent.add(jsonDecode(request.body) as Map<String, Object?>);
+        final Object body = saving
+            ? 'p-ana'
+            : [
+                if (request.url.pathSegments.last == 'session_practitioners')
+                  {'id': 'p-ana', 'display_name': 'Ana', 'public_consent': true, 'revision': 1},
+              ];
+        return http.Response(jsonEncode(body), 200,
+            request: request, headers: {'content-type': 'application/json; charset=utf-8', 'content-range': '0-0/1'});
+      }),
+    );
+    addTearDown(client.dispose);
+    final repository = SupabaseSessionResources(client);
+    await repository.savePractitioner('w-1', const PractitionerDraft(displayName: 'Ana'), id: 'p-ana');
+    await repository.savePractitioner('w-1', const PractitionerDraft(displayName: 'Ana', travelMinutes: 0), id: 'p-ana');
+    expect(sent.first.containsKey('p_travel_minutes'), isFalse, reason: 'a server from before the minutes takes this save');
+    expect(sent.last['p_travel_minutes'], 0, reason: 'taken back to none');
   });
 
   test('another failure of the reading is not taken for no minutes', () async {

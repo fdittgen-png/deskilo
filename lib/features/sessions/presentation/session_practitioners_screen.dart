@@ -133,6 +133,7 @@ abstract final class _Editor {
           if (_travelOf(fields) == null) 'practitionerTravel': l10n.sessionPractitionerTravelRange(SessionResourceLimits.travelMinutesMax),
         },
         onSubmit: () async {
+          final travel = _travelOf(fields);
           final problem = await commands.savePractitioner(
             workspaceId,
             PractitionerDraft(
@@ -141,7 +142,7 @@ abstract final class _Editor {
               serviceIds: given,
               hours: hours.weekly,
               exceptions: hours.exceptions,
-              travelMinutes: _travelOf(fields) ?? 0,
+              travelMinutes: travel == (held?.travelMinutes ?? 0) ? null : travel,
               engagements: engagements.changes,
             ),
             id: held?.id,
