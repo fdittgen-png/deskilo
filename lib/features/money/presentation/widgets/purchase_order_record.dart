@@ -35,6 +35,7 @@ import '../../domain/seller_address.dart';
 import '../../providers/agreed_articles_provider.dart' show agreedArticlesProvider;
 import '../../providers/purchase_order_providers.dart';
 import '../invoicing/invoicing_words.dart' show statusToneOf;
+import '../orders/close_rest_sheet.dart';
 import '../purchase_order_print.dart';
 import '../screens/money_view_data.dart';
 import 'purchase_labels.dart';
@@ -45,23 +46,21 @@ import 'remember_agreed_articles.dart';
 
 /// The words of an order's [state]; a state this app does not know is
 /// shown as the server's [wire] text (#3730).
-String _stateLabel(
-  AppLocalizations l10n,
-  PurchaseOrderState state, {
-  String wire = '',
-}) => switch (state) {
-  PurchaseOrderState.unknown => l10n.unknownWireValue(wire),
+String _stateLabel(AppLocalizations l10n, AppFormat format, PurchaseOrder order) => switch (order.state) {
+  PurchaseOrderState.unknown => l10n.unknownWireValue(order.stateWire),
   PurchaseOrderState.draft => l10n.purchasesStateDraft,
   PurchaseOrderState.sent => l10n.purchaseOrderStateSent,
   PurchaseOrderState.partlyReceived => l10n.purchaseOrderStatePartlyReceived,
   PurchaseOrderState.received => l10n.purchaseOrderStateReceived,
   PurchaseOrderState.cancelled => l10n.purchaseOrderStateCancelled,
+  PurchaseOrderState.closed => purchaseRestClosedText(l10n, format, order.receivedCount),
 };
 
 /// The tone of an order's [state]: the invoice's tone for the same meaning
 /// (`statusToneOf`), so one meaning has one colour on every money page — a
 /// draft and a cancelled order say nothing to act on, an order sent or
-/// partly arrived waits for its supplier, an order received is done. A
+/// partly arrived waits for its supplier, an order received, or closed with
+/// what came, is done. A
 /// state this app does not know claims no meaning.
 StatusTone _stateTone(PurchaseOrderState state) => switch (state) {
   PurchaseOrderState.unknown => StatusTone.neutral,
@@ -70,19 +69,20 @@ StatusTone _stateTone(PurchaseOrderState state) => switch (state) {
   PurchaseOrderState.partlyReceived => statusToneOf(
     InvoiceStatusKind.awaitingCustomer,
   ),
-  PurchaseOrderState.received => statusToneOf(InvoiceStatusKind.paid),
+  PurchaseOrderState.received || PurchaseOrderState.closed => statusToneOf(InvoiceStatusKind.paid),
   PurchaseOrderState.cancelled => statusToneOf(InvoiceStatusKind.cancelled),
 };
 
 /// The state of [order] as the table, the card and the record say it: its
-/// words on its tone.
+/// words on its tone, the quantities of a closed order in [format].
 StatusChip purchaseOrderStateChip(
   AppLocalizations l10n,
   PurchaseOrder order, {
+  required AppFormat format,
   Key? key,
 }) => StatusChip(
   key: key,
-  label: _stateLabel(l10n, order.state, wire: order.stateWire),
+  label: _stateLabel(l10n, format, order),
   tone: _stateTone(order.state),
 );
 
@@ -215,6 +215,35 @@ class PurchaseOrderDetails extends ConsumerWidget {
     );
   }
 
+  /// Asks why the rest is closed and closes it; a refusal is told in the form.
+  Future<void> _closeRest(BuildContext context) {
+    final l10n = context.l10n;
+    return showCloseRestSheet(
+      context,
+      hint: l10n.orderRestHintPurchase,
+      maxLength: TextLimits.orderCancelReason,
+      close: (ref, reason, requestId) async {
+        String? refusal;
+        final closed = await runGuarded(
+          ref.context,
+          domain: 'money',
+          message: 'purchase order rest close failed',
+          requestId: requestId,
+          errorText: l10n.purchaseOrderRefused,
+          action: () async {
+            try {
+              await ref.read(purchaseOrderCommandsProvider).closeRest(workspaceId, order, reason, requestId);
+            } on Object catch (e, st) {
+              refusal = purchaseRestRefusal(l10n, e);
+              Error.throwWithStackTrace(e, st);
+            }
+          },
+        );
+        return closed ? null : refusal ?? l10n.purchaseOrderRefused;
+      },
+    );
+  }
+
   Future<void> _markSent(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     final requestId = newRequestId();
@@ -258,7 +287,7 @@ class PurchaseOrderDetails extends ConsumerWidget {
             Flexible(
               child: purchaseOrderStateChip(
                 l10n,
-                order,
+                order, format: appFormatOf(context),
                 key: ValueKey('purchase-order-state-${order.reference}'),
               ),
             ),
@@ -280,6 +309,8 @@ class PurchaseOrderDetails extends ConsumerWidget {
             l10n.labelWithValue(l10n.purchaseOrderNote, order.note.trim()),
             key: ValueKey('purchase-order-note-${order.reference}'),
           ),
+        if (order.state == PurchaseOrderState.closed)
+          Text(l10n.orderRestClosedBecause(order.closeReason), key: ValueKey('purchase-order-closed-${order.reference}')),
         const FormGap.small(),
         Wrap(
           spacing: AppSpacing.sm,
@@ -312,6 +343,13 @@ class PurchaseOrderDetails extends ConsumerWidget {
                 onPressed: () => _markSent(context, ref),
                 icon: const Icon(Icons.outbox_outlined),
                 label: Text(l10n.purchaseOrderMarkSent),
+              ),
+            if (canWrite && order.restClosable)
+              OutlinedButton.icon(
+                key: ValueKey('purchase-order-close-rest-${order.reference}'),
+                onPressed: () => _closeRest(context),
+                icon: const Icon(Icons.task_alt),
+                label: Text(l10n.orderRestClose),
               ),
             if (canWrite && order.state.open)
               TextButton(
