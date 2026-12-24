@@ -77,6 +77,9 @@ Está a punto de cambiar precios, reglas o el plano y quiere ver antes el efecto
 - El interruptor **Tipo de espacio** en [Ajustes](app:/settings) (bajo **Gobernanza**) indica de qué clase es un espacio. Solo lo ven los propietarios.
 - Declarar un espacio de producción plantea **¿Declarar este espacio de producción?**: el banner desaparece y los documentos pierden su marca de agua. Las facturas ya emitidas conservan la marca de agua que tenían.
 - Declare producción solo cuando las facturas que salen del espacio se deban realmente.
+- **Decidir como segunda persona (lado de prueba)**: en un lado de prueba que nunca fue real, su propietario toma las decisiones que esperan a una segunda persona: una solicitud, una factura de proveedor, un pago, un crédito, un abono. La página dice quién decidiría en el lado real, y el historial indica que se decidió en solitario en el lado de prueba. Un espacio que fue real sigue pidiendo a su segunda persona, también después de pasarlo a prueba.
+- Una factura, un recordatorio o un pedido que usted envía por correo desde el lado de prueba le llega a usted, nunca al cliente ni al proveedor. Su asunto empieza por [Test], y la página lo dice antes de enviar. Una notificación del lado de prueba dice al principio que es una prueba.
+- Bajo el interruptor **Tipo de espacio**, el lado de prueba de un par dice qué contiene. **Mostrar aquí nombres inventados** sustituye en la pantalla los nombres, las direcciones y las fotos por otros inventados, solo en este lado; nada de lo guardado cambia.
 - Al invitar a alguien, puede elegir si también accede al espacio de producción: **Espacio de prueba** o **Espacio de producción**. En ambos casos se une al espacio de prueba.
 
 **Véase también:** [Un espacio tiene dos caras](help:user.advanced.environments)

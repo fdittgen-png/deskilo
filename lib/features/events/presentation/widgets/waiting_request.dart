@@ -95,13 +95,21 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
     _finish(done: done);
   }
 
-  /// The owner decides the request nobody else can decide: a yes or a no, or neither.
-  Future<void> _decide(String? proposal) async {
+  /// Who would decide the request on the live side, when the owner may only because this is the test side; null where
+  /// nobody else could anyway.
+  String? _liveText(AppLocalizations l10n, RequestWaits? waits) {
+    if (waits == null || !waits.testSide) return null;
+    final who = decisionPeople(l10n, waits.waits, filming: ref.watch(recordingPrivacyProvider));
+    return who.isEmpty ? null : l10n.testSideLiveDecides(who);
+  }
+
+  /// The owner decides the request nobody else can decide, or their own on the test side: a yes or a no, or neither.
+  Future<void> _decide(String? proposal, String? live) async {
     final l10n = context.l10n;
     final accept = await showAppDialog<bool>(
       context: context,
       id: ('decide-own', _event.id),
-      builder: (_) => DecideOwnRequestDialog(line: widget.line, proposal: proposal),
+      builder: (_) => DecideOwnRequestDialog(line: widget.line, proposal: proposal, live: live),
     );
     if (accept == null || !mounted) return;
     setState(() => _busy = true);
@@ -130,7 +138,7 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
   /// more than there are.
   List<String> _who(AppLocalizations l10n, RequestWaits waits, {required bool ownAlone}) => [
     if (ownAlone)
-      l10n.requestDecideYourselfHint
+      _liveText(l10n, waits) ?? l10n.requestDecideYourselfHint
     else if (!widget.decidedHere)
       decisionWaitingText(l10n, waits.waits, filming: ref.watch(recordingPrivacyProvider)),
     if (waits.away) l10n.requestPersonAway,
@@ -162,6 +170,7 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
     ];
     final withdraws = waits?.canWithdraw ?? false;
     final decides = ownAlone && !widget.decidedHere;
+    final live = _liveText(l10n, waits);
     return Column(
       key: ValueKey('waiting-request-${_event.id}'),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -178,8 +187,8 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
               if (decides)
                 FilledButton.tonal(
                   key: ValueKey('request-decide-${_event.id}'),
-                  onPressed: _busy ? null : () => _decide(proposal),
-                  child: Text(l10n.requestDecideYourself),
+                  onPressed: _busy ? null : () => _decide(proposal, live),
+                  child: Text(live == null ? l10n.requestDecideYourself : l10n.testSideDecide),
                 ),
               if (withdraws)
                 TextButton(

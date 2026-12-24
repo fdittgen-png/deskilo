@@ -441,6 +441,7 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 - Choisissez le **Bon de commande** de la facture et ses montants partent de ce que la marchandise acceptée laisse à facturer, factures précédentes déduites ; tant que rien n'est accepté, du total de la commande. Corrigez-les d'après le papier. Sous **Comparaison avec la commande**, une ligne qui facture plus que l'accepté propose **Reprendre la quantité acceptée** pendant la saisie.
 - Une autre personne décide d'une facture que vous avez saisie ou envoyée : sa page montre **En attente de :** et les noms de celles qui le peuvent.
 - Si personne d'autre ne peut décider, c'est vous : le bouton indique **Approuver (vous êtes la seule personne à pouvoir le faire)**. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. La décision reste sur la page de la facture, sous **Décidé par la seule personne qui le pouvait**, et dans les événements. Dès qu'une deuxième personne peut décider, votre prochaine facture l'attend.
+- Sur un côté test qui n'a jamais été réel, le propriétaire approuve et paie seul sa propre facture, même si une autre personne le pouvait. La page dit qui déciderait du côté réel : voir [À quoi sert un espace de test](help:user.advanced.test-space).
 - **Vous l'autoriser jusqu'à un montant**, sur une facture en attente, ouvre le réglage **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. En dessous, vous décidez de vos propres factures, avoirs et remboursements, si vous en avez le droit. 0 conserve la règle selon laquelle une autre personne décide. Refuser la vôtre demande toujours une autre personne, sauf si vous êtes la seule.
 - Chaque pièce montre à part son approbation, son règlement (**Non réglé**, **Réglé en partie**, **Réglé**, **Rien de dû**) et son état comptable.
 - Saisir une facture demande **Saisir les factures fournisseur**. La décider demande **Approuver les dépenses**.
@@ -463,6 +464,8 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 
 **Bon à savoir**
 
+- **Des marchandises achetées et rapportées par vous-même** ne demandent pas de commande préalable : sous **Nouvelle commande**, choisissez le fournisseur, les articles et les quantités, puis touchez **Déjà là**. La commande est enregistrée et marquée comme envoyée, sans e-mail, et ce formulaire s’ouvre. Si vous le fermez, la commande attend sa livraison.
+- Une ligne d’une nouvelle commande commence avec l’unité, le prix et la TVA d’achat de l’article ; pour un fournisseur à l’étranger, vous choisissez la TVA. **Dernier prix payé** montre le prix de la dernière facture. Si vous changez le prix, **Retenir pour ce fournisseur** le garde pour la prochaine commande dès que celle-ci est envoyée.
 - Est accepté ce qui est arrivé, moins ce qui est refusé. Les marchandises refusées n’entrent jamais en stock.
 - **Mettre les marchandises en stock** est activé quand l’entreprise tient en stock un article de la commande. Les marchandises vont à l’emplacement habituel de chaque article, au prix de la commande. Désactivez-le pour n’enregistrer que la livraison.
 - **Emplacement pour toute la livraison** envoie chaque ligne au même emplacement. Avec un seul emplacement, le champ n’apparaît pas.

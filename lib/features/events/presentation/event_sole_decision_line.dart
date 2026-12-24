@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The line of a decision somebody took on what is their own as the only person who could: what, for how much, on which
-// document or on which kind of request.
+// The line of a decision somebody took on what is their own as the only person who could, or on the test side: what, for
+// how much, on which document or on which kind of request.
 import '../../../core/i18n/money_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/sole_decision_from_json.dart';
@@ -12,10 +12,16 @@ import 'event_labels.dart';
 String soleDecisionLine(AppLocalizations l10n, WorkspaceEvent event, String actor, MoneyFormat currency) {
   final decided = SoleDecisionNotice.fromJson(event.payload);
   final what = l10n.soleDecisionWhat(decided.kind);
-  final line = switch (decided.amountCents) {
-    // a document in another currency keeps its own
-    final cents? => l10n.eventSoleDecision(actor, what, currency.inCurrency(decided.currency).formatMinor(cents)),
-    null => l10n.eventSoleDecisionPlain(actor, what),
+  // a document in another currency keeps its own
+  final amount = switch (decided.amountCents) {
+    final cents? => currency.inCurrency(decided.currency).formatMinor(cents),
+    null => null,
+  };
+  final line = switch ((amount, decided.testSide)) {
+    (final amount?, true) => l10n.testSideEventSoleDecision(actor, what, amount),
+    (final amount?, false) => l10n.eventSoleDecision(actor, what, amount),
+    (null, true) => l10n.testSideEventSoleDecisionPlain(actor, what),
+    (null, false) => l10n.eventSoleDecisionPlain(actor, what),
   };
   final about = switch (decided.requestType) {
     final type? => eventTypeLabel(l10n, type),

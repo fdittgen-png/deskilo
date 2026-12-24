@@ -20,11 +20,11 @@ begin
     ('00000000-0000-4000-8000-0000036730a3', ''),
     ('00000000-0000-4000-8000-0000036730a4', 'a4@queue.test')
   on conflict (id) do update set email = excluded.email;
-  insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, dunning_rules)
-  values (ws, 'Queue', 'FR', 'EUR', 'Europe/Paris', '00000000-0000-4000-8000-0000036730a1',
+  insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags, dunning_rules)
+  values (ws, 'Queue', 'FR', 'EUR', 'Europe/Paris', '00000000-0000-4000-8000-0000036730a1', 'prod',
           '{"moneyTab": true, "invoicing": true, "dunning": true, "paymentReminders": true, "reminderEmail": false}',
           '{"levels": 3, "first_after_days": 30, "between_days": 14, "automatic": false}'),
-         ('00000000-0000-4000-8000-0000036730b2', 'Other', 'FR', 'EUR', 'Europe/Paris', '00000000-0000-4000-8000-0000036730a4',
+         ('00000000-0000-4000-8000-0000036730b2', 'Other', 'FR', 'EUR', 'Europe/Paris', '00000000-0000-4000-8000-0000036730a4', 'prod',
           '{"moneyTab": true, "invoicing": true}', '{}');
   insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
     ('00000000-0000-4000-8000-0000036730c1', ws, '00000000-0000-4000-8000-0000036730a1', true, true, 'active'),

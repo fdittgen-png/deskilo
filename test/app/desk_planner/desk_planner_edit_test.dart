@@ -162,8 +162,13 @@ void main() {
     await _settle(tester);
     await tester.tap(_block(_thursday, _thu()));
     await _settle(tester);
+    expect(find.byKey(const ValueKey('planner-session-booked')), findsNothing, reason: 'nothing changes for them yet');
+    await tester.tap(find.byKey(ValueKey('planner-session-day-${_fri().day}')));
+    await _settle(tester);
     expect(find.byKey(const ValueKey('planner-session-booked')), findsOneWidget, reason: 'the date form asks too');
     expect(find.byKey(const ValueKey('planner-session-booked-move')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('planner-session-cancel')));
+    await _settle(tester);
     await tester.tap(find.byKey(const ValueKey('planner-session-cancel')));
     await tester.pump();
     expect(find.byKey(const ValueKey('planner-session-booked-move')), findsNothing, reason: 'a cancelled date never moves');

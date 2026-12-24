@@ -109,6 +109,8 @@ void main() {
         limitUnits: limit,
         checkerUnits: 0,
         settingsOn: true,
+        testSide: false,
+        practises: false,
         now: DateTime(2026, 11, 2),
       );
     await expectLater(

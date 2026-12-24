@@ -88,6 +88,10 @@ void main() {
         await _open(tester, size);
         await _pick(tester, 'purchase-order-item-0', 'Coffee beans');
         await _settle(tester);
+        expect(find.byKey(const ValueKey('purchase-order-desc-0')), findsNothing, reason: 'the item says it all until the person opens it');
+        await tester.ensureVisible(find.byKey(const ValueKey('purchase-order-describe-0')));
+        await tester.tap(find.byKey(const ValueKey('purchase-order-describe-0')));
+        await _settle(tester);
         expect(_text(tester, 'purchase-order-desc-0'), 'Coffee beans');
         await _pick(tester, 'purchase-order-item-0', 'Cups');
         await _settle(tester);

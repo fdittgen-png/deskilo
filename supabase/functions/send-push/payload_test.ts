@@ -336,6 +336,38 @@ Deno.test("a booking the desk changed reaches its holder, with neither the place
   assertNoSentinel(sent);
 });
 
+Deno.test("a test side says so before every line, in the reader's language", async () => {
+  const words = { en: "Test: ", fr: "Test\u{a0}: ", de: "Test: ", es: "Prueba: ", it: "Prova: " } as const;
+  for (const [locale, word] of Object.entries(words) as [keyof typeof words, string][]) {
+    const live = notificationText("reservation_changed", locale);
+    assertEquals(notificationText("reservation_changed", locale, true), {
+      title: live.title,
+      body: word + live.body,
+    });
+    assertEquals(notificationText("some_future_kind", locale, true).body.startsWith(word), true);
+  }
+  // the business itself says which side it is; the live side stays without a word
+  for (const [environment, word] of [["dev", "Prova: "], ["prod", ""]]) {
+    const rows = tables();
+    rows.workspaces[0].environment = environment;
+    rows.events.push({
+      id: "ev-moved",
+      workspace_id: WORKSPACE,
+      type: "reservation",
+      action: "modified",
+      status: "applied",
+      actor_member_id: "m-actor",
+      subject_member_id: "m-it",
+      payload: { moved_from: { place: "Alice Sentinel's desk" } },
+    });
+    const { sent } = await run({ event_id: "ev-moved" }, true, 202, rows);
+    assertEquals(
+      (only(sent).notification as { body: string }).body,
+      word + notificationText("reservation_changed", "it").body,
+    );
+  }
+});
+
 Deno.test("an unknown kind still rings, with the generic update line", () => {
   assertEquals(notificationText("some_future_kind", "es"), {
     title: "DesKilo",

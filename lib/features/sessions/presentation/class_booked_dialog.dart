@@ -13,6 +13,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/workspace_calendar.dart' show WorkspaceCalendarUnavailable, workspaceLocationOf;
 import '../../../core/trace/trace_logger.dart';
 import '../domain/class_feed.dart';
+import 'session_leader_words.dart';
 
 /// [instant] on the wall clock of the IANA [zone]; null when no zone is named or it is not one this app knows.
 DateTime? _zoneWall(DateTime instant, String? zone) {
@@ -71,7 +72,7 @@ class ClassBookedDialog extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(row.service, style: theme.textTheme.titleMedium),
-            if (row.teacher case final teacher?) Text(teacher),
+            if (leadersSentence(l, row.leaderNames) case final who?) Text(who, key: const ValueKey('class-booked-leaders')),
             if (row.name case final business?) Text(business, key: const ValueKey('class-booked-business')),
             const SizedBox(height: AppSpacing.sm),
             Text(words.when, key: const ValueKey('class-booked-when')),

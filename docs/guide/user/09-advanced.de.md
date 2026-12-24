@@ -77,6 +77,9 @@ Sie wollen Preise, Regeln oder den Plan ändern und zuerst die Wirkung sehen. Tu
 - Der Schalter **Art des Space** in den [Einstellungen](app:/settings) (unter **Governance**) sagt, welche Art ein Space ist. Nur Inhaber sehen ihn.
 - Wenn Sie einen Space zur Produktion erklären, fragt die App **Diesen Space zur Produktion erklären?** — das Banner verschwindet und Dokumente verlieren ihr Wasserzeichen. Bereits ausgestellte Rechnungen behalten das Wasserzeichen, das sie hatten.
 - Erklären Sie einen Space nur dann zur Produktion, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind.
+- **Als zweite Person entscheiden (Testseite)**: Auf einer Testseite, die nie echt war, trifft ihr Inhaber die Entscheidungen, die sonst auf eine zweite Person warten: eine Anfrage, eine Lieferantenrechnung, eine Zahlung, eine Forderung, eine Gutschrift. Die Seite nennt, wer auf der echten Seite entscheiden würde, und der Verlauf hält fest, dass allein auf der Testseite entschieden wurde. Ein Space, der einmal echt war, fragt weiter seine zweite Person, auch nachdem er auf Test umgestellt wurde.
+- Eine Rechnung, eine Mahnung oder eine Bestellung, die Sie von der Testseite per E-Mail senden, geht an Sie, nie an den Kunden oder den Lieferanten. Ihr Betreff beginnt mit [Test], und die Seite sagt es vor dem Senden. Eine Benachrichtigung von der Testseite sagt am Anfang, dass sie ein Test ist.
+- Unter dem Schalter **Art des Space** sagt die Testseite eines Paars, was sie enthält. **Hier erfundene Namen zeigen** ersetzt Namen, Adressen und Fotos auf dem Bildschirm durch erfundene, nur auf dieser Seite; am Gespeicherten ändert sich nichts.
 - Wenn Sie jemanden einladen, können Sie wählen, ob die Person auch den Produktions-Space erreicht: **Testbereich** oder **Produktions-Workspace**. Dem Testspace tritt sie in jedem Fall bei.
 
 **Siehe auch:** [Ein Space hat zwei Seiten](help:user.advanced.environments)

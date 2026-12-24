@@ -20,8 +20,7 @@ begin
         select sum(l.fee_minor)::bigint as total,
                jsonb_agg(public.session_fee_line_json(l) order by l.kind = 'session' desc, l.starts_at, l.created_datetime, l.id) as lines
           from public.session_fee_lines l
-          join public.session_practitioners p on p.id = l.practitioner_id
-         where l.statement_id = t.id and coalesce(l.member_id, p.member_id) = v_me
+         where l.statement_id = t.id and l.member_id = v_me
         having count(*) > 0) own on true
      where t.workspace_id = p_workspace_id and t.state = 'confirmed'), '[]'::jsonb);
 end;

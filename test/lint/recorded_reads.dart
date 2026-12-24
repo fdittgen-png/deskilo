@@ -46,6 +46,7 @@ const Set<String> shownPeopleReads = {
   'purchaseOrderSendsProvider',
   'purchaseOrdersProvider',
   'roomRentalsProvider',
+  'sessionEntryLeadersProvider',
   'sessionFeeMonthProvider',
   'sessionPractitionersProvider',
   'supplierBankHistoryProvider',

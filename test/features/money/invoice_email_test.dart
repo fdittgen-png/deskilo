@@ -19,6 +19,7 @@ import 'package:deskilo/features/money/domain/reminder_mail.dart';
 import 'package:deskilo/features/money/presentation/invoice_email_actions.dart';
 import 'package:deskilo/features/money/providers/invoice_mail_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/workspace/providers/test_side_mail_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -26,8 +27,11 @@ import 'package:deskilo/l10n/app_localizations_fr.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+
+import '../../helpers/test_side.dart';
 
 final _invoice = Invoice(
   id: 'inv-1',
@@ -112,6 +116,7 @@ Future<void> _pump(
   Future<void> Function(BuildContext, WidgetRef)? onTap,
   Invoice? invoice,
   bool filming = false,
+  List<Override>? side,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -128,7 +133,8 @@ Future<void> _pump(
         invoicesProvider.overrideWith(
           (ref) async => [invoice ?? _invoice],
         ),
-        currentWorkspaceProvider.overrideWith((ref) async => null),
+        ...?side,
+        if (side == null) currentWorkspaceProvider.overrideWith((ref) async => null),
       ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -246,6 +252,15 @@ void main() {
     expect(mail.sent.single.kind, InvoiceMailKind.first);
     expect(mail.sent.single.letter.pdfBase64, base64Encode([1, 2, 3]));
     expect(mail.sent.single.letter.language, 'fr');
+  });
+
+  testWidgets('from the test side the page says before the tap that the invoice comes to the sender', (tester) async {
+    await _pump(tester, _Mail(_reachable), side: onSide('dev', schema: testSideMailsSince));
+    expect(find.text(en.testSideMailToYou(_invoice.clientName)), findsOneWidget);
+    expect(find.byKey(const ValueKey('invoice-email-send')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _pump(tester, _Mail(_reachable), side: onSide('prod', schema: testSideMailsSince));
+    expect(testSideMailLine, findsNothing);
   });
 
   testWidgets('an issued invoice is e-mailed in the language frozen with it (#3850)', (
