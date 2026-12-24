@@ -35,6 +35,7 @@ final statePurchaseTaxProvider = Provider.autoDispose<StatePurchaseTax>(
 final vatLeftOutProvider = FutureProvider.autoDispose
     .family<List<VatLeftOut>, ({String workspaceId, DateTime start, DateTime end})>(
       (ref, key) => ref.watch(purchaseTaxRepositoryProvider).leftOut(key.workspaceId, key.start, key.end),
+      name: 'vatLeftOutProvider',
     );
 
 /// Capturing a supplier bill or a member's receipt.
