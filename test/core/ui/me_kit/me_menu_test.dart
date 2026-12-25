@@ -78,10 +78,12 @@ void main() {
       ),
     );
     await tester.tap(find.byKey(const ValueKey('menu')));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(_open, findsOneWidget);
     shown.value = false;
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.byKey(const ValueKey('hand'), skipOffstage: false), findsNothing);
   });
 
