@@ -89,15 +89,12 @@ begin
         from public.vat_input_split(v_amount, (v_vat ->> 'percent')::numeric, (v_vat ->> 'deductible_pct')::numeric) s;
     end if;
     -- The rule for a bill the person approves alone holds for the costs of the movement together.
-    -- Below the limit of the business the right for the movement is enough. What the bank took itself (its charges, the
-    -- fee it kept) asks for a second person only where somebody stored a limit: nobody can still decide about that money.
-    if (public.purchase_own_limit_is_stored(v_ws)
-        or not (p_fee_cents is not null
-                or exists (select 1 from public.expense_categories c where c.id = v_category.category_id and c.code = 'bank_charges')))
-       and v_costs + v_amount >= public.workspace_limit_minor(v_ws, 'purchase.single_approval_below_units')
+    -- Below the limit of the business the right for the movement is enough. The charge of a
+    -- bank and the fee it kept are no exception: whoever books chooses the category and the fee.
+    if v_costs + v_amount >= public.workspace_limit_minor(v_ws, 'purchase.single_approval_below_units')
        and public.may_decide_own(v_ws, 'approveExpenses', v_me, v_costs + v_amount) is null then
       perform public.refuse_own_decision(v_ws, 'approveExpenses', v_me,
-        'another person must approve this cost: record the bill of the supplier');
+        'another person must approve this cost: the limit in the settings decides from which amount. A bill of the supplier can wait for that approval');
     end if;
   else
     if p_vat_rate_id is not null then
