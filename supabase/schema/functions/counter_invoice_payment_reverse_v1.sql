@@ -114,8 +114,10 @@ begin
 
   -- everything is accepted: the number, the offsetting entry, the record, then the part goes
   v_amount := v_pay_rcpt.total_minor;
-  -- a second person where the business asks for one: asked before the number is taken, and refused without a figure
-  v_second := public.counter_second_person(p_workspace_id, v_me, 'refund', v_pay_rcpt.id, p_request_id, v_amount, v_amount, p_approval_id);
+  -- a second person where the business asks for one: asked before the number is taken, and refused without a figure;
+  -- measured is all that goes back for the invoice, whose row is held
+  v_second := public.counter_second_person(p_workspace_id, v_me, 'refund', v_pay_rcpt.id, p_request_id, v_amount,
+    public.counter_invoice_given_back(p_workspace_id, v_inv.id) + v_amount, p_approval_id);
   v_number := public.next_document_number(p_workspace_id, 'receipt');
   insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on)
   values (p_workspace_id, v_ledger.member_id, 'charge', 'refund', v_ledger.amount_cents,

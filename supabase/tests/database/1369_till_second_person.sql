@@ -3,7 +3,7 @@
 -- what and how long; two corrections of one sale count together; the only holder of the right decides alone and the log
 -- says so; wrong PINs of every kind of approval lock together; the refusal of a close names no figure; off changes nothing.
 begin;
-select plan(58);
+select plan(62);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -151,6 +151,18 @@ insert into public.invoices (id, workspace_id, member_id, issuer_member_id, numb
 select pg_temp.u(400 + n), pg_temp.u(101), pg_temp.u(202), pg_temp.u(201), 'F-' || n, 'Course', '[]', 1999 + n, 'EUR', 'C', 'Second ES', 'O', 'sig' from generate_series(1, 3) n;
 insert into public.validation_policies (workspace_id, event_type, required_count) values (pg_temp.u(101), 'invoice_payment', 1) on conflict do nothing;
 select set_config('t.p' || n, pg_temp.pay(7500 + n, 400 + n, 1999 + n)::text, false) from generate_series(1, 3) n;
+-- the parts of one invoice go back from the latest to the first
+insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name, workspace_name, issuer_name, signature)
+values (pg_temp.u(404), pg_temp.u(101), pg_temp.u(202), pg_temp.u(201), 'F-4', 'Course', '[]', 3000, 'EUR', 'C', 'Second ES', 'O', 'sig');
+select pg_temp.pay(7520, 404, 1500), pg_temp.pay(7522, 404, 1500);
+select set_config('t.q' || x.n, x.id::text, false) from (
+  select r.id, row_number() over (order by p.matched_at desc, p.id desc) n from public.counter_receipts r
+    join public.invoice_match_payments p on p.payment_ledger_id = (r.frozen #>> '{settles,ledger_id}')::uuid
+   where p.invoice_id = pg_temp.u(404)) x;
+select is(pg_temp.f(pg_temp.unpay(7524, pg_temp.v('q1')), 'reversed_minor'), '1500', 'one part of an invoice, under the limit, is taken back without a second person');
+select is(pg_temp.unpay(7525, pg_temp.v('q2')), 'ERR DKL24 {"action": "refund", "reason": "second_person"}', 'the other part, under the limit alone and above it together, asks for one');
+select is((select pg_temp.f(x, 'reversed_minor') || ' ' || pg_temp.f(x, 'approved_by') from pg_temp.unpay(7525, pg_temp.v('q2'), pg_temp.f(pg_temp.ask(1, 7525, 'refund', pg_temp.v('q2'), 1500, 203), 'approval_id')) x), '1500 ' || public.account_display_name(pg_temp.u(3)), 'and the approval fits what the reversal measures');
+select is((select measured_minor from public.counter_second_person_approvals where request_id = pg_temp.u(7525)), 3000::bigint, 'which is both parts');
 select is(pg_temp.f(pg_temp.unpay(7510, pg_temp.v('p1')), 'reversed_minor'), '2000', 'a payment of exactly the limit is taken back without a second person');
 select set_config('t.receipts', (select count(*) from public.counter_receipts where workspace_id = pg_temp.u(101))::text, false);
 select is(pg_temp.unpay(7511, pg_temp.v('p2')), 'ERR DKL24 {"action": "refund", "reason": "second_person"}', 'one cent more asks for a second person');
@@ -216,7 +228,7 @@ select is(public.counter_approver_answer(pg_temp.u(101), pg_temp.u(201), 'approv
 
 -- ── who may call what ────────────────────────────────────────────────────────
 select is((select string_agg(p.proname, ' ' order by p.proname) from pg_proc p where p.pronamespace = 'public'::regnamespace
-            and p.proname in ('counter_refund_v1', 'counter_invoice_payment_reverse_v1', 'counter_session_close_v1', 'counter_second_person', 'counter_second_person_told', 'counter_refund_second_person', 'counter_approver_answer', 'counter_sale_given_back', 'counter_second_person_right', 'counter_second_person_approve_v1', 'counter_second_person_approvers_v1')
+            and p.proname in ('counter_refund_v1', 'counter_invoice_payment_reverse_v1', 'counter_session_close_v1', 'counter_second_person', 'counter_second_person_told', 'counter_refund_second_person', 'counter_approver_answer', 'counter_sale_given_back', 'counter_invoice_given_back', 'counter_second_person_right', 'counter_second_person_approve_v1', 'counter_second_person_approvers_v1')
             and has_function_privilege('authenticated', p.oid, 'execute') and not has_function_privilege('anon', p.oid, 'execute')),
   'counter_invoice_payment_reverse_v1 counter_refund_v1 counter_second_person_approve_v1 counter_second_person_approvers_v1 counter_session_close_v1', 'one function of each name is open to the signed-in till; the helpers to nobody');
 

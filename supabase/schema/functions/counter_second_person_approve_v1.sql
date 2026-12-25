@@ -30,10 +30,11 @@ begin
   if p_action = 'refund' then
     -- the receipt says what is given back: a correction pays back a sale, a payment of an invoice goes back whole
     select * into v_receipt from public.counter_receipts x where x.id = p_subject_id and x.workspace_id = p_workspace_id;
-    if v_receipt.id is null or v_receipt.kind not in ('correction', 'payment') or v_receipt.state <> 'finalized' then
+    if v_receipt.id is null or v_receipt.kind not in ('correction', 'payment') or v_receipt.state <> 'finalized'
+       or (v_receipt.kind = 'payment' and (v_receipt.source_kind <> 'invoice' or v_receipt.corrects_receipt_id is not null)) then
       raise exception 'a refund follows a finalized correction or a payment of an invoice' using errcode = 'DKL04';
     end if;
-    v_measured := case v_receipt.kind when 'payment' then v_receipt.total_minor
+    v_measured := case v_receipt.kind when 'payment' then public.counter_invoice_given_back(p_workspace_id, v_receipt.source_ref::uuid) + v_receipt.total_minor
                     else public.counter_sale_given_back(v_receipt) + p_amount_minor end;
   else
     select * into v_session from public.counter_till_sessions s where s.id = p_subject_id and s.workspace_id = p_workspace_id;

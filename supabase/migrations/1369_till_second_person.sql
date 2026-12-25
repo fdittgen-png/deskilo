@@ -144,6 +144,14 @@ returns bigint language sql stable security definer set search_path to 'public' 
 $function$;
 revoke execute on function public.counter_sale_given_back(public.counter_receipts) from public, anon, authenticated;
 
+-- All that was given back at the till for the invoice p_invoice_id, over all its payments taken back.
+create function public.counter_invoice_given_back(p_workspace_id uuid, p_invoice_id uuid)
+returns bigint language sql stable security definer set search_path to 'public' as $function$
+  select coalesce(sum(x.amount_minor), 0)::bigint from public.counter_payment_reversals x
+   where x.workspace_id = p_workspace_id and x.invoice_id = p_invoice_id;
+$function$;
+revoke execute on function public.counter_invoice_given_back(uuid, uuid) from public, anon, authenticated;
+
 -- Whether the member p_member_id may do p_action on p_subject_id now. {} when no second person is asked for,
 -- {"approved_by": member} when the approval p_approval_id fits and is used up here, {"decided_alone": true} when nobody
 -- else could approve, which the log records. Otherwise refused, without a figure.
@@ -258,10 +266,11 @@ begin
   if p_action = 'refund' then
     -- the receipt says what is given back: a correction pays back a sale, a payment of an invoice goes back whole
     select * into v_receipt from public.counter_receipts x where x.id = p_subject_id and x.workspace_id = p_workspace_id;
-    if v_receipt.id is null or v_receipt.kind not in ('correction', 'payment') or v_receipt.state <> 'finalized' then
+    if v_receipt.id is null or v_receipt.kind not in ('correction', 'payment') or v_receipt.state <> 'finalized'
+       or (v_receipt.kind = 'payment' and (v_receipt.source_kind <> 'invoice' or v_receipt.corrects_receipt_id is not null)) then
       raise exception 'a refund follows a finalized correction or a payment of an invoice' using errcode = 'DKL04';
     end if;
-    v_measured := case v_receipt.kind when 'payment' then v_receipt.total_minor
+    v_measured := case v_receipt.kind when 'payment' then public.counter_invoice_given_back(p_workspace_id, v_receipt.source_ref::uuid) + v_receipt.total_minor
                     else public.counter_sale_given_back(v_receipt) + p_amount_minor end;
   else
     select * into v_session from public.counter_till_sessions s where s.id = p_subject_id and s.workspace_id = p_workspace_id;
@@ -452,8 +461,10 @@ begin
     (2, E'  v_left bigint;\n', E'  v_left bigint;\n  v_second jsonb;\n'),
     (3, $o$  v_amount := v_pay_rcpt.total_minor;
 $o$, $n$  v_amount := v_pay_rcpt.total_minor;
-  -- a second person where the business asks for one: asked before the number is taken, and refused without a figure
-  v_second := public.counter_second_person(p_workspace_id, v_me, 'refund', v_pay_rcpt.id, p_request_id, v_amount, v_amount, p_approval_id);
+  -- a second person where the business asks for one: asked before the number is taken, and refused without a figure;
+  -- measured is all that goes back for the invoice, whose row is held
+  v_second := public.counter_second_person(p_workspace_id, v_me, 'refund', v_pay_rcpt.id, p_request_id, v_amount,
+    public.counter_invoice_given_back(p_workspace_id, v_inv.id) + v_amount, p_approval_id);
 $n$),
     (4, $o$                                                request_id, actor_member_id)$o$,
         $n$                                                request_id, actor_member_id, approved_by_member_id, decided_alone)$n$),
