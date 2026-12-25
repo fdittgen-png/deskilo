@@ -168,7 +168,7 @@ Future<void> main() async {
         counterDocumentChannelFromApp, // #4184
         tillCustomersFromApp, counterCustomerRequiredFromApp, // #4583
         counterSettingsEditorFromApp, // #4184
-        counterBookPortFromApp, tillInvoicePaymentFromApp, // #4185, #4970
+        counterBookPortFromApp, tillInvoicePaymentFromApp, tillSecondPersonFromApp, // #4185, #4970
         tillLayoutPortFromApp, tillBoardPortFromApp, deviceScopeFromApp, tillLayoutsOnFromApp, mayLayOutTillsFromApp, tillPrinterOnFromApp, tillBusinessFromApp, usbLinkHostFromApp, boardInstallTargetFromApp, boardInstallerFromApp, // #4448, #4368, #4906, #4466
         businessDayFromApp, // #4426
         privateValuesFromAccount, // #2552

@@ -4,6 +4,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/server_names.dart';
 import '../../../core/data/sweep_throttle.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/event_decision.dart';
@@ -67,14 +68,14 @@ class SupabaseEventRepository with SupabaseStuckDecisions implements EventReposi
     // form that cannot stop short.
     if (limit <= 0) {
       final rows = await fetchAllPages(
-        table: 'events',
+        table: ServerTable.events,
         build: () => _newestFirst(
-            _client.from('events').select().eq('workspace_id', workspaceId)),
+            _client.from(ServerTable.events).select().eq('workspace_id', workspaceId)),
       );
       return rows.map(_fromRow).toList();
     }
     final rows = await _newestFirst(
-            _client.from('events').select().eq('workspace_id', workspaceId))
+            _client.from(ServerTable.events).select().eq('workspace_id', workspaceId))
         .limit(limit);
     return rows.map(_fromRow).toList();
   }
@@ -191,7 +192,7 @@ class SupabaseEventRepository with SupabaseStuckDecisions implements EventReposi
   @override
   Future<WorkspaceEvent?> fetchEvent(String eventId) async {
     final rows = await _client
-        .from('events')
+        .from(ServerTable.events)
         .select()
         .eq('id', eventId)
         .limit(1);

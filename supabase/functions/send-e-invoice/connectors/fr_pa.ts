@@ -13,6 +13,7 @@
 
 import {
   accepted,
+  clip,
   Config,
   Connector,
   ConnectorDocument,
@@ -23,6 +24,9 @@ import {
   refused,
   Submission,
 } from "./common.ts";
+import { clientCredentialsToken } from "../../_shared/platform_client.ts";
+
+export { clientCredentialsToken };
 
 /** The flow syntax the standard names for each of the app's formats. */
 export const FLOW_SYNTAX: Record<string, string> = {
@@ -30,27 +34,6 @@ export const FLOW_SYNTAX: Record<string, string> = {
   en16931Ubl: "UBL",
   facturX: "Factur-X",
 };
-
-/** OAuth 2.0 client credentials: one short-lived token per send. */
-export async function clientCredentialsToken(
-  cfg: Config,
-  fetchImpl: Fetch,
-): Promise<string | Response> {
-  const body = new URLSearchParams({
-    grant_type: "client_credentials",
-    client_id: cfg.client_id,
-    client_secret: cfg.client_secret,
-  });
-  if (cfg.scope) body.set("scope", cfg.scope);
-  const res = await fetchImpl(cfg.token_url, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body,
-  });
-  if (!res.ok) return res;
-  const token = parseJson(await res.text()).access_token;
-  return typeof token === "string" ? token : res;
-}
 
 export async function submitFrPa(
   cfg: Config,
@@ -88,8 +71,26 @@ export async function submitFrPa(
   return accepted(flowId, text, { flowId, trackingId });
 }
 
-/** The flow as the platform sees it now: received, rejected, made
- * available to the buyer, and the lifecycle statuses after that. */
+/** How many reasons of a refusal are kept. */
+const REASONS = 20;
+
+/** A word or sentence of the platform as one line of plain text of at most [max] characters; "" for anything else. */
+const plain = (said: unknown, max: number): string =>
+  typeof said === "string" ? clip(said.slice(0, 4 * max).replace(/[\p{Cc}\s]+/gu, " ").trim(), max) : "";
+
+/** Why the platform refused a flow: the details of its acknowledgement at level Error, not the warnings beside them. */
+function reasonsOf(details: unknown): Array<{ item: string; reasonCode: string; reasonMessage: string }> {
+  if (!Array.isArray(details)) return [];
+  return details.filter((d) => d?.level === "Error").slice(0, REASONS).map((d) => ({
+    item: plain(d.item, 200),
+    reasonCode: plain(d.reasonCode, 64),
+    reasonMessage: plain(d.reasonMessage, 500),
+  }));
+}
+
+/** What the platform says of a flow it was sent. Its acknowledgement is about its own checks (virus, integrity, format,
+ * sent twice): Error refuses the document. Ok says that the platform has taken it, which is no word of the customer:
+ * it is kept in the receipt and is no verdict, as is Pending and a word the description does not know. */
 export async function statusFrPa(
   cfg: Config,
   flowId: string,
@@ -108,15 +109,23 @@ export async function statusFrPa(
     },
   );
   if (!res.ok) return refused(res);
-  // #3881 -- the flow's outcome fields are not named from a real platform's
-  // answer yet: a readable answer is stored, and is no verdict.
   const text = await res.text();
   const body = parseJson(text);
-  return noVerdictYet(flowId, text, {
-    flowId,
-    flowStatus: body.flowStatus ?? body.status ?? "",
-    lifecycle: body.acknowledgement ?? body.lifecycle ?? null,
-  });
+  const acknowledgement = (body.acknowledgement ?? {}) as { status?: unknown; details?: unknown };
+  // "acknowledgement" is the key that a later answer replaces in the record, and the app does not show it as the state of
+  // the document, as it does "flowStatus"
+  const receipt = { flowId, flowStatus: plain(body.flowStatus ?? body.status, 64) };
+  const status = plain(acknowledgement.status, 64);
+  if (acknowledgement.status !== "Error") {
+    return noVerdictYet(flowId, text, status === "" ? receipt : { ...receipt, acknowledgement: { status } });
+  }
+  const reasons = reasonsOf(acknowledgement.details);
+  return {
+    status: "rejected",
+    externalId: flowId,
+    detail: clip(reasons.map((r) => `${r.reasonCode}: ${r.reasonMessage} (${r.item})`).join("; ")),
+    receipt: { ...receipt, acknowledgement: { status, reasons } },
+  };
 }
 
 /** The fr_pa connector record (#3337). */

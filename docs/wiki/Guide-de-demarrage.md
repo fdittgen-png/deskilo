@@ -1758,6 +1758,29 @@ Vous voulez savoir ce que la TVA va vous demander avant de l'activer.
 
 **Voir aussi:** [Régime de TVA](Guide-utilisateur#régime-de-tva) · [Quand la TVA devient exigible](Guide-utilisateur#exigibilité-de-la-tva)
 
+<!-- anchor: setup.money.till-second-person -->
+### Une deuxième personne à la caisse
+
+**Public:** Propriétaire
+
+Vous décidez quand l'argent ne quitte la caisse, ou n'y manque, qu'avec un deuxième regard.
+
+**Étapes**
+
+1. Ouvrez les réglages et cherchez **Deuxième personne**.
+2. Choisissez **Jamais**, **Toujours** ou **Au-dessus de la limite** pour **Deuxième personne pour un remboursement** et pour **Deuxième personne pour un écart de caisse**.
+3. Pour **Au-dessus de la limite**, saisissez **Limite de remboursement sans deuxième personne** et **Limite d’écart de caisse sans deuxième personne**, en centimes.
+4. Donnez le code PIN et le droit à deux personnes au moins : qui peut enregistrer des paiements sortants approuve un remboursement, qui peut voir les finances approuve un écart.
+
+**Bon à savoir**
+
+- Les deux sont sur **Jamais** tant que vous ne choisissez rien d'autre : la caisse fonctionne alors comme avant.
+- Un montant égal à la limite ne demande personne.
+- Le paiement d'une facture repris à la caisse compte comme un remboursement.
+- L'argent retiré à la main n'en fait pas partie : il a sa propre limite, **Plus grand retrait sans autorisation**.
+- Si une seule personne a le droit, elle poursuit seule, et chaque cas figure dans le journal d'activité et dans la piste d'audit.
+- À la caisse : [Écart de comptage](Guide-utilisateur#écart-de-comptage)
+
 <!-- anchor: setup.money.permanent -->
 ### Ce qui ne se défait pas
 

@@ -26,6 +26,9 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/till_drawer_commands.dart';
 import '../../domain/till_drawer.dart';
 import '../../domain/till_drawer_rules.dart';
+import '../../domain/till_second_person.dart';
+import '../../providers/till_second_person_providers.dart';
+import '../till_second_person_dialog.dart';
 import 'cash_reason_text.dart';
 import 'cash_reasons_missing.dart';
 import 'drawer_inputs.dart';
@@ -180,10 +183,15 @@ class _CloseForm {
       TraceLogger.instance.warn('money', 'a drawer is closed by a manager while this device holds offline sales of it not sent');
     }
     try {
-      closed = await _commands.closeSession(
-        requestId: _intent.idFor('${_input.session.id}|$count|${denominations?.toJson()}|$reason|${_bankedMinor()}|${unsent?.count}|${unsent?.minor}|${unsent != null}'),
-        sessionId: _input.session.id,
-        count: DrawerCount(countedMinor: count, bankedMinor: _bankedMinor() ?? 0, denominations: denominations, differenceReason: reason.isEmpty ? null : reason, unsent: unsent),
+      final id = _intent.idFor('${_input.session.id}|$count|${denominations?.toJson()}|$reason|${_bankedMinor()}|${unsent?.count}|${unsent?.minor}|${unsent != null}');
+      final typed = DrawerCount(countedMinor: count, bankedMinor: _bankedMinor() ?? 0, denominations: denominations, differenceReason: reason.isEmpty ? null : reason, unsent: unsent);
+      closed = await sendWithSecondPerson(
+        _sheet.context,
+        port: _sheet.read(tillSecondPersonPortProvider),
+        workspaceId: _commands.workspaceId,
+        ask: TillSecondPersonAsk(requestId: id, action: TillSecondPersonAction.cashDifference, subjectId: _input.session.id, amountMinor: count),
+        currency: _currency,
+        send: (approval) => _commands.closeSession(requestId: id, sessionId: _input.session.id, count: typed, approvalId: approval),
       );
       return null;
     } on Object catch (e, st) {
@@ -380,6 +388,8 @@ Future<void> showDrawerClosedDialog(BuildContext context, DrawerClosed closed, {
                 : l10n.tillDrawerClosedOver(money.formatMinor(difference)),
             key: const ValueKey('drawer-closed-difference'),
           ),
+          if (tillSecondPersonText(l10n, approvedBy: closed.approvedBy, decidedAlone: closed.decidedAlone) case final said?)
+            Text(said, key: const ValueKey('drawer-closed-second-person')),
           if (closed.bankedMinor > 0) Text(l10n.tillDrawerClosedBanked(money.formatMinor(closed.bankedMinor))),
           if (closed.unresolvedCardMinor > 0) Text(l10n.tillDrawerClosedCard(money.formatMinor(closed.unresolvedCardMinor))),
         ],

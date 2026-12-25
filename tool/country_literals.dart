@@ -89,6 +89,14 @@ List<CountryLiteral> countryLiterals(String source) {
   return collector.found;
 }
 
+/// Whether [source] declares constants and nothing else: such a file has no line that runs, so no coverage ever names it,
+/// however many tests read its values. A constant table is one; a file with a function, a class or a value worked out at
+/// load time is not.
+bool holdsOnlyConstants(String source) {
+  final declarations = parseString(content: source, throwIfDiagnostics: false).unit.declarations;
+  return declarations.isNotEmpty && declarations.every((d) => d is TopLevelVariableDeclaration && d.variables.isConst);
+}
+
 /// The number of string literals of [source] whose value is exactly an ISO
 /// country code: parsed, so comments and every string shape are Dart's own.
 int countryComparisons(String source) => countryLiterals(source).length;

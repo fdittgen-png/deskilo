@@ -1758,6 +1758,29 @@ Quiere saber qué le pedirá el IVA antes de activarlo.
 
 **Véase también:** [Régimen de IVA](Guia-de-usuario#régimen-de-iva) · [Cuándo se devenga el IVA](Guia-de-usuario#cuándo-se-devenga-el-iva)
 
+<!-- anchor: setup.money.till-second-person -->
+### Una segunda persona en la caja
+
+**Público:** Propietario
+
+Usted decide cuándo el dinero sale de la caja, o falta en ella, solo con un segundo par de ojos.
+
+**Pasos**
+
+1. Abra los ajustes y busque **Segunda persona**.
+2. Elija **Nunca**, **Siempre** o **Por encima del límite** para **Segunda persona para un reembolso** y para **Segunda persona para una diferencia de caja**.
+3. Para **Por encima del límite**, introduzca **Límite de reembolso sin segunda persona** y **Límite de diferencia de caja sin segunda persona**, en céntimos.
+4. Dé el PIN y el permiso al menos a dos personas: quien puede registrar pagos salientes aprueba un reembolso, quien puede ver las finanzas aprueba una diferencia.
+
+**Conviene saber**
+
+- Ambos están en **Nunca** hasta que elija otra cosa: la caja funciona entonces como antes.
+- Un importe igual al límite no necesita a nadie.
+- El pago de una factura devuelto en la caja cuenta como un reembolso.
+- El efectivo sacado a mano no forma parte de esto: tiene su propio límite, **Mayor salida sin autorización**.
+- Si solo una persona tiene el permiso, continúa a solas, y cada caso consta en el registro de actividad y en la pista de auditoría.
+- Así se ve en la caja: [Diferencia de recuento](Guia-de-usuario#diferencia-de-recuento)
+
 <!-- anchor: setup.money.permanent -->
 ### Lo que no tiene vuelta atrás
 

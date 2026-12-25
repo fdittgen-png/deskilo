@@ -7,7 +7,7 @@
   "decideAllowLimit": "Permitírselo hasta un importe",
   "decideHistoryTitle": "Decidido por la única persona que podía",
   "decideHistoryLine": "{what} · {amount}",
-  "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} billTaxStated{IVA de una factura indicado} requestAccepted{Solicitud propia aceptada} requestDeclined{Solicitud propia rechazada} other{Decidido}}",
+  "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} billTaxStated{IVA de una factura indicado} requestAccepted{Solicitud propia aceptada} requestDeclined{Solicitud propia rechazada} tillRefund{Dinero devuelto en la caja} cashDifference{Caja cerrada con una diferencia} other{Decidido}}",
   "eventTypeSoleDecision": "Decidido a solas",
   "eventTypePurchaseHoldEnded": "Retención de una factura terminada",
   "eventPurchaseHoldEnded": "La nota de crédito {credit} terminó la retención de la factura {bill}.",

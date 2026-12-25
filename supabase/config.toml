@@ -136,6 +136,11 @@ verify_jwt = true
 [functions.settlement-poll]
 verify_jwt = true
 
+# The suppliers' invoices fetched from the French platforms; the database job
+# calls it through the gateway with the anon key and the Vault secret.
+[functions.receive-e-invoice]
+verify_jwt = true
+
 # #4126 — the reconciliation of attempts left open with a provider; the
 # database job calls it through the gateway with the anon key and the Vault
 # secret.

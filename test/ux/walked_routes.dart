@@ -179,6 +179,9 @@ const List<DeskWalkPage> deskWalkPages = [
     'money',
     'purchase-orders-open',
   ),
+  // What the business pays regularly as records, and one open beside the table.
+  ('/money/recurring-costs', PageKind.records, 'money', 'recurring-costs'),
+  ('/money/recurring-costs/demo-contract-phone', PageKind.recordBesideTable, 'money', 'recurring-cost-open'),
   // #3618 — members and plans at the desk, and a member beside the table.
   ('/members', PageKind.records, 'members', 'members'),
   ('/members/plans', PageKind.records, 'members', 'plans'),

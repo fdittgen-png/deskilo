@@ -18,11 +18,12 @@ typedef PurchaseOrderFormats = ({
   String Function(double quantity) quantity,
 });
 
-/// When an order is issued and by whom (the space's name).
-typedef PurchaseOrderIssue = ({DateTime on, String by});
+/// When an order is issued and by whom (the space's name), and whether that business charges VAT.
+typedef PurchaseOrderIssue = ({DateTime on, String by, bool chargesVat});
 
 /// The data of [order] to [supplier] for the `purchase_order` kind, under
-/// [letterhead] (the space's name, address and legal mentions).
+/// [letterhead] (the space's name, address and legal mentions). Where the business charges no VAT, an order that names no
+/// rate has no amount before VAT, since its prices are what is paid.
 Map<String, Object?> purchaseOrderReportData(
   PurchaseOrder order, {
   required Supplier? supplier,
@@ -66,7 +67,7 @@ Map<String, Object?> purchaseOrderReportData(
         'amount': format.money(l.netCents),
       },
   ],
-  'net_total': format.money(order.netCents),
+  'net_total': issued.chargesVat || order.statesVat ? format.money(order.netCents) : '',
   'vat_total': format.money(order.vatCents),
   'has_vat': order.vatCents != 0,
   'total': format.money(order.totalCents),

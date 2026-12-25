@@ -6,35 +6,18 @@
 // debit's amount and a title like "Rent of January" proposed, and once saved
 // it is sent to approval and matched to what was expected.
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../application/expected_bill_match.dart';
 import '../../domain/bank/bank_records.dart';
-import '../../domain/premises_lease.dart' show LeaseTermKind;
-import '../../providers/premises_lease_providers.dart';
-import '../../providers/purchase_providers.dart';
-import 'premises_lease_term_dialogs.dart' show leaseTermKindLabel;
+import 'expected_period_text.dart';
 import 'purchase_dialogs.dart' show showPurchaseBillDialog;
 
-/// What [e] is for its month: "Rent of January".
-String _periodLabel(AppLocalizations l10n, AppFormat format, ExpectedOccurrence e) {
-  final kind = e.termKind;
-  final what = kind == null || (kind == LeaseTermKind.other && e.label.isNotEmpty)
-      ? e.label
-      : leaseTermKindLabel(l10n, kind);
-  return l10n.bankOutExpectedPeriod(what, format.dates(DateShape.month).format(e.dueOn));
-}
-
-/// The title proposed for the bill of [e] and its partner: "Rent of January, Service charge advance of January".
-String _billTitle(AppLocalizations l10n, AppFormat format, ExpectedOccurrence e) =>
-    [for (final o in e.together) _periodLabel(l10n, format, o)].join(', ');
-
 /// Why [e] is proposed for the debit: how its supplier is named, its due day, and how its amount fits.
-String _reason(AppLocalizations l10n, AppFormat format, String currency, ExpectedOccurrence e) {
+String _reason(BuildContext context, String currency, ExpectedOccurrence e) {
+  final l10n = context.l10n;
+  final format = appFormatOf(context);
   final money = format.moneyIn(currency);
   final difference = money.formatMinor(e.differenceCents.abs());
   return [
@@ -46,7 +29,7 @@ String _reason(AppLocalizations l10n, AppFormat format, String currency, Expecte
     switch (e.fit) {
       ExpectedFit.exact => l10n.bankOutExpectedFitExact,
       ExpectedFit.sum => switch (e.partner) {
-        final p? => l10n.bankOutExpectedFitSum(_periodLabel(l10n, format, p)),
+        final p? => l10n.bankOutExpectedFitSum(expectedPeriodText(context, p)),
         null => l10n.bankOutExpectedFitExact,
       },
       ExpectedFit.differs when e.differenceCents >= 0 => l10n.bankOutExpectedFitMore(difference),
@@ -76,34 +59,23 @@ class BankOutExpectedOptions extends StatelessWidget {
             key: ValueKey('bank-out-expected-${e.id}'),
             value: 'e:${e.id}',
             contentPadding: EdgeInsets.zero,
-            title: Text('${_periodLabel(l10n, format, e)} · ${money.formatMinor(e.amountCents)}'),
-            subtitle: Text(_reason(l10n, format, line.currency, e)),
+            title: Text('${expectedPeriodText(context, e)} · ${money.formatMinor(e.amountCents)}'),
+            subtitle: Text(_reason(context, line.currency, e)),
           ),
       ],
     );
   }
 }
 
-/// The supplier's bill recorded from [line] for [expected]; once saved it is sent to approval and its line matched
+/// The supplier's bill recorded from the [debit] for [expected]; once saved it is sent to approval and its line matched
 /// to [expected] and its partner. A no-op write when it was saved (the list is read again), null when not.
 Future<Future<void> Function()?> recordExpectedBill(
   BuildContext context,
   String workspaceId,
-  StoredBankLine line,
+  BankBillProposal debit,
   ExpectedOccurrence expected,
 ) async {
-  final providers = ProviderScope.containerOf(context, listen: false);
-  final match = ExpectedBillMatch(
-    providers.read(purchaseRepositoryProvider),
-    providers.read(commitmentCommandProvider),
-    expected.together,
-  );
-  final proposal = BankBillProposal.expected(
-    line,
-    expected,
-    title: _billTitle(context.l10n, appFormatOf(context), expected),
-    onSaved: (purchaseId) => match(workspaceId, purchaseId),
-  );
-  final saved = await showPurchaseBillDialog(context, workspaceId, proposal: proposal);
+  final title = expectedPeriodsText(context, expected.together);
+  final saved = await showPurchaseBillDialog(context, workspaceId, proposal: debit.forPeriod(expected, title: title));
   return saved == true ? () async {} : null;
 }
