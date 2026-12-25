@@ -699,7 +699,8 @@ class DemoDeskStore extends InMemorySessionDeskTasks {
     final days = demoStudioProductOf(sale.kind).days;
     return HeldEntitlement(id: e.id, kind: e.kind, name: e.name, state: HeldState.active, validFrom: from,
         validUntil: DateTime(from.year, from.month, from.day + days - 1), sessions: e.sessions,
-        sessionsLeft: e.sessionsLeft, freezes: e.freezes, usedOn: e.usedOn, uses: e.uses);
+        sessionsLeft: e.sessionsLeft, categoryIds: e.categoryIds, freezes: e.freezes, usedOn: e.usedOn,
+        uses: e.uses);
   }
 
   @override
@@ -820,6 +821,8 @@ InMemorySessionDeskTasks _demoDeskStore(Ref ref, DemoMoney books, Future<String>
       held: await _demoRights(ref),
       passesOn: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionPasses),
     ))
+    ..categoryOf = ((sessionId) =>
+        _demoCategoryOf(books, demoClassesOf(books).book.sessionOf(sessionId)?.serviceId ?? ''))
     // the rosters read this store in turn: they are asked for when a use is given back, not depended on
     ..upcoming = ((sessionId, memberId) => switch (ref.container.read(sessionRosterPortProvider)) {
       final InMemorySessionRoster r => r.sessions.any((s) => s.sessionId == sessionId &&
@@ -2006,9 +2009,15 @@ Future<ClassPrice?> _demoClassPrice(Ref ref, DemoMoney owner, String workspaceId
     currency: workspace?.currencyCode ?? 'EUR',
     vatCharged: charged,
     vatPercent: charged ? owner.vatRates.where((r) => r.isDefault).firstOrNull?.percent : null,
-    covered: held.entitlements.any((e) => e.paysOn(demoDateOf(s.startsAt))),
+    covered: held.entitlements.any(
+      (e) => e.paysFor(demoDateOf(s.startsAt), categoryId: _demoCategoryOf(owner, s.serviceId)),
+    ),
   );
 }
+
+/// The category the service [serviceId] stands in in [owner]'s catalogue, as it is now; null in none.
+String? _demoCategoryOf(DemoMoney owner, String serviceId) =>
+    owner.services.where((s) => s.id == serviceId).map((s) => s.categoryId).where((id) => id.isNotEmpty).firstOrNull;
 
 // The Demo's requests to join a class, as the server keeps them, over the same book of classes the Classes page
 // and Me read: Advanced inversions, joined on request, with one request accepted (Ellie, whose place it booked), one
