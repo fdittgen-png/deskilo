@@ -131,6 +131,62 @@ void main() {
     expect(p.taxCents, 100);
   });
 
+  group('the buyer named in the document', () {
+    /// A UBL invoice whose customer party holds [party].
+    InboundEInvoice ubl(String party) => parseInboundEInvoice('''<Invoice><ID>1</ID><IssueDate>2026-01-01</IssueDate>
+<DocumentCurrencyCode>EUR</DocumentCurrencyCode>
+<AccountingSupplierParty><Party><PartyTaxScheme><CompanyID>FR83404833048</CompanyID></PartyTaxScheme>
+<PartyLegalEntity><RegistrationName>S</RegistrationName><CompanyID>404833048</CompanyID></PartyLegalEntity></Party></AccountingSupplierParty>
+<AccountingCustomerParty><Party>$party</Party></AccountingCustomerParty>
+<LegalMonetaryTotal><TaxExclusiveAmount>1</TaxExclusiveAmount><TaxInclusiveAmount>1</TaxInclusiveAmount></LegalMonetaryTotal></Invoice>''');
+
+    /// A CII invoice whose buyer party holds [party].
+    InboundEInvoice cii(String party) => parseInboundEInvoice('''<CrossIndustryInvoice>
+<ExchangedDocument><ID>1</ID><TypeCode>380</TypeCode><IssueDateTime><DateTimeString format="102">20260101</DateTimeString></IssueDateTime></ExchangedDocument>
+<SupplyChainTradeTransaction><ApplicableHeaderTradeAgreement>
+<SellerTradeParty><Name>S</Name><SpecifiedLegalOrganization><ID schemeID="0002">404833048</ID></SpecifiedLegalOrganization>
+<SpecifiedTaxRegistration><ID schemeID="VA">FR83404833048</ID></SpecifiedTaxRegistration></SellerTradeParty>
+<BuyerTradeParty>$party</BuyerTradeParty></ApplicableHeaderTradeAgreement>
+<ApplicableHeaderTradeSettlement><InvoiceCurrencyCode>EUR</InvoiceCurrencyCode>
+<SpecifiedTradeSettlementHeaderMonetarySummation><TaxBasisTotalAmount>1</TaxBasisTotalAmount><GrandTotalAmount>1</GrandTotalAmount>
+</SpecifiedTradeSettlementHeaderMonetarySummation></ApplicableHeaderTradeSettlement></SupplyChainTradeTransaction></CrossIndustryInvoice>''');
+
+    test('UBL: its VAT number and its register number reach the server', () {
+      final p = ubl('<PartyTaxScheme><CompanyID>FR40303265045</CompanyID><TaxScheme><ID>VAT</ID></TaxScheme></PartyTaxScheme>'
+          '<PartyLegalEntity><CompanyID schemeID="0002">303265045</CompanyID></PartyLegalEntity>');
+      expect(p.buyerVatId, 'FR40303265045');
+      expect(p.buyerLegalId, '303265045');
+      expect(p.toRpc(), containsPair('buyer_vat_id', 'FR40303265045'));
+      expect(p.toRpc(), containsPair('buyer_legal_id', '303265045'));
+    });
+
+    test('CII: its VAT number and its register number reach the server', () {
+      final p = cii('<SpecifiedLegalOrganization><ID schemeID="0009">30326504500014</ID></SpecifiedLegalOrganization>'
+          '<SpecifiedTaxRegistration><ID schemeID="VA">FR40303265045</ID></SpecifiedTaxRegistration>');
+      expect(p.buyerVatId, 'FR40303265045');
+      expect(p.buyerLegalId, '30326504500014');
+      expect(p.supplierVatId, 'FR83404833048');
+    });
+
+    test('without a number of its own the document names none, never the supplier\'s', () {
+      for (final p in [ubl(''), cii('')]) {
+        expect(p.buyerVatId, '');
+        expect(p.buyerLegalId, '');
+      }
+    });
+
+    test('a number that is not a VAT number or not of a register is not taken for one', () {
+      final u = ubl('<PartyTaxScheme><CompanyID>30/123/4</CompanyID><TaxScheme><ID>LOC</ID></TaxScheme></PartyTaxScheme>'
+          '<PartyLegalEntity><CompanyID schemeID="0088">3012345678900</CompanyID></PartyLegalEntity>');
+      final c = cii('<SpecifiedLegalOrganization><ID schemeID="0060">123456789</ID></SpecifiedLegalOrganization>'
+          '<SpecifiedTaxRegistration><ID schemeID="FC">30/123/4</ID></SpecifiedTaxRegistration>');
+      for (final p in [u, c]) {
+        expect(p.buyerVatId, '');
+        expect(p.buyerLegalId, '');
+      }
+    });
+  });
+
   test('every refusal carries its reason', () {
     InboundEInvoiceProblem problem(String xml) {
       try {
