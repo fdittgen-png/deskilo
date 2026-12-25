@@ -11,5 +11,7 @@
   "refusalSessionBookedMoveRemoved": "Una lezione tolta dall’orario non può essere spostata con le persone iscritte: lasciatela o annullatela per loro.",
   "refusalSessionBookedUnknown": "Una lezione prenotata si lascia, si sposta o si annulla: scegliete una delle tre risposte.",
   "sessionPlannerBookedNotNotified": "I membri non vengono avvisati: gli avvisi sono disattivati.",
+  "sessionPlannerBookedNotNotifiedStudents": "Gli allievi non vengono avvisati: gli avvisi sono disattivati.",
+  "sessionPlannerBookedNotNotifiedPatients": "I pazienti non vengono avvisati: gli avvisi sono disattivati.",
   "sessionPlannerBookedNotNotifiedClients": "I clienti non vengono avvisati: gli avvisi sono disattivati."
 }

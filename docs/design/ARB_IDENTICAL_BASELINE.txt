@@ -5,6 +5,7 @@
 # in Spanish (the standard has no Spanish text), and words the language shares with
 # English (Status, Name, Total, Description, Version, Server, Demo). A message leaves
 # this file when it is translated; the file only shrinks.
+# The words of the kinds of activity (lexiconWord...) are said the same there: Coach, Trainer, Workshop, Patient, Tutor.
 de aboutAttribution
 de aboutVersion
 de accessoriesName
@@ -93,6 +94,13 @@ de invoiceRegisterName
 de invoiceRegisterStatus
 de invoicingColStatus
 de itemGroupName
+de lexiconWordCoach
+de lexiconWordCoaches
+de lexiconWordOsteopath
+de lexiconWordPatient
+de lexiconWordTrainer
+de lexiconWordWorkshop
+de lexiconWordWorkshops
 de managedAccessAdmins
 de mcpConnectTabChatgpt
 de mcpConnectTabClaude
@@ -238,6 +246,9 @@ es invoicePdfProformaNamed
 es invoicePdfSubtotal
 es invoiceRegisterTotal
 es itemGroupSupplyGeneral
+es lexiconWordCoach
+es lexiconWordCoaches
+es lexiconWordInstructor
 es managedAccessAdmins
 es mcpConnectTabChatgpt
 es mcpConnectTabClaude
@@ -405,7 +416,11 @@ fr invoiceSentTestChip
 fr journeyStepConfirmation
 fr leaseFieldIndexation
 fr leaseTermKind
+fr lexiconWordClient
 fr lexiconWordClients
+fr lexiconWordCoach
+fr lexiconWordPatient
+fr lexiconWordPatients
 fr mcpAssistantsTitle
 fr mcpConnectTabChatgpt
 fr mcpConnectTabClaude
@@ -599,6 +614,8 @@ it invoiceExportSafTRo
 it invoicePdfProforma
 it invoicePdfProformaNamed
 it invoiceSentTestChip
+it lexiconWordCoach
+it lexiconWordTutor
 it mcpConnectTabChatgpt
 it mcpConnectTabClaude
 it mcpConnectTabClaudeCode
