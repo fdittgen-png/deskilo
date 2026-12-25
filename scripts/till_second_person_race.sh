@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# A second person at the till, asked for once more than 5.00 is given back for one sale (1369), with two tills at once.
+# A second person at the till, asked for once more than 5.00 is given back for one sale (1371), with two tills at once.
 # (A) One refund of 10.00 with one approval is sent by two connections: the holder keeps its transaction open, the
 # contender WAITS and then answers as done; the money is given back once and the approval is used once. (B) Two
 # corrections of another sale give back 3.00 each, at once: the holder stays under the limit, the contender WAITS (the
