@@ -13,7 +13,7 @@ import 'package:deskilo/features/workspace/domain/session_kpi_rows.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/bi_module_section.dart';
-import 'package:deskilo/features/workspace/presentation/widgets/bi_session_rows.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/bi_session_rows_open.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/session_rows_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -242,7 +242,7 @@ void main() {
       expect(tester.takeException(), isNull);
       rows.pages.add(_page([_sale(71900)]));
       await _open(tester, salesInvoicedKpiId);
-      expect(find.descendant(of: find.byType(BiSessionRows), matching: _key('session-row-0')), findsOneWidget);
+      expect(find.descendant(of: find.byType(BiFigureRows), matching: _key('session-row-0')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

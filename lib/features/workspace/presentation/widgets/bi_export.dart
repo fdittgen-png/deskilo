@@ -123,6 +123,70 @@ class _PageSections {
       now: now,
     );
   }
+
+  /// The sections of [cards], and how many are left out: the refused ones unasked, and those whose read failed.
+  Future<({List<BiDashboardContent> sections, int left})> of(List<BiPageCard> cards) async {
+    final sections = <BiDashboardContent>[];
+    var left = 0;
+    for (final (module: m, :filter, unapplied: _, :refused) in cards) {
+      final view = biModuleViews[m.id];
+      if (view == null || refused || m.unsupported(query).isNotEmpty) {
+        left++;
+        continue;
+      }
+      try {
+        sections.add(await section(m, view, filter));
+      } on Object catch (e, st) {
+        TraceLogger.instance.warn('bi', 'report section left out (${e.runtimeType})', stackTrace: st);
+        left++;
+      }
+    }
+    return (sections: sections, left: left);
+  }
+
+  /// The PDF of [sections] in the workspace's own design where it has one; null when the page or the business was left
+  /// meanwhile.
+  Future<Uint8List?> print(
+    BuildContext context,
+    List<BiDashboardContent> sections, {
+    required String workspaceName,
+  }) async {
+    final today = WorkspaceTime.dateOf(now);
+    final regular = await rootBundle.load('assets/fonts/Roboto-Regular.ttf');
+    final bold = await rootBundle.load('assets/fonts/Roboto-Bold.ttf');
+    final period = query.current(today);
+    await warmLetterDocProviders(ref, 'bi_analytics');
+    if (!context.mounted || ref.read(currentWorkspaceProvider).value?.id != workspaceId) return null;
+    final title = l10n.biPdfTitle;
+    final subtitle = biPeriodLabel(period, l10n, locale);
+    final producedOn = l10n.biPdfProduced(DateFormat.yMMMMd(locale).format(today));
+    final estimateNote = l10n.biPdfEstimateNote;
+    final data = withOwnerTexts(
+      <String, Object?>{'workspace': workspaceName, 'period': subtitle,
+        'issued': DateFormat.yMMMMd(locale).format(today)},
+      invoicePdfTemplateFor(ref).texts,
+    );
+    final report = renderLetterDoc(context, ref, docId: 'bi_analytics', data: data);
+    final layout = letterLayoutXml(ref, docId: 'bi_analytics', l10n: l10n);
+    final mark = developmentMark(context, ref);
+    final pageLabel = l10n.invoicePdfPage;
+    Uint8List? bytes;
+    if (layout != null) {
+      bytes = await traceTask('bi report pdf', () => tryLayoutPdf(layoutXml: layout.xml, data: data, what: 'bi_analytics', // #4731
+          print: LayoutPrint(documentTitle: title, pageLabel: pageLabel, watermark: mark,
+              additionalBody: biReportBodyWidgets(sections, estimateNote)),
+          font: (asset) async => pw.Font.ttf(asset.contains('Bold') ? bold : regular),
+          image: (name) => layoutImage(ref, name)));
+      if (bytes == null) reportRefusedDesign(layout);
+    }
+    return bytes ?? await traceTask<Uint8List>('bi report pdf', () => printReportBands(report, kind: 'bi_analytics', print: (report) async => buildBiReportPdf( // #4731
+      title: title, workspaceName: workspaceName, subtitle: subtitle,
+      producedOn: producedOn, estimateNote: estimateNote, sections: sections,
+      report: report, images: await resolveReportImages(ref, report, strict: true),
+      pageLabel: pageLabel, watermark: mark,
+      baseFont: pw.Font.ttf(regular), boldFont: pw.Font.ttf(bold),
+    )));
+  }
 }
 
 /// Why there is no file, in the words of the export: the same for the export of a report and for the page's own PDF.
@@ -162,7 +226,6 @@ Future<void> exportBiPdf(
   final l10n = context.l10n;
   final locale = Localizations.localeOf(context).toString();
   final now = ref.read(clockProvider).now();
-  final today = WorkspaceTime.dateOf(now);
   final filmed = ref.read(recordingPrivacyProvider);
   final allowed = _cardsNow(ref, cards);
   final held = [for (final c in allowed) if (!c.refused) c];
@@ -174,57 +237,12 @@ Future<void> exportBiPdf(
   }
   try {
     await readDocumentPolicies(ref); // #3742 — the owner's template texts
-    final sections = <BiDashboardContent>[];
-    var left = 0;
     final pages = _PageSections(ref, workspaceId, query, l10n, locale, now);
-    for (final (module: m, :filter, unapplied: _, :refused) in allowed) {
-      final view = biModuleViews[m.id];
-      if (view == null || refused || m.unsupported(query).isNotEmpty) {
-        left++;
-        continue;
-      }
-      try {
-        sections.add(await pages.section(m, view, filter));
-      } on Object catch (e, st) {
-        TraceLogger.instance.warn('bi', 'report section left out (${e.runtimeType})', stackTrace: st);
-        left++;
-      }
-    }
+    final (:sections, :left) = await pages.of(allowed);
     if (sections.isEmpty) throw StateError('nothing to report');
-    final regular = await rootBundle.load('assets/fonts/Roboto-Regular.ttf');
-    final bold = await rootBundle.load('assets/fonts/Roboto-Bold.ttf');
-    final period = query.current(today);
-    await warmLetterDocProviders(ref, 'bi_analytics');
-    if (!context.mounted || ref.read(currentWorkspaceProvider).value?.id != workspaceId) return;
-    final title = l10n.biPdfTitle;
-    final subtitle = biPeriodLabel(period, l10n, locale);
-    final producedOn = l10n.biPdfProduced(DateFormat.yMMMMd(locale).format(today));
-    final estimateNote = l10n.biPdfEstimateNote;
-    final data = withOwnerTexts(
-      <String, Object?>{'workspace': workspaceName, 'period': subtitle,
-        'issued': DateFormat.yMMMMd(locale).format(today)},
-      invoicePdfTemplateFor(ref).texts,
-    );
-    final report = renderLetterDoc(context, ref, docId: 'bi_analytics', data: data);
-    final layout = letterLayoutXml(ref, docId: 'bi_analytics', l10n: l10n);
-    final mark = developmentMark(context, ref);
-    final pageLabel = l10n.invoicePdfPage;
-    Uint8List? bytes;
-    if (layout != null) {
-      bytes = await traceTask('bi report pdf', () => tryLayoutPdf(layoutXml: layout.xml, data: data, what: 'bi_analytics', // #4731
-          print: LayoutPrint(documentTitle: title, pageLabel: pageLabel, watermark: mark,
-              additionalBody: biReportBodyWidgets(sections, estimateNote)),
-          font: (asset) async => pw.Font.ttf(asset.contains('Bold') ? bold : regular),
-          image: (name) => layoutImage(ref, name)));
-      if (bytes == null) reportRefusedDesign(layout);
-    }
-    bytes ??= await traceTask<Uint8List>('bi report pdf', () => printReportBands(report, kind: 'bi_analytics', print: (report) async => buildBiReportPdf( // #4731
-      title: title, workspaceName: workspaceName, subtitle: subtitle,
-      producedOn: producedOn, estimateNote: estimateNote, sections: sections,
-      report: report, images: await resolveReportImages(ref, report, strict: true),
-      pageLabel: pageLabel, watermark: mark,
-      baseFont: pw.Font.ttf(regular), boldFont: pw.Font.ttf(bold),
-    )));
+    if (!context.mounted) return;
+    final bytes = await pages.print(context, sections, workspaceName: workspaceName);
+    if (bytes == null) return;
     if (!context.mounted || ref.read(currentWorkspaceProvider).value?.id != workspaceId) return;
     final refusedNow = _pdfRefusal(ref, held);
     if (refusedNow != null) throw BiExportRefused(refusedNow);
@@ -232,7 +250,7 @@ Future<void> exportBiPdf(
     if (!filmed && ref.read(recordingPrivacyProvider)) throw StateError('filming began');
     final path = await ref.read(fileSaverProvider)(
       bytes: bytes,
-      fileName: '${safeFileSlug(workspaceName)}-analytics-${biPeriodFileName(period, l10n, locale)}.pdf',
+      fileName: '${safeFileSlug(workspaceName)}-analytics-${biPeriodFileName(query.current(WorkspaceTime.dateOf(now)), l10n, locale)}.pdf',
     );
     if (!context.mounted) return;
     if (path == null) {

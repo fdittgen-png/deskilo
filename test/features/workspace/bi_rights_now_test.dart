@@ -125,7 +125,6 @@ class _Server implements KpiBatchReader, BiExportRepository {
     workspaceId: workspaceId,
     format: format,
     hash: 'ab12' * 16,
-    shift: 0,
     computedAt: '2026-07-10T12:00:00Z',
   ) : {
     'computed_at': '2026-07-10T12:00:00Z',

@@ -14,6 +14,7 @@ import '../../domain/bi_result.dart';
 import '../../domain/kpi_classes.dart';
 import '../../domain/kpi_session_sales.dart';
 import '../../providers/bi_teacher_names.dart';
+import '../../providers/session_rows_providers.dart' show SessionRowsQuestion;
 import 'bi_module_section.dart' show biModuleViews;
 import 'bi_session_rows.dart';
 import 'bi_toolbar.dart' show biPeriodLabel;
@@ -44,14 +45,21 @@ VoidCallback? sessionRowsOpener(
   if (!row.isTotal && filter == null) return null;
   final names = biModuleViews[moduleId]!.rowLabel;
   final word = row.isTotal ? null : names(row, context.l10n, appFormatOf(context).locale);
-  return () => _openSessionRows(
-    context,
+  final question = (
     workspaceId: workspaceId,
-    moduleId: moduleId,
-    result: result,
+    metricId: moduleId,
+    period: result.period,
     filter: filter,
-    row: row.isTotal ? null : word ?? row.label,
-    named: word == null,
+    currency: result.currency,
+  );
+  return () => showTask<void>(
+    context,
+    size: TaskSize.standard,
+    builder: (_) => BiFigureRows(
+      question: question,
+      row: row.isTotal ? null : word ?? row.label,
+      teacher: word == null && filter?.by == biTeacherDimension ? filter?.value : null,
+    ),
   );
 }
 
@@ -119,41 +127,28 @@ class _RowsTitle extends ConsumerWidget {
   }
 }
 
-/// Opens the rows of [result] beside the page: the whole's, or those of its group [row], which is [named] by the
-/// business and not by a word of the app.
-Future<void> _openSessionRows(
-  BuildContext context, {
-  required String workspaceId,
-  required String moduleId,
-  required BiResult result,
-  required BiFigureFilter? filter,
-  String? row,
-  bool named = false,
-}) => showTask<void>(
-  context,
-  size: TaskSize.standard,
-  builder: (context) => SingleChildScrollView(
+/// The rows behind one figure as they open beside the page: the whole's, or those of its group [row].
+class BiFigureRows extends StatelessWidget {
+  const BiFigureRows({super.key, required this.question, this.row, this.teacher});
+
+  final SessionRowsQuestion question;
+
+  /// The name of the group; null for the whole.
+  final String? row;
+
+  /// The id of the teacher [row] names; null when it names none, or a word of the app.
+  final String? teacher;
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
     key: const ValueKey('bi-figure-rows'),
     padding: AppSpacing.mdAll,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _RowsTitle(
-          workspaceId: workspaceId,
-          period: result.period,
-          row: row,
-          teacher: named && filter?.by == biTeacherDimension ? filter?.value : null,
-        ),
-        BiSessionRows(
-          question: (
-            workspaceId: workspaceId,
-            metricId: moduleId,
-            period: result.period,
-            filter: filter,
-            currency: result.currency,
-          ),
-        ),
+        _RowsTitle(workspaceId: question.workspaceId, period: question.period, row: row, teacher: teacher),
+        BiSessionRows(question: question),
       ],
     ),
-  ),
-);
+  );
+}

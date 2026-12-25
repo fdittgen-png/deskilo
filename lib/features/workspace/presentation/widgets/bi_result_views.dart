@@ -179,6 +179,7 @@ class BiRows extends StatelessWidget {
             ].where((s) => s.isNotEmpty).join(', '),
             button: openOf?.call(row) == null ? null : true,
             // the words above stand for what is drawn, so the press is given here too
+            // recorder-key-exempt: the semantics of the row; its InkWell below carries the key
             onTap: openOf?.call(row),
             excludeSemantics: true,
             child: _opening(

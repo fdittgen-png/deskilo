@@ -300,6 +300,9 @@ class _Page {
     await tester.pump();
   }
 
+  /// Lets an answer, a sheet or a notice that is on its way arrive.
+  Future<void> settle() => tester.pumpAndSettle();
+
   /// Presses what carries [key].
   Future<void> tap(String key) async {
     await tester.ensureVisible(find.byKey(ValueKey(key)).first);
@@ -417,10 +420,10 @@ void main() {
     await page.tap('bi-row-open-p-ana');
     await page.film(on: true);
     expect(find.textContaining(_real, skipOffstage: false), findsNothing);
-    await tester.pumpAndSettle();
+    await page.settle();
     _onlyInvented();
     await page.film(on: false);
-    await tester.pumpAndSettle();
+    await page.settle();
     expect(find.textContaining(_invented), findsNothing);
     expect(find.textContaining('Blue room · $_real'), findsOneWidget);
   });
@@ -449,9 +452,9 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('session-rows-more')));
     await tester.pump();
     await page.film(on: true);
-    await tester.pumpAndSettle();
+    await page.settle();
     gate.complete();
-    await tester.pumpAndSettle();
+    await page.settle();
     _onlyInvented(shown: findsOneWidget);
     await page.tap('session-rows-more');
     _onlyInvented(shown: findsNWidgets(2));
@@ -465,7 +468,7 @@ void main() {
     await page.tap('bi-export-format-pdf');
     await page.tap('bi-export-take');
     await page.filmWhileMaking('bi-export-save');
-    await tester.pumpAndSettle();
+    await page.settle();
     await page.tap('bi-export-take');
     final paper = _paper(await page.file('bi-export-save'));
     expect(page.saved, hasLength(1), reason: 'the file begun before the filming is not handed over');
@@ -484,7 +487,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await page.film(on: true);
     await tester.tap(find.byKey(const ValueKey('file-export-keep')));
-    await tester.pumpAndSettle();
+    await page.settle();
     expect(page.saved, isEmpty);
     expect(find.byKey(const ValueKey('bi-export-take')), findsOneWidget);
   });
@@ -501,11 +504,11 @@ void main() {
       what: 'the answer to the press',
     );
     expect(page.saved, isEmpty);
-    await tester.pumpAndSettle();
+    await page.settle();
     expect(find.text('The PDF could not be made.'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('bi-export-pdf-retry')));
     await untilRealAndPumped(tester, () => page.saved.isNotEmpty, what: 'the second PDF');
-    await tester.pumpAndSettle();
+    await page.settle();
     final paper = _paper(page.saved.single);
     expect(paper, contains('Teacher: $_invented'));
     expect(paper, isNot(contains(_real)));
