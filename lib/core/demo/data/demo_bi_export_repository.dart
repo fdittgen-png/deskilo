@@ -15,17 +15,22 @@ import '../../../features/workspace/domain/bi_batch.dart';
 import '../../../features/workspace/domain/bi_report_snapshot.dart';
 import '../../../features/workspace/domain/kpi_contract.dart';
 import '../../codes/pg_code.dart';
+import 'demo_session_kpi.dart' show demoSessionsHeldJson;
 
 class DemoBiExportRepository implements BiExportRepository {
   DemoBiExportRepository({
     required this.seats,
     required this.finance,
     required this.now,
+    this.classes,
   });
 
   final KpiRepository seats;
   final FinanceKpiRepository finance;
   final DateTime Function() now;
+
+  /// Reads the figures of the classes held, as the Demo's cards do; null where there are none.
+  final KpiBatchReader? classes;
 
   @override
   Future<Object?> snapshot(
@@ -68,6 +73,10 @@ class DemoBiExportRepository implements BiExportRepository {
           levelId: r.levelId,
         );
         return {...base, 'ok': true, 'result': _seat(k)};
+      }
+      if (r.sessions != null) {
+        final entries = await classes?.read(workspaceId, [r]);
+        if (demoSessionsHeldJson(entries?.single.figure) case final held?) return {...base, 'ok': true, 'result': held};
       }
       if (r.metricId.startsWith('finance.')) {
         final k = await finance.summary(

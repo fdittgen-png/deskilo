@@ -25,6 +25,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/bi_export_question.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_report_definition.dart';
@@ -157,6 +158,7 @@ class BiExportActions extends ConsumerWidget {
         reportName: open?.name ?? l10n.biViewStandard,
         reportId: open?.id,
         reportRevision: open?.revision,
+        groupedBy: query.groupBy,
       ),
       formats: formats,
     );
@@ -214,6 +216,7 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
         window: biInterval,
         limit: _limit,
       );
+      if (!_mayExport(plan)) throw const BiExportRefused(BiExportFailure.forbidden);
       snapshot = await ref
           .read(biSnapshotExportProvider)
           .take(plan, source: target.source, format: _format);
@@ -232,27 +235,37 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
       );
       failure = BiExportFailure.unavailable;
     }
-    if (!mounted) return;
-    setState(() {
-      _busy = false;
-      _failure = failure;
-      // A refused read drops the figures shown before it (a right revoked
-      // since is not answered by an older copy).
-      _snapshot = snapshot;
-      if (snapshot != null) _reads++;
-    });
+    if (mounted) _settle(snapshot, failure);
   }
 
+  /// Shows [snapshot], or why there is none. A refused read drops the figures
+  /// shown before it: a right taken away is not answered by an older copy.
+  void _settle(BiReportSnapshot? snapshot, BiExportFailure? failure) => setState(() {
+    _busy = false;
+    _failure = failure;
+    _snapshot = snapshot;
+    _bytes = null;
+    if (snapshot != null) _reads++;
+  });
+
+  /// Whether the reader holds the rights to [plan] at this moment, not when the sheet was opened.
+  bool _mayExport(BiSnapshotPlan plan) => biMayExport([
+    for (final i in plan.items) (metricId: i.visual.metricId!, filter: i.filter),
+  ], ref.read(myPermissionsProvider));
+
+  /// Writes the snapshot as its file. A right taken away since the preview refuses it and drops the figures.
   Future<void> _save() async {
     final snapshot = _snapshot;
     if (_busy || snapshot == null) return;
+    if (!_mayExport(snapshot.plan)) return _settle(null, BiExportFailure.forbidden);
     setState(() => _busy = true);
+    final words = biPrintStringsFor(context, ref);
     BiExportFailure? failure;
     try {
       _bytes ??= switch (snapshot.format) {
         BiExportFormat.pdf => await BiSnapshotPrinter(context, ref).pdf(snapshot),
-        BiExportFormat.csv => biExportCsv(snapshot, _title),
-        BiExportFormat.xlsx => biExportWorkbook(snapshot, _title),
+        BiExportFormat.csv => biExportCsv(snapshot, _title, words: words),
+        BiExportFormat.xlsx => biExportWorkbook(snapshot, _title, words: words),
       };
       if (mounted) await _deliver(snapshot, _bytes!);
     } on Object catch (e, st) {
@@ -276,6 +289,7 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
     final name = biExportFileName(
       snapshot,
       safeFileSlug(snapshot.source.workspaceName),
+      period: biPeriodFileName(snapshot.period, context.l10n, Localizations.localeOf(context).toString()),
     );
     final delivery = await deliverFile(
       context,

@@ -3303,6 +3303,7 @@
       }
     }
   },
+  "biExportNotGrouped": "Non in questa esportazione: il raggruppamento per «{dimension}». Contiene solo i totali.",
   "biExportPdf": "Esporta in PDF",
   "@biExportPdf": {
     "description": "Business analytics dashboard: biExportPdf"
@@ -3332,6 +3333,7 @@
   "@biExportSave": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biExportScopeUnnamed": "come scelto nel report",
   "biExportTaking": "Lettura delle cifre per questa esportazione…",
   "@biExportTaking": {
     "description": "#2581 analytical report print layout and exports"
@@ -3528,6 +3530,8 @@
   "@biPrintLeftOut": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biPrintLeftOutGrouped": "non in questa esportazione: un dato per gruppi non si può ancora esportare",
+  "biPrintLeftOutWeek": "non in questa esportazione: questo dato non esiste per una settimana. Scelga un mese, un trimestre o un anno.",
   "biPrintLineHelper": "Testo semplice, stampato su ogni foglio.",
   "@biPrintLineHelper": {
     "description": "#2581 analytical report print layout and exports"

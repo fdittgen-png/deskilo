@@ -118,6 +118,10 @@
   "biViewCardsIncompatible": "{count, plural, one{1 análisis de esta vista se guardó cuando su cifra significaba otra cosa y se omite en lugar de mostrarse con otro significado.} other{{count} análisis de esta vista se guardaron cuando su cifra significaba otra cosa y se omiten en lugar de mostrarse con otro significado.}}",
   "biWeek": "Semana {week}, {year} ({from} – {to})",
   "biNoSameWeek": "El año anterior no tiene semana 53: no hay una misma semana con la que comparar.",
+  "biPrintLeftOutWeek": "no está en esta exportación: esta cifra no existe para una semana. Elija un mes, un trimestre o un año.",
+  "biPrintLeftOutGrouped": "no está en esta exportación: una cifra por grupos todavía no se puede exportar",
+  "biExportNotGrouped": "No está en esta exportación: la agrupación por «{dimension}». Solo contiene los totales.",
+  "biExportScopeUnnamed": "como se eligió en el informe",
   "biExportFailedWeek": "Una semana no se puede exportar. Elija un mes, un trimestre o un año.",
   "biReportWeekNotKept": "Un informe abarca un mes, un trimestre o un año, no una semana. Elija otra duración o guarde una vista."
 }

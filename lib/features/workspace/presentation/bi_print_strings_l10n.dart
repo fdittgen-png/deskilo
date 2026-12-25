@@ -7,18 +7,25 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/files/file_names.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/text/collation.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/bi_query.dart';
+import '../domain/bi_report_definition.dart';
 import '../domain/bi_report_print.dart';
 import '../domain/bi_report_snapshot.dart';
+import '../domain/kpi_classes.dart';
 import '../domain/kpi_contract.dart';
+import '../domain/kpi_sessions.dart';
 import '../domain/kpi_unit.dart';
 import '../providers/operation_context_providers.dart';
 import 'session_sales_words.dart';
 import 'widgets/bi_module_section.dart' show biModuleViews;
+import 'widgets/bi_session_views.dart' show sessionPartName;
 import 'widgets/bi_toolbar.dart' show biDimensionName, biPeriodLabel;
 
 /// The words and formats of a printout for the reader of [context], times
@@ -60,7 +67,12 @@ BiPrintStrings biPrintStringsOf(
       complete: l10n.biPrintComplete,
       partial: l10n.biPrintPartial,
       management: l10n.biPrintManagement,
-      leftOut: l10n.biPrintLeftOut,
+      leftOut: (reason) => switch (reason) {
+        BiLeftOutReason.notInWeeks => l10n.biPrintLeftOutWeek,
+        BiLeftOutReason.grouped => l10n.biPrintLeftOutGrouped,
+        BiLeftOutReason.notExportable || BiLeftOutReason.unsupportedScope => l10n.biPrintLeftOut,
+      },
+      notGrouped: (dimension) => l10n.biExportNotGrouped(biDimensionName(l10n, dimension)),
       unknown: l10n.biPrintUnknown,
       qualifiedMark: l10n.biPrintQualified,
       failedMark: l10n.biPrintFailed,
@@ -81,11 +93,35 @@ BiPrintStrings biPrintStringsOf(
         },
         dateBasis: (b) => _basis(l10n, b),
         coverage: (c) => _coverage(l10n, c),
-        filter: (f) =>
+        filter: (f, {name}) =>
             '${biDimensionName(l10n, f.dimension)} '
-            '${f.positive ? '=' : '≠'} ${f.value}',
+            '${f.positive ? '=' : '≠'} ${_filterValue(l10n, locale, f, name)}',
+        none: (f) => _noneText(l10n, f),
       ),
     );
+
+/// What a filter admits, in words: [name] when the answer told it, else the app's own word for a day, an hour or a rest.
+/// An id of a service, a room or a teacher is never written.
+String _filterValue(AppLocalizations l10n, String locale, BiReportFilter f, String? name) {
+  final dimension = SessionKpiDimension.values.asNameMap()[f.dimension];
+  if (dimension == null) return name ?? f.value;
+  final known = [for (final v in f.values) ?sessionPartName(dimension, v, l10n, locale)];
+  return name ?? (known.length == f.values.length ? known.join(', ') : l10n.biExportScopeUnnamed);
+}
+
+/// Why a figure of the classes has no number, as far as a reader may know it.
+String _noneText(AppLocalizations l10n, BiSnapshotFigure f) => f.withheld
+    ? l10n.biSessionsFewCustomers
+    : f.measure.reasons.contains('nothing_offered')
+    ? l10n.biSessionsNothingHeld
+    : f.metric.id == attendanceKpiId || f.metric.id == noShowsKpiId
+    ? l10n.biSessionsNothingMarked
+    : l10n.biPrintUnknown;
+
+/// The period as a file name writes it: a week with its first and last day in the reader's words, everything else in its
+/// address form.
+String biPeriodFileName(BiPeriod p, AppLocalizations l10n, String locale) =>
+    p.grain == BiGrain.week ? safeFileSlug(foldForSearch(biPeriodLabel(p, l10n, locale))) : p.wire;
 
 /// A metric's title in the reader's language; its id when the app has no
 /// words for it.

@@ -8955,6 +8955,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 card is not in this export: its figure, filters or grouping is not one an export answers yet.} other{{count} cards are not in this export: their figure, filters or grouping are not ones an export answers yet.}}'**
   String biExportLeftOut(int count);
 
+  /// Said in every export of an analysis that is grouped on screen
+  ///
+  /// In en, this message translates to:
+  /// **'Not in this export: the grouping by “{dimension}”. It holds the totals only.'**
+  String biExportNotGrouped(String dimension);
+
   /// Business analytics dashboard: biExportPdf
   ///
   /// In en, this message translates to:
@@ -8990,6 +8996,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save the file'**
   String get biExportSave;
+
+  /// Stands for the value of a filter whose name the answer does not tell
+  ///
+  /// In en, this message translates to:
+  /// **'as chosen in the report'**
+  String get biExportScopeUnnamed;
 
   /// #2581 analytical report print layout and exports
   ///
@@ -9452,6 +9464,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'not in this export'**
   String get biPrintLeftOut;
+
+  /// Beside the title of a figure in groups, which an export leaves out
+  ///
+  /// In en, this message translates to:
+  /// **'not in this export: a figure in groups cannot be exported yet'**
+  String get biPrintLeftOutGrouped;
+
+  /// Beside the title of a figure an export of a week leaves out
+  ///
+  /// In en, this message translates to:
+  /// **'not in this export: it has no answer for a week. Choose a month, a quarter or a year.'**
+  String get biPrintLeftOutWeek;
 
   /// #2581 analytical report print layout and exports
   ///

@@ -282,3 +282,34 @@ int _order(SessionKpiPart a, SessionKpiPart b, SessionKpiDimension? cut) {
   final byName = compareNames(a.name, b.name);
   return byName != 0 ? byName : a.key.compareTo(b.key);
 }
+
+/// [answer] in the words `kpi_sessions` sends; null for anything that is not an answer on classes. A group too small has
+/// no figures here either.
+Map<String, Object?>? demoSessionsHeldJson(Object? answer) => switch (answer) {
+  final SessionsHeldKpi k => {
+    'from': k.from.toUtc().toIso8601String(),
+    'to': k.to.toUtc().toIso8601String(),
+    'cut': k.cut?.name,
+    ...?_groupJson(k.whole),
+    'parts': [for (final p in k.parts) {'key': p.key, 'name': p.name, ...?_groupJson(p.figures)}],
+    'others': _groupJson(k.others),
+    'parts_overlap': k.partsOverlap,
+    'quality': [
+      for (final q in k.quality) q.name.replaceAllMapped(RegExp('[A-Z]'), (m) => '_${m[0]!.toLowerCase()}'),
+    ],
+    'reasons': k.reasons,
+    'computed_at': k.computedAt.toUtc().toIso8601String(),
+  },
+  _ => null,
+};
+
+/// One group of classes with its five figures, as the server sends it.
+Map<String, Object?>? _groupJson(SessionKpiFigures? f) => f == null
+    ? null
+    : {
+        'sessions': f.sessions,
+        'figures': {
+          for (final MapEntry(:key, :value) in f.amounts.entries)
+            key: {'numerator': value.numerator, 'denominator': value.denominator},
+        },
+      };

@@ -10,7 +10,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_classes.dart';
 import '../../domain/kpi_sessions.dart';
-import '../../providers/bi_session_reader.dart';
+import '../../domain/session_measure.dart';
 import 'bi_module_section.dart';
 import 'bi_overview_views.dart' show overviewCountCell;
 
@@ -41,13 +41,17 @@ String _inClasses(BiMeasure m, AppLocalizations l10n, String locale) => switch (
 };
 
 /// The name of the part [row] in the reader's language; null leaves the name the business gave it.
-String? _partName(BiRow row, AppLocalizations l10n, String locale) {
-  if (row.key == SessionKpiQuery.others) return l10n.biSessionsOthers;
-  final cut = _behind(row.current)?.answer.cut;
-  if (row.key == SessionKpiQuery.noRoom) {
+String? _partName(BiRow row, AppLocalizations l10n, String locale) =>
+    sessionPartName(_behind(row.current)?.answer.cut, row.key, l10n, locale);
+
+/// The name of the part [key] of the classes cut by [cut], where the app has the word for it: a day, an hour, the others,
+/// and the classes in no room or without a teacher. Null for what the business named itself.
+String? sessionPartName(SessionKpiDimension? cut, String key, AppLocalizations l10n, String locale) {
+  if (key == SessionKpiQuery.others) return l10n.biSessionsOthers;
+  if (key == SessionKpiQuery.noRoom) {
     return cut == SessionKpiDimension.practitioner ? l10n.biSessionsNoTeacher : l10n.biSessionsNoRoom;
   }
-  final number = int.tryParse(row.key);
+  final number = int.tryParse(key);
   if (number == null) return null;
   return switch (cut) {
     // 1 January 2024 was a Monday

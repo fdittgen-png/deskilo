@@ -269,6 +269,7 @@ List<Override> _serverOnlyOverrides(DemoFixture fixture) => [
       seats: ref.watch(kpiRepositoryProvider),
       finance: ref.watch(financeKpiRepositoryProvider),
       now: () => fixture.seededAt,
+      classes: ref.watch(biBatchReaderProvider),
     ),
   ),
   // #3960 — e-mail is recorded in the session's outbox, never sent.

@@ -163,7 +163,7 @@ Future<void> exportBiPdf(
     if (!context.mounted || ref.read(currentWorkspaceProvider).value?.id != workspaceId) return;
     final path = await ref.read(fileSaverProvider)(
       bytes: bytes,
-      fileName: '${safeFileSlug(workspaceName)}-analytics-${period.wire}.pdf',
+      fileName: '${safeFileSlug(workspaceName)}-analytics-${biPeriodFileName(period, l10n, locale)}.pdf',
     );
     if (!context.mounted) return;
     if (path == null) {

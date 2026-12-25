@@ -118,6 +118,10 @@
   "biViewCardsIncompatible": "{count, plural, one{1 Analyse dieser Ansicht wurde gespeichert, als ihre Kennzahl etwas anderes bedeutete, und wird weggelassen statt mit anderer Bedeutung gezeigt.} other{{count} Analysen dieser Ansicht wurden gespeichert, als ihre Kennzahl etwas anderes bedeutete, und werden weggelassen statt mit anderer Bedeutung gezeigt.}}",
   "biWeek": "KW {week}, {year} ({from} – {to})",
   "biNoSameWeek": "Das Vorjahr hat keine Woche 53, es gibt also keine gleiche Woche zum Vergleichen.",
+  "biPrintLeftOutWeek": "nicht in diesem Export: Für eine Woche gibt es diese Zahl nicht. Wählen Sie einen Monat, ein Quartal oder ein Jahr.",
+  "biPrintLeftOutGrouped": "nicht in diesem Export: Eine Zahl in Gruppen lässt sich noch nicht exportieren",
+  "biExportNotGrouped": "Nicht in diesem Export: die Gruppierung nach „{dimension}“. Er enthält nur die Gesamtwerte.",
+  "biExportScopeUnnamed": "wie im Bericht gewählt",
   "biExportFailedWeek": "Eine Woche kann nicht exportiert werden. Wählen Sie einen Monat, ein Quartal oder ein Jahr.",
   "biReportWeekNotKept": "Ein Bericht umfasst einen Monat, ein Quartal oder ein Jahr, keine Woche. Wählen Sie eine andere Zeitraumlänge oder speichern Sie eine Ansicht."
 }

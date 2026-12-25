@@ -6027,6 +6027,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String biExportNotGrouped(String dimension) {
+    return 'No está en esta exportación: la agrupación por «$dimension». Solo contiene los totales.';
+  }
+
+  @override
   String get biExportPdf => 'Exportar a PDF';
 
   @override
@@ -6046,6 +6051,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biExportSave => 'Guardar el archivo';
+
+  @override
+  String get biExportScopeUnnamed => 'como se eligió en el informe';
 
   @override
   String get biExportTaking => 'Leyendo las cifras para esta exportación…';
@@ -6358,6 +6366,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biPrintLeftOut => 'no está en esta exportación';
+
+  @override
+  String get biPrintLeftOutGrouped =>
+      'no está en esta exportación: una cifra por grupos todavía no se puede exportar';
+
+  @override
+  String get biPrintLeftOutWeek =>
+      'no está en esta exportación: esta cifra no existe para una semana. Elija un mes, un trimestre o un año.';
 
   @override
   String get biPrintLineHelper => 'Texto simple, impreso en cada hoja.';

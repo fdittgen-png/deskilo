@@ -54,14 +54,15 @@ class BiBatchRequest {
        levelId = null,
        sessions = null;
 
-  /// The five figures of the classes that start in `[from, to)`, in one answer.
+  /// The five figures of the classes that start in `[from, to)`, in one answer. [metricId] is the one of them it is
+  /// asked under: the export of a saved report may only name a figure the report holds.
   const BiBatchRequest.sessions({
     required this.key,
     required DateTime this.from,
     required DateTime this.to,
+    this.metricId = fillRateKpiId,
     SessionKpiQuery query = const SessionKpiQuery(),
-  }) : metricId = fillRateKpiId,
-       sessions = query,
+  }) : sessions = query,
        figure = null,
        levelId = null,
        fromMonth = null,

@@ -17,6 +17,7 @@
 // Words reach it as data ([BiPrintStrings]); pure Dart.
 library;
 
+import 'bi_export_question.dart';
 import 'bi_query.dart';
 import 'bi_report_definition.dart';
 import 'bi_report_edit.dart';
@@ -43,6 +44,7 @@ class BiPrintStrings {
     required this.partial,
     required this.management,
     required this.leftOut,
+    required this.notGrouped,
     required this.unknown,
     required this.qualifiedMark,
     required this.failedMark,
@@ -67,7 +69,12 @@ class BiPrintStrings {
   final String complete;
   final String partial;
   final String management;
-  final String leftOut;
+
+  /// Why a visual is not in the export, beside its title.
+  final String Function(BiLeftOutReason reason) leftOut;
+
+  /// That the grouping of the page on screen, by a dimension, is not in it.
+  final String Function(String dimension) notGrouped;
   final String unknown;
   final String qualifiedMark;
   final String failedMark;
@@ -89,6 +96,7 @@ class BiPrintFormats {
     required this.dateBasis,
     required this.coverage,
     required this.filter,
+    required this.none,
   });
 
   /// A figure's value in its unit (a share as a percentage, an amount in
@@ -100,7 +108,12 @@ class BiPrintFormats {
   final String Function(DateTime at) dateTime;
   final String Function(KpiDateBasis basis) dateBasis;
   final String Function(KpiCoverage coverage) coverage;
-  final String Function(BiReportFilter filter) filter;
+
+  /// A filter in words; [name] is the name the business gave its value.
+  final String Function(BiReportFilter filter, {String? name}) filter;
+
+  /// What stands beside a figure of the classes that has no number.
+  final String Function(BiSnapshotFigure figure) none;
 }
 
 class BiPrintLine {
@@ -197,7 +210,7 @@ BiPrintDocument biPrintDocument(BiReportSnapshot s, BiPrintStrings w) {
   final revision = s.source.reportRevision;
   final filters = s.report.filters.isEmpty
       ? w.noFilters
-      : s.report.filters.map(f.filter).join(', ');
+      : biFiltersInWords(s, s.report.filters, w).join(', ');
   final hash = s.digest;
   final computed = f.dateTime(s.computedAt);
   return BiPrintDocument(
@@ -234,7 +247,10 @@ BiPrintDocument biPrintDocument(BiReportSnapshot s, BiPrintStrings w) {
       BiPrintLine(w.computed, computed),
       BiPrintLine(w.snapshot, hash),
     ],
-    qualification: s.partial ? w.partial : w.complete,
+    qualification: [
+      if (s.partial) w.partial else w.complete,
+      if (s.source.groupedBy case final by?) w.notGrouped(by),
+    ].join(' '),
     management: s.financial ? w.management : null,
     sources: style.showSources
         ? [
@@ -261,6 +277,26 @@ BiPrintDocument biPrintDocument(BiReportSnapshot s, BiPrintStrings w) {
   );
 }
 
+/// What the figures of the classes in [v] are narrowed to, in words; null for
+/// every other visual.
+String? biScopeInWords(BiSnapshotVisual v, BiPrintStrings w) => switch (v.item.filter) {
+  final filter? when biIsHeldFigure(v.item.visual.metricId!) => w.formats.filter(filter, name: v.scopeName),
+  _ => null,
+};
+
+/// [filters] in words, each value by the name the answer of a figure told.
+List<String> biFiltersInWords(BiReportSnapshot s, List<BiReportFilter> filters, BiPrintStrings w) => [
+  for (final f in filters)
+    w.formats.filter(
+      f,
+      name: s.visuals
+          .where((v) => v.item.filter?.dimension == f.dimension && v.item.filter?.value == f.value)
+          .map((v) => v.scopeName)
+          .nonNulls
+          .firstOrNull,
+    ),
+];
+
 List<BiPrintBlock> _blocks(
   BiReportSnapshot s,
   int pageIndex,
@@ -284,7 +320,7 @@ List<BiPrintBlock> _blocks(
         BiPrintFigure(
           title: f.metricTitle(visual.metricId ?? visual.id),
           value: '—',
-          note: w.leftOut,
+          note: w.leftOut(left[visual.id]!.reason),
         )
       else if (visual.text case final text?)
         BiPrintText(text),
@@ -293,7 +329,10 @@ List<BiPrintBlock> _blocks(
 
 BiPrintBlock _visualBlock(BiSnapshotVisual v, BiPrintStrings w) {
   final f = w.formats;
-  final title = f.metricTitle(v.item.visual.metricId!);
+  final title = [
+    f.metricTitle(v.item.visual.metricId!),
+    ?biScopeInWords(v, w),
+  ].join(' · ');
   if (v.item.visual.type == BiVisualType.kpi) {
     final figure = v.figures.single;
     return BiPrintFigure(
@@ -320,19 +359,25 @@ BiPrintBlock _visualBlock(BiSnapshotVisual v, BiPrintStrings w) {
   );
 }
 
-String _value(BiSnapshotFigure figure, BiPrintStrings w) =>
-    figure.value == null ? w.unknown : w.formats.value(figure);
+String _value(BiSnapshotFigure figure, BiPrintStrings w) => figure.none
+    ? '—'
+    : figure.value == null
+    ? w.unknown
+    : w.formats.value(figure);
 
 /// What a ratio is made of, as the server gave it: never recomputed from
 /// the rounded value.
 String _basis(BiSnapshotFigure figure, BiPrintStrings w) {
   final d = figure.measure.denominator;
-  if (figure.failure != null || d == null) return '';
+  if (figure.failure != null || figure.none || d == null) return '';
+  // Under a count of the classes stands how many classes there were: no ratio.
+  if (figure.metric.aggregation != KpiAggregation.ratioOfSums) return '';
   return '${w.formats.number(figure.measure.numerator)} / ${w.formats.number(d)}';
 }
 
 String _status(BiSnapshotFigure figure, BiPrintStrings w) => switch (figure) {
   BiSnapshotFigure(failure: _?) => w.failedMark,
+  BiSnapshotFigure(none: true) => w.formats.none(figure),
   BiSnapshotFigure(value: null) => w.unknown,
   BiSnapshotFigure(qualified: true) => w.qualifiedMark,
   _ => '',
