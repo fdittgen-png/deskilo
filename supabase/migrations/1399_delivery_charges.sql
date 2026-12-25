@@ -81,12 +81,12 @@ create or replace function public.charge_codes_v1(p_workspace_id uuid)
 returns jsonb
 language plpgsql stable security definer set search_path = public as $fn$
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not (public.has_permission(p_workspace_id, 'workspaceSettings') or public.has_permission(p_workspace_id, 'issueInvoices')
-             or public.has_permission(p_workspace_id, 'viewFinances'))
-     or public.feature_effective(p_workspace_id, 'deliveryCharges') is not true then
-    raise exception 'not allowed to read the charge codes' using errcode = 'DKN01';
-  end if;
+  -- any one of the three rights opens the list
+  perform public.command_actor(p_workspace_id,
+            case when public.has_permission(p_workspace_id, 'issueInvoices') then 'issueInvoices'
+                 when public.has_permission(p_workspace_id, 'viewFinances') then 'viewFinances'
+                 else 'workspaceSettings' end,
+            'deliveryCharges', 'not allowed to read the charge codes', 'the delivery charges are off');
   return coalesce((select jsonb_agg(public.charge_code_json(c) order by not c.active, lower(c.label), lower(c.code))
                      from public.charge_codes c where c.workspace_id = p_workspace_id), '[]'::jsonb);
 end;
@@ -755,7 +755,7 @@ end;
 $function$;
 
 -- and in a quote
--- restates 1291
+-- restates 1258
 CREATE OR REPLACE FUNCTION public.customer_quote_header_clean(p_workspace_id uuid, p_header jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1172,5 +1172,15 @@ begin
                             'version', v_new.draft_version, 'replayed', false);
 end
 $function$;
+
+-- The six functions stated anew keep the rights they had.
+revoke execute on function public.customer_quote_line_clean(jsonb, integer) from public, anon, authenticated;
+revoke execute on function public.customer_order_header_clean(uuid, jsonb) from public, anon, authenticated;
+revoke execute on function public.customer_quote_header_clean(uuid, jsonb) from public, anon, authenticated;
+revoke execute on function public.save_customer_order_draft_v1(uuid, uuid, integer, uuid, date, date, text, text, jsonb,
+  jsonb, jsonb, uuid) from public, anon;
+revoke execute on function public.save_customer_quote_draft_v1(uuid, uuid, integer, uuid, date, date, text, text, text, jsonb, jsonb)
+  from public, anon;
+revoke execute on function public.create_order_from_quote_v1(uuid, uuid) from public, anon;
 
 select public.set_deskilo_schema_version(1399);

@@ -8126,6 +8126,8 @@
   "discoveryView": "Ansehen",
   "documentBuyerChange": "Ändern",
   "documentBuyerNoAddress": "Noch keine Adresse",
+  "documentChargeStopped": "Zeile {number}: Lieferzuschläge sind gesperrt ({source})",
+  "documentChargesOff": "Zeile {number}: Lieferzuschläge sind ausgeschaltet",
   "documentCustomerNew": "Neuer Kunde",
   "documentCustomersNoneFound": "Niemand gefunden.",
   "documentLanguageFollows": "Folgt der Sprache der App",

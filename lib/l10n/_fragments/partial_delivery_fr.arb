@@ -90,5 +90,7 @@
   "settingLabelSalesPartialDelivery": "Livrer les commandes en plusieurs fois",
   "settingHintSalesPartialDelivery": "Désactivé : une commande part en une livraison avec tout ce qu’il en reste, sauf si le groupe de clients, le client, la commande ou une ligne dit autre chose.",
   "settingLabelSalesDeliveryCharges": "Facturer la livraison",
-  "settingHintSalesDeliveryCharges": "Désactivé : aucun frais de livraison n’est ajouté, sauf si le groupe de clients, le client ou la commande dit autre chose."
+  "settingHintSalesDeliveryCharges": "Désactivé : aucun frais de livraison n’est ajouté, sauf si le groupe de clients, le client ou la commande dit autre chose.",
+  "documentChargeStopped": "ligne {number} : les frais de livraison sont bloqués ({source})",
+  "documentChargesOff": "ligne {number} : les frais de livraison sont désactivés"
 }

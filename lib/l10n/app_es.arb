@@ -8126,6 +8126,8 @@
   "discoveryView": "Ver",
   "documentBuyerChange": "Cambiar",
   "documentBuyerNoAddress": "Aún sin dirección",
+  "documentChargeStopped": "línea {number}: los gastos de envío están bloqueados ({source})",
+  "documentChargesOff": "línea {number}: los gastos de envío están desactivados",
   "documentCustomerNew": "Nuevo cliente",
   "documentCustomersNoneFound": "Nadie encontrado.",
   "documentLanguageFollows": "Sigue el idioma de la aplicación",

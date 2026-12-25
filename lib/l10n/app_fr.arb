@@ -8126,6 +8126,8 @@
   "discoveryView": "Voir",
   "documentBuyerChange": "Modifier",
   "documentBuyerNoAddress": "Pas encore d’adresse",
+  "documentChargeStopped": "ligne {number} : les frais de livraison sont bloqués ({source})",
+  "documentChargesOff": "ligne {number} : les frais de livraison sont désactivés",
   "documentCustomerNew": "Nouveau client",
   "documentCustomersNoneFound": "Aucun résultat.",
   "documentLanguageFollows": "Suit la langue de l'application",

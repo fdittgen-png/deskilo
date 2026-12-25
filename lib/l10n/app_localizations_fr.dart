@@ -15923,6 +15923,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get documentBuyerNoAddress => 'Pas encore d’adresse';
 
   @override
+  String documentChargeStopped(String number, String source) {
+    return 'ligne $number : les frais de livraison sont bloqués ($source)';
+  }
+
+  @override
+  String documentChargesOff(String number) {
+    return 'ligne $number : les frais de livraison sont désactivés';
+  }
+
+  @override
   String get documentCustomerNew => 'Nouveau client';
 
   @override

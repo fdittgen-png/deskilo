@@ -23819,6 +23819,18 @@ abstract class AppLocalizations {
   /// **'No address yet'**
   String get documentBuyerNoAddress;
 
+  /// a quote or order is not saved: a delivery charge a person typed stands where a level stops delivery charges; source names the level
+  ///
+  /// In en, this message translates to:
+  /// **'line {number}: delivery charges are stopped ({source})'**
+  String documentChargeStopped(String number, String source);
+
+  /// a quote or order is not saved: it has a delivery charge a person typed and the feature is off
+  ///
+  /// In en, this message translates to:
+  /// **'line {number}: delivery charges are switched off'**
+  String documentChargesOff(String number);
+
   /// Last row of the list of the customer field: opens the form of a new billing customer, who is then chosen.
   ///
   /// In en, this message translates to:

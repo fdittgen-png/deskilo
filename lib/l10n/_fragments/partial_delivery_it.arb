@@ -90,5 +90,7 @@
   "settingLabelSalesPartialDelivery": "Consegnare gli ordini in più volte",
   "settingHintSalesPartialDelivery": "Disattivato: un ordine parte in una sola consegna con tutto ciò che resta, salvo che il gruppo di clienti, il cliente, l’ordine o una riga dicano altro.",
   "settingLabelSalesDeliveryCharges": "Addebitare la consegna",
-  "settingHintSalesDeliveryCharges": "Disattivato: non si aggiunge alcuna spesa di consegna, salvo che il gruppo di clienti, il cliente o l’ordine dicano altro."
+  "settingHintSalesDeliveryCharges": "Disattivato: non si aggiunge alcuna spesa di consegna, salvo che il gruppo di clienti, il cliente o l’ordine dicano altro.",
+  "documentChargeStopped": "riga {number}: le spese di consegna sono bloccate ({source})",
+  "documentChargesOff": "riga {number}: le spese di consegna sono disattivate"
 }

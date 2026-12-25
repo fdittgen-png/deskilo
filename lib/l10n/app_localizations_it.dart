@@ -15873,6 +15873,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get documentBuyerNoAddress => 'Ancora nessun indirizzo';
 
   @override
+  String documentChargeStopped(String number, String source) {
+    return 'riga $number: le spese di consegna sono bloccate ($source)';
+  }
+
+  @override
+  String documentChargesOff(String number) {
+    return 'riga $number: le spese di consegna sono disattivate';
+  }
+
+  @override
   String get documentCustomerNew => 'Nuovo cliente';
 
   @override

@@ -15847,6 +15847,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get documentBuyerNoAddress => 'Aún sin dirección';
 
   @override
+  String documentChargeStopped(String number, String source) {
+    return 'línea $number: los gastos de envío están bloqueados ($source)';
+  }
+
+  @override
+  String documentChargesOff(String number) {
+    return 'línea $number: los gastos de envío están desactivados';
+  }
+
+  @override
   String get documentCustomerNew => 'Nuevo cliente';
 
   @override

@@ -15749,6 +15749,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentBuyerNoAddress => 'No address yet';
 
   @override
+  String documentChargeStopped(String number, String source) {
+    return 'line $number: delivery charges are stopped ($source)';
+  }
+
+  @override
+  String documentChargesOff(String number) {
+    return 'line $number: delivery charges are switched off';
+  }
+
+  @override
   String get documentCustomerNew => 'New customer';
 
   @override

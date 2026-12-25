@@ -8126,6 +8126,8 @@
   "discoveryView": "Vedi",
   "documentBuyerChange": "Modifica",
   "documentBuyerNoAddress": "Ancora nessun indirizzo",
+  "documentChargeStopped": "riga {number}: le spese di consegna sono bloccate ({source})",
+  "documentChargesOff": "riga {number}: le spese di consegna sono disattivate",
   "documentCustomerNew": "Nuovo cliente",
   "documentCustomersNoneFound": "Nessun risultato.",
   "documentLanguageFollows": "Segue la lingua dell'app",

@@ -165,5 +165,26 @@
   "settingHintSalesDeliveryCharges": "Off: no delivery charge is added, unless the customer group, the customer or the order says otherwise.",
   "@settingHintSalesDeliveryCharges": {
     "description": "what the setting sales.delivery_charges does"
+  },
+  "documentChargeStopped": "line {number}: delivery charges are stopped ({source})",
+  "@documentChargeStopped": {
+    "description": "a quote or order is not saved: a delivery charge a person typed stands where a level stops delivery charges; source names the level",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "documentChargesOff": "line {number}: delivery charges are switched off",
+  "@documentChargesOff": {
+    "description": "a quote or order is not saved: it has a delivery charge a person typed and the feature is off",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   }
 }

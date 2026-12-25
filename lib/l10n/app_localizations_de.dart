@@ -15905,6 +15905,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get documentBuyerNoAddress => 'Noch keine Adresse';
 
   @override
+  String documentChargeStopped(String number, String source) {
+    return 'Zeile $number: Lieferzuschläge sind gesperrt ($source)';
+  }
+
+  @override
+  String documentChargesOff(String number) {
+    return 'Zeile $number: Lieferzuschläge sind ausgeschaltet';
+  }
+
+  @override
   String get documentCustomerNew => 'Neuer Kunde';
 
   @override
