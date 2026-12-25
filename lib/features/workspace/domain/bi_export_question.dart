@@ -119,12 +119,12 @@ BiBatchRequest biExportRequest(String key, String metricId, BiPeriod p, BiReport
   return (from: m(p.startMonth), to: m(p.startMonth + p.grain.months - 1));
 }
 
-/// Whether a reader holding [mine] may export the figures of the classes among [asked], each with its scope: the right
-/// to export, the rights of the card, and the right to people for one teacher. The server checks the same again; every
-/// other figure is the server's alone to refuse.
+/// Whether a reader holding [mine] may export every figure of [asked], each with its scope: the right to export, the
+/// rights of the figure's card, and the right to people for one teacher. The card of each figure asks for the very rights
+/// the server's registry asks for, so nothing is refused here that the server gives; the server checks the same again.
 bool biMayExport(Iterable<({String metricId, BiReportFilter? filter})> asked, Set<WorkspacePermission> mine) =>
     mine.contains(WorkspacePermission.exportData) &&
-    asked.where((a) => _ofClasses(a.metricId)).every(
+    asked.every(
       (a) =>
           biModules.any((m) => m.id == a.metricId && mine.containsAll(m.permissions)) &&
           (a.filter?.dimension != biTeacherDimension || mine.contains(WorkspacePermission.viewPersonalData)),

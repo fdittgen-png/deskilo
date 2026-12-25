@@ -29,6 +29,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import '../../helpers/bi_report_fixture.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pdf_text.dart';
 import '../../helpers/real_async.dart';
@@ -119,7 +120,14 @@ class _Server implements KpiBatchReader, BiExportRepository {
     required BiExportFormat format,
     String? reportId,
     int? reportRevision,
-  }) async => {
+  }) async => requests.any((r) => r.metricId == 'finance.invoiced') ? fixtureAnswerOf(
+    requests,
+    workspaceId: workspaceId,
+    format: format,
+    hash: 'ab12' * 16,
+    shift: 0,
+    computedAt: '2026-07-10T12:00:00Z',
+  ) : {
     'computed_at': '2026-07-10T12:00:00Z',
     'workspace_id': workspaceId,
     'hash': 'ab12' * 16,
@@ -177,13 +185,14 @@ class _Page {
   Future<void> open(
     Map<String, BiFigureFilter?> cards, {
     bool sections = false,
+    Map<String, String> period = const {'grain': 'week', 'at': '2026-W27'},
     FileDeliveryMode delivery = FileDeliveryMode.direct,
   }) async {
     tester.view
       ..physicalSize = const Size(1440, 5000)
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final query = BiQueryContext.parse({'grain': 'week', 'at': '2026-W27'});
+    final query = BiQueryContext.parse(period);
     final shown = [
       for (final MapEntry(key: id, value: filter) in cards.entries)
         (module: biModules.firstWhere((m) => m.id == id), filter: filter, unapplied: false, refused: false),
@@ -387,6 +396,21 @@ void main() {
     expect(page.saved, isEmpty);
     expect(find.textContaining(_off), findsOneWidget);
   });
+
+  for (final gone in [true, false]) {
+    testWidgets('what was invoiced, previewed: Save ${gone ? 'after the right to the finances is taken away writes nothing' : 'with the right writes the file'}', (
+      tester,
+    ) async {
+      final page = _Page(tester);
+      await page.open(const {'finance.invoiced': null}, period: const {'grain': 'month', 'at': '2026-06'});
+      await page.preview(BiExportFormat.csv);
+      expect(find.byKey(const ValueKey('bi-export-save')), findsOneWidget);
+      if (gone) await page.take(right: WorkspacePermission.viewFinances);
+      await page.tap('bi-export-save');
+      expect(page.saved, hasLength(gone ? 0 : 1));
+      expect(find.textContaining(_forbidden), gone ? findsOneWidget : findsNothing);
+    });
+  }
 
   testWidgets('the right to export taken away while a person chooses where a file goes: it goes nowhere', (tester) async {
     final page = _Page(tester);
