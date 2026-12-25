@@ -24,19 +24,22 @@ Future<void> _enter(WidgetTester tester, Finder control) async {
 
 void main() {
   const size = Size(1440, 1200);
+  // a tablet held upright: the number stands behind the fields, under the row
+  const tablet = Size(768, 1200);
   final fifth = find.byKey(const ValueKey('standalone-line-4'));
 
   testWidgets('Tab goes through a row in the order it is read', (tester) async {
     await openFourLineQuote(tester, size);
-    await tester.showKeyboard(find.descendant(of: lineAt(0, 'description'), matching: find.byType(EditableText)));
+    await tester.showKeyboard(find.byKey(const ValueKey('quote-line-0-no')));
     for (final control in [
+      lineAt(0, 'description'),
       lineAt(0, 'quantity'),
       lineAt(0, 'unit-field'),
       lineAt(0, 'price'),
-      find.byKey(const ValueKey('quote-line-0-no')),
       find.byKey(const ValueKey('quote-line-0-down')),
       lineAt(0, 'more'),
       lineAt(0, 'remove'),
+      find.byKey(const ValueKey('quote-line-1-no')),
       lineAt(1, 'description'),
     ]) {
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
@@ -45,12 +48,12 @@ void main() {
     }
   });
 
-  for (final (name, last) in [
-    ('the price', lineAt(3, 'price')),
-    ('the line number', find.byKey(const ValueKey('quote-line-3-no'))),
+  for (final (name, last, page) in [
+    ('the price', lineAt(3, 'price'), size),
+    ('the line number', find.byKey(const ValueKey('quote-line-3-no')), tablet),
   ]) {
     testWidgets('Enter in $name of the last row adds a line and goes to its first field', (tester) async {
-      await openFourLineQuote(tester, size);
+      await openFourLineQuote(tester, page);
       await _enter(tester, last);
       expect(fifth, findsOneWidget);
       expect(_holdsCursor(tester, lineAt(4, 'description')), isTrue);
@@ -59,6 +62,12 @@ void main() {
       expect(find.byKey(const ValueKey('standalone-line-5')), findsNothing);
     });
   }
+
+  testWidgets('Enter in a line number that leads its row only ends the typing', (tester) async {
+    await openFourLineQuote(tester, size);
+    await _enter(tester, find.byKey(const ValueKey('quote-line-3-no')));
+    expect(fifth, findsNothing);
+  });
 
   testWidgets('Enter in a row before the last adds nothing', (tester) async {
     await openFourLineQuote(tester, size);
