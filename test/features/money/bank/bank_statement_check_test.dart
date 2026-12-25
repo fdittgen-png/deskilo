@@ -85,11 +85,13 @@ void main() {
     expect(BankStatementCheck.of(_month(2), _lines([5]), [january]).differenceCents, isNull);
   });
 
-  test('an opening balance that was worked out is named so, and alone proves nothing missing', () {
+  test('an opening balance that was worked out is named so, and counts as one the bank stated', () {
     final same = BankStatementCheck.of(_month(2, closing: 815308), _lines([500]), [january]);
     expect((same.openingCents, same.openingWorkedOut, same.continuity), (814808, true, BankContinuity.follows));
     final other = BankStatementCheck.of(_month(2, closing: 815309), _lines([500]), [january]);
-    expect(other.continuity, BankContinuity.unknown);
+    expect((other.openingWorkedOut, other.continuity, other.missingCents), (true, BankContinuity.missing, 1));
+    // Without a closing balance there is nothing to work it out from.
+    expect(BankStatementCheck.of(_month(2), _lines([500]), [january]).continuity, BankContinuity.unknown);
   });
 
   test('figures that do not add up say by how much', () {

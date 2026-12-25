@@ -3,7 +3,8 @@
 // Whether a statement can be trusted before its movements are explained: its
 // opening balance and its movements are its closing balance, and it begins
 // where the statement before it ended. What is not known is said to be not
-// known; money is called missing only between two balances the bank stated.
+// known; money is called missing only between two balances the bank stated, or
+// that follow from what it stated.
 
 import 'package:meta/meta.dart';
 
@@ -24,7 +25,7 @@ enum BankContinuity {
   /// Both hold the same days, so their balances cannot be compared.
   overlaps,
 
-  /// One of the two balances is not stated by the bank.
+  /// One of the two balances is neither stated by the bank nor follows from its closing balance.
   unknown,
 }
 
@@ -63,7 +64,7 @@ class BankStatementCheck {
     final workedOut = statement.openingCents == null && closing != null && !sameDays;
     final opening = statement.openingCents ?? (workedOut ? closing - sum : null);
     final difference = opening == null || closing == null ? null : closing - opening - sum;
-    final (continuity, missing) = _continuity(statement, before, opening, sameDays: sameDays, workedOut: workedOut);
+    final (continuity, missing) = _continuity(statement, before, opening, sameDays: sameDays);
     return BankStatementCheck._(
       openingCents: opening,
       openingWorkedOut: workedOut,
@@ -115,7 +116,6 @@ class BankStatementCheck {
     StoredBankStatement? before,
     int? opening, {
     required bool sameDays,
-    required bool workedOut,
   }) {
     if (before == null) return (BankContinuity.first, null);
     if (sameDays) return (BankContinuity.overlaps, null);
@@ -124,6 +124,6 @@ class BankStatementCheck {
     if (closed == opening) return (BankContinuity.follows, null);
     // One day at the end of the first and the start of the second may hold the difference.
     if (before.to.isAtSameMomentAs(statement.from)) return (BankContinuity.overlaps, null);
-    return workedOut ? (BankContinuity.unknown, null) : (BankContinuity.missing, (closed - opening).abs());
+    return (BankContinuity.missing, (closed - opening).abs());
   }
 }
