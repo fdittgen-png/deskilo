@@ -45448,6 +45448,10 @@
   "@measureUnitsIntro": {
     "description": "#4442 what the screen is for"
   },
+  "measureUnitsIntroBuiltIn": "The units your items, quotes and invoices are measured in, and how they convert: 1 km = 1000 m. The built-in units are always there.",
+  "@measureUnitsIntroBuiltIn": {
+    "description": "What the screen is for while units of one's own are switched off"
+  },
   "measureUnitsSubtitle": "Your own units and how they convert",
   "@measureUnitsSubtitle": {
     "description": "#4442 the row in the workspace settings"

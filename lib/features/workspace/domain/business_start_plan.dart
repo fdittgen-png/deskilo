@@ -169,7 +169,8 @@ List<WorkspaceFeature> _comesOn(
         if (k.profile[key] ?? false) ?byKey[key],
     ...featureManifest.keys.where((f) => !_usual.contains(f)),
   ];
-  return named.where((f) => works.contains(f) && !internalCapabilities.containsKey(f)).toSet().toList();
+  final hidden = hiddenCapabilities(works);
+  return named.where((f) => works.contains(f) && !hidden.containsKey(f)).toSet().toList();
 }
 
 /// The functions that are not in [works] although a business usually has them or was asked about them: the [answered] ones
@@ -181,5 +182,6 @@ List<WorkspaceFeature> _staysOff(Set<WorkspaceFeature> works, {required Set<Work
     ...without.where((f) => !requirementChain(f).any(without.contains)),
     ...without,
   ];
-  return named.where((f) => !works.contains(f) && !internalCapabilities.containsKey(f)).toSet().toList();
+  final hidden = hiddenCapabilities(works);
+  return named.where((f) => !works.contains(f) && !hidden.containsKey(f)).toSet().toList();
 }

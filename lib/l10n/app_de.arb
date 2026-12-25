@@ -18782,6 +18782,10 @@
   "@measureUnitsIntro": {
     "description": "#4442 what the screen is for"
   },
+  "measureUnitsIntroBuiltIn": "Die Einheiten, in denen Ihre Artikel, Angebote und Rechnungen gemessen werden, und ihre Umrechnung: 1 km = 1000 m. Die Standardeinheiten sind immer da.",
+  "@measureUnitsIntroBuiltIn": {
+    "description": "What the screen is for while units of one's own are switched off"
+  },
   "measureUnitsSubtitle": "Eigene Einheiten und ihre Umrechnung",
   "@measureUnitsSubtitle": {
     "description": "#4442 the row in the workspace settings"

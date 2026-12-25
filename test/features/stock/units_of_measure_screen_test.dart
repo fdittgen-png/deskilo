@@ -118,6 +118,8 @@ void main() {
         await _open(tester, size, seed: _drum, on: false);
         expect(find.textContaining('${_en.featureUnitsOfMeasureTitle} is switched off in'), findsOneWidget);
         expect(find.text(_en.closedPageSwitchOn), findsOneWidget);
+        expect(find.textContaining('1 km = 1000 m. The built-in units are always there.'), findsOneWidget);
+        expect(find.textContaining('add your own'), findsNothing, reason: 'nobody can add one while it is off');
         _expectOnlyRead();
         await _show(tester, 'drum');
         expect(_unit('drum'), findsWidgets, reason: 'what the business has stays readable');

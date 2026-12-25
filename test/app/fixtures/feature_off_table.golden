@@ -833,7 +833,7 @@ taskRecorder:
   menu goes: drawer-task-wizard
   search goes: page:drawer-task-wizard
 guestParticipation:
-  (no business switches it)
+  (nothing seen)
 messageMentions:
   (nothing seen)
 supplyClassification:

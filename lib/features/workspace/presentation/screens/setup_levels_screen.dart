@@ -238,7 +238,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
         ),
         SetupChoicesBar(
           workspaceName: workspace.name,
-          changeCount: change.shownCount,
+          changeCount: change.flags.length,
           unchanged: _nothingToApply(plan, saved),
           unresolved: open.isNotEmpty,
           busy: _busy,

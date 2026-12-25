@@ -34571,6 +34571,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les unités dans lesquelles vos articles, devis et factures sont mesurés, et leurs conversions : 1 km = 1000 m. Les unités de base sont toujours là ; ajoutez les vôtres, par exemple un touret de câble de 50 m.';
 
   @override
+  String get measureUnitsIntroBuiltIn =>
+      'Les unités dans lesquelles vos articles, devis et factures sont mesurés, et leurs conversions : 1 km = 1000 m. Les unités de base sont toujours là.';
+
+  @override
   String get measureUnitsSubtitle => 'Vos propres unités et leurs conversions';
 
   @override

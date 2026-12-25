@@ -30,13 +30,28 @@ const internalCapabilities = <WorkspaceFeature, String>{
       'The installation decides it, never a business (#2833, ADR 0055 '
       'decision 7): the person searches the businesses other installations '
       'publish, so no process of one business owns it.',
+};
+
+/// The capabilities a business decides about but cannot switch on yet, each
+/// with why. Unlike an internal capability, one a business stores on stays
+/// among the switches until it is switched off: the server acts on it, so its
+/// owner must see it and be able to end it.
+const notOfferedYet = <WorkspaceFeature, String>{
   WorkspaceFeature.guestParticipation:
-      'No page of the app asks for a visit or admits one yet, so the switch '
-      'would do nothing a person can see. A stored choice is kept.',
+      'No page of the app asks for a visit or admits one yet, so switching it '
+      'on would let the server take visits nobody can see.',
+};
+
+/// What no page names for a business that stores [raw] on: the internal
+/// capabilities always, and one that is not offered yet unless it is on.
+Map<WorkspaceFeature, String> hiddenCapabilities(Set<WorkspaceFeature> raw) => {
+  ...internalCapabilities,
+  for (final MapEntry(key: feature, value: why) in notOfferedYet.entries)
+    if (!raw.contains(feature)) feature: why,
 };
 
 /// #4875 -- what a business in [country] neither counts nor switches on: the
-/// internal capabilities, and a feature another country's law asks for that
+/// [hiddenCapabilities], and a feature another country's law asks for that
 /// [raw] does not hold (one stored on stays, so it can still be switched off).
 /// The switches, the process cards and their switch-on preview all read it, so
 /// both views count the same features. [asked] is the function somebody was
@@ -47,7 +62,7 @@ Map<WorkspaceFeature, String> notSelectableIn(
   Set<WorkspaceFeature> raw, {
   WorkspaceFeature? asked,
 }) => {
-  ...internalCapabilities,
+  ...hiddenCapabilities(raw),
   for (final entry in featureManifest.values)
     if (entry.feature != asked &&
         !raw.contains(entry.feature) &&
@@ -70,7 +85,10 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.memberPage,
       WorkspaceFeature.memberOrigin,
       WorkspaceFeature.memberEnvironments,
-      // #3308 — a pass sold to a guest at the desk.
+      // #1835 — people who take part without being members: a visit is
+      // admitted here, beside the people it is not a membership of.
+      WorkspaceFeature.guestParticipation,
+      // #3308 — a pass sold to a guest at the desk, beside the visits.
       WorkspaceFeature.guestPasses,
       WorkspaceFeature.memberAbsences,
       WorkspaceFeature.employees,

@@ -45,7 +45,7 @@ class UnitsOfMeasureScreen extends ConsumerWidget {
     // the units are read: a new one is checked against them), what converts to what below
     return MasterListPage(
       title: l10n.featureUnitsOfMeasureTitle,
-      intro: l10n.measureUnitsIntro,
+      intro: on ? l10n.measureUnitsIntro : l10n.measureUnitsIntroBuiltIn,
       create: on
           ? ListNew(
               key: const ValueKey('measure-units-new'),

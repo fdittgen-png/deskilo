@@ -52926,6 +52926,12 @@ abstract class AppLocalizations {
   /// **'The units your items, quotes and invoices are measured in, and how they convert: 1 km = 1000 m. The built-in units are always there; add your own, such as a cable drum of 50 m.'**
   String get measureUnitsIntro;
 
+  /// What the screen is for while units of one's own are switched off
+  ///
+  /// In en, this message translates to:
+  /// **'The units your items, quotes and invoices are measured in, and how they convert: 1 km = 1000 m. The built-in units are always there.'**
+  String get measureUnitsIntroBuiltIn;
+
   /// #4442 the row in the workspace settings
   ///
   /// In en, this message translates to:

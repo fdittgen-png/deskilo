@@ -34531,6 +34531,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Einheiten, in denen Ihre Artikel, Angebote und Rechnungen gemessen werden, und ihre Umrechnung: 1 km = 1000 m. Die Standardeinheiten sind immer da; ergänzen Sie eigene, etwa eine Kabeltrommel zu 50 m.';
 
   @override
+  String get measureUnitsIntroBuiltIn =>
+      'Die Einheiten, in denen Ihre Artikel, Angebote und Rechnungen gemessen werden, und ihre Umrechnung: 1 km = 1000 m. Die Standardeinheiten sind immer da.';
+
+  @override
   String get measureUnitsSubtitle => 'Eigene Einheiten und ihre Umrechnung';
 
   @override

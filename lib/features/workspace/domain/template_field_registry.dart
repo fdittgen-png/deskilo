@@ -410,13 +410,10 @@ List<TemplateFieldSpec> templateFieldRegistry() => [
     ]..sort((a, b) => a.id.compareTo(b.id));
 
 /// The process a feature flag is configured in; the entity's process for
-/// the reserved capabilities no subprocess lists. Guest visits keep the
-/// process the server's registry holds them under, although no switch of the
-/// app offers them yet.
+/// the reserved capabilities no subprocess lists.
 String templateFieldProcess(TemplateFieldSpec spec) {
   if (spec.entity == 'features' && spec.id.startsWith('workspace.feature_flags.')) {
     final feature = WorkspaceFeature.values.asNameMap()[spec.id.split('.').last];
-    if (feature == WorkspaceFeature.guestParticipation) return 'workspaceAccess';
     if (feature != null) return homeProcessOf(feature) ?? spec.process;
   }
   return spec.process;

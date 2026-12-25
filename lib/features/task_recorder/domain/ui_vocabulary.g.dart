@@ -17959,6 +17959,7 @@ const Set<String> uiLabelKeys = {
   'measureUnitNew',
   'measureUnitRestore',
   'measureUnitsIntro',
+  'measureUnitsIntroBuiltIn',
   'measureUnitsSubtitle',
   'memberAccountTitle',
   'memberAllAdmins',

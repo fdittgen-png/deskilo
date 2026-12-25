@@ -34411,6 +34411,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las unidades en que se miden sus artículos, presupuestos y facturas, y cómo se convierten: 1 km = 1000 m. Las unidades básicas siempre están; añada las suyas, por ejemplo una bobina de cable de 50 m.';
 
   @override
+  String get measureUnitsIntroBuiltIn =>
+      'Las unidades en que se miden sus artículos, presupuestos y facturas, y cómo se convierten: 1 km = 1000 m. Las unidades básicas siempre están.';
+
+  @override
   String get measureUnitsSubtitle => 'Sus propias unidades y sus conversiones';
 
   @override
