@@ -430,6 +430,8 @@ defined,public.invoice_issue_notices,invoice_id,public.invoices,id,invoice_issue
 defined,public.invoice_issue_notices,workspace_id,public.workspaces,id,invoice_issue_notices_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.invoice_line_tracks,invoice_id,public.invoices,id,invoice_line_tracks_invoice_id_fkey,NO ACTION,NO ACTION,true
 defined,public.invoice_line_tracks,workspace_id,public.workspaces,id,invoice_line_tracks_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.invoice_link_deliveries,invoice_id,public.invoices,id,invoice_link_deliveries_invoice_id_fkey,CASCADE,NO ACTION,true
+defined,public.invoice_link_deliveries,workspace_id,public.workspaces,id,invoice_link_deliveries_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.invoice_match_history,workspace_id,public.workspaces,id,invoice_match_history_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.invoice_match_payments,credit_ledger_id,public.ledger_entries,id,invoice_match_payments_credit_ledger_id_fkey,SET NULL,NO ACTION,true
 defined,public.invoice_match_payments,event_id,public.events,id,invoice_match_payments_event_id_fkey,SET NULL,NO ACTION,true
