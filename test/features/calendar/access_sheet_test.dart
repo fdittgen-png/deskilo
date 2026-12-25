@@ -8,12 +8,13 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
 import '../../helpers/screens/calendar_hub.dart';
+import '../../helpers/which_me.dart';
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
 void main() {
   testWidgets('it names who read my finances, and when', (tester) async {
-    final (:calendar, workspace: _) = await pumpHub(tester);
+    final (:calendar, workspace: _) = await pumpHub(tester, also: [newMe()]);
     calendar.log.add(
       DataAccessEntry(
         id: 'a1',
