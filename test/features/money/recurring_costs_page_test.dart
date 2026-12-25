@@ -9,6 +9,7 @@ library;
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/lease_commitment_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/navigation/list_detail_route.dart';
 import 'package:deskilo/features/money/domain/business_contract.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
@@ -290,6 +291,16 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('the help of the page and of its form opens the guide at the recurring costs', (tester) async {
+    await _open(tester, _Server([]), _phone);
+    // the sheet lies over the page: each step reads the symbols of what is on top
+    List<String?> anchors() => [for (final dot in tester.widgetList<HelpDot>(find.byType(HelpDot).hitTestable())) dot.anchor];
+    expect(anchors(), ['user.money.purchases.recurring']);
+    await _tap(tester, 'recurring-cost-first');
+    expect(anchors(), ['user.money.purchases.recurring']);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('a failed read is said and read again', (tester) async {
     final server = _Server([_contract('net', 'Internet')])..readFails = true;

@@ -2590,6 +2590,7 @@ Dans ce chapitre :
 - [Les alertes financières](#les-alertes-financières), [les rapports](#les-rapports--aperçu-rapide-téléchargement-partage) et [vos conditions négociées](#vos-conditions-négociées)
 - [Ouvrir un document](#ouvrir-un-document-de-la-bibliothèque) de la bibliothèque
 - [Soumettre une dépense](#soumettre-une-dépense) et [l'approuver ou la refuser](#approuver-ou-refuser-une-dépense)
+- [Coûts récurrents](#coûts-récurrents) : ce que l'entreprise paie régulièrement à ses fournisseurs
 - [Comment les montants sont affichés](#comment-les-montants-sont-affichés) et [vos finances dans tous vos espaces](#vos-finances-dans-tous-vos-espaces)
 - Pour les administrateurs facturation : [La facturation en un coup d'œil](#la-facturation-en-un-coup-dœil)
 
@@ -2864,7 +2865,7 @@ Vous avez payé quelque chose pour l'espace et vous voulez que l'espace vous rem
 - Vous voyez « Dépense soumise — en attente d'approbation ». La dépense ne compte qu'une fois confirmée.
 - Une fourniture confirmée est mise en rayon comme un service : les membres qui l'utilisent la paient.
 - Dans un espace assujetti à la TVA où **TVA déductible** est activée, choisissez la **TVA sur cette dépense** et la **Part déductible (%)** — 100 % sauf si une partie de la dépense est privée ou sert une activité exonérée. Une fois la dépense approuvée, sa TVA déductible est retranchée sur la déclaration de TVA du mois de l'approbation. Activez **Une immobilisation** pour un équipement que l'espace garde et amortit : sa TVA est déclarée sur sa propre ligne (ligne 19 de la CA3). Une dépense programmée pose la même question une fois, et chaque échéance la reprend.
-- Les coûts récurrents ont leur propre entrée, **Dépenses programmées**, à côté de ce bouton.
+- Ce que vous avancez régulièrement a sa propre entrée, **Dépenses programmées**, à côté de ce bouton. Ce que l'entreprise paie régulièrement à un fournisseur se saisit sous [Coûts récurrents](#coûts-récurrents).
 
 **Voir aussi:** [Approuver ou refuser une dépense](#approuver-ou-refuser-une-dépense)
 
@@ -2996,7 +2997,7 @@ Vous avez acheté quelque chose pour l'espace, ou un fournisseur a envoyé une f
 **Bon à savoir**
 
 - Sans le droit de saisir les factures fournisseur, la question est sautée et le formulaire de dépense s'ouvre.
-- Les autres boutons de la page ouvrent **Fournisseurs**, **Achats** (la liste des pièces d'achat), le bail, l'équipement et les salles louées, chacun quand l'espace s'en sert.
+- Les autres boutons de la page ouvrent **Fournisseurs**, **Achats** (la liste des pièces d'achat), les [coûts récurrents](#coûts-récurrents), le bail, l'équipement et les salles louées, chacun quand l'espace s'en sert.
 - **Achats** liste les factures fournisseur et les justificatifs que les membres ont payés pour l'espace, une pièce chacun. Les onglets sont **Documents** et **À payer**.
 
 **Voir aussi:** [Soumettre une dépense](#soumettre-une-dépense) · [Une facture fournisseur, de la saisie à l'approbation](#une-facture-fournisseur-de-la-saisie-à-lapprobation)
@@ -3092,6 +3093,8 @@ Vous avez le papier du fournisseur devant vous et vous voulez enregistrer ce qu'
 - **La commande.** Les montants partent de ce que la marchandise acceptée laisse à facturer, factures précédentes déduites ; tant que rien n'est accepté, du total de la commande. Corrigez-les d'après le papier. Les lignes que vous aviez saisies restent à côté de celles de la commande : supprimez ce qui serait compté deux fois. Sous **Comparaison avec la commande**, une ligne qui facture plus que l'accepté propose **Reprendre la quantité acceptée**.
 - **L'échéance** est calculée d'après la date de la facture et le délai de paiement du fournisseur, sinon le délai habituel de l'entreprise. Un jour que vous saisissez vous-même reste.
 - Une entreprise sans TVA ne voit ni taux, ni part, ni total de TVA.
+- **Les jours d'une facture.** Depuis un prélèvement, le formulaire dit quand la banque a payé, par exemple **Payée le 3 janvier 2027, par la banque**. Ce n'est pas encore la date de la facture : saisissez la **Date de la facture**, ou touchez **La facture porte la même date**. Sans sa date, la facture reste un brouillon ; en attendant, vous pouvez noter son arrivée sous **Reçue le**.
+- **Cela revient régulièrement** fait d'une facture un coût récurrent de son fournisseur : voir [Coûts récurrents](#coûts-récurrents).
 
 **Voir aussi:** [La catégorie d'une facture fournisseur](#la-catégorie-dune-facture-fournisseur) · [Catégories de dépenses](#catégories-de-dépenses) · [Enregistrer une livraison](#enregistrer-une-livraison)
 
@@ -3135,13 +3138,13 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 
 - **Des marchandises achetées et rapportées par vous-même** ne demandent pas de commande préalable : sous **Nouvelle commande**, choisissez le fournisseur, les articles et les quantités, puis touchez **Déjà là**. La commande est enregistrée et marquée comme envoyée, sans e-mail, et ce formulaire s’ouvre. Si vous le fermez, la commande attend sa livraison.
 - **Une commande que vous avez déjà passée**, par téléphone ou dans la boutique du fournisseur : terminez le formulaire par **Enregistrer et marquer comme envoyée**. La commande est enregistrée et marquée comme envoyée en une seule étape, sans e-mail, et sa page s’ouvre. Si le marquage échoue, le brouillon est conservé et la page dit pourquoi : touchez-y **Marquer comme envoyée**.
-- Une ligne d’une nouvelle commande commence avec l’unité, le prix et la TVA d’achat de l’article ; pour un fournisseur à l’étranger, vous choisissez la TVA. **Dernier prix payé** montre le prix de la dernière facture. Si vous changez le prix, **Retenir pour ce fournisseur** le garde pour la prochaine commande dès que celle-ci est envoyée.
+- Une ligne d’une nouvelle commande commence avec l’unité, le prix et la TVA d’achat de l’article ; pour un fournisseur à l’étranger, vous choisissez la TVA. **Dernier prix payé** montre le prix de la dernière facture. Si vous changez le prix, **Retenir pour ce fournisseur** le garde pour la prochaine commande dès que celle-ci est envoyée. Une entreprise non assujettie à la TVA ne se voit demander aucun taux : le prix d’une ligne est ce qu’elle paie, taxe comprise.
 - Est accepté ce qui est arrivé, moins ce qui est refusé. Les marchandises refusées n’entrent jamais en stock.
 - **Mettre les marchandises en stock** est activé quand l’entreprise tient en stock un article de la commande. Les marchandises vont à l’emplacement habituel de chaque article, au prix de la commande. Désactivez-le pour n’enregistrer que la livraison.
 - **Emplacement pour toute la livraison** envoie chaque ligne au même emplacement. Avec un seul emplacement, le champ n’apparaît pas.
 - Une commande dans une autre devise n’a pas de coût connu : saisissez le total dans votre devise, ou laissez-le.
 - Si la connexion se coupe pendant l’enregistrement, le formulaire dit que la livraison est peut-être enregistrée. Touchez **Vérifier** : la commande est relue.
-- La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.
+- La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA, ou taxe comprise si l’entreprise n’est pas assujettie à la TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.
 - Un brouillon n’a pas encore de numéro. Il indique le jour où il a été commencé, ses lignes et son total, pour distinguer deux brouillons.
 - Dès que des marchandises sont acceptées et qu’aucune facture ne nomme la commande, **Saisir la facture du fournisseur** ouvre la facture avec le fournisseur et la commande choisis.
 - Une facture enregistrée pour la commande figure sur sa page avec son numéro, son état et son montant, tout comme un avoir. Touchez-la pour l’ouvrir ; **Retour** ramène à la commande. Une facture retirée n’est pas nommée.
@@ -3220,6 +3223,75 @@ Vous voulez voir ce que l'espace doit encore, et enregistrer ce qui a été pay�
 - Enregistrer un paiement demande **Enregistrer les paiements aux membres** ; une compensation demande **Émettre les factures et rapprocher les paiements**.
 
 **Voir aussi:** [La page Trésorerie](#la-page-trésorerie)
+
+<!-- anchor: user.money.purchases.recurring -->
+### Coûts récurrents
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+L'entreprise paie régulièrement un fournisseur, pour l'internet ou une assurance, et vous voulez voir ce qui est attendu à chaque fois.
+
+**Étapes**
+
+1. Ouvrez [Achats](https://fdittgen-png.github.io/deskilo/#/money/purchases) et touchez [Coûts récurrents](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs). La liste montre chaque contrat en cours avec son fournisseur, son prix et la prochaine date attendue. **Terminés** montre ceux qui sont finis.
+2. Touchez **Nouveau coût récurrent**. Aucune facture n'est nécessaire.
+3. Choisissez le **Fournisseur**, dites de quoi il s'agit, puis saisissez le **Montant** et le jour du premier paiement.
+4. Réglez la fréquence sous **Tous les**. Sous **Fin**, dites quand cela s'arrête : **Quand vous y mettez fin**, **Après un nombre de fois** ou **À une date**.
+5. Touchez **Programmer**.
+
+**Bon à savoir**
+
+- **Depuis l'endroit où vous êtes.** **Cela revient régulièrement** ouvre le même formulaire avec ce qui y est connu : sur la page d'un fournisseur, dans une facture fournisseur et sur une sortie d'argent de la banque. Une facture approuvée qu'un prélèvement a payée propose **Cela revient chaque mois**.
+- **Un premier jour dans le passé.** Le formulaire dit combien d'échéances passées seront attendues une fois enregistré. Vous rapprochez leurs factures ensuite.
+- **Un fournisseur avec un contrat en cours.** Depuis une facture, un prélèvement ou le fournisseur, DesKilo demande d'abord s'il s'agit de l'une de ses factures. Touchez le contrat pour la rapprocher, par exemple **Rapprocher de Internet, 24,99 €**, ou **Un autre** pour saisir un second contrat.
+- Les loyers ne figurent pas ici : voir [Le bail des locaux](#le-bail-des-locaux) et [Salles louées](#salles-louées). Ce que vous avancez vous-même et qui vous est remboursé est autre chose : voir [Dépenses programmées](#dépenses-programmées).
+- Il faut **Saisir les factures fournisseur**, et **Dépenses programmées** activé dans [Fonctionnalités](#un-interrupteur-de-fonctionnalité).
+
+**Voir aussi:** [Rapprocher les factures d'un coût récurrent](#rapprocher-les-factures-dun-coût-récurrent) · [Changer le prix d'un coût récurrent, ou y mettre fin](#changer-le-prix-dun-coût-récurrent-ou-y-mettre-fin)
+
+<!-- anchor: user.money.purchases.recurring-bills -->
+### Rapprocher les factures d'un coût récurrent
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Une facture ou un prélèvement est arrivé, et vous voulez qu'il prenne la place de ce que le contrat attendait.
+
+**Étapes**
+
+1. Ouvrez [Coûts récurrents](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs) et touchez le contrat. Sous **Échéances**, chaque échéance est **Attendu**, **En partie rapproché** ou **Rapproché**.
+2. Touchez **Rapprocher une facture** sur une échéance. Choisissez la **Facture** et la **Ligne de la facture**, puis saisissez le **Montant couvert**.
+3. Si seul le prélèvement est là, ouvrez son mouvement dans [Relevés bancaires](https://fdittgen-png.github.io/deskilo/#/money/bank). Sous **Attendu par un contrat**, choisissez l'échéance qu'il paie, puis touchez **Saisir la facture du fournisseur**.
+4. Le formulaire nomme l'échéance. Une fois enregistrée, la facture part en approbation et est rapprochée de cette échéance.
+
+**Bon à savoir**
+
+- Une facture rapprochée remplace ce qui était attendu ; elle n'ajoute jamais un second coût.
+- **Ne pas rapprocher de cette échéance** dans le formulaire en fait une facture comme les autres.
+- Si la facture a été enregistrée sans être rapprochée, DesKilo le dit. Rapprochez-la sur la page du contrat.
+- Une facture qui diffère du prix et un rapprochement erroné se traitent comme pour un loyer : voir [Les échéances de loyer et les factures qui les règlent](#les-échéances-de-loyer-et-les-factures-qui-les-règlent).
+
+**Voir aussi:** [Remplir une facture fournisseur](#remplir-une-facture-fournisseur) · [Affecter les mouvements bancaires](#affecter-les-mouvements-bancaires)
+
+<!-- anchor: user.money.purchases.recurring-change -->
+### Changer le prix d'un coût récurrent, ou y mettre fin
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Le fournisseur facture un nouveau prix, ou le contrat est terminé.
+
+**Étapes**
+
+1. Ouvrez [Coûts récurrents](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs) et touchez le contrat.
+2. Pour un autre prix, touchez **Nouveau prix**. Saisissez le **Montant** et, sous **Valable à partir du**, le premier jour. Le formulaire dit à partir de quelle échéance le prix compte. Touchez **Enregistrer le nouveau prix**.
+3. Pour arrêter le contrat, touchez **Terminer**, choisissez le **Dernier jour** et, si vous le souhaitez, un motif. Touchez de nouveau **Terminer**.
+
+**Bon à savoir**
+
+- Les échéances précédentes gardent leur prix. La page du contrat liste tous les prix sous **Prix**.
+- Une échéance déjà rapprochée d'une facture, ou qui a son propre prix, le garde : choisissez un jour plus tardif pour le nouveau prix.
+- Ce qui est attendu après le dernier jour disparaît. Les échéances rapprochées d'une facture restent.
+
+**Voir aussi:** [Coûts récurrents](#coûts-récurrents)
 
 <!-- anchor: user.money.purchases.lease -->
 ### Le bail des locaux
@@ -7415,7 +7487,7 @@ Vous payez quelque chose qui revient, comme internet ou l'électricité. Vous la
 - Une nouvelle programmation est **En attente de validation** jusqu'à ce que les validateurs la confirment, puis **Active**. Elle peut aussi finir **Rejetée** ou **Terminée**.
 - Chaque échéance vous est ensuite présentée avant de compter : confirmez-la au montant validé, ou à un autre montant avec une explication, qui est validé à nouveau.
 - Touchez **Terminer cette programmation** pour en arrêter une. Les programmations terminées sont listées sous **Terminées et refusées**.
-- Une facture que l'entreprise a payée par un prélèvement bancaire, une fois approuvée, propose **Cela revient chaque mois** dans son détail : ce formulaire s'ouvre avec **L'entreprise paie le fournisseur** choisi, et le fournisseur, le montant et le jour proposés, chaque mois à partir d'un mois après le prélèvement. L'offre n'est plus montrée dès que ce fournisseur a un contrat de ce montant.
+- Si vous pouvez saisir les factures fournisseur, le formulaire demande **Qui paie**. **Je l'avance et suis remboursé** est la programmation décrite ici. **L'entreprise paie le fournisseur** crée à la place un contrat de l'entreprise, que personne ne valide et dont les factures sont approuvées : voir [Coûts récurrents](#coûts-récurrents).
 - La fonctionnalité doit être activée dans [Fonctionnalités](#un-interrupteur-de-fonctionnalité).
 
 **Voir aussi:** [Règles de validation](#règles-de-validation-domaine-par-domaine)

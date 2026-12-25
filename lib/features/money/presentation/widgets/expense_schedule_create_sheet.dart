@@ -20,6 +20,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/schedule_expense.dart';
 import '../../domain/business_contract.dart';
 import '../../domain/expense_schedule.dart';
@@ -58,6 +59,11 @@ class _ScheduleDraft {
 
   /// Whether the payer was decided where the form was opened: the choice is then not shown.
   bool payerDecided = false;
+
+  /// The help of the form: the business's recurring costs where the payer was decided, else a person's own schedule.
+  HelpDot help(AppLocalizations l10n) => payerDecided
+      ? HelpDot(l10n.recurringCostsTitle, anchor: MoneyHelpAnchor.moneyPurchasesRecurring)
+      : HelpDot(l10n.helpTopicScheduledExpenses, anchor: HelpAnchor.expenseSchedule);
 
   /// How a contract of the business ends. A person's own expense is asked for a count and a last day side by side.
   ScheduleEnding ending = ScheduleEnding.never;
@@ -253,10 +259,7 @@ Future<bool> showCreateExpenseScheduleSheet(
         children: [
           Align(
             alignment: Alignment.centerRight,
-            child: HelpDot(
-              l10n.helpTopicScheduledExpenses,
-              anchor: HelpAnchor.expenseSchedule,
-            ),
+            child: draft.help(l10n),
           ),
           AppTextField(
             key: const ValueKey('schedule-title'),

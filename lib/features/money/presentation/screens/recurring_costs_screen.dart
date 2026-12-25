@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors_money.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -51,6 +53,7 @@ class RecurringCostsScreen extends ConsumerWidget {
                 label: context.l10n.recurringCostNew,
                 onPressed: () => _add(context, ref),
               ),
+            HelpDot(context.l10n.recurringCostsTitle, anchor: MoneyHelpAnchor.moneyPurchasesRecurring),
           ],
         ),
         body: workspaceId == null
