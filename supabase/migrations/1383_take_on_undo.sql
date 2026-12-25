@@ -567,7 +567,7 @@ begin
     $o$'to_write', c.unwritten)$o$,
     $n$'to_write', c.unwritten, 'written', c.written)$n$);
   if v_def is null then
-    raise exception '1381: an anchor of take_on_answer is not found exactly once' using errcode = 'P0001';
+    raise exception '1383: an anchor of take_on_answer is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -589,7 +589,7 @@ begin
   end if;
   if not exists$n$);
   if v_def is null then
-    raise exception '1381: an anchor of take_on_rows_refill is not found exactly once' using errcode = 'P0001';
+    raise exception '1383: an anchor of take_on_rows_refill is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -613,7 +613,7 @@ begin
     $n$  if v_found ->> 'matched_by' in ('own_code', 'gtin', 'unit_code')
      and not exists (select public.take_on_withdrawn(p_workspace, 'items', array[(v_found #>> '{item,id}')::uuid])) then$n$);
   if v_def is null then
-    raise exception '1381: an anchor of take_on_item is not found exactly once' using errcode = 'P0001';
+    raise exception '1383: an anchor of take_on_item is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -628,7 +628,7 @@ begin
     $o$create_stock_item_v1(p_row.workspace_id, p_row.id,$o$,
     $n$create_stock_item_v1(p_row.workspace_id, public.take_on_request(p_row),$n$);
   if v_def is null then
-    raise exception '1381: an anchor of take_on_write_item is not found exactly once' using errcode = 'P0001';
+    raise exception '1383: an anchor of take_on_write_item is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -643,7 +643,7 @@ begin
     $o$stock_move_v1(w, p_row.id,$o$,
     $n$stock_move_v1(w, public.take_on_request(p_row),$n$);
   if v_def is null then
-    raise exception '1381: an anchor of take_on_write_stock is not found exactly once' using errcode = 'P0001';
+    raise exception '1383: an anchor of take_on_write_stock is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -663,7 +663,7 @@ begin
     $n$     where p_kind = 'suppliers' and s.workspace_id = p_workspace
        and s.id not in (select public.take_on_withdrawn(p_workspace, 'suppliers'))$n$);
   if v_def is null then
-    raise exception '1381: an anchor of take_on_remark is not found exactly once' using errcode = 'P0001';
+    raise exception '1383: an anchor of take_on_remark is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -687,7 +687,7 @@ begin
   end if;
   perform public.take_on_values_guard(b.id);$n$);
   if v_def is null then
-    raise exception '1381: an anchor of take_on_check_v1 is not found exactly once' using errcode = 'P0001';
+    raise exception '1383: an anchor of take_on_check_v1 is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -702,7 +702,7 @@ begin
     $o$  if b.state = 'undone' then$o$,
     $n$  if b.state in ('undoing', 'undone') then$n$);
   if v_def is null then
-    raise exception '1381: an anchor of take_on_apply_v1 is not found exactly once' using errcode = 'P0001';
+    raise exception '1383: an anchor of take_on_apply_v1 is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -710,4 +710,4 @@ $patch$;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1381);
+select public.set_deskilo_schema_version(1383);

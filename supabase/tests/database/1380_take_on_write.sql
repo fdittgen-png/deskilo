@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- What was checked is written (1380): items and opening stock through their writers, with places by code or path, rates
+-- What was checked is written (1382): items and opening stock through their writers, with places by code or path, rates
 -- by percentage and costs before VAT; a file is applied once, 200 lines a call, whoever sends it and however often; what
 -- changed since the check is refused or known; the values go after the days the business set, or with the customer, and
 -- the file brought again gets them back for the lines that were never written. Rolled back.
@@ -7,7 +7,7 @@ begin;
 select plan(75);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
-  select format('00000000-0000-4000-8000-1380%s', lpad(n::text, 8, '0'))::uuid $f$;
+  select format('00000000-0000-4000-8000-1382%s', lpad(n::text, 8, '0'))::uuid $f$;
 -- What a person gets for a statement: its answer, or the refusal as "ERR code field/reason".
 create function pg_temp.run_as(p_user int, p_sql text, p_delegated boolean default false) returns text language plpgsql as $f$
 declare v text; d text; j jsonb;
