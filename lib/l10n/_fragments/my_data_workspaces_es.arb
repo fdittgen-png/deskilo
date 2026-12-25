@@ -1,7 +1,7 @@
 {
   "@@locale": "es",
   "meDataWorkspacesTitle": "Sus datos en cada negocio",
-  "meDataWorkspacesScope": "Cada negocio exporta lo que conserva sobre usted — afiliación, reservas, cuenta y facturas — desde su propio servidor, un archivo por negocio. La parte de su cuenta personal es la tarjeta de arriba.",
+  "meDataWorkspacesScope": "Cada negocio exporta lo que conserva sobre usted — afiliación, reservas, cuenta y facturas — desde su propio servidor, un archivo por negocio. La parte de su cuenta personal está arriba.",
   "meDataWorkspacesEmpty": "Su cuenta aún no nombra ningún negocio.",
   "meDataWorkspaceUnnamed": "Negocio {id}",
   "meDataWorkspaceExport": "Exportar",

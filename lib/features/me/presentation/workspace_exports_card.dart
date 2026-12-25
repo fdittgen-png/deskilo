@@ -14,13 +14,19 @@ import '../../../core/files/file_delivery.dart';
 import '../../../core/files/file_delivery_notice.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/session/session_source.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_typography.dart';
+import '../../../core/text/collation.dart';
+import '../../../core/theme/status_colors.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../workspace/providers/workspace_directory_providers.dart';
 import '../application/workspace_exports.dart';
 import '../domain/workspace_export.dart';
 import '../providers/me_providers.dart';
+import 'personal_data_card.dart';
 
 /// The words for a workspace export that did not come.
 String _workspaceExportProblem(
@@ -41,13 +47,12 @@ class WorkspaceExportsCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final answer = ref.watch(myWorkspaceExportSourcesProvider);
     final sources = answer.value;
     final Widget body;
     if (answer.isLoading && !answer.hasValue) {
       body = const Padding(
-        padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+        padding: EdgeInsets.all(MeSpace.s4),
         child: LinearProgressIndicator(
           key: ValueKey('me-data-workspaces-loading'),
         ),
@@ -60,15 +65,20 @@ class WorkspaceExportsCard extends ConsumerWidget {
         onRetry: () => ref.invalidate(personalWorkspaceRefsProvider),
       );
     } else if (sources == null || sources.isEmpty) {
-      body = Text(
-        l10n.meDataWorkspacesEmpty,
-        key: const ValueKey('me-data-workspaces-empty'),
+      body = Padding(
+        padding: const EdgeInsets.all(MeSpace.s4),
+        child: Text(
+          l10n.meDataWorkspacesEmpty,
+          key: const ValueKey('me-data-workspaces-empty'),
+        ),
       );
     } else {
       body = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final source in sources)
+          const SizedBox(height: MeSpace.s1),
+          // in the order the businesses have on every page of Me
+          for (final source in [...sources]..sort((a, b) => compareNames(a.label ?? '', b.label ?? '')))
             _WorkspaceExportRow(
               key: ValueKey(
                 'me-data-workspace-${source.installationId}:${source.workspaceId}',
@@ -78,33 +88,14 @@ class WorkspaceExportsCard extends ConsumerWidget {
         ],
       );
     }
-    return Card(
+    return Column(
       key: const ValueKey('me-data-workspaces'),
-      margin: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.sm,
-      ),
-      child: Padding(
-        padding: AppSpacing.lgAll,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.meDataWorkspacesTitle,
-              style: theme.textTheme.titleMedium?.strong,
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              l10n.meDataWorkspacesScope,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            body,
-          ],
-        ),
-      ),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        MeHeading(l10n.meDataWorkspacesTitle),
+        FileScope(l10n.meDataWorkspacesScope),
+        body,
+      ],
     );
   }
 }
@@ -169,9 +160,8 @@ class _WorkspaceExportRowState extends ConsumerState<_WorkspaceExportRow> {
     ref
       ..watch(workspaceExportCommandProvider)
       ..watch(sessionStateProvider);
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final label = widget.source.label;
+    final l10n = context.l10n, t = MeTokens.of(context);
+    final label = widget.source.label, id = widget.source.workspaceId;
     final last = _last;
     final String? problem = switch (last) {
       WorkspaceExportNotDone(:final failure) => _workspaceExportProblem(
@@ -182,53 +172,34 @@ class _WorkspaceExportRowState extends ConsumerState<_WorkspaceExportRow> {
       _ => null,
     };
     final retry = last is WorkspaceExportNotDone && last.failure.retryable;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  label == null || label.isEmpty
-                      ? l10n.meDataWorkspaceUnnamed(
-                          widget.source.workspaceId.substring(
-                            0,
-                            widget.source.workspaceId.length.clamp(0, 8),
-                          ),
-                        )
-                      : label,
-                  style: theme.textTheme.bodyLarge,
-                ),
-              ),
-              OutlinedButton.icon(
-                key: ValueKey('me-data-workspace-export-$_id'),
-                onPressed: _busy || retry ? null : _export,
-                icon: const Icon(Icons.download_outlined),
-                label: Text(l10n.meDataWorkspaceExport),
-              ),
-            ],
-          ),
-          if (_busy)
-            LinearProgressIndicator(
+    final name = label == null || label.isEmpty
+        ? l10n.meDataWorkspaceUnnamed(id.substring(0, id.length.clamp(0, 8)))
+        : label;
+    final test = widget.source.hostedHere && ref.watch(myDevelopmentWorkspaceIdsProvider).contains(id);
+    final hue = test ? AppEnvironmentColors.developmentOf(Theme.of(context).brightness) : t.sourceHueOf(id);
+    return MeEntry(
+      title: test ? '$name · ${l10n.profilesPairDev}' : name,
+      hue: hue,
+      face: test ? MeFace.sign(Icons.science_outlined, hue: hue) : MeFace.business(name, hue: hue),
+      lines: [
+        if (_busy)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: MeSpace.s1),
+            child: LinearProgressIndicator(
               key: ValueKey('me-data-workspace-busy-$_id'),
             ),
-          if (problem != null)
-            Text(
-              problem,
-              key: ValueKey('me-data-workspace-problem-$_id'),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.error,
-              ),
-            ),
-          if (retry)
-            TextButton(
-              key: ValueKey('me-data-workspace-retry-$_id'),
-              onPressed: _busy ? null : _export,
-              child: Text(l10n.commonRetry),
-            ),
-        ],
+          ),
+        if (problem != null)
+          MeLineProblem(
+            problem,
+            key: ValueKey('me-data-workspace-problem-$_id'),
+          ),
+      ],
+      // the one button there is asks for the file, and asks again where that can help
+      button: OutlinedButton(
+        key: ValueKey('me-data-workspace-${retry ? 'retry' : 'export'}-$_id'),
+        onPressed: _busy ? null : _export,
+        child: Text(retry ? l10n.commonRetry : l10n.meDataWorkspaceExport),
       ),
     );
   }

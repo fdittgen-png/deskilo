@@ -22779,7 +22779,7 @@
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
   },
-  "erasureStoreAnswers": "Your answers to the space's questions",
+  "erasureStoreAnswers": "Your answers to the business's questions",
   "@erasureStoreAnswers": {
     "description": "#1915 rights requests: erasureStoreAnswers"
   },
@@ -22803,7 +22803,7 @@
   "@erasureStoreEmploymentTerms": {
     "description": "the erasure preview: kept by the business"
   },
-  "erasureStoreHeldAnswers": "Answers under a retention hold the space documented",
+  "erasureStoreHeldAnswers": "Answers under a retention hold the business documented",
   "@erasureStoreHeldAnswers": {
     "description": "#1915 rights requests: erasureStoreHeldAnswers"
   },
@@ -22823,11 +22823,11 @@
   "@erasureStoreOtherInstallations": {
     "description": "#1915 rights requests: erasureStoreOtherInstallations"
   },
-  "erasureStorePastBookings": "Past bookings — the space's occupancy record",
+  "erasureStorePastBookings": "Past bookings — the business's occupancy record",
   "@erasureStorePastBookings": {
     "description": "#1915 rights requests: erasureStorePastBookings"
   },
-  "erasureStoreProfile": "Your profile (when this is your last space)",
+  "erasureStoreProfile": "Your profile (when this is your last business)",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -28534,6 +28534,10 @@
   "financesSelectionClear": "Clear the selection",
   "@financesSelectionClear": {
     "description": "#3556 Selection bar: clears the selection (tooltip)"
+  },
+  "financesSelectionHint": "Tick invoices of one business to pay them together.",
+  "@financesSelectionHint": {
+    "description": "Beside my open invoices, while none is selected: what the boxes before them are for."
   },
   "financesSelectionInvoiceAmount": "{number} · {amount}",
   "@financesSelectionInvoiceAmount": {
@@ -42356,7 +42360,7 @@
   "@meDataWorkspacesEmpty": {
     "description": "#2557 C3 no workspace to export from."
   },
-  "meDataWorkspacesScope": "Each business exports what it holds about you — membership, reservations, ledger and invoices — from its own server, one file per business. Your personal account's part is the card above.",
+  "meDataWorkspacesScope": "Each business exports what it holds about you — membership, reservations, ledger and invoices — from its own server, one file per business. Your personal account's part is above.",
   "@meDataWorkspacesScope": {
     "description": "#2557 C3 what each workspace's export covers."
   },
@@ -45609,7 +45613,7 @@
   "@myReservationsCancel": {
     "description": "#2553 C3 My reservations: cancels the booking on its own server."
   },
-  "myReservationsCancelBody": "The business's server cancels it. The place is free again for others.",
+  "myReservationsCancelBody": "The place becomes free for others again.",
   "@myReservationsCancelBody": {
     "description": "#2553 C3 My reservations: what cancelling does: the server of the booking's own space is asked."
   },
@@ -52616,7 +52620,7 @@
       }
     }
   },
-  "privacyNoticeEssential": "Needed to run the account and the space",
+  "privacyNoticeEssential": "Needed to run the account and the business",
   "@privacyNoticeEssential": {
     "description": "#1914 privacy notice: privacyNoticeEssential"
   },
@@ -52803,7 +52807,7 @@
   "@privacySelfServiceOff": {
     "description": "Shown as the text in refusal text (core), and 3 other places."
   },
-  "privacySpaceNotice": "This space's privacy notice",
+  "privacySpaceNotice": "This business's privacy notice",
   "@privacySpaceNotice": {
     "description": "#1914 privacy notice: privacySpaceNotice"
   },
@@ -62111,7 +62115,7 @@
       }
     }
   },
-  "rightsRequestTargetUnknown": "To a space no longer in your list",
+  "rightsRequestTargetUnknown": "To a business no longer in your list",
   "@rightsRequestTargetUnknown": {
     "description": "#2558 account rights: exact target and retention honesty"
   },
@@ -62119,7 +62123,7 @@
   "@rightsRequestsEmpty": {
     "description": "#1915 rights requests: rightsRequestsEmpty"
   },
-  "rightsRequestsHint": "Ask the space for a copy, a correction, a restriction or erasure — answered within one calendar month.",
+  "rightsRequestsHint": "Ask the business for a copy, a correction, a restriction or erasure — answered within one calendar month.",
   "@rightsRequestsHint": {
     "description": "#1915 rights requests: rightsRequestsHint"
   },
@@ -62127,7 +62131,7 @@
   "@rightsRequestsTitle": {
     "description": "#1915 rights requests: rightsRequestsTitle"
   },
-  "rightsStatusCompleted": "Answered — the space recorded what it did",
+  "rightsStatusCompleted": "Answered — the business recorded what it did",
   "@rightsStatusCompleted": {
     "description": "#1915 rights requests: rightsStatusCompleted"
   },

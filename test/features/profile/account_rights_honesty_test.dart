@@ -116,7 +116,7 @@ void main() {
       expect(
         find.descendant(
           of: gone,
-          matching: find.textContaining('To a space no longer in your list'),
+          matching: find.textContaining('To a business no longer in your list'),
         ),
         findsOneWidget,
       );

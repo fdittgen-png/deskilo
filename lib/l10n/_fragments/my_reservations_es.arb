@@ -50,7 +50,7 @@
   "myReservationsCancel": "Cancelar la reserva",
   "myReservationsKeep": "Conservarla",
   "myReservationsCancelTitle": "¿Desea cancelar esta reserva?",
-  "myReservationsCancelBody": "El servidor del negocio la cancela. El puesto vuelve a quedar libre para los demás.",
+  "myReservationsCancelBody": "El puesto vuelve a quedar libre para los demás.",
   "myReservationsCancelDone": "Reserva cancelada.",
   "myReservationsCheckInDone": "Llegada registrada.",
   "myReservationsActionFailed": "No se ha podido hacer. Vuelva a intentarlo en un momento.",

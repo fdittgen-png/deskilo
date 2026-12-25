@@ -38,6 +38,21 @@ typedef MyReservationEntry = HostEntry<MyReservationItem>;
 /// Every host's slot of My reservations, in the order the sources were named.
 typedef MyReservationsComposition = HostComposition<MyReservationsSource, MyReservationItem, MyReservationsCursor>;
 
+/// One business of mine: the installation that holds its bookings, and its id there.
+typedef MyReservationsBusiness = ({String source, String id});
+
+/// The names of the businesses there is something of mine from in [read]: those its rows name themselves and, where a host
+/// has more rows than were read, every one that host was named for.
+Map<MyReservationsBusiness, String> myReservationsBusinesses<R extends HostRow, C>(
+  HostComposition<MyReservationsSource, R, C> read, {
+  required String Function(R row) nameOf,
+}) => {
+  for (final HostSlot(:source, :hasMore) in read.slots)
+    if (hasMore && source.labels.length == source.workspaceIds.length)
+      for (final (i, id) in source.workspaceIds.indexed) (source: source.installationId, id: id): source.labels[i],
+  for (final row in read.visible) (source: row.source, id: row.item.workspaceId): nameOf(row.item),
+};
+
 /// #2553 C3 -- the three views of a person's bookings, by their actual
 /// status and end.
 enum MyReservationsTab {
@@ -64,30 +79,30 @@ enum MyReservationsTab {
       : MyReservationsDirection.ascending;
 }
 
-/// #2553 C3 -- what one tab shows of a composition, for every source or
-/// the one [MyReservationsSelection.source] names.
+/// #2553 C3 -- what one tab shows of a composition, for every business or
+/// the one [MyReservationsSelection.business] names.
 @immutable
 class MyReservationsSelection {
   MyReservationsSelection(
     MyReservationsComposition composition, {
     required this.tab,
     required DateTime now,
-    this.source,
+    this.business,
   })  : slots = List.unmodifiable([
           for (final s in composition.slots)
-            if (source == null || s.installationId == source) s,
+            if (business == null || s.installationId == business.source) s,
         ]),
         entries = List.unmodifiable([
           for (final e in composition.visible)
-            if ((source == null || e.source == source) &&
+            if ((business == null || e.source == business.source && e.item.workspaceId == business.id) &&
                 MyReservationsTab.of(e.item, now) == tab)
               e,
         ]);
 
   final MyReservationsTab tab;
 
-  /// The installation shown alone; null for every source.
-  final String? source;
+  /// The business shown alone; null for all of them.
+  final MyReservationsBusiness? business;
 
   /// The slots the selection reads from.
   final List<MyReservationsSlot> slots;

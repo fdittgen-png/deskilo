@@ -180,6 +180,14 @@ class PersonalSource implements HostSource {
   /// The names of its workspaces I may read; empty when none is known.
   final List<String> labels;
 
+  /// What a person calls this host: their businesses on it, each name once, or the one [workspaceId] where only that is
+  /// looked at. Null when no name is known.
+  String? named([String? workspaceId]) {
+    final at = workspaceId == null ? -1 : workspaceIds.indexOf(workspaceId);
+    if (at >= 0 && labels.length == workspaceIds.length) return labels[at];
+    return labels.isEmpty ? null : labels.toSet().join(', ');
+  }
+
   @override
   bool operator ==(Object other) =>
       other is PersonalSource &&

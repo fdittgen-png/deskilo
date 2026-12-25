@@ -10,6 +10,7 @@
 import 'dart:async';
 
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/ui/me_kit/me_entry.dart';
 import 'package:deskilo/features/reservations/domain/my_reservations.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/my_reservations_body.dart';
@@ -125,12 +126,13 @@ void main() {
     expect(asked.from, DateTime(kTestNow.year, kTestNow.month, kTestNow.day));
     expect(asked.to.difference(asked.from), const Duration(days: 7),
         reason: 'the default span is the personal home\'s setting');
-    expect(find.text(_l10n.myReservationsPeriodLimit(60)), findsOneWidget);
-    for (final id in ['r-1', 'r-2', 'r-3']) {
-      expect(find.byKey(ValueKey('my-reservation-$id')), findsOneWidget);
+    for (final (id, business) in [('r-1', 'One'), ('r-2', 'Two'), ('r-3', 'One')]) {
+      expect(
+        find.descendant(of: find.byKey(ValueKey('my-reservation-$id')), matching: find.textContaining(business)),
+        findsOneWidget,
+        reason: 'each booking names its business',
+      );
     }
-    expect(find.textContaining('One'), findsNWidgets(2));
-    expect(find.textContaining('Two'), findsOneWidget);
     expect(find.byKey(const ValueKey('my-reservations-load-more')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('my-reservations-load-more')));
@@ -199,7 +201,7 @@ void main() {
     expect(repository.asked, isEmpty, reason: 'no window, no read');
   });
 
-  testWidgets('one column at 360 px: three bookings, nothing overflows', (tester) async {
+  testWidgets('at 360 px: three bookings under one another, nothing overflows', (tester) async {
     final repository = _FakeRepository(
       first: _pageOf([
         _item('r-1', day1),
@@ -211,13 +213,13 @@ void main() {
         overrides: _overrides(repository), size: const Size(360, 1400));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    final cards = find.byType(Card);
-    expect(cards, findsNWidgets(3));
-    final lefts = {for (final e in cards.evaluate()) tester.getTopLeft(find.byWidget(e.widget)).dx};
-    expect(lefts, hasLength(1), reason: 'one column: every card starts at the same x');
+    final rows = find.byType(MeEntry);
+    expect(rows, findsNWidgets(3));
+    final lefts = {for (final e in rows.evaluate()) tester.getTopLeft(find.byWidget(e.widget)).dx};
+    expect(lefts, hasLength(1), reason: 'every row starts at the same x');
   });
 
-  testWidgets('the period picker opens from its button, and a chosen period is cut to the ceiling',
+  testWidgets('the period picker opens from its button and says the longest period; a chosen one is cut to it',
       (tester) async {
     final repository = _FakeRepository(first: _pageOf(const []));
     await pumpApp(tester, const Scaffold(body: MyReservationsBody()), overrides: _overrides(repository));
@@ -226,6 +228,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('my-reservations-window')));
     await tester.pumpAndSettle();
     expect(find.byType(DateRangePickerDialog), findsOneWidget);
+    expect(find.text(_l10n.myReservationsPeriodLimit(60)), findsOneWidget);
     await tester.tap(find.byIcon(Icons.close));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));

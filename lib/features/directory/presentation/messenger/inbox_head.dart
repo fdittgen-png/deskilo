@@ -42,6 +42,7 @@ class InboxNarrowingLine extends StatelessWidget {
     required this.by,
     required this.unread,
     required this.businesses,
+    required this.tests,
     required this.people,
     required this.onView,
     required this.onPlace,
@@ -52,6 +53,9 @@ class InboxNarrowingLine extends StatelessWidget {
 
   /// The names of the businesses the conversations take place in, by their ids.
   final Map<String, String> businesses;
+
+  /// Which of them hold test data.
+  final Set<String> tests;
 
   /// Whether some take place between people.
   final bool people;
@@ -81,6 +85,7 @@ class InboxNarrowingLine extends StatelessWidget {
           : MeBusinessLine(
               keys: 'unified-inbox-place',
               businesses: businesses,
+              tests: tests,
               chosen: by.place,
               onChosen: onPlace,
               more: [

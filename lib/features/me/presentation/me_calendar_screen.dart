@@ -25,6 +25,7 @@ import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
+import '../../workspace/providers/workspace_directory_providers.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_feed.dart';
 import '../domain/me_functions.dart';
@@ -152,6 +153,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
         onNew: meetings ? _newMeeting : null,
         filters: MeCalendarFilters(
           businesses: _businesses,
+          tests: ref.watch(myDevelopmentWorkspaceIdsProvider),
           offered: MeCalendarFilter.offered(known ?? const [], _kinds),
           business: _business,
           kinds: _kinds,

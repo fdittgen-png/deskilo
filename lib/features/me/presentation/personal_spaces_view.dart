@@ -149,7 +149,7 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
           unawaited(context.push(Routes.installationDiagnostics));
         }),
         tool('my-spaces-national-channels', Icons.verified_outlined, l10n.nationalChannelsTitle, () {
-          openFeatureSheet(context, ref, FeatureSheet.nationalChannels);
+          unawaited(openFeatureSheet(context, ref, FeatureSheet.nationalChannels));
         }),
       ],
     ];

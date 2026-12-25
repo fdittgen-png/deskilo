@@ -12,11 +12,15 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/shortcuts/app_shortcuts.dart';
 import '../../../core/shortcuts/shortcut_scope.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/me_meeting_commands.dart';
@@ -32,25 +36,40 @@ Future<void> showMeMeetingSheet(BuildContext context, String id) => showAppSheet
   builder: (_) => _MeMeetingSheet(id: id),
 );
 
+const _sign = Icons.groups_outlined;
+const _close = ValueKey('me-meeting-close');
+
 class _MeMeetingSheet extends ConsumerWidget {
   const _MeMeetingSheet({required this.id});
 
   final String id;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => AsyncReadBody<MeMeeting>(
-    value: ref.watch(meMeetingProvider(id)),
-    onRetry: () => ref.invalidate(meMeetingProvider(id)),
-    // a meeting no longer there for the person (called off and declined, a block): said so, not as a failure
-    refusal: (error) => error is MeMeetingGone ? context.l10n.meMeetingGone : null,
-    data: (m) => _MeetingBody(meeting: m),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final read = ref.watch(meMeetingProvider(id)), known = read.hasError ? null : read.value;
+    if (known != null) return _MeetingBody(meeting: known, reading: read.isLoading);
+    return MeSheet(
+      title: context.l10n.meCalendarKindMeeting,
+      face: const MeFace.sign(_sign),
+      closeKey: _close,
+      child: AsyncReadBody<MeMeeting>(
+        value: read,
+        onRetry: () => ref.invalidate(meMeetingProvider(id)),
+        // a meeting no longer there for the person (called off and declined, a block): said so, not as a failure
+        refusal: (error) => error is MeMeetingGone ? context.l10n.meMeetingGone : null,
+        data: (_) => const SizedBox.shrink(),
+      ),
+    );
+  }
 }
 
 class _MeetingBody extends ConsumerWidget {
-  const _MeetingBody({required this.meeting});
+  const _MeetingBody({required this.meeting, required this.reading});
 
   final MeMeeting meeting;
+
+  /// Whether it is read again after an act.
+  final bool reading;
 
   /// Runs [action]; the meeting and the calendar are read again. Whether it was done.
   Future<bool> _do(BuildContext context, WidgetRef ref, String trace, Future<void> Function(MeMeetingCommands) action) async {
@@ -72,56 +91,59 @@ class _MeetingBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = personalFormatOf(context);
-    final m = meeting;
-    final text = Theme.of(context).textTheme;
-    final list = ListView(
+    final day = format.date(m.startsAt), last = format.date(m.endsAt);
+    final sheet = MeSheet(
       key: const ValueKey('me-meeting'),
-      shrinkWrap: true,
-      padding: AppSpacing.mdAll,
-      children: [
-        Text(m.title, style: text.titleLarge),
-        if (m.cancelled)
-          Text(l10n.meMeetingCancelled, key: const ValueKey('me-meeting-cancelled'),
-              style: TextStyle(color: Theme.of(context).colorScheme.error)),
-        ListTile(
-          leading: const Icon(Icons.schedule_outlined),
-          title: Text(format.date(m.startsAt)),
-          // #4805 -- an end on another day names that day
-          subtitle: Text(
-            l10n.meMeetingFromTo(
-              format.time(m.startsAt),
-              format.date(m.startsAt) == format.date(m.endsAt) ? format.time(m.endsAt) : '${format.date(m.endsAt)} ${format.time(m.endsAt)}',
+      title: m.title,
+      face: const MeFace.sign(_sign),
+      closeKey: _close,
+      reading: reading,
+      // a meeting called off: its guest may still decline it, to take it out of their calendar
+      button: m.cancelled && m.mine ? null : _actions(context, ref, l10n),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: MeSpace.s2),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (m.cancelled)
+              MeNotice(
+                key: const ValueKey('me-meeting-cancelled'),
+                icon: Icons.block_rounded,
+                text: l10n.meMeetingCancelled,
+              ),
+            MeFact(
+              Icons.schedule,
+              // #4805 -- an end on another day names that day
+              '$day\n${l10n.meMeetingFromTo(format.time(m.startsAt), [if (last != day) last, format.time(m.endsAt)].join(' '))}',
             ),
-          ),
+            if (m.place.isNotEmpty) MeFact(Icons.place_outlined, m.place),
+            if (m.link.isNotEmpty) MeFact(Icons.link, m.link, copies: true),
+            if (m.note.isNotEmpty) MeFact(Icons.notes_outlined, m.note),
+            MeFact(Icons.person_outline, m.mine ? l10n.meMeetingYouOrganise : l10n.meMeetingOrganisedBy(m.organiser)),
+            MeHeading(l10n.meMeetingGuests),
+            for (final g in m.guests)
+              ListTile(
+                leading: MeFace.person(g.name, size: MeSpace.s8),
+                title: Text(g.name),
+                subtitle: m.mine ? _Answer(g.answer) : null,
+              ),
+            if (m.otherGuests > 0)
+              ListTile(
+                leading: const MeFace.group(size: MeSpace.s8),
+                title: Text(l10n.meMeetingOtherGuests(m.otherGuests)),
+              ),
+          ],
         ),
-        if (m.place.isNotEmpty) ListTile(leading: const Icon(Icons.place_outlined), title: Text(m.place)),
-        if (m.link.isNotEmpty) ListTile(leading: const Icon(Icons.link), title: SelectableText(m.link)),
-        if (m.note.isNotEmpty) ListTile(leading: const Icon(Icons.notes_outlined), title: Text(m.note)),
-        ListTile(
-          leading: const Icon(Icons.person_outline),
-          title: Text(m.mine ? l10n.meMeetingYouOrganise : l10n.meMeetingOrganisedBy(m.organiser)),
-        ),
-        Text(l10n.meMeetingGuests, style: text.titleSmall),
-        for (final g in m.guests)
-          ListTile(
-            dense: true,
-            title: Text(g.name),
-            trailing: m.mine ? Text(_answerWord(l10n, g.answer)) : null,
-          ),
-        if (m.otherGuests > 0) ListTile(dense: true, title: Text(l10n.meMeetingOtherGuests(m.otherGuests))),
-        // a meeting called off: its guest may still decline it, to take it out of their calendar
-        if (!m.cancelled || !m.mine)
-          Padding(padding: const EdgeInsets.only(top: AppSpacing.md), child: _actions(context, ref, l10n)),
-      ],
+      ),
     );
-    if (m.mine) return list;
+    if (m.mine) return sheet;
     // #4921 S8 -- an invitation's keys: E accepts it, X declines it
     return ShortcutScope(
       handlers: {
         if (_acceptable) AppShortcutId.doItem: () => _accept(context, ref),
         AppShortcutId.declineItem: () => _decline(context, ref),
       },
-      child: Focus(autofocus: true, skipTraversal: true, child: list),
+      child: Focus(autofocus: true, skipTraversal: true, child: sheet),
     );
   }
 
@@ -137,12 +159,13 @@ class _MeetingBody extends ConsumerWidget {
     if (done && context.mounted) Navigator.of(context).pop();
   }
 
-  Widget _actions(BuildContext context, WidgetRef ref, AppLocalizations l10n) => Wrap(
-    spacing: AppSpacing.sm,
-    runSpacing: AppSpacing.sm,
+  Widget _actions(BuildContext context, WidgetRef ref, AppLocalizations l10n) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: MeSpace.s2,
     children: m.mine
         ? [
-            FilledButton.tonal(
+            FilledButton(
               key: const ValueKey('me-meeting-change'),
               onPressed: () async {
                 final set = await showMeMeetingForm(
@@ -159,7 +182,7 @@ class _MeetingBody extends ConsumerWidget {
               },
               child: Text(l10n.meMeetingChange),
             ),
-            TextButton(
+            OutlinedButton(
               key: const ValueKey('me-meeting-call-off'),
               onPressed: () async {
                 final sure = await showAppDialog<bool>(
@@ -190,10 +213,10 @@ class _MeetingBody extends ConsumerWidget {
         : [
             if (!m.cancelled)
               FilledButton(
-              key: const ValueKey('me-meeting-accept'),
-              onPressed: _acceptable ? () => _accept(context, ref) : null,
-              child: Text(l10n.meMeetingAccept),
-            ),
+                key: const ValueKey('me-meeting-accept'),
+                onPressed: _acceptable ? () => _accept(context, ref) : null,
+                child: Text(l10n.meMeetingAccept),
+              ),
             OutlinedButton(
               key: const ValueKey('me-meeting-decline'),
               onPressed: () => unawaited(_decline(context, ref)),
@@ -205,9 +228,21 @@ class _MeetingBody extends ConsumerWidget {
   MeMeeting get m => meeting;
 }
 
-String _answerWord(AppLocalizations l10n, MeMeetingAnswer a) => switch (a) {
-  MeMeetingAnswer.pending => l10n.meMeetingAnswerPending,
-  MeMeetingAnswer.accepted => l10n.meMeetingAnswerAccepted,
-  MeMeetingAnswer.declined => l10n.meMeetingAnswerDeclined,
-  MeMeetingAnswer.unknown => '',
-};
+/// What a guest answered, as its organiser reads it.
+class _Answer extends StatelessWidget {
+  const _Answer(this.answer);
+
+  final MeMeetingAnswer answer;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return switch (answer) {
+      MeMeetingAnswer.pending => MeStandingWords(l10n.meMeetingAnswerPending, standing: MeStanding.waiting),
+      MeMeetingAnswer.accepted => MeStandingWords(l10n.meMeetingAnswerAccepted, standing: MeStanding.here),
+      MeMeetingAnswer.declined => MeStandingWords(l10n.meMeetingAnswerDeclined, standing: MeStanding.over),
+      // a word of a later version: said by nobody rather than guessed
+      MeMeetingAnswer.unknown => const SizedBox.shrink(),
+    };
+  }
+}

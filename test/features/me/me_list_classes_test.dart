@@ -2,10 +2,11 @@
 //
 // #3634 (studio S5) -- the person's classes in Me's own list, through the real Me shell: under the place bookings of
 // each tab, a class booked, waited for or offered on every host the account names, on its business's wall clock;
-// equal booking ids on two installations stay two rows. Cancelling asks first, naming the class, the business and the
-// time, and goes to the class's own host; a refusal is said on the row and Try again sends it again; a lost answer
-// offers Send again with the same request. Past and Cancelled hold theirs; a host that failed says so with Try again,
-// a host of an older release says nothing. #4951 -- each act names its class to a screen reader.
+// equal booking ids on two installations stay two rows. A tap opens the class with what can be done about it; a place
+// offered is taken on the row. Cancelling asks first, naming the class, the business and the time, and goes to the
+// class's own host; a refusal is said where it was asked and Try again sends it again; a lost answer offers Send again
+// with the same request. Past and Cancelled hold theirs; a host that failed says so with Try again, a host of an older
+// release says nothing. #4951 -- each act names its class to a screen reader.
 import 'dart:io' show SocketException;
 
 import 'package:deskilo/core/codes/dk_code.dart';
@@ -168,6 +169,11 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await tester.pumpAndSettle();
 }
 
+/// Where the person stands in the class [id], as its row says it.
+String? _stands(WidgetTester tester, String id) => tester
+    .widget<Text>(find.descendant(of: _key('my-session-state-$id'), matching: find.byType(Text)))
+    .data;
+
 void main() {
   testWidgets('Upcoming holds the classes of both hosts, equal ids apart, each act named; cancelling asks first and '
       'goes to the class\'s own host', (tester) async {
@@ -190,27 +196,32 @@ void main() {
     expect(_key('my-reservations-empty'), findsNothing, reason: 'the list is not empty: it holds classes');
     expect(_key('my-session-card-inst-a-b1'), findsOneWidget);
     expect(_key('my-session-card-inst-b-b1'), findsOneWidget, reason: 'equal ids on two installations are two rows');
-    expect(tester.widget<Text>(_key('my-session-state-inst-a-w1')).data, 'On the waiting list, number 2');
+    expect(_stands(tester, 'inst-a-w1'), 'On the waiting list, number 2');
     expect(tester.widget<Text>(_key('my-session-cancel-by-inst-a-b1')).data, startsWith('Free cancellation until'));
-    expect(_key('my-session-cancel-inst-a-w1'), findsNothing, reason: 'a waiting place is given up, not cancelled');
-    expect(_key('my-session-giveUp-inst-a-w1'), findsOneWidget);
-    expect(_key('my-session-take-inst-b-o1'), findsOneWidget);
+    expect(_key('my-session-take-inst-b-o1'), findsOneWidget, reason: 'a place offered is taken on the row');
 
-    final labels = [
-      for (final key in const [
-        'my-session-cancel-inst-a-b1',
-        'my-session-cancel-inst-b-b1',
-        'my-session-giveUp-inst-a-w1',
-        'my-session-giveUp-inst-b-o1',
-        'my-session-take-inst-b-o1',
-      ])
-        tester.getSemantics(_key(key)).label,
-    ];
+    final take = tester.getSemantics(_key('my-session-take-inst-b-o1')).label;
+    final labels = <String>[];
+    for (final (id, act) in const [
+      ('inst-a-b1', 'cancel'),
+      ('inst-b-b1', 'cancel'),
+      ('inst-a-w1', 'giveUp'),
+      ('inst-b-o1', 'giveUp'),
+    ]) {
+      await _tap(tester, 'my-session-card-$id');
+      labels.add(tester.getSemantics(_key('my-session-$act-$id')).label);
+      if (act == 'giveUp') {
+        expect(_key('my-session-cancel-$id'), findsNothing, reason: 'a waiting place is given up, not cancelled');
+      }
+      await _tap(tester, 'my-session-sheet-close');
+    }
+    labels.add(take);
     expect(labels.toSet(), hasLength(labels.length), reason: 'every act names its own class');
     expect(labels[0], allOf(startsWith('Cancel booking: Yoga Flow, '), contains('Inès Morel'), endsWith('Pézenas')));
     expect(labels[1], endsWith('Studio Brighton'));
     semantics.dispose();
 
+    await _tap(tester, 'my-session-card-inst-b-b1');
     await _tap(tester, 'my-session-cancel-inst-b-b1');
     expect(find.byType(MySessionQuestion), findsOneWidget);
     final question = tester.widget<Text>(_key('my-session-question')).data!;
@@ -220,15 +231,17 @@ void main() {
     expect(host.calls, ['cancel ws-2 b1']);
     expect(hosts.toSet(), {'inst-b'}, reason: 'the act goes to the host the class was read from');
     expect(find.text('Cancelled in time.'), findsOneWidget);
+    expect(_key('my-session-sheet'), findsNothing, reason: 'done: the class is put away');
   });
 
-  testWidgets('a refusal is said on the row and Try again sends it; a lost answer is sent again with its request',
+  testWidgets('a refusal is said where it was asked and Try again sends it; a lost answer is sent again with its request',
       (tester) async {
     final (host, _) = await _pump(tester, _Classes({'inst-a': [_class('b1', SessionBookingState.booked)]}));
     host.failure = const PostgrestException(message: 'refused', code: DkCode.dko14, details: '{"reason": "not_from_me"}');
+    await _tap(tester, 'my-session-card-inst-a-b1');
     await _tap(tester, 'my-session-cancel-inst-a-b1');
     await _tap(tester, 'my-session-confirm');
-    expect(_key('my-session-failed-inst-a-b1'), findsOneWidget);
+    expect(find.descendant(of: _key('my-session-sheet'), matching: _key('my-session-failed-inst-a-b1')), findsOneWidget);
     expect(find.text('Cancelled in time.'), findsNothing);
 
     host.failure = const SocketException('connection reset');
@@ -263,11 +276,14 @@ void main() {
     expect(_key('my-reservations-empty'), findsOneWidget, reason: 'neither places nor classes in Upcoming');
 
     await _tap(tester, 'my-reservations-tab-cancelled');
-    expect(tester.widget<Text>(_key('my-session-state-inst-a-gone')).data, 'Cancelled');
+    expect(_stands(tester, 'inst-a-gone'), 'Cancelled');
+    await _tap(tester, 'my-session-card-inst-a-gone');
+    expect(_key('my-session-sheet'), findsOneWidget);
     expect(_key('my-session-cancel-inst-a-gone'), findsNothing);
+    await _tap(tester, 'my-session-sheet-close');
 
     await _tap(tester, 'my-reservations-tab-past');
-    expect(tester.widget<Text>(_key('my-session-state-inst-a-came')).data, 'Attended');
+    expect(_stands(tester, 'inst-a-came'), 'Attended');
   });
 
   testWidgets('a host whose classes could not be read says so beside the others, with Try again', (tester) async {

@@ -14,11 +14,13 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/business_day.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/me_kit/me_peek.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
+import '../../domain/finance_invoice.dart';
 import '../../domain/finance_selection.dart';
 import '../../domain/payment_claims.dart';
 
@@ -63,7 +65,6 @@ Future<Object?> _showConfirm(
 }) => showAppSheet<Object>(
   context: context,
   isScrollControlled: true,
-  showDragHandle: true,
   builder: (_) => _Confirm(selection: selection, declare: declare),
 );
 
@@ -111,132 +112,92 @@ class _ConfirmState extends ConsumerState<_Confirm> {
         error: _day != null && !_dayAllowed ? l10n.financesDeclarePaidOnFuture : null,
         onChanged: (read) => setState(() => _day = read.date),
       ),
-      const FormGap(),
     ];
   }
 
-  /// #4165 — invoices without a month: their list and one amount, paid or
-  /// declared at once.
-  Widget _standalone(BuildContext context, MoneyFormat money, String business) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    return SafeArea(
-      key: ValueKey(
-        declare ? 'finances-declare-confirm' : 'finances-pay-confirm',
-      ),
-      child: ListView(
-        shrinkWrap: true,
-        padding: AppSpacing.lgAll,
-        children: [
-          Text(
-            declare
-                ? l10n.financesDeclareTitle(business)
-                : l10n.financesPayTitle(business),
-            style: theme.textTheme.titleMedium,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          for (final invoice in selection.standaloneInvoices)
-            Text(
-              l10n.financesSelectionInvoiceAmount(
-                invoice.number,
-                money.formatMinor(FinanceSelection.dueOf(invoice)),
-              ),
-            ),
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            l10n.financesStandaloneTotal(money.formatMinor(selection.cents)),
-            key: const ValueKey('finances-confirm-standalone-total'),
-            style: theme.textTheme.titleSmall,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          ..._dayField(),
-          FilledButton(
-            key: const ValueKey('finances-confirm-send'),
-            onPressed: declare && !_dayAllowed ? null : _send,
-            child: Text(
-              declare
-                  ? l10n.financesDeclareSend
-                  : l10n.financesPayAmount(money.formatMinor(selection.cents)),
-            ),
-          ),
-        ],
+  /// What one thing comes to, the figures under one another; [strong] for a month over its invoices, and for the sum.
+  Widget _comes(MoneyFormat money, String words, int cents, {Key? key, bool strong = false}) {
+    final t = MeTokens.of(context), text = Theme.of(context).textTheme;
+    final style = strong ? text.titleSmall?.copyWith(color: t.text) : text.bodyMedium?.copyWith(color: t.secondaryText);
+    return MergeSemantics(
+      key: key,
+      child: Padding(
+        padding: EdgeInsets.only(top: strong ? MeSpace.s3 : MeSpace.s1),
+        child: Row(
+          spacing: MeSpace.s4,
+          children: [
+            Expanded(child: Text(words, style: style)),
+            Text(money.formatMinor(cents), style: style?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+          ],
+        ),
       ),
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final money = personalFormatOf(context).moneyNamed(selection.currency!);
-    final months = selection.months;
-    final business = selection.workspaceName ?? '';
-    if (selection.isStandalone) return _standalone(context, money, business);
-    final first = months.first;
+  Widget _owes(MoneyFormat money, FinanceInvoice invoice) =>
+      _comes(money, invoice.number, FinanceSelection.dueOf(invoice));
+
+  /// #4165 — invoices without a month: their list and one amount, paid or
+  /// declared at once.
+  List<Widget> _together(MoneyFormat money) => [
+    for (final invoice in selection.standaloneInvoices) _owes(money, invoice),
+    const SizedBox(height: MeSpace.s3),
+    Text(
+      context.l10n.financesStandaloneTotal(money.formatMinor(selection.cents)),
+      key: const ValueKey('finances-confirm-standalone-total'),
+      style: Theme.of(context).textTheme.titleSmall,
+    ),
+  ];
+
+  /// Each month over its invoices, then what happens with the months after the first.
+  List<Widget> _byMonth(MoneyFormat money) {
+    final l10n = context.l10n, months = selection.months, quiet = Theme.of(context).textTheme.bodySmall;
     final then = [
       for (final m in months.skip(1))
-        l10n.financesSelectionMonthAmount(
-          monthLabel(context, m.period),
-          money.formatMinor(m.cents),
-        ),
+        l10n.financesSelectionMonthAmount(monthLabel(context, m.period), money.formatMinor(m.cents)),
     ];
-    return SafeArea(
-      key: ValueKey(
-        declare ? 'finances-declare-confirm' : 'finances-pay-confirm',
+    return [
+      for (final (i, m) in months.indexed) ...[
+        _comes(
+          money,
+          monthLabel(context, m.period),
+          m.cents,
+          key: ValueKey('finances-confirm-month-$i'),
+          strong: true,
+        ),
+        for (final invoice in m.invoices) _owes(money, invoice),
+      ],
+      const SizedBox(height: MeSpace.s3),
+      if (declare && months.length > 1)
+        Text(l10n.financesDeclareEachMonth, style: quiet)
+      else if (!declare && then.isNotEmpty)
+        Text(l10n.financesPayThen(then.join('; ')), key: const ValueKey('finances-pay-then'), style: quiet),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n, business = selection.workspaceName ?? '', together = selection.isStandalone;
+    final money = personalFormatOf(context).moneyNamed(selection.currency!);
+    return MeSheet(
+      key: ValueKey(declare ? 'finances-declare-confirm' : 'finances-pay-confirm'),
+      title: declare ? l10n.financesDeclareTitle(business) : l10n.financesPayTitle(business),
+      button: FilledButton(
+        key: const ValueKey('finances-confirm-send'),
+        onPressed: declare && !_dayAllowed ? null : _send,
+        child: Text(
+          declare
+              ? l10n.financesDeclareSend
+              : l10n.financesPayAmount(money.formatMinor(together ? selection.cents : selection.months.first.cents)),
+        ),
       ),
       child: ListView(
         shrinkWrap: true,
-        padding: AppSpacing.lgAll,
+        padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s4),
         children: [
-          Text(
-            declare
-                ? l10n.financesDeclareTitle(business)
-                : l10n.financesPayTitle(business),
-            style: theme.textTheme.titleMedium,
-          ),
-          for (final (i, m) in months.indexed) ...[
-            Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.md),
-              child: Text(
-                l10n.financesSelectionMonthAmount(
-                  monthLabel(context, m.period),
-                  money.formatMinor(m.cents),
-                ),
-                key: ValueKey('finances-confirm-month-$i'),
-                style: theme.textTheme.titleSmall,
-              ),
-            ),
-            for (final invoice in m.invoices)
-              Text(
-                l10n.financesSelectionInvoiceAmount(
-                  invoice.number,
-                  money.formatMinor(FinanceSelection.dueOf(invoice)),
-                ),
-              ),
-          ],
-          const SizedBox(height: AppSpacing.md),
-          if (declare && months.length > 1)
-            Text(
-              l10n.financesDeclareEachMonth,
-              style: theme.textTheme.bodySmall,
-            )
-          else if (!declare && then.isNotEmpty)
-            Text(
-              l10n.financesPayThen(then.join('; ')),
-              key: const ValueKey('finances-pay-then'),
-              style: theme.textTheme.bodySmall,
-            ),
-          const SizedBox(height: AppSpacing.md),
+          ...together ? _together(money) : _byMonth(money),
+          if (declare) const SizedBox(height: MeSpace.s4),
           ..._dayField(),
-          FilledButton(
-            key: const ValueKey('finances-confirm-send'),
-            onPressed: declare && !_dayAllowed ? null : _send,
-            child: Text(
-              declare
-                  ? l10n.financesDeclareSend
-                  : l10n.financesPayAmount(money.formatMinor(first.cents)),
-            ),
-          ),
         ],
       ),
     );

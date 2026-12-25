@@ -13,11 +13,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/me_kit/me_columns.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
-import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
@@ -97,13 +97,14 @@ class _GuestVisitState extends ConsumerState<GuestVisitEntry> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final visit = widget.visit;
-    final material = MaterialLocalizations.of(context);
-    final starts = appFormatOf(context).wall(visit.startsAt);
-    final ends = appFormatOf(context).wall(visit.endsAt);
-    final when =
-        '${appFormatOf(context).dates(DateShape.date).format(starts)} · '
-        '${material.formatTimeOfDay(TimeOfDay.fromDateTime(starts))}–'
-        '${material.formatTimeOfDay(TimeOfDay.fromDateTime(ends))}';
+    final format = ref.watch(appFormatProvider), year = ref.watch(clockProvider).now().year;
+    final starts = format.wall(visit.startsAt), ends = format.wall(visit.endsAt);
+    // the year is said where it is not this one
+    final day = format.dates(starts.year == year ? DateShape.weekday : DateShape.weekdayDate).format(starts);
+    final (:from, :to) = meDayColumn(format, starts);
+    final until = DateUtils.isSameDay(starts, ends)
+        ? format.wallTime(ends)
+        : '${format.dates(DateShape.weekdayMonthDay).format(ends)}, ${format.wallTime(ends)}';
     final where = visit.siteName == null || visit.siteName!.isEmpty
         ? visit.workspaceName
         : '${visit.workspaceName} · ${visit.siteName}';
@@ -118,9 +119,10 @@ class _GuestVisitState extends ConsumerState<GuestVisitEntry> {
       title: where,
       hue: hue,
       standing: standing,
-      face: MeFace.sign(Icons.badge_outlined, hue: hue),
+      from: from,
+      to: to,
       lines: [
-        Text(when),
+        Text('$day, ${format.wallTime(starts)} – $until'),
         MeStandingWords(
           _guestVisitStatusLabel(l10n, visit.status),
           key: ValueKey('me-visit-status-${visit.status.name}'),

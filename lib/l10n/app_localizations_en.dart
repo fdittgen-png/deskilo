@@ -17059,7 +17059,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Invoices and ledger — accounting evidence, kept for the statutory period; issued documents are not rewritten';
 
   @override
-  String get erasureStoreAnswers => 'Your answers to the space\'s questions';
+  String get erasureStoreAnswers => 'Your answers to the business\'s questions';
 
   @override
   String get erasureStoreBackups =>
@@ -17083,7 +17083,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get erasureStoreHeldAnswers =>
-      'Answers under a retention hold the space documented';
+      'Answers under a retention hold the business documented';
 
   @override
   String get erasureStoreMembership =>
@@ -17101,11 +17101,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get erasureStorePastBookings =>
-      'Past bookings — the space\'s occupancy record';
+      'Past bookings — the business\'s occupancy record';
 
   @override
   String get erasureStoreProfile =>
-      'Your profile (when this is your last space)';
+      'Your profile (when this is your last business)';
 
   @override
   String get errorOffline =>
@@ -21390,6 +21390,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get financesSelectionClear => 'Clear the selection';
+
+  @override
+  String get financesSelectionHint =>
+      'Tick invoices of one business to pay them together.';
 
   @override
   String financesSelectionInvoiceAmount(String number, String amount) {
@@ -31876,7 +31880,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meDataWorkspacesScope =>
-      'Each business exports what it holds about you — membership, reservations, ledger and invoices — from its own server, one file per business. Your personal account\'s part is the card above.';
+      'Each business exports what it holds about you — membership, reservations, ledger and invoices — from its own server, one file per business. Your personal account\'s part is above.';
 
   @override
   String get meDataWorkspacesTitle => 'Your records in each business';
@@ -34275,7 +34279,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myReservationsCancelBody =>
-      'The business\'s server cancels it. The place is free again for others.';
+      'The place becomes free for others again.';
 
   @override
   String get myReservationsCancelDone => 'Reservation cancelled.';
@@ -39610,7 +39614,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNoticeEssential =>
-      'Needed to run the account and the space';
+      'Needed to run the account and the business';
 
   @override
   String get privacyNoticeNotRecorded => 'not recorded by the operator';
@@ -39748,7 +39752,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This workspace handles data requests itself. File a rights request and the personal data admin will answer it.';
 
   @override
-  String get privacySpaceNotice => 'This space\'s privacy notice';
+  String get privacySpaceNotice => 'This business\'s privacy notice';
 
   @override
   String get privacySpaceNoticeAcknowledge => 'I have read this notice';
@@ -47151,21 +47155,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rightsRequestTargetUnknown => 'To a space no longer in your list';
+  String get rightsRequestTargetUnknown =>
+      'To a business no longer in your list';
 
   @override
   String get rightsRequestsEmpty => 'No request yet.';
 
   @override
   String get rightsRequestsHint =>
-      'Ask the space for a copy, a correction, a restriction or erasure — answered within one calendar month.';
+      'Ask the business for a copy, a correction, a restriction or erasure — answered within one calendar month.';
 
   @override
   String get rightsRequestsTitle => 'My rights requests';
 
   @override
   String get rightsStatusCompleted =>
-      'Answered — the space recorded what it did';
+      'Answered — the business recorded what it did';
 
   @override
   String rightsStatusExtended(String date, String reason) {

@@ -2,7 +2,9 @@
 //
 // Me's card and the two lines that stand in or beside one: the surface, radius and shadow of Me's own tokens.
 import 'package:flutter/material.dart';
+import 'package:schedule_board/schedule_board.dart' show TileShape;
 
+import '../../l10n/context_l10n.dart';
 import 'me_tokens.dart';
 
 /// A block of Me on its own surface; [hero] fills it with Me's accent, for the one card a page leads with.
@@ -33,6 +35,72 @@ class MeCard extends StatelessWidget {
               child: IconTheme.merge(data: IconThemeData(color: t.onAccent), child: inside),
             )
           : inside,
+    );
+  }
+}
+
+/// One amount that stands for many, never across currencies: the calendar's block in the [color] of its state, with a sign
+/// and a word, never colour alone.
+class MeSum extends StatelessWidget {
+  const MeSum({
+    super.key,
+    required this.word,
+    required this.sign,
+    required this.color,
+    required this.amount,
+    this.amountKey,
+    this.said,
+  });
+
+  /// What the amount is: to pay, to receive.
+  final String word;
+  final IconData sign;
+  final Color color;
+
+  /// The amount as it is written, or what stands in its place while it is hidden.
+  final String amount;
+  final Key? amountKey;
+
+  /// What a screen reader says for a hidden amount.
+  final String? said;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = MeTokens.of(context), text = Theme.of(context).textTheme;
+    return Semantics(
+      container: true,
+      label: context.l10n.labelWithValue(word, said ?? amount),
+      excludeSemantics: true,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: MeLayout.pillMinWidth),
+        child: TileShape(
+          color: color,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(MeSpace.s4, MeSpace.s2, MeSpace.s4, MeSpace.s2),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: MeSpace.s1,
+                  children: [
+                    Icon(sign, size: MeSpace.s4, color: color),
+                    Flexible(child: Text(word, style: text.bodySmall?.copyWith(color: t.text))),
+                  ],
+                ),
+                Text(
+                  amount,
+                  key: amountKey,
+                  style: text.titleLarge
+                      ?.copyWith(color: t.text, fontFeatures: const [FontFeature.tabularFigures()])
+                      .meDisplay,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

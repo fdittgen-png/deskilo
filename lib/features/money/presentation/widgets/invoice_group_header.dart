@@ -1,86 +1,26 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3556 (part 2) — my groups on Me › Finances, beside the workspace filter:
-// one chip per group narrows the lists to what it names; the chosen group's
-// header says how many invoices it names and what they come to, one total
-// per currency (never one figure across currencies), and names each invoice
+// #3556 (part 2) — one of my groups, over the documents it names on Me ›
+// Finances: how many invoices it names and what they come to, one total
+// per currency (never one figure across currencies), and each invoice
 // that cannot be read now, left out of the totals. Rename, delete, and
-// removing an unreadable invoice are here; filing an invoice is on its row.
+// removing an unreadable invoice are here; filing an invoice is on its entry.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/me_kit/me_card.dart';
+import '../../../../core/ui/me_kit/me_face.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/invoice_groups.dart';
 import '../../providers/invoice_group_providers.dart';
 import 'invoice_group_rename.dart';
 
-class InvoiceGroupsBar extends ConsumerWidget {
-  const InvoiceGroupsBar({
-    super.key,
-    required this.selected,
-    required this.onSelected,
-  });
-
-  /// The chosen group's id; none chosen when null.
-  final String? selected;
-  final ValueChanged<String?> onSelected;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final read = ref.watch(invoiceGroupsProvider);
-    // a failed read is said, with Try again: never an absence of groups
-    if (read case AsyncError(:final error) when !read.hasValue) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-        child: ReadFailureBanner(
-          error: error,
-          onRetry: () => ref.invalidate(invoiceGroupsProvider),
-        ),
-      );
-    }
-    final groups = read.value;
-    if (groups == null || groups.isEmpty) return const SizedBox.shrink();
-    final view = selected == null
-        ? null
-        : ref.watch(invoiceGroupViewsProvider)[selected];
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Wrap(
-            spacing: AppSpacing.sm,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Text(
-                l10n.portalGroupsHeading,
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-              for (final g in groups)
-                ChoiceChip(
-                  key: ValueKey('finances-group-filter-${g.id}'),
-                  label: Text(g.name),
-                  selected: g.id == selected,
-                  onSelected: (on) => onSelected(on ? g.id : null),
-                ),
-            ],
-          ),
-          if (view != null)
-            _GroupHeader(view: view, onDeleted: () => onSelected(null)),
-        ],
-      ),
-    );
-  }
-}
-
-class _GroupHeader extends ConsumerWidget {
-  const _GroupHeader({required this.view, required this.onDeleted});
+class InvoiceGroupHeader extends ConsumerWidget {
+  const InvoiceGroupHeader({super.key, required this.view, required this.onDeleted});
 
   final InvoiceGroupView view;
   final VoidCallback onDeleted;
@@ -131,30 +71,35 @@ class _GroupHeader extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
+    final l10n = context.l10n, t = MeTokens.of(context), text = Theme.of(context).textTheme;
     final format = personalFormatOf(context);
-    final muted = theme.textTheme.bodySmall?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
+    final quiet = text.bodySmall?.copyWith(color: t.secondaryText);
     final totals = [
       for (final (currency, cents) in view.totals)
         format.moneyNamed(currency).formatMinor(cents),
     ].join(' · ');
-    return Card(
+    return Padding(
       key: const ValueKey('finances-group-header'),
-      margin: const EdgeInsets.only(top: AppSpacing.sm),
-      child: Padding(
-        padding: AppSpacing.mdAll,
+      padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, 0),
+      child: MeCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
+                const MeFace.sign(Icons.folder_outlined),
+                const SizedBox(width: MeSpace.s3),
                 Expanded(
-                  child: Text(
-                    view.group.name,
-                    style: theme.textTheme.titleMedium,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(view.group.name, style: text.titleMedium?.copyWith(color: t.text).meSelected),
+                      Text(
+                        l10n.invoicingInvoiceCount(view.count),
+                        key: const ValueKey('finances-group-count'),
+                        style: quiet,
+                      ),
+                    ],
                   ),
                 ),
                 IconButton(
@@ -171,36 +116,33 @@ class _GroupHeader extends ConsumerWidget {
                 ),
               ],
             ),
-            Text(
-              l10n.invoicingInvoiceCount(view.count),
-              key: const ValueKey('finances-group-count'),
-              style: muted,
-            ),
-            if (totals.isNotEmpty)
+            if (totals.isNotEmpty) ...[
+              const SizedBox(height: MeSpace.s2),
               Text(
                 totals,
                 key: const ValueKey('finances-group-totals'),
-                style: theme.textTheme.titleSmall,
+                style: text.titleLarge?.copyWith(color: t.text).meDisplay,
               ),
+            ],
             if (view.unreadable.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: MeSpace.s2),
               Text(
                 l10n.financesGroupUnreadable(view.unreadable.length),
                 key: const ValueKey('finances-group-unreadable'),
-                style: muted,
+                style: quiet,
               ),
               for (final (i, item) in view.unreadable.indexed)
-                ListTile(
+                Row(
                   key: ValueKey('finances-group-unreadable-$i'),
-                  contentPadding: EdgeInsets.zero,
-                  dense: true,
-                  title: Text(l10n.financesGroupUnreadableItem(item.number)),
-                  trailing: IconButton(
-                    key: ValueKey('finances-group-unreadable-remove-$i'),
-                    tooltip: l10n.financesGroupRemove,
-                    icon: const Icon(Icons.remove_circle_outline),
-                    onPressed: () => _remove(context, ref, item.ref),
-                  ),
+                  children: [
+                    Expanded(child: Text(l10n.financesGroupUnreadableItem(item.number))),
+                    IconButton(
+                      key: ValueKey('finances-group-unreadable-remove-$i'),
+                      tooltip: l10n.financesGroupRemove,
+                      icon: const Icon(Icons.remove_circle_outline),
+                      onPressed: () => _remove(context, ref, item.ref),
+                    ),
+                  ],
                 ),
             ],
           ],

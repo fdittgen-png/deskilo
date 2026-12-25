@@ -228,7 +228,7 @@
   "@myReservationsCancelTitle": {
     "description": "#2553 C3 My reservations: the question before a booking is cancelled."
   },
-  "myReservationsCancelBody": "The business's server cancels it. The place is free again for others.",
+  "myReservationsCancelBody": "The place becomes free for others again.",
   "@myReservationsCancelBody": {
     "description": "#2553 C3 My reservations: what cancelling does: the server of the booking's own space is asked."
   },

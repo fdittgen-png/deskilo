@@ -9475,7 +9475,7 @@
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
   },
-  "erasureStoreAnswers": "Ihre Antworten auf die Fragen des Bereichs",
+  "erasureStoreAnswers": "Ihre Antworten auf die Fragen des Betriebs",
   "@erasureStoreAnswers": {
     "description": "#1915 rights requests: erasureStoreAnswers"
   },
@@ -9490,7 +9490,7 @@
   },
   "erasureStoreEmployeeBankAccount": "Das Bankkonto für Ihren Lohn, mit jedem früheren",
   "erasureStoreEmploymentTerms": "Ihre Anstellungsbedingungen, die der Betrieb behält",
-  "erasureStoreHeldAnswers": "Antworten unter einer vom Bereich dokumentierten Aufbewahrungspflicht",
+  "erasureStoreHeldAnswers": "Antworten unter einer vom Betrieb dokumentierten Aufbewahrungspflicht",
   "@erasureStoreHeldAnswers": {
     "description": "#1915 rights requests: erasureStoreHeldAnswers"
   },
@@ -9510,11 +9510,11 @@
   "@erasureStoreOtherInstallations": {
     "description": "#1915 rights requests: erasureStoreOtherInstallations"
   },
-  "erasureStorePastBookings": "Vergangene Buchungen — der Belegungsnachweis des Bereichs",
+  "erasureStorePastBookings": "Vergangene Buchungen — der Belegungsnachweis des Betriebs",
   "@erasureStorePastBookings": {
     "description": "#1915 rights requests: erasureStorePastBookings"
   },
-  "erasureStoreProfile": "Ihr Profil (wenn dies Ihr letzter Bereich ist)",
+  "erasureStoreProfile": "Ihr Profil (wenn dies Ihr letzter Betrieb ist)",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -11974,6 +11974,7 @@
   },
   "financesSelectInvoice": "{number} auswählen",
   "financesSelectionClear": "Auswahl aufheben",
+  "financesSelectionHint": "Wählen Sie Rechnungen eines Betriebs aus, um sie zusammen zu bezahlen.",
   "financesSelectionInvoiceAmount": "{number} · {amount}",
   "financesSelectionMonthAmount": "{month}: {amount}",
   "financesSelectionOneBusiness": "Eine Zahlung gilt einem Betrieb in einer Währung: {business}.",
@@ -17787,7 +17788,7 @@
   "meDataWorkspaceSuperseded": "Das angemeldete Konto hat sich während des Exports geändert. Es wurde nichts angeboten.",
   "meDataWorkspaceUnnamed": "Betrieb {id}",
   "meDataWorkspacesEmpty": "Ihr Konto nennt noch keinen Betrieb.",
-  "meDataWorkspacesScope": "Jeder Betrieb exportiert, was er über Sie hält – Mitgliedschaft, Buchungen, Konto und Rechnungen – von seinem eigenen Server, eine Datei je Betrieb. Der Teil Ihres persönlichen Kontos ist die Karte oben.",
+  "meDataWorkspacesScope": "Jeder Betrieb exportiert, was er über Sie hält – Mitgliedschaft, Buchungen, Konto und Rechnungen – von seinem eigenen Server, eine Datei je Betrieb. Der Teil Ihres persönlichen Kontos steht darüber.",
   "meDataWorkspacesTitle": "Ihre Daten in jedem Betrieb",
   "meDemoSessionBadgeHint": "Sie erkunden einen Demonstrationsbetrieb. Nichts davon verlässt dieses Gerät.",
   "meDockHello": "Hey {name}",
@@ -18985,7 +18986,7 @@
   "myMembershipPlanShare": "Ihr Tarif: ein Anteil von {share}",
   "myReservationsActionFailed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
   "myReservationsCancel": "Reservierung stornieren",
-  "myReservationsCancelBody": "Der Server des Betriebs storniert sie. Der Platz ist dann für andere wieder frei.",
+  "myReservationsCancelBody": "Der Platz ist dann für andere wieder frei.",
   "myReservationsCancelDone": "Reservierung storniert.",
   "myReservationsCancelTitle": "Diese Reservierung stornieren?",
   "myReservationsChangePeriod": "Zeitraum ändern",
@@ -21406,7 +21407,7 @@
       }
     }
   },
-  "privacyNoticeEssential": "Für Konto und Bereich erforderlich",
+  "privacyNoticeEssential": "Für Konto und Betrieb erforderlich",
   "@privacyNoticeEssential": {
     "description": "#1914 privacy notice: privacyNoticeEssential"
   },
@@ -21542,7 +21543,7 @@
   "privacySectionPolicy": "Einwilligung und Richtlinie",
   "privacySectionRequests": "Anträge zu Ihren Rechten",
   "privacySelfServiceOff": "Dieser Bereich bearbeitet Datenanfragen selbst. Stellen Sie eine Betroffenenanfrage; der oder die Verantwortliche für personenbezogene Daten beantwortet sie.",
-  "privacySpaceNotice": "Die Datenschutzhinweise dieses Bereichs",
+  "privacySpaceNotice": "Die Datenschutzhinweise dieses Betriebs",
   "@privacySpaceNotice": {
     "description": "#1914 privacy notice: privacySpaceNotice"
   },
@@ -25872,7 +25873,7 @@
       }
     }
   },
-  "rightsRequestTargetUnknown": "An einen Bereich, der nicht mehr in Ihrer Liste steht",
+  "rightsRequestTargetUnknown": "An einen Betrieb, der nicht mehr in Ihrer Liste steht",
   "@rightsRequestTargetUnknown": {
     "description": "#2558 account rights: exact target and retention honesty"
   },
@@ -25880,7 +25881,7 @@
   "@rightsRequestsEmpty": {
     "description": "#1915 rights requests: rightsRequestsEmpty"
   },
-  "rightsRequestsHint": "Bitten Sie den Bereich um eine Kopie, Berichtigung, Einschränkung oder Löschung — Antwort innerhalb eines Kalendermonats.",
+  "rightsRequestsHint": "Bitten Sie den Betrieb um eine Kopie, Berichtigung, Einschränkung oder Löschung — Antwort innerhalb eines Kalendermonats.",
   "@rightsRequestsHint": {
     "description": "#1915 rights requests: rightsRequestsHint"
   },
@@ -25888,7 +25889,7 @@
   "@rightsRequestsTitle": {
     "description": "#1915 rights requests: rightsRequestsTitle"
   },
-  "rightsStatusCompleted": "Beantwortet — der Bereich hat festgehalten, was er getan hat",
+  "rightsStatusCompleted": "Beantwortet — der Betrieb hat festgehalten, was er getan hat",
   "@rightsStatusCompleted": {
     "description": "#1915 rights requests: rightsStatusCompleted"
   },

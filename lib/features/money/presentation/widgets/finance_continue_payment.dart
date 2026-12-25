@@ -9,6 +9,7 @@ import '../../../../core/session/session_source.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
 import '../../application/finance_selection_commands.dart';
 import '../../domain/finance_overview.dart';
 import '../../domain/payment_claims.dart';
@@ -119,7 +120,8 @@ class _ContinuePaymentState extends ConsumerState<FinanceContinuePayment> {
   }
 
   @override
-  Widget build(BuildContext context) => TextButton(
+  Widget build(BuildContext context) => MeLineAct(
+    context.l10n.financesContinuePayment,
     key: ValueKey('finances-continue-${widget.invoice.id}'),
     onPressed:
         _busy ||
@@ -127,6 +129,5 @@ class _ContinuePaymentState extends ConsumerState<FinanceContinuePayment> {
             widget.invoice.claimPaymentId == null
         ? null
         : _continue,
-    child: Text(context.l10n.financesContinuePayment),
   );
 }

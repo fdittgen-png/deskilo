@@ -15,7 +15,6 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/availability_answer.dart';
 import '../domain/availability_outcome.dart';
 import '../domain/offer_comparison.dart';
-import '../domain/public_workspace.dart';
 import 'place_look.dart';
 
 class AvailabilityAnswers extends ConsumerWidget {

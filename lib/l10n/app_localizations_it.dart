@@ -17205,7 +17205,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Fatture e registro — prova contabile, conservata per il periodo di legge; i documenti emessi non vengono riscritti';
 
   @override
-  String get erasureStoreAnswers => 'Le sue risposte alle domande dello spazio';
+  String get erasureStoreAnswers =>
+      'Le sue risposte alle domande dell\'attività';
 
   @override
   String get erasureStoreBackups =>
@@ -17229,7 +17230,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get erasureStoreHeldAnswers =>
-      'Risposte soggette a un obbligo di conservazione documentato dallo spazio';
+      'Risposte soggette a un obbligo di conservazione documentato dall\'attività';
 
   @override
   String get erasureStoreMembership =>
@@ -17247,11 +17248,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get erasureStorePastBookings =>
-      'Prenotazioni passate — lo storico di occupazione dello spazio';
+      'Prenotazioni passate — lo storico di occupazione dell\'attività';
 
   @override
   String get erasureStoreProfile =>
-      'Il suo profilo (se è il suo ultimo spazio)';
+      'Il suo profilo (se è la sua ultima attività)';
 
   @override
   String get errorOffline =>
@@ -21576,6 +21577,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get financesSelectionClear => 'Annulla la selezione';
+
+  @override
+  String get financesSelectionHint =>
+      'Selezioni le fatture di una stessa attività per pagarle insieme.';
 
   @override
   String financesSelectionInvoiceAmount(String number, String amount) {
@@ -32164,7 +32169,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meDataWorkspacesScope =>
-      'Ogni attività esporta ciò che conserva su di Lei — iscrizione, prenotazioni, conto e fatture — dal proprio server, un file per attività. La parte del Suo account personale è la scheda qui sopra.';
+      'Ogni attività esporta ciò che conserva su di Lei — iscrizione, prenotazioni, conto e fatture — dal proprio server, un file per attività. La parte del Suo account personale è qui sopra.';
 
   @override
   String get meDataWorkspacesTitle => 'I Suoi dati in ogni attività';
@@ -34577,8 +34582,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get myReservationsCancel => 'Annulla la prenotazione';
 
   @override
-  String get myReservationsCancelBody =>
-      'Il server dell\'attività la annulla. Il posto torna libero per gli altri.';
+  String get myReservationsCancelBody => 'Il posto torna libero per gli altri.';
 
   @override
   String get myReservationsCancelDone => 'Prenotazione annullata.';
@@ -39955,7 +39959,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get privacyNoticeEssential => 'Necessario per l\'account e lo spazio';
+  String get privacyNoticeEssential =>
+      'Necessario per l\'account e l\'attività';
 
   @override
   String get privacyNoticeNotRecorded => 'non indicato dal gestore';
@@ -40093,7 +40098,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo spazio gestisce da sé le richieste sui dati. Presenti una richiesta di diritti: l’amministratore dei dati personali risponderà.';
 
   @override
-  String get privacySpaceNotice => 'L\'informativa privacy di questo spazio';
+  String get privacySpaceNotice => 'L\'informativa privacy di questa attività';
 
   @override
   String get privacySpaceNoticeAcknowledge => 'Ho letto questa informativa';
@@ -47559,21 +47564,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get rightsRequestTargetUnknown =>
-      'Per uno spazio che non è più nel Suo elenco';
+      'Per un\'attività che non è più nel Suo elenco';
 
   @override
   String get rightsRequestsEmpty => 'Nessuna richiesta per ora.';
 
   @override
   String get rightsRequestsHint =>
-      'Chieda allo spazio una copia, una rettifica, una limitazione o la cancellazione — risposta entro un mese di calendario.';
+      'Chieda all\'attività una copia, una rettifica, una limitazione o la cancellazione — risposta entro un mese di calendario.';
 
   @override
   String get rightsRequestsTitle => 'Le mie richieste di esercizio dei diritti';
 
   @override
   String get rightsStatusCompleted =>
-      'Evasa — lo spazio ha registrato cosa ha fatto';
+      'Evasa — l\'attività ha registrato cosa ha fatto';
 
   @override
   String rightsStatusExtended(String date, String reason) {

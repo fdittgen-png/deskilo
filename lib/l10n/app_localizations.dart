@@ -26277,7 +26277,7 @@ abstract class AppLocalizations {
   /// #1915 rights requests: erasureStoreAnswers
   ///
   /// In en, this message translates to:
-  /// **'Your answers to the space\'s questions'**
+  /// **'Your answers to the business\'s questions'**
   String get erasureStoreAnswers;
 
   /// #1915 rights requests: erasureStoreBackups
@@ -26313,7 +26313,7 @@ abstract class AppLocalizations {
   /// #1915 rights requests: erasureStoreHeldAnswers
   ///
   /// In en, this message translates to:
-  /// **'Answers under a retention hold the space documented'**
+  /// **'Answers under a retention hold the business documented'**
   String get erasureStoreHeldAnswers;
 
   /// #1915 rights requests: erasureStoreMembership
@@ -26343,13 +26343,13 @@ abstract class AppLocalizations {
   /// #1915 rights requests: erasureStorePastBookings
   ///
   /// In en, this message translates to:
-  /// **'Past bookings — the space\'s occupancy record'**
+  /// **'Past bookings — the business\'s occupancy record'**
   String get erasureStorePastBookings;
 
   /// #1915 rights requests: erasureStoreProfile
   ///
   /// In en, this message translates to:
-  /// **'Your profile (when this is your last space)'**
+  /// **'Your profile (when this is your last business)'**
   String get erasureStoreProfile;
 
   /// #1241 a request that never reached the server — the attempt was not made, which is a different thing from a failure
@@ -33420,6 +33420,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear the selection'**
   String get financesSelectionClear;
+
+  /// Beside my open invoices, while none is selected: what the boxes before them are for.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick invoices of one business to pay them together.'**
+  String get financesSelectionHint;
 
   /// #3556 Confirmation: one invoice and what it still owes
   ///
@@ -49463,7 +49469,7 @@ abstract class AppLocalizations {
   /// #2557 C3 what each workspace's export covers.
   ///
   /// In en, this message translates to:
-  /// **'Each business exports what it holds about you — membership, reservations, ledger and invoices — from its own server, one file per business. Your personal account\'s part is the card above.'**
+  /// **'Each business exports what it holds about you — membership, reservations, ledger and invoices — from its own server, one file per business. Your personal account\'s part is above.'**
   String get meDataWorkspacesScope;
 
   /// #2557 C3 the per-workspace export card title.
@@ -53147,7 +53153,7 @@ abstract class AppLocalizations {
   /// #2553 C3 My reservations: what cancelling does: the server of the booking's own space is asked.
   ///
   /// In en, this message translates to:
-  /// **'The business\'s server cancels it. The place is free again for others.'**
+  /// **'The place becomes free for others again.'**
   String get myReservationsCancelBody;
 
   /// #2553 C3 My reservations: the booking was cancelled on its server.
@@ -61370,7 +61376,7 @@ abstract class AppLocalizations {
   /// #1914 privacy notice: privacyNoticeEssential
   ///
   /// In en, this message translates to:
-  /// **'Needed to run the account and the space'**
+  /// **'Needed to run the account and the business'**
   String get privacyNoticeEssential;
 
   /// #1914 privacy notice: privacyNoticeNotRecorded
@@ -61604,7 +61610,7 @@ abstract class AppLocalizations {
   /// #1914 privacy notice: privacySpaceNotice
   ///
   /// In en, this message translates to:
-  /// **'This space\'s privacy notice'**
+  /// **'This business\'s privacy notice'**
   String get privacySpaceNotice;
 
   /// #1914 privacy notice: privacySpaceNoticeAcknowledge
@@ -73008,7 +73014,7 @@ abstract class AppLocalizations {
   /// #2558 account rights: exact target and retention honesty
   ///
   /// In en, this message translates to:
-  /// **'To a space no longer in your list'**
+  /// **'To a business no longer in your list'**
   String get rightsRequestTargetUnknown;
 
   /// #1915 rights requests: rightsRequestsEmpty
@@ -73020,7 +73026,7 @@ abstract class AppLocalizations {
   /// #1915 rights requests: rightsRequestsHint
   ///
   /// In en, this message translates to:
-  /// **'Ask the space for a copy, a correction, a restriction or erasure — answered within one calendar month.'**
+  /// **'Ask the business for a copy, a correction, a restriction or erasure — answered within one calendar month.'**
   String get rightsRequestsHint;
 
   /// #1915 rights requests: rightsRequestsTitle
@@ -73032,7 +73038,7 @@ abstract class AppLocalizations {
   /// #1915 rights requests: rightsStatusCompleted
   ///
   /// In en, this message translates to:
-  /// **'Answered — the space recorded what it did'**
+  /// **'Answered — the business recorded what it did'**
   String get rightsStatusCompleted;
 
   /// #1915 rights requests: rightsStatusExtended

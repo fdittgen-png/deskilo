@@ -6,7 +6,6 @@
 // revealed); the card's eye shows or hides all of its amounts at once, for this view only, and changes no setting.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:schedule_board/schedule_board.dart' show TileShape;
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -112,8 +111,7 @@ class _MeMoneyViewState extends ConsumerState<MeMoneyView> {
   ];
 }
 
-/// One currency's amount, to pay or to receive: the calendar's block in the colour of its state, a direction and a word,
-/// never colour alone.
+/// One currency's amount, to pay or to receive, hidden until it is shown.
 class _Sum extends ConsumerWidget {
   const _Sum({super.key, required this.pay, required this.currency, required this.cents, required this.shown});
 
@@ -124,44 +122,15 @@ class _Sum extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n, t = MeTokens.of(context), text = Theme.of(context).textTheme;
-    final ink = pay ? t.states.warning : t.states.success;
-    final amount = shown
-        ? ref.watch(personalFormatProvider).moneyNamed(currency).formatMinor(cents)
-        : '$currency $privateValueMask';
-    final word = pay ? l10n.meOverviewAttentionToPay : l10n.meMoneyToReceive;
-    return Semantics(
-      label: l10n.labelWithValue(word, shown ? amount : l10n.financesAmountHidden),
-      excludeSemantics: true,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minWidth: MeLayout.pillMinWidth),
-        child: TileShape(
-          color: ink,
-          child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(MeSpace.s4, MeSpace.s2, MeSpace.s4, MeSpace.s2),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: MeSpace.s1,
-                  children: [
-                    Icon(pay ? Icons.south_east_rounded : Icons.north_west_rounded, size: MeSpace.s4, color: ink),
-                    Text(word, style: text.bodySmall?.copyWith(color: t.text)),
-                  ],
-                ),
-                Text(
-                  amount,
-                  style: text.titleLarge
-                      ?.copyWith(color: t.text, fontFeatures: const [FontFeature.tabularFigures()])
-                      .meDisplay,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+    final l10n = context.l10n, states = MeTokens.of(context).states;
+    return MeSum(
+      word: pay ? l10n.meOverviewAttentionToPay : l10n.meMoneyToReceive,
+      sign: pay ? Icons.south_east_rounded : Icons.north_west_rounded,
+      color: pay ? states.warning : states.success,
+      amount: shown
+          ? ref.watch(personalFormatProvider).moneyNamed(currency).formatMinor(cents)
+          : l10n.financesAmountMasked(currency),
+      said: shown ? null : l10n.financesAmountHidden,
     );
   }
 }

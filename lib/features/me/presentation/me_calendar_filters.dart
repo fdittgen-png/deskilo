@@ -13,6 +13,7 @@ import 'me_calendar_style.dart';
 class MeCalendarFilters extends StatelessWidget {
   const MeCalendarFilters({
     required this.businesses,
+    required this.tests,
     required this.offered,
     required this.business,
     required this.kinds,
@@ -23,6 +24,9 @@ class MeCalendarFilters extends StatelessWidget {
 
   /// The names of the businesses by their ids.
   final Map<String, String> businesses;
+
+  /// Which of them hold test data.
+  final Set<String> tests;
   final List<MeCalendarFilter> offered;
 
   /// What is chosen; null for all.
@@ -38,6 +42,7 @@ class MeCalendarFilters extends StatelessWidget {
       key: const ValueKey('me-calendar-filters'),
       keys: 'me-calendar-business',
       businesses: businesses,
+      tests: tests,
       chosen: business,
       onChosen: onBusiness,
       more: [

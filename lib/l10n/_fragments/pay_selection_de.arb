@@ -15,6 +15,7 @@
   "financesSelectionSummary": "{count, plural, one{1 Rechnung ausgewählt · {amount}} other{{count} Rechnungen ausgewählt · {amount}}}",
   "financesSelectionClear": "Auswahl aufheben",
   "financesSelectionOneBusiness": "Eine Zahlung gilt einem Betrieb in einer Währung: {business}.",
+  "financesSelectionHint": "Wählen Sie Rechnungen eines Betriebs aus, um sie zusammen zu bezahlen.",
   "financesPayAmount": "{amount} bezahlen",
   "financesIHavePaid": "Ich habe bezahlt",
   "financesPayTitle": "An {business} zahlen",

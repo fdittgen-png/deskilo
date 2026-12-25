@@ -3,14 +3,21 @@
 // What a page of Me is narrowed by: one choice among a few views, and the line of businesses, each in its own hue, that
 // began in the calendar.
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:schedule_board/schedule_board.dart' show FirstThatFits;
 
 import '../../l10n/context_l10n.dart';
+import '../../text/collation.dart';
+import '../../theme/status_colors.dart';
 import '../edge_fade_scroll.dart';
+import 'me_menu.dart';
 import 'me_source_chip.dart';
 import 'me_tokens.dart';
+
+/// What a page that is one view of several is given by the page around it: the name they share, and the choice among them.
+typedef MeViewOf = ({String title, Widget choice});
 
 /// One of the views of a [MeChoice].
 typedef MeView<T> = ({T value, String label, Key key});
@@ -35,21 +42,15 @@ class MeChoice<T extends Object> extends StatelessWidget {
         // recorder-key-exempt: each view names itself in the key of its words
         onSelectionChanged: (now) => onChosen(now.single),
       ),
-      MenuAnchor(
-        menuChildren: [
+      MeMenu<T>(
+        entries: [
           for (final view in views)
-            RadioMenuButton<T>(
-              key: view.key,
-              value: view.value,
-              groupValue: chosen,
-              // recorder-key-exempt: each view has its own key
-              onChanged: (now) => now == null ? null : onChosen(now),
-              child: Text(view.label),
-            ),
+            MeMenuEntry(key: view.key, value: view.value, checked: view.value == chosen, child: Text(view.label)),
         ],
-        builder: (context, menu, _) => OutlinedButton.icon(
+        onSelected: onChosen,
+        button: (context, act) => OutlinedButton.icon(
           key: const ValueKey('me-choice-menu'),
-          onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+          onPressed: act,
           iconAlignment: IconAlignment.end,
           icon: const Icon(Icons.expand_more_rounded),
           label: Text(
@@ -66,7 +67,7 @@ class MeChoice<T extends Object> extends StatelessWidget {
 /// What a page is narrowed by: its [choice] of views, then its [line] of chips; under one another in a window that has no
 /// room for both, and wherever something stands at the [end] of the first line: how what is left is ordered.
 class MeNarrowing extends StatelessWidget {
-  const MeNarrowing({super.key, required this.choice, this.line, this.end = const []});
+  const MeNarrowing({super.key, required this.choice, this.line, this.end = const [], this.apart = false});
 
   final Widget choice;
   final Widget? line;
@@ -74,6 +75,10 @@ class MeNarrowing extends StatelessWidget {
   /// What stands at the end of the line of the choice, from the way that says most to the one that takes least: the first
   /// that fits is taken.
   final List<Widget> end;
+
+  /// Whether the line stands under the choice at every width, and the choice in one place: where something may stand at its
+  /// end, or not, what a person has just tapped stays where it is.
+  final bool apart;
 
   /// The room from which on both stand on one line.
   static const double _together = 720;
@@ -87,7 +92,10 @@ class MeNarrowing extends StatelessWidget {
         child: choice,
       );
       final Widget first = end.isEmpty
-          ? Align(alignment: AlignmentDirectional.centerStart, child: views)
+          ? ConstrainedBox(
+              constraints: BoxConstraints(minHeight: apart ? MeLayout.minTarget : 0),
+              child: Align(alignment: AlignmentDirectional.centerStart, heightFactor: 1, child: views),
+            )
           : FirstThatFits(
               children: [
                 for (final end in end)
@@ -100,7 +108,7 @@ class MeNarrowing extends StatelessWidget {
               ],
             );
       if (line == null) return first;
-      if (end.isNotEmpty || room.maxWidth < _together) {
+      if (apart || end.isNotEmpty || room.maxWidth < _together) {
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [first, line]);
       }
       return Row(
@@ -194,6 +202,7 @@ class MeBusinessLine extends StatelessWidget {
     required this.businesses,
     required this.chosen,
     required this.onChosen,
+    this.tests = const {},
     this.more = const [],
   });
 
@@ -206,23 +215,42 @@ class MeBusinessLine extends StatelessWidget {
   /// The business the page is narrowed to; null for all of them.
   final String? chosen;
   final ValueChanged<String?> onChosen;
+
+  /// The ids of those that hold test data.
+  final Set<String> tests;
   final List<Widget> more;
 
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n, t = MeTokens.of(context), ids = businesses.keys.toList();
-    return MeChipLine(
-      label: l10n.meCalendarBusinessFilter,
-      chosen: chosen == null ? 0 : ids.indexOf(chosen!) + 1,
-      chips: [
-        MeSourceChip(
-          chipKey: ValueKey('$keys-all'),
-          label: l10n.meCalendarAllBusinesses,
-          icon: Icons.layers_outlined,
-          selected: chosen == null,
-          onSelected: () => onChosen(null),
-        ),
-        for (final MapEntry(key: id, value: name) in businesses.entries)
+  /// The chips of [businesses]: all of them first, then each by its name, so that they stand in one order on every page. A
+  /// business of the [tests] holds test data: it has the sign and the colour of that in place of a hue, and says so.
+  static List<Widget> chipsOf(
+    BuildContext context, {
+    required String keys,
+    required Map<String, String> businesses,
+    required String? chosen,
+    required ValueChanged<String?> onChosen,
+    Set<String> tests = const {},
+  }) {
+    final l10n = context.l10n, t = MeTokens.of(context);
+    return [
+      MeSourceChip(
+        chipKey: ValueKey('$keys-all'),
+        label: l10n.meCalendarAllBusinesses,
+        icon: Icons.layers_outlined,
+        selected: chosen == null,
+        onSelected: () => onChosen(null),
+      ),
+      for (final MapEntry(key: id, value: name)
+          in businesses.entries.toList()..sort((a, b) => compareNames(a.value, b.value)))
+        if (tests.contains(id))
+          MeSourceChip(
+            chipKey: ValueKey('$keys-$id'),
+            label: '$name · ${l10n.profilesPairDev}',
+            icon: Icons.science_outlined,
+            iconColor: AppEnvironmentColors.developmentOf(Theme.of(context).brightness),
+            selected: chosen == id,
+            onSelected: () => onChosen(id),
+          )
+        else
           MeSourceChip(
             chipKey: ValueKey('$keys-$id'),
             label: name,
@@ -230,6 +258,29 @@ class MeBusinessLine extends StatelessWidget {
             selected: chosen == id,
             onSelected: () => onChosen(id),
           ),
+    ];
+  }
+
+  /// What a line of [chips] keeps in sight when the businesses of [keys] stand on it after another choice: the last one
+  /// chosen, which narrows most, unless that is "all".
+  static int chosenOf(List<Widget> chips, {required String keys}) =>
+      chips.lastIndexWhere((chip) => chip is MeSourceChip && chip.selected && chip.chipKey != ValueKey('$keys-all'));
+
+  @override
+  Widget build(BuildContext context) {
+    final chips = chipsOf(
+      context,
+      keys: keys,
+      businesses: businesses,
+      tests: tests,
+      chosen: chosen,
+      onChosen: onChosen,
+    );
+    return MeChipLine(
+      label: context.l10n.meCalendarBusinessFilter,
+      chosen: math.max(0, chosenOf(chips, keys: keys)),
+      chips: [
+        ...chips,
         if (more.isNotEmpty) const MeChipDivider(),
         ...more,
       ],

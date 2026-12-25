@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:schedule_board_core/schedule_board_core.dart';
 
@@ -19,11 +21,21 @@ List<String> partsOf<T>(Board<T> board, BoardItem<T> item) {
 /// One item as a line: when, what and who, its state, and the one button most people come for. With [columns] its parts stand
 /// side by side, each under that of the line above; without, one under the other.
 class AgendaLine<T> extends StatelessWidget {
-  const AgendaLine({required this.board, required this.item, required this.day, this.columns, super.key});
+  const AgendaLine({
+    required this.board,
+    required this.item,
+    required this.day,
+    required this.hours,
+    this.columns,
+    super.key,
+  });
 
   final Board<T> board;
   final BoardItem<T> item;
   final Day day;
+
+  /// The width of the hours before it, the same for every line of a list: see [hoursIn].
+  final double hours;
 
   /// How many parts the longest of the lines has, where there is room for them beside each other.
   final int? columns;
@@ -32,6 +44,14 @@ class AgendaLine<T> extends StatelessWidget {
 
   /// The width kept for the button in a line of columns, whatever its word: the parts beside it stay in line.
   static const double _button = 208;
+
+  /// The width an hour takes on one line, in the words of the reader's clock.
+  static double hoursIn(BuildContext context) {
+    final words = BoardScope.wordsOf(context), style = Theme.of(context).textTheme.titleSmall;
+    return [
+      for (final hour in const [10, 22]) BoardLook.widthOf(context, style, [words.time(hour * 60)]),
+    ].fold(BoardLook.grown(context, 48), math.max);
+  }
 
   /// Whether lines of [width] have the room for columns, at the size of text in use.
   static bool sideBySide(BuildContext context, double width) => width >= BoardLook.grown(context, _roomForColumns);
@@ -46,26 +66,30 @@ class AgendaLine<T> extends StatelessWidget {
       label: board.wordsFor(context, item),
       excludeSemantics: true,
       onTap: open == null ? null : () => open(item),
-      child: InkWell(onTap: open == null ? null : () => open(item), child: _line(context)),
+      child: LineInk(onTap: open == null ? null : () => open(item), child: _line(context)),
     );
     if (columns == null) {
-      return WordsAndButton(
-        words: line,
-        button: action == null ? null : Padding(padding: const EdgeInsetsDirectional.only(end: 16), child: action),
+      return InkLine(
+        child: WordsAndButton(
+          words: line,
+          button: action == null ? null : Padding(padding: const EdgeInsetsDirectional.only(end: 16), child: action),
+        ),
       );
     }
-    return Row(
-      children: [
-        Expanded(child: line),
-        if (board.action != null)
-          SizedBox(
-            width: BoardLook.grown(context, _button),
-            child: Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: Padding(padding: const EdgeInsetsDirectional.only(end: 16), child: action),
+    return InkLine(
+      child: Row(
+        children: [
+          Expanded(child: line),
+          if (board.action != null)
+            SizedBox(
+              width: BoardLook.grown(context, _button),
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: Padding(padding: const EdgeInsetsDirectional.only(end: 16), child: action),
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -81,7 +105,7 @@ class AgendaLine<T> extends StatelessWidget {
         child: Row(
           children: [
             SizedBox(
-              width: BoardLook.grown(context, 48),
+              width: hours,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: span == null

@@ -17,10 +17,13 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_peek.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../domain/business_payables.dart';
 import '../../domain/business_receivables.dart';
 import '../../domain/purchase_obligation.dart';
@@ -59,7 +62,6 @@ Future<void> showBusinessDetail(
 ) => showAppSheet<void>(
   context: context,
   isScrollControlled: true,
-  showDragHandle: true,
   useSafeArea: true,
   builder: (_) => BusinessDetailSheet(detail: detail),
 );
@@ -73,85 +75,72 @@ class BusinessDetailSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final money = personalFormatOf(context).moneyNamed(detail.currency);
-    final format = personalFormatOf(context);
+    final format = personalFormatOf(context), money = format.moneyNamed(detail.currency);
     final filming = ref.watch(recordingPrivacyProvider);
-    final title = '${detail.name} · ${detail.currency}';
-    return DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.8,
-      maxChildSize: 0.95,
-      builder: (context, scroll) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(
-              left: AppSpacing.md,
-              right: AppSpacing.md,
-              bottom: AppSpacing.sm,
+    final hue = MeTokens.of(context).sourceHueOf(detail.target.workspaceId);
+    MeEntry row(String id, String title, int cents, {required List<Widget> lines, required String? invoice}) => MeEntry(
+      key: ValueKey('business-detail-row-$id'),
+      title: title,
+      hue: hue,
+      corner: Text(money.formatMinor(cents), key: ValueKey('business-detail-amount-$id')),
+      lines: lines,
+      onTap: () {
+        Navigator.of(context).pop();
+        unawaited(openMyInvoice(context, ref, detail.target, invoice, detail.name));
+      },
+    );
+    return MeSheet(
+      title: detail.name,
+      about: Text(detail.currency),
+      fills: true,
+      // the rows already read are the ones of before: when recording is switched they are read again
+      child: KeyedSubtree(
+        key: ValueKey(filming),
+        child: switch (detail) {
+          final ReceivablesDetail d => _PagedRows<ReceivableInvoiceRow, ReceivablesCursor>(
+            key: ValueKey('business-detail-${d.target.financeKey}-${d.currency}-${d.state?.wire}'),
+            load: (after) async {
+              final page = await ref.read(businessDetailLoaderProvider).receivables(
+                d.target.workspaceId,
+                d.currency,
+                state: d.state,
+                after: after,
+              );
+              return (rows: page.rows, next: page.next);
+            },
+            isRefusal: (e) => e is BusinessReceivablesRefusal,
+            rowBuilder: (r) => row(
+              r.invoiceId,
+              r.number,
+              r.stillDueCents + r.awaitingCents,
+              invoice: r.invoiceId,
+              lines: [
+                Text(r.memberName),
+                Text(l10n.myBusinessIssued(format.dates(DateShape.date).format(format.wall(r.issuedAt)))),
+              ],
             ),
-            child: Text(title, style: Theme.of(context).textTheme.titleMedium),
           ),
-          Expanded(
-            // the rows already read are the ones of before: when recording is switched they are read again
-            child: KeyedSubtree(key: ValueKey(filming), child: switch (detail) {
-              final ReceivablesDetail d => _PagedRows<ReceivableInvoiceRow, ReceivablesCursor>(
-                key: ValueKey('business-detail-${d.target.financeKey}-${d.currency}-${d.state?.wire}'),
-                scroll: scroll,
-                load: (after) async {
-                  final page = await ref.read(businessDetailLoaderProvider).receivables(
-                    d.target.workspaceId,
-                    d.currency,
-                    state: d.state,
-                    after: after,
-                  );
-                  return (rows: page.rows, next: page.next);
-                },
-                isRefusal: (e) => e is BusinessReceivablesRefusal,
-                rowBuilder: (r) => ListTile(
-                  key: ValueKey('business-detail-row-${r.invoiceId}'),
-                  title: Text('${r.number} · ${r.memberName}'),
-                  subtitle: Text(l10n.myBusinessIssued(format.dates(DateShape.date).format(format.wall(r.issuedAt)))),
-                  trailing: Text(
-                    money.formatMinor(r.stillDueCents + r.awaitingCents),
-                    key: ValueKey('business-detail-amount-${r.invoiceId}'),
-                  ),
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    unawaited(openMyInvoice(context, ref, d.target, r.invoiceId, d.name));
-                  },
-                ),
-              ),
-              final PayablesDetail d => _PagedRows<PayableRow, SupplierPayablesCursor>(
-                key: ValueKey('business-detail-${d.target.financeKey}-${d.currency}-${d.creditorKind}'),
-                scroll: scroll,
-                load: (after) async {
-                  final page = await ref.read(businessDetailLoaderProvider).payables(
-                    d.target.workspaceId,
-                    d.currency,
-                    creditorKind: d.creditorKind,
-                    after: after,
-                  );
-                  return (rows: page.rows, next: page.next);
-                },
-                isRefusal: (e) => e is BusinessPayablesRefusal,
-                rowBuilder: (r) => ListTile(
-                  key: ValueKey('business-detail-row-${r.obligation.id}'),
-                  title: Text(r.obligation.creditorName ?? l10n.myBusinessMemberExpenses),
-                  subtitle: r.purchase.reference.isEmpty ? null : Text(r.purchase.reference),
-                  trailing: Text(
-                    money.formatMinor(r.obligation.remainingCents),
-                    key: ValueKey('business-detail-amount-${r.obligation.id}'),
-                  ),
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    unawaited(openMyInvoice(context, ref, d.target, null, d.name));
-                  },
-                ),
-              ),
-            }),
+          final PayablesDetail d => _PagedRows<PayableRow, SupplierPayablesCursor>(
+            key: ValueKey('business-detail-${d.target.financeKey}-${d.currency}-${d.creditorKind}'),
+            load: (after) async {
+              final page = await ref.read(businessDetailLoaderProvider).payables(
+                d.target.workspaceId,
+                d.currency,
+                creditorKind: d.creditorKind,
+                after: after,
+              );
+              return (rows: page.rows, next: page.next);
+            },
+            isRefusal: (e) => e is BusinessPayablesRefusal,
+            rowBuilder: (r) => row(
+              r.obligation.id,
+              r.obligation.creditorName ?? l10n.myBusinessMemberExpenses,
+              r.obligation.remainingCents,
+              invoice: null,
+              lines: [if (r.purchase.reference.isNotEmpty) Text(r.purchase.reference)],
+            ),
           ),
-        ],
+        },
       ),
     );
   }
@@ -164,13 +153,11 @@ typedef _Page<R, C> = ({List<R> rows, C? next});
 class _PagedRows<R, C> extends StatefulWidget {
   const _PagedRows({
     super.key,
-    required this.scroll,
     required this.load,
     required this.isRefusal,
     required this.rowBuilder,
   });
 
-  final ScrollController scroll;
   final Future<_Page<R, C>> Function(C? after) load;
   final bool Function(Object error) isRefusal;
   final Widget Function(R row) rowBuilder;
@@ -229,46 +216,42 @@ class _PagedRowsState<R, C> extends State<_PagedRows<R, C>> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     if (_refused) {
-      return Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Text(l10n.myBusinessDetailRefused, key: const ValueKey('business-detail-refused')),
+      return MeNothing(
+        key: const ValueKey('business-detail-refused'),
+        icon: Icons.lock_outline_rounded,
+        text: l10n.myBusinessDetailRefused,
       );
     }
     return ListView(
       key: const ValueKey('business-detail-rows'),
-      controller: widget.scroll,
+      padding: const EdgeInsets.only(bottom: MeSpace.s6),
       children: [
         for (final r in _rows) widget.rowBuilder(r),
-        if (_started && _rows.isEmpty)
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Text(l10n.myBusinessDetailEmpty),
-          ),
+        if (_started && _rows.isEmpty) MeNothing(icon: Icons.inbox_outlined, text: l10n.myBusinessDetailEmpty),
         if (_loading)
           const Padding(
-            padding: EdgeInsets.all(AppSpacing.md),
+            padding: EdgeInsets.all(MeSpace.s4),
             child: LimitedBox(maxHeight: 64, child: LoadingView()),
           ),
         if (_failed)
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l10n.myBusinessUnavailable, key: const ValueKey('business-detail-failed')),
-                TextButton(
-                  key: const ValueKey('business-detail-retry'),
-                  onPressed: _more,
-                  child: Text(l10n.myBusinessRetry),
-                ),
-              ],
-            ),
+          MeNotice(
+            key: const ValueKey('business-detail-failed'),
+            text: l10n.myBusinessUnavailable,
+            action: l10n.myBusinessRetry,
+            actionKey: const ValueKey('business-detail-retry'),
+            onAction: _more,
           ),
         if (!_loading && !_failed && _started && _next != null)
-          TextButton(
-            key: const ValueKey('business-detail-more'),
-            onPressed: _more,
-            child: Text(l10n.portalDirectoryShowMore),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2),
+              child: TextButton(
+                key: const ValueKey('business-detail-more'),
+                onPressed: _more,
+                child: Text(l10n.portalDirectoryShowMore),
+              ),
+            ),
           ),
       ],
     );

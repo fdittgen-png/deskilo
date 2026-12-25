@@ -14,6 +14,7 @@ import '../../../../core/ui/me_kit/me_says.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/presentation/widgets/conversation_thread.dart' show showConversationThread;
+import '../../../workspace/providers/workspace_directory_providers.dart';
 import '../../domain/inbox_composition.dart';
 import '../../domain/inbox_order.dart';
 import '../../domain/messenger.dart';
@@ -127,6 +128,7 @@ class _UnifiedInboxState extends ConsumerState<UnifiedInboxView> {
           by: _by,
           unread: known?.unread ?? 0,
           businesses: _businesses,
+          tests: ref.watch(myDevelopmentWorkspaceIdsProvider),
           people: _people,
           onView: (view) => setState(() => _by = (view: view, place: _by.place, words: _by.words)),
           onPlace: (place) => setState(() => _by = (view: _by.view, place: place, words: _by.words)),

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/state/settled_value.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/course_places.dart';
 import '../domain/my_sessions.dart';
 import '../domain/my_sessions_list.dart';
@@ -35,7 +36,8 @@ List<MyCourse> watchMyCourses(
   if (shown.tab != MySessionsTab.upcoming) return const [];
   final business = <(String, String), HostEntry<MySessionItem>>{
     for (final e in composed.visible)
-      if (shown.source == null || e.source == shown.source)
+      if ((shown.source == null || e.source == shown.source) &&
+          (shown.workspaceId == null || e.item.workspaceId == shown.workspaceId))
         (e.source, e.item.workspaceId): e,
   };
   return [
@@ -111,6 +113,7 @@ class MyCourseEntry extends ConsumerWidget {
       place: course.place,
       clock: clock,
       business: of.item.workspaceName,
+      hue: MeTokens.of(context).sourceHueOf(of.item.workspaceId),
       cancel: () => ref
           .read(mySessionCourseCommandsProvider(course.host))
           .cancel(of.item.workspaceId, enrolmentId: course.place.enrolment.id),
@@ -125,12 +128,15 @@ class MyCourseEntry extends ConsumerWidget {
             inCourse: true,
           ),
         // the dates of the pages not read yet are said without an act
-        CourseDateLines(
-          clock: clock,
-          dates: [
-            for (final d in course.place.dates)
-              if (!listed.contains(d.sessionId)) d,
-          ],
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: MeSpace.s6),
+          child: CourseDateLines(
+            clock: clock,
+            dates: [
+              for (final d in course.place.dates)
+                if (!listed.contains(d.sessionId)) d,
+            ],
+          ),
         ),
       ],
     );

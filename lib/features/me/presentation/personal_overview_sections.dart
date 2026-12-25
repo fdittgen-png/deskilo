@@ -20,6 +20,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
@@ -194,7 +195,7 @@ class _NextBody extends ConsumerWidget {
             text: l10n.meOverviewNextHostFailed(
               slot.labels.isEmpty
                   ? l10n.meSourceUnnamed
-                  : slot.labels.join(', '),
+                  : slot.labels.toSet().join(', '),
             ),
             onRetry: () {
               composer.retry(slot.sourceId);
@@ -350,19 +351,12 @@ class _State extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = MeTokens.of(context), here = commitment.state == CommitmentState.ongoing;
-    final color = here ? t.states.success : t.secondaryText;
-    return Row(
-      spacing: MeSpace.s1,
-      children: [
-        Icon(here ? Icons.check_circle_outline : Icons.event_available_outlined, size: MeSpace.s4, color: color),
-        Flexible(
-          child: Text(
-            commitmentStateWords(context.l10n, commitment.state, kind: commitment.kind),
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: color),
-          ),
-        ),
-      ],
+    return DefaultTextStyle.merge(
+      style: Theme.of(context).textTheme.bodySmall,
+      child: MeStandingWords(
+        commitmentStateWords(context.l10n, commitment.state, kind: commitment.kind),
+        standing: commitment.state == CommitmentState.ongoing ? MeStanding.here : MeStanding.settled,
+      ),
     );
   }
 }

@@ -10,6 +10,7 @@
 // accounts, Privacy, a public space page) wears the Me layer too, and
 // nobody has to remember to theme it.
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -45,10 +46,14 @@ class _LayerChromeState extends State<LayerChrome> {
         isPersonalLayer(widget.router.state.uri.path);
   }
 
-  /// The delegate announces a route while the Router itself is building,
-  /// so the layer is re-read after that frame rather than inside it.
+  /// The layer changes in the frame that shows the page: what a page opens as it arrives wears its own layer. Where the
+  /// delegate announces a route while the Router itself is building, the layer is read again after that frame.
   void _routed() {
     if (_isMe() == _me) return;
+    if (SchedulerBinding.instance.schedulerPhase != SchedulerPhase.persistentCallbacks) {
+      setState(() => _me = !_me);
+      return;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _isMe() != _me) setState(() => _me = !_me);
     });

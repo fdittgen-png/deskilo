@@ -50,7 +50,7 @@
   "myReservationsCancel": "Reservierung stornieren",
   "myReservationsKeep": "Behalten",
   "myReservationsCancelTitle": "Diese Reservierung stornieren?",
-  "myReservationsCancelBody": "Der Server des Betriebs storniert sie. Der Platz ist dann für andere wieder frei.",
+  "myReservationsCancelBody": "Der Platz ist dann für andere wieder frei.",
   "myReservationsCancelDone": "Reservierung storniert.",
   "myReservationsCheckInDone": "Eingecheckt.",
   "myReservationsActionFailed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.",

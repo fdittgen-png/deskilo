@@ -12,6 +12,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/time_zones.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_says.dart';
@@ -65,9 +66,15 @@ class _WaitingRowState extends ConsumerState<_WaitingRow> {
         : personalFormatOf(context).wall(instant);
   }
 
-  String get _when {
-    final start = _wall(widget.place.startsAt);
-    return '${widget.format.dates(DateShape.weekdayMonthDay).format(start)} ${widget.format.wallTime(start)}';
+  String get _when => _day(_wall(widget.place.startsAt));
+
+  String _day(DateTime wall) =>
+      '${widget.format.dates(DateShape.weekdayMonthDay).format(wall)} ${widget.format.wallTime(wall)}';
+
+  /// Until when an offered place is kept, with the day where that is not today.
+  String _until(DateTime instant) {
+    final at = _wall(instant), today = DateUtils.isSameDay(at, _wall(ref.watch(clockProvider).now()));
+    return today ? widget.format.wallTime(at) : _day(at);
   }
 
   Future<void> _giveUp() async {
@@ -133,15 +140,21 @@ class _WaitingRowState extends ConsumerState<_WaitingRow> {
     final spoken = '${p.label}, $_when, ${p.businessName}';
     final key = '${p.host.installationId}-${p.id}';
     final status = p.offered
-        ? l10n.meWaitingOfferedUntil(widget.format.wallTime(_wall(p.offeredUntil!)))
+        ? l10n.meWaitingOfferedUntil(_until(p.offeredUntil!))
         : l10n.meWaitingPosition('${p.position ?? ''}');
+    final start = _wall(p.startsAt);
+    final (:from, :to) = meDayColumn(widget.format, start);
     return MeEntry(
       key: ValueKey('me-waiting-$key'),
       title: p.label,
       hue: MeTokens.of(context).sourceHueOf(p.businessId),
       standing: MeStanding.waiting,
+      from: from,
+      to: to,
       lines: [
-        Text('$_when · ${p.businessName}'),
+        Text(
+          '${widget.format.dates(DateShape.weekday).format(start)}, ${widget.format.wallTime(start)} · ${p.businessName}',
+        ),
         MeStandingWords(status, standing: MeStanding.waiting),
       ],
       button: Row(

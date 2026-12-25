@@ -98,3 +98,36 @@ class _RenderLine extends RenderBox
   @override
   void paint(PaintingContext context, Offset offset) => defaultPaint(context, offset);
 }
+
+/// A line that [LineInk] lies on: all of it, with what stands beside the words.
+class InkLine extends SingleChildRenderObjectWidget {
+  const InkLine({required Widget super.child, super.key});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderInkLine();
+}
+
+class _RenderInkLine extends RenderProxyBox {}
+
+/// The ink of the words of a line. They alone are tapped, for the button beside them does another thing; but what the tap
+/// opens is the line, so all of the [InkLine] around it lights up.
+class LineInk extends InkWell {
+  const LineInk({
+    required super.onTap,
+    required super.child,
+    super.canRequestFocus,
+    super.excludeFromSemantics,
+    super.borderRadius,
+    super.key,
+  });
+
+  @override
+  RectCallback getRectCallback(RenderBox referenceBox) => () {
+    RenderObject? line = referenceBox;
+    while (line != null && line is! _RenderInkLine) {
+      line = line.parent;
+    }
+    if (line is! _RenderInkLine) return Offset.zero & referenceBox.size;
+    return MatrixUtils.transformRect(line.getTransformTo(referenceBox), Offset.zero & line.size);
+  };
+}

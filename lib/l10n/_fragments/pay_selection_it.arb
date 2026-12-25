@@ -15,6 +15,7 @@
   "financesSelectionSummary": "{count, plural, one{1 fattura selezionata · {amount}} other{{count} fatture selezionate · {amount}}}",
   "financesSelectionClear": "Annulla la selezione",
   "financesSelectionOneBusiness": "Un pagamento è per una sola attività in una sola valuta: {business}.",
+  "financesSelectionHint": "Selezioni le fatture di una stessa attività per pagarle insieme.",
   "financesPayAmount": "Paga {amount}",
   "financesIHavePaid": "Ho pagato",
   "financesPayTitle": "Pagare {business}",

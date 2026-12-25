@@ -9475,7 +9475,7 @@
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
   },
-  "erasureStoreAnswers": "Vos réponses aux questions de l'espace",
+  "erasureStoreAnswers": "Vos réponses aux questions de l'entreprise",
   "@erasureStoreAnswers": {
     "description": "#1915 rights requests: erasureStoreAnswers"
   },
@@ -9490,7 +9490,7 @@
   },
   "erasureStoreEmployeeBankAccount": "Le compte bancaire de votre paie, avec tous les précédents",
   "erasureStoreEmploymentTerms": "Vos conditions d’emploi, que l’entreprise conserve",
-  "erasureStoreHeldAnswers": "Réponses sous une obligation de conservation documentée par l'espace",
+  "erasureStoreHeldAnswers": "Réponses sous une obligation de conservation documentée par l'entreprise",
   "@erasureStoreHeldAnswers": {
     "description": "#1915 rights requests: erasureStoreHeldAnswers"
   },
@@ -9510,11 +9510,11 @@
   "@erasureStoreOtherInstallations": {
     "description": "#1915 rights requests: erasureStoreOtherInstallations"
   },
-  "erasureStorePastBookings": "Réservations passées — l'historique d'occupation de l'espace",
+  "erasureStorePastBookings": "Réservations passées — l'historique d'occupation de l'entreprise",
   "@erasureStorePastBookings": {
     "description": "#1915 rights requests: erasureStorePastBookings"
   },
-  "erasureStoreProfile": "Votre profil (si c'est votre dernier espace)",
+  "erasureStoreProfile": "Votre profil (si c'est votre dernière entreprise)",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -11974,6 +11974,7 @@
   },
   "financesSelectInvoice": "Sélectionner {number}",
   "financesSelectionClear": "Vider la sélection",
+  "financesSelectionHint": "Sélectionnez les factures d’une même entreprise pour les payer ensemble.",
   "financesSelectionInvoiceAmount": "{number} · {amount}",
   "financesSelectionMonthAmount": "{month} : {amount}",
   "financesSelectionOneBusiness": "Un paiement est pour une seule entreprise, dans une seule devise : {business}.",
@@ -17787,7 +17788,7 @@
   "meDataWorkspaceSuperseded": "Le compte connecté a changé pendant la lecture de l’export. Rien n’a été proposé.",
   "meDataWorkspaceUnnamed": "Entreprise {id}",
   "meDataWorkspacesEmpty": "Votre compte ne nomme encore aucune entreprise.",
-  "meDataWorkspacesScope": "Chaque entreprise exporte ce qu’elle détient sur vous — adhésion, réservations, compte et factures — depuis son propre serveur, un fichier par entreprise. La part de votre compte personnel est la carte ci-dessus.",
+  "meDataWorkspacesScope": "Chaque entreprise exporte ce qu’elle détient sur vous — adhésion, réservations, compte et factures — depuis son propre serveur, un fichier par entreprise. La part de votre compte personnel se trouve au-dessus.",
   "meDataWorkspacesTitle": "Vos données dans chaque entreprise",
   "meDemoSessionBadgeHint": "Vous explorez une entreprise de démonstration. Rien ici ne quitte cet appareil.",
   "meDockHello": "Salut {name}",
@@ -18985,7 +18986,7 @@
   "myMembershipPlanShare": "Votre formule : une part de {share}",
   "myReservationsActionFailed": "Cela n’a pas pu être fait. Réessayez dans un instant.",
   "myReservationsCancel": "Annuler la réservation",
-  "myReservationsCancelBody": "Le serveur de l’entreprise l’annule. La place est de nouveau libre pour les autres.",
+  "myReservationsCancelBody": "La place est de nouveau libre pour les autres.",
   "myReservationsCancelDone": "Réservation annulée.",
   "myReservationsCancelTitle": "Annuler cette réservation ?",
   "myReservationsChangePeriod": "Changer de période",
@@ -21406,7 +21407,7 @@
       }
     }
   },
-  "privacyNoticeEssential": "Nécessaire au fonctionnement du compte et de l'espace",
+  "privacyNoticeEssential": "Nécessaire au fonctionnement du compte et de l'entreprise",
   "@privacyNoticeEssential": {
     "description": "#1914 privacy notice: privacyNoticeEssential"
   },
@@ -21542,7 +21543,7 @@
   "privacySectionPolicy": "Consentement et politique",
   "privacySectionRequests": "Demandes relatives à vos droits",
   "privacySelfServiceOff": "Cet espace traite lui-même les demandes sur les données. Déposez une demande de droits : l’administrateur des données personnelles y répondra.",
-  "privacySpaceNotice": "La notice de confidentialité de cet espace",
+  "privacySpaceNotice": "La notice de confidentialité de cette entreprise",
   "@privacySpaceNotice": {
     "description": "#1914 privacy notice: privacySpaceNotice"
   },
@@ -25872,7 +25873,7 @@
       }
     }
   },
-  "rightsRequestTargetUnknown": "Pour un espace qui n'est plus dans votre liste",
+  "rightsRequestTargetUnknown": "Pour une entreprise qui n'est plus dans votre liste",
   "@rightsRequestTargetUnknown": {
     "description": "#2558 account rights: exact target and retention honesty"
   },
@@ -25880,7 +25881,7 @@
   "@rightsRequestsEmpty": {
     "description": "#1915 rights requests: rightsRequestsEmpty"
   },
-  "rightsRequestsHint": "Demandez à l'espace une copie, une rectification, une limitation ou un effacement — réponse sous un mois calendaire.",
+  "rightsRequestsHint": "Demandez à l'entreprise une copie, une rectification, une limitation ou un effacement — réponse sous un mois calendaire.",
   "@rightsRequestsHint": {
     "description": "#1915 rights requests: rightsRequestsHint"
   },
@@ -25888,7 +25889,7 @@
   "@rightsRequestsTitle": {
     "description": "#1915 rights requests: rightsRequestsTitle"
   },
-  "rightsStatusCompleted": "Traitée — l'espace a consigné ce qu'il a fait",
+  "rightsStatusCompleted": "Traitée — l'entreprise a consigné ce qu'elle a fait",
   "@rightsStatusCompleted": {
     "description": "#1915 rights requests: rightsStatusCompleted"
   },

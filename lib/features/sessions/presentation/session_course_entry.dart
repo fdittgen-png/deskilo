@@ -2,7 +2,8 @@
 //
 // A course a person is in, as one entry: its title, the next date, how many are to come, what is open, and "Cancel the
 // course", which asks first and says what happens to the amount. What it ended with is the server's answer. A course given
-// up but still owed stays an entry until it is settled.
+// up but still owed stays an entry until it is settled. In the person's own list, which holds several businesses, it is an
+// entry of Me in the colour of its business.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,6 +11,8 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/open_modal.dart';
 import '../application/session_course_commands.dart';
 import '../domain/course_places.dart';
@@ -27,6 +30,7 @@ class SessionCourseEntry extends ConsumerStatefulWidget {
     required this.onCancelled,
     required this.dates,
     this.business,
+    this.hue,
   });
 
   final CoursePlace place;
@@ -43,6 +47,9 @@ class SessionCourseEntry extends ConsumerStatefulWidget {
 
   /// The name of the business, where the list holds several.
   final String? business;
+
+  /// The colour of the business in Me, where the entry is one of the person's own list.
+  final Color? hue;
 
   @override
   ConsumerState<SessionCourseEntry> createState() => _SessionCourseEntryState();
@@ -149,6 +156,75 @@ class _SessionCourseEntryState extends ConsumerState<SessionCourseEntry> {
     final deadline = _place.enrolment.cancelDeadline;
     final now = ref.watch(clockProvider).now();
     final count = l10n.courseDatesToCome(_place.dates.length);
+    final hue = widget.hue;
+    final quiet = hue == null ? theme.textTheme.bodySmall : null;
+    final said = [
+      if (widget.business case final name?) Text(name, style: quiet),
+      if (!_place.enrolment.active)
+        Text(l10n.courseGivenUp, key: ValueKey('course-given-up-$id')),
+      if (_place.dates.firstOrNull case final next?)
+        Text(
+          l10n.courseNext(widget.clock.when(next.startsAt)),
+          key: ValueKey('course-next-$id'),
+        ),
+      if (money != null)
+        Text(
+          money,
+          key: ValueKey('course-money-$id'),
+          style: hue == null ? theme.textTheme.labelLarge : null,
+        ),
+      if (_place.cancellable &&
+          (_place.enrolment.priceMinor ?? 0) > 0 &&
+          deadline != null &&
+          deadline.isAfter(now))
+        Text(
+          l10n.courseCancelUntil(widget.clock.when(deadline)),
+          key: ValueKey('course-deadline-$id'),
+          style: quiet,
+        ),
+    ];
+    final cancel = _place.cancellable
+        ? TextButton(
+            key: ValueKey('course-cancel-$id'),
+            onPressed: _busy ? null : _ask,
+            child: Text(
+              l10n.courseCancel,
+              semanticsLabel: l10n.sessionActOn(
+                l10n.courseCancel,
+                _place.course.title,
+              ),
+            ),
+          )
+        : null;
+    final dates = _place.dates.isEmpty
+        ? null
+        : ExpansionTile(
+            key: ValueKey('course-dates-$id'),
+            tilePadding: hue == null ? EdgeInsets.zero : null,
+            title: Text(count),
+            children: widget.dates,
+          );
+    if (hue != null) {
+      final next = _place.dates.firstOrNull;
+      final day = next == null ? null : meDayColumn(widget.clock.format, widget.clock.wall(next.startsAt));
+      return Column(
+        key: ValueKey('course-entry-$id'),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          MeEntry(
+            title: _place.course.title,
+            hue: hue,
+            standing: _place.enrolment.active ? MeStanding.settled : MeStanding.over,
+            from: day?.from,
+            to: day?.to,
+            face: day == null ? MeFace.sign(Icons.event_repeat_outlined, hue: hue) : null,
+            lines: said,
+            button: cancel,
+          ),
+          ?dates,
+        ],
+      );
+    }
     return Card(
       key: ValueKey('course-entry-$id'),
       elevation: 0,
@@ -159,51 +235,12 @@ class _SessionCourseEntryState extends ConsumerState<SessionCourseEntry> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(_place.course.title, style: theme.textTheme.titleMedium),
-            if (widget.business case final name?)
-              Text(name, style: theme.textTheme.bodySmall),
-            if (!_place.enrolment.active)
-              Text(l10n.courseGivenUp, key: ValueKey('course-given-up-$id')),
-            if (_place.dates.firstOrNull case final next?)
-              Text(
-                l10n.courseNext(widget.clock.when(next.startsAt)),
-                key: ValueKey('course-next-$id'),
-              ),
-            if (money != null)
-              Text(
-                money,
-                key: ValueKey('course-money-$id'),
-                style: theme.textTheme.labelLarge,
-              ),
-            if (_place.cancellable &&
-                (_place.enrolment.priceMinor ?? 0) > 0 &&
-                deadline != null &&
-                deadline.isAfter(now))
-              Text(
-                l10n.courseCancelUntil(widget.clock.when(deadline)),
-                key: ValueKey('course-deadline-$id'),
-                style: theme.textTheme.bodySmall,
-              ),
-            if (_place.dates.isNotEmpty)
-              ExpansionTile(
-                key: ValueKey('course-dates-$id'),
-                tilePadding: EdgeInsets.zero,
-                title: Text(count),
-                children: widget.dates,
-              ),
-            if (_place.cancellable)
+            ...said,
+            ?dates,
+            if (cancel != null)
               Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: TextButton(
-                  key: ValueKey('course-cancel-$id'),
-                  onPressed: _busy ? null : _ask,
-                  child: Text(
-                    l10n.courseCancel,
-                    semanticsLabel: l10n.sessionActOn(
-                      l10n.courseCancel,
-                      _place.course.title,
-                    ),
-                  ),
-                ),
+                child: cancel,
               ),
           ],
         ),

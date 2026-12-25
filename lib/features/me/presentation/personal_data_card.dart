@@ -13,8 +13,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/files/file_delivery.dart';
 import '../../../core/files/file_delivery_notice.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_typography.dart';
+import '../../../core/ui/me_kit/me_columns.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/personal_export.dart';
 import '../providers/me_providers.dart';
@@ -63,13 +64,12 @@ class _PersonalDataCardState extends ConsumerState<PersonalDataCard> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final answer = ref.watch(personalExportProvider);
     final export = answer.value;
     final Widget state;
     if (answer.isLoading && !answer.hasValue) {
       state = const Padding(
-        padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+        padding: EdgeInsets.all(MeSpace.s4),
         child: LinearProgressIndicator(
           key: ValueKey('me-data-personal-loading'),
         ),
@@ -80,82 +80,70 @@ class _PersonalDataCardState extends ConsumerState<PersonalDataCard> {
       final unsupported =
           error is PersonalExportRefused &&
           error.failure == PersonalExportFailure.unsupported;
-      state = Column(
+      state = MeNotice(
         key: ValueKey(
           unsupported
               ? 'me-data-personal-unavailable'
               : 'me-data-personal-failed',
         ),
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            _personalExportProblem(l10n, error),
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.error,
-            ),
-          ),
-          if (!unsupported)
-            TextButton(
-              key: const ValueKey('me-data-personal-retry'),
-              onPressed: () => ref.invalidate(personalExportProvider),
-              child: Text(l10n.commonRetry),
-            ),
-        ],
+        text: _personalExportProblem(l10n, error),
+        action: unsupported ? null : l10n.commonRetry,
+        actionKey: const ValueKey('me-data-personal-retry'),
+        onAction: () => ref.invalidate(personalExportProvider),
       );
     } else if (export != null) {
-      state = Column(
+      state = Padding(
         key: const ValueKey('me-data-personal-loaded'),
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.meDataPersonalSummary(
-              export.conversations,
-              export.messages,
-              export.workspaces,
+        padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, MeSpace.s2),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: MeSpace.s3,
+          children: [
+            Text(
+              l10n.meDataPersonalSummary(
+                export.conversations,
+                export.messages,
+                export.workspaces,
+              ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: FilledButton.icon(
+            FilledButton.tonalIcon(
               key: const ValueKey('me-data-personal-export'),
               onPressed: _delivering ? null : () => _deliver(export),
               icon: const Icon(Icons.download_outlined),
               label: Text(l10n.meDataPersonalExport),
             ),
-          ),
-        ],
+          ],
+        ),
       );
     } else {
       state = const SizedBox.shrink();
     }
-    return Card(
+    return Column(
       key: const ValueKey('me-data-personal'),
-      margin: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.sm,
-      ),
-      child: Padding(
-        padding: AppSpacing.lgAll,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.meDataPersonalTitle,
-              style: theme.textTheme.titleMedium?.strong,
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              l10n.meDataPersonalScope,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            state,
-          ],
-        ),
-      ),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        MeHeading(l10n.meDataPersonalTitle),
+        FileScope(l10n.meDataPersonalScope),
+        state,
+      ],
     );
   }
+}
+
+/// What a file holds, under its heading.
+class FileScope extends StatelessWidget {
+  const FileScope(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4),
+    child: MeReadingColumn(
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
+      ),
+    ),
+  );
 }

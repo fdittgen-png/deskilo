@@ -25,7 +25,7 @@ class MeCalendarItemPeek extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = MeTokens.of(context), text = Theme.of(context).textTheme, l10n = context.l10n;
+    final t = MeTokens.of(context), l10n = context.l10n;
     final format = personalFormatOf(context), taught = item.kind == MeCalendarKind.teaching;
     final hue = item.businessId.isEmpty ? t.accent : t.sourceHueOf(item.businessId);
     final until = item.allDay ? null : item.until;
@@ -36,16 +36,7 @@ class MeCalendarItemPeek extends ConsumerWidget {
         format.dateTime(item.at),
       if (until != null) format.time(until),
     ].join(' – ');
-    Widget line(IconData icon, String said, String key) => Padding(
-      padding: const EdgeInsets.only(bottom: MeSpace.s3),
-      child: Row(
-        children: [
-          Icon(icon, color: t.secondaryText),
-          const SizedBox(width: MeSpace.s3),
-          Expanded(child: Text(said, key: ValueKey(key), style: text.bodyLarge)),
-        ],
-      ),
-    );
+    Widget line(IconData icon, String said, String key) => MeFact(icon, said, key: ValueKey(key));
     return MeSheet(
       key: const ValueKey('me-calendar-peek'),
       title: meCalendarTitleOf(l10n, item),
@@ -75,7 +66,7 @@ class MeCalendarItemPeek extends ConsumerWidget {
         ),
       },
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s3, MeSpace.s4, 0),
+        padding: const EdgeInsets.only(top: MeSpace.s3),
         children: [
           line(Icons.label_outline, meCalendarItemKind(l10n, item), 'me-calendar-peek-kind'),
           if (item.business.isNotEmpty) line(Icons.storefront_outlined, item.business, 'me-calendar-peek-place'),

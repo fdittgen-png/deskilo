@@ -4,7 +4,7 @@
   "@rightsRequestsTitle": {
     "description": "#1915 rights requests: rightsRequestsTitle"
   },
-  "rightsRequestsHint": "Bitten Sie den Bereich um eine Kopie, Berichtigung, Einschränkung oder Löschung — Antwort innerhalb eines Kalendermonats.",
+  "rightsRequestsHint": "Bitten Sie den Betrieb um eine Kopie, Berichtigung, Einschränkung oder Löschung — Antwort innerhalb eines Kalendermonats.",
   "@rightsRequestsHint": {
     "description": "#1915 rights requests: rightsRequestsHint"
   },
@@ -73,7 +73,7 @@
       }
     }
   },
-  "rightsStatusCompleted": "Beantwortet — der Bereich hat festgehalten, was er getan hat",
+  "rightsStatusCompleted": "Beantwortet — der Betrieb hat festgehalten, was er getan hat",
   "@rightsStatusCompleted": {
     "description": "#1915 rights requests: rightsStatusCompleted"
   },
@@ -106,11 +106,11 @@
   "@erasureStoreMessages": {
     "description": "#1915 rights requests: erasureStoreMessages"
   },
-  "erasureStoreAnswers": "Ihre Antworten auf die Fragen des Bereichs",
+  "erasureStoreAnswers": "Ihre Antworten auf die Fragen des Betriebs",
   "@erasureStoreAnswers": {
     "description": "#1915 rights requests: erasureStoreAnswers"
   },
-  "erasureStoreProfile": "Ihr Profil (wenn dies Ihr letzter Bereich ist)",
+  "erasureStoreProfile": "Ihr Profil (wenn dies Ihr letzter Betrieb ist)",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -122,7 +122,7 @@
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
   },
-  "erasureStorePastBookings": "Vergangene Buchungen — der Belegungsnachweis des Bereichs",
+  "erasureStorePastBookings": "Vergangene Buchungen — der Belegungsnachweis des Betriebs",
   "@erasureStorePastBookings": {
     "description": "#1915 rights requests: erasureStorePastBookings"
   },
@@ -130,7 +130,7 @@
   "@erasureStoreMembership": {
     "description": "#1915 rights requests: erasureStoreMembership"
   },
-  "erasureStoreHeldAnswers": "Antworten unter einer vom Bereich dokumentierten Aufbewahrungspflicht",
+  "erasureStoreHeldAnswers": "Antworten unter einer vom Betrieb dokumentierten Aufbewahrungspflicht",
   "@erasureStoreHeldAnswers": {
     "description": "#1915 rights requests: erasureStoreHeldAnswers"
   },
@@ -155,7 +155,7 @@
       }
     }
   },
-  "rightsRequestTargetUnknown": "An einen Bereich, der nicht mehr in Ihrer Liste steht",
+  "rightsRequestTargetUnknown": "An einen Betrieb, der nicht mehr in Ihrer Liste steht",
   "@rightsRequestTargetUnknown": {
     "description": "#2558 account rights: exact target and retention honesty"
   },

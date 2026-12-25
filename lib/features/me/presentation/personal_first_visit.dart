@@ -28,7 +28,6 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../application/personal_commitments.dart';
 import '../application/personal_overview.dart';
 import '../domain/getting_started.dart';
-import '../domain/greeting.dart';
 import '../domain/my_spaces.dart';
 import '../domain/personal_workspace_refs.dart';
 import '../providers/me_providers.dart';

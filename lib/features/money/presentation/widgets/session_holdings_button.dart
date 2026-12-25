@@ -10,15 +10,17 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../providers/bank_statement_providers.dart' show WorkspaceFeature, enabledFeaturesSyncProvider;
 
+/// Whether there is a What I hold to go to: while the business's session passes are on.
+bool offersSessionHoldings(WidgetRef ref) => ref
+    .watch(enabledFeaturesSyncProvider)
+    .containsAll(const {WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses});
+
 class SessionHoldingsButton extends ConsumerWidget {
   const SessionHoldingsButton({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final features = ref.watch(enabledFeaturesSyncProvider);
-    if (!features.contains(WorkspaceFeature.sessions) || !features.contains(WorkspaceFeature.sessionPasses)) {
-      return const SizedBox.shrink();
-    }
+    if (!offersSessionHoldings(ref)) return const SizedBox.shrink();
     return IconButton(
       key: const ValueKey('session-holdings-open'),
       tooltip: context.l10n.sessionHoldingsTitle,

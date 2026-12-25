@@ -17180,7 +17180,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get erasureStoreAnswers =>
-      'Sus respuestas a las preguntas del espacio';
+      'Sus respuestas a las preguntas del negocio';
 
   @override
   String get erasureStoreBackups =>
@@ -17204,7 +17204,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get erasureStoreHeldAnswers =>
-      'Respuestas bajo una obligación de conservación documentada por el espacio';
+      'Respuestas bajo una obligación de conservación documentada por el negocio';
 
   @override
   String get erasureStoreMembership =>
@@ -17222,10 +17222,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get erasureStorePastBookings =>
-      'Reservas pasadas — el registro de ocupación del espacio';
+      'Reservas pasadas — el registro de ocupación del negocio';
 
   @override
-  String get erasureStoreProfile => 'Su perfil (si es su último espacio)';
+  String get erasureStoreProfile => 'Su perfil (si es su último negocio)';
 
   @override
   String get errorOffline =>
@@ -21542,6 +21542,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get financesSelectionClear => 'Borrar la selección';
+
+  @override
+  String get financesSelectionHint =>
+      'Seleccione facturas de un mismo negocio para pagarlas juntas.';
 
   @override
   String financesSelectionInvoiceAmount(String number, String amount) {
@@ -32102,7 +32106,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meDataWorkspacesScope =>
-      'Cada negocio exporta lo que conserva sobre usted — afiliación, reservas, cuenta y facturas — desde su propio servidor, un archivo por negocio. La parte de su cuenta personal es la tarjeta de arriba.';
+      'Cada negocio exporta lo que conserva sobre usted — afiliación, reservas, cuenta y facturas — desde su propio servidor, un archivo por negocio. La parte de su cuenta personal está arriba.';
 
   @override
   String get meDataWorkspacesTitle => 'Sus datos en cada negocio';
@@ -34511,7 +34515,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get myReservationsCancelBody =>
-      'El servidor del negocio la cancela. El puesto vuelve a quedar libre para los demás.';
+      'El puesto vuelve a quedar libre para los demás.';
 
   @override
   String get myReservationsCancelDone => 'Reserva cancelada.';
@@ -39878,7 +39882,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get privacyNoticeEssential => 'Necesario para la cuenta y el espacio';
+  String get privacyNoticeEssential => 'Necesario para la cuenta y el negocio';
 
   @override
   String get privacyNoticeNotRecorded => 'no registrado por el operador';
@@ -40017,7 +40021,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este espacio gestiona él mismo las solicitudes de datos. Presente una solicitud de derechos y el administrador de datos personales la responderá.';
 
   @override
-  String get privacySpaceNotice => 'El aviso de privacidad de este espacio';
+  String get privacySpaceNotice => 'El aviso de privacidad de este negocio';
 
   @override
   String get privacySpaceNoticeAcknowledge => 'He leído este aviso';
@@ -47477,21 +47481,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get rightsRequestTargetUnknown =>
-      'Para un espacio que ya no está en su lista';
+      'Para un negocio que ya no está en su lista';
 
   @override
   String get rightsRequestsEmpty => 'Aún no hay solicitudes.';
 
   @override
   String get rightsRequestsHint =>
-      'Pida al espacio una copia, una rectificación, una limitación o la supresión — respuesta en un mes natural.';
+      'Pida al negocio una copia, una rectificación, una limitación o la supresión — respuesta en un mes natural.';
 
   @override
   String get rightsRequestsTitle => 'Mis solicitudes de derechos';
 
   @override
   String get rightsStatusCompleted =>
-      'Atendida — el espacio registró lo que hizo';
+      'Atendida — el negocio registró lo que hizo';
 
   @override
   String rightsStatusExtended(String date, String reason) {

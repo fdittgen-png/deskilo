@@ -17239,7 +17239,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get erasureStoreAnswers =>
-      'Ihre Antworten auf die Fragen des Bereichs';
+      'Ihre Antworten auf die Fragen des Betriebs';
 
   @override
   String get erasureStoreBackups =>
@@ -17263,7 +17263,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get erasureStoreHeldAnswers =>
-      'Antworten unter einer vom Bereich dokumentierten Aufbewahrungspflicht';
+      'Antworten unter einer vom Betrieb dokumentierten Aufbewahrungspflicht';
 
   @override
   String get erasureStoreMembership =>
@@ -17281,11 +17281,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get erasureStorePastBookings =>
-      'Vergangene Buchungen — der Belegungsnachweis des Bereichs';
+      'Vergangene Buchungen — der Belegungsnachweis des Betriebs';
 
   @override
   String get erasureStoreProfile =>
-      'Ihr Profil (wenn dies Ihr letzter Bereich ist)';
+      'Ihr Profil (wenn dies Ihr letzter Betrieb ist)';
 
   @override
   String get errorOffline =>
@@ -21611,6 +21611,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get financesSelectionClear => 'Auswahl aufheben';
+
+  @override
+  String get financesSelectionHint =>
+      'Wählen Sie Rechnungen eines Betriebs aus, um sie zusammen zu bezahlen.';
 
   @override
   String financesSelectionInvoiceAmount(String number, String amount) {
@@ -32211,7 +32215,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meDataWorkspacesScope =>
-      'Jeder Betrieb exportiert, was er über Sie hält – Mitgliedschaft, Buchungen, Konto und Rechnungen – von seinem eigenen Server, eine Datei je Betrieb. Der Teil Ihres persönlichen Kontos ist die Karte oben.';
+      'Jeder Betrieb exportiert, was er über Sie hält – Mitgliedschaft, Buchungen, Konto und Rechnungen – von seinem eigenen Server, eine Datei je Betrieb. Der Teil Ihres persönlichen Kontos steht darüber.';
 
   @override
   String get meDataWorkspacesTitle => 'Ihre Daten in jedem Betrieb';
@@ -34625,7 +34629,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get myReservationsCancelBody =>
-      'Der Server des Betriebs storniert sie. Der Platz ist dann für andere wieder frei.';
+      'Der Platz ist dann für andere wieder frei.';
 
   @override
   String get myReservationsCancelDone => 'Reservierung storniert.';
@@ -40007,7 +40011,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get privacyNoticeEssential => 'Für Konto und Bereich erforderlich';
+  String get privacyNoticeEssential => 'Für Konto und Betrieb erforderlich';
 
   @override
   String get privacyNoticeNotRecorded => 'vom Betreiber nicht angegeben';
@@ -40146,7 +40150,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Bereich bearbeitet Datenanfragen selbst. Stellen Sie eine Betroffenenanfrage; der oder die Verantwortliche für personenbezogene Daten beantwortet sie.';
 
   @override
-  String get privacySpaceNotice => 'Die Datenschutzhinweise dieses Bereichs';
+  String get privacySpaceNotice => 'Die Datenschutzhinweise dieses Betriebs';
 
   @override
   String get privacySpaceNoticeAcknowledge => 'Ich habe diese Hinweise gelesen';
@@ -47632,21 +47636,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rightsRequestTargetUnknown =>
-      'An einen Bereich, der nicht mehr in Ihrer Liste steht';
+      'An einen Betrieb, der nicht mehr in Ihrer Liste steht';
 
   @override
   String get rightsRequestsEmpty => 'Noch kein Antrag.';
 
   @override
   String get rightsRequestsHint =>
-      'Bitten Sie den Bereich um eine Kopie, Berichtigung, Einschränkung oder Löschung — Antwort innerhalb eines Kalendermonats.';
+      'Bitten Sie den Betrieb um eine Kopie, Berichtigung, Einschränkung oder Löschung — Antwort innerhalb eines Kalendermonats.';
 
   @override
   String get rightsRequestsTitle => 'Meine Anträge auf Betroffenenrechte';
 
   @override
   String get rightsStatusCompleted =>
-      'Beantwortet — der Bereich hat festgehalten, was er getan hat';
+      'Beantwortet — der Betrieb hat festgehalten, was er getan hat';
 
   @override
   String rightsStatusExtended(String date, String reason) {

@@ -3,10 +3,13 @@
 // #4921 S1 -- Me's peek, the L2 surface (ME_DESIGN_LANGUAGE.md §5.4): a look at one thing without leaving the page. A
 // bottom sheet with its handle on a phone and a tablet, a panel from the end edge at the desk; the content decides nothing
 // about which.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../adaptive/window_class.dart';
 import '../app_sheet.dart';
+import '../kit/copy_value.dart';
 import 'me_side_panel.dart';
 import 'me_tokens.dart';
 
@@ -104,7 +107,8 @@ class MeSheet extends StatelessWidget {
                     key: closeKey ?? const ValueKey('me-sheet-close'),
                     tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                     icon: const Icon(Icons.close_rounded),
-                    onPressed: () => Navigator.of(context).pop(),
+                    // a task asks before it loses what was typed in it
+                    onPressed: () => unawaited(Navigator.of(context).maybePop()),
                   ),
                 ],
               ),
@@ -121,4 +125,36 @@ class MeSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+/// One thing a sheet says about what it is opened for, after the sign of what it is: when, where, how it stands.
+class MeFact extends StatelessWidget {
+  const MeFact(this.sign, this.text, {super.key, this.color, this.copies = false});
+
+  final IconData sign;
+  final String text;
+
+  /// The colour of its sign where that says something, that of a state.
+  final Color? color;
+
+  /// Whether it is taken elsewhere, as an address is: it can be marked, and copied with one tap.
+  final bool copies;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s3),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(sign, color: color ?? MeTokens.of(context).secondaryText),
+        const SizedBox(width: MeSpace.s3),
+        Expanded(
+          child: copies
+              ? SelectableText(text, style: Theme.of(context).textTheme.bodyLarge)
+              : Text(text, style: Theme.of(context).textTheme.bodyLarge),
+        ),
+        if (copies) CopyValueButton(value: text),
+      ],
+    ),
+  );
 }

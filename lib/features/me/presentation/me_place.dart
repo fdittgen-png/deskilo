@@ -21,7 +21,6 @@ import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_menu.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
-import '../../../core/ui/tap_room.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace.dart';
 import '../application/personal_spaces_view.dart';
@@ -264,18 +263,10 @@ class _TestSide extends ConsumerWidget implements MeEntryControl {
       alignment: AlignmentDirectional.centerStart,
       heightFactor: 1,
       child: entry.action == PersonalSpaceAction.open && local != null
-          ? TapRoom(
-              child: TextButton(
-                key: ValueKey('my-space-open-$id'),
-                style: TextButton.styleFrom(
-                  minimumSize: Size.zero,
-                  padding: EdgeInsets.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  visualDensity: VisualDensity.standard,
-                ),
-                onPressed: () => openMySpace(ref, context, local),
-                child: Text(l10n.mySpacesOpenTest),
-              ),
+          ? MeLineAct(
+              l10n.mySpacesOpenTest,
+              key: ValueKey('my-space-open-$id'),
+              onPressed: () => openMySpace(ref, context, local),
             )
           : Text(placeStanding(l10n, entry), key: ValueKey('my-space-state-$id')),
     );

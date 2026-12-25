@@ -125,7 +125,7 @@ class ProfilesScreen extends ConsumerWidget {
                     ? labels.environmentDev : labels.environmentProd),
                 // #974 — the home site, and a tap to change it,
                 // once the workspace has more than one.
-                if (sites) _HomeSiteLine(member: member!),
+                if (sites) _HomeSiteLine(member: member),
               ],
             ),
             trailing: Row(
@@ -182,7 +182,7 @@ class ProfilesScreen extends ConsumerWidget {
           // one set of owners — the dev side is the one that
           // always exists (prod ⊆ dev, 0185).
           onTap: () =>
-              showWorkspaceOwnersSheet(context, ref, group.first),
+              showWorkspaceOwnersSheet(context, group.first),
         ),
     ],
   );

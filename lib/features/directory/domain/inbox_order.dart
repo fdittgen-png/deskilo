@@ -20,17 +20,11 @@ typedef InboxNarrowing = ({InboxView view, String? place, String words});
 /// What a person marked a conversation with, on its server or on this device.
 typedef InboxMarked = ({bool Function(InboxEntry entry) pinned, bool Function(InboxEntry entry) archived});
 
-/// The businesses the conversations of [entries] take place in, by id, in the order of their names.
-Map<String, String> inboxBusinesses(Iterable<InboxEntry> entries) {
-  final names = {
-    for (final entry in entries)
-      if (entry.workspaceId case final id? when entry.workspaceName.isNotEmpty) id: entry.workspaceName,
-  };
-  return {
-    for (final MapEntry(:key, :value) in names.entries.toList()..sort((a, b) => compareNames(a.value, b.value)))
-      key: value,
-  };
-}
+/// The businesses the conversations of [entries] take place in, by id.
+Map<String, String> inboxBusinesses(Iterable<InboxEntry> entries) => {
+  for (final entry in entries)
+    if (entry.workspaceId case final id? when entry.workspaceName.isNotEmpty) id: entry.workspaceName,
+};
 
 /// The conversations of [entries] that [by] leaves, in their order.
 List<InboxEntry> inboxShown(Iterable<InboxEntry> entries, InboxNarrowing by, InboxMarked marks) {

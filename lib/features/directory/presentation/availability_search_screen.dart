@@ -27,7 +27,6 @@ import '../../../l10n/app_localizations.dart';
 import '../application/availability_search.dart';
 import '../domain/availability_answer.dart';
 import '../domain/availability_outcome.dart';
-import '../domain/public_workspace.dart';
 import '../providers/availability_search_providers.dart';
 import '../providers/discovery_search_providers.dart';
 import 'availability_answers.dart';

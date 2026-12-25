@@ -9,52 +9,13 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/ui/view_toggle.dart';
+import '../../../../core/ui/me_kit/me_card.dart';
+import '../../../../core/ui/me_kit/me_columns.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../domain/business_payables.dart';
 import '../../domain/business_receivables.dart';
 import 'business_detail_sheet.dart';
-
-/// #4167 — the two faces of Me › Finances.
-enum FinancesFace { personal, businesses }
-
-/// The switch between Personal and My businesses.
-class FinancesFaceSwitch extends StatelessWidget {
-  const FinancesFaceSwitch({
-    super.key,
-    required this.selected,
-    required this.onChanged,
-  });
-
-  final FinancesFace selected;
-  final ValueChanged<FinancesFace> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Padding(
-      padding: const EdgeInsets.all(AppSpacing.sm),
-      child: ViewToggle<FinancesFace>(
-        key: const ValueKey('finances-face'),
-        selected: selected,
-        onChanged: onChanged,
-        options: [
-          ViewToggleOption(
-            value: FinancesFace.personal,
-            icon: Icons.person_outline,
-            label: l10n.myBusinessesFacePersonal,
-          ),
-          ViewToggleOption(
-            value: FinancesFace.businesses,
-            icon: Icons.storefront_outlined,
-            label: l10n.myBusinessesFaceBusinesses,
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 class MyBusinessesFace extends StatelessWidget {
   const MyBusinessesFace({
@@ -86,28 +47,40 @@ class MyBusinessesFace extends StatelessWidget {
     final l10n = context.l10n;
     return ListView(
       key: const ValueKey('my-businesses-face'),
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.only(bottom: MeSpace.s8),
       children: [
-        Text(l10n.myBusinessesIntro, style: Theme.of(context).textTheme.bodyMedium),
-        const SizedBox(height: AppSpacing.md),
-        for (final source in sources)
-          switch (source) {
-            BusinessReceivablesAnswered() => _Business(
-              source: source,
-              payables: payables
-                  .where((p) => p.target.financeKey == source.target.financeKey)
-                  .firstOrNull,
-              onOpen: () => onOpen(source.workspaceId),
-              onDetail: onDetail,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, 0),
+          child: MeReadingColumn(
+            child: Text(
+              l10n.myBusinessesIntro,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
             ),
-            BusinessReceivablesUnavailable() => _Unavailable(
-              source: source,
-              onRetry: onRetry,
-            ),
-            // The person may not read this business's money: it is not one of
-            // the businesses shown here, and no figure stands in for it.
-            BusinessReceivablesRefused() => const SizedBox.shrink(),
-          },
+          ),
+        ),
+        MeColumns(
+          least: MeColumns.wide,
+          children: [
+            for (final source in sources)
+              ?switch (source) {
+                BusinessReceivablesAnswered() => _Business(
+                  source: source,
+                  payables: payables
+                      .where((p) => p.target.financeKey == source.target.financeKey)
+                      .firstOrNull,
+                  onOpen: () => onOpen(source.workspaceId),
+                  onDetail: onDetail,
+                ),
+                BusinessReceivablesUnavailable() => _Unavailable(
+                  source: source,
+                  onRetry: onRetry,
+                ),
+                // The person may not read this business's money: it is not one of
+                // the businesses shown here, and no figure stands in for it.
+                BusinessReceivablesRefused() => null,
+              },
+          ],
+        ),
       ],
     );
   }
@@ -130,42 +103,48 @@ class _Business extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final rows = source.summary.rows;
-    return Card(
+    return Column(
       key: ValueKey('my-business-${source.workspaceId}'),
-      margin: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(source.name, style: Theme.of(context).textTheme.sectionTitle),
-            const SizedBox(height: AppSpacing.sm),
-            if (rows.isEmpty) Text(l10n.myBusinessNothingOwed),
-            for (final row in rows)
-              _Currency(
-                row: row,
-                onState: (state) => onDetail(
-                  ReceivablesDetail(source.target, source.name, row.currency, state),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        MeHeading(source.name, hue: MeTokens.of(context).sourceHueOf(source.workspaceId)),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4),
+          child: MeCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: MeSpace.s3,
+              children: [
+                if (rows.isEmpty) Text(l10n.myBusinessNothingOwed),
+                for (final row in rows)
+                  _Currency(
+                    row: row,
+                    onState: (state) => onDetail(
+                      ReceivablesDetail(source.target, source.name, row.currency, state),
+                    ),
+                  ),
+                if (payables != null)
+                  _Payables(
+                    payables: payables!,
+                    onKind: (currency, kind) => onDetail(
+                      PayablesDetail(source.target, source.name, currency, kind),
+                    ),
+                  ),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    key: ValueKey('my-business-open-${source.workspaceId}'),
+                    icon: const Icon(Icons.north_east_rounded),
+                    iconAlignment: IconAlignment.end,
+                    onPressed: onOpen,
+                    label: Text(l10n.myBusinessOpen),
+                  ),
                 ),
-              ),
-            if (payables != null)
-              _Payables(
-                payables: payables!,
-                onKind: (currency, kind) => onDetail(
-                  PayablesDetail(source.target, source.name, currency, kind),
-                ),
-              ),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton(
-                key: ValueKey('my-business-open-${source.workspaceId}'),
-                onPressed: onOpen,
-                child: Text(l10n.myBusinessOpen),
-              ),
+              ],
             ),
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }
@@ -183,29 +162,21 @@ class _Payables extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final key = payables.target.workspaceId;
-    final notes = <Widget>[
-      if (payables.suppliers is! PayablesAnswered || payables.members is! PayablesAnswered)
-        Text(
-          key: ValueKey('my-business-payables-note-$key'),
-          payables.suppliers is PayablesUnavailable || payables.members is PayablesUnavailable
-              ? l10n.myBusinessPayablesUnavailable
-              : l10n.myBusinessPayablesRefused,
-        ),
-    ];
-    final currencies = payables.currencies;
-    if (currencies.isEmpty && notes.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.sm, bottom: AppSpacing.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (currencies.isNotEmpty)
-            Text(l10n.cashHubToPay, style: Theme.of(context).textTheme.labelLarge),
-          for (final c in currencies)
-            _PayablesCurrency(currency: c, onKind: (kind) => onKind(c.currency, kind)),
-          ...notes,
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: MeSpace.s3,
+      children: [
+        for (final c in payables.currencies)
+          _PayablesCurrency(currency: c, onKind: (kind) => onKind(c.currency, kind)),
+        if (payables.suppliers is! PayablesAnswered || payables.members is! PayablesAnswered)
+          Text(
+            key: ValueKey('my-business-payables-note-$key'),
+            payables.suppliers is PayablesUnavailable || payables.members is PayablesUnavailable
+                ? l10n.myBusinessPayablesUnavailable
+                : l10n.myBusinessPayablesRefused,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
+          ),
+      ],
     );
   }
 }
@@ -222,18 +193,18 @@ class _PayablesCurrency extends StatelessWidget {
     final money = personalFormatOf(context).moneyNamed(currency.currency);
     final code = currency.currency;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       key: ValueKey('my-business-payables-$code'),
       children: [
-        Row(
-          children: [
-            Expanded(child: Text(code, style: Theme.of(context).textTheme.bodySmall)),
-            Text(
-              money.formatMinor(currency.totalCents),
-              key: ValueKey('my-business-payable-$code'),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-          ],
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: MeSum(
+            word: l10n.cashHubToPay,
+            sign: Icons.south_east_rounded,
+            color: MeTokens.of(context).states.warning,
+            amount: money.formatMinor(currency.totalCents),
+            amountKey: ValueKey('my-business-payable-$code'),
+          ),
         ),
         if (currency.supplierCents != 0)
           _Line(l10n.myBusinessSuppliers, money.formatMinor(currency.supplierCents), valueKey: 'my-business-payable-suppliers-$code', onTap: () => onKind('supplier')),
@@ -264,40 +235,39 @@ class _Currency extends StatelessWidget {
       (l10n.myBusinessReceived, row.receivedUnmatchedCents, 'received', ReceivableState.receivedUnmatched),
       (l10n.myBusinessAwaiting, row.awaitingCents, 'awaiting', ReceivableState.awaiting),
     ];
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+    return Column(
       key: ValueKey('my-business-currency-${row.currency}'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  '${row.currency} · ${l10n.invoicingInvoiceCount(row.invoices)}',
-                  style: Theme.of(context).textTheme.labelLarge,
-                ),
-              ),
-              Text(
-                amount(row.receivableCents),
-                key: ValueKey('my-business-owed-${row.currency}'),
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ],
-          ),
-          Text(l10n.myBusinessStillOwed, style: Theme.of(context).textTheme.bodySmall),
-          for (final (label, cents, key, state) in lines)
-            if (cents != 0)
-              _Line(label, amount(cents), valueKey: 'my-business-$key-${row.currency}',
-                  onTap: () => onState(state)),
-          if (row.refundDueCents != 0)
-            _Line(
-              l10n.myBusinessRefunds,
-              amount(row.refundDueCents), valueKey: 'my-business-refund-${row.currency}',
-              onTap: () => onState(ReceivableState.refundDue),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          spacing: MeSpace.s3,
+          children: [
+            MeSum(
+              word: l10n.myBusinessStillOwed,
+              sign: Icons.north_west_rounded,
+              color: MeTokens.of(context).states.success,
+              amount: amount(row.receivableCents),
+              amountKey: ValueKey('my-business-owed-${row.currency}'),
             ),
-        ],
-      ),
+            Expanded(
+              child: Text(
+                l10n.invoicingInvoiceCount(row.invoices),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
+              ),
+            ),
+          ],
+        ),
+        for (final (label, cents, key, state) in lines)
+          if (cents != 0)
+            _Line(label, amount(cents), valueKey: 'my-business-$key-${row.currency}',
+                onTap: () => onState(state)),
+        if (row.refundDueCents != 0)
+          _Line(
+            l10n.myBusinessRefunds,
+            amount(row.refundDueCents), valueKey: 'my-business-refund-${row.currency}',
+            onTap: () => onState(ReceivableState.refundDue),
+          ),
+      ],
     );
   }
 }
@@ -313,19 +283,33 @@ class _Line extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => InkWell(
-    key: ValueKey('$valueKey-rows'),
-    onTap: onTap,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 48),
-      child: Row(
-        children: [
-          Expanded(child: Text(label)),
-          Text(value, key: ValueKey(valueKey)),
-        ],
+  Widget build(BuildContext context) {
+    final t = MeTokens.of(context), text = Theme.of(context).textTheme.bodyMedium?.copyWith(color: t.text);
+    return InkWell(
+      key: ValueKey('$valueKey-rows'),
+      onTap: onTap,
+      borderRadius: MeRadius.entryAll,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: MeLayout.minTarget),
+        child: Row(
+          spacing: MeSpace.s2,
+          children: [
+            Expanded(child: Text(label, style: text)),
+            Text(
+              value,
+              key: ValueKey(valueKey),
+              style: text?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+            ),
+            // a figure with nothing behind it keeps its place in the column of figures
+            if (onTap == null)
+              const SizedBox(width: MeSpace.s5)
+            else
+              Icon(Icons.chevron_right_rounded, size: MeSpace.s5, color: t.secondaryText),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _Unavailable extends StatelessWidget {
@@ -337,25 +321,18 @@ class _Unavailable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Card(
+    return Column(
       key: ValueKey('my-business-unavailable-${source.workspaceId}'),
-      margin: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(source.name, style: Theme.of(context).textTheme.sectionTitle),
-            const SizedBox(height: AppSpacing.sm),
-            Text(l10n.myBusinessUnavailable),
-            TextButton(
-              key: ValueKey('my-business-retry-${source.workspaceId}'),
-              onPressed: onRetry,
-              child: Text(l10n.myBusinessRetry),
-            ),
-          ],
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        MeHeading(source.name, hue: MeTokens.of(context).sourceHueOf(source.workspaceId)),
+        MeNotice(
+          text: l10n.myBusinessUnavailable,
+          action: l10n.myBusinessRetry,
+          actionKey: ValueKey('my-business-retry-${source.workspaceId}'),
+          onAction: onRetry,
         ),
-      ),
+      ],
     );
   }
 }

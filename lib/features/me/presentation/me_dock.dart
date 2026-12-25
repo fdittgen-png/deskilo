@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/me_kit/me_menu.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../profile/presentation/widgets/personal_avatar.dart';
 import '../../profile/providers/profile_providers.dart' show myProfileProvider;
@@ -464,12 +465,12 @@ class MeAvatarMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = MeTokens.of(context);
     final greet = variant == MeAvatarVariant.greeting;
-    return MenuAnchor(
-      menuChildren: [
-        for (final e in entries)
-          MenuItemButton(key: ValueKey(e.key), leadingIcon: Icon(e.icon), onPressed: e.onSelected, child: Text(e.label)),
+    return MeMenu<MeAvatarEntry>(
+      entries: [
+        for (final e in entries) MeMenuEntry(key: ValueKey(e.key), value: e, icon: e.icon, child: Text(e.label)),
       ],
-      builder: (context, controller, _) => Semantics(
+      onSelected: (entry) => entry.onSelected(),
+      button: (context, act) => Semantics(
         button: true,
         selected: selected,
         label: context.l10n.meAvatarMenu,
@@ -478,7 +479,7 @@ class MeAvatarMenu extends StatelessWidget {
           key: const ValueKey('me-profile-settings'),
           borderRadius: MeRadius.cardAll,
           hoverColor: t.subtle,
-          onTap: () => controller.isOpen ? controller.close() : controller.open(),
+          onTap: act,
           child: AnimatedContainer(
             duration: MeMotion.quickOf(context),
             constraints: const BoxConstraints(minHeight: MeLayout.minTarget, minWidth: MeLayout.minTarget),

@@ -17256,7 +17256,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Factures et grand livre — pièces comptables, conservées pendant la durée légale ; les documents émis ne sont pas réécrits';
 
   @override
-  String get erasureStoreAnswers => 'Vos réponses aux questions de l\'espace';
+  String get erasureStoreAnswers =>
+      'Vos réponses aux questions de l\'entreprise';
 
   @override
   String get erasureStoreBackups =>
@@ -17280,7 +17281,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get erasureStoreHeldAnswers =>
-      'Réponses sous une obligation de conservation documentée par l\'espace';
+      'Réponses sous une obligation de conservation documentée par l\'entreprise';
 
   @override
   String get erasureStoreMembership =>
@@ -17298,11 +17299,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get erasureStorePastBookings =>
-      'Réservations passées — l\'historique d\'occupation de l\'espace';
+      'Réservations passées — l\'historique d\'occupation de l\'entreprise';
 
   @override
   String get erasureStoreProfile =>
-      'Votre profil (si c\'est votre dernier espace)';
+      'Votre profil (si c\'est votre dernière entreprise)';
 
   @override
   String get errorOffline =>
@@ -21643,6 +21644,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get financesSelectionClear => 'Vider la sélection';
+
+  @override
+  String get financesSelectionHint =>
+      'Sélectionnez les factures d’une même entreprise pour les payer ensemble.';
 
   @override
   String financesSelectionInvoiceAmount(String number, String amount) {
@@ -32250,7 +32255,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get meDataWorkspacesScope =>
-      'Chaque entreprise exporte ce qu’elle détient sur vous — adhésion, réservations, compte et factures — depuis son propre serveur, un fichier par entreprise. La part de votre compte personnel est la carte ci-dessus.';
+      'Chaque entreprise exporte ce qu’elle détient sur vous — adhésion, réservations, compte et factures — depuis son propre serveur, un fichier par entreprise. La part de votre compte personnel se trouve au-dessus.';
 
   @override
   String get meDataWorkspacesTitle => 'Vos données dans chaque entreprise';
@@ -34668,7 +34673,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get myReservationsCancelBody =>
-      'Le serveur de l’entreprise l’annule. La place est de nouveau libre pour les autres.';
+      'La place est de nouveau libre pour les autres.';
 
   @override
   String get myReservationsCancelDone => 'Réservation annulée.';
@@ -40061,7 +40066,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyNoticeEssential =>
-      'Nécessaire au fonctionnement du compte et de l\'espace';
+      'Nécessaire au fonctionnement du compte et de l\'entreprise';
 
   @override
   String get privacyNoticeNotRecorded => 'non renseigné par l\'exploitant';
@@ -40200,7 +40205,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cet espace traite lui-même les demandes sur les données. Déposez une demande de droits : l’administrateur des données personnelles y répondra.';
 
   @override
-  String get privacySpaceNotice => 'La notice de confidentialité de cet espace';
+  String get privacySpaceNotice =>
+      'La notice de confidentialité de cette entreprise';
 
   @override
   String get privacySpaceNoticeAcknowledge => 'J\'ai lu cette notice';
@@ -47686,21 +47692,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rightsRequestTargetUnknown =>
-      'Pour un espace qui n\'est plus dans votre liste';
+      'Pour une entreprise qui n\'est plus dans votre liste';
 
   @override
   String get rightsRequestsEmpty => 'Aucune demande pour le moment.';
 
   @override
   String get rightsRequestsHint =>
-      'Demandez à l\'espace une copie, une rectification, une limitation ou un effacement — réponse sous un mois calendaire.';
+      'Demandez à l\'entreprise une copie, une rectification, une limitation ou un effacement — réponse sous un mois calendaire.';
 
   @override
   String get rightsRequestsTitle => 'Mes demandes d\'exercice de droits';
 
   @override
   String get rightsStatusCompleted =>
-      'Traitée — l\'espace a consigné ce qu\'il a fait';
+      'Traitée — l\'entreprise a consigné ce qu\'elle a fait';
 
   @override
   String rightsStatusExtended(String date, String reason) {

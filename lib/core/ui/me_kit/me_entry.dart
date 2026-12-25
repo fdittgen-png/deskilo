@@ -4,14 +4,28 @@
 // tinted block with the same colour along its edge for the one that is open or that leads. A date, a conversation, an
 // invoice and a place are all entries, so the colour a person learnt in the calendar says the same thing everywhere: which
 // business this is about. What is of no business wears Me's own accent.
-import 'package:flutter/material.dart';
-import 'package:schedule_board/schedule_board.dart' show TileShape, WordsAndButton;
+import 'dart:math' as math;
 
+import 'package:flutter/material.dart';
+import 'package:schedule_board/schedule_board.dart' show BoardLook, InkLine, LineInk, TileShape, WordsAndButton;
+
+import '../../i18n/app_format.dart';
+import '../../i18n/format_controller.dart';
+import '../tap_room.dart';
 import 'me_tokens.dart';
+
+/// A day as the column of an entry says it, in a list without headings for its days: its number, and its month under it.
+({String from, String to}) meDayColumn(AppFormat format, DateTime day) => (
+  from: format.dates(DateShape.day).format(day),
+  to: format.dates(DateShape.monthShort).format(day),
+);
 
 /// Where an entry stands.
 enum MeStanding {
   settled,
+
+  /// It is going on, and the person is there.
+  here(Icons.check_circle_outline),
 
   /// It waits for an answer, the person's or a business's.
   waiting(Icons.hourglass_top_rounded),
@@ -26,6 +40,9 @@ enum MeStanding {
 
   /// The sign beside its words, for whoever does not see the colour.
   final IconData? sign;
+
+  /// Whether it stands, and wears the colour of its business.
+  bool get stands => this == settled || this == here;
 }
 
 class MeEntry extends StatelessWidget {
@@ -85,28 +102,34 @@ class MeEntry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = MeTokens.of(context), color = hue ?? t.accent, settled = standing == MeStanding.settled;
-    final button = this.button;
+    final t = MeTokens.of(context), color = hue ?? t.accent, stands = standing.stands;
+    final button = this.button, from = this.from;
+    final hours = from == null ? null : _When.widthOf(context, from);
     final words = Semantics(
       container: true,
       button: onTap == null || buttonOpens ? null : true,
       selected: open ? true : null,
       label: said,
-      child: InkWell(
+      child: LineInk(
         onTap: onTap,
         canRequestFocus: !buttonOpens,
         excludeFromSemantics: buttonOpens,
         borderRadius: MeRadius.entryAll,
-        child: Padding(
-          padding: const EdgeInsets.all(MeSpace.s2),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (from case final from?) ...[_When(from: from, to: to), const SizedBox(width: MeSpace.s2)],
-              const SizedBox(width: MeSpace.s1 + MeSpace.s3),
-              if (face case final face?) ...[face, const SizedBox(width: MeSpace.s3)],
-              Expanded(child: _words(context)),
-            ],
+        child: TapField(
+          child: Padding(
+            padding: const EdgeInsets.all(MeSpace.s2),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (from != null) ...[
+                  SizedBox(width: hours, child: _When(from: from, to: to)),
+                  const SizedBox(width: MeSpace.s2),
+                ],
+                const SizedBox(width: MeSpace.s1 + MeSpace.s3),
+                if (face case final face?) ...[face, const SizedBox(width: MeSpace.s3)],
+                Expanded(child: _words(context)),
+              ],
+            ),
           ),
         ),
       ),
@@ -114,9 +137,9 @@ class MeEntry extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2, vertical: MeSpace.hair / 2),
       child: _Ground(
-        color: settled ? color : t.interactiveBorder,
-        bar: open ? null : MeSpace.s2 + (from == null ? 0 : _When.widthIn(context) + MeSpace.s2),
-        block: open ? TileShape(color: color, stands: settled) : null,
+        color: stands ? color : t.interactiveBorder,
+        bar: open ? null : MeSpace.s2 + (hours == null ? 0 : hours + MeSpace.s2),
+        block: open ? TileShape(color: color, stands: stands) : null,
         child: button == null
             ? words
             : WordsAndButton(
@@ -169,7 +192,51 @@ class MeEntry extends StatelessWidget {
 /// A line of an entry that is a control: it says itself, also where the words of the entry are said in another way.
 abstract interface class MeEntryControl implements Widget {}
 
-/// The words of an entry's state, with its sign: an hourglass while it waits.
+/// An act inside a line of an entry: as high as its words, and reached within a finger's room around them, which the entry
+/// lends it.
+class MeLineAct extends StatelessWidget implements MeEntryControl {
+  const MeLineAct(this.label, {super.key, required this.onPressed});
+
+  final String label;
+  final VoidCallback? onPressed;
+
+  /// A button that takes no more room than its words.
+  static final ButtonStyle bare = TextButton.styleFrom(
+    minimumSize: Size.zero,
+    padding: EdgeInsets.zero,
+    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    visualDensity: VisualDensity.standard,
+  );
+
+  @override
+  // recorder-key-exempt: the key of the act is on the whole of it
+  Widget build(BuildContext context) => TapRoom(child: TextButton(style: bare, onPressed: onPressed, child: Text(label)));
+}
+
+/// What went wrong with an act on the thing of an entry, said in its lines, and the way to do it again.
+class MeLineProblem extends StatelessWidget implements MeEntryControl {
+  const MeLineProblem(this.text, {super.key, this.action, this.onAction});
+
+  final String text;
+  final String? action;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    liveRegion: true,
+    child: Wrap(
+      spacing: MeSpace.s3,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(text, style: TextStyle(color: MeTokens.of(context).states.danger)),
+        if (action case final action?) MeLineAct(action, onPressed: onAction),
+      ],
+    ),
+  );
+}
+
+/// The words of an entry's state, with its sign: an hourglass while it waits, a tick while the person is there.
 class MeStandingWords extends StatelessWidget {
   const MeStandingWords(this.text, {super.key, required this.standing});
 
@@ -177,14 +244,17 @@ class MeStandingWords extends StatelessWidget {
   final MeStanding standing;
 
   @override
-  Widget build(BuildContext context) => Row(
-    spacing: MeSpace.s1,
-    children: [
-      if (standing.sign case final sign?)
-        Icon(sign, size: MeSpace.s4, color: MeTokens.of(context).secondaryText),
-      Flexible(child: Text(text)),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final t = MeTokens.of(context), color = standing == MeStanding.here ? t.states.success : t.secondaryText;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: MeSpace.s1,
+      children: [
+        if (standing.sign case final sign?) Icon(sign, size: MeSpace.s4, color: color),
+        Flexible(child: Text(text, style: TextStyle(color: color))),
+      ],
+    );
+  }
 }
 
 class _When extends StatelessWidget {
@@ -193,14 +263,25 @@ class _When extends StatelessWidget {
   final String from;
   final String? to;
 
-  /// The room it takes, grown with the reader's letters.
-  static double widthIn(BuildContext context) => MediaQuery.textScalerOf(context).scale(MeLayout.timeWidth);
+  /// The room every hour of the reader's clock takes on one line, and [from] too where it is on another one. A column that
+  /// holds a day is as wide: the bars of a page stand in one line. It is measured in steps, for AM and PM are not of one
+  /// width.
+  static double widthOf(BuildContext context, String from) {
+    final clock = personalFormatOf(context), style = Theme.of(context).textTheme.labelLarge;
+    final needed = [
+      for (final text in [for (final hour in const [10, 22]) clock.wallTime(DateTime(2000, 1, 1, hour)), from])
+        BoardLook.widthOf(context, style, [text]),
+    ].fold<double>(0, math.max);
+    return math.max(
+      MediaQuery.textScalerOf(context).scale(MeLayout.timeWidth),
+      (needed / MeSpace.s1).ceil() * MeSpace.s1,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = MeTokens.of(context), text = Theme.of(context).textTheme;
-    return Container(
-      width: widthIn(context),
+    return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: MeEntry._least),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -241,7 +322,7 @@ class _Ground extends StatelessWidget {
             ? const SizedBox.shrink()
             : DecoratedBox(decoration: ShapeDecoration(color: color, shape: const StadiumBorder())),
       ),
-      Material(type: MaterialType.transparency, child: child),
+      Material(type: MaterialType.transparency, child: InkLine(child: child)),
     ],
   );
 }

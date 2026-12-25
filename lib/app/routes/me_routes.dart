@@ -45,9 +45,11 @@ import '../../features/profile/presentation/screens/personal_info_screen.dart';
 import '../../features/profile/presentation/screens/privacy_screen.dart';
 import '../../features/profile/presentation/screens/profiles_screen.dart';
 import '../../features/profile/presentation/widgets/regional_formats_section.dart';
+import '../../features/reservations/domain/my_reservations_composition.dart';
 import '../../features/reservations/presentation/widgets/my_reservations_body.dart';
 import '../../features/sessions/domain/my_sessions_list.dart';
 import '../../features/sessions/presentation/my_sessions_list_section.dart';
+import '../../features/sessions/providers/my_sessions_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_env.dart';
 import '../shell/space_entry.dart';
@@ -328,12 +330,26 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
                 MeDataTab(
                   view: MeDataView.fromQuery(state.uri.queryParameters['view']),
                   workspaceId: state.uri.queryParameters['workspace'],
-                  finances: MyFinancesScreen(
-                      workspaceId: state.uri.queryParameters['workspace']),
+                  finances: (viewOf) => MyFinancesScreen(
+                    workspaceId: state.uri.queryParameters['workspace'],
+                    viewOf: viewOf,
+                  ),
                   // #3634 -- the person's classes under the place bookings of each tab
-                  reservations: MyReservationsBody(
-                    beside: (query, tab, source, orElse) => MySessionsListSection(
-                        query: query, tab: MySessionsTab.values.byName(tab.name), source: source, orElse: orElse),
+                  reservations: (viewOf) => MyReservationsBody(
+                    viewOf: viewOf,
+                    beside: (
+                      businesses: (ref, query) => switch (ref.watch(shownMySessionsProvider(query))) {
+                        final read? => myReservationsBusinesses(read, nameOf: (row) => row.workspaceName),
+                        _ => const {},
+                      },
+                      list: (query, filter, orElse) => MySessionsListSection(
+                        query: query,
+                        tab: MySessionsTab.values.byName(filter.tab.name),
+                        source: filter.business?.source,
+                        workspaceId: filter.business?.id,
+                        orElse: orElse,
+                      ),
+                    ),
                   ),
                 ),
               ),

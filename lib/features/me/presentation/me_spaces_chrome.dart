@@ -91,35 +91,7 @@ class MeSpacesSortMenu extends StatelessWidget {
             child: Text(label(s)),
           ),
       ],
-      child: named ? _Named(icon: Icons.sort, words: label(sort)) : null,
-    );
-  }
-}
-
-/// A quiet button that says what holds: its sign, its words, and that there is more behind it.
-class _Named extends StatelessWidget {
-  const _Named({required this.icon, required this.words});
-
-  final IconData icon;
-  final String words;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = MeTokens.of(context).secondaryText;
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: MeLayout.minTarget),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: MeSpace.s3),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: MeSpace.s1,
-          children: [
-            Icon(icon, size: MeSpace.s5, color: color),
-            Text(words, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: color)),
-            Icon(Icons.expand_more_rounded, size: MeSpace.s5, color: color),
-          ],
-        ),
-      ),
+      words: named ? label(sort) : null,
     );
   }
 }

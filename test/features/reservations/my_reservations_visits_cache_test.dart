@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #2553 C4 — the guest visits as their own kind in My reservations, with
-// no membership needed; the #2551 card and, on a wide window, the table;
+// no membership needed; one form of entry at every width;
 // and the cache identity (principal, installation, query): a host read
 // again keeps what it showed, stale, through an outage, and a refusal
 // that withdraws it, a host no longer named or another account purges it.
 import 'dart:async';
 
+import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/session/session_source.dart';
-import 'package:deskilo/core/theme/personal_theme.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/ui/me_kit/me_entry.dart';
 import 'package:deskilo/features/reservations/domain/my_guest_visits.dart';
 import 'package:deskilo/features/reservations/domain/my_reservations.dart';
 import 'package:deskilo/features/reservations/domain/my_reservations_composition.dart';
@@ -297,7 +298,7 @@ void main() {
         expect(_key('my-reservations-visit-v1'), findsOneWidget);
         expect(_key('my-reservation-a1'), findsOneWidget);
 
-        await tester.tap(_key('my-reservations-source-inst-b'));
+        await tester.tap(_key('my-reservations-business-inst-b:ws-b'));
         await _frames(tester);
         expect(_key('my-reservations-visit-v1'), findsNothing);
         expect(_key('my-reservation-b1'), findsOneWidget);
@@ -320,76 +321,30 @@ void main() {
     );
   });
 
-  group('the #2551 card and the wide table', () {
-    Future<void> showAt(WidgetTester tester, Size size) async {
-      final hosts = _Hosts()
-        ..first['inst-a'] = _page('inst-a', [_item('a1', tomorrow9)]);
-      await _show(
-        tester,
-        _overrides(hosts, sources: () => const [_a]),
-        size: size,
-      );
-    }
-
-    Iterable<EdgeInsetsGeometry> cardPaddings(WidgetTester tester) => tester
-        .widgetList<Padding>(
-          find.descendant(
-            of: _key('my-reservation-a1'),
-            matching: find.byType(Padding),
-          ),
-        )
-        .map((p) => p.padding);
-
-    testWidgets(
-      'compact: the card has radius 20 and 16 padding, the time first',
-      (tester) async {
-        await showAt(tester, const Size(360, 1400));
-        final card = tester.widget<Card>(_key('my-reservation-a1'));
-        expect(
-          (card.shape! as RoundedRectangleBorder).borderRadius,
-          PersonalShellMetrics.cardRadiusAll,
+  group('one form at every width', () {
+    for (final size in const [Size(360, 1400), Size(700, 1400), Size(1280, 1000)]) {
+      testWidgets('an entry at ${size.width.toInt()}: its hours first, then what, where and how it stands', (tester) async {
+        final hosts = _Hosts()
+          ..first['inst-a'] = _page('inst-a', [_item('a1', tomorrow9)]);
+        await _show(
+          tester,
+          _overrides(hosts, sources: () => const [_a]),
+          size: size,
         );
-        expect(cardPaddings(tester), contains(const EdgeInsets.all(16)));
-        expect(cardPaddings(tester), isNot(contains(const EdgeInsets.all(24))));
-        expect(
-          tester.getTopLeft(_key('my-reservation-times-a1')).dy,
-          lessThan(tester.getTopLeft(_key('my-reservation-status-a1')).dy),
-          reason: 'a compact card says when first',
+        final entry = _key('my-reservation-view-a1');
+        expect(tester.widget<MeEntry>(entry).title, 'Desk a1');
+        final format = _container(tester).read(appFormatProvider);
+        final hours = tester.getTopLeft(
+          find.descendant(of: entry, matching: find.text(format.wallTime(tomorrow9))),
         );
+        final place = tester.getTopLeft(find.descendant(of: entry, matching: find.text('Desk a1')));
+        final stands = tester.getTopLeft(_key('my-reservation-status-a1'));
+        expect(hours.dx, lessThan(place.dx), reason: 'when stands before what');
+        expect(stands.dx, place.dx);
+        expect(stands.dy, greaterThan(place.dy));
         expect(_key('my-reservations-table-header'), findsNothing);
-      },
-    );
-
-    testWidgets('expanded: 24 padding', (tester) async {
-      await showAt(tester, const Size(700, 1400));
-      expect(cardPaddings(tester), contains(const EdgeInsets.all(24)));
-    });
-
-    testWidgets(
-      'wide: one table row per booking under the column titles, with its actions',
-      (tester) async {
-        await showAt(tester, const Size(1280, 1000));
-        expect(_key('my-reservations-table-header'), findsOneWidget);
-        for (final title in [
-          _l10n.myReservationsColumnWhen,
-          _l10n.myReservationsColumnWorkspace,
-          _l10n.myReservationsColumnKind,
-          _l10n.myReservationsColumnStatus,
-          _l10n.myReservationsColumnActions,
-        ]) {
-          expect(find.text(title), findsOneWidget);
-        }
-        expect(find.byType(Card), findsNothing, reason: 'a row, not a card');
-        final row = tester.getTopLeft(_key('my-reservation-times-a1')).dy;
-        expect(
-          (tester.getTopLeft(_key('my-reservation-status-a1')).dy - row).abs(),
-          lessThan(24),
-          reason: 'status on the same row as the time',
-        );
-        expect(_key('my-reservation-view-a1'), findsOneWidget);
-        expect(_key('my-reservation-cancel-a1'), findsOneWidget);
-      },
-    );
+      });
+    }
   });
 
   group('the cache identity', () {

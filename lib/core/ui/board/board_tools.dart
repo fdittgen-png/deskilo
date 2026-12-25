@@ -92,9 +92,11 @@ class BoardTools extends StatelessWidget {
         if (behind.isNotEmpty)
           MenuAnchor(
             menuChildren: [
-              for (final tool in behind)
+              for (final (i, tool) in behind.indexed)
                 MenuItemButton(
                   key: tool.key,
+                  // the keys reach the menu from here: the arrows walk it, Esc closes it
+                  autofocus: i == 0,
                   onPressed: tool.onPressed,
                   leadingIcon: Icon(tool.icon),
                   child: Text(tool.label),

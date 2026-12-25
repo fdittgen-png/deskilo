@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/help/help_anchors.dart';
-import '../../../../core/help/help_dot.dart';
 import '../../../../core/help/help_hint.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/links/external_hosts.dart';
@@ -19,6 +18,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -82,39 +82,33 @@ class PrivacyScreen extends ConsumerWidget {
             title: l10n.privacySectionData,
             description: l10n.privacyIntro,
             children: [
-        ListTile(
+        HelpRow(
           key: const ValueKey('privacy-who-can-see'),
           leading: const RowSign(Icons.shield_outlined),
-          title: HelpDotTitle(
-            l10n.privacyWhoCanSee,
-            l10n.helpHintPrivacyTopic,
-            anchor: HelpAnchor.privacyVisibility,
-          ),
+          title: l10n.privacyWhoCanSee,
+          topic: l10n.helpHintPrivacyTopic,
+          anchor: HelpAnchor.privacyVisibility,
           subtitle: Text(l10n.privacyWhoCanSeeHint),
           onTap: () => showAccessSheet(context, ref),
         ),
         if (myDataPath case final path?)
-          ListTile(
+          HelpRow(
             key: const ValueKey('privacy-export-my-data'),
             leading: const RowSign(Icons.download_outlined),
-            title: HelpDotTitle(
-              l10n.privacyExport,
-              l10n.helpHintPrivacyTopic,
-              anchor: HelpAnchor.privacyExport,
-            ),
+            title: l10n.privacyExport,
+            topic: l10n.helpHintPrivacyTopic,
+            anchor: HelpAnchor.privacyExport,
             subtitle: Text(l10n.privacyExportInMyData),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.go(path),
           )
         else if (exportOn)
-          ListTile(
+          HelpRow(
             key: const ValueKey('privacy-export'),
             leading: const RowSign(Icons.download_outlined),
-            title: HelpDotTitle(
-              l10n.privacyExport,
-              l10n.helpHintPrivacyTopic,
-              anchor: HelpAnchor.privacyExport,
-            ),
+            title: l10n.privacyExport,
+            topic: l10n.helpHintPrivacyTopic,
+            anchor: HelpAnchor.privacyExport,
             subtitle: Text(l10n.privacyExportHint),
             onTap: () => _export(context, ref),
           ),
@@ -165,14 +159,12 @@ class PrivacyScreen extends ConsumerWidget {
             id: 'policy',
             title: l10n.privacySectionPolicy,
             children: [
-        ListTile(
+        HelpRow(
           key: const ValueKey('privacy-consent'),
           leading: const RowSign(Icons.fact_check_outlined),
-          title: HelpDotTitle(
-            l10n.consentTitle,
-            l10n.helpHintPrivacyTopic,
-            anchor: HelpAnchor.privacyConsent,
-          ),
+          title: l10n.consentTitle,
+          topic: l10n.helpHintPrivacyTopic,
+          anchor: HelpAnchor.privacyConsent,
           subtitle: Text(l10n.consentReviewHint),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push(Routes.consentReview),
@@ -241,13 +233,9 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
     return ListTile(
       key: const ValueKey('privacy-erase'),
       leading: RowSign(Icons.person_remove_outlined, color: error),
-      // #1185 — the destructive row keeps its error colour AND the shared title widget.
-      title: HelpDotTitle(
-        l10n.privacyErase,
-        l10n.helpHintPrivacyTopic,
-        anchor: HelpAnchor.privacyErase,
-        style: TextStyle(color: error),
-      ),
+      // #1185 — the destructive row keeps its error colour AND the help symbol where the other rows have theirs
+      title: Text(l10n.privacyErase, style: TextStyle(color: error)),
+      trailing: HelpColumn(topic: l10n.helpHintPrivacyTopic, anchor: HelpAnchor.privacyErase),
       subtitle: Text(isOwner ? l10n.privacyEraseOwner : l10n.privacyEraseHint),
       enabled: !isOwner,
       onTap: isOwner || _busy ? null : _erase,

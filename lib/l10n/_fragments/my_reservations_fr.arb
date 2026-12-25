@@ -50,7 +50,7 @@
   "myReservationsCancel": "Annuler la réservation",
   "myReservationsKeep": "La garder",
   "myReservationsCancelTitle": "Annuler cette réservation ?",
-  "myReservationsCancelBody": "Le serveur de l’entreprise l’annule. La place est de nouveau libre pour les autres.",
+  "myReservationsCancelBody": "La place est de nouveau libre pour les autres.",
   "myReservationsCancelDone": "Réservation annulée.",
   "myReservationsCheckInDone": "Arrivée enregistrée.",
   "myReservationsActionFailed": "Cela n’a pas pu être fait. Réessayez dans un instant.",
