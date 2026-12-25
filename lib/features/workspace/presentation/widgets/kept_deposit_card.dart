@@ -4,8 +4,8 @@
 // come (sessions.kept_deposit_treatment): kept as invoiced, credited with a cancellation indemnity outside the scope of
 // VAT, or returned. The treatment the business's country suggests (its tax reference) is preselected, and the owner
 // confirms it after checking with their accountant; until then the server returns every kept deposit. The choice is
-// stored as a setting, whose history keeps who chose and when. Shown on the services page ([KeptDeposits]) while the
-// appointments are on, to whoever may change the business's settings.
+// stored as a setting, whose history keeps who chose and when. Shown among the business's settings, after those of the
+// appointments ([KeptDeposits]), while the appointments are on and a deposit is asked, to whoever may change them.
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceQueries;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,33 +20,29 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/inline_banner.dart';
-import '../../domain/workspace_feature.dart';
-import '../../domain/workspace_permission.dart';
 import '../../providers/settings_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../setting_value_text.dart';
 
 /// The setting's key and the treatments it may hold ('' : not chosen yet).
-const _key = 'sessions.kept_deposit_treatment';
+const keptDepositSettingKey = 'sessions.kept_deposit_treatment';
+const _key = keptDepositSettingKey;
+
 const _treatments = ['kept_invoiced', 'indemnity', 'returned'];
 
-/// The card on the services page: shown while the appointments are on, to whoever may change the business's settings,
-/// with the treatment the business's country suggests (its tax reference; returned where it names none or is not read).
+/// The card among the settings of the business the reader is in, with the treatment the business's country suggests (its
+/// tax reference; returned where it names none or is not read). The page shows it only while a deposit is asked.
 class KeptDeposits extends ConsumerWidget {
   const KeptDeposits({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    if (workspace == null ||
-        !ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments) ||
-        !ref.watch(myPermissionsProvider).contains(WorkspacePermission.workspaceSettings)) {
-      return const SizedBox.shrink();
-    }
+    if (workspace == null) return const SizedBox.shrink();
     final country = workspace.countryCode;
     final reference = ref.watch(readyWorkspaceContextProvider)?.taxReference.set;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
       child: KeptDepositCard(
         workspaceId: workspace.id,
         suggested: reference == null ? 'returned' : reference.keptDepositSuggestion(country),
@@ -125,7 +121,7 @@ class _KeptDepositCardState extends ConsumerState<KeptDepositCard> {
               contentPadding: EdgeInsets.zero,
             ),
             ConstrainedBox(
-              // content-fit: a paragraph, readable on a wide services page.
+              // content-fit: a paragraph, readable on a wide page.
               constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
               child: Text(l10n.keptDepositBody),
             ),

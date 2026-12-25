@@ -48,8 +48,7 @@ begin
   if o.state <> 'open' then
     perform public.refuse('DKD01', jsonb_build_object('state', o.state), 'this payable is not open');
   end if;
-  if coalesce((public.setting_value(p_workspace_id, 'purchase.payment_checker_from_units') #>> '{}')::bigint, 0) > 0
-     and o.amount_cents >= (public.setting_value(p_workspace_id, 'purchase.payment_checker_from_units') #>> '{}')::bigint * power(10, public.currency_minor_digits((select w.currency_code from public.workspaces w where w.id = p_workspace_id)))::bigint
+  if public.purchase_needs_other_payer(o, v_me)
      and exists (select 1 from public.purchase_documents pd
                   where pd.id = o.purchase_id and pd.decided_by_member_id = v_me) then
     -- the business's own rule: the amount somebody may approve alone does not lift it, being the only one who can does

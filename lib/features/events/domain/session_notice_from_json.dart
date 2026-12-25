@@ -50,6 +50,16 @@ String reservedRoomOf(WorkspaceEvent event) => switch (event.payload['room']) {
   );
 }
 
+/// The teacher a `session_teacher_account` [event] speaks about ('' when the payload names none), and whether the reader is linked
+/// to them from then on.
+({String teacher, bool linked}) teacherAccountOf(WorkspaceEvent event) => (
+  teacher: switch (event.payload['practitioner']) {
+    final String name => name,
+    _ => '',
+  },
+  linked: event.payload['linked'] == true,
+);
+
 /// The name of the pass a pass-ending [event] speaks about, as it was sold ('' when the payload names none).
 String noticePassNameOf(WorkspaceEvent event) => switch (event.payload['pass']) {
   final String name => name,

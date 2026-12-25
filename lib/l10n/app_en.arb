@@ -23750,6 +23750,24 @@
       }
     }
   },
+  "eventSessionTeacherLinked": "You are now the practitioner {name}: these classes stand under your own",
+  "@eventSessionTeacherLinked": {
+    "description": "notice: the reader was linked to a teacher; name is the teacher shown",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventSessionTeacherUnlinked": "You are no longer linked to the practitioner {name}",
+  "@eventSessionTeacherUnlinked": {
+    "description": "notice: the link of the reader to a teacher was taken back",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{the provider changed its costs after it was recorded} amount_changed{the provider changed its amount after it was recorded} currency_mismatch{a cost is in another currency than the settlement} other{the report differs from what was recorded}}. Nothing of it was booked; it waits for review.",
   "@eventSettlementReview": {
     "description": "#3510 the alert that a settlement report waits for review",
@@ -24073,6 +24091,10 @@
   "eventTypeSessionSubstitute": "Substitute for a session",
   "@eventTypeSessionSubstitute": {
     "description": "#5255 validation domain: a practitioner asks for a substitute for a session of their own"
+  },
+  "eventTypeSessionTeacherAccount": "Your account as a teacher",
+  "@eventTypeSessionTeacherAccount": {
+    "description": "type of the notice that a person was linked to a teacher, or no longer is"
   },
   "eventTypeSettlementReview": "Settlement to review",
   "@eventTypeSettlementReview": {
@@ -62411,6 +62433,18 @@
   "@rolesYourRole": {
     "description": "Chip on the reader's own role card (#513)"
   },
+  "roomKindAny": "Any room",
+  "@roomKindAny": {
+    "description": "a service that needs no kind of room: the first choice of its list"
+  },
+  "roomKindNew": "New kind",
+  "@roomKindNew": {
+    "description": "the last choice of the kinds of rooms, and the title of the question for its name"
+  },
+  "roomKindNone": "No kind",
+  "@roomKindNone": {
+    "description": "a room without a kind: the first choice of its list"
+  },
   "roomOfferFee": "{amount} per {unit}",
   "@roomOfferFee": {
     "description": "#2575 rented room offer",
@@ -63962,7 +63996,7 @@
   "@searchWordsFunctionSessionRoomHire": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Room hire\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionSessions": "lesson, timetable, yoga",
+  "searchWordsFunctionSessions": "lesson, timetable, yoga, teacher, kind of room",
   "@searchWordsFunctionSessions": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Classes and appointments\"; words a person would type, not a translation"
   },
@@ -64094,7 +64128,7 @@
   "@searchWordsSettingSecurityInvitationExpiryDays": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Invitation validity\"; words a person would type, not a translation"
   },
-  "searchWordsSettingSessionsAppointmentDepositPercent": "down payment, prepayment",
+  "searchWordsSettingSessionsAppointmentDepositPercent": "down payment, prepayment, forfeited deposit",
   "@searchWordsSettingSessionsAppointmentDepositPercent": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Appointments: deposit (% of the price)\"; words a person would type, not a translation"
   },
@@ -64396,6 +64430,14 @@
       }
     }
   },
+  "serviceLevelNew": "New level",
+  "@serviceLevelNew": {
+    "description": "the last choice of the levels, and the title of the question for its name"
+  },
+  "serviceLevelNone": "No level",
+  "@serviceLevelNone": {
+    "description": "a service without a level: the first choice of its list"
+  },
   "serviceOfferEligibility": "Who may take it",
   "@serviceOfferEligibility": {
     "description": "#2833 the service sheet: the terms a public price is compared by"
@@ -64526,12 +64568,33 @@
   "@servicePromoUntilBeforeFrom": {
     "description": "#4681 promotional prices: servicePromoUntilBeforeFrom"
   },
+  "serviceRoomKindChoose": "Choose a room kind",
+  "@serviceRoomKindChoose": {
+    "description": "button beside the sentence that no room has the kind of a service"
+  },
+  "serviceRoomKindUnmetAppointment": "No room of this kind: this appointment cannot be booked.",
+  "@serviceRoomKindUnmetAppointment": {
+    "description": "on an appointment whose kind of room no room in use has"
+  },
+  "serviceRoomKindUnmetClass": "No room of this kind yet.",
+  "@serviceRoomKindUnmetClass": {
+    "description": "on a class or a course whose kind of room no room in use has"
+  },
   "serviceStockCount": "{count} in stock",
   "@serviceStockCount": {
     "description": "Shown as a text in services screen (money), and 1 other place. Placeholders: {count} (int). The number is not a count: it is a bare figure before a phrase that never changes with the number, so the sentence has no noun to inflect. [not a count: count]",
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "serviceSupplyLine": "Place of supply: {place}",
+  "@serviceSupplyLine": {
+    "description": "the closed line of a service: where it is taxed; place is the name of the choice",
+    "placeholders": {
+      "place": {
+        "type": "String"
       }
     }
   },
@@ -68086,6 +68149,47 @@
   "@sessionSubstituteSent": {
     "description": "#5255 after the substitute request was sent"
   },
+  "sessionTeacherAccount": "Account",
+  "@sessionTeacherAccount": {
+    "description": "label: the member account a practitioner is linked to"
+  },
+  "sessionTeacherAccountChange": "Change",
+  "@sessionTeacherAccountChange": {
+    "description": "button: choose another account for the practitioner, or none"
+  },
+  "sessionTeacherAccountChoose": "Choose a member",
+  "@sessionTeacherAccountChoose": {
+    "description": "title of the list of members to link to a practitioner"
+  },
+  "sessionTeacherAccountHint": "With an account, the person finds the classes they give under their own classes.",
+  "@sessionTeacherAccountHint": {
+    "description": "what linking a practitioner to an account does"
+  },
+  "sessionTeacherAccountNobody": "No active member who is not a practitioner already.",
+  "@sessionTeacherAccountNobody": {
+    "description": "the list of members to link is empty"
+  },
+  "sessionTeacherAccountNone": "No account",
+  "@sessionTeacherAccountNone": {
+    "description": "the practitioner is linked to no member"
+  },
+  "sessionTeacherAccountTakeBack": "Take the link back",
+  "@sessionTeacherAccountTakeBack": {
+    "description": "button and title: the practitioner is linked to no member any more"
+  },
+  "sessionTeacherAccountTakeBackAsk": "{name} no longer sees these classes under their own. Statements confirmed for them stay theirs.",
+  "@sessionTeacherAccountTakeBackAsk": {
+    "description": "the question before a link is taken back; name is the member",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTeacherAccountUnknown": "This person is no longer an active member. Choose somebody else.",
+  "@sessionTeacherAccountUnknown": {
+    "description": "refusal: the chosen member has left the business"
+  },
   "sessionTeacherNameShown": "Clients now see your name.",
   "@sessionTeacherNameShown": {
     "description": "said after a teacher agreed to be named"
@@ -69045,11 +69149,11 @@
   "@settingHintPurchaseItemCostMethod": {
     "description": "#3294 step 4 items on purchase lines"
   },
-  "settingHintPurchasePaymentChecker": "A payment of at least this amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off.",
+  "settingHintPurchasePaymentChecker": "A payment of at least this amount cannot be recorded by the person who approved the bill it pays. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person records the payment. 0 switches the rule off.",
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. Apart from the approval of a bill, only amounts in the business's own currency are measured. 0 keeps the rule that another person decides. Rejecting one's own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.",
+  "settingHintPurchaseSingleApproval": "Below this amount whoever has the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person decides. 0 keeps the rule that another person decides. Rejecting one's own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
