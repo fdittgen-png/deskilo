@@ -8,7 +8,7 @@ begin;
 select plan(42);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
-  select ('00000000-0000-4000-8000-00001386' || lpad(n::text, 4, '0'))::uuid;
+  select ('00000000-0000-4000-8000-00001387' || lpad(n::text, 4, '0'))::uuid;
 $$;
 create function pg_temp.act_as(n int, more jsonb default '{}') returns void language sql as $f$
   select set_config('request.jwt.claims', (jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated') || more)::text, true);
