@@ -47,6 +47,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     feature: WorkspaceFeature.dataTakeOn,
     surface: FeatureSurface.settings,
     tier: FeatureTier.core,
-    since: 1387,
+    since: 1393,
   ),
 };
