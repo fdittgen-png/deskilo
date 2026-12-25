@@ -601,6 +601,9 @@ mixin DemoBankLineSplit implements BankStatementRepository {
   Map<String, String> get paymentsByLine;
   Map<String, DemoUnmatch> get unmatches;
   bool Function() get mayUnmatch;
+
+  /// False for a movement someone else settled meanwhile: a test sets it.
+  bool Function(String lineId) get mayMatch;
   String Function() get actingMemberId;
   DateTime? get booksClosedThrough;
   StoredBankLine lineOf(String lineId);
@@ -665,6 +668,7 @@ mixin DemoBankLineSplit implements BankStatementRepository {
     final content = 'split $lineId $parts $said';
     if (_answered(requestId, content) case final status?) return status;
     final line = lineOf(lineId);
+    if (!mayMatch(lineId)) throw StateError('this movement already settles an invoice');
     _requireFree(line);
     final credits = _receiptCredits(money, paymentsByLine[lineId] ?? line.declaredPayment?.id);
     final memberId = _judge(line, parts, credits);

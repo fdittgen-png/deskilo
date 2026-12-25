@@ -124,26 +124,18 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     return ok;
   }
 
-  /// #4053 — the matches by reference are shown first; confirming writes
-  /// exactly those, and a result that is not whole is said per movement.
+  /// Shows the sure matches and sends what the person confirms of them; the
+  /// list of them says itself what was not saved.
   Future<void> _confirmAll(List<BankWorkItem> batch) async {
-    if (!await showBankBatchDialog(context, batch) || !mounted) return;
-    var lines = const <BankBatchLine>[];
-    final ok = await _guarded(
-      'bank reference matches failed',
-      () async => lines = await ref
-          .read(bankImportCommandsProvider)
-          .confirmReferenceMatches(batch),
-    );
-    if (!ok || !mounted) return;
-    if (lines.every((l) => l.result == BankBatchResult.confirmed)) {
-      AppSnack.success(
-        context,
-        context.l10n.bankConfirmedReferences(lines.length),
-      );
-      return;
+    setState(() => _busy = true);
+    final sent = await showBankBatchDialog(context, batch, send: ref.read(bankImportCommandsProvider).confirmSureMatches);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (sent.isEmpty) return;
+    _changed();
+    if (sent.every((l) => l.status == BankLineStatus.matched)) {
+      AppSnack.success(context, context.l10n.bankConfirmedReferences(sent.length));
     }
-    await showBankBatchResult(context, lines);
   }
 
   bool _actionable(StoredBankLine line) => switch (line.status) {
@@ -301,9 +293,8 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
   }
 
   Widget _list(BankWorkList list) {
-    final l10n = context.l10n;
     final batch = widget.canMatch
-        ? list.referenceBatch
+        ? list.sureBatch
         : const <BankWorkItem>[];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -313,7 +304,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
             key: const ValueKey('bank-confirm-references'),
             onPressed: _busy ? null : () => _confirmAll(batch),
             icon: const Icon(Icons.done_all),
-            label: Text(l10n.bankConfirmReferences(batch.length)),
+            label: Text(bankSureConfirmLabel(context, batch)),
           ),
           const FormGap(),
         ],

@@ -4425,11 +4425,14 @@
       }
     }
   },
-  "bankBatchLineRefused": "{invoice}: not confirmed. Match this movement by itself.",
-  "@bankBatchLineRefused": {
-    "description": "#4053 — the matches by reference shown before they are confirmed: bankBatchLineRefused.",
+  "bankBatchLineNotSaved": "{invoice}: not confirmed. {reason}",
+  "@bankBatchLineNotSaved": {
+    "description": "One match of the batch that was not saved, with the reason.",
     "placeholders": {
       "invoice": {
+        "type": "String"
+      },
+      "reason": {
         "type": "String"
       }
     }
@@ -4486,15 +4489,6 @@
   "bankChooseOtherEnd": "Not an invoice: other choices",
   "@bankChooseOtherEnd": {
     "description": "#5136 4b Bank page at the desk: opens the choices for money in that pays no invoice (a customer's payment, a payout, set aside)."
-  },
-  "bankConfirmReferences": "{count, plural, one{Confirm 1 match by reference} other{Confirm {count} matches by reference}}",
-  "@bankConfirmReferences": {
-    "description": "#2380 Lines sheet: confirm every match by structured reference.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "bankConfirmedReferences": "{count, plural, one{1 payment matched.} other{{count} payments matched.}}",
   "@bankConfirmedReferences": {
@@ -6062,6 +6056,18 @@
   "bankSupplierRefundUndo": "Undo the refund",
   "@bankSupplierRefundUndo": {
     "description": "Button: take back the refunds a movement carries."
+  },
+  "bankSureConfirm": "{count, plural, one{Confirm the sure match · {total}} other{Confirm the {count} sure matches · {total}}}",
+  "@bankSureConfirm": {
+    "description": "Button of a statement and of the list of its sure matches: confirms them all; {total} is their sum, formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
   },
   "bankTakeBackBody": "The payment is reversed on the customer's account by a correction and the movement is open again. Why it was taken back stays on record.",
   "@bankTakeBackBody": {

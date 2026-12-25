@@ -3538,8 +3538,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String bankBatchLineRefused(String invoice) {
-    return '$invoice: nicht bestätigt. Ordnen Sie diese Bewegung einzeln zu.';
+  String bankBatchLineNotSaved(String invoice, String reason) {
+    return '$invoice: nicht bestätigt. $reason';
   }
 
   @override
@@ -3579,17 +3579,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankChooseOtherEnd => 'Keine Rechnung: andere Möglichkeiten';
-
-  @override
-  String bankConfirmReferences(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Zuordnungen per Referenz bestätigen',
-      one: '1 Zuordnung per Referenz bestätigen',
-    );
-    return '$_temp0';
-  }
 
   @override
   String bankConfirmedReferences(int count) {
@@ -4691,6 +4680,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankSupplierRefundUndo => 'Erstattung rückgängig machen';
+
+  @override
+  String bankSureConfirm(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Die $count sicheren Zuordnungen bestätigen · $total',
+      one: 'Die sichere Zuordnung bestätigen · $total',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get bankTakeBackBody =>

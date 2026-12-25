@@ -5256,11 +5256,11 @@ abstract class AppLocalizations {
   /// **'{invoice}: confirmed'**
   String bankBatchLineConfirmed(String invoice);
 
-  /// #4053 — the matches by reference shown before they are confirmed: bankBatchLineRefused.
+  /// One match of the batch that was not saved, with the reason.
   ///
   /// In en, this message translates to:
-  /// **'{invoice}: not confirmed. Match this movement by itself.'**
-  String bankBatchLineRefused(String invoice);
+  /// **'{invoice}: not confirmed. {reason}'**
+  String bankBatchLineNotSaved(String invoice, String reason);
 
   /// #4053 — how many matches of a batch were confirmed: bankBatchResultTitle.
   ///
@@ -5309,12 +5309,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not an invoice: other choices'**
   String get bankChooseOtherEnd;
-
-  /// #2380 Lines sheet: confirm every match by structured reference.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{Confirm 1 match by reference} other{Confirm {count} matches by reference}}'**
-  String bankConfirmReferences(int count);
 
   /// #2380 Snack: how many reference matches were confirmed.
   ///
@@ -6917,6 +6911,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo the refund'**
   String get bankSupplierRefundUndo;
+
+  /// Button of a statement and of the list of its sure matches: confirms them all; {total} is their sum, formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Confirm the sure match · {total}} other{Confirm the {count} sure matches · {total}}}'**
+  String bankSureConfirm(int count, String total);
 
   /// #5136 4a Undo dialog text: what taking back a customer's payment does.
   ///

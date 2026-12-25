@@ -276,7 +276,7 @@ BankWorkList recordingBankWork(
     return BankWorkItem(
       _recordedLine(item.line, people),
       [for (final s in item.suggestions) ?_recordedSuggestion(s)],
-      _recordedSuggestion(item.referenceMatch),
+      _recordedSuggestion(item.sureMatch),
       suggestedBill: bill == null ? null : (bill: _recordedBill(bill.bill, people), basis: bill.basis),
       billProposal: proposal == null
           ? null

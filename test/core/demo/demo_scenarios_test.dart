@@ -965,7 +965,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
           .singleWhere((s) => s.statementRef == 'DEMO-NTFCTN-1');
       final lines = await repo.fetchLines(statement.id);
       final open = openInvoices(w.f.money.invoices, w.f.money.invoiceMatchesStore);
-      final byReference = BankWorkList(lines, open, windowDays: 60).referenceBatch;
+      final byReference = BankWorkList(lines, open, windowDays: 60).sureBatch;
       return byReference.length == 2 &&
           lines.any((l) => l.isMoneyIn && l.reference.isEmpty) &&
           lines.any((l) => !l.isMoneyIn && l.outgoingCandidates.isNotEmpty);

@@ -253,7 +253,7 @@ void main() {
       return [
         for (final i in work.items)
           '${i.line.id} ${i.line.status.name} ${[for (final s in i.suggestions) '${s.invoice.id} ${s.basis}']} '
-              '${i.referenceMatch?.invoice.id} ${i.referenceMatch?.basis}',
+              '${i.sureMatch?.invoice.id} ${i.sureMatch?.basis}',
       ];
     }
 

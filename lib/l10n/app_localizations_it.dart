@@ -3528,8 +3528,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String bankBatchLineRefused(String invoice) {
-    return '$invoice: non confermata. Abbini questo movimento da solo.';
+  String bankBatchLineNotSaved(String invoice, String reason) {
+    return '$invoice: non confermata. $reason';
   }
 
   @override
@@ -3569,17 +3569,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankChooseOtherEnd => 'Non è una fattura: altre scelte';
-
-  @override
-  String bankConfirmReferences(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Confermi $count abbinamenti per riferimento',
-      one: 'Confermi 1 abbinamento per riferimento',
-    );
-    return '$_temp0';
-  }
 
   @override
   String bankConfirmedReferences(int count) {
@@ -4683,6 +4672,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankSupplierRefundUndo => 'Annulla il rimborso';
+
+  @override
+  String bankSureConfirm(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confermi i $count abbinamenti sicuri · $total',
+      one: 'Confermi l’abbinamento sicuro · $total',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get bankTakeBackBody =>

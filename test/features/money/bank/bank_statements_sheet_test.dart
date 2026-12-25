@@ -140,7 +140,7 @@ void main() {
       canMatch: true,
       canReconcile: true,
     ));
-    expect(find.text('Confirm 2 matches by reference'), findsOneWidget);
+    expect(find.textContaining('Confirm the 2 sure matches · '), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('bank-confirm-references')));
     await tester.pumpAndSettle();
     // #4053 — the matches are shown first, then confirmed.

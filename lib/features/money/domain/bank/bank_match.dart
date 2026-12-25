@@ -32,6 +32,9 @@ enum BankMatchBasis {
 
   /// A reference the payer copied from the invoice, not a resemblance.
   bool get isStructured => this == qrReference || this == creditorReference;
+
+  /// The movement's own words name the invoice, by a reference or its number.
+  bool get isNamed => this != amount;
 }
 
 /// What is still owed on one invoice.
@@ -191,26 +194,30 @@ class _OpenIndex {
   }
 }
 
-/// The one invoice a structured reference names for the whole amount
-/// still due: what a person may confirm for many movements at once. Null
-/// when the reference names none or several, or the amount differs (then
-/// the resolution is the person's to choose, one by one).
+/// The one invoice [line] surely pays, by its own words: the only one its
+/// structured reference names or, without one, the only one whose number
+/// stands in the text, and exactly what that invoice still owes. This is what
+/// a person may confirm for many movements at once. Null when it names none
+/// or several, when the amount differs, or when a part of the movement is
+/// used already: then the person decides, one by one.
 ///
-/// #5210 (held for the owner's decision) — this is the one condition an
-/// exact reference match is; anything that ever settles without a press
-/// reads it here or states it again from the stored references
-/// (`legal_snapshot.qrr` / `rf`), never a second ranking.
-BankMatchSuggestion? exactReferenceMatch(
+/// The one place that says what a sure match is: never a second ranking.
+BankMatchSuggestion? sureBankMatch(
   StoredBankLine line,
   List<BankMatchSuggestion> suggestions,
 ) {
-  final structured = [
+  if (line.allocations.isNotEmpty) return null;
+  final named = [
     for (final s in suggestions)
+      if (s.basis.isNamed) s,
+  ];
+  final structured = [
+    for (final s in named)
       if (s.basis.isStructured) s,
   ];
-  if (structured.length != 1) return null;
-  final only = structured.single;
-  return only.invoice.dueCents == line.amountCents ? only : null;
+  // A reference is checked by its own digits, so it outweighs a number beside it.
+  final only = (structured.isEmpty ? named : structured).singleOrNull;
+  return only != null && only.invoice.dueCents == line.amountCents ? only : null;
 }
 
 /// One movement of the work list with what it may settle, computed once
@@ -218,14 +225,14 @@ BankMatchSuggestion? exactReferenceMatch(
 /// other words changes [line] afterwards, never what was found.
 @immutable
 class BankWorkItem {
-  const BankWorkItem(this.line, this.suggestions, this.referenceMatch, {this.suggestedBill, this.billProposal});
+  const BankWorkItem(this.line, this.suggestions, this.sureMatch, {this.suggestedBill, this.billProposal});
 
   final StoredBankLine line;
   final List<BankMatchSuggestion> suggestions;
 
-  /// The one invoice its structured reference names for exactly what it
-  /// owes, or null.
-  final BankMatchSuggestion? referenceMatch;
+  /// The one invoice it names for exactly what that one owes, when no other
+  /// movement of the list names it too; null otherwise.
+  final BankMatchSuggestion? sureMatch;
 
   /// The bill suggested for money out, and why; null when none or several fit.
   final ({BillCandidate bill, BillMatchBasis basis})? suggestedBill;
@@ -253,31 +260,31 @@ class BankWorkList {
     int windowDays,
   ) {
     final index = _OpenIndex(open);
-    BankWorkItem item(StoredBankLine l) {
-      final s = index.suggest(l, windowDays);
+    final found = [for (final l in lines) index.suggest(l, windowDays)];
+    // How many movements name each invoice: with two, which one pays it is the person's to say.
+    final named = <String, int>{};
+    for (final s in found.expand((s) => s)) {
+      if (s.basis.isNamed) named.update(s.invoice.id, (n) => n + 1, ifAbsent: () => 1);
+    }
+    BankWorkItem item(StoredBankLine l, List<BankMatchSuggestion> s) {
+      final sure = sureBankMatch(l, s);
       return BankWorkItem(
         l,
         s,
-        exactReferenceMatch(l, s),
+        named[sure?.invoice.id] == 1 ? sure : null,
         suggestedBill: suggestedBill(l.billCandidates, amountCents: l.amountCents, counterpartyName: l.counterpartyName),
         billProposal: l.isMoneyIn ? null : BankBillProposal.of(l),
       );
     }
 
-    return [for (final l in lines) item(l)];
+    return [for (final (n, l) in lines.indexed) item(l, found[n])];
   }
 
-  /// The movements a person may confirm in one press: each invoice once,
-  /// for the first movement naming it; a second movement carrying the
-  /// same reference waits for its own decision.
-  List<BankWorkItem> get referenceBatch {
-    final taken = <String>{};
-    return [
-      for (final item in items)
-        if (item.referenceMatch case final m?)
-          if (taken.add(m.invoice.id)) item,
-    ];
-  }
+  /// The movements a person may confirm in one press.
+  List<BankWorkItem> get sureBatch => [
+    for (final item in items)
+      if (item.sureMatch != null) item,
+  ];
 }
 
 /// Whether [text] (upper case) names [number] (upper case) as a whole
@@ -315,13 +322,11 @@ Set<String> _nameWords(String name) => {
     if (w.length >= _nameWordMin && !_legalFormWords.contains(w)) w,
 };
 
-/// #4053 — what confirming one movement of a batch did.
-enum BankBatchResult { confirmed, refused }
+/// One movement of a confirmed batch and what became of it: the state it has
+/// now, or in [error] why it was not saved.
+typedef BankBatchLine = ({BankWorkItem item, BankLineStatus? status, Object? error});
 
-/// #4053 — one movement of a confirmed batch and what became of it.
-typedef BankBatchLine = ({BankWorkItem item, BankBatchResult result});
-
-/// #4053 — the amounts of [batch] added per currency, never across them.
+/// The amounts of [batch] added per currency, never across them.
 Map<String, int> bankBatchTotals(List<BankWorkItem> batch) {
   final totals = <String, int>{};
   for (final item in batch) {
