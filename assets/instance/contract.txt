@@ -680,7 +680,7 @@ constraint closure_days.closure_days_workspace_id_day_key UNIQUE (workspace_id, 
 constraint closure_days.closure_days_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint closure_days.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint closure_days.system_company_present CHECK ((company_id IS NOT NULL))
-constraint command_request.command_request_command_check CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text])))
+constraint command_request.command_request_command_check CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text])))
 constraint command_request.command_request_pkey PRIMARY KEY (workspace_id, request_id)
 constraint command_request.command_request_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint command_request.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -4468,6 +4468,34 @@ constraint suppliers.suppliers_workspace_id_fkey FOREIGN KEY (workspace_id) REFE
 constraint suppliers.suppliers_workspace_id_supplier_number_key UNIQUE (workspace_id, supplier_number)
 constraint suppliers.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint suppliers.system_company_present CHECK ((company_id IS NOT NULL))
+constraint take_on_batches.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint take_on_batches.system_company_present CHECK ((company_id IS NOT NULL))
+constraint take_on_batches.take_on_batches_counts_check CHECK ((jsonb_typeof(counts) = 'object'::text))
+constraint take_on_batches.take_on_batches_file_name_check CHECK (((char_length(file_name) >= 1) AND (char_length(file_name) <= 255)))
+constraint take_on_batches.take_on_batches_kind_check CHECK ((kind = ANY (ARRAY['customers'::text, 'suppliers'::text, 'items'::text, 'stock'::text])))
+constraint take_on_batches.take_on_batches_pkey PRIMARY KEY (id)
+constraint take_on_batches.take_on_batches_sha256_check CHECK ((sha256 ~ '^[0-9a-f]{64}$'::text))
+constraint take_on_batches.take_on_batches_state_check CHECK ((state = ANY (ARRAY['staged'::text, 'applying'::text, 'applied'::text, 'undoing'::text, 'undone'::text])))
+constraint take_on_batches.take_on_batches_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint take_on_batches.take_on_batches_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint take_on_batches.take_on_batches_workspace_id_kind_sha256_key UNIQUE (workspace_id, kind, sha256)
+constraint take_on_rows.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint take_on_rows.system_company_present CHECK ((company_id IS NOT NULL))
+constraint take_on_rows.take_on_rows_applied_record CHECK (((applied_at IS NULL) OR (record_id IS NOT NULL)))
+constraint take_on_rows.take_on_rows_batch_id_line_key UNIQUE (batch_id, line)
+constraint take_on_rows.take_on_rows_data_check CHECK ((jsonb_typeof(data) = 'object'::text))
+constraint take_on_rows.take_on_rows_former_dated CHECK (((former_id IS NULL) = (taken_back_at IS NULL)))
+constraint take_on_rows.take_on_rows_key_check CHECK ((char_length(key) <= 1000))
+constraint take_on_rows.take_on_rows_known_record CHECK (((verdict IS DISTINCT FROM 'known'::text) OR (record_id IS NOT NULL)))
+constraint take_on_rows.take_on_rows_line_check CHECK ((line >= 1))
+constraint take_on_rows.take_on_rows_pkey PRIMARY KEY (id)
+constraint take_on_rows.take_on_rows_record_of_verdict CHECK (((record_id IS NULL) OR ((verdict IS NOT NULL) AND (verdict <> 'refused'::text))))
+constraint take_on_rows.take_on_rows_refusal_check CHECK ((jsonb_typeof(refusal) = 'object'::text))
+constraint take_on_rows.take_on_rows_refusal_given CHECK (((NOT (verdict IS DISTINCT FROM 'refused'::text)) = (refusal IS NOT NULL)))
+constraint take_on_rows.take_on_rows_remarks_check CHECK ((jsonb_typeof(remarks) = 'array'::text))
+constraint take_on_rows.take_on_rows_verdict_check CHECK ((verdict = ANY (ARRAY['accepted'::text, 'refused'::text, 'known'::text])))
+constraint take_on_rows.take_on_rows_workspace_id_batch_id_fkey FOREIGN KEY (workspace_id, batch_id) REFERENCES take_on_batches(workspace_id, id) ON DELETE CASCADE
+constraint take_on_rows.take_on_rows_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint tax_exemption_certificates.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint tax_exemption_certificates.system_company_present CHECK ((company_id IS NOT NULL))
 constraint tax_exemption_certificates.tax_exemption_certificates_kind_check CHECK ((kind = ANY (ARRAY['resale'::text, 'nonprofit'::text, 'government'::text, 'other'::text])))
@@ -5710,7 +5738,7 @@ routine public.ensure_system_columns(p_table text) -> void | function | invoker 
 routine public.ensure_table_guards(p_table regclass, p_read_permissions text[], p_write_permissions text[]) -> void | function | invoker | volatile | exec:service_role | body:f369b3b644e0
 routine public.ensure_usage_records(p_workspace_id uuid, p_period text) -> integer | function | definer | volatile | exec:service_role | body:b8c745441adc
 routine public.entity_row_key(p_table text, p_row jsonb) -> text | function | invoker | immutable | exec:authenticated,service_role | body:ea5668823281
-routine public.erase_my_membership(p_workspace_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:36c3ec4ee311
+routine public.erase_my_membership(p_workspace_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:f079b6a75cf0
 routine public.eu_country_code(p_code text) -> text | function | definer | stable | exec:authenticated,service_role | body:f368137a02e3
 routine public.event_decisions_fill_workspace() -> trigger | function | invoker | volatile | exec:service_role | body:e3172b5579a2
 routine public.event_ledger_entry(p_event events) -> void | function | definer | volatile | exec:service_role | body:a2cdef8aa6e7
@@ -6482,7 +6510,7 @@ routine public.number_sequence_restarts(p_stored text, p_current text) -> boolea
 routine public.oauth_authorization_context(p_authorization_id text) -> jsonb | function | definer | volatile | exec:authenticated | body:b707d0584069
 routine public.offices_area_guard() -> trigger | function | definer | volatile | exec:service_role | body:3ba794fa17bd
 routine public.offset_member_claim_v1(p_workspace_id uuid, p_obligation_id uuid, p_invoice_id uuid, p_amount_cents bigint, p_revision integer, p_request_id uuid, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e67cb5d28eb9
-routine public.one_time_customer_release(p_workspace uuid, p_member uuid) -> boolean | function | definer | volatile | exec:service_role | body:5d1d6f45f174
+routine public.one_time_customer_release(p_workspace uuid, p_member uuid) -> boolean | function | definer | volatile | exec:service_role | body:c5f5e9ba3c7a
 routine public.open_accounting_connection_v1(p_workspace_id uuid, p_issuer_site_id uuid, p_target_id text, p_auth_kind text, p_display_name text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2ab862986b52
 routine public.open_claim_invoices(p_workspace uuid) -> TABLE(invoice_id uuid, reason text) | function | definer | stable | exec:service_role | body:e5a8469e834c
 routine public.open_hmrc_connection_v1(p_workspace_id uuid, p_issuer_site_id uuid, p_display_name text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3cc8f4152d4a
@@ -7621,7 +7649,7 @@ routine public.standalone_invoice_line_v1(p_line jsonb, p_index integer, p_curre
 routine public.standalone_invoice_subject(p_workspace_id uuid, p_subject uuid) -> members | function | definer | stable | exec:service_role | body:03bed41502dd
 routine public.start_space_inquiry(p_workspace uuid, p_body text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:24335253d564
 routine public.start_space_inquiry_v1(p_workspace uuid, p_body text, p_request_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:307a68c96e0f
-routine public.stock_apply_lines(p_workspace_id uuid, p_actor uuid, p_request_id uuid, p_lines jsonb, p_reason text, p_at timestamp with time zone, p_links jsonb, p_mode text) -> jsonb | function | definer | volatile | exec:service_role | body:25a791df7388
+routine public.stock_apply_lines(p_workspace_id uuid, p_actor uuid, p_request_id uuid, p_lines jsonb, p_reason text, p_at timestamp with time zone, p_links jsonb, p_mode text) -> jsonb | function | definer | volatile | exec:service_role | body:e46f2221d54d
 routine public.stock_bits_value(p_bits bit varying) -> numeric | function | invoker | immutable | exec:service_role | body:fbdb23474211
 routine public.stock_blind_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:8d7f9c93e191
 routine public.stock_command_args(p_request_id uuid, p_lines jsonb) -> void | function | invoker | immutable | exec:service_role | body:2c0224c1f582
@@ -7699,6 +7727,7 @@ routine public.stock_movements_append_only() -> trigger | function | invoker | v
 routine public.stock_movements_apply() -> trigger | function | definer | volatile | exec:service_role | body:16f41dd9ef06
 routine public.stock_movements_page_v1(p_workspace_id uuid, p_item_id uuid, p_location_id uuid, p_limit integer, p_after jsonb, p_movement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d09d5dd4ced8
 routine public.stock_movements_reorder() -> trigger | function | definer | volatile | exec:service_role | body:2c5756f5e5b1
+routine public.stock_never_moved_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:408a93f455fb
 routine public.stock_on_hand_page_v1(p_workspace_id uuid, p_item_id uuid, p_location_id uuid, p_limit integer, p_after jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8a28ced3022e
 routine public.stock_on_hand_v1(p_workspace_id uuid, p_item_id uuid, p_location_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6e8f0d5539cc
 routine public.stock_open(p_workspace_id uuid) -> void | function | definer | volatile | exec:service_role | body:7db595e68950
@@ -7824,6 +7853,50 @@ routine public.system_column_names() -> text[] | function | invoker | immutable 
 routine public.system_columns_stamp() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:300c2d072fc0
 routine public.take_bank_line_payment_v1(p_line_id uuid, p_member_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:caff8a32bcec
 routine public.take_invoice_payment_v1(p_workspace_id uuid, p_invoice_id uuid, p_amount_cents integer, p_method text, p_paid_on date, p_note text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2340647571a8
+routine public.take_on_alike(p_name text) -> text | function | invoker | immutable | exec:service_role | body:546f4a399d76
+routine public.take_on_alone(p_workspace uuid) -> void | function | definer | volatile | exec:service_role | body:cd979a0694ea
+routine public.take_on_answer(p_batch uuid) -> jsonb | function | definer | volatile | exec:service_role | body:3bd22ec20e33
+routine public.take_on_any_guard(p_workspace uuid) -> void | function | definer | stable | exec:service_role | body:c1a38d87199b
+routine public.take_on_apply_v1(p_workspace uuid, p_batch uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:589c5613229b
+routine public.take_on_batch_held(p_workspace uuid, p_batch uuid, p_alone boolean) -> take_on_batches | function | definer | volatile | exec:service_role | body:05a62d4497fd
+routine public.take_on_bring_customer(p_row take_on_rows, p_member uuid) -> uuid | function | definer | volatile | exec:service_role | body:d32501972661
+routine public.take_on_bring_item(p_row take_on_rows, p_item uuid) -> uuid | function | definer | volatile | exec:service_role | body:56b16eea9940
+routine public.take_on_check_v1(p_workspace uuid, p_batch uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7853411b5dbc
+routine public.take_on_columns_v1(p_kind text) -> text[] | function | invoker | stable | exec:authenticated,service_role | body:2a0a815d0fb0
+routine public.take_on_counter(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:80debc937508
+routine public.take_on_decimal(p_text text, p_field text, p_decimals integer) -> numeric | function | invoker | immutable | exec:service_role | body:559d6273b14a
+routine public.take_on_describing(p_kind text) -> text[] | function | invoker | immutable | exec:service_role | body:8cb6d82c4fd5
+routine public.take_on_file_guard(p_workspace uuid, p_kind text, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:d7e8e71030a5
+routine public.take_on_former(p_workspace uuid, p_kind text, p_keys text[]) -> TABLE(key text, record_id uuid, archived boolean) | function | definer | stable | exec:service_role | body:d0bd04184204
+routine public.take_on_give_free(p_row take_on_rows, p_kind text, p_keep uuid) -> void | function | definer | volatile | exec:service_role | body:3b4a4c54b7fb
+routine public.take_on_guard(p_workspace uuid, p_kind text) -> void | function | definer | volatile | exec:service_role | body:52a43e7cb605
+routine public.take_on_hold(p_kind text, p_ids uuid[]) -> void | function | definer | volatile | exec:service_role | body:bd0a2b3cb3d4
+routine public.take_on_in_use(p_batch take_on_batches, p_rows uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:d2cdf3b5fec7
+routine public.take_on_item(p_workspace uuid, p_text text, OUT item_id uuid, OUT variant_id uuid) -> record | function | definer | stable | exec:service_role | body:f8170cd03f15
+routine public.take_on_known(p_batch take_on_batches, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:7852dc38257f
+routine public.take_on_may(p_workspace uuid, p_kind text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:e7ae1d0a274a
+routine public.take_on_money_digits(p_workspace uuid) -> integer | function | definer | stable | exec:service_role | body:f55f3507480d
+routine public.take_on_place(p_workspace uuid, p_text text, p_field text) -> uuid | function | definer | stable | exec:service_role | body:61e3541a22c9
+routine public.take_on_refusal(p_code text, p_message text, p_detail text) -> jsonb | function | invoker | immutable | exec:service_role | body:a0c3dc2f87e3
+routine public.take_on_remark(p_workspace uuid, p_kind text, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:7f82b91ad4e4
+routine public.take_on_request(p_row take_on_rows, p_step text) -> uuid | function | invoker | immutable | exec:service_role | body:46c986721954
+routine public.take_on_rows_refill(p_batch take_on_batches, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:92cd82ce5b7c
+routine public.take_on_rows_store(p_batch take_on_batches, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:0fd49db74a85
+routine public.take_on_run(p_row take_on_rows, p_keep boolean, OUT made uuid, OUT refusal jsonb) -> record | function | definer | volatile | exec:service_role | body:4baeb5f8f7b0
+routine public.take_on_stage_v1(p_workspace uuid, p_request_id uuid, p_kind text, p_file_name text, p_sha256 text, p_rows jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a7db55949ae0
+routine public.take_on_standing(p_kind text, p_ids uuid[]) -> TABLE(id uuid, archived boolean) | function | definer | stable | exec:service_role | body:a036d59410db
+routine public.take_on_take_back(p_batch take_on_batches, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:2a7d6a6d5602
+routine public.take_on_undo_v1(p_workspace uuid, p_batch uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c3203b06c40e
+routine public.take_on_use_word(p_table text) -> text | function | invoker | immutable | exec:service_role | body:62730dc001e6
+routine public.take_on_uses(p_workspace uuid, p_kind text, p_ids uuid[]) -> TABLE(record_id uuid, used_by text) | function | definer | stable | exec:service_role | body:90acca82c8ad
+routine public.take_on_values_erase(p_workspace_id uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:d98ed1ec9e39
+routine public.take_on_values_guard(p_batch uuid) -> void | function | definer | volatile | exec:service_role | body:c2db551646d3
+routine public.take_on_values_purge() -> integer | function | definer | volatile | exec:service_role | body:5afaee87766d
+routine public.take_on_vat_rate(p_workspace uuid, p_text text) -> uuid | function | definer | stable | exec:service_role | body:29a30c3dc193
+routine public.take_on_withdrawn(p_workspace uuid, p_kind text, p_ids uuid[]) -> SETOF uuid | function | definer | stable | exec:service_role | body:930bceec5efe
+routine public.take_on_write(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:14f8685c7906
+routine public.take_on_write_item(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:4356afeb690a
+routine public.take_on_write_stock(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:99c252f85cee
 routine public.tax_reference(p_domain text, p_country text, p_on date) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:7a175f70fb39
 routine public.tax_reference_code_refusal(p_domain text, p_value jsonb, p_stored jsonb) -> text | function | invoker | stable | exec:service_role | body:7994378ada0a
 routine public.tax_reference_history(p_domain text, p_country text, p_key text) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:6d2fb6df5d0a
@@ -8986,6 +9059,8 @@ trigger suppliers.master_references_known CREATE TRIGGER master_references_known
 trigger suppliers.suppliers_payment_term_profile_follow CREATE TRIGGER suppliers_payment_term_profile_follow BEFORE INSERT OR UPDATE OF payment_term_days, payment_term_profile_id ON public.suppliers FOR EACH ROW EXECUTE FUNCTION suppliers_payment_term_profile_follow()
 trigger suppliers.suppliers_person_by_command CREATE TRIGGER suppliers_person_by_command BEFORE INSERT OR UPDATE OF person_id ON public.suppliers FOR EACH ROW EXECUTE FUNCTION suppliers_person_by_command()
 trigger suppliers.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.suppliers FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger take_on_batches.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.take_on_batches FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger take_on_rows.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.take_on_rows FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger tax_exemption_certificates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.tax_exemption_certificates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger tax_reference.rate_component_one_split CREATE TRIGGER rate_component_one_split BEFORE INSERT OR UPDATE OF valid_to, value ON public.tax_reference FOR EACH ROW WHEN ((new.domain = 'rate_component'::text)) EXECUTE FUNCTION rate_component_one_split()
 trigger tax_reference.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.tax_reference FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

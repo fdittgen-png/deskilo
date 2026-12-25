@@ -8,6 +8,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
+import '../../core/ui/unsaved_changes_guard.dart';
 import '../../features/stock/application/stock_view.dart';
 import '../../features/stock/presentation/item_groups_screen.dart';
 import '../../features/stock/presentation/stock_count_task_screen.dart';
@@ -18,6 +19,7 @@ import '../../features/stock/presentation/stock_expiry_screen.dart';
 import '../../features/stock/presentation/stock_item_page.dart';
 import '../../features/stock/presentation/stock_items_screen.dart';
 import '../../features/stock/presentation/stock_movement_screen.dart';
+import '../../features/stock/presentation/stock_opening_page.dart';
 import '../../features/stock/presentation/stock_places_screen.dart';
 import '../../features/stock/presentation/stock_reorder_screen.dart';
 import '../../features/stock/presentation/stock_screen.dart';
@@ -29,6 +31,9 @@ import '../../features/stock/presentation/stock_where_is_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../route_access.dart';
 import '../route_env.dart';
+
+/// The item an address asks for; null when it asks for none.
+String? _itemOf(GoRouterState state) => state.uri.queryParameters['item'];
 
 /// Routes of the stockManagement feature.
 List<RouteBase> stockRoutes(RouteEnv env) {
@@ -64,7 +69,7 @@ List<RouteBase> stockRoutes(RouteEnv env) {
     GoRoute(
       path: '/stock',
       redirect: env.guard(access),
-      builder: (context, state) => StockEntry(itemId: state.uri.queryParameters['item']),
+      builder: (context, state) => StockEntry(itemId: _itemOf(state)),
       routes: [
         // #4299 — the pages of the Stock group, each at its own address.
         GoRoute(
@@ -90,6 +95,13 @@ List<RouteBase> stockRoutes(RouteEnv env) {
           path: 'settings',
           redirect: env.guard(access),
           builder: (context, state) => const StockSettingsScreen(),
+        ),
+        // The goods on the shelves on the first day, entered on one page.
+        GoRoute(
+          path: 'opening',
+          redirect: env.guard(access),
+          onExit: (_, _) => LeaveGuards.mayLeave(),
+          builder: (context, state) => StockOpeningPage(itemId: _itemOf(state)),
         ),
         // #4294 — what is low and what to order: the stock, and the reorder points on top.
         GoRoute(

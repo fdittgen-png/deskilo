@@ -59,7 +59,7 @@ const _ceilings = <String, int>{
 Map<String, int> _measure() => {
   'hand-built pages': [
     for (final f in handWrittenDartFiles(_presentation))
-      if (_code(f.readAsStringSync()) case final text when !text.contains('pageBar('))
+      if (_code(f.readAsStringSync()) case final text when !_kitBar.hasMatch(text))
         RegExp(r'\bScaffold\(').allMatches(text).length,
   ].fold(0, (a, b) => a + b),
   'connect wording as retry': _count(
@@ -78,6 +78,9 @@ Map<String, int> _measure() => {
   'on Object catch': _count(_feature, RegExp(r'\bon Object catch\b')),
   'port reads from a screen': _count(_presentation, _portRead),
 };
+
+/// The bar of the kit's page, under its plain title or under one with a short form for a phone.
+final _kitBar = RegExp(r'\b(pageBar|titledPageBar)\(');
 
 /// A read of a stock port by a widget: the port (a parameter, a field or a provider read) and one of its reads,
 /// on the business. A read through `StockReads(...)` is not one (its receiver is a call).

@@ -39,7 +39,7 @@ class StockFirstRun extends ConsumerWidget {
     final noPlace = stockRealPlaces(places.value ?? const <StockPlaceConfig>[]).isEmpty; // empty-ok: a failed read shows the plain empty text below
     final noItem = (items.value ?? const <StockItem>[]).isEmpty; // empty-ok: a failed read shows the plain empty text below
     final mayManage = ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock);
-    if (!(noPlace || noItem)) return const StockNothingYet();
+    if (!(noPlace || noItem)) return StockNothingYet(workspaceId: workspaceId);
     return Center(
       key: const ValueKey('stock-first-run'),
       child: ConstrainedBox(

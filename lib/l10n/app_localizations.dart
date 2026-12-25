@@ -29725,6 +29725,18 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get exportSheetNameSettingValues;
 
+  /// exportSheetName: the label for case 'take_on_batches', the files brought from another system.
+  ///
+  /// In en, this message translates to:
+  /// **'Files taken over'**
+  String get exportSheetNameTakeOnBatches;
+
+  /// exportSheetName: the label for case 'take_on_rows', the lines of the files brought from another system.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines taken over'**
+  String get exportSheetNameTakeOnRows;
+
   /// #3485 exportSheetName: the label for case 'tax_exemption_certificates'.
   ///
   /// In en, this message translates to:
@@ -76514,6 +76526,18 @@ abstract class AppLocalizations {
   /// **'scales'**
   String get searchWordsSettingStockWeighedGoods;
 
+  /// other words the setting for the days the values are kept is found by, comma separated
+  ///
+  /// In en, this message translates to:
+  /// **'import, csv, move, migration, old data, delete, privacy, retention'**
+  String get searchWordsSettingTakeOnKeepDays;
+
+  /// other words the setting for the lines of a file is found by, comma separated
+  ///
+  /// In en, this message translates to:
+  /// **'import, csv, excel, spreadsheet, file size, move, migration, switch software'**
+  String get searchWordsSettingTakeOnMaxRows;
+
   /// #903 seat day timeline: seatDayAhead
   ///
   /// In en, this message translates to:
@@ -82849,6 +82873,18 @@ abstract class AppLocalizations {
   /// **'On: a new stock item is proposed in kilograms instead of pieces (a butcher, a bakery, a grocery counter). Any item can still be given another unit.'**
   String get settingHintStockWeighedGoods;
 
+  /// what the setting for the days such values are kept does
+  ///
+  /// In en, this message translates to:
+  /// **'How many days the values of each line of a file from another system are kept. After that they are emptied; the key in the old system, the outcome and the record made of it stay.'**
+  String get settingHintTakeOnKeepDays;
+
+  /// what the setting for the lines of a file brought from another system does
+  ///
+  /// In en, this message translates to:
+  /// **'How many lines a file with customers, suppliers, items or opening stock from another system may have. A longer file is not taken; split it before you bring it.'**
+  String get settingHintTakeOnMaxRows;
+
   /// #4416 Platform setting trace.report_max_bytes: what it decides, under its name
   ///
   /// In en, this message translates to:
@@ -84102,6 +84138,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goods are sold by weight'**
   String get settingLabelStockWeighedGoods;
+
+  /// the name of the setting for how many days the values of a file brought from another system are kept
+  ///
+  /// In en, this message translates to:
+  /// **'Days the values of such a file are kept'**
+  String get settingLabelTakeOnKeepDays;
+
+  /// the name of the setting for how many lines a file brought from another system may have
+  ///
+  /// In en, this message translates to:
+  /// **'Lines in a file from another system'**
+  String get settingLabelTakeOnMaxRows;
 
   /// #4416 Platform setting trace.report_max_bytes: its name in the settings editor
   ///
@@ -91362,12 +91410,6 @@ abstract class AppLocalizations {
   /// **'Nothing is in stock yet.'**
   String get stockEmpty;
 
-  /// Empty stock page: opens a new count, the way goods come in that lie on the shelf without a purchase
-  ///
-  /// In en, this message translates to:
-  /// **'Enter what is on your shelves'**
-  String get stockEmptyCount;
-
   /// #4161 empty result under filters
   ///
   /// In en, this message translates to:
@@ -92261,6 +92303,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No lot'**
   String get stockNoLot;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Add a place'**
+  String get stockOpeningAddPlace;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: {problem}'**
+  String stockOpeningAtLine(String item, String problem);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} item is now in stock.} other{{count} items are now in stock.}}'**
+  String stockOpeningBooked(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get stockOpeningConfirm;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount of at least zero, with at most six decimals.'**
+  String get stockOpeningCostInvalid;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Cost not known'**
+  String get stockOpeningCostUnknown;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No item entered yet} one{{count} item entered} other{{count} items entered}}'**
+  String stockOpeningEntered(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'These items have never moved. Enter how many you have and what one cost. Leave a line empty if you have none.'**
+  String get stockOpeningIntro;
+
+  /// The page that enters the opening stock; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Together {amount}'**
+  String stockOpeningLineValue(String amount);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the lot code.'**
+  String get stockOpeningLotMissing;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. {count, plural, one{{count} item may already be booked.} other{{count} items may already be booked.}} Press Confirm again: nothing is booked twice.'**
+  String stockOpeningMayBeSaved(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'First say where your goods stand: add a place.'**
+  String get stockOpeningNoPlace;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing left to enter: every item in stock has already moved.'**
+  String get stockOpeningNone;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} item was not booked and is still here.} other{{count} items were not booked and are still here.}}'**
+  String stockOpeningNotBooked(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'The stock of your business is not set up yet. Turn the function “Stock” off and on again, then come back.'**
+  String get stockOpeningNotOpen;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity in at least one line.'**
+  String get stockOpeningNothing;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No piece read yet} one{{count} piece read} other{{count} pieces read}}'**
+  String stockOpeningPieces(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity ({unit})'**
+  String stockOpeningQuantity(String unit);
+
+  /// The page that enters the opening stock: its title and the button that leads there. For who may not enter it the same button opens a stock count
+  ///
+  /// In en, this message translates to:
+  /// **'Enter what is on your shelves'**
+  String get stockOpeningTitle;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per unit before VAT'**
+  String get stockOpeningUnitCost;
+
+  /// The page that enters the opening stock; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Value {amount}'**
+  String stockOpeningValue(String amount);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} of them without a known cost} other{{count} of them without a known cost}}'**
+  String stockOpeningWithoutCost(int count);
 
   /// On a purchase order none of whose goods were put away
   ///

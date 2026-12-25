@@ -8,6 +8,7 @@
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_operations.dart';
+import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_operations.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
@@ -57,7 +58,7 @@ void main() {
     setUp(() async {
       final config = DemoStockConfigCommands('ws-1');
       ledger = DemoStockLedger('ws-1', config);
-      operations = DemoStockOperations(ledger);
+      operations = DemoStockOperations(ledger, config: config, tags: DemoStockTags(), mayOpen: () => true);
       main = (await config.places('ws-1')).firstWhere((p) => p.code == 'MAIN').id;
     });
 

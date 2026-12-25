@@ -31,7 +31,7 @@ String? settingWords(AppLocalizations l10n, String key) => switch (key) {
   _ => _settingWordsFromS(l10n, key),
 };
 
-/// The everyday words of the settings whose keys begin with the letter s.
+/// The everyday words of the settings whose keys begin with the letters s and t.
 String? _settingWordsFromS(AppLocalizations l10n, String key) => switch (key) {
   'sales.default_delivery_mode' => l10n.searchWordsSettingSalesDefaultDeliveryMode,
   'sales.delivery_charges' => l10n.searchWordsSettingSalesDeliveryCharges,
@@ -54,6 +54,8 @@ String? _settingWordsFromS(AppLocalizations l10n, String key) => switch (key) {
   'stock.allow_negative' => l10n.searchWordsSettingStockAllowNegative,
   'stock.price_rounding' => l10n.searchWordsSettingStockPriceRounding,
   'stock.weighed_goods' => l10n.searchWordsSettingStockWeighedGoods,
+  'take_on.keep_days' => l10n.searchWordsSettingTakeOnKeepDays,
+  'take_on.max_rows' => l10n.searchWordsSettingTakeOnMaxRows,
   _ => null,
 };
 

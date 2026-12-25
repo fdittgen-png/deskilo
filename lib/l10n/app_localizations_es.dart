@@ -19376,6 +19376,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportSheetNameSettingValues => 'Ajustes';
 
   @override
+  String get exportSheetNameTakeOnBatches => 'Archivos traídos';
+
+  @override
+  String get exportSheetNameTakeOnRows => 'Líneas traídas';
+
+  @override
   String get exportSheetNameTaxExemptionCertificates =>
       'Certificados de exención';
 
@@ -49918,6 +49924,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'balanza, báscula, pesar, a granel';
 
   @override
+  String get searchWordsSettingTakeOnKeepDays =>
+      'importar, csv, traspaso, migración, datos antiguos, borrar, privacidad, conservación';
+
+  @override
+  String get searchWordsSettingTakeOnMaxRows =>
+      'importar, csv, excel, hoja de cálculo, tamaño del archivo, traspaso, migración, cambiar de programa';
+
+  @override
   String get seatDayAhead => 'Por venir';
 
   @override
@@ -54194,6 +54208,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Activado: un artículo de stock nuevo se propone en kilogramos en lugar de piezas (carnicería, panadería, mostrador). Cualquier artículo puede tener otra unidad.';
 
   @override
+  String get settingHintTakeOnKeepDays =>
+      'Cuántos días se guardan los valores de cada línea de un archivo de otro sistema. Después se vacían; la clave en el sistema antiguo, el resultado y la ficha creada se quedan.';
+
+  @override
+  String get settingHintTakeOnMaxRows =>
+      'Cuántas líneas puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más largo no se acepta; divídalo antes de traerlo.';
+
+  @override
   String get settingHintTraceReportMaxBytes =>
       'El mayor informe de error que acepta esta instalación. La app acorta la pila del informe antes de enviarlo; un informe que siga siendo mayor se descarta.';
 
@@ -54990,6 +55012,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelStockWeighedGoods =>
       'Las mercancías se venden al peso';
+
+  @override
+  String get settingLabelTakeOnKeepDays =>
+      'Días que se guardan los valores de ese archivo';
+
+  @override
+  String get settingLabelTakeOnMaxRows =>
+      'Líneas de un archivo de otro sistema';
 
   @override
   String get settingLabelTraceReportMaxBytes =>
@@ -59718,9 +59748,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockEmpty => 'Todavía no hay nada en existencias.';
 
   @override
-  String get stockEmptyCount => 'Introducir lo que hay en sus estanterías';
-
-  @override
   String get stockEmptyFiltered => 'Nada coincide con estos filtros.';
 
   @override
@@ -60239,6 +60266,135 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockNoLot => 'Sin lote';
+
+  @override
+  String get stockOpeningAddPlace => 'Añadir un lugar';
+
+  @override
+  String stockOpeningAtLine(String item, String problem) {
+    return '$item: $problem';
+  }
+
+  @override
+  String stockOpeningBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count artículos ya están en existencias.',
+      one: '$count artículo ya está en existencias.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningConfirm => 'Confirmar';
+
+  @override
+  String get stockOpeningCostInvalid =>
+      'Anote un importe desde cero, con seis decimales como máximo.';
+
+  @override
+  String get stockOpeningCostUnknown => 'Coste desconocido';
+
+  @override
+  String stockOpeningEntered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count artículos anotados',
+      one: '$count artículo anotado',
+      zero: 'Ningún artículo anotado todavía',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningIntro =>
+      'Estos artículos nunca se han movido. Anote cuántos tiene y cuánto costó cada uno. Deje vacía la línea de lo que no tenga.';
+
+  @override
+  String stockOpeningLineValue(String amount) {
+    return 'En total $amount';
+  }
+
+  @override
+  String get stockOpeningLotMissing => 'Anote el código del lote.';
+
+  @override
+  String stockOpeningMayBeSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Puede que $count artículos ya estén registrados.',
+      one: 'Puede que $count artículo ya esté registrado.',
+    );
+    return 'No llegó respuesta. $_temp0 Pulse Confirmar otra vez: nada se registra dos veces.';
+  }
+
+  @override
+  String get stockOpeningNoPlace =>
+      'Indique primero dónde está su mercancía: añada un lugar.';
+
+  @override
+  String get stockOpeningNone =>
+      'No queda nada por anotar: todos los artículos en existencias ya se han movido.';
+
+  @override
+  String stockOpeningNotBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count artículos no se han registrado y siguen aquí.',
+      one: '$count artículo no se ha registrado y sigue aquí.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningNotOpen =>
+      'Las existencias de su negocio aún no están preparadas. Desactive y vuelva a activar la función «Existencias» y regrese aquí.';
+
+  @override
+  String get stockOpeningNothing => 'Anote una cantidad en al menos una línea.';
+
+  @override
+  String stockOpeningPieces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count piezas leídas',
+      one: '$count pieza leída',
+      zero: 'Ninguna pieza leída todavía',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockOpeningQuantity(String unit) {
+    return 'Cantidad ($unit)';
+  }
+
+  @override
+  String get stockOpeningTitle => 'Introducir lo que hay en sus estanterías';
+
+  @override
+  String get stockOpeningUnitCost => 'Coste unitario sin IVA';
+
+  @override
+  String stockOpeningValue(String amount) {
+    return 'Valor $amount';
+  }
+
+  @override
+  String stockOpeningWithoutCost(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de ellos sin coste conocido',
+      one: '$count de ellos sin coste conocido',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockOrderNothingInStock =>

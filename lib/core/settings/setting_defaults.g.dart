@@ -402,6 +402,10 @@ abstract final class SettingDefaults {
   static const int stockTagRebindGraceDays = 30;
   /// `stock.weighed_goods`
   static const bool stockWeighedGoods = false;
+  /// `take_on.keep_days`
+  static const int takeOnKeepDays = 30;
+  /// `take_on.max_rows`
+  static const int takeOnMaxRows = 10000;
   /// `trace.report_max_bytes`
   static const int traceReportMaxBytes = 16384;
   /// `trace.report_retention_days`

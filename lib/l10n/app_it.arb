@@ -10474,6 +10474,8 @@
   "exportSheetNameServiceCatalog": "Prezzi dei servizi",
   "exportSheetNameServices": "Servizi usati",
   "exportSheetNameSettingValues": "Impostazioni",
+  "exportSheetNameTakeOnBatches": "File importati",
+  "exportSheetNameTakeOnRows": "Righe importate",
   "exportSheetNameTaxExemptionCertificates": "Certificati di esenzione",
   "exportSheetNameUsageRecords": "Utilizzo",
   "exportSheetNameUsers": "Membri",
@@ -26980,6 +26982,14 @@
   "searchWordsSettingStockAllowNegative": "esaurito, non disponibile, sottozero",
   "searchWordsSettingStockPriceRounding": "arrotondare, centesimi, cifra tonda",
   "searchWordsSettingStockWeighedGoods": "bilancia, pesare, chili, sfuso",
+  "searchWordsSettingTakeOnKeepDays": "importare, csv, passaggio, migrazione, vecchi dati, cancellare, privacy, conservazione",
+  "@searchWordsSettingTakeOnKeepDays": {
+    "description": "other words the setting for the days the values are kept is found by, comma separated"
+  },
+  "searchWordsSettingTakeOnMaxRows": "importare, csv, excel, foglio di calcolo, dimensione del file, passaggio, migrazione, cambiare programma",
+  "@searchWordsSettingTakeOnMaxRows": {
+    "description": "other words the setting for the lines of a file is found by, comma separated"
+  },
   "seatDayAhead": "Più tardi",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -28926,6 +28936,14 @@
   "settingHintStockTagReadUnitAsQuantity": "In uno spostamento di massa, l'etichetta su un pezzo di un articolo non tracciato pezzo per pezzo viene aggiunta come quantità 1 di quell'articolo. Disattivato: tale etichetta viene esclusa ed elencata.",
   "settingHintStockTagRebindGraceDays": "Quanti giorni dopo il ritiro un codice di etichetta può essere associato di nuovo. 0 significa subito. Un'etichetta in uso non è mai associata due volte.",
   "settingHintStockWeighedGoods": "Attivo: un nuovo articolo di magazzino viene proposto in chilogrammi anziché in pezzi (macelleria, panificio, banco). Ogni articolo può avere un’altra unità.",
+  "settingHintTakeOnKeepDays": "Per quanti giorni si conservano i valori di ogni riga di un file da un altro sistema. Poi vengono svuotati; la chiave nel vecchio sistema, l’esito e la scheda creata restano.",
+  "@settingHintTakeOnKeepDays": {
+    "description": "what the setting for the days such values are kept does"
+  },
+  "settingHintTakeOnMaxRows": "Quante righe può avere un file con clienti, fornitori, articoli o giacenze iniziali da un altro sistema. Un file più lungo non viene accettato; lo divida prima di portarlo.",
+  "@settingHintTakeOnMaxRows": {
+    "description": "what the setting for the lines of a file brought from another system does"
+  },
   "settingHintTraceReportMaxBytes": "La segnalazione di errore più grande che questa installazione accetta. L'app accorcia lo stack della segnalazione prima dell'invio; una segnalazione ancora più grande viene scartata.",
   "settingHintTraceReportRetentionDays": "Per quanti giorni questa installazione conserva una segnalazione di errore. Le segnalazioni più vecchie vengono eliminate all'arrivo di una nuova.",
   "settingHintTraceReportsPerHour": "Quante segnalazioni di errore una persona può inviare a questa installazione in un'ora, da tutti i suoi dispositivi insieme. Le successive di quell'ora vengono scartate, mai messe in coda. 0 disattiva le segnalazioni di errore per tutti.",
@@ -29321,6 +29339,14 @@
   "settingLabelStockTagReadUnitAsQuantity": "Un pezzo letto in uno spostamento conta come uno del suo articolo",
   "settingLabelStockTagRebindGraceDays": "Un'etichetta ritirata si può riusare dopo",
   "settingLabelStockWeighedGoods": "La merce si vende a peso",
+  "settingLabelTakeOnKeepDays": "Giorni in cui si conservano i valori di un tale file",
+  "@settingLabelTakeOnKeepDays": {
+    "description": "the name of the setting for how many days the values of a file brought from another system are kept"
+  },
+  "settingLabelTakeOnMaxRows": "Righe di un file da un altro sistema",
+  "@settingLabelTakeOnMaxRows": {
+    "description": "the name of the setting for how many lines a file brought from another system may have"
+  },
   "settingLabelTraceReportMaxBytes": "Dimensione massima di una segnalazione di errore",
   "settingLabelTraceReportRetentionDays": "Conservare le segnalazioni di errore per",
   "settingLabelTraceReportsPerHour": "Segnalazioni di errore per persona e ora",
@@ -31538,7 +31564,6 @@
     "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Non c’è ancora nulla in magazzino.",
-  "stockEmptyCount": "Inserisci ciò che è sui suoi scaffali",
   "stockEmptyFiltered": "Nulla corrisponde a questi filtri.",
   "stockEmptyOrder": "Nuovo ordine di acquisto",
   "stockEnteredLabel": "Inserito",
@@ -31935,6 +31960,28 @@
   "stockMovementTitle": "Movimento",
   "stockMovementsEmpty": "Qui comparirà ogni consegna, trasferimento, vendita e correzione della sua merce.",
   "stockNoLot": "Senza lotto",
+  "stockOpeningAddPlace": "Aggiungere un posto",
+  "stockOpeningAtLine": "{item}: {problem}",
+  "stockOpeningBooked": "{count, plural, one{{count} articolo è ora in magazzino.} other{{count} articoli sono ora in magazzino.}}",
+  "stockOpeningConfirm": "Confermare",
+  "stockOpeningCostInvalid": "Inserisca un importo a partire da zero, con al massimo sei decimali.",
+  "stockOpeningCostUnknown": "Costo non noto",
+  "stockOpeningEntered": "{count, plural, =0{Nessun articolo inserito} one{{count} articolo inserito} other{{count} articoli inseriti}}",
+  "stockOpeningIntro": "Questi articoli non si sono mai mossi. Inserisca quanti ne ha e quanto è costato ciascuno. Lasci vuota la riga di ciò che non ha.",
+  "stockOpeningLineValue": "In tutto {amount}",
+  "stockOpeningLotMissing": "Inserisca il codice del lotto.",
+  "stockOpeningMayBeSaved": "Non è arrivata alcuna risposta. {count, plural, one{{count} articolo è forse già registrato.} other{{count} articoli sono forse già registrati.}} Prema di nuovo Confermare: nulla viene registrato due volte.",
+  "stockOpeningNoPlace": "Indichi prima dove si trova la Sua merce: aggiunga un posto.",
+  "stockOpeningNone": "Non c’è più nulla da inserire: ogni articolo in magazzino si è già mosso.",
+  "stockOpeningNotBooked": "{count, plural, one{{count} articolo non è stato registrato ed è ancora qui.} other{{count} articoli non sono stati registrati e sono ancora qui.}}",
+  "stockOpeningNotOpen": "Il magazzino della Sua attività non è ancora pronto. Disattivi e riattivi la funzione «Magazzino», poi torni qui.",
+  "stockOpeningNothing": "Inserisca una quantità in almeno una riga.",
+  "stockOpeningPieces": "{count, plural, =0{Nessun pezzo letto} one{{count} pezzo letto} other{{count} pezzi letti}}",
+  "stockOpeningQuantity": "Quantità ({unit})",
+  "stockOpeningTitle": "Inserire ciò che c’è sui Suoi scaffali",
+  "stockOpeningUnitCost": "Costo unitario IVA esclusa",
+  "stockOpeningValue": "Valore {amount}",
+  "stockOpeningWithoutCost": "{count, plural, one{di cui {count} senza costo noto} other{di cui {count} senza costo noto}}",
   "stockOrderNothingInStock": "Nulla di questo ordine è a magazzino.",
   "stockPlaceActive": "In uso",
   "@stockPlaceActive": {

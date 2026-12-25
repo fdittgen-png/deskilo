@@ -259,6 +259,14 @@
   "@exportSheetNameEinvoiceDeliveries": {
     "description": "exportSheetName: the label for case 'einvoice_deliveries', the documents the e-invoicing platform handed over."
   },
+  "exportSheetNameTakeOnBatches": "Files taken over",
+  "@exportSheetNameTakeOnBatches": {
+    "description": "exportSheetName: the label for case 'take_on_batches', the files brought from another system."
+  },
+  "exportSheetNameTakeOnRows": "Lines taken over",
+  "@exportSheetNameTakeOnRows": {
+    "description": "exportSheetName: the label for case 'take_on_rows', the lines of the files brought from another system."
+  },
   "exportSheetNameGuestParticipations": "Guest visits",
   "@exportSheetNameGuestParticipations": {
     "description": "#3485 exportSheetName: the label for case 'guest_participations'."

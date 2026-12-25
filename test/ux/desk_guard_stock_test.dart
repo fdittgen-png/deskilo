@@ -44,6 +44,7 @@ const List<_Page> _pages = [
   (path: '/stock/expiry', kind: PageKind.records, sheet: 'expiry'),
   (path: '/stock/value', kind: PageKind.dashboard, sheet: 'value'),
   (path: '/stock/reorder', kind: PageKind.document, sheet: 'reorder'),
+  (path: '/stock/opening', kind: PageKind.task, sheet: 'opening'),
   (path: '/stock/cycle-counts/demo-count-task-1', kind: PageKind.task, sheet: 'count-task'),
   (path: '/stock/where/demo-item-shirt', kind: PageKind.document, sheet: 'where'),
 ];

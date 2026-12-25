@@ -13,7 +13,6 @@
   "stockCostUnknown": "Costo non registrato",
   "stockEmpty": "Non c’è ancora nulla in magazzino.",
   "stockEmptyFiltered": "Nulla corrisponde a questi filtri.",
-  "stockEmptyCount": "Inserisci ciò che è sui suoi scaffali",
   "stockEmptyOrder": "Nuovo ordine di acquisto",
   "stockMovementsEmpty": "Qui comparirà ogni consegna, trasferimento, vendita e correzione della sua merce.",
   "stockReadFailed": "Non è stato possibile leggere il magazzino. Nulla viene mostrato come vuoto: riprovi.",
