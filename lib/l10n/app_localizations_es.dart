@@ -53297,6 +53297,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionRowsCourse => 'Curso';
 
   @override
+  String get sessionRowsFee => 'Honorarios de la clase';
+
+  @override
   String get sessionRowsMembership => 'Membresía';
 
   @override

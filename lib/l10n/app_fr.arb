@@ -28386,6 +28386,10 @@
   "@sessionRowsCourse": {
     "description": "What was sold: a place in a course of several dates"
   },
+  "sessionRowsFee": "Honoraires du cours",
+  "@sessionRowsFee": {
+    "description": "What the teachers of a class earn for it together, on a line beside what the class was worth"
+  },
   "sessionRowsMembership": "Adhésion",
   "@sessionRowsMembership": {
     "description": "What was sold: a membership"
