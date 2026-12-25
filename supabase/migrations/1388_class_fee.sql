@@ -226,4 +226,4 @@ revoke execute on function public.kpi_session_rows_v1(uuid, timestamptz, timesta
 grant execute on function public.kpi_session_rows_v1(uuid, timestamptz, timestamptz, text, text, timestamptz, uuid, int) to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1387);
+select public.set_deskilo_schema_version(1388);
