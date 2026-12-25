@@ -41522,6 +41522,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get projectsBillable => 'Billable';
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -41544,6 +41547,92 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your change was not saved. Check the dates and the prices, then try again.';
 
   @override
+  String get projectsChoiceAll => 'Everything that is ready';
+
+  @override
+  String projectsChoiceBill(String supplier, String amount) {
+    return '1 bill of $supplier, $amount before VAT, will be prepared';
+  }
+
+  @override
+  String projectsChoiceBillWithVat(String supplier, String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count costs include VAT',
+      one: '1 cost includes VAT',
+    );
+    return '1 bill of $supplier, $amount, will be prepared. $_temp0.';
+  }
+
+  @override
+  String projectsChoiceFull(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines',
+      one: '$count line',
+    );
+    return 'An invoice holds at most $_temp0. Remove a tick first.';
+  }
+
+  @override
+  String projectsChoiceInvoiced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries are already invoiced',
+      one: '1 entry is already invoiced',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectsChoiceNotReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries can no longer be invoiced and lost their ticks.',
+      one: '1 entry can no longer be invoiced and lost its tick.',
+    );
+    return '$_temp0 Check the lines.';
+  }
+
+  @override
+  String get projectsChoiceNothing => 'Tick at least one line.';
+
+  @override
+  String projectsChoiceOnDraft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Somebody put $count entries on a draft meanwhile.',
+      one: 'Somebody put 1 entry on a draft meanwhile.',
+    );
+    return '$_temp0 Nothing was created. Check the lines, then create the draft.';
+  }
+
+  @override
+  String projectsChoiceOrder(String number) {
+    return 'Order $number of this project is already invoiced. Do not invoice the same work twice.';
+  }
+
+  @override
+  String get projectsChoiceOrdersUnread =>
+      'The orders of this project could not be loaded. One of them may already be invoiced.';
+
+  @override
+  String projectsChoiceRates(String day) {
+    return 'Another VAT rate counts from $day. Make two invoices: one for the work before that day, one for the work from that day on.';
+  }
+
+  @override
+  String get projectsChoiceRest => 'Not on this invoice';
+
+  @override
+  String get projectsChoiceServedLater => 'This day lies after today.';
+
+  @override
   String get projectsChooseCategory => 'Choose a category';
 
   @override
@@ -41560,6 +41649,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsChooseSupplier => 'Select a supplier';
+
+  @override
+  String get projectsClosedNow =>
+      'This project is closed. It takes no new work and no invoice until it is opened again.';
 
   @override
   String get projectsColPeriod => 'Period';
@@ -41838,6 +41931,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsNobodyYet => 'nobody yet';
+
+  @override
+  String get projectsNotBillable => 'Not billable';
 
   @override
   String projectsOfPlanned(String planned) {

@@ -108,6 +108,12 @@ void main() {
     expect(find.byKey(const ValueKey('project-invoice')), findsOneWidget);
     expect(find.text(en.projectsInvoice), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('project-invoice')));
+    await _frames(tester, 10);
+    expect(find.byType(StandaloneInvoiceScreen), findsNothing, reason: 'first the person chooses the work');
+    // the Demo's day lies before this work, so nothing is ticked yet
+    await tester.tap(find.byKey(const ValueKey('project-choice-all')));
+    await _frames(tester);
+    await tester.tap(find.byKey(const ValueKey('project-choice-create')));
     for (var i = 0; i < 60 && find.byType(StandaloneInvoiceScreen).evaluate().isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }

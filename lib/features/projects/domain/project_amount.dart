@@ -43,6 +43,12 @@ ExactDecimal projectQuantityAmount(ExactDecimal price, ExactDecimal quantity, in
   return _decimal(_halfUp(projectAmountUnits(price, scale) * quantity.units, quantity.denominator), scale);
 }
 
+/// The sum of [amounts], none of them negative, with the decimals of the most exact of them; zero for none.
+ExactDecimal projectAmountSum(List<ExactDecimal> amounts) {
+  final scale = amounts.map(projectAmountDecimals).fold(0, math.max);
+  return _decimal(amounts.fold(BigInt.zero, (sum, a) => sum + projectAmountUnits(a, scale)), scale);
+}
+
 /// How many decimals of an hour an invoice line holds.
 const _hourDecimals = 6;
 

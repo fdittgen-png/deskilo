@@ -135,5 +135,21 @@
   "projectsCostSoFar": "Coût à ce jour",
   "projectsAllWork": "Tout le travail",
   "projectsTimelineEmpty": "Rien d’enregistré pour l’instant.",
-  "projectsAddToTeam": "Ajouter à l’équipe"
+  "projectsAddToTeam": "Ajouter à l’équipe",
+  "projectsNotBillable": "Non facturable",
+  "projectsBillable": "Facturable",
+  "projectsChoiceAll": "Tout ce qui est prêt",
+  "projectsChoiceRest": "Pas sur cette facture",
+  "projectsChoiceInvoiced": "{count, plural, one{{count} élément est déjà facturé} other{{count} éléments sont déjà facturés}}",
+  "projectsChoiceFull": "Une facture compte au plus {count, plural, one{{count} ligne} other{{count} lignes}}. Décochez d’abord une ligne.",
+  "projectsChoiceNothing": "Cochez au moins une ligne.",
+  "projectsChoiceServedLater": "Ce jour est après aujourd’hui.",
+  "projectsChoiceBill": "1 facture de {supplier}, {amount} hors TVA, sera préparée",
+  "projectsChoiceBillWithVat": "1 facture de {supplier}, {amount}, sera préparée. {count, plural, one{{count} coût comprend la TVA} other{{count} coûts comprennent la TVA}}.",
+  "projectsChoiceOrder": "La commande {number} de ce projet est déjà facturée. Ne facturez pas deux fois le même travail.",
+  "projectsChoiceOrdersUnread": "Les commandes de ce projet n’ont pas pu être chargées. L’une d’elles est peut-être déjà facturée.",
+  "projectsChoiceOnDraft": "{count, plural, one{Entre-temps, quelqu’un a mis {count} élément sur un brouillon.} other{Entre-temps, quelqu’un a mis {count} éléments sur un brouillon.}} Rien n’a été créé. Vérifiez les lignes, puis créez le brouillon.",
+  "projectsChoiceNotReady": "{count, plural, one{{count} élément ne peut plus être facturé et n’est plus coché.} other{{count} éléments ne peuvent plus être facturés et ne sont plus cochés.}} Vérifiez les lignes.",
+  "projectsChoiceRates": "Un autre taux de TVA s’applique à partir du {day}. Faites deux factures : une pour le travail avant ce jour, une pour le travail à partir de ce jour.",
+  "projectsClosedNow": "Ce projet est clos. Il n’accepte ni nouveau travail ni facture tant qu’il n’est pas rouvert."
 }

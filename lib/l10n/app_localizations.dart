@@ -64173,6 +64173,12 @@ abstract class AppLocalizations {
   /// **'Who does {label}?'**
   String projectsAssignTitle(String label);
 
+  /// Button on a time or a sale that nobody is billed for: from now on it may go on an invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Billable'**
+  String get projectsBillable;
+
   /// A figure of a project: what was done, against its budget.
   ///
   /// In en, this message translates to:
@@ -64202,6 +64208,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your change was not saved. Check the dates and the prices, then try again.'**
   String get projectsChangeRefused;
+
+  /// Tick above the work of a project that is chosen for an invoice: ticks all of it or none.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything that is ready'**
+  String get projectsChoiceAll;
+
+  /// Beside the tick that also makes the bills of the suppliers whose work is on the invoice; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'1 bill of {supplier}, {amount} before VAT, will be prepared'**
+  String projectsChoiceBill(String supplier, String amount);
+
+  /// As projectsChoiceBill, for a supplier with costs from before that hold their VAT: the amount arrives formatted and is then not one before VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'1 bill of {supplier}, {amount}, will be prepared. {count, plural, one{1 cost includes VAT} other{{count} costs include VAT}}.'**
+  String projectsChoiceBillWithVat(String supplier, String amount, int count);
+
+  /// Said when one more line is ticked than an invoice has room for.
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice holds at most {count, plural, one{{count} line} other{{count} lines}}. Remove a tick first.'**
+  String projectsChoiceFull(int count);
+
+  /// Under the choice of the work for an invoice: how many entries are on an issued invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 entry is already invoiced} other{{count} entries are already invoiced}}'**
+  String projectsChoiceInvoiced(int count);
+
+  /// Said in the choice of the work for an invoice when ticked work changed meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 entry can no longer be invoiced and lost its tick.} other{{count} entries can no longer be invoiced and lost their ticks.}} Check the lines.'**
+  String projectsChoiceNotReady(int count);
+
+  /// Said when the draft is asked for and no work is ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick at least one line.'**
+  String get projectsChoiceNothing;
+
+  /// The server refused the draft because somebody else was faster; the lines show how they stand now.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Somebody put 1 entry on a draft meanwhile.} other{Somebody put {count} entries on a draft meanwhile.}} Nothing was created. Check the lines, then create the draft.'**
+  String projectsChoiceOnDraft(int count);
+
+  /// Notice above the choice of the work for an invoice; the number is the reference of the order.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number} of this project is already invoiced. Do not invoice the same work twice.'**
+  String projectsChoiceOrder(String number);
+
+  /// Notice above the choice of the work for an invoice, with Try again; it stops nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'The orders of this project could not be loaded. One of them may already be invoiced.'**
+  String get projectsChoiceOrdersUnread;
+
+  /// The server refused one invoice for days with two VAT rates.
+  ///
+  /// In en, this message translates to:
+  /// **'Another VAT rate counts from {day}. Make two invoices: one for the work before that day, one for the work from that day on.'**
+  String projectsChoiceRates(String day);
+
+  /// Heading over the work of a project that cannot be chosen for the invoice; each line says why.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on this invoice'**
+  String get projectsChoiceRest;
+
+  /// Under the service date of the invoice that is being put together.
+  ///
+  /// In en, this message translates to:
+  /// **'This day lies after today.'**
+  String get projectsChoiceServedLater;
 
   /// Under the category of a project that holds a name from before which is none of the categories of the business; the field shows that name.
   ///
@@ -64238,6 +64322,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select a supplier'**
   String get projectsChooseSupplier;
+
+  /// Said when something was to be done on a project that somebody closed.
+  ///
+  /// In en, this message translates to:
+  /// **'This project is closed. It takes no new work and no invoice until it is opened again.'**
+  String get projectsClosedNow;
 
   /// Column of the projects table: the project's start and end.
   ///
@@ -64681,6 +64771,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'nobody yet'**
   String get projectsNobodyYet;
+
+  /// How far a time or a sale of a project is, and the button that says so: nobody is billed for it.
+  ///
+  /// In en, this message translates to:
+  /// **'Not billable'**
+  String get projectsNotBillable;
 
   /// Under the time recorded on a project: the planned hours.
   ///

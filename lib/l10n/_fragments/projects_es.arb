@@ -135,5 +135,21 @@
   "projectsCostSoFar": "Coste hasta ahora",
   "projectsAllWork": "Todo el trabajo",
   "projectsTimelineEmpty": "Todavía no hay nada registrado.",
-  "projectsAddToTeam": "Añadir al equipo"
+  "projectsAddToTeam": "Añadir al equipo",
+  "projectsNotBillable": "No facturable",
+  "projectsBillable": "Facturable",
+  "projectsChoiceAll": "Todo lo que está listo",
+  "projectsChoiceRest": "No en esta factura",
+  "projectsChoiceInvoiced": "{count, plural, one{1 entrada ya está facturada} other{{count} entradas ya están facturadas}}",
+  "projectsChoiceFull": "Una factura tiene como máximo {count, plural, one{{count} línea} other{{count} líneas}}. Quite primero una marca.",
+  "projectsChoiceNothing": "Marque al menos una línea.",
+  "projectsChoiceServedLater": "Este día es posterior a hoy.",
+  "projectsChoiceBill": "Se preparará 1 factura de {supplier}, {amount} sin IVA",
+  "projectsChoiceBillWithVat": "Se preparará 1 factura de {supplier}, {amount}. {count, plural, one{1 coste incluye IVA} other{{count} costes incluyen IVA}}.",
+  "projectsChoiceOrder": "El pedido {number} de este proyecto ya está facturado. No facture dos veces el mismo trabajo.",
+  "projectsChoiceOrdersUnread": "No se han podido cargar los pedidos de este proyecto. Alguno puede estar ya facturado.",
+  "projectsChoiceOnDraft": "{count, plural, one{Mientras tanto, alguien ha puesto 1 entrada en un borrador.} other{Mientras tanto, alguien ha puesto {count} entradas en un borrador.}} No se ha creado nada. Compruebe las líneas y cree después el borrador.",
+  "projectsChoiceNotReady": "{count, plural, one{1 entrada ya no se puede facturar y ha perdido su marca.} other{{count} entradas ya no se pueden facturar y han perdido su marca.}} Compruebe las líneas.",
+  "projectsChoiceRates": "A partir del {day} se aplica otro tipo de IVA. Haga dos facturas: una para el trabajo anterior a ese día y otra para el trabajo desde ese día.",
+  "projectsClosedNow": "Este proyecto está cerrado. No admite trabajo nuevo ni facturas hasta que se vuelva a abrir."
 }

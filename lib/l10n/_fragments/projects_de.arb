@@ -135,5 +135,21 @@
   "projectsCostSoFar": "Kosten bisher",
   "projectsAllWork": "Alle Arbeiten",
   "projectsTimelineEmpty": "Noch nichts erfasst.",
-  "projectsAddToTeam": "Ins Team aufnehmen"
+  "projectsAddToTeam": "Ins Team aufnehmen",
+  "projectsNotBillable": "Nicht berechenbar",
+  "projectsBillable": "Berechenbar",
+  "projectsChoiceAll": "Alles, was bereit ist",
+  "projectsChoiceRest": "Nicht auf dieser Rechnung",
+  "projectsChoiceInvoiced": "{count, plural, one{1 Eintrag ist schon berechnet} other{{count} Einträge sind schon berechnet}}",
+  "projectsChoiceFull": "Eine Rechnung hat höchstens {count, plural, one{{count} Zeile} other{{count} Zeilen}}. Nehmen Sie zuerst ein Häkchen weg.",
+  "projectsChoiceNothing": "Haken Sie mindestens eine Zeile an.",
+  "projectsChoiceServedLater": "Dieser Tag liegt nach heute.",
+  "projectsChoiceBill": "1 Rechnung von {supplier} über {amount} ohne MwSt. wird vorbereitet",
+  "projectsChoiceBillWithVat": "1 Rechnung von {supplier} über {amount} wird vorbereitet. {count, plural, one{1 Kostenbetrag enthält MwSt.} other{{count} Kostenbeträge enthalten MwSt.}}",
+  "projectsChoiceOrder": "Der Auftrag {number} dieses Projekts ist schon berechnet. Berechnen Sie dieselbe Arbeit nicht zweimal.",
+  "projectsChoiceOrdersUnread": "Die Aufträge dieses Projekts konnten nicht geladen werden. Einer davon kann schon berechnet sein.",
+  "projectsChoiceOnDraft": "{count, plural, one{Inzwischen hat jemand 1 Eintrag auf einen Entwurf gesetzt.} other{Inzwischen hat jemand {count} Einträge auf einen Entwurf gesetzt.}} Es wurde nichts angelegt. Prüfen Sie die Zeilen und legen Sie dann den Entwurf an.",
+  "projectsChoiceNotReady": "{count, plural, one{1 Eintrag kann nicht mehr berechnet werden und hat kein Häkchen mehr.} other{{count} Einträge können nicht mehr berechnet werden und haben kein Häkchen mehr.}} Prüfen Sie die Zeilen.",
+  "projectsChoiceRates": "Ab dem {day} gilt ein anderer MwSt.-Satz. Machen Sie zwei Rechnungen: eine für die Arbeit vor diesem Tag, eine für die Arbeit ab diesem Tag.",
+  "projectsClosedNow": "Dieses Projekt ist abgeschlossen. Es nimmt keine neue Arbeit und keine Rechnung an, bis es wieder geöffnet wird."
 }

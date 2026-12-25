@@ -15,5 +15,6 @@ final projectsInvalidations = [
     const ['freelance_projects', 'project_entries', 'invoices', 'invoice_matches'],
     [projectOverviewProvider],
   ),
+  InvalidationContribution(const ['customer_orders', 'invoices'], [projectOrdersInvoicedProvider]),
   InvalidationContribution(const ['project_tasks', 'project_task_links'], [projectScheduleProvider]),
 ];

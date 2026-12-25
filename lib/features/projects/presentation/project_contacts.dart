@@ -80,6 +80,7 @@ class ProjectEntryActions {
     required this.reopen,
     required this.assign,
     this.order,
+    this.setBillable,
   });
 
   /// Turns a scheduled event into billable time.
@@ -105,4 +106,7 @@ class ProjectEntryActions {
 
   /// Opens a new purchase order to the supplier on the team; null for a person who may not order.
   final ValueChanged<ProjectEntry>? order;
+
+  /// Says whether anybody is billed for a time or a sale; null on a closed project, which takes no change.
+  final void Function(ProjectEntry entry, bool billable)? setBillable;
 }

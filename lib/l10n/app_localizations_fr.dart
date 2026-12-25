@@ -41989,6 +41989,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get projectsBillable => 'Facturable';
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -42011,6 +42014,93 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre modification n’est pas enregistrée. Vérifiez les dates et les prix, puis réessayez.';
 
   @override
+  String get projectsChoiceAll => 'Tout ce qui est prêt';
+
+  @override
+  String projectsChoiceBill(String supplier, String amount) {
+    return '1 facture de $supplier, $amount hors TVA, sera préparée';
+  }
+
+  @override
+  String projectsChoiceBillWithVat(String supplier, String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count coûts comprennent la TVA',
+      one: '$count coût comprend la TVA',
+    );
+    return '1 facture de $supplier, $amount, sera préparée. $_temp0.';
+  }
+
+  @override
+  String projectsChoiceFull(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes',
+      one: '$count ligne',
+    );
+    return 'Une facture compte au plus $_temp0. Décochez d’abord une ligne.';
+  }
+
+  @override
+  String projectsChoiceInvoiced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments sont déjà facturés',
+      one: '$count élément est déjà facturé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectsChoiceNotReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count éléments ne peuvent plus être facturés et ne sont plus cochés.',
+      one: '$count élément ne peut plus être facturé et n’est plus coché.',
+    );
+    return '$_temp0 Vérifiez les lignes.';
+  }
+
+  @override
+  String get projectsChoiceNothing => 'Cochez au moins une ligne.';
+
+  @override
+  String projectsChoiceOnDraft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Entre-temps, quelqu’un a mis $count éléments sur un brouillon.',
+      one: 'Entre-temps, quelqu’un a mis $count élément sur un brouillon.',
+    );
+    return '$_temp0 Rien n’a été créé. Vérifiez les lignes, puis créez le brouillon.';
+  }
+
+  @override
+  String projectsChoiceOrder(String number) {
+    return 'La commande $number de ce projet est déjà facturée. Ne facturez pas deux fois le même travail.';
+  }
+
+  @override
+  String get projectsChoiceOrdersUnread =>
+      'Les commandes de ce projet n’ont pas pu être chargées. L’une d’elles est peut-être déjà facturée.';
+
+  @override
+  String projectsChoiceRates(String day) {
+    return 'Un autre taux de TVA s’applique à partir du $day. Faites deux factures : une pour le travail avant ce jour, une pour le travail à partir de ce jour.';
+  }
+
+  @override
+  String get projectsChoiceRest => 'Pas sur cette facture';
+
+  @override
+  String get projectsChoiceServedLater => 'Ce jour est après aujourd’hui.';
+
+  @override
   String get projectsChooseCategory => 'Choisissez une catégorie';
 
   @override
@@ -42027,6 +42117,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsChooseSupplier => 'Sélectionnez un fournisseur';
+
+  @override
+  String get projectsClosedNow =>
+      'Ce projet est clos. Il n’accepte ni nouveau travail ni facture tant qu’il n’est pas rouvert.';
 
   @override
   String get projectsColPeriod => 'Période';
@@ -42306,6 +42400,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsNobodyYet => 'encore personne';
+
+  @override
+  String get projectsNotBillable => 'Non facturable';
 
   @override
   String projectsOfPlanned(String planned) {

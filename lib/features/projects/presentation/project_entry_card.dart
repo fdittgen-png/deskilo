@@ -4,7 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/business_calendar.dart';
+import '../../../core/ui/kit/status_chip.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/project.dart';
 import 'project_contacts.dart';
@@ -12,8 +15,27 @@ import 'project_entry_line.dart';
 import 'project_people_shown.dart';
 import 'project_words.dart';
 
+/// Asks whether an entry of a project is to be removed; true when the person says so.
+Future<bool> confirmEntryRemoval(BuildContext context) async {
+  final l10n = context.l10n;
+  final sure = await showAppDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: Text(l10n.projectsRemoveEntryTitle),
+      actions: [
+        TextButton(
+          key: const ValueKey('project-remove-confirm'),
+          onPressed: () => Navigator.pop(c, true),
+          child: Text(l10n.projectsRemove),
+        ),
+      ],
+    ),
+  );
+  return sure ?? false;
+}
+
 /// One entry of the open project: what it is, when, what it comes to and who does it (a person on the team: the name and
-/// the role), and what can be done with it: review the documents made from it, or, while none was made, log it as time,
+/// the role), how far a time or a sale is, and what can be done with it: review the documents made from it, or, while none was made, log it as time,
 /// make its drafts or remove it; say that an event was done and who is to do it; order from a supplier on the team. An
 /// entry of a kind this app does not know offers nothing.
 class ProjectEntryCard extends ConsumerWidget {
@@ -61,6 +83,19 @@ class ProjectEntryCard extends ConsumerWidget {
                     ),
             ),
           ),
+          if (e.state case final state?)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                child: StatusChip(
+                  key: ValueKey('project-entry-state-${e.id}'),
+                  label: projectEntryStateText(l10n, state),
+                  tone: _toneOf(state),
+                  whole: true,
+                ),
+              ),
+            ),
           // of an entry this app does not know nobody can say what an action would do
           if (e.kind != ProjectKind.unknown) Wrap(
             children: [
@@ -100,6 +135,7 @@ class ProjectEntryCard extends ConsumerWidget {
                         : l10n.projectsCreateDraft,
                   ),
                 ),
+              ..._billableAction(l10n),
               if (e.removable)
                 IconButton(
                   key: ValueKey('project-entry-remove-${e.id}'),
@@ -112,6 +148,36 @@ class ProjectEntryCard extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  /// The colour of the word that says how far a time or a sale is.
+  static StatusTone _toneOf(ProjectEntryState state) => switch (state) {
+    ProjectEntryState.ready => StatusTone.due,
+    ProjectEntryState.invoiced => StatusTone.ok,
+    ProjectEntryState.inReview || ProjectEntryState.notBillable || ProjectEntryState.unknown => StatusTone.info,
+  };
+
+  /// That nobody is billed for a time or a sale that is ready, or that somebody is again.
+  List<Widget> _billableAction(AppLocalizations l10n) {
+    final set = actions.setBillable;
+    if (set == null) return const [];
+    return switch (entry.state) {
+      ProjectEntryState.ready => [
+        TextButton(
+          key: ValueKey('project-entry-not-billable-${entry.id}'),
+          onPressed: () => set(entry, false),
+          child: Text(l10n.projectsNotBillable),
+        ),
+      ],
+      ProjectEntryState.notBillable => [
+        TextButton(
+          key: ValueKey('project-entry-billable-${entry.id}'),
+          onPressed: () => set(entry, true),
+          child: Text(l10n.projectsBillable),
+        ),
+      ],
+      _ => const [],
+    };
   }
 
   /// That an event was done or is open again, and who is to do it.

@@ -135,5 +135,21 @@
   "projectsCostSoFar": "Costo finora",
   "projectsAllWork": "Tutto il lavoro",
   "projectsTimelineEmpty": "Ancora nulla di registrato.",
-  "projectsAddToTeam": "Aggiungi al team"
+  "projectsAddToTeam": "Aggiungi al team",
+  "projectsNotBillable": "Non fatturabile",
+  "projectsBillable": "Fatturabile",
+  "projectsChoiceAll": "Tutto ciò che è pronto",
+  "projectsChoiceRest": "Non su questa fattura",
+  "projectsChoiceInvoiced": "{count, plural, one{1 voce è già fatturata} other{{count} voci sono già fatturate}}",
+  "projectsChoiceFull": "Una fattura contiene al massimo {count, plural, one{{count} riga} other{{count} righe}}. Tolga prima una spunta.",
+  "projectsChoiceNothing": "Spunti almeno una riga.",
+  "projectsChoiceServedLater": "Questo giorno è successivo a oggi.",
+  "projectsChoiceBill": "Sarà preparata 1 fattura di {supplier}, {amount} senza IVA",
+  "projectsChoiceBillWithVat": "Sarà preparata 1 fattura di {supplier}, {amount}. {count, plural, one{1 costo comprende l’IVA} other{{count} costi comprendono l’IVA}}.",
+  "projectsChoiceOrder": "L’ordine {number} di questo progetto è già fatturato. Non fatturi due volte lo stesso lavoro.",
+  "projectsChoiceOrdersUnread": "Non è stato possibile caricare gli ordini di questo progetto. Uno di essi potrebbe essere già fatturato.",
+  "projectsChoiceOnDraft": "{count, plural, one{Nel frattempo qualcuno ha messo 1 voce in una bozza.} other{Nel frattempo qualcuno ha messo {count} voci in una bozza.}} Non è stato creato nulla. Controlli le righe, poi crei la bozza.",
+  "projectsChoiceNotReady": "{count, plural, one{1 voce non può più essere fatturata e ha perso la spunta.} other{{count} voci non possono più essere fatturate e hanno perso la spunta.}} Controlli le righe.",
+  "projectsChoiceRates": "Dal {day} vale un’altra aliquota IVA. Faccia due fatture: una per il lavoro prima di quel giorno, una per il lavoro da quel giorno in poi.",
+  "projectsClosedNow": "Questo progetto è chiuso. Non accetta nuovo lavoro né fatture finché non viene riaperto."
 }

@@ -31,6 +31,15 @@ String projectKindName(AppLocalizations l10n, ProjectKind kind, {String given = 
       ProjectKind.unknown => given,
     };
 
+/// How far a time or a sale is, as a word: "To invoice", "On a draft", "Invoiced", "Not billable".
+String projectEntryStateText(AppLocalizations l10n, ProjectEntryState state) => switch (state) {
+  ProjectEntryState.ready => l10n.invoiceTabToInvoice,
+  ProjectEntryState.inReview => l10n.projectsSalesOnDraft,
+  ProjectEntryState.invoiced => l10n.invoicePageInvoiced,
+  ProjectEntryState.notBillable => l10n.projectsNotBillable,
+  ProjectEntryState.unknown => l10n.mySessionsStateUnknown,
+};
+
 /// The name of [unit].
 String projectUnitName(AppLocalizations l10n, ProjectDurationUnit unit) =>
     switch (unit) {

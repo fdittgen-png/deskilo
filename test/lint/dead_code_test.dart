@@ -19,13 +19,7 @@ import '../../tool/dead_code/scan.dart';
 /// `path::name` → why it stays, naming the issue that resolves it.
 const Map<String, String> _allowed = {
   // What the server refuses of an invoice or a closing is read here first; the pages that say it come next.
-  'lib/features/projects/application/project_refusal.dart::projectEntriesNotReady':
-      '#5408 — the choice of the work for an invoice and the closing of a project say these refusals in words',
-  'lib/features/projects/application/project_refusal.dart::projectRateDays':
-      '#5408 — the choice of the work for an invoice and the closing of a project say these refusals in words',
   'lib/features/projects/application/project_refusal.dart::projectOpenWork':
-      '#5408 — the choice of the work for an invoice and the closing of a project say these refusals in words',
-  'lib/features/projects/application/project_refusal.dart::projectClosed':
       '#5408 — the choice of the work for an invoice and the closing of a project say these refusals in words',
   // The registry as JSON and the keys a rows block writes: the generator's own checks read them (feature_registry_sql,
   // feature_countries, feature_registry tests) while the registry moves to rows; #4396 removes them with its last table.
