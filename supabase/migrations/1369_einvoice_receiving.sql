@@ -25,6 +25,7 @@ create table public.einvoice_deliveries (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces(id) on delete cascade,
   provider text not null check (provider in ('fr_pa')),
+  account_hash text not null check (account_hash ~ '^[0-9a-f]{64}$'),
   flow_id text not null check (char_length(flow_id) between 1 and 64),
   document_hash text check (document_hash ~ '^[0-9a-f]{64}$'),
   file_name text not null default '' check (char_length(file_name) <= 255),
@@ -35,7 +36,8 @@ create table public.einvoice_deliveries (
   state text not null default 'waiting' check (state in ('waiting', 'filed', 'set_aside', 'unreadable')),
   reason text check (reason ~ '^[a-z][a-z_]{0,39}$'),
   inbox_id uuid references public.einvoice_inbox(id),
-  unique (workspace_id, provider, flow_id),
+  -- a flow id is the account's own: another platform may give the same one to another document
+  unique (workspace_id, provider, account_hash, flow_id),
   -- the hash is of the bytes: both, or neither
   constraint einvoice_deliveries_hash_of_bytes check ((document_hash is null) = (source_bytes is null)),
   constraint einvoice_deliveries_filed_in_inbox check ((state = 'filed') = (inbox_id is not null)),
@@ -57,6 +59,8 @@ comment on table public.einvoice_deliveries is
   'The documents a business''s e-invoicing platform handed over, each once, with the original as received. Written by the service role only.';
 comment on column public.einvoice_deliveries.source_bytes is
   'The original as received; read through einvoice_delivery_file_v1. Null where nothing usable came: the state is then unreadable.';
+comment on column public.einvoice_deliveries.account_hash is
+  'SHA-256 of the base URL and the client id of the account the flow id belongs to, as in einvoice_receive_states.';
 comment on column public.einvoice_deliveries.flow_updated_at is 'When the platform last changed the flow, by its own clock.';
 comment on column public.einvoice_deliveries.reason is 'Why the document is set aside or unreadable: a fixed key the app puts in words.';
 
@@ -232,14 +236,18 @@ $fn$;
 revoke execute on function public.einvoice_receive_claim_v1(uuid, integer) from public, anon, authenticated;
 grant execute on function public.einvoice_receive_claim_v1(uuid, integer) to service_role;
 
--- Which of these flows are stored already: their documents are not fetched again.
-create or replace function public.einvoice_receive_known_v1(p_workspace_id uuid, p_flow_ids text[])
+-- Which of these flows of the lease's account are stored already: their documents are not fetched again. None without
+-- the lease: the store that follows says that it is lost.
+create or replace function public.einvoice_receive_known_v1(p_workspace_id uuid, p_lease_token uuid, p_flow_ids text[])
 returns text[] language sql stable security definer set search_path = '' as $fn$
-  select coalesce(array_agg(d.flow_id order by d.flow_id collate "C"), '{}'::text[]) from public.einvoice_deliveries d
-   where d.workspace_id = p_workspace_id and d.provider = 'fr_pa' and d.flow_id = any (p_flow_ids);
+  select coalesce(array_agg(d.flow_id order by d.flow_id collate "C"), '{}'::text[])
+    from public.einvoice_receive_states s
+    join public.einvoice_deliveries d on d.workspace_id = s.workspace_id and d.account_hash = s.account_hash
+   where s.workspace_id = p_workspace_id and s.lease_token = p_lease_token
+     and d.provider = 'fr_pa' and d.flow_id = any (p_flow_ids);
 $fn$;
-revoke execute on function public.einvoice_receive_known_v1(uuid, text[]) from public, anon, authenticated;
-grant execute on function public.einvoice_receive_known_v1(uuid, text[]) to service_role;
+revoke execute on function public.einvoice_receive_known_v1(uuid, uuid, text[]) from public, anon, authenticated;
+grant execute on function public.einvoice_receive_known_v1(uuid, uuid, text[]) to service_role;
 
 -- Whether the caller holds the business's live lease; the state's row stays locked until the caller's transaction ends.
 create or replace function public.einvoice_receive_leased(p_workspace_id uuid, p_lease_token uuid)
@@ -268,10 +276,13 @@ begin
   end if;
   if not public.einvoice_receive_leased(p_workspace_id, p_lease_token) then return 'lease_lost'; end if;
   insert into public.einvoice_deliveries
-    (workspace_id, provider, flow_id, document_hash, file_name, file_type, source_bytes, flow_updated_at, state, reason)
-  values (p_workspace_id, 'fr_pa', p_flow_id, encode(sha256(v_bytes), 'hex'), coalesce(p_file_name, ''), p_file_type,
-          v_bytes, p_flow_updated_at, case when p_reason is null then 'waiting' else 'unreadable' end, p_reason)
-  on conflict (workspace_id, provider, flow_id) do nothing;
+    (workspace_id, provider, account_hash, flow_id, document_hash, file_name, file_type, source_bytes, flow_updated_at,
+     state, reason)
+  -- the account of the lease, whatever the connection says by now
+  select p_workspace_id, 'fr_pa', s.account_hash, p_flow_id, encode(sha256(v_bytes), 'hex'), coalesce(p_file_name, ''),
+         p_file_type, v_bytes, p_flow_updated_at, case when p_reason is null then 'waiting' else 'unreadable' end, p_reason
+    from public.einvoice_receive_states s where s.workspace_id = p_workspace_id
+  on conflict (workspace_id, provider, account_hash, flow_id) do nothing;
   return case when found then 'stored' else 'known' end;
 end;
 $fn$;

@@ -1216,6 +1216,7 @@ constraint einvoice_credentials.einvoice_credentials_provider_check CHECK ((prov
 constraint einvoice_credentials.einvoice_credentials_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint einvoice_credentials.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint einvoice_credentials.system_company_present CHECK ((company_id IS NOT NULL))
+constraint einvoice_deliveries.einvoice_deliveries_account_hash_check CHECK ((account_hash ~ '^[0-9a-f]{64}$'::text))
 constraint einvoice_deliveries.einvoice_deliveries_bytes_or_unreadable CHECK (((source_bytes IS NOT NULL) OR (state = 'unreadable'::text)))
 constraint einvoice_deliveries.einvoice_deliveries_document_hash_check CHECK ((document_hash ~ '^[0-9a-f]{64}$'::text))
 constraint einvoice_deliveries.einvoice_deliveries_file_name_check CHECK ((char_length(file_name) <= 255))
@@ -1231,7 +1232,7 @@ constraint einvoice_deliveries.einvoice_deliveries_reason_given CHECK (((state =
 constraint einvoice_deliveries.einvoice_deliveries_source_bytes_check CHECK (((octet_length(source_bytes) >= 1) AND (octet_length(source_bytes) <= 10485760)))
 constraint einvoice_deliveries.einvoice_deliveries_state_check CHECK ((state = ANY (ARRAY['waiting'::text, 'filed'::text, 'set_aside'::text, 'unreadable'::text])))
 constraint einvoice_deliveries.einvoice_deliveries_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
-constraint einvoice_deliveries.einvoice_deliveries_workspace_id_provider_flow_id_key UNIQUE (workspace_id, provider, flow_id)
+constraint einvoice_deliveries.einvoice_deliveries_workspace_id_provider_account_hash_flow_key UNIQUE (workspace_id, provider, account_hash, flow_id)
 constraint einvoice_deliveries.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint einvoice_deliveries.system_company_present CHECK ((company_id IS NOT NULL))
 constraint einvoice_inbox.einvoice_inbox_check CHECK (((status = 'matched'::text) = (matched_event_id IS NOT NULL)))
@@ -5521,11 +5522,11 @@ routine public.einvoice_document_accepted(p_phase text, p_verdict jsonb) -> bool
 routine public.einvoice_match_candidates(p_inbox_id uuid) -> TABLE(event_id uuid, filed_on date, category text, note text, amount_cents bigint, status text) | function | definer | stable | exec:authenticated,service_role | body:6bb909710ea4
 routine public.einvoice_receive_claim_v1(p_run uuid, p_lease_seconds integer) -> TABLE(workspace_id uuid, lease_token uuid, config jsonb, read_position timestamp with time zone, search_cursor text, undelivered jsonb, server_now timestamp with time zone) | function | definer | volatile | exec:service_role | body:3206f7222d3c
 routine public.einvoice_receive_finish_v1(p_workspace_id uuid, p_lease_token uuid, p_result jsonb) -> boolean | function | definer | volatile | exec:service_role | body:69b6319faa12
-routine public.einvoice_receive_known_v1(p_workspace_id uuid, p_flow_ids text[]) -> text[] | function | definer | stable | exec:service_role | body:75ce968b74d8
+routine public.einvoice_receive_known_v1(p_workspace_id uuid, p_lease_token uuid, p_flow_ids text[]) -> text[] | function | definer | stable | exec:service_role | body:31b50fb09062
 routine public.einvoice_receive_leased(p_workspace_id uuid, p_lease_token uuid) -> boolean | function | definer | volatile | exec:service_role | body:407d79ac58fa
 routine public.einvoice_receive_obstacle(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:1c0b15f724c7
 routine public.einvoice_receive_page_v1(p_workspace_id uuid, p_lease_token uuid, p_step text, p_cursor text, p_highest timestamp with time zone) -> boolean | function | definer | volatile | exec:service_role | body:40da1b4254f4
-routine public.einvoice_receive_store_v1(p_workspace_id uuid, p_lease_token uuid, p_flow_id text, p_file_name text, p_file_type text, p_content text, p_reason text, p_flow_updated_at timestamp with time zone) -> text | function | definer | volatile | exec:service_role | body:2c2fec670a7c
+routine public.einvoice_receive_store_v1(p_workspace_id uuid, p_lease_token uuid, p_flow_id text, p_file_name text, p_file_type text, p_content text, p_reason text, p_flow_updated_at timestamp with time zone) -> text | function | definer | volatile | exec:service_role | body:aa79df31e37a
 routine public.einvoice_receive_tick() -> text | function | definer | volatile | exec:service_role | body:f798b91a45fd
 routine public.einvoice_receiving_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a8330cce5be9
 routine public.einvoice_scheme_pattern(p_scheme text) -> text | function | invoker | immutable | exec:service_role | body:ea9c1b256995

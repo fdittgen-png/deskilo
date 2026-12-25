@@ -74,6 +74,8 @@ const refusal = (status: number) =>
 
 /** The platform one business is connected to. */
 export class Platform {
+  /** The bytes of documents read so far, those of a document that did not come whole included. */
+  documentBytes = 0;
   #token = "";
   constructor(private readonly config: Config, private readonly fetchImpl: Fetch) {}
 
@@ -122,20 +124,27 @@ export class Platform {
     });
   }
 
-  /** The original of [flowId], or the status with which the platform did not hand it over this time. */
-  original(flowId: string): Promise<Received | { failed: number }> {
+  /** The original of [flowId], or why the platform did not hand it over this time. Only a refused key (401) and a
+   * platform that is asked too often (429) end the read; whatever else goes wrong is the document's own. */
+  async original(flowId: string): Promise<Received | { failed: Failure }> {
     const url = join(this.config.base_url, `v1/flows/${encodeURIComponent(flowId)}?docType=Original`);
     const init = { method: "GET", headers: { "Authorization": `Bearer ${this.#token}`, "Accept": "*/*" } };
-    return call(this.fetchImpl, url, init, async (res, signal) => {
-      if (res.ok) {
-        const bytes = await readBoundedBytes(res, ORIGINAL_BYTES, signal);
-        return bytes === null ? unreadable("too_large") : receivedDocument(bytes);
-      }
-      await res.body?.cancel();
-      if (res.status === 404 || res.status === 410 || res.status === 413) return unreadable("not_available");
-      if (res.status === 401 || res.status === 403 || res.status === 429) throw refusal(res.status);
-      return { failed: res.status };
-    });
+    try {
+      return await call(this.fetchImpl, url, init, async (res, signal) => {
+        if (res.ok) {
+          const bytes = await readBoundedBytes(res, ORIGINAL_BYTES, signal, (n) => this.documentBytes += n);
+          return bytes === null ? unreadable("too_large") : receivedDocument(bytes);
+        }
+        await res.body?.cancel();
+        if (res.status === 404 || res.status === 410 || res.status === 413) return unreadable("not_available");
+        if (res.status === 401 || res.status === 429) throw refusal(res.status);
+        return { failed: { kind: "unreachable", status: res.status } as const };
+      });
+    } catch (error) {
+      // a timeout, a broken connection or a refused address: [call] told it as its kind, without a status
+      if (error instanceof ReadEnded && error.failure.status === undefined) return { failed: error.failure };
+      throw error;
+    }
   }
 }
 

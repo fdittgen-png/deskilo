@@ -24,7 +24,10 @@ type State = {
   failure: Row | null;
 };
 
-/** The database: one state per business, the deliveries by business and flow. */
+/** The wait after a failed round, in minutes: what einvoice_receive_finish_v1 sets, [failures] being those before it. */
+export const retryMinutes = (failures: number) => Math.min(6 * 60, 5 * 2 ** failures);
+
+/** The database: one state per business, the deliveries by business, account and flow. */
 export function database(businesses: Record<string, Row>, now = "2026-12-20T00:00:00.000Z") {
   const states: Record<string, State> = {};
   const deliveries = new Map<string, Row>();
@@ -32,6 +35,7 @@ export function database(businesses: Record<string, Row>, now = "2026-12-20T00:0
   let leases = 0;
   const max = (...times: Array<string | null>) => times.filter((t): t is string => t !== null).sort().at(-1) ?? null;
   const answer = (data: unknown) => Promise.resolve({ data, error: null as unknown });
+  const key = (ws: string, flowId: unknown) => [ws, states[ws]?.account, flowId].join("\n");
   const rpc = (fn: string, args: Row) => {
     if (broken.has(fn)) {
       return Promise.resolve({ data: null as unknown, error: { code: "57014", message: `${FILE} ${WORDS}` } as unknown });
@@ -65,12 +69,11 @@ export function database(businesses: Record<string, Row>, now = "2026-12-20T00:0
         }]);
       }
       case "einvoice_receive_known_v1":
-        return answer((args.p_flow_ids as string[]).filter((f) => deliveries.has(`${ws}|${f}`)));
+        return answer(held ? (args.p_flow_ids as string[]).filter((f) => deliveries.has(key(ws, f))) : []);
       case "einvoice_receive_store_v1": {
         if (!held) return answer("lease_lost");
-        const key = `${ws}|${args.p_flow_id}`;
-        if (deliveries.has(key)) return answer("known");
-        deliveries.set(key, args);
+        if (deliveries.has(key(ws, args.p_flow_id))) return answer("known");
+        deliveries.set(key(ws, args.p_flow_id), args);
         return answer("stored");
       }
       case "einvoice_receive_page_v1": {
@@ -98,9 +101,9 @@ export function database(businesses: Record<string, Row>, now = "2026-12-20T00:0
     rpc,
     businesses,
     /** The flows of a business that stand in the table, sorted. */
-    flows: (ws = "ws1") => [...deliveries.keys()].filter((k) => k.startsWith(`${ws}|`)).map((k) => k.split("|")[1]).sort(),
-    /** The stored document of one flow. */
-    of: (flow: string, ws = "ws1") => deliveries.get(`${ws}|${flow}`)!,
+    flows: (ws = "ws1") => [...deliveries.keys()].map((k) => k.split("\n")).filter((k) => k[0] === ws).map((k) => k[2]).sort(),
+    /** The stored document of one flow of the account read last. */
+    of: (flow: string, ws = "ws1") => deliveries.get(key(ws, flow))!,
   };
 }
 

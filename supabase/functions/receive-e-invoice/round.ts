@@ -9,7 +9,7 @@
 import { describeError, logLine } from "../_shared/log.ts";
 import { type Config, type Fetch, toBase64 } from "../_shared/platform_client.ts";
 import { type Received, unreadable } from "./document.ts";
-import { type Failure, type Flow, type Page, Platform, ReadEnded } from "./platform.ts";
+import { type Failure, type Flow, ORIGINAL_BYTES, type Page, Platform, ReadEnded } from "./platform.ts";
 
 export const FN = "receive-e-invoice";
 
@@ -21,13 +21,21 @@ export const PAGES_A_ROUND = 5;
 export const DOCUMENTS_A_ROUND = 100;
 /** The search looks this far behind the position: a flow can show up a little after its own time. */
 const OVERLAP_MS = 10 * 60 * 1000;
-/** In how many rounds the platform may fail to hand one document over before the business goes on without it. */
-const ROUNDS_UNTIL_GIVEN_UP = 5;
+/** The bytes of documents one business is given in a round: the function's processor time is short, and each byte is
+ * read, searched and encoded. What does not fit waits for the next round. The pages have bounds of their own. */
+export const BYTES_A_ROUND = 40 * 1024 * 1024;
+/** In how many rounds the platform may fail to hand one document over before the business goes on without it. A lone
+ * document is then asked for during more than a day. The schedule comes every hour; after a failed round the business
+ * waits 5, 10, 20, 40, 80, 160, 320 and then 360 minutes (einvoice_receive_finish_v1). So the rounds fall on the hours
+ * 0, 1, 2, 3, 4, 6, 9, 15, 21 and 27 at the earliest: the ninth is still within the day, the tenth is not. */
+export const ROUNDS_UNTIL_GIVEN_UP = 10;
 /** So many failing documents, while nothing else is handed over, are taken for faults of their own. With more, the
  * platform itself is failing, and no document may be given up for that. */
 const FAILING_ALONE = 3;
 
 type Row = Record<string, unknown>;
+/** A flow whose document was not handed over this time, and why. */
+type Failed = { flow: Flow; failure: Failure };
 
 export type Db = {
   rpc: (fn: string, args: Row) => PromiseLike<{ data: unknown; error: unknown }>;
@@ -153,6 +161,7 @@ export class Round {
     const known = new Set(
       await ask(this.#db, "einvoice_receive_known_v1", {
         p_workspace_id: this.#claim.workspace_id,
+        p_lease_token: this.#claim.lease_token,
         p_flow_ids: page.flows.map((f) => f.id),
       }) as string[],
     );
@@ -160,17 +169,18 @@ export class Round {
     const failures = (f: Flow) => this.result.undelivered[f.id] ?? 0;
     // those that failed before come last: they cannot use up the round of the others
     const wanted = page.flows.filter((f) => !known.has(f.id)).sort((a, b) => failures(a) - failures(b));
-    const failed: Array<{ flow: Flow; status: number }> = [];
+    const failed: Failed[] = [];
     let whole = true;
     for (const flow of wanted) {
-      if (this.#fetched >= DOCUMENTS_A_ROUND || this.#spent()) {
+      const room = this.#platform.documentBytes + ORIGINAL_BYTES <= BYTES_A_ROUND;
+      if (!room || this.#fetched >= DOCUMENTS_A_ROUND || this.#spent()) {
         whole = false;
         break;
       }
       this.#fetched++;
       const got = await this.#platform.original(flow.id);
       if ("failed" in got) {
-        failed.push({ flow, status: got.failed });
+        failed.push({ flow, failure: got.failed });
         continue;
       }
       this.#handedOver++;
@@ -182,11 +192,10 @@ export class Round {
 
   /** Counts the documents that were not handed over, gives up those that failed often enough, and ends the read while
    * one of them is still wanted: its page is not done. */
-  async #countFailed(failed: Array<{ flow: Flow; status: number }>, whole: boolean): Promise<void> {
+  async #countFailed(failed: Failed[], whole: boolean): Promise<void> {
     const theirOwn = this.#handedOver > 0 || (whole && failed.length <= FAILING_ALONE);
-    let wanted = 0;
-    let status = 0;
-    for (const { flow, status: answered } of failed) {
+    let wanted: Failure | null = null;
+    for (const { flow, failure } of failed) {
       const rounds = (this.result.undelivered[flow.id] ?? 0) + (theirOwn ? 1 : 0);
       if (rounds >= ROUNDS_UNTIL_GIVEN_UP) {
         await this.#store(flow, unreadable("not_delivered"));
@@ -194,10 +203,9 @@ export class Round {
         continue;
       }
       if (rounds > 0) this.result.undelivered[flow.id] = rounds;
-      wanted++;
-      status = answered;
+      wanted = failure;
     }
-    if (wanted > 0) throw new ReadEnded({ kind: "unreachable", status });
+    if (wanted !== null) throw new ReadEnded(wanted);
   }
 
   /** Stores one document as [got]; a lost lease ends the round, as nothing was written. */

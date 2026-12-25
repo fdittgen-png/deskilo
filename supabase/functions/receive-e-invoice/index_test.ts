@@ -4,10 +4,24 @@
 // The oracle is the deliveries' own table: every document once.
 import { assert, assertEquals } from "jsr:@std/assert@1";
 import { fromBase64 } from "../send-e-invoice/connectors/common.ts";
-import { account, CLIENT_SECRET, CONTENT, database, FILE, flow, type Page, platform, type Row, time, TOKEN, WORDS } from "./fakes_test.ts";
+import {
+  account,
+  CLIENT_SECRET,
+  CONTENT,
+  database,
+  FILE,
+  flow,
+  type Page,
+  platform,
+  retryMinutes,
+  type Row,
+  time,
+  TOKEN,
+  WORDS,
+} from "./fakes_test.ts";
 import { type Deps, handle, LEASE_SECONDS, RECEIVE_SECRET_HEADER, serve } from "./index.ts";
 import { CALL_TIMEOUT_MS, ORIGINAL_BYTES, SEARCH_BYTES } from "./platform.ts";
-import { DOCUMENTS_A_ROUND, PAGES_A_ROUND, RUN_BUDGET_MS } from "./round.ts";
+import { BYTES_A_ROUND, DOCUMENTS_A_ROUND, PAGES_A_ROUND, ROUNDS_UNTIL_GIVEN_UP, RUN_BUDGET_MS } from "./round.ts";
 
 const SECRET = "receive-secret-for-tests";
 const SERVICE = "service-credential-for-tests";
@@ -126,6 +140,14 @@ Deno.test("another account is read from its beginning", async () => {
   assertEquals([db.flows(), db.states.ws1.position], [["flow-1", "flow-9"], time(1)]);
 });
 
+Deno.test("a flow id belongs to its account: another platform names the same one, and both documents stand", async () => {
+  const db = database({ ws1: account("one") });
+  await run(db, platform({ "": { results: [flow("flow-1", 1)] } }).fetchFn);
+  db.businesses.ws1 = account("one", "other.example.test");
+  const [read] = await run(db, platform({ "": { results: [flow("flow-1", 2)] } }).fetchFn);
+  assertEquals([read.stored, read.known, db.flows()], [1, 0, ["flow-1", "flow-1"]]);
+});
+
 Deno.test("one business refused, the next one is read; 429 and a broken connection are retried", async () => {
   const db = database({
     ws1: account("one", "refused.example.test"),
@@ -145,12 +167,42 @@ Deno.test("one business refused, the next one is read; 429 and a broken connecti
   assertEquals(db.flows("ws2"), ["flow-1"]);
 });
 
-Deno.test("a token refused with 400 is a refused key; a 403 on a document ends the read", async () => {
+Deno.test("a token refused with 400 is a refused key; a 401 or a 429 on a document ends the read", async () => {
   const db = database({ ws1: account("one") });
   assertEquals((await run(db, platform({}, {}, 400).fetchFn))[0].failure, { kind: "refused", status: 400 });
-  const p = platform({ "": { results: [flow("flow-1", 1), flow("flow-2", 2)] } }, { "flow-1": 403 });
-  assertEquals((await run(db, p.fetchFn))[0].failure, { kind: "refused", status: 403 });
-  assertEquals([p.fetched, db.states.ws1.position], [["flow-1"], null]);
+  for (const [status, kind] of [[401, "refused"], [429, "unreachable"]] as const) {
+    const p = platform({ "": { results: [flow("flow-1", 1), flow("flow-2", 2)] } }, { "flow-1": status });
+    assertEquals((await run(db, p.fetchFn))[0].failure, { kind, status });
+    assertEquals([p.fetched, db.states.ws1.position, db.states.ws1.undelivered], [["flow-1"], null, {}]);
+  }
+});
+
+Deno.test("a document that never comes whole counts like one the platform fails to give: the others are stored, and the business goes on", async () => {
+  const broken = () => {
+    throw new TypeError(WORDS);
+  };
+  const cut = () =>
+    new Response(new ReadableStream({ pull: (c) => c.enqueue(new Uint8Array(9)), start: (c) => queueMicrotask(() => c.error(new TypeError(WORDS))) }));
+  const late = () => {
+    throw new DOMException(WORDS, "TimeoutError");
+  };
+  const moved = () => new Response(null, { status: 302, headers: { location: "https://elsewhere.example.test" } });
+  const cases: Array<[number | (() => Response), Row]> = [
+    [broken, { kind: "unreachable" }],
+    [cut, { kind: "unreachable" }],
+    [late, { kind: "unreachable" }],
+    [moved, { kind: "address_refused" }],
+    [403, { kind: "unreachable", status: 403 }],
+  ];
+  for (const [document, failure] of cases) {
+    const db = database({ ws1: account("one") });
+    const p = platform({ "": { results: [flow("flow-bad", 1), flow("flow-2", 2)] } }, { "flow-bad": document });
+    const [read] = await run(db, p.fetchFn);
+    assertEquals([read.failure, db.flows(), db.states.ws1.undelivered], [failure, ["flow-2"], { "flow-bad": 1 }]);
+    db.states.ws1.undelivered = { "flow-bad": ROUNDS_UNTIL_GIVEN_UP - 1 };
+    const [last] = await run(db, p.fetchFn);
+    assertEquals([last.failure, last.complete, db.of("flow-bad").p_reason], [null, true, "not_delivered"]);
+  }
 });
 
 Deno.test("too large whatever it declares, refused for good, empty, of an unknown kind: unreadable, and the round goes on", async () => {
@@ -229,13 +281,13 @@ Deno.test("the same cursor again, or one that is no cursor, ends the search as u
   }
 });
 
-Deno.test("a document that alone keeps failing holds its page for four rounds and is unreadable after the fifth", async () => {
+Deno.test("a document that alone keeps failing holds its page until it is given up, and is unreadable then", async () => {
   const db = database({ ws1: account("one") });
   const p = platform(
     { "": { results: [flow("flow-bad", 1), flow("flow-2", 2)], nextCursor: "c2" }, c2: { results: [flow("flow-3", 3)] } },
     { "flow-bad": 503 },
   );
-  for (let round = 1; round <= 4; round++) {
+  for (let round = 1; round < ROUNDS_UNTIL_GIVEN_UP; round++) {
     const [read] = await run(db, p.fetchFn);
     assertEquals(read.failure, { kind: "unreachable", status: 503 });
     assertEquals([db.flows(), db.states.ws1.undelivered], [["flow-2"], { "flow-bad": round }], "the other of its page is stored meanwhile");
@@ -245,12 +297,26 @@ Deno.test("a document that alone keeps failing holds its page for four rounds an
   assertEquals(db.states.ws1.undelivered, {});
 });
 
+Deno.test("a lone document is asked for during more than a day before it is given up", async () => {
+  const db = database({ ws1: account("one") });
+  const p = platform({ "": { results: [flow("flow-bad", 1)] } }, { "flow-bad": 503 });
+  let last = 0;
+  // the schedule comes every hour, and a business is due once the wait after its last failure is over
+  for (let hour = 0, due = 0, failures = 0; db.deliveries.size === 0; hour++) {
+    if (hour * 60 < due) continue;
+    await run(db, p.fetchFn);
+    due = hour * 60 + retryMinutes(failures++);
+    last = hour;
+  }
+  assert(last > 24, `given up after ${last} hours`);
+});
+
 Deno.test("a platform that hands nothing over gives up no document, however long it lasts", async () => {
   const db = database({ ws1: account("one") });
   const ids = Array.from({ length: 8 }, (_, i) => `flow-${i}`);
   const results = ids.map((id) => flow(id, 1));
   const down = platform({ "": { results } }, Object.fromEntries(ids.map((id) => [id, 500])));
-  for (let round = 1; round <= 7; round++) await run(db, down.fetchFn);
+  for (let round = 1; round <= ROUNDS_UNTIL_GIVEN_UP + 2; round++) await run(db, down.fetchFn);
   assertEquals([db.deliveries.size, db.states.ws1.undelivered], [0, {}]);
   await run(db, platform({ "": { results } }).fetchFn);
   assertEquals([...db.deliveries.values()].map((d) => d.p_reason), ids.map(() => null));
@@ -283,6 +349,17 @@ Deno.test("a round stops at its pages, its documents and the run's time; the nex
   const full = platform({ "": { results: Array.from({ length: DOCUMENTS_A_ROUND + 5 }, (_, i) => flow(`flow-${i}`, 1)) } });
   assertEquals([(await run(many, full.fetchFn))[0].complete, many.deliveries.size, many.states.ws1.position], [false, DOCUMENTS_A_ROUND, null]);
   assertEquals([(await run(many, full.fetchFn))[0].complete, many.deliveries.size], [true, DOCUMENTS_A_ROUND + 5]);
+
+  const heavy = database({ ws1: account("one") });
+  const weight = 9 * 1024 * 1024;
+  const files = ["flow-1", "flow-2", "flow-3", "flow-4", "flow-5", "flow-6"];
+  const large = platform(
+    { "": { results: files.map((id) => flow(id, 1)) } },
+    Object.fromEntries(files.map((id) => [id, () => new Response("<a/>".padEnd(weight))])),
+  );
+  assertEquals([(await run(heavy, large.fetchFn))[0].complete, heavy.deliveries.size], [false, 4], "the fifth might not fit");
+  assert(4 * weight <= BYTES_A_ROUND && BYTES_A_ROUND < 5 * weight);
+  assertEquals([(await run(heavy, large.fetchFn))[0].complete, heavy.flows()], [true, files]);
 
   const slow = database({ ws1: account("one"), ws2: account("two") });
   const three = platform({ "": { results: [flow("flow-1", 1), flow("flow-2", 2), flow("flow-3", 3)] } });

@@ -3,7 +3,7 @@
 -- states that hold together, the lease that guards every write, how far an account is read, the switch and its refusals,
 -- the schedule's quiet cases, the export and the deletion of a business. Rolled back.
 begin;
-select plan(79);
+select plan(90);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select ('00000000-0000-4000-8000-0013690000' || lpad(n::text, 2, '0'))::uuid
@@ -72,6 +72,9 @@ create or replace function pg_temp.store(p_flow text, p_content text default 'PH
   p_type text default 'xml', p_name text default 'a.xml', p_ws int default 11) returns text language sql as $f$
   select public.einvoice_receive_store_v1(pg_temp.u(p_ws), current_setting('t.lease')::uuid, p_flow, p_name, p_type,
     p_content, p_reason, '2026-12-01T10:00:00Z')
+$f$;
+create or replace function pg_temp.known(p_flows text[], p_ws int default 11) returns text[] language sql as $f$
+  select public.einvoice_receive_known_v1(pg_temp.u(p_ws), current_setting('t.lease')::uuid, p_flows)
 $f$;
 create or replace function pg_temp.page(p_step text, p_cursor text, p_highest timestamptz) returns boolean language sql as $f$
   select public.einvoice_receive_page_v1(pg_temp.u(11), current_setting('t.lease')::uuid, p_step, p_cursor, p_highest)
@@ -152,9 +155,9 @@ select is((select document_hash from public.einvoice_deliveries where workspace_
 select is(pg_temp.store('flow-2', null, 'too_large', null, 'b.pdf'), 'stored', 'a document without bytes is stored with its reason');
 select throws_ok($$select pg_temp.store('flow-3', null)$$, '23514', NULL, 'without bytes and without a reason it is refused');
 select throws_ok($$select pg_temp.store('flow-3', null, 'the platform said no')$$, 'DK409', NULL, 'a reason is a fixed key');
-select is(public.einvoice_receive_known_v1(pg_temp.u(11), array['flow-9', 'flow-2', 'flow-1']), array['flow-1', 'flow-2'],
-  'the stored ones among some flows are named');
-select is(public.einvoice_receive_known_v1(pg_temp.u(12), array['flow-1']), '{}'::text[], 'another business has none of them');
+select is(pg_temp.known(array['flow-9', 'flow-2', 'flow-1']), array['flow-1', 'flow-2'], 'the stored ones among some flows are named');
+select is(pg_temp.known(array['flow-1'], 12), '{}'::text[], 'another business has none of them');
+select is(public.einvoice_receive_known_v1(pg_temp.u(11), gen_random_uuid(), array['flow-1']), '{}'::text[], 'nor hears whoever does not hold the lease');
 
 -- ── the states hold together ──
 select throws_ok($$update public.einvoice_deliveries set state = 'filed' where flow_id = 'flow-1'$$, '23514', NULL,
@@ -202,6 +205,13 @@ select pg_temp.connect(11, 'account-two');
 update public.einvoice_credentials set updated_at = now() + interval '1 second' where workspace_id = pg_temp.u(11);
 select is(pg_temp.claim(), '11', 'new keys end the wait');
 select ok(pg_temp.claimed('read_position') is null and pg_temp.claimed('undelivered') = '{}', 'and another account is read from its beginning');
+select is(pg_temp.known(array['flow-1', 'flow-2']), '{}'::text[], 'a flow id is the account''s own: the other one has stored none of them');
+select is(pg_temp.store('flow-1', 'PHkvPg=='), 'stored', 'the same id from another account is another document');
+select is((select string_agg(convert_from(source_bytes, 'UTF8'), ',' order by document_hash collate "C") from public.einvoice_deliveries
+            where workspace_id = pg_temp.u(11) and flow_id = 'flow-1'),
+  (select string_agg(x, ',' order by encode(sha256(convert_to(x, 'UTF8')), 'hex') collate "C") from unnest(array['<x/>', '<y/>']) x),
+  'and both stand');
+delete from public.einvoice_deliveries where document_hash = encode(sha256('<y/>'::bytea), 'hex');
 select public.set_einvoice_receiving_v1(pg_temp.u(11), false);
 select is(pg_temp.store('flow-5'), 'lease_lost', 'switched off in the middle of a round, nothing more is stored');
 select is(pg_temp.claim(), 'none', 'and it is not read any more');
@@ -275,6 +285,24 @@ select is((select count(*)::int from jsonb_array_elements(public.export_workspac
             where t ->> 'table' = 'einvoice_receive_states'), 0, 'and not the job''s state');
 select is((select count(*)::int from public.einvoice_receive_states where workspace_id = pg_temp.u(13)), 0,
   'the owner''s other business receives nothing by itself');
+-- a copy of the business, and a template made of it: neither takes a document or the job's state along
+select pg_temp.connect(11, 'account-one');
+select is(pg_temp.switch_on(11), 'on', 'the business receives again');
+select set_config('t.twin', public.create_workspace_twin(pg_temp.u(11))::text, true),
+       set_config('t.template', public.save_workspace_as_template(pg_temp.u(11), 'receive', 'Receive')::text, true);
+select is((select count(*)::int from public.einvoice_deliveries where workspace_id = current_setting('t.twin')::uuid), 0,
+  'einvoice_deliveries: no document stands in the copy');
+select is((select count(*)::int from public.einvoice_receive_states where workspace_id = current_setting('t.twin')::uuid), 0,
+  'einvoice_receive_states: the copy has no state');
+select is(public.einvoice_receiving_v1(current_setting('t.twin')::uuid) ->> 'receiving', 'false', 'and does not receive');
+select is((select count(*)::int from public.einvoice_credentials where workspace_id = current_setting('t.twin')::uuid), 0,
+  'nor holds the connection');
+select is((select count(*)::int from jsonb_array_elements(public.deployable_entities()) e, jsonb_array_elements_text(e -> 'tables') t(name)
+            where t.name in ('einvoice_deliveries', 'einvoice_receive_states')), 0, 'neither table belongs to what is carried over');
+select ok(not exists (select 1 from public.workspace_templates t, unnest(array['flow-1', 'einvoice_deliveries', 'einvoice_receive_states',
+              (pg_temp.state()).account_hash]) word
+            where t.id = current_setting('t.template')::uuid and position(word in t.configuration::text || t.floor_plan::text) > 0),
+  'and the template names nothing of them');
 -- one of them filed: the documents and the inbox they name go together
 insert into public.einvoice_inbox (id, workspace_id, syntax, document_hash, source_xml, invoice_number, issue_date, currency,
                                    supplier_name, net_cents, tax_cents, gross_cents)
