@@ -43685,6 +43685,18 @@
   "@meLeaveOwner": {
     "description": "Disabled menu item for an owner, who must hand the space over first."
   },
+  "meLeavePlace": "{sides, plural, one{Leave this place} other{Leave {name}}}",
+  "@meLeavePlace": {
+    "description": "The entry of a place's menu that leaves it. A place is one business, or a business with its side for test data (sides = 2); where there are two, the entry names the one that is left. Placeholders: {sides} (int), {name} (String).",
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meLeaveSide": "Leave {side}",
   "@meLeaveSide": {
     "description": "Shown as a text in me spaces list (me). Placeholders: {side} (String).",
@@ -43697,6 +43709,18 @@
   "meLeaveTeacher": "If you teach there, your teacher's record stays with the business and is no longer linked to you.",
   "@meLeaveTeacher": {
     "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
+  "meLeaveTestPlace": "{sides, plural, one{Leave this place} other{Leave {name} (Test business)}}",
+  "@meLeaveTestPlace": {
+    "description": "The same entry for the side for test data: where the business itself stands beside it, both have one name and the words in brackets tell them apart. Placeholders: {sides} (int), {name} (String).",
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "meLeaveTitle": "Leave {name}?",
   "@meLeaveTitle": {

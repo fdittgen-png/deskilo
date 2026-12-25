@@ -300,6 +300,27 @@ void main() {
       expect(container.read(currentWorkspaceProvider).value?.id, 'ws-2');
     });
 
+    testWidgets('the way out of a pair names the side that is left; a place of its own is just left', (tester) async {
+      await _pump(
+        tester,
+        workspace: _spaces(paired: true),
+        refs: _refs([
+          _ref(_home, _one, label: 'Pézenas'),
+          _ref(_home, _two, label: 'Pézenas (test)'),
+        ]),
+      );
+      await _tap(tester, _key('my-space-more-pair:pair-1'));
+      expect(find.text('Leave Pézenas'), findsOneWidget);
+      expect(find.text('Leave Pézenas (Test business)'), findsOneWidget);
+      expect(find.text('Leave this place'), findsNothing);
+    });
+
+    testWidgets('a place without a second side is left as this place', (tester) async {
+      await _pump(tester, refs: _refs([_ref(_home, _one, label: 'Pézenas')]));
+      await _tap(tester, _key('my-space-more-space:ws-1'));
+      expect(find.text('Leave this place'), findsOneWidget);
+    });
+
     testWidgets('Requests and visits shows the request and my visits; '
         'Active with none says so; All brings everything back', (tester) async {
       await _pump(

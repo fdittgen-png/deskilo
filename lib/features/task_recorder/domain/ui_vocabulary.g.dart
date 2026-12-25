@@ -8599,6 +8599,7 @@ const List<String> uiKeyPatterns = [
   'linked-business-{}',
   'linked-details-line-{}',
   'linked-details-{}',
+  'linked-place-{}-{}',
   'linked-rentals-{}',
   'linked-space-{}-{}',
   'linked-unavailable-{}',

@@ -33183,6 +33183,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'I proprietari cedono l\'attività prima di lasciarla';
 
   @override
+  String meLeavePlace(int sides, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sides,
+      locale: localeName,
+      other: 'Esci da $name',
+      one: 'Lascia questo posto',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String meLeaveSide(String side) {
     return 'Esci da $side';
   }
@@ -33190,6 +33201,17 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get meLeaveTeacher =>
       'Se insegna lì, la sua scheda di insegnante resta presso l’attività e non è più collegata a lei.';
+
+  @override
+  String meLeaveTestPlace(int sides, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sides,
+      locale: localeName,
+      other: 'Esci da $name (Attività di prova)',
+      one: 'Lascia questo posto',
+    );
+    return '$_temp0';
+  }
 
   @override
   String meLeaveTitle(String name) {

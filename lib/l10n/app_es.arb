@@ -18264,6 +18264,17 @@
   "meLeaveDone": "Ha salido de {name}.",
   "meLeaveFailed": "No se pudo salir del lugar. Inténtelo de nuevo.",
   "meLeaveOwner": "Los propietarios traspasan el negocio antes de salir",
+  "meLeavePlace": "{sides, plural, one{Salir de este lugar} other{Salir de {name}}}",
+  "@meLeavePlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meLeaveSide": "Salir de {side}",
   "@meLeaveSide": {
     "placeholders": {
@@ -18275,6 +18286,17 @@
   "meLeaveTeacher": "Si da clases allí, su ficha de docente se queda en el negocio y deja de estar vinculada a usted.",
   "@meLeaveTeacher": {
     "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
+  "meLeaveTestPlace": "{sides, plural, one{Salir de este lugar} other{Salir de {name} (Negocio de prueba)}}",
+  "@meLeaveTestPlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "meLeaveTitle": "¿Salir de {name}?",
   "meLinkedOpen": "Abrir en {host}",

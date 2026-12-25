@@ -50995,6 +50995,12 @@ abstract class AppLocalizations {
   /// **'Owners hand the business over before leaving'**
   String get meLeaveOwner;
 
+  /// The entry of a place's menu that leaves it. A place is one business, or a business with its side for test data (sides = 2); where there are two, the entry names the one that is left. Placeholders: {sides} (int), {name} (String).
+  ///
+  /// In en, this message translates to:
+  /// **'{sides, plural, one{Leave this place} other{Leave {name}}}'**
+  String meLeavePlace(int sides, String name);
+
   /// Shown as a text in me spaces list (me). Placeholders: {side} (String).
   ///
   /// In en, this message translates to:
@@ -51006,6 +51012,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'If you teach there, your teacher\'s record stays with the business and is no longer linked to you.'**
   String get meLeaveTeacher;
+
+  /// The same entry for the side for test data: where the business itself stands beside it, both have one name and the words in brackets tell them apart. Placeholders: {sides} (int), {name} (String).
+  ///
+  /// In en, this message translates to:
+  /// **'{sides, plural, one{Leave this place} other{Leave {name} (Test business)}}'**
+  String meLeaveTestPlace(int sides, String name);
 
   /// Title of the confirmation before leaving a space.
   ///

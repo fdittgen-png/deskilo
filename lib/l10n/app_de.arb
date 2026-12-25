@@ -18264,6 +18264,17 @@
   "meLeaveDone": "Sie haben {name} verlassen.",
   "meLeaveFailed": "Der Ort konnte nicht verlassen werden. Bitte versuchen Sie es erneut.",
   "meLeaveOwner": "Inhaber übergeben den Betrieb, bevor sie ihn verlassen",
+  "meLeavePlace": "{sides, plural, one{Diesen Ort verlassen} other{{name} verlassen}}",
+  "@meLeavePlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meLeaveSide": "{side} verlassen",
   "@meLeaveSide": {
     "placeholders": {
@@ -18275,6 +18286,17 @@
   "meLeaveTeacher": "Wenn Sie dort unterrichten: Ihr Lehrereintrag bleibt beim Betrieb und ist nicht mehr mit Ihnen verknüpft.",
   "@meLeaveTeacher": {
     "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
+  "meLeaveTestPlace": "{sides, plural, one{Diesen Ort verlassen} other{{name} (Testbetrieb) verlassen}}",
+  "@meLeaveTestPlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "meLeaveTitle": "{name} verlassen?",
   "meLinkedOpen": "Auf {host} öffnen",

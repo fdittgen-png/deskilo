@@ -18264,6 +18264,17 @@
   "meLeaveDone": "Vous avez quitté {name}.",
   "meLeaveFailed": "Impossible de quitter le lieu. Veuillez réessayer.",
   "meLeaveOwner": "Les propriétaires transmettent l'entreprise avant de la quitter",
+  "meLeavePlace": "{sides, plural, =0{Quitter {name}} one{Quitter ce lieu} other{Quitter {name}}}",
+  "@meLeavePlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meLeaveSide": "Quitter {side}",
   "@meLeaveSide": {
     "placeholders": {
@@ -18275,6 +18286,17 @@
   "meLeaveTeacher": "Si vous y enseignez, votre fiche d’enseignant reste chez l’entreprise et n’est plus liée à vous.",
   "@meLeaveTeacher": {
     "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
+  "meLeaveTestPlace": "{sides, plural, =0{Quitter {name} (Entreprise de test)} one{Quitter ce lieu} other{Quitter {name} (Entreprise de test)}}",
+  "@meLeaveTestPlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "meLeaveTitle": "Quitter {name} ?",
   "meLinkedOpen": "Ouvrir sur {host}",

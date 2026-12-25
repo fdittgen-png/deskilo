@@ -18264,6 +18264,17 @@
   "meLeaveDone": "Ha lasciato {name}.",
   "meLeaveFailed": "Impossibile lasciare il posto. Riprovi.",
   "meLeaveOwner": "I proprietari cedono l'attività prima di lasciarla",
+  "meLeavePlace": "{sides, plural, one{Lascia questo posto} other{Esci da {name}}}",
+  "@meLeavePlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meLeaveSide": "Esci da {side}",
   "@meLeaveSide": {
     "placeholders": {
@@ -18275,6 +18286,17 @@
   "meLeaveTeacher": "Se insegna lì, la sua scheda di insegnante resta presso l’attività e non è più collegata a lei.",
   "@meLeaveTeacher": {
     "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
+  "meLeaveTestPlace": "{sides, plural, one{Lascia questo posto} other{Esci da {name} (Attività di prova)}}",
+  "@meLeaveTestPlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "meLeaveTitle": "Lasciare {name}?",
   "meLinkedOpen": "Apri su {host}",

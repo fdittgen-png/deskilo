@@ -33117,6 +33117,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los propietarios traspasan el negocio antes de salir';
 
   @override
+  String meLeavePlace(int sides, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sides,
+      locale: localeName,
+      other: 'Salir de $name',
+      one: 'Salir de este lugar',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String meLeaveSide(String side) {
     return 'Salir de $side';
   }
@@ -33124,6 +33135,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get meLeaveTeacher =>
       'Si da clases allí, su ficha de docente se queda en el negocio y deja de estar vinculada a usted.';
+
+  @override
+  String meLeaveTestPlace(int sides, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sides,
+      locale: localeName,
+      other: 'Salir de $name (Negocio de prueba)',
+      one: 'Salir de este lugar',
+    );
+    return '$_temp0';
+  }
 
   @override
   String meLeaveTitle(String name) {

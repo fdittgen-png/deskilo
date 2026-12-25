@@ -99,71 +99,69 @@ class _MePlaceState extends ConsumerState<MePlace> {
       button: RowMenuButton.none,
       // a press picks the place up to carry it onto a group
       pressed: false,
-      child: KeyedSubtree(
+      child: MeEntry(
         key: ValueKey('my-space-$id'),
-        child: MeEntry(
-          title: name,
-          hue: hue,
-          standing: switch (main.ref.status) {
-            RefStatus.pending => MeStanding.waiting,
-            RefStatus.paused || RefStatus.exited => MeStanding.past,
-            _ => MeStanding.settled,
-          },
-          face: MeFace.business(name, hue: hue),
-          corner: stars == null && waiting == 0
-              ? null
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: MeSpace.s2,
-                  children: [
-                    if (waiting > 0) PlaceWaiting(key: ValueKey('my-space-waiting-$id'), waiting),
-                    if (stars != null) _Stars(stars: stars),
-                  ],
-                ),
-          lines: [
-            Text(
-              [
-                placeStanding(l10n, main, mine(place)),
-                if (kind != null) businessKindLabel(l10n, kind) ?? kind,
-              ].join(' · '),
-              key: ValueKey('my-space-state-$id'),
-              style: main.ref.freshness == RefFreshness.unavailable
-                  ? TextStyle(color: MeTokens.of(context).states.warning)
-                  : null,
-            ),
-            if (widget.where && place != null)
-              if (countryAndCurrency(l10n, countryCode: place.countryCode, currencyCode: place.currencyCode) case final where
-                  when where.isNotEmpty)
-                Text(where, key: ValueKey('my-space-where-$id')),
-            if (widget.hosted)
-              Text(
-                main.host == PersonalSpaceHost.here ? l10n.mySpacesHostHere : l10n.mySpacesHostElsewhere,
-                key: ValueKey('my-space-host-$id'),
+        title: name,
+        hue: hue,
+        standing: switch (main.ref.status) {
+          RefStatus.pending => MeStanding.waiting,
+          RefStatus.paused || RefStatus.exited => MeStanding.past,
+          _ => MeStanding.settled,
+        },
+        face: MeFace.business(name, hue: hue),
+        corner: stars == null && waiting == 0
+            ? null
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: MeSpace.s2,
+                children: [
+                  if (waiting > 0) PlaceWaiting(key: ValueKey('my-space-waiting-$id'), waiting),
+                  if (stars != null) _Stars(stars: stars),
+                ],
               ),
-            if (test != null) _TestSide(entry: test, member: mine(test.local)),
-          ],
-          button: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Builder(
-                builder: (button) => IconButton(
-                  key: ValueKey('my-space-more-${_row.key}'),
-                  tooltip: l10n.spaceOptions(name),
-                  iconSize: MeSpace.s5,
-                  icon: const Icon(Icons.more_horiz_rounded),
-                  onPressed: () => unawaited(_menu.currentState?.open(anchor: button)),
-                ),
-              ),
-              ?_button(l10n, main),
-            ],
+        lines: [
+          Text(
+            [
+              _placeStanding(l10n, main, mine(place)),
+              if (kind != null) businessKindLabel(l10n, kind) ?? kind,
+            ].join(' · '),
+            key: ValueKey('my-space-state-$id'),
+            style: main.ref.freshness == RefFreshness.unavailable
+                ? TextStyle(color: MeTokens.of(context).states.warning)
+                : null,
           ),
-          buttonOpens: true,
-          onTap: switch ((main.action, main.local)) {
-            (PersonalSpaceAction.open, final local?) => () => openMySpace(ref, context, local),
-            (PersonalSpaceAction.requestStatus, _) => () => context.push(Routes.applications),
-            _ => null,
-          },
+          if (widget.where && place != null)
+            if (countryAndCurrency(l10n, countryCode: place.countryCode, currencyCode: place.currencyCode) case final where
+                when where.isNotEmpty)
+              Text(where, key: ValueKey('my-space-where-$id')),
+          if (widget.hosted)
+            Text(
+              main.host == PersonalSpaceHost.here ? l10n.mySpacesHostHere : l10n.mySpacesHostElsewhere,
+              key: ValueKey('my-space-host-$id'),
+            ),
+          if (test != null) _TestSide(entry: test, member: mine(test.local)),
+        ],
+        button: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Builder(
+              builder: (button) => IconButton(
+                key: ValueKey('my-space-more-${_row.key}'),
+                tooltip: l10n.spaceOptions(name),
+                iconSize: MeSpace.s5,
+                icon: const Icon(Icons.more_horiz_rounded),
+                onPressed: () => unawaited(_menu.currentState?.open(anchor: button)),
+              ),
+            ),
+            ?_button(l10n, main),
+          ],
         ),
+        buttonOpens: true,
+        onTap: switch ((main.action, main.local)) {
+          (PersonalSpaceAction.open, final local?) => () => openMySpace(ref, context, local),
+          (PersonalSpaceAction.requestStatus, _) => () => context.push(Routes.applications),
+          _ => null,
+        },
       ),
     );
   }
@@ -204,9 +202,7 @@ class _MePlaceState extends ConsumerState<MePlace> {
       final owner = mine(place)?.isOwner ?? false;
       return act(
         side.isTest ? 'leave-test' : 'leave',
-        _row.sides.length == 1
-            ? l10n.meLeaveAction
-            : l10n.meLeaveSide(side.isTest ? '$name (${l10n.mySpacesTestSpace})' : name),
+        side.isTest ? l10n.meLeaveTestPlace(_row.sides.length, name) : l10n.meLeavePlace(_row.sides.length, name),
         Icons.logout_rounded,
         () => EndingActs(ref).leave(context, id: place.id, name: name, isOwner: owner),
         not: owner ? l10n.meLeaveOwner : null,
@@ -262,7 +258,7 @@ class _MePlaceState extends ConsumerState<MePlace> {
 
 /// Where the person stands at [entry], in the words they would use. A membership its server confirmed is said as one word,
 /// their role there once [member] is read; one that could not be confirmed, or not lately, says so instead.
-String placeStanding(AppLocalizations l10n, PersonalSpaceEntry entry, Member? member) {
+String _placeStanding(AppLocalizations l10n, PersonalSpaceEntry entry, Member? member) {
   final ref = entry.ref, confirmed = ref.freshness == RefFreshness.local;
   return [
     switch (ref.status) {
@@ -353,7 +349,7 @@ class _TestSide extends ConsumerWidget implements MeEntryControl {
                 if (waiting > 0) PlaceWaiting(key: ValueKey('my-space-waiting-$id'), waiting),
               ],
             )
-          : Text(placeStanding(l10n, entry, member), key: ValueKey('my-space-state-$id')),
+          : Text(_placeStanding(l10n, entry, member), key: ValueKey('my-space-state-$id')),
     );
   }
 }
