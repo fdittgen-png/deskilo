@@ -32,12 +32,21 @@ ExactDecimal projectAmountSum(Iterable<ExactDecimal> amounts) {
   return _decimal(amounts.fold(BigInt.zero, (sum, a) => sum + projectAmountUnits(a, scale)), scale);
 }
 
-/// What [minutes] cost at [hourly], rounded half up to [decimals], or to the decimals of [hourly] where it has more.
+/// What [minutes] cost at [hourly], rounded half up to [decimals], or to the decimals of [hourly] where it has more: the
+/// net amount the invoice will state for them.
 ExactDecimal projectTimeAmount(ExactDecimal hourly, int minutes, int decimals) {
   final scale = math.max(decimals, projectAmountDecimals(hourly));
-  final sixtieths = projectAmountUnits(hourly, scale) * BigInt.from(minutes);
-  return _decimal((sixtieths + BigInt.from(30)) ~/ BigInt.from(60), scale);
+  // An invoice line holds its hours with six decimals and is priced from those: 50 minutes are 0.833333 h there, and the
+  // exact five sixths would come to a cent more at some prices.
+  final millionths = _halfUp(BigInt.from(minutes) * _million, BigInt.from(60));
+  return _decimal(_halfUp(projectAmountUnits(hourly, scale) * millionths, _million), scale);
 }
+
+/// The millionths of one hour, the smallest part of an hour an invoice line holds.
+final _million = BigInt.from(1000000);
+
+/// [amount] / [by], none of them negative, rounded half up to a whole number.
+BigInt _halfUp(BigInt amount, BigInt by) => (amount * BigInt.two + by) ~/ (by * BigInt.two);
 
 /// [units] of the [scale]th decimal, none of them negative, as an exact decimal.
 ExactDecimal _decimal(BigInt units, int scale) {
