@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What a freelance teacher earns under an engagement: an amount per session or per hour, or a share of what the class was
-// worth, for every service or for one, from a day until a day. The server keeps the rules and decides every one; [feeRuleProblem] is what a sheet checks before it asks.
+// worth, for every service or for one, from a day until a day. The server keeps the rules and decides every one;
+// [feeRuleProblem] is what a sheet checks before it asks.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, isoDay;
 import 'package:meta/meta.dart';
 
