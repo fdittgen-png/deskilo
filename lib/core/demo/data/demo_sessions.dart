@@ -416,7 +416,13 @@ List<Override> _demoRoomOverrides(
       issue: _roomHireIssuer(money(ref)),
       bills: (_) => ref.read(myPermissionsProvider).contains(WorkspacePermission.issueInvoices),
     ),
-  )),
+  )
+    // whom the business employs now, as the practitioners' sheets left it
+    ..employed = (ws, who, at) => switch (ref.read(practitionerEngagementReaderProvider)) {
+      final InMemoryPractitionerEngagements all =>
+        _employs(all.held(ws), who, tz.TZDateTime.from(at, workspaceLocationOf(zone(ref) ?? 'UTC'))),
+      _ => false,
+    }),
   // what those rooms cost, asked of the same store
   sessionRoomHirePortProvider.overrideWith((ref) => switch (ref.watch(sessionRoomReservationPortProvider)) {
     final SessionRoomHirePort hire => hire,
@@ -486,7 +492,8 @@ IssueRoomHire _roomHireIssuer(DemoMoney money) =>
       ),
     );
 
-/// Those rooms with what they cost, as [hiredOut] says.
+/// Those rooms with what they cost, as [hiredOut] says; whom the business employs, by the engagements the Demo starts with,
+/// pays nothing.
 @visibleForTesting
 InMemorySessionRoomHire demoRoomHire({
   required RoomCaller Function(String workspaceId) caller,
@@ -514,8 +521,13 @@ InMemorySessionRoomHire demoRoomHire({
     now: now,
     issue: hiredOut.issue,
     bills: hiredOut.bills,
+    employed: (ws, who, at) => _employs(demoPractitionerEngagements[ws] ?? const [], who, wall(at)),
   );
 }
+
+/// Whether one of [engagements] makes the practitioner [who] an employee on [day].
+bool _employs(List<PractitionerEngagement> engagements, String who, DateTime day) =>
+    engagements.any((e) => e.practitionerId == who && e.kind == EngagementKind.employee && e.runsOn(day));
 
 /// The practitioner the member [memberId] of the Demo business [workspaceId] is; null when they give no sessions there.
 String? demoPractitionerOf(String workspaceId, String? memberId) => memberId == null

@@ -5,6 +5,7 @@
 // private lesson booked as an appointment, prices of its own, a pass for it alone and one for both activities. All of it
 // is new: the first class is more than a week ahead, nobody booked it yet and nothing of it was ever sold, so what the
 // studio counts and earned stays as it was.
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../demo_space_ids.dart';
@@ -19,11 +20,22 @@ const _languagesCategoryId = '$demoStudioSpaceId-cat-languages';
 /// How they are called.
 const demoStudioYogaCategory = 'Yoga & Pilates', _languagesCategory = 'Languages';
 
-/// The room of the French, and the one who teaches it: nobody real, and no member of the studio.
+/// The room of the French, and the one who teaches it.
 @visibleForTesting
 const demoLanguageRoomId = 'demo-studio-room-language';
-@visibleForTesting
-const demoStudioTutorId = 'demo-studio-colette';
+const demoStudioTutorId = 'demo-studio-priya';
+
+/// The member she is: a customer of the studio, who takes its breathwork course and teaches French there.
+const demoStudioTutorMemberId = 'brighton-customer-shah';
+
+/// The supplier her own lessons are, whom her engagement as an independent contractor names.
+const demoStudioTutorSupplier = Supplier(
+  id: 'demo-studio-supplier-priya',
+  number: '3',
+  name: 'Priya Shah Languages',
+  contact: 'Priya Shah',
+  city: 'Brighton',
+);
 
 /// The class of French and the private lesson.
 const demoStudioFrenchClassId = 'demo-service-french-beginners';
@@ -114,7 +126,9 @@ const demoStudioLanguageRoom =
 /// Who teaches it: the class on Tuesday evenings, private lessons on Tuesday and Thursday afternoons.
 const demoStudioTutor = SessionPractitioner(
   id: demoStudioTutorId,
-  displayName: 'Colette Marchetti',
+  displayName: 'Priya Shah',
+  linkedToMember: true,
+  memberId: demoStudioTutorMemberId,
   publicConsent: true,
   serviceIds: {demoStudioFrenchClassId, demoStudioFrenchLessonId},
   hours: [
@@ -123,13 +137,14 @@ const demoStudioTutor = SessionPractitioner(
   ],
 );
 
-/// She is an employee of the studio, for both.
+/// She works for the studio as an independent contractor, for both.
 PractitionerEngagement demoStudioTutorEngagement() => PractitionerEngagement(
-  id: 'demo-studio-engagement-colette',
+  id: 'demo-studio-engagement-priya',
   practitionerId: demoStudioTutorId,
-  kind: EngagementKind.employee,
-  validFrom: DateTime(2026),
-  employed: true,
+  kind: EngagementKind.contractor,
+  validFrom: DateTime(2026, 9),
+  supplierId: demoStudioTutorSupplier.id,
+  supplierName: demoStudioTutorSupplier.name,
 );
 
 /// The first class of French, seen on [today]: the first Tuesday more than a week ahead, so that the coming seven days the

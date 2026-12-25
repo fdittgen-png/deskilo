@@ -3,7 +3,8 @@
 // Studio Brighton gives two activities in the Demo, yoga with Pilates and French, each with its own room, people, prices
 // and passes. A class says who gives it in the word of its activity, a private French lesson is given in the language room
 // alone, the passes stand under the activity they are for, and each pays for its own classes. Two practitioners hire a room:
-// Dalia, a member who teaches there, at the member's rate, Emil, who has a business of his own, at the rate for everybody.
+// Priya, a member who teaches there, at the member's rate, Emil, who has a business of his own, at the rate for everybody;
+// Dalia, an employee, owes nothing.
 // On a phone (390) and at the desk (1440).
 import 'dart:async';
 
@@ -15,6 +16,7 @@ import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_studio_activities.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
 import 'package:deskilo/core/demo/seed/demo_studio_seed.dart';
 import 'package:deskilo/core/navigation/routes.dart';
@@ -24,6 +26,7 @@ import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/money/providers/space_rental_providers.dart' show spaceRentalRepositoryProvider;
+import 'package:deskilo/features/sessions/domain/session_room_hire.dart';
 import 'package:deskilo/features/sessions/providers/class_price_providers.dart' show classPricesProvider;
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -41,8 +44,8 @@ import '../../helpers/screens/demo_studio.dart';
 const _yoga = 'Yoga Flow', _mat = 'Pilates Mat', _french = 'French for beginners', _lesson = 'Private French lesson';
 const _ten = '10-class card', _frenchPass = 'Five French classes', _bothPass = 'Yoga and French, ten classes';
 
-/// Colette teaches the French; nobody of the yoga does.
-const _tutor = 'Colette Marchetti', _languageRoom = 'Language room';
+/// Priya teaches the French; nobody of the yoga does.
+const _tutor = 'Priya Shah', _languageRoom = 'Language room';
 
 Finder _key(String k) => find.byKey(ValueKey(k));
 
@@ -160,7 +163,7 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      // the booking page of the appointments asks for a tutor, and offers Colette's times
+      // the booking page of the appointments asks for a tutor, and offers Priya's times
       await open(Routes.sessionAppointment);
       final offered = await ada.read(appointmentPortProvider).services(demoStudioSpaceId);
       final lesson = offered.singleWhere((s) => s.name == _lesson);
@@ -190,7 +193,7 @@ void main() {
   }
 
   for (final size in const [Size(390, 844), Size(1440, 1000)]) {
-    testWidgets('at ${size.width.toInt()} Dalia hires a room at the member\'s rate, Emil at the rate for everybody', (tester) async {
+    testWidgets('at ${size.width.toInt()} Priya hires a room at the member\'s rate, Emil at the rate for everybody', (tester) async {
       tester.view
         ..physicalSize = size
         ..devicePixelRatio = 1;
@@ -203,7 +206,7 @@ void main() {
 
       final hired = <(String, String, String, int)>[];
       for (final (memberId, practitionerId, price, weeks) in const [
-        (demoStudioDaliaMemberId, 'demo-studio-dalia', 1200, 1),
+        (demoStudioTutorMemberId, demoStudioTutorId, 1200, 1),
         (demoStudioEmilMemberId, 'demo-studio-emil', 1800, 2),
       ]) {
         // what is reserved now, not what the studio starts with
@@ -239,6 +242,21 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  test('Dalia, whom the studio employs, owes nothing for a room', () async {
+    final (:read, fixture: _) = await _studio();
+    final kept = read.read(sessionRoomReservationPortProvider) as InMemorySessionRoomHire;
+    final rates = await read.read(spaceRentalRepositoryProvider).lines(demoStudioSpaceId);
+    final from = kTestNow.add(const Duration(days: 3));
+    final asked = (workspaceId: demoStudioSpaceId, roomId: demoTreatmentRoomId, from: from,
+        to: from.add(const Duration(hours: 1)), practitionerId: 'demo-studio-dalia', reservationId: null);
+    expect(await kept.quote(asked), isA<RoomHireNothing>(), reason: 'as the studio reads it');
+    for (final (who, nothing) in const [('demo-studio-dalia', true), (demoStudioTutorId, false)]) {
+      final quote = await _roomsFor(who, kept, rates).quote((workspaceId: demoStudioSpaceId, roomId: demoTreatmentRoomId,
+          from: from, to: from.add(const Duration(hours: 1)), practitionerId: null, reservationId: null));
+      expect(quote is RoomHireNothing, nothing, reason: who);
+    }
+  });
 
   test('a price asked for nobody in particular is the rate for everybody, never the member\'s', () async {
     final (:read, fixture: _) = await _studio();

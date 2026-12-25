@@ -23,7 +23,7 @@ import 'demo_spaces.dart';
 import 'seed/demo_billing_customer_seed.dart' show demoKesslerCustomerId;
 import 'seed/demo_session_facts.dart' show demoStudioARoomId, demoTreatmentRoomId;
 import 'seed/demo_space_seed.dart';
-import 'seed/demo_studio_given_by.dart' show demoStudioDaliaId;
+import 'seed/demo_studio_activities.dart' show demoStudioTutorId;
 
 /// The time zone the Demo's home space counts its rental units in.
 const _timezone = 'Europe/Paris';
@@ -45,13 +45,13 @@ final demoStudioRates = <PriceRuleLine>[
     ),
 ];
 
-/// What Dalia pays for a room she hires for clients of her own: she is a member of the studio, and has the member's rate, in
+/// What Priya pays for a room she hires for clients of her own: she is a member of the studio, and has the member's rate, in
 /// pence an hour, where everybody else pays [demoStudioRates].
 const _studioMemberRates = <PriceRuleLine>[
   PriceRuleLine(
-    id: 'demo-rate-member-dalia',
+    id: 'demo-rate-member-priya',
     place: (kind: RentalPlaceKind.sessionRoom, id: demoTreatmentRoomId),
-    practitionerId: demoStudioDaliaId,
+    practitionerId: demoStudioTutorId,
     unit: PriceUnit.hour,
     priceMinor: 1200,
   ),
