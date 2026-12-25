@@ -247,6 +247,8 @@ begin
      where s.workspace_id = p_workspace_id), '[]'::jsonb);
 end;
 $fn$;
+revoke execute on function public.bank_statements_v1(uuid) from public, anon;
+grant execute on function public.bank_statements_v1(uuid) to authenticated;
 
 -- The name of the member who wrote a record of a movement, empty when none is known.
 create or replace function public.bank_line_by_name(p_member_id uuid)
