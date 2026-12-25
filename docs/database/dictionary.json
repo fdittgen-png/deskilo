@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 462,
-            "columns": 7442,
+            "tables": 463,
+            "columns": 7466,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1273
+            "foreignKeys": 1278
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "60c807e45c756c30050f7a9aa171c55a7722618eb6f858d9844408bd6ad4046a",
+        "checksum": "db2f7ae67cea025dca57861c28b91379adbfea1a973ed6b6d02f39b4d2cec36e",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1372,
+        "schemaMarker": 1377,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -1725,6 +1725,12 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 15
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
                 }
             ],
             "indexes": [
@@ -1741,6 +1747,13 @@
                     "unique": true,
                     "primary": true,
                     "definition": "CREATE UNIQUE INDEX account_group_messages_pkey ON public.account_group_messages USING btree (id)"
+                },
+                {
+                    "name": "account_group_messages_request",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX account_group_messages_request ON public.account_group_messages USING btree (author_id, request_id) WHERE (request_id IS NOT NULL)"
                 }
             ],
             "constraints": [
@@ -2102,6 +2115,12 @@
                     "type": "timestamp with time zone",
                     "notNull": false,
                     "position": 16
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
                 }
             ],
             "indexes": [
@@ -2118,6 +2137,13 @@
                     "unique": true,
                     "primary": true,
                     "definition": "CREATE UNIQUE INDEX account_messages_pkey ON public.account_messages USING btree (id)"
+                },
+                {
+                    "name": "account_messages_request",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX account_messages_request ON public.account_messages USING btree (author_id, request_id) WHERE (request_id IS NOT NULL)"
                 },
                 {
                     "name": "account_messages_thread_idx",
@@ -7217,6 +7243,294 @@
                     "definition": "FOREIGN KEY (workspace_id, outgoing_payment_id) REFERENCES outgoing_payments(workspace_id, id)",
                     "references": {
                         "table": "outgoing_payments",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "bank_line_receipts",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "line_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "payment_ledger_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "amount_cents",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "actor_member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "bank_line_receipts_line",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX bank_line_receipts_line ON public.bank_line_receipts USING btree (line_id)"
+                },
+                {
+                    "name": "bank_line_receipts_payment",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX bank_line_receipts_payment ON public.bank_line_receipts USING btree (payment_ledger_id)"
+                },
+                {
+                    "name": "bank_line_receipts_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX bank_line_receipts_pkey ON public.bank_line_receipts USING btree (id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "bank_line_receipts_amount_cents_check",
+                    "type": "check",
+                    "columns": [
+                        "amount_cents"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((amount_cents > 0))"
+                },
+                {
+                    "name": "bank_line_receipts_line_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "line_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (line_id) REFERENCES bank_statement_lines(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "bank_statement_lines",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "bank_line_receipts_payment",
+                    "type": "unique",
+                    "columns": [
+                        "payment_ledger_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (payment_ledger_id)"
+                },
+                {
+                    "name": "bank_line_receipts_payment_ledger_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "payment_ledger_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (payment_ledger_id) REFERENCES ledger_entries(id)",
+                    "references": {
+                        "table": "ledger_entries",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "bank_line_receipts_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "bank_line_receipts_workspace_id_actor_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "actor_member_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, actor_member_id) REFERENCES members(workspace_id, id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "bank_line_receipts_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "bank_line_receipts_workspace_id_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id)",
+                    "references": {
+                        "table": "members",
                         "schema": "public",
                         "columns": [
                             "workspace_id",
@@ -56927,6 +57241,32 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 15
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "revision",
+                    "type": "integer",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 17
+                },
+                {
+                    "name": "last_request",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 18
+                },
+                {
+                    "name": "left_out",
+                    "type": "uuid[]",
+                    "default": "'{}'::uuid[]",
+                    "notNull": true,
+                    "position": 19
                 }
             ],
             "indexes": [
@@ -56943,6 +57283,13 @@
                     "unique": true,
                     "primary": true,
                     "definition": "CREATE UNIQUE INDEX me_meetings_pkey ON public.me_meetings USING btree (id)"
+                },
+                {
+                    "name": "me_meetings_request",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX me_meetings_request ON public.me_meetings USING btree (organiser, request_id) WHERE (request_id IS NOT NULL)"
                 }
             ],
             "constraints": [
@@ -94554,6 +94901,27 @@
                     "default": "false",
                     "notNull": true,
                     "position": 30
+                },
+                {
+                    "name": "share_points",
+                    "type": "integer",
+                    "comment": "The share the fee was reckoned with, in hundredths of a percent.",
+                    "notNull": false,
+                    "position": 31
+                },
+                {
+                    "name": "worth_minor",
+                    "type": "bigint",
+                    "comment": "What the class was worth, VAT included, when the line or the correction was made.",
+                    "notNull": false,
+                    "position": 32
+                },
+                {
+                    "name": "worth_missing",
+                    "type": "text[]",
+                    "comment": "What is not in the worth and never will be by itself.",
+                    "notNull": false,
+                    "position": 33
                 }
             ],
             "indexes": [
@@ -94640,7 +95008,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((basis = ANY (ARRAY['session'::text, 'hour'::text])))"
+                    "definition": "CHECK ((basis = ANY (ARRAY['session'::text, 'hour'::text, 'share'::text])))"
                 },
                 {
                     "name": "session_fee_lines_booked_check",
@@ -94802,6 +95170,33 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((kind <> 'session'::text) OR ((fee_minor >= 0) AND (corrects_line_id IS NULL) AND (num_nonnulls(session_id, practitioner_id, engagement_id, service_id, day, starts_at, minutes, outcome, booked, attended, no_shows, late_cancelled) = 12) AND ((outcome = 'held'::text) = (rate_minor IS NOT NULL)) AND ((basis IS NULL) = (rate_minor IS NULL)))))"
+                },
+                {
+                    "name": "session_fee_lines_share",
+                    "type": "check",
+                    "columns": [
+                        "basis",
+                        "share_points",
+                        "worth_missing",
+                        "worth_minor",
+                        "rate_minor",
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((NOT (basis IS DISTINCT FROM 'share'::text)) = (share_points IS NOT NULL)) AND ((share_points IS NOT NULL) = (worth_missing IS NOT NULL)) AND ((share_points IS NULL) OR ((worth_minor IS NOT NULL) AND (rate_minor = 0))) AND ((worth_minor IS NULL) OR (share_points IS NOT NULL) OR (kind = 'correction'::text))))"
+                },
+                {
+                    "name": "session_fee_lines_share_points_check",
+                    "type": "check",
+                    "columns": [
+                        "share_points"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((share_points >= 0) AND (share_points <= 10000)))"
                 },
                 {
                     "name": "session_fee_lines_workspace_id_corrects_line_id_fkey",
@@ -95040,6 +95435,17 @@
                     ]
                 },
                 {
+                    "name": "session_fee_lines_worth_missing_check",
+                    "type": "check",
+                    "columns": [
+                        "worth_missing"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((worth_missing <@ ARRAY['membership'::text, 'other_currency'::text, 'unreadable'::text]))"
+                },
+                {
                     "name": "system_columns_order",
                     "type": "check",
                     "columns": [
@@ -95161,6 +95567,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 15
+                },
+                {
+                    "name": "share_points",
+                    "type": "integer",
+                    "comment": "The share of what a class was worth, in hundredths of a percent; there exactly when the basis is share.",
+                    "notNull": false,
+                    "position": 16
                 }
             ],
             "indexes": [
@@ -95214,7 +95627,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((basis = ANY (ARRAY['session'::text, 'hour'::text])))"
+                    "definition": "CHECK ((basis = ANY (ARRAY['session'::text, 'hour'::text, 'share'::text])))"
                 },
                 {
                     "name": "session_fee_rules_currency_check",
@@ -95260,6 +95673,30 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "session_fee_rules_share",
+                    "type": "check",
+                    "columns": [
+                        "basis",
+                        "share_points",
+                        "amount_minor"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((basis = 'share'::text) = (share_points IS NOT NULL)) AND ((basis <> 'share'::text) OR (amount_minor = 0))))"
+                },
+                {
+                    "name": "session_fee_rules_share_points_check",
+                    "type": "check",
+                    "columns": [
+                        "share_points"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((share_points >= 0) AND (share_points <= 10000)))"
                 },
                 {
                     "name": "session_fee_rules_workspace_id_engagement_id_fkey",
@@ -126066,6 +126503,14 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 10
+                },
+                {
+                    "name": "left_off",
+                    "type": "text[]",
+                    "comment": "The functions the creation asked for and left off because the country has no rules for them (a till)",
+                    "default": "'{}'::text[]",
+                    "notNull": true,
+                    "position": 11
                 }
             ],
             "comment": "#1303 — one row per workspace a client asked to create, keyed by the id the CLIENT generated. A retried creation returns the workspace the first attempt made instead of making another.",

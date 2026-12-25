@@ -19,6 +19,7 @@
 // Pure Dart.
 library;
 
+import 'bi_class_scope.dart';
 import 'bi_modules.dart';
 import 'bi_report_visual.dart';
 import 'kpi_descriptor.dart';
@@ -58,10 +59,20 @@ BiModule? biModuleOf(String? metricId) =>
     biModules.where((m) => m.id == metricId).firstOrNull;
 
 /// The groupings [module] answers in a report: the dimensions its metric
-/// declares that the module can actually group by.
+/// declares that the module can actually group by, of those a report and its export carry ([_reportDimensions]).
 Set<String> biDimensionsOf(BiModule module) => {
   for (final d in module.metric.dimensions)
-    if (module.groupings.contains(d)) d,
+    if (_reportDimensions.contains(d) && module.groupings.contains(d)) d,
+};
+
+/// The groupings a report draws. The cuts of the classes only filter there ([biFilterDimensionsOf]).
+const _reportDimensions = {'level'};
+
+/// The dimensions a filter may narrow [module] by: what it is grouped by in a report, and for the figures of the classes
+/// a service, a room, a day, an hour or a teacher, which a report cannot group them by yet.
+Set<String> biFilterDimensionsOf(BiModule module) => {
+  ...biDimensionsOf(module),
+  ...module.groupings.where(biIsClassDimension),
 };
 
 /// #4418 -- whether [module]'s figure is a percentage (its metric's `unit`).

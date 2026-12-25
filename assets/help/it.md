@@ -3868,7 +3868,13 @@ Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò
 - **Ubicazioni** raccoglie i siti, le zone, gli scaffali e i contenitori con i loro indirizzi.
 - **Impostazioni del magazzino** tiene ogni parametro del magazzino in una pagina: le funzioni del magazzino con i loro interruttori e le regole del magazzino. Un'impostazione del magazzino trovata altrove rimanda qui. Ogni regola la cambia chi ha il suo diritto (la maggior parte **Modificare le impostazioni dello spazio**, le regole di conteggio e di scadenza **Movimentare la merce in entrata e in uscita**); una regola che non può cambiare mostra il suo valore e dice quale diritto la cambia.
 
-**Quando non c’è ancora nulla in magazzino.** Senza una posizione o senza un articolo, la pagina **Magazzino** offre **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo**. Con entrambi dice *Non c’è ancora nulla in magazzino.* e offre due modi per cominciare. **Inserisci ciò che è sui suoi scaffali** apre un nuovo conteggio di magazzino: scelga l’articolo e la posizione, scriva quanto c’è e lo registri. Una volta applicato il conteggio, la merce è in magazzino. Un articolo tenuto per lotti o con varianti entra invece con una consegna. **Nuovo ordine di acquisto** ordina merce a un fornitore. Ogni pulsante compare solo dove la sua funzione è attiva (*Conteggi di magazzino*, *Ordinare ai fornitori*) e il Suo ruolo lo consente. La scheda **Movimenti**, vuota, dice *Qui comparirà ogni consegna, trasferimento, vendita e correzione della sua merce.*
+**Quando non c’è ancora nulla in magazzino.** Senza una posizione o senza un articolo, la pagina **Magazzino** offre **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo**. Con entrambi dice *Non c’è ancora nulla in magazzino.* e offre due modi per cominciare: **Inserire ciò che c’è sui Suoi scaffali**, per la merce che ha già, e **Nuovo ordine di acquisto**, per ordinarne a un fornitore. Ogni pulsante compare solo se il Suo ruolo lo consente, e l’ordine solo dove *Ordinare ai fornitori* è attivo. La scheda **Movimenti**, vuota, dice *Qui comparirà ogni consegna, trasferimento, vendita e correzione della sua merce.*
+
+**Ciò che c’è sui Suoi scaffali il primo giorno.** **Inserire ciò che c’è sui Suoi scaffali** mostra ogni articolo che non si è mai mosso, una riga per ciascuno. Inserisca la posizione, quanti ce ne sono e quanto è costata un’unità, IVA esclusa. Lasci vuoto il costo se nessuno lo conosce: la merce è comunque in magazzino, e il valore del magazzino la nomina sotto *Costo ignoto*. Un articolo tenuto per lotti, per data di scadenza o con un tag su ogni pezzo lo chiede nella sua riga, e ogni variante ha una riga propria. **Confermare** registra ciò che ha inserito; una riga che non può essere registrata resta e dice perché. Un articolo aggiunto più tardi offre **Giacenza iniziale** in **Articoli** finché non si è mai mosso.
+
+![](assets/help/images/user-stock-opening.it.b4cc9279a.jpg)
+
+Inserire la giacenza iniziale richiede due diritti, **Movimentare la merce in entrata e in uscita** e **Approvare le rettifiche di magazzino**. Con il solo primo, il pulsante apre un nuovo conteggio di magazzino, dove *Conteggi di magazzino* è attivo: scelga l’articolo e la posizione, scriva quanto c’è e lo registri. Una volta applicato il conteggio, la merce è in magazzino. Un conteggio non chiede quanto è costata, e un articolo tenuto per lotti o con varianti entra invece con una consegna.
 
 **Spostare merce.** In **Trasferimenti**, **Spostare merce** porta un articolo da un luogo a un altro. Due luoghi della stessa sede spostano la merce subito; luoghi di sedi diverse la caricano «in viaggio», dove resta, visibile in **Trasferimenti**, finché l'altra sede non la riceve. **Ricevere** su un carico ne prende tutto o una parte su un luogo della sede di destinazione; ciò che si lascia da parte resta in viaggio. Una quantità è esatta come la si digita, e una richiesta di più di quanto disponibile viene rifiutata per intero: nulla si sposta.
 
@@ -8787,7 +8793,7 @@ Guarda come funziona lo spazio.
 **Passaggi**
 
 1. Apra [Analisi aziendale](app:/bi), oppure **Reportistica** nel menu.
-2. Scelga la **Durata del periodo** (**Mese**, **Trimestre**, **Anno**), un confronto e, dove previsto, un raggruppamento.
+2. Scelga la **Durata del periodo** (**Settimana**, **Mese**, **Trimestre**, **Anno**), un confronto e, dove previsto, un raggruppamento.
 3. Legga le analisi per area, come **Finanze** (**Fatturato**, **Incassato**) e **Spazi e capacità**.
 4. Salvi una vista sotto **Viste**, oppure tocchi **Esporta in PDF**.
 
@@ -8802,6 +8808,32 @@ Guarda come funziona lo spazio.
 - **Come si conta**, in fondo alla pagina, apre tutto il resto: prima, una sola volta, ciò che le cifre hanno in comune, poi le note proprie di ogni cifra sotto il suo nome. Il PDF stampa le note con ogni cifra.
 
 **Vedi anche:** [La schermata Fatturazione](help:user.invoicing.hub)
+
+### Le lezioni nell'analisi
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Vuole sapere quanto erano piene le lezioni, che cosa hanno reso e per quanto tempo ha insegnato ogni insegnante.
+
+**Passaggi**
+
+1. Apra [Analisi aziendale](app:/bi) e scelga il periodo. **Settimana** va da lunedì a domenica.
+2. Nell'area dello spazio e della capacità, legga **Riempimento delle lezioni**, **Presenze**, **Non si sono presentati**, **Disdette tardive** e **Ancora in attesa all’inizio**.
+3. Nell'area delle finanze, legga **Importi in fattura per i corsi**, **Incassato per i corsi** e **Valore dei corsi**.
+4. Tocchi una cifra, o **Mostra le righe dietro**, per vedere le lezioni, i documenti, i pagamenti o i posti che la formano. Una riga con la freccia apre la sua lezione.
+5. Scelga **Insegnante** in **Raggruppa per** per confrontare gli insegnanti.
+6. Sotto **Riempimento delle lezioni**, tocchi **Ore tenute per insegnante** per le ore di ogni insegnante nel periodo.
+
+**Da sapere**
+
+- **Valore dei corsi** è quanto erano costati i posti usati. Non è un secondo incasso e nessun costo ne è tolto.
+- Un insegnante pagato a percentuale vede quanto valeva la lezione.
+- I dati di pochi clienti non sono mostrati uno per uno.
+- Le ore vanno dall'inizio alla fine di ogni lezione tenuta. Una lezione con due insegnanti conta per intero per entrambi; gli appuntamenti non sono contati. I nomi sono in ordine alfabetico.
+- Gli importi richiedono il diritto di vedere le finanze; gli insegnanti e le loro ore, quello di vedere i dati personali.
+- Un file contiene le cifre del periodo con le loro note: **Esporta in PDF** per la pagina, e un report salvato anche come **CSV (dati)** o **Cartella di lavoro (XLSX)**. Le righe dietro una cifra e le ore per insegnante si leggono sulla pagina e non sono in nessun file. Una settimana non si può esportare.
+
+**Vedi anche:** [Analisi aziendale](help:user.invoicing.bi)
 
 ### Costi, scadenze e costi condivisi nell'analisi
 

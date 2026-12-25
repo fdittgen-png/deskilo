@@ -3,7 +3,8 @@
 // #4170 (B) -- the stock commands the screens run, behind one port: a transfer
 // inside a site, a transfer between sites in two steps (loaded, then received
 // in all or in part), goods taken out for use or as a loss, the lots a take-out
-// proposes, and the transfers still on their way. A refusal is a typed failure
+// proposes, the goods that were on the shelves on the first day, and the
+// transfers still on their way. A refusal is a typed failure
 // the screen shows under its field; a request id that is retried answers what
 // it answered and does nothing twice. Quantities are exact decimal text.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -43,6 +44,58 @@ class StockLineDraft {
     'lot_id': ?lotId,
     'unit': ?unit,
     if (expiredAck) 'expired_ack': true,
+  };
+}
+
+/// What never moved: an item, or one variant of an item that is kept by variant.
+typedef StockNeverMoved = ({String itemId, String? variantId, String? variantLabel});
+
+/// One line of the opening stock: [quantity] of an item that is already on the shelf [toLocationId], in the item's
+/// inventory unit or in [unit].
+class StockOpeningLine {
+  const StockOpeningLine({
+    required this.itemId,
+    required this.quantity,
+    required this.toLocationId,
+    this.totalCostMinor,
+    this.variantId,
+    this.unit,
+    this.lotCode,
+    this.expiresOn,
+    this.tags = const [],
+  });
+
+  final String itemId;
+  final String quantity;
+  final String toLocationId;
+
+  /// What the whole line cost before VAT, in minor units of the business's currency; null when nobody knows it, which
+  /// is said as such and never as 0.
+  final int? totalCostMinor;
+  final String? variantId;
+  final String? unit;
+  final String? lotCode;
+
+  /// `YYYY-MM-DD`.
+  final String? expiresOn;
+
+  /// The tag of each piece, for an item tracked piece by piece: as many as [quantity].
+  final List<String> tags;
+
+  /// The line as `stock_move_v1` reads it: from the business's opening place, as a new lot with its cost.
+  Map<String, Object?> toJson({required String openingPlaceId}) => {
+    'item_id': itemId,
+    'quantity': quantity,
+    'from': openingPlaceId,
+    'to': toLocationId,
+    'variant_id': ?variantId,
+    'unit': ?unit,
+    'new_lot': {
+      'code': ?lotCode,
+      'expires_on': ?expiresOn,
+      if (totalCostMinor case final cost?) 'total_cost_minor': cost else 'cost_state': 'unknown',
+    },
+    if (tags.isNotEmpty) 'units': [for (final t in tags) {'tag': t}],
   };
 }
 
@@ -239,6 +292,18 @@ abstract interface class StockOperations {
     List<StockLineDraft> lines,
     String requestId, {
     StockLoss? loss,
+  });
+
+  /// What never moved: the items, and the variants of an item kept by variant, that can be entered as opening stock.
+  Future<List<StockNeverMoved>> neverMoved(String workspaceId);
+
+  /// Books the goods that were on the shelves on the first day, with what they cost or with the word that nobody knows
+  /// it: 1 to 200 [lines], all or none. [openingPlaceId] is the business's own place of the kind `opening`.
+  Future<StockCommandResult> openStock(
+    String workspaceId,
+    List<StockOpeningLine> lines,
+    String requestId, {
+    required String openingPlaceId,
   });
 
   /// The lots [quantity] of an item would be taken from at one place.

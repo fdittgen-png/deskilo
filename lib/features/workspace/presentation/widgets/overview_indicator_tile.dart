@@ -91,7 +91,7 @@ extension on OverviewIndicatorTile {
     if (result == null || !module.comparisons.contains(BiComparison.previousPeriod)) return null;
     final grain = result.period.grain;
     final length = biSeriesLength(grain, ref.watch(activeSettingsProvider));
-    final series = ref.watch(biModuleSeriesProvider(workspaceId, module.id, grain, result.period, length)).value;
+    final series = ref.watch(biModuleSeriesProvider(workspaceId, module.id, result.period, length)).value;
     if (series == null) return null;
     final points = [for (final p in series.points) if (p.complete) p.value else null];
     final interval = biInterval(result.period);

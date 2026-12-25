@@ -45,16 +45,27 @@ class BiSeriesPoint {
 /// The figure over consecutive periods, oldest first; the last is the
 /// period being looked at.
 class BiSeries {
-  const BiSeries(this.points);
+  const BiSeries(this.points, [this.byCurrency = const {}]);
 
   final List<BiSeriesPoint> points;
+
+  /// The points in each currency, for a figure that has several; [points] are then those of the newest answer's first.
+  final Map<String, List<BiSeriesPoint>> byCurrency;
+
+  /// The series in [currency], or this one where the figure does not tell currencies apart.
+  BiSeries inCurrency(String? currency) => switch (byCurrency[currency]) {
+    final own? => BiSeries(own),
+    null => this,
+  };
 
   bool get isEmpty => points.isEmpty;
   BiSeriesPoint get current => points.last;
 
   /// The point [by] periods before the current one, if the series has it.
-  BiSeriesPoint? before(int by) {
-    final wanted = current.period.shift(-by);
+  BiSeriesPoint? before(int by) => _at(current.period.shift(-by));
+
+  /// The point of the period [wanted], if the series has it.
+  BiSeriesPoint? _at(BiPeriod? wanted) {
     for (final p in points) {
       if (p.period == wanted) return p;
     }
@@ -63,8 +74,8 @@ class BiSeries {
 
   BiSeriesPoint? get previous => before(1);
 
-  /// The same period one year earlier.
-  BiSeriesPoint? get yearAgo => before(current.period.grain.perYear);
+  /// The same period one year earlier; null too when that year has no such week.
+  BiSeriesPoint? get yearAgo => _at(current.period.yearEarlier);
 
   /// The complete periods before the current one.
   List<BiSeriesPoint> get history => [

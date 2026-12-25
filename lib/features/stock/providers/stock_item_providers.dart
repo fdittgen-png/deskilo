@@ -5,8 +5,10 @@
 // use (StockReads, the item groups), so the page and its editors agree.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/trace/guarded.dart';
 import '../../money/providers/supplier_providers.dart' show shownWithSuppliers;
 import '../../workspace/domain/workspace_feature.dart';
+import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/stock_reads.dart';
 import '../domain/item_groups.dart';
@@ -83,6 +85,27 @@ final stockItemMappingsProvider = FutureProvider.autoDispose
       name: 'stockItemMappingsProvider',
       retry: (_, _) => null,
     );
+
+/// What it takes to enter the opening stock: both rights, as the server asks.
+const _mayEnterOpening = {WorkspacePermission.manageStock, WorkspacePermission.approveStockAdjustments};
+
+/// The items whose opening stock the person may enter now, by id: those that never moved, and none for who does not hold
+/// both rights. Every way to that page asks here. None either where the answer could not be had, as from a server that
+/// does not know the question: no way is offered then, and a count brings the goods in as before.
+final stockOpeningOfferProvider = FutureProvider.autoDispose.family<Set<String>, String>(
+  (ref, workspaceId) async {
+    if (!ref.watch(myPermissionsProvider).containsAll(_mayEnterOpening)) return const {};
+    final operations = ref.watch(stockOperationsProvider);
+    return guardRead(
+      domain: 'stock',
+      message: 'the items that never moved could not be read',
+      read: () async => {for (final item in await operations.neverMoved(workspaceId)) item.itemId},
+      fallback: (_) => const <String>{}, // empty-ok: no way to the page is offered then, the count is
+    );
+  },
+  name: 'stockOpeningOfferProvider',
+  retry: (_, _) => null,
+);
 
 /// Whether the business keeps goods in more than one place: only then does an item without a home place say so. False
 /// while the places load or when they could not be read.

@@ -65,6 +65,8 @@
   "exportSheetNameEinvoiceInbox": "E-facturas recibidas",
   "exportSheetNameEinvoiceDeliveries": "Entregas de la plataforma",
   "exportSheetNameInvoiceLinkDeliveries": "Entregas a clientes vinculados",
+  "exportSheetNameTakeOnBatches": "Archivos traídos",
+  "exportSheetNameTakeOnRows": "Líneas traídas",
   "exportSheetNameGuestParticipations": "Visitas de invitados",
   "exportSheetNameRightsRequests": "Solicitudes de privacidad",
   "exportSheetNameOverview": "Resumen",

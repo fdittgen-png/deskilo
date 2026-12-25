@@ -5634,7 +5634,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biDepreciationTitle => 'Bilanzielle Abschreibungen (erfasst)';
 
   @override
+  String get biDimensionHour => 'Uhrzeit';
+
+  @override
   String get biDimensionLevel => 'Ebene';
+
+  @override
+  String get biDimensionTeacher => 'Lehrkraft';
+
+  @override
+  String get biDimensionWeekday => 'Wochentag';
 
   @override
   String get biEditorAddPage => 'Seite hinzufügen';
@@ -6170,6 +6179,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Server hat nicht geantwortet. Es wurde nichts exportiert; versuchen Sie es erneut.';
 
   @override
+  String get biExportFailedWeek =>
+      'Eine Woche kann nicht exportiert werden. Wählen Sie einen Monat, ein Quartal oder ein Jahr.';
+
+  @override
   String get biExportFormatCsv => 'CSV (Daten)';
 
   @override
@@ -6188,6 +6201,11 @@ class AppLocalizationsDe extends AppLocalizations {
       one: '1 Karte ist nicht in diesem Export: Ihre Zahl, ihre Filter oder ihre Gruppierung kann ein Export noch nicht beantworten.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String biExportNotGrouped(String dimension) {
+    return 'Nicht in diesem Export: die Gruppierung nach „$dimension“. Er enthält nur die Gesamtwerte.';
   }
 
   @override
@@ -6212,6 +6230,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biExportSave => 'Datei speichern';
 
   @override
+  String get biExportScopeUnnamed => 'wie im Bericht gewählt';
+
+  @override
   String get biExportTaking => 'Die Zahlen für diesen Export werden gelesen …';
 
   @override
@@ -6220,6 +6241,29 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get biExposureDiffers =>
       'Die beiden Zeiträume haben nicht dieselbe Basis; die Quote berücksichtigt das, die Rohwerte sind nicht direkt vergleichbar.';
+
+  @override
+  String get biFilterApply => 'Filter anwenden';
+
+  @override
+  String get biFilterBy => 'Filtern nach';
+
+  @override
+  String get biFilterChooseValue => 'Wählen Sie, was der Filter zeigt.';
+
+  @override
+  String get biFilterClasses => 'Kurse filtern';
+
+  @override
+  String get biFilterNotReached =>
+      'Ein Filter des Berichts grenzt diese Zahl nicht ein.';
+
+  @override
+  String get biFilterOneAtATime =>
+      'Hier treffen mehrere Filter auf die Kurse zusammen, und diese Zahl beantwortet nur einen. Entfernen Sie einen, um sie zu sehen.';
+
+  @override
+  String get biFilterWhere => 'Wo er gilt';
 
   @override
   String get biFinanceCollected => 'Eingenommen';
@@ -6432,6 +6476,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biNoDataLabel => 'keine Daten';
 
   @override
+  String get biNoSameWeek =>
+      'Das Vorjahr hat keine Woche 53, es gibt also keine gleiche Woche zum Vergleichen.';
+
+  @override
   String get biNotOffered => 'von den angezeigten Analysen nicht angeboten';
 
   @override
@@ -6520,6 +6568,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biPrintLeftOut => 'nicht in diesem Export';
+
+  @override
+  String get biPrintLeftOutGrouped =>
+      'nicht in diesem Export: Eine Zahl in Gruppen lässt sich noch nicht exportieren';
+
+  @override
+  String get biPrintLeftOutWeek =>
+      'nicht in diesem Export: Für eine Woche gibt es diese Zahl nicht. Wählen Sie einen Monat, ein Quartal oder ein Jahr.';
 
   @override
   String get biPrintLineHelper => 'Reiner Text, auf jedem Blatt gedruckt.';
@@ -6790,6 +6846,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Bericht konnte nicht gespeichert werden: Es kam keine Antwort. Ihre Änderungen bleiben erhalten; ein erneuter Versuch sendet dieselbe Speicherung, die nie zweimal angewendet wird.';
 
   @override
+  String get biReportWeekNotKept =>
+      'Ein Bericht umfasst einen Monat, ein Quartal oder ein Jahr, keine Woche. Wählen Sie eine andere Zeitraumlänge oder speichern Sie eine Ansicht.';
+
+  @override
   String get biReset => 'Standardansicht zeigen';
 
   @override
@@ -6927,6 +6987,91 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biSeatReserved => 'Reserviert';
+
+  @override
+  String get biSessionsAttendance => 'Anwesenheit';
+
+  @override
+  String get biSessionsAttendanceCounted =>
+      'Erschienene ÷ Personen mit erfasster Anwesenheit, über die beendeten Kurse.';
+
+  @override
+  String get biSessionsAttendanceOpen =>
+      'Die Anwesenheit ist nicht überall erfasst.';
+
+  @override
+  String biSessionsCame(String came, String marked) {
+    return '$came von $marked Personen erschienen';
+  }
+
+  @override
+  String get biSessionsFewCustomers =>
+      'Zahlen zu wenigen Kunden werden nicht einzeln gezeigt.';
+
+  @override
+  String get biSessionsFillRate => 'Auslastung der Kurse';
+
+  @override
+  String get biSessionsFillRateCounted =>
+      'Belegte Plätze ÷ angebotene Plätze, über die beendeten Kurse. Ein Platz gilt als belegt, wenn ihn bei Beginn jemand hatte, ob erschienen oder nicht, oder wenn jemand spät abgesagt und niemand ihn übernommen hat.';
+
+  @override
+  String biSessionsInClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count Kursen',
+      one: 'in $count Kurs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get biSessionsLate => 'Spät abgesagt';
+
+  @override
+  String get biSessionsLateCounted =>
+      'Die späten Absagen, deren Platz niemand übernommen hat, summiert über die beendeten Kurse.';
+
+  @override
+  String get biSessionsNoRoom => 'Ohne Raum';
+
+  @override
+  String get biSessionsNoShows => 'Nicht erschienen';
+
+  @override
+  String get biSessionsNoShowsCounted =>
+      'Die als nicht erschienen erfassten Personen, summiert über die beendeten Kurse.';
+
+  @override
+  String get biSessionsNoTeacher => 'Ohne Lehrkraft';
+
+  @override
+  String get biSessionsNothingHeld =>
+      'In diesem Zeitraum fand kein Kurs statt, es gibt also nichts zu zählen: Das ist nicht 0.';
+
+  @override
+  String get biSessionsNothingMarked =>
+      'Für die Kurse dieses Zeitraums ist keine Anwesenheit erfasst.';
+
+  @override
+  String get biSessionsOthers => 'Übrige';
+
+  @override
+  String biSessionsPlacesTaken(String taken, String offered) {
+    return '$taken von $offered Plätzen belegt';
+  }
+
+  @override
+  String get biSessionsTwoTeachers =>
+      'Ein von zwei Lehrkräften gegebener Kurs steht bei beiden, die Zeilen ergeben also mehr als die Summe.';
+
+  @override
+  String get biSessionsWaiting => 'Bei Beginn noch auf der Warteliste';
+
+  @override
+  String get biSessionsWaitingCounted =>
+      'Die Personen, die bei Kursbeginn noch auf der Warteliste standen, summiert über die beendeten Kurse.';
 
   @override
   String get biShareByLevel => 'Reservierte Zeit je Ebene';
@@ -7276,6 +7421,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biViewsTeam => 'Team-Ansichten';
+
+  @override
+  String biWeek(String week, String year, String from, String to) {
+    return 'KW $week, $year ($from – $to)';
+  }
 
   @override
   String get billAccessorySupplements => 'Zubehör-Aufpreise';
@@ -19454,6 +19604,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportSheetNameSettingValues => 'Einstellungen';
+
+  @override
+  String get exportSheetNameTakeOnBatches => 'Übernommene Dateien';
+
+  @override
+  String get exportSheetNameTakeOnRows => 'Übernommene Zeilen';
 
   @override
   String get exportSheetNameTaxExemptionCertificates =>
@@ -50093,6 +50249,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'waage, abwiegen, lose ware';
 
   @override
+  String get searchWordsSettingTakeOnKeepDays =>
+      'Import, CSV, Umzug, Übernahme, alte Daten, löschen, Datenschutz, Aufbewahrung';
+
+  @override
+  String get searchWordsSettingTakeOnMaxRows =>
+      'Import, CSV, Excel, Tabelle, Dateigröße, Umzug, Umstieg, Übernahme, Softwarewechsel';
+
+  @override
   String get seatDayAhead => 'Später';
 
   @override
@@ -53037,6 +53201,38 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionRosterViaMe => 'Über die App eingecheckt';
 
   @override
+  String get sessionRowsCourse => 'Kursreihe';
+
+  @override
+  String get sessionRowsMembership => 'Mitgliedschaft';
+
+  @override
+  String get sessionRowsMore => 'Mehr anzeigen';
+
+  @override
+  String get sessionRowsNone => 'Für diesen Zeitraum gibt es keine Zeilen.';
+
+  @override
+  String get sessionRowsOneFilter =>
+      'Die Zeilen einer Gruppe öffnen sich, wenn die Seite nicht anders eingegrenzt ist.';
+
+  @override
+  String get sessionRowsOpen => 'Noch offen';
+
+  @override
+  String get sessionRowsPass => 'Karte';
+
+  @override
+  String get sessionRowsPeople =>
+      'Was jeder Platz wert war, sehen nur Personen, die Kundendaten sehen dürfen.';
+
+  @override
+  String get sessionRowsPlace => 'Einzelner Platz';
+
+  @override
+  String get sessionRowsShow => 'Zeilen dahinter zeigen';
+
+  @override
   String get sessionSaleClientNeeded => 'Bitte wählen Sie den Kunden.';
 
   @override
@@ -53059,6 +53255,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionSalesInvoicedTitle => 'Für Kurse berechnet';
 
   @override
+  String sessionSalesMembership(String amount) {
+    return 'Für Mitgliedschaften, nicht auf Besuche verteilt: $amount';
+  }
+
+  @override
+  String get sessionSalesNotAllocated => 'Keinem einzelnen zuzuordnen';
+
+  @override
+  String get sessionSalesNotHere => 'Das wird hier noch nicht gezeigt.';
+
+  @override
+  String sessionSalesNotUsed(String amount) {
+    return 'Verkauft, noch nicht genutzt: $amount';
+  }
+
+  @override
+  String get sessionSalesNothing =>
+      'In diesem Zeitraum wurde nichts verkauft oder genutzt.';
+
+  @override
   String get sessionSalesReceivedCounted =>
       'Die Zahlungen, die in diesem Zeitraum diesen Rechnungen zugeordnet wurden, und was an der Kasse bezahlt wurde, abzüglich des zurückgezahlten Geldes. Ein Betrag, der für eine spätere Rechnung stehen bleibt, zählt weiter mit.';
 
@@ -53068,6 +53284,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sessionSalesWorthCounted =>
       'Für jeden Platz sein Anteil an dem Verkauf, der ihn bezahlt hat, am Tag des Kurses. Eine spätere Korrektur zählt an dem Tag, an dem sie gemacht wird. Der Besuch mit einer Mitgliedschaft hat keinen Anteil.';
+
+  @override
+  String get sessionSalesWorthOpen =>
+      'Der Wert einiger Plätze steht noch nicht fest, der Betrag kann sich ändern.';
 
   @override
   String get sessionSalesWorthTitle => 'Wert der Kurse';
@@ -54383,6 +54603,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'An: Ein neuer Lagerartikel wird in Kilogramm statt in Stück vorgeschlagen (Metzgerei, Bäckerei, Theke). Jeder Artikel kann weiterhin eine andere Einheit erhalten.';
 
   @override
+  String get settingHintTakeOnKeepDays =>
+      'Wie viele Tage die Werte jeder Zeile einer Datei aus einem anderen System aufbewahrt werden. Danach werden sie geleert; der Schlüssel im alten System, das Ergebnis und der daraus entstandene Datensatz bleiben.';
+
+  @override
+  String get settingHintTakeOnMaxRows =>
+      'Wie viele Zeilen eine Datei mit Kunden, Lieferanten, Artikeln oder Anfangsbestand aus einem anderen System haben darf. Eine längere Datei wird nicht angenommen; teilen Sie sie vorher auf.';
+
+  @override
   String get settingHintTraceReportMaxBytes =>
       'Der größte Fehlerbericht, den diese Installation annimmt. Die App kürzt den Stack des Berichts vor dem Senden; ein Bericht, der dann noch größer ist, wird verworfen.';
 
@@ -55155,6 +55383,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelStockWeighedGoods => 'Ware wird nach Gewicht verkauft';
+
+  @override
+  String get settingLabelTakeOnKeepDays =>
+      'Tage, die die Werte einer solchen Datei bleiben';
+
+  @override
+  String get settingLabelTakeOnMaxRows =>
+      'Zeilen einer Datei aus einem anderen System';
 
   @override
   String get settingLabelTraceReportMaxBytes => 'Größter Fehlerbericht';
@@ -59873,9 +60109,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEmpty => 'Es ist noch nichts auf Lager.';
 
   @override
-  String get stockEmptyCount => 'Eingeben, was in Ihren Regalen liegt';
-
-  @override
   String get stockEmptyFiltered => 'Zu diesen Filtern gibt es nichts.';
 
   @override
@@ -60394,6 +60627,136 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockNoLot => 'Ohne Charge';
+
+  @override
+  String get stockOpeningAddPlace => 'Platz hinzufügen';
+
+  @override
+  String stockOpeningAtLine(String item, String problem) {
+    return '$item: $problem';
+  }
+
+  @override
+  String stockOpeningBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel sind jetzt im Bestand.',
+      one: '$count Artikel ist jetzt im Bestand.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningConfirm => 'Bestätigen';
+
+  @override
+  String get stockOpeningCostInvalid =>
+      'Tragen Sie einen Betrag ab null mit höchstens sechs Nachkommastellen ein.';
+
+  @override
+  String get stockOpeningCostUnknown => 'Kosten nicht bekannt';
+
+  @override
+  String stockOpeningEntered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel eingetragen',
+      one: '$count Artikel eingetragen',
+      zero: 'Noch kein Artikel eingetragen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningIntro =>
+      'Diese Artikel wurden noch nie bewegt. Tragen Sie ein, wie viele Sie haben und was einer gekostet hat. Lassen Sie eine Zeile leer, wenn Sie nichts davon haben.';
+
+  @override
+  String stockOpeningLineValue(String amount) {
+    return 'Zusammen $amount';
+  }
+
+  @override
+  String get stockOpeningLotMissing => 'Tragen Sie die Chargennummer ein.';
+
+  @override
+  String stockOpeningMayBeSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel sind vielleicht schon gebucht.',
+      one: '$count Artikel ist vielleicht schon gebucht.',
+    );
+    return 'Es kam keine Antwort. $_temp0 Drücken Sie noch einmal auf Bestätigen: Nichts wird doppelt gebucht.';
+  }
+
+  @override
+  String get stockOpeningNoPlace =>
+      'Sagen Sie zuerst, wo Ihre Waren stehen: Fügen Sie einen Platz hinzu.';
+
+  @override
+  String get stockOpeningNone =>
+      'Es gibt nichts mehr einzutragen: Jeder Artikel im Bestand wurde schon bewegt.';
+
+  @override
+  String stockOpeningNotBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel wurden nicht gebucht und stehen noch hier.',
+      one: '$count Artikel wurde nicht gebucht und steht noch hier.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningNotOpen =>
+      'Der Bestand Ihres Betriebs ist noch nicht eingerichtet. Schalten Sie die Funktion „Lager“ aus und wieder ein und kommen Sie dann zurück.';
+
+  @override
+  String get stockOpeningNothing =>
+      'Tragen Sie in mindestens einer Zeile eine Menge ein.';
+
+  @override
+  String stockOpeningPieces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Stück gelesen',
+      one: '$count Stück gelesen',
+      zero: 'Noch kein Stück gelesen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockOpeningQuantity(String unit) {
+    return 'Menge ($unit)';
+  }
+
+  @override
+  String get stockOpeningTitle => 'Eingeben, was in Ihren Regalen liegt';
+
+  @override
+  String get stockOpeningUnitCost => 'Einheitskosten vor MwSt.';
+
+  @override
+  String stockOpeningValue(String amount) {
+    return 'Wert $amount';
+  }
+
+  @override
+  String stockOpeningWithoutCost(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'davon $count ohne bekannte Kosten',
+      one: 'davon $count ohne bekannte Kosten',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockOrderNothingInStock =>
@@ -64947,6 +65310,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get taxRefYears => 'Jahre der Aufbewahrung';
+
+  @override
+  String get teacherHoursCounted =>
+      'Die Kurse, die in diesem Zeitraum stattfanden, von Anfang bis Ende. Termine zählen nicht mit.';
+
+  @override
+  String get teacherHoursNone => 'In diesem Zeitraum fand kein Kurs statt.';
+
+  @override
+  String get teacherHoursShared =>
+      'Ein Kurs mit zwei Lehrkräften zählt für beide mit seiner ganzen Dauer.';
+
+  @override
+  String get teacherHoursTitle => 'Gegebene Stunden je Lehrkraft';
+
+  @override
+  String get teacherHoursUnreadable =>
+      'Die Stunden können nicht angezeigt werden: Der Server hat nicht für jeden Kurs das Ende genannt.';
 
   @override
   String get templateApplyConflict =>

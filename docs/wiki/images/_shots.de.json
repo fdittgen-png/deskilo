@@ -2690,6 +2690,18 @@
    "shows": "creating a workspace: how do you work, the usual answers of a studio"
   },
   {
+   "id": "user-stock-opening",
+   "lang": "de",
+   "file": "user-stock-opening.de.b4cc9279a.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "4cc9279a",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "The items that have never moved, one line each, one of them filled in with a quantity and a cost."
+  },
+  {
    "id": "user-validation-auto-validate-admin",
    "lang": "de",
    "file": "user-validation-auto-validate-admin.de.b8fa17aa9.jpg",

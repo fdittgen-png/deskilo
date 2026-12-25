@@ -71,3 +71,9 @@ const List<ExportSource> workspaceOrderExportSources = [
   ExportSource.everyColumn('customer_order_payments'),
   ExportSource.everyColumn('credit_note_refunds'),
 ];
+
+/// The files a business brought from another system, and their lines: the key there beside the record made here.
+const List<ExportSource> workspaceTakeOnExportSources = [
+  ExportSource.everyColumn('take_on_batches'),
+  ExportSource.everyColumn('take_on_rows'),
+];

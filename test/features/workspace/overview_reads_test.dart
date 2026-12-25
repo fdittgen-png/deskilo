@@ -23,6 +23,7 @@ import 'package:deskilo/features/workspace/domain/kpi_items.dart';
 import 'package:deskilo/features/workspace/domain/kpi_overview.dart';
 import 'package:deskilo/features/workspace/domain/kpi_purchases.dart';
 import 'package:deskilo/features/workspace/domain/kpi_sales.dart';
+import 'package:deskilo/features/workspace/domain/kpi_session_sales.dart';
 import 'package:deskilo/features/workspace/domain/kpi_vendors.dart';
 import 'package:deskilo/features/workspace/presentation/screens/workspace_overview_screen.dart';
 import 'package:deskilo/features/workspace/providers/attention_providers.dart';
@@ -60,6 +61,14 @@ const _functions = {
   'operations.pending_actions_current': 'kpi_pending_actions_current',
   'sessions.places_booked_ahead': 'kpi_class_places',
   'sessions.passes_ending': 'kpi_passes_ending',
+  'sessions.fill_rate': 'kpi_sessions',
+  'sessions.attendance': 'kpi_sessions',
+  'sessions.no_shows': 'kpi_sessions',
+  'sessions.late_cancellations': 'kpi_sessions',
+  'sessions.waiting_length': 'kpi_sessions',
+  'sessions.sales_invoiced': 'kpi_session_sales',
+  'sessions.sales_received': 'kpi_session_sales',
+  'sessions.value': 'kpi_session_sales',
   'sales.open_receivables': 'kpi_open_receivables',
   'sales.counter_today': 'kpi_counter_today',
   'sales.open_quotes': 'kpi_open_quotes',
@@ -110,6 +119,28 @@ Map<String, Object?> _answer(String function) => {
       'rooms_without_seats': 0,
       'offered_room_hours': 0,
       'reserved_room_hours': 0,
+    },
+    'kpi_sessions' => {
+      'from': '2026-05-01T00:00:00Z',
+      'to': '2026-06-01T00:00:00Z',
+      'sessions': 5,
+      'figures': {
+        for (final id in heldKpiIds) id: {'numerator': 3, 'denominator': 4},
+      },
+    },
+    'kpi_session_sales' => {
+      'currencies': [
+        {
+          'currency': 'EUR',
+          'invoiced_minor': 1000,
+          'received_minor': 500,
+          'value_minor': 400,
+          'not_used_minor': 0,
+          'not_allocated_minor': 0,
+          'parts': <Object?>[],
+        },
+      ],
+      'parts_overlap': false,
     },
     'kpi_finance_summary' => {
       'invoiced_minor': '1000',
@@ -247,7 +278,9 @@ class _Batch implements KpiBatchReader {
     if (functions.length > server.functionsPerBatch) server.functionsPerBatch = functions.length;
     for (final f in functions) {
       server.reads.update(f, (n) => n + 1, ifAbsent: () => 1);
-      server.order.add((f, 'series'));
+      // the classes held have no single reader: their figure is a batch of one
+      final alone = (f == 'kpi_sessions' || f == sessionSalesFunction) && requests.length == 1;
+      server.order.add((f, alone ? 'figure' : 'series'));
       server.months[f] = [
         for (final r in requests)
           if (_functions[r.metricId] == f) r.fromMonth,
@@ -426,7 +459,13 @@ void main() {
   test('each module is drawn from the function that computes it', () {
     for (final m in biModules) {
       final figure = BiWindowedFigure.ofModule(m.id);
-      expect(figure?.function ?? 'kpi_seat_capacity', _functions[m.id], reason: m.id);
+      // neither the figures of the classes held nor seat use are windows of whole months
+      final own = heldKpiIds.contains(m.id)
+          ? 'kpi_sessions'
+          : isSessionSalesKpi(m.id)
+          ? sessionSalesFunction
+          : 'kpi_seat_capacity';
+      expect(figure?.function ?? own, _functions[m.id], reason: m.id);
     }
   });
 
@@ -498,7 +537,8 @@ void main() {
         isEmpty,
         reason: 'this month, and its series: the length of the series costs no read',
       );
-      expect(server.requests, lessThan(40));
+      // two more than before the amounts of the classes: their period and their series
+      expect(server.requests, lessThan(42));
     });
   }
 

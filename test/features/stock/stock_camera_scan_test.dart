@@ -10,6 +10,7 @@ import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_operations.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
 import 'package:deskilo/core/demo/data/demo_stock_registry.dart';
+import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
 import 'package:deskilo/core/scan/goods_code_formats.dart';
 import 'package:deskilo/core/scan/goods_scan_widget.dart';
 import 'package:deskilo/core/scan/qr_scan_widget.dart';
@@ -63,7 +64,7 @@ Future<(_Camera, DemoStockLedger)> _open(WidgetTester tester, Size size, {bool f
       ...standardTestOverrides(),
       stockQueriesProvider.overrideWithValue(DemoStockQueries(ledger)),
       stockConfigCommandsProvider.overrideWithValue(config),
-      stockOperationsProvider.overrideWithValue(DemoStockOperations(ledger)),
+      stockOperationsProvider.overrideWithValue(DemoStockOperations(ledger, config: config, tags: DemoStockTags(), mayOpen: () => true)),
       stockCodeResolverProvider.overrideWithValue(DemoStockCodeResolver('ws-1', config, DemoStockRegistry('ws-1', ledger, config))),
       stockScanningProvider.overrideWithValue(true),
       goodsScanWidgetBuilderProvider.overrideWithValue(camera.builder),

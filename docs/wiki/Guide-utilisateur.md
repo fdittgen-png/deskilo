@@ -4042,7 +4042,13 @@ Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qu
 - **Emplacements** réunit les sites, zones, étagères et bacs avec leurs adresses.
 - **Réglages du stock** garde tous les paramètres du stock sur une page : les fonctions du stock avec leurs interrupteurs, et les règles du stock. Un réglage du stock trouvé ailleurs renvoie ici. Chaque règle se change avec son propre droit (la plupart avec **Modifier les réglages de l'espace**, les règles de comptage et de péremption avec **Entrer et sortir des marchandises du stock**) ; une règle que vous ne pouvez pas changer montre sa valeur et nomme le droit qui la change.
 
-**Quand rien n’est encore en stock.** Sans emplacement ou sans article, la page **Stock** propose **Ajouter votre premier emplacement** et **Ajouter votre premier article**. Avec les deux, elle dit *Rien n’est encore en stock.* et propose deux façons de commencer. **Saisir ce qui est sur vos étagères** ouvre un nouveau comptage de stock : choisissez l’article et l’emplacement, saisissez la quantité qui s’y trouve et enregistrez-la. Une fois le comptage appliqué, les marchandises sont en stock. Un article suivi par lot ou avec des variantes entre plutôt par une livraison. **Nouveau bon de commande** commande des marchandises à un fournisseur. Chaque bouton n’apparaît que là où sa fonction est activée (*Inventaires de stock*, *Commander auprès des fournisseurs*) et où votre rôle le permet. L’onglet vide **Mouvements** dit *Chaque livraison, transfert, vente et correction de vos marchandises apparaîtra ici.*
+**Quand rien n’est encore en stock.** Sans emplacement ou sans article, la page **Stock** propose **Ajouter votre premier emplacement** et **Ajouter votre premier article**. Avec les deux, elle dit *Rien n’est encore en stock.* et propose deux façons de commencer : **Saisir ce qui est sur vos étagères**, pour les marchandises que vous avez déjà, et **Nouveau bon de commande**, pour en commander à un fournisseur. Chaque bouton n’apparaît que si votre rôle le permet, et la commande seulement là où *Commander auprès des fournisseurs* est activé. L’onglet vide **Mouvements** dit *Chaque livraison, transfert, vente et correction de vos marchandises apparaîtra ici.*
+
+**Ce qui est sur vos étagères le premier jour.** **Saisir ce qui est sur vos étagères** affiche chaque article qui n’a jamais bougé, une ligne pour chacun. Saisissez l’emplacement, la quantité et ce qu’une unité a coûté hors TVA. Laissez le coût vide si personne ne le connaît : les marchandises sont en stock malgré tout, et la valeur du stock les nomme sous *Coût inconnu*. Un article suivi par lot, par date de péremption ou avec une puce sur chaque pièce le demande dans sa ligne, et chaque variante a sa propre ligne. **Confirmer** enregistre ce que vous avez saisi ; une ligne qui ne peut pas être enregistrée reste affichée et dit pourquoi. Un article ajouté plus tard propose **Stock d'ouverture** sous **Articles** tant qu’il n’a jamais bougé.
+
+<p><img src="images/user-stock-opening.fr.b4cc9279a.jpg" width="280"></p>
+
+Saisir le stock d’ouverture demande deux droits, **Entrer et sortir des marchandises du stock** et **Approuver les ajustements de stock**. Avec le premier seul, le bouton ouvre un nouveau comptage de stock, là où *Inventaires de stock* est activé : choisissez l’article et l’emplacement, saisissez la quantité qui s’y trouve et enregistrez-la. Une fois le comptage appliqué, les marchandises sont en stock. Un comptage ne demande pas ce qu’elles ont coûté, et un article suivi par lot ou avec des variantes entre plutôt par une livraison.
 
 **Déplacer des marchandises.** Sur **Transferts**, **Déplacer des marchandises** prend un article d'un emplacement pour le mettre sur un autre. Deux emplacements d'un même site déplacent les marchandises immédiatement ; des emplacements de sites différents les chargent « en route », et elles y restent, visibles sur **Transferts**, jusqu'à leur réception par l'autre site. **Réceptionner** sur un chargement en prend tout ou partie sur un emplacement du site de destination ; ce que vous laissez de côté reste en route. Une quantité est exacte telle que vous la saisissez, et une demande de plus que le stock disponible est refusée en entier : rien ne bouge.
 
@@ -9274,7 +9280,7 @@ Vous regardez comment l'espace se porte.
 **Étapes**
 
 1. Ouvrez [Analyse d’activité](https://fdittgen-png.github.io/deskilo/#/bi), ou **Reporting** dans le menu.
-2. Choisissez la **Durée de la période** (**Mois**, **Trimestre**, **Année**), une comparaison, et un regroupement là où il est proposé.
+2. Choisissez la **Durée de la période** (**Semaine**, **Mois**, **Trimestre**, **Année**), une comparaison, et un regroupement là où il est proposé.
 3. Lisez les analyses par domaine, comme **Finances** (**Facturé**, **Encaissé**) et **Espaces et capacité**.
 4. Enregistrez une vue sous **Vues**, ou touchez **Exporter en PDF**.
 
@@ -9289,6 +9295,33 @@ Vous regardez comment l'espace se porte.
 - **Comment c'est compté**, à la fin de la page, ouvre tout le reste : d'abord, une seule fois, ce que les chiffres ont en commun, puis les remarques propres à chaque chiffre sous son nom. Le PDF imprime les remarques avec chaque chiffre.
 
 **Voir aussi:** [L'écran Facturation](#lécran-facturation)
+
+<!-- anchor: user.invoicing.bi-classes -->
+### Les cours dans l'analyse
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous voulez savoir si vos cours étaient remplis, ce qu'ils ont rapporté et combien de temps chaque enseignant a donné cours.
+
+**Étapes**
+
+1. Ouvrez [Analyse d’activité](https://fdittgen-png.github.io/deskilo/#/bi) et choisissez la période. **Semaine** va du lundi au dimanche.
+2. Dans le domaine de l'espace et de la capacité, lisez **Remplissage des cours**, **Présence**, **Absents**, **Annulations tardives** et **Encore en attente au début**.
+3. Dans le domaine des finances, lisez **Facturé pour les cours**, **Encaissé pour les cours** et **Valeur des cours**.
+4. Touchez un chiffre, ou **Afficher les lignes derrière**, pour voir les cours, documents, paiements ou places qui le composent. Une ligne avec une flèche ouvre son cours.
+5. Choisissez **Enseignant** sous **Regrouper par** pour comparer les enseignants.
+6. Sous **Remplissage des cours**, touchez **Heures données par enseignant** pour les heures de chaque enseignant sur la période.
+
+**Bon à savoir**
+
+- **Valeur des cours** est ce qu'avaient coûté les places utilisées. Ce n'est pas une seconde recette, et aucun coût n'en est retiré.
+- Un enseignant payé au pourcentage voit ce que valait le cours.
+- Les chiffres de quelques clients ne sont pas montrés un par un.
+- Les heures vont du début à la fin de chaque cours donné. Un cours à deux enseignants compte en entier pour les deux ; les rendez-vous ne sont pas comptés. Les noms sont dans l'ordre alphabétique.
+- Les montants demandent le droit de voir les finances ; les enseignants et leurs heures, celui de voir les données personnelles.
+- Un fichier contient les chiffres de la période avec leurs notes : **Exporter en PDF** pour la page, et un rapport enregistré aussi en **CSV (données)** ou **Classeur (XLSX)**. Les lignes derrière un chiffre et les heures par enseignant se lisent sur la page et ne sont dans aucun fichier. Une semaine ne peut pas être exportée.
+
+**Voir aussi:** [Analyse d'activité](#analyse-dactivité)
 
 <!-- anchor: user.invoicing.bi-costs -->
 ### Charges, échéances et charges partagées dans l'analyse

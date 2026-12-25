@@ -77,7 +77,6 @@ Future<List<BiBatchRequest>> _askedBySeries(
     biModuleSeriesProvider(
       'ws',
       'capacity.seat_utilisation',
-      grain,
       end,
       count,
     ).future,

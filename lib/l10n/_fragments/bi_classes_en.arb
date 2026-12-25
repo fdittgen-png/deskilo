@@ -6,5 +6,142 @@
   "biEditorBasisSessionTime": "by time of the class",
   "@biEditorBasisSessionTime": {
     "description": "The same in the report editor, after the name of a figure"
+  },
+  "biDimensionWeekday": "Day of the week",
+  "@biDimensionWeekday": {
+    "description": "A cut of the figures on classes"
+  },
+  "biDimensionHour": "Hour of the day",
+  "@biDimensionHour": {
+    "description": "A cut of the figures on classes"
+  },
+  "biDimensionTeacher": "Teacher",
+  "@biDimensionTeacher": {
+    "description": "A cut of the figures on classes, offered to who may see people"
+  },
+  "biSessionsFillRate": "How full the classes were",
+  "@biSessionsFillRate": {
+    "description": "Title of an analysis card"
+  },
+  "biSessionsAttendance": "Who came",
+  "@biSessionsAttendance": {
+    "description": "Title of an analysis card"
+  },
+  "biSessionsNoShows": "Did not come",
+  "@biSessionsNoShows": {
+    "description": "Title of an analysis card"
+  },
+  "biSessionsLate": "Cancelled late",
+  "@biSessionsLate": {
+    "description": "Title of an analysis card"
+  },
+  "biSessionsWaiting": "Still waiting at the start",
+  "@biSessionsWaiting": {
+    "description": "Title of an analysis card"
+  },
+  "biSessionsFillRateCounted": "Places taken ÷ places offered, over the classes that are over. A place counts as taken when somebody had it at the start, came or not, or cancelled late and nobody took it.",
+  "@biSessionsFillRateCounted": {
+    "description": "How the fill rate is counted"
+  },
+  "biSessionsAttendanceCounted": "People who came ÷ people whose attendance is marked, over the classes that are over.",
+  "@biSessionsAttendanceCounted": {
+    "description": "How attendance is counted"
+  },
+  "biSessionsNoShowsCounted": "The people marked as not having come, added up over the classes that are over.",
+  "@biSessionsNoShowsCounted": {
+    "description": "How no-shows are counted"
+  },
+  "biSessionsLateCounted": "The late cancellations whose place nobody took again, added up over the classes that are over.",
+  "@biSessionsLateCounted": {
+    "description": "How late cancellations are counted"
+  },
+  "biSessionsWaitingCounted": "The people still on the waiting list when the class began, added up over the classes that are over.",
+  "@biSessionsWaitingCounted": {
+    "description": "How the waiting list is counted"
+  },
+  "biSessionsPlacesTaken": "{taken} of {offered} places taken",
+  "@biSessionsPlacesTaken": {
+    "description": "The two sides of the fill rate",
+    "placeholders": {
+      "taken": {
+        "type": "String"
+      },
+      "offered": {
+        "type": "String"
+      }
+    }
+  },
+  "biSessionsCame": "{came} of {marked} people came",
+  "@biSessionsCame": {
+    "description": "The two sides of attendance",
+    "placeholders": {
+      "came": {
+        "type": "String"
+      },
+      "marked": {
+        "type": "String"
+      }
+    }
+  },
+  "biSessionsInClasses": "{count, plural, one{in {count} class} other{in {count} classes}}",
+  "@biSessionsInClasses": {
+    "description": "How many classes stand behind a count of people",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biSessionsNothingHeld": "No class was held in this period, so there is nothing to count: this is not 0.",
+  "@biSessionsNothingHeld": {
+    "description": "Why a figure on classes is empty"
+  },
+  "biSessionsNothingMarked": "No attendance is marked for the classes of this period.",
+  "@biSessionsNothingMarked": {
+    "description": "Why a figure on attendance is empty"
+  },
+  "biSessionsAttendanceOpen": "Attendance is not marked everywhere.",
+  "@biSessionsAttendanceOpen": {
+    "description": "Beside a figure on attendance"
+  },
+  "biSessionsOthers": "Others",
+  "@biSessionsOthers": {
+    "description": "The row of the teachers whose figures are not shown one by one"
+  },
+  "biSessionsNoRoom": "No room",
+  "@biSessionsNoRoom": {
+    "description": "The row of the classes that take place in no room"
+  },
+  "biSessionsNoTeacher": "No teacher",
+  "@biSessionsNoTeacher": {
+    "description": "The row of the classes nobody is named for"
+  },
+  "biSessionsFewCustomers": "Figures of a few customers are not shown one by one.",
+  "@biSessionsFewCustomers": {
+    "description": "Under the figures cut by teacher"
+  },
+  "biSessionsTwoTeachers": "A class given by two teachers stands under both, so the rows add up to more than the total.",
+  "@biSessionsTwoTeachers": {
+    "description": "Under the figures cut by teacher"
+  },
+  "teacherHoursTitle": "Hours given per teacher",
+  "@teacherHoursTitle": {
+    "description": "Button and title: how long each teacher gave classes in the period"
+  },
+  "teacherHoursUnreadable": "The hours cannot be shown: the server did not say when every class ended.",
+  "@teacherHoursUnreadable": {
+    "description": "In place of the hours when the answer has no end for some class"
+  },
+  "teacherHoursNone": "No class was held in this period.",
+  "@teacherHoursNone": {
+    "description": "In place of the hours when there was no class"
+  },
+  "teacherHoursShared": "A class with two teachers counts its whole time for both.",
+  "@teacherHoursShared": {
+    "description": "Under the hours when a class had two teachers"
+  },
+  "teacherHoursCounted": "The classes held in this period, from start to end. Appointments are not counted.",
+  "@teacherHoursCounted": {
+    "description": "Under the hours: what is counted"
   }
 }

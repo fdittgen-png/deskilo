@@ -16,12 +16,16 @@ import '../../features/workspace/domain/workspace.dart';
 import '../../features/workspace/providers/cost_allocation_providers.dart';
 import '../../features/workspace/providers/kpi_providers.dart';
 import '../../features/workspace/providers/overview_kpi_providers.dart';
+import '../../features/workspace/providers/session_rows_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'data/asset_valuation_repository.dart';
 import 'data/demo_cost_allocation_repository.dart';
 import 'data/demo_cost_kpi_repository.dart';
 import 'data/demo_overview_kpi_repository.dart';
 import 'data/demo_session_analysis.dart';
+import 'data/demo_session_kpi.dart';
+import 'data/demo_session_sales.dart';
+import 'data/demo_sessions.dart' show demoCountedClassesOf, demoSightOf;
 import 'data/lease_commitment_repository.dart';
 import 'data/premises_lease_repository.dart';
 import 'data/purchase_repository.dart';
@@ -88,11 +92,41 @@ List<Override> _analysisOverrides(
       (ref) => fixture.stores.at(demoOpenSpace(ref)).allocation,
     ),
     _overviewOverride(fixture, timezoneOf),
+    // how full the classes were, from the rosters the class pages mark
+    sessionFiguresReaderProvider.overrideWith((ref) {
+      final clock = fixture.spaceMoney.at(demoOpenSpace(ref)).clock;
+      final held = demoCountedClassesOf(ref);
+      return (workspaceId, {required from, required to, required query}) async => demoSessionsHeld(
+        await held(from, to),
+        from: from,
+        to: to,
+        query: query,
+        now: clock(),
+        timezone: timezoneOf(workspaceId),
+      );
+    }),
+    // what the classes brought in, from the business's own invoices and payments, and the rows behind every figure
+    sessionSalesReaderProvider.overrideWith((ref) => _moneyOf(ref, fixture, timezoneOf).sales),
+    sessionRowsRepositoryProvider.overrideWith((ref) => _moneyOf(ref, fixture, timezoneOf)),
     // the lists behind the figures on classes, over the same stores as the figures
     sessionAnalysisPortProvider.overrideWith(
       (ref) => _analysisOf(ref, fixture.spaceMoney.at(demoOpenSpace(ref)).clock, timezoneOf),
     ),
   ];
+}
+
+/// The classes and the money of the Demo's open space, asked with the rights the person has at that moment.
+DemoSessionMoney _moneyOf(Ref ref, DemoFixture fixture, String Function(String) timezoneOf) {
+  final money = fixture.spaceMoney.at(demoOpenSpace(ref));
+  final held = demoCountedClassesOf(ref);
+  return DemoSessionMoney(
+    classes: () => held(DateTime.utc(1970), DateTime.utc(9999)),
+    facts: (classes) => demoSaleFactsOf(money, classes, now: money.clock()),
+    mayFinances: () async => (await demoSightOf(ref)).finances,
+    mayPeople: () async => (await demoSightOf(ref)).people,
+    now: money.clock,
+    timezoneOf: timezoneOf,
+  );
 }
 
 /// The overview's own figures of each space, from its members, requests,

@@ -484,7 +484,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('room_rental_fees'),
   ExportSource.everyColumn('workspace_assets'),
   ExportSource.everyColumn('asset_valuation_batches'),
-  ExportSource.everyColumn('asset_valuation_rows'),
+  ExportSource.everyColumn('asset_valuation_rows'), ...workspaceTakeOnExportSources, // and the files from another system
   ExportSource.everyColumn('book_profiles'),
   ExportSource.everyColumn('book_accounts'),
   ExportSource.everyColumn('book_mappings'),

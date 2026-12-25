@@ -6,8 +6,6 @@
 // is left; a use given back puts its amount back. So the shares of a sale and what is left of it always make its price.
 //
 // A teacher's fee by share reads it, and so may every figure about the worth of a class: a history is worked out once.
-import 'package:meta/meta.dart' show visibleForTesting;
-
 import 'demo_course_features.dart' show FeeWorth, FeeWorthGap;
 import 'demo_studio_history_seed.dart';
 
@@ -16,8 +14,7 @@ import 'demo_studio_history_seed.dart';
 FeeWorth demoStudioClassWorth(DemoStudioHistory history, String classId) =>
     demoStudioSalesShared(history).worthOf(classId);
 
-/// The sales of [history] shared out over its classes.
-@visibleForTesting
+/// The sales of [history] shared out over its classes: a teacher's fee and every figure about the worth read this one.
 DemoStudioSalesShared demoStudioSalesShared(DemoStudioHistory history) =>
     _shared[history] ??= DemoStudioSalesShared._(history);
 
@@ -63,6 +60,10 @@ class DemoStudioSalesShared {
 
   /// What each place in a class took of its sale, a pass's in the order of the uses.
   final List<DemoStudioShare> shares = [];
+
+  /// What a place given back had taken of its pass, and put back: no part of any worth, but a line and its counter-line
+  /// in the list behind it.
+  final List<DemoStudioShare> putBack = [];
 
   /// What the class [classId] was worth, and what is not in it.
   FeeWorth worthOf(String classId) => switch (_minor[classId]) {
@@ -149,6 +150,7 @@ class DemoStudioSalesShared {
       }
       left += share;
       before++;
+      putBack.add((sale: sale, classId: u.classId, minor: share));
       if (waiting.isNotEmpty) take(waiting.removeAt(0));
     }
 

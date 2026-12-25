@@ -15,7 +15,11 @@ import '../domain/kpi_items.dart';
 import '../domain/kpi_overview.dart';
 import '../domain/kpi_purchases.dart';
 import '../domain/kpi_sales.dart';
+import '../domain/kpi_session_sales.dart';
+import '../domain/kpi_sessions.dart';
 import '../domain/kpi_vendors.dart';
+import '../domain/session_measure.dart';
+import '../domain/session_sales_measure.dart';
 import 'bi_bank_reader.dart';
 import 'bi_cost_allocation_reader.dart';
 import 'bi_customer_reader.dart';
@@ -96,5 +100,11 @@ BiMeasure? windowedMeasure(Object? answer, String moduleId, {required String cur
     moduleId,
     currencyCompatible: {for (final a in k.accounts) a.currency}.length == 1,
   ),
+  final SessionsHeldKpi k => sessionMeasure(k, k.whole, moduleId),
+  // the first currency of an answer stands for it where no one asks for another
+  final SessionSalesKpi k => switch (currency.isEmpty ? k.currencies.firstOrNull : k.inCurrency(currency)) {
+    final whole? => sessionSalesMeasure(k, whole, whole.whole, moduleId),
+    null => null,
+  },
   _ => null,
 };

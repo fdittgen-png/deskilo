@@ -37,6 +37,8 @@ class StockQuantityField extends StatelessWidget {
     this.enabled = true,
     this.onChanged,
     this.focusNode,
+    this.textInputAction,
+    this.onSubmitted,
   });
 
   final TextEditingController controller;
@@ -49,6 +51,10 @@ class StockQuantityField extends StatelessWidget {
   final bool enabled;
   final ValueChanged<String>? onChanged;
   final FocusNode? focusNode;
+  final TextInputAction? textInputAction;
+
+  /// What Enter does; null: it leaves the field.
+  final ValueChanged<String>? onSubmitted;
 
   @override
   Widget build(BuildContext context) => AppTextField(
@@ -62,6 +68,8 @@ class StockQuantityField extends StatelessWidget {
     enabled: enabled,
     onChanged: onChanged,
     focusNode: focusNode,
+    textInputAction: textInputAction,
+    onSubmitted: onSubmitted,
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
     inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
   );

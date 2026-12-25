@@ -3868,7 +3868,13 @@ Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything
 - **Places** holds the sites, zones, shelves and bins with their addresses.
 - **Stock settings** keeps every stock parameter on one page: the stock features with their switches, and the stock rules. A stock setting you find elsewhere links here. Each rule is changed by whoever holds its own right (most by **Edit workspace settings**, the count and expiry rules by **Move goods in and out of stock**); a rule you may not change shows its value and says which right changes it.
 
-**When nothing is in stock yet.** Without a place or an item, the page **Stock** offers **Add your first place** and **Add your first item**. With both, it says *Nothing is in stock yet.* and offers two ways to begin. **Enter what is on your shelves** opens a new stock count: choose the item and the place, type how much lies there and record it. Once the count is applied, the goods are in stock. An item kept by lot or with variants comes in with a delivery instead. **New purchase order** orders goods from a supplier. Each button appears only where its feature is on (*Stock counts*, *Order from suppliers*) and your role allows it. The empty tab **Movements** says *Every delivery, transfer, sale and correction of your goods will stand here.*
+**When nothing is in stock yet.** Without a place or an item, the page **Stock** offers **Add your first place** and **Add your first item**. With both, it says *Nothing is in stock yet.* and offers two ways to begin: **Enter what is on your shelves**, for the goods you have already, and **New purchase order**, which orders goods from a supplier. Each button appears only where your role allows it, and the order only where *Order from suppliers* is on. The empty tab **Movements** says *Every delivery, transfer, sale and correction of your goods will stand here.*
+
+**What is on your shelves on the first day.** **Enter what is on your shelves** lists every item that has never moved, one line each. Enter the place, how many there are and what one cost before VAT. Leave the cost empty if nobody knows it: the goods are in stock all the same, and the stock value names them under *Cost unknown*. An item kept by lot, by expiry date or with a tag on each piece asks for that in its line, and each variant has a line of its own. **Confirm** books what you entered; a line that cannot be booked stays and says why. An item you add later offers **Opening stock** under **Items** for as long as it has never moved.
+
+![](assets/help/images/user-stock-opening.en.b4cc9279a.jpg)
+
+Entering the opening stock takes two rights, **Move goods in and out of stock** and **Approve stock adjustments**. With the first alone, the button opens a new stock count, where *Stock counts* is on: choose the item and the place, type how much lies there and record it. Once the count is applied, the goods are in stock. A count does not ask what they cost, and an item kept by lot or with variants comes in with a delivery instead.
 
 **Moving goods.** On **Transfers**, **Move goods** takes an item from one place to another. Two places of the same site move the goods at once; places of different sites load them onto the way, and they stay on the way, visible on **Transfers**, until the other site receives them. **Receive** on a load takes all or part of it onto a place of the destination site; what you leave out stays on the way. A quantity is exact as you type it, and a request that asks for more than is on hand is refused whole: nothing moves.
 
@@ -8787,7 +8793,7 @@ You look at how the workspace performs.
 **Steps**
 
 1. Open [Business analytics](app:/bi), or **Reporting** in the menu.
-2. Choose **Period length** (**Month**, **Quarter**, **Year**), a comparison, and a grouping where offered.
+2. Choose **Period length** (**Week**, **Month**, **Quarter**, **Year**), a comparison, and a grouping where offered.
 3. Read the analyses by area, such as **Finance** (**Invoiced**, **Collected**) and **Space and capacity**.
 4. Save a view under **Views**, or tap **Export as PDF**.
 
@@ -8802,6 +8808,32 @@ You look at how the workspace performs.
 - **How this is counted**, at the end of the page, opens everything else: what the figures share first, once, then each figure's own notes under its name. The PDF prints the notes with each figure.
 
 **See also:** [The Invoicing screen](help:user.invoicing.hub)
+
+### Classes in the analytics
+
+**Audience:** Owner · Billing administrator
+
+You want to know how full your classes were, what they brought in and how long each teacher taught.
+
+**Steps**
+
+1. Open [Business analytics](app:/bi) and choose the period. **Week** shows Monday to Sunday.
+2. Under **Space and capacity**, read **How full the classes were**, **Who came**, **Did not come**, **Cancelled late** and **Still waiting at the start**.
+3. Under **Finance**, read **Invoiced for classes**, **Received for classes** and **Worth of the classes**.
+4. Tap a figure, or **Show the rows behind it**, to see the classes, documents, payments or places it is made of. A row with an arrow opens its class.
+5. Choose **Teacher** under **Group by** to compare teachers.
+6. Under **How full the classes were**, tap **Hours given per teacher** for the hours of each teacher in the period.
+
+**Good to know**
+
+- **Worth of the classes** is what the places people used had cost. It is not a second income, and no costs are taken off.
+- A teacher paid by share sees what the class was worth.
+- Figures of a few customers are not shown one by one.
+- The hours run from the start to the end of each class held. A class with two teachers counts its whole time for both; appointments are not counted. Names stand in alphabetical order.
+- The amounts need the right to see finances; teachers and their hours need the right to see personal data.
+- A file holds the figures of the period with their notes: **Export as PDF** for the page, and a saved report also as **CSV (data)** or **Workbook (XLSX)**. The rows behind a figure and the hours per teacher are read on the page and are in no file. A week cannot be exported.
+
+**See also:** [Business analytics](help:user.invoicing.bi)
 
 ### Costs, commitments and shared costs in the analytics
 

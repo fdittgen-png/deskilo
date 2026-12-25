@@ -2589,7 +2589,10 @@
   "biDepreciationIncomplete": "Keine bestätigten Buchwerte decken genau diese Monate ab: die Abschreibung ist unbekannt, nie 0.",
   "biDepreciationNoCash": "Eine Abschreibung bewegt kein Geld.",
   "biDepreciationTitle": "Bilanzielle Abschreibungen (erfasst)",
+  "biDimensionHour": "Uhrzeit",
   "biDimensionLevel": "Ebene",
+  "biDimensionTeacher": "Lehrkraft",
+  "biDimensionWeekday": "Wochentag",
   "biEditorAddPage": "Seite hinzufügen",
   "@biEditorAddPage": {
     "description": "#2580 BI report editor"
@@ -3304,6 +3307,7 @@
   "@biExportFailedUnavailable": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biExportFailedWeek": "Eine Woche kann nicht exportiert werden. Wählen Sie einen Monat, ein Quartal oder ein Jahr.",
   "biExportFormatCsv": "CSV (Daten)",
   "@biExportFormatCsv": {
     "description": "#2581 analytical report print layout and exports"
@@ -3325,6 +3329,7 @@
       }
     }
   },
+  "biExportNotGrouped": "Nicht in diesem Export: die Gruppierung nach „{dimension}“. Er enthält nur die Gesamtwerte.",
   "biExportPdf": "Als PDF exportieren",
   "@biExportPdf": {
     "description": "Business analytics dashboard: biExportPdf"
@@ -3354,6 +3359,7 @@
   "@biExportSave": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biExportScopeUnnamed": "wie im Bericht gewählt",
   "biExportTaking": "Die Zahlen für diesen Export werden gelesen …",
   "@biExportTaking": {
     "description": "#2581 analytical report print layout and exports"
@@ -3363,6 +3369,13 @@
     "description": "#2581 analytical report print layout and exports"
   },
   "biExposureDiffers": "Die beiden Zeiträume haben nicht dieselbe Basis; die Quote berücksichtigt das, die Rohwerte sind nicht direkt vergleichbar.",
+  "biFilterApply": "Filter anwenden",
+  "biFilterBy": "Filtern nach",
+  "biFilterChooseValue": "Wählen Sie, was der Filter zeigt.",
+  "biFilterClasses": "Kurse filtern",
+  "biFilterNotReached": "Ein Filter des Berichts grenzt diese Zahl nicht ein.",
+  "biFilterOneAtATime": "Hier treffen mehrere Filter auf die Kurse zusammen, und diese Zahl beantwortet nur einen. Entfernen Sie einen, um sie zu sehen.",
+  "biFilterWhere": "Wo er gilt",
   "biFinanceCollected": "Eingenommen",
   "biFinanceCollectedBasis": "{count, plural, one{Aus 1 Zahlung, die Rechnungen zugeordnet ist} other{Aus {count} Zahlungen, die Rechnungen zugeordnet sind}}",
   "biFinanceCollectedDefinition": "Rechnungen zugeordnete Zahlungen, nach dem Monat der Zuordnung in der Zeit des Arbeitsbereichs.",
@@ -3451,6 +3464,7 @@
   "@biNoDataLabel": {
     "description": "Business analytics dashboard: biNoDataLabel"
   },
+  "biNoSameWeek": "Das Vorjahr hat keine Woche 53, es gibt also keine gleiche Woche zum Vergleichen.",
   "biNotOffered": "von den angezeigten Analysen nicht angeboten",
   "biOnPace": "im aktuellen Tempo",
   "@biOnPace": {
@@ -3549,6 +3563,8 @@
   "@biPrintLeftOut": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biPrintLeftOutGrouped": "nicht in diesem Export: Eine Zahl in Gruppen lässt sich noch nicht exportieren",
+  "biPrintLeftOutWeek": "nicht in diesem Export: Für eine Woche gibt es diese Zahl nicht. Wählen Sie einen Monat, ein Quartal oder ein Jahr.",
   "biPrintLineHelper": "Reiner Text, auf jedem Blatt gedruckt.",
   "@biPrintLineHelper": {
     "description": "#2581 analytical report print layout and exports"
@@ -3828,6 +3844,7 @@
   "@biReportSaveFailed": {
     "description": "#2579 analytical reports"
   },
+  "biReportWeekNotKept": "Ein Bericht umfasst einen Monat, ein Quartal oder ein Jahr, keine Woche. Wählen Sie eine andere Zeitraumlänge oder speichern Sie eine Ansicht.",
   "biReset": "Standardansicht zeigen",
   "biRunRate": "Im bisherigen Tempo würde diese Periode bei etwa {value} enden.",
   "@biRunRate": {
@@ -3897,6 +3914,27 @@
   "@biSeatReserved": {
     "description": "Business analytics dashboard: biSeatReserved"
   },
+  "biSessionsAttendance": "Anwesenheit",
+  "biSessionsAttendanceCounted": "Erschienene ÷ Personen mit erfasster Anwesenheit, über die beendeten Kurse.",
+  "biSessionsAttendanceOpen": "Die Anwesenheit ist nicht überall erfasst.",
+  "biSessionsCame": "{came} von {marked} Personen erschienen",
+  "biSessionsFewCustomers": "Zahlen zu wenigen Kunden werden nicht einzeln gezeigt.",
+  "biSessionsFillRate": "Auslastung der Kurse",
+  "biSessionsFillRateCounted": "Belegte Plätze ÷ angebotene Plätze, über die beendeten Kurse. Ein Platz gilt als belegt, wenn ihn bei Beginn jemand hatte, ob erschienen oder nicht, oder wenn jemand spät abgesagt und niemand ihn übernommen hat.",
+  "biSessionsInClasses": "{count, plural, one{in {count} Kurs} other{in {count} Kursen}}",
+  "biSessionsLate": "Spät abgesagt",
+  "biSessionsLateCounted": "Die späten Absagen, deren Platz niemand übernommen hat, summiert über die beendeten Kurse.",
+  "biSessionsNoRoom": "Ohne Raum",
+  "biSessionsNoShows": "Nicht erschienen",
+  "biSessionsNoShowsCounted": "Die als nicht erschienen erfassten Personen, summiert über die beendeten Kurse.",
+  "biSessionsNoTeacher": "Ohne Lehrkraft",
+  "biSessionsNothingHeld": "In diesem Zeitraum fand kein Kurs statt, es gibt also nichts zu zählen: Das ist nicht 0.",
+  "biSessionsNothingMarked": "Für die Kurse dieses Zeitraums ist keine Anwesenheit erfasst.",
+  "biSessionsOthers": "Übrige",
+  "biSessionsPlacesTaken": "{taken} von {offered} Plätzen belegt",
+  "biSessionsTwoTeachers": "Ein von zwei Lehrkräften gegebener Kurs steht bei beiden, die Zeilen ergeben also mehr als die Summe.",
+  "biSessionsWaiting": "Bei Beginn noch auf der Warteliste",
+  "biSessionsWaitingCounted": "Die Personen, die bei Kursbeginn noch auf der Warteliste standen, summiert über die beendeten Kurse.",
   "biShareByLevel": "Reservierte Zeit je Ebene",
   "@biShareByLevel": {
     "description": "Business analytics dashboard: biShareByLevel"
@@ -3998,6 +4036,7 @@
   "biViews": "Ansichten",
   "biViewsMine": "Meine Ansichten",
   "biViewsTeam": "Team-Ansichten",
+  "biWeek": "KW {week}, {year} ({from} – {to})",
   "billAccessorySupplements": "Zubehör-Aufpreise",
   "billBalanceIncomplete": "Ein Beleg dieses Monats wartet auf Prüfung: Was darauf noch offen ist, ist in diesem Saldo nicht enthalten.",
   "@billBalanceIncomplete": {
@@ -10475,6 +10514,8 @@
   "exportSheetNameServiceCatalog": "Leistungspreise",
   "exportSheetNameServices": "Genutzte Leistungen",
   "exportSheetNameSettingValues": "Einstellungen",
+  "exportSheetNameTakeOnBatches": "Übernommene Dateien",
+  "exportSheetNameTakeOnRows": "Übernommene Zeilen",
   "exportSheetNameTaxExemptionCertificates": "Freistellungsbescheinigungen",
   "exportSheetNameUsageRecords": "Nutzung",
   "exportSheetNameUsers": "Mitglieder",
@@ -26981,6 +27022,14 @@
   "searchWordsSettingStockAllowNegative": "ausverkauft, nicht auf lager, minus",
   "searchWordsSettingStockPriceRounding": "aufrunden, abrunden, cent, glatter preis",
   "searchWordsSettingStockWeighedGoods": "waage, abwiegen, lose ware",
+  "searchWordsSettingTakeOnKeepDays": "Import, CSV, Umzug, Übernahme, alte Daten, löschen, Datenschutz, Aufbewahrung",
+  "@searchWordsSettingTakeOnKeepDays": {
+    "description": "other words the setting for the days the values are kept is found by, comma separated"
+  },
+  "searchWordsSettingTakeOnMaxRows": "Import, CSV, Excel, Tabelle, Dateigröße, Umzug, Umstieg, Übernahme, Softwarewechsel",
+  "@searchWordsSettingTakeOnMaxRows": {
+    "description": "other words the setting for the lines of a file is found by, comma separated"
+  },
   "seatDayAhead": "Später",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -28257,6 +28306,46 @@
   "sessionRosterUndo": "Rückgängig",
   "sessionRosterViaDoor": "Am Eingang eingecheckt",
   "sessionRosterViaMe": "Über die App eingecheckt",
+  "sessionRowsCourse": "Kursreihe",
+  "@sessionRowsCourse": {
+    "description": "What was sold: a place in a course of several dates"
+  },
+  "sessionRowsMembership": "Mitgliedschaft",
+  "@sessionRowsMembership": {
+    "description": "What was sold: a membership"
+  },
+  "sessionRowsMore": "Mehr anzeigen",
+  "@sessionRowsMore": {
+    "description": "Button that reads the next page of a list"
+  },
+  "sessionRowsNone": "Für diesen Zeitraum gibt es keine Zeilen.",
+  "@sessionRowsNone": {
+    "description": "The list behind a figure is empty"
+  },
+  "sessionRowsOneFilter": "Die Zeilen einer Gruppe öffnen sich, wenn die Seite nicht anders eingegrenzt ist.",
+  "@sessionRowsOneFilter": {
+    "description": "Why a row of a cut opens nothing while the page is filtered by something else"
+  },
+  "sessionRowsOpen": "Noch offen",
+  "@sessionRowsOpen": {
+    "description": "Mark of a row whose amount is not settled"
+  },
+  "sessionRowsPass": "Karte",
+  "@sessionRowsPass": {
+    "description": "What was sold: a pass for several classes"
+  },
+  "sessionRowsPeople": "Was jeder Platz wert war, sehen nur Personen, die Kundendaten sehen dürfen.",
+  "@sessionRowsPeople": {
+    "description": "Refusal in place of the list of what each place was worth"
+  },
+  "sessionRowsPlace": "Einzelner Platz",
+  "@sessionRowsPlace": {
+    "description": "What was sold: one place in a class"
+  },
+  "sessionRowsShow": "Zeilen dahinter zeigen",
+  "@sessionRowsShow": {
+    "description": "Button that opens the list behind a figure of the classes"
+  },
   "sessionSaleClientNeeded": "Bitte wählen Sie den Kunden.",
   "sessionSaleInvoicesOff": "Ein Verkauf schreibt eine Rechnung, und Rechnungen an Kunden sind ausgeschaltet.",
   "sessionSaleNewClientNote": "Wer neu ist, wird mit der ersten Buchung Kunde. Danach können Sie ihm eine Karte verkaufen.",
@@ -28269,6 +28358,38 @@
   "@sessionSalesInvoicedTitle": {
     "description": "Name of a figure: what was invoiced for classes less what was credited. Never a word for revenue or turnover"
   },
+  "sessionSalesMembership": "Für Mitgliedschaften, nicht auf Besuche verteilt: {amount}",
+  "@sessionSalesMembership": {
+    "description": "Line under what was invoiced for classes: the part for memberships, which has no share per visit; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "60.00 GBP"
+      }
+    }
+  },
+  "sessionSalesNotAllocated": "Keinem einzelnen zuzuordnen",
+  "@sessionSalesNotAllocated": {
+    "description": "Name of the row of a cut by service, room, day, hour or teacher that holds amounts belonging to no single one of them"
+  },
+  "sessionSalesNotHere": "Das wird hier noch nicht gezeigt.",
+  "@sessionSalesNotHere": {
+    "description": "Said in place of a figure or its rows where they are not available, as in the demonstration"
+  },
+  "sessionSalesNotUsed": "Verkauft, noch nicht genutzt: {amount}",
+  "@sessionSalesNotUsed": {
+    "description": "Line under what was invoiced for classes: the part no class has used yet; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "60.00 GBP"
+      }
+    }
+  },
+  "sessionSalesNothing": "In diesem Zeitraum wurde nichts verkauft oder genutzt.",
+  "@sessionSalesNothing": {
+    "description": "Why an amount of the classes is missing"
+  },
   "sessionSalesReceivedCounted": "Die Zahlungen, die in diesem Zeitraum diesen Rechnungen zugeordnet wurden, und was an der Kasse bezahlt wurde, abzüglich des zurückgezahlten Geldes. Ein Betrag, der für eine spätere Rechnung stehen bleibt, zählt weiter mit.",
   "@sessionSalesReceivedCounted": {
     "description": "How the figure sessionSalesReceivedTitle is counted"
@@ -28280,6 +28401,10 @@
   "sessionSalesWorthCounted": "Für jeden Platz sein Anteil an dem Verkauf, der ihn bezahlt hat, am Tag des Kurses. Eine spätere Korrektur zählt an dem Tag, an dem sie gemacht wird. Der Besuch mit einer Mitgliedschaft hat keinen Anteil.",
   "@sessionSalesWorthCounted": {
     "description": "How the figure sessionSalesWorthTitle is counted"
+  },
+  "sessionSalesWorthOpen": "Der Wert einiger Plätze steht noch nicht fest, der Betrag kann sich ändern.",
+  "@sessionSalesWorthOpen": {
+    "description": "Note under the worth of the classes"
   },
   "sessionSalesWorthTitle": "Wert der Kurse",
   "@sessionSalesWorthTitle": {
@@ -28927,6 +29052,14 @@
   "settingHintStockTagReadUnitAsQuantity": "Bei einer Massenumlagerung wird eine Etikette auf einem Stück eines nicht stückweise geführten Artikels als Menge 1 dieses Artikels aufgenommen. Aus: Eine solche Etikette wird ausgelassen und aufgelistet.",
   "settingHintStockTagRebindGraceDays": "Wie viele Tage nach dem Entfernen ein Etikettencode wieder gebunden werden darf. 0 heißt sofort. Ein gültiges Etikett wird nie doppelt gebunden.",
   "settingHintStockWeighedGoods": "An: Ein neuer Lagerartikel wird in Kilogramm statt in Stück vorgeschlagen (Metzgerei, Bäckerei, Theke). Jeder Artikel kann weiterhin eine andere Einheit erhalten.",
+  "settingHintTakeOnKeepDays": "Wie viele Tage die Werte jeder Zeile einer Datei aus einem anderen System aufbewahrt werden. Danach werden sie geleert; der Schlüssel im alten System, das Ergebnis und der daraus entstandene Datensatz bleiben.",
+  "@settingHintTakeOnKeepDays": {
+    "description": "what the setting for the days such values are kept does"
+  },
+  "settingHintTakeOnMaxRows": "Wie viele Zeilen eine Datei mit Kunden, Lieferanten, Artikeln oder Anfangsbestand aus einem anderen System haben darf. Eine längere Datei wird nicht angenommen; teilen Sie sie vorher auf.",
+  "@settingHintTakeOnMaxRows": {
+    "description": "what the setting for the lines of a file brought from another system does"
+  },
   "settingHintTraceReportMaxBytes": "Der größte Fehlerbericht, den diese Installation annimmt. Die App kürzt den Stack des Berichts vor dem Senden; ein Bericht, der dann noch größer ist, wird verworfen.",
   "settingHintTraceReportRetentionDays": "Wie viele Tage diese Installation einen Fehlerbericht aufbewahrt. Ältere Berichte werden gelöscht, sobald ein neuer eintrifft.",
   "settingHintTraceReportsPerHour": "Wie viele Fehlerberichte eine Person in einer Stunde an diese Installation senden darf, über alle ihre Geräte zusammen. Weitere Berichte in dieser Stunde werden verworfen, nie zurückgestellt. 0 schaltet Fehlerberichte für alle ab.",
@@ -29322,6 +29455,14 @@
   "settingLabelStockTagReadUnitAsQuantity": "Ein gelesenes Stück in einer Umlagerung zählt als eins seines Artikels",
   "settingLabelStockTagRebindGraceDays": "Ein entferntes Etikett ist wieder verwendbar nach",
   "settingLabelStockWeighedGoods": "Ware wird nach Gewicht verkauft",
+  "settingLabelTakeOnKeepDays": "Tage, die die Werte einer solchen Datei bleiben",
+  "@settingLabelTakeOnKeepDays": {
+    "description": "the name of the setting for how many days the values of a file brought from another system are kept"
+  },
+  "settingLabelTakeOnMaxRows": "Zeilen einer Datei aus einem anderen System",
+  "@settingLabelTakeOnMaxRows": {
+    "description": "the name of the setting for how many lines a file brought from another system may have"
+  },
   "settingLabelTraceReportMaxBytes": "Größter Fehlerbericht",
   "settingLabelTraceReportRetentionDays": "Fehlerberichte aufbewahren für",
   "settingLabelTraceReportsPerHour": "Fehlerberichte pro Person und Stunde",
@@ -31536,7 +31677,6 @@
     "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Es ist noch nichts auf Lager.",
-  "stockEmptyCount": "Eingeben, was in Ihren Regalen liegt",
   "stockEmptyFiltered": "Zu diesen Filtern gibt es nichts.",
   "stockEmptyOrder": "Neue Bestellung",
   "stockEnteredLabel": "Erfasst",
@@ -31933,6 +32073,28 @@
   "stockMovementTitle": "Bewegung",
   "stockMovementsEmpty": "Hier steht künftig jede Lieferung, jede Umlagerung, jeder Verkauf und jede Korrektur Ihrer Ware.",
   "stockNoLot": "Ohne Charge",
+  "stockOpeningAddPlace": "Platz hinzufügen",
+  "stockOpeningAtLine": "{item}: {problem}",
+  "stockOpeningBooked": "{count, plural, one{{count} Artikel ist jetzt im Bestand.} other{{count} Artikel sind jetzt im Bestand.}}",
+  "stockOpeningConfirm": "Bestätigen",
+  "stockOpeningCostInvalid": "Tragen Sie einen Betrag ab null mit höchstens sechs Nachkommastellen ein.",
+  "stockOpeningCostUnknown": "Kosten nicht bekannt",
+  "stockOpeningEntered": "{count, plural, =0{Noch kein Artikel eingetragen} one{{count} Artikel eingetragen} other{{count} Artikel eingetragen}}",
+  "stockOpeningIntro": "Diese Artikel wurden noch nie bewegt. Tragen Sie ein, wie viele Sie haben und was einer gekostet hat. Lassen Sie eine Zeile leer, wenn Sie nichts davon haben.",
+  "stockOpeningLineValue": "Zusammen {amount}",
+  "stockOpeningLotMissing": "Tragen Sie die Chargennummer ein.",
+  "stockOpeningMayBeSaved": "Es kam keine Antwort. {count, plural, one{{count} Artikel ist vielleicht schon gebucht.} other{{count} Artikel sind vielleicht schon gebucht.}} Drücken Sie noch einmal auf Bestätigen: Nichts wird doppelt gebucht.",
+  "stockOpeningNoPlace": "Sagen Sie zuerst, wo Ihre Waren stehen: Fügen Sie einen Platz hinzu.",
+  "stockOpeningNone": "Es gibt nichts mehr einzutragen: Jeder Artikel im Bestand wurde schon bewegt.",
+  "stockOpeningNotBooked": "{count, plural, one{{count} Artikel wurde nicht gebucht und steht noch hier.} other{{count} Artikel wurden nicht gebucht und stehen noch hier.}}",
+  "stockOpeningNotOpen": "Der Bestand Ihres Betriebs ist noch nicht eingerichtet. Schalten Sie die Funktion „Lager“ aus und wieder ein und kommen Sie dann zurück.",
+  "stockOpeningNothing": "Tragen Sie in mindestens einer Zeile eine Menge ein.",
+  "stockOpeningPieces": "{count, plural, =0{Noch kein Stück gelesen} one{{count} Stück gelesen} other{{count} Stück gelesen}}",
+  "stockOpeningQuantity": "Menge ({unit})",
+  "stockOpeningTitle": "Eingeben, was in Ihren Regalen liegt",
+  "stockOpeningUnitCost": "Einheitskosten vor MwSt.",
+  "stockOpeningValue": "Wert {amount}",
+  "stockOpeningWithoutCost": "{count, plural, one{davon {count} ohne bekannte Kosten} other{davon {count} ohne bekannte Kosten}}",
   "stockOrderNothingInStock": "Von dieser Bestellung ist nichts im Lager.",
   "stockPlaceActive": "In Gebrauch",
   "@stockPlaceActive": {
@@ -34640,6 +34802,11 @@
   "@taxRefYears": {
     "description": "#2571 retention: taxRefYears"
   },
+  "teacherHoursCounted": "Die Kurse, die in diesem Zeitraum stattfanden, von Anfang bis Ende. Termine zählen nicht mit.",
+  "teacherHoursNone": "In diesem Zeitraum fand kein Kurs statt.",
+  "teacherHoursShared": "Ein Kurs mit zwei Lehrkräften zählt für beide mit seiner ganzen Dauer.",
+  "teacherHoursTitle": "Gegebene Stunden je Lehrkraft",
+  "teacherHoursUnreadable": "Die Stunden können nicht angezeigt werden: Der Server hat nicht für jeden Kurs das Ende genannt.",
   "templateApplyConflict": "Diese Anfrage wurde bereits für etwas anderes verwendet. Es wurde nichts übernommen.",
   "templateAssociationFrDescription": "Für einen Coworking-Verein in Frankreich: Halbtage von Montag bis Freitag, Feiertage, Beiträge zu 50 % und 100 %, zwei Mehrfachkarten für alle ohne Beitrag, die Rollen des Vorstands und zwei buchbare Etagen.",
   "templateAssociationFrName": "Coworking-Verein (Frankreich)",
