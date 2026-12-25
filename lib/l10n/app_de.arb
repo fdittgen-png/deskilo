@@ -21945,7 +21945,10 @@
   "purchaseBillOptional": "{label} (optional)",
   "purchaseBillOrder": "Bestellung",
   "purchaseBillOrderHint": "Die Bestellung, die diese Rechnung abrechnet: ihre Beträge werden übernommen und bleiben änderbar",
+  "purchaseBillPaidByBank": "Bezahlt am {day}, durch die Bank",
   "purchaseBillReadFailed": "Der Entwurf konnte nicht gelesen werden. Es wurde nichts geändert; versuchen Sie es noch einmal.",
+  "purchaseBillReceivedOn": "Eingegangen am",
+  "purchaseBillSameDate": "Die Rechnung hat dasselbe Datum",
   "purchaseBillSectionAccounting": "Buchhaltung",
   "purchaseBillSectionAmount": "Betrag und Steuer",
   "purchaseBillSectionDescription": "Beschreibung und Artikel",
@@ -21966,6 +21969,7 @@
       }
     }
   },
+  "purchaseBillUndatedHint": "Ohne ihr Datum bleibt die Rechnung ein Entwurf. Sie braucht das Datum, bevor sie gesendet wird.",
   "purchaseBillVatLine": "USt. {rate} · {tax} · abziehbar {deductible}",
   "@purchaseBillVatLine": {
     "description": "The form of a supplier's bill",

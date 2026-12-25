@@ -10,13 +10,14 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../domain/bank/bank_records.dart';
 import 'expected_period_text.dart';
 import 'purchase_dialogs.dart' show showPurchaseBillDialog;
 
 /// Why [e] is proposed for the debit: how its supplier is named, its due day, and how its amount fits.
-String _reason(AppLocalizations l10n, AppFormat format, String currency, ExpectedOccurrence e) {
+String _reason(BuildContext context, String currency, ExpectedOccurrence e) {
+  final l10n = context.l10n;
+  final format = appFormatOf(context);
   final money = format.moneyIn(currency);
   final difference = money.formatMinor(e.differenceCents.abs());
   return [
@@ -28,7 +29,7 @@ String _reason(AppLocalizations l10n, AppFormat format, String currency, Expecte
     switch (e.fit) {
       ExpectedFit.exact => l10n.bankOutExpectedFitExact,
       ExpectedFit.sum => switch (e.partner) {
-        final p? => l10n.bankOutExpectedFitSum(expectedPeriodText(l10n, format, p)),
+        final p? => l10n.bankOutExpectedFitSum(expectedPeriodText(context, p)),
         null => l10n.bankOutExpectedFitExact,
       },
       ExpectedFit.differs when e.differenceCents >= 0 => l10n.bankOutExpectedFitMore(difference),
@@ -58,8 +59,8 @@ class BankOutExpectedOptions extends StatelessWidget {
             key: ValueKey('bank-out-expected-${e.id}'),
             value: 'e:${e.id}',
             contentPadding: EdgeInsets.zero,
-            title: Text('${expectedPeriodText(l10n, format, e)} · ${money.formatMinor(e.amountCents)}'),
-            subtitle: Text(_reason(l10n, format, line.currency, e)),
+            title: Text('${expectedPeriodText(context, e)} · ${money.formatMinor(e.amountCents)}'),
+            subtitle: Text(_reason(context, line.currency, e)),
           ),
       ],
     );
@@ -74,7 +75,7 @@ Future<Future<void> Function()?> recordExpectedBill(
   BankBillProposal debit,
   ExpectedOccurrence expected,
 ) async {
-  final title = expectedPeriodsText(context.l10n, appFormatOf(context), expected.together);
+  final title = expectedPeriodsText(context, expected.together);
   final saved = await showPurchaseBillDialog(context, workspaceId, proposal: debit.forPeriod(expected, title: title));
   return saved == true ? () async {} : null;
 }

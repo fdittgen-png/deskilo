@@ -11,6 +11,7 @@ import '../../../../core/i18n/workspace_currency.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../domain/bank/bank_expected.dart';
@@ -72,7 +73,7 @@ class RecurringCostFlow {
         unit: ScheduleUnit.month,
       ),
     );
-    if (saved && _ref.context.mounted) _ref.invalidate(expenseSchedulesProvider(workspace.id));
+    if (saved && _ref.context.mounted) unawaited(savedTo(_ref, const ['expense_schedules']));
     return saved;
   }
 

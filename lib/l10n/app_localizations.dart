@@ -63220,11 +63220,29 @@ abstract class AppLocalizations {
   /// **'The order this bill charges: its amounts are taken and stay editable'**
   String get purchaseBillOrderHint;
 
+  /// In the form of a bill recorded from a debit: the day the bank paid it, as a fact.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {day}, by the bank'**
+  String purchaseBillPaidByBank(String day);
+
   /// A saved draft bill could not be read to be edited or loaded again.
   ///
   /// In en, this message translates to:
   /// **'The draft could not be read. Nothing was changed; try again.'**
   String get purchaseBillReadFailed;
+
+  /// Date field: the day the bill came to the business. Asked when the bill has no date.
+  ///
+  /// In en, this message translates to:
+  /// **'Received on'**
+  String get purchaseBillReceivedOn;
+
+  /// Button beside the empty invoice date: the bill carries the day the bank paid it.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill has the same date'**
+  String get purchaseBillSameDate;
 
   /// #4065 — a heading of the supplier-bill form.
   ///
@@ -63261,6 +63279,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At this rate the VAT is between {low} and {high}.'**
   String purchaseBillTaxRange(String low, String high);
+
+  /// Under an empty invoice date, when the bill is kept as a draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Without its date the bill stays a draft. It needs the date before it is sent.'**
+  String get purchaseBillUndatedHint;
 
   /// The form of a supplier's bill
   ///

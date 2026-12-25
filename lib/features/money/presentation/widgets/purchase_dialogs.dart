@@ -33,6 +33,7 @@ import '../../providers/money_providers.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
 import 'purchase_bill_category_field.dart';
+import 'purchase_bill_days.dart';
 import 'purchase_bill_entry.dart';
 import 'purchase_bill_line_fields.dart';
 import 'purchase_bill_order_field.dart';
@@ -357,17 +358,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                 label: optional(l10n.purchasesReference),
                 maxLength: TextLimits.purchaseReference,
               ),
-              AppDateField(
-                key: const ValueKey('purchase-invoice-date'),
-                fieldKey: 'invoiceDate',
-                label: l10n.purchasesInvoiceDate,
-                isRequired: true,
-                value: _entry.invoiceDate.date,
-                pickerHelpText: l10n.purchasesPickDate,
-                showProblem: _invalid,
-                textInputAction: TextInputAction.next,
-                onChanged: _entry.pickDate,
-              ),
+              PurchaseBillDays(entry: _entry, showProblems: _invalid),
               PurchaseBillOrderField(
                 workspaceId: widget.workspaceId,
                 supplierId: _entry.supplierId,

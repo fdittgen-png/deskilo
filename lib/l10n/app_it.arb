@@ -21945,7 +21945,10 @@
   "purchaseBillOptional": "{label} (facoltativo)",
   "purchaseBillOrder": "Ordine di acquisto",
   "purchaseBillOrderHint": "L’ordine che questa fattura addebita: i suoi importi vengono ripresi e restano modificabili",
+  "purchaseBillPaidByBank": "Pagata il {day}, dalla banca",
   "purchaseBillReadFailed": "Non è stato possibile leggere la bozza. Non è stato modificato nulla; riprovi.",
+  "purchaseBillReceivedOn": "Ricevuta il",
+  "purchaseBillSameDate": "La fattura ha la stessa data",
   "purchaseBillSectionAccounting": "Contabilità",
   "purchaseBillSectionAmount": "Importo e imposta",
   "purchaseBillSectionDescription": "Descrizione e articolo",
@@ -21966,6 +21969,7 @@
       }
     }
   },
+  "purchaseBillUndatedHint": "Senza la sua data la fattura resta una bozza. Le serve la data prima dell’invio.",
   "purchaseBillVatLine": "IVA {rate} · {tax} · detraibile {deductible}",
   "@purchaseBillVatLine": {
     "description": "The form of a supplier's bill",

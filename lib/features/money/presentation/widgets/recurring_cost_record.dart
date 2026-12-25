@@ -2,6 +2,8 @@
 //
 // A recurring cost of the business at its address: what it costs and how often, since when, until when, the prices it had,
 // and the periods with the bills matched to them.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,16 +13,15 @@ import '../../../../core/i18n/workspace_currency.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../workspace/domain/feature_resolution.dart' show suppliersOpenWith;
 import '../../domain/recurring_cost.dart';
 import '../../providers/bank_statement_providers.dart';
 import '../../providers/expense_schedule_providers.dart';
-import '../../providers/premises_lease_providers.dart';
 import 'lease_commitments_sheet.dart';
 import 'recurring_cost_dialogs.dart';
 import 'recurring_cost_texts.dart';
@@ -81,9 +82,7 @@ class _CostBody extends ConsumerWidget {
   /// Opens the form [ask] and reads the contract and its periods again once it was saved.
   Future<void> _change(WidgetRef ref, Future<bool> Function() ask) async {
     if (!await ask() || !ref.context.mounted) return;
-    ref
-      ..invalidate(expenseSchedulesProvider(cost.latest.workspaceId))
-      ..invalidate(leaseCommitmentsProvider((workspaceId: cost.latest.workspaceId, leaseId: cost.id)));
+    unawaited(savedTo(ref, const ['expense_schedules']));
   }
 
   @override
@@ -95,6 +94,7 @@ class _CostBody extends ConsumerWidget {
     final runs = cost.state != RecurringCostState.ended;
     final mayCapture = ref.watch(mayCapturePurchasesProvider);
     final features = ref.watch(enabledFeaturesSyncProvider);
+    final suppliersOpen = ref.watch(suppliersOpenProvider);
     final supplier = scheduleSupplierName(ref, cost.latest.workspaceId, cost.supplierId);
     final next = cost.nextDue;
     final reason = cost.latest.endReason;
@@ -107,8 +107,8 @@ class _CostBody extends ConsumerWidget {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.storefront_outlined),
             title: Text(supplier),
-            trailing: suppliersOpenWith(features) ? const Icon(Icons.chevron_right) : null,
-            onTap: suppliersOpenWith(features)
+            trailing: suppliersOpen ? const Icon(Icons.chevron_right) : null,
+            onTap: suppliersOpen
                 ? () => openRecordFrom(context, '${Routes.moneySuppliers}/${Uri.encodeComponent(cost.supplierId!)}')
                 : null,
           ),

@@ -107,5 +107,9 @@
   "purchaseBillForPeriod": "Pour {period}, prévu le {day}",
   "purchaseBillForPeriodHint": "Une fois enregistrée, la facture part en approbation et est rapprochée de cette échéance.",
   "purchaseBillForPeriodDrop": "Ne pas rapprocher de cette échéance",
-  "purchaseBillNotMatched": "La facture est enregistrée, mais elle n’a pas été rapprochée de son échéance : seule une facture d’une ligne, du fournisseur du contrat, l’est automatiquement. Si la facture est encore un brouillon, envoyez-la en approbation. Ouvrez ensuite le contrat et choisissez la facture à son échéance."
+  "purchaseBillNotMatched": "La facture est enregistrée, mais elle n’a pas été rapprochée de son échéance : seule une facture d’une ligne, du fournisseur du contrat, l’est automatiquement. Si la facture est encore un brouillon, envoyez-la en approbation. Ouvrez ensuite le contrat et choisissez la facture à son échéance.",
+  "purchaseBillPaidByBank": "Payée le {day}, par la banque",
+  "purchaseBillSameDate": "La facture porte la même date",
+  "purchaseBillUndatedHint": "Sans sa date, la facture reste un brouillon. Il lui faut sa date avant l’envoi.",
+  "purchaseBillReceivedOn": "Reçue le"
 }

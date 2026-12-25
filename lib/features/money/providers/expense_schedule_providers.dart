@@ -87,6 +87,9 @@ final recurringCostMatchingProvider = Provider<RecurringCostMatching>(
   ),
 );
 
+/// Whether the pages of the suppliers are open in the business.
+final suppliersOpenProvider = Provider<bool>((ref) => suppliersOpenWith(ref.watch(enabledFeaturesSyncProvider)));
+
 /// #5207 -- whether the person may capture supplier bills: purchases on and
 /// managePurchases held. The server decides again.
 final mayCapturePurchasesProvider = Provider<bool>(

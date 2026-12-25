@@ -54174,9 +54174,26 @@
   "@purchaseBillOrderHint": {
     "description": "#3307 goods receipts"
   },
+  "purchaseBillPaidByBank": "Paid on {day}, by the bank",
+  "@purchaseBillPaidByBank": {
+    "description": "In the form of a bill recorded from a debit: the day the bank paid it, as a fact.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseBillReadFailed": "The draft could not be read. Nothing was changed; try again.",
   "@purchaseBillReadFailed": {
     "description": "A saved draft bill could not be read to be edited or loaded again."
+  },
+  "purchaseBillReceivedOn": "Received on",
+  "@purchaseBillReceivedOn": {
+    "description": "Date field: the day the bill came to the business. Asked when the bill has no date."
+  },
+  "purchaseBillSameDate": "The bill has the same date",
+  "@purchaseBillSameDate": {
+    "description": "Button beside the empty invoice date: the bill carries the day the bank paid it."
   },
   "purchaseBillSectionAccounting": "Accounting",
   "@purchaseBillSectionAccounting": {
@@ -54209,6 +54226,10 @@
         "type": "String"
       }
     }
+  },
+  "purchaseBillUndatedHint": "Without its date the bill stays a draft. It needs the date before it is sent.",
+  "@purchaseBillUndatedHint": {
+    "description": "Under an empty invoice date, when the bill is kept as a draft."
   },
   "purchaseBillVatLine": "VAT {rate} · {tax} · deductible {deductible}",
   "@purchaseBillVatLine": {

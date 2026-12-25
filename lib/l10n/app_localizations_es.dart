@@ -41069,8 +41069,19 @@ class AppLocalizationsEs extends AppLocalizations {
       'El pedido que cobra esta factura: sus importes se toman y siguen editables';
 
   @override
+  String purchaseBillPaidByBank(String day) {
+    return 'Pagada el $day, por el banco';
+  }
+
+  @override
   String get purchaseBillReadFailed =>
       'No se ha podido leer el borrador. No se ha cambiado nada; inténtelo de nuevo.';
+
+  @override
+  String get purchaseBillReceivedOn => 'Recibida el';
+
+  @override
+  String get purchaseBillSameDate => 'La factura tiene la misma fecha';
 
   @override
   String get purchaseBillSectionAccounting => 'Contabilidad';
@@ -41092,6 +41103,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String purchaseBillTaxRange(String low, String high) {
     return 'Con este tipo, el IVA está entre $low y $high.';
   }
+
+  @override
+  String get purchaseBillUndatedHint =>
+      'Sin su fecha, la factura queda como borrador. Necesita la fecha antes de enviarse.';
 
   @override
   String purchaseBillVatLine(String rate, String tax, String deductible) {

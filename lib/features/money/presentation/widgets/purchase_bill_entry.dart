@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/app_format.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -21,7 +22,6 @@ import '../../domain/purchase_bill_due.dart';
 import '../../domain/purchase_order.dart';
 import '../../providers/credit_providers.dart';
 import '../../providers/expense_schedule_providers.dart';
-import '../../providers/premises_lease_providers.dart';
 import 'payee_supplier.dart';
 import 'purchase_bill_lines.dart';
 import 'purchase_bill_problems.dart';
@@ -42,12 +42,14 @@ class PurchaseBillEntry extends ChangeNotifier {
       reference.text = draft.reference;
       money = (currency: draft.currency, rate: draft.exchangeRate);
       invoiceDate = (date: draft.originalDate, problem: null);
+      receivedOn = (date: draft.receivedOn, problem: null);
       _due = BillDue.typed(draft.dueOn);
       dueDate = (date: draft.dueOn, problem: null);
       if (draft.lines.isNotEmpty) _gone.addAll(lines.replaceUntouched([for (final l in draft.lines) BillLineEntry.ofSaved(l)]));
     } else if (proposal case final p?) {
       lines.all.first.propose(cents: p.grossCents, text: p.description);
-      invoiceDate = (date: p.day, problem: null);
+      // the bank's day is no date of the bill: a person states that one
+      invoiceDate = (date: null, problem: null);
     }
     for (final l in lines.all) {
       l.item.addListener(_itemChanged);
@@ -75,6 +77,9 @@ class PurchaseBillEntry extends ChangeNotifier {
   String? categoryId;
   PurchaseCurrencyChoice money = (currency: null, rate: null);
   late DateRead invoiceDate = (date: SupplierOrderDefaults.today(_ref), problem: null);
+
+  /// The day the bill came in, asked where the bill has no date of its own: today for a new bill.
+  late DateRead receivedOn = (date: SupplierOrderDefaults.today(_ref), problem: null);
   DateRead dueDate = (date: null, problem: null);
   BillDue _due = const BillDue.proposed(null);
 
@@ -129,6 +134,15 @@ class PurchaseBillEntry extends ChangeNotifier {
     super.dispose();
   }
 
+  /// Nobody said the date of the bill yet; a date that cannot be read is said under its field instead.
+  bool get isUndated => invoiceDate.date == null && invoiceDate.problem == null;
+
+  /// The bill is sent on with its save, to be matched to its period: that needs its date.
+  bool get isSentOn => periods.isNotEmpty;
+
+  /// Whether the form asks the day the bill came in: without a date the lists place it there. A draft keeps the day it has.
+  bool get asksReceived => isUndated || saved?.draft.receivedOn != null;
+
   /// The bill's currency: the one picked for it, else the business's own, [space].
   String currencyIn(String space) => money.currency ?? space;
 
@@ -144,7 +158,8 @@ class PurchaseBillEntry extends ChangeNotifier {
       BillLineProblem.quantity => l10n.purchasesQuantity,
     };
     return [
-      if (invoiceDate.problem != null || invoiceDate.date == null) (field: 'invoiceDate', label: l10n.purchasesInvoiceDate),
+      if (invoiceDate.problem != null || (isUndated && isSentOn)) (field: 'invoiceDate', label: l10n.purchasesInvoiceDate),
+      if (asksReceived && receivedOn.problem != null) (field: 'receivedOn', label: l10n.purchaseBillReceivedOn),
       // Another currency than the space's is captured with its rate.
       if (money.currency != null && money.rate == null) (field: 'fxRate', label: l10n.purchasesFxTitle),
       for (final (i, line) in lines.all.indexed)
@@ -168,6 +183,7 @@ class PurchaseBillEntry extends ChangeNotifier {
     supplierId: supplierId,
     reference: reference.text.trim(),
     originalDate: invoiceDate.date,
+    receivedOn: asksReceived ? receivedOn.date : null,
     dueOn: dueDate.date,
     currency: money.currency,
     exchangeRate: money.rate,
@@ -175,14 +191,15 @@ class PurchaseBillEntry extends ChangeNotifier {
     categoryId: categoryId,
   );
 
-  /// What a recurring cost started from this bill is proposed: its supplier, its total in the business's currency and its day.
+  /// What a recurring cost started from this bill is proposed: its supplier, its total in the business's currency, and the day
+  /// it was debited, else the date of the bill.
   RecurringCostFacts recurringFacts(AppFormat format, Iterable<Supplier> suppliers) {
     final total = entered(format).fold(0, (sum, l) => sum + l.grossCents);
     return (
       supplierId: supplierId,
       title: suppliers.where((s) => s.id == supplierId).firstOrNull?.name ?? '',
       amountCents: money.currency == null && total > 0 ? total : null,
-      startsOn: invoiceDate.date ?? proposal?.day,
+      startsOn: proposal?.day ?? invoiceDate.date,
     );
   }
 
@@ -199,7 +216,7 @@ class PurchaseBillEntry extends ChangeNotifier {
     if (periods.isEmpty) return true;
     final match = _match ??= _ref.read(recurringCostMatchingProvider).matchTo(periods);
     final matched = await match(workspaceId, purchaseId);
-    if (!_disposed) _ref.invalidate(leaseCommitmentsProvider);
+    if (!_disposed) unawaited(savedTo(_ref, const ['expense_schedules']));
     return matched;
   }
 
@@ -221,8 +238,12 @@ class PurchaseBillEntry extends ChangeNotifier {
   /// Takes the date of the paper; the due day goes with it.
   void pickDate(DateRead date) {
     invoiceDate = date;
+    notifyListeners();
     reads(_proposeDue());
   }
+
+  /// Takes the day the bill came in.
+  void typeReceived(DateRead date) => receivedOn = date;
 
   /// Takes the due day a person typed.
   void typeDue(DateRead date) {

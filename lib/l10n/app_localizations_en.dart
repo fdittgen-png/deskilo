@@ -40788,8 +40788,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'The order this bill charges: its amounts are taken and stay editable';
 
   @override
+  String purchaseBillPaidByBank(String day) {
+    return 'Paid on $day, by the bank';
+  }
+
+  @override
   String get purchaseBillReadFailed =>
       'The draft could not be read. Nothing was changed; try again.';
+
+  @override
+  String get purchaseBillReceivedOn => 'Received on';
+
+  @override
+  String get purchaseBillSameDate => 'The bill has the same date';
 
   @override
   String get purchaseBillSectionAccounting => 'Accounting';
@@ -40811,6 +40822,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String purchaseBillTaxRange(String low, String high) {
     return 'At this rate the VAT is between $low and $high.';
   }
+
+  @override
+  String get purchaseBillUndatedHint =>
+      'Without its date the bill stays a draft. It needs the date before it is sent.';
 
   @override
   String purchaseBillVatLine(String rate, String tax, String deductible) {

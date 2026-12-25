@@ -21945,7 +21945,10 @@
   "purchaseBillOptional": "{label} (facultatif)",
   "purchaseBillOrder": "Bon de commande",
   "purchaseBillOrderHint": "La commande que cette facture règle : ses montants sont repris et restent modifiables",
+  "purchaseBillPaidByBank": "Payée le {day}, par la banque",
   "purchaseBillReadFailed": "Le brouillon n'a pas pu être lu. Rien n'a été modifié ; réessayez.",
+  "purchaseBillReceivedOn": "Reçue le",
+  "purchaseBillSameDate": "La facture porte la même date",
   "purchaseBillSectionAccounting": "Comptabilité",
   "purchaseBillSectionAmount": "Montant et taxe",
   "purchaseBillSectionDescription": "Description et article",
@@ -21966,6 +21969,7 @@
       }
     }
   },
+  "purchaseBillUndatedHint": "Sans sa date, la facture reste un brouillon. Il lui faut sa date avant l’envoi.",
   "purchaseBillVatLine": "TVA {rate} · {tax} · déductible {deductible}",
   "@purchaseBillVatLine": {
     "description": "The form of a supplier's bill",

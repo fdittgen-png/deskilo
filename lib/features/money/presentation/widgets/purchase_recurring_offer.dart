@@ -4,11 +4,14 @@
 // the offer to make it a contract the business pays itself: it opens the form of a recurring cost with the supplier, the amount and the day proposed. The detail is where the
 // person reads that bill, whether they come from the purchases or from the debit's "Open the bill". The gate is the
 // form's: purchases and scheduled expenses on, managePurchases held; the server decides again on the save.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/workspace_currency.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../domain/business_contract.dart';
@@ -16,7 +19,6 @@ import '../../domain/purchase.dart';
 import '../../domain/recurring_cost.dart';
 import '../../providers/bank_statement_providers.dart';
 import '../../providers/expense_schedule_providers.dart';
-import '../../providers/premises_lease_providers.dart';
 import 'purchase_bill_period.dart';
 import 'recurring_cost_form.dart';
 
@@ -91,7 +93,7 @@ class PurchaseRecurringOffer extends ConsumerWidget {
       action: () async => matched = await match(workspaceId, detail.summary.id),
     );
     if (!sent || !context.mounted) return false;
-    ref.invalidate(leaseCommitmentsProvider);
+    unawaited(savedTo(ref, const ['expense_schedules']));
     if (matched) {
       AppSnack.success(context, context.l10n.billingSaved);
     } else {

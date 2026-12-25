@@ -107,5 +107,9 @@
   "purchaseBillForPeriod": "Para {period}, previsto el {day}",
   "purchaseBillForPeriodHint": "Al guardarla, la factura pasa a aprobación y se asigna a este periodo.",
   "purchaseBillForPeriodDrop": "No asignar a este periodo",
-  "purchaseBillNotMatched": "La factura está guardada, pero no se ha asignado a su periodo: solo se asigna por sí sola una factura de una línea del proveedor del contrato. Si la factura sigue en borrador, envíela a aprobación. Después abra el contrato y elija la factura en su periodo."
+  "purchaseBillNotMatched": "La factura está guardada, pero no se ha asignado a su periodo: solo se asigna por sí sola una factura de una línea del proveedor del contrato. Si la factura sigue en borrador, envíela a aprobación. Después abra el contrato y elija la factura en su periodo.",
+  "purchaseBillPaidByBank": "Pagada el {day}, por el banco",
+  "purchaseBillSameDate": "La factura tiene la misma fecha",
+  "purchaseBillUndatedHint": "Sin su fecha, la factura queda como borrador. Necesita la fecha antes de enviarse.",
+  "purchaseBillReceivedOn": "Recibida el"
 }

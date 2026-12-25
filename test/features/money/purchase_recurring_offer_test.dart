@@ -5,8 +5,10 @@
 // the supplier, the amount and the day proposed: monthly, from the debit's day one month
 // later. Absent when that supplier already has a live contract of that amount and rhythm, for a bill not recorded from a debit, for a
 // bill not approved, and without the form's own gate (scheduled expenses on, managePurchases held).
+import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
+import 'package:deskilo/core/realtime/realtime_wiring.dart';
 import 'package:deskilo/features/money/domain/bank/bank_line_parts.dart';
 import 'package:deskilo/features/money/domain/business_contract.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
@@ -102,6 +104,7 @@ Future<void> _pump(
         myPermissionsProvider.overrideWithValue({if (managePurchases) WorkspacePermission.managePurchases}),
         currentWorkspaceProvider.overrideWith((ref) async => workspace),
         expenseRepositoryProvider.overrideWithValue(money.expenses),
+        invalidationLookupProvider.overrideWithValue(invalidationFor), // a saved contract is read again by its table
         expenseCategoryRepositoryProvider.overrideWith((ref) => InMemoryExpenseCategories()),
         scheduleSuppliersProvider(workspace.id).overrideWith((ref) async => const [_phone]),
         suppliersProvider(workspace.id).overrideWith((ref) async => const [_phone]),

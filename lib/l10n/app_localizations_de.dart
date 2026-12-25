@@ -41202,8 +41202,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Bestellung, die diese Rechnung abrechnet: ihre Beträge werden übernommen und bleiben änderbar';
 
   @override
+  String purchaseBillPaidByBank(String day) {
+    return 'Bezahlt am $day, durch die Bank';
+  }
+
+  @override
   String get purchaseBillReadFailed =>
       'Der Entwurf konnte nicht gelesen werden. Es wurde nichts geändert; versuchen Sie es noch einmal.';
+
+  @override
+  String get purchaseBillReceivedOn => 'Eingegangen am';
+
+  @override
+  String get purchaseBillSameDate => 'Die Rechnung hat dasselbe Datum';
 
   @override
   String get purchaseBillSectionAccounting => 'Buchhaltung';
@@ -41225,6 +41236,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String purchaseBillTaxRange(String low, String high) {
     return 'Bei diesem Satz liegt die Steuer zwischen $low und $high.';
   }
+
+  @override
+  String get purchaseBillUndatedHint =>
+      'Ohne ihr Datum bleibt die Rechnung ein Entwurf. Sie braucht das Datum, bevor sie gesendet wird.';
 
   @override
   String purchaseBillVatLine(String rate, String tax, String deductible) {

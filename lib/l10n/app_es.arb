@@ -21945,7 +21945,10 @@
   "purchaseBillOptional": "{label} (opcional)",
   "purchaseBillOrder": "Pedido de compra",
   "purchaseBillOrderHint": "El pedido que cobra esta factura: sus importes se toman y siguen editables",
+  "purchaseBillPaidByBank": "Pagada el {day}, por el banco",
   "purchaseBillReadFailed": "No se ha podido leer el borrador. No se ha cambiado nada; inténtelo de nuevo.",
+  "purchaseBillReceivedOn": "Recibida el",
+  "purchaseBillSameDate": "La factura tiene la misma fecha",
   "purchaseBillSectionAccounting": "Contabilidad",
   "purchaseBillSectionAmount": "Importe e impuesto",
   "purchaseBillSectionDescription": "Descripción y artículo",
@@ -21966,6 +21969,7 @@
       }
     }
   },
+  "purchaseBillUndatedHint": "Sin su fecha, la factura queda como borrador. Necesita la fecha antes de enviarse.",
   "purchaseBillVatLine": "IVA {rate} · {tax} · deducible {deductible}",
   "@purchaseBillVatLine": {
     "description": "The form of a supplier's bill",

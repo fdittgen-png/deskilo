@@ -145,5 +145,26 @@
   "purchaseBillNotMatched": "The bill is saved, but it was not matched to its period: only a bill with one line, from the supplier of the contract, is matched by itself. If the bill is still a draft, send it to approval. Then open the contract and choose the bill at its period.",
   "@purchaseBillNotMatched": {
     "description": "Said after the save when the bill could not be matched to the period by itself."
+  },
+  "purchaseBillPaidByBank": "Paid on {day}, by the bank",
+  "@purchaseBillPaidByBank": {
+    "description": "In the form of a bill recorded from a debit: the day the bank paid it, as a fact.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillSameDate": "The bill has the same date",
+  "@purchaseBillSameDate": {
+    "description": "Button beside the empty invoice date: the bill carries the day the bank paid it."
+  },
+  "purchaseBillUndatedHint": "Without its date the bill stays a draft. It needs the date before it is sent.",
+  "@purchaseBillUndatedHint": {
+    "description": "Under an empty invoice date, when the bill is kept as a draft."
+  },
+  "purchaseBillReceivedOn": "Received on",
+  "@purchaseBillReceivedOn": {
+    "description": "Date field: the day the bill came to the business. Asked when the bill has no date."
   }
 }

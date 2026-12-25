@@ -27,7 +27,7 @@ class PurchaseBillPeriod extends StatelessWidget {
       leading: const Icon(Icons.event_available_outlined),
       title: Text(
         l10n.purchaseBillForPeriod(
-          expectedPeriodsText(l10n, format, periods),
+          expectedPeriodsText(context, periods),
           format.dates(DateShape.date).format(periods.first.dueOn),
         ),
       ),

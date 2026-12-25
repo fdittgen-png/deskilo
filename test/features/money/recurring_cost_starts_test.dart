@@ -265,10 +265,13 @@ void main() {
         );
       },
     );
+    // the bill has a date of its own; the cost still starts on the day it was debited
+    await dateBill(tester, 'purchase-invoice-date', '11/01/2026');
     await _tap(tester, 'purchase-bill-recurring');
     expect((_text(tester, 'schedule-title'), _text(tester, 'schedule-amount')), ('Agence Numa', '49.90'));
     await _tap(tester, 'schedule-submit');
     expect(money.expenseSchedules.single.supplierId, 's-1');
+    expect(money.expenseSchedules.single.startsOn, DateTime(2026, 11, 3));
     expect(_key('purchase-save'), findsOneWidget, reason: 'the bill is still being entered');
   });
 }

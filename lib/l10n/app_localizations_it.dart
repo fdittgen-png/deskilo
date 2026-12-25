@@ -41145,8 +41145,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'L’ordine che questa fattura addebita: i suoi importi vengono ripresi e restano modificabili';
 
   @override
+  String purchaseBillPaidByBank(String day) {
+    return 'Pagata il $day, dalla banca';
+  }
+
+  @override
   String get purchaseBillReadFailed =>
       'Non è stato possibile leggere la bozza. Non è stato modificato nulla; riprovi.';
+
+  @override
+  String get purchaseBillReceivedOn => 'Ricevuta il';
+
+  @override
+  String get purchaseBillSameDate => 'La fattura ha la stessa data';
 
   @override
   String get purchaseBillSectionAccounting => 'Contabilità';
@@ -41168,6 +41179,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String purchaseBillTaxRange(String low, String high) {
     return 'Con questa aliquota l’IVA è compresa tra $low e $high.';
   }
+
+  @override
+  String get purchaseBillUndatedHint =>
+      'Senza la sua data la fattura resta una bozza. Le serve la data prima dell’invio.';
 
   @override
   String purchaseBillVatLine(String rate, String tax, String deductible) {

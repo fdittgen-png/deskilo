@@ -41256,8 +41256,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'La commande que cette facture règle : ses montants sont repris et restent modifiables';
 
   @override
+  String purchaseBillPaidByBank(String day) {
+    return 'Payée le $day, par la banque';
+  }
+
+  @override
   String get purchaseBillReadFailed =>
       'Le brouillon n\'a pas pu être lu. Rien n\'a été modifié ; réessayez.';
+
+  @override
+  String get purchaseBillReceivedOn => 'Reçue le';
+
+  @override
+  String get purchaseBillSameDate => 'La facture porte la même date';
 
   @override
   String get purchaseBillSectionAccounting => 'Comptabilité';
@@ -41279,6 +41290,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String purchaseBillTaxRange(String low, String high) {
     return 'À ce taux, la TVA est comprise entre $low et $high.';
   }
+
+  @override
+  String get purchaseBillUndatedHint =>
+      'Sans sa date, la facture reste un brouillon. Il lui faut sa date avant l’envoi.';
 
   @override
   String purchaseBillVatLine(String rate, String tax, String deductible) {

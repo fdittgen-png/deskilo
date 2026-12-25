@@ -107,5 +107,9 @@
   "purchaseBillForPeriod": "Für {period}, erwartet am {day}",
   "purchaseBillForPeriodHint": "Nach dem Speichern geht die Rechnung zur Freigabe und wird diesem Termin zugeordnet.",
   "purchaseBillForPeriodDrop": "Diesem Termin nicht zuordnen",
-  "purchaseBillNotMatched": "Die Rechnung ist gespeichert, wurde ihrem Termin aber nicht zugeordnet: Von selbst wird nur eine Rechnung mit einer Zeile vom Lieferanten des Vertrags zugeordnet. Ist die Rechnung noch ein Entwurf, senden Sie sie zur Freigabe. Öffnen Sie dann den Vertrag und wählen Sie die Rechnung bei ihrem Termin."
+  "purchaseBillNotMatched": "Die Rechnung ist gespeichert, wurde ihrem Termin aber nicht zugeordnet: Von selbst wird nur eine Rechnung mit einer Zeile vom Lieferanten des Vertrags zugeordnet. Ist die Rechnung noch ein Entwurf, senden Sie sie zur Freigabe. Öffnen Sie dann den Vertrag und wählen Sie die Rechnung bei ihrem Termin.",
+  "purchaseBillPaidByBank": "Bezahlt am {day}, durch die Bank",
+  "purchaseBillSameDate": "Die Rechnung hat dasselbe Datum",
+  "purchaseBillUndatedHint": "Ohne ihr Datum bleibt die Rechnung ein Entwurf. Sie braucht das Datum, bevor sie gesendet wird.",
+  "purchaseBillReceivedOn": "Eingegangen am"
 }
