@@ -105202,11 +105202,23 @@ abstract class AppLocalizations {
   /// **'Cancel this visit'**
   String get visitCancel;
 
+  /// The notice once a guest visit has been called off.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit cancelled.'**
+  String get visitCancelDone;
+
   /// #1835 a visit row: the cancel failed
   ///
   /// In en, this message translates to:
   /// **'Could not cancel the visit. Nothing changed; try again.'**
   String get visitCancelFailed;
+
+  /// The question before a guest visit is called off.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this visit?'**
+  String get visitCancelTitle;
 
   /// #1835 a visit row: the one line that keeps visit and membership apart
   ///

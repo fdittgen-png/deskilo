@@ -450,7 +450,7 @@ class _List extends ConsumerWidget {
           // #3884 -- bookings this version could not read, said in one line.
           const UnreadableRowsNotice(areas: [myReservationsArea]),
           if (visits.isNotEmpty) ...[
-            MeHeading(l10n.myVisitsTitle, key: const ValueKey('my-reservations-visits')),
+            const MyVisitsHeading(key: ValueKey('my-reservations-visits')),
             for (final v in visits) GuestVisitEntry(key: ValueKey('my-reservations-visit-${v.id}'), visit: v),
           ],
           for (final (i, e) in entries.indexed) ...[

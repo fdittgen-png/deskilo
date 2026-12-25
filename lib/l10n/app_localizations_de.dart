@@ -68583,8 +68583,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get visitCancel => 'Diesen Besuch absagen';
 
   @override
+  String get visitCancelDone => 'Besuch abgesagt.';
+
+  @override
   String get visitCancelFailed =>
       'Der Besuch konnte nicht abgesagt werden. Nichts wurde geändert; versuchen Sie es erneut.';
+
+  @override
+  String get visitCancelTitle => 'Diesen Besuch absagen?';
 
   @override
   String get visitGuestNote => 'Gastbesuch — keine Mitgliedschaft';

@@ -27,23 +27,26 @@ class ConnectionsScreen extends ConsumerWidget {
     return MePage(
       title: l.portalConnections,
       tools: [
-        BoardTool.keyed(
-          key: const ValueKey('connections-portal-connect'),
-          icon: Icons.add_link_rounded,
-          label: l.portalConnect,
-          place: BoardToolPlace.primary,
-          onPressed: () => showConnectionTask(context),
-        ),
+        // without a server the way to the first one stands on the page
+        if (!(sources.hasValue && sources.requireValue.isEmpty))
+          BoardTool.keyed(
+            key: const ValueKey('connections-portal-connect'),
+            icon: Icons.add_link_rounded,
+            label: l.portalConnect,
+            place: BoardToolPlace.primary,
+            onPressed: () => showConnectionTask(context),
+          ),
       ],
       child: switch (sources) {
         AsyncData(value: []) => MeNothing(
           text: l.portalConnectionsNone,
           hint: l.portalConnectionsNoneHint,
           icon: Icons.dns_outlined,
-          button: FilledButton.tonal(
+          button: FilledButton.icon(
             key: const ValueKey('connections-none-connect'),
+            icon: const Icon(Icons.add_link_rounded),
+            label: Text(l.portalConnect),
             onPressed: () => showConnectionTask(context),
-            child: Text(l.portalConnect),
           ),
         ),
         AsyncData(value: final rows) => ListView(

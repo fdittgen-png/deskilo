@@ -68660,8 +68660,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get visitCancel => 'Annuler cette visite';
 
   @override
+  String get visitCancelDone => 'Visite annulée.';
+
+  @override
   String get visitCancelFailed =>
       'Impossible d\'annuler la visite. Rien n\'a changé ; réessayez.';
+
+  @override
+  String get visitCancelTitle => 'Annuler cette visite ?';
 
   @override
   String get visitGuestNote => 'Visite d\'invité — pas une adhésion';

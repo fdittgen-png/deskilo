@@ -88925,9 +88925,17 @@
   "@visitCancel": {
     "description": "#1835 a visit row: the guest withdraws or cancels"
   },
+  "visitCancelDone": "Visit cancelled.",
+  "@visitCancelDone": {
+    "description": "The notice once a guest visit has been called off."
+  },
   "visitCancelFailed": "Could not cancel the visit. Nothing changed; try again.",
   "@visitCancelFailed": {
     "description": "#1835 a visit row: the cancel failed"
+  },
+  "visitCancelTitle": "Cancel this visit?",
+  "@visitCancelTitle": {
+    "description": "The question before a guest visit is called off."
   },
   "visitGuestNote": "Guest visit — not a membership",
   "@visitGuestNote": {

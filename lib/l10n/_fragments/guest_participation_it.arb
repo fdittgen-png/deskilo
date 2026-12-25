@@ -44,6 +44,8 @@
   "@visitCancel": {
     "description": "#1835 a visit row: the guest withdraws or cancels"
   },
+  "visitCancelTitle": "Vuole annullare questa visita?",
+  "visitCancelDone": "Visita annullata.",
   "visitCancelFailed": "Impossibile annullare la visita. Nulla è cambiato; riprovi.",
   "@visitCancelFailed": {
     "description": "#1835 a visit row: the cancel failed"

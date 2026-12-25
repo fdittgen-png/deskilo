@@ -333,7 +333,9 @@ void main() {
       await _tap(tester, 'my-spaces-more');
       await _tap(tester, 'my-spaces-manage');
       expect(router.state.uri.path, '/me/spaces/manage');
-      expect(_key('profiles-add'), findsOneWidget);
+      expect(find.text('Manage businesses on this server'), findsOneWidget);
+      expect(_key('profile-default-ws-1'), findsOneWidget);
+      expect(_key('profiles-add'), findsNothing, reason: 'the ways to another place stand on My places');
     });
 
     testWidgets('with the shell off, the manage address is the legacy one',

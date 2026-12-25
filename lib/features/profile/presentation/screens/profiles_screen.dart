@@ -209,14 +209,14 @@ class ProfilesScreen extends ConsumerWidget {
       appBar: pageBar(context, leading: PageBackButton.fallback(context),
         title: inMe ? l10n.mySpacesManage : l10n.profilesTitle,
         actions: [
-          // Me has these doors in its own menu
+          // Me has these doors in its own menu, and the ways to another place on the page this one was opened from
           if (!inMe) ...const [ApplicationRequestsEntry(), AccountPortalEntry()],
           // the portal's menu reaches the account's activity too: no second door beside it
           // #763 — one dot for the whole switcher, in the app bar.
           HelpDot(l10n.helpTopicSettings,
             anchor: HelpAnchor.profileProfiles,
           ),
-          if (!unavailable)
+          if (!unavailable && !inMe)
             pageBarAction(
               key: const ValueKey('profiles-add'),
               label: l10n.profilesAdd,

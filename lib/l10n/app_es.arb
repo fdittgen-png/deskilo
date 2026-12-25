@@ -37153,10 +37153,12 @@
   "@visitCancel": {
     "description": "#1835 a visit row: the guest withdraws or cancels"
   },
+  "visitCancelDone": "Visita cancelada.",
   "visitCancelFailed": "No se pudo cancelar la visita. Nada ha cambiado; inténtelo de nuevo.",
   "@visitCancelFailed": {
     "description": "#1835 a visit row: the cancel failed"
   },
+  "visitCancelTitle": "¿Desea cancelar esta visita?",
   "visitGuestNote": "Visita de invitado — no una membresía",
   "@visitGuestNote": {
     "description": "#1835 a visit row: the one line that keeps visit and membership apart"

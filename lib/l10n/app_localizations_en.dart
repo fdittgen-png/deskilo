@@ -67813,8 +67813,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get visitCancel => 'Cancel this visit';
 
   @override
+  String get visitCancelDone => 'Visit cancelled.';
+
+  @override
   String get visitCancelFailed =>
       'Could not cancel the visit. Nothing changed; try again.';
+
+  @override
+  String get visitCancelTitle => 'Cancel this visit?';
 
   @override
   String get visitGuestNote => 'Guest visit — not a membership';
