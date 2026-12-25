@@ -236,12 +236,6 @@ class SupabaseLocalSetupRepository implements LocalSetupRepository {
         },
       );
 
-  @override
-  Future<Map<String, SetupEstimate>> stepTimingRanges() async =>
-      setupTimingRangesFromJson(
-        await _client.rpc<Object?>('setup_step_timing_ranges'),
-      );
-
   /// A draft write; the server's "changed by someone else" as its type.
   Future<Object?> _drafts(String fn, Map<String, Object?> params) async {
     try {

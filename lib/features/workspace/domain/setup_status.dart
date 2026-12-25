@@ -14,17 +14,6 @@ import 'workspace_feature.dart';
 
 export 'setup_first_goal.dart' show SetupFirstGoal, SetupGoal;
 
-/// A time as the guide says it: a range, never a promise.
-typedef SetupEstimate = ({int low, int high});
-
-/// #2869 — a catalogue estimate as a range: from the estimate to twice
-/// it. The rule for a step the instance has not observed often enough:
-/// the server answers an observed range (`setup_step_timing_ranges`, the
-/// median to the 80th percentile of the sessions that finished the step,
-/// 9999) only from five sessions on, and the catalogue's one figure
-/// (`setup_steps.dart`) is widened by this fixed rule below that.
-SetupEstimate _estimateRange(int minutes) => (low: minutes, high: minutes * 2);
-
 /// A step's state, as the server words it.
 enum SetupStepState {
   ready,
@@ -74,8 +63,6 @@ class SetupStepStatus {
     this.value,
     this.blockedBy = const [],
     this.manual = false,
-    this.estimateMinutes = 5,
-    this.observed,
   });
 
   final String step;
@@ -95,29 +82,6 @@ class SetupStepStatus {
 
   /// A step the server cannot verify: the owner marks it done.
   final bool manual;
-  final int estimateMinutes;
-
-  /// What the instance observed for this step, when it has seen enough
-  /// sessions; null otherwise.
-  final SetupEstimate? observed;
-
-  /// The time as the guide says it: what was observed, else the
-  /// catalogue's [estimateMinutes] widened.
-  SetupEstimate get estimate => observed ?? _estimateRange(estimateMinutes);
-
-  /// This step with [observed] set to what the instance knows, if anything.
-  SetupStepStatus withObserved(SetupEstimate? range) => SetupStepStatus(
-    step: step,
-    milestone: milestone,
-    required: required,
-    state: state,
-    route: route,
-    value: value,
-    blockedBy: blockedBy,
-    manual: manual,
-    estimateMinutes: estimateMinutes,
-    observed: range,
-  );
 
   /// Whether the step counts as done: a person set it or keeps its usual
   /// value. Where the server does not say that, a ready step counts.
@@ -192,7 +156,6 @@ class SetupStatus {
       route: route.startsWith('/') ? route : '/workspace-settings',
       blockedBy: s.strings('blocked_by'),
       manual: s.boolOr('manual', fallback: false),
-      estimateMinutes: s.intOrNull('estimate_minutes') ?? 5,
     );
   }
 
@@ -337,17 +300,6 @@ class SetupStatus {
     for (final s in steps)
       if (!s.required && s.state == SetupStepState.needsConfiguration) s,
   ];
-
-  /// This status with every step's observed range taken from [ranges]
-  /// (by step id); a step the instance has not observed keeps none.
-  SetupStatus withObserved(Map<String, SetupEstimate> ranges) {
-    final observed = [for (final s in steps) s.withObserved(ranges[s.step])];
-    return SetupStatus(
-      steps: observed,
-      milestones: milestones,
-      firstGoal: firstGoal?.withStepsOf(observed),
-    );
-  }
 
   /// This status with the first goal of a business whose main kind is
   /// [kindCode] (null: it has not said one) with [features], from the app's

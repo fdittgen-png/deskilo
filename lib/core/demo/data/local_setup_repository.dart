@@ -256,8 +256,6 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
               route: s.route,
               blockedBy: s.blockedBy,
               manual: s.manual,
-              estimateMinutes: s.estimateMinutes,
-              observed: s.observed,
             )
           else
             s,
@@ -274,10 +272,6 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
   @override
   Future<SetupStatus> setupStatus(String workspaceId) async => status;
 
-  /// 9999 — what [stepTimingRanges] answers: the instance's observed
-  /// ranges by step; empty in Demo and when nothing was seeded.
-  Map<String, SetupEstimate> timingRanges = const {};
-
   /// 9999 — every session reported, in order; like the server, the same
   /// session (workspace, step, opened at) is kept once.
   final List<SetupStepObservation> recordedTimings = [];
@@ -292,10 +286,6 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
     );
     if (!seen) recordedTimings.add(observation);
   }
-
-  @override
-  Future<Map<String, SetupEstimate>> stepTimingRanges() async =>
-      {...timingRanges};
 
   @override
   Future<List<LocalSlot>> templateNeeds(String templateId) async =>

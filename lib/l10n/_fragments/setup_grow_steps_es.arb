@@ -2,7 +2,7 @@
   "setupGrowSaveFailed": "No se ha podido guardar. Inténtelo de nuevo.",
   "setupGrowLegalAskTitle": "Pregunte a su asesor contable",
   "setupGrowLegalAskIntro": "Su asesor conoce estas respuestas. Pregúntele antes de rellenarlas:",
-  "setupGrowLegalAskRegime": "Qué régimen de IVA se aplica al espacio.",
+  "setupGrowLegalAskRegime": "Qué régimen de IVA se aplica al negocio.",
   "setupGrowLegalAskNumber": "Qué número deben llevar sus facturas: el número de IVA o el número de registro de la empresa.",
   "setupGrowLegalAskForm": "La forma jurídica y el capital social, tal como deben imprimirse.",
   "setupGrowLegalAskRegister": "El registro en el que está inscrita la empresa, con su número.",

@@ -2,7 +2,7 @@
   "setupGrowSaveFailed": "Das konnte nicht gespeichert werden. Versuchen Sie es erneut.",
   "setupGrowLegalAskTitle": "Fragen Sie Ihre Steuerberatung",
   "setupGrowLegalAskIntro": "Ihre Steuerberatung kennt diese Antworten. Fragen Sie, bevor Sie ausfüllen:",
-  "setupGrowLegalAskRegime": "Welche Umsatzsteuerregelung für den Space gilt.",
+  "setupGrowLegalAskRegime": "Welche Umsatzsteuerregelung für das Unternehmen gilt.",
   "setupGrowLegalAskNumber": "Welche Nummer Ihre Rechnungen tragen müssen: die USt-IdNr. oder die Registernummer des Unternehmens.",
   "setupGrowLegalAskForm": "Die Rechtsform und das Stammkapital, so wie sie gedruckt werden müssen.",
   "setupGrowLegalAskRegister": "Das Register, in das das Unternehmen eingetragen ist, mit seiner Nummer.",

@@ -160,12 +160,11 @@ void main() {
     expect(_answer(steps, goal: _goal('invoice', ['later_step', 'places'])).firstGoal?.steps, hasLength(1));
   });
 
-  test('the goal keeps its steps through observed times, and loses those a kind has not', () {
+  test('the goal loses the steps a kind has not', () {
     final status = _answer([
       _step('places', 'needs_configuration'),
       _step('pricing', 'needs_configuration'),
     ], goal: _goal('place_booking', ['places', 'pricing']));
-    expect(status.withObserved({'places': (low: 7, high: 9)}).firstGoal?.steps.first.observed?.low, 7);
     expect(status.withoutSteps({'places'}).firstGoal?.steps.single.step, 'pricing');
     expect(status.withoutSteps({'places', 'pricing'}).firstGoal, isNull);
   });

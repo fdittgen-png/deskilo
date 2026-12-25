@@ -55215,7 +55215,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupGrowLegalAskRegime =>
-      'Quel régime de TVA s\'applique à l\'espace.';
+      'Quel régime de TVA s\'applique à l\'entreprise.';
 
   @override
   String get setupGrowLegalAskRegister =>
@@ -56761,7 +56761,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupStepTitleOnlinePayments => 'Paiement en ligne';
 
   @override
-  String get setupStepTitlePaymentMethods => 'Comment les membres paient';
+  String get setupStepTitlePaymentMethods => 'Comment recevoir vos paiements';
 
   @override
   String get setupStepTitlePlaces => 'Places sur le plan';

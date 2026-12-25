@@ -104,25 +104,6 @@ void main() {
     }
   });
 
-  test('a time is a range: the estimate to twice it, summed for the '
-      'next milestone', () {
-    expect(status.steps.first.estimate, (low: 3, high: 6));
-    // places and member_rights, 3 min each.
-  });
-
-  test('a step the instance observed says its observed range; the others '
-      'keep the catalogue rule, and the milestone sums them end to end', () {
-    final observed = status.withObserved({'places': (low: 4, high: 7)});
-    final places = observed.steps.singleWhere((s) => s.step == 'places');
-    final rights = observed.steps.singleWhere(
-      (s) => s.step == 'member_rights',
-    );
-    expect(places.estimate, (low: 4, high: 7));
-    expect(places.estimateMinutes, 3, reason: 'the catalogue figure stays');
-    expect(rights.estimate, (low: 3, high: 6));
-    expect(_ids(observed.toDo), _ids(status.toDo), reason: 'nothing moved');
-  });
-
   test('a step says whether a person has set it, and counts as done only '
       'then', () {
     SetupStepStatus read(String state, [Object? value]) =>
@@ -139,10 +120,6 @@ void main() {
     expect(read('ready').settled, isTrue);
     expect(read('needs_configuration').settled, isFalse);
     expect(read('ready', 'a later word').value, isNull);
-    expect(
-      read('ready', 'usual').withObserved((low: 1, high: 2)).value,
-      SetupStepValue.usual,
-    );
   });
 
   test('a route that is not in the app is never followed', () {

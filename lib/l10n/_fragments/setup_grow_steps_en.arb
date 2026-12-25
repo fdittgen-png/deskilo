@@ -11,7 +11,7 @@
   "@setupGrowLegalAskIntro": {
     "description": "#2875 setup grow steps: setupGrowLegalAskIntro"
   },
-  "setupGrowLegalAskRegime": "Which VAT regime applies to the space.",
+  "setupGrowLegalAskRegime": "Which VAT regime applies to the business.",
   "@setupGrowLegalAskRegime": {
     "description": "#2875 setup grow steps: setupGrowLegalAskRegime"
   },

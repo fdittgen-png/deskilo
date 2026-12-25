@@ -35,7 +35,7 @@
   "@setupStepTitleServices": {
     "description": "#3485 setupStepTitle: the label for case 'services'."
   },
-  "setupStepTitlePaymentMethods": "How members pay",
+  "setupStepTitlePaymentMethods": "How you get paid",
   "@setupStepTitlePaymentMethods": {
     "description": "#3485 setupStepTitle: the label for case 'payment_methods'."
   },

@@ -55122,7 +55122,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupGrowLegalAskRegime =>
-      'Welche Umsatzsteuerregelung für den Space gilt.';
+      'Welche Umsatzsteuerregelung für das Unternehmen gilt.';
 
   @override
   String get setupGrowLegalAskRegister =>
@@ -56658,7 +56658,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupStepTitleOnlinePayments => 'Online-Zahlung';
 
   @override
-  String get setupStepTitlePaymentMethods => 'Wie Mitglieder zahlen';
+  String get setupStepTitlePaymentMethods => 'Wie Sie bezahlt werden';
 
   @override
   String get setupStepTitlePlaces => 'Plätze auf dem Plan';

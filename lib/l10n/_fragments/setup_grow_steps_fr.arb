@@ -2,7 +2,7 @@
   "setupGrowSaveFailed": "L'enregistrement n'a pas abouti. Réessayez.",
   "setupGrowLegalAskTitle": "Demandez à votre expert-comptable",
   "setupGrowLegalAskIntro": "Votre expert-comptable connaît ces réponses. Demandez-les avant de remplir :",
-  "setupGrowLegalAskRegime": "Quel régime de TVA s'applique à l'espace.",
+  "setupGrowLegalAskRegime": "Quel régime de TVA s'applique à l'entreprise.",
   "setupGrowLegalAskNumber": "Quel numéro vos factures doivent porter : le numéro de TVA ou le numéro d'immatriculation de l'entreprise.",
   "setupGrowLegalAskForm": "La forme juridique et le capital social, tels qu'ils doivent être imprimés.",
   "setupGrowLegalAskRegister": "Le registre où l'entreprise est immatriculée, avec son numéro.",

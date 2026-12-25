@@ -84132,7 +84132,7 @@ abstract class AppLocalizations {
   /// #2875 setup grow steps: setupGrowLegalAskRegime
   ///
   /// In en, this message translates to:
-  /// **'Which VAT regime applies to the space.'**
+  /// **'Which VAT regime applies to the business.'**
   String get setupGrowLegalAskRegime;
 
   /// #2875 setup grow steps: setupGrowLegalAskRegister
@@ -86555,7 +86555,7 @@ abstract class AppLocalizations {
   /// #3485 setupStepTitle: the label for case 'payment_methods'.
   ///
   /// In en, this message translates to:
-  /// **'How members pay'**
+  /// **'How you get paid'**
   String get setupStepTitlePaymentMethods;
 
   /// #3485 setupStepTitle: the label for case 'places'.

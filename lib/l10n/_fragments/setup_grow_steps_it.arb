@@ -2,7 +2,7 @@
   "setupGrowSaveFailed": "Non è stato possibile salvare. Riprovi.",
   "setupGrowLegalAskTitle": "Chieda al Suo commercialista",
   "setupGrowLegalAskIntro": "Il Suo commercialista conosce queste risposte. Le chieda prima di compilare:",
-  "setupGrowLegalAskRegime": "Quale regime IVA si applica allo spazio.",
+  "setupGrowLegalAskRegime": "Quale regime IVA si applica all'attività.",
   "setupGrowLegalAskNumber": "Quale numero devono riportare le Sue fatture: la partita IVA o il numero di registrazione dell'impresa.",
   "setupGrowLegalAskForm": "La forma giuridica e il capitale sociale, come devono essere stampati.",
   "setupGrowLegalAskRegister": "Il registro in cui è iscritta l'impresa, con il relativo numero.",

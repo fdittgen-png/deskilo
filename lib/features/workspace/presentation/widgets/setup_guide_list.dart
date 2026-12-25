@@ -142,6 +142,7 @@ class _GuideList extends ConsumerWidget {
                   SetupNextCard(
                     step: next,
                     neededFor: plan.waitsForNext,
+                    selected: beside?.open == 'step/${next.step}',
                     onOpen: () => _open(context, next),
                     onKeep: () => _act(context, ref, next),
                   ),

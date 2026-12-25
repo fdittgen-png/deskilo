@@ -35,6 +35,19 @@ final SetupStatus _status = demoSetupStatus(
   ready: {'basics', 'hours'},
 );
 
+/// A business with only its look left to do: the guide's own address shows it.
+const _onlyLook = SetupStatus(
+  steps: [
+    SetupStepStatus(
+      step: 'look',
+      milestone: 'bookable',
+      required: false,
+      state: SetupStepState.needsConfiguration,
+      route: '/setup/step/look',
+    ),
+  ],
+);
+
 final _steps = find.byKey(const ValueKey('setup-desk-steps'));
 final _keep = find.byKey(const ValueKey('wizard-keep-draft'));
 final _leave = find.byKey(const ValueKey('wizard-discard-draft'));
@@ -43,12 +56,13 @@ Future<FakeLocalSetupRepository> _pump(
   WidgetTester tester, {
   required Size size,
   String at = '/setup',
+  SetupStatus? status,
 }) async {
   SharedPreferences.setMockInitialValues({});
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final server = FakeLocalSetupRepository(status: _status);
+  final server = FakeLocalSetupRepository(status: status ?? _status);
   await tester.pumpWidget(
     ProviderScope(
       overrides: standardTestOverrides(localSetup: server),
@@ -56,13 +70,24 @@ Future<FakeLocalSetupRepository> _pump(
     ),
   );
   await tester.pumpAndSettle();
-  _router(tester).go(at);
-  await tester.pumpAndSettle();
+  await _go(tester, at);
   return server;
 }
 
 GoRouter _router(WidgetTester tester) =>
     GoRouter.of(tester.element(find.byType(Navigator).first));
+
+/// Does [act] and lets the page or the question it opens settle.
+Future<void> _then(WidgetTester tester, FutureOr<void> Function() act) async {
+  await act();
+  await tester.pumpAndSettle();
+}
+
+/// Goes to [path], as an entry of the menu does.
+Future<void> _go(WidgetTester tester, String path) => _then(tester, () => _router(tester).go(path));
+
+/// Taps [target].
+Future<void> _press(WidgetTester tester, Finder target) => _then(tester, () => tester.tap(target));
 
 String _at(WidgetTester tester) => _router(tester).state.uri.path;
 
@@ -127,6 +152,39 @@ void main() {
     expect(_at(tester), '/setup');
     expect(find.byKey(const ValueKey('setup-look-hex')), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the menu asks once before it leaves a step with a draft, on the guide\'s own address and on the step\'s', (
+    tester,
+  ) async {
+    await _pump(tester, size: const Size(1440, 1000), status: _onlyLook);
+    for (final at in ['/setup', '/setup/step/look']) {
+      await _go(tester, at);
+      await _typeDraft(tester);
+      await _go(tester, '/members');
+      expect(_keep, findsOneWidget, reason: 'leaving $at asks');
+      await _press(tester, _keep);
+      expect(_at(tester), at);
+      expect(find.text('#123456'), findsOneWidget);
+      await _go(tester, '/members');
+      await _press(tester, _leave);
+      expect(_leave, findsNothing, reason: 'asked once');
+      expect(_at(tester), '/members');
+    }
+    // without a draft it asks nothing
+    await _go(tester, '/setup/step/hours');
+    await _go(tester, '/members');
+    expect(_at(tester), '/members');
+  });
+
+  testWidgets('a step left clean for the guide\'s own address still asks for what is typed there afterwards', (
+    tester,
+  ) async {
+    await _pump(tester, size: const Size(1440, 1000), status: _onlyLook, at: '/setup/step/look');
+    await _go(tester, '/setup');
+    await _typeDraft(tester);
+    await _go(tester, '/members');
+    expect(_keep, findsOneWidget);
   });
 
   testWidgets('a phone keeps the guide as its own page', (tester) async {

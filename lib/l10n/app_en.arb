@@ -71549,7 +71549,7 @@
   "@setupGrowLegalAskNumber": {
     "description": "#2875 setup grow steps: setupGrowLegalAskNumber"
   },
-  "setupGrowLegalAskRegime": "Which VAT regime applies to the space.",
+  "setupGrowLegalAskRegime": "Which VAT regime applies to the business.",
   "@setupGrowLegalAskRegime": {
     "description": "#2875 setup grow steps: setupGrowLegalAskRegime"
   },
@@ -73437,7 +73437,7 @@
   "@setupStepTitleOnlinePayments": {
     "description": "#3485 setupStepTitle: the label for case 'online_payments'."
   },
-  "setupStepTitlePaymentMethods": "How members pay",
+  "setupStepTitlePaymentMethods": "How you get paid",
   "@setupStepTitlePaymentMethods": {
     "description": "#3485 setupStepTitle: the label for case 'payment_methods'."
   },

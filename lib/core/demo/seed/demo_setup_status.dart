@@ -80,7 +80,6 @@ SetupStepStatus _stepStatus(
     route: s.route,
     blockedBy: blockedBy,
     manual: s.evidence == 'manual',
-    estimateMinutes: s.estimateMinutes,
     // The owner of a demo space set it up: what the space holds is set, never
     // only the start of a new business.
     value: !applies

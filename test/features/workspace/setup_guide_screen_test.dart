@@ -62,7 +62,6 @@ Future<List<String>> _pump(
   SetupStatus status, {
   Widget? home,
   Set<WorkspaceFeature>? features,
-  Map<String, SetupEstimate> observed = const {},
 }) async {
   final pushed = <String>[];
   GoRoute target(String path) => GoRoute(
@@ -84,8 +83,7 @@ Future<List<String>> _pump(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(
-          localSetup: FakeLocalSetupRepository(status: status)
-            ..timingRanges = observed,
+          localSetup: FakeLocalSetupRepository(status: status),
         ),
         if (features != null)
           enabledFeaturesSyncProvider.overrideWithValue(features),

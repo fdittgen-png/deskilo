@@ -11,6 +11,7 @@ import '../../../../core/demo/presentation/demo_entry_sheet.dart';
 import '../../../../core/demo/presentation/demo_environment.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/dictionary_labels.dart';
@@ -67,11 +68,13 @@ class SetupGoalHeading extends StatelessWidget {
 }
 
 /// The step to do now: what it is about and the button that opens it, or for
-/// the usual values a yes and a way to change them.
+/// the usual values a yes and a way to change them. With its page open beside
+/// the list it is marked as the chosen one and offers no way to open it.
 class SetupNextCard extends ConsumerWidget {
   const SetupNextCard({
     required this.step,
     required this.neededFor,
+    required this.selected,
     required this.onOpen,
     required this.onKeep,
     super.key,
@@ -81,6 +84,9 @@ class SetupNextCard extends ConsumerWidget {
 
   /// The step of the goal that waits for this one, if it is not itself one.
   final SetupStepStatus? neededFor;
+
+  /// Whether this step's page is the one open beside the list.
+  final bool selected;
   final VoidCallback onOpen;
   final VoidCallback onKeep;
 
@@ -94,10 +100,42 @@ class SetupNextCard extends ConsumerWidget {
     final example =
         DemoEnvironment.maybeOf(context) == null &&
         ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.demoMode);
-    return Card(
-      key: const ValueKey('setup-guide-next'),
+    final buttons = [
+      // the page beside the list has no such answer, so the card keeps it
+      if (usual)
+        FilledButton(
+          key: ValueKey('setup-step-keep-${step.step}'),
+          onPressed: onKeep,
+          child: Text(l10n.setupValueKeep),
+        ),
+      if (!selected && usual)
+        OutlinedButton(
+          key: ValueKey('setup-guide-next-${step.step}'),
+          onPressed: onOpen,
+          child: Text(l10n.setupValueChange),
+        ),
+      if (!selected && !usual)
+        FilledButton(
+          key: ValueKey('setup-guide-next-${step.step}'),
+          onPressed: onOpen,
+          child: Text(l10n.setupStepContinue),
+        ),
+      if (!selected && !usual && example)
+        TextButton(
+          key: ValueKey('setup-guide-demo-${step.step}'),
+          onPressed: () => offerDemoEntry(context, ref, link: DemoLink.example(to: step.route)),
+          child: Text(l10n.setupGuideTryDemo),
+        ),
+    ];
+    final card = Card(
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       color: theme.colorScheme.primaryContainer,
+      shape: selected
+          ? RoundedRectangleBorder(
+              borderRadius: AppRadius.mdAll,
+              side: BorderSide(color: theme.colorScheme.primary, width: 2),
+            )
+          : null,
       child: Padding(
         padding: AppSpacing.mdAll,
         child: Column(
@@ -112,41 +150,15 @@ class SetupNextCard extends ConsumerWidget {
                 key: const ValueKey('setup-guide-needed-for'),
               ),
             if (waits != null) Text(waits),
-            const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.xs,
-              children: usual
-                  ? [
-                      FilledButton(
-                        key: ValueKey('setup-step-keep-${step.step}'),
-                        onPressed: onKeep,
-                        child: Text(l10n.setupValueKeep),
-                      ),
-                      OutlinedButton(
-                        key: ValueKey('setup-guide-next-${step.step}'),
-                        onPressed: onOpen,
-                        child: Text(l10n.setupValueChange),
-                      ),
-                    ]
-                  : [
-                      FilledButton(
-                        key: ValueKey('setup-guide-next-${step.step}'),
-                        onPressed: onOpen,
-                        child: Text(l10n.setupStepContinue),
-                      ),
-                      if (example)
-                        TextButton(
-                          key: ValueKey('setup-guide-demo-${step.step}'),
-                          onPressed: () => offerDemoEntry(context, ref, link: DemoLink.example(to: step.route)),
-                          child: Text(l10n.setupGuideTryDemo),
-                        ),
-                    ],
-            ),
+            if (buttons.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.sm),
+              Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.xs, children: buttons),
+            ],
           ],
         ),
       ),
     );
+    return Semantics(key: const ValueKey('setup-guide-next'), container: true, selected: selected, child: card);
   }
 }
 

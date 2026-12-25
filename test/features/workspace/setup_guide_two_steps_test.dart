@@ -3,6 +3,8 @@
 // The setup guide as one list: the first goal, the one or two steps before it
 // and one counter, on a phone, a tablet and a wide window. Everything else
 // waits, folded, under Later.
+import 'dart:ui' show Tristate;
+
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
@@ -21,6 +23,15 @@ import '../../helpers/mock_providers.dart';
 class _Server extends FakeLocalSetupRepository {
   _Server({super.status});
   bool refuses = false;
+
+  /// Whether the app asked how long the steps took the instance, which nothing shows any more.
+  bool askedForTimes = false;
+
+  /// Older apps ask for the times; this one must not.
+  Future<Map<String, ({int low, int high})>> stepTimingRanges() {
+    askedForTimes = true;
+    throw StateError('nobody shows the times');
+  }
 
   @override
   Future<void> acknowledgeStep(String workspaceId, String step) =>
@@ -125,7 +136,8 @@ void main() {
       expect(find.textContaining('of 2 done'), findsOneWidget);
       expect(find.text('0 of 2 done'), findsOneWidget);
       expect(find.text('Setup guide'), findsOneWidget);
-      expect(_key('setup-guide-next-legal_identity'), findsOneWidget);
+      // on a wide window the step's own page stands beside the card
+      expect(_key('setup-guide-next-legal_identity'), size.width < 840 ? findsOneWidget : findsNothing);
       expect(_key('setup-step-payment_methods'), findsOneWidget);
       expect(find.textContaining('checked'), findsNothing);
       expect(find.textContaining('milestone'), findsNothing);
@@ -180,6 +192,46 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 5));
     await _tap(tester, 'setup-step-keep-pricing');
     expect(find.text('2 of 2 done'), findsOneWidget);
+  });
+
+  testWidgets('beside its own page the card of the next step has no button to open it and is the one chosen', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _open(tester, _answer(), size: _windows.last);
+    expect(_key('setup-guide-next'), findsOneWidget);
+    expect(_key('setup-guide-next-legal_identity'), findsNothing);
+    expect(find.descendant(of: _key('setup-guide-next'), matching: find.byType(FilledButton)), findsNothing);
+    expect(
+      tester.getSemantics(_key('setup-guide-next')).getSemanticsData().flagsCollection.isSelected,
+      Tristate.isTrue,
+      reason: 'a screen reader hears that this step is the one open',
+    );
+    // with another step open beside the list, the card leads back to its own
+    await _tap(tester, 'setup-step-payment_methods');
+    expect(
+      tester.getSemantics(_key('setup-guide-next')).getSemanticsData().flagsCollection.isSelected,
+      isNot(Tristate.isTrue),
+    );
+    await _tap(tester, 'setup-guide-next-legal_identity');
+    expect(_router(tester).state.uri.path, '/setup/step/legal_identity');
+    expect(_key('setup-guide-next-legal_identity'), findsNothing);
+    semantics.dispose();
+  });
+
+  testWidgets('usual values can be kept from the card while their page is open beside it', (tester) async {
+    final server = await _open(
+      tester,
+      _answer(usual: {'pricing'}, off: {}, goal: _bookAPlace, set: {'places'}),
+      size: _windows.last,
+    );
+    expect(_key('setup-guide-next-pricing'), findsNothing);
+    await _tap(tester, 'setup-step-keep-pricing');
+    expect(server.stepCalls, ['ack:pricing']);
+  });
+
+  testWidgets('the guide never asks how long the steps took', (tester) async {
+    final server = await _open(tester, _answer());
+    expect(find.text('0 of 2 done'), findsOneWidget);
+    expect(server.askedForTimes, isFalse);
   });
 
   testWidgets('Later is closed and opens', (tester) async {
@@ -254,7 +306,7 @@ void main() {
   });
 
   testWidgets("Tab reaches the next step's button first", (tester) async {
-    await _open(tester, _answer(), size: _windows.last);
+    await _open(tester, _answer());
     final button = _key('setup-guide-next-legal_identity');
     final list = _key('setup-guide-list');
     // from anywhere before the list, the first stop inside it is the button
