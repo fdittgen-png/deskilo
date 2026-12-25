@@ -27,6 +27,7 @@ import '../../money/providers/business_day_provider.dart' show businessDayProvid
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../application/session_fee_commands.dart';
 import '../domain/session_fee_changes.dart';
+import '../domain/session_fee_worth.dart';
 import '../providers/session_fee_providers.dart';
 import 'session_fee_document.dart';
 import 'session_fee_line_sheets.dart';
@@ -36,6 +37,7 @@ import 'session_fee_settle_list.dart';
 import 'session_fee_statement_lines.dart';
 import 'session_fee_statements_screen.dart' show feeMonthOf;
 import 'session_fee_words.dart';
+import 'session_fee_worth_changed.dart';
 
 /// `/money/fee-statements/:supplierId`, for the month [month] lies in, or the last that is over.
 class SessionFeeStatementScreen extends ConsumerWidget {
@@ -101,6 +103,24 @@ class _FeeStatementBodyState extends ConsumerState<_FeeStatementBody> {
 
   /// The statement as it was last read, which is the one a sheet left open writes on.
   SessionFeeStatement? get _statement => _in(widget.fees);
+
+  /// The statement of the last read that ended, which a sheet may ask for before the page is drawn again.
+  SessionFeeStatement? get _latest => _in(
+    ref
+            .read(supplierFeesProvider((workspaceId: widget.workspaceId, supplierId: widget.supplierId)))
+            .settled ??
+        widget.fees,
+  );
+
+  /// Opens the correction that takes [change] over, filled in with what the statement read last says of it.
+  Future<void> _takeOver(FeeWorthChange change, String currency) => showFeeCorrectionSheet(
+    context,
+    currency: currency,
+    confirmed: const [],
+    write: _write,
+    moved: () => _moved,
+    taken: () => _latest?.worthChanged.where((c) => c.lineId == change.lineId).firstOrNull,
+  );
 
   /// Reads the statement again, a proposed one brought to what the sessions and the fees say now, and answers it.
   Future<SessionFeeStatement?> _reread() async {
@@ -169,7 +189,7 @@ class _FeeStatementBodyState extends ConsumerState<_FeeStatementBody> {
 
   /// Sends a line written on a sheet, on the statement as it stands when it is sent.
   Future<String?> _write(FeeLineChange change) =>
-      _run((_) => _commands.changeLine(widget.workspaceId, _statement!, change));
+      _run((_) => _commands.changeLine(widget.workspaceId, _latest!, change));
 
   /// Asks before confirming, then confirms or links an invoice first.
   Future<void> _confirm(SessionFeeStatement s, {required bool makesBill, required List<PurchaseSummary>? bills}) async {
@@ -264,6 +284,14 @@ class _FeeStatementBodyState extends ConsumerState<_FeeStatementBody> {
               ? null
               : () => _act((_) => _commands.confirm(widget.workspaceId, s, replaceRejected: true)),
         ),
+        if (s.worthChanged.isNotEmpty) ...[
+          const FormGap.large(),
+          SessionFeeWorthChanged(
+            changes: s.worthChanged,
+            currency: s.currency,
+            onTake: _busy ? null : (change) => _takeOver(change, s.currency),
+          ),
+        ],
         if (s.toSettle.isNotEmpty) ...[
           const FormGap.large(),
           SessionFeeSettleList(

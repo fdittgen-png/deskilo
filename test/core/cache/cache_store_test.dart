@@ -169,6 +169,20 @@ void main() {
       expect(await store.evictExpired(), 1);
       expect(((await store.get('fresh'))!.payload as Map)['a'], 1);
     });
+
+    test('eviction leaves a fresh temporary file alone and removes an old orphan', () async {
+      final store = _seeded(temp);
+      await store.put('seed', 1, ttl: const Duration(minutes: 10));
+      // Written "now" as the app reads the time: a run that believes it is another day moves the app's clock, not the
+      // disk's.
+      final fresh = File('${temp.path}/x.1.tmp')..writeAsStringSync('{')
+        ..setLastModifiedSync(DateTime.now());
+      final orphan = File('${temp.path}/y.2.tmp')..writeAsStringSync('{')
+        ..setLastModifiedSync(DateTime.utc(2020));
+      await store.evictExpired();
+      expect(fresh.existsSync(), isTrue);
+      expect(orphan.existsSync(), isFalse);
+    });
   });
 
   group('cacheable judgement (#572)', () {

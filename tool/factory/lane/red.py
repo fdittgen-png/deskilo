@@ -7,10 +7,11 @@ Use it for the first look at any red run (preview, database preview, merge run, 
 log: on 22 Dec 2026 a log cut to 60 lines hid the ninth of nine failures, which came back as a second red.
   red.py 51022699359            the whole list
   red.py 51022699359 --long     with up to 40 lines of each message instead of 6
-Reads GitHub once per failed job. Exit: 0 printed; 1 the run has no failed job; 2 GitHub did not answer.
+Reads GitHub once per failed job. A cancelled part is no verdict and is named first, with where its test groups stood.
+Exit: 0 printed; 1 the run has no failed job; 2 GitHub did not answer.
 EDIT RULE: never rewrite this file in place; write a copy, try it, and mv it over this file.
 """
-import json, re, subprocess, sys
+import datetime, json, re, subprocess, sys
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 if len(args) != 1 or not re.search(r'\d{6,}', args[0]):
@@ -91,6 +92,22 @@ def findings(log):
     return tests, list(dict.fromkeys(o[:300] for o in other)), leaks
 
 
+def stopped(job):
+    """What to say about a part that was cancelled: how long it ran and, when it ran into its limit, where its test groups stood."""
+    at = lambda t: datetime.datetime.fromisoformat(t.replace('Z', '+00:00'))
+    ran = (at(job['completed_at']) - at(job['started_at'])).total_seconds() / 60 if job.get('started_at') and job.get('completed_at') else 0
+    said = f"NO VERDICT: {job['name']} was cancelled after {ran:.0f} min"
+    if ran < 15:
+        return said
+    last = {}
+    for l in gh(f"jobs/{job['id']}/logs").splitlines():
+        m = re.search(r'(\d\d:\d\d:\d\d)\.\d+Z .*test_bundles/(\w+)\.dart: (test/\S+_test\.dart) ?(.*)', l)
+        if m:
+            last[m[2]] = (m[1], m[3], m[4])
+    rows = [f'  {b}: last heard at {t} UTC, {f} {short(say)}' for b, (t, f, say) in sorted(last.items(), key=lambda x: x[1][0]) if 'tearDownAll' not in say]
+    return '\n'.join([said + '. A test that does not end? In one of these groups the file AFTER the one named never reported:'] + rows)
+
+
 info = json.loads(gh(f'runs/{run}'))
 jobs = json.loads(gh(f'runs/{run}/jobs?per_page=100'))['jobs']
 bad = [j for j in jobs if j['conclusion'] in ('failure', 'timed_out')]
@@ -99,14 +116,23 @@ open_jobs = [j['name'] for j in jobs if j['status'] != 'completed']
 if open_jobs:
     # 22 Dec: a second red came from findings of a part that was still running when the first red was read
     print(f"NOT FINISHED: {len(open_jobs)} part(s) still open ({', '.join(open_jobs[:6])}). This list is NOT complete: read it again when the run has ended, before you start another run.")
+# 25 Dec: a part that ran into its time limit stood beside a red one, was not named, and its endless test came back one run later
+gone = [j for j in jobs if j['conclusion'] == 'cancelled']
+for j in gone:
+    print(stopped(j))
 if not bad:
-    gone = [j['name'] for j in jobs if j['conclusion'] == 'cancelled']
-    print('no failed job' + (f'; cancelled: {", ".join(gone[:8])}' if gone else ''))
+    print('no failed job')
     sys.exit(1)
 count, seen = 0, set()
 for j in bad:
-    tests, other, leaks = findings(gh(f"jobs/{j['id']}/logs"))
+    log = gh(f"jobs/{j['id']}/logs")
+    tests, other, leaks = findings(log)
     print(f"\n== {j['name']} (failed step: {'; '.join(s['name'] for s in j['steps'] if s['conclusion'] == 'failure') or 'none named'})")
+    # The nightly run and a run with a day of its own (scripts/tests_day.sh): what is red there and green today has a fixed
+    # day in it, or books for a tomorrow that is closed. The database job runs its tests on both days, today's first.
+    believed = re.search(r'the tests believe it is (\d+ \w+ \d{4}, [\d:]+ UTC)', log)
+    if believed:
+        print(f'  ON ANOTHER DAY: tests of this job believed it was {believed[1]}. Red there and green today = the test has a fixed day in it: repair the test')
     for name, body in tests.items():
         count += name not in seen
         print(f'  TEST {name}' + (' (also above)' if name in seen else ''))

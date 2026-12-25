@@ -13,6 +13,7 @@ import 'package:deskilo/features/money/domain/reminder_mail.dart';
 import 'package:deskilo/features/money/providers/invoice_mail_providers.dart';
 import 'package:deskilo/features/money/providers/reminder_mail_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart' show TestWidgetsFlutterBinding;
 
 /// Seeded: Ada's usage bill is overdue with no reminder yet (level 1 is due),
 /// Bruno's bill was e-mailed when issued and reminded once, and Chiara has no
@@ -38,6 +39,8 @@ Future<T> withDemoSession<T>(
   )
   use,
 ) async {
+  // The Demo reads files of the app, also in a test file that runs alone and starts nothing itself.
+  TestWidgetsFlutterBinding.ensureInitialized();
   final fixture = DemoFixture.build();
   final container = ProviderContainer(overrides: demoOverrides(fixture));
   try {
