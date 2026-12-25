@@ -4,6 +4,7 @@
 // phone a sheet from below, whatever asked for it. It has a name and a way to put it away, and a task asks before it loses
 // what was typed.
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:deskilo/core/ui/adaptive/task_surface.dart';
 import 'package:deskilo/core/ui/app_date_picker.dart';
@@ -205,6 +206,27 @@ void main() {
     expect(find.byType(MeSheet), findsOneWidget);
     semantics.dispose();
   });
+
+  for (final (name, show) in [
+    ('a look at one thing', (BuildContext context) => MePeek.show<int>(context, builder: (_) => _content)),
+    (
+      'a sheet one types in',
+      (BuildContext context) => showAppSheet<int>(context: context, isScrollControlled: true, builder: (_) => _content),
+    ),
+    ('a task', (BuildContext context) => showTask<int>(context, size: TaskSize.standard, builder: (_) => _content)),
+  ]) {
+    testWidgets('$name on a phone stands on the keyboard, once, with its act in sight', (tester) async {
+      await pumpInMe(tester, width: 390, height: 844, opener('ask', show));
+      await _ask(tester);
+      final before = tester.getBottomLeft(find.text('Check in')).dy;
+      tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+      addTearDown(tester.view.resetViewInsets);
+      await tester.pumpAndSettle();
+      final after = tester.getBottomLeft(find.text('Check in')).dy;
+      expect(after, lessThan(844 - 300));
+      expect(after, greaterThanOrEqualTo(math.min(before, 844 - 300 - 48)), reason: 'the room of the keyboard is left once');
+    });
+  }
 
   testWidgets('what is long scrolls under the name, with the act in sight', (tester) async {
     await pumpInMe(
