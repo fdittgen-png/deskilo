@@ -23,7 +23,9 @@ begin
    left join public.standalone_invoice_drafts d on d.workspace_id=w and d.id=x.invoice
    where x.workspace_id=w and x.project=p.id
  ), issued as materialized (
-  select i.id,i.voided_at is null and i.settled_by_invoice_id is null stands,public.invoice_still_due_cents(i.id) due
+  -- voided, replaced or credited whole, it stands no longer: nothing of it was sold
+  select i.id,public.invoice_still_due_cents(i.id) due,i.voided_at is null and i.settled_by_invoice_id is null and not exists(select
+     from public.invoices c where c.workspace_id=w and c.credit_of_invoice_id=i.id and c.voided_at is null having -sum(c.total_cents)>=i.total_cents) stands
    from public.invoices i where i.workspace_id=w and i.id in (select issued_invoice_id from entry)
  ), sold as (
   select e.sale,case when e.invoice is null then case when e.day>today then 'planned' else 'ready' end

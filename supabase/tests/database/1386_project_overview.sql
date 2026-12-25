@@ -2,11 +2,12 @@
 -- A project says where it stands: hours, sales by how far they are, what is unpaid, the next event and, for whoever manages
 -- purchases, cost and margin. Each figure is measured against its source: the sales against the net amounts of the lines that
 -- were issued, unpaid against the rows of the receivables for the same invoices. A cost typed with VAT takes the margin away
--- instead of making it wrong, work of tomorrow is planned and nothing else, work on a voided invoice is counted apart.
+-- instead of making it wrong, work of tomorrow is planned and nothing else, work on a voided or wholly credited invoice is
+-- counted apart.
 -- Reading writes nothing and takes no lock, a save creates no approval, and the table of rights holds for every operation of
 -- the book: the owner, a colleague who sees the finances, a member, another business and an assistant. Rolled back.
 begin;
-select plan(77);
+select plan(79);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001387' || lpad(n::text, 4, '0'))::uuid;
@@ -68,7 +69,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
   from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address) values
-  (pg_temp.u(101), 'Overview 1386', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"invoicing": true, "standaloneInvoicing": true, "purchases": true}',
+  (pg_temp.u(101), 'Overview 1386', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"invoicing": true, "standaloneInvoicing": true, "purchases": true, "invoiceCreditNotes": true}',
    '{"co_owner": ["issueInvoices"], "admin": ["viewFinances"]}', 'vat_registered', 'FR40303265045', '30326504500014',
    '4 avenue de Castelnau', 'Pézenas', '34120', '4 avenue de Castelnau, 34120 Pézenas'),
   (pg_temp.u(102), 'Overview 1386 yen', 'FR', 'JPY', 'Asia/Tokyo', pg_temp.u(5), '{"standaloneInvoicing": true}', '{}',
@@ -169,6 +170,23 @@ select is(pg_temp.over(404) -> 'sales' -> 'invoiced', (select facts from made wh
 do $$ begin perform public.void_invoice((select id from made where what = 'third')); end $$;
 select ok((select o -> 'on_void_invoice' = '5' and o -> 'unpaid' = '0' and o -> 'sales' = '{"planned": 0, "ready": 0, "in_review": 0, "invoiced": 0, "paid": 0}'
   from pg_temp.over(404) o), 'work on a voided invoice is in no figure; its five entries are named');
+
+-- ── work on an invoice that was credited: in part it stays invoiced, whole it is counted apart like a voided one ──
+create function pg_temp.credit(p_invoice uuid, p_quantity text) returns void language sql as $f$
+  select public.issue_invoice_credit_note_v1(pg_temp.u(101), p_invoice, gen_random_uuid(),
+    jsonb_build_array(jsonb_build_object('line_id', lines -> 0 #>> '{commercial,line_id}', 'quantity', p_quantity))) from public.invoices where id = p_invoice
+$f$;
+do $$ begin
+  perform pg_temp.must('create', pg_temp.book(406));
+  perform pg_temp.must('add', pg_temp.work(526, 406));
+  insert into made (what, id) values ('fourth', pg_temp.issued(pg_temp.drafted(406)));
+  perform pg_temp.credit((select id from made where what = 'fourth'), '0.5');
+end $$;
+select ok((select o -> 'sales' -> 'invoiced' = '8000' and o -> 'unpaid' = '4800' and not o ? 'on_void_invoice' from pg_temp.over(406) o),
+  'half of it credited: the work is invoiced, and the other half is unpaid');
+do $$ begin perform pg_temp.credit((select id from made where what = 'fourth'), '0.5'); end $$;
+select ok((select o -> 'on_void_invoice' = '1' and o -> 'unpaid' = '0' and o -> 'sales' = '{"planned": 0, "ready": 0, "in_review": 0, "invoiced": 0, "paid": 0}'
+  from pg_temp.over(406) o), 'credited whole: nobody paid it, so it is in no figure and named apart');
 
 -- ── the next event ──
 insert into public.project_entries (id, workspace_id, project, kind, label, day, at_time, minutes)

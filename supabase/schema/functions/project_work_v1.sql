@@ -10,6 +10,7 @@ declare
  p public.freelance_projects;
  n public.freelance_projects;
  seen int := (data->>'expected_revision')::int;
+ buys boolean := public.has_permission(w,'managePurchases'); -- asked once, also for a book of thousands of entries
  e public.project_entries;
  sid uuid := (data->>'supplier')::uuid;
  key_id uuid := (data->>'id')::uuid;
@@ -31,15 +32,15 @@ begin
  perform public.issuing_member(w);
  if not public.feature_effective(w,'standaloneInvoicing') then perform public.refuse('DKN01', '{"reason": "feature"}'::jsonb, 'invoicing is off'); end if;
  if op not in ('list','draft','overview') then perform public.command_actor(w,'issueInvoices','standaloneInvoicing'); end if;
- if op in ('create','update') and data ? 'cost_budget' and not public.has_permission(w,'managePurchases') then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
+ if op in ('create','update') and data ? 'cost_budget' and not buys then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
  if op in ('create','add','convert','remove') and key_id is null then
   perform public.refuse('DKG11', '{"field": "id", "reason": "missing"}'::jsonb, 'an id is required');
  end if;
  if op='list' then
-  return jsonb_build_object('projects',(select coalesce(jsonb_agg(case when public.has_permission(w,'managePurchases') then to_jsonb(a)
+  return jsonb_build_object('projects',(select coalesce(jsonb_agg(case when buys then to_jsonb(a)
       else to_jsonb(a)-'cost_budget' end order by starts desc),'[]') from public.freelance_projects a where workspace_id=w),
-   'entries',(select coalesce(jsonb_agg(case when public.has_permission(w,'managePurchases') then to_jsonb(b)
-      else to_jsonb(b)-'bill'-'cost'-'cost_net'-'supplier' end order by day desc,at_time),'[]') from public.project_entries b where workspace_id=w and (b.supplier is null or public.has_permission(w,'managePurchases'))));
+   'entries',(select coalesce(jsonb_agg(case when buys then to_jsonb(b)
+      else to_jsonb(b)-'bill'-'cost'-'cost_net'-'supplier' end order by day desc,at_time),'[]') from public.project_entries b where workspace_id=w and (b.supplier is null or buys)));
  elsif op='overview' then
   return public.project_overview(w,(data->>'project')::uuid);
  elsif op='create' then
@@ -101,11 +102,11 @@ begin
     order by x.kind desc,x.day,x.at_time nulls last,x.id),'[]'::jsonb),max(x.day)
    into draft_lines,last_day
    from public.project_entries x where x.workspace_id=w and x.project=p.id and x.kind in ('Time','Sale')
-    and x.invoice is null and x.bill is null and (x.supplier is null or public.has_permission(w,'managePurchases'));
+    and x.invoice is null and x.bill is null and (x.supplier is null or buys);
   if jsonb_array_length(draft_lines)=0 then perform public.refuse('DKG11', '{"field": "entries", "reason": "none_open"}'::jsonb, 'nothing open to invoice'); end if;
   sale:=public.save_standalone_invoice_draft_v1(w,null,null,p.customer,last_day,null,'','',draft_lines);
   for e in select * from public.project_entries x where x.workspace_id=w and x.project=p.id and x.kind in ('Time','Sale')
-    and x.invoice is null and x.bill is null and (x.supplier is null or public.has_permission(w,'managePurchases')) loop
+    and x.invoice is null and x.bill is null and (x.supplier is null or buys) loop
    buy:=null;
    if e.supplier is not null then
     buy:=public.save_purchase_draft_v1(w,gen_random_uuid(),null,jsonb_build_object('kind','bill','supplier_id',e.supplier,
@@ -117,7 +118,7 @@ begin
   return public.project_draft_answer(w,(sale->>'draft_id')::uuid);
  end if;
  if op in ('add','convert') then
-  if sid is not null and not public.has_permission(w,'managePurchases') then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
+  if sid is not null and not buys then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
   if public.command_request_begin(w,asked,'project_'||op,content) is not null then return '{"replayed": true}'; end if;
   if op='convert' then
    delete from public.project_entries where workspace_id=w and project=p.id and id=key_id and kind='Event' and supplier is null and data->>'kind'='Time';
@@ -141,7 +142,7 @@ begin
   return '{"replayed": true}'; -- somebody already took it out
  end if;
  select * into strict e from public.project_entries where workspace_id=w and project=p.id and id=key_id for update;
- if e.supplier is not null and not public.has_permission(w,'managePurchases') then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
+ if e.supplier is not null and not buys then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
  if op='remove' and e.invoice is null and e.bill is null then
   delete from public.project_entries where id=e.id;
   return '{}';
