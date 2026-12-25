@@ -323,9 +323,16 @@ final class StockTagRefused extends StockConfigFailure {
 
   static const _ownerKey = 'owner';
   static const _unitKey = 'unit';
+  static const _lineKey = 'line';
 
   /// What the tag is bound to, when the server said it (DKG22); empty otherwise.
   String get owner => '${detail[_ownerKey] ?? ''}';
+
+  /// The line of the request the refusal is about, counted from 1, when the server named it.
+  int? get line {
+    final line = detail[_lineKey];
+    return line is int ? line : null;
+  }
 
   /// The place of the piece among the line's tags, when the server named it.
   int? get piece {

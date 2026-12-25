@@ -165,7 +165,7 @@ void main() {
         final other = await _category(repo, 'other');
         await tapRowAction(tester, 'expense-category', 'up', other.id);
         final order = [for (final c in await repo.categories('ws-1')) if (!c.retired) c.code];
-        expect(order, ['coffee', 'supplies', 'equipment', 'rent', 'other', 'subscriptions']);
+        expect(order, ['coffee', 'supplies', 'equipment', 'rent', 'subscriptions', 'other', 'bank_charges']);
 
         await tapRowAction(tester, 'expense-category', 'retire', other.id);
         expect((await _category(repo, 'other')).retired, isTrue);

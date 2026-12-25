@@ -13,7 +13,6 @@
   "stockCostUnknown": "Coste no registrado",
   "stockEmpty": "Todavía no hay nada en existencias.",
   "stockEmptyFiltered": "Nada coincide con estos filtros.",
-  "stockEmptyCount": "Introducir lo que hay en sus estanterías",
   "stockEmptyOrder": "Nuevo pedido de compra",
   "stockMovementsEmpty": "Aquí aparecerá cada entrega, traslado, venta y corrección de su mercancía.",
   "stockReadFailed": "No se pudieron leer las existencias. Nada se muestra como vacío: inténtelo de nuevo.",

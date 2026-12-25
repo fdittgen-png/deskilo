@@ -22,6 +22,7 @@ begin
       when 'vat_pending' then 'liability'
       when 'revenue' then 'income'
       when 'revenue_goods' then 'income'
+      when 'other_income' then 'income'
       when 'expenses' then 'expense'
       when 'purchases_goods' then 'expense'
       when 'write_off' then 'expense'

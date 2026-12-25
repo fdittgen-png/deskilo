@@ -5,6 +5,7 @@
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_operations.dart';
+import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_operations.dart';
@@ -19,7 +20,7 @@ _shop() async {
   final main = (await config.places(demoFirstSpaceId))
       .firstWhere((p) => p.code == 'MAIN')
       .id;
-  return (ledger: ledger, ops: DemoStockOperations(ledger), main: main);
+  return (ledger: ledger, ops: DemoStockOperations(ledger, config: config, tags: DemoStockTags(), mayOpen: () => true), main: main);
 }
 
 Future<void> _takeOut(

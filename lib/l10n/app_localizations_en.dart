@@ -879,6 +879,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindAcquisitionTax => 'Acquisition tax';
 
   @override
+  String get acctKindBankCost => 'Cost from a bank movement';
+
+  @override
+  String get acctKindBankIncome => 'Income from a bank movement';
+
+  @override
   String get acctKindCreditNote => 'Credit note';
 
   @override
@@ -9001,6 +9007,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bookRoleMappedUnreadable =>
       'Mapped to an account this version of the app cannot read.';
+
+  @override
+  String get bookRoleOtherIncome => 'Other income';
 
   @override
   String get bookRolePrepayments => 'Prepaid expenses';
@@ -18493,6 +18502,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseCategoryBadVatRate => 'Enter a rate between 0 and 100.';
 
   @override
+  String get expenseCategoryBankCharges => 'Bank charges';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Built in';
 
   @override
@@ -19108,6 +19120,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetNameAssetValuationRows => 'Asset valuation lines';
+
+  @override
+  String get exportSheetNameBankLineEntries => 'Bank costs and income';
 
   @override
   String get exportSheetNameBookAccounts => 'Chart of accounts';
@@ -59267,9 +59282,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEmpty => 'Nothing is in stock yet.';
 
   @override
-  String get stockEmptyCount => 'Enter what is on your shelves';
-
-  @override
   String get stockEmptyFiltered => 'Nothing matches these filters.';
 
   @override
@@ -59781,6 +59793,135 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockNoLot => 'No lot';
+
+  @override
+  String get stockOpeningAddPlace => 'Add a place';
+
+  @override
+  String stockOpeningAtLine(String item, String problem) {
+    return '$item: $problem';
+  }
+
+  @override
+  String stockOpeningBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items are now in stock.',
+      one: '$count item is now in stock.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningConfirm => 'Confirm';
+
+  @override
+  String get stockOpeningCostInvalid =>
+      'Enter an amount of at least zero, with at most six decimals.';
+
+  @override
+  String get stockOpeningCostUnknown => 'Cost not known';
+
+  @override
+  String stockOpeningEntered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items entered',
+      one: '$count item entered',
+      zero: 'No item entered yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningIntro =>
+      'These items have never moved. Enter how many you have and what one cost. Leave a line empty if you have none.';
+
+  @override
+  String stockOpeningLineValue(String amount) {
+    return 'Together $amount';
+  }
+
+  @override
+  String get stockOpeningLotMissing => 'Enter the lot code.';
+
+  @override
+  String stockOpeningMayBeSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items may already be booked.',
+      one: '$count item may already be booked.',
+    );
+    return 'No answer came. $_temp0 Press Confirm again: nothing is booked twice.';
+  }
+
+  @override
+  String get stockOpeningNoPlace =>
+      'First say where your goods stand: add a place.';
+
+  @override
+  String get stockOpeningNone =>
+      'There is nothing left to enter: every item in stock has already moved.';
+
+  @override
+  String stockOpeningNotBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items were not booked and are still here.',
+      one: '$count item was not booked and is still here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningNotOpen =>
+      'The stock of your business is not set up yet. Turn the function “Stock” off and on again, then come back.';
+
+  @override
+  String get stockOpeningNothing => 'Enter a quantity in at least one line.';
+
+  @override
+  String stockOpeningPieces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pieces read',
+      one: '$count piece read',
+      zero: 'No piece read yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockOpeningQuantity(String unit) {
+    return 'Quantity ($unit)';
+  }
+
+  @override
+  String get stockOpeningTitle => 'Enter what is on your shelves';
+
+  @override
+  String get stockOpeningUnitCost => 'Cost per unit before VAT';
+
+  @override
+  String stockOpeningValue(String amount) {
+    return 'Value $amount';
+  }
+
+  @override
+  String stockOpeningWithoutCost(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count of them without a known cost',
+      one: '$count of them without a known cost',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockOrderNothingInStock => 'Nothing of this order is in stock.';

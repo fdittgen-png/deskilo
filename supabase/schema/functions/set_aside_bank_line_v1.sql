@@ -32,7 +32,7 @@ begin
     return jsonb_build_object('id', p_line_id, 'closure_id', v_done.id, 'kind', v_done.kind,
       'replayed', true, 'status', public.bank_line_status(v_line));
   end if;
-  if p_kind is null or p_kind not in ('bank_fee', 'tax', 'own_transfer', 'private', 'other') then
+  if p_kind is null or p_kind not in ('bank_fee', 'tax', 'own_transfer', 'private', 'other', 'to_clarify') then
     raise exception 'unknown kind of movement set aside' using errcode = 'DKB02';
   end if;
   if char_length(v_note) > 300 then
@@ -56,7 +56,9 @@ begin
   values (v_ws, p_line_id, 'set_aside', p_kind, v_note, p_request_id, v_me)
   returning id into v_closure;
   update public.bank_statement_lines
-     set state = 'set_aside', closure_id = v_closure
+     set state = case when p_kind = 'to_clarify' then 'open' else 'set_aside' end,
+         closure_id = case when p_kind <> 'to_clarify' then v_closure end,
+         clarify_id = case when p_kind = 'to_clarify' then v_closure end
    where id = p_line_id
   returning * into v_line;
   return jsonb_build_object('id', p_line_id, 'closure_id', v_closure, 'kind', p_kind,

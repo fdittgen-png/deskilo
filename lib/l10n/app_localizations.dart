@@ -1520,6 +1520,18 @@ abstract class AppLocalizations {
   /// **'Acquisition tax'**
   String get acctKindAcquisitionTax;
 
+  /// Accounting: the posting kind of a cost booked from a movement of the bank, without a bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost from a bank movement'**
+  String get acctKindBankCost;
+
+  /// Accounting: the posting kind of an income booked from a movement of the bank, without an invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Income from a bank movement'**
+  String get acctKindBankIncome;
+
   /// #2370 Transfers list: the kind of document event a line carried.
   ///
   /// In en, this message translates to:
@@ -13449,6 +13461,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mapped to an account this version of the app cannot read.'**
   String get bookRoleMappedUnreadable;
+
+  /// Accounting: the booking role of an income without an invoice, such as the interest of the bank.
+  ///
+  /// In en, this message translates to:
+  /// **'Other income'**
+  String get bookRoleOtherIncome;
 
   /// #2573 posting role of a purchase line that is not an operating cost
   ///
@@ -28279,6 +28297,12 @@ abstract class AppLocalizations {
   /// **'Enter a rate between 0 and 100.'**
   String get expenseCategoryBadVatRate;
 
+  /// Expense category option: what the bank takes for the account and for payments
+  ///
+  /// In en, this message translates to:
+  /// **'Bank charges'**
+  String get expenseCategoryBankCharges;
+
   /// #4512 expense categories: expenseCategoryBuiltInMark
   ///
   /// In en, this message translates to:
@@ -29436,6 +29460,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Asset valuation lines'**
   String get exportSheetNameAssetValuationRows;
+
+  /// exportSheetName: the label for case 'bank_line_entries'.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank costs and income'**
+  String get exportSheetNameBankLineEntries;
 
   /// #3485 exportSheetName: the label for case 'book_accounts'.
   ///
@@ -91319,12 +91349,6 @@ abstract class AppLocalizations {
   /// **'Nothing is in stock yet.'**
   String get stockEmpty;
 
-  /// Empty stock page: opens a new count, the way goods come in that lie on the shelf without a purchase
-  ///
-  /// In en, this message translates to:
-  /// **'Enter what is on your shelves'**
-  String get stockEmptyCount;
-
   /// #4161 empty result under filters
   ///
   /// In en, this message translates to:
@@ -92218,6 +92242,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No lot'**
   String get stockNoLot;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Add a place'**
+  String get stockOpeningAddPlace;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: {problem}'**
+  String stockOpeningAtLine(String item, String problem);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} item is now in stock.} other{{count} items are now in stock.}}'**
+  String stockOpeningBooked(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get stockOpeningConfirm;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount of at least zero, with at most six decimals.'**
+  String get stockOpeningCostInvalid;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Cost not known'**
+  String get stockOpeningCostUnknown;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No item entered yet} one{{count} item entered} other{{count} items entered}}'**
+  String stockOpeningEntered(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'These items have never moved. Enter how many you have and what one cost. Leave a line empty if you have none.'**
+  String get stockOpeningIntro;
+
+  /// The page that enters the opening stock; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Together {amount}'**
+  String stockOpeningLineValue(String amount);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the lot code.'**
+  String get stockOpeningLotMissing;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. {count, plural, one{{count} item may already be booked.} other{{count} items may already be booked.}} Press Confirm again: nothing is booked twice.'**
+  String stockOpeningMayBeSaved(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'First say where your goods stand: add a place.'**
+  String get stockOpeningNoPlace;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing left to enter: every item in stock has already moved.'**
+  String get stockOpeningNone;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} item was not booked and is still here.} other{{count} items were not booked and are still here.}}'**
+  String stockOpeningNotBooked(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'The stock of your business is not set up yet. Turn the function “Stock” off and on again, then come back.'**
+  String get stockOpeningNotOpen;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity in at least one line.'**
+  String get stockOpeningNothing;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No piece read yet} one{{count} piece read} other{{count} pieces read}}'**
+  String stockOpeningPieces(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity ({unit})'**
+  String stockOpeningQuantity(String unit);
+
+  /// The page that enters the opening stock: its title and the button that leads there. For who may not enter it the same button opens a stock count
+  ///
+  /// In en, this message translates to:
+  /// **'Enter what is on your shelves'**
+  String get stockOpeningTitle;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per unit before VAT'**
+  String get stockOpeningUnitCost;
+
+  /// The page that enters the opening stock; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Value {amount}'**
+  String stockOpeningValue(String amount);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} of them without a known cost} other{{count} of them without a known cost}}'**
+  String stockOpeningWithoutCost(int count);
 
   /// On a purchase order none of whose goods were put away
   ///

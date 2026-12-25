@@ -7,8 +7,10 @@
 // action opens the same editor with the same key wherever it is reached, and a save reads the registry again.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/routes.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/presentation/widgets/service_sheet.dart';
 import '../../workspace/domain/workspace_feature.dart';
@@ -34,6 +36,7 @@ void _reloadStockRegistry(WidgetRef ref) =>
 /// The actions of an item, in the order they are offered.
 enum StockItemActionKind {
   details,
+  opening,
   home,
   group,
   tags,
@@ -49,6 +52,7 @@ ValueKey<String> stockItemActionKey(
   StockRegistryRow row,
 ) => switch (kind) {
   StockItemActionKind.details => ValueKey('stock-item-edit-${row.itemId}'),
+  StockItemActionKind.opening => ValueKey('stock-item-opening-${row.itemId}'),
   StockItemActionKind.home => ValueKey('stock-home-${row.key}'),
   StockItemActionKind.group => ValueKey('stock-item-group-${row.itemId}'),
   StockItemActionKind.tags => ValueKey('stock-tags-${row.itemId}'),
@@ -114,13 +118,21 @@ class StockItemActions {
       serviceOf(row.itemId)?.name ?? row.itemName;
 
   /// The actions of a row: every action the business offers for it (group and tags where it keeps them), each
-  /// saying whether the member may use it; name, price and VAT only where the item's service could be read. Called
-  /// in a build, which watches what decides them; the rows' actions are then asked of what it returns.
+  /// saying whether the member may use it; name, price and VAT only where the item's service could be read, the
+  /// opening stock only as long as the item has not moved and for who may enter it. Called in a build, which watches
+  /// what decides them; the rows' actions are then asked of what it returns.
   List<StockItemAction> Function(StockRegistryRow row) offer() {
     final held = ref.watch(myPermissionsProvider);
     final features = ref.watch(enabledFeaturesSyncProvider);
     final tagsOn = ref.watch(stockTagsProvider);
-    return (row) => _of(row, held: held, features: features, tagsOn: tagsOn);
+    final openings = ref.watch(stockOpeningOfferProvider(workspaceId)).value;
+    return (row) => _of(
+      row,
+      held: held,
+      features: features,
+      tagsOn: tagsOn,
+      opens: openings?.contains(row.itemId) ?? false,
+    );
   }
 
   List<StockItemAction> _of(
@@ -128,6 +140,7 @@ class StockItemActions {
     required Set<WorkspacePermission> held,
     required Set<WorkspaceFeature> features,
     required bool tagsOn,
+    required bool opens,
   }) {
     final l10n = context.l10n;
     final mayStock = held.contains(WorkspacePermission.manageStock);
@@ -157,6 +170,11 @@ class StockItemActions {
           allowed: mayStock || held.contains(WorkspacePermission.manageServices),
           run: () => editDetails(service),
         ),
+      if (opens)
+        action(StockItemActionKind.opening, Icons.shelves, (
+          word: l10n.stockMoveReasonOpening,
+          label: l10n.stockMoveReasonOpening,
+        ), () => enterOpening(row)),
       action(StockItemActionKind.home, Icons.place_outlined, (
         word: l10n.stockPlaceEditTitle,
         label: l10n.stockPlaceEditTitle,
@@ -203,6 +221,9 @@ class StockItemActions {
     );
     if (context.mounted) _reloadStockRegistry(ref);
   }
+
+  /// The page of the opening stock, at the item of [row]. What it books it reads again itself.
+  Future<void> enterOpening(StockRegistryRow row) => context.push<void>(Routes.stockOpeningAt(row.itemId));
 
   /// The home place of [row]: the item, or one of its variants.
   Future<void> editHome(StockRegistryRow row) async {

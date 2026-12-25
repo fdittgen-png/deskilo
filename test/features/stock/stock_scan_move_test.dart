@@ -11,6 +11,7 @@ import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_operations.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
 import 'package:deskilo/core/demo/data/demo_stock_registry.dart';
+import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/stock/presentation/stock_transfers_screen.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
@@ -30,7 +31,7 @@ final _en = AppLocalizationsEn();
 class _World {
   _World() {
     ledger = DemoStockLedger('ws-1', config);
-    operations = DemoStockOperations(ledger);
+    operations = DemoStockOperations(ledger, config: config, tags: DemoStockTags(), mayOpen: () => true);
     resolver = DemoStockCodeResolver('ws-1', config, DemoStockRegistry('ws-1', ledger, config));
   }
 

@@ -121,5 +121,8 @@
   "exportFixPaymentMethods": "Zahlungshinweise öffnen",
   "exportFixAgain": "Angaben erneut eingeben",
   "exportFixClosed": "{why} Die Seite, auf der dies eingegeben wird, ist für Sie geschlossen: Ihre Funktion ist ausgeschaltet, oder sie verlangt ein Recht, das Sie nicht haben.",
-  "exportFixNone": "{why} Keine Eingabe in der App ändert das. Melden Sie es unter {url} oder schreiben Sie an {email}."
+  "exportFixNone": "{why} Keine Eingabe in der App ändert das. Melden Sie es unter {url} oder schreiben Sie an {email}.",
+  "bookRoleOtherIncome": "Übrige Erträge",
+  "acctKindBankCost": "Kosten aus einer Bankbewegung",
+  "acctKindBankIncome": "Ertrag aus einer Bankbewegung"
 }
