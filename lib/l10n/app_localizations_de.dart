@@ -19664,6 +19664,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exportSheetNameInvoiceLines => 'Rechnungszeilen';
 
   @override
+  String get exportSheetNameInvoiceLinkDeliveries =>
+      'An verknüpfte Kunden zugestellt';
+
+  @override
   String get exportSheetNameInvoiceMatches => 'Rechnungsausgleich';
 
   @override
@@ -31276,6 +31280,52 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String linkedDelivered(String business) {
+    return 'Zugestellt an $business';
+  }
+
+  @override
+  String linkedDeliveredOn(String business, String day) {
+    return 'Zugestellt an $business · $day';
+  }
+
+  @override
+  String get linkedDeliveryCopy =>
+      'Nicht zugestellt: Die Kopie eines Betriebs stellt nichts zu';
+
+  @override
+  String linkedDeliveryCount(int done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done Rechnungen zugestellt',
+      one: '$done Rechnung zugestellt',
+      zero: 'Keine Rechnung zugestellt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get linkedDeliveryNoLink =>
+      'Nicht zugestellt: Die beiden Betriebe sind nicht in beide Richtungen verknüpft';
+
+  @override
+  String linkedDeliveryNoPurchases(String business) {
+    return '$business nimmt hier keine Rechnungen an';
+  }
+
+  @override
+  String get linkedDeliveryNotDelivered => 'Nicht zugestellt';
+
+  @override
+  String get linkedDeliverySendAgain => 'Erneut senden';
+
+  @override
+  String linkedDeliveryTo(String business) {
+    return 'Geht direkt an $business';
+  }
+
+  @override
   String get linkedDetailsChanged =>
       'Dieser Lieferant wurde inzwischen geändert. Vergleichen Sie die Angaben erneut.';
 
@@ -31318,6 +31368,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get linkedDetailsYours => 'Ihre Angaben';
+
+  @override
+  String linkedInvoiceSendTo(String business) {
+    return 'An $business senden';
+  }
 
   @override
   String get linkedRentalsNoCharge => 'noch keine Kosten';
@@ -41579,6 +41634,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectScheduleFieldTitle => 'Was zu tun ist';
 
   @override
+  String get projectScheduleLinksUnread =>
+      'Einige Aufgaben warten auf eine Weise aufeinander, die diese Version der App nicht kennt. Die Tage unten berücksichtigen das nicht.';
+
+  @override
   String get projectScheduleNewTask => 'Neue Aufgabe';
 
   @override
@@ -41597,17 +41656,24 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get projectsAmount =>
-      'Verwenden Sie einen positiven Betrag mit höchstens zwei Nachkommastellen';
-
-  @override
-  String projectsCategoryNotListed(String category) {
-    return '$category · keine Kategorie';
+  String projectsAmount(int decimals) {
+    String _temp0 = intl.Intl.pluralLogic(
+      decimals,
+      locale: localeName,
+      other:
+          'Geben Sie einen positiven Betrag mit höchstens $decimals Nachkommastellen ein',
+      one: 'Geben Sie einen positiven Betrag mit höchstens 1 Nachkommastelle ein',
+      zero: 'Geben Sie einen positiven ganzen Betrag ein',
+    );
+    return '$_temp0';
   }
 
   @override
   String get projectsChangeRefused =>
-      'Änderungen konnten nicht bestätigt werden. Prüfen Sie Daten, Berechtigungen und Sätze und aktualisieren Sie dann.';
+      'Ihre Änderung wurde nicht gespeichert. Prüfen Sie die Daten und die Preise und versuchen Sie es erneut.';
+
+  @override
+  String get projectsChooseCategory => 'Wählen Sie eine Kategorie';
 
   @override
   String get projectsChooseCustomer => 'Wählen Sie einen Kunden';
@@ -41626,7 +41692,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsContactsPartial =>
-      'Einige Kontakte konnten nicht geladen werden.';
+      'Einige Namen von Kunden oder Lieferanten konnten nicht geladen werden.';
 
   @override
   String get projectsCostHelper =>
@@ -41642,8 +41708,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsCustomersLoading => 'Kunden werden geladen…';
 
   @override
+  String get projectsDayOutside =>
+      'Dieser Tag liegt außerhalb der Projektdaten';
+
+  @override
   String get projectsDraftUnavailable =>
-      'Entwurf nicht verfügbar. Prüfen Sie die ausgestellten Rechnungen.';
+      'Dieser Entwurf lässt sich nicht mehr öffnen. Suchen Sie ihn bei Ihren Rechnungen.';
 
   @override
   String get projectsEditProject => 'Projekt bearbeiten';
@@ -41681,6 +41751,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get projectsEntryOnDocument =>
+      'Dieser Eintrag wurde vorher gespeichert und steht bereits auf einer Rechnung. Ihre Änderung wurde nicht gespeichert.';
+
+  @override
   String projectsEntrySale(String time, String price, String total) {
     return '$time × $price = $total';
   }
@@ -41689,6 +41763,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String projectsEntryTitle(String kind, String label) {
     return '$kind · $label';
   }
+
+  @override
+  String get projectsEventLogged =>
+      'Dieser Termin ist bereits als Zeit erfasst.';
 
   @override
   String get projectsFieldBudget => 'Budget ohne MwSt.';
@@ -41784,27 +41862,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsNewSupplier => 'Neuer Lieferant';
 
   @override
-  String get projectsNoValue => '—';
+  String get projectsNoAnswer =>
+      'Es kam keine Antwort, daher ist nicht bekannt, ob dies gespeichert wurde. Versuchen Sie es erneut: Nichts wird doppelt gespeichert.';
 
   @override
-  String get projectsOpenEnd => '…';
+  String get projectsNoCustomer => 'Kein Kunde';
+
+  @override
+  String projectsOpenEnd(String starts) {
+    return '$starts, offenes Ende';
+  }
 
   @override
   String get projectsOwnWork => 'Eigene Arbeit';
 
   @override
   String projectsPeriod(String starts, String ends) {
-    return '$starts → $ends';
-  }
-
-  @override
-  String projectsProgress(
-    String hours,
-    String plannedHours,
-    String sales,
-    String budget,
-  ) {
-    return 'Zeit $hours / $plannedHours h     Nettoumsatz $sales / $budget';
+    return '$starts – $ends';
   }
 
   @override
@@ -41834,6 +41908,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsReviewInvoice => 'Rechnung prüfen';
 
   @override
+  String projectsSalesNoBudget(String sales) {
+    return 'Umsatz ohne MwSt.: $sales, kein Budget';
+  }
+
+  @override
+  String projectsSalesOf(String sales, String budget) {
+    return 'Umsatz ohne MwSt.: $sales von $budget';
+  }
+
+  @override
   String get projectsScheduleEvent => 'Neuer Termin';
 
   @override
@@ -41846,7 +41930,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsTimeHint => 'Zum Beispiel 2 T, 7,5 h, 1:30 oder 90 min';
 
   @override
-  String get projectsTimeInvalid => 'Wählen Sie eine gültige Ortszeit';
+  String get projectsTimeInvalid =>
+      'Wählen Sie eine Startzeit, die es an diesem Tag gibt';
+
+  @override
+  String projectsTimeNoPlan(String time) {
+    return 'Zeit: $time, keine Stunden geplant';
+  }
+
+  @override
+  String projectsTimeOf(String time, String planned) {
+    return 'Zeit: $time von $planned';
+  }
 
   @override
   String projectsTimeRead(String time) {
@@ -41869,22 +41964,28 @@ class AppLocalizationsDe extends AppLocalizations {
       'Schreiben Sie die Zeit wie 2 T, 7,5 h, 1:30 oder 90 min';
 
   @override
-  String projectsTitle(String currency) {
-    return 'Projekte · $currency';
+  String get projectsTooLarge => 'Diese Zahl ist zu groß';
+
+  @override
+  String projectsTooLong(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Höchstens $count Zeichen',
+      one: 'Höchstens $count Zeichen',
+    );
+    return '$_temp0';
   }
 
   @override
   String get projectsUnavailable =>
-      'Projekte nicht verfügbar. Prüfen Sie die Aktualisierung des Bereichs und den Zugriff auf Rechnungen.';
+      'Ihre Projekte können nicht angezeigt werden. Fragen Sie die Person, die dieses Unternehmen leitet, ob Sie Rechnungen schreiben dürfen.';
 
   @override
   String get projectsUnitMonths => 'Monate';
 
   @override
   String get projectsUnitWeeks => 'Wochen';
-
-  @override
-  String get projectsUnlimited => '∞';
 
   @override
   String get projectsWholeNumber => 'Geben Sie eine positive ganze Zahl ein';

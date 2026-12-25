@@ -5,10 +5,12 @@
 // names no projects type.
 import 'dart:convert';
 
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies, ExactDecimal, isoDay;
 
 import '../../codes/dk_code.dart';
+import '../../codes/pg_code.dart';
 import '../../failure/app_failure.dart';
+import '../../format/decimal_input.dart';
 import '../demo_clock.dart';
 import '../demo_fixture.dart';
 import '../demo_space_ids.dart';
@@ -19,8 +21,12 @@ import 'purchases/demo_purchases_domain.dart';
 /// One JSON object of the projects door.
 typedef _Row = Map<String, Object?>;
 
-/// The projects of one business and what was recorded on them.
-typedef _Book = ({List<_Row> projects, List<_Row> entries});
+/// The projects of one business, what was recorded on them, and the requests carried out, by operation and id: what each
+/// one held and the draft it made.
+typedef _Book = ({List<_Row> projects, List<_Row> entries, Map<String, ({String content, String? draft})> asked});
+
+/// The answer to a request that was carried out before.
+const _Row _replayed = {'replayed': true};
 
 /// The books of a visit, by business. They belong to the visit and not to the person it is looked at through; kept beside
 /// the fixture and not in it: the fixture knows no projects.
@@ -40,11 +46,16 @@ demoProjects(
   return (w, op, data) async {
     final book = books.putIfAbsent(
       w,
-      () => w == demoFreelancerSpaceId ? _kesslerBook() : (projects: <_Row>[], entries: <_Row>[]),
+      () => w == demoFreelancerSpaceId ? _kesslerBook() : (projects: <_Row>[], entries: <_Row>[], asked: {}),
     );
     if (op == 'list') {
       return {'projects': book.projects, 'entries': book.entries};
     }
+    if (const {'create', 'add', 'convert', 'remove'}.contains(op) && data['id'] == null) {
+      throw _refused('id', 'missing');
+    }
+    if (op == 'create' && _asked(book, op, data)) return _replayed;
+    if (const {'create', 'update', 'add', 'convert'}.contains(op)) _checkDecimals(data, _decimalsOf(visit, w));
     if (op == 'create') {
       // Amounts are numbers once filed, as the server answers them.
       final budget = data['budget'] as String?;
@@ -52,37 +63,113 @@ demoProjects(
         ...data,
         'budget': budget == null ? null : num.parse(budget),
       });
+      _keep(book, op, data);
       return {};
     }
     if (op == 'update') {
       _change(book, data);
       return {};
     }
-    final project = book.projects.singleWhere(
-      (p) => p['id'] == data['project'],
-    );
-    if (op == 'add' || op == 'convert') {
-      _file(book, project, data, converting: op == 'convert');
-      return {};
-    }
-    if (op == 'invoice') {
-      final commands = sales();
-      if (commands is! DemoStandaloneInvoiceCommands) throw StateError('Unknown action');
-      return _invoice(commands, purchases(), w, book, project, vatPercent?.call() ?? 0);
-    }
-    final e = book.entries.singleWhere((r) => r['id'] == data['id']);
-    if (op == 'remove' && e['invoice'] == null && e['bill'] == null) {
-      book.entries.remove(e);
-      return {};
-    }
-    final commands = sales();
-    if (op == 'draft' && commands is DemoStandaloneInvoiceCommands) {
-      return _draft(commands, e);
-    }
-    if (op != 'bill') throw StateError('Unknown action');
-    await _bill(commands, purchases(), w, project, e, vatPercent?.call() ?? 0);
-    return {};
+    final documents = (sales: sales, purchases: purchases, vatPercent: vatPercent?.call() ?? 0);
+    return _onProject(book, w, op, data, documents);
   };
+}
+
+/// Where the documents of a project are made, and the VAT a supplier's bill states.
+typedef _Documents = ({
+  StandaloneInvoiceCommands Function() sales,
+  PurchaseRepository Function() purchases,
+  double vatPercent,
+});
+
+/// The decimals of the currency of the business [w] of [visit]; two without a visit.
+int _decimalsOf(DemoFixture? visit, String w) =>
+    switch (visit?.workspaces.target(w)?.currencyCode) {
+      final code? => Currencies.minorDigits(code),
+      null => 2,
+    };
+
+/// Carries out [op] with [data] on the project it names, or on one of its entries.
+Future<_Row> _onProject(_Book book, String w, String op, _Row data, _Documents documents) async {
+  final project = book.projects.where((p) => p['id'] == data['project']).firstOrNull;
+  if (project == null) throw const Refusal(code: PgCode.noDataFound, message: 'unknown project');
+  if (op == 'add' || op == 'convert') {
+    if (_asked(book, op, data)) return _replayed;
+    _file(book, project, data, converting: op == 'convert');
+    _keep(book, op, data);
+    return {};
+  }
+  if (op == 'invoice') return _invoiceOnce(book, w, project, data, documents);
+  final e = book.entries.where((r) => r['id'] == data['id'] && r['project'] == project['id']).firstOrNull;
+  if (e == null && op == 'remove') return _replayed;
+  if (e == null) throw const Refusal(code: PgCode.noDataFound, message: 'unknown entry');
+  if (op == 'remove' && e['invoice'] == null && e['bill'] == null) {
+    book.entries.remove(e);
+    return {};
+  }
+  final commands = documents.sales();
+  if (op == 'draft' && commands is DemoStandaloneInvoiceCommands) {
+    return _draft(commands, e['invoice']! as String);
+  }
+  if (op != 'bill') throw _refused('op', 'invalid');
+  await _bill(commands, documents.purchases(), w, project, e, documents.vatPercent);
+  return {};
+}
+
+/// The invoice draft of [project] under the request of [data]: made once, and answered as it stands when asked again.
+Future<_Row> _invoiceOnce(_Book book, String w, _Row project, _Row data, _Documents documents) async {
+  final commands = documents.sales();
+  if (commands is! DemoStandaloneInvoiceCommands) throw StateError('Unknown action');
+  if (_draftAsked(book, data) case final draft?) {
+    if (commands.drafts[draft] == null) throw _refused('draft', 'unknown');
+    return {..._draft(commands, draft), ..._replayed};
+  }
+  final made = await _invoice(commands, documents.purchases(), w, book, project, documents.vatPercent);
+  if (data['request_id'] case final String id) {
+    book.asked['invoice:$id'] = (content: '${data['project']}', draft: made['draft_id'] as String);
+  }
+  return made;
+}
+
+/// The refusal of the value under [field] for [reason], as the server words it.
+Refusal _refused(String field, String reason, {int? digits}) => Refusal(
+  code: DkCode.dkg11,
+  message: '$field $reason',
+  details: jsonEncode({'field': field, 'reason': reason, 'digits': ?digits}),
+);
+
+/// Whether the request [op] with [data] was carried out before; other content under its id is refused. An event
+/// converted with other values is told apart by the event itself, which is one no more.
+bool _asked(_Book book, String op, _Row data) {
+  final before = book.asked['$op:${data['id']}'];
+  if (before?.content == jsonEncode(data)) return true;
+  final held = op == 'create' ? book.projects : book.entries;
+  if (op != 'convert' && (before != null || held.any((r) => r['id'] == data['id']))) {
+    throw const Refusal(code: DkCode.dkg30, message: 'this id already holds another record');
+  }
+  return false;
+}
+
+/// Keeps the request [op] with [data] as carried out.
+void _keep(_Book book, String op, _Row data) =>
+    book.asked['$op:${data['id']}'] = (content: jsonEncode(data), draft: null);
+
+/// The draft the invoice request of [data] made before, null for a new one; an id used for another project is refused.
+String? _draftAsked(_Book book, _Row data) {
+  final before = book.asked['invoice:${data['request_id']}'];
+  if (before != null && before.content != '${data['project']}') {
+    throw const Refusal(code: DkCode.dkg30, message: 'this id was used for another project');
+  }
+  return before?.draft;
+}
+
+/// Refuses an amount of [data] with more than [decimals] decimals.
+void _checkDecimals(_Row data, int decimals) {
+  for (final field in const ['sell', 'cost', 'cost_net', 'budget']) {
+    if (data[field] case final amount? when ExactDecimal.parse(withoutEmptyDecimals('$amount')).scale > decimals) {
+      throw _refused(field, 'precision', digits: decimals);
+    }
+  }
 }
 
 /// #5012 -- Kessler Conseil's project, for the freelancer's walk: the Domaine des Aires' website, two hours of design
@@ -115,6 +202,7 @@ _Book _kesslerBook() {
       {'id': 'kessler-entry-design', 'project': 'kessler-project-website', 'kind': 'Time', 'label': 'Design',
         'day': day(-2), 'at_time': at(-2, 10), 'minutes': 120, 'sell': 90},
     ],
+    asked: {},
   );
 }
 
@@ -157,12 +245,17 @@ void _file(_Book book, _Row project, _Row data, {required bool converting}) {
   final day = data['day'] as String;
   if (day.compareTo(project['starts'] as String) < 0 ||
       project['ends'] != null && day.compareTo(project['ends'] as String) > 0) {
-    throw StateError('Outside project dates');
+    throw _refused('day', 'outside_project');
   }
   if (converting) {
-    final event = book.entries.singleWhere(
-      (r) => r['id'] == data['id'] && r['kind'] == 'Event',
-    );
+    final event = book.entries.where((r) => r['id'] == data['id'] && r['kind'] == 'Event').firstOrNull;
+    if (event == null) {
+      throw Refusal(
+        code: DkCode.dk409,
+        message: 'the event changed',
+        details: jsonEncode({'reason': 'event_changed'}),
+      );
+    }
     book.entries.remove(event);
   }
   book.entries.insert(0, {
@@ -172,11 +265,12 @@ void _file(_Book book, _Row project, _Row data, {required bool converting}) {
   });
 }
 
-_Row _draft(DemoStandaloneInvoiceCommands commands, _Row e) {
-  final d = commands.drafts[e['invoice']]!;
+/// The sales draft [id] as it stands now, in the words the invoice editor reads.
+_Row _draft(DemoStandaloneInvoiceCommands commands, String id) {
+  final d = commands.drafts[id]!;
   return {
     'issued': d.invoiceId,
-    'draft_id': e['invoice'],
+    'draft_id': id,
     'customer': d.draft.subjectMemberId,
     'day': d.draft.serviceDay,
     'due': d.draft.dueDay,
@@ -238,7 +332,7 @@ Future<_Row> _invoice(
     e['invoice'] = saved.draftId;
     await _bill(sales, purchases, w, project, e, vatPercent);
   }
-  return _draft(sales, open.first);
+  return _draft(sales, saved.draftId);
 }
 
 /// Makes the sales draft and, with a supplier, the supplier bill of [e]: a cost before VAT makes a bill that states its

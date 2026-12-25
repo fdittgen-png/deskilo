@@ -2,6 +2,7 @@
   "@@locale": "it",
   "projectScheduleTitle": "Pianificazione",
   "projectScheduleNone": "Ancora nessuna attività. Con le prime vedrà quando il progetto può finire.",
+  "projectScheduleLinksUnread": "Alcune attività si attendono tra loro in un modo che questa versione dell’app non conosce. I giorni qui sotto non ne tengono conto.",
   "projectScheduleNewTask": "Nuova attività",
   "projectScheduleChangeTask": "Modifica attività",
   "projectScheduleFieldTitle": "Che cosa c'è da fare",

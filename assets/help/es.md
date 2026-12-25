@@ -3635,6 +3635,30 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access)
 
+### Enviar una factura directamente a una empresa vinculada
+
+**Público:** Administrador/a · Propietario
+
+Su cliente es una empresa vinculada y quiere que su factura llegue allí sin pasar por un PDF. Necesita el derecho a emitir facturas, y el vínculo debe estar confirmado.
+
+**Pasos**
+
+1. Prepare la factura o el abono como siempre, hasta el último paso antes de emitir.
+2. Mire la línea marcada **Va directamente a** con el nombre de la empresa. Déjela marcada para entregar la factura; desmárquela para enviarla usted.
+3. Emita la factura. Se entrega justo después, y la aplicación dice **Entregada a** con el nombre de la empresa.
+4. Abra la factura más tarde para ver cómo está: **Entregada a** con el nombre y el día, o **No entregada** con **Enviar de nuevo**.
+
+**Conviene saber**
+
+- **No entregada.** La factura está emitida y queda como está; solo falló el camino hacia la otra empresa, o se quitó la marca. **Enviar de nuevo** la entrega; por muchas veces que la envíe, la otra empresa la tiene una sola vez.
+- **Allí no se reciben facturas.** Si la otra empresa no lleva sus compras en DesKilo, la aplicación dice que no recibe facturas aquí. Envíe el PDF como antes.
+- **Una factura anterior.** Una factura emitida antes de confirmarse el vínculo no se envía sola. Ábrala, elija **Más** y luego **Enviar a** con el nombre de la empresa.
+- **Varias facturas a la vez.** Cada cliente tiene su propia línea, y las facturas se entregan una tras otra. Las que no se entregaron se nombran.
+- Usted ve que la factura se entregó y nada más: si la otra empresa la ha leído, aprobado o pagado, se lo dice ella misma.
+- La línea falta mientras el vínculo espera su respuesta, y para un cliente vinculado a más de una empresa. Una factura anulada no se puede enviar.
+
+**Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de cliente sin mes](help:user.money.invoices.standalone)
+
 ### Una factura de cliente sin mes
 
 **Público:** Administrador/a · Propietario
@@ -8333,8 +8357,8 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - La factura del proveedor hecha a partir de una entrada añade el IVA, al tipo de la última factura de ese proveedor o, si no, a su propio tipo general. Compárela con el documento antes de enviarla. Una entrada anterior que dice «con IVA» conserva su importe.
 - La lista es la suya: abra **Ajustes**, luego **Datos maestros**, luego **Categorías de servicios** para añadir o renombrar una. Un nuevo nombre aparece en todos los proyectos agrupados en ella.
 - Una categoría retirada no se ofrece para un proyecto nuevo.
-- Un proyecto creado antes de elegir categorías conserva las palabras que se le dieron. Cuando esas palabras son el nombre de una de sus categorías, el proyecto se agrupa en ella; si no, muestra sus palabras seguidas de «no es una categoría».
-- Para cambiar un proyecto, ábralo y toque **Editar proyecto**: se abre el formulario con el que se creó, con su nombre, cliente, categoría, fechas y límites. Unas palabras que no son una categoría se muestran bajo el selector seguidas de «no es una categoría» hasta que elija una; guardado sin elegir, el proyecto conserva sus palabras.
+- Un proyecto creado antes de elegir categorías conserva las palabras que se le dieron. Cuando esas palabras son el nombre de una de sus categorías, el proyecto se agrupa en ella; si no, muestra sus propias palabras.
+- Para cambiar un proyecto, ábralo y toque **Editar proyecto**: se abre el formulario con el que se creó, con su nombre, cliente, categoría, fechas y límites. Unas palabras que no son ninguna de sus categorías quedan en el campo, con «Elija una categoría» debajo, hasta que elija una; guardado sin elegir, el proyecto conserva sus palabras.
 - Si el cambio se rechaza, por ejemplo porque un nuevo periodo dejaría trabajo registrado fuera, el formulario sigue abierto con lo que escribió y lo indica.
 - Si las categorías, los clientes o los proveedores no se pueden leer, el formulario indica por qué y ofrece **Reintentar**; lo que escribió se conserva.
 - Los proyectos están en **Ventas y cobros**, junto a los presupuestos y los pedidos. En una pantalla ancha, un proyecto se abre junto a la lista.

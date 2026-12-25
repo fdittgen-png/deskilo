@@ -3799,6 +3799,31 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 
 **See also:** [Billing customers](#billing-customers) · [Account access for a billing customer](#account-access-for-a-billing-customer)
 
+<!-- anchor: user.money.invoices.linked -->
+### Send an invoice straight to a linked business
+
+**Audience:** Administrator · Owner
+
+When your customer is a linked business, you want your invoice to arrive there without a PDF in between. You need the right to issue invoices, and the link must be confirmed.
+
+**Steps**
+
+1. Prepare the invoice or the credit note as always, up to the last step before you issue it.
+2. Look at the ticked line **Goes straight to** with the name of the business. Leave it ticked to deliver the invoice; take the tick away to send it yourself.
+3. Issue. The invoice is delivered right after it was issued, and the app says **Delivered to** with the name of the business.
+4. Open the invoice later to see where it stands: **Delivered to** with the name and the day, or **Not delivered** with **Send again**.
+
+**Good to know**
+
+- **Not delivered.** The invoice is issued and stays as it is; only the way to the other business did not work out, or the tick was taken away. **Send again** delivers it; however often you send it, the other business has it once.
+- **No invoices taken there.** If the other business does not keep its purchases in DesKilo, the app says that it does not take invoices here. Send the PDF as before.
+- **An older invoice.** An invoice issued before the link was confirmed is not sent by itself. Open it, choose **More** and then **Send to** with the name of the business.
+- **Several invoices at once.** Each customer has a line of its own, and the invoices are delivered one after the other. Those that were not delivered are named.
+- You see that the invoice was delivered and nothing else: whether the other business has read, approved or paid it, it tells you itself.
+- The line is missing while the link waits for its answer, and for a customer linked to more than one business. A cancelled invoice cannot be sent.
+
+**See also:** [Work with a linked business](#work-with-a-linked-business) · [A customer invoice without a month](#a-customer-invoice-without-a-month)
+
 <!-- anchor: user.money.invoices.standalone -->
 ### A customer invoice without a month
 
@@ -8764,8 +8789,8 @@ You make a project for a customer, record the work done on it, and see what it s
 - The supplier's bill made from an entry adds the VAT, at the rate of that supplier's last bill, else at your own standard rate. Check it against the paper before you submit it. An entry from before that says "incl. VAT" keeps its amount.
 - The list is your own: open **Settings**, then **Master data**, then **Service categories** to add or rename one. A rename shows on every project grouped under it.
 - A retired category is not offered for a new project.
-- A project created before categories were picked keeps the words it was given. When those words are the name of one of your categories, the project is grouped under it; otherwise the project shows its words followed by "not a category".
-- To change a project, open it and tap **Edit project**: the form it was created with opens, filled with its name, customer, category, dates and limits. Words that are not a category show under the picker followed by "not a category" until you pick one; saved without a pick, the project keeps its words.
+- A project created before categories were picked keeps the words it was given. When those words are the name of one of your categories, the project is grouped under it; otherwise the project shows its own words.
+- To change a project, open it and tap **Edit project**: the form it was created with opens, filled with its name, customer, category, dates and limits. Words that are none of your categories stand in the field, with "Choose a category" under it, until you pick one; saved without a pick, the project keeps its words.
 - If the change is refused, for example because a new period would leave recorded work outside it, the form stays open with what you typed and says so.
 - If the categories, the customers or the suppliers cannot be read, the form says why and offers **Try again**; what you typed stays.
 - Projects stand in **Sales & collections**, beside the quotes and the orders. On a wide screen a project opens beside the list.

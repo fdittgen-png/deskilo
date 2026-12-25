@@ -3799,6 +3799,31 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 
 **Siehe auch:** [Rechnungskunden](#rechnungskunden) · [Kontozugang für einen Rechnungskunden](#kontozugang-für-einen-rechnungskunden)
 
+<!-- anchor: user.money.invoices.linked -->
+### Eine Rechnung direkt an ein verknüpftes Unternehmen senden
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ihr Kunde ist ein verknüpftes Unternehmen, und Ihre Rechnung soll dort ohne Umweg über ein PDF ankommen. Sie brauchen das Recht, Rechnungen auszustellen, und die Verknüpfung muss bestätigt sein.
+
+**Schritte**
+
+1. Bereiten Sie die Rechnung oder die Gutschrift wie immer vor, bis zum letzten Schritt vor dem Ausstellen.
+2. Sehen Sie sich die angekreuzte Zeile **Geht direkt an** mit dem Namen des Unternehmens an. Lassen Sie das Kreuz stehen, um die Rechnung zuzustellen; nehmen Sie es weg, um sie selbst zu senden.
+3. Stellen Sie die Rechnung aus. Sie wird gleich danach zugestellt, und die App sagt **Zugestellt an** mit dem Namen des Unternehmens.
+4. Öffnen Sie die Rechnung später, um zu sehen, wo sie steht: **Zugestellt an** mit Namen und Tag, oder **Nicht zugestellt** mit **Erneut senden**.
+
+**Gut zu wissen**
+
+- **Nicht zugestellt.** Die Rechnung ist ausgestellt und bleibt, wie sie ist; nur der Weg zum anderen Unternehmen hat nicht geklappt, oder das Kreuz wurde weggenommen. **Erneut senden** stellt sie zu; so oft Sie auch senden, das andere Unternehmen hat sie einmal.
+- **Dort werden keine Rechnungen angenommen.** Führt das andere Unternehmen seine Einkäufe nicht in DesKilo, sagt die App, dass es hier keine Rechnungen annimmt. Senden Sie das PDF wie bisher.
+- **Eine ältere Rechnung.** Eine Rechnung, die vor der Bestätigung der Verknüpfung ausgestellt wurde, wird nicht von selbst gesendet. Öffnen Sie sie, wählen Sie **Mehr** und dann den Eintrag, der sie an das Unternehmen sendet.
+- **Mehrere Rechnungen auf einmal.** Jeder Kunde hat seine eigene Zeile, und die Rechnungen werden nacheinander zugestellt. Nicht zugestellte werden genannt.
+- Sie sehen, dass die Rechnung zugestellt wurde, und sonst nichts: Ob das andere Unternehmen sie gelesen, genehmigt oder bezahlt hat, sagt es Ihnen selbst.
+- Die Zeile fehlt, solange die Verknüpfung auf ihre Antwort wartet, und bei einem Kunden, der mit mehr als einem Unternehmen verknüpft ist. Eine stornierte Rechnung kann nicht gesendet werden.
+
+**Siehe auch:** [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten) · [Eine Kundenrechnung ohne Monat](#eine-kundenrechnung-ohne-monat)
+
 <!-- anchor: user.money.invoices.standalone -->
 ### Eine Kundenrechnung ohne Monat
 
@@ -8764,8 +8789,8 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 - Die Lieferantenrechnung, die aus einem Eintrag entsteht, rechnet die MwSt. hinzu, zum Satz der letzten Rechnung dieses Lieferanten, sonst zu Ihrem eigenen Regelsatz. Vergleichen Sie sie mit dem Beleg, bevor Sie sie einreichen. Ein früherer Eintrag mit „inkl. MwSt.“ behält seinen Betrag.
 - Die Liste ist Ihre eigene: Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**, um eine hinzuzufügen oder umzubenennen. Ein neuer Name erscheint bei jedem Projekt, das ihr zugeordnet ist.
 - Eine stillgelegte Kategorie wird für ein neues Projekt nicht angeboten.
-- Ein Projekt, das angelegt wurde, bevor Kategorien gewählt wurden, behält die Worte, die es erhalten hat. Sind diese Worte der Name einer Ihrer Kategorien, wird das Projekt ihr zugeordnet; sonst zeigt es seine Worte, gefolgt von „keine Kategorie“.
-- Um ein Projekt zu ändern, öffnen Sie es und tippen Sie auf **Projekt bearbeiten**: Das Formular, mit dem es angelegt wurde, öffnet sich mit Name, Kunde, Kategorie, Daten und Grenzen. Worte, die keine Kategorie sind, stehen unter der Auswahl, gefolgt von „keine Kategorie“, bis Sie eine wählen; ohne Auswahl gespeichert, behält das Projekt seine Worte.
+- Ein Projekt, das angelegt wurde, bevor Kategorien gewählt wurden, behält die Worte, die es erhalten hat. Sind diese Worte der Name einer Ihrer Kategorien, wird das Projekt ihr zugeordnet; sonst zeigt es seine eigenen Worte.
+- Um ein Projekt zu ändern, öffnen Sie es und tippen Sie auf **Projekt bearbeiten**: Das Formular, mit dem es angelegt wurde, öffnet sich mit Name, Kunde, Kategorie, Daten und Grenzen. Worte, die keine Ihrer Kategorien sind, stehen im Feld, darunter „Wählen Sie eine Kategorie“, bis Sie eine wählen; ohne Auswahl gespeichert, behält das Projekt seine Worte.
 - Wird die Änderung abgelehnt, etwa weil ein neuer Zeitraum erfasste Arbeit außerhalb ließe, bleibt das Formular mit Ihren Eingaben offen und sagt es.
 - Können die Kategorien, die Kunden oder die Lieferanten nicht gelesen werden, nennt das Formular den Grund und bietet **Erneut versuchen** an; Ihre Eingaben bleiben stehen.
 - Projekte stehen unter **Verkauf & Zahlungseingang**, neben den Angeboten und den Aufträgen. Auf einem breiten Bildschirm öffnet sich ein Projekt neben der Liste.

@@ -17,21 +17,37 @@ declare
  zone_name text;
  draft_lines jsonb;
  last_day date;
+ digits int;
+ -- what was sent, and the request it is: an app that lost the answer sends both again. The id of the row alone would not do:
+ -- a converted event keeps the id its own 'add' was asked with. A convert names its content too, so somebody who converts
+ -- the same event with other values is told that it changed, not that the request is another one.
+ content text := md5(data::text);
+ asked uuid := case op when 'invoice' then (data->>'request_id')::uuid
+  when 'convert' then md5(op||':'||key_id||':'||content)::uuid else md5(op||':'||key_id)::uuid end;
+ kept jsonb;
 begin
  perform public.issuing_member(w);
  if not public.feature_effective(w,'standaloneInvoicing') then perform public.refuse('DKN01', '{"reason": "feature"}'::jsonb, 'invoicing is off'); end if;
+ if op not in ('list','draft') then perform public.command_actor(w,'issueInvoices','standaloneInvoicing'); end if;
+ if op in ('create','add','convert','remove') and key_id is null then
+  perform public.refuse('DKG11', '{"field": "id", "reason": "missing"}'::jsonb, 'an id is required');
+ end if;
  if op='list' then
   return jsonb_build_object('projects',(select coalesce(jsonb_agg(a order by starts desc),'[]') from public.freelance_projects a where workspace_id=w),
    'entries',(select coalesce(jsonb_agg(case when public.has_permission(w,'managePurchases') then to_jsonb(b)
       else to_jsonb(b)-'bill'-'cost'-'cost_net'-'supplier' end order by day desc,at_time),'[]') from public.project_entries b where workspace_id=w and (b.supplier is null or public.has_permission(w,'managePurchases'))));
  elsif op='create' then
+  if public.command_request_begin(w,asked,'project_create',content) is not null then return '{"replayed": true}'; end if;
   perform public.standalone_invoice_subject(w,(data->>'customer')::uuid);
+  perform public.project_fields_check(w,op,data);
   insert into public.freelance_projects(id,workspace_id,customer,title,category,starts,ends,hours,budget,category_id) values(key_id,w,(data->>'customer')::uuid,data->>'title',nullif(btrim(data->>'category'),''),
-   (data->>'starts')::date,(data->>'ends')::date,(data->>'hours')::numeric,(data->>'budget')::numeric,nullif(data->>'category_id','')::uuid);
-  return '{}';
+   (data->>'starts')::date,(data->>'ends')::date,(data->>'hours')::numeric,(data->>'budget')::numeric,nullif(data->>'category_id','')::uuid)
+   on conflict do nothing;
+  if not found then perform public.refuse('DKG30', null, 'this id already holds another project'); end if;
+  return public.command_request_end(w,asked,'{}');
  elsif op='update' then
-  perform public.command_actor(w,'issueInvoices','standaloneInvoicing');
   perform public.standalone_invoice_subject(w,(data->>'customer')::uuid);
+  perform public.project_fields_check(w,op,data);
   update public.freelance_projects set customer=(data->>'customer')::uuid,title=data->>'title',category=nullif(btrim(data->>'category'),''),
    category_id=nullif(data->>'category_id','')::uuid,starts=(data->>'starts')::date,ends=(data->>'ends')::date,
    hours=(data->>'hours')::numeric,budget=(data->>'budget')::numeric
@@ -45,9 +61,16 @@ begin
  end if;
  select * into strict p from public.freelance_projects where workspace_id=w and id=(data->>'project')::uuid for update;
  if op='invoice' then
+  if asked is not null then kept:=public.command_request_begin(w,asked,'project_invoice',md5(p.id::text)); end if;
+  if kept is not null then
+   sale:=public.project_draft_answer(w,(kept->>'draft_id')::uuid);
+   if sale is null then perform public.refuse('DKG11', '{"field": "draft", "reason": "unknown"}'::jsonb, 'the draft is gone'); end if;
+   return sale||'{"replayed": true}';
+  end if;
+  digits:=public.currency_minor_digits((select currency_code from public.workspaces where id=w));
   -- every open time and sale of the project the person may bill: the time first, then the sales, each as it was done
   select coalesce(jsonb_agg(jsonb_build_object('description',p.title||' · '||x.label,
-     'quantity',(case when x.kind='Time' then round(x.minutes/60.0,6) else 1 end)::text,'unit_price',x.sell::text,
+     'quantity',(case when x.kind='Time' then round(x.minutes/60.0,6) else 1 end)::text,'unit_price',round(x.sell,greatest(digits,scale(trim_scale(x.sell))))::text,
      'basis','net','base_quantity','1','supply','general',
      'unit',case when x.kind='Time' then '{"code":"hour","label":"h","un_ece_code":"HUR"}'::jsonb
       else '{"code":"piece","label":"pc","un_ece_code":"C62"}'::jsonb end)
@@ -66,27 +89,32 @@ begin
    end if;
    update public.project_entries set invoice=(sale->>'draft_id')::uuid,bill=(buy->>'purchase_id')::uuid where id=e.id;
   end loop;
-  select jsonb_build_object('issued',issued_invoice_id,'draft_id',id,'revision',revision,'lines',lines,'day',service_date,'due',due_on,
-    'reference',buyer_reference,'order',purchase_order,'customer',subject_member_id)
-   into strict sale from public.standalone_invoice_drafts where workspace_id=w and id=(sale->>'draft_id')::uuid;
-  return sale;
+  if asked is not null then perform public.command_request_end(w,asked,jsonb_build_object('draft_id',sale->'draft_id')); end if;
+  return public.project_draft_answer(w,(sale->>'draft_id')::uuid);
  end if;
  if op in ('add','convert') then
+  if sid is not null and not public.has_permission(w,'managePurchases') then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
+  if public.command_request_begin(w,asked,'project_'||op,content) is not null then return '{"replayed": true}'; end if;
   if op='convert' then
    delete from public.project_entries where workspace_id=w and project=p.id and id=key_id and kind='Event' and supplier is null and data->>'kind'='Time';
    if not found then raise exception 'the event changed' using errcode = 'DK409', detail = '{"reason": "event_changed"}'; end if;
   end if;
-  if sid is not null and not public.has_permission(w,'managePurchases') then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
   if sid is not null and not exists(select from public.suppliers where workspace_id=w and id=sid and status='active') then perform public.refuse('DKG11', '{"field": "supplier", "reason": "unknown"}'::jsonb, 'unknown supplier'); end if;
+  perform public.project_fields_check(w,op,data);
   insert into public.project_entries(id,workspace_id,project,kind,label,supplier,day,at_time,minutes,sell,cost,cost_net)
    values(key_id,w,p.id,data->>'kind',data->>'label',sid,(data->>'day')::date,(data->>'at_time')::timestamptz,
-    (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric,(data->>'cost_net')::numeric) returning * into e;
+    (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric,(data->>'cost_net')::numeric)
+   on conflict do nothing returning * into e;
+  if e.id is null then perform public.refuse('DKG30', null, 'this id already holds another entry'); end if;
   select timezone into strict zone_name from public.workspaces where id=w;
   if e.day<p.starts or e.day>p.ends or (e.at_time at time zone zone_name)::date<>e.day
     or ((e.at_time+make_interval(mins=>e.minutes)-make_interval(secs=>0.000001)) at time zone zone_name)::date>p.ends then
     perform public.refuse('DKG11', '{"field": "day", "reason": "outside_project"}'::jsonb, 'outside the project dates');
   end if;
-  return '{}';
+  return public.command_request_end(w,asked,'{}');
+ end if;
+ if op='remove' and not exists(select from public.project_entries where workspace_id=w and project=p.id and id=key_id) then
+  return '{"replayed": true}'; -- somebody already took it out
  end if;
  select * into strict e from public.project_entries where workspace_id=w and project=p.id and id=key_id for update;
  if e.supplier is not null and not public.has_permission(w,'managePurchases') then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
@@ -95,17 +123,15 @@ begin
   return '{}';
  end if;
  if op='draft' and e.invoice is not null then
-  select jsonb_build_object('issued',issued_invoice_id,'draft_id',id,'revision',revision,'lines',lines,'day',service_date,'due',due_on,
-    'reference',buyer_reference,'order',purchase_order,'customer',subject_member_id)
-   into strict sale from public.standalone_invoice_drafts where workspace_id=w and id=e.invoice;
-  return sale;
+  return public.project_draft_answer(w,e.invoice);
  end if;
  if op is distinct from 'bill' or e.kind not in ('Time','Sale','Purchase') then perform public.refuse('DKG11', '{"field": "op", "reason": "invalid"}'::jsonb, 'invalid project action'); end if;
  if e.invoice is not null or e.bill is not null then return '{}'; end if;
  qty:=case when e.kind='Time' then round(e.minutes/60.0,6) else 1 end;
  if e.kind<>'Purchase' then
+  digits:=public.currency_minor_digits((select currency_code from public.workspaces where id=w));
   sale:=public.save_standalone_invoice_draft_v1(w,null,null,p.customer,e.day,null,'','',jsonb_build_array(jsonb_build_object(
-   'description',p.title||' · '||e.label,'quantity',qty::text,'unit_price',e.sell::text,'basis','net','base_quantity','1','supply','general',
+   'description',p.title||' · '||e.label,'quantity',qty::text,'unit_price',round(e.sell,greatest(digits,scale(trim_scale(e.sell))))::text,'basis','net','base_quantity','1','supply','general',
    'unit',case when e.kind='Time' then '{"code":"hour","label":"h","un_ece_code":"HUR"}'::jsonb
     else '{"code":"piece","label":"pc","un_ece_code":"C62"}'::jsonb end)));
  end if;

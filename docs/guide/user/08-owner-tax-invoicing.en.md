@@ -1133,8 +1133,8 @@ You make a project for a customer, record the work done on it, and see what it s
 - The supplier's bill made from an entry adds the VAT, at the rate of that supplier's last bill, else at your own standard rate. Check it against the paper before you submit it. An entry from before that says "incl. VAT" keeps its amount.
 - The list is your own: open **Settings**, then **Master data**, then **Service categories** to add or rename one. A rename shows on every project grouped under it.
 - A retired category is not offered for a new project.
-- A project created before categories were picked keeps the words it was given. When those words are the name of one of your categories, the project is grouped under it; otherwise the project shows its words followed by "not a category".
-- To change a project, open it and tap **Edit project**: the form it was created with opens, filled with its name, customer, category, dates and limits. Words that are not a category show under the picker followed by "not a category" until you pick one; saved without a pick, the project keeps its words.
+- A project created before categories were picked keeps the words it was given. When those words are the name of one of your categories, the project is grouped under it; otherwise the project shows its own words.
+- To change a project, open it and tap **Edit project**: the form it was created with opens, filled with its name, customer, category, dates and limits. Words that are none of your categories stand in the field, with "Choose a category" under it, until you pick one; saved without a pick, the project keeps its words.
 - If the change is refused, for example because a new period would leave recorded work outside it, the form stays open with what you typed and says so.
 - If the categories, the customers or the suppliers cannot be read, the form says why and offers **Try again**; what you typed stays.
 - Projects stand in **Sales & collections**, beside the quotes and the orders. On a wide screen a project opens beside the list.

@@ -8,13 +8,16 @@ import '../../application/credit_note_choices.dart';
 import '../../application/issue_credit_note.dart';
 import '../../domain/credit_note_check.dart';
 import '../../providers/outstanding_attempts.dart';
+import '../widgets/linked_delivery.dart';
 
 /// A credit note that was sent and whose answer is not known: the attempt with
-/// its request id, and what the check showed of it.
+/// its request id, what the check showed of it, and whether it goes straight to
+/// a linked customer.
 typedef OutstandingCreditNote = ({
   CreditNoteAttempt attempt,
   CreditNotePreview? figures,
   CreditNoteChoices choices,
+  LinkedDeliveryChoice straight,
 });
 
 /// The outstanding credit notes by the id of their invoice: an invoice opened

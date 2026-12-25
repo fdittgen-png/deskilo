@@ -39,6 +39,7 @@ import '../../providers/rental_charge_providers.dart' show rentalsToInvoiceProvi
 import '../../providers/service_fulfilment_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
+import '../widgets/linked_delivery.dart';
 import '../widgets/seller_facts_way.dart';
 import 'document_buyer.dart';
 import 'document_composer.dart';
@@ -270,6 +271,9 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       revision: saved.revision,
       requestId: requestId,
     );
+    if (_doc.subject case final id?) {
+      _sendOn = (memberId: id, run: LinkedDeliveryRun(ref, context, _straight, workspaceId, customer: id, document: saved.draftId));
+    }
     final issuance = ref.read(standaloneIssuanceProvider);
     final outcome = await _attempt.issue(
       send: (requestId) => issuance.issue(attemptOf(requestId)),
@@ -278,6 +282,10 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     await _arrive(outcome);
   }
 
+  /// Whether the invoice goes straight to a linked customer, and the delivery of the last press of Issue.
+  late final _straight = LinkedDeliveryChoice.of(ref, _projectBasis?.draftId);
+  ({String memberId, LinkedDeliveryRun run})? _sendOn;
+
   Future<void> _look() async => _arrive(await _attempt.lookAgain());
 
   /// Where a settled answer leads: the invoice, or a word that a validation policy holds it.
@@ -285,6 +293,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     if (!mounted || outcome == null) return;
     switch (outcome) {
       case CommandDone(:final value):
+        if (_sendOn case final on?) unawaited(on.run.deliver({on.memberId: value.invoiceId}));
         // The page that opens next looks the invoice up in this list, which the menu's count keeps from before.
         ref
           ..invalidate(invoicesProvider)
@@ -328,19 +337,12 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final on = featureOn(
-      ref.watch(enabledFeatureKeysProvider),
-      'standaloneInvoicing',
-      byDefault: false,
-    );
+    final on = featureOn(ref.watch(enabledFeatureKeysProvider), 'standaloneInvoicing', byDefault: false);
     if (!on) {
       return Scaffold(
         appBar: standaloneInvoiceBar(context),
         body: Center(
-          child: Padding(
-            padding: AppSpacing.xlAll,
-            child: Text(l.standaloneInvoiceUnavailable, textAlign: TextAlign.center),
-          ),
+          child: Padding(padding: AppSpacing.xlAll, child: Text(l.standaloneInvoiceUnavailable, textAlign: TextAlign.center)),
         ),
       );
     }
@@ -430,11 +432,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       }
     }
     if (_attempt.stopped) {
-      return InlineBanner(
-        key: const ValueKey('standalone-stopped'),
-        icon: Icons.error_outline,
-        text: l.failureServerTooSlow,
-      );
+      return InlineBanner(key: const ValueKey('standalone-stopped'), icon: Icons.error_outline, text: l.failureServerTooSlow);
     }
     if (!_attempt.refused && !_attempt.checkUnreached) return null;
     return InlineBanner(
@@ -472,6 +470,8 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
             null => null,
           },
         ),
+      if (preview != null && preview.ready)
+        LinkedDeliveryLine(workspaceId: workspaceId, memberId: _doc.subject, choice: _straight, enabled: !_attempt.busy && !_attempt.isUnknown),
     ];
   }
 
