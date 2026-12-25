@@ -53,6 +53,7 @@ void main() {
     );
     await goTo(tester, '/discover');
     _taps = 0;
+    await tester.ensureVisible(find.byKey(const ValueKey('directory-kind-practice')));
     await _tap(tester, find.byKey(const ValueKey('directory-kind-practice')));
     await _pumps(tester);
     await _openListed(tester, 'demo-practice-garrigue');

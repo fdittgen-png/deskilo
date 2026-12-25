@@ -31,8 +31,6 @@ import '../../core/ui/form_kit.dart';
 import '../../core/ui/master_data_field.dart';
 import '../../features/money/domain/house_prices.dart';
 import '../../features/money/domain/service_item.dart';
-import '../../features/money/providers/credit_providers.dart'
-    show businessChargesVatProvider;
 import '../../features/money/providers/money_providers.dart';
 import '../../features/workspace/domain/organisation.dart';
 import '../../features/workspace/domain/workspace.dart';
@@ -47,7 +45,7 @@ bool _noVat(TaxReferenceSet? reference, Workspace workspace) =>
     reference?.gateOf(workspace.countryCode)?.salesTaxMode ?? false;
 
 /// Whether somebody said that [workspace] is not registered for VAT. Every row starts as not registered: without the
-/// date of a confirmation nobody has answered yet, and the rates are still asked for.
+/// date of a confirmation nobody has answered yet, and the card still asks for the rates and the page offers them.
 bool _saidNotRegistered(Workspace workspace) =>
     workspace.vatRegimeConfirmedAt != null &&
     vatRegimeFromWire(workspace.vatRegime) != VatRegime.vatRegistered;
@@ -268,12 +266,12 @@ class _HousePricesPageState extends ConsumerState<HousePricesPage> {
     final packages =
         ref.watch(allPackagesProvider).value ??
         const []; // empty-ok: rows appear once read
-    final chargesVat = ref.watch(businessChargesVatProvider);
+    final house = ref.watch(currentWorkspaceProvider).value ?? widget.workspace;
     final rates = [
       for (final r
           in ref.watch(vatRatesProvider).value ??
               const <VatRate>[]) // empty-ok: no rate offered until read
-        if (chargesVat && r.active) r,
+        if (r.active && !_saidNotRegistered(house)) r,
     ];
     final rows = houseRowsToName(services: services, packages: packages);
     // Watched here because pageOpens only reads them: the lines appear and go

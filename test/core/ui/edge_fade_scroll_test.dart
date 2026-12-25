@@ -70,6 +70,33 @@ void main() {
     expect(_fade, findsOneWidget);
   });
 
+  testWidgets('a row scrolled in its first frame keeps that place when the '
+      'fade begins', (tester) async {
+    final controller = ScrollController();
+    addTearDown(controller.dispose);
+    WidgetsBinding.instance.addPostFrameCallback((_) => controller.jumpTo(200));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 300,
+            child: EdgeFadeScroll(
+              controller: controller,
+              child: Row(
+                children: [
+                  for (var i = 0; i < 8; i++) SizedBox(width: 100, child: Text('Chip $i')),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(_fade, findsOneWidget);
+    expect(controller.offset, 200);
+  });
+
   testWidgets('the row still scrolls and its chips still take a tap',
       (tester) async {
     var tapped = -1;

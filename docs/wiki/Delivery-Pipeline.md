@@ -82,7 +82,7 @@ A background script runs the pipeline without waiting for anyone:
 2. It starts the browser walk of the batch beside it: the real app, built from the batch, on made-up data. Nothing waits for the walk; its red goes to the owner of the page.
 3. It watches the PR until every check on its head finishes, and squash-merges at the checked head. The issues of the batch close.
 4. It runs the after-merge steps: the batch's migrations go to the dev project in number order, Pages publish, the batch's branches are deleted, the next int branch is bridged onto master, and it takes the refreshed data dictionary if it already holds something.
-5. If a job only hit its time limit, it reruns that job once. On a real red, a failed merge or an incomplete after-merge, it stops and reports. The Lead routes the red to its owner, puts the fix on the PR head, and restarts the autopilot at the same batch.
+5. If a job only hit its time limit or a fault of its runner, it reruns that job once and writes down which words of the log said so. If an after-merge step stays undone after three tries, it names the step and goes on collecting; the next merge into master waits until the Lead has looked and removed `autopilot_incomplete`. A real red waits for a new commit; a failed merge or a migration that cannot be applied stops it. The Lead routes the red to its owner, puts the fix on the PR head, and starts the autopilot again at the same batch if it had stopped.
 
 A batch exists because the whole suite then runs once for ten items instead of once for each. A small batch costs the same run, so it waits a little for company, but never long.
 

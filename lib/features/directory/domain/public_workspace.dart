@@ -305,5 +305,4 @@ abstract interface class AccountContactRepository {
     String? beforeId,
   });
   Future<String?> conversationWith(String recipient);
-  Future<String> send(String recipient, String body);
 }

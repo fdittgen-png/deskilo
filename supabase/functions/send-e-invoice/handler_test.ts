@@ -76,6 +76,9 @@ class FakeStore implements TransmissionStore {
   credentials() {
     return Promise.resolve({ provider: this.provider, config: this.config });
   }
+  ownCompany() {
+    return Promise.resolve(null);
+  }
   workspaceEnvironment() {
     return Promise.resolve(this.wsEnv);
   }
