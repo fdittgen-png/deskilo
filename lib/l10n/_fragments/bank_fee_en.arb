@@ -2,7 +2,7 @@
   "@@locale": "en",
   "bankFeeKept": "The bank kept a fee of {amount}",
   "@bankFeeKept": {
-    "description": "Tick in the review of a card payout: the difference between the invoices and the money that arrived is the fee of the bank.",
+    "description": "Tick in the review of a card payout: the difference between the invoices and the money that arrived is the fee of the bank. The amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String",

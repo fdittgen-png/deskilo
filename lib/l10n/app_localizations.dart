@@ -5658,7 +5658,7 @@ abstract class AppLocalizations {
   /// **'The fee is booked. The invoices are not paid yet. {why}'**
   String bankFeeBookedNotPaid(String why);
 
-  /// Tick in the review of a card payout: the difference between the invoices and the money that arrived is the fee of the bank.
+  /// Tick in the review of a card payout: the difference between the invoices and the money that arrived is the fee of the bank. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'The bank kept a fee of {amount}'**

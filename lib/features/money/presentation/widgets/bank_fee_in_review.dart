@@ -11,13 +11,13 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
-import '../../../workspace/providers/workspace_core_providers.dart';
 import '../../application/bank_import_commands.dart';
 import '../../application/bank_kept_fee.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_split_plan.dart';
 import '../../domain/expense_category.dart';
 import '../../providers/expense_category_providers.dart';
+import '../../providers/money_workspace_seam.dart' show currentWorkspaceProvider;
 import '../bank_labels.dart' show bankEntryName;
 import '../expense_category_names.dart';
 import 'bank_review_sending.dart';
@@ -107,13 +107,13 @@ mixin BankReviewFee<W extends ConsumerStatefulWidget> on ConsumerState<W>, BankR
       if (after == null) return false;
       standOn(after, plan.on(after));
       return plan.unallocatedCents == 0;
-    } on Object catch (e) {
+    } on Object catch (e, st) {
       if (bankNeedsSecondPerson(e)) {
         _needsSecond = true;
         // without the tick the same button pays the invoices in part
         plan = plan.withFee(taken: false);
       }
-      rethrow;
+      Error.throwWithStackTrace(e, st);
     }
   }
 

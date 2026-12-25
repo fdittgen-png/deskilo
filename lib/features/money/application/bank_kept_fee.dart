@@ -43,10 +43,10 @@ class BankKeptFee {
     _sent = (cents: cents, categoryId: categoryId, before: {for (final e in now.booked.entries) e.id});
     try {
       await bank.bookFee(now, feeCents: cents, categoryId: categoryId, requestId: _id('book $cents $categoryId'));
-    } on Object catch (e) {
+    } on Object catch (e, st) {
       // A second person is asked before anything is written: there is nothing to look for.
       if (bankNeedsSecondPerson(e)) _sent = null;
-      rethrow;
+      Error.throwWithStackTrace(e, st);
     }
     answered = true;
     final after = await readLine();
