@@ -17,10 +17,22 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
 
   final DemoMoney _m;
 
+  /// The keys that are never shown again, of the live and of the test environment.
+  static final _secretKeys = {
+    for (final f in EInvoiceField.values)
+      if (f.secret) ...[f.wire, f.testKey],
+  };
+
+  /// The keys that say where a French platform is.
+  static final _addressKeys = {EInvoiceField.baseUrl.wire, EInvoiceField.tokenUrl.wire};
+
   /// #3883 — the demo's latest sandbox test document.
   EInvoiceTestVerdict testVerdict = EInvoiceTestVerdict.none;
   String testId = '';
   int tests = 0;
+
+  /// What the demo server refuses the next saving of the platform with, or null where it takes it; a test sets it.
+  Exception? credentialsRefusal;
 
   /// #4120 — the Demo's invoices are sent as they were issued: nothing of a
   /// sending is today's.
@@ -52,11 +64,15 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
     String workspaceId,
   ) async => EInvoiceProviderStatus(
     configured: _m.einvoiceConfig.isNotEmpty,
+    provider: switch (_m.einvoiceConfig['provider']) {
+      final stored? => EInvoiceProvider.fromWire(stored),
+      null => EInvoiceProvider.generic,
+    },
     fields: {
       for (final entry in _m.einvoiceConfig.entries)
-        if (entry.key != 'auth_value') entry.key: entry.value,
+        if (!_secretKeys.contains(entry.key)) entry.key: entry.value,
     },
-    secretsSet: [if (_m.einvoiceConfig.containsKey('auth_value')) 'auth_value'],
+    secretsSet: [for (final key in _m.einvoiceConfig.keys) if (_secretKeys.contains(key)) key],
   );
 
   @override
@@ -155,15 +171,57 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
     String workspaceId,
     Map<String, String> config,
   ) async {
+    if (credentialsRefusal case final refusal?) throw refusal;
+    // Mirrors the RPC: a stored secret stays only while the connection stays at its addresses.
+    final moved = _addressKeys.any((k) {
+      final next = (config[k] ?? '').trim();
+      return next.isNotEmpty && next != _m.einvoiceConfig[k];
+    });
+    if (moved) _m.einvoiceConfig.remove(EInvoiceField.clientSecret.wire);
     // Mirrors the RPC: blank fields keep their stored value.
     config.forEach((key, value) {
       if (value.trim().isNotEmpty) _m.einvoiceConfig[key] = value.trim();
     });
   }
 
+  /// What the demo platform says of the access: a test account, as nothing leaves the Demo. A test sets another answer.
+  EInvoiceConnection connection = const EInvoiceConnection(live: false);
+
+  /// How receiving stands in the Demo.
+  EInvoiceReceiving receiving = const EInvoiceReceiving(everOn: false);
+
+  /// Why the demo server does not turn receiving on, or null where it does; a test sets it.
+  Exception? receivingRefusal;
+
   @override
-  Future<void> clearEInvoiceCredentials(String workspaceId) async =>
-      _m.einvoiceConfig.clear();
+  Future<EInvoiceConnection> checkEInvoiceConnection(String workspaceId) async => connection;
+
+  @override
+  Future<EInvoiceReceiving> fetchEInvoiceReceiving(String workspaceId) async => receiving;
+
+  /// Mirrors the RPC: turning on forgets the last problem, turning off keeps when the platform was read and that it was
+  /// on.
+  @override
+  Future<void> setEInvoiceReceiving(String workspaceId, {required bool on}) async {
+    if (receivingRefusal case final refusal? when on) throw refusal;
+    receiving = EInvoiceReceiving(
+      receiving: on,
+      everOn: on || (receiving.everOn ?? false),
+      lastAskedAt: receiving.lastAskedAt,
+      problem: on ? null : receiving.problem,
+    );
+  }
+
+  /// Mirrors the RPC: without the access nothing is received either, and a new access does not start it by itself.
+  @override
+  Future<void> clearEInvoiceCredentials(String workspaceId) async {
+    _m.einvoiceConfig.clear();
+    receiving = EInvoiceReceiving(
+      everOn: receiving.everOn,
+      lastAskedAt: receiving.lastAskedAt,
+      problem: receiving.problem,
+    );
+  }
 
   /// #3883 — offered where the configured channel is the SdI, the one whose
   /// verdict opens an issuing gate; the demo's test awaits until a test

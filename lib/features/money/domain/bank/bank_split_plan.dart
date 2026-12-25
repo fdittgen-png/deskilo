@@ -10,7 +10,7 @@ import 'bank_match.dart';
 import 'bank_records.dart';
 
 /// Why an invoice cannot join a plan.
-enum BankPlanRefusal { alreadyChosen, otherCurrency, otherCustomer }
+enum BankPlanRefusal { alreadyChosen, otherCurrency }
 
 /// What is wrong with the amount of one part.
 enum BankPartError { notPositive, aboveDue }
@@ -82,16 +82,28 @@ class BankPlanPart {
 /// throws: a wrong amount stays as it was typed and is told by its error.
 @immutable
 class BankSplitPlan {
-  const BankSplitPlan({required this.currency, required this.freeCents, this.parts = const []});
+  const BankSplitPlan({
+    required this.currency,
+    required this.freeCents,
+    this.parts = const [],
+    this.isSpread = false,
+    this.ownerId,
+  });
 
-  /// The empty plan of [line]: all of an open movement is free, and what is
-  /// still credit of one that already pays invoices.
-  factory BankSplitPlan.of(StoredBankLine line) => BankSplitPlan(
-    currency: line.currency,
-    freeCents: line.status == BankLineStatus.open
-        ? line.amountCents
-        : line.creditLeftCents ?? line.amountCents - line.allocatedCents,
-  );
+  /// The empty plan of [line]: all of an open movement is free, what several
+  /// customers left over of one spread between them, and what is still credit
+  /// of one that is the payment of one customer.
+  factory BankSplitPlan.of(StoredBankLine line) {
+    if (line.status == BankLineStatus.open) return BankSplitPlan(currency: line.currency, freeCents: line.amountCents);
+    if (line.leftOnLineCents > 0) {
+      return BankSplitPlan(currency: line.currency, freeCents: line.leftOnLineCents, isSpread: true);
+    }
+    return BankSplitPlan(
+      currency: line.currency,
+      freeCents: line.creditLeftCents ?? line.amountCents - line.allocatedCents,
+      ownerId: line.paymentMemberId ?? line.allocations.firstOrNull?.memberId,
+    );
+  }
 
   final String currency;
 
@@ -101,15 +113,39 @@ class BankSplitPlan {
   /// The chosen invoices, in the order in which they were chosen.
   final List<BankPlanPart> parts;
 
+  /// The movement was given to several customers before: what is left of it is nobody's credit.
+  final bool isSpread;
+
+  /// The customer whose payment the whole movement already is; null while it is open or spread, or when the server does
+  /// not say.
+  final String? ownerId;
+
   int get appliedCents => parts.fold(0, (sum, p) => sum + p.appliedCents);
 
-  /// What stays as credit of the customer; below zero when the parts take more than is free.
+  /// What stays as credit of the customer, or free on the movement ([restStaysFree]); below zero when the parts take more than is free.
   int get unallocatedCents => freeCents - appliedCents;
 
   bool get exceedsFree => unallocatedCents < 0;
 
-  /// Whether the plan can be sent: it has a part, and every amount is right.
-  bool get isReady => parts.isNotEmpty && !exceedsFree && parts.every((p) => p.error == null);
+  /// Whether the parts are of several customers, or the movement has some already.
+  bool get hasSeveralCustomers => isSpread || customerIds.length > 1;
+
+  /// Whether what no invoice takes stays free on the movement: with several customers it is the credit of none.
+  bool get restStaysFree => hasSeveralCustomers && unallocatedCents > 0;
+
+  /// Whether a part is of another customer than the one whose payment the movement is.
+  bool get isOfAnother => ownerId != null && customerIds.any((id) => id != ownerId);
+
+  /// The parts by customer, each customer where their first invoice was chosen.
+  List<BankPlanPart> get byCustomer => [
+    for (final id in customerIds)
+      for (final p in parts)
+        if (p.customerId == id) p,
+  ];
+
+  /// Whether the plan can be sent: it has a part, every amount is right, and the movement is not the payment of
+  /// somebody else.
+  bool get isReady => parts.isNotEmpty && !exceedsFree && !isOfAnother && parts.every((p) => p.error == null);
 
   /// The customers of the parts, by id.
   Set<String> get customerIds => {for (final p in parts) p.customerId};
@@ -120,10 +156,7 @@ class BankSplitPlan {
   /// Why [invoice] cannot join; null when it can.
   BankPlanRefusal? refusalOf(OpenInvoice invoice) {
     if (parts.any((p) => p.invoiceId == invoice.id)) return BankPlanRefusal.alreadyChosen;
-    if (invoice.currency != currency) return BankPlanRefusal.otherCurrency;
-    // one plan pays one customer today; a payout with several lifts this line alone
-    if (parts.any((p) => p.customerId != invoice.memberId)) return BankPlanRefusal.otherCustomer;
-    return null;
+    return invoice.currency == currency ? null : BankPlanRefusal.otherCurrency;
   }
 
   /// This plan with [invoice], taking [amountCents] or, when none is given, as
@@ -150,6 +183,12 @@ class BankSplitPlan {
   /// This plan without its parts: another customer starts from nothing.
   BankSplitPlan cleared() => _with(const []);
 
-  BankSplitPlan _with(List<BankPlanPart> next) =>
-      BankSplitPlan(currency: currency, freeCents: freeCents, parts: List.unmodifiable(next));
+  /// This plan with [next] as its parts.
+  BankSplitPlan _with(List<BankPlanPart> next) => BankSplitPlan(
+    currency: currency,
+    freeCents: freeCents,
+    parts: List.unmodifiable(next),
+    isSpread: isSpread,
+    ownerId: ownerId,
+  );
 }

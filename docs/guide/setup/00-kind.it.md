@@ -28,6 +28,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 | **Libero professionista** | Una persona che vende e fattura i propri servizi: clienti, preventivi e fatture, senza locali. |
 | **Negozio** | Merce acquistata, tenuta a magazzino e venduta: un alimentari, un panificio, una macelleria, un fiorista o un negozio di quartiere. |
 | **Impresa di servizi** | Qualsiasi altra attività che vende i propri servizi. |
+| **Associazione** | Un club, un’associazione o una cooperativa con membri che pagano una quota e un direttivo che decide. |
 
 **Passaggi**
 
@@ -45,6 +46,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 - **Studio**, **Ambulatorio** e **Salone** propongono anche **Lezioni e appuntamenti**, **Carnet di sessioni**, **Appuntamenti** e **Avvisi di sessione**; uno studio, inoltre, **Corsi su richiesta** e **Prenotazioni delle sale**. Uno studio offre i suoi servizi prima come lezioni, un ambulatorio o un salone come appuntamenti ([Offerto come sessione](help:user.money.services.session)).
 - Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)), corsi interi, ognuno con il suo titolo, il suo numero di sessioni e il suo prezzo ([Un corso nell’orario](help:user.sessions.timetable.course)), e, con **Appuntamenti**, un’ora libera ([Appuntamenti](help:user.sessions.appointments)); può anche prenotare per un cliente ([Prenotare per un cliente](help:user.sessions.book-for-client)). Con **Carnet di sessioni**, vende carnet, prove e sessioni singole con la loro fattura ([Carnet e abbonamenti](help:user.sessions.products)).
 - **Libero professionista** e **Impresa di servizi** propongono anche **Preventivi ai clienti** e **Avanzamento dei servizi**. **Negozio** propone il magazzino, gli ordini e la cassa. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa.
+- Un’**Associazione** propone anche i messaggi, l’**Elenco dei membri**, la **Scheda membro**, la **Biblioteca documenti** e la **Scheda Eventi**, senza fornitore di pagamenti, pagina pubblica né preventivi.
 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](help:user.workspace.settings.business-kind) · [Attivare o disattivare interi processi](help:user.features.processes)
 
@@ -92,7 +94,7 @@ Vuole vedere una configurazione intera per un’attività senza posti, dal tipo 
 1. **Che tipo di attività è?** Scelga **Ambulatorio**. La proposta disattiva i posti e lascia attive la fatturazione, il pagamento online, i messaggi e la pagina pubblica. Tocchi **Usa questo**.
 2. **Nome, paese e fuso orario.** Lo chiami *Lindner Beratung*, paese Germania, valuta EUR, fuso orario Europe/Berlin (vedi [Paese, valuta, fuso orario e lingua](help:setup.place.where)).
 3. **Orari di apertura** e **Cosa possono fare i membri.** I clienti dell’ambulatorio sono i suoi membri: stabilisca i giorni di apertura e che cosa un cliente vede del proprio conto. Non c’è un passo **Posti sulla pianta**.
-4. **Servizi.** Elenchi ciò che l’ambulatorio vende, ciascuno con nome, prezzo e aliquota IVA (vedi [Un servizio](help:user.money.services.overview)). Non c’è un passo **Prezzi e piani**: un servizio ha il proprio prezzo.
+4. **Servizi.** Elenchi ciò che l’ambulatorio vende, ciascuno con nome, prezzo e, se addebita l’IVA, l’aliquota IVA (vedi [Un servizio](help:user.money.services.overview)). Non c’è un passo **Prezzi e piani**: un servizio ha il proprio prezzo.
 5. **Identità legale.** Scelga il regime IVA **Soggetto IVA (applica IVA)**, inserisca il numero di registro e l’indirizzo, Kastanienallee 12, 10435 Berlino (vedi [La Sua identità legale e che cosa chiedere al commercialista](help:setup.money.identity)).
 6. **IVA** e **Numerazione delle fatture.** L’ambulatorio applica l’IVA tedesca del 19 % e mantiene la numerazione delle fatture proposta dall’app (vedi [L’IVA in breve](help:setup.money.vat)).
 7. **La prima fattura.** Apra [Fatturazione](app:/invoices), tocchi **Nuova**, scelga il cliente e il mese, poi tocchi **Emetti fattura** (vedi [Emettere una fattura](help:user.invoicing.new-invoice)).

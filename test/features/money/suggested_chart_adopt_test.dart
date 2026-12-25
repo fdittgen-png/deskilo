@@ -50,6 +50,7 @@ void main() {
         'fees:stripe': '4970',
         'fees:paypal': '4971',
         'fees:mollie': '4972',
+        'other_income': '2650',
       },
     );
     expect(

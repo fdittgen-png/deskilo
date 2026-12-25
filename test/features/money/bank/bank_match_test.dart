@@ -65,11 +65,11 @@ List<BankMatchSuggestion> suggestMatches(
 }) => BankWorkList([line], open, windowDays: windowDays).items.single.suggestions;
 
 /// What the work list would confirm in one press for [line] alone.
-BankMatchSuggestion? referenceMatchOf(
+BankMatchSuggestion? sureMatchOf(
   StoredBankLine line,
   List<OpenInvoice> open, {
   required int windowDays,
-}) => BankWorkList([line], open, windowDays: windowDays).items.single.referenceMatch;
+}) => BankWorkList([line], open, windowDays: windowDays).items.single.sureMatch;
 
 void main() {
   final a = _invoice('INV-2026-0042');
@@ -93,9 +93,9 @@ void main() {
       suggestMatches(line, open, windowDays: 60).first.basis,
       BankMatchBasis.creditorReference,
     );
-    expect(referenceMatchOf(line, open, windowDays: 60)?.invoice.id, b.id);
+    expect(sureMatchOf(line, open, windowDays: 60)?.invoice.id, b.id);
     expect(
-      referenceMatchOf(
+      sureMatchOf(
         _line(amount: 8000, reference: scorReferenceOf(b.number)!),
         open,
         windowDays: 60,
@@ -127,6 +127,30 @@ void main() {
     );
   });
 
+  test('the number in the text with exactly what is owed is sure; another amount is not', () {
+    expect(sureMatchOf(_line(remittance: 'Invoice INV-2026-0042'), open, windowDays: 60)?.invoice.id, a.id);
+    for (final amount in [11999, 12001]) {
+      expect(sureMatchOf(_line(amount: amount, remittance: 'INV-2026-0042'), open, windowDays: 60), isNull);
+    }
+    expect(sureMatchOf(_line(payer: 'Jean Dupont'), open, windowDays: 60), isNull, reason: 'the amount alone names nothing');
+    expect(sureMatchOf(_line(remittance: 'INV-2026-0042', currency: 'EUR'), open, windowDays: 60), isNull);
+  });
+
+  test('two candidates in the text are not sure, whichever has the amount', () {
+    final line = _line(remittance: 'INV-2026-0042 / INV-2026-0043');
+    expect(suggestMatches(line, open, windowDays: 60), hasLength(2));
+    expect(sureMatchOf(line, open, windowDays: 60), isNull);
+  });
+
+  test('an invoice that two movements name is sure for neither', () {
+    final twice = BankWorkList([
+      _line(remittance: 'INV-2026-0042'),
+      _line(amount: 500, remittance: 'rest of INV-2026-0042'),
+      _line(amount: 8050, remittance: 'INV-2026-0043'),
+    ], open, windowDays: 60);
+    expect([for (final i in twice.sureBatch) i.sureMatch!.invoice.id], [b.id]);
+  });
+
   test('the same amount from a payer named like the member, within the '
       'window only', () {
     final line = _line(amount: 8050, payer: 'STUDIO LUMEN SARL');
@@ -139,7 +163,7 @@ void main() {
       suggestMatches(_line(amount: 8050, payer: 'Someone Else'), open, windowDays: 60),
       isEmpty,
     );
-    expect(referenceMatchOf(line, open, windowDays: 60), isNull);
+    expect(sureMatchOf(line, open, windowDays: 60), isNull);
   });
 
   test('two invoices whose numbers share their digits share a QR reference: '
@@ -149,7 +173,7 @@ void main() {
     final both = openInvoices([f, u], const {});
     final line = _line(reference: qrrReferenceOf(f.number)!);
     expect(suggestMatches(line, both, windowDays: 60), hasLength(2));
-    expect(referenceMatchOf(line, both, windowDays: 60), isNull);
+    expect(sureMatchOf(line, both, windowDays: 60), isNull);
   });
 
   test('money out, another currency, a duplicate or a settled movement is '
@@ -249,7 +273,7 @@ void main() {
       'a void invoice owes nothing', () {
     final line = _line(amount: 13000, reference: qrrReferenceOf(a.number)!);
     expect(suggestMatches(line, open, windowDays: 60).single.invoice.id, a.id);
-    expect(referenceMatchOf(line, open, windowDays: 60), isNull);
+    expect(sureMatchOf(line, open, windowDays: 60), isNull);
     final voided = _invoice('V-1').copyWith(voidedAt: DateTime.utc(2026, 10, 3));
     expect(openInvoices([voided], const {}), isEmpty);
   });
@@ -287,10 +311,10 @@ void main() {
       final toF = _line(reference: fFrozen);
       expect(suggestMatches(toF, open, windowDays: 60).first.invoice.number,
           'F-2026-0402');
-      expect(referenceMatchOf(toF, open, windowDays: 60)?.invoice.number,
+      expect(sureMatchOf(toF, open, windowDays: 60)?.invoice.number,
           'F-2026-0402');
       final toU = _line(reference: uFrozen);
-      expect(referenceMatchOf(toU, open, windowDays: 60)?.invoice.number,
+      expect(sureMatchOf(toU, open, windowDays: 60)?.invoice.number,
           'U-2026-04-02');
       final derived = _line(reference: qrrReferenceOf('F-2026-0402')!);
       expect(
@@ -303,7 +327,7 @@ void main() {
     test('an older invoice is still matched by the reference it printed', () {
       final open = openInvoices([f, u, legacy], const {});
       final line = _line(reference: qrrReferenceOf('F-2025-0007')!);
-      final match = referenceMatchOf(line, open, windowDays: 60);
+      final match = sureMatchOf(line, open, windowDays: 60);
       expect(match?.invoice.number, 'F-2025-0007');
       expect(match?.basis, BankMatchBasis.qrReference);
     });
@@ -352,7 +376,7 @@ void main() {
         'one', () {
       final open = openInvoices([frozen, older], const {});
       final byStored = _line(currency: 'EUR', reference: stored);
-      expect(referenceMatchOf(byStored, open, windowDays: 60)?.invoice.number,
+      expect(sureMatchOf(byStored, open, windowDays: 60)?.invoice.number,
           'INV-2026-0007');
       expect(
         suggestMatches(byStored, open, windowDays: 60).first.basis,
@@ -377,7 +401,7 @@ void main() {
         currency: 'EUR',
         reference: scorReferenceOf(older.number)!,
       );
-      final match = referenceMatchOf(line, open, windowDays: 60);
+      final match = sureMatchOf(line, open, windowDays: 60);
       expect(match?.invoice.number, 'INV-2025-0001');
       expect(match?.basis, BankMatchBasis.creditorReference);
     });

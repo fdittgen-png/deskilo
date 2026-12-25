@@ -255,20 +255,15 @@ Ha ricevuto un ID dello spazio, un codice QR o un messaggio di invito e vuole en
 
 **Destinatari:** Tutti
 
-Dirige una comunità e vuole uno spazio tutto suo. Ne diventa subito il proprietario.
+Gestisce una piccola attività o dirige una comunità e vuole uno spazio tutto Suo. Ne diventa subito il proprietario. L'app chiede una cosa per schermata: il nome, il luogo, di cosa si occupa, come lavora, la Sua planimetria se da Lei si prenotano posti, e mostra tutto un'ultima volta prima di creare qualcosa.
 
-![](assets/help/images/user-start-create.it.b8fa17aa9.jpg)
+![](assets/help/images/user-start-create.it.b03cfc0ae.jpg)
 
 **Passaggi**
 
-1. Apra [Crea uno spazio](app:/onboarding) da **Crea uno spazio** su [Io](app:/me).
-2. Digiti un **Nome dello spazio**, poi tocchi **Avanti**. **Usa le impostazioni proposte** salta direttamente all'ultimo passaggio.
-3. In **Dove**, scelga il **Paese**; la **Valuta** e il **Fuso orario** ne conseguono e può modificarli.
-4. Nella stessa schermata, sotto **Cosa creare**, scelga **Uno spazio di prova**, **Uno spazio reale** o **Una coppia collegata di prova e reale**.
-5. In **Partire da**, scelga **Spazio vuoto** per disegnare la sua piantina, oppure un modello già pronto.
-6. In **Conferma**, legga ciò che verrà creato e tocchi **Crea spazio**.
-
-![](assets/help/images/user-start-create--where.it.b8fa17aa9.jpg)
+1. Apra [Crea uno spazio](app:/onboarding) da **Crea un'attività** su [Io](app:/me).
+2. Risponda a ogni schermata e tocchi **Avanti**. Le parti qui sotto dicono che cosa chiede ciascuna; **Indietro** conserva ciò che ha inserito.
+3. Nell'ultima schermata, legga ciò che verrà creato e tocchi **Crea spazio**.
 
 **Da sapere**
 
@@ -278,6 +273,55 @@ Dirige una comunità e vuole uno spazio tutto suo. Ne diventa subito il propriet
 - Il nuovo spazio si apre non appena esiste. La sua configurazione è trattata nei capitoli per i proprietari.
 
 **Vedi anche:** [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire) · [L'ID dello spazio](help:user.workspace.code)
+
+#### Nome
+
+Digiti il **Nome dello spazio**. **Usa le impostazioni proposte** mantiene il paese, la valuta e il fuso orario proposti dall'app e porta direttamente a **Di cosa si occupa?**: a questo può rispondere solo Lei.
+
+#### Dove
+
+Scelga il **Paese**; la **Valuta** e il **Fuso orario** ne conseguono e può modificarli. Sotto **Cosa creare**, scelga **Uno spazio di prova**, **Uno spazio reale** o **Una coppia collegata di prova e reale**.
+
+![](assets/help/images/user-start-create--where.it.b03cfc0ae.jpg)
+
+#### Di cosa si occupa?
+
+Scelga l'attività che La descrive meglio. Un negozio indica anche di che tipo è. Se fa più di una cosa, apra **Facciamo anche …** e spunti le altre: ognuna porta le proprie domande.
+
+![](assets/help/images/user-start-kind.it.b03cfc0ae.jpg)
+
+#### Come lavora?
+
+Le domande sono compilate con ciò che è consueto per la Sua attività. Modifichi ciò che per Lei è diverso. La tabella dice che cosa si chiede a ogni attività; **Addebita l’IVA** si chiede a tutte, in un paese che ha l'IVA.
+
+![](assets/help/images/user-start-work.it.b03cfc0ae.jpg)
+
+| Attività | Che cosa le si chiede, oltre all'IVA |
+|---|---|
+| Spazio di coworking | Offre lezioni o appuntamenti · Emette fatture · I membri Le devono denaro (affitto, carnet, extra) · Vende al banco |
+| Studio | Da Lei si prenotano posti · Emette fatture · I membri Le devono denaro (affitto, carnet, extra) · Vende al banco |
+| Ambulatorio | Nient’altro |
+| Salone | Emette fatture · Vende al banco · Tiene merce in magazzino |
+| Libero professionista | Offre lezioni o appuntamenti · Fa preventivi · Riceve ordini · Segue progetti per i clienti |
+| Negozio | Emette fatture · Vende al banco · Fa preventivi · Riceve ordini · Tiene merce in magazzino |
+| Impresa di servizi | Offre lezioni o appuntamenti · Fa preventivi · Riceve ordini · Segue progetti per i clienti · Tiene merce in magazzino |
+| Associazione | Offre lezioni o appuntamenti · Emette fatture · I membri Le devono denaro (affitto, carnet, extra) · Vende al banco |
+
+**Vende al banco** si chiede solo in un paese di cui l'app conosce le regole di cassa. Quando non resta nulla da chiedere, questa schermata non compare.
+
+Se risponde sì a **Addebita l’IVA**, l'aliquota abituale del Suo paese diventa la Sua. Se risponde no, inizia come piccola impresa sotto il limite del Suo paese, un'associazione come fuori campo IVA, e le Sue fatture stampano la frase di quel motivo. Il passaggio **Identità legale** della [configurazione guidata](help:user.start.questionnaire) Le mostra la frase prima della prima fattura e Le permette di indicare un altro motivo.
+
+#### La Sua planimetria
+
+Vede questa schermata solo dove si prenotano posti: in uno spazio di coworking e in un'attività che risponde sì a **Da Lei si prenotano posti**. Ogni pianta è un'immagine. **Pianta vuota** viene per prima ed è quella scelta; tocchi un'altra pianta per partire da quella. **Vedere il contenuto** mostra che cosa porta una pianta.
+
+![](assets/help/images/user-start-plan.it.b03cfc0ae.jpg)
+
+#### Conferma
+
+Legga il nome, il luogo, l'attività, la Sua risposta sull'IVA, la pianta e gli elenchi **Si attiva** e **Resta disattivato**. **Modifica**, accanto al nome, al luogo o all'attività, La riporta a quella schermata, e **Avanti** La fa tornare qui. Non si crea nulla finché non tocca **Crea spazio**.
+
+![](assets/help/images/user-start-confirm.it.b03cfc0ae.jpg)
 
 ### Trovare uno spazio
 
@@ -318,7 +362,7 @@ Vuole un solo posto che mostri chi è e tutti gli spazi a cui appartiene. **Io**
 1. Apra [Io](app:/me). Se deve del denaro da qualche parte, una scheda in alto indica **Da pagare** e apre le sue finanze.
 2. Trovi il suo spazio sotto **I miei spazi**. Uno spazio reale ha un pulsante **Apri spazio**; uno spazio con un gemello di prova ha anche **Spazio di prova**.
 3. Tocchi il pulsante per entrare. Lo schermo si riempie del colore, del motivo e del logo dello spazio, poi lo spazio si apre.
-4. Tocchi **Entra con un codice** o **Crea uno spazio** sotto l'elenco per aggiungerne un altro.
+4. Tocchi **Entra con un codice** o **Crea un'attività** sotto l'elenco per aggiungerne un altro.
 
 ![](assets/help/images/user-me-home--card.it.b8fa17aa9.jpg)
 
@@ -516,6 +560,7 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
   - Ambulatorio e salone: **Prossimi appuntamenti**, **Ancora da incassare**, **Fatturato**, **Da pagare**.
   - Negozio: **Vendite di oggi**, **Articoli da riordinare**, **Da pagare**, **Ancora da incassare**.
   - Libero professionista e impresa di servizi: **Fatturato**, **Ancora da incassare**, **Preventivi aperti**, **Da pagare**.
+  - Associazione: **Iscrizioni attive**, **Ancora da incassare**, **In attesa di una decisione**, **Da pagare**.
   - Spazio di coworking, e attività senza un tipo scelto: **Occupazione dei posti**, **Iscrizioni attive**, **Fatturato**, **Ancora da incassare**.
 - Una cifra la cui funzione è disattivata, che il Suo ruolo non può leggere o che non ha risposta non è tra le quattro: la successiva per il Suo tipo di attività prende il suo posto. Quella senza risposta sta sotto **Altre cifre** e dice perché.
 - I riquadri che fissa vengono prima delle quattro, e ciascuno vi compare una sola volta.
@@ -3300,7 +3345,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 **Passaggi**
 
 1. Apri [Estratti conto](app:/money/bank) e tocca un estratto: i suoi movimenti sono elencati sotto **2 · Assegnare i movimenti**.
-2. Denaro in entrata: tocca il movimento e scegli la fattura che paga. Le più probabili sono in cima, ognuna con il suo motivo: *Importo uguale, numero nel testo, 2 giorni di distanza*. Si apre **Controlla il pagamento**, che mostra per ogni fattura quanto è aperto, quanto copre questo pagamento e quanto resta. Controlla e tocca il pulsante che indica l'importo, per esempio quello per 150,00 € e 2 fatture. Se alcune fatture danno insieme esattamente l'importo ricevuto, sono già scelte. **Confermi 1 abbinamento per riferimento** conferma in un colpo i movimenti il cui riferimento indica una fattura per esattamente quanto deve.
+2. Denaro in entrata: tocca il movimento e scegli la fattura che paga. Le più probabili sono in cima, ognuna con il suo motivo: *Importo uguale, numero nel testo, 2 giorni di distanza*. Si apre **Controlla il pagamento**, che mostra per ogni fattura quanto è aperto, quanto copre questo pagamento e quanto resta. Controlla e tocca il pulsante che indica l'importo, per esempio quello per 150,00 € e 2 fatture. Se alcune fatture danno insieme esattamente l'importo ricevuto, sono già scelte. Quando DesKilo è sicuro di alcuni movimenti, un pulsante li indica con il loro totale, per esempio **Confermi i 3 abbinamenti sicuri · 1.234,00 €**. Sicuro vuol dire: il testo della banca indica una sola fattura aperta, con il suo numero o il suo riferimento, e l'importo è esattamente quanto deve ancora. L'elenco si apre prima che si scriva qualcosa; tolga la spunta a ciò che non vuole e confermi. Un abbinamento che non riesce è indicato con il suo motivo, gli altri restano fatti e **Riprova** invia solo ciò che resta.
 3. Denaro in entrata da un cliente ancora senza fattura: tocca **Ancora nessuna fattura: pagamento di un cliente**, scegli il **Cliente** e tocca **Registra il pagamento**. Il movimento si legge allora come pagamento di quel cliente, da assegnare in Fatture.
 4. Un pagamento di un cliente in attesa di assegnazione: toccalo, poi **Apri Fatture** per assegnarlo in **Da fare** a una o più fatture, **Abbina a una fattura** per saldare qui una fattura, oppure **Ritira** se non è denaro di quel cliente.
 5. Denaro in uscita: tocca il movimento. Scegli il pagamento già registrato come eseguito oppure, sotto **Fatture aperte che paga**, la fattura del fornitore. DesKilo mostra quanto la fattura deve, quanto paga questo movimento e quanto resta da pagare. Tocca il pulsante che indica l'importo, per esempio **Confermi 300,00 € per la fattura F-2041**. Una fattura è suggerita quando il denaro è andato all'IBAN del fornitore, o il movimento nomina il fornitore, e paga esattamente quanto resta.
@@ -3313,13 +3358,17 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 12. Denaro tornato: toccate il movimento in entrata. **Un pagamento tornato?** propone i pagamenti usciti dallo stesso conto dello stesso importo, il giorno più vicino per primo, e viene per primo quando l'etichetta della banca indica un addebito diretto respinto. Compilate **Perché è tornato** e toccate **Conferma il ritorno**, oppure **Decidere diversamente** per passare alle altre scelte.
 13. Denaro in entrata che un fornitore Le restituisce: tocchi il movimento. **Un fornitore Le restituisce denaro?** elenca quanto i Suoi fornitori devono ancora per le loro note di credito, prima quelle di chi paga, ognuna con il suo importo: *Rimborso di Fibre Nord, nota di credito GS-7*. Tocchi quella rimborsata e il movimento è abbinato, oppure **Decidere diversamente** per passare alle altre scelte. In una finestra larga le stesse note di credito stanno accanto al movimento, sopra le fatture.
 14. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](app:/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
+15. Denaro in uscita per una fattura corretta e pagata: la registri dal movimento con **Registrare la fattura del fornitore**, oppure apra il movimento da cui è stata registrata, poi tocchi **La fattura è corretta e pagata · 793,43 €**. La fattura è approvata e il movimento le è abbinato. Il pulsante c'è quando Lei può approvare quella fattura e la fattura ha la sua data, la valuta del movimento ed esattamente l'importo che ne resta. Altrimenti DesKilo dice perché, per esempio *La fattura è più alta di 10,00 €.* o *In attesa di: Marc, per approvare la fattura*. Se qualcuno modifica la fattura nel frattempo, nulla è approvato e Lei vede la fattura com'è ora.
 
 **Da sapere**
 
+- Sopra ogni estratto una riga dice se è completo: *Iniziale 100,00 € + movimenti 40,00 € = finale 140,00 € · I conti tornano*. Sotto si legge **Segue l’ultimo estratto** oppure quanto manca, per esempio *Mancano 50,00 € tra due estratti*: importi allora l'estratto intermedio. *5 spiegati su 6* conta i movimenti che non attendono più nessuno. L'anteprima dice lo stesso prima di importare un file.
+- Il **Rapporto di riconciliazione bancaria** comincia con quella riga ed elenca poi i movimenti sotto **Abbinati**, **Messi da parte** e **Aperti**, ogni elenco con il suo totale. Ciò che il rapporto non può sapere sta una sola volta, alla fine.
 - Mentre controlli un pagamento puoi cambiare un importo, togliere una fattura o toccare **Aggiungi un'altra fattura**. **Cambia fattura** torna all'elenco, **Cambia cliente** ricomincia con un altro cliente.
 - Un pagamento che copre meno della fattura lascia aperto il resto, senza chiedere una nota. Quanto è pagato oltre le fatture resta come credito del cliente. Con una sola fattura puoi invece creare una nota di credito per l'eccedenza, o accettare comunque il pagamento con una motivazione.
 - Se il salvataggio non riesce, il controllo resta aperto con tutto ciò che hai inserito: tocca **Riprova**; il pagamento è comunque registrato una sola volta. Dopo **Ancora nessuna risposta**, tocca **Controlla di nuovo**: DesKilo rilegge il movimento e dice se il pagamento è registrato.
 - Un'entrata che ha pagato più fatture, o ha lasciato un credito, lo indica: *2 fatture · 150,00 € assegnati · 0,00 € a credito*. Tocca un movimento assegnato per vedere ogni fattura che ha pagato, anche tramite una nota di credito, con il suo importo e quanto resta da pagare; tocca una fattura per aprirla. **Annulla l'abbinamento** è lì un pulsante a parte e chiede un motivo.
+- **Un pagamento di più clienti.** L'accredito di un terminale per carte, per esempio 245,00 €, contiene spesso il denaro di più clienti. Se le fatture di quel giorno o del giorno prima danno l'importo esatto in un solo modo, il movimento le propone con tutti i nomi: basta controllarle e confermare una volta. Senza proposta si sceglie la prima fattura e si aggiungono le altre con **Aggiungi un'altra fattura**, cercando per nome, numero o importo. Ciò che resta è libero sul movimento: l'elenco indica *2 fatture · 235,00 € assegnati · 10,00 € liberi* e lo conta ancora tra le cose da fare. Toccando il movimento si aggiunge la fattura successiva o si annulla la parte di un cliente. Un movimento registrato come pagamento di un cliente va ripreso prima di usarlo per un altro.
 - Una fra più fatture si annulla da sola: tocca il movimento, poi il simbolo di annullamento accanto alla fattura, e di' perché. Quella fattura deve di nuovo l'importo, le altre restano pagate e il denaro è libero per un'altra fattura dello stesso cliente: **Assegna i restanti**, con l'importo, glielo assegna. Un abbinamento che ha creato una nota di credito non si annulla così.
 - Ogni decisione si annulla dal movimento, con un motivo che resta registrato: l'annullamento riapre la fattura o il pagamento in uscita. Annullare una fattura pagata da un movimento la lascia pagata, a meno che tu non attivi anche **Annulla anche il pagamento della fattura: la fattura torna aperta**.
 - **Ritira** annulla il pagamento di un cliente con una correzione sul suo conto e riapre il movimento. Un pagamento già assegnato a una fattura si annulla prima lì.
@@ -3819,7 +3868,13 @@ Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò
 - **Ubicazioni** raccoglie i siti, le zone, gli scaffali e i contenitori con i loro indirizzi.
 - **Impostazioni del magazzino** tiene ogni parametro del magazzino in una pagina: le funzioni del magazzino con i loro interruttori e le regole del magazzino. Un'impostazione del magazzino trovata altrove rimanda qui. Ogni regola la cambia chi ha il suo diritto (la maggior parte **Modificare le impostazioni dello spazio**, le regole di conteggio e di scadenza **Movimentare la merce in entrata e in uscita**); una regola che non può cambiare mostra il suo valore e dice quale diritto la cambia.
 
-**Quando non c’è ancora nulla in magazzino.** Senza una posizione o senza un articolo, la pagina **Magazzino** offre **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo**. Con entrambi dice *Non c’è ancora nulla in magazzino.* e offre due modi per cominciare. **Inserisci ciò che è sui suoi scaffali** apre un nuovo conteggio di magazzino: scelga l’articolo e la posizione, scriva quanto c’è e lo registri. Una volta applicato il conteggio, la merce è in magazzino. Un articolo tenuto per lotti o con varianti entra invece con una consegna. **Nuovo ordine di acquisto** ordina merce a un fornitore. Ogni pulsante compare solo dove la sua funzione è attiva (*Conteggi di magazzino*, *Ordinare ai fornitori*) e il Suo ruolo lo consente. La scheda **Movimenti**, vuota, dice *Qui comparirà ogni consegna, trasferimento, vendita e correzione della sua merce.*
+**Quando non c’è ancora nulla in magazzino.** Senza una posizione o senza un articolo, la pagina **Magazzino** offre **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo**. Con entrambi dice *Non c’è ancora nulla in magazzino.* e offre due modi per cominciare: **Inserire ciò che c’è sui Suoi scaffali**, per la merce che ha già, e **Nuovo ordine di acquisto**, per ordinarne a un fornitore. Ogni pulsante compare solo se il Suo ruolo lo consente, e l’ordine solo dove *Ordinare ai fornitori* è attivo. La scheda **Movimenti**, vuota, dice *Qui comparirà ogni consegna, trasferimento, vendita e correzione della sua merce.*
+
+**Ciò che c’è sui Suoi scaffali il primo giorno.** **Inserire ciò che c’è sui Suoi scaffali** mostra ogni articolo che non si è mai mosso, una riga per ciascuno. Inserisca la posizione, quanti ce ne sono e quanto è costata un’unità, IVA esclusa. Lasci vuoto il costo se nessuno lo conosce: la merce è comunque in magazzino, e il valore del magazzino la nomina sotto *Costo ignoto*. Un articolo tenuto per lotti, per data di scadenza o con un tag su ogni pezzo lo chiede nella sua riga, e ogni variante ha una riga propria. **Confermare** registra ciò che ha inserito; una riga che non può essere registrata resta e dice perché. Un articolo aggiunto più tardi offre **Giacenza iniziale** in **Articoli** finché non si è mai mosso.
+
+![](assets/help/images/user-stock-opening.it.b4cc9279a.jpg)
+
+Inserire la giacenza iniziale richiede due diritti, **Movimentare la merce in entrata e in uscita** e **Approvare le rettifiche di magazzino**. Con il solo primo, il pulsante apre un nuovo conteggio di magazzino, dove *Conteggi di magazzino* è attivo: scelga l’articolo e la posizione, scriva quanto c’è e lo registri. Una volta applicato il conteggio, la merce è in magazzino. Un conteggio non chiede quanto è costata, e un articolo tenuto per lotti o con varianti entra invece con una consegna.
 
 **Spostare merce.** In **Trasferimenti**, **Spostare merce** porta un articolo da un luogo a un altro. Due luoghi della stessa sede spostano la merce subito; luoghi di sedi diverse la caricano «in viaggio», dove resta, visibile in **Trasferimenti**, finché l'altra sede non la riceve. **Ricevere** su un carico ne prende tutto o una parte su un luogo della sede di destinazione; ciò che si lascia da parte resta in viaggio. Una quantità è esatta come la si digita, e una richiesta di più di quanto disponibile viene rifiutata per intero: nulla si sposta.
 
@@ -4984,6 +5039,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 - **Libero professionista** è per una persona che vende servizi ai clienti: tiene disattivati i luoghi e attiva la fatturazione, i clienti di fatturazione, i preventivi e gli acquisti, mai un fornitore, i messaggi o una pagina pubblica.
 - **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
+- **Associazione** è per un club, un’associazione o una cooperativa. Tiene disattivati i luoghi e propone una quota per membro, le fatture, gli acquisti, i messaggi, i documenti e gli eventi. Una spesa o un pagamento attende una decisione; chi è solo decide da solo.
 - Me indica il tipo che ciascuna delle sue attività ha scelto, accanto al paese e alla valuta.
 
 **Vedi anche:** [Funzioni](help:user.features.processes)
@@ -6845,6 +6901,8 @@ Vuole che qualcuno condivida la proprietà con Lei, oppure subentri se Lei se ne
 
 Vuole fissare il prezzo dei Suoi piani: quanto costa un mese per ogni quota di giorni e quanto costa una mezza giornata extra.
 
+**Senza posti**, la pagina chiede un solo importo: **Canone mensile**, quanto paga un membro ogni mese. In tal caso non ci sono quote né livelli di abbonamento. **Pacchetti di giorni** e il prezzo di una mezza giornata extra compaiono solo dove si prenotano posti. Un'attività che ha già più fasce mantiene la sua tabella.
+
 ![](assets/help/images/user-money-billing-fee-bands--bands.it.b8fa17aa9.jpg)
 
 **Passaggi**
@@ -6852,7 +6910,7 @@ Vuole fissare il prezzo dei Suoi piani: quanto costa un mese per ogni quota di g
 1. Apra [Fatturazione](app:/billing) dal menu.
 2. Sotto **Fasce tariffarie**, la tabella mostra l'intervallo, il canone mensile e l'eccedenza di ogni fascia. Tocchi una fascia per impostare **Fino a %**, **Canone mensile** ed **Eccedenza** accanto alla tabella, poi tocchi **Applica**.
 3. Tocchi **Aggiungi fascia** per dividere l'ultima fascia. Per eliminare una fascia, la apra e tocchi **Rimuovi fascia**.
-4. Scelga l'**Aliquota IVA** a cui è tassata la tariffa. Viene salvata con la pagina.
+4. Se addebita l'IVA, scelga l'**Aliquota IVA** a cui è tassata la tariffa. Viene salvata con la pagina. A un'attività non registrata ai fini IVA non si chiede alcuna aliquota, da nessuna parte.
 5. Tocchi **Salva** per salvare le fasce.
 
 **Da sapere**
@@ -6892,6 +6950,7 @@ Vuole scegliere quali percentuali offrire quando assegna un piano a qualcuno.
 
 **Da sapere**
 
+- Un'attività senza posti, dove tutti pagano lo stesso, non ha livelli: fissa un solo [Canone mensile](help:user.money.billing.fee-bands).
 - I livelli che sceglie sono quelli proposti nell'[Abbonamento](help:user.members.subscription) di un membro.
 - Per rimuovere un livello che ha aggiunto, lo apra e tocchi **Rimuovi il livello**.
 
@@ -6921,6 +6980,7 @@ Vuole vendere blocchi di giorni ai membri che hanno esaurito la loro disponibili
 
 **Da sapere**
 
+- **Pacchetti di giorni** compare solo dove si prenotano posti.
 - I membri la cui regola è **Richiedi l'acquisto di un pacchetto** li acquistano quando i loro giorni finiscono.
 - Un pacchetto già venduto conserva prezzo, giorni e aliquota. Per cambiarli, lo disattivi e ne aggiunga uno nuovo.
 
@@ -6937,7 +6997,7 @@ Vuole aggiungere un blocco di giorni al Suo listino.
 **Passaggi**
 
 1. In [Fatturazione](app:/billing), sotto **Pacchetti di giorni**, tocchi **Aggiungi pacchetto**. Digiti il nome, i giorni e il prezzo.
-2. Scelga la sua **Aliquota IVA**.
+2. Se addebita l'IVA, scelga la sua **Aliquota IVA**.
 3. Tocchi **Aggiungi pacchetto** per aggiungerlo.
 
 **Da sapere**
@@ -7195,10 +7255,9 @@ Vuole sapere, prima di affidarsi, quali fatture DesKilo emette da sé e quali co
 
 | Situazione | Nell'app | Fuori dall'app |
 |---|---|---|
-| Uno spazio nell'Unione europea, nel Regno Unito, in Svizzera o in Canada, soggetto a IVA o fuori dal campo dell'IVA | Fatture emesse, numerate, inviate e seguite | — |
+| Uno spazio nell'Unione europea, nel Regno Unito, in Svizzera o in Canada, che addebiti l'IVA o no | Fatture emesse, numerate, inviate e seguite | — |
 | Una postazione, un ufficio o una sala, qualunque sia il cliente, anche all'estero | Emesse con la Sua IVA: il luogo della prestazione è l'edificio | — |
 | Uno spazio in un altro paese | Prenotazioni, estratti e pagamenti | Le fatture, con il Suo commercialista |
-| Il regime esente da IVA | — | Le fatture, con il Suo commercialista |
 | Inversione contabile, esportazione, acquirente esente | Registrato sul membro | Le fatture, con il Suo commercialista |
 | Fattura elettronica | Il file EN 16931, inviato alla piattaforma che configura | La scelta della piattaforma e ciò che il sistema nazionale Le chiede |
 | Contabilità | Esportazioni ricostruite da fatture e pagamenti | Il libro mastro, la chiusura e i conti |
@@ -7595,7 +7654,7 @@ Il Suo numero di identificazione IVA compare sulle Sue fatture e fatture elettro
 
 **Da sapere**
 
-- Il campo compare per i regimi esente e soggetto IVA. Fuori dal campo di applicazione dell'IVA è sostituito dal numero di registrazione.
+- Il campo sta accanto al numero di registrazione, qualunque cosa risponda sull'IVA. Fuori campo IVA, La identifica il numero di registrazione.
 - I Suoi membri hanno una propria partita IVA nelle loro impostazioni, per i loro documenti.
 
 **Vedi anche:** [Numero di registrazione](help:user.money.legal.legal-id)
@@ -7611,13 +7670,14 @@ Quando non si applica l'IVA, la legge di solito vuole che il motivo sia stampato
 **Passaggi**
 
 1. Apra [Identità legale e fatturazione elettronica](app:/legal-identity).
-2. Digiti il fondamento giuridico in **Motivo del mancato addebito dell'IVA**, ad esempio «TVA non applicable, art. 293 B du CGI».
-3. Tocchi **Salva**.
+2. Sotto **Addebita l’IVA?**, legga la frase che le Sue fatture stampano. L'app la prende dalla Sua risposta e dal Suo paese.
+3. Per un altro motivo, tocchi **Usare un altro testo** e lo digiti in **Motivo del mancato addebito dell'IVA**.
+4. Tocchi **Salva**.
 
 **Da sapere**
 
-- L'app non può sapere quale fondamento si applichi a Lei. Prenda la dicitura esatta dal Suo commercialista.
-- La dicitura viene stampata sulla fattura. Per ora l'app non emette direttamente fatture con il regime esente: si emettono fuori dall'app con il Suo commercialista.
+- L'app propone la frase consueta. Il Suo commercialista conferma che è quella che si applica a Lei.
+- La frase è stampata su ogni fattura senza IVA, anche su quelle di una piccola impresa. L'app emette direttamente queste fatture.
 
 **Vedi anche:** [Regime IVA](help:user.money.vat.regime)
 
@@ -7631,13 +7691,13 @@ Se è fuori dal campo di applicazione dell'IVA, il Suo numero di registrazione L
 
 **Passaggi**
 
-1. Imposti il **Regime IVA** su **Fuori dal campo di applicazione dell'IVA**.
+1. Sotto **Addebita l’IVA?**, scelga **La nostra attività è fuori campo IVA (associazione, ente pubblico)**.
 2. Digiti il numero in **Numero di registrazione**.
 3. Tocchi **Salva**.
 
 **Da sapere**
 
-- Con gli altri regimi questo campo è sostituito dalla partita IVA.
+- Il campo sta accanto alla partita IVA, qualunque cosa risponda sull'IVA.
 - Un'associazione usa di solito la propria registrazione (ad esempio RNA, o SIRET se assegnato).
 
 **Vedi anche:** [Registro delle imprese](help:user.money.legal.registration)
@@ -7834,7 +7894,7 @@ Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 - Inviare il file è il secondo di tre passi: veda [Che cosa emette l'app e che cosa resta al Suo commercialista](help:user.invoicing.scope).
 - In Italia, Spagna, Polonia e Romania nessuna fattura reale viene emessa prima che l'operatore dell'installazione abbia registrato l'autorizzazione di produzione della piattaforma nazionale (in Italia lo SdI): il suo riferimento e il suo giorno, in **Canali nazionali di fatturazione elettronica** nella sua pagina **I miei spazi**. Verifichi prima la connessione: **Inviare un documento di prova** nel passo fatturazione elettronica della guida di configurazione: la proforma del mese in corso di un membro, con un numero di prova, va all'ambiente di prova della piattaforma con le sue credenziali di prova. Nulla viene emesso, numerato o registrato. Quando la piattaforma lo accetta, il passo dice che la prova è accettata; non apre l'emissione reale. Nuove credenziali o un'altra identità del venditore richiedono una nuova prova e una nuova registrazione. Uno spazio che già emetteva su una prova continua a emettere finché l'operatore non registra la sua autorizzazione.
 
-**Vedi anche:** [Inviare una fattura elettronica](help:user.money.einvoice.send) · [Identità legale](help:user.money.legal.identity)
+**Vedi anche:** [Inviare una fattura elettronica](help:user.money.einvoice.send) · [Ricevere le fatture elettroniche dei Suoi fornitori](help:user.money.einvoice.receive) · [Identità legale](help:user.money.legal.identity)
 
 ### URL di caricamento
 
@@ -7998,6 +8058,50 @@ Vuole consegnare una fattura emessa nella sua forma leggibile dalle macchine.
 - Se la risposta della piattaforma si perde quando il documento potrebbe essere partito, la fattura mostra **esito sconosciuto** e **Invia** non viene più proposto. Verifichi la registrazione della piattaforma, poi tocchi **Registrare cosa è successo** e indichi ciò che ha trovato, perché ne è sicuro e cosa ha verificato. Chi può emettere fatture può farlo una volta; con questo non viene inviato nulla.
 
 **Vedi anche:** [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview) · [La schermata Fatturazione](help:user.invoicing.hub)
+
+### Ricevere le fatture elettroniche dei Suoi fornitori
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Collega la Sua piattaforma francese una sola volta. Da quel momento le fatture elettroniche dei Suoi fornitori arrivano da sole in DesKilo.
+
+**Passaggi**
+
+1. Apra [Piattaforma di fatturazione elettronica](app:/einvoice-config) e scelga **Piattaforma accreditata francese (PA)** in **Canale**.
+2. In **Piattaforma francese**, scelga SUPER PDP e inserisca l'**ID client** e il **Segreto client** del Suo conto. **Apri un conto presso SUPER PDP** La porta alla sua pagina. Con **Un’altra piattaforma con l’interfaccia standard**, inserisca anche i suoi indirizzi.
+3. Tocchi **Salva**, poi **Controlla la connessione**. Legge a quale azienda appartiene il conto e se è un conto reale o di prova.
+4. Guardi **Ricevi le fatture dei fornitori**. Il primo controllo riuscito del Suo conto reale lo attiva. Con un conto di prova, lo attivi Lei.
+
+**Da sapere**
+
+- Finché è attivo, DesKilo chiede ogni ora alla piattaforma se ci sono nuove fatture. Sotto l'interruttore legge quando ha chiesto l'ultima volta e, se qualcosa è andato storto, che cosa.
+- Se disattiva l'interruttore, resta disattivato: un controllo successivo non lo riattiva. Dal lato di prova di un'azienda è disattivato finché non lo attiva lì.
+- Se il controllo dice che il numero dell'azienda non è il Suo, usi il conto della Sua azienda o corregga il numero nella Sua identità legale.
+- La ricezione funziona non appena il server della Sua azienda ha questa funzione; fino ad allora il controllo dice che la connessione non si può ancora controllare. **Recapito delle fatture al cliente** deve essere attivo, e solo chi ha il permesso **Gestire le integrazioni** può collegare la piattaforma.
+
+**Vedi anche:** [Fatture elettroniche ricevute](help:user.money.einvoice.received) · [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview)
+
+### Fatture elettroniche ricevute
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Trova le fatture elettroniche dei Suoi fornitori in un solo posto e decide su ognuna.
+
+**Passaggi**
+
+1. Apra **Fatture elettroniche ricevute** da [Contabilità e IVA](app:/money/accounting), o tocchi la riga sulle fatture elettroniche dei fornitori in **Cosa la aspetta**. Se si occupa anche delle connessioni, la pagina si chiama **Piattaforma di fatturazione elettronica** e le fatture stanno sotto le impostazioni.
+2. Guardi sotto **Fatture dei fornitori**. Ciò che la Sua piattaforma ha consegnato viene letto all'apertura della pagina e sta lì come **Da decidere**. Con questo nulla viene approvato o pagato.
+3. Tocchi **Abbina a una spesa** se la spesa è già stata presentata, oppure **Respingi** e indichi un motivo.
+4. Guardi anche sotto **Arrivate dalla sua piattaforma**: ciò che sta lì non è ancora tra le Sue fatture, e dice perché. Tocchi **Salva il file** per guardarlo, e **Archivia comunque** se la fattura è davvero per Lei.
+
+**Da sapere**
+
+- Una fattura indirizzata a un'altra azienda viene messa da parte, come una già presente: lo stesso fornitore, lo stesso numero. Aspetta lì finché una persona non decide.
+- Un file che non si può leggere resta lì con il suo motivo: un PDF senza dati di fattura, un file danneggiato, totali che non tornano. Salvi il file e inserisca la fattura a mano.
+- Il Suo fornitore non viene a sapere da DesKilo che ha respinto una fattura. La rifiuti anche sulla Sua piattaforma.
+- Chi vede le finanze può leggere questa pagina senza occuparsi delle connessioni. Per archiviare, abbinare e respingere serve anche il permesso **Approvare le spese**: ciò che è arrivato aspetta finché qualcuno con entrambi non apre la pagina.
+
+**Vedi anche:** [Ricevere le fatture elettroniche dei Suoi fornitori](help:user.money.einvoice.receive) · [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview)
 
 ### Il modello PDF della fattura
 
@@ -9569,6 +9673,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 | **Libero professionista** | Una persona che vende e fattura i propri servizi: clienti, preventivi e fatture, senza locali. |
 | **Negozio** | Merce acquistata, tenuta a magazzino e venduta: un alimentari, un panificio, una macelleria, un fiorista o un negozio di quartiere. |
 | **Impresa di servizi** | Qualsiasi altra attività che vende i propri servizi. |
+| **Associazione** | Un club, un’associazione o una cooperativa con membri che pagano una quota e un direttivo che decide. |
 
 **Passaggi**
 
@@ -9586,6 +9691,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 - **Studio**, **Ambulatorio** e **Salone** propongono anche **Lezioni e appuntamenti**, **Carnet di sessioni**, **Appuntamenti** e **Avvisi di sessione**; uno studio, inoltre, **Corsi su richiesta** e **Prenotazioni delle sale**. Uno studio offre i suoi servizi prima come lezioni, un ambulatorio o un salone come appuntamenti ([Offerto come sessione](help:user.money.services.session)).
 - Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)), corsi interi, ognuno con il suo titolo, il suo numero di sessioni e il suo prezzo ([Un corso nell’orario](help:user.sessions.timetable.course)), e, con **Appuntamenti**, un’ora libera ([Appuntamenti](help:user.sessions.appointments)); può anche prenotare per un cliente ([Prenotare per un cliente](help:user.sessions.book-for-client)). Con **Carnet di sessioni**, vende carnet, prove e sessioni singole con la loro fattura ([Carnet e abbonamenti](help:user.sessions.products)).
 - **Libero professionista** e **Impresa di servizi** propongono anche **Preventivi ai clienti** e **Avanzamento dei servizi**. **Negozio** propone il magazzino, gli ordini e la cassa. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa.
+- Un’**Associazione** propone anche i messaggi, l’**Elenco dei membri**, la **Scheda membro**, la **Biblioteca documenti** e la **Scheda Eventi**, senza fornitore di pagamenti, pagina pubblica né preventivi.
 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](help:user.workspace.settings.business-kind) · [Attivare o disattivare interi processi](help:user.features.processes)
 
@@ -9631,7 +9737,7 @@ Vuole vedere una configurazione intera per un’attività senza posti, dal tipo 
 1. **Che tipo di attività è?** Scelga **Ambulatorio**. La proposta disattiva i posti e lascia attive la fatturazione, il pagamento online, i messaggi e la pagina pubblica. Tocchi **Usa questo**.
 2. **Nome, paese e fuso orario.** Lo chiami *Lindner Beratung*, paese Germania, valuta EUR, fuso orario Europe/Berlin (vedi [Paese, valuta, fuso orario e lingua](help:setup.place.where)).
 3. **Orari di apertura** e **Cosa possono fare i membri.** I clienti dell’ambulatorio sono i suoi membri: stabilisca i giorni di apertura e che cosa un cliente vede del proprio conto. Non c’è un passo **Posti sulla pianta**.
-4. **Servizi.** Elenchi ciò che l’ambulatorio vende, ciascuno con nome, prezzo e aliquota IVA (vedi [Un servizio](help:user.money.services.overview)). Non c’è un passo **Prezzi e piani**: un servizio ha il proprio prezzo.
+4. **Servizi.** Elenchi ciò che l’ambulatorio vende, ciascuno con nome, prezzo e, se addebita l’IVA, l’aliquota IVA (vedi [Un servizio](help:user.money.services.overview)). Non c’è un passo **Prezzi e piani**: un servizio ha il proprio prezzo.
 5. **Identità legale.** Scelga il regime IVA **Soggetto IVA (applica IVA)**, inserisca il numero di registro e l’indirizzo, Kastanienallee 12, 10435 Berlino (vedi [La Sua identità legale e che cosa chiedere al commercialista](help:setup.money.identity)).
 6. **IVA** e **Numerazione delle fatture.** L’ambulatorio applica l’IVA tedesca del 19 % e mantiene la numerazione delle fatture proposta dall’app (vedi [L’IVA in breve](help:setup.money.vat)).
 7. **La prima fattura.** Apra [Fatturazione](app:/invoices), tocchi **Nuova**, scelga il cliente e il mese, poi tocchi **Emetti fattura** (vedi [Emettere una fattura](help:user.invoicing.new-invoice)).
@@ -9729,7 +9835,7 @@ Ognuno di questi passaggi può essere messo da parte con **Più tardi** e ripres
 
 Vuole provare senza conseguenze e poi gestire lo spazio reale. Uno spazio può essere di prova, reale oppure una coppia collegata con lo stesso nome.
 
-![](assets/help/images/setup-before-environment.it.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-environment.it.b03cfc0ae.jpg)
 
 | Opzione | La scelga quando | Che cosa succede |
 |---|---|---|
@@ -9749,15 +9855,15 @@ Vuole provare senza conseguenze e poi gestire lo spazio reale. Uno spazio può e
 
 **Destinatari:** Proprietario
 
-Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Quando crea uno spazio, **Partire da** propone **Spazio vuoto** oppure un modello pronto, ed è preselezionato su *A tiny space*; scelga *Spazio vuoto* se preferisce una tela bianca.
+Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Dove si prenotano posti, la schermata **La Sua planimetria** mostra ogni pianta come immagine. **Pianta vuota** viene per prima ed è quella scelta: la tenga per disegnare le Sue sale, oppure tocchi una pianta pronta come *Un piccolo spazio*. A un'attività senza posti non si chiede alcuna pianta.
 
-![](assets/help/images/setup-before-template.it.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-template.it.b03cfc0ae.jpg)
 
 *I due modelli integrati*
 
 | Modello | Che cosa configura |
 |---|---|
-| A tiny space | Due piani, quattro scrivanie, otto posti, nient’altro: abbastanza per prenotare, scansionare ed esplorare fin dal primo minuto. |
+| Un piccolo spazio | Due piani, quattro scrivanie, otto posti, nient’altro: abbastanza per prenotare, scansionare ed esplorare fin dal primo minuto. |
 | Association de coworking (France) | Mezze giornate 7:00–13:00 e 13:00–19:00, dal lunedì al venerdì, giorni festivi, iscrizioni al 50 % e al 100 %, due carnet prepagati di mezze giornate (10 e 20), ruoli del consiglio (tesoriere, segretario, responsabile della sala), un calendario per le convalide e due piani pronti per le prenotazioni. Imposta inoltre la lingua dello spazio sul francese e il regime IVA su *non soggetto a IVA*; vengono rinominate solo tre parole (Place, Étage, Réservations). Il nome del modello è in francese in tutte le lingue dell’app. |
 
 **Da sapere**
@@ -10225,7 +10331,7 @@ Un livello è un passo dentro un processo; un'aggiunta è una capacità che si a
 
 **Destinatari:** Proprietario
 
-Gestisce una manciata di scrivanie o di sale che le persone prenotano, e per ora nient’altro. Crei lo spazio con **Spazio vuoto** oppure con il modello «A tiny space» sotto **Partire da**: due piani, quattro scrivanie e otto posti, abbastanza per prenotare, scansionare ed esplorare.
+Gestisce una manciata di scrivanie o di sale che le persone prenotano, e per ora nient’altro. Crei lo spazio e, sotto **La Sua planimetria**, tenga **Pianta vuota** oppure scelga «Un piccolo spazio»: due piani, quattro scrivanie e otto posti, abbastanza per prenotare, scansionare ed esplorare.
 
 Il modello non imposta alcuna funzionalità, quindi lo spazio ha esattamente le 45 funzionalità Essenziali descritte in [Essenziale e Piattaforma](help:setup.features.tiers). Nulla è attivato oltre a questo. Per questo profilo, lasci stare il resto:
 
@@ -10540,7 +10646,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 | **Registratore di attività** | Registrare e riprodurre i passaggi di un’attività. | | Nessuno |
 | **Notifiche push** | Conferme in sospeso sul telefono. | Il servizio push dell’installazione | Operatore |
 | **Integrazione WhatsApp** | Una chat con un membro con un tocco, il link del gruppo. | **Elenco dei membri** | Proprietario |
-| **Recapito delle fatture al cliente** | Invio alla piattaforma del cliente (Beta). | **Fatture**, un account | Amministratore fatturazione |
+| **Recapito delle fatture al cliente** | Invio alla piattaforma del cliente e ricezione delle fatture elettroniche dei Suoi fornitori (Beta). | **Fatture**, un account | Amministratore fatturazione |
 | **Interfaccia MCP** | Si può collegare un assistente. | Un’autorizzazione per persona, approvata dall’installazione | Proprietario, poi Operatore |
 
 **Da sapere**
@@ -10986,6 +11092,7 @@ Tenga a mente il modello. Si legge da sinistra a destra e ogni passo alimenta il
 
 **Da sapere**
 
+- Se da Lei non si prenotano posti, non c'è nulla da progettare: fissi un solo [Canone mensile](help:user.money.billing.fee-bands), quanto paga un membro ogni mese.
 - Il calcolo è congelato su ogni documento emesso. Cambiare un prezzo cambia il mese successivo, mai un mese già fatturato.
 - Gli orari di apertura e i giorni di chiusura decidono quanti giorni di apertura ha un mese, e quindi la dimensione della quota. Li imposti per primi.
 - Un membro senza abbonamento è pensato per i visitatori che acquistano carnet; non può essere a consumo.
@@ -11090,7 +11197,7 @@ La schermata è [Identità legale e fatturazione elettronica](app:/legal-identit
 - la Sua risposta a **Addebita l’IVA?**: **La nostra attività è fuori campo IVA (associazione, ente pubblico)**, **Siamo sotto il limite delle piccole imprese** oppure **Addebitiamo l’IVA**. DesKilo emette fatture in tutti e tre i casi;
 - il numero di registrazione e, se ne ha uno, il numero di partita IVA;
 - il Suo indirizzo postale, come figura nella registrazione;
-- il motivo per cui non viene applicata l'IVA, se non ne applica.
+- il motivo per cui non viene applicata l'IVA, se non ne applica: l'app propone la frase e Lei può indicarne un'altra.
 
 > **Attenzione** Scegliere il regime è una decisione fiscale, non un'impostazione del software. Un'associazione senza attività commerciale è normalmente fuori campo IVA, e la schermata Le segnala se sceglie «esente» per una di esse. Confermi la scelta prima di emettere la prima fattura.
 
@@ -11122,6 +11229,34 @@ La schermata è [Identità legale e fatturazione elettronica](app:/legal-identit
 - Chi non può modificare le impostazioni dell'impresa legge che cosa manca e chi può inserirlo.
 
 **Vedi anche:** [Regime IVA](help:user.money.vat.regime) · [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview) · [Tipo di organizzazione](help:user.money.legal.seller-kind)
+
+### Ricevere fatture elettroniche dai Suoi fornitori (Francia)
+
+**Destinatari:** Proprietario
+
+Da settembre 2026 un'azienda in Francia deve poter ricevere fatture elettroniche. Sceglie una piattaforma una sola volta, e le fatture arrivano da sole in DesKilo.
+
+**Prima di iniziare**
+
+Tenga pronti:
+
+- un conto della Sua azienda presso una piattaforma francese, con **ID client** e **Segreto client**;
+- il Suo **Numero di registrazione** nella Sua [identità legale](app:/legal-identity): dice se una fattura è indirizzata a Lei.
+
+**Passaggi**
+
+1. Attivi **Recapito delle fatture al cliente** in [Funzionalità](app:/features).
+2. Apra [Piattaforma di fatturazione elettronica](app:/einvoice-config), colleghi la Sua piattaforma e tocchi **Controlla la connessione** (veda [Ricevere le fatture elettroniche dei Suoi fornitori](help:user.money.einvoice.receive)).
+3. Verifichi che **Ricevi le fatture dei fornitori** sia attivo. Un'ora dopo, la riga sotto dice quando è stata interrogata la piattaforma l'ultima volta.
+4. Decida chi guarda le fatture che arrivano: quella persona ha bisogno dei permessi **Approvare le spese** e **Consultare le finanze dello spazio**.
+
+**Da sapere**
+
+- Ricevere non dipende dall'inviare: può ricevere fatture elettroniche prima di inviare la prima.
+- Un conto di prova serve per provare: da lì non arrivano fatture vere.
+- La ricezione funziona non appena il server della Sua azienda ha questa funzione.
+
+**Vedi anche:** [Fatture elettroniche ricevute](help:user.money.einvoice.received) · [Ricevere le fatture elettroniche dei Suoi fornitori](help:user.money.einvoice.receive)
 
 ### Fatturare a mano o in automatico
 

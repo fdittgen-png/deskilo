@@ -6,17 +6,29 @@
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/bank/bank_recorded_for_from_json.dart';
 import '../domain/bank/supplier_refund_refusal_from_json.dart';
 import '../domain/purchase_match.dart';
 import '../domain/purchase_refusal_from_json.dart';
 import 'own_decision_words.dart';
 
-/// Registers the bank's and the accounting connection's words; those of a supplier's refund come first, as they say more
+/// Registers the words of the bank, of the accounting connection and of receiving suppliers' invoices; those of a supplier's refund come first, as they say more
 /// of a code the bank's other decisions share.
 void registerMoneyRefusals() {
   FeatureRefusals.register(_supplierRefundWords);
-  FeatureRefusals.register(_moneyWords);
+  FeatureRefusals.register(_moneyWords, filmed: _filmedMoneyWords);
+  FeatureRefusals.register(_receivingWords);
 }
+
+/// The one refusal of a purchase that names people, as a filmed page says it; null for every other.
+String? _filmedMoneyWords(AppLocalizations l10n, String code, String? details) =>
+    code == DkCode.dkx11 ? _releaseWords(l10n, details, filming: true) : null;
+
+/// Why a held payable was not released, or a decision on one's own was refused, from the server's [details].
+String _releaseWords(AppLocalizations l10n, String? details, {required bool filming}) => switch (purchaseRefusalDetailFromJson(details)) {
+  (release: PayableReleaseProblem.self, :final waits, lineNo: _, receiptLine: _) => ownDecisionRefusedText(l10n, waits, filming: filming),
+  _ => l10n.refusalPayableRelease,
+};
 
 /// What stopped a supplier's refund on a bank movement; null for every other refusal of the same codes.
 String? _supplierRefundWords(AppLocalizations l10n, String code, String? details) => switch (code) {
@@ -30,6 +42,14 @@ String? _supplierRefundWords(AppLocalizations l10n, String code, String? details
   _ => null,
 };
 
+/// Why a movement is not given to an invoice, or what it paid not undone: the whole movement is the payment of another
+/// customer, who is named, or the match did more than link a payment.
+String _boundMatchWords(AppLocalizations l10n, String? details) => switch (bankRecordedForFromJson(details)?.customer) {
+  null => l10n.refusalBankMatchBeyondLink,
+  '' => l10n.refusalBankRecordedForOther,
+  final customer => l10n.refusalBankRecordedFor(customer),
+};
+
 String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
     switch (code) {
       // DKA01: the issuer was connected meanwhile, by someone else.
@@ -41,7 +61,7 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
       DkCode.dkb01 => l10n.refusalBankLineDecided,
       DkCode.dkb02 => l10n.refusalBankLineRefused,
       DkCode.dkb03 => l10n.refusalBankFileRefused,
-      DkCode.dkb04 => l10n.refusalBankMatchBeyondLink,
+      DkCode.dkb04 => _boundMatchWords(l10n, details),
       DkCode.dkb05 => l10n.refusalBankMatchSeveralPayments,
       DkCode.dkb06 => l10n.refusalBankMatchClosedPeriod,
       DkCode.dkb07 => l10n.refusalBankMatchUndoLaterFirst,
@@ -75,10 +95,7 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
 String? _purchaseControlWords(AppLocalizations l10n, String code, String? details) => switch (code) {
   DkCode.dkx09 => l10n.refusalSupplierReferenceTaken,
   DkCode.dkx10 => l10n.refusalPayableHeld,
-  DkCode.dkx11 => switch (purchaseRefusalDetailFromJson(details)) {
-    (release: PayableReleaseProblem.self, :final waits, lineNo: _, receiptLine: _) => ownDecisionRefusedText(l10n, waits),
-    _ => l10n.refusalPayableRelease,
-  },
+  DkCode.dkx11 => _releaseWords(l10n, details, filming: false),
   DkCode.dkg11 => switch (purchaseAmountRefusalFromJson(details)) {
     PurchaseAmountRefusal.aboveCredit => l10n.refusalAboveSupplierCredit,
     PurchaseAmountRefusal.aboveRemaining => l10n.refusalAboveWhatIsOwed,
@@ -96,4 +113,18 @@ String _receiptLineWords(AppLocalizations l10n, PurchaseRefusalDetail d) => swit
   ReceiptLineProblem.scale => l10n.refusalQuantityDecimals(d.lineNo),
   ReceiptLineProblem.duplicate => l10n.refusalReceiptLineTwice(d.lineNo),
   _ => l10n.refusalReceiptQuantities(d.lineNo),
+};
+
+/// Why receiving suppliers' invoices is not turned on, or one of them is not taken into the inbox, by the reason the
+/// server names in [details];
+/// null for every other code.
+String? _receivingWords(AppLocalizations l10n, String code, String? details) => switch ((code, details)) {
+  (DkCode.dki14, 'feature_off') => l10n.refusalReceivingFeatureOff(l10n.featureEinvoiceCustomerDeliveryTitle),
+  (DkCode.dki14, 'provider') => l10n.refusalReceivingProvider,
+  (DkCode.dki14, 'incomplete') => l10n.refusalReceivingIncomplete,
+  (DkCode.dki14, _) => l10n.refusalReceivingNotReady,
+  (DkCode.dki16, 'already_here') => l10n.refusalInboxAlreadyHere,
+  (DkCode.dki16, 'totals_differ') => l10n.eInvoiceArrivedTotalsDiffer,
+  (DkCode.dki16, _) => l10n.eInvoiceInboxUnreadable,
+  _ => null,
 };

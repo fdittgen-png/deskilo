@@ -7,5 +7,7 @@
   "bankAllocationsElsewhere": "{amount} ne sont plus en avoir : une facture suivante les a déduits, ou ils ont été transférés à un autre client.",
   "bankUndoPartTitle": "Annuler {amount} sur {number} ?",
   "bankUndoPartBody": "Seule cette part est annulée : la facture la doit de nouveau, et l'argent est libre pour une autre facture du même client. Les autres factures de ce mouvement restent comme elles sont. La part et la raison de son annulation restent conservées.",
-  "bankUndoPartTooltip": "Annuler ce qui a été payé sur {number}"
+  "bankUndoPartTooltip": "Annuler ce qui a été payé sur {number}",
+  "refusalBankRecordedFor": "Ce paiement est enregistré pour {customer}. Annulez-le d'abord.",
+  "refusalBankRecordedForOther": "Ce paiement est enregistré pour un autre client. Annulez-le d'abord."
 }

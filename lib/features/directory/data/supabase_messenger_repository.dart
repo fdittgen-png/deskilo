@@ -11,6 +11,7 @@ import '../domain/group_details.dart';
 import '../domain/message_marks.dart';
 import '../domain/messenger.dart';
 import '../domain/messenger_repository.dart';
+import 'message_send.dart';
 import 'supabase_inbox_pages.dart';
 
 /// #1824 — the messenger RPCs on one server, through its own session ([ConnectedInstallations.use]); '' is this one.
@@ -203,16 +204,8 @@ class SupabaseMessengerRepository with SupabaseInboxPages implements MessengerRe
       ];
 
   @override
-  Future<String> sendGroupMessage(String group, String body) => _use(
-        (client) async => (await client.rpc<dynamic>(
-          'send_account_group_message',
-          params: {
-            'p_group': group,
-            'p_body': body,
-            'p_expected_account': client.auth.currentUser?.id,
-          },
-        )).toString(),
-      );
+  Future<String> sendGroupMessage(String group, String body, {required String requestId}) =>
+      _use((client) => sendGroupMessageOnce(client, group: group, body: body, requestId: requestId));
 
   @override
   Future<void> markGroupRead(String group) =>
@@ -442,16 +435,8 @@ class SupabaseMessengerRepository with SupabaseInboxPages implements MessengerRe
   ];
 
   @override
-  Future<String> sendAccountMessage(String recipient, String body) => _use(
-    (client) async => (await client.rpc<dynamic>(
-      ServerRpc.sendAccountMessage,
-      params: {
-        'p_recipient': recipient,
-        'p_body': body,
-        'p_expected_account': client.auth.currentUser?.id,
-      },
-    )).toString(),
-  );
+  Future<String> sendAccountMessage(String recipient, String body, {required String requestId}) =>
+      _use((client) => sendAccountMessageOnce(client, recipient: recipient, body: body, requestId: requestId));
 
   @override
   Future<void> markAccountConversationRead(String conversation) => _rpc<void>(

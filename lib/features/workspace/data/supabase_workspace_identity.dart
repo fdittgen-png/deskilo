@@ -274,10 +274,14 @@ mixin SupabaseWorkspaceIdentity on SupabaseWorkspaceRows
 
   @override
   Future<Uint8List?> fetchWorkspaceEmblem(String workspaceId) async {
+    final path = SupabaseWorkspaceRepository.emblemPath(workspaceId);
+    final folder = path.lastIndexOf('/');
     try {
-      return await client.storage
-          .from(ServerBucket.floorPlans)
-          .download(SupabaseWorkspaceRepository.emblemPath(workspaceId));
+      final files = client.storage.from(ServerBucket.floorPlans);
+      // Most businesses have none. The folder answers with an empty list then, a picture that is not there with an error.
+      final there = await files.list(path: path.substring(0, folder));
+      if (!there.any((file) => file.name == path.substring(folder + 1))) return null;
+      return await files.download(path);
     } on StorageException catch (e, st) {
       TraceLogger.instance.log(TraceLevel.debug, 'workspace', 'supabase_workspace_identity: StorageException handled', error: e, stackTrace: st);
       // No object, or not readable by this member: the app renders as it

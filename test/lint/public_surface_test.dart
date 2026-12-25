@@ -19,7 +19,9 @@ import '../../tool/dead_code/scan.dart';
 const Map<String, String> _allowed = {
   // #5210 (held for the owner): the one condition an exact reference match
   // is, named so a later caller reads it here and never states a second one.
-  'lib/features/money/domain/bank/bank_match.dart::exactReferenceMatch': '#5210',
+  'lib/features/money/domain/posting_rules_bank_entries.dart::BankEntryToPost':
+      '#5457 — the books of the Demo read it as soon as the Demo books a movement without a bill',
+  'lib/features/money/domain/bank/bank_match.dart::sureBankMatch': '#5210',
 };
 
 void main() {

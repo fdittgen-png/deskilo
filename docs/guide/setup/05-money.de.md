@@ -80,6 +80,7 @@ Behalten Sie das Modell im Kopf. Es liest sich von links nach rechts, und jeder 
 
 **Gut zu wissen**
 
+- Werden bei Ihnen keine Plätze gebucht, gibt es nichts zu entwerfen: Legen Sie eine [Monatsgebühr](help:user.money.billing.fee-bands) fest, also was ein Mitglied jeden Monat zahlt.
 - Die Rechenweise wird auf jedem ausgestellten Dokument eingefroren. Ein geänderter Preis gilt ab dem nächsten Monat, nie für einen bereits abgerechneten.
 - Öffnungszeiten und Schließtage bestimmen, wie viele Öffnungstage ein Monat hat, und damit die Größe des Kontingents. Legen Sie sie zuerst fest.
 - Ein Mitglied ohne Abo ist für Besucher gedacht, die Zehnerkarten kaufen; sie können nicht nach Verbrauch abgerechnet werden.
@@ -188,7 +189,7 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 - Ihre Antwort auf **Berechnen Sie Umsatzsteuer?**: **Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)**, **Wir liegen unter der Grenze für Kleinunternehmer** oder **Wir berechnen Umsatzsteuer**. DesKilo stellt in allen drei Fällen Rechnungen aus;
 - Ihre Registernummer und, falls vorhanden, Ihre Umsatzsteuer-Identifikationsnummer;
 - Ihre Postanschrift, wie sie in Ihrer Eintragung steht;
-- den Grund, warum keine Umsatzsteuer berechnet wird, falls Sie keine berechnen.
+- den Grund, warum keine Umsatzsteuer berechnet wird, falls Sie keine berechnen: Die App schlägt den Satz vor, und Sie können einen anderen angeben.
 
 > **Achtung** Das Steuerregime zu wählen ist eine steuerliche Entscheidung, keine Software-Einstellung. Ein Verein ohne wirtschaftliche Tätigkeit liegt normalerweise außerhalb der Umsatzsteuer, und der Bildschirm warnt Sie, wenn Sie für ihn „steuerfrei“ wählen. Bestätigen Sie die Wahl, bevor Sie die erste Rechnung ausstellen.
 
@@ -220,6 +221,35 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 - Wer die Einstellungen des Unternehmens nicht ändern darf, liest, was fehlt und wer es eintragen kann.
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview) · [Art der Organisation](help:user.money.legal.seller-kind)
+
+<!-- anchor: setup.money.einvoice-receive -->
+### E-Rechnungen Ihrer Lieferanten empfangen (Frankreich)
+
+**Zielgruppe:** Inhaber
+
+Seit September 2026 muss ein Unternehmen in Frankreich elektronische Rechnungen empfangen können. Sie wählen einmal eine Plattform, und die Rechnungen kommen von selbst in DesKilo an.
+
+**Bevor Sie beginnen**
+
+Halten Sie bereit:
+
+- ein Konto Ihres eigenen Unternehmens bei einer französischen Plattform, mit **Client-ID** und **Client-Geheimnis**;
+- Ihre **Registernummer** in Ihrer [rechtlichen Identität](app:/legal-identity): An ihr ist zu erkennen, ob eine Rechnung an Sie gerichtet ist.
+
+**Schritte**
+
+1. Schalten Sie **E-Rechnungszustellung an Kunden** in den [Funktionen](app:/features) ein.
+2. Öffnen Sie die [E-Rechnungs-Plattform](app:/einvoice-config), verbinden Sie Ihre Plattform und tippen Sie auf **Verbindung prüfen** (siehe [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive)).
+3. Vergewissern Sie sich, dass **Rechnungen von Lieferanten empfangen** eingeschaltet ist. Eine Stunde später sagt die Zeile darunter, wann die Plattform zuletzt gefragt wurde.
+4. Entscheiden Sie, wer die ankommenden Rechnungen ansieht: Diese Person braucht die Berechtigungen **Ausgaben genehmigen** und **Workspace-Finanzen einsehen**.
+
+**Gut zu wissen**
+
+- Empfangen hängt nicht vom Senden ab: Sie können E-Rechnungen empfangen, bevor Sie Ihre erste senden.
+- Ein Testkonto ist zum Ausprobieren da: Echte Rechnungen kommen darüber nicht an.
+- Der Empfang funktioniert, sobald der Server Ihres Unternehmens diese Funktion hat.
+
+**Siehe auch:** [Empfangene E-Rechnungen](help:user.money.einvoice.received) · [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive)
 
 <!-- anchor: setup.money.invoicing -->
 ### Rechnungen von Hand oder automatisch

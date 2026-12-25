@@ -112,7 +112,7 @@ select is((select count(*)::int from public.einvoice_receive_states where worksp
 
 -- ── the switch ──
 select pg_temp.as_user(1);
-select is(public.einvoice_receiving_v1(pg_temp.u(11)), '{"receiving": false, "last_success_at": null, "last_error": null}'::jsonb,
+select is(public.einvoice_receiving_v1(pg_temp.u(11)), '{"receiving": false, "ever_on": false, "last_success_at": null, "last_error": null}'::jsonb,
   'receiving is off by default');
 select is(pg_temp.switch_on(11), 'provider', 'without a connection it does not turn on');
 select public.set_einvoice_credentials(pg_temp.u(11), '{"provider": "peppol", "base_url": "https://a.example.test", "api_key": "k"}');

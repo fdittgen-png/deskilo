@@ -1,0 +1,23 @@
+{
+  "wizardStepNumber": "Schritt {number}",
+  "wizardStepNumberOf": "Schritt {number} von {total}",
+  "wizardStepPlaceSoFar": "{step}, Schritt {number}",
+  "onboardingStepKind": "Was machen Sie?",
+  "onboardingStepWork": "Wie arbeiten Sie?",
+  "onboardingStepPlan": "Ihr Raumplan",
+  "onboardingKindMissing": "Wählen Sie, was Sie machen, um fortzufahren.",
+  "onboardingMoreKinds": "Wir machen auch …",
+  "onboardingKindsUnread": "Die Arten von Unternehmen konnten nicht gelesen werden.",
+  "onboardingKindsChanged": "Die Arten von Unternehmen wurden inzwischen aktualisiert und neu gelesen. Prüfen Sie, was dazukommt, und erstellen Sie dann den Arbeitsbereich.",
+  "onboardingWorkIntro": "Wie üblich ausgefüllt. Ändern Sie, was bei Ihnen anders ist.",
+  "onboardingUsualFor": "{kind, select, coworking{üblich für einen Coworking-Space} studio{üblich für ein Studio} practice{üblich für eine Praxis} salon{üblich für einen Salon} freelancer{üblich für Freiberufler:innen} shop{üblich für einen Laden} service{üblich für einen Dienstleister} association{üblich für einen Verein} other{üblich für Ihr Unternehmen}}",
+  "onboardingWhoBuys": "Wer bei Ihnen kauft",
+  "onboardingOrdersProjects": "Angebote, Aufträge, Projekte",
+  "onboardingRateBecomesUsual": "{rate} wird Ihr üblicher Satz.",
+  "onboardingUsualVatRate": "Ihr üblicher Umsatzsteuersatz: {rate}",
+  "onboardingNoVat": "Sie berechnen keine Umsatzsteuer",
+  "onboardingStaysOff": "Bleibt aus",
+  "onboardingShowAllFunctions": "{count, plural, one{Alle anzeigen (1)} other{Alle anzeigen ({count})}}",
+  "onboardingChange": "Ändern",
+  "onboardingChangeNamed": "Ändern: {what}"
+}

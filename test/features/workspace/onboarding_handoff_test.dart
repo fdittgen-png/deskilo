@@ -19,6 +19,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../helpers/fake_reservation_repository.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/screens/onboarding_flow.dart';
 
 class HeldJoin extends FakeWorkspaceRepository {
   HeldJoin() : super.withWorkspace() {
@@ -54,8 +55,8 @@ Future<ProviderContainer> pumpStart(WidgetTester tester, HeldJoin repo,
     GoRoute(path: '/money', builder: (_, _) => const SizedBox())]);
   addTearDown(router.dispose);
   await tester.pumpWidget(ProviderScope(
-    overrides: standardTestOverrides(workspace: repo, auth: auth,
-      floorPlan: plans, reservations: reservations),
+    overrides: [...standardTestOverrides(workspace: repo, auth: auth,
+      floorPlan: plans, reservations: reservations), kindsOfServer],
     child: nativeApp ? const DeskiloApp() : MaterialApp.router(routerConfig: router,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales)));
@@ -137,6 +138,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('onboarding-use-suggested')));
     await tester.pumpAndSettle();
+    await goToConfirm(tester);
     await tester.tap(find.byKey(const ValueKey('onboarding-create')));
     await tester.pumpAndSettle();
     final created = repo.workspaces.last.id;

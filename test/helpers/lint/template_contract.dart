@@ -4,6 +4,8 @@
 // importing that test file (#2601). Moved verbatim.
 
 import 'package:deskilo/core/l10n/lexicon.dart';
+import 'package:deskilo/features/plan/domain/floor_plan_rules.dart';
+import 'package:deskilo/features/plan/domain/stored_plan.dart';
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 
@@ -223,6 +225,26 @@ List<String> checkTemplate(
   }
 
   planPrices(template['floor_plan'], '');
+
+  // ── the plan ──
+  // The editor asks the same of every move, so a plan that breaks it could not be arranged.
+  for (final level in template['floor_plan'] as List? ?? const []) {
+    final plan = storedFloorPlan([level]);
+    if (plan == null) continue;
+    void placed(String what, PlacementProblem? problem, String parent) {
+      if (problem == null) return;
+      final how = problem == PlacementProblem.outsideParent ? 'outside its $parent' : 'on another one';
+      fail('plan ${(level as Map)['name']}: $what stands $how');
+    }
+
+    for (final desk in plan.desks) {
+      final office = plan.offices.firstWhere((o) => o.id == desk.officeId);
+      placed('desk "${desk.name}"', validateDeskPlacement(desk.rect, office, plan.desks, ignoreId: desk.id), 'room');
+    }
+    for (final seat in plan.seats) {
+      placed('seat "${seat.name}"', validateSeatInPlan(plan, seat), 'desk');
+    }
+  }
 
   // ── VAT labels ──
   final vatLabels = {

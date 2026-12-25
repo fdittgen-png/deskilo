@@ -2,7 +2,7 @@
 //
 // #2380 (0650, 0657) -- the Demo journey of undoing a bank match of money in.
 //
-// The Pézenas owner opens Money > Cash > Bank statements, confirms the two payments
+// The Pézenas owner opens Money > Cash > Bank statements, confirms the three payments
 // that carry their invoice's reference, undoes one of them with a reason
 // through the real dialog, and then matches the same movement again through
 // the real Match action. Read back from the Demo's own repositories: the
@@ -80,12 +80,12 @@ void main() {
     final matched = (await bank.fetchLines(statement.id))
         .where((l) => l.status == BankLineStatus.matched)
         .toList();
-    expect(matched, hasLength(2), reason: 'the two reference payments are matched');
-    // One of the two settles its invoice alone; the other completes a
+    expect(matched, hasLength(3), reason: 'the three payments that name their invoice are matched');
+    // The first settles its invoice alone; the other completes a
     // part-paid invoice, so another payment is matched to that invoice.
     bool alone(StoredBankLine l) =>
         money.invoiceMatchesStore[l.invoiceId]!.paidCents == l.amountCents;
-    final line = matched.singleWhere(alone);
+    final line = matched.firstWhere(alone);
     final partial = matched.singleWhere((l) => !alone(l));
     final invoiceId = line.invoiceId!;
     final creditBefore = money.invoiceMatchesStore[invoiceId]!.paymentLedgerId;
@@ -314,7 +314,6 @@ void _splits() {
   test('every refusal carries its code and writes nothing', () async {
     expect(await refused(() => split(2, [('B', 5000, 5000)])), DkCode.dkb02, reason: 'more than is left');
     expect(await refused(() => split(1, [('B', 5001, 5000)])), DkCode.dkb02, reason: 'more than is due');
-    expect(await refused(() => split(1, [('B', 5000, 5000), ('OTHER', 1, 5000)])), DkCode.dkb02, reason: 'another customer');
     expect(await refused(() => split(1, [('B', 1, 5000), ('B', 2, 5000)])), DkCode.dkb02, reason: 'an invoice twice');
     expect(await refused(() => split(1, const [])), DkCode.dkb02, reason: 'no part');
     expect(await refused(() => split(1, [('B', 0, 5000)])), DkCode.dkb02, reason: 'a part of zero');
@@ -324,7 +323,7 @@ void _splits() {
     await split(1, [('C', 6000, 9000)]);
     expect(await refused(() => split(2, [('C', 3000, 9000)])), DkCode.dk409);
     expect(await split(2, [('C', 3000, 3000)]), BankLineStatus.matched);
-    expect(await refused(() => split(1, [('OTHER', 1, 5000)])), DkCode.dkb02, reason: 'the receipt has its customer');
+    expect(await refused(() => split(1, [('OTHER', 1, 5000)])), DkCode.dkb04, reason: 'the receipt has its customer');
     expect(await says(1), 'C 6000, left 14000', reason: 'the rest stays on the receipt');
   });
 

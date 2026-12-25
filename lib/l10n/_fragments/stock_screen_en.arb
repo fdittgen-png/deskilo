@@ -57,10 +57,6 @@
   "@stockEmptyFiltered": {
     "description": "#4161 empty result under filters"
   },
-  "stockEmptyCount": "Enter what is on your shelves",
-  "@stockEmptyCount": {
-    "description": "Empty stock page: opens a new count, the way goods come in that lie on the shelf without a purchase"
-  },
   "stockEmptyOrder": "New purchase order",
   "@stockEmptyOrder": {
     "description": "Empty stock page: opens a new order to a supplier"

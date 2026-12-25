@@ -233,7 +233,7 @@ void main() {
       periods: [(from: DateTime.utc(2026, 3), to: DateTime.utc(2026, 3, 31))],
       lines: [
         (booking: march, amount: 50000, left: 0, status: 'matched', ownTransfer: false),
-        (booking: march, amount: 12000, left: 0, status: 'open', ownTransfer: false),
+        (booking: march, amount: 12000, left: 12000, status: 'open', ownTransfer: false),
         (booking: march, amount: -8000, left: 0, status: 'reconciled', ownTransfer: false),
         (booking: march, amount: -1200, left: 1200, status: 'open', ownTransfer: false),
         (booking: march, amount: -8000, left: 8000, status: 'duplicate', ownTransfer: false),
@@ -242,7 +242,7 @@ void main() {
         (
           booking: DateTime.utc(2026, 4, 2),
           amount: 3000,
-          left: 0,
+          left: 3000,
           status: 'review',
           ownTransfer: false,
         ),

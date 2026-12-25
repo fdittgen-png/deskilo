@@ -50,7 +50,7 @@ class _OldServer extends FakeBankStatementRepository {
 
   @override
   Future<List<StoredBankLine>> fetchLines(String statementId) async => [
-    for (final l in await super.fetchLines(statementId)) l.copyWith(allocated: (parts: const [], creditLeft: null)),
+    for (final l in await super.fetchLines(statementId)) l.copyWith(allocated: (parts: const [], creditLeft: null, leftOnLine: 0)),
   ];
 }
 

@@ -21,10 +21,12 @@ import {
   join,
   noVerdictYet,
   parseJson,
+  plain,
   refused,
   Submission,
 } from "./common.ts";
 import { clientCredentialsToken } from "../../_shared/platform_client.ts";
+import { checkFrPa } from "./fr_pa_check.ts";
 
 export { clientCredentialsToken };
 
@@ -73,10 +75,6 @@ export async function submitFrPa(
 
 /** How many reasons of a refusal are kept. */
 const REASONS = 20;
-
-/** A word or sentence of the platform as one line of plain text of at most [max] characters; "" for anything else. */
-const plain = (said: unknown, max: number): string =>
-  typeof said === "string" ? clip(said.slice(0, 4 * max).replace(/[\p{Cc}\s]+/gu, " ").trim(), max) : "";
 
 /** Why the platform refused a flow: the details of its acknowledgement at level Error, not the warnings beside them. */
 function reasonsOf(details: unknown): Array<{ item: string; reasonCode: string; reasonMessage: string }> {
@@ -134,6 +132,7 @@ export const frPaConnector: Connector = {
   requiredFields: ["base_url", "token_url", "client_id", "client_secret"],
   acceptedFormats: ["en16931Cii", "facturX", "en16931Ubl"],
   sandbox: {},
+  check: checkFrPa,
   submit: submitFrPa,
   status: statusFrPa,
 };

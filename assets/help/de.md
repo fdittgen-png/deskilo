@@ -65,7 +65,7 @@ In diesem Kapitel:
 - [Vergessenes Passwort zurücksetzen](help:user.start.forgot-password)
 - [Den Demobereich erkunden](help:user.start.demo)
 - [Einem Workspace beitreten](help:user.start.join)
-- [Einen Workspace erstellen](help:user.start.create)
+- [Arbeitsbereich erstellen](help:user.start.create)
 - [Einen Workspace finden](help:user.start.find)
 - [Ich: Ihr Zuhause und Ihre Spaces](help:user.me.home)
 - [Ihre Spaces ordnen](help:user.me.organise)
@@ -251,33 +251,77 @@ Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalte
 
 **Siehe auch:** [Die Workspace-ID](help:user.workspace.code) · [Ich: Ihr Zuhause und Ihre Spaces](help:user.me.home)
 
-### Einen Workspace erstellen
+### Arbeitsbereich erstellen
 
 **Zielgruppe:** Alle
 
-Sie leiten eine Gemeinschaft und möchten einen eigenen Space. Sie werden sofort dessen Inhaber.
+Sie führen ein kleines Unternehmen oder leiten eine Gemeinschaft und möchten einen eigenen Arbeitsbereich. Sie werden sofort dessen Inhaber. Die App fragt auf jedem Bildschirm eine Sache: den Namen, den Ort, was Sie machen, wie Sie arbeiten, Ihren Raumplan, falls bei Ihnen Plätze gebucht werden, und zeigt alles noch einmal, bevor etwas entsteht.
 
-![](assets/help/images/user-start-create.de.b8fa17aa9.jpg)
+![](assets/help/images/user-start-create.de.b03cfc0ae.jpg)
 
 **Schritte**
 
-1. Öffnen Sie [Einen Workspace erstellen](app:/onboarding) über **Space gründen** auf [Ich](app:/me).
-2. Tragen Sie einen **Name des Workspace** ein und tippen Sie auf **Weiter**. **Vorgeschlagene Einstellungen verwenden** springt direkt zum letzten Schritt.
-3. Wählen Sie bei **Wo** das **Land**; **Währung** und **Zeitzone** folgen daraus, und Sie können sie ändern.
-4. Wählen Sie auf demselben Bildschirm unter **Was erstellt wird** zwischen **Ein Test-Arbeitsbereich**, **Ein echter Arbeitsbereich** und **Ein verknüpftes Test- und Echt-Paar**.
-5. Wählen Sie bei **Beginnen mit** **Leerer Raum**, um Ihren eigenen Plan zu zeichnen, oder eine fertige Vorlage.
-6. Lesen Sie bei **Bestätigen**, was erstellt wird, und tippen Sie auf **Workspace erstellen**.
-
-![](assets/help/images/user-start-create--where.de.b8fa17aa9.jpg)
+1. Öffnen Sie [Arbeitsbereich erstellen](app:/onboarding) über **Betrieb gründen** auf [Ich](app:/me).
+2. Beantworten Sie jeden Bildschirm und tippen Sie auf **Weiter**. Die Teile unten sagen, was jeder fragt; **Zurück** behält Ihre Eingaben.
+3. Lesen Sie auf dem letzten Bildschirm, was erstellt wird, und tippen Sie auf **Arbeitsbereich erstellen**.
 
 **Gut zu wissen**
 
-- Die Auswahl beginnt bei **Ein Test-Arbeitsbereich**, der zum Ausprobieren sicher ist: Jeder Bildschirm und jedes Dokument weist darauf hin, und es gibt keine echte Abrechnung. Ein echter Workspace stellt Rechnungen aus, die geschuldet sind.
+- Die Auswahl beginnt bei **Ein Test-Arbeitsbereich**, der zum Ausprobieren sicher ist: Jeder Bildschirm und jedes Dokument weist darauf hin, und es gibt keine echte Abrechnung. Ein echter Arbeitsbereich stellt Rechnungen aus, die geschuldet sind.
 - Das Paar gibt Ihnen zwei Spaces mit demselben Namen, einen zum Ausprobieren und einen echten. Beide gehören Ihnen.
 - Geht die Antwort unterwegs verloren, behält die App Ihre Eingaben und bietet **Wie gesendet wiederholen** an, damit Sie den Space nie doppelt anlegen.
 - Der neue Space öffnet sich, sobald er existiert. Seine Einrichtung behandeln die Kapitel für Inhaber.
 
 **Siehe auch:** [Ein Unternehmen mit der Einrichtungsführung der App einrichten](help:user.start.questionnaire) · [Die Workspace-ID](help:user.workspace.code)
+
+#### Name
+
+Geben Sie bei **Name des Arbeitsbereichs** einen Namen ein. **Vorgeschlagene Einstellungen verwenden** behält Land, Währung und Zeitzone, die die App vorschlägt, und führt direkt zu **Was machen Sie?**: Das können nur Sie beantworten.
+
+#### Wo
+
+Wählen Sie das **Land**; **Währung** und **Zeitzone** folgen daraus, und Sie können sie ändern. Wählen Sie unter **Was erstellt wird** zwischen **Ein Test-Arbeitsbereich**, **Ein echter Arbeitsbereich** und **Ein verknüpftes Test- und Echt-Paar**.
+
+![](assets/help/images/user-start-create--where.de.b03cfc0ae.jpg)
+
+#### Was machen Sie?
+
+Wählen Sie die Art, die Sie am besten beschreibt. Ein Laden gibt auch an, was für ein Laden er ist. Machen Sie mehr als eines, öffnen Sie **Wir machen auch …** und haken Sie die anderen an: Jede Art bringt ihre eigenen Fragen mit.
+
+![](assets/help/images/user-start-kind.de.b03cfc0ae.jpg)
+
+#### Wie arbeiten Sie?
+
+Die Fragen sind so ausgefüllt, wie es für Ihre Art üblich ist. Ändern Sie, was bei Ihnen anders ist. Die Tabelle nennt, was jede Art gefragt wird; **Sie berechnen Umsatzsteuer** wird jede Art gefragt, in einem Land mit Umsatzsteuer.
+
+![](assets/help/images/user-start-work.de.b03cfc0ae.jpg)
+
+| Art | Was sie neben der Umsatzsteuer gefragt wird |
+|---|---|
+| Coworking-Space | Sie bieten Kurse oder Termine an · Sie stellen Rechnungen · Mitglieder schulden Ihnen Geld (Miete, Karten, Extras) · Sie verkaufen an der Kasse |
+| Studio | Bei Ihnen werden Plätze gebucht · Sie stellen Rechnungen · Mitglieder schulden Ihnen Geld (Miete, Karten, Extras) · Sie verkaufen an der Kasse |
+| Praxis | Sonst nichts |
+| Salon | Sie stellen Rechnungen · Sie verkaufen an der Kasse · Sie haben Waren auf Lager |
+| Freiberufler:in | Sie bieten Kurse oder Termine an · Sie schreiben Angebote · Sie nehmen Aufträge an · Sie führen Projekte für Kunden durch |
+| Laden | Sie stellen Rechnungen · Sie verkaufen an der Kasse · Sie schreiben Angebote · Sie nehmen Aufträge an · Sie haben Waren auf Lager |
+| Dienstleistungsunternehmen | Sie bieten Kurse oder Termine an · Sie schreiben Angebote · Sie nehmen Aufträge an · Sie führen Projekte für Kunden durch · Sie haben Waren auf Lager |
+| Verein | Sie bieten Kurse oder Termine an · Sie stellen Rechnungen · Mitglieder schulden Ihnen Geld (Miete, Karten, Extras) · Sie verkaufen an der Kasse |
+
+**Sie verkaufen an der Kasse** wird nur in einem Land gefragt, dessen Kassenregeln die App kennt. Bleibt nichts zu fragen, entfällt dieser Bildschirm.
+
+Antworten Sie bei **Sie berechnen Umsatzsteuer** mit Ja, wird der übliche Satz Ihres Landes Ihr Satz. Antworten Sie mit Nein, beginnen Sie als kleines Unternehmen unter der Grenze Ihres Landes, ein Verein als außerhalb der Umsatzsteuer, und Ihre Rechnungen drucken den Satz zu diesem Grund. Der Schritt **Rechtliche Angaben** der [Einrichtungsführung](help:user.start.questionnaire) zeigt Ihnen diesen Satz vor der ersten Rechnung und lässt Sie einen anderen Grund angeben.
+
+#### Ihr Raumplan
+
+Diesen Bildschirm sehen Sie nur, wo Plätze gebucht werden: in einem Coworking-Space und in einem Unternehmen, das **Bei Ihnen werden Plätze gebucht** bejaht. Jeder Plan steht als Bild da. **Leerer Plan** kommt zuerst und ist gewählt; tippen Sie auf einen anderen Plan, um mit ihm zu beginnen. **Inhalt ansehen** zeigt, was ein Plan mitbringt.
+
+![](assets/help/images/user-start-plan.de.b03cfc0ae.jpg)
+
+#### Bestätigen
+
+Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan und die Listen **Kommt dazu** und **Bleibt aus**. **Ändern** neben dem Namen, dem Ort oder der Art führt zu diesem Bildschirm zurück, und **Weiter** bringt Sie wieder hierher. Nichts entsteht, bevor Sie auf **Arbeitsbereich erstellen** tippen.
+
+![](assets/help/images/user-start-confirm.de.b03cfc0ae.jpg)
 
 ### Einen Workspace finden
 
@@ -318,7 +362,7 @@ Sie möchten einen Ort, der zeigt, wer Sie sind und welchen Spaces Sie angehöre
 1. Öffnen Sie [Ich](app:/me). Schulden Sie irgendwo Geld, steht oben eine Karte mit **Zu zahlen**, die Ihre Finanzen öffnet.
 2. Suchen Sie Ihren Space unter **Meine Spaces**. Ein echter Space hat die Schaltfläche **Arbeitsbereich öffnen**; ein Space mit Testzwilling hat zusätzlich **Testbereich**.
 3. Tippen Sie auf die Schaltfläche, um einzutreten. Der Bildschirm füllt sich mit Farbe, Muster und Logo des Spaces, dann öffnet sich der Space.
-4. Tippen Sie unter der Liste auf **Mit Code beitreten** oder **Space gründen**, um einen weiteren hinzuzufügen.
+4. Tippen Sie unter der Liste auf **Mit Code beitreten** oder **Betrieb gründen**, um einen weiteren hinzuzufügen.
 
 ![](assets/help/images/user-me-home--card.de.b8fa17aa9.jpg)
 
@@ -516,6 +560,7 @@ Sie öffnen den Raum und möchten zuerst sehen, was auf Sie wartet, dann die Zah
   - Praxis und Salon: **Kommende Termine**, **Noch zu bezahlen**, **Fakturiert**, **Zu zahlen**.
   - Laden: **Verkäufe heute**, **Waren zum Nachbestellen**, **Zu zahlen**, **Noch zu bezahlen**.
   - Freiberufler:in und Dienstleistungsunternehmen: **Fakturiert**, **Noch zu bezahlen**, **Offene Angebote**, **Zu zahlen**.
+  - Verein: **Aktive Mitgliedschaften**, **Noch zu bezahlen**, **Wartet auf eine Entscheidung**, **Zu zahlen**.
   - Coworking-Space und ein Geschäft ohne gewählte Art: **Platzauslastung**, **Aktive Mitgliedschaften**, **Fakturiert**, **Noch zu bezahlen**.
 - Eine Zahl, deren Funktion ausgeschaltet ist, die Ihre Rolle nicht lesen darf oder die keine Antwort hat, gehört nicht zu den vier: Die nächste für Ihre Art von Geschäft rückt nach. Die ohne Antwort steht unter **Weitere Zahlen** und sagt, warum.
 - Die Kacheln, die Sie anheften, stehen vor den vier, und jede steht dort nur einmal.
@@ -571,7 +616,7 @@ Richten Sie Ihr Unternehmen direkt in DesKilo ein. Die Einrichtungsführung pass
 - Die Aufgaben hängen von der Art des Unternehmens, den aktivierten Prozessen und den Berechtigungen ab.
 - Die Online-Einrichtungsanleitung ist Dokumentation, kein eigenes Konfigurationsformular.
 
-**Siehe auch:** [Einen Workspace erstellen](help:user.start.create) · [Den Space importieren (XML)](help:user.workspace.export.space-import)
+**Siehe auch:** [Arbeitsbereich erstellen](help:user.start.create) · [Den Space importieren (XML)](help:user.workspace.export.space-import)
 
 ## Reservieren
 
@@ -3300,7 +3345,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 **Schritte**
 
 1. Öffnen Sie [Kontoauszüge](app:/money/bank) und tippen Sie auf einen Auszug: Seine Bewegungen stehen unter **2 · Bewegungen zuordnen**.
-2. Geldeingang: Tippen Sie auf die Bewegung und wählen Sie die Rechnung, die sie bezahlt. Die wahrscheinlichen stehen zuerst, jede mit ihrem Grund: *Betrag gleich, Nummer im Text, 2 Tage Abstand*. **Zahlung prüfen** öffnet sich und zeigt je Rechnung, was offen ist, was diese Zahlung deckt und was noch offen bleibt. Prüfen Sie es und tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **150,00 € für 2 Rechnungen bestätigen**. Ergeben Rechnungen zusammen genau den eingegangenen Betrag, sind sie schon gewählt. **1 Zuordnung per Referenz bestätigen** bestätigt in einem Schritt die Bewegungen, deren Referenz eine Rechnung über genau den offenen Betrag nennt.
+2. Geldeingang: Tippen Sie auf die Bewegung und wählen Sie die Rechnung, die sie bezahlt. Die wahrscheinlichen stehen zuerst, jede mit ihrem Grund: *Betrag gleich, Nummer im Text, 2 Tage Abstand*. **Zahlung prüfen** öffnet sich und zeigt je Rechnung, was offen ist, was diese Zahlung deckt und was noch offen bleibt. Prüfen Sie es und tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **150,00 € für 2 Rechnungen bestätigen**. Ergeben Rechnungen zusammen genau den eingegangenen Betrag, sind sie schon gewählt. Ist sich DesKilo bei Bewegungen sicher, nennt eine Schaltfläche sie mit ihrer Summe, etwa **Die 3 sicheren Zuordnungen bestätigen · 1.234,00 €**. Sicher heißt: Der Text der Bank nennt eine offene Rechnung mit ihrer Nummer oder Referenz, und der Betrag ist genau das, was sie noch schuldet. Bevor etwas geschrieben wird, öffnet sich die Liste; nehmen Sie den Haken weg, wo Sie nicht zustimmen, und bestätigen Sie. Eine Zuordnung, die nicht gelingt, wird mit ihrem Grund genannt, die anderen bleiben erledigt, und **Erneut versuchen** sendet nur den Rest.
 3. Geldeingang eines Kunden ohne Rechnung: Tippen Sie auf **Noch keine Rechnung: Zahlung eines Kunden**, wählen Sie den **Kunden** und tippen Sie auf **Zahlung erfassen**. Die Bewegung gilt dann als Zahlung dieses Kunden, in Rechnungen zuzuordnen.
 4. Eine Zahlung eines Kunden, die auf ihre Zuordnung wartet: Tippen Sie darauf, dann auf **Rechnungen öffnen**, um sie unter **Zu tun** einer oder mehreren Rechnungen zuzuordnen, auf **Mit einer Rechnung abgleichen**, um hier eine Rechnung zu begleichen, oder auf **Zurücknehmen**, wenn es nicht das Geld dieses Kunden ist.
 5. Geldausgang: Tippen Sie auf die Bewegung. Wählen Sie die bereits als geleistet erfasste Zahlung oder unter **Offene Rechnungen, die sie bezahlt** die Rechnung des Lieferanten. DesKilo zeigt, was die Rechnung noch schuldet, was diese Bewegung bezahlt und was danach offen bleibt. Tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **300,00 € für Rechnung F-2041 bestätigen**. Eine Rechnung wird vorgeschlagen, wenn das Geld an die IBAN des Lieferanten ging oder die Bewegung den Lieferanten nennt und genau den offenen Betrag bezahlt.
@@ -3313,13 +3358,17 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 12. Zurückgekommenes Geld: Tippen Sie auf die eingehende Bewegung. **Eine zurückgekommene Zahlung?** schlägt die Zahlungen vom selben Konto über denselben Betrag vor, den nächsten Tag zuerst, und kommt zuerst, wenn der Text der Bank eine zurückgegebene Lastschrift nennt. Füllen Sie **Warum sie zurückkam** aus und tippen Sie auf **Rückkehr bestätigen** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
 13. Geldeingang, mit dem ein Lieferant Geld zurückzahlt: Tippen Sie auf die Bewegung. **Zahlt ein Lieferant Geld zurück?** zeigt, was Ihre Lieferanten aus Gutschriften noch schulden, die des Zahlenden zuerst, jede mit ihrem Betrag: *Erstattung von Fibre Nord, Gutschrift GS-7*. Tippen Sie auf die Gutschrift, die zurückgezahlt wird, und die Bewegung ist zugeordnet, oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen. In einem breiten Fenster stehen dieselben Gutschriften neben der Bewegung, über den Rechnungen.
 14. Geldausgang für eine Rechnung, die noch nicht bezahlt werden kann: Tippen Sie auf die Bewegung. DesKilo nennt die Rechnung dieses Lieferanten über denselben Betrag und sagt, warum sie wartet, etwa *FN-9, 49,90 €, ist angehalten: sie weicht von der angenommenen Ware ab*. Tippen Sie auf **Rechnung öffnen**, um sie zu lesen. Geben Sie sie im [Einkauf](app:/money/purchases) frei, genehmigen oder vervollständigen Sie sie dort und bestätigen Sie dann hier die Zahlung. **Lieferantenrechnung erfassen** ist für eine Rechnung, die Sie noch nicht erfasst haben.
+15. Geldausgang für eine Rechnung, die stimmt und bezahlt ist: Erfassen Sie sie von der Bewegung aus mit **Lieferantenrechnung erfassen**, oder öffnen Sie die Bewegung, von der aus sie erfasst wurde, und tippen Sie auf **Die Rechnung stimmt und ist bezahlt · 793,43 €**. Die Rechnung ist dann freigegeben und die Bewegung ihr zugeordnet. Die Schaltfläche erscheint, wenn Sie diese Rechnung freigeben dürfen und die Rechnung ihr Datum, die Währung der Bewegung und genau den Betrag hat, der von der Bewegung übrig ist. Sonst sagt DesKilo, warum, etwa *Die Rechnung ist 10,00 € höher.* oder *Wartet auf: Marc, um die Rechnung freizugeben*. Ändert jemand die Rechnung inzwischen, wird nichts freigegeben, und Sie sehen die Rechnung, wie sie jetzt ist.
 
 **Gut zu wissen**
 
+- Über jedem Auszug sagt eine Zeile, ob er vollständig ist: *Anfang 100,00 € + Bewegungen 40,00 € = Ende 140,00 € · Die Rechnung geht auf*. Darunter steht **Schließt an den letzten Auszug an** oder wie viel fehlt, etwa *50,00 € fehlen zwischen zwei Auszügen*: Importieren Sie dann den Auszug dazwischen. *5 von 6 geklärt* zählt die Bewegungen, die auf niemanden mehr warten. Die Vorschau sagt dasselbe, bevor Sie eine Datei importieren.
+- Der **Bankabstimmungsbericht** beginnt mit dieser Zeile und nennt dann die Bewegungen unter **Zugeordnet**, **Beiseitegelegt** und **Offen**, jede Liste mit ihrer Summe. Was der Bericht nicht wissen kann, steht einmal an seinem Ende.
 - Beim Prüfen einer Zahlung können Sie einen Betrag ändern, eine Rechnung entfernen oder auf **Weitere Rechnung hinzufügen** tippen. **Rechnung ändern** führt zurück zur Liste, **Kunden ändern** beginnt mit einem anderen Kunden von vorn.
 - Deckt eine Zahlung weniger als die Rechnung, bleibt der Rest offen; eine Notiz ist nicht nötig. Was über die Rechnungen hinaus gezahlt wurde, bleibt als Guthaben des Kunden. Bei einer einzelnen Rechnung können Sie stattdessen eine Gutschrift über den Überschuss erstellen oder die Zahlung trotzdem mit Begründung akzeptieren.
 - Schlägt das Speichern fehl, bleibt die Prüfung offen, mit allem, was Sie eingegeben haben: Tippen Sie auf **Erneut versuchen**, die Zahlung wird trotzdem nur einmal gebucht. Nach **Noch keine Antwort** tippen Sie auf **Erneut prüfen**: DesKilo liest die Bewegung und sagt, ob die Zahlung gebucht ist.
 - Ein Geldeingang, der mehrere Rechnungen bezahlt oder ein Guthaben hinterlassen hat, zeigt es: *2 Rechnungen · 150,00 € zugeordnet · 0,00 € Guthaben*. Tippen Sie auf eine zugeordnete Bewegung, um jede bezahlte Rechnung zu sehen, auch über eine Gutschrift, mit ihrem Betrag und dem noch offenen Rest; tippen Sie auf eine Rechnung, um sie zu öffnen. **Rückgängig machen** ist dort eine eigene Schaltfläche und fragt nach einem Grund.
+- **Eine Zahlung für mehrere Kunden.** Die Auszahlung eines Kartenterminals, zum Beispiel 245,00 €, enthält oft das Geld mehrerer Kunden. Ergeben die Rechnungen dieses Tages oder des Vortags auf genau eine Weise den Betrag, schlägt die Bewegung sie mit allen Namen vor: Prüfen Sie sie und bestätigen Sie einmal. Ohne Vorschlag wählen Sie die erste Rechnung und fügen die anderen mit **Weitere Rechnung hinzufügen** hinzu; suchen Sie nach Name, Nummer oder Betrag. Was übrig bleibt, ist auf der Bewegung frei: Die Liste zeigt *2 Rechnungen · 235,00 € zugeordnet · 10,00 € frei* und zählt sie weiter als offen. Tippen Sie darauf, um die nächste Rechnung hinzuzufügen oder den Teil eines Kunden rückgängig zu machen. Eine Bewegung, die als Zahlung eines Kunden erfasst ist, müssen Sie zuerst zurücknehmen, bevor ein anderer Kunde sie nutzen kann.
 - Eine von mehreren Rechnungen lässt sich einzeln zurücknehmen: Tippen Sie auf die Bewegung, dann auf das Symbol zum Rückgängigmachen neben der Rechnung, und nennen Sie den Grund. Diese Rechnung ist um den Betrag wieder offen, die übrigen bleiben bezahlt, und das Geld ist für eine andere Rechnung desselben Kunden frei: **Restliche … zuordnen**, mit dem Betrag, ordnet es einer zu. Eine Zuordnung, die eine Gutschrift erzeugt hat, wird so nicht zurückgenommen.
 - Jede Entscheidung wird an der Bewegung zurückgenommen, mit einem Grund, der festgehalten bleibt: **Rückgängig machen** öffnet die Rechnung oder die ausgehende Zahlung wieder. Wird eine aus einer Bewegung bezahlte Rechnung zurückgenommen, bleibt sie bezahlt, außer Sie schalten auch **Auch die Zahlung der Rechnung aufheben: Die Rechnung ist wieder offen** ein.
 - **Zurücknehmen** hebt die Zahlung eines Kunden durch eine Korrektur auf seinem Konto auf und öffnet die Bewegung wieder. Eine bereits einer Rechnung zugeordnete Zahlung wird zuerst dort zurückgenommen.
@@ -3819,7 +3868,13 @@ Wird ein Schritt abgelehnt, weil sich der Auftrag inzwischen geändert hat, wird
 - **Lagerorte** enthält die Standorte, Zonen, Regale und Fächer mit ihren Adressen.
 - **Lagereinstellungen** hält jeden Lagerparameter auf einer Seite: die Lagerfunktionen mit ihren Schaltern und die Lagerregeln. Eine Lagereinstellung, die Sie anderswo finden, verweist hierher. Jede Regel ändert, wer ihr eigenes Recht hat (die meisten **Workspace-Einstellungen bearbeiten**, die Zähl- und Ablaufregeln **Waren ein- und auslagern**); eine Regel, die Sie nicht ändern dürfen, zeigt ihren Wert und nennt das Recht, das sie ändert.
 
-**Wenn noch nichts auf Lager ist.** Ohne Ort oder ohne Artikel bietet die Seite **Lager** an: **Ersten Ort hinzufügen** und **Ersten Artikel hinzufügen**. Gibt es beides, sagt sie *Es ist noch nichts auf Lager.* und bietet zwei Wege für den Anfang. **Eingeben, was in Ihren Regalen liegt** öffnet eine neue Bestandszählung: Wählen Sie Artikel und Ort, geben Sie ein, wie viel dort liegt, und erfassen Sie es. Sobald die Zählung angewendet ist, ist die Ware auf Lager. Ein Artikel, der nach Chargen geführt wird oder Varianten hat, kommt stattdessen mit einer Lieferung herein. **Neue Bestellung** bestellt Ware bei einem Lieferanten. Jede Schaltfläche erscheint nur, wo ihre Funktion eingeschaltet ist (*Bestandszählungen*, *Bei Lieferanten bestellen*) und Ihre Rolle es erlaubt. Der leere Reiter **Bewegungen** sagt *Hier steht künftig jede Lieferung, jede Umlagerung, jeder Verkauf und jede Korrektur Ihrer Ware.*
+**Wenn noch nichts auf Lager ist.** Ohne Ort oder ohne Artikel bietet die Seite **Lager** an: **Ersten Ort hinzufügen** und **Ersten Artikel hinzufügen**. Gibt es beides, sagt sie *Es ist noch nichts auf Lager.* und bietet zwei Wege für den Anfang: **Eingeben, was in Ihren Regalen liegt** für die Ware, die Sie schon haben, und **Neue Bestellung**, um Ware bei einem Lieferanten zu bestellen. Jede Schaltfläche erscheint nur, wo Ihre Rolle es erlaubt, die Bestellung nur, wo *Bei Lieferanten bestellen* eingeschaltet ist. Der leere Reiter **Bewegungen** sagt *Hier steht künftig jede Lieferung, jede Umlagerung, jeder Verkauf und jede Korrektur Ihrer Ware.*
+
+**Was am ersten Tag in Ihren Regalen liegt.** **Eingeben, was in Ihren Regalen liegt** zeigt jeden Artikel, der noch nie bewegt wurde, in einer eigenen Zeile. Tragen Sie ein, an welchem Ort er liegt, wie viel davon da ist und was eine Einheit vor MwSt. gekostet hat. Lassen Sie die Kosten leer, wenn niemand sie kennt: Die Ware ist trotzdem auf Lager, und der Lagerwert nennt sie unter *Kosten unbekannt*. Ein Artikel, der nach Charge oder Ablaufdatum geführt wird oder an jedem Stück einen Tag trägt, fragt in seiner Zeile danach, und jede Variante hat eine eigene Zeile. **Bestätigen** bucht, was Sie eingetragen haben; eine Zeile, die sich nicht buchen lässt, bleibt stehen und sagt, warum. Ein Artikel, den Sie später hinzufügen, bietet unter **Artikel** den **Anfangsbestand** an, solange er noch nie bewegt wurde.
+
+![](assets/help/images/user-stock-opening.de.b4cc9279a.jpg)
+
+Für den Anfangsbestand brauchen Sie zwei Rechte, **Waren ein- und auslagern** und **Bestandskorrekturen genehmigen**. Haben Sie nur das erste, öffnet die Schaltfläche eine neue Bestandszählung, wo *Bestandszählungen* eingeschaltet ist: Wählen Sie Artikel und Ort, geben Sie ein, wie viel dort liegt, und erfassen Sie es. Sobald die Zählung angewendet ist, ist die Ware auf Lager. Eine Zählung fragt nicht nach den Kosten, und ein Artikel, der nach Chargen geführt wird oder Varianten hat, kommt stattdessen mit einer Lieferung herein.
 
 **Ware umlagern.** Unter **Umlagerungen** nimmt **Ware umlagern** einen Artikel von einem Platz und legt ihn auf einen anderen. Zwei Plätze desselben Standorts bewegen die Ware sofort; Plätze verschiedener Standorte verladen sie auf den Weg, und sie bleibt dort, sichtbar unter **Umlagerungen**, bis der andere Standort sie empfängt. **Empfangen** bei einer Ladung nimmt alles oder einen Teil davon auf einen Platz des Zielstandorts; was Sie auslassen, bleibt unterwegs. Eine Menge gilt genau so, wie Sie sie eingeben, und eine Anfrage über mehr als vorrätig ist, wird ganz abgelehnt: nichts bewegt sich.
 
@@ -4984,6 +5039,7 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 - **Freiberufler** ist für eine Person, die Kunden Dienstleistungen verkauft: Orte bleiben ausgeschaltet, eingeschaltet werden Rechnungen, Rechnungskunden, Angebote und Einkäufe, nie ein Anbieter, Nachrichten oder eine öffentliche Seite.
 - **Laden** ist für einen Betrieb, der Ware einkauft, lagert und verkauft. Er lässt die Platzbuchung aus und schlägt das Lager vor (Wareneingang, Ausbuchen, Chargen nach Datum, Meldebestände), Leistungen als Katalog, Einkäufe und Bestellungen. Außerdem wählen Sie die **Art des Ladens** – Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen, Späti, Großhandel oder anderer Laden: Sie ändert Wörter und Beispiele, nie das Verhalten der App. Wenn Sie nach Gewicht verkaufen, schalten Sie in den Lagereinstellungen **Ware wird nach Gewicht verkauft** ein; ein neuer Artikel wird dann in Kilogramm vorgeschlagen. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat; RFID-Tags werden angeboten, nie vorgeschlagen.
+- **Verein** ist für einen Klub, einen Verein oder eine Genossenschaft. Orte bleiben ausgeschaltet; vorgeschlagen werden ein Beitrag je Mitglied, Rechnungen, Einkäufe, Nachrichten, Dokumente und Ereignisse. Eine Ausgabe oder eine Zahlung wartet auf eine Entscheidung; wer allein ist, entscheidet allein.
 - Me nennt die Art, die jedes Ihrer Geschäfte gewählt hat, neben Land und Währung.
 
 **Siehe auch:** [Funktionen](help:user.features.processes)
@@ -6845,6 +6901,8 @@ Sie möchten, dass jemand die Inhaberschaft mit Ihnen teilt oder übernimmt, fal
 
 Sie möchten Ihre Tarife bepreisen: was ein Monat für jeden Anteil der Tage kostet und was ein zusätzlicher halber Tag kostet.
 
+**Ohne Plätze** fragt die Seite stattdessen nach einem Betrag: **Monatsgebühr**, was ein Mitglied jeden Monat zahlt. Anteile und Abo-Stufen gibt es dann nicht. **Tagespakete** und der Preis eines zusätzlichen Halbtags stehen nur dort, wo Plätze gebucht werden. Ein Unternehmen, das schon mehrere Bänder hat, behält seine Tabelle.
+
 ![](assets/help/images/user-money-billing-fee-bands--bands.de.b8fa17aa9.jpg)
 
 **Schritte**
@@ -6852,7 +6910,7 @@ Sie möchten Ihre Tarife bepreisen: was ein Monat für jeden Anteil der Tage kos
 1. Öffnen Sie [Abrechnung](app:/billing) im Menü.
 2. Unter **Gebührenbänder** zeigt die Tabelle Bereich, Monatsbeitrag und Mehrverbrauch jedes Bands. Tippen Sie auf ein Band, um neben der Tabelle **Bis %**, **Monatsbeitrag** und **Mehrverbrauch** festzulegen, und dann auf **Übernehmen**.
 3. Tippen Sie auf **Band hinzufügen**, um das letzte Band zu teilen. Um ein Band zu entfernen, öffnen Sie es und tippen auf **Band entfernen**.
-4. Wählen Sie den **Steuersatz**, mit dem der Tarif besteuert wird. Er wird mit der Seite gespeichert.
+4. Wenn Sie Umsatzsteuer berechnen, wählen Sie den **Steuersatz**, mit dem der Tarif besteuert wird. Er wird mit der Seite gespeichert. Ein Unternehmen, das nicht für die Umsatzsteuer registriert ist, wird nirgends nach einem Satz gefragt.
 5. Tippen Sie auf **Speichern**, um die Bänder zu speichern.
 
 **Gut zu wissen**
@@ -6892,6 +6950,7 @@ Sie möchten wählen, welche Prozentsätze Sie anbieten, wenn Sie jemandem einen
 
 **Gut zu wissen**
 
+- Ein Unternehmen ohne Plätze, in dem alle dasselbe zahlen, hat keine Stufen: Es legt eine [Monatsgebühr](help:user.money.billing.fee-bands) fest.
 - Die gewählten Stufen sind die, die beim [Abo](help:user.members.subscription) eines Mitglieds angeboten werden.
 - Um eine selbst hinzugefügte Stufe zu entfernen, öffnen Sie sie und tippen auf **Stufe entfernen**.
 
@@ -6921,6 +6980,7 @@ Sie möchten Mitgliedern, deren Kontingent aufgebraucht ist, Tagesblöcke verkau
 
 **Gut zu wissen**
 
+- **Tagespakete** gibt es nur, wo Plätze gebucht werden.
 - Mitglieder, deren Regelung **Paketkauf verlangen** lautet, kaufen diese, wenn ihre Tage aufgebraucht sind.
 - Ein bereits verkauftes Paket behält Preis, Tage und Satz. Um sie zu ändern, schalten Sie es aus und fügen ein neues hinzu.
 
@@ -6937,7 +6997,7 @@ Sie möchten Ihrer Preisliste einen Tagesblock hinzufügen.
 **Schritte**
 
 1. Tippen Sie in der [Abrechnung](app:/billing) unter **Tagespakete** auf **Paket hinzufügen**. Geben Sie den Namen, die Tage und den Preis ein.
-2. Wählen Sie den **Steuersatz**.
+2. Wenn Sie Umsatzsteuer berechnen, wählen Sie den **Steuersatz**.
 3. Tippen Sie auf **Paket hinzufügen**, um es hinzuzufügen.
 
 **Gut zu wissen**
@@ -7195,10 +7255,9 @@ Sie möchten wissen, bevor Sie sich darauf verlassen, welche Rechnungen DesKilo 
 
 | Situation | In der App | Außerhalb der App |
 |---|---|---|
-| Ein Space in der Europäischen Union, im Vereinigten Königreich, in der Schweiz oder in Kanada, umsatzsteuerpflichtig oder außerhalb des Anwendungsbereichs der Umsatzsteuer | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
+| Ein Space in der Europäischen Union, im Vereinigten Königreich, in der Schweiz oder in Kanada, ob er Umsatzsteuer berechnet oder nicht | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
 | Ein Platz, ein Büro oder ein Raum, für jeden Kunden, auch im Ausland | Mit Ihrer Umsatzsteuer ausgestellt: Ort der Leistung ist das Gebäude | — |
 | Ein Space in einem anderen Land | Buchungen, Abrechnungen und Zahlungen | Die Rechnungen, mit Ihrer Steuerberatung |
-| Das steuerbefreite Regime | — | Die Rechnungen, mit Ihrer Steuerberatung |
 | Reverse-Charge, Ausfuhr, befreiter Käufer | Beim Mitglied erfasst | Die Rechnungen, mit Ihrer Steuerberatung |
 | E-Rechnung | Die Datei nach EN 16931, an die von Ihnen eingerichtete Plattform übermittelt | Die Wahl der Plattform und was das nationale Verfahren von Ihnen verlangt |
 | Buchhaltung | Exporte, aus Rechnungen und Zahlungen neu aufgebaut | Das Hauptbuch, der Abschluss und die Bücher |
@@ -7595,7 +7654,7 @@ Ihre Umsatzsteuer-Identifikationsnummer erscheint auf Ihren Rechnungen und E-Rec
 
 **Gut zu wissen**
 
-- Das Feld erscheint bei den Regimen „steuerfrei“ und „steuerpflichtig“. Außerhalb der Umsatzsteuer wird es durch die Registernummer ersetzt.
+- Das Feld steht neben der Registernummer, gleich was Sie zur Umsatzsteuer antworten. Außerhalb der Umsatzsteuer weist die Registernummer Sie aus.
 - Ihre Mitglieder haben in ihren Einstellungen eine eigene Umsatzsteuer-ID für ihre Dokumente.
 
 **Siehe auch:** [Registernummer](help:user.money.legal.legal-id)
@@ -7611,13 +7670,14 @@ Wenn keine Umsatzsteuer berechnet wird, verlangt das Gesetz meist, dass der Grun
 **Schritte**
 
 1. Öffnen Sie [Rechtliche Identität & E-Rechnung](app:/legal-identity).
-2. Geben Sie die Rechtsgrundlage bei **Grund der Steuerbefreiung** ein, zum Beispiel „Kein Ausweis von Umsatzsteuer, da Kleinunternehmer gemäß § 19 UStG“.
-3. Tippen Sie auf **Speichern**.
+2. Lesen Sie unter **Berechnen Sie Umsatzsteuer?** den Satz, den Ihre Rechnungen drucken. Die App nimmt ihn aus Ihrer Antwort und Ihrem Land.
+3. Für einen anderen Grund tippen Sie auf **Anderen Text verwenden** und geben ihn bei **Grund der Steuerbefreiung** ein.
+4. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
-- Die App kann nicht wissen, welche Grundlage für Sie gilt. Lassen Sie sich den genauen Wortlaut von Ihrer Buchhaltung geben.
-- Der Wortlaut wird auf der Rechnung gedruckt. Zurzeit stellt die App unter dem Regime „steuerfrei“ keine Rechnungen selbst aus: Sie werden außerhalb der App mit Ihrer Buchhaltung ausgestellt.
+- Die App schlägt den üblichen Satz vor. Ihre Steuerberatung bestätigt, dass er für Sie gilt.
+- Der Satz steht auf jeder Rechnung ohne Umsatzsteuer, auch auf denen eines kleinen Unternehmens. Die App stellt diese Rechnungen selbst aus.
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime)
 
@@ -7631,13 +7691,13 @@ Wenn Sie außerhalb der Umsatzsteuer stehen, identifiziert Sie Ihre Registernumm
 
 **Schritte**
 
-1. Stellen Sie das **Steuerregime** auf **Nicht der Umsatzsteuer unterliegend**.
+1. Wählen Sie unter **Berechnen Sie Umsatzsteuer?** **Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)**.
 2. Geben Sie die Nummer bei der **Registernummer** ein.
 3. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
-- Bei den anderen Regimen wird dieses Feld durch die Umsatzsteuer-ID ersetzt.
+- Das Feld steht neben der Umsatzsteuer-ID, gleich was Sie zur Umsatzsteuer antworten.
 - Ein Verein nutzt meist seine Eintragung (zum Beispiel RNA oder SIRET, falls vergeben).
 
 **Siehe auch:** [Handelsregister](help:user.money.legal.registration)
@@ -7834,7 +7894,7 @@ Sie sagen DesKilo, wohin es Ihre Rechnungen als maschinenlesbare Dateien senden 
 - Die Datei zu übermitteln ist der zweite von drei Schritten: siehe [Was die App ausstellt und was bei Ihrer Steuerberatung bleibt](help:user.invoicing.scope).
 - In Italien, Spanien, Polen und Rumänien wird keine echte Rechnung ausgestellt, bevor der Betreiber der Installation die Produktivzulassung der nationalen Plattform (in Italien das SdI) erfasst hat: ihre Referenz und ihren Tag, unter **Nationale E-Rechnungskanäle** auf seiner Seite **Meine Bereiche**. Prüfen Sie zuerst die Verbindung: **Testdokument senden** im Schritt E-Rechnung des Einrichtungsleitfadens: Die Proforma des laufenden Monats eines Mitglieds geht mit einer Testnummer an die Testumgebung der Plattform, mit deren Test-Zugangsdaten. Nichts wird ausgestellt, nummeriert oder gebucht. Sobald die Plattform es annimmt, sagt der Schritt, dass der Test angenommen ist; die echte Ausstellung öffnet er nicht. Neue Zugangsdaten oder eine andere Identität des Verkäufers verlangen einen neuen Test und eine neue Erfassung. Ein Bereich, der schon auf einen Test hin ausstellte, stellt weiter aus, bis der Betreiber seine Zulassung erfasst.
 
-**Siehe auch:** [Eine E-Rechnung senden](help:user.money.einvoice.send) · [Rechtliche Identität](help:user.money.legal.identity)
+**Siehe auch:** [Eine E-Rechnung senden](help:user.money.einvoice.send) · [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive) · [Rechtliche Identität](help:user.money.legal.identity)
 
 ### Upload-URL
 
@@ -7998,6 +8058,50 @@ Sie möchten eine ausgestellte Rechnung in ihrer maschinenlesbaren Form übergeb
 - Geht die Antwort der Plattform verloren, nachdem das Dokument möglicherweise gesendet wurde, zeigt die Rechnung **Ergebnis unbekannt** und **Senden** wird nicht mehr angeboten. Prüfen Sie den Eintrag der Plattform, tippen Sie dann auf **Festhalten, was passiert ist** und geben Sie an, was Sie gefunden haben, woher Sie sicher sind und was Sie geprüft haben. Wer Rechnungen ausstellen darf, kann das einmal tun; dabei wird nichts gesendet.
 
 **Siehe auch:** [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview) · [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub)
+
+### E-Rechnungen Ihrer Lieferanten empfangen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Sie verbinden Ihre französische Plattform einmal. Danach kommen die elektronischen Rechnungen Ihrer Lieferanten von selbst in DesKilo an.
+
+**Schritte**
+
+1. Öffnen Sie die [E-Rechnungs-Plattform](app:/einvoice-config) und wählen Sie unter **Kanal** die **Französische zugelassene Plattform (PA)**.
+2. Wählen Sie unter **Französische Plattform** SUPER PDP und geben Sie **Client-ID** und **Client-Geheimnis** aus Ihrem Konto dort ein. **Konto bei SUPER PDP eröffnen** führt Sie auf deren Seite. Bei **Eine andere Plattform mit der Standardschnittstelle** geben Sie auch deren Adressen ein.
+3. Tippen Sie auf **Speichern** und dann auf **Verbindung prüfen**. Sie lesen, welchem Unternehmen das Konto gehört und ob es ein echtes Konto oder ein Testkonto ist.
+4. Sehen Sie nach **Rechnungen von Lieferanten empfangen**. Die erste gute Prüfung Ihres eigenen echten Kontos schaltet es ein. Bei einem Testkonto schalten Sie es selbst ein.
+
+**Gut zu wissen**
+
+- Solange es eingeschaltet ist, fragt DesKilo die Plattform jede Stunde nach neuen Rechnungen. Unter dem Schalter lesen Sie, wann zuletzt gefragt wurde und was gegebenenfalls schiefging.
+- Schalten Sie den Schalter aus, bleibt er aus: Eine spätere Prüfung schaltet ihn nicht wieder ein. Auf der Testseite eines Unternehmens ist er aus, bis Sie ihn dort einschalten.
+- Sagt die Prüfung, dass die Unternehmensnummer nicht Ihre ist, nehmen Sie das Konto Ihres eigenen Unternehmens oder berichtigen Sie die Nummer in Ihrer rechtlichen Identität.
+- Der Empfang funktioniert, sobald der Server Ihres Unternehmens diese Funktion hat; bis dahin sagt die Prüfung, dass die Verbindung noch nicht geprüft werden kann. **E-Rechnungszustellung an Kunden** muss eingeschaltet sein, und nur wer die Berechtigung **Integrationen verwalten** hat, kann die Plattform verbinden.
+
+**Siehe auch:** [Empfangene E-Rechnungen](help:user.money.einvoice.received) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview)
+
+### Empfangene E-Rechnungen
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie finden die elektronischen Rechnungen Ihrer Lieferanten an einem Ort und entscheiden über jede.
+
+**Schritte**
+
+1. Öffnen Sie **Empfangene E-Rechnungen** über [Buchhaltung & MwSt](app:/money/accounting) oder tippen Sie in **Was auf Sie wartet** auf die Zeile zu den E-Rechnungen der Lieferanten. Kümmern Sie sich auch um die Verbindungen, heißt die Seite **E-Rechnungs-Plattform** und die Rechnungen stehen unter den Einstellungen.
+2. Sehen Sie unter **Lieferantenrechnungen** nach. Was Ihre Plattform übergeben hat, wird beim Öffnen der Seite gelesen und steht dort als **Zu entscheiden**. Genehmigt oder bezahlt wird dadurch nichts.
+3. Tippen Sie auf **Einer Ausgabe zuordnen**, wenn die Ausgabe schon eingereicht ist, oder auf **Ablehnen** und nennen Sie einen Grund.
+4. Sehen Sie auch unter **Von Ihrer Plattform angekommen** nach: Was dort steht, ist noch nicht unter Ihren Rechnungen, und der Grund steht dabei. Tippen Sie auf **Datei speichern**, um es anzusehen, und auf **Trotzdem ablegen**, wenn die Rechnung doch für Sie ist.
+
+**Gut zu wissen**
+
+- Eine Rechnung an ein anderes Unternehmen wird beiseitegelegt, ebenso eine, die schon da ist: derselbe Lieferant, dieselbe Nummer. Sie wartet dort, bis jemand entscheidet.
+- Eine Datei, die sich nicht lesen lässt, bleibt mit ihrem Grund dort: ein PDF ohne Rechnungsdaten, eine beschädigte Datei, Summen, die nicht stimmen. Speichern Sie die Datei und geben Sie die Rechnung von Hand ein.
+- Ihr Lieferant erfährt nicht durch DesKilo, dass Sie eine Rechnung abgelehnt haben. Lehnen Sie sie auch auf Ihrer Plattform ab.
+- Wer die Finanzen sieht, kann diese Seite lesen, ohne sich um die Verbindungen zu kümmern. Zum Ablegen, Zuordnen und Ablehnen braucht es auch die Berechtigung **Ausgaben genehmigen**: Was angekommen ist, wartet, bis jemand mit beiden die Seite öffnet.
+
+**Siehe auch:** [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview)
 
 ### Die PDF-Vorlage der Rechnung
 
@@ -9569,6 +9673,7 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 | **Freiberufler:in** | Eine Person, die ihre eigenen Leistungen verkauft und abrechnet: Kunden, Angebote und Rechnungen, ohne Räume. |
 | **Laden** | Ware, die eingekauft, gelagert und verkauft wird: ein Feinkostladen, eine Bäckerei, eine Metzgerei, ein Blumenladen oder ein Späti. |
 | **Dienstleistungsunternehmen** | Jedes andere Unternehmen, das seine Leistungen verkauft. |
+| **Verein** | Ein Klub, ein Verein oder eine Genossenschaft mit Mitgliedern, die einen Beitrag zahlen, und einem Vorstand, der entscheidet. |
 
 **Schritte**
 
@@ -9586,6 +9691,7 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 - **Studio**, **Praxis** und **Salon** schlagen außerdem **Kurse und Termine**, **Sitzungskarten**, **Termine** und **Hinweise zu Einheiten** vor; ein Studio dazu **Kurse auf Anfrage** und **Raumreservierungen**. Ein Studio bietet seine Leistungen zuerst als Kurse an, eine Praxis oder ein Salon als Termine ([Als Sitzung angeboten](help:user.money.services.session)).
 - Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](help:user.sessions.booking)), ganze Kursreihen, jede mit ihrem Titel, der Anzahl ihrer Termine und ihrem Preis ([Eine Kursreihe im Stundenplan](help:user.sessions.timetable.course)), und mit **Termine** eine freie Zeit ([Termine](help:user.sessions.appointments)); Sie können auch für einen Kunden buchen ([Für einen Kunden buchen](help:user.sessions.book-for-client)). Mit **Sitzungskarten** verkaufen Sie Mehrfachkarten, Probestunden und Einzeltermine mit ihrer Rechnung ([Karten und Mitgliedschaften](help:user.sessions.products)).
 - **Freiberufler:in** und **Dienstleistungsunternehmen** schlagen außerdem **Kundenangebote** und **Leistungsverfolgung** vor. **Laden** schlägt das Lager, die Bestellungen und die Kasse vor. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat.
+- Ein **Verein** schlägt außerdem Nachrichten, das **Mitgliederverzeichnis**, die **Mitgliedsseite**, die **Dokumentbibliothek** und den **Ereignis-Tab** vor, aber keinen Zahlungsanbieter, keine öffentliche Seite und keine Angebote.
 
 **Siehe auch:** [Was für ein Unternehmen ist es? (Benutzerhandbuch)](help:user.workspace.settings.business-kind) · [Ganze Prozesse ein- oder ausschalten](help:user.features.processes)
 
@@ -9631,7 +9737,7 @@ Sie möchten eine ganze Einrichtung für ein Unternehmen ohne Plätze sehen, von
 1. **Was für ein Unternehmen ist es?** Wählen Sie **Praxis**. Der Vorschlag schaltet Plätze aus und lässt Rechnungsstellung, Online-Zahlung, Nachrichten und die öffentliche Seite eingeschaltet. Tippen Sie auf **Das nehmen**.
 2. **Name, Land und Zeitzone.** Nennen Sie sie *Lindner Beratung*, Land Deutschland, Währung EUR, Zeitzone Europe/Berlin (siehe [Land, Währung, Zeitzone und Sprache](help:setup.place.where)).
 3. **Öffnungszeiten** und **Was Mitglieder dürfen.** Die Kunden der Praxis sind ihre Mitglieder: Legen Sie die Öffnungstage fest und was ein Kunde von seinem eigenen Konto sieht. Einen Schritt **Plätze auf dem Plan** gibt es nicht.
-4. **Leistungen.** Listen Sie auf, was die Praxis verkauft, jeweils mit Name, Preis und Steuersatz (siehe [Eine Leistung](help:user.money.services.overview)). Einen Schritt **Preise und Tarife** gibt es nicht: Eine Leistung hat ihren eigenen Preis.
+4. **Leistungen.** Listen Sie auf, was die Praxis verkauft, jeweils mit Name, Preis und, wenn Sie Umsatzsteuer berechnen, dem Steuersatz (siehe [Eine Leistung](help:user.money.services.overview)). Einen Schritt **Preise und Tarife** gibt es nicht: Eine Leistung hat ihren eigenen Preis.
 5. **Rechtliche Angaben.** Wählen Sie das Steuerregime **Umsatzsteuerpflichtig (berechnet USt.)**, tragen Sie die Registernummer und die Adresse Kastanienallee 12, 10435 Berlin ein (siehe [Ihre rechtliche Identität, und was Sie Ihren Steuerberater fragen](help:setup.money.identity)).
 6. **Umsatzsteuer** und **Rechnungsnummern.** Die Praxis erhebt die deutsche Umsatzsteuer von 19 % und behält die Rechnungsnummern, die die App vorschlägt (siehe [Umsatzsteuer im Überblick](help:setup.money.vat)).
 7. **Die erste Rechnung.** Öffnen Sie [Rechnungsstellung](app:/invoices), tippen Sie auf **Neu**, wählen Sie den Kunden und den Monat und tippen Sie dann auf **Rechnung ausstellen** (siehe [Eine Rechnung ausstellen](help:user.invoicing.new-invoice)).
@@ -9729,7 +9835,7 @@ Jeden dieser Punkte können Sie mit **Später** zurückstellen und wieder hervor
 
 Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreiben. Ein Space kann ein Test sein, ein echter oder ein verknüpftes Paar mit demselben Namen.
 
-![](assets/help/images/setup-before-environment.de.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-environment.de.b03cfc0ae.jpg)
 
 | Option | Wählen Sie sie, wenn … | Was passiert |
 |---|---|---|
@@ -9743,21 +9849,21 @@ Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreibe
 - Die Umgebung ist eine Erklärung des Inhabers; jede Person mit der Berechtigung zur Konfiguration (der Inhaber immer) kann sie später ändern, und bereits ausgestellte Rechnungen behalten das Wasserzeichen, das sie trugen. Beginnen Sie daher mit einem Test-Space, wenn Sie unsicher sind.
 - Um ohne eigenen Space zu üben, nutzen Sie den Demobereich.
 
-**Siehe auch:** [Ein Space hat zwei Seiten](help:user.advanced.environments) · [Einen Workspace erstellen](help:user.start.create) · [Ein Test-Space](help:user.advanced.test-space)
+**Siehe auch:** [Ein Space hat zwei Seiten](help:user.advanced.environments) · [Arbeitsbereich erstellen](help:user.start.create) · [Ein Test-Space](help:user.advanced.test-space)
 
 ### Mit einer Vorlage oder bei null beginnen
 
 **Zielgruppe:** Inhaber
 
-Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Beim Erstellen eines Spaces bietet **Beginnen mit** die Auswahl **Leerer Raum** oder eine fertige Vorlage an und ist auf *A tiny space* voreingestellt; wählen Sie *Leerer Raum*, wenn Sie eine leere Fläche möchten.
+Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo Plätze gebucht werden, zeigt der Bildschirm **Ihr Raumplan** jeden Plan als Bild. **Leerer Plan** kommt zuerst und ist gewählt: Behalten Sie ihn, um Ihre Räume selbst zu zeichnen, oder tippen Sie auf einen fertigen Plan wie *Ein kleiner Raum*. Ein Unternehmen ohne Plätze wird nicht nach einem Plan gefragt.
 
-![](assets/help/images/setup-before-template.de.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-template.de.b03cfc0ae.jpg)
 
 *Die zwei eingebauten Vorlagen*
 
 | Vorlage | Was sie einrichtet |
 |---|---|
-| A tiny space | Zwei Etagen, vier Tische, acht Plätze, sonst nichts: genug, um vom ersten Moment an zu buchen, zu scannen und zu stöbern. |
+| Ein kleiner Raum | Zwei Etagen, vier Tische, acht Plätze, sonst nichts: genug, um vom ersten Moment an zu buchen, zu scannen und zu stöbern. |
 | Association de coworking (France) | Halbe Tage 7:00–13:00 und 13:00–19:00 Uhr, Montag bis Freitag, Feiertage, Mitgliedschaften zu 50 % und 100 %, zwei Vorauszahlungsblöcke mit halben Tagen (10 und 20), Vorstandsrollen (Schatzmeister, Schriftführer, Raumwart), ein Kalender für Bestätigungen und zwei buchungsbereite Etagen. Sie stellt außerdem die Sprache des Arbeitsbereichs auf Französisch und die Umsatzsteuerregelung auf *nicht umsatzsteuerpflichtig*; nur drei Wörter werden umbenannt (Place, Étage, Réservations). Der Name der Vorlage ist in jeder App-Sprache französisch. |
 
 **Gut zu wissen**
@@ -9766,7 +9872,7 @@ Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Be
 - In einem aus einer Vorlage erstellten Space können Rechnungen eingeschaltet sein, ohne dass Sie etwas ausstellen können, solange die Identität fehlt.
 - Wenden Sie eine Vorlage auf einen Space an, der schon Tarife hat, ersetzt sie dessen Gebührenstufen: Nutzen Sie sie für einen neuen Space.
 
-**Siehe auch:** [Einen Workspace erstellen](help:user.start.create)
+**Siehe auch:** [Arbeitsbereich erstellen](help:user.start.create)
 
 ### Was Sie vorbereiten sollten
 
@@ -10225,7 +10331,7 @@ Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine F
 
 **Zielgruppe:** Inhaber
 
-Sie betreiben eine Handvoll Tische oder Räume, die gebucht werden, und sonst noch nichts. Erstellen Sie den Space unter **Beginnen mit** mit **Leerer Raum** oder mit der Vorlage „A tiny space“: zwei Etagen, vier Tische und acht Plätze, genug zum Buchen, Scannen und Stöbern.
+Sie betreiben eine Handvoll Tische oder Räume, die gebucht werden, und sonst noch nichts. Erstellen Sie den Space und behalten Sie unter **Ihr Raumplan** **Leerer Plan** oder wählen Sie „Ein kleiner Raum“: zwei Etagen, vier Tische und acht Plätze, genug zum Buchen, Scannen und Stöbern.
 
 Die Vorlage schaltet keine Funktionen, der Space hat also genau die 45 Kernfunktionen aus [Kern und Plattform](help:setup.features.tiers). Darüber hinaus ist nichts eingeschaltet. Lassen Sie für dieses Profil den Rest in Ruhe:
 
@@ -10540,7 +10646,7 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 | **Aufgabenrekorder** | Die Schritte einer Aufgabe aufzeichnen und wiedergeben. | | Niemand |
 | **Push-Benachrichtigungen** | Ausstehende Bestätigungen auf dem Telefon. | Der Push-Dienst der Installation | Betreiber:in |
 | **WhatsApp-Integration** | Ein Chat mit einem Mitglied mit einem Tipp, der Gruppenlink. | **Mitgliederverzeichnis** | Inhaber |
-| **E-Rechnungszustellung an Kunden** | Versand an die eigene Plattform des Kunden (Beta). | **Rechnungen**, ein Konto | Abrechnungsadministrator:in |
+| **E-Rechnungszustellung an Kunden** | Versand an die eigene Plattform des Kunden und Empfang der E-Rechnungen Ihrer Lieferanten (Beta). | **Rechnungen**, ein Konto | Abrechnungsadministrator:in |
 | **MCP-Schnittstelle** | Ein Assistent kann angebunden werden. | Eine Freigabe je Person, von der Installation genehmigt | Inhaber, dann Betreiber:in |
 
 **Gut zu wissen**
@@ -10986,6 +11092,7 @@ Behalten Sie das Modell im Kopf. Es liest sich von links nach rechts, und jeder 
 
 **Gut zu wissen**
 
+- Werden bei Ihnen keine Plätze gebucht, gibt es nichts zu entwerfen: Legen Sie eine [Monatsgebühr](help:user.money.billing.fee-bands) fest, also was ein Mitglied jeden Monat zahlt.
 - Die Rechenweise wird auf jedem ausgestellten Dokument eingefroren. Ein geänderter Preis gilt ab dem nächsten Monat, nie für einen bereits abgerechneten.
 - Öffnungszeiten und Schließtage bestimmen, wie viele Öffnungstage ein Monat hat, und damit die Größe des Kontingents. Legen Sie sie zuerst fest.
 - Ein Mitglied ohne Abo ist für Besucher gedacht, die Zehnerkarten kaufen; sie können nicht nach Verbrauch abgerechnet werden.
@@ -11090,7 +11197,7 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 - Ihre Antwort auf **Berechnen Sie Umsatzsteuer?**: **Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)**, **Wir liegen unter der Grenze für Kleinunternehmer** oder **Wir berechnen Umsatzsteuer**. DesKilo stellt in allen drei Fällen Rechnungen aus;
 - Ihre Registernummer und, falls vorhanden, Ihre Umsatzsteuer-Identifikationsnummer;
 - Ihre Postanschrift, wie sie in Ihrer Eintragung steht;
-- den Grund, warum keine Umsatzsteuer berechnet wird, falls Sie keine berechnen.
+- den Grund, warum keine Umsatzsteuer berechnet wird, falls Sie keine berechnen: Die App schlägt den Satz vor, und Sie können einen anderen angeben.
 
 > **Achtung** Das Steuerregime zu wählen ist eine steuerliche Entscheidung, keine Software-Einstellung. Ein Verein ohne wirtschaftliche Tätigkeit liegt normalerweise außerhalb der Umsatzsteuer, und der Bildschirm warnt Sie, wenn Sie für ihn „steuerfrei“ wählen. Bestätigen Sie die Wahl, bevor Sie die erste Rechnung ausstellen.
 
@@ -11122,6 +11229,34 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 - Wer die Einstellungen des Unternehmens nicht ändern darf, liest, was fehlt und wer es eintragen kann.
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview) · [Art der Organisation](help:user.money.legal.seller-kind)
+
+### E-Rechnungen Ihrer Lieferanten empfangen (Frankreich)
+
+**Zielgruppe:** Inhaber
+
+Seit September 2026 muss ein Unternehmen in Frankreich elektronische Rechnungen empfangen können. Sie wählen einmal eine Plattform, und die Rechnungen kommen von selbst in DesKilo an.
+
+**Bevor Sie beginnen**
+
+Halten Sie bereit:
+
+- ein Konto Ihres eigenen Unternehmens bei einer französischen Plattform, mit **Client-ID** und **Client-Geheimnis**;
+- Ihre **Registernummer** in Ihrer [rechtlichen Identität](app:/legal-identity): An ihr ist zu erkennen, ob eine Rechnung an Sie gerichtet ist.
+
+**Schritte**
+
+1. Schalten Sie **E-Rechnungszustellung an Kunden** in den [Funktionen](app:/features) ein.
+2. Öffnen Sie die [E-Rechnungs-Plattform](app:/einvoice-config), verbinden Sie Ihre Plattform und tippen Sie auf **Verbindung prüfen** (siehe [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive)).
+3. Vergewissern Sie sich, dass **Rechnungen von Lieferanten empfangen** eingeschaltet ist. Eine Stunde später sagt die Zeile darunter, wann die Plattform zuletzt gefragt wurde.
+4. Entscheiden Sie, wer die ankommenden Rechnungen ansieht: Diese Person braucht die Berechtigungen **Ausgaben genehmigen** und **Workspace-Finanzen einsehen**.
+
+**Gut zu wissen**
+
+- Empfangen hängt nicht vom Senden ab: Sie können E-Rechnungen empfangen, bevor Sie Ihre erste senden.
+- Ein Testkonto ist zum Ausprobieren da: Echte Rechnungen kommen darüber nicht an.
+- Der Empfang funktioniert, sobald der Server Ihres Unternehmens diese Funktion hat.
+
+**Siehe auch:** [Empfangene E-Rechnungen](help:user.money.einvoice.received) · [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive)
 
 ### Rechnungen von Hand oder automatisch
 
@@ -11999,7 +12134,7 @@ Sie bauen den Ort und seine Öffnungszeiten in einem Test-Space auf, sodass ein 
 
 **Schritte**
 
-1. Legen Sie einen eigenen Test-Space an oder betreten Sie die Testseite Ihres Space. Siehe [Einen Workspace erstellen](help:user.start.create) und [Wofür ein Test-Space da ist](help:user.advanced.test-space).
+1. Legen Sie einen eigenen Test-Space an oder betreten Sie die Testseite Ihres Space. Siehe [Arbeitsbereich erstellen](help:user.start.create) und [Wofür ein Test-Space da ist](help:user.advanced.test-space).
 2. Legen Sie Land, Währung, Zeitzone und Sprache fest. Siehe [Land](help:user.workspace.settings.country).
 3. Zeichnen Sie im [Space-Editor](app:/editor) eine Ebene mit einem Raum und drei Plätzen. Siehe [Der Grundriss-Editor](help:user.space.overview).
 4. Wählen Sie die Öffnungstage, die Granularität und die Arbeitszeiten. Siehe [Öffnungstage](help:user.workspace.availability.open-weekdays).

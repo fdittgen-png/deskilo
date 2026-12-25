@@ -18,5 +18,6 @@
   "houseDone": "Fatto",
   "houseLater": "Finirò più tardi",
   "houseKindService": "Servizio",
-  "houseKindPackage": "Pacchetto"
+  "houseKindPackage": "Pacchetto",
+  "houseNotRegistered": "Questa attività non è soggetta a IVA: qui non c’è nulla da impostare."
 }

@@ -33,6 +33,9 @@ begin
   if public.bank_line_refunded_cents(v_line.id) > 0 then
     raise exception 'this movement carries the refund of a supplier: undo that first' using errcode = 'DKB01';
   end if;
+  if v_line.payment_ledger_id is null and exists (select 1 from public.bank_line_entries_of(v_line.id)) then
+    raise exception 'this movement carries a cost or an income: undo that first' using errcode = 'DKB01';
+  end if;
   if v_line.amount_cents <= 0 then
     raise exception 'money out settles no invoice' using errcode = 'DKB02';
   end if;

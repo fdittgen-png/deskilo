@@ -16,8 +16,8 @@ import '../../domain/bank/bank_split_plan.dart';
 import '../../domain/bank/bank_split_proposal.dart';
 
 /// What money in becomes when it settles no invoice: a customer's payment with no invoice yet, a provider's payout
-/// arrived, or set aside.
-enum BankOtherEnd { payment, payout, setAside }
+/// arrived, or set aside; [takeBack] undoes the payment it already is.
+enum BankOtherEnd { payment, payout, setAside, takeBack }
 
 /// What becomes of more money than the one invoice owes.
 enum BankRest { credit, creditNote, forced }

@@ -49,6 +49,51 @@ http.Response _json(int status, Object? body) => http.Response(
 );
 
 void main() {
+  test('an opening goes from the opening place as a new lot, with its cost or the word that it is unknown', () async {
+    final h = _with((r) => _json(200, {'request_id': 'req-o', 'movements': [<String, Object?>{}, <String, Object?>{}]}));
+    final result = await h.operations.openStock(
+      _ws,
+      const [
+        StockOpeningLine(itemId: 'i-1', quantity: '14', toLocationId: 'p-2', totalCostMinor: 168000),
+        StockOpeningLine(itemId: 'i-2', quantity: '1', toLocationId: 'p-2', lotCode: 'L-1', tags: ['04A1B2C3']),
+      ],
+      'req-o',
+      openingPlaceId: 'p-0',
+    );
+    expect(result.movements, 2);
+    expect(h.sent.single.url.path, endsWith('/stock_move_v1'));
+    expect(jsonDecode(h.sent.single.body), {
+      'p_workspace_id': _ws,
+      'p_request_id': 'req-o',
+      'p_reason': 'opening',
+      'p_lines': [
+        {'item_id': 'i-1', 'quantity': '14', 'from': 'p-0', 'to': 'p-2', 'new_lot': {'total_cost_minor': 168000}},
+        {
+          'item_id': 'i-2',
+          'quantity': '1',
+          'from': 'p-0',
+          'to': 'p-2',
+          'new_lot': {'code': 'L-1', 'cost_state': 'unknown'},
+          'units': [
+            {'tag': '04A1B2C3'},
+          ],
+        },
+      ],
+    });
+  });
+
+  test('what never moved is read item by item, a variant with its name', () async {
+    final h = _with((r) => _json(200, [
+      {'item_id': 'i-1', 'variant_id': null, 'variant_label': null},
+      {'item_id': 'i-2', 'variant_id': 'v-1', 'variant_label': 'Red'},
+    ]));
+    expect(await h.operations.neverMoved(_ws), [
+      (itemId: 'i-1', variantId: null, variantLabel: null),
+      (itemId: 'i-2', variantId: 'v-1', variantLabel: 'Red'),
+    ]);
+    expect(h.sent.single.url.path, endsWith('/stock_never_moved_v1'));
+  });
+
   test('a transfer carries the request id and each line with its places and exact quantity', () async {
     final h = _with((r) => _json(200, {'request_id': 'req-1', 'movements': [<String, Object?>{}, <String, Object?>{}]}));
     final result = await h.operations.transfer(

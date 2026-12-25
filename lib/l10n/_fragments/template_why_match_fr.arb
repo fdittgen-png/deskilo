@@ -17,7 +17,7 @@
   "capabilityBrowserTitle": "Parcourir les fonctionnalités",
   "capabilityBrowserRequire": "Exiger",
   "capabilityBrowserPrefer": "Préférer",
-  "templateDetails": "Ce qu’il contient",
+  "templateDetails": "Voir le contenu",
   "templateDetailSearch": "Chercher un réglage dans ce modèle",
   "templateDetailNone": "Aucun réglage ne correspond."
 }

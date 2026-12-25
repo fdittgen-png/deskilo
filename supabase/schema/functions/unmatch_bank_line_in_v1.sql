@@ -12,19 +12,17 @@ declare
   v_line public.bank_statement_lines;
   v_done public.bank_line_unmatches;
   v_taken public.bank_line_payment_reversals;
-  v_credit public.ledger_entries;
-  v_day date;
-  v_back uuid;
+  v_credit uuid;
   v_taken_id uuid;
+  v_answer jsonb;
   v_reason text := left(btrim(coalesce(p_reason, '')), 300);
 begin
-  -- Authorised first, locked after: an unknown line reads as one the
-  -- caller may not act on.
+  -- Authorised first, locked after: an unknown line has no business, and the guard turns that away as it turns away a
+  -- caller without the right, with the one code an app in use knows as a missing right.
   select workspace_id into v_ws from public.bank_statement_lines where id = p_line_id;
-  if v_ws is null then raise exception 'you may not do this for the bank statements' using errcode = '42501'; end if;
   v_me := public.bank_import_actor(v_ws, 'issueInvoices');
   if p_request_id is null then
-    raise exception 'a request id is required' using errcode = '22023';
+    raise exception 'a request id is required' using errcode = 'DKB02';
   end if;
   -- The order of the locks is fixed: the line, the invoice, its links.
   select * into v_line from public.bank_statement_lines where id = p_line_id for update;
@@ -33,7 +31,7 @@ begin
    where workspace_id = v_ws and request_id = p_request_id;
   if v_done.id is not null then
     if v_done.line_id <> p_line_id then
-      raise exception 'this request id was already used for a different request' using errcode = '22023';
+      raise exception 'this request id was already used for a different request' using errcode = 'DKG30';
     end if;
     return jsonb_build_object('id', p_line_id, 'invoice_id', v_done.invoice_id,
       'payment_ledger_id', v_done.payment_ledger_id, 'unmatch_id', v_done.id,
@@ -58,7 +56,7 @@ begin
     return public.bank_line_unlink(v_ws, v_me, v_line.id, 'declared', v_reason, p_request_id);
   end if;
   if v_reason = '' then
-    raise exception 'state why the match is undone' using errcode = '22023';
+    raise exception 'state why the match is undone' using errcode = 'DKB02';
   end if;
   if v_line.amount_cents <= 0 then
     raise exception 'money out settles no invoice: undo its reconciliation' using errcode = 'DKB02';
@@ -67,49 +65,22 @@ begin
     raise exception 'this movement settles no invoice' using errcode = 'DKB01';
   end if;
 
-  -- #5136 L3: a customer's payment taken from the line (take_bank_line_payment_v1) is taken back. Nothing assigned it
-  -- to an invoice or moved it since; a correcting refund charge of the same amount on the same member reverses its
-  -- credit, as a till reversal's does, and the credit counts as used whole (payment_used_cents); the line is open
-  -- again. The reason stays in the record, which the member cannot read. A line a match left (0660) is not this.
+  -- A payment that pays no invoice is taken back whole, whoever made it: taken from the movement for a customer, or left
+  -- by a match that was undone or refused. The movement is open again with its full amount.
+  v_credit := v_line.payment_ledger_id;
   if v_line.invoice_id is null
-     and exists (select 1 from public.bank_line_customer_payments c
-                  where c.line_id = v_line.id and c.payment_ledger_id = v_line.payment_ledger_id) then
-    select * into v_credit from public.ledger_entries where id = v_line.payment_ledger_id for update;
-    if exists (select 1 from public.invoice_match_payments p
-                where p.payment_ledger_id = v_credit.id or p.credit_ledger_id = v_credit.id)
-       or exists (select 1 from public.invoice_matches m
-                   where m.payment_ledger_id = v_credit.id or m.credit_ledger_id = v_credit.id) then
-      raise exception 'this payment is assigned to an invoice: undo that assignment first' using errcode = 'DKB04';
-    end if;
-    if exists (select 1 from public.ledger_credit_moves m
-                where m.from_credit_id = v_credit.id or m.reversal_ledger_id = v_credit.id) then
-      raise exception 'this payment was moved to another customer: move it back first' using errcode = 'DKB04';
-    end if;
-    v_day := coalesce(v_credit.occurred_on, public.book_local_day(v_ws, v_credit.created_at));
-    if public.book_period_closed(v_ws, v_day) then
-      raise exception 'this payment is dated inside a closed period of the books' using errcode = 'DKB06';
-    end if;
-    insert into public.ledger_entries
-      (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on, allocation_mode)
-    values (v_ws, v_credit.member_id, 'charge', 'refund', v_credit.amount_cents,
-            left('Correction of a payment recorded from the bank: ' || coalesce(v_credit.description, ''), 200),
-            v_credit.period, v_day, v_credit.allocation_mode)
-    returning id into v_back;
-    insert into public.bank_line_payment_reversals
-      (workspace_id, line_id, payment_ledger_id, reversal_ledger_id, member_id, amount_cents, reason, request_id,
-       actor_member_id)
-    values (v_ws, v_line.id, v_credit.id, v_back, v_credit.member_id, v_credit.amount_cents, v_reason, p_request_id,
-            v_me)
-    returning id into v_taken_id;
-    update public.bank_statement_lines
-       set payment_ledger_id = null, matched_by_member_id = null, matched_at = null
-     where id = v_line.id
-    returning * into v_line;
-    return jsonb_build_object('id', v_line.id, 'invoice_id', null, 'payment_ledger_id', v_credit.id,
+     or (not exists (select 1 from public.invoice_match_payments p where p.payment_ledger_id = v_credit)
+         and not exists (select 1 from public.invoice_matches m where m.payment_ledger_id = v_credit)) then
+    v_taken_id := public.bank_line_take_back(v_ws, v_me, p_line_id, v_credit, v_reason, p_request_id);
+    select * into v_line from public.bank_statement_lines where id = p_line_id;
+    return jsonb_build_object('id', v_line.id, 'invoice_id', null, 'payment_ledger_id', v_credit,
       'reversal_id', v_taken_id, 'status', public.bank_line_status(v_line));
   end if;
 
-  return public.bank_line_unmatch_part(v_ws, v_me, v_line, v_line.invoice_id, v_line.payment_ledger_id,
-    v_reason, p_request_id);
+  v_answer := public.bank_line_unmatch_part(v_ws, v_me, v_line, v_line.invoice_id, v_credit, v_reason, p_request_id);
+  -- Of a movement spread over several customers the payment undone leaves the movement once it pays nothing any more.
+  perform public.bank_line_take_back_idle(v_ws, v_me, p_line_id, array[v_credit], v_reason, p_request_id);
+  select * into v_line from public.bank_statement_lines where id = p_line_id;
+  return v_answer || jsonb_build_object('status', public.bank_line_status(v_line));
 end;
 $function$

@@ -53,6 +53,8 @@ const _kindLabels = {
   PostingKind.memberReceipt: 'Note de frais',
   PostingKind.reimbursement: 'Remboursement de frais',
   PostingKind.acquisitionTax: 'Autoliquidation TVA',
+  PostingKind.bankCost: "Charge d'un mouvement bancaire",
+  PostingKind.bankIncome: "Produit d'un mouvement bancaire",
 };
 
 const _lettered = {BookRole.customers, BookRole.suppliers};

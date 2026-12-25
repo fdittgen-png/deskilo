@@ -166,6 +166,10 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       id: DemoStockPlace.supplier, revision: 1, kind: 'supplier', code: 'SUPPLIER', name: '',
       barcode: null, parentId: null, active: true, virtual: true,
     ),
+    DemoStockPlace.opening: const StockPlaceConfig(
+      id: DemoStockPlace.opening, revision: 1, kind: 'opening', code: 'OPENING', name: '',
+      barcode: null, parentId: null, active: true, virtual: true,
+    ),
     // #4173 -- where a sale's goods go: the server's own customer place, which holds nothing.
     DemoStockPlace.customer: const StockPlaceConfig(
       id: DemoStockPlace.customer, revision: 1, kind: 'customer', code: 'CUSTOMER', name: '',

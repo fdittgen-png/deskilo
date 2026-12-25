@@ -103,7 +103,7 @@
   "@bankReviewChangeCustomer": {
     "description": "Chooses another customer and starts again."
   },
-  "bankReviewSearch": "Buscar por número o cliente",
+  "bankReviewSearch": "Buscar por nombre, número o importe",
   "@bankReviewSearch": {
     "description": "Label of the search over invoices."
   },

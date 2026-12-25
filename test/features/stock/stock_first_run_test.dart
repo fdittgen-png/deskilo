@@ -3,9 +3,9 @@
 // #4350: what the Stock page says when nothing is in stock yet, at a phone and a desk width. A business that has
 // just switched the goods ledger on has no place and no item: the page says where to start, with "Add your
 // first place" and "Add your first item" for whoever manages the stock (and no button for whoever does not);
-// with a place and an item it says that nothing is in stock, and offers to enter what lies on the shelves (a
-// count) and to order from a supplier, each only with its right and its feature; a read that failed never
-// invites. The tab of the movements says what will stand there. "Add an item" chooses among the services
+// with a place and an item it says that nothing is in stock, and offers to enter what lies on the shelves (the
+// opening stock for who may enter it, else a count) and to order from a supplier, each only with its right and its
+// feature; a read that failed never invites. The tab of the movements says what will stand there. "Add an item" chooses among the services
 // that are not kept in stock yet; with none, it says to add a service first and offers to open the services.
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/features/stock/application/stock_view.dart';
@@ -27,6 +27,7 @@ import 'package:go_router/go_router.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/screens/stock_items_app.dart';
+import 'stock_items_fakes.dart';
 
 final _en = AppLocalizationsEn();
 
@@ -94,6 +95,9 @@ Future<void> _open(WidgetTester tester, Widget home, _Stock stock, Size size, {S
 
 /// The rights and features of someone who may enter goods and order them.
 const _all = {WorkspacePermission.viewStock, WorkspacePermission.manageStock, WorkspacePermission.managePurchases};
+
+/// The same person, who may also enter the opening stock.
+const _opener = {..._all, WorkspacePermission.approveStockAdjustments};
 const _features = {
   WorkspaceFeature.stockManagement,
   WorkspaceFeature.stockCounts,
@@ -110,6 +114,7 @@ Future<void> _openEmpty(
   StockTab tab = StockTab.onHand,
   bool itemsFail = false,
   double textScale = 1,
+  Set<String>? neverMoved = const {'i'},
 }) async {
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
@@ -120,7 +125,13 @@ Future<void> _openEmpty(
     router: GoRouter(
       initialLocation: '/stock',
       routes: [
-        GoRoute(path: '/stock', builder: (_, _) => StockScreen(tab: tab), routes: [GoRoute(path: 'counts', builder: (_, state) => page(state))]),
+        GoRoute(
+          path: '/stock',
+          builder: (_, _) => StockScreen(tab: tab),
+          routes: [
+            for (final under in const ['counts', 'opening']) GoRoute(path: under, builder: (_, state) => page(state)),
+          ],
+        ),
         GoRoute(path: '/money/purchase-orders/new', builder: (_, state) => page(state)),
       ],
     ),
@@ -129,6 +140,7 @@ Future<void> _openEmpty(
       ...standardTestOverrides(),
       stockQueriesProvider.overrideWithValue(_Stock(kept: const [StockItem(id: 'i', name: 'Beans', unit: 'kg')], itemsFail: itemsFail)),
       stockConfigCommandsProvider.overrideWithValue(DemoStockConfigCommands('ws-1')),
+      stockOperationsProvider.overrideWithValue(FakeNeverMoved(neverMoved)),
       myPermissionsProvider.overrideWithValue(held),
       enabledFeaturesSyncProvider.overrideWithValue(features),
     ],
@@ -137,6 +149,7 @@ Future<void> _openEmpty(
 }
 
 final _enter = find.byKey(const ValueKey('stock-empty-count'));
+final _opening = find.byKey(const ValueKey('stock-empty-opening'));
 final _order = find.byKey(const ValueKey('stock-empty-order'));
 
 void main() {
@@ -176,6 +189,32 @@ void main() {
         await tester.tap(_enter);
         await settleStock(tester);
         expect(find.text('opened /stock/counts?add=1'), findsOneWidget);
+      });
+
+      testWidgets('who may enter the opening stock gets the page with all items, also without the counts', (tester) async {
+        for (final features in [_features, _features.difference({WorkspaceFeature.stockCounts})]) {
+          await _openEmpty(tester, size, held: _opener, features: features);
+          expect(_enter, findsNothing);
+          expect(find.descendant(of: _opening, matching: find.text('Enter what is on your shelves')), findsOneWidget);
+          expect(tester.getSize(_opening).height, greaterThanOrEqualTo(48));
+          await tester.tap(_opening);
+          await settleStock(tester);
+          expect(find.text('opened /stock/opening'), findsOneWidget);
+          await tester.pumpWidget(const SizedBox.shrink());
+        }
+      });
+
+      testWidgets('the count stays where the opening stock cannot be entered', (tester) async {
+        for (final (held, still, why) in [
+          (_all, {'i'}, 'without the right to approve adjustments'),
+          (_opener, <String>{}, 'with no item left that never moved'),
+          (_opener, null, 'at a server that does not know the question'),
+        ]) {
+          await _openEmpty(tester, size, held: held, neverMoved: still);
+          expect(_opening, findsNothing, reason: why);
+          expect(_enter, findsOneWidget, reason: why);
+          await tester.pumpWidget(const SizedBox.shrink());
+        }
       });
 
       testWidgets('the new purchase order opens at its address', (tester) async {

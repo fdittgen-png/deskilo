@@ -40,5 +40,7 @@
   "meMeetingTooMany": "Tiene tantas reuniones próximas como es posible. Elimine una antes de añadir otra.",
   "meMeetingGuestUnavailableNamed": "Ya no se puede invitar a {name}. Quítela y guarde de nuevo.",
   "meMeetingGuestInvitationsCap": "{name} ya tiene tantas invitaciones suyas pendientes de respuesta como es posible. Espere sus respuestas antes de invitarle de nuevo.",
-  "meMeetingGuestsDropped": "Guardado. Ya no están invitados, porque ya no aceptan invitaciones: {names}."
+  "meMeetingGuestsDropped": "Guardado. Ya no están invitados, porque ya no aceptan invitaciones: {names}.",
+  "meMeetingChangedMeanwhile": "Esta reunión se modificó en otro dispositivo desde que la abrió. Vuelva a cargarla y repita su cambio.",
+  "meMeetingReadAgain": "Volver a cargar"
 }

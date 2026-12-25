@@ -17,6 +17,10 @@ import '../../domain/purchase_order.dart';
 import '../../providers/purchase_order_providers.dart';
 import 'purchase_labels.dart';
 
+/// Whether a bill may charge [order]: it was sent, and it was not cancelled.
+bool billMayCharge(PurchaseOrder order) => order.state != PurchaseOrderState.draft && order.state != PurchaseOrderState.cancelled;
+
+/// The order a bill charges, picked among those of its supplier.
 class PurchaseBillOrderField extends ConsumerWidget {
   const PurchaseBillOrderField({
     required this.workspaceId,
@@ -33,10 +37,6 @@ class PurchaseBillOrderField extends ConsumerWidget {
   /// The order picked, or null for none.
   final ValueChanged<PurchaseOrder?> onChanged;
 
-  static bool _charged(PurchaseOrder o) =>
-      o.state != PurchaseOrderState.draft &&
-      o.state != PurchaseOrderState.cancelled;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (!featureOn(
@@ -51,7 +51,7 @@ class PurchaseBillOrderField extends ConsumerWidget {
       for (final o
           in ref.watch(purchaseOrdersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ??
               const <PurchaseOrder>[])
-        if (_charged(o) && (supplierId == null || o.supplierId == supplierId))
+        if (billMayCharge(o) && (supplierId == null || o.supplierId == supplierId))
           o,
     ];
     if (orders.isEmpty) return const SizedBox.shrink();

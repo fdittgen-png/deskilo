@@ -20,6 +20,7 @@ import 'package:deskilo/features/money/providers/bank_statement_providers.dart'
     show bankStatementsProvider;
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_rentals_providers.dart';
+import 'package:deskilo/features/money/providers/einvoice_arrival_providers.dart';
 import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
 import 'package:deskilo/features/money/providers/finance_overview_provider.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -151,6 +152,7 @@ final _nothingWaits = <Override>[
         const PurchaseApprovalPage(rows: [], count: 0, version: 'v0'),
   ),
   eInvoiceInboxProvider.overrideWith((ref, id) async => const []),
+  eInvoiceDeliveriesProvider.overrideWith((ref, id) async => const []),
   bankStatementsProvider.overrideWith((ref, id) async => const []),
   accountingConnectionsProvider.overrideWith((ref, id) async => const []),
   stockLowProvider.overrideWith((ref, id) async => const []),

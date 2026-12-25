@@ -59,12 +59,15 @@ scripts/business_link_code_race.sh
 scripts/purchase_decision_race.sh
 scripts/credit_move_match_race.sh
 scripts/bank_refund_part_race.sh
+scripts/bank_line_spread_race.sh
+scripts/bank_line_entry_race.sh
 scripts/capability_state_race.sh
 scripts/stock_variant_race.sh
 scripts/stock_receipt_race.sh
 scripts/till_last_lot_race.sh
 scripts/till_last_weight_race.sh
 scripts/einvoice_claim_race.sh
+scripts/einvoice_filing_race.sh
 scripts/receipted_replay_race.sh
 scripts/settlement_record_race.sh
 scripts/feature_flags_race.sh

@@ -61,12 +61,12 @@ let failures = 0;
 for (const lang of langs) {
   const arb = JSON.parse(fs.readFileSync(path.join(repo, `lib/l10n/app_${lang}.arb`), 'utf8'));
   const t = k => { const v = arb[k]; if (typeof v !== 'string') throw new Error(`no string ${k} in ${lang}`); return v; };
-  // `@key` is an ARB string; `@key|name=Ada;count=3` fills its {placeholders}.
+  // `@key` is an ARB string; `@key|name=Ada;count=3` fills its {placeholders}, `@key|unit=@other` with another string.
   const txt = s => {
     if (typeof s !== 'string' || !s.startsWith('@')) return s;
     const [key, args] = s.slice(1).split('|');
     let out = t(key);
-    for (const pair of (args ?? '').split(';').filter(Boolean)) { const [k, v] = pair.split('='); out = out.split(`{${k}}`).join(v); }
+    for (const pair of (args ?? '').split(';').filter(Boolean)) { const [k, v] = pair.split('='); out = out.split(`{${k}}`).join(txt(v)); }
     return out;
   };
   let w = 0, h = 0, h0 = 0, ctx = null, page = null, persona = null;

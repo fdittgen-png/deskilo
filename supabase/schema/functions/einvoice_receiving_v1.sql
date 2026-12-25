@@ -14,7 +14,7 @@ begin
     raise exception 'how receiving stands is for whoever manages the integrations or sees the finances' using errcode = 'DKN01';
   end if;
   select * into v_state from public.einvoice_receive_states where workspace_id = p_workspace_id;
-  return jsonb_build_object('receiving', coalesce(v_state.receiving, false), 'last_success_at', v_state.last_success_at,
-                            'last_error', v_state.last_error);
+  return jsonb_build_object('receiving', coalesce(v_state.receiving, false), 'ever_on', v_state.workspace_id is not null,
+                            'last_success_at', v_state.last_success_at, 'last_error', v_state.last_error);
 end;
 $function$

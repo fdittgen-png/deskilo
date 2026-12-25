@@ -68,6 +68,10 @@ class BankAccount {
   bool knownBy(String name) => keys.contains(bankAccountKey(name));
 }
 
+/// Tells the other names of the account [name] belongs to among [accounts]; null when none of them is known by it.
+bool Function(String name)? sameBankAccount(List<BankAccount> accounts, String name) =>
+    accounts.where((a) => a.knownBy(name)).firstOrNull?.knownBy;
+
 /// A name statements were imported under that no account carries yet.
 @immutable
 class UnattachedBankName {

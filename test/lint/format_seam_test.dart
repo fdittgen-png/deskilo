@@ -21,14 +21,6 @@ import 'literal_ratchet.dart';
 /// and its reason — a machine key, a document printed in its own locale, a
 /// label baked into stored text in another language. The count only falls.
 const _allowed = <String, (int, String)>{
-  'lib/features/money/presentation/bank_reconciliation_actions.dart': (
-    2,
-    "a document: the reconciliation report prints in the document's locale",
-  ),
-  'lib/features/money/presentation/bank_reconciliation_archive.dart': (
-    2,
-    "a document: the reconciliation archive prints in the document's locale",
-  ),
   'lib/features/money/presentation/book_report_actions.dart': (
     2,
     "a document: the book reports print in the document's locale",

@@ -9,14 +9,11 @@
 import { readBoundedBytes } from "../_shared/body.ts";
 import { clientCredentialsToken, type Config, type Fetch, join, parseJson } from "../_shared/platform_client.ts";
 import { DestinationRefused } from "../_shared/safe_fetch.ts";
-import { type Received, receivedDocument, unreadable } from "./document.ts";
-import { invoiceXml } from "./embedded.ts";
+import { invoiceXml } from "../_shared/embedded.ts";
+import { fileNameOf, ORIGINAL_BYTES, type Received, receivedDocument, unreadable } from "../_shared/received_document.ts";
 
 /** The longest one call may take, its answer read to the end. */
 export const CALL_TIMEOUT_MS = 15_000;
-/** One file of a flow: an invoice with its attachments stays well below, and the function's memory holds it twice (as
- * bytes and as base64). The table's check holds the same number. */
-export const ORIGINAL_BYTES = 10 * 1024 * 1024;
 /** One page of the search: a hundred flows with their acknowledgements weigh a few hundred kilobytes. */
 export const SEARCH_BYTES = 2 * 1024 * 1024;
 /** A token answer is one token and its lifetime. */
@@ -27,8 +24,6 @@ const PAGE_SIZE = 100;
 const CURSOR_CHARS = 2000;
 /** A flow id by the published description. */
 const FLOW_ID_CHARS = 64;
-/** A file name by the published description. */
-const FILE_NAME_CHARS = 255;
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** No flow of this interface is older: an earlier time is a mistake. */
 const EARLIEST_MS = Date.UTC(2020, 0, 1);
@@ -213,11 +208,4 @@ function timeOf(value: unknown, now: number): string | null {
   if (typeof value !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)$/i.test(value)) return null;
   const at = Date.parse(value);
   return at >= EARLIEST_MS && at <= now + DAY_MS ? new Date(at).toISOString() : null;
-}
-
-/** [value] as a file name: its last path part, without control, invisible or direction characters, cut to length. */
-function fileNameOf(value: unknown): string {
-  if (typeof value !== "string") return "";
-  const last = value.split(/[\\/]/).at(-1)!.replace(/\p{C}/gu, "").trim();
-  return last === "." || last === ".." ? "" : [...last].slice(0, FILE_NAME_CHARS).join("");
 }
