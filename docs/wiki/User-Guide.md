@@ -349,7 +349,7 @@ Read the name, the place, the kind, your answer about VAT, the plan, and what **
 
 You do not have a code but you would like to find a space near you. Spaces that publish a page appear in a public directory.
 
-<p><img src="images/user-start-find.en.b52c27427.jpg" width="280"></p>
+<p><img src="images/user-start-find.en.b13625c10.jpg" width="280"></p>
 
 **Steps**
 

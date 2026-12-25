@@ -2567,11 +2567,11 @@
   {
    "id": "user-start-find",
    "lang": "fr",
-   "file": "user-start-find.fr.b52c27427.jpg",
+   "file": "user-start-find.fr.b13625c10.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "52c27427",
+   "build": "13625c10",
    "version": "1.0.3+4",
    "taken": "2026-12-25",
    "shows": "Find a workspace"
@@ -2605,11 +2605,11 @@
   {
    "id": "user-start-guide-goal",
    "lang": "fr",
-   "file": "user-start-guide-goal.fr.b52c27427.jpg",
+   "file": "user-start-guide-goal.fr.b13625c10.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "52c27427",
+   "build": "13625c10",
    "version": "1.0.3+4",
    "taken": "2026-12-25",
    "shows": "the setup guide of a practice at its start: the first goal, its next step and the one after it"
@@ -2617,11 +2617,11 @@
   {
    "id": "user-start-guide-goal--wide",
    "lang": "fr",
-   "file": "user-start-guide-goal--wide.fr.b52c27427.jpg",
+   "file": "user-start-guide-goal--wide.fr.b13625c10.jpg",
    "parts": [],
    "persona": "owner",
    "view": "desktop",
-   "build": "52c27427",
+   "build": "13625c10",
    "version": "1.0.3+4",
    "taken": "2026-12-25",
    "shows": "the same guide in a wide window: the list beside the page of a step, here the opening hours"

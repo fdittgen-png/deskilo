@@ -329,7 +329,7 @@ Lisez le nom, le lieu, l'activité, votre réponse sur la TVA, le plan, et les l
 
 Vous n'avez pas de code mais aimeriez trouver un espace près de chez vous. Les espaces qui publient une page figurent dans un annuaire public.
 
-![](assets/help/images/user-start-find.fr.b52c27427.jpg)
+![](assets/help/images/user-start-find.fr.b13625c10.jpg)
 
 **Étapes**
 
@@ -602,9 +602,9 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 Le guide de mise en place mène votre entreprise à son premier objectif : la première facture, la première réservation ou la première cotisation. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
 
-![](assets/help/images/user-start-guide-goal.fr.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal.fr.b13625c10.jpg)
 
-![](assets/help/images/user-start-guide-goal--wide.fr.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal--wide.fr.b13625c10.jpg)
 
 **Étapes**
 

@@ -329,7 +329,7 @@ Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan u
 
 Sie haben keinen Code, möchten aber einen Space in Ihrer Nähe finden. Spaces, die eine Seite veröffentlichen, erscheinen in einem öffentlichen Verzeichnis.
 
-![](assets/help/images/user-start-find.de.b52c27427.jpg)
+![](assets/help/images/user-start-find.de.b13625c10.jpg)
 
 **Schritte**
 

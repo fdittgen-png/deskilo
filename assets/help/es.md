@@ -329,7 +329,7 @@ Lea el nombre, el lugar, la actividad, su respuesta sobre el IVA, el plano y las
 
 Usted no tiene ningún código pero quisiera encontrar un espacio cercano. Los espacios que publican una página aparecen en un directorio público.
 
-![](assets/help/images/user-start-find.es.b52c27427.jpg)
+![](assets/help/images/user-start-find.es.b13625c10.jpg)
 
 **Pasos**
 

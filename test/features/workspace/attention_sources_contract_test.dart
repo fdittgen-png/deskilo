@@ -103,7 +103,7 @@ enum _Shape {
 
 /// What makes a source's work wait in a test.
 class _Fixture {
-  const _Fixture(this.shape, this.scope, {this.aged = true});
+  const _Fixture(this.shape, this.scope, {this.aged = true, this.most = 3});
 
   final _Shape shape;
 
@@ -114,8 +114,11 @@ class _Fixture {
   /// wait, else it prints none.
   final bool aged;
 
+  /// The most things the "waiting" case has at once.
+  final int most;
+
   /// How many things wait in the "waiting" case.
-  int get n => shape == _Shape.single ? 1 : 3;
+  int get n => shape == _Shape.single ? 1 : most;
 }
 
 /// A rental of the customer number [i] that no invoice has taken, for two hours from [startsAt].
@@ -202,12 +205,14 @@ final _fixtures = <String, _Fixture>{
   'setup': _Fixture(
     _Shape.perRecord,
     aged: false,
+    // The guide names at most the two steps before its first goal.
+    most: 2,
     (n) => standardTestOverrides(
       workspace: FakeWorkspaceRepository.withWorkspace(),
       localSetup: FakeLocalSetupRepository(
         status: SetupStatus.fromJson({
           'steps': [
-            for (final (i, step) in const ['basics', 'roles', 'invite'].indexed)
+            for (final (i, step) in const ['places', 'pricing'].indexed)
               {
                 'step': step,
                 'milestone': 'bookable',
@@ -220,11 +225,16 @@ final _fixtures = <String, _Fixture>{
             {
               'milestone': 'bookable',
               'applies': true,
-              'required': 3,
-              'ready': 3 - n,
+              'required': 2,
+              'ready': 2 - n,
               'reached': n == 0,
             },
           ],
+          'first_goal': {
+            'goal': 'place_booking',
+            'steps': ['places', 'pricing'],
+            'reached': false,
+          },
         }),
       ),
     ),

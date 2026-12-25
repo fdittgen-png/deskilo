@@ -329,7 +329,7 @@ Legga il nome, il luogo, l'attività, la Sua risposta sull'IVA, la pianta e gli 
 
 Non ha un codice ma vorrebbe trovare uno spazio vicino a Lei. Gli spazi che pubblicano una pagina compaiono in un elenco pubblico.
 
-![](assets/help/images/user-start-find.it.b52c27427.jpg)
+![](assets/help/images/user-start-find.it.b13625c10.jpg)
 
 **Passaggi**
 
