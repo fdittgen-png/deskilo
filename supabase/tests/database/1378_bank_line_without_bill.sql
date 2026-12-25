@@ -5,7 +5,7 @@
 -- 250.00. The limit of the business for one person, the same request twice, rights, another business's category, every
 -- function that writes on a movement on one that carries an entry, a movement to clarify, and what happened last time.
 begin;
-select plan(112);
+select plan(123);
 
 create or replace function pg_temp.v(p_key text) returns text language sql as $v$ select current_setting('be.' || p_key) $v$;
 create or replace function pg_temp.keep(p_key text, p_value text) returns void language sql as $k$ select set_config('be.' || p_key, p_value, false) $k$;
@@ -18,7 +18,7 @@ begin
   select x, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'bank-entry-' || x || '@deskilo.test', '', now(), now(), now() from unnest(u) x;
   insert into public.workspaces (name, country_code, currency_code, timezone, created_by, feature_flags)
   values ('Bank entries', 'CH', 'CHF', 'Europe/Zurich', u[1],
-    '{"moneyTab": true, "invoicing": true, "bankImport": true, "customRoles": true, "standaloneInvoicing": true, "inputVat": true, "vatDeclarations": true, "vatManagement": true, "expenses": true, "purchases": true}'::jsonb) returning id into ws;
+    '{"moneyTab": true, "invoicing": true, "bankImport": true, "customRoles": true, "standaloneInvoicing": true, "inputVat": true, "vatDeclarations": true, "vatManagement": true, "expenses": true, "purchases": true, "purchaseAnalytics": true}'::jsonb) returning id into ws;
   insert into public.workspaces (name, country_code, currency_code, timezone, created_by, feature_flags)
   values ('Next door', 'CH', 'CHF', 'Europe/Zurich', u[7], '{"moneyTab": true, "bankImport": true}'::jsonb) returning id into other_ws;
   delete from public.validation_policies where workspace_id in (ws, other_ws);
@@ -332,6 +332,41 @@ $filed$;
 select is(pg_temp.next_return(), 'nothing', 'a filed period asks for no correction');
 select is(pg_temp.unbook('payer', 'vat') ->> 'status', 'open', 'undone after the filing');
 select is(pg_temp.next_return(), 'true -10810/-10000', 'the next return corrects the filed one');
+
+-- ── the cost figures ──
+-- The operating costs of the months from the day on, as the cost figure says them and as the allocation says them.
+create or replace function pg_temp.costs() returns text language sql as $c$
+  select (pg_temp.ask('owner', format('select public.kpi_costs_summary(%L, %L, %L)', pg_temp.v('ws'), m.a, m.b)) ->> 'operating_costs_minor') || ' '
+         || (pg_temp.ask('owner', format('select public.kpi_cost_allocation(%L, %L, %L)', pg_temp.v('ws'), m.a, m.b)) ->> 'operating_costs_minor')
+    from (select to_char(pg_temp.v('day')::date, 'YYYY-MM') as a, to_char(public.workspace_today(pg_temp.v('ws')::uuid), 'YYYY-MM') as b) m
+$c$;
+-- The shares of the site as the allocation lists them.
+create or replace function pg_temp.site_lines() returns jsonb language sql as $l$
+  select pg_temp.ask('owner', format('select public.kpi_cost_allocation_lines(%L, %L, %L, %L, %L)', pg_temp.v('ws'), to_char(pg_temp.v('day')::date, 'YYYY-MM'),
+    to_char(public.workspace_today(pg_temp.v('ws')::uuid), 'YYYY-MM'), 'desk', pg_temp.v('desk')))
+$l$;
+do $desk$ declare lv uuid; o uuid; k uuid; begin
+  insert into public.levels (workspace_id, name) values (pg_temp.v('ws')::uuid, 'Ground') returning id into lv;
+  insert into public.offices (workspace_id, level_id, name, x, y, w, h) values (pg_temp.v('ws')::uuid, lv, 'Room', 0, 0, 9, 9) returning id into o;
+  insert into public.desks (workspace_id, office_id, x, y, w, h) values (pg_temp.v('ws')::uuid, o, 1, 1, 1, 1) returning id into k;
+  perform pg_temp.keep('desk', k::text);
+end $desk$;
+select is(pg_temp.costs(), '0 0', 'entries taken back and an income are no cost');
+select is(pg_temp.book('payer', 'charge', 'cat') ->> 'status', 'reconciled', '18.90 booked');
+select is(pg_temp.costs(), '1890 1890', '18.90 are in the cost figure of their month, and in the allocation');
+select is(pg_temp.book('payer', 'vat', 'cat', 'rate') ->> 'status', 'reconciled', '108.10 with 8.10 of tax');
+select is(pg_temp.costs(), '11890 11890', 'the tax that comes back is no cost');
+update public.bank_line_entries set deductible_cents = 300 where line_id = pg_temp.v('line_vat')::uuid;
+select is(pg_temp.costs(), '12400 12400', 'the tax that does not come back is one');
+select isnt(pg_temp.ask('owner', format('select public.save_cost_allocation_rule_v1(%L, null, 0, %L, gen_random_uuid())', pg_temp.v('ws'),
+  jsonb_build_object('category', 'bank_charges', 'effective_from', '2020-01-01', 'basis', 'All to one desk',
+    'weights', jsonb_build_array(jsonb_build_object('resource_kind', 'desk', 'resource_id', pg_temp.v('desk'), 'weight', 1))))) ->> 'rule_id', null, 'bank charges go to one desk');
+select is((select sum((x ->> 'share_minor')::int)::text || ' in ' || count(*) from jsonb_array_elements(pg_temp.site_lines() -> 'lines') x), '12400 in 2', 'the desk names both entries');
+select is((select count(*)::int from jsonb_array_elements(pg_temp.site_lines() -> 'lines') x
+            where x ->> 'purchase_line_id' <> '' and x ->> 'purchase_id' <> '' and x ->> 'line_no' = '1' and x ->> 'description' = 'note'
+              and x ->> 'bank_line_id' in (pg_temp.v('line_charge'), pg_temp.v('line_vat'))), 2, 'each names its movement, in the fields the apps read');
+select is(pg_temp.unbook('payer', 'charge') ->> 'status', 'open', 'one is taken back');
+select is(pg_temp.costs(), '10510 10510', 'and counts to zero');
 
 select * from finish();
 rollback;

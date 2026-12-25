@@ -34,8 +34,8 @@ begin
       from hit h
   )
   select coalesce(jsonb_agg(jsonb_build_object(
-             'purchase_line_id', n.line_id, 'purchase_id', n.purchase_id, 'line_no', l.line_no,
-             'description', l.description, 'reference', coalesce(d.original_reference, ''),
+             'purchase_line_id', n.line_id, 'purchase_id', coalesce(n.purchase_id, n.line_id), 'line_no', coalesce(l.line_no, 1),
+             'description', coalesce(l.description, nullif(e.note, ''), e.category), 'bank_line_id', e.line_id, 'reference', coalesce(d.original_reference, ''),
              'dated', n.dated, 'line_cost_minor', n.cost::text, 'share_minor', n.minor::text,
              'outcome', n.outcome, 'rule_id', n.rule_id, 'revision', n.revision, 'basis', n.basis,
              'resource_kind', n.resource_kind, 'resource_id', n.resource_id)
@@ -43,8 +43,9 @@ begin
          coalesce(max(n.total), 0)
     into v_lines, v_count
     from numbered n
-    join public.purchase_lines l on l.id = n.line_id
-    join public.purchase_documents d on d.id = n.purchase_id;
+    left join public.purchase_lines l on l.id = n.line_id
+    left join public.purchase_documents d on d.id = n.purchase_id
+    left join public.bank_line_entries e on e.id = n.line_id and n.purchase_id is null;
 
   return jsonb_build_object(
     'kpi', 'finance.cost_allocation', 'version', 2,

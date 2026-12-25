@@ -530,6 +530,57 @@ $b$),
 end
 $patch$;
 
+-- ── The cost figures ────────────────────────────────────────────────────────
+-- What the costs booked from the bank come to between two days, one row per entry that stands: the net plus the tax that
+-- does not come back, on the entry's day. One taken back has its undoing on the same day, so both are left out.
+create or replace function public.bank_line_costs(p_workspace_id uuid, p_from date, p_to date)
+returns table (entry_id uuid, line_id uuid, dated date, category text, currency text, note text, cost bigint)
+language sql stable security definer set search_path = public as $fn$
+  select e.id, e.line_id, e.entry_day, e.category, l.currency, e.note, e.net_cents + e.tax_cents - e.deductible_cents
+    from public.bank_line_entries e join public.bank_statement_lines l on l.id = e.line_id
+   where e.workspace_id = p_workspace_id and e.direction = 'cost' and e.undoes_entry_id is null
+     and e.entry_day between p_from and p_to
+     and not exists (select 1 from public.bank_line_entries u where u.undoes_entry_id = e.id);
+$fn$;
+revoke execute on function public.bank_line_costs(uuid, date, date) from public, anon, authenticated;
+
+do $patch$
+declare
+  k record;
+  v text;
+begin
+  for k in select * from (values
+    ('public.kpi_costs_summary(uuid, text, text)', $a$       and coalesce(d.original_date, d.received_on) between v_start and v_cut
+  )
+$a$, $b$       and coalesce(d.original_date, d.received_on) between v_start and v_cut
+    union all
+    -- a cost booked from a movement of the bank
+    select b.entry_id, 'operating', b.currency, 1, b.cost, false from public.bank_line_costs(p_workspace_id, v_start, v_cut) b
+  )
+$b$),
+    -- a category rule spreads it like the line of a bill of that category; it names no place of its own
+    ('public.cost_allocation_line_shares(uuid, date, date)', $a$       and coalesce(d.original_date, d.received_on) between p_start and p_cut
+$a$, $b$       and coalesce(d.original_date, d.received_on) between p_start and p_cut
+    union all
+    select b.entry_id, null, b.category, b.currency, b.dated, null, null, null, b.cost
+      from public.bank_line_costs(p_workspace_id, p_start, p_cut) b
+$b$),
+    -- An app of the last release needs a purchase, a line number and a text: the entry stands for the first two.
+    ('public.kpi_cost_allocation_lines(uuid, text, text, text, uuid)', $a$'purchase_id', n.purchase_id, 'line_no', l.line_no,
+             'description', l.description,$a$, $b$'purchase_id', coalesce(n.purchase_id, n.line_id), 'line_no', coalesce(l.line_no, 1),
+             'description', coalesce(l.description, nullif(e.note, ''), e.category), 'bank_line_id', e.line_id,$b$),
+    ('public.kpi_cost_allocation_lines(uuid, text, text, text, uuid)', $a$    join public.purchase_lines l on l.id = n.line_id
+    join public.purchase_documents d on d.id = n.purchase_id;$a$, $b$    left join public.purchase_lines l on l.id = n.line_id
+    left join public.purchase_documents d on d.id = n.purchase_id
+    left join public.bank_line_entries e on e.id = n.line_id and n.purchase_id is null;$b$)) x(fn, old_text, new_text)
+  loop
+    v := pg_temp.anchor_replace(pg_get_functiondef(k.fn::regprocedure), k.old_text, k.new_text);
+    if v is null then raise exception '% is not as expected: %', k.fn, left(k.old_text, 60) using errcode = 'P0001'; end if;
+    execute v;
+  end loop;
+end
+$patch$;
+
 -- ── As last time ────────────────────────────────────────────────────────────
 -- What the text of a movement says without its digits and dates: "Fee 10/2026 no. 4711" and "Fee 11/2026 no. 4720" are
 -- the same. Empty when fewer than four letters remain, for that says nothing.
