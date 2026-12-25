@@ -66,7 +66,7 @@ begin
   if v_others is not null then
     v_reasons := v_reasons || 'group_too_small'::text;
     -- everybody stands among the others: then "others" would be one small group under another name
-    if public.session_kpi_withheld(p_workspace_id, p_from, p_to, 'practitioner', 'others') then
+    if not exists (select 1 from jsonb_array_elements(v_parts) p where p ->> 'key' <> 'none') then
       v_others := null;
     end if;
   end if;

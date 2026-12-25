@@ -13,7 +13,8 @@
 // - one factor per declared addition (`setupAdditions`): chosen or not.
 // - undecided: whether the business left its optional areas undecided.
 //
-// Structural constraint: an undecided business has chosen no addition (an addition is a decision).
+// Structural constraint: an undecided business has chosen no addition (an addition is a decision). The model completes a
+// target by that rule itself (extendConfiguration): with some twenty yes-or-no factors nobody tries every input.
 // Expected conflicts: none is declared today -- every admissible input must evaluate without one. A rule added here
 // comes with the configurator's explicit refusal it predicts.
 // Left out, with its owner: provider readiness (known/unknown) is a terminal consumer checked by #3706's own tests,
@@ -66,24 +67,36 @@ List<String> kindValues() {
   ];
 }
 
+/// Whether [row] can be an input: a business that left its optional areas undecided has chosen no addition.
+bool configurationAdmits(CoverageRow row) =>
+    row['undecided'] == 'no' ||
+    row.entries.every((e) => !e.key.startsWith('addition:') || e.value == 'no');
+
+/// An input with the values of [fixed] among [factors], or null when there is none. What is not fixed takes its first
+/// value, "no" for every addition and for undecided: only an undecided business with a chosen addition has none.
+CoverageRow? extendConfiguration(List<Factor> factors, CoverageRow fixed) {
+  final row = {for (final f in factors) f.name: fixed[f.name] ?? f.values.first};
+  return configurationAdmits(row) ? row : null;
+}
+
 /// The model, at strength [strength].
 CoverageModel configurationModel({int strength = 3}) {
   final countries = countryClasses();
+  final factors = [
+    Factor('kind', kindValues()),
+    Factor('country', [
+      for (final c in countries)
+        if (c.representative.isEmpty) 'unknown' else c.representative,
+    ]),
+    for (final a in setupAdditions)
+      Factor('addition:${a.id}', const ['no', 'yes']),
+    const Factor('undecided', ['no', 'yes']),
+  ];
   return CoverageModel(
     strength: strength,
-    factors: [
-      Factor('kind', kindValues()),
-      Factor('country', [
-        for (final c in countries)
-          if (c.representative.isEmpty) 'unknown' else c.representative,
-      ]),
-      for (final a in setupAdditions)
-        Factor('addition:${a.id}', const ['no', 'yes']),
-      const Factor('undecided', ['no', 'yes']),
-    ],
-    admissible: (row) =>
-        row['undecided'] == 'no' ||
-        setupAdditions.every((a) => row['addition:${a.id}'] == 'no'),
+    factors: factors,
+    admissible: configurationAdmits,
+    extend: (fixed) => extendConfiguration(factors, fixed),
   );
 }
 

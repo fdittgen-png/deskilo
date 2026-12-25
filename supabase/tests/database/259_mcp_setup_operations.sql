@@ -10,7 +10,7 @@
 -- step command itself still refuses a delegated token: only the confirmed
 -- operation acknowledges for an assistant.
 begin;
-select plan(41);
+select plan(44);
 
 create function pg_temp.act_as(p_user uuid, p_client text default null) returns void language plpgsql as $$
 begin
@@ -27,6 +27,25 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 create function pg_temp.raw(p_key text) returns boolean language sql as $$
   select public.feature_raw(feature_flags, p_key) from public.workspaces
    where id = '00000000-0000-4000-8000-0000002873b1';
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+
+-- The keys of an answer, at any depth, that the operation's list does not name: they are cut before the assistant reads it.
+create function pg_temp.unnamed(p_op text, p_data jsonb) returns text[] language sql as $$
+  with recursive parts(v) as (
+    select p_data
+    union all
+    select x.v
+      from parts p
+     cross join lateral (
+       select value as v from jsonb_each(case when jsonb_typeof(p.v) = 'object' then p.v else '{}'::jsonb end)
+       union all
+       select value from jsonb_array_elements(case when jsonb_typeof(p.v) = 'array' then p.v else '[]'::jsonb end)) x
+  )
+  select coalesce(array_agg(distinct k order by k), '{}')
+    from parts p
+   cross join lateral jsonb_object_keys(case when jsonb_typeof(p.v) = 'object' then p.v else '{}'::jsonb end) k
+   where not public.mcp_operation_catalogue()->'operations'->p_op->'output' ? k;
 $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
@@ -83,6 +102,8 @@ update public.workspace_mcp_policies set operations = operations || array['list_
 select set_config('t.l2', pg_temp.call('list_setup_levels', '{}')::text, true);
 select set_config('t.p1', pg_temp.call('preview_setup_levels', '{"presentation": "public"}')::text, true);
 select set_config('t.p2', pg_temp.call('preview_setup_levels', '{"money": "none", "tax": "vat"}')::text, true);
+select set_config('t.p5', pg_temp.call('preview_setup_levels',
+  '{"money": "statements", "sessions": false, "teachers": true}')::text, true);
 select set_config('t.p3', pg_temp.call('preview_setup_levels', '{"presentation": "public", "api_key": "sk_live_x"}')::text, true);
 -- #3704 -- a setup choice that is no choice (the planner's DKS02) reaches the assistant as invalid_arguments, as 22023 did
 select set_config('t.p4', pg_temp.call('preview_setup_levels', '{"preset": "everything"}')::text, true);
@@ -163,6 +184,13 @@ select is(current_setting('t.p1')::jsonb->'data'->>'ready_to_apply', 'true', 'an
 select is(current_setting('t.p2')::jsonb->'data'->'gaps'->0->'needs'->>'level', 'invoices',
   'a level that needs a higher level of another process names the gap');
 select is(current_setting('t.p2')::jsonb->'data'->>'ready_to_apply', 'false', 'and cannot be applied');
+select is(current_setting('t.l2')::jsonb->'data'->'additions', public.setup_level_catalogue()->'additions',
+          'the additions reach the assistant whole, with what each needs and what stands in for it');
+select is(pg_temp.unnamed('list_setup_levels', public.setup_level_catalogue()
+            || jsonb_build_object('current_additions', public.setup_current_additions('{}'::jsonb, 'FR'))),
+          array['catalogue_version'], 'of the levels and the additions only the version of their list is kept back');
+select ok(current_setting('t.p5')::jsonb->'data'->'gaps' @> '[{"addition": "teachers", "needs": {"feature": "sessions"}}]',
+          'and the assistant reads which addition lacks what');
 select is(current_setting('t.p3')::jsonb->'error'->>'code', 'secret_in_app_only',
   'a credential is refused even by a preview');
 select is(current_setting('t.p4')::jsonb->'error'->>'code', 'invalid_arguments',
