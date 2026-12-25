@@ -9994,10 +9994,6 @@
   "@billingCustomerLegalId": {
     "description": "the billing customers screen and editor (#4164)"
   },
-  "billingCustomerLinkAction": "Link to its business",
-  "@billingCustomerLinkAction": {
-    "description": "#4168 tooltip and title: link a billing customer to the business it is."
-  },
   "billingCustomerLinkCodeField": "The link code it gave you",
   "@billingCustomerLinkCodeField": {
     "description": "#4565 the field where the seller types the link code a business gave it."
@@ -10006,7 +10002,7 @@
   "@billingCustomerLinkConflict": {
     "description": "the billing customers screen and editor: a link to a business (#4168)"
   },
-  "billingCustomerLinkEndAsk": "End the link between {name} and its business? The customer is no longer marked as a verified business. Invoices and account access stay as they are.",
+  "billingCustomerLinkEndAsk": "End the link between {name} and its business? The customer is no longer marked as a linked business. Invoices and account access stay as they are.",
   "@billingCustomerLinkEndAsk": {
     "description": "#4168, #4625 the question asked before the link of a customer to its business is ended; {name} is the customer",
     "placeholders": {
@@ -10015,17 +10011,13 @@
       }
     }
   },
-  "billingCustomerLinkIntro": "When the customer is a business that uses this app, ask it for a link code: it confirms or refuses. A link grants nothing to either side.",
+  "billingCustomerLinkIntro": "When the customer is a business that uses this app, ask it for a link code: it confirms or refuses. Each side then sees the details the other prints on its invoices, nothing else.",
   "@billingCustomerLinkIntro": {
     "description": "#4168 explains the link dialog."
   },
   "billingCustomerLinkNone": "Not linked to a business.",
   "@billingCustomerLinkNone": {
     "description": "#4168 the customer has no live link."
-  },
-  "billingCustomerLinkSection": "Business link",
-  "@billingCustomerLinkSection": {
-    "description": "the billing customers table and record (#4625): the title of the column and of the group saying whether the customer is linked to the business it is"
   },
   "billingCustomerLinkSend": "Ask the business",
   "@billingCustomerLinkSend": {
@@ -10034,20 +10026,6 @@
   "billingCustomerLinkTarget": "This code opens no request: it may be mistyped, used, expired or revoked, or your own business's. Ask the business for a new code. Nothing was saved.",
   "@billingCustomerLinkTarget": {
     "description": "the billing customers screen and editor: a link to a business (#4168)"
-  },
-  "billingCustomerLinkVerified": "Verified business",
-  "@billingCustomerLinkVerified": {
-    "description": "#4168 marks a customer whose business confirmed the link."
-  },
-  "billingCustomerLinkedTo": "Linked to {business}",
-  "@billingCustomerLinkedTo": {
-    "description": "#4640 a customer's link to the business that confirmed it, naming that business.",
-    "placeholders": {
-      "business": {
-        "type": "String",
-        "example": "Nordlicht GmbH"
-      }
-    }
   },
   "billingCustomerManage": "Manage",
   "@billingCustomerManage": {
@@ -12756,7 +12734,7 @@
   "@businessLinkCodesEmpty": {
     "description": "#4565 the codes part when the business made none."
   },
-  "businessLinkCodesSubtitle": "Make a code for a supplier who bills you: with it, the supplier asks to link its customer record to this business. A code works once, lasts two weeks and can be revoked. You confirm or refuse each request, and a link grants nothing here.",
+  "businessLinkCodesSubtitle": "Make a code for a supplier who bills you: with it, the supplier asks to link its customer record to this business. A code works once, lasts two weeks and can be revoked. You confirm or refuse each request, and a link shows the supplier the details you print on your invoices, nothing else.",
   "@businessLinkCodesSubtitle": {
     "description": "#4565 explains link codes on the settings tile."
   },
@@ -12812,11 +12790,11 @@
   "@businessLinksAskedEmpty": {
     "description": "#4168 empty state of the link requests screen."
   },
-  "businessLinksAskedIntro": "A business that bills you asks to confirm that its customer is this business. Confirming grants it nothing here.",
+  "businessLinksAskedIntro": "A business that bills you asks to confirm that its customer is this business. Confirming shows it the details you print on your invoices, nothing else.",
   "@businessLinksAskedIntro": {
     "description": "#4168 introduction of the link requests screen."
   },
-  "businessLinksAskedTitle": "Customer links asked of this business",
+  "businessLinksAskedTitle": "Linked businesses",
   "@businessLinksAskedTitle": {
     "description": "#4168 title of the screen where an admin answers link requests."
   },
@@ -16793,6 +16771,15 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditNotePageTitle": "Credit note {number}",
+  "@creditNotePageTitle": {
+    "description": "the title of the page of one credit note; number is its number, a reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "creditOffAsk": "A credit note corrects an issued invoice and lowers what is still to pay. Switch credit notes on for your business and go on?",
   "@creditOffAsk": {
     "description": "Credit note: question to someone who may switch the feature on"
@@ -17140,6 +17127,18 @@
   "customerContactsNone": "No contact yet.",
   "@customerContactsNone": {
     "description": "said in a customer's contacts section when the customer has no contact"
+  },
+  "customerFiguresNew": "New",
+  "@customerFiguresNew": {
+    "description": "Button on a customer's record: opens a new quote, order or invoice for that customer."
+  },
+  "customerFiguresOrders": "Open orders",
+  "@customerFiguresOrders": {
+    "description": "Label of the number of a customer's orders that are not yet invoiced or cancelled."
+  },
+  "customerFiguresTitle": "Business with this customer",
+  "@customerFiguresTitle": {
+    "description": "Heading on a customer's record over what it owes, its open orders and New."
   },
   "customerGroupAdd": "New group",
   "@customerGroupAdd": {
@@ -24334,6 +24333,10 @@
   "@expenseCategoryOther": {
     "description": "Expense category option"
   },
+  "expenseCategoryRent": "Rent",
+  "@expenseCategoryRent": {
+    "description": "Expense category option: the rent of the premises"
+  },
   "expenseCategoryRestore": "Bring back",
   "@expenseCategoryRestore": {
     "description": "#4512 expense categories: expenseCategoryRestore"
@@ -24357,6 +24360,10 @@
   "expenseCategoryScheduled": "Scheduled expenses",
   "@expenseCategoryScheduled": {
     "description": "#4512 expense categories: the built-in category scheduled occurrences are filed under"
+  },
+  "expenseCategorySubscriptions": "Subscriptions",
+  "@expenseCategorySubscriptions": {
+    "description": "Expense category option: costs that come back, such as internet or software"
   },
   "expenseCategorySupplies": "Supplies",
   "@expenseCategorySupplies": {
@@ -39887,6 +39894,341 @@
   "@linkedAccountsUnlink": {
     "description": "Shown as the text in linked accounts screen (auth)."
   },
+  "linkedBusinessAgain": "Confirm again",
+  "@linkedBusinessAgain": {
+    "description": "Button after a record was not made: tries with the choice shown."
+  },
+  "linkedBusinessAskCustomer": "{business} wants to add you as its supplier. It buys from you: add it to your customers?",
+  "@linkedBusinessAskCustomer": {
+    "description": "The question when a business that buys from this one asks for a link.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessAskSupplier": "{business} wants to add you as its customer. You buy from it: add it to your suppliers?",
+  "@linkedBusinessAskSupplier": {
+    "description": "The question when a business that sells to this one asks for a link.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessAskedBack": "{business} still has to agree to this direction: its admin finds the request there.",
+  "@linkedBusinessAskedBack": {
+    "description": "The opposite link waits for an admin of the other business.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessAskedCustomers": "Asked of you as a customer",
+  "@linkedBusinessAskedCustomers": {
+    "description": "Heading of the link requests of businesses that hold this one as their customer."
+  },
+  "linkedBusinessConfirmed": "The link with {business} is confirmed.",
+  "@linkedBusinessConfirmed": {
+    "description": "First sentence after every confirmation; what became of the record follows it.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessElsewhere": "It was not added: the one you chose is already linked.",
+  "@linkedBusinessElsewhere": {
+    "description": "Not made: the record has a link; never says to whom."
+  },
+  "linkedBusinessEnded": "It was not added: {business} has taken back its agreement to this direction. Ask it for a new link code.",
+  "@linkedBusinessEnded": {
+    "description": "Not made: the other business refused or ended such a link.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessLinkedCustomer": "Your customer is linked with it.",
+  "@linkedBusinessLinkedCustomer": {
+    "description": "A customer that existed is linked with the other business."
+  },
+  "linkedBusinessLinkedSupplier": "Your supplier is linked with it.",
+  "@linkedBusinessLinkedSupplier": {
+    "description": "A supplier that existed is linked with the other business."
+  },
+  "linkedBusinessMadeCustomer": "{business} is now one of your customers.",
+  "@linkedBusinessMadeCustomer": {
+    "description": "A new customer was made and linked.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessMadeSupplier": "{business} is now one of your suppliers.",
+  "@linkedBusinessMadeSupplier": {
+    "description": "A new supplier was made and linked.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessMatchNote": "Same tax number. Nobody has checked it: compare the two names.",
+  "@linkedBusinessMatchNote": {
+    "description": "Why a record is suggested, and what the person should look at."
+  },
+  "linkedBusinessMineCustomer": "Your customer: {name}",
+  "@linkedBusinessMineCustomer": {
+    "description": "The choice of a customer that has the same tax number.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessMineSupplier": "Your supplier: {name}",
+  "@linkedBusinessMineSupplier": {
+    "description": "The choice of a supplier that has the same tax number.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessNoHit": "Nothing has this name.",
+  "@linkedBusinessNoHit": {
+    "description": "The search by name found no supplier or customer."
+  },
+  "linkedBusinessNoRightCustomer": "It was not added: you may not manage customers.",
+  "@linkedBusinessNoRightCustomer": {
+    "description": "Not made: the right to manage customers is missing."
+  },
+  "linkedBusinessNoRightSupplier": "It was not added: you may not manage suppliers.",
+  "@linkedBusinessNoRightSupplier": {
+    "description": "Not made: the right to manage suppliers is missing."
+  },
+  "linkedBusinessNone": "Do not add it",
+  "@linkedBusinessNone": {
+    "description": "Choice: confirm the link alone."
+  },
+  "linkedBusinessNothing": "Nothing was added.",
+  "@linkedBusinessNothing": {
+    "description": "After a confirmation that asked for no record."
+  },
+  "linkedBusinessOnlyCustomer": "You may not manage customers: only the link is confirmed.",
+  "@linkedBusinessOnlyCustomer": {
+    "description": "In place of the choice, for a person without the right to manage customers."
+  },
+  "linkedBusinessOnlySupplier": "You may not manage suppliers: only the link is confirmed.",
+  "@linkedBusinessOnlySupplier": {
+    "description": "In place of the choice, for a person without the right to manage suppliers."
+  },
+  "linkedBusinessOtherCustomer": "Another of your customers",
+  "@linkedBusinessOtherCustomer": {
+    "description": "Choice: link a customer found by name."
+  },
+  "linkedBusinessOtherSupplier": "Another of your suppliers",
+  "@linkedBusinessOtherSupplier": {
+    "description": "Choice: link a supplier found by name."
+  },
+  "linkedBusinessPick": "Choose one from the list first.",
+  "@linkedBusinessPick": {
+    "description": "Shown when another record is wanted and none was chosen."
+  },
+  "linkedBusinessRefused": "It was not added: its details do not make a valid record, for instance because the name is missing.",
+  "@linkedBusinessRefused": {
+    "description": "Not made: the record's own rules refused it."
+  },
+  "linkedBusinessSearch": "Search by name",
+  "@linkedBusinessSearch": {
+    "description": "Field that finds a supplier or customer by its name."
+  },
+  "linkedBusinessSince": "Linked with {business} since {date}",
+  "@linkedBusinessSince": {
+    "description": "A confirmed link: the other business and the day it was confirmed.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessTaken": "Already linked",
+  "@linkedBusinessTaken": {
+    "description": "A supplier or customer that has a link and cannot take a second one; never says to whom."
+  },
+  "linkedBusinessTaxTaken": "It was not added: another of your suppliers has its tax number. Choose that supplier.",
+  "@linkedBusinessTaxTaken": {
+    "description": "Not made: the tax number is another supplier's."
+  },
+  "linkedBusinessTheirName": "They call themselves: {name}",
+  "@linkedBusinessTheirName": {
+    "description": "The name the other business states, under the name this business has for it.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBusinessTitle": "Linked business",
+  "@linkedBusinessTitle": {
+    "description": "The one name of the link between a customer, supplier or teacher and the DesKilo business it is."
+  },
+  "linkedBusinessUnknown": "It was not added: the one you chose was not found.",
+  "@linkedBusinessUnknown": {
+    "description": "Not made: the record is none of this business."
+  },
+  "linkedBusinessWith": "Linked with {business}",
+  "@linkedBusinessWith": {
+    "description": "A confirmed link whose day is not known.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedDetailsChanged": "This supplier was changed in the meantime. Compare the details again.",
+  "@linkedDetailsChanged": {
+    "description": "Use theirs was refused: somebody changed the supplier since it was read."
+  },
+  "linkedDetailsDiffer": "Their own details are different",
+  "@linkedDetailsDiffer": {
+    "description": "Heading over the lines where the record and the other business differ."
+  },
+  "linkedDetailsNoVat": "Does not charge VAT",
+  "@linkedDetailsNoVat": {
+    "description": "The other business charges no VAT."
+  },
+  "linkedDetailsNotSaved": "The details were not saved.",
+  "@linkedDetailsNotSaved": {
+    "description": "Use theirs failed for a reason the app does not know; the sentence that the cause is not known follows."
+  },
+  "linkedDetailsRegion": "The region “{region}” is removed: their details name none.",
+  "@linkedDetailsRegion": {
+    "description": "Said before Use theirs when the address moves and the record has a region.",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedDetailsSaved": "Saved: {fields}",
+  "@linkedDetailsSaved": {
+    "description": "After Use theirs: the names of the fields that were saved.",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedDetailsTaxTaken": "Another of your suppliers already has this tax number.",
+  "@linkedDetailsTaxTaken": {
+    "description": "Use theirs was refused: the tax number is another supplier's."
+  },
+  "linkedDetailsTheirs": "Theirs",
+  "@linkedDetailsTheirs": {
+    "description": "Column: what the other business states about itself."
+  },
+  "linkedDetailsUnread": "Their own details could not be read.",
+  "@linkedDetailsUnread": {
+    "description": "The server refused the read of the other business's details."
+  },
+  "linkedDetailsUse": "Use theirs",
+  "@linkedDetailsUse": {
+    "description": "Button that saves the other business's details in the record."
+  },
+  "linkedDetailsVat": "Charges VAT",
+  "@linkedDetailsVat": {
+    "description": "The other business charges VAT."
+  },
+  "linkedDetailsYours": "Yours",
+  "@linkedDetailsYours": {
+    "description": "Column: what this business has on the record."
+  },
+  "linkedRentalsNoCharge": "no charge yet",
+  "@linkedRentalsNoCharge": {
+    "description": "Stands where the charge of a rental would be while there is none."
+  },
+  "linkedRentalsSpan": "From {from} until {until}",
+  "@linkedRentalsSpan": {
+    "description": "When a rented place is booked; both are a date and a time.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedRentalsTitle": "What you rent from linked businesses",
+  "@linkedRentalsTitle": {
+    "description": "Heading on the page of linked businesses, over what this business rents from those that hold it as a linked customer."
+  },
+  "linkedWriteAbout": "{document}:",
+  "@linkedWriteAbout": {
+    "description": "The first words of a message about a document, for instance Invoice 2026-012; the person writes on behind it.",
+    "placeholders": {
+      "document": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWriteDoor": "Write",
+  "@linkedWriteDoor": {
+    "description": "The door to write a message to the linked business while its name is hidden, and the title of that task."
+  },
+  "linkedWriteEmpty": "Please write a message first.",
+  "@linkedWriteEmpty": {
+    "description": "Send was pressed while nothing was written."
+  },
+  "linkedWriteEnded": "The link with this business has ended. Nothing was sent.",
+  "@linkedWriteEnded": {
+    "description": "The message was refused: the link is no longer confirmed."
+  },
+  "linkedWriteFailed": "The message was not sent.",
+  "@linkedWriteFailed": {
+    "description": "Sending failed for a reason the app does not know; the sentence that the cause is not known follows."
+  },
+  "linkedWriteField": "Your message",
+  "@linkedWriteField": {
+    "description": "The one field of the task that writes to a linked business."
+  },
+  "linkedWriteLeft": "The person who agreed to the link has left this business. Nothing was sent.",
+  "@linkedWriteLeft": {
+    "description": "The message was refused: whoever confirmed the link is no longer a member there."
+  },
+  "linkedWriteLimit": "You have sent many messages in a short time. Nothing was sent. Please try again later.",
+  "@linkedWriteLimit": {
+    "description": "The message was refused: too many messages."
+  },
+  "linkedWriteMaybeSent": "No answer came. Your message may have arrived. Please look in your messages before you send it again.",
+  "@linkedWriteMaybeSent": {
+    "description": "Sending got no answer, so it is not known whether the message was sent."
+  },
+  "linkedWriteSend": "Send",
+  "@linkedWriteSend": {
+    "description": "Sends the message to the linked business."
+  },
+  "linkedWriteTo": "Write to {business}",
+  "@linkedWriteTo": {
+    "description": "The button and the title of the task that writes to the linked business.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWriteUnreachable": "This person cannot be written to. Nothing was sent.",
+  "@linkedWriteUnreachable": {
+    "description": "The message was refused: one of the two blocked the other, or the person lets nobody write."
+  },
   "listCoversSeats": "{count, plural, one{1 seat} other{{count} seats}}",
   "@listCoversSeats": {
     "description": "#1825 — what a whole-space reservation includes: its seats",
@@ -45915,6 +46257,48 @@
   "@newConversationTitle": {
     "description": "#687 - messaging centre"
   },
+  "newFromCodeAsk": "Ask for the link",
+  "@newFromCodeAsk": {
+    "description": "The button of a new customer or supplier while a code is typed, in place of Save."
+  },
+  "newFromCodeBad": "This code does not work. Nothing was added.",
+  "@newFromCodeBad": {
+    "description": "Under the code field: the code names no business that can be asked."
+  },
+  "newFromCodeField": "Are they on DesKilo? Enter their code",
+  "@newFromCodeField": {
+    "description": "The question over the first field of a new customer or supplier: the link code that business gave."
+  },
+  "newFromCodeHelp": "Their name comes with the code. The other details follow when they confirm the link.",
+  "@newFromCodeHelp": {
+    "description": "Under the code field of a new customer or supplier once a code is typed."
+  },
+  "newFromCodeKnown": "{name} is already here.",
+  "@newFromCodeKnown": {
+    "description": "Told when the code is of a business that is already a customer or supplier.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newFromCodeLabel": "DesKilo code",
+  "@newFromCodeLabel": {
+    "description": "The label of the field under that question: the link code of the other business. Short, it stands on the field's line."
+  },
+  "newFromCodeNoAnswer": "No answer came. The link may have been asked for. Please press again: nothing is added twice.",
+  "@newFromCodeNoAnswer": {
+    "description": "Under the code field: the request got no answer."
+  },
+  "newFromCodeWaits": "{name} is added. The link waits for their answer.",
+  "@newFromCodeWaits": {
+    "description": "Told once a new customer or supplier was made from a code.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "newGroupCreate": "Create group",
   "@newGroupCreate": {
     "description": "#687 - messaging centre"
@@ -47678,6 +48062,15 @@
   "@ordersNewSales": {
     "description": "the menu New and the search, where a purchase order stands beside it: starts a new order of a customer"
   },
+  "ordersOfCustomer": "Orders of {name}",
+  "@ordersOfCustomer": {
+    "description": "Above the order list while it shows one customer's orders only; it can be taken away.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "ordersRemainingEmpty": "Nothing is left to deliver.",
   "@ordersRemainingEmpty": {
     "description": "the view of what is left to deliver, when there is nothing"
@@ -48479,7 +48872,7 @@
     },
     "description": "Question before ending a link; {name} is the teacher's or supplier's name."
   },
-  "partyLinkIntroSupplier": "A supplier that runs its own business on DesKilo: type the link code that business gave you, and its administrator confirms. The link says who the supplier is; it reads nothing and grants nothing.",
+  "partyLinkIntroSupplier": "A supplier that runs its own business on DesKilo: type the link code that business gave you, and its administrator confirms. Each side then sees the details the other prints on its invoices, nothing else.",
   "@partyLinkIntroSupplier": {
     "description": "Explains, on a supplier's record, how to link the supplier to its own DesKilo business with a link code."
   },
@@ -48495,10 +48888,6 @@
         "type": "String"
       }
     }
-  },
-  "partyLinkTitle": "Their own business",
-  "@partyLinkTitle": {
-    "description": "Heading of the card on a teacher's or supplier's record that links it to the DesKilo business it is."
   },
   "partyLinksAskedTitle": "Teachers and suppliers",
   "@partyLinksAskedTitle": {
@@ -57349,6 +57738,22 @@
   "@refusalChoiceInUse": {
     "description": "#4498 a choice an answer holds"
   },
+  "refusalClassMalformed": "The class could not be read. Reload the app and save again.",
+  "@refusalClassMalformed": {
+    "description": "The server could not read the class"
+  },
+  "refusalClassOwnNameMissing": "Your account has no name yet. Enter it in your profile, then save again.",
+  "@refusalClassOwnNameMissing": {
+    "description": "The account of the person who would give the class has no name"
+  },
+  "refusalClassTeacherUnknown": "This person no longer gives classes here. Choose somebody else.",
+  "@refusalClassTeacherUnknown": {
+    "description": "The server does not know who should give the class"
+  },
+  "refusalClassWeekdays": "Choose each day of the week once.",
+  "@refusalClassWeekdays": {
+    "description": "The server refused the days of a class"
+  },
   "refusalCounterCashEntry": "This cash entry is not accepted: the reason is not on the list, the amount is above the limit for you, or the counts do not add up.",
   "@refusalCounterCashEntry": {
     "description": "#4367 setting label/hint or refusal"
@@ -63584,7 +63989,7 @@
   },
   "searchWordsSettingClientRecordsAccessWindowMonths": "notes, health",
   "@searchWordsSettingClientRecordsAccessWindowMonths": {
-    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Client records: months after the last appointment\"; words a person would type, not a translation"
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Client records: readable after the last appointment for\"; words a person would type, not a translation"
   },
   "searchWordsSettingCounterBlindCount": "cash up, close the till, end of day",
   "@searchWordsSettingCounterBlindCount": {
@@ -64745,6 +65150,14 @@
   "@sessionBusinessCancelUnreadable": {
     "description": "the business's cancel sheet: what it offers could not be read"
   },
+  "sessionClassName": "Name of the class",
+  "@sessionClassName": {
+    "description": "The name of the class that is made"
+  },
+  "sessionClassNew": "New class",
+  "@sessionClassNew": {
+    "description": "The choice that opens the fields of a class to be made with its first weekly time"
+  },
   "sessionClientChange": "Change",
   "@sessionClientChange": {
     "description": "#3635 #4356 the client picker: choose another client"
@@ -65870,6 +66283,10 @@
   "sessionNameRequired": "Give it a name.",
   "@sessionNameRequired": {
     "description": "#3630 the rooms and practitioners editors: sessionNameRequired"
+  },
+  "sessionNoRoomYet": "No room yet",
+  "@sessionNoRoomYet": {
+    "description": "What the board, the calendar and the form say of a class on site that has no room"
   },
   "sessionNoteEdit": "Edit the note",
   "@sessionNoteEdit": {
@@ -67638,6 +68055,19 @@
   "@sessionTeacherShowNameNote": {
     "description": "under \"Show my name to clients\" in the class form"
   },
+  "sessionTeacherYou": "You ({name})",
+  "@sessionTeacherYou": {
+    "description": "Who gives the class: the person filling in the form, by name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTeacherYouAlone": "You",
+  "@sessionTeacherYouAlone": {
+    "description": "Who gives the class: the person filling in the form, while no name may be shown"
+  },
   "sessionTimetableAdd": "Add a class to the week",
   "@sessionTimetableAdd": {
     "description": "#3631 the timetable: sessionTimetableAdd"
@@ -67676,6 +68106,10 @@
         "type": "String"
       }
     }
+  },
+  "sessionTimetableChooseDay": "Choose at least one day.",
+  "@sessionTimetableChooseDay": {
+    "description": "A new class with no day of the week chosen"
   },
   "sessionTimetableChoosePractitioner": "Choose a practitioner.",
   "@sessionTimetableChoosePractitioner": {
@@ -67808,6 +68242,10 @@
       }
     }
   },
+  "sessionTimetableStartTime": "Start time",
+  "@sessionTimetableStartTime": {
+    "description": "the timetable's form: the label of the field with the time a class starts at"
+  },
   "sessionTimetableStarts": "Starts at {time}",
   "@sessionTimetableStarts": {
     "description": "#3631 the timetable: sessionTimetableStarts",
@@ -67927,6 +68365,26 @@
   "@settingChoiceCounterCommissioningModeWarn": {
     "description": "#4932 till commissioning"
   },
+  "settingChoiceCounterCustomerlessSalesAllowed": "Allowed",
+  "@settingChoiceCounterCustomerlessSalesAllowed": {
+    "description": "a choice of the setting \"Sales without a named customer\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterCustomerlessSalesRefused": "Refused",
+  "@settingChoiceCounterCustomerlessSalesRefused": {
+    "description": "a choice of the setting \"Sales without a named customer\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterDocumentChannelBoth": "Shared and printed",
+  "@settingChoiceCounterDocumentChannelBoth": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterDocumentChannelPrint": "Printed",
+  "@settingChoiceCounterDocumentChannelPrint": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterDocumentChannelShare": "Shared",
+  "@settingChoiceCounterDocumentChannelShare": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
   "settingChoiceCounterFiscalObligationNone": "No fiscal register obligation",
   "@settingChoiceCounterFiscalObligationNone": {
     "description": "#5230 the counter.fiscal_obligation choice none"
@@ -67934,6 +68392,22 @@
   "settingChoiceCounterFiscalObligationRegister": "Fiscal register required",
   "@settingChoiceCounterFiscalObligationRegister": {
     "description": "#5230 the counter.fiscal_obligation choice register_required"
+  },
+  "settingChoicePurchaseItemCostMethodAverage": "The average of its purchases",
+  "@settingChoicePurchaseItemCostMethodAverage": {
+    "description": "a choice of the setting \"The cost of an item in the margins is\", in a list of settings and in its form; it goes on from the name of the setting"
+  },
+  "settingChoicePurchaseItemCostMethodLast": "That of its last purchase",
+  "@settingChoicePurchaseItemCostMethodLast": {
+    "description": "a choice of the setting \"The cost of an item in the margins is\", in a list of settings and in its form; it goes on from the name of the setting"
+  },
+  "settingChoiceSessionsCostCredit": "The session it used",
+  "@settingChoiceSessionsCostCredit": {
+    "description": "a choice of the settings \"Classes: what a late cancellation costs\" and \"Classes: what a booking nobody came to costs\": the session of a card or subscription that the booking used stays spent"
+  },
+  "settingChoiceSessionsCostNothing": "Nothing",
+  "@settingChoiceSessionsCostNothing": {
+    "description": "the other choice of the same two settings: the session comes back"
   },
   "settingChoiceSessionsFeeOnConfirmAwait": "Wait for the teacher’s invoice",
   "@settingChoiceSessionsFeeOnConfirmAwait": {
@@ -68019,30 +68493,9 @@
   "@settingCouldNotSave": {
     "description": "#2484 settings: Snackbar."
   },
-  "settingCurrentValue": "Now: {value} {unit}",
-  "@settingCurrentValue": {
-    "description": "#2484 settings: Current value.",
-    "placeholders": {
-      "value": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "settingEdit": "Change",
-  "@settingEdit": {
-    "description": "#2484 settings: Edit button."
-  },
-  "settingEditOf": "Change {setting}",
-  "@settingEditOf": {
-    "description": "#5229 settings: the accessible name of a setting's Change button",
-    "placeholders": {
-      "setting": {
-        "type": "String"
-      }
-    }
+  "settingEarlierValues": "Earlier values",
+  "@settingEarlierValues": {
+    "description": "the button and the title of the values a setting has had"
   },
   "settingEditWithheld": "Changed by whoever holds the right: {right}",
   "@settingEditWithheld": {
@@ -68457,11 +68910,11 @@
   "@settingHintMcpReadRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
-  "settingHintMenuMemberFirstActivity": "reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.",
+  "settingHintMenuMemberFirstActivity": "The main activity that opens the menu and the bar for a member. The others follow in the usual order.",
   "@settingHintMenuMemberFirstActivity": {
     "description": "#4620 a setting: a member's first main activity"
   },
-  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.",
+  "settingHintMenuStaffFirstActivity": "The main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.",
   "@settingHintMenuStaffFirstActivity": {
     "description": "#4620 a setting: the staff's first main activity"
   },
@@ -68545,7 +68998,7 @@
   "@settingHintPrivacyMemberSelfService": {
     "description": "Shown as the text in settings labels (workspace)."
   },
-  "settingHintPurchaseItemCostMethod": "average: every approved purchase of the item up to the end of the period, weighed by its units. last: the latest purchase dated by then. It changes no document, only the margin figures.",
+  "settingHintPurchaseItemCostMethod": "The average: every approved purchase of the item up to the end of the period, weighed by its units. The last purchase: the latest one dated by then. It changes no document, only the margin figures.",
   "@settingHintPurchaseItemCostMethod": {
     "description": "#3294 step 4 items on purchase lines"
   },
@@ -68641,7 +69094,7 @@
   "@settingHintSecurityBadgePinMinLength": {
     "description": "#3091 settings: Setting hint."
   },
-  "settingHintSecurityBadgeSigninWhere": "enrolled_kiosks: only on the devices this business enrolled as kiosks, which greet each person by name. any_device: on any device, where nobody is named before the PIN.",
+  "settingHintSecurityBadgeSigninWhere": "Enrolled kiosks only: the devices this business enrolled as kiosks, which greet each person by name. Any device: nobody is named before the PIN.",
   "@settingHintSecurityBadgeSigninWhere": {
     "description": "Shown as a text in settings labels (workspace)."
   },
@@ -68725,7 +69178,7 @@
   "@settingHintSessionsKeptDepositTreatment": {
     "description": "#3637 the setting's hint"
   },
-  "settingHintSessionsLateCancelCost": "credit: the session the booking used stays spent; nothing: it comes back.",
+  "settingHintSessionsLateCancelCost": "The session it used: it stays spent. Nothing: it comes back.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -68745,7 +69198,7 @@
   "@settingHintSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingHintSessionsNoShowCost": "credit: the session it used stays spent; nothing: it comes back.",
+  "settingHintSessionsNoShowCost": "The session it used: it stays spent. Nothing: it comes back.",
   "@settingHintSessionsNoShowCost": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -68937,15 +69390,6 @@
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
   },
-  "settingHistoryOf": "History of {setting}",
-  "@settingHistoryOf": {
-    "description": "#5229 settings: the accessible name of a setting's History button",
-    "placeholders": {
-      "setting": {
-        "type": "String"
-      }
-    }
-  },
   "settingLabelAppsPromisesAndroidFdroid": "Promised on F-Droid",
   "@settingLabelAppsPromisesAndroidFdroid": {
     "description": "#3732 Platform setting apps.promises_android_fdroid: its name in the settings editor"
@@ -68990,7 +69434,7 @@
   "@settingLabelBankImportMaxLines": {
     "description": "#2380 Settings: the most movements per import."
   },
-  "settingLabelBankMatchWindowDays": "Invoice window for a payment without reference",
+  "settingLabelBankMatchWindowDays": "A payment without a reference may match invoices of the last",
   "@settingLabelBankMatchWindowDays": {
     "description": "#2380 Settings: the window of a suggestion by amount."
   },
@@ -69018,15 +69462,15 @@
   "@settingLabelBiReportMaxVisuals": {
     "description": "#2579 report limits"
   },
-  "settingLabelBiSeriesMonths": "Monthly evolution length",
+  "settingLabelBiSeriesMonths": "A chart by month shows",
   "@settingLabelBiSeriesMonths": {
     "description": "#2578 settings: Setting label."
   },
-  "settingLabelBiSeriesQuarters": "Quarterly evolution length",
+  "settingLabelBiSeriesQuarters": "A chart by quarter shows",
   "@settingLabelBiSeriesQuarters": {
     "description": "#2578 settings: Setting label."
   },
-  "settingLabelBiSeriesYears": "Yearly evolution length",
+  "settingLabelBiSeriesYears": "A chart by year shows",
   "@settingLabelBiSeriesYears": {
     "description": "#2578 settings: Setting label."
   },
@@ -69038,11 +69482,11 @@
   "@settingLabelBookingCheckInLeewayMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingCheckInReminderLeadMinutes": "Check-in reminder lead time",
+  "settingLabelBookingCheckInReminderLeadMinutes": "The reminder to check in comes before the start by",
   "@settingLabelBookingCheckInReminderLeadMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingCheckInReminderLookaheadDays": "Check-in reminder horizon",
+  "settingLabelBookingCheckInReminderLookaheadDays": "A device prepares check-in reminders for the next",
   "@settingLabelBookingCheckInReminderLookaheadDays": {
     "description": "#2486 settings: Setting label."
   },
@@ -69050,11 +69494,11 @@
   "@settingLabelBookingIntentLedgerCap": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingWalkUpFloorMinutes": "Shortest on-the-spot stay",
+  "settingLabelBookingWalkUpFloorMinutes": "A stay taken on the spot lasts at least",
   "@settingLabelBookingWalkUpFloorMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingWalkUpWindowMinutes": "On-the-spot stay",
+  "settingLabelBookingWalkUpWindowMinutes": "A stay taken on the spot lasts",
   "@settingLabelBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },
@@ -69114,11 +69558,11 @@
   "@settingLabelCalendarWeekdays": {
     "description": "calendar: calendar.weekdays"
   },
-  "settingLabelClientRecordsAccessWindowMonths": "Client records: months after the last appointment",
+  "settingLabelClientRecordsAccessWindowMonths": "Client records: readable after the last appointment for",
   "@settingLabelClientRecordsAccessWindowMonths": {
     "description": "#4182 the setting: the window after a practitioner's last appointment"
   },
-  "settingLabelCounterBlindCount": "Count the drawer blind",
+  "settingLabelCounterBlindCount": "The count does not show what is expected",
   "@settingLabelCounterBlindCount": {
     "description": "#4367 setting label/hint or refusal"
   },
@@ -69158,15 +69602,15 @@
   "@settingLabelCounterMaxDiscount": {
     "description": "#4476 the setting counter.max_discount_percent"
   },
-  "settingLabelCounterOfflineMaxMinutes": "Longest offline period (minutes)",
+  "settingLabelCounterOfflineMaxMinutes": "The till may sell without a connection for",
   "@settingLabelCounterOfflineMaxMinutes": {
     "description": "#4373 setting label"
   },
-  "settingLabelCounterOfflineMaxSales": "Most offline sales per till session",
+  "settingLabelCounterOfflineMaxSales": "Sales without a connection per till session at most",
   "@settingLabelCounterOfflineMaxSales": {
     "description": "#4373 setting label"
   },
-  "settingLabelCounterOfflinePriceTolerance": "Price difference allowed offline (%)",
+  "settingLabelCounterOfflinePriceTolerance": "The price of a sale without a connection may differ by",
   "@settingLabelCounterOfflinePriceTolerance": {
     "description": "#4373 setting label"
   },
@@ -69178,7 +69622,7 @@
   "@settingLabelCounterSellingPlace": {
     "description": "#4492 the place a till sells from: the setting counter.selling_place"
   },
-  "settingLabelCounterTerminalOperatorMinutes": "Board cashier: minutes",
+  "settingLabelCounterTerminalOperatorMinutes": "A cashier stays signed in at a board for",
   "@settingLabelCounterTerminalOperatorMinutes": {
     "description": "#4454 the setting counter.terminal_operator_minutes in the business settings"
   },
@@ -69190,7 +69634,7 @@
   "@settingLabelCounterTerminalPairMinutes": {
     "description": "#4454 the setting counter.terminal_pair_minutes in the business settings"
   },
-  "settingLabelCounterTseOutageCutoffHours": "TSE outage cutoff (hours)",
+  "settingLabelCounterTseOutageCutoffHours": "The till goes on without its TSE for",
   "@settingLabelCounterTseOutageCutoffHours": {
     "description": "#4932 till commissioning"
   },
@@ -69202,11 +69646,11 @@
   "@settingLabelDirectoryTileUrlTemplate": {
     "description": "#2488 Setting label."
   },
-  "settingLabelDirectoryUpcomingWindowDays": "Directory look-ahead",
+  "settingLabelDirectoryUpcomingWindowDays": "The list of members shows who comes in the next",
   "@settingLabelDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelDunningFirstAfterDays": "Days to pay before the first reminder",
+  "settingLabelDunningFirstAfterDays": "The first reminder is due after",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
@@ -69214,7 +69658,7 @@
   "@settingLabelEinvoiceInboxMaxBytes": {
     "description": "#5145 Settings: the largest supplier e-invoice the inbox reads."
   },
-  "settingLabelEinvoiceStuckAttemptMinutes": "E-invoice attempt left half-way",
+  "settingLabelEinvoiceStuckAttemptMinutes": "An e-invoice that was not sent is reported after",
   "@settingLabelEinvoiceStuckAttemptMinutes": {
     "description": "#4325 settings: Setting label."
   },
@@ -69290,7 +69734,7 @@
   "@settingLabelMenuStaffFirstActivity": {
     "description": "#4620 a setting: the staff's first main activity"
   },
-  "settingLabelMessagingEditWindowMinutes": "Message edit window",
+  "settingLabelMessagingEditWindowMinutes": "A sent message can be changed for",
   "@settingLabelMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting label."
   },
@@ -69358,7 +69802,7 @@
   "@settingLabelPersonalReservationWindowDays": {
     "description": "#2553 settings: Setting label."
   },
-  "settingLabelPresenceOnlineWindowMinutes": "Online window",
+  "settingLabelPresenceOnlineWindowMinutes": "Somebody counts as online for",
   "@settingLabelPresenceOnlineWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },
@@ -69370,15 +69814,15 @@
   "@settingLabelPrivacyMemberSelfService": {
     "description": "Shown as the text in settings labels (workspace)."
   },
-  "settingLabelPurchaseItemCostMethod": "How an item's unit cost is read in the margins",
+  "settingLabelPurchaseItemCostMethod": "The cost of an item in the margins is",
   "@settingLabelPurchaseItemCostMethod": {
     "description": "#3294 step 4 items on purchase lines"
   },
-  "settingLabelPurchasePaymentChecker": "Payments a second person records from (currency units)",
+  "settingLabelPurchasePaymentChecker": "A second person records payments from",
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchaseSingleApproval": "Amount below which one person may decide their own bills and reimbursements (currency units)",
+  "settingLabelPurchaseSingleApproval": "One person may approve a bill below",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -69386,27 +69830,27 @@
   "@settingLabelPurchaseSupplierLookupPerMinute": {
     "description": "#2863 supplier lookup"
   },
-  "settingLabelPurchaseSupplierLookupTimeoutSeconds": "Supplier lookup wait (seconds)",
+  "settingLabelPurchaseSupplierLookupTimeoutSeconds": "A supplier lookup gives up after",
   "@settingLabelPurchaseSupplierLookupTimeoutSeconds": {
     "description": "#2863 supplier lookup"
   },
-  "settingLabelPurchaseVarianceTolerance": "Bill variance tolerance",
+  "settingLabelPurchaseVarianceTolerance": "A bill may differ from its order by",
   "@settingLabelPurchaseVarianceTolerance": {
     "description": "#4968 purchase controls"
   },
-  "settingLabelQuoteDefaultValidity": "Default validity of a quote",
+  "settingLabelQuoteDefaultValidity": "A new quote is valid for",
   "@settingLabelQuoteDefaultValidity": {
     "description": "#4291 label of the setting quotes.default_validity_days"
   },
-  "settingLabelQuoteLineNumberStep": "Line number step of quotes and orders",
+  "settingLabelQuoteLineNumberStep": "Lines of quotes and orders are numbered in steps of",
   "@settingLabelQuoteLineNumberStep": {
     "description": "#4996 label of the setting quotes.line_number_step"
   },
-  "settingLabelQuoteMaxValidity": "Longest validity of a quote",
+  "settingLabelQuoteMaxValidity": "A quote may be valid for at most",
   "@settingLabelQuoteMaxValidity": {
     "description": "#4291 label of the setting quotes.max_validity_days"
   },
-  "settingLabelReadinessRecentExportDays": "Recent export window",
+  "settingLabelReadinessRecentExportDays": "An export of the data counts as recent for",
   "@settingLabelReadinessRecentExportDays": {
     "description": "#2487 settings: Setting label."
   },
@@ -69426,7 +69870,7 @@
   "@settingLabelReportsDesignImportMaxBytes": {
     "description": "#5145 Settings: the largest report design or layout file an import reads."
   },
-  "settingLabelRetentionUsYears": "Record retention, US state (years)",
+  "settingLabelRetentionUsYears": "The US state asks to keep records for",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
@@ -69438,7 +69882,7 @@
   "@settingLabelSalesDeliveryCharges": {
     "description": "the name of the setting sales.delivery_charges"
   },
-  "settingLabelSalesMaxOrderDiscount": "Largest discount on an order (%)",
+  "settingLabelSalesMaxOrderDiscount": "Largest discount on an order",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
@@ -69470,11 +69914,11 @@
   "@settingLabelSecurityBadgeSigninWhere": {
     "description": "Shown as a text in settings labels (workspace)."
   },
-  "settingLabelSecurityBadgeWorkspaceFailureLimit": "Workspace badge failure ceiling",
+  "settingLabelSecurityBadgeWorkspaceFailureLimit": "Wrong PINs that pause the badges for everybody",
   "@settingLabelSecurityBadgeWorkspaceFailureLimit": {
     "description": "Shown as a text in settings labels (workspace)."
   },
-  "settingLabelSecurityInvitationExpiryDays": "Invitation validity",
+  "settingLabelSecurityInvitationExpiryDays": "An invitation is valid for",
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
@@ -69486,7 +69930,7 @@
   "@settingLabelSessionsAppointmentBufferBeforeMinutes": {
     "description": "#3637 the setting: the buffer before an appointment"
   },
-  "settingLabelSessionsAppointmentDepositPercent": "Appointments: deposit (% of the price)",
+  "settingLabelSessionsAppointmentDepositPercent": "Appointments: deposit, as a share of the price",
   "@settingLabelSessionsAppointmentDepositPercent": {
     "description": "#3637 the setting: the share of the price asked as a deposit"
   },
@@ -69502,23 +69946,23 @@
   "@settingLabelSessionsAppointmentStepMinutes": {
     "description": "#3637 the setting: the step between two free times"
   },
-  "settingLabelSessionsAttendanceCloseMinutes": "Classes: attendance closes (minutes after)",
+  "settingLabelSessionsAttendanceCloseMinutes": "Classes: attendance stays open after the end for",
   "@settingLabelSessionsAttendanceCloseMinutes": {
     "description": "#3635 settings: label of sessions.attendance_close_minutes"
   },
-  "settingLabelSessionsBookingClosesMinutes": "Classes: booking closes (minutes before)",
+  "settingLabelSessionsBookingClosesMinutes": "Classes: booking closes before the start by",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsBookingOpensDays": "Classes: booking opens (days before)",
+  "settingLabelSessionsBookingOpensDays": "Classes: booking opens before the start by",
   "@settingLabelSessionsBookingOpensDays": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsCancelDeadlineHours": "Classes: cancel in time until (hours before)",
+  "settingLabelSessionsCancelDeadlineHours": "Classes: cancelling in time ends before the start by",
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsCheckInOpensMinutes": "Classes: check-in opens (minutes before)",
+  "settingLabelSessionsCheckInOpensMinutes": "Classes: check-in opens before the start by",
   "@settingLabelSessionsCheckInOpensMinutes": {
     "description": "#3635 settings: label of sessions.check_in_opens_minutes"
   },
@@ -69566,7 +70010,7 @@
   "@settingLabelSessionsMinParticipants": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsMinParticipantsCheckHours": "Classes: the smallest class is checked (hours before)",
+  "settingLabelSessionsMinParticipantsCheckHours": "Classes: the smallest class is checked before the start by",
   "@settingLabelSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -69586,7 +70030,7 @@
   "@settingLabelSessionsReminderLeadMinutes": {
     "description": "#3639 the setting: how long before a session its reminder is sent"
   },
-  "settingLabelSessionsRequestCloseHours": "Classes: requests close before the start",
+  "settingLabelSessionsRequestCloseHours": "Classes: requests close before the start by",
   "@settingLabelSessionsRequestCloseHours": {
     "description": "label of the setting sessions.request_close_hours"
   },
@@ -69650,7 +70094,7 @@
   "@settingLabelSessionsRoomReserveUntilMinute": {
     "description": "label of the setting sessions.room_reserve_until_minute"
   },
-  "settingLabelSessionsSelfCheckInMinutes": "Classes: self check-in (minutes before)",
+  "settingLabelSessionsSelfCheckInMinutes": "Classes: self check-in opens before the start by",
   "@settingLabelSessionsSelfCheckInMinutes": {
     "description": "#3635 settings: label of sessions.self_check_in_minutes"
   },
@@ -69658,7 +70102,7 @@
   "@settingLabelSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsWaitingPromoteUntilMinutes": "Classes: a freed place moves someone in until (minutes before)",
+  "settingLabelSessionsWaitingPromoteUntilMinutes": "Classes: the waiting list stops moving up before the start by",
   "@settingLabelSessionsWaitingPromoteUntilMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -69670,19 +70114,19 @@
   "@settingLabelStockAllowNegative": {
     "description": "a workspace setting's label (#3824)"
   },
-  "settingLabelStockCycleCountHighValueMinor": "Cycle count: high-value threshold",
+  "settingLabelStockCycleCountHighValueMinor": "Goods count as valuable from",
   "@settingLabelStockCycleCountHighValueMinor": {
     "description": "#4295 settings: Setting label."
   },
-  "settingLabelStockCycleCountOverdueDays": "Cycle count: overdue after",
+  "settingLabelStockCycleCountOverdueDays": "A count past its due date is reported after",
   "@settingLabelStockCycleCountOverdueDays": {
     "description": "#4295 settings: Setting label."
   },
-  "settingLabelStockExpiryHorizonDays": "Expiry report: look ahead",
+  "settingLabelStockExpiryHorizonDays": "The expiry report looks ahead",
   "@settingLabelStockExpiryHorizonDays": {
     "description": "#4431 setting label"
   },
-  "settingLabelStockGroupDefaultCountDays": "Default count cycle (days)",
+  "settingLabelStockGroupDefaultCountDays": "Goods are counted every",
   "@settingLabelStockGroupDefaultCountDays": {
     "description": "#4361 setting label/hint"
   },
@@ -69710,7 +70154,7 @@
   "@settingLabelStockTagReadUnitAsQuantity": {
     "description": "#4364 setting label/hint"
   },
-  "settingLabelStockTagRebindGraceDays": "Days before a retired tag is bound again",
+  "settingLabelStockTagRebindGraceDays": "A retired tag can be used again after",
   "@settingLabelStockTagRebindGraceDays": {
     "description": "#4362/#4359 setting label/hint"
   },
@@ -69746,7 +70190,7 @@
   "@settingLabelTraceTimingsRetentionDays": {
     "description": "#4731 Platform setting trace.timings_retention_days: its name in the settings editor"
   },
-  "settingLabelVatViesEvidenceDays": "VAT-number check freshness",
+  "settingLabelVatViesEvidenceDays": "A checked VAT number counts for",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
@@ -69793,6 +70237,10 @@
   "settingOriginWorkspace": "Set for this workspace",
   "@settingOriginWorkspace": {
     "description": "#2484 settings: Origin."
+  },
+  "settingPartFees": "Teachers’ fees",
+  "@settingPartFees": {
+    "description": "a small heading among the settings values"
   },
   "settingPlaceAmbiguous": "The code {code} is carried by several places: pick one. Invoices with goods are refused until you do.",
   "@settingPlaceAmbiguous": {
@@ -69878,6 +70326,22 @@
   "settingSaved": "Setting saved",
   "@settingSaved": {
     "description": "#2484 settings: Snackbar."
+  },
+  "settingSectionPeople": "Messages and people",
+  "@settingSectionPeople": {
+    "description": "the section of the settings values about messages, presence and the directory"
+  },
+  "settingSectionSecurity": "Security and records",
+  "@settingSectionSecurity": {
+    "description": "the section of the settings values about access, privacy and records"
+  },
+  "settingSectionSessions": "Classes, appointments and rooms",
+  "@settingSectionSessions": {
+    "description": "the section of the settings values about classes, appointments, rooms and teachers’ fees"
+  },
+  "settingSectionTechnical": "Technical",
+  "@settingSectionTechnical": {
+    "description": "the last section of the settings values: what only tunes the program"
   },
   "settingServiceGone": "The service chosen is no longer on offer. Choose another.",
   "@settingServiceGone": {
@@ -70064,6 +70528,10 @@
   "@settingsEmpty": {
     "description": "#2484 settings: Empty editor."
   },
+  "settingsFind": "Find a value",
+  "@settingsFind": {
+    "description": "the hint of the filter over the settings values"
+  },
   "settingsFrontCamera": "Scan with the front camera",
   "@settingsFrontCamera": {
     "description": "Settings switch: badge QR scanning uses the screen-side camera (default on)"
@@ -70071,6 +70539,19 @@
   "settingsFrontCameraDesc": "Badges are read with the screen-side camera — turn off to use the back camera.",
   "@settingsFrontCameraDesc": {
     "description": "Subtitle of the front-camera switch"
+  },
+  "settingsInstallationOnly": "Only the operator of this installation can see its values.",
+  "@settingsInstallationOnly": {
+    "description": "the page of the installation’s values, opened by somebody else"
+  },
+  "settingsNoMatch": "No value matches “{query}”.",
+  "@settingsNoMatch": {
+    "description": "the filter over the settings values found nothing",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
   },
   "settingsOfflineRegistry": "Showing the built-in defaults: the server could not be reached, so nothing can be changed now.",
   "@settingsOfflineRegistry": {
@@ -86705,6 +87186,10 @@
   "uxWorkspaceAppearance": "Appearance & wording",
   "@uxWorkspaceAppearance": {
     "description": "Shown as the title in workspace settings parameters (workspace)."
+  },
+  "uxWorkspaceBusiness": "Business",
+  "@uxWorkspaceBusiness": {
+    "description": "Title of the first section of the workspace settings: the kind of business, its links with others and its public page."
   },
   "uxWorkspaceCommunity": "Community & invitations",
   "@uxWorkspaceCommunity": {

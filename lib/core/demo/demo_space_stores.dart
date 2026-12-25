@@ -57,6 +57,7 @@ import 'seed/demo_purchase_order_seed.dart';
 import 'seed/demo_purchase_seed.dart';
 import 'seed/demo_room_seed.dart';
 import 'seed/demo_session_seed.dart' show demoStudioDaliaSupplier, demoStudioEmilSupplier;
+import 'seed/demo_shop_seed.dart' show seedShopBillingCustomers;
 import 'seed/demo_studio_fees.dart' show seedStudioFeeBill;
 import 'seed/demo_trade_city_seed.dart';
 import 'seed/demo_valuation_seed.dart';
@@ -74,6 +75,12 @@ class DemoSpaceStores {
     required this.accounting,
     required this.figures,
   });
+
+  /// The money store and the leases write their periods where the space's commitments page lists them.
+  void _shareContractPeriods() {
+    bank.money.contractPeriods = figures.commitments;
+    figures.contracts.lease.periods = DemoLeasePeriods(figures.commitments, clock: bank.money.clock);
+  }
 
   /// The bank names a customer who is no member, as the server does; the page knows the members' names itself.
   void _nameBankCustomers() => bank.memberName = (id) =>
@@ -104,8 +111,9 @@ class DemoSpaceStores {
   /// organisation seeds three; every other space starts with none).
   late final FakeBillingCustomerRepository billingCustomers = switch (key) {
     DemoSpaceKey.home => seedDemoBillingCustomers(demoFirstSpaceId),
-    // #4168 — the freelancer's three customers, none with an account here.
+    // #4168 — the freelancer's customers, none with an account here.
     DemoSpaceKey.freelancer => seedFreelancerBillingCustomers(),
+    DemoSpaceKey.shop => seedShopBillingCustomers(),
     _ => FakeBillingCustomerRepository(),
   };
 
@@ -125,7 +133,9 @@ class DemoSpaceStores {
 /// The stores of the space [key], built for [fixture]'s session (when first
 /// read, see `DemoFixture.stores`).
 DemoSpaceStores buildDemoSpaceStores(DemoFixture fixture, DemoSpaceKey key) =>
-    _storesOf(fixture, key).._nameBankCustomers();
+    _storesOf(fixture, key)
+      .._nameBankCustomers()
+      .._shareContractPeriods();
 
 /// The stores of [key] as its seed makes them.
 DemoSpaceStores _storesOf(DemoFixture fixture, DemoSpaceKey key) =>

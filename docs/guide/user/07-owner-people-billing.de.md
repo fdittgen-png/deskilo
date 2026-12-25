@@ -465,7 +465,7 @@ Sie möchten wählen, wann die beiden automatischen Rechnungen hinausgehen: das 
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) und die Gruppe **Zahlungen & Abrechnung**.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=payments) und die Gruppe **Zahlungen & Abrechnung**.
 2. Tippen Sie auf **Rechnungsplan**.
 3. Schalten Sie unter **Abo, im Voraus** **Automatisch erstellen** ein oder aus und wählen Sie **Tage vor Monatsbeginn**. Die Zeile darunter nennt das sich ergebende Datum.
 4. Schalten Sie unter **Der gerade beendete Monat** **Automatisch erstellen** ein oder aus. Schalten Sie **Auch wenn nichts zu zahlen ist** ein, um ein Dokument mit dem Betrag null zu senden.

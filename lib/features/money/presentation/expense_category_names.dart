@@ -19,6 +19,8 @@ String expenseCategoryName(AppLocalizations l10n, ExpenseCategory category) {
     BuiltInExpenseCategory.coffee => l10n.expenseCategoryCoffee,
     BuiltInExpenseCategory.supplies => l10n.expenseCategorySupplies,
     BuiltInExpenseCategory.equipment => l10n.expenseCategoryEquipment,
+    BuiltInExpenseCategory.rent => l10n.expenseCategoryRent,
+    BuiltInExpenseCategory.subscriptions => l10n.expenseCategorySubscriptions,
     BuiltInExpenseCategory.scheduled => l10n.expenseCategoryScheduled,
     _ => l10n.expenseCategoryOther,
   };

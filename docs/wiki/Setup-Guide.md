@@ -78,7 +78,7 @@ You want the app to match your business before you set anything up. The first st
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), or take the first step of the setup guide.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), or take the first step of the setup guide.
 2. Tap **What kind of business is it?** and choose a kind. If the business is several things, tick further kinds under **It is also… (optional)**.
 3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Then tap **Use this**.
 
@@ -372,7 +372,7 @@ In this chapter:
 
 You want the space to know where it lives. These four choices drive more than they seem to.
 
-<p><img src="images/setup-place-country.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-country.en.b254ff59b.jpg" width="280"></p>
 
 *What each choice drives*
 
@@ -385,7 +385,7 @@ You want the space to know where it lives. These four choices drive more than th
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) and go to **General details**.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) and go to **General details**.
 2. Pick the **Country**; the **Currency** and **Time zone** follow, and you can correct them. For Atelier du Marché: France, EUR, Europe/Paris.
 3. Pick the **Workspace language**, then tap **Save**.
 
@@ -493,7 +493,7 @@ You want proof that the space is ready, before you invite anyone. Two cards say 
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings): the card **Setting up this space** lists each area with its state, and the next step.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business): the card **Setting up this space** lists each area with its state, and the next step.
 2. Open [Reserve](https://fdittgen-png.github.io/deskilo/#/reserve). Owners and administrators with the configuration permission see the card **Get started in** your space. If something is missing it says **Before anyone can book here**, with **Finish setting up**.
 3. Book one seat yourself as a test, then cancel it.
 
@@ -904,7 +904,7 @@ You are about to change a feature and you want to see the effect before it exist
 
 A feature is held back when you chose it but something it needs is off. Its own switch stays on, which is why it is easy to miss: the screen says the feature is on, and the app does not offer it. The card says how many features are held back ("… on but wait for a switched-off prerequisite") and which prerequisite they wait for, and you fix it in [Features](https://fdittgen-png.github.io/deskilo/#/features) itself. [What needs you](User-Guide#what-needs-you) shows the same thing as one line per switched-off prerequisite.
 
-Other things a feature can wait for are not on this screen. A feature can be on and fully allowed while its details are missing: your legal identity, a site, a payment provider. Those appear in **Setting up this space**, at the top of the workspace settings: the legal identity, with **Invoices** on, as **The space's legal identity and address**, the rest under **Details your features need (identity, bank, platforms)**.
+Other things a feature can wait for are not on this screen. A feature can be on and fully allowed while its details are missing: your legal identity, a site, a payment provider. Those appear in **Setting up this space**, in the workspace settings, under **Business**: the legal identity, with **Invoices** on, as **The space's legal identity and address**, the rest under **Details your features need (identity, bank, platforms)**.
 
 **Good to know**
 
@@ -1265,11 +1265,11 @@ You want an invitation that sounds like your space, in the language of the perso
 
 <p><img src="images/setup-people-invite.en.b8fa17aa9.jpg" width="280"></p>
 
-<p><img src="images/setup-people-invitation-message--message.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-people-invitation-message--message.en.b254ff59b.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) and go to **Community & invitations**.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community) and go to **Community & invitations**.
 2. Under **Message language** choose the language you write for. The row opens on your workspace language.
 3. Write the text. Tap a tag to insert it where the cursor is. The limit is 2000 characters.
 4. Repeat for each language your members use, then tap **Save**.
@@ -1413,7 +1413,7 @@ You want to be sure that every request you create a rule for can be answered. A 
 
 1. Open [Validation rules](https://fdittgen-png.github.io/deskilo/#/validation) and read each customised card: "All admins — any 2" means two people.
 2. Open [Members & plans](https://fdittgen-png.github.io/deskilo/#/members). Count the active owners and administrators. Paused and exited people do not count.
-3. Open **Setting up this space** in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](User-Guide#what-needs-you) raises it.
+3. Open **Setting up this space** in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](User-Guide#what-needs-you) raises it.
 4. Open [Events](https://fdittgen-png.github.io/deskilo/#/events). **To decide** shows what is waiting, and a row shows "1/2 validations".
 
 **Good to know**
@@ -2286,14 +2286,14 @@ You want to know which of your mistakes the app will point out, and where it wil
 |---|---|---|
 | A feature that needs another | A feature cannot work without the one it needs. Switching a feature on switches its parent on and names what came on. Switching a parent off holds its children back and keeps their own choice. | **Features**: the switch flow with its preview, **Requires…** and **Waiting on the feature above** |
 | A process held back | A feature that is on but waits for something that is off. | **Features**, **Processes** view: the state **Needs attention** and its filter chip |
-| The readiness list | One line per area of the space, with its state, who acts and where to set it. Areas: **Opening days, time zone and currency**, **Bookable places on the floor plan**, **Membership plans and tariffs**, **Invite the first members**, **How members pay**, **Roles and who validates requests**, **Export and recovery**, **What members may do**, **Details your features need (identity, bank, platforms)**, **A first booking** and, when relevant, **The space's legal identity and address** (only with **Invoices** on), **Server and database version** and **Assistant access (optional)** (the latter only with the MCP interface on). | **Setting up this space**, at the top of [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) |
+| The readiness list | One line per area of the space, with its state, who acts and where to set it. Areas: **Opening days, time zone and currency**, **Bookable places on the floor plan**, **Membership plans and tariffs**, **Invite the first members**, **How members pay**, **Roles and who validates requests**, **Export and recovery**, **What members may do**, **Details your features need (identity, bank, platforms)**, **A first booking** and, when relevant, **The space's legal identity and address** (only with **Invoices** on), **Server and database version** and **Assistant access (optional)** (the latter only with the MCP interface on). | **Setting up this space**, at the top of [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) |
 | The line that stops a first booking | The areas the list marks **Needed for a first booking**: a time zone, a currency, an open weekday, one seat, members who hold **Book and use reservations** (a new space grants them nothing), and, when a validation rule of any kind asks for more validators than exist, those validators. The rest is optional and can be set aside with **Later**. | **Before anyone can book here**, on the Get started card of [Reserve](https://fdittgen-png.github.io/deskilo/#/reserve) |
 | The line that stops a first invoice | With **Invoices** on, the space's legal identity and address. No invoice can be issued without them, so the area cannot be set aside. | **Setting up this space**: the area **The space's legal identity and address**, marked **Needed before invoicing**; while it is the next step, the card's headline reads "Before invoicing: …" |
 | What your features still need locally | Bank details, an online payment provider, an e-invoicing account, a site. The legal identity is not listed here: with **Invoices** on it is an area of its own (above). | The same card, area **Details your features need (identity, bank, platforms)**, with **Set up** and **Recommended** |
 | The invoice guard | An invoice is refused until it is complete: the workspace address, its VAT number, a country the app issues invoices for, a legal basis for an exemption, the member's name, address and VAT number when reverse charge applies, a VAT rate in force, an explanation for every line billed at 0 %. Cross-border, reverse-charge, export and exempt invoices are refused: issue them outside the app. | **Complete these details before issuing**, with the missing items listed |
 | The online payment guard | With **Online payments** off, the server refuses a new online payment. One already open still settles. | The payment screens (the feature row carries no note about it) |
 | The validation guard | **Required validations** above the people available, for any kind of request. | **Not enough eligible validators.** in the rule editor; "A policy asks for more validators than this space has" in the readiness list, where **Roles and who validates requests** then becomes required |
-| The currency and country lock | Once the space has issued a document or recorded money, the server refuses any change of **Currency** or **Country**, from the settings form, an import or anywhere else. The time zone is not locked. | "The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved." when you save [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) |
+| The currency and country lock | Once the space has issued a document or recorded money, the server refuses any change of **Currency** or **Country**, from the settings form, an import or anywhere else. The time zone is not locked. | "The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved." when you save [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) |
 | The owner inbox | What is still to configure: one line "Set up: …" for each required area of the readiness list that is not ready, and one line "… switched-on features wait for “…”" for each switched-off feature that holds others back. | [What needs you](User-Guide#what-needs-you); a tap opens the screen where it is set up, or **Features** |
 | The number sequence guard | A reset more frequent than the date printed in the number is refused. | [Number sequences](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences), when you save |
 | The maturity check | A feature reviewed as **Alpha** or **Beta**. | A confirmation before you switch it on, and a badge on every switch |
@@ -2348,7 +2348,7 @@ You want proof, not a feeling, before you open. Thirty-one checks, in three leve
 
 | # | Check | Where | Good looks like |
 |---|---|---|---|
-| 1 | Country, currency, time zone | [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), **General details** | Atelier du Marché: France, EUR, Europe/Paris, set before the first document or payment, after which the currency and the country are locked |
+| 1 | Country, currency, time zone | [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), **General details** | Atelier du Marché: France, EUR, Europe/Paris, set before the first document or payment, after which the currency and the country are locked |
 | 2 | Workspace language | Same screen | The language your invitations are written in |
 | 3 | Open weekdays and hours | [Availability](https://fdittgen-png.github.io/deskilo/#/availability) | The days you open are ticked; the hours match the day |
 | 4 | Closure days | Availability, closure days | Holidays and closures for the next months are in, before the first month-end |
@@ -2698,7 +2698,7 @@ The decisions you will meet have names. This is what each one means in DesKilo.
 | Numbering reset | How often the invoice number starts again. It cannot be more frequent than the date printed on the invoice. |
 | Environment pair | A test side and a real side of one space. |
 | Template | A saved setup (plan, rules, tariffs, roles) you can apply to a new space. It never carries identity or payment details. |
-| Readiness | The checklist at the top of the workspace settings that says what is missing before people can book, and before the first invoice. |
+| Readiness | The checklist in the workspace settings, under **Business**, that says what is missing before people can book, and before the first invoice. |
 | Held back | A feature that is on but waits for another one that is off. |
 | Kiosk | A shared screen at the door where members check in and out. |
 | Badge | A card or tag a member shows to check in at a kiosk. |
@@ -2741,7 +2741,7 @@ The whole setup on one page. *Reversible* tells you whether you can change your 
 
 | Step | Where in the app | How long | Reversible? |
 |---|---|---|---|
-| 1. Country, currency, time zone, language | [Workspace settings](https://fdittgen-png.github.io/deskilo/#/workspace-settings) | 5 minutes | Yes, until the first document or payment; then the currency and the country are locked |
+| 1. Country, currency, time zone, language | [Workspace settings](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) | 5 minutes | Yes, until the first document or payment; then the currency and the country are locked |
 | 2. Floor plan | [Space editor](https://fdittgen-png.github.io/deskilo/#/editor) | 30 minutes | Yes, until the first reservation; then edit one object at a time |
 | 3. Opening rules | Availability | 10 minutes | Yes |
 | 4. Features | [Features](https://fdittgen-png.github.io/deskilo/#/features) | 10 minutes | Yes. Switching off stops new use and deletes nothing |

@@ -54,6 +54,11 @@ begin
   values (new.workspace_id, v_member, new.supplier_id, coalesce(v_title, 'Room rent'), '',
           new.cost_cents::int, v_from, new.available_until, v_unit, v_every, 'active', v_from,
           'workspace_contract', new.id);
+  if public.feature_effective(new.workspace_id, 'scheduledExpenses') then
+    perform public.expense_schedule_run(es.id, public.workspace_today(new.workspace_id))
+       from public.expense_schedules es
+      where es.contract_id = new.id and es.origin = 'workspace_contract' and es.status = 'active';
+  end if;
   return new;
 end;
 $function$

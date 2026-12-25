@@ -196,6 +196,10 @@ class FakeMessengerRepository extends DemoMessengerBook
   Future<List<ContextMessage>> accountMessages(String conversation, {DateTime? beforeAt, String? beforeId}) async =>
       _direct.accountMessages(conversation);
 
+  /// Sends [body] to [person]; the first message opens their conversation under [title].
+  Future<String> sendFirstMessage(String person, {required String title, required String body}) async =>
+      _direct.sendFirst(person, title, body);
+
   @override
   Future<String> sendAccountMessage(String recipient, String body) async => _direct.sendAccount(recipient, body);
 

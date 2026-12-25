@@ -159,7 +159,7 @@ class _AddFillState extends State<_AddFill> {
     final l10n = context.l10n;
     final typed = parseHexColor(_field.text);
     return SizedBox(
-      width: 180,
+      width: 240,
       child: Row(
         children: [
           Expanded(

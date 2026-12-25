@@ -1076,7 +1076,7 @@ Was auf eine Bestätigung wartet:
 
 Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Nachrichten, fällige Zahlungen. Der Kalender zeigt alles an seinem Tag und zu seiner Uhrzeit, und jeder Eintrag öffnet seine Quelle.
 
-![](assets/help/images/user-reserve-calendar.de.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -1100,7 +1100,7 @@ Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Na
 
 Sie möchten einen Tag, eine Woche oder einen Monat auf einen Blick sehen oder als Liste lesen.
 
-![](assets/help/images/user-reserve-calendar-views.de.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-views.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -1147,7 +1147,7 @@ Ihre Pläne haben sich geändert. Nehmen Sie die Buchung im Kalender und setzen 
 
 Sie wurden gebeten, etwas zu bestätigen. Die Zahl an **Hinweise** im Kalender sagt, wie viele Entscheidungen auf Sie warten.
 
-![](assets/help/images/user-reserve-calendar-decisions.de.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-decisions.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -1168,7 +1168,7 @@ Sie wurden gebeten, etwas zu bestätigen. Die Zahl an **Hinweise** im Kalender s
 
 Sie suchen nur Buchungen oder nur einen Raum. **Filter** zeigt, was Sie brauchen, und lässt den Rest weg.
 
-![](assets/help/images/user-reserve-calendar-filters.de.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-filters.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -1190,7 +1190,7 @@ Sie suchen nur Buchungen oder nur einen Raum. **Filter** zeigt, was Sie brauchen
 
 Sie möchten eine Buchung, oder alles auf dem Bildschirm, im Kalender Ihres Smartphones oder Computers haben. Die App schreibt eine Standard-Kalenderdatei, die Google, Outlook, Apple und andere importieren.
 
-![](assets/help/images/user-reserve-calendar-file.de.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-file.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -2893,7 +2893,7 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 - Über eine Rechnung, die Sie erfasst oder eingereicht haben, entscheidet eine andere Person: Ihre Seite zeigt **Wartet auf:** und die Namen derer, die es können.
 - Kann sonst niemand entscheiden, tun Sie es: Auf der Schaltfläche steht **Genehmigen (nur Sie können das)**. Wer eingeladen, aber noch nicht beigetreten ist, ein pausiertes Mitglied und ein Mitglied ohne Anmeldung zählen nicht. Die Entscheidung bleibt auf der Seite der Rechnung unter **Entschieden von der einzigen Person, die es konnte** und in den Ereignissen. Sobald eine zweite Person entscheiden kann, wartet Ihre nächste Rechnung auf sie.
 - Auf einer Testseite, die nie echt war, genehmigt und bezahlt der Inhaber die eigene Rechnung allein, auch wenn jemand anderes es könnte. Die Seite sagt, wer auf der echten Seite entscheiden würde: siehe [Wofür ein Testspace da ist](help:user.advanced.test-space).
-- **Sich selbst bis zu einem Betrag erlauben** auf einer wartenden Rechnung öffnet die Einstellung **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Darunter entscheiden Sie über eigene Rechnungen, Gutschriften und Erstattungen, wenn Sie das Recht haben. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen braucht immer eine andere Person, außer Sie sind die einzige.
+- **Sich selbst bis zu einem Betrag erlauben** auf einer wartenden Rechnung öffnet die Einstellung **Eine Person darf Rechnungen allein genehmigen unter**. Darunter entscheiden Sie über eigene Rechnungen, Gutschriften und Erstattungen, wenn Sie das Recht haben. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen braucht immer eine andere Person, außer Sie sind die einzige.
 - Ein Wort sagt, wo die Rechnung steht, auf ihrer Seite und in der Liste: siehe [Wo eine Lieferantenrechnung steht](help:user.money.purchases.bill-state).
 - Eine Rechnung, die mehr berechnet als die angenommene Ware, ist nach der Genehmigung **Gesperrt**. Berichtigt der Lieferant sie, tippen Sie auf ihrer Seite auf **Gutschrift erfassen**: siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 - Eine Rechnung zu erfassen braucht **Lieferantenrechnungen erfassen**. Über sie zu entscheiden braucht **Ausgaben genehmigen**.
@@ -3075,8 +3075,8 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 - Erfassen Sie nur Geld, das tatsächlich gezahlt wurde. Die Zahlung wird von Ihnen gemeldet; die Bank bestätigt sie nicht.
 - Eine falsche Zahlung wird nie gelöscht. Tippen Sie auf **Stornieren** und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden.
 - Eine Verrechnung lässt Umsatz und Umsatzsteuer der Rechnung unverändert; nur ihre Zahlung wird erklärt.
-- Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auch für eine gesperrte oder bezahlte, und nimmt nie mehr zurück, als die Rechnung berechnet hat. Was über den offenen Betrag hinausgeht, schuldet der Lieferant Ihnen: siehe [Wo eine Lieferantenrechnung steht](help:user.money.purchases.bill-state). Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung wird nicht daran gemessen.
-- In den Einstellungen des Raums bedeutet **Zahlungen, die eine zweite Person erfasst, ab (Währungseinheiten)**: Eine Zahlung ab diesem Betrag kann nicht von der Person erfasst werden, die die bezahlte Rechnung genehmigt hat. 0 schaltet die Regel aus. Kann nur die genehmigende Person Zahlungen erfassen, erfasst sie sie selbst, und das bleibt in den Ereignissen.
+- Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auch für eine gesperrte oder bezahlte, und nimmt nie mehr zurück, als die Rechnung berechnet hat. Was über den offenen Betrag hinausgeht, schuldet der Lieferant Ihnen: siehe [Wo eine Lieferantenrechnung steht](help:user.money.purchases.bill-state). Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter dem der Einstellung **Eine Person darf Rechnungen allein genehmigen unter**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung wird nicht daran gemessen.
+- In den Einstellungen des Raums bedeutet **Eine zweite Person erfasst Zahlungen ab**: Eine Zahlung ab diesem Betrag kann nicht von der Person erfasst werden, die die bezahlte Rechnung genehmigt hat. 0 schaltet die Regel aus. Kann nur die genehmigende Person Zahlungen erfassen, erfasst sie sie selbst, und das bleibt in den Ereignissen.
 - Eine Zahlung zu erfassen braucht **Zahlungen an Mitglieder erfassen**; eine Verrechnung braucht **Rechnungen ausstellen & Zahlungen zuordnen**.
 
 **Siehe auch:** [Die Seite Geld](help:user.money.cash)
@@ -3428,7 +3428,7 @@ Wählen Sie **Lieferantenverbindlichkeiten anzeigen**, um dessen Rechnungen und 
 
 Ein Lieferant, der auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden ist (eine Lehrkraft, die Ihnen Matten verkauft, ein Unternehmen, dem Sie Rechnungen stellen und das Ihre Lampen repariert), kann damit als dieselbe Person verknüpft werden: Wählen Sie im Lieferantendatensatz **Mit Mitglied oder Kunde verknüpfen** und dann das Mitglied oder den Kunden; wer den Namen des Lieferanten trägt, steht zuerst. Der Datensatz zeigt dann **Auch Mitglied** oder **Auch Rechnungskunde**, der Datensatz des Mitglieds oder Kunden **Auch Lieferant**. Die Verknüpfung bewegt kein Geld: Was Sie dem Lieferanten schulden und was die Person Ihnen schuldet, bleiben zwei getrennte Beträge. Verknüpfen und Trennen brauchen die Rechte für Einkauf und Rechnungskunden; hat jemand die Verknüpfung inzwischen geändert, erfahren Sie es und sehen sie so, wie sie jetzt ist.
 
-Ein Lieferant oder eine Lehrkraft mit eigenem Unternehmen in der App kann auch mit diesem Unternehmen verknüpft werden, mit dessen Zustimmung: Bitten Sie das Unternehmen um einen Verknüpfungscode (sein Administrator erstellt ihn unter **Workspace**, **Verknüpfungscodes für Lieferanten**), geben Sie ihn dann im Lieferantendatensatz oder im Blatt der Lehrkraft unter **Eigenes Unternehmen** ein und wählen Sie **Unternehmen anfragen**. Ein Administrator dieses Unternehmens bestätigt oder lehnt ab, unter **Angefragte Kundenverknüpfungen**, in **Lehrkräfte und Lieferanten**; nach der Bestätigung zeigt der Datensatz **Verknüpft mit** und den Namen des Unternehmens. Die Verknüpfung sagt, wer der Lieferant oder die Lehrkraft ist, und gewährt keiner Seite etwas; jede Seite beendet sie mit **Verknüpfung beenden**. Fragen braucht für einen Lieferanten das Recht, Einkäufe zu verwalten, für eine Lehrkraft das Recht, Leistungen zu verwalten.
+Ein Lieferant oder eine Lehrkraft mit eigenem Unternehmen bei DesKilo kann auch mit diesem Unternehmen verknüpft werden, mit dessen Zustimmung. Der Datensatz oder das Blatt der Lehrkraft zeigt es dann unter **Verknüpftes Unternehmen**: siehe [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link).
 
 Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können Sie diesem Unternehmen auch erlauben, die von der Lehrkraft bei Ihnen gehaltenen Kurse zu lesen, um Ihnen Rechnungen zu stellen: Schalten Sie an der Verknüpfung der Lehrkraft **Gehaltene Kurse und ihre Stunden mit …** ein. Gelesen wird Monat für Monat jeder gehaltene Kurs (beendet und nicht abgesagt) mit Tag, Zeiten und Leistung sowie die Stunden insgesamt; sonst nichts von Ihrem Unternehmen: kein Raum, keine Teilnehmenden, kein Preis. Schalten Sie es aus, um die Freigabe zurückzunehmen. Im Unternehmen der Lehrkraft erscheinen die Kurse in Ihrem Datensatz als Rechnungskunde unter **Für diesen Kunden gehaltene Kurse**, sobald dieser Kunde mit Ihrem Unternehmen verknüpft ist.
 
@@ -3448,6 +3448,8 @@ Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wähl
 
 Ein Kunde kann auch einer Ihrer Lieferanten sein. Dürfen Sie Einkäufe und Rechnungskunden verwalten, fragt sein Datensatz **Ist dieser Kunde auch einer Ihrer Lieferanten?**: Wählen Sie **Mit Lieferant verknüpfen** und dann den Lieferanten; ein Lieferant mit dem Namen des Kunden steht zuerst. Der Datensatz zeigt dann **Auch Lieferant** und was Sie diesem Lieferanten schulden, eine Zeile je Währung; es wird nie von dem abgezogen, was der Kunde Ihnen schuldet. Wählen Sie die Zeile, um den Lieferanten zu öffnen, und gehen Sie zurück, um wieder beim Kunden zu sein. Nur wer Lieferanten öffnen darf, sieht etwas davon.
 
+Ein Kunde, der selbst DesKilo nutzt, kann mit seinem Unternehmen verknüpft werden: siehe [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link).
+
 ### Kontozugang für einen Rechnungskunden
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -3460,25 +3462,29 @@ Die Liste zeigt jede Einladung als eingeladen, liest, abgelaufen oder beendet. *
 
 **Siehe auch:** [Rechnungskunden](help:user.money.customers.billing)
 
-### Einen Rechnungskunden mit seinem Unternehmen verknüpfen
+### Mit einem verknüpften Unternehmen arbeiten
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Wenn ein Kunde, dem Sie Rechnungen stellen, ein Unternehmen ist, das die App ebenfalls nutzt, können Sie es bitten zu bestätigen, dass Ihr Kundendatensatz dieses Unternehmen ist. Eine Verknüpfung sagt beiden Seiten, wer wer ist, und gewährt keiner etwas: Was der Kunde von Ihren Rechnungen liest, kommt weiterhin aus dem **Kontozugang**.
+Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist, das ebenfalls DesKilo nutzt, können Sie beide verknüpfen. Eine Verknüpfung sagt, wer wer ist, und gibt keiner Seite ein Recht im Unternehmen der anderen: Was ein Kunde von Ihren Rechnungen liest, kommt weiterhin aus dem **Kontozugang**.
 
 **Schritte**
 
-1. Bitten Sie den Kunden um einen Verknüpfungscode. Ein Administrator dieses Unternehmens öffnet **Workspace** und dann **Verknüpfungscodes für Lieferanten**, wählt **Code erstellen** und kopiert ihn mit **Code kopieren**. Der Code wird nur dann angezeigt; er gilt einmal, zwei Wochen lang.
-2. Öffnen Sie **Verkauf & Zahlungseingang** und dann **Rechnungskunden**, öffnen Sie den Kunden und wählen Sie **Verwalten** unter **Unternehmensverknüpfung**. Sie brauchen das Recht, Rechnungskunden zu verwalten.
-3. Geben Sie den Code ein oder fügen Sie ihn ein und wählen Sie **Unternehmen anfragen**. Sobald das Unternehmen bestätigt, zeigt der Kunde **Bestätigtes Unternehmen**.
-4. Im angefragten Unternehmen wird der Inhaber im Posteingang informiert. Ein Administrator öffnet **Workspace** und dann **Angefragte Kundenverknüpfungen**, liest, wer für welchen Kunden anfragt, und wählt **Bestätigen** oder **Ablehnen**.
+1. Bitten Sie das andere Unternehmen um einen Verknüpfungscode. Dessen Administrator öffnet **Workspace**, dann **Verknüpfungscodes für Lieferanten**, wählt **Code erstellen** und kopiert ihn mit **Code kopieren**. Der Code wird nur dann gezeigt; er gilt einmal, zwei Wochen lang.
+2. Bei einem Kunden oder Lieferanten, den Sie schon haben, wählen Sie **Verwalten** unter **Verknüpftes Unternehmen**, geben den Code ein und wählen **Unternehmen anfragen**. Bei einer Lehrkraft tun Sie dasselbe in ihrem Blatt.
+3. Haben Sie den Kunden oder Lieferanten noch nicht, beginnen Sie einen neuen, geben den Code unter **Ist das Unternehmen bei DesKilo? Geben Sie seinen Code ein** ein und wählen **Verknüpfung anfragen**. Der Datensatz entsteht nur mit dem Namen; die übrigen Angaben folgen mit der Bestätigung.
+4. Das andere Unternehmen erfährt es in seinem Posteingang. Sein Administrator öffnet **Workspace**, dann **Verknüpfte Unternehmen**, und wählt **Bestätigen** oder **Ablehnen**. Beim Bestätigen wird gefragt, ob Sie zu den eigenen Lieferanten oder Kunden hinzukommen: als neuer Datensatz, als ein vorhandener oder **Nicht hinzufügen**. Eine Antwort verknüpft dann beide Richtungen.
+5. Sie erfahren die Antwort. Der Datensatz sagt danach, mit welchem Unternehmen er verknüpft ist und seit wann.
 
 **Gut zu wissen**
 
-- Ein falsch eingegebener, verwendeter, abgelaufener oder widerrufener Code und ein Code Ihres eigenen Unternehmens werden mit denselben Worten abgelehnt: Ein Code verrät nie, ob es ihn gab. Leerzeichen, Bindestriche und Groß- oder Kleinschreibung spielen keine Rolle.
-- Das Unternehmen, das einen Code erstellt hat, sieht seine Codes auf demselben Bildschirm, mit dem Tag, an dem jeder abläuft, und widerruft einen nicht mehr gewünschten mit **Widerrufen**.
-- Wenn Sie nach einer verlorenen Antwort erneut **Unternehmen anfragen** wählen, wird nur einmal angefragt. Nach einer Ablehnung können Sie erneut anfragen: Das ist eine neue Anfrage.
-- Jede Seite beendet eine Verknüpfung mit **Verknüpfung beenden**. Nichts wird gelöscht: Die Anfrage und ihre Antwort bleiben erhalten.
+- **Deren Angaben.** Steht im Datensatz etwas anderes, als das Unternehmen über sich angibt, erscheint **Die eigenen Angaben des Unternehmens weichen ab**, mit beiden Angaben nebeneinander. **Deren Angaben übernehmen** speichert sie in Ihrem Datensatz; von selbst ändert sich nichts. Eine ausgestellte Rechnung behält, was sie sagte. Bankdaten kommen nie über eine Verknüpfung: Nehmen Sie sie von der Rechnung. Ein neuer Datensatz, den Sie beim Bestätigen einer Verknüpfung anlegen, enthält die Angaben sofort, wenn der Administrator des anderen Unternehmens angefragt hat; sonst enthält er nur den Namen, bis dieser Administrator zustimmt.
+- **Schreiben.** **Schreiben** im Datensatz schickt eine Nachricht an die Person, die der Verknüpfung zugestimmt hat. Auch das Menü einer Rechnung, eines Auftrags oder einer Lieferantenrechnung hat es; die Nachricht beginnt dann mit der Nummer des Dokuments.
+- **Geschäfte mit diesem Kunden.** Der Datensatz eines Kunden zeigt **Schuldet** (noch offen, vor nicht zugeordneten Zahlungen), **Offene Aufträge** (Entwürfe und bestätigte) und **Neu**; damit beginnen Sie ein Angebot, einen Auftrag oder eine Rechnung für diesen Kunden.
+- **Was Sie mieten.** Führt ein Unternehmen Sie als verknüpften Kunden, zeigt **Verknüpfte Unternehmen** unter **Was Sie bei verknüpften Unternehmen mieten** jeden Platz, die Zeit und was berechnet wurde. Dafür brauchen Sie das Recht, Einkäufe zu verwalten.
+- Zum Anfragen brauchen Sie für einen Kunden das Recht, Rechnungskunden zu verwalten, für einen Lieferanten das für Einkäufe und für eine Lehrkraft das für Leistungen.
+- Ein vertippter, benutzter, abgelaufener oder widerrufener Code wird mit denselben Worten abgelehnt. Eine erneute Anfrage nach einer verlorenen Antwort fragt nur einmal; nach einer Ablehnung nehmen Sie einen neuen Code.
+- Jede Seite beendet die Verknüpfung mit **Verknüpfung beenden**. Deren Angaben, das Schreiben aus dem Datensatz und die Liste des Gemieteten enden dann. Ihre Datensätze und Dokumente bleiben.
 
 **Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Kontozugang für einen Rechnungskunden](help:user.money.customers.access)
 
@@ -3623,9 +3629,9 @@ Möchte der Kunde die Ware bis zu einem bestimmten Tag, setzen Sie **Gewünscht 
 
 Hat der Kunde geantwortet, wählen Sie bei einem gesendeten Angebot **Antwort festhalten**: Sie halten seine Antwort als Aussteller fest (angenommen oder abgelehnt, das Datum, wie sie Sie erreicht hat); es ist Ihr Vermerk, nicht seine Unterschrift, und ein Angebot nach seinem Datum kann nicht mehr angenommen werden. Bei einem angenommenen Angebot wählen Sie **Dieses Angebot berechnen**, legen die Daten fest und **Rechnung prüfen**: Die Rechnung wird aus der angenommenen Revision vorab berechnet und mit dem Angenommenen verglichen. Weicht sie ab (Datum, Kundendaten oder Steuerangaben haben sich geändert), bestätigen Sie, dass Sie sie geprüft haben; was noch nicht ausgestellt werden kann, wird genannt. Dann **Rechnung ausstellen**: Ein Angebot ergibt eine Rechnung, was danach auch mit ihr geschieht.
 
-Wie lange ein neues Angebot gültig bleibt, wenn Sie kein Enddatum angeben, und die längste Gültigkeit, die Sie zulassen, sind Ihre eigenen Einstellungen: **Standardgültigkeit eines Angebots** (zunächst 30 Tage) und **Längste Gültigkeit eines Angebots** (zunächst 365 Tage), in den Einstellungen des Arbeitsbereichs. Eine längere Gültigkeit wird beim Speichern des Angebots abgelehnt.
+Wie lange ein neues Angebot gültig bleibt, wenn Sie kein Enddatum angeben, und die längste Gültigkeit, die Sie zulassen, sind Ihre eigenen Einstellungen: **Ein neues Angebot gilt für** (zunächst 30 Tage) und **Ein Angebot gilt höchstens** (zunächst 365 Tage), in den Einstellungen des Arbeitsbereichs. Eine längere Gültigkeit wird beim Speichern des Angebots abgelehnt.
 
-**Positionsnummern.** Jede Position eines Angebots oder Kundenauftrags hat eine Nummer mit höchstens vier Ziffern, und die Positionen stehen in der Reihenfolge ihrer Nummern. Ein neues Dokument nummeriert seine Positionen 0010, 0020, 0030; eine am Ende hinzugefügte Position erhält die letzte Nummer plus 10. Die Pfeile neben der Nummer einer Position verschieben sie nach oben oder unten: Sie erhält eine Nummer zwischen ihren neuen Nachbarn (ganz oben die Hälfte der ersten) und die anderen Positionen behalten ihre. Nur wenn dort keine Nummer frei ist, rücken die folgenden Positionen um eins auf, bis zur nächsten Lücke, und ein Hinweis nennt die geänderten Positionen. Sie können eine Nummer selbst eingeben, so geschrieben, wie Sie sie wollen (007 bleibt 007): nur Ziffern, von 1 bis 9999, und keine, die eine andere Position schon hat (007 und 0007 sind dieselbe Nummer). **Positionen neu nummerieren** setzt jede Position auf 0010, 0020, … zurück. Ein aus einem Angebot erstellter Auftrag behält die Nummern des Angebots, und das gedruckte Angebot und die Auftragsbestätigung zeigen sie. Der Abstand von 10 ist Ihre Einstellung **Schrittweite der Positionsnummern von Angeboten und Aufträgen** in den Arbeitsbereichseinstellungen.
+**Positionsnummern.** Jede Position eines Angebots oder Kundenauftrags hat eine Nummer mit höchstens vier Ziffern, und die Positionen stehen in der Reihenfolge ihrer Nummern. Ein neues Dokument nummeriert seine Positionen 0010, 0020, 0030; eine am Ende hinzugefügte Position erhält die letzte Nummer plus 10. Die Pfeile neben der Nummer einer Position verschieben sie nach oben oder unten: Sie erhält eine Nummer zwischen ihren neuen Nachbarn (ganz oben die Hälfte der ersten) und die anderen Positionen behalten ihre. Nur wenn dort keine Nummer frei ist, rücken die folgenden Positionen um eins auf, bis zur nächsten Lücke, und ein Hinweis nennt die geänderten Positionen. Sie können eine Nummer selbst eingeben, so geschrieben, wie Sie sie wollen (007 bleibt 007): nur Ziffern, von 1 bis 9999, und keine, die eine andere Position schon hat (007 und 0007 sind dieselbe Nummer). **Positionen neu nummerieren** setzt jede Position auf 0010, 0020, … zurück. Ein aus einem Angebot erstellter Auftrag behält die Nummern des Angebots, und das gedruckte Angebot und die Auftragsbestätigung zeigen sie. Der Abstand von 10 ist Ihre Einstellung **Positionen von Angeboten und Aufträgen zählen in Schritten von** in den Arbeitsbereichseinstellungen.
 
 Bei einem gesendeten Angebot öffnet **PDF teilen** das Angebot als Dokument: ein Angebot mit eigener Referenz und Gültigkeit, dem Kunden, den Positionen und dem, was sie ergeben, so wie beim Senden festgeschrieben (netto, Umsatzsteuer je Satz und Gesamtbetrag). Es ist nie eine Rechnung und trägt keine Rechnungsnummer. Sie können es ansehen, speichern oder teilen.
 
@@ -3665,7 +3671,7 @@ Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ände
 
 **Im Voraus bezahlt.** Kommt Geld vor der Rechnung an, öffnen Sie den bestätigten Auftrag und wählen **Zahlung erfassen**: Der Kunde ist der des Auftrags, die Zahlungsart die dort vereinbarte und der Betrag der Rest seiner Summe; ändern Sie, was abweicht. Die Zahlungen eines Auftrags übersteigen nie seine Summe. Wie jede Zahlung, die Sie für jemand anderen erfassen, wartet sie auf ihre Bestätigung, und bis dahin sagt der Auftrag, dass der Betrag darauf wartet. Ein Kunde ohne Konto kann sie nicht bestätigen, das tun Ihre Prüfer: jemand anderes als Sie, oder Sie als Inhaber, wenn in der Validierungsregel für Zahlungen **Die Inhaberschaft darf das Eigene freigeben** eingeschaltet ist. Danach sagt der Auftrag, wie viel im Voraus erhalten wurde, und das Geld ist ein Guthaben auf dem Konto des Kunden. Sie ist keine Rechnung, und es wird keine Umsatzsteuer darauf berechnet: Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern. Ist der Auftrag abgerechnet, schlägt er **… dieser Rechnung zuordnen** vor; das öffnet die Zahlung mit den offenen Rechnungen des Kunden, nichts wird von selbst zugeordnet. Stornieren Sie den Auftrag, bleibt das Guthaben auf dem Konto des Kunden. Ist der Auftrag berechnet, wird eine Zahlung auf seiner Rechnung erfasst, wie auf jeder anderen: Öffnen Sie sie und tippen Sie auf **Zahlung erhalten**; dieselbe Zahlungsart und der noch offene Betrag sind schon eingetragen, siehe [Eine Rechnung verfolgen](help:user.invoicing.open).
 
-**Ein Rabatt auf den Auftrag.** Unter **Auftragsrabatt** im Editor geben Sie einen Prozentsatz von 0 bis 100 auf den ganzen Auftrag. Jede Position, die etwas aus Ihrem Katalog verkauft, kostet dann ihren Listenpreis abzüglich dieses Prozentsatzes und zeigt **Auftragsrabatt** mit dem Listenpreis und dem Prozentsatz daneben. Er tritt an die Stelle dessen, was mit dem Kunden vereinbart ist, und einer Aktion, auch wenn diese niedriger sind: Neben der Position lesen Sie weiterhin, was der **verhandelte Preis wäre**. Von Hand eingegebene Preise bleiben, ebenso Positionen, die nichts aus dem Katalog verkaufen, etwa eine Lieferpauschale, und Artikel ohne Listenpreis. Der Rabatt wird immer vom Listenpreis abgezogen und zählt daher einmal, so oft Sie auch speichern. Leeren Sie das Feld und speichern Sie, nehmen die Positionen wieder ihre hinterlegten Preise. Eine Änderung behält den Rabatt und die bestätigten Preise; ändern Sie dort den Rabatt, werden seine Positionen neu berechnet. Der höchste erlaubte Rabatt ist die Einstellung **Höchster Rabatt auf einen Auftrag (%)**. Ein Angebot hat keinen solchen Rabatt.
+**Ein Rabatt auf den Auftrag.** Unter **Auftragsrabatt** im Editor geben Sie einen Prozentsatz von 0 bis 100 auf den ganzen Auftrag. Jede Position, die etwas aus Ihrem Katalog verkauft, kostet dann ihren Listenpreis abzüglich dieses Prozentsatzes und zeigt **Auftragsrabatt** mit dem Listenpreis und dem Prozentsatz daneben. Er tritt an die Stelle dessen, was mit dem Kunden vereinbart ist, und einer Aktion, auch wenn diese niedriger sind: Neben der Position lesen Sie weiterhin, was der **verhandelte Preis wäre**. Von Hand eingegebene Preise bleiben, ebenso Positionen, die nichts aus dem Katalog verkaufen, etwa eine Lieferpauschale, und Artikel ohne Listenpreis. Der Rabatt wird immer vom Listenpreis abgezogen und zählt daher einmal, so oft Sie auch speichern. Leeren Sie das Feld und speichern Sie, nehmen die Positionen wieder ihre hinterlegten Preise. Eine Änderung behält den Rabatt und die bestätigten Preise; ändern Sie dort den Rabatt, werden seine Positionen neu berechnet. Der höchste erlaubte Rabatt ist die Einstellung **Höchster Rabatt auf einen Auftrag**. Ein Angebot hat keinen solchen Rabatt.
 
 **Mit wem sprechen.** Der Datensatz eines Kunden listet unter **Kontakte** die Personen, die Sie bei diesem Kunden kennen (angezeigt, solange Kundenaufträge eingeschaltet sind). Wer die Kunden verwaltet, fügt mit **Neuer Kontakt** einen hinzu: Name, Funktion, E-Mail, Telefon und eine Notiz, und kann einen zum **Bevorzugten Kontakt** machen. **Stilllegen** lässt einen Kontakt auf den Aufträgen, die ihn nennen, schlägt ihn aber für nichts Neues mehr vor, und **Zurückholen** macht das rückgängig; **Löschen** entfernt die Daten der Person beim Kunden, und ein Auftrag, der sie nannte, behält seine eigene Kopie. Im Auftragseditor schlägt **Ansprechpartner** die Kontakte des Kunden vor, den bevorzugten zuerst, dann, wenn der Kunde mit einem anderen Unternehmen verbunden ist, die Personen auf dessen veröffentlichter Karte. Wählen Sie **Andere Person**, um jemanden einzugeben, und **Als Kontakt speichern**, um ihn als Kontakt des Kunden zu behalten. Der Auftrag behält eine Kopie der Person; ist er bestätigt, steht diese Kopie fest, sodass ein später geänderter oder gelöschter Kontakt sie unverändert lässt. Die Seite des Auftrags nennt **Ansprechpartner:**, und das Teilen seiner Bestätigung schlägt zuerst die E-Mail des Ansprechpartners vor, sonst die des Kunden.
 
@@ -4036,7 +4042,7 @@ In Deutschland ist ein Verkauf an der Kasse abgeschlossen, sobald eine TSE (tech
 
 Jeder Verkauf einer deutschen Kasse hat dann eine TSE-Transaktion ab seiner ersten Position: der erste Artikel im Warenkorb startet sie, jede Änderung des Warenkorbs aktualisiert dieselbe Transaktion, und die Zahlung beendet sie und signiert den Verkauf. Ist die Zahlung angefragt, wartet der Warenkorb auf die Antwort der TSE: um ihn zu ändern, wird die Zahlung des Verkaufs zuerst abgebrochen, und ein signierter Verkauf wird so abgeschlossen, wie er signiert wurde. Ein Verkauf, der vor der Zahlung aufgegeben wird (Warenkorb geleert oder für den nächsten Kunden verworfen), wird bei der TSE abgebrochen, und ein Verkauf, der beim Schließen der Kassensitzung noch offen ist, dann; was die TSE nicht erreichte, wird dort abgebrochen, sobald sie wieder antwortet. Hat die Kasse die TSE noch nicht erreicht, fragt sie sie ein weiteres Mal, bevor sie den Verkauf verweigert, nie in einer Schleife. Der Beleg druckt die TSE-Transaktion, ihren Start und ihr Ende, den Signaturzähler, die Signatur, die Seriennummer der TSE und die der Kasse sowie den QR-Code der TSE. Ist die TSE nicht erreichbar, ist der Verkauf trotzdem abgeschlossen, der Ausfall wird festgehalten, und der Beleg druckt **TSE-Ausfall: dieser Beleg ist nicht von der TSE signiert**. Eine Korrektur eines deutschen Verkaufs (eine Rückgabe oder ein Storno seiner Positionen) wird genauso signiert, als eigene Transaktion mit den Beträgen, die sie gutschreibt, negativ, und ihr Beleg druckt sie; ist die TSE nicht erreichbar, ist sie mit ihrem Ausfall abgeschlossen. Auch das Geld, das für eine Korrektur zurückgegeben wird, und Bargeld, das in die Schublade eingelegt oder ihr entnommen wird, werden signiert, jeweils als eigene Transaktion; ist die TSE nicht erreichbar, werden sie mit dem Ausfall erfasst. In der Demo ist die Kasse des Hauses in Leipzig eine deutsche Kasse: ein Becher, von der TSE signiert und zurückgenommen, auch die Rückgabe signiert, und ein zweiter, verkauft, während die TSE nicht erreichbar war.
 
-**Inbetriebnahme.** Eine Kasse verkauft erst, wenn sie dort, wo sie steht, in Betrieb genommen ist. Die Bereitschaft der Kasse (die Checklisten-Schaltfläche an der Kasse) nennt unter **Inbetriebnahme**, was das Land verlangt: in Frankreich unter der Kassenpflicht das **Zertifikat oder Bescheinigung der App-Version** und die **Installationskennung der Kasse**; in Deutschland die **Zertifizierung der TSE** der verbundenen TSS, für jede Kasse die **Registrierung der Kasse als Client beim TSE-Anbieter** und eine **Live** verbundene TSE (eine Test-TSS nimmt nichts in Betrieb). Der Inhaber erfasst jeden Nachweis mit **Nachweis erfassen**: seine Referenz, die App-Version, die er abdeckt, wo er eine abdeckt, und wahlweise bis wann er gilt. Ein Nachweis für eine andere Version, einen anderen Standort oder eine andere TSS, oder einer, dessen Datum vorbei ist, zählt nicht mehr. Ohne ihn kann der Inhaber eine **Befreiung erteilen**, mit ihrer **Grundlage** und dem Tag, an dem sie **Läuft ab am**, beides Pflicht; die Bereitschaft sagt dann **Befreit bis** zu diesem Tag, danach ist die Kasse wieder nicht in Betrieb genommen. Die Inbetriebnahme wird beim Öffnen einer Kasse und vor der Nummerierung jedes Verkaufs erneut geprüft. Ein Kassierer sieht den Stand und seine Daten; die Nachweise, die Grundlage der Befreiung und der Grund eines Ausfalls werden dem Inhaber und wer die Standorte verwaltet gezeigt. In Deutschland verkauft eine Kasse, deren TSE nicht antwortet, weiter; jeder Beleg druckt den TSE-Ausfall und seit wann er besteht. Ist der Ausfall älter als die **Frist bei TSE-Ausfall (Stunden)** (eine Einstellung der Kasse, standardmäßig 48: ein Produktstandard, keine gesetzliche Schwelle, von einer Steuerberatung zu bestätigen), werden neue Verkäufe abgelehnt, bis die TSE antwortet oder der Inhaber **Verkauf wieder öffnen** wählt und eine **Begründung** angibt, die den Verkauf für einen weiteren Zeitraum öffnet. Standardmäßig warnt die Inbetriebnahme nur: Eine nicht in Betrieb genommene Kasse öffnet und verkauft weiter unter einem Hinweis, was fehlt, jede Sitzung und jeder Beleg hält es fest, und auch die Frist bei TSE-Ausfall warnt nur. Der Inhaber stellt **Inbetriebnahme der Kassen** mit **Modus der Inbetriebnahme ändern** auf **Durchsetzen**, was erst angenommen wird, wenn die Nachweise oder eine Befreiung vorliegen; dann gelten die Ablehnungen oben.
+**Inbetriebnahme.** Eine Kasse verkauft erst, wenn sie dort, wo sie steht, in Betrieb genommen ist. Die Bereitschaft der Kasse (die Checklisten-Schaltfläche an der Kasse) nennt unter **Inbetriebnahme**, was das Land verlangt: in Frankreich unter der Kassenpflicht das **Zertifikat oder Bescheinigung der App-Version** und die **Installationskennung der Kasse**; in Deutschland die **Zertifizierung der TSE** der verbundenen TSS, für jede Kasse die **Registrierung der Kasse als Client beim TSE-Anbieter** und eine **Live** verbundene TSE (eine Test-TSS nimmt nichts in Betrieb). Der Inhaber erfasst jeden Nachweis mit **Nachweis erfassen**: seine Referenz, die App-Version, die er abdeckt, wo er eine abdeckt, und wahlweise bis wann er gilt. Ein Nachweis für eine andere Version, einen anderen Standort oder eine andere TSS, oder einer, dessen Datum vorbei ist, zählt nicht mehr. Ohne ihn kann der Inhaber eine **Befreiung erteilen**, mit ihrer **Grundlage** und dem Tag, an dem sie **Läuft ab am**, beides Pflicht; die Bereitschaft sagt dann **Befreit bis** zu diesem Tag, danach ist die Kasse wieder nicht in Betrieb genommen. Die Inbetriebnahme wird beim Öffnen einer Kasse und vor der Nummerierung jedes Verkaufs erneut geprüft. Ein Kassierer sieht den Stand und seine Daten; die Nachweise, die Grundlage der Befreiung und der Grund eines Ausfalls werden dem Inhaber und wer die Standorte verwaltet gezeigt. In Deutschland verkauft eine Kasse, deren TSE nicht antwortet, weiter; jeder Beleg druckt den TSE-Ausfall und seit wann er besteht. Ist der Ausfall älter, als **Die Kasse verkauft ohne ihre TSE weiter für** erlaubt (eine Einstellung der Kasse, standardmäßig 48 Stunden: ein Produktstandard, keine gesetzliche Schwelle, von einer Steuerberatung zu bestätigen), werden neue Verkäufe abgelehnt, bis die TSE antwortet oder der Inhaber **Verkauf wieder öffnen** wählt und eine **Begründung** angibt, die den Verkauf für einen weiteren Zeitraum öffnet. Standardmäßig warnt die Inbetriebnahme nur: Eine nicht in Betrieb genommene Kasse öffnet und verkauft weiter unter einem Hinweis, was fehlt, jede Sitzung und jeder Beleg hält es fest, und auch die Frist bei TSE-Ausfall warnt nur. Der Inhaber stellt **Inbetriebnahme der Kassen** mit **Modus der Inbetriebnahme ändern** auf **Durchsetzen**, was erst angenommen wird, wenn die Nachweise oder eine Befreiung vorliegen; dann gelten die Ablehnungen oben.
 
 #### Steuerexport und Mitteilungsbogen (Deutschland)
 
@@ -4122,7 +4128,7 @@ Schalten Sie **Offline verkaufen, nur bar** ein (die Funktion Kassensitzungen wi
 
 Die Kasse sucht ihre Verbindung von selbst wieder, **Verbindung jetzt suchen** tut es sofort. Ist die Verbindung zurück, werden die Verkäufe der Reihe nach gesendet, jeder unter der Nummer, mit der er entstand; ein bereits empfangener Verkauf wird also nie doppelt gezählt. Die Kasse sagt dann, wie viele erfasst wurden und, für jeden vom Server abgelehnten Verkauf, warum (zum Beispiel: der Preis hat sich stärker geändert als erlaubt, oder der Artikel wird nicht mehr verkauft); das Bargeld eines abgelehnten Verkaufs bleibt in der Kassenzählung. Wurde die Sitzung inzwischen geschlossen, sagt die Kasse: „Die Sitzung wurde geschlossen: Diese Verkäufe bleiben für eine Leitung auf dem Gerät.“ Die Verkäufe bleiben auf dem Gerät, bis eine Leitung sie bearbeitet hat.
 
-Drei Einstellungen des Betriebs begrenzen, was angenommen wird: **Längste Offline-Zeit (Minuten)**, **Höchstzahl Offline-Verkäufe je Kassensitzung** und **Erlaubte Preisabweichung offline (%)**. Sind die Offline-Daten des Geräts nicht lesbar, wird offline nichts verkauft, und die Kasse sagt, warum. Daten einer neueren Version der App warten, bis die App aktualisiert ist: Nichts wird verworfen. Hat der Speicher des Geräts nicht geantwortet, versucht **Erneut lesen** es noch einmal. Lesbare, aber nicht stimmige Daten repariert eine Leitung mit **Offline-Daten reparieren**: Jeder unterscheidbare Verkauf bleibt einmal erhalten und wird gesendet, zwei verschiedene Verkäufe unter einer Nummer werden zurückgehalten. Gar nicht lesbare Daten verwirft eine Leitung mit **Offline-Daten verwerfen**, nach einer Warnung: Die Verkäufe darin werden nicht gesendet. Vor einer Reparatur oder einem Verwerfen werden die Daten so, wie sie waren, mit der entscheidenden Person auf dem Gerät beiseitegelegt; ist dafür kein Platz, wird nichts verworfen. Reparieren oder verwerfen kann nur, wer die Kassen gestalten darf; eine Kassenkraft erfährt, dass eine Leitung entscheidet.
+Drei Einstellungen des Betriebs begrenzen, was angenommen wird: **Die Kasse darf ohne Verbindung verkaufen für**, **Verkäufe ohne Verbindung je Kassensitzung höchstens** und **Der Preis eines Verkaufs ohne Verbindung darf abweichen um**. Sind die Offline-Daten des Geräts nicht lesbar, wird offline nichts verkauft, und die Kasse sagt, warum. Daten einer neueren Version der App warten, bis die App aktualisiert ist: Nichts wird verworfen. Hat der Speicher des Geräts nicht geantwortet, versucht **Erneut lesen** es noch einmal. Lesbare, aber nicht stimmige Daten repariert eine Leitung mit **Offline-Daten reparieren**: Jeder unterscheidbare Verkauf bleibt einmal erhalten und wird gesendet, zwei verschiedene Verkäufe unter einer Nummer werden zurückgehalten. Gar nicht lesbare Daten verwirft eine Leitung mit **Offline-Daten verwerfen**, nach einer Warnung: Die Verkäufe darin werden nicht gesendet. Vor einer Reparatur oder einem Verwerfen werden die Daten so, wie sie waren, mit der entscheidenden Person auf dem Gerät beiseitegelegt; ist dafür kein Platz, wird nichts verworfen. Reparieren oder verwerfen kann nur, wer die Kassen gestalten darf; eine Kassenkraft erfährt, dass eine Leitung entscheidet.
 
 ### Belege und Kartenantworten an der Kasse
 
@@ -4884,11 +4890,11 @@ Sie möchten eine einzelne Funktion ein- oder ausschalten.
 
 Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space und möchten, dass die App dazu passt. Der Einrichtungsleitfaden fragt es im ersten Schritt; hier können Sie es später ändern.
 
-<!-- image: user-workspace-settings--business-kind -->
+![](assets/help/images/user-workspace-settings--business-kind.de.b800f8256.jpg)
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings).
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=business), Abschnitt **Betrieb**.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?**, wählen Sie eine Art und kreuzen Sie darunter weitere Arten an, wenn das Unternehmen mehreres ist (optional).
 3. Lesen Sie die Listen **Kommt dazu** und **Fällt weg**, nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten, und tippen Sie auf **Das nehmen**.
 
@@ -4911,14 +4917,14 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
-Sie möchten, dass der Space weiß, wo er seinen Sitz hat. **Workspace** öffnet sich bei **Allgemeine Angaben**.
+Sie möchten, dass der Space weiß, wo er seinen Sitz hat. **Workspace** zeigt die Liste seiner Abschnitte: Am Computer bleibt die Liste neben dem Abschnitt stehen, den Sie lesen; auf dem Telefon kommt zuerst die Liste, und ein Abschnitt öffnet sich an ihrer Stelle.
 
-![](assets/help/images/user-workspace-settings--country.de.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--country.de.b800f8256.jpg)
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings).
-2. Wählen Sie unter **Allgemeine Angaben** das **Land**.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=general), Abschnitt **Allgemeine Angaben**.
+2. Wählen Sie das **Land**.
 3. Tippen Sie unten auf **Speichern**.
 
 **Gut zu wissen**
@@ -4935,11 +4941,11 @@ Sie möchten, dass der Space weiß, wo er seinen Sitz hat. **Workspace** öffnet
 
 Sie möchten, dass Preise und Tage so gezählt werden, wie Ihr Space zählt.
 
-![](assets/help/images/user-workspace-settings--currency-timezone.de.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--currency-timezone.de.b800f8256.jpg)
 
 **Schritte**
 
-1. Wählen Sie in [Workspace](app:/workspace-settings) unter **Allgemeine Angaben** die **Währung**.
+1. Wählen Sie in [Workspace](app:/workspace-settings?section=general) unter **Allgemeine Angaben** die **Währung**.
 2. Suchen Sie die **Zeitzone** und wählen Sie sie aus.
 3. Tippen Sie auf **Speichern**.
 
@@ -4956,11 +4962,11 @@ Sie möchten, dass Preise und Tage so gezählt werden, wie Ihr Space zählt.
 
 Sie möchten, dass Einladungen und Dokumente die Sprache Ihrer Gemeinschaft sprechen.
 
-![](assets/help/images/user-workspace-settings--language.de.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--language.de.b800f8256.jpg)
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) unter **Allgemeine Angaben** die **Sprache des Arbeitsbereichs**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=general) unter **Allgemeine Angaben** die **Sprache des Arbeitsbereichs**.
 2. Wählen Sie eine Sprache oder **App-Sprache des Absenders**.
 3. Tippen Sie auf **Speichern**.
 
@@ -4977,11 +4983,11 @@ Sie möchten, dass Einladungen und Dokumente die Sprache Ihrer Gemeinschaft spre
 
 Sie möchten, dass Ihre Rechnungen und Briefe auf dem Papier gedruckt werden, das Ihr Land verwendet.
 
-<!-- image: user-workspace-settings--paper -->
+![](assets/help/images/user-workspace-settings--paper.de.b800f8256.jpg)
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) unter **Allgemeine Angaben** das **Papier der Dokumente**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=general) unter **Allgemeine Angaben** das **Papier der Dokumente**.
 2. Behalten Sie das in Ihrem Land übliche Papier, oder wählen Sie ein anderes, das es erlaubt.
 3. Tippen Sie auf **Speichern**.
 
@@ -5004,7 +5010,7 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) die **Stammdaten**, oder wählen Sie im Menü unter **Workspace einrichten** die **Stammdaten**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=appearance) die **Stammdaten**, oder wählen Sie im Menü unter **Workspace einrichten** die **Stammdaten**.
 2. Tippen Sie in **Suchen**, um nur die Karten zu behalten, deren Name passt.
 3. Tippen Sie auf eine Karte und bearbeiten Sie ihre Einträge auf dem Bildschirm, den sie öffnet.
 
@@ -5077,7 +5083,7 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 - Wählbar sind nur Leistungen, die als Sitzung angeboten werden: Gibt es keine, sagt es das Blatt.
 - Die öffentliche Seite zeigt eine Fachkraft erst, wenn sie selbst zugestimmt hat; ein geänderter Name oder Text fragt erneut.
 - Eine Fachkraft wird nie gelöscht: Nehmen Sie sie außer Betrieb und holen Sie sie aus der Liste zurück.
-- Eine Lehrkraft mit eigenem Unternehmen in der App kann mit diesem verknüpft werden, mit dessen Zustimmung: Öffnen Sie die Lehrkraft und nutzen Sie **Eigenes Unternehmen** (zum Code siehe [Einen Rechnungskunden mit seinem Unternehmen verknüpfen](help:user.money.customers.link)).
+- Eine Lehrkraft mit eigenem Unternehmen in der App kann mit diesem verknüpft werden, mit dessen Zustimmung: Öffnen Sie die Lehrkraft und nutzen Sie **Verknüpftes Unternehmen** (zum Code siehe [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link)).
 
 #### Zeiten und Ausnahmen
 
@@ -5104,7 +5110,7 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 **Schritte**
 
 1. Öffnen Sie **Stammdaten** und tippen Sie auf **Stundenplan**.
-2. Tippen Sie auf **Kurs zur Woche hinzufügen**, wählen Sie **Kurs**, **Lehrende und Organisierende** (oder die **Fachkraft**, wenn eine Person jeden Kurs leitet), **Raum** und **Tag** und stellen Sie die Uhrzeit ein.
+2. Tippen Sie auf **Kurs zur Woche hinzufügen**, wählen Sie den **Kurs** oder **Neuer Kurs** (siehe [Ihr erster Kurs](help:user.sessions.timetable.first)), **Lehrende und Organisierende** (oder die **Fachkraft**, wenn eine Person jeden Kurs leitet), den **Raum** oder **Noch kein Raum** und den **Tag**. Stellen Sie den **Beginn** ein.
 3. Prüfen Sie **Dauer in Minuten** und **Plätze** (aus dem Kurs übernommen) und den **Erster Tag**, dann speichern: Die Seite sagt, wie viele Sitzungen angelegt wurden.
 
 **Gut zu wissen**
@@ -5114,11 +5120,27 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 - An einem Schließtag oder Feiertag wird keine Sitzung angelegt; ein Kurs am Samstag oder Sonntag wird wie jeder andere angelegt.
 - Tippen Sie oben auf die Zeile mit den Wochen im Voraus, dann auf **Wochen im Voraus**, um zu ändern, wie viele Wochen im Voraus Sitzungen angelegt werden; jede Stunde kommen die nächsten hinzu.
 - Eine Fachkraft oder ein Raum, die zu der Zeit schon belegt sind, werden abgelehnt, und die Meldung nennt den Tag.
-- **Wenn an dem Tag die Uhr umgestellt wird** entscheidet über eine Uhrzeit, die die Umstellung überspringt oder wiederholt: **Zeit vor der Umstellung** oder **Zeit nach der Umstellung**.
+- **Wenn an dem Tag die Uhr umgestellt wird** unter **Mehr** entscheidet über eine Uhrzeit, die die Umstellung überspringt oder wiederholt: **Zeit vor der Umstellung** oder **Zeit nach der Umstellung**.
 - Wird ein Eintrag außer Betrieb genommen, entfallen seine Sitzungen ohne Buchung; eine gebuchte Sitzung bleibt, wie sie ist. **Ausgemustert** listet solche Kurse, um sie zurückzuholen.
 - Planen Sie einen Kurs, den Sie selbst geben, und haben Sie Ihrer Nennung noch nicht zugestimmt, fragt das Kursformular einmal: **Meinen Namen den Kunden zeigen**. Nur Sie selbst können zustimmen.
 
 **Siehe auch:** [Kurse im Kalender planen](help:user.sessions.planner) · [Fachkräfte](help:user.sessions.practitioners) · [Kursräume](help:user.sessions.rooms)
+
+#### Ihr erster Kurs
+
+Ein Studio, das noch keine Kurse, Lehrenden oder Räume hat, setzt seinen ersten Kurs mit einem einzigen Formular in den Stundenplan.
+
+1. Tippen Sie in **Stundenplan** auf **Kurs zur Woche hinzufügen**. **Neuer Kurs**, **Sie** und **Noch kein Raum** sind schon gewählt.
+2. Füllen Sie **Name des Kurses** und **Preis** aus. Unter dem Preis steht, was Kunden zahlen.
+3. Tippen Sie auf jeden **Tag**, an dem der Kurs stattfindet, und stellen Sie den **Beginn** ein.
+4. Prüfen Sie **Dauer in Minuten** (60) und **Plätze** (12, oder so viele, wie der Raum fasst, wenn es weniger sind), dann tippen Sie auf **Speichern**.
+
+- Mehrere Tage werden auf einmal gespeichert, alle mit derselben Uhrzeit. Danach steht jeder Tag für sich im Stundenplan: Öffnen Sie ihn, um nur diesen Tag zu ändern.
+- Der Kurs steht dann unter **Leistungen**, und wer ihn gibt, unter **Fachkräfte**. **Sie** verknüpft Ihr eigenes Konto; Kunden lesen Ihren Namen erst, wenn Sie zustimmen.
+- Auch mit **Noch kein Raum** kann der Kurs gebucht werden: Stundenplan und Kalender sagen es, und Kunden lesen keinen Ort. Öffnen Sie ihn später und wählen Sie den **Raum**.
+- Kann ein Tag nicht gespeichert werden, weil die Lehrperson oder der Raum belegt ist, wird nichts gespeichert, und das Formular behält, was Sie eingetragen haben.
+
+**Siehe auch:** [Als Sitzung angeboten](help:user.money.services.session) · [Fachkräfte](help:user.sessions.practitioners) · [Kursräume](help:user.sessions.rooms)
 
 #### Eine Kursreihe im Stundenplan
 
@@ -5476,9 +5498,9 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 **Gut zu wissen**
 
 - Sie brauchen die Rechte **Teilnehmerlisten der Kurse sehen**, um eine Liste zu lesen, und **Anwesenheit in Kursen erfassen**, um einzuchecken. Administratoren haben sie standardmäßig; andere erhalten sie über die Rollenverwaltung.
-- Das Team erfasst standardmäßig ab 30 Minuten vor dem Beginn (Einstellung **Kurse: Erfassung öffnet (Minuten vorher)**); eine Person erfasst sich in der App ab 15 Minuten vorher bis zum Ende selbst (**Kurse: Selbsterfassung (Minuten vorher)**, 0 schaltet es aus), nie über einen Platz, den das Team als nicht erschienen markiert hat. Wer zu früh eincheckt, liest, wann es öffnet: **Das Einchecken öffnet um 12:00.**
+- Das Team erfasst standardmäßig ab 30 Minuten vor dem Beginn (Einstellung **Kurse: Erfassung öffnet vor dem Beginn**); eine Person erfasst sich in der App ab 15 Minuten vorher bis zum Ende selbst (**Kurse: Selbsterfassung öffnet vor dem Beginn**, 0 schaltet es aus), nie über einen Platz, den das Team als nicht erschienen markiert hat. Wer zu früh eincheckt, liest, wann es öffnet: **Das Einchecken öffnet um 12:00.**
 - Neben der Ankunftszeit nennt die Teilnehmerliste, wie erfasst wurde, wenn es nicht das Team war: **Über die App eingecheckt** für eine Person, die sich selbst erfasst hat, **Am Eingang eingecheckt** für einen Badge am Tablet am Eingang.
-- Die Anwesenheit schließt standardmäßig 30 Minuten nach dem Ende (Einstellung **Kurse: Anwesenheit schließt (Minuten danach)**): danach wird niemand mehr erfasst oder markiert, und wer nicht gekommen ist, gilt dann nach der No-Show-Regel des Betriebs als nicht erschienen.
+- Die Anwesenheit schließt standardmäßig 30 Minuten nach dem Ende (Einstellung **Kurse: Anwesenheit bleibt nach dem Ende offen für**): danach wird niemand mehr erfasst oder markiert, und wer nicht gekommen ist, gilt dann nach der No-Show-Regel des Betriebs als nicht erschienen.
 - Nach dem Schließen kann eine als nicht erschienen markierte Person, die doch da war, noch zählen: Tippen Sie in ihrer Zeile auf **Verspätetes Einchecken melden**. Das ist eine Anfrage, über die die Validierenden entscheiden (Validierungsregel **Verspätetes Einchecken in einen Kurs**); die Zeile bleibt **Nicht erschienen**, bis sie angenommen ist. Angenommen, gilt die Person als eingecheckt und was ihr Platz verbraucht hat, kommt einmal zurück; abgelehnt, ändert sich nichts. Ein Platz wird einmal geprüft, und für die Anfrage gibt es keine Frist.
 - Bei einer noch bevorstehenden Einheit unter **Meine** tippen Sie auf **Vertretung anfragen**, wenn Sie sie nicht geben können. Fügen Sie bei Bedarf einen Hinweis hinzu und tippen Sie auf **Anfrage senden**: Die Personen, die die Einheiten planen, erhalten sie einmal und entscheiden darüber (Validierungsregel **Vertretung für eine Einheit**). Sie bleiben die leitende Person, bis die Planung dies ändert; solange eine Anfrage offen ist, wird eine zweite für dieselbe Einheit abgelehnt.
 - Über den Personen einer Einheit steht ihre **Notiz zur Einheit**: ein kurzer organisatorischer Hinweis (der Raum hat sich geändert, die Matten mitbringen), höchstens 500 Zeichen. Tippen Sie auf **Notiz schreiben** oder **Notiz bearbeiten** und dann auf **Notiz speichern**; die Notiz zeigt, wer sie zuletzt geschrieben hat und wann, und eine leere Notiz entfernt sie. Die leitende Person der Einheit und wer für alle leitenden Personen bucht, lesen und schreiben sie; eine andere leitende Person sieht nichts davon. Gesundheit oder Falldetails einer Kundin oder eines Kunden gehören nie hierher, sondern in die Kundenakte.
@@ -5665,7 +5687,7 @@ Ein Unternehmen kann seine Datenschutzverzeichnisse führen: seine **Aufbewahrun
 
 Ihre Artikel, Angebote und Rechnungen werden in Einheiten gemessen, und manche Einheiten rechnen sich in andere um: 1 km sind 1000 m. Jeder Betrieb beginnt mit den üblichen Einheiten (Stück, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); eigene ergänzen Sie selbst, etwa eine Kabeltrommel zu 50 m.
 
-<!-- image: user-workspace-settings--units -->
+![](assets/help/images/user-workspace-settings--units.de.b800f8256.jpg)
 
 **Schritte**
 
@@ -5709,7 +5731,7 @@ Ein Kassenterminal ist der kleine Bildschirm an der Theke, der Zahlungen annimmt
 - **Von selbst wiedergefunden.** Ein Terminal, das über dieses Gerät verbunden ist, wird von selbst wieder verbunden, wenn es zurückkommt: nachdem sein Kabel gezogen und wieder eingesteckt wurde, nach dem Ruhezustand des Computers, an einem anderen Anschluss oder wenn DesKilo neu startet. Inzwischen zeigt **Terminals an diesem Gerät**, dass es gesucht wird, mit den bisherigen Versuchen; endet die Suche, steht dort, dass das Terminal nicht wiedergefunden wurde, und **Vergessen** beendet die Suche. Auch **Beenden** an einem Terminal beendet das. Ein Terminal, das Sie gerade von diesem Gerät aus installiert haben, wird beim Start verbunden, ohne erneut **Über dieses Gerät verbinden** zu drücken. Jeder Anschluss sagt, was er ist (der Installationsanschluss des Terminals, sein eigener USB oder ein Anschluss unbekannter Art) und warum er nicht nutzbar ist: Eine andere App belegt ihn, der Computer verweigert ihn, oder der Treiber des USB-Chips des Terminals ist nicht installiert. Im selben Fenster **Wartezeiten** legt **Ein Terminal wiederfinden** den ersten Versuch (nach 2 Sekunden), die längste Pause zwischen zwei Versuchen (60 Sekunden), das Ende der Suche (nach 60 Minuten) und die Wartezeit, bis sich ein Terminal an einem Anschluss meldet (12 Sekunden), fest. Sie werden nur auf diesem Gerät gespeichert.
 - Ein Terminal mit Touchscreen, das der App folgt (Verwendung **auto**), zeigt ebenfalls einen wechselnden QR-Code und verbindet sich selbst wie ein Terminal ohne Touchscreen: Tippen Sie auf **Verbinden**, nichts ist einzugeben.
 - Ein Code, den ein falsches Terminal zu oft vorlegt, ist verbraucht (standardmäßig 5-mal). Beide Zahlen stehen in den Einstellungen des Unternehmens: **Verbindungscode eines Geräts: Minuten** und **Verbindungscode eines Geräts: Versuche**.
-- Ein Terminal verkauft nur für einen Kassierer, der es in seiner eigenen Anmeldung freigegeben hat. **Kassierer eines Geräts: Minuten** (standardmäßig 30) legt fest, wie lange eine Freigabe gilt, nie länger als die Anmeldung des Kassierers; Abmelden beendet sie.
+- Ein Terminal verkauft nur für einen Kassierer, der es in seiner eigenen Anmeldung freigegeben hat. **Ein Kassierer bleibt an einem Kassenterminal angemeldet für** (standardmäßig 30 Minuten) legt fest, wie lange eine Freigabe gilt, nie länger als die Anmeldung des Kassierers; Abmelden beendet sie.
 - **Auf einem Kassenterminal verkaufen.** In **Kassen und Schubladen** listet **Kassenterminals** die verbundenen Terminals für alle, die verkaufen dürfen. Ein Terminal, das **Bittet um einen Kassierer**, bietet **Auf diesem Terminal in meinem Namen verkaufen** an: Von da an verkauft es in Ihrem Namen bis zur angezeigten Zeit (**Sie verkaufen darauf bis** …). **Beenden** hält es an; das Terminal behält seinen Warenkorb und bittet erneut um einen Kassierer. Unter **Geräte** sagt jedes Terminal, wer darauf verkauft und bis wann, und der Inhaber kann es **Beenden**.
 - Ein Terminal zeigt höchstens 6 Seiten des Layouts seiner Kasse und 24 Tasten je Seite. Ist das veröffentlichte Layout größer, sagt das die Karte des Terminals in **Geräte**, und das Terminal behält sein bisheriges Layout.
 - **Vorschau auf dem Terminal** zeigt, was ein Terminal vom veröffentlichten Layout seiner Kasse zeigt, bevor Sie ein Terminal verbinden (sobald eine Kasse gewählt ist) und auf der Karte jedes Terminals: jede Seite in den Proportionen des Terminals, die Tasten, die es ausführt, und die Tasten, die es ausgraut, mit Grund: ein Artikel, der nicht mehr verkauft wird, eine Kategorietaste, deren Seite es nicht zeigt, oder eine Taste, die es noch nicht ausführt (nur an der Kasse der App).
@@ -5781,7 +5803,7 @@ Ihr Unternehmen hat Standorte im Ausland, in einem anderen Land oder einer ander
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) die **Organisation**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=business) unter **Betrieb** die **Organisation**.
 2. Gehört das Unternehmen noch zu keiner Organisation, tippen Sie auf **Dieses Unternehmen zum Hauptsitz einer Organisation machen** und geben Sie ihr einen Namen.
 3. Tippen Sie auf **Eines meiner Unternehmen hinzufügen**, um ein anderes Unternehmen, dessen Inhaber Sie sind, zu einem Haus der Organisation zu machen.
 4. Tippen Sie neben einem Haus auf **Aus der Organisation nehmen**, um es wieder zu einem eigenständigen Unternehmen zu machen.
@@ -5830,17 +5852,17 @@ Sie führen zwei oder mehr Unternehmen und wollen auf einen Blick sehen, wo jede
 
 Sie möchten Ihre Postadresse auf dem Papier, das der Space verschickt.
 
-![](assets/help/images/user-workspace-settings--address.de.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--address.de.b800f8256.jpg)
 
 **Schritte**
 
-1. Füllen Sie in [Workspace](app:/workspace-settings) unter **Allgemeine Angaben** **Adresse des Workspace** aus.
-2. Tippen Sie auf **Speichern**.
+1. Tippen Sie in [Workspace](app:/workspace-settings?section=general) unter **Allgemeine Angaben** auf **Adresse des Workspace**: Es öffnet sich [Rechtliche Identität & E-Rechnung](app:/legal-identity).
+2. Füllen Sie Straße, Postleitzahl und Ort aus und tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
-- Es ist freier Text, der so auf Briefen und Rechnungen gedruckt wird.
-- Die strukturierte Adresse, die eine E-Rechnung braucht, ist ein eigener Eintrag unter der rechtlichen Identität.
+- Die Adresse wird einmal eingegeben: Briefe, Rechnungen und E-Rechnungen nehmen sie von dort.
+- Nur ein Inhaber kann sie ändern. Alle anderen, die diese Seite öffnen, lesen sie.
 
 **Siehe auch:** [Land](help:user.workspace.settings.country)
 
@@ -5850,11 +5872,11 @@ Sie möchten Ihre Postadresse auf dem Papier, das der Space verschickt.
 
 Sie möchten, dass Mitglieder die WhatsApp-Gruppe Ihrer Gemeinschaft finden.
 
-![](assets/help/images/user-workspace-settings-community--whatsapp-group.de.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-community--whatsapp-group.de.b254ff59b.jpg)
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) **Gemeinschaft und Einladungen**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=community) **Gemeinschaft und Einladungen**.
 2. Fügen Sie den Einladungslink der Gruppe bei **Link zur WhatsApp-Gruppe** ein.
 3. Tippen Sie auf **Speichern**.
 
@@ -5871,11 +5893,11 @@ Sie möchten, dass Mitglieder die WhatsApp-Gruppe Ihrer Gemeinschaft finden.
 
 Sie möchten, dass Einladungen nach Ihnen klingen, in jeder Sprache, die Sie nutzen.
 
-![](assets/help/images/user-workspace-settings-community--invitation-message.de.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-community--invitation-message.de.b254ff59b.jpg)
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) **Gemeinschaft und Einladungen**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=community) **Gemeinschaft und Einladungen**.
 2. Wählen Sie unter **Sprache der Nachricht**, in welcher Sprache Sie den Text bearbeiten.
 3. Schreiben Sie den Text. Tippen Sie auf ein Etikett wie {firstName} oder {inviteLink}, um es dort einzufügen, wo der Cursor steht.
 4. Tippen Sie auf **Speichern**.
@@ -5894,11 +5916,11 @@ Sie möchten, dass Einladungen nach Ihnen klingen, in jeder Sprache, die Sie nut
 
 Sie möchten, dass alle, die beitreten, mit demselben Abonnement und derselben Regel beginnen, wenn ihre Tage aufgebraucht sind.
 
-![](assets/help/images/user-workspace-settings-members--defaults.de.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-members--defaults.de.b800f8256.jpg)
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) **Neue Mitglieder**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=membership) **Neue Mitglieder**.
 2. Stellen Sie den Prozentsatz **Abonnement** mit den Schaltflächen Minus und Plus ein.
 3. Wählen Sie **Gesperrt, sobald aufgebraucht**, **Nutzungsabhängig zahlen** oder **Muss ein Paket kaufen**.
 4. Tippen Sie auf **Speichern**.
@@ -5920,7 +5942,7 @@ Ein Studio plant in Schritten von fünf Minuten, ein Büro bucht halbe Tage. Sag
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings), tippen Sie auf **Einstellungswerte** und gehen Sie zu **Kalender**.
+1. Öffnen Sie [Workspace](app:/workspace-settings), tippen Sie auf **Betrieb** → **Einstellungswerte** und gehen Sie zu **Buchungen**.
 2. Wählen Sie **Gezeigte Stunden** und **Tage einer Woche** und womit sich der Kalender öffnet: **Erste Ansicht am Computer** und **Erste Ansicht am Telefon**.
 3. Stellen Sie **Schritt beim Verschieben** und **Dauer eines neuen Eintrags** auf die Minuten, in denen Ihr Unternehmen arbeitet.
 4. Unter **Wofür eine Farbe steht** wählen Sie, ob eine Farbe den Kurs, die Person oder den Raum bedeutet.
@@ -5939,11 +5961,11 @@ Ein Studio plant in Schritten von fünf Minuten, ein Büro bucht halbe Tage. Sag
 
 Sie möchten, dass die App Ihre Wörter verwendet: einen anderen Namen für einen Platz, für einen Status auf dem Plan, für einen Tab.
 
-![](assets/help/images/user-workspace-settings-wording.de.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-wording.de.b800f8256.jpg)
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) **Darstellung und Bezeichnungen** und tippen Sie auf **Wortwahl**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=appearance) **Darstellung und Bezeichnungen** und tippen Sie auf **Wortwahl**.
 2. Finden Sie ein Wort mit **Wort suchen** oder tippen Sie auf **Nur geänderte**, um zu sehen, was Sie umbenannt haben.
 3. Tippen Sie auf den Stift daneben und geben Sie Ihr Wort ein, je Sprache.
 
@@ -5962,11 +5984,11 @@ Sie möchten, dass die App Ihre Wörter verwendet: einen anderen Namen für eine
 
 Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leitet daraus ihr helles und ihr dunkles Design ab.
 
-![](assets/help/images/user-workspace-settings-colours--colours.de.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--colours.de.b254ff59b.jpg)
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) **Darstellung und Bezeichnungen** und tippen Sie auf **Farben**. Die Zeile ist da, solange **Farben des Arbeitsbereichs** in den Funktionen eingeschaltet ist.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=appearance) **Darstellung und Bezeichnungen** und tippen Sie auf **Farben**. Die Zeile ist da, solange **Farben des Arbeitsbereichs** in den Funktionen eingeschaltet ist.
 2. Tippen Sie auf eine der Farben oder geben Sie einen Code wie #0F766E bei **Farbe** ein.
 3. Prüfen Sie **So sieht es aus**, in **Hell** und **Dunkel**.
 4. Tippen Sie auf **Speichern**. **Produktfarben** entfernt Ihre.
@@ -5985,7 +6007,7 @@ Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leit
 
 Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, denen eine Person angehört.
 
-![](assets/help/images/user-workspace-settings-colours--pattern.de.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--pattern.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -6005,7 +6027,7 @@ Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, d
 
 Sie möchten ein kleines Zeichen, das für den Space steht: Buchstaben auf einer Farbe oder Ihr eigenes Logo.
 
-![](assets/help/images/user-workspace-settings-colours--branding.de.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--branding.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -6027,11 +6049,11 @@ Sie möchten ein kleines Zeichen, das für den Space steht: Buchstaben auf einer
 
 Sie haben den Plan über ein Foto gezeichnet und möchten, dass der Raum durch die Möbel scheint.
 
-![](assets/help/images/user-workspace-settings-appearance--desk-transparency.de.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-appearance--desk-transparency.de.b254ff59b.jpg)
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](app:/workspace-settings) **Darstellung und Bezeichnungen**.
+1. Öffnen Sie in [Workspace](app:/workspace-settings?section=appearance) **Darstellung und Bezeichnungen**.
 2. Ziehen Sie den Regler **Tisch-Transparenz**. Der Wert erscheint als *Deckkraft*.
 3. Tippen Sie auf **Speichern**.
 
@@ -6050,11 +6072,11 @@ Sie möchten, dass Menschen außerhalb Ihres Spaces ihn finden und sehen, was er
 
 Wählen Sie **Ausstattung** und **Barrierefreiheit** nur für Angaben, die Sie bestätigen können. Eine nicht angekreuzte Option veröffentlicht keine Information zu diesem Punkt; sie bedeutet nicht, dass der Betrieb unzugänglich ist. Die **Öffnungszeiten** folgen den konfigurierten Wochentagen, Arbeitszeiten und der Zeitzone eines Betriebs mit buchbaren Plätzen. Ändern Sie diese über **Verfügbarkeit bearbeiten**. Solange sie nicht konfiguriert sind, steht dort **Nicht veröffentlicht**. Ein Betrieb ohne buchbare Plätze kann seine üblichen Zeiten als Text in der eigenen Zeitzone angeben. Das sind regelmäßige Öffnungszeiten, keine Zusage aktueller Verfügbarkeit und kein Schließkalender. Das Speichern anderer Felder erhält diese Angaben; das Abwählen entfernt eine Angabe aus der veröffentlichten Liste.
 
-![](assets/help/images/user-workspace-settings-public-page.de.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-public-page.de.b800f8256.jpg)
 
 **Schritte**
 
-1. Öffnen Sie [Öffentliche Workspace-Seite](app:/settings/public-page) oder tippen Sie oben in **Workspace** darauf.
+1. Öffnen Sie [Öffentliche Workspace-Seite](app:/settings/public-page) oder tippen Sie in **Workspace** unter **Betrieb** darauf.
 2. Schalten Sie **Im öffentlichen Verzeichnis sichtbar** ein.
 3. Wählen Sie die Art des Gastgebers und füllen Sie **Beschreibung**, **Öffentliche Adresse**, **Öffentliche E-Mail**, **Öffentliche Telefonnummer** und **Website** aus.
 4. Tippen Sie auf **Speichern und externe Ansicht öffnen**.
@@ -6300,11 +6322,11 @@ Sie möchten manche Dokumente für alle und manche nur für den Vorstand.
 
 Sie möchten eine Datei mit Etagenplan und Einstellungen, als Sicherung, zur Wiederverwendung oder zum Umzug in einen anderen Space.
 
-![](assets/help/images/user-workspace-settings-tools--tools.de.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-tools--tools.de.b800f8256.jpg)
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) und gehen Sie zu **Vorlagen und Daten**.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=tools) und gehen Sie zu **Vorlagen und Daten**.
 2. Tippen Sie auf **Workspace exportieren (XML)**.
 
 **Gut zu wissen**
@@ -6323,7 +6345,7 @@ Sie möchten eine exportierte Datei auf einen Space anwenden.
 
 **Schritte**
 
-1. Tippen Sie in [Workspace](app:/workspace-settings) unter **Vorlagen und Daten** auf **Workspace importieren (XML)**.
+1. Tippen Sie in [Workspace](app:/workspace-settings?section=tools) unter **Vorlagen und Daten** auf **Workspace importieren (XML)**.
 2. Wählen Sie die Datei und lesen Sie die Vorschau: Etagen, Büros, Tische, Plätze und Konfiguration.
 3. Tippen Sie auf **Ersetzen und importieren**.
 
@@ -6869,7 +6891,7 @@ Sie möchten wählen, wann die beiden automatischen Rechnungen hinausgehen: das 
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) und die Gruppe **Zahlungen & Abrechnung**.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=payments) und die Gruppe **Zahlungen & Abrechnung**.
 2. Tippen Sie auf **Rechnungsplan**.
 3. Schalten Sie unter **Abo, im Voraus** **Automatisch erstellen** ein oder aus und wählen Sie **Tage vor Monatsbeginn**. Die Zeile darunter nennt das sich ergebende Datum.
 4. Schalten Sie unter **Der gerade beendete Monat** **Automatisch erstellen** ein oder aus. Schalten Sie **Auch wenn nichts zu zahlen ist** ein, um ein Dokument mit dem Betrag null zu senden.
@@ -7122,7 +7144,7 @@ Sie möchten, dass Ihre Rechnungen Sie richtig benennen: wer Sie sind, wie Sie e
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) und tippen Sie auf **Rechtliche Identität & E-Rechnung**, oder gehen Sie direkt zu [Rechtliche Identität & E-Rechnung](app:/legal-identity).
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=payments) und tippen Sie auf **Rechtliche Identität & E-Rechnung**, oder gehen Sie direkt zu [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 2. Arbeiten Sie von oben nach unten: zuerst das Steuerregime, dann die Kennungen, die Adresse und die **Rechnungsangaben**.
 3. Tippen Sie auf **Speichern**: Die Schaltfläche bleibt unter der Seite sichtbar und wird angeboten, sobald sich etwas geändert hat. In einem breiten Fenster steht der Name jedes Abschnitts neben seinen Feldern.
 
@@ -8226,7 +8248,7 @@ Eine Zahlung steht schon auf dem Konto des Kunden, zum Beispiel aus dem Kontoaus
 
 Der Betrieb schuldet einem Kunden Geld aus einer Gutschrift, und Sie erfassen, dass es ausgezahlt wurde.
 
-![](assets/help/images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg)
+![](assets/help/images/user-invoicing-refunds--refund.en.b254ff59b.jpg)
 
 *Der Betrieb schuldet diese Erstattung*
 
@@ -8828,7 +8850,7 @@ Sie betreiben eine Installation, und eine neue Version der App kommt. Der Server
 
 1. Aktualisieren Sie zuerst den Server: Wenden Sie seine neuen Migrationen an, danach seine Funktionen. Für die Mitglieder ändert sich nichts: Eine bereits installierte App arbeitet weiter, denn der Server fügt nur hinzu.
 2. Veröffentlichen Sie die App. Vor jedem Upload liest der Release-Zug die Installation, an die er ausliefert, und hält an, mit den fehlenden Migrationen, wenn die Installation zurückliegt, die neue App ablehnt oder nicht gelesen werden kann. Ist die App erschienen, zeigt sie für die Serverversion *Aktuell*, und eine ältere App zeigt *Der Server ist neuer als diese App — aktualisieren Sie die App, sobald Sie können*.
-3. Erfassen Sie den Tag, an dem die neue App auf jedem Kanal verfügbar ist: [Profile](app:/profiles) → **Alle Arbeitsbereiche (Plattformbetreiber)** → **Verfügbarkeit der Apps** → **Nachweis hinzufügen**, ein Nachweis je Kanal, mit seinem Beleg. Gezählt werden die Kanäle, die unter **Plattform-Einstellungen (Standardwerte)** → **App-Versionen** zugesagt sind.
+3. Erfassen Sie den Tag, an dem die neue App auf jedem Kanal verfügbar ist: [Profile](app:/profiles) → **Alle Arbeitsbereiche (Plattformbetreiber)** → **Verfügbarkeit der Apps** → **Nachweis hinzufügen**, ein Nachweis je Kanal, mit seinem Beleg. Gezählt werden die Kanäle, die unter **Plattform-Einstellungen (Standardwerte)** → **Technisches** zugesagt sind.
 4. Lesen Sie das früheste Anheben in **Verfügbarkeit der Apps** ab: der Tag, an dem die App auf dem letzten zugesagten Kanal verfügbar wurde, plus die **Unterstützungsfrist für ältere Apps**. Solange ein zugesagter Kanal keinen Nachweis hat, zeigt die Nummer *Noch nicht fällig* mit den fehlenden Kanälen.
 5. Ab diesem Tag heben Sie die älteste App an, die die Installation annimmt, in einer eigenen Migration, die zuerst `public.app_floor_raise_check(<Nummer>)` aufruft. Vor diesem Tag, oder solange ein zugesagter Kanal keinen Nachweis hat, wird die Migration abgelehnt (DKY01) und nichts von ihr angewendet. Eine App unter der neuen Untergrenze zeigt **Diese App braucht ein Update** mit dem Weg zum Update auf ihrer Plattform; nichts, was das Mitglied eingegeben hat, geht verloren.
 
@@ -8861,7 +8883,7 @@ Sie betreiben die Installation und erfassen, seit wann jede App auf jedem Kanal 
 - Nur der Plattformbetreiber liest und erfasst die Nachweise.
 - Das früheste Anheben ist der Tag, an dem eine App dieser oder einer neueren Nummer auf dem letzten zugesagten Kanal verfügbar wurde, plus die Unterstützungsfrist.
 - Ein Nachweis wird nie geändert oder gelöscht. Von den Nachweisen einer Nummer und eines Kanals zählt der späteste Tag, eine Berichtigung zieht das Anheben also nie vor.
-- Die zugesagten Kanäle sind die Einstellungen **App-Versionen** unter **Plattform-Einstellungen (Standardwerte)**. Ist keiner zugesagt, wird kein Tag berechnet und eine Migration, die die Untergrenze anhebt, immer abgelehnt.
+- Die zugesagten Kanäle sind die Einstellungen **Technisches** unter **Plattform-Einstellungen (Standardwerte)**. Ist keiner zugesagt, wird kein Tag berechnet und eine Migration, die die Untergrenze anhebt, immer abgelehnt.
 
 **Siehe auch:** [Eine neue Version veröffentlichen: zuerst der Server](help:user.advanced.releases)
 
@@ -9447,7 +9469,7 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) oder gehen Sie den ersten Schritt des Einrichtungsleitfadens.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=business) oder gehen Sie den ersten Schritt des Einrichtungsleitfadens.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?** und wählen Sie eine Art. Ist das Unternehmen mehreres, kreuzen Sie unter **Es ist auch … (optional)** weitere Arten an.
 3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Tippen Sie dann auf **Das nehmen**.
 
@@ -9729,7 +9751,7 @@ In diesem Kapitel:
 
 Sie möchten, dass der Space weiß, wo er zu Hause ist. Diese vier Angaben bestimmen mehr, als man denkt.
 
-![](assets/help/images/setup-place-country.de.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-country.de.b800f8256.jpg)
 
 *Was jede Angabe bestimmt*
 
@@ -9742,7 +9764,7 @@ Sie möchten, dass der Space weiß, wo er zu Hause ist. Diese vier Angaben besti
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) und gehen Sie zu **Allgemeine Angaben**.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=general) und gehen Sie zu **Allgemeine Angaben**.
 2. Wählen Sie das **Land**; **Währung** und **Zeitzone** folgen, und Sie können sie korrigieren. Für das Atelier du Marché: Frankreich, EUR, Europe/Paris.
 3. Wählen Sie die **Sprache des Arbeitsbereichs** und tippen Sie auf **Speichern**.
 
@@ -9846,7 +9868,7 @@ Sie möchten den Beweis, dass der Space bereit ist, bevor Sie jemanden einladen.
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings): Die Karte **Einrichtung dieses Workspace** listet jeden Bereich mit seinem Zustand und dem nächsten Schritt auf.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=business): Die Karte **Einrichtung dieses Workspace** listet jeden Bereich mit seinem Zustand und dem nächsten Schritt auf.
 2. Öffnen Sie [Reservieren](app:/reserve). Inhaber und Administratoren mit der Berechtigung zur Konfiguration sehen die Karte *Erste Schritte in* Ihrem Space. Fehlt etwas, steht dort *Bevor hier jemand buchen kann*, mit **Einrichtung abschließen**.
 3. Buchen Sie zum Test selbst einen Platz und stornieren Sie ihn wieder.
 
@@ -10243,7 +10265,7 @@ Sie sind dabei, eine Funktion zu ändern, und möchten die Wirkung sehen, bevor 
 
 Eine Funktion ist zurückgehalten, wenn Sie sie gewählt haben, aber etwas, das sie braucht, aus ist. Ihr eigener Schalter bleibt an, weshalb man es leicht übersieht: Der Bildschirm sagt, die Funktion sei an, und die App bietet sie nicht an. Die Karte sagt, wie viele Funktionen zurückgehalten sind („… sind an, warten aber auf eine ausgeschaltete Voraussetzung“) und auf welche Voraussetzung sie warten; beheben Sie es direkt in [Funktionen](app:/features). [Was auf Sie wartet](help:user.collaborate.attention) zeigt dasselbe als eine Zeile pro ausgeschalteter Voraussetzung.
 
-Auf anderes, worauf eine Funktion warten kann, geht dieser Bildschirm nicht ein. Eine Funktion kann an und voll erlaubt sein, während ihre Angaben fehlen: Ihre rechtliche Identität, ein Standort, ein Zahlungsanbieter. Diese erscheinen in **Einrichtung dieses Workspace**, oben in den Workspace-Einstellungen: die rechtliche Identität, bei eingeschalteten **Rechnungen**, als **Rechtliche Identität und Adresse des Space**, der Rest unter **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**.
+Auf anderes, worauf eine Funktion warten kann, geht dieser Bildschirm nicht ein. Eine Funktion kann an und voll erlaubt sein, während ihre Angaben fehlen: Ihre rechtliche Identität, ein Standort, ein Zahlungsanbieter. Diese erscheinen in **Einrichtung dieses Workspace**, in den Workspace-Einstellungen unter **Betrieb**: die rechtliche Identität, bei eingeschalteten **Rechnungen**, als **Rechtliche Identität und Adresse des Space**, der Rest unter **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**.
 
 **Gut zu wissen**
 
@@ -10596,11 +10618,11 @@ Sie möchten eine Einladung, die nach Ihrem Space klingt, in der Sprache der Per
 
 ![](assets/help/images/setup-people-invite.de.b8fa17aa9.jpg)
 
-![](assets/help/images/setup-people-invitation-message--message.de.b8fa17aa9.jpg)
+![](assets/help/images/setup-people-invitation-message--message.de.b254ff59b.jpg)
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) und gehen Sie zu **Gemeinschaft und Einladungen**.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=community) und gehen Sie zu **Gemeinschaft und Einladungen**.
 2. Wählen Sie unter **Sprache der Nachricht** die Sprache, für die Sie schreiben. Die Zeile öffnet sich mit der Sprache Ihres Arbeitsbereichs.
 3. Schreiben Sie den Text. Tippen Sie auf einen Platzhalter, um ihn an der Cursorposition einzufügen. Die Grenze liegt bei 2000 Zeichen.
 4. Wiederholen Sie das für jede Sprache, die Ihre Mitglieder nutzen, und tippen Sie dann auf **Speichern**.
@@ -10740,7 +10762,7 @@ Sie möchten sicher sein, dass jede Anfrage, für die Sie eine Regel anlegen, be
 
 1. Öffnen Sie [Freigaberegeln](app:/validation) und lesen Sie jede angepasste Karte: „Alle Admins — beliebige 2“ bedeutet zwei Personen.
 2. Öffnen Sie [Mitglieder & Tarife](app:/members). Zählen Sie die aktiven Inhaber und Administratoren. Pausierte und ausgetretene Personen zählen nicht.
-3. Öffnen Sie **Einrichtung dieses Workspace** unter [Workspace](app:/workspace-settings). Der Bereich **Rollen und wer Anfragen bestätigt** sagt „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“, wenn zu wenige gezählt werden. Der Bereich wird dann erforderlich, gleich welche Art von Anfrage, und [Was auf Sie wartet](help:user.collaborate.attention) meldet ihn.
+3. Öffnen Sie **Einrichtung dieses Workspace** unter [Workspace](app:/workspace-settings?section=business). Der Bereich **Rollen und wer Anfragen bestätigt** sagt „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“, wenn zu wenige gezählt werden. Der Bereich wird dann erforderlich, gleich welche Art von Anfrage, und [Was auf Sie wartet](help:user.collaborate.attention) meldet ihn.
 4. Öffnen Sie [Ereignisse](app:/events). **Zu entscheiden** zeigt, was wartet, und eine Zeile zeigt „1/2 Validierungen“.
 
 **Gut zu wissen**
@@ -11581,14 +11603,14 @@ Sie möchten wissen, auf welche Ihrer Fehler die App hinweist und wo sie es tut,
 |---|---|---|
 | Eine Funktion, die eine andere braucht | Eine Funktion kann ohne die, die sie braucht, nicht arbeiten. Wer eine Funktion einschaltet, schaltet ihre übergeordnete ein und erfährt, was dazugekommen ist. Wer eine übergeordnete ausschaltet, hält die untergeordneten zurück und behält deren eigene Wahl. | **Funktionen**: der Schaltablauf mit Vorschau, **Benötigt** und **Wartet auf die Funktion darüber** |
 | Ein zurückgehaltener Prozess | Eine Funktion, die an ist, aber auf etwas wartet, das aus ist. | **Funktionen**, Ansicht **Prozesse**: der Zustand **Braucht Aufmerksamkeit** und sein Filter-Chip |
-| Die Bereitschaftsliste | Eine Zeile pro Bereich des Space, mit Zustand, Verantwortlichem und Ort der Einstellung. Bereiche: **Öffnungstage, Zeitzone und Währung**, **Buchbare Plätze im Grundriss**, **Mitgliedschaftsmodelle und Tarife**, **Die ersten Mitglieder einladen**, **Wie Mitglieder bezahlen**, **Rollen und wer Anfragen bestätigt**, **Export und Wiederherstellung**, **Was Mitglieder dürfen**, **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, **Eine erste Buchung** und, wenn es zutrifft, **Rechtliche Identität und Adresse des Space** (nur bei eingeschalteten **Rechnungen**), **Server und Datenbankversion** sowie **Assistentenzugang (optional)** (Letzterer nur bei eingeschalteter MCP-Schnittstelle). | **Einrichtung dieses Workspace**, oben in [Workspace](app:/workspace-settings) |
+| Die Bereitschaftsliste | Eine Zeile pro Bereich des Space, mit Zustand, Verantwortlichem und Ort der Einstellung. Bereiche: **Öffnungstage, Zeitzone und Währung**, **Buchbare Plätze im Grundriss**, **Mitgliedschaftsmodelle und Tarife**, **Die ersten Mitglieder einladen**, **Wie Mitglieder bezahlen**, **Rollen und wer Anfragen bestätigt**, **Export und Wiederherstellung**, **Was Mitglieder dürfen**, **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, **Eine erste Buchung** und, wenn es zutrifft, **Rechtliche Identität und Adresse des Space** (nur bei eingeschalteten **Rechnungen**), **Server und Datenbankversion** sowie **Assistentenzugang (optional)** (Letzterer nur bei eingeschalteter MCP-Schnittstelle). | **Einrichtung dieses Workspace**, oben in [Workspace](app:/workspace-settings?section=business) |
 | Die Zeile, die eine erste Buchung verhindert | Die Bereiche, die die Liste als **Nötig für eine erste Buchung** markiert: eine Zeitzone, eine Währung, einen Öffnungstag, einen Platz, Mitglieder mit **Buchen und Reservierungen nutzen** (ein neuer Space gewährt ihnen nichts) und, wenn eine Validierungsregel gleich welcher Art mehr Validierer verlangt, als es gibt, diese Validierer. Der Rest ist optional und lässt sich mit **Später** beiseitelegen. | **Bevor hier jemand buchen kann**, auf der Karte „Erste Schritte“ in [Reservieren](app:/reserve) |
 | Die Zeile, die eine erste Rechnung verhindert | Bei eingeschalteten **Rechnungen** die rechtliche Identität und die Adresse des Space. Ohne sie kann keine Rechnung ausgestellt werden, deshalb lässt sich der Bereich nicht beiseitelegen. | **Einrichtung dieses Workspace**: der Bereich **Rechtliche Identität und Adresse des Space**, markiert mit **Vor der Rechnungsstellung nötig**; solange er der nächste Schritt ist, lautet die Überschrift der Karte „Vor der Rechnungsstellung: …“ |
 | Was Ihre Funktionen lokal noch brauchen | Bankverbindung, ein Anbieter für Online-Zahlungen, ein E-Rechnungs-Konto, ein Standort. Die rechtliche Identität steht nicht hier: Bei eingeschalteten **Rechnungen** ist sie ein eigener Bereich (oben). | Dieselbe Karte, Bereich **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, mit **Einrichten** und **Empfohlen** |
 | Der Rechnungsschutz | Eine Rechnung wird abgelehnt, bis sie vollständig ist: die Anschrift des Workspace, seine Umsatzsteuer-Identifikationsnummer, ein Land, für das die App Rechnungen ausstellt, eine Rechtsgrundlage für eine Befreiung, Name, Anschrift und Umsatzsteuer-Identifikationsnummer des Mitglieds bei Reverse-Charge, ein gültiger Steuersatz, eine Erklärung für jede mit 0 % abgerechnete Zeile. Grenzüberschreitende, Reverse-Charge-, Ausfuhr- und steuerfreie Rechnungen werden abgelehnt: Stellen Sie sie außerhalb der App aus. | **Vor der Ausstellung bitte ergänzen**, mit den fehlenden Punkten |
 | Der Schutz bei Online-Zahlungen | Ist **Online-Zahlungen** aus, lehnt der Server eine neue Online-Zahlung ab. Eine bereits offene wird noch abgeschlossen. | Die Zahlungsbildschirme (die Funktionszeile trägt dazu keinen Hinweis) |
 | Der Validierungsschutz | **Erforderliche Validierungen** über der Zahl der verfügbaren Personen, bei jeder Art von Anfrage. | **Nicht genügend berechtigte Validierer.** im Regeleditor; „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“ in der Bereitschaftsliste, wo **Rollen und wer Anfragen bestätigt** dann erforderlich wird |
-| Die Sperre von Währung und Land | Sobald der Space ein Dokument ausgestellt oder Geld erfasst hat, lehnt der Server jede Änderung von **Währung** oder **Land** ab, ob aus dem Einstellungsformular, einem Import oder anderswo. Die Zeitzone ist nicht gesperrt. | „Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.“ beim Speichern in [Workspace](app:/workspace-settings) |
+| Die Sperre von Währung und Land | Sobald der Space ein Dokument ausgestellt oder Geld erfasst hat, lehnt der Server jede Änderung von **Währung** oder **Land** ab, ob aus dem Einstellungsformular, einem Import oder anderswo. Die Zeitzone ist nicht gesperrt. | „Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.“ beim Speichern in [Workspace](app:/workspace-settings?section=general) |
 | Der Posteingang des Inhabers | Was noch zu konfigurieren ist: eine Zeile „Einzurichten: …“ für jeden erforderlichen Bereich der Bereitschaftsliste, der nicht bereit ist, und eine Zeile „… eingeschaltete Funktionen warten auf „…““ für jede ausgeschaltete Funktion, die andere zurückhält. | [Was auf Sie wartet](help:user.collaborate.attention); ein Tippen öffnet den Bildschirm, auf dem es eingerichtet wird, oder **Funktionen** |
 | Der Schutz der Nummernkreise | Ein Neubeginn, der häufiger ist als das in der Nummer gedruckte Datum, wird abgelehnt. | [Nummernkreise](app:/settings/number-sequences), beim Speichern |
 | Die Reifeprüfung | Eine Funktion, die als **Alpha** oder **Beta** eingestuft ist. | Eine Rückfrage, bevor Sie sie einschalten, und ein Abzeichen auf jedem Schalter |
@@ -11641,7 +11663,7 @@ Sie wollen einen Beleg, kein Gefühl, bevor Sie öffnen. Einunddreißig Prüfpun
 
 | # | Prüfpunkt | Wo | So sieht es richtig aus |
 |---|---|---|---|
-| 1 | Land, Währung, Zeitzone | [Workspace](app:/workspace-settings), **Allgemeine Angaben** | Atelier du Marché: Frankreich, EUR, Europe/Paris, festgelegt vor dem ersten Dokument oder der ersten Zahlung, danach sind Währung und Land gesperrt |
+| 1 | Land, Währung, Zeitzone | [Workspace](app:/workspace-settings?section=general), **Allgemeine Angaben** | Atelier du Marché: Frankreich, EUR, Europe/Paris, festgelegt vor dem ersten Dokument oder der ersten Zahlung, danach sind Währung und Land gesperrt |
 | 2 | Sprache des Workspace | Derselbe Bildschirm | Die Sprache, in der Ihre Einladungen geschrieben sind |
 | 3 | Öffnungstage und -zeiten | [Verfügbarkeit](app:/availability) | Die Tage, an denen Sie öffnen, sind angekreuzt; die Zeiten passen zum Tag |
 | 4 | Schließtage | Verfügbarkeit, Schließtage | Feiertage und Schließungen der nächsten Monate sind eingetragen, vor dem ersten Monatsende |
@@ -11981,7 +12003,7 @@ Die Entscheidungen, denen Sie begegnen werden, haben Namen. Hier steht, was jede
 | Neubeginn der Nummerierung | Wie oft die Rechnungsnummer wieder von vorn beginnt. Das darf nicht häufiger sein als das auf der Rechnung gedruckte Datum. |
 | Umgebungspaar | Eine Testseite und eine echte Seite eines Space. |
 | Vorlage | Eine gespeicherte Einrichtung (Plan, Regeln, Tarife, Rollen), die Sie auf einen neuen Space anwenden können. Sie übernimmt nie Identität oder Zahlungsangaben. |
-| Bereitschaft | Die Checkliste oben in den Workspace-Einstellungen, die sagt, was fehlt, bevor Menschen buchen können und bevor die erste Rechnung ausgestellt wird. |
+| Bereitschaft | Die Checkliste in den Workspace-Einstellungen unter **Betrieb**, die sagt, was fehlt, bevor Menschen buchen können und bevor die erste Rechnung ausgestellt wird. |
 | Zurückgehalten | Eine Funktion, die an ist, aber auf eine andere wartet, die aus ist. |
 | Kiosk | Ein gemeinsamer Bildschirm an der Tür, an dem Mitglieder ein- und auschecken. |
 | Ausweis | Eine Karte oder ein Tag, den ein Mitglied zum Einchecken an einem Kiosk vorzeigt. |
@@ -12022,7 +12044,7 @@ Die gesamte Einrichtung auf einer Seite. *Umkehrbar* sagt Ihnen, ob Sie Ihre Mei
 
 | Schritt | Wo in der App | Wie lange | Umkehrbar? |
 |---|---|---|---|
-| 1. Land, Währung, Zeitzone, Sprache | [Workspace-Einstellungen](app:/workspace-settings) | 5 Minuten | Ja, bis zum ersten Dokument oder zur ersten Zahlung; danach sind Währung und Land gesperrt |
+| 1. Land, Währung, Zeitzone, Sprache | [Workspace-Einstellungen](app:/workspace-settings?section=general) | 5 Minuten | Ja, bis zum ersten Dokument oder zur ersten Zahlung; danach sind Währung und Land gesperrt |
 | 2. Grundriss | [Space-Editor](app:/editor) | 30 Minuten | Ja, bis zur ersten Reservierung; danach Objekt für Objekt bearbeiten |
 | 3. Öffnungsregeln | Verfügbarkeit | 10 Minuten | Ja |
 | 4. Funktionen | [Funktionen](app:/features) | 10 Minuten | Ja. Ausschalten stoppt die neue Nutzung und löscht nichts |

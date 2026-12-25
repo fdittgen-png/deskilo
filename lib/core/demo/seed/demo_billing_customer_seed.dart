@@ -7,6 +7,12 @@
 import '../data/demo_customers_domain.dart';
 import '../data/fake_billing_customers.dart';
 
+/// The country of the organisation and of the customers near it.
+const _country = 'FR';
+
+/// The customer that is Bruno's business Kessler Conseil: linked to it, and it rents places here.
+const demoKesslerCustomerId = 'demo-customer-kessler';
+
 const _customers = <BillingParty>[
   BillingParty(
     subjectId: 'demo-customer-lumi',
@@ -17,7 +23,7 @@ const _customers = <BillingParty>[
       street: '1 rue du Port',
       postalCode: '34120',
       city: 'Pezenas',
-      countryCode: 'FR',
+      countryCode: _country,
       vatId: 'FR12345678901',
       email: 'compta@lumi.example',
     ),
@@ -48,6 +54,19 @@ const _customers = <BillingParty>[
       city: 'Hamburg',
       countryCode: 'DE',
       vatId: 'DE123456789',
+    ),
+  ),
+  BillingParty(
+    subjectId: demoKesslerCustomerId,
+    revision: 1,
+    capacity: 'business',
+    draft: BillingPartyDraft(
+      company: 'Kessler Conseil',
+      street: '8 rue des Remparts',
+      postalCode: '34120',
+      city: 'Pézenas',
+      countryCode: _country,
+      legalId: '81234567800019',
     ),
   ),
 ];

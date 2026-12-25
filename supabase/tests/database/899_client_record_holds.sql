@@ -261,10 +261,10 @@ select is(pg_temp.run_as(2, pg_temp.holds_sql(k)), 'ERR DKO01 the next page is a
                ('no time', jsonb_build_object('id', pg_temp.u(1), 'placed_at', 'soon')),
                ('no id', '{"id": "one", "placed_at": "2026-12-01T10:00:00Z"}'::jsonb), ('empty', '{"id": null, "placed_at": null}'::jsonb)) x(what, k);
 select is(pg_temp.run_as(4, pg_temp.holds_sql('"later"')), pg_temp.closed(), 'and who may not see the page is not told so');
--- 120 more records of Dan's, each held since one and the same time, after the holds that are there
+-- 120 more records of Dan's, each held since one and the same time, after the holds that are there, whatever the day
 do $d$ begin perform pg_temp.record(1000 + n, 206, null) from generate_series(1, 121) n; end $d$;
 insert into public.client_record_holds (workspace_id, record_id, reason, placed_by_member_id, placed_at)
-select pg_temp.u(101), pg_temp.u(1000 + n), 'Many', pg_temp.u(202), timestamptz '2027-01-10 10:00:00.123456+00' from generate_series(1, 120) n;
+select pg_temp.u(101), pg_temp.u(1000 + n), 'Many', pg_temp.u(202), date_trunc('day', now()) + interval '16 days 10:00:00.123456' from generate_series(1, 120) n;
 -- every page in the order they came: the page, the place in it and the hold; [p_between] is run after the first
 create function pg_temp.pages(p_between text default null) returns table (page int, id uuid) language plpgsql as $f$
 declare
@@ -286,7 +286,7 @@ select is((select array_agg(id order by n) from turned),
           'none lost and none repeated among 120 of one time, the business first and then by time');
 create temp table while_turned as select row_number() over () as n, p.* from pg_temp.pages(format(
   'insert into public.client_record_holds (workspace_id, record_id, reason, placed_by_member_id, placed_at) values (%L, %L, %L, %L, %L)',
-  pg_temp.u(101), pg_temp.u(1121), 'Later', pg_temp.u(202), '2027-01-11 10:00:00+00')) p;
+  pg_temp.u(101), pg_temp.u(1121), 'Later', pg_temp.u(202), date_trunc('day', now()) + interval '17 days 10 hours')) p;
 select is((select array_agg(id order by n) from while_turned), (select array_agg(id order by n) from turned) || pg_temp.hold_of(1121),
           'a hold placed while the pages are turned moves none and comes last');
 create temp table while_released as select row_number() over () as n, p.* from pg_temp.pages(format(

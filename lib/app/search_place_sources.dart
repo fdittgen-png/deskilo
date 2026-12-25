@@ -15,6 +15,7 @@ import '../core/i18n/format_controller.dart';
 import '../core/l10n/context_l10n.dart';
 import '../core/l10n/lexicon.dart';
 import '../core/navigation/routes.dart';
+import '../core/text/search_match.dart';
 import '../core/time/clock.dart';
 import '../features/plan/domain/seat.dart';
 import '../features/plan/providers/floor_plan_providers.dart';
@@ -27,6 +28,7 @@ import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import '../l10n/app_localizations.dart';
+import 'search_reads.dart';
 
 typedef _F = WorkspaceFeature;
 typedef _P = WorkspacePermission;
@@ -126,8 +128,8 @@ class _PlaceSource implements SearchSource {
   @override
   Future<List<SearchResult>> search(String query) async {
     final found = <SearchResult>[];
-    for (final level in await _ref.read(levelsProvider.future)) {
-      final plan = await _ref.read(floorPlanProvider(level.id).future);
+    for (final level in await searchRead(_ref, levelsProvider.future)) {
+      final plan = await searchRead(_ref, floorPlanProvider(level.id).future);
       for (final o in plan.offices) {
         if (o.name.trim().isEmpty || !searchMatches(query, [o.name, _office])) {
           continue;
@@ -175,9 +177,9 @@ class _TodayBookingSource implements SearchSource {
     final now = _ref.read(clockProvider).now();
     final today = dayKeyOf(_ref.read(businessDateOfProvider)(now));
     final format = _ref.read(appFormatProvider);
-    final names = await _ref.read(memberNamesProvider.future);
-    final places = await _ref.read(targetNamesProvider.future);
-    final bookings = await _ref.read(reservationsForDayProvider(today).future);
+    final names = await searchRead(_ref, memberNamesProvider.future);
+    final places = await searchRead(_ref, targetNamesProvider.future);
+    final bookings = await searchRead(_ref, reservationsForDayProvider(today).future);
     return [
       for (final r in bookings)
         if (r.status != ReservationStatus.cancelled &&

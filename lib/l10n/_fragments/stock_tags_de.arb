@@ -1,6 +1,6 @@
 {
   "@@locale": "de",
-  "settingLabelStockTagRebindGraceDays": "Tage, bevor ein entferntes Etikett neu vergeben wird",
+  "settingLabelStockTagRebindGraceDays": "Ein entferntes Etikett ist wieder verwendbar nach",
   "settingHintStockTagRebindGraceDays": "Wie viele Tage nach dem Entfernen ein Etikettencode wieder gebunden werden darf. 0 heißt sofort. Ein gültiges Etikett wird nie doppelt gebunden.",
   "settingLabelStockRepeatedScan": "Ein erneut gescannter Code",
   "settingHintStockRepeatedScan": "Was ein Warenblatt tut, wenn derselbe Code noch einmal gescannt wird: eins mehr zur Zeile hinzufügen oder die Menge erfragen.",

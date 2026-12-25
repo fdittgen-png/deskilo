@@ -31,7 +31,7 @@ You want the app to match your business before you set anything up. The first st
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings), or take the first step of the setup guide.
+1. Open [Workspace](app:/workspace-settings?section=business), or take the first step of the setup guide.
 2. Tap **What kind of business is it?** and choose a kind. If the business is several things, tick further kinds under **It is also… (optional)**.
 3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Then tap **Use this**.
 

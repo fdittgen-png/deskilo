@@ -24,6 +24,8 @@
   "moneyExpensePending": "Dépense soumise — en attente d'approbation.",
   "expenseCategoryCoffee": "Café et cuisine",
   "expenseCategorySupplies": "Fournitures",
+  "expenseCategoryRent": "Loyer",
+  "expenseCategorySubscriptions": "Abonnements",
   "expenseCategoryEquipment": "Équipement",
   "expenseCategoryOther": "Autre",
   "plansEditorTitle": "Formules",

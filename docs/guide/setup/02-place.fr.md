@@ -30,7 +30,7 @@ Vous voulez que l’espace sache où il vit. Ces quatre choix pèsent plus qu’
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings) et allez à **Informations générales**.
+1. Ouvrez [Espace](app:/workspace-settings?section=general) et allez à **Informations générales**.
 2. Choisissez le **Pays** ; la **Devise** et le **Fuseau horaire** suivent, et vous pouvez les corriger. Pour l’Atelier du Marché : France, EUR, Europe/Paris.
 3. Choisissez la **Langue de l'espace**, puis touchez **Enregistrer**.
 
@@ -138,7 +138,7 @@ Vous voulez la preuve que l’espace est prêt, avant d’inviter qui que ce soi
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings) : la carte **Mise en place de cet espace** liste chaque domaine avec son état, et l’étape suivante.
+1. Ouvrez [Espace](app:/workspace-settings?section=business) : la carte **Mise en place de cet espace** liste chaque domaine avec son état, et l’étape suivante.
 2. Ouvrez [Réserver](app:/reserve). Les propriétaires et les administrateurs qui ont la permission de configuration voient la carte *Premiers pas dans* votre espace. S’il manque quelque chose, elle dit *Avant que quiconque puisse réserver ici*, avec **Terminer la mise en place**.
 3. Réservez vous-même une place pour tester, puis annulez-la.
 

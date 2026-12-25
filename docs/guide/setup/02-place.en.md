@@ -30,7 +30,7 @@ You want the space to know where it lives. These four choices drive more than th
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and go to **General details**.
+1. Open [Workspace](app:/workspace-settings?section=general) and go to **General details**.
 2. Pick the **Country**; the **Currency** and **Time zone** follow, and you can correct them. For Atelier du Marché: France, EUR, Europe/Paris.
 3. Pick the **Workspace language**, then tap **Save**.
 
@@ -138,7 +138,7 @@ You want proof that the space is ready, before you invite anyone. Two cards say 
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings): the card **Setting up this space** lists each area with its state, and the next step.
+1. Open [Workspace](app:/workspace-settings?section=business): the card **Setting up this space** lists each area with its state, and the next step.
 2. Open [Reserve](app:/reserve). Owners and administrators with the configuration permission see the card **Get started in** your space. If something is missing it says **Before anyone can book here**, with **Finish setting up**.
 3. Book one seat yourself as a test, then cancel it.
 

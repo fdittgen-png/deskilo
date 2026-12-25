@@ -4,7 +4,7 @@
   "@settingGroupMessaging": {
     "description": "#2487 settings: Settings group title."
   },
-  "settingLabelMessagingEditWindowMinutes": "Bearbeitungsfenster für Nachrichten",
+  "settingLabelMessagingEditWindowMinutes": "Eine gesendete Nachricht lässt sich ändern für",
   "@settingLabelMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting label."
   },

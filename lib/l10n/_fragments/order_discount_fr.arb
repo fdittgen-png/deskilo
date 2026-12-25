@@ -56,7 +56,7 @@
       }
     }
   },
-  "settingLabelSalesMaxOrderDiscount": "Remise maximale sur une commande (%)",
+  "settingLabelSalesMaxOrderDiscount": "Remise maximale sur une commande",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },

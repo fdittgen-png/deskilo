@@ -24,6 +24,8 @@
   "moneyExpensePending": "Gasto enviado — esperando aprobación.",
   "expenseCategoryCoffee": "Café y cocina",
   "expenseCategorySupplies": "Material",
+  "expenseCategoryRent": "Alquiler",
+  "expenseCategorySubscriptions": "Suscripciones",
   "expenseCategoryEquipment": "Equipamiento",
   "expenseCategoryOther": "Otro",
   "plansEditorTitle": "Planes",

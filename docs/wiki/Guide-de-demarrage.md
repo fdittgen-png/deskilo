@@ -78,7 +78,7 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 
 **Étapes**
 
-1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), ou suivez la première étape du guide de configuration.
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), ou suivez la première étape du guide de configuration.
 2. Touchez **Quel genre d’activité est-ce ?** et choisissez un genre. Si l’activité est plusieurs choses à la fois, cochez d’autres genres sous **C’est aussi… (facultatif)**.
 3. Lisez les deux listes, **S’active** et **Se désactive**. Chaque ligne est cochée : décochez ce que vous ne voulez pas. Ce dont une ligne a besoin, ou ce qui part avec elle, est indiqué dessous. Un **Commerce** choisit aussi son type ici. Touchez ensuite **Utiliser cela**.
 
@@ -372,7 +372,7 @@ Dans ce chapitre :
 
 Vous voulez que l’espace sache où il vit. Ces quatre choix pèsent plus qu’il n’y paraît.
 
-<p><img src="images/setup-place-country.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-country.fr.b254ff59b.jpg" width="280"></p>
 
 *Ce que décide chaque choix*
 
@@ -385,7 +385,7 @@ Vous voulez que l’espace sache où il vit. Ces quatre choix pèsent plus qu’
 
 **Étapes**
 
-1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) et allez à **Informations générales**.
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) et allez à **Informations générales**.
 2. Choisissez le **Pays** ; la **Devise** et le **Fuseau horaire** suivent, et vous pouvez les corriger. Pour l’Atelier du Marché : France, EUR, Europe/Paris.
 3. Choisissez la **Langue de l'espace**, puis touchez **Enregistrer**.
 
@@ -493,7 +493,7 @@ Vous voulez la preuve que l’espace est prêt, avant d’inviter qui que ce soi
 
 **Étapes**
 
-1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) : la carte **Mise en place de cet espace** liste chaque domaine avec son état, et l’étape suivante.
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) : la carte **Mise en place de cet espace** liste chaque domaine avec son état, et l’étape suivante.
 2. Ouvrez [Réserver](https://fdittgen-png.github.io/deskilo/#/reserve). Les propriétaires et les administrateurs qui ont la permission de configuration voient la carte *Premiers pas dans* votre espace. S’il manque quelque chose, elle dit *Avant que quiconque puisse réserver ici*, avec **Terminer la mise en place**.
 3. Réservez vous-même une place pour tester, puis annulez-la.
 
@@ -904,7 +904,7 @@ Vous êtes sur le point de modifier une fonctionnalité et vous voulez voir l’
 
 Une fonctionnalité est retenue quand vous l’avez choisie mais que quelque chose dont elle a besoin est désactivé. Son propre interrupteur reste activé, c’est pourquoi on la manque facilement : l’écran dit que la fonctionnalité est activée, et l’application ne la propose pas. La carte indique combien de fonctionnalités sont retenues (« … sont activées mais attendent un prérequis désactivé ») et quel prérequis elles attendent, et vous corrigez cela dans [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features) même. [Ce qui vous attend](Guide-utilisateur#ce-qui-vous-attend) montre la même chose, en une ligne par prérequis désactivé.
 
-D’autres choses qu’une fonctionnalité peut attendre ne figurent pas sur cet écran. Une fonctionnalité peut être activée et pleinement autorisée alors que ses informations manquent : votre identité légale, un site, un prestataire de paiement. Elles apparaissent dans **Mise en place de cet espace**, en haut des réglages de l’espace : l’identité légale, quand **Factures** est activé, sous **L'identité légale et l'adresse de l'espace**, le reste sous **Informations requises par vos fonctionnalités (identité, banque, plateformes)**.
+D’autres choses qu’une fonctionnalité peut attendre ne figurent pas sur cet écran. Une fonctionnalité peut être activée et pleinement autorisée alors que ses informations manquent : votre identité légale, un site, un prestataire de paiement. Elles apparaissent dans **Mise en place de cet espace**, dans les réglages de l’espace, sous **Activité** : l’identité légale, quand **Factures** est activé, sous **L'identité légale et l'adresse de l'espace**, le reste sous **Informations requises par vos fonctionnalités (identité, banque, plateformes)**.
 
 **Bon à savoir**
 
@@ -1265,11 +1265,11 @@ Vous voulez une invitation qui ressemble à votre espace, dans la langue de la p
 
 <p><img src="images/setup-people-invite.fr.b8fa17aa9.jpg" width="280"></p>
 
-<p><img src="images/setup-people-invitation-message--message.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-people-invitation-message--message.fr.b254ff59b.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) et allez à **Communauté et invitations**.
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community) et allez à **Communauté et invitations**.
 2. Sous **Langue du message**, choisissez la langue pour laquelle vous écrivez. La ligne s’ouvre sur la langue de votre espace.
 3. Rédigez le texte. Touchez une balise pour l’insérer à l’endroit du curseur. La limite est de 2 000 caractères.
 4. Recommencez pour chaque langue que vos membres utilisent, puis touchez **Enregistrer**.
@@ -1413,7 +1413,7 @@ Vous voulez être sûr que chaque demande pour laquelle vous créez une règle p
 
 1. Ouvrez [Règles de validation](https://fdittgen-png.github.io/deskilo/#/validation) et lisez chaque carte personnalisée : « Tous les admins — n’importe lesquels 2 » veut dire deux personnes.
 2. Ouvrez [Membres et forfaits](https://fdittgen-png.github.io/deskilo/#/members). Comptez les propriétaires et administrateurs actifs. Les personnes en pause ou sorties ne comptent pas.
-3. Ouvrez **Mise en place de cet espace** dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings). Le domaine **Rôles et validation des demandes** dit « Une règle demande plus de validateurs que cet espace n’en compte » quand il en compte trop peu. Le domaine devient alors obligatoire, quel que soit le type de demande, et [Ce qui vous attend](Guide-utilisateur#ce-qui-vous-attend) le signale.
+3. Ouvrez **Mise en place de cet espace** dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business). Le domaine **Rôles et validation des demandes** dit « Une règle demande plus de validateurs que cet espace n’en compte » quand il en compte trop peu. Le domaine devient alors obligatoire, quel que soit le type de demande, et [Ce qui vous attend](Guide-utilisateur#ce-qui-vous-attend) le signale.
 4. Ouvrez [Événements](https://fdittgen-png.github.io/deskilo/#/events). **À décider** montre ce qui attend, et une ligne affiche « 1/2 validations ».
 
 **Bon à savoir**
@@ -2286,14 +2286,14 @@ Vous voulez savoir lesquelles de vos erreurs l'app vous signalera, et où, pour 
 |---|---|---|
 | Une fonction qui en demande une autre | Une fonction ne peut pas marcher sans celle dont elle dépend. Activer une fonction active sa fonction parente et nomme ce qui s'est activé. Désactiver une fonction parente retient ses enfants et conserve leur propre choix. | **Fonctionnalités** : le parcours d'activation avec son aperçu, **Nécessite** et **En attente de la fonction au-dessus** |
 | Un processus retenu | Une fonction activée qui attend quelque chose de désactivé. | **Fonctionnalités**, vue **Processus** : l'état **À examiner** et sa pastille de filtre |
-| La liste de préparation | Une ligne par domaine de l'espace, avec son état, qui agit et où le régler. Domaines : **Jours d’ouverture, fuseau horaire et devise**, **Places réservables sur le plan**, **Formules d’adhésion et tarifs**, **Inviter les premiers membres**, **Comment les membres paient**, **Rôles et validation des demandes**, **Export et restauration**, **Ce que les membres peuvent faire**, **Informations requises par vos fonctionnalités (identité, banque, plateformes)**, **Une première réservation** et, le cas échéant, **L'identité légale et l'adresse de l'espace** (seulement quand **Factures** est activé), **Serveur et version de la base** et **Accès des assistants (facultatif)** (ce dernier seulement quand l'interface MCP est activée). | **Mise en place de cet espace**, en haut d'[Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) |
+| La liste de préparation | Une ligne par domaine de l'espace, avec son état, qui agit et où le régler. Domaines : **Jours d’ouverture, fuseau horaire et devise**, **Places réservables sur le plan**, **Formules d’adhésion et tarifs**, **Inviter les premiers membres**, **Comment les membres paient**, **Rôles et validation des demandes**, **Export et restauration**, **Ce que les membres peuvent faire**, **Informations requises par vos fonctionnalités (identité, banque, plateformes)**, **Une première réservation** et, le cas échéant, **L'identité légale et l'adresse de l'espace** (seulement quand **Factures** est activé), **Serveur et version de la base** et **Accès des assistants (facultatif)** (ce dernier seulement quand l'interface MCP est activée). | **Mise en place de cet espace**, en haut d'[Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) |
 | La ligne qui empêche une première réservation | Les domaines que la liste marque **Nécessaire pour une première réservation** : un fuseau horaire, une devise, un jour d'ouverture, une place, des membres qui détiennent **Réserver et utiliser les réservations** (un nouvel espace ne leur accorde rien) et, quand une règle de validation, de quelque nature qu'elle soit, demande plus de validateurs qu'il n'en existe, ces validateurs. Le reste est facultatif et peut être mis de côté avec **Plus tard**. | **Avant que quiconque puisse réserver ici**, sur la carte de démarrage de [Réserver](https://fdittgen-png.github.io/deskilo/#/reserve) |
 | La ligne qui empêche une première facture | Quand **Factures** est activé, l'identité légale et l'adresse de l'espace. Aucune facture ne peut être émise sans elles, si bien que le domaine ne peut pas être mis de côté. | **Mise en place de cet espace** : le domaine **L'identité légale et l'adresse de l'espace**, marqué **Nécessaire avant de facturer** ; tant qu'il est la prochaine étape, le titre de la carte indique « Avant de facturer : … » |
 | Ce dont vos fonctions ont encore besoin en local | Les coordonnées bancaires, un prestataire de paiement en ligne, un compte de facturation électronique, un site. L'identité légale n'est pas listée ici : quand **Factures** est activé, elle forme un domaine à part (ci-dessus). | La même carte, domaine **Informations requises par vos fonctionnalités (identité, banque, plateformes)**, avec **Configurer** et **Recommandé** |
 | Le garde-fou des factures | Une facture est refusée tant qu'elle n'est pas complète : l'adresse de l'espace, son numéro de TVA, un pays pour lequel l'app émet des factures, un fondement légal pour une exonération, le nom, l'adresse et le numéro de TVA du membre en cas d'autoliquidation, un taux de TVA en vigueur, une explication pour chaque ligne facturée à 0 %. Les factures transfrontalières, en autoliquidation, à l'export et exonérées sont refusées : émettez-les en dehors de l'app. | **Complétez ces informations avant d'émettre**, avec la liste des éléments manquants |
 | Le garde-fou du paiement en ligne | Quand **Paiements en ligne** est désactivé, le serveur refuse un nouveau paiement en ligne. Un paiement déjà ouvert se règle encore. | Les écrans de paiement (la ligne de la fonction n'en dit rien) |
 | Le garde-fou de validation | **Validations requises** au-delà du nombre de personnes disponibles, pour tout type de demande. | **Pas assez de validateurs éligibles.** dans l'éditeur de règle ; « Une règle demande plus de validateurs que cet espace n'en compte » dans la liste de préparation, où **Rôles et validation des demandes** devient alors obligatoire |
-| Le verrou de la devise et du pays | Dès que l'espace a émis un document ou enregistré de l'argent, le serveur refuse tout changement de **Devise** ou de **Pays**, depuis le formulaire des réglages, un import ou ailleurs. Le fuseau horaire n'est pas verrouillé. | « La devise et le pays sont figés dès que l'espace a émis un document ou enregistré de l'argent. Rien n'a été enregistré. » quand vous enregistrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) |
+| Le verrou de la devise et du pays | Dès que l'espace a émis un document ou enregistré de l'argent, le serveur refuse tout changement de **Devise** ou de **Pays**, depuis le formulaire des réglages, un import ou ailleurs. Le fuseau horaire n'est pas verrouillé. | « La devise et le pays sont figés dès que l'espace a émis un document ou enregistré de l'argent. Rien n'a été enregistré. » quand vous enregistrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) |
 | La boîte du propriétaire | Ce qui reste à configurer : une ligne « À configurer : … » pour chaque domaine obligatoire de la liste de préparation qui n'est pas prêt, et une ligne « … fonctionnalités activées attendent « … » » pour chaque fonctionnalité désactivée qui en retient d'autres. | [Ce qui vous attend](Guide-utilisateur#ce-qui-vous-attend) ; un appui ouvre l'écran où cela se règle, ou **Fonctionnalités** |
 | Le garde-fou des séquences de numérotation | Une remise à zéro plus fréquente que la date imprimée dans le numéro est refusée. | [Séquences de numérotation](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences), à l'enregistrement |
 | Le contrôle de maturité | Une fonction évaluée **Alpha** ou **Bêta**. | Une confirmation avant de l'activer, et un badge sur chaque interrupteur |
@@ -2348,7 +2348,7 @@ Vous voulez une preuve, pas une impression, avant d'ouvrir. Trente et un contrô
 
 | N° | Contrôle | Où | À quoi ressemble un bon résultat |
 |---|---|---|---|
-| 1 | Pays, devise, fuseau horaire | [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), **Informations générales** | Atelier du Marché : France, EUR, Europe/Paris, réglés avant le premier document ou paiement, après quoi la devise et le pays sont verrouillés |
+| 1 | Pays, devise, fuseau horaire | [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), **Informations générales** | Atelier du Marché : France, EUR, Europe/Paris, réglés avant le premier document ou paiement, après quoi la devise et le pays sont verrouillés |
 | 2 | Langue de l'espace | Même écran | La langue dans laquelle vos invitations sont écrites |
 | 3 | Jours et horaires d'ouverture | [Disponibilité](https://fdittgen-png.github.io/deskilo/#/availability) | Les jours d'ouverture sont cochés ; les horaires correspondent au jour |
 | 4 | Jours de fermeture | Disponibilité, jours de fermeture | Les jours fériés et fermetures des mois à venir sont saisis, avant la première fin de mois |
@@ -2698,7 +2698,7 @@ Les décisions que vous allez rencontrer ont des noms. Voici ce que chacun signi
 | Remise à zéro de la numérotation | La fréquence à laquelle le numéro de facture repart de zéro. Elle ne peut pas être plus fréquente que la date imprimée sur la facture. |
 | Paire d'environnements | Un côté test et un côté réel d'un même espace. |
 | Modèle | Une configuration enregistrée (plan, règles, tarifs, rôles) que vous pouvez appliquer à un nouvel espace. Il ne reprend jamais l'identité ni les coordonnées de paiement. |
-| Préparation | La liste de contrôle en haut des réglages de l'espace, qui dit ce qui manque avant que l'on puisse réserver, et avant la première facture. |
+| Préparation | La liste de contrôle des réglages de l'espace, sous **Activité**, qui dit ce qui manque avant que l'on puisse réserver, et avant la première facture. |
 | Retenue | Une fonction activée qui attend une autre fonction désactivée. |
 | Kiosque | Un écran partagé à la porte où les membres enregistrent leur arrivée et leur départ. |
 | Badge | Une carte ou une étiquette qu'un membre présente pour s'enregistrer à un kiosque. |
@@ -2741,7 +2741,7 @@ Toute la mise en place sur une page. *Réversible* vous dit si vous pouvez chang
 
 | Étape | Où dans l'app | Durée | Réversible ? |
 |---|---|---|---|
-| 1. Pays, devise, fuseau horaire, langue | [Réglages de l'espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) | 5 minutes | Oui, jusqu'au premier document ou paiement ; ensuite la devise et le pays sont verrouillés |
+| 1. Pays, devise, fuseau horaire, langue | [Réglages de l'espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) | 5 minutes | Oui, jusqu'au premier document ou paiement ; ensuite la devise et le pays sont verrouillés |
 | 2. Plan | [Éditeur de l'espace](https://fdittgen-png.github.io/deskilo/#/editor) | 30 minutes | Oui, jusqu'à la première réservation ; ensuite, modifiez un objet à la fois |
 | 3. Règles d'ouverture | Disponibilité | 10 minutes | Oui |
 | 4. Fonctionnalités | [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features) | 10 minutes | Oui. Désactiver arrête les nouveaux usages et ne supprime rien |

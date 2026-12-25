@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 453,
-            "columns": 7286,
+            "tables": 455,
+            "columns": 7315,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1244
+            "foreignKeys": 1247
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "420a695e470911fcc6d4219ca939d5f531ce801df57b0ff9305de787df11d161",
+        "checksum": "d52db649f311a173ecb457ec75c3065110e346fc35f87a2d155bacb10dc626fe",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1358,
+        "schemaMarker": 1363,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -70844,6 +70844,490 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "project_task_links",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "project",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "from_task",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "to_task",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "default": "'finish_start'::text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "lag",
+                    "type": "integer",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "project_task_links_by_target",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX project_task_links_by_target ON public.project_task_links USING btree (to_task)"
+                },
+                {
+                    "name": "project_task_links_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX project_task_links_pkey ON public.project_task_links USING btree (from_task, to_task)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "project_task_links_check",
+                    "type": "check",
+                    "columns": [
+                        "from_task",
+                        "to_task"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((from_task <> to_task))"
+                },
+                {
+                    "name": "project_task_links_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((kind = ANY (ARRAY['finish_start'::text, 'start_start'::text, 'finish_finish'::text, 'start_finish'::text])))"
+                },
+                {
+                    "name": "project_task_links_lag_check",
+                    "type": "check",
+                    "columns": [
+                        "lag"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((lag >= '-2000'::integer) AND (lag <= 2000)))"
+                },
+                {
+                    "name": "project_task_links_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "from_task",
+                        "to_task"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (from_task, to_task)"
+                },
+                {
+                    "name": "project_task_links_workspace_id_project_from_task_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "project",
+                        "from_task"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, project, from_task) REFERENCES project_tasks(workspace_id, project, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "project_tasks",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "project",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "project_task_links_workspace_id_project_to_task_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "project",
+                        "to_task"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, project, to_task) REFERENCES project_tasks(workspace_id, project, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "project_tasks",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "project",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "project_tasks",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "project",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "title",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "phase",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "days",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "not_before",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "promised",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "done_from",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "done_to",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "revision",
+                    "type": "integer",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "project_tasks_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX project_tasks_pkey ON public.project_tasks USING btree (id)"
+                },
+                {
+                    "name": "project_tasks_workspace_id_project_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX project_tasks_workspace_id_project_id_key ON public.project_tasks USING btree (workspace_id, project, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "project_tasks_check",
+                    "type": "check",
+                    "columns": [
+                        "promised",
+                        "days"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((promised IS NULL) OR (days = 0)))"
+                },
+                {
+                    "name": "project_tasks_check1",
+                    "type": "check",
+                    "columns": [
+                        "done_from",
+                        "done_to"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((done_from IS NULL) = (done_to IS NULL)) AND (done_to >= done_from)))"
+                },
+                {
+                    "name": "project_tasks_days_check",
+                    "type": "check",
+                    "columns": [
+                        "days"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((days >= 0) AND (days <= 2000)))"
+                },
+                {
+                    "name": "project_tasks_phase_check",
+                    "type": "check",
+                    "columns": [
+                        "phase"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((length(phase) <= 60))"
+                },
+                {
+                    "name": "project_tasks_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "project_tasks_title_check",
+                    "type": "check",
+                    "columns": [
+                        "title"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((length(TRIM(BOTH FROM title)) >= 1) AND (length(TRIM(BOTH FROM title)) <= 120)))"
+                },
+                {
+                    "name": "project_tasks_workspace_id_project_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "project"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, project) REFERENCES freelance_projects(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "freelance_projects",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "project_tasks_workspace_id_project_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "project",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, project, id)"
                 },
                 {
                     "name": "system_columns_order",

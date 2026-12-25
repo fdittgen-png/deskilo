@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1358</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1363</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
-<tr><th>Counts</th><td>0 enums, 0 views, 453 tables, 7286 columns, 0 domains, 0 partitions, 1244 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>420a695e470911fcc6d4219ca939d5f531ce801df57b0ff9305de787df11d161</td></tr>
+<tr><th>Counts</th><td>0 enums, 0 views, 455 tables, 7315 columns, 0 domains, 0 partitions, 1247 foreignKeys</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>d52db649f311a173ecb457ec75c3065110e346fc35f87a2d155bacb10dc626fe</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -292,6 +292,8 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <li data-s="public.profile_birthdays"><a href="#t-public__profile_birthdays">public.profile_birthdays</a></li>
 <li data-s="public.profiles"><a href="#t-public__profiles">public.profiles</a></li>
 <li data-s="public.project_entries"><a href="#t-public__project_entries">public.project_entries</a></li>
+<li data-s="public.project_task_links"><a href="#t-public__project_task_links">public.project_task_links</a></li>
+<li data-s="public.project_tasks"><a href="#t-public__project_tasks">public.project_tasks</a></li>
 <li data-s="public.provenance_envelopes"><a href="#t-public__provenance_envelopes">public.provenance_envelopes</a></li>
 <li data-s="public.provider_payouts"><a href="#t-public__provider_payouts">public.provider_payouts</a></li>
 <li data-s="public.provider_settlement_costs"><a href="#t-public__provider_settlement_costs">public.provider_settlement_costs</a></li>
@@ -6619,8 +6621,9 @@ END)</code></td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__freelance_projects">public.freelance_projects</a> (workspace_id)</td><td><a href="#t-public__workspaces">public.workspaces</a> (id)</td><td>NO ACTION</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__customer_orders">public.customer_orders</a> (workspace_id, project_id)</td><td><a href="#t-public__freelance_projects">public.freelance_projects</a> (workspace_id, id)</td><td>RESTRICT</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__project_entries">public.project_entries</a> (workspace_id, project)</td><td><a href="#t-public__freelance_projects">public.freelance_projects</a> (workspace_id, id)</td><td>NO ACTION</td></tr>
+<tr class="defined"><td>foreign key</td><td><a href="#t-public__project_tasks">public.project_tasks</a> (workspace_id, project)</td><td><a href="#t-public__freelance_projects">public.freelance_projects</a> (workspace_id, id)</td><td>CASCADE</td></tr>
 </tbody></table>
-<p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="124" viewBox="0 0 720 124" aria-label="Relations of public.freelance_projects"><rect x="245.0" y="50.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="67.0" font-size="12" fill="currentColor">public.freelance_projects</text><a href="#t-public__customer_orders"><rect x="5.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="37.0" font-size="12" fill="currentColor">public.customer_orders</text></a><line x1="235.0" y1="32.0" x2="245.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__project_entries"><rect x="5.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="65.0" font-size="12" fill="currentColor">public.project_entries</text></a><line x1="235.0" y1="60.0" x2="245.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__members"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.members</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__service_categories"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.service_categories</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/></svg>
+<p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="124" viewBox="0 0 720 124" aria-label="Relations of public.freelance_projects"><rect x="245.0" y="50.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="67.0" font-size="12" fill="currentColor">public.freelance_projects</text><a href="#t-public__customer_orders"><rect x="5.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="37.0" font-size="12" fill="currentColor">public.customer_orders</text></a><line x1="235.0" y1="32.0" x2="245.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__project_entries"><rect x="5.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="65.0" font-size="12" fill="currentColor">public.project_entries</text></a><line x1="235.0" y1="60.0" x2="245.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__project_tasks"><rect x="5.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="93.0" font-size="12" fill="currentColor">public.project_tasks</text></a><line x1="235.0" y1="88.0" x2="245.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__members"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.members</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__service_categories"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.service_categories</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
 <section class="obj" id="t-public__goods_deliveries" data-s="public.goods_deliveries table  id uuid workspace_id uuid source_kind text source_id uuid request_id uuid delivered_by_member_id uuid delivered_at timestamp with time zone created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid delivery_mode text ship_to jsonb carrier_name text tracking_code text tracked_at timestamp with time zone tracked_by_member_id uuid">
 <h2>public.goods_deliveries <span class="kind">table</span></h2>
@@ -12214,6 +12217,86 @@ END)))</code></td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__project_entries">public.project_entries</a> (workspace_id, project)</td><td><a href="#t-public__freelance_projects">public.freelance_projects</a> (workspace_id, id)</td><td>NO ACTION</td></tr>
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="124" viewBox="0 0 720 124" aria-label="Relations of public.project_entries"><rect x="245.0" y="50.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="67.0" font-size="12" fill="currentColor">public.project_entries</text><a href="#t-public__freelance_projects"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.freelance_projects</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__purchase_documents"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.purchase_documents</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__standalone_invoice_drafts"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.standalone_invoice_drafts</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/></svg>
+</section>
+<section class="obj" id="t-public__project_task_links" data-s="public.project_task_links table  workspace_id uuid project uuid from_task uuid to_task uuid kind text lag integer created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid">
+<h2>public.project_task_links <span class="kind">table</span></h2>
+<table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
+<tr id="c-public__project_task_links__workspace_id"><td>1</td><td><code>workspace_id</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_task_links__project"><td>2</td><td><code>project</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_task_links__from_task"><td>3</td><td><code>from_task</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_task_links__to_task"><td>4</td><td><code>to_task</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_task_links__kind"><td>5</td><td><code>kind</code></td><td>text</td><td>NOT NULL</td><td><code>'finish_start'::text</code></td><td></td></tr>
+<tr id="c-public__project_task_links__lag"><td>6</td><td><code>lag</code></td><td>integer</td><td>NOT NULL</td><td><code>0</code></td><td></td></tr>
+<tr id="c-public__project_task_links__created_datetime"><td>7</td><td><code>created_datetime</code></td><td>timestamp with time zone</td><td>NOT NULL</td><td><code>now()</code></td><td></td></tr>
+<tr id="c-public__project_task_links__modified_datetime"><td>8</td><td><code>modified_datetime</code></td><td>timestamp with time zone</td><td>NOT NULL</td><td><code>now()</code></td><td></td></tr>
+<tr id="c-public__project_task_links__company_id"><td>9</td><td><code>company_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_task_links__site_id"><td>10</td><td><code>site_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_task_links__created_by_user"><td>11</td><td><code>created_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_task_links__modified_by_user"><td>12</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+</tbody></table>
+<h3>Constraints</h3><table><tbody>
+<tr><td><code>project_task_links_check</code></td><td>check</td><td><code>CHECK ((from_task &lt;&gt; to_task))</code></td></tr>
+<tr><td><code>project_task_links_kind_check</code></td><td>check</td><td><code>CHECK ((kind = ANY (ARRAY['finish_start'::text, 'start_start'::text, 'finish_finish'::text, 'start_finish'::text])))</code></td></tr>
+<tr><td><code>project_task_links_lag_check</code></td><td>check</td><td><code>CHECK (((lag &gt;= '-2000'::integer) AND (lag &lt;= 2000)))</code></td></tr>
+<tr><td><code>project_task_links_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (from_task, to_task)</code></td></tr>
+<tr><td><code>project_task_links_workspace_id_project_from_task_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id, project, from_task) REFERENCES project_tasks(workspace_id, project, id) ON DELETE CASCADE</code></td></tr>
+<tr><td><code>project_task_links_workspace_id_project_to_task_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id, project, to_task) REFERENCES project_tasks(workspace_id, project, id) ON DELETE CASCADE</code></td></tr>
+<tr><td><code>system_columns_order</code></td><td>check</td><td><code>CHECK ((modified_datetime &gt;= created_datetime))</code></td></tr>
+<tr><td><code>system_company_present</code></td><td>check</td><td><code>CHECK ((company_id IS NOT NULL))</code></td></tr>
+</tbody></table>
+<h3>Indexes</h3><table><tbody>
+<tr><td><code>project_task_links_by_target</code></td><td><code>CREATE INDEX project_task_links_by_target ON public.project_task_links USING btree (to_task)</code></td></tr>
+<tr><td><code>project_task_links_pkey</code></td><td><code>CREATE UNIQUE INDEX project_task_links_pkey ON public.project_task_links USING btree (from_task, to_task)</code></td></tr>
+</tbody></table>
+<h3>Relationships</h3><table><thead><tr><th>Kind</th><th>From</th><th>To</th><th>On delete</th></tr></thead><tbody>
+<tr class="defined"><td>foreign key</td><td><a href="#t-public__project_task_links">public.project_task_links</a> (workspace_id, project, from_task)</td><td><a href="#t-public__project_tasks">public.project_tasks</a> (workspace_id, project, id)</td><td>CASCADE</td></tr>
+<tr class="defined"><td>foreign key</td><td><a href="#t-public__project_task_links">public.project_task_links</a> (workspace_id, project, to_task)</td><td><a href="#t-public__project_tasks">public.project_tasks</a> (workspace_id, project, id)</td><td>CASCADE</td></tr>
+</tbody></table>
+<p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="68" viewBox="0 0 720 68" aria-label="Relations of public.project_task_links"><rect x="245.0" y="22.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="39.0" font-size="12" fill="currentColor">public.project_task_links</text><a href="#t-public__project_tasks"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.project_tasks</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="34.0" stroke="currentColor" opacity="0.4"/></svg>
+</section>
+<section class="obj" id="t-public__project_tasks" data-s="public.project_tasks table  id uuid workspace_id uuid project uuid title text phase text days integer not_before date promised date done_from date done_to date revision integer created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid">
+<h2>public.project_tasks <span class="kind">table</span></h2>
+<table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
+<tr id="c-public__project_tasks__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_tasks__workspace_id"><td>2</td><td><code>workspace_id</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_tasks__project"><td>3</td><td><code>project</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_tasks__title"><td>4</td><td><code>title</code></td><td>text</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_tasks__phase"><td>5</td><td><code>phase</code></td><td>text</td><td>NOT NULL</td><td><code>''::text</code></td><td></td></tr>
+<tr id="c-public__project_tasks__days"><td>6</td><td><code>days</code></td><td>integer</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_tasks__not_before"><td>7</td><td><code>not_before</code></td><td>date</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_tasks__promised"><td>8</td><td><code>promised</code></td><td>date</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_tasks__done_from"><td>9</td><td><code>done_from</code></td><td>date</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_tasks__done_to"><td>10</td><td><code>done_to</code></td><td>date</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_tasks__revision"><td>11</td><td><code>revision</code></td><td>integer</td><td>NOT NULL</td><td><code>1</code></td><td></td></tr>
+<tr id="c-public__project_tasks__created_datetime"><td>12</td><td><code>created_datetime</code></td><td>timestamp with time zone</td><td>NOT NULL</td><td><code>now()</code></td><td></td></tr>
+<tr id="c-public__project_tasks__modified_datetime"><td>13</td><td><code>modified_datetime</code></td><td>timestamp with time zone</td><td>NOT NULL</td><td><code>now()</code></td><td></td></tr>
+<tr id="c-public__project_tasks__company_id"><td>14</td><td><code>company_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_tasks__site_id"><td>15</td><td><code>site_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_tasks__created_by_user"><td>16</td><td><code>created_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_tasks__modified_by_user"><td>17</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+</tbody></table>
+<h3>Constraints</h3><table><tbody>
+<tr><td><code>project_tasks_check</code></td><td>check</td><td><code>CHECK (((promised IS NULL) OR (days = 0)))</code></td></tr>
+<tr><td><code>project_tasks_check1</code></td><td>check</td><td><code>CHECK ((((done_from IS NULL) = (done_to IS NULL)) AND (done_to &gt;= done_from)))</code></td></tr>
+<tr><td><code>project_tasks_days_check</code></td><td>check</td><td><code>CHECK (((days &gt;= 0) AND (days &lt;= 2000)))</code></td></tr>
+<tr><td><code>project_tasks_phase_check</code></td><td>check</td><td><code>CHECK ((length(phase) &lt;= 60))</code></td></tr>
+<tr><td><code>project_tasks_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (id)</code></td></tr>
+<tr><td><code>project_tasks_title_check</code></td><td>check</td><td><code>CHECK (((length(TRIM(BOTH FROM title)) &gt;= 1) AND (length(TRIM(BOTH FROM title)) &lt;= 120)))</code></td></tr>
+<tr><td><code>project_tasks_workspace_id_project_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id, project) REFERENCES freelance_projects(workspace_id, id) ON DELETE CASCADE</code></td></tr>
+<tr><td><code>project_tasks_workspace_id_project_id_key</code></td><td>unique</td><td><code>UNIQUE (workspace_id, project, id)</code></td></tr>
+<tr><td><code>system_columns_order</code></td><td>check</td><td><code>CHECK ((modified_datetime &gt;= created_datetime))</code></td></tr>
+<tr><td><code>system_company_present</code></td><td>check</td><td><code>CHECK ((company_id IS NOT NULL))</code></td></tr>
+</tbody></table>
+<h3>Indexes</h3><table><tbody>
+<tr><td><code>project_tasks_pkey</code></td><td><code>CREATE UNIQUE INDEX project_tasks_pkey ON public.project_tasks USING btree (id)</code></td></tr>
+<tr><td><code>project_tasks_workspace_id_project_id_key</code></td><td><code>CREATE UNIQUE INDEX project_tasks_workspace_id_project_id_key ON public.project_tasks USING btree (workspace_id, project, id)</code></td></tr>
+</tbody></table>
+<h3>Relationships</h3><table><thead><tr><th>Kind</th><th>From</th><th>To</th><th>On delete</th></tr></thead><tbody>
+<tr class="defined"><td>foreign key</td><td><a href="#t-public__project_tasks">public.project_tasks</a> (workspace_id, project)</td><td><a href="#t-public__freelance_projects">public.freelance_projects</a> (workspace_id, id)</td><td>CASCADE</td></tr>
+<tr class="defined"><td>foreign key</td><td><a href="#t-public__project_task_links">public.project_task_links</a> (workspace_id, project, from_task)</td><td><a href="#t-public__project_tasks">public.project_tasks</a> (workspace_id, project, id)</td><td>CASCADE</td></tr>
+<tr class="defined"><td>foreign key</td><td><a href="#t-public__project_task_links">public.project_task_links</a> (workspace_id, project, to_task)</td><td><a href="#t-public__project_tasks">public.project_tasks</a> (workspace_id, project, id)</td><td>CASCADE</td></tr>
+</tbody></table>
+<p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="68" viewBox="0 0 720 68" aria-label="Relations of public.project_tasks"><rect x="245.0" y="22.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="39.0" font-size="12" fill="currentColor">public.project_tasks</text><a href="#t-public__project_task_links"><rect x="5.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="37.0" font-size="12" fill="currentColor">public.project_task_links</text></a><line x1="235.0" y1="32.0" x2="245.0" y2="34.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__freelance_projects"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.freelance_projects</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="34.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
 <section class="obj" id="t-public__provenance_envelopes" data-s="public.provenance_envelopes table  workspace_id uuid result_kind text result_id uuid module_id text module_version text input_schema text rule_revision jsonb issuer jsonb declared jsonb artifacts jsonb produced_at timestamp with time zone created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid">
 <h2>public.provenance_envelopes <span class="kind">table</span></h2>

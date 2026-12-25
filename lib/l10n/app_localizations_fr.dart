@@ -7605,9 +7605,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingCustomerLegalId => 'Numéro d\'immatriculation';
 
   @override
-  String get billingCustomerLinkAction => 'Lier à son entreprise';
-
-  @override
   String get billingCustomerLinkCodeField =>
       'Le code de liaison qu’elle vous a donné';
 
@@ -7617,18 +7614,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String billingCustomerLinkEndAsk(String name) {
-    return 'Mettre fin au lien entre $name et son entreprise ? Le client n\'est plus marqué comme entreprise vérifiée. Les factures et l\'accès par compte restent tels quels.';
+    return 'Mettre fin au lien entre $name et son entreprise ? Le client n’est plus marqué comme entreprise liée. Les factures et l’accès au compte restent inchangés.';
   }
 
   @override
   String get billingCustomerLinkIntro =>
-      'Si le client est une entreprise qui utilise cette application, demandez-lui un code de liaison : elle confirme ou refuse. Un lien n’accorde rien à aucune des deux parties.';
+      'Si le client est une entreprise qui utilise cette application, demandez-lui un code de liaison : elle confirme ou refuse. Chaque partie voit ensuite les données que l’autre imprime sur ses factures, rien d’autre.';
 
   @override
   String get billingCustomerLinkNone => 'Non lié à une entreprise.';
-
-  @override
-  String get billingCustomerLinkSection => 'Lien entreprise';
 
   @override
   String get billingCustomerLinkSend => 'Demander à l’entreprise';
@@ -7636,14 +7630,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get billingCustomerLinkTarget =>
       'Ce code n’ouvre aucune demande : il est peut-être mal saisi, utilisé, expiré ou révoqué, ou celui de votre propre entreprise. Demandez un nouveau code à l’entreprise. Rien n’a été enregistré.';
-
-  @override
-  String get billingCustomerLinkVerified => 'Entreprise vérifiée';
-
-  @override
-  String billingCustomerLinkedTo(String business) {
-    return 'Lié à $business';
-  }
 
   @override
   String get billingCustomerManage => 'Gérer';
@@ -9765,7 +9751,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get businessLinkCodesSubtitle =>
-      'Créez un code pour un fournisseur qui vous facture : avec lui, le fournisseur demande à lier sa fiche client à cette entreprise. Un code sert une fois, dure deux semaines et peut être révoqué. Vous confirmez ou refusez chaque demande, et un lien n’accorde rien ici.';
+      'Créez un code pour un fournisseur qui vous facture : avec lui, le fournisseur demande à lier sa fiche client à cette entreprise. Un code sert une fois, dure deux semaines et peut être révoqué. Vous confirmez ou refusez chaque demande, et un lien montre au fournisseur les données que vous imprimez sur vos factures, rien d’autre.';
 
   @override
   String get businessLinkCodesTitle => 'Codes de liaison pour les fournisseurs';
@@ -9810,11 +9796,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get businessLinksAskedIntro =>
-      'Une entreprise qui vous facture demande de confirmer que son client est cette entreprise. Confirmer ne lui accorde rien ici.';
+      'Une entreprise qui vous facture demande de confirmer que son client est cette entreprise. En confirmant, vous lui montrez les données que vous imprimez sur vos factures, rien d’autre.';
 
   @override
-  String get businessLinksAskedTitle =>
-      'Liens clients demandés à cette entreprise';
+  String get businessLinksAskedTitle => 'Entreprises liées';
 
   @override
   String get businessMailSenderSubtitle =>
@@ -12725,6 +12710,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get creditMoveTitle => 'Déplacer ce paiement';
 
   @override
+  String creditNotePageTitle(String number) {
+    return 'Avoir $number';
+  }
+
+  @override
   String get creditOffAsk =>
       'Un avoir corrige une facture émise et réduit le reste à payer. Activer les avoirs pour votre entreprise et continuer ?';
 
@@ -12983,6 +12973,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get customerContactsNone => 'Aucun contact pour l\'instant.';
+
+  @override
+  String get customerFiguresNew => 'Nouveau';
+
+  @override
+  String get customerFiguresOrders => 'Commandes en cours';
+
+  @override
+  String get customerFiguresTitle => 'Affaires avec ce client';
 
   @override
   String get customerGroupAdd => 'Nouveau groupe';
@@ -18278,6 +18277,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get expenseCategoryOther => 'Autre';
 
   @override
+  String get expenseCategoryRent => 'Loyer';
+
+  @override
   String get expenseCategoryRestore => 'Rétablir';
 
   @override
@@ -18295,6 +18297,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get expenseCategoryScheduled => 'Dépenses programmées';
+
+  @override
+  String get expenseCategorySubscriptions => 'Abonnements';
 
   @override
   String get expenseCategorySupplies => 'Fournitures';
@@ -30318,6 +30323,242 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linkedAccountsUnlink => 'Délier';
 
   @override
+  String get linkedBusinessAgain => 'Confirmer à nouveau';
+
+  @override
+  String linkedBusinessAskCustomer(String business) {
+    return '$business souhaite vous ajouter comme fournisseur. Elle achète chez vous : l’ajouter à vos clients ?';
+  }
+
+  @override
+  String linkedBusinessAskSupplier(String business) {
+    return '$business souhaite vous ajouter comme client. Vous achetez chez elle : l’ajouter à vos fournisseurs ?';
+  }
+
+  @override
+  String linkedBusinessAskedBack(String business) {
+    return '$business doit encore accepter ce sens : son administrateur y trouve la demande.';
+  }
+
+  @override
+  String get linkedBusinessAskedCustomers =>
+      'Demandes reçues en tant que client';
+
+  @override
+  String linkedBusinessConfirmed(String business) {
+    return 'Le lien avec $business est confirmé.';
+  }
+
+  @override
+  String get linkedBusinessElsewhere =>
+      'Elle n’a pas été ajoutée : la fiche choisie est déjà liée.';
+
+  @override
+  String linkedBusinessEnded(String business) {
+    return 'Elle n’a pas été ajoutée : $business a retiré son accord pour ce sens. Demandez-lui un nouveau code de liaison.';
+  }
+
+  @override
+  String get linkedBusinessLinkedCustomer => 'Votre client y est lié.';
+
+  @override
+  String get linkedBusinessLinkedSupplier => 'Votre fournisseur y est lié.';
+
+  @override
+  String linkedBusinessMadeCustomer(String business) {
+    return '$business fait maintenant partie de vos clients.';
+  }
+
+  @override
+  String linkedBusinessMadeSupplier(String business) {
+    return '$business fait maintenant partie de vos fournisseurs.';
+  }
+
+  @override
+  String get linkedBusinessMatchNote =>
+      'Même numéro fiscal. Personne ne l’a vérifié : comparez les deux noms.';
+
+  @override
+  String linkedBusinessMineCustomer(String name) {
+    return 'Votre client : $name';
+  }
+
+  @override
+  String linkedBusinessMineSupplier(String name) {
+    return 'Votre fournisseur : $name';
+  }
+
+  @override
+  String get linkedBusinessNoHit => 'Aucune fiche ne porte ce nom.';
+
+  @override
+  String get linkedBusinessNoRightCustomer =>
+      'Elle n’a pas été ajoutée : vous ne pouvez pas gérer les clients.';
+
+  @override
+  String get linkedBusinessNoRightSupplier =>
+      'Elle n’a pas été ajoutée : vous ne pouvez pas gérer les fournisseurs.';
+
+  @override
+  String get linkedBusinessNone => 'Ne pas l’ajouter';
+
+  @override
+  String get linkedBusinessNothing => 'Rien n’a été ajouté.';
+
+  @override
+  String get linkedBusinessOnlyCustomer =>
+      'Vous ne pouvez pas gérer les clients : seul le lien est confirmé.';
+
+  @override
+  String get linkedBusinessOnlySupplier =>
+      'Vous ne pouvez pas gérer les fournisseurs : seul le lien est confirmé.';
+
+  @override
+  String get linkedBusinessOtherCustomer => 'Un autre de vos clients';
+
+  @override
+  String get linkedBusinessOtherSupplier => 'Un autre de vos fournisseurs';
+
+  @override
+  String get linkedBusinessPick =>
+      'Choisissez d’abord une fiche dans la liste.';
+
+  @override
+  String get linkedBusinessRefused =>
+      'Elle n’a pas été ajoutée : ses données ne forment pas une fiche valide, par exemple parce que le nom manque.';
+
+  @override
+  String get linkedBusinessSearch => 'Rechercher par nom';
+
+  @override
+  String linkedBusinessSince(String business, String date) {
+    return 'Liée à $business depuis le $date';
+  }
+
+  @override
+  String get linkedBusinessTaken => 'Déjà lié';
+
+  @override
+  String get linkedBusinessTaxTaken =>
+      'Elle n’a pas été ajoutée : un autre de vos fournisseurs a son numéro fiscal. Choisissez ce fournisseur.';
+
+  @override
+  String linkedBusinessTheirName(String name) {
+    return 'Son propre nom : $name';
+  }
+
+  @override
+  String get linkedBusinessTitle => 'Entreprise liée';
+
+  @override
+  String get linkedBusinessUnknown =>
+      'Elle n’a pas été ajoutée : la fiche choisie est introuvable.';
+
+  @override
+  String linkedBusinessWith(String business) {
+    return 'Liée à $business';
+  }
+
+  @override
+  String get linkedDetailsChanged =>
+      'Ce fournisseur a été modifié entre-temps. Comparez à nouveau les données.';
+
+  @override
+  String get linkedDetailsDiffer => 'Ses propres données sont différentes';
+
+  @override
+  String get linkedDetailsNoVat => 'Ne facture pas la TVA';
+
+  @override
+  String get linkedDetailsNotSaved => 'Les données n’ont pas été enregistrées.';
+
+  @override
+  String linkedDetailsRegion(String region) {
+    return 'La région « $region » est retirée : ses données n’en indiquent aucune.';
+  }
+
+  @override
+  String linkedDetailsSaved(String fields) {
+    return 'Enregistré : $fields';
+  }
+
+  @override
+  String get linkedDetailsTaxTaken =>
+      'Un autre de vos fournisseurs a déjà ce numéro fiscal.';
+
+  @override
+  String get linkedDetailsTheirs => 'Les siennes';
+
+  @override
+  String get linkedDetailsUnread =>
+      'Ses propres données n’ont pas pu être lues.';
+
+  @override
+  String get linkedDetailsUse => 'Utiliser les siennes';
+
+  @override
+  String get linkedDetailsVat => 'Facture la TVA';
+
+  @override
+  String get linkedDetailsYours => 'Les vôtres';
+
+  @override
+  String get linkedRentalsNoCharge => 'pas encore de frais';
+
+  @override
+  String linkedRentalsSpan(String from, String until) {
+    return 'Du $from au $until';
+  }
+
+  @override
+  String get linkedRentalsTitle => 'Ce que vous louez aux entreprises liées';
+
+  @override
+  String linkedWriteAbout(String document) {
+    return '$document :';
+  }
+
+  @override
+  String get linkedWriteDoor => 'Écrire';
+
+  @override
+  String get linkedWriteEmpty => 'Veuillez d’abord écrire un message.';
+
+  @override
+  String get linkedWriteEnded =>
+      'Le lien avec cette entreprise a pris fin. Rien n’a été envoyé.';
+
+  @override
+  String get linkedWriteFailed => 'Le message n’a pas été envoyé.';
+
+  @override
+  String get linkedWriteField => 'Votre message';
+
+  @override
+  String get linkedWriteLeft =>
+      'La personne qui a accepté le lien ne fait plus partie de cette entreprise. Rien n’a été envoyé.';
+
+  @override
+  String get linkedWriteLimit =>
+      'Vous avez envoyé beaucoup de messages en peu de temps. Rien n’a été envoyé. Veuillez réessayer plus tard.';
+
+  @override
+  String get linkedWriteMaybeSent =>
+      'Aucune réponse n’est arrivée. Votre message est peut-être parvenu. Veuillez regarder dans vos messages avant de l’envoyer à nouveau.';
+
+  @override
+  String get linkedWriteSend => 'Envoyer';
+
+  @override
+  String linkedWriteTo(String business) {
+    return 'Écrire à $business';
+  }
+
+  @override
+  String get linkedWriteUnreachable =>
+      'Vous ne pouvez pas écrire à cette personne. Rien n’a été envoyé.';
+
+  @override
   String listCoversSeats(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -34934,6 +35175,38 @@ class AppLocalizationsFr extends AppLocalizations {
   String get newConversationTitle => 'Nouvelle conversation';
 
   @override
+  String get newFromCodeAsk => 'Demander le lien';
+
+  @override
+  String get newFromCodeBad =>
+      'Ce code ne fonctionne pas. Rien n’a été ajouté.';
+
+  @override
+  String get newFromCodeField =>
+      'Cette entreprise est-elle sur DesKilo ? Saisissez son code';
+
+  @override
+  String get newFromCodeHelp =>
+      'Le nom vient avec le code. Les autres informations suivent quand l’entreprise confirme le lien.';
+
+  @override
+  String newFromCodeKnown(String name) {
+    return '$name est déjà présent.';
+  }
+
+  @override
+  String get newFromCodeLabel => 'Code DesKilo';
+
+  @override
+  String get newFromCodeNoAnswer =>
+      'Aucune réponse n’est arrivée. Le lien est peut-être demandé. Veuillez appuyer à nouveau : rien n’est ajouté deux fois.';
+
+  @override
+  String newFromCodeWaits(String name) {
+    return '$name est ajouté. Le lien attend une réponse.';
+  }
+
+  @override
   String get newGroupCreate => 'Créer le groupe';
 
   @override
@@ -36250,6 +36523,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ordersNewSales => 'Nouvelle commande client';
 
   @override
+  String ordersOfCustomer(String name) {
+    return 'Commandes de $name';
+  }
+
+  @override
   String get ordersRemainingEmpty => 'Il ne reste rien à livrer.';
 
   @override
@@ -36865,7 +37143,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyLinkIntroSupplier =>
-      'Un fournisseur qui a sa propre entreprise sur DesKilo : saisissez le code de liaison que cette entreprise vous a donné ; son administrateur confirme. Le lien dit qui est le fournisseur ; il ne lit rien et n’accorde rien.';
+      'Un fournisseur qui a sa propre entreprise sur DesKilo : saisissez le code de liaison que cette entreprise vous a donné ; son administrateur confirme. Chaque partie voit ensuite les données que l’autre imprime sur ses factures, rien d’autre.';
 
   @override
   String get partyLinkIntroTeacher =>
@@ -36875,9 +37153,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String partyLinkShareHours(String business) {
     return 'Partager les cours donnés et leurs heures avec $business';
   }
-
-  @override
-  String get partyLinkTitle => 'Son entreprise';
 
   @override
   String get partyLinksAskedTitle => 'Enseignants et fournisseurs';
@@ -43745,6 +44020,22 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un choix déjà fait ne peut être ni supprimé ni renommé : retirez-le plutôt, il reste sur les réponses qui le portent.';
 
   @override
+  String get refusalClassMalformed =>
+      'Le cours n\'a pas pu être lu. Rechargez l\'application et enregistrez à nouveau.';
+
+  @override
+  String get refusalClassOwnNameMissing =>
+      'Votre compte n\'a pas encore de nom. Indiquez-le dans votre profil, puis enregistrez à nouveau.';
+
+  @override
+  String get refusalClassTeacherUnknown =>
+      'Cette personne ne donne plus de cours ici. Choisissez-en une autre.';
+
+  @override
+  String get refusalClassWeekdays =>
+      'Choisissez chaque jour de la semaine une seule fois.';
+
+  @override
   String get refusalCounterCashEntry =>
       'Cette écriture d\'espèces n\'est pas acceptée : le motif n\'est pas dans la liste, le montant dépasse votre limite, ou les nombres ne correspondent pas.';
 
@@ -49714,6 +50005,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce que rend cette annulation n\'a pas pu être lu. Veuillez réessayer.';
 
   @override
+  String get sessionClassName => 'Nom du cours';
+
+  @override
+  String get sessionClassNew => 'Nouveau cours';
+
+  @override
   String get sessionClientChange => 'Changer';
 
   @override
@@ -50529,6 +50826,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionNameRequired => 'Donnez-lui un nom.';
+
+  @override
+  String get sessionNoRoomYet => 'Pas encore de salle';
 
   @override
   String get sessionNoteEdit => 'Modifier la note';
@@ -51843,6 +52143,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'D\'ici là, les clients lisent que l\'intervenant n\'est pas communiqué.';
 
   @override
+  String sessionTeacherYou(String name) {
+    return 'Vous ($name)';
+  }
+
+  @override
+  String get sessionTeacherYouAlone => 'Vous';
+
+  @override
   String get sessionTimetableAdd => 'Ajouter un cours à la semaine';
 
   @override
@@ -51878,6 +52186,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String sessionTimetableCapacityRange(String max) {
     return 'Places de 1 à $max.';
   }
+
+  @override
+  String get sessionTimetableChooseDay => 'Choisissez au moins un jour.';
 
   @override
   String get sessionTimetableChoosePractitioner => 'Choisissez un intervenant.';
@@ -51985,6 +52296,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get sessionTimetableStartTime => 'Heure de début';
+
+  @override
   String sessionTimetableStarts(String time) {
     return 'Commence à $time';
   }
@@ -52077,12 +52391,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingChoiceCounterCommissioningModeWarn => 'Avertir seulement';
 
   @override
+  String get settingChoiceCounterCustomerlessSalesAllowed => 'Autorisées';
+
+  @override
+  String get settingChoiceCounterCustomerlessSalesRefused => 'Refusées';
+
+  @override
+  String get settingChoiceCounterDocumentChannelBoth => 'Partagé et imprimé';
+
+  @override
+  String get settingChoiceCounterDocumentChannelPrint => 'Imprimé';
+
+  @override
+  String get settingChoiceCounterDocumentChannelShare => 'Partagé';
+
+  @override
   String get settingChoiceCounterFiscalObligationNone =>
       'Aucune obligation de caisse fiscale';
 
   @override
   String get settingChoiceCounterFiscalObligationRegister =>
       'Caisse fiscale obligatoire';
+
+  @override
+  String get settingChoicePurchaseItemCostMethodAverage =>
+      'La moyenne de ses achats';
+
+  @override
+  String get settingChoicePurchaseItemCostMethodLast =>
+      'Celui de son dernier achat';
+
+  @override
+  String get settingChoiceSessionsCostCredit => 'La séance utilisée';
+
+  @override
+  String get settingChoiceSessionsCostNothing => 'Rien';
 
   @override
   String get settingChoiceSessionsFeeOnConfirmAwait =>
@@ -52162,17 +52505,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingCouldNotSave => 'Le réglage n\'a pas pu être enregistré';
 
   @override
-  String settingCurrentValue(String value, String unit) {
-    return 'Actuellement : $value $unit';
-  }
-
-  @override
-  String get settingEdit => 'Modifier';
-
-  @override
-  String settingEditOf(String setting) {
-    return 'Modifier $setting';
-  }
+  String get settingEarlierValues => 'Valeurs précédentes';
 
   @override
   String settingEditWithheld(String right) {
@@ -52560,11 +52893,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintMenuMemberFirstActivity =>
-      'reserve, calendar ou classes : l\'activité principale qui ouvre le menu et la barre pour un membre. Les autres suivent dans l\'ordre habituel.';
+      'L\'activité principale qui ouvre le menu et la barre pour un membre. Les autres suivent dans l\'ordre habituel.';
 
   @override
   String get settingHintMenuStaffFirstActivity =>
-      'calendar, reserve, classes ou till : l\'activité principale qui ouvre le menu et la barre pour l\'équipe, et pour les propriétaires après la vue d\'ensemble. Les autres suivent dans l\'ordre habituel.';
+      'L\'activité principale qui ouvre le menu et la barre pour l\'équipe, et pour les propriétaires après la vue d\'ensemble. Les autres suivent dans l\'ordre habituel.';
 
   @override
   String get settingHintMessagingEditWindowMinutes =>
@@ -52648,7 +52981,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintPurchaseItemCostMethod =>
-      'average : tous les achats approuvés de l’article jusqu’à la fin de la période, pondérés par leurs unités. last : le dernier achat daté d’ici là. Aucune pièce n’est modifiée, seulement les marges.';
+      'La moyenne : tous les achats approuvés de l’article jusqu’à la fin de la période, pondérés par leurs unités. Le dernier achat : le plus récent daté d’ici là. Aucune pièce n’est modifiée, seulement les marges.';
 
   @override
   String get settingHintPurchasePaymentChecker =>
@@ -52744,7 +53077,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintSecurityBadgeSigninWhere =>
-      'enrolled_kiosks : seulement sur les appareils que l’entreprise a enregistrés comme kiosques, qui accueillent chacun par son nom. any_device : sur tout appareil, où personne n’est nommé avant le PIN.';
+      'Kiosques enregistrés seulement : les appareils que l’entreprise a enregistrés comme kiosques, qui accueillent chacun par son nom. Tout appareil : personne n’est nommé avant le PIN.';
 
   @override
   String get settingHintSecurityBadgeWorkspaceFailureLimit =>
@@ -52828,7 +53161,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintSessionsLateCancelCost =>
-      'credit : la séance utilisée reste décomptée ; nothing : elle est rendue.';
+      'La séance utilisée : elle reste décomptée. Rien : elle est rendue.';
 
   @override
   String get settingHintSessionsMaxLeaders =>
@@ -52848,7 +53181,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintSessionsNoShowCost =>
-      'credit : la séance utilisée reste décomptée ; nothing : elle est rendue.';
+      'La séance utilisée : elle reste décomptée. Rien : elle est rendue.';
 
   @override
   String get settingHintSessionsOfferHoldMinutes =>
@@ -53038,11 +53371,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune version enregistrée : la valeur par défaut s\'applique.';
 
   @override
-  String settingHistoryOf(String setting) {
-    return 'Historique de $setting';
-  }
-
-  @override
   String get settingLabelAppsPromisesAndroidFdroid => 'Promise sur F-Droid';
 
   @override
@@ -53082,7 +53410,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelBankMatchWindowDays =>
-      'Fenêtre des factures pour un paiement sans référence';
+      'Un paiement sans référence est comparé aux factures des derniers';
 
   @override
   String get settingLabelBiBatchMaxRequests =>
@@ -53106,14 +53434,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingLabelBiReportMaxVisuals => 'Cartes par rapport';
 
   @override
-  String get settingLabelBiSeriesMonths => 'Longueur de l\'évolution mensuelle';
+  String get settingLabelBiSeriesMonths => 'Un graphique par mois montre';
 
   @override
   String get settingLabelBiSeriesQuarters =>
-      'Longueur de l\'évolution trimestrielle';
+      'Un graphique par trimestre montre';
 
   @override
-  String get settingLabelBiSeriesYears => 'Longueur de l\'évolution annuelle';
+  String get settingLabelBiSeriesYears => 'Un graphique par année montre';
 
   @override
   String get settingLabelBillingMaxAdvanceDays =>
@@ -53125,11 +53453,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelBookingCheckInReminderLeadMinutes =>
-      'Délai du rappel d\'enregistrement';
+      'Le rappel d\'enregistrement précède le début de';
 
   @override
   String get settingLabelBookingCheckInReminderLookaheadDays =>
-      'Horizon du rappel d\'enregistrement';
+      'Un appareil prépare les rappels d\'enregistrement des prochains';
 
   @override
   String get settingLabelBookingIntentLedgerCap =>
@@ -53137,10 +53465,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelBookingWalkUpFloorMinutes =>
-      'Séjour sur place le plus court';
+      'Un séjour pris sur place dure au moins';
 
   @override
-  String get settingLabelBookingWalkUpWindowMinutes => 'Séjour sur place';
+  String get settingLabelBookingWalkUpWindowMinutes =>
+      'Un séjour pris sur place dure';
 
   @override
   String get settingLabelBusinessKind => 'Type d\'activité';
@@ -53187,10 +53516,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelClientRecordsAccessWindowMonths =>
-      'Dossiers clients : mois après le dernier rendez-vous';
+      'Dossiers clients : lisibles après le dernier rendez-vous pendant';
 
   @override
-  String get settingLabelCounterBlindCount => 'Compter le tiroir à l\'aveugle';
+  String get settingLabelCounterBlindCount =>
+      'Le comptage ne montre pas le montant attendu';
 
   @override
   String get settingLabelCounterCommissioningMode =>
@@ -53227,15 +53557,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelCounterOfflineMaxMinutes =>
-      'Durée maximale hors ligne (minutes)';
+      'La caisse peut vendre sans connexion pendant';
 
   @override
   String get settingLabelCounterOfflineMaxSales =>
-      'Nombre maximal de ventes hors ligne par session de caisse';
+      'Ventes sans connexion par session de caisse, au plus';
 
   @override
   String get settingLabelCounterOfflinePriceTolerance =>
-      'Écart de prix toléré hors ligne (%)';
+      'Le prix d\'une vente sans connexion peut différer de';
 
   @override
   String get settingLabelCounterPaidOutLimit =>
@@ -53246,7 +53576,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelCounterTerminalOperatorMinutes =>
-      'Caissier d\'un appareil : minutes';
+      'Un caissier reste connecté à un terminal de caisse pendant';
 
   @override
   String get settingLabelCounterTerminalPairAttempts =>
@@ -53258,7 +53588,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelCounterTseOutageCutoffHours =>
-      'Délai de panne TSE (heures)';
+      'La caisse continue sans sa TSE pendant';
 
   @override
   String get settingLabelDirectoryGeocoderUrl =>
@@ -53269,11 +53599,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Serveur de tuiles de la carte';
 
   @override
-  String get settingLabelDirectoryUpcomingWindowDays => 'Aperçu de l\'annuaire';
+  String get settingLabelDirectoryUpcomingWindowDays =>
+      'L\'annuaire montre qui vient dans les prochains';
 
   @override
   String get settingLabelDunningFirstAfterDays =>
-      'Jours pour payer avant la première relance';
+      'La première relance est prévue après';
 
   @override
   String get settingLabelEinvoiceInboxMaxBytes =>
@@ -53281,7 +53612,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelEinvoiceStuckAttemptMinutes =>
-      'Tentative de facture électronique interrompue';
+      'Une facture électronique non envoyée est signalée après';
 
   @override
   String get settingLabelFederationAnswerWaitSeconds =>
@@ -53354,7 +53685,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelMessagingEditWindowMinutes =>
-      'Délai de modification d\'un message';
+      'Un message envoyé peut être modifié pendant';
 
   @override
   String get settingLabelMessagingGroupCreationPerHour =>
@@ -53418,7 +53749,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Période des réservations';
 
   @override
-  String get settingLabelPresenceOnlineWindowMinutes => 'Fenêtre en ligne';
+  String get settingLabelPresenceOnlineWindowMinutes =>
+      'Une personne est considérée en ligne pendant';
 
   @override
   String get settingLabelPresenceResyncAfterAwayMinutes =>
@@ -53430,15 +53762,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelPurchaseItemCostMethod =>
-      'Comment le coût unitaire d’un article est lu dans les marges';
+      'Le coût d’un article dans les marges est';
 
   @override
   String get settingLabelPurchasePaymentChecker =>
-      'Paiements enregistrés par une seconde personne à partir de (unités monétaires)';
+      'Une seconde personne enregistre les paiements à partir de';
 
   @override
   String get settingLabelPurchaseSingleApproval =>
-      'Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)';
+      'Une seule personne peut approuver une facture de moins de';
 
   @override
   String get settingLabelPurchaseSupplierLookupPerMinute =>
@@ -53446,25 +53778,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelPurchaseSupplierLookupTimeoutSeconds =>
-      'Attente de la recherche fournisseur (secondes)';
+      'La recherche d\'un fournisseur s\'arrête après';
 
   @override
   String get settingLabelPurchaseVarianceTolerance =>
-      'Tolérance d’écart des factures';
+      'Une facture peut s’écarter de sa commande de';
 
   @override
   String get settingLabelQuoteDefaultValidity =>
-      'Validité par défaut d’un devis';
+      'Un nouveau devis est valable pendant';
 
   @override
   String get settingLabelQuoteLineNumberStep =>
-      'Pas des numéros de ligne des devis et commandes';
+      'Les lignes des devis et commandes sont numérotées par pas de';
 
   @override
-  String get settingLabelQuoteMaxValidity => 'Validité maximale d’un devis';
+  String get settingLabelQuoteMaxValidity =>
+      'Un devis peut être valable au maximum';
 
   @override
-  String get settingLabelReadinessRecentExportDays => 'Fenêtre d’export récent';
+  String get settingLabelReadinessRecentExportDays =>
+      'Un export des données compte comme récent pendant';
 
   @override
   String get settingLabelRecordsCraReference =>
@@ -53484,7 +53818,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelRetentionUsYears =>
-      'Conservation aux États-Unis, État (années)';
+      'L\'État américain demande de garder les pièces pendant';
 
   @override
   String get settingLabelSalesDefaultDeliveryMode =>
@@ -53495,7 +53829,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelSalesMaxOrderDiscount =>
-      'Remise maximale sur une commande (%)';
+      'Remise maximale sur une commande';
 
   @override
   String get settingLabelSalesPartialDelivery =>
@@ -53527,11 +53861,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelSecurityBadgeWorkspaceFailureLimit =>
-      'Plafond des échecs de badge de l’espace';
+      'PIN erronés qui suspendent les badges pour tous';
 
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
-      'Validité d\'une invitation';
+      'Une invitation est valable pendant';
 
   @override
   String get settingLabelSessionsAppointmentBufferAfterMinutes =>
@@ -53543,7 +53877,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelSessionsAppointmentDepositPercent =>
-      'Rendez-vous : acompte (% du prix)';
+      'Rendez-vous : acompte, en part du prix';
 
   @override
   String get settingLabelSessionsAppointmentHoldMinutes =>
@@ -53559,23 +53893,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelSessionsAttendanceCloseMinutes =>
-      'Cours : clôture des présences (minutes après)';
+      'Cours : les présences restent ouvertes après la fin pendant';
 
   @override
   String get settingLabelSessionsBookingClosesMinutes =>
-      'Cours : clôture des réservations (minutes avant)';
+      'Cours : clôture des réservations avant le début';
 
   @override
   String get settingLabelSessionsBookingOpensDays =>
-      'Cours : ouverture des réservations (jours avant)';
+      'Cours : ouverture des réservations avant le début';
 
   @override
   String get settingLabelSessionsCancelDeadlineHours =>
-      'Cours : annulation à temps jusqu\'à (heures avant)';
+      'Cours : annuler à temps avant le début';
 
   @override
   String get settingLabelSessionsCheckInOpensMinutes =>
-      'Cours : ouverture du pointage (minutes avant)';
+      'Cours : ouverture du pointage avant le début';
 
   @override
   String get settingLabelSessionsClassMaxUnpaidPurchases =>
@@ -53620,7 +53954,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelSessionsMinParticipantsCheckHours =>
-      'Cours : le minimum est vérifié (heures avant)';
+      'Cours : contrôle du minimum avant le début';
 
   @override
   String get settingLabelSessionsNoShowCost =>
@@ -53703,7 +54037,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelSessionsSelfCheckInMinutes =>
-      'Cours : pointage par la personne (minutes avant)';
+      'Cours : pointage par la personne ouvert avant le début';
 
   @override
   String get settingLabelSessionsWaitingList =>
@@ -53711,7 +54045,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelSessionsWaitingPromoteUntilMinutes =>
-      'Cours : une place libérée est attribuée jusqu\'à (minutes avant)';
+      'Cours : la liste d\'attente cesse d\'avancer avant le début';
 
   @override
   String get settingLabelStockAddressSeparator =>
@@ -53722,19 +54056,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelStockCycleCountHighValueMinor =>
-      'Inventaire tournant : seuil de forte valeur';
+      'Les articles sont considérés de valeur à partir de';
 
   @override
   String get settingLabelStockCycleCountOverdueDays =>
-      'Inventaire tournant : en retard après';
+      'Un comptage échu est signalé après';
 
   @override
   String get settingLabelStockExpiryHorizonDays =>
-      'Rapport de péremption : horizon';
+      'Le rapport de péremption couvre les prochains';
 
   @override
   String get settingLabelStockGroupDefaultCountDays =>
-      'Cycle de comptage par défaut (jours)';
+      'Les articles sont comptés tous les';
 
   @override
   String get settingLabelStockGroupDefaultTagMode =>
@@ -53760,7 +54094,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelStockTagRebindGraceDays =>
-      'Jours avant de réutiliser une étiquette retirée';
+      'Une étiquette retirée peut resservir après';
 
   @override
   String get settingLabelStockWeighedGoods =>
@@ -53796,7 +54130,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelVatViesEvidenceDays =>
-      'Fraîcheur du contrôle du numéro de TVA';
+      'Un numéro de TVA vérifié vaut pendant';
 
   @override
   String get settingLabelWorkspaceRestoreMaxBytes =>
@@ -53823,6 +54157,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingOriginWorkspace => 'Défini pour cet espace';
+
+  @override
+  String get settingPartFees => 'Honoraires des enseignants';
 
   @override
   String settingPlaceAmbiguous(String code) {
@@ -53875,6 +54212,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingSaved => 'Réglage enregistré';
+
+  @override
+  String get settingSectionPeople => 'Messages et personnes';
+
+  @override
+  String get settingSectionSecurity => 'Sécurité et archives';
+
+  @override
+  String get settingSectionSessions => 'Cours, rendez-vous et salles';
+
+  @override
+  String get settingSectionTechnical => 'Technique';
 
   @override
   String get settingServiceGone =>
@@ -54004,11 +54353,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsEmpty => 'Aucun réglage ici.';
 
   @override
+  String get settingsFind => 'Chercher une valeur';
+
+  @override
   String get settingsFrontCamera => 'Scanner avec la caméra avant';
 
   @override
   String get settingsFrontCameraDesc =>
       'Les badges sont lus avec la caméra côté écran — désactivez pour utiliser la caméra arrière.';
+
+  @override
+  String get settingsInstallationOnly =>
+      'Seul l’opérateur de cette installation peut voir ses valeurs.';
+
+  @override
+  String settingsNoMatch(String query) {
+    return 'Aucune valeur ne correspond à « $query ».';
+  }
 
   @override
   String get settingsOfflineRegistry =>
@@ -67000,6 +67361,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get uxWorkspaceAppearance => 'Apparence et libellés';
 
   @override
+  String get uxWorkspaceBusiness => 'Activité';
+
+  @override
   String get uxWorkspaceCommunity => 'Communauté et invitations';
 
   @override
@@ -69473,7 +69837,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get workspaceSettingsSaved => 'Espace enregistré.';
 
   @override
-  String get workspaceSettingsTitle => 'Espace de coworking';
+  String get workspaceSettingsTitle => 'Espace';
 
   @override
   String get workspaceTaxContextNotReady =>

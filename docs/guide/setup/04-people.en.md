@@ -179,7 +179,7 @@ You want an invitation that sounds like your space, in the language of the perso
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and go to **Community & invitations**.
+1. Open [Workspace](app:/workspace-settings?section=community) and go to **Community & invitations**.
 2. Under **Message language** choose the language you write for. The row opens on your workspace language.
 3. Write the text. Tap a tag to insert it where the cursor is. The limit is 2000 characters.
 4. Repeat for each language your members use, then tap **Save**.
@@ -323,7 +323,7 @@ You want to be sure that every request you create a rule for can be answered. A 
 
 1. Open [Validation rules](app:/validation) and read each customised card: "All admins — any 2" means two people.
 2. Open [Members & plans](app:/members). Count the active owners and administrators. Paused and exited people do not count.
-3. Open **Setting up this space** in [Workspace](app:/workspace-settings). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](help:user.collaborate.attention) raises it.
+3. Open **Setting up this space** in [Workspace](app:/workspace-settings?section=business). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](help:user.collaborate.attention) raises it.
 4. Open [Events](app:/events). **To decide** shows what is waiting, and a row shows "1/2 validations".
 
 **Good to know**

@@ -18,7 +18,11 @@ class SupplierFormFrame extends StatelessWidget {
     required this.children,
     required this.busy,
     required this.onSubmit,
+    this.submitLabel,
   });
+
+  /// The words of the button; null: Save.
+  final String? submitLabel;
 
   final String title;
   final List<Widget> children;
@@ -79,7 +83,7 @@ class SupplierFormFrame extends StatelessWidget {
                   FilledButton(
                     key: const ValueKey('supplier-save'),
                     onPressed: busy ? null : onSubmit,
-                    child: Text(MaterialLocalizations.of(context).saveButtonLabel),
+                    child: Text(submitLabel ?? MaterialLocalizations.of(context).saveButtonLabel),
                   ),
                 ],
               ),

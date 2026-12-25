@@ -20,6 +20,9 @@ import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/party_fields.dart';
 import '../../../../core/ui/postal_address_fields.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../domain/business_link.dart' show NewLinkedRecord;
+import 'new_from_code.dart';
 import 'party_lookup.dart';
 import 'supplier_form_parts.dart';
 import 'supplier_save_step.dart';
@@ -44,18 +47,26 @@ class SupplierDialogOpenExisting extends SupplierDialogResult {
   final Supplier supplier;
 }
 
+/// A supplier made from the code of a business, with its link asked.
+class SupplierDialogLinked extends SupplierDialogResult {
+  const SupplierDialogLinked(this.record);
+
+  final NewLinkedRecord record;
+}
+
 /// Asks for a supplier's master data and saves it with [onSave] (the id
 /// saved, or null when nothing was sent); null when cancelled. [business] is
 /// the person's own: a new supplier starts in its `country`, and with
 /// `lookupWorkspaceId` the form offers Find by VAT number, which fills the
 /// fields from a registry for review. [compared] is what the duplicate checks
-/// read and how a message names one of them.
+/// read and how a message names one of them. With a [business] that can ask by code, a new supplier can be made from the
+/// code of its business.
 Future<SupplierDialogResult?> showSupplierDialog(
   BuildContext context,
   Supplier? supplier, {
   required Future<String?> Function(SupplierDraft draft) onSave,
   required TaxReferenceSet reference,
-  required ({String country, String? lookupWorkspaceId}) business,
+  required ({String country, String? lookupWorkspaceId, AskByCode? byCode}) business,
   SuppliersCompared compared = (existing: const [], labelOf: supplierOwnLabel),
 }) => showTask<SupplierDialogResult>(
   context,
@@ -68,6 +79,7 @@ Future<SupplierDialogResult?> showSupplierDialog(
     existing: compared.existing,
     labelOf: compared.labelOf,
     reference: reference,
+    fromCode: business.byCode,
   ),
 );
 
@@ -102,8 +114,10 @@ class _SupplierDialog extends StatefulWidget {
     required this.existing,
     required this.labelOf,
     required this.reference,
+    this.fromCode,
   });
 
+  final AskByCode? fromCode;
   final Supplier? supplier;
   final Future<String?> Function(SupplierDraft draft) onSave;
   final String homeCountry;
@@ -119,6 +133,15 @@ class _SupplierDialog extends StatefulWidget {
 class _SupplierDialogState extends State<_SupplierDialog> {
   /// The supplier as it was read; null for a new one.
   late final Supplier? _read = widget.supplier;
+
+  /// The code that takes the place of the other fields; null while a supplier is edited.
+  late final NewFromCode? _code = switch (widget.fromCode) {
+    final ask? when _read == null => NewFromCode(ask),
+    _ => null,
+  };
+
+  /// Whether the business of the typed code is being asked.
+  bool _asking = false;
 
   /// The business the form opened with.
   late final PartyValues _start = switch (_read) {
@@ -173,6 +196,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
   @override
   void dispose() {
     _fields.dispose();
+    _code?.dispose();
     _step.dispose();
     super.dispose();
   }
@@ -245,6 +269,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
   Future<void> _submit() async {
     // Save answers under the fields: the keyboard and a field's open list of choices give way to it
     FocusManager.instance.primaryFocus?.unfocus();
+    if (_code case final code? when code.typed) return _askByCode(code);
     final refused = _party.problems(context.l10n);
     if (refused.isNotEmpty) {
       _redraw();
@@ -260,6 +285,17 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     _done(SupplierDialogSaved(id));
   }
 
+  /// Makes the supplier of the typed code and closes with it, or says under the field why nothing was made.
+  Future<void> _askByCode(NewFromCode code) async {
+    if (_asking) return;
+    setState(() => _asking = true);
+    final record = await code.ask(context.l10n);
+    if (!mounted) return;
+    if (record != null) return _done(SupplierDialogLinked(record));
+    setState(() => _asking = false);
+    _announce(code.problems.values.first);
+  }
+
   void _open(Supplier supplier) => _done(SupplierDialogOpenExisting(supplier));
 
   @override
@@ -269,9 +305,19 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     final workspaceId = widget.lookupWorkspaceId;
     return SupplierFormFrame(
       title: _read == null ? l10n.suppliersAdd : l10n.suppliersEdit,
-      busy: state.busy,
+      busy: state.busy || _asking,
       onSubmit: _submit,
+      submitLabel: _code?.typed ?? false ? l10n.newFromCodeAsk : null,
       children: [
+        ...?_code?.widgets(l10n, _redraw, enabled: !state.busy && !_asking, showProblem: true),
+        // a business that is on DesKilo states the rest itself; what was typed stays for when the code is taken out
+        if (!(_code?.typed ?? false)) ..._byHand(l10n, state, workspaceId),
+      ],
+    );
+  }
+
+  /// Everything a supplier typed by hand has.
+  List<Widget> _byHand(AppLocalizations l10n, SupplierSaveState state, String? workspaceId) => [
         ..._party.widgets(
           l10n,
           _changed,
@@ -317,9 +363,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
           onChanged: (v) => setState(() => _group = v),
         ),
         SupplierSaveStatus(key: _statusKey, state: state, onOpen: _open, labelOf: widget.labelOf),
-      ],
-    );
-  }
+      ];
 }
 
 /// The controllers of what only a supplier's form holds.

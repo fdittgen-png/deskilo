@@ -10,11 +10,14 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/kit/bar_title.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../domain/business_link.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_approval_provider.dart';
 import '../../providers/purchase_providers.dart';
+import 'linked_business_write.dart';
 import 'purchase_detail_view.dart';
 import 'purchase_dialogs.dart';
 import 'purchase_document_list.dart';
@@ -256,10 +259,25 @@ class PurchaseRecord extends ConsumerWidget {
     final title = detail == null
         ? const BarTitle.loading()
         : BarTitle(purchaseTitle(context.l10n, detail), whenCut: purchaseNumberTitle(context.l10n, detail.summary));
+    final more = [
+      if (detail?.summary case PurchaseSummary(:final supplierId?) && final summary)
+        ...linkedWriteEntries(context, ref, (
+          workspaceId: workspaceId,
+          kind: NewLinkedRecordKind.supplier,
+          recordId: supplierId,
+        ), purchaseNumberTitle(context.l10n, summary)),
+    ];
+    final actions = [if (more.isNotEmpty) PageMoreMenu(key: const ValueKey('purchase-more'), entries: more)];
     return Scaffold(
       appBar: switch (onClose) {
-        final close? => titledRecordPaneBar(context, title: title, onClose: close, closeKey: const ValueKey('purchase-close')),
-        null => titledPageBar(context, title: title),
+        final close? => titledRecordPaneBar(
+          context,
+          title: title,
+          onClose: close,
+          closeKey: const ValueKey('purchase-close'),
+          actions: actions,
+        ),
+        null => titledPageBar(context, title: title, actions: actions),
       },
       body: PurchaseDetailView(
         workspaceId: workspaceId,

@@ -41,7 +41,7 @@
   "settingHintCounterTerminalPairMinutes": "Wie lange der Code gilt, der ein Kassengerät verbindet. Eine Änderung gilt für den nächsten Code, nicht für einen bereits vergebenen.",
   "settingLabelCounterTerminalPairAttempts": "Verbindungscode eines Geräts: Versuche",
   "settingHintCounterTerminalPairAttempts": "Wie oft ein Code mit einem falschen Gerät oder Nachweis vorgelegt werden darf, bevor er verbraucht ist.",
-  "settingLabelCounterTerminalOperatorMinutes": "Kassierer eines Geräts: Minuten",
+  "settingLabelCounterTerminalOperatorMinutes": "Ein Kassierer bleibt an einem Kassenterminal angemeldet für",
   "settingHintCounterTerminalOperatorMinutes": "Wie lange ein Kassierer, der ein Kassenterminal freigegeben hat, darauf verkauft, bevor er es erneut freigibt; nie länger als seine eigene Anmeldung.",
   "devicePairingLayoutOver": "Das Layout seiner Kasse ist größer, als ein Terminal zeigt ({pages, plural, one{{pages} Seite} other{{pages} Seiten}}, {keys, plural, one{{keys} Taste} other{{keys} Tasten}} je Seite): das Terminal behält sein letztes Layout.",
   "devicePairingPreview": "Vorschau auf dem Terminal",

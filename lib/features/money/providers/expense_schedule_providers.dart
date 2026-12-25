@@ -68,6 +68,12 @@ final eventSourceOpenersFromMoney = eventSourceOpenersProvider.overrideWith(
       : const <String, EventSourceOpener>{},
 );
 
+/// Whether the person may end a contract the business pays: managePurchases held, whatever is switched on, so that
+/// what runs can always be ended. The server decides again.
+final mayEndBusinessContractsProvider = Provider<bool>(
+  (ref) => ref.watch(myPermissionsProvider).any((p) => p.wireName == purchaseManagePermission),
+);
+
 /// #5207 -- whether the person may capture supplier bills: purchases on and
 /// managePurchases held. The server decides again.
 final mayCapturePurchasesProvider = Provider<bool>(

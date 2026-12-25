@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4512 (FIN-06) -- a category an expense or a receipt is filed under: the business's own record. A built-in one (coffee,
-// supplies, equipment, other) has no label of its own until the owner renames it, and then reads in the app's words; an
+// supplies, equipment, rent, subscriptions, other) has no label of its own until the owner renames it, and then reads in the app's words; an
 // expense keeps the label its category had when it was filed, so a rename or a retirement changes nothing already filed.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
@@ -10,8 +10,12 @@ abstract final class BuiltInExpenseCategory {
   static const coffee = 'coffee';
   static const supplies = 'supplies';
   static const equipment = 'equipment';
+  static const rent = 'rent';
+  static const subscriptions = 'subscriptions';
   static const scheduled = 'scheduled';
-  static const codes = [coffee, supplies, equipment, 'other', scheduled];
+
+  /// All of them, in the order a new business shows them.
+  static const codes = [coffee, supplies, equipment, rent, subscriptions, 'other', scheduled];
 }
 
 /// One category of a business.

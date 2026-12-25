@@ -55,7 +55,7 @@
   "@lineNumberFix": {
     "description": "#4996 a save refused while a line number is refused"
   },
-  "settingLabelQuoteLineNumberStep": "Pas des numéros de ligne des devis et commandes",
+  "settingLabelQuoteLineNumberStep": "Les lignes des devis et commandes sont numérotées par pas de",
   "@settingLabelQuoteLineNumberStep": {
     "description": "#4996 label of the setting quotes.line_number_step"
   },
