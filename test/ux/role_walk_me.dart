@@ -55,7 +55,7 @@ final meWalks = [
   ),
   const SurfaceWalk(
     'the guests of a new meeting',
-    row: 'lib/features/me/presentation/me_meeting_guests.dart::MeMeetingGuests.build::showAppSheet>MeMeetingGuestSearch',
+    row: 'lib/features/me/presentation/me_meeting_guests.dart::MeMeetingGuests.build::showTask>MeMeetingGuestSearch',
     page: '/me/calendar',
     taps: ['me-calendar-new-meeting', 'me-meeting-add-guests'],
     facts: _invitable,

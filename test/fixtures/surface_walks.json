@@ -8,7 +8,7 @@
     "lib/features/directory/presentation/discovery_facet_filters.dart::DiscoveryFacetFilters._open::showAppSheet>_FacetSheet": {"status":"walked","walks":[{"role":"public","walk":"the filters of Discover"}]},
     "lib/features/directory/presentation/map_disclosure_dialog.dart::MapDisclosureDialog.ask::showAppDialog>MapDisclosureDialog": {"status":"walked","walks":[{"role":"public","walk":"the question before the map"}]},
     "lib/features/me/presentation/me_meeting_form.dart::showMeMeetingForm::showScopedFormSheet>_Times": {"status":"walked","walks":[{"role":"me","walk":"a new meeting"}]},
-    "lib/features/me/presentation/me_meeting_guests.dart::MeMeetingGuests.build::showAppSheet>MeMeetingGuestSearch": {"status":"walked","walks":[{"role":"me","walk":"the guests of a new meeting"}]},
+    "lib/features/me/presentation/me_meeting_guests.dart::MeMeetingGuests.build::showTask>MeMeetingGuestSearch": {"status":"walked","walks":[{"role":"me","walk":"the guests of a new meeting"}]},
     "lib/features/me/presentation/me_meeting_sheet.dart::_MeetingBody._actions::showAppDialog>-": {"status":"walked","walks":[{"role":"me","walk":"the question before a meeting is called off"}]},
     "lib/features/me/presentation/me_meeting_sheet.dart::showMeMeetingSheet::showAppSheet>_MeMeetingSheet": {"status":"walked","walks":[{"role":"me","walk":"a meeting set before"}]},
     "lib/features/money/presentation/counter_receipt_sheets.dart::showCounterCorrectSheet::showAppFormSheet>-": {"status":"walked","walks":[{"role":"till","walk":"a receipt put right"}]},

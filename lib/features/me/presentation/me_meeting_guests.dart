@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/ui/app_sheet.dart';
+import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/debouncer.dart';
 import '../../../core/ui/form_kit.dart';
@@ -60,9 +60,9 @@ class MeMeetingGuests extends ConsumerWidget {
           onPressed: guests.length >= meMeetingMaxGuests
               ? null
               : () async {
-                  final picked = await showAppSheet<MeMeetingPerson>(
-                    context: context,
-                    isScrollControlled: true,
+                  final picked = await showTask<MeMeetingPerson>(
+                    context,
+                    size: TaskSize.standard,
                     builder: (_) => MeMeetingGuestSearch(chosen: {for (final g in guests) g.id}),
                   );
                   if (picked != null) onChanged([...guests, picked]);

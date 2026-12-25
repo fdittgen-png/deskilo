@@ -347,6 +347,37 @@ void main() {
         expect(access.heldSubjects, {'c-1'});
       });
 
+      testWidgets('a typed code is asked for before it is lost, and once it '
+          'is accepted nothing is asked any more', (tester) async {
+        final access = await open(tester);
+        final code = (await access.invite('ws-1', 'c-1', 'r-1')).code;
+        final field = find.descendant(
+          of: find.byKey(const ValueKey('billing-access-code-field')),
+          matching: find.byType(EditableText),
+        );
+        final close = find.byKey(const ValueKey('billing-access-cancel'));
+        final question = find.byKey(const ValueKey('unsaved-changes-dialog'));
+        await enter(tester);
+        await tester.enterText(field, code);
+        await tester.pump();
+        await tester.tap(close);
+        await _settle(tester);
+        expect(question, findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
+        await _settle(tester);
+        expect(tester.widget<EditableText>(field).controller.text, code);
+
+        await tester.tap(find.byKey(const ValueKey('billing-access-check')));
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('billing-access-accept')));
+        await _settle(tester);
+        await tester.tap(close);
+        await _settle(tester);
+        expect(question, findsNothing, reason: 'the code has done its work');
+        expect(close, findsNothing);
+        expect(access.heldSubjects, {'c-1'});
+      });
+
       testWidgets('an unusable code is told in words, one answer, and '
           'nothing is held', (tester) async {
         final access = await open(tester);

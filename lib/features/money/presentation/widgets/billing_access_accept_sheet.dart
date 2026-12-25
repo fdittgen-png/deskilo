@@ -11,7 +11,7 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/me_kit/me_peek.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
@@ -22,9 +22,9 @@ import 'billing_access_texts.dart';
 /// Opens the sheet; true when a grant was accepted (the caller reloads), however the sheet was put away after that.
 Future<bool> showBillingAccessAccept(BuildContext context, {required BillingAccessCommands commands}) async {
   var accepted = false;
-  await showAppSheet<void>(
-    context: context,
-    isScrollControlled: true,
+  await showTask<void>(
+    context,
+    size: TaskSize.standard,
     builder: (_) => _AcceptSheet(commands: commands, onAccepted: () => accepted = true),
   );
   return accepted;
@@ -81,6 +81,8 @@ class _AcceptSheetState extends State<_AcceptSheet> {
     final outcome = await widget.commands.accept(_code.text);
     if (outcome is CommandDone) widget.onAccepted();
     if (!mounted) return;
+    // the code has done its work: putting the sheet away loses nothing any more
+    if (outcome is CommandDone) TaskSession.maybeOf(context)?.completed();
     setState(() {
       _busy = false;
       _problem = billingAccessProblemText(context.l10n, outcome);
@@ -116,7 +118,7 @@ class _AcceptSheetState extends State<_AcceptSheet> {
               child: Text(l10n.billingAccessAccept),
             ),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s2),
+        padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s2),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

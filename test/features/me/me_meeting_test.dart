@@ -241,6 +241,34 @@ void main() {
     expect(find.byKey(const ValueKey('me-meeting-end-day')), findsNothing, reason: 'the sheet closed on save');
   });
 
+  testWidgets('a name typed in the search for guests is asked for before it is lost; the meeting stays as it was', (
+    tester,
+  ) async {
+    await _screen(tester, _Meetings(_meeting()));
+    await tester.tap(find.byKey(const ValueKey('me-calendar-new-meeting')));
+    await _settle(tester);
+    await tester.enterText(find.byKey(const ValueKey('me-meeting-title')), 'Project review');
+    await tester.ensureVisible(find.byKey(const ValueKey('me-meeting-add-guests')));
+    await tester.tap(find.byKey(const ValueKey('me-meeting-add-guests')));
+    await _settle(tester);
+    final query = find.byKey(const ValueKey('me-meeting-guest-query'));
+    final close = find.byKey(const ValueKey('me-meeting-guest-search-close'));
+    await tester.enterText(query, 'Ana');
+    await _settle(tester);
+    await tester.tap(close);
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
+    await _settle(tester);
+    expect(find.descendant(of: query, matching: find.text('Ana')), findsOneWidget);
+
+    await tester.tap(close);
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('unsaved-changes-discard')));
+    await _settle(tester);
+    expect(query, findsNothing);
+    expect(find.text('Project review'), findsOneWidget, reason: 'the meeting being set is still open');
+  });
+
   testWidgets('a guest opens the meeting and accepts it; the others are named only where they may be', (tester) async {
     final meetings = _Meetings(_meeting());
     await _screen(tester, meetings);
