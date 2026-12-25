@@ -446,6 +446,10 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
         .map((r) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 })));
       // a node that is there but out of view says itself which way it lies
       if (found) step = found.y + found.height / 2 > (found.pane?.y ?? current().viewportSize().height / 2) ? 300 : -300;
+      // Nothing moves any more: the end of the list, so look the other way. A node that is there still has to come: its
+      // list stands at that end already, and the page lost the place while something around it was put anew. It is told
+      // again only when the list moves, so one turn back is made.
+      if (still >= 2) { step = -step; still = 0; }
       for (const p of places) {
         await current().mouse.move(p.x, p.y);
         await current().mouse.wheel(0, step);
@@ -454,7 +458,6 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
       const now = JSON.stringify((await nodes()).map((n) => [n.text, Math.round(n.y)]));
       still = now === before ? still + 1 : 0;
       before = now;
-      if (!found && still >= 2) { step = -step; still = 0; }
       return null;
     }, otherwise, timeout);
   }

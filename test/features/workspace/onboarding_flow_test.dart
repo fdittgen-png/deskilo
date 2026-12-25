@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/onboarding_flow.dart';
+import '../../helpers/which_me.dart';
 
 
 /// #1652 — the review, then the explicit Join.
@@ -117,12 +118,11 @@ void main() {
     final repo = FakeWorkspaceRepository();
     await tester.pumpWidget(ProviderScope(
       overrides: [...standardTestOverrides(
-          workspace: repo, deviceLocale: const Locale('fr', 'FR')), kindsOfServer],
+          workspace: repo, deviceLocale: const Locale('fr', 'FR')), newMe(), kindsOfServer],
       child: const DeskiloApp(),
     ));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('me-home-create')));
-    await tester.pumpAndSettle();
+    await tapWayToAPlace(tester, 'create');
     await tester.enterText(find.byType(TextFormField).first, 'Pézenas');
     await useSuggested(tester);
     await tester.ensureVisible(find.text('Create workspace'));
@@ -185,7 +185,7 @@ void main() {
       (tester) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [...standardTestOverrides(), kindsOfServer],
+        overrides: [...standardTestOverrides(), newMe(), kindsOfServer],
         child: const DeskiloApp(),
       ),
     );
@@ -207,14 +207,13 @@ void main() {
     final scanner = FakeQrScanner();
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [...standardTestOverrides(workspace: repo, qrScan: scanner), kindsOfServer],
+        overrides: [...standardTestOverrides(workspace: repo, qrScan: scanner), newMe(), kindsOfServer],
         child: const DeskiloApp(),
       ),
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const ValueKey('me-home-join')));
-    await tester.pumpAndSettle();
+    await tapWayToAPlace(tester, 'join');
     await tester.tap(find.text('Scan QR code'));
     await tester.pumpAndSettle();
 
@@ -243,14 +242,13 @@ void main() {
         overrides: [...standardTestOverrides(
           workspace: FakeWorkspaceRepository(),
           qrScan: scanner,
-        ), kindsOfServer],
+        ), newMe(), kindsOfServer],
         child: const DeskiloApp(),
       ),
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const ValueKey('me-home-join')));
-    await tester.pumpAndSettle();
+    await tapWayToAPlace(tester, 'join');
     await tester.tap(find.text('Scan QR code'));
     await tester.pumpAndSettle();
 

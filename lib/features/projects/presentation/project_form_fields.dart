@@ -4,18 +4,15 @@
 // a line where the form has room for both; on a phone each has its own.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/field_pair.dart';
-import '../../money/presentation/widgets/service_category_picker.dart';
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/project.dart';
 import 'project_editor_state.dart';
+import 'project_more_fields.dart';
 import 'project_people_fields.dart';
 import 'project_words.dart';
 
@@ -43,7 +40,7 @@ List<Widget> projectFormFields(BuildContext context, ProjectEditorState editor, 
       first: projectNumberField(editor, ProjectField.hours, l10n.projectsFieldHours),
       second: projectNumberField(editor, ProjectField.budget, l10n.projectsFieldBudget),
     ),
-    _More(editor: editor, onChosen: refresh),
+    ProjectMoreFields(editor: editor, onChosen: refresh),
   ];
 }
 
@@ -164,50 +161,6 @@ class _DurationField extends StatelessWidget {
               onChanged();
             },
           ),
-        ),
-      ],
-    );
-  }
-}
-
-/// The fields of a project that are rarely needed, folded away: its service category, while the business uses them.
-/// Open from the start when the project already has one.
-class _More extends ConsumerWidget {
-  const _More({required this.editor, required this.onChosen});
-
-  final ProjectEditorState editor;
-
-  /// Told after the choice is kept, to draw the form again.
-  final VoidCallback onChosen;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.serviceCategories)) {
-      return const SizedBox.shrink();
-    }
-    final l10n = context.l10n;
-    return ExpansionTile(
-      key: const ValueKey('project-more'),
-      title: Text(l10n.projectsMore),
-      initiallyExpanded: editor.category != null || editor.unlinked != null,
-      tilePadding: EdgeInsets.zero,
-      children: [
-        ServiceCategoryPicker(
-          key: const ValueKey('project-field-category'),
-          fieldKey: ProjectField.category,
-          workspaceId: editor.request.workspaceId,
-          value: editor.category?.id,
-          held: editor.request.project?.categoryId,
-          // a name from before stands in the field until a category is chosen; it is no choice of its own
-          noneLabel: editor.unlinked ?? l10n.servicesCategoryNone,
-          helper: editor.unlinked == null ? null : l10n.projectsChooseCategory,
-          onChanged: (c) {
-            if (c == null && editor.unlinked != null) return;
-            editor
-              ..category = c == null ? null : (id: c.id, label: c.label)
-              ..unlinked = null;
-            onChosen();
-          },
         ),
       ],
     );

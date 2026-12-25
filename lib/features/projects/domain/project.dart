@@ -30,6 +30,32 @@ enum ProjectKind {
 /// The unit a project's planned length is given in.
 enum ProjectDurationUnit { days, weeks, months }
 
+/// What a project supplies. It decides which country's VAT applies for a customer abroad.
+enum ProjectSupply {
+  /// Services as most are.
+  general,
+
+  /// Work on a building or on land.
+  property;
+
+  /// The kind the server calls [wire]; none, or a word this app does not know, reads as general.
+  static ProjectSupply of(String? wire) => wire == property.name ? property : general;
+}
+
+/// The facts of a project a server of before knows nothing of. Each is sent only when the person changed it, so one that
+/// could not be chosen today stands in the way of no other change.
+enum ProjectFact {
+  lead('lead'),
+  supply('supply'),
+  vatRate('vat_rate_id'),
+  costBudget('cost_budget');
+
+  const ProjectFact(this.wire);
+
+  /// The server's name of it.
+  final String wire;
+}
+
 /// A project of one customer, with its period and its optional limits.
 class Project {
   const Project({
@@ -42,6 +68,11 @@ class Project {
     this.ends,
     this.hours,
     this.budget,
+    this.lead,
+    this.supply = ProjectSupply.general,
+    this.vatRateId,
+    this.costBudget,
+    this.revision,
   });
 
   final String id, title, starts;
@@ -63,6 +94,19 @@ class Project {
 
   /// The net sales budget; null means no limit.
   final ExactDecimal? budget;
+
+  /// The id of the member who leads it; null for nobody.
+  final String? lead;
+  final ProjectSupply supply;
+
+  /// The VAT rate its drafts carry; null for the business's usual rate.
+  final String? vatRateId;
+
+  /// What it may cost before VAT; null means no limit, or that the person may not see it.
+  final ExactDecimal? costBudget;
+
+  /// Counts its changes; null from a server that does not know a project's [ProjectFact]s.
+  final int? revision;
 }
 
 /// One entry on a project.
@@ -133,6 +177,9 @@ class ProjectBook {
 
   final List<Project> projects;
   final List<ProjectEntry> entries;
+
+  /// Whether the server keeps the [ProjectFact]s: a project read without a revision says it does not.
+  bool get keepsFacts => projects.every((p) => p.revision != null);
 
   Project? project(String? id) =>
       id == null ? null : projects.where((p) => p.id == id).firstOrNull;

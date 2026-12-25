@@ -136,6 +136,7 @@
   "user.money.purchases.bill-draft": "Cambiar una factura en borrador",
   "user.money.purchases.delivery": "Registrar una entrega",
   "user.money.purchases.credit-note": "Registrar el abono de un proveedor",
+  "user.money.purchases.linked": "Una factura de una empresa vinculada",
   "user.money.purchases.category": "La categoría de una factura de proveedor",
   "user.money.purchases.to-pay": "Lo que debe el espacio: Por pagar",
   "user.money.purchases.recurring": "Costes recurrentes",

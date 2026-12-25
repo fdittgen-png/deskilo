@@ -27,11 +27,16 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../application/linked_invoice_take_over.dart';
 import '../../application/supplier_credit_note_start.dart';
+import '../../domain/linked_invoice.dart';
 import '../../domain/supplier_credit_note.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
 import '../own_decision_words.dart';
+import 'linked_invoice_notes.dart';
+import 'linked_invoice_parts.dart';
+import 'linked_invoice_words.dart';
 import 'supplier_credit_note_bills.dart';
 import 'supplier_credit_note_lines.dart';
 import 'supplier_order_defaults.dart';
@@ -41,28 +46,38 @@ typedef RecordedCreditNote = ({String id, String? refusal});
 
 /// Records a supplier's credit note, applies it when that was chosen, and says which; null when the form was left. [billId]
 /// is the bill it corrects, for a form opened from that bill or its order; without one the supplier and the bill are chosen.
+/// [delivered] is a credit note a linked business sent: its number, day and lines stand, and its save takes it over.
 /// A refused save keeps the form and every entry, and a retry of the same entries never records a second note.
-Future<RecordedCreditNote?> showSupplierCreditNoteForm(BuildContext context, String workspaceId, {String? billId}) =>
+Future<RecordedCreditNote?> showSupplierCreditNoteForm(BuildContext context, String workspaceId, {String? billId, LinkedInvoiceTakeOver? delivered}) =>
     showTask<RecordedCreditNote>(
       context,
       size: TaskSize.wide,
-      builder: (_) => _CreditNoteForm(workspaceId: workspaceId, billId: billId),
+      builder: (_) => _CreditNoteForm(workspaceId: workspaceId, billId: billId, delivered: delivered),
     );
 
 class _CreditNoteForm extends ConsumerStatefulWidget {
-  const _CreditNoteForm({required this.workspaceId, this.billId});
+  const _CreditNoteForm({required this.workspaceId, this.billId, this.delivered});
 
   final String workspaceId;
   final String? billId;
+
+  /// The credit note of a linked business the form is filled from.
+  final LinkedInvoiceTakeOver? delivered;
 
   @override
   ConsumerState<_CreditNoteForm> createState() => _CreditNoteFormState();
 }
 
 class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
-  final _number = TextEditingController();
-  late DateRead _date = (date: SupplierOrderDefaults.today(ref), problem: null);
-  String? _supplierId;
+  late final _number = TextEditingController(text: widget.delivered?.shown.document.number);
+  late DateRead _date = (date: DateTime.tryParse(_sent?.document.issueDate ?? '') ?? SupplierOrderDefaults.today(ref), problem: null);
+  late String? _supplierId = _sent?.document.supplierId;
+
+  /// What the linked business sent; null for a note typed from its paper.
+  LinkedInvoiceEntry? get _sent => widget.delivered?.entry;
+
+  /// Why it was not taken over, in words.
+  String? _refusal;
 
   /// The bill chosen, and what was read of it; [_failure] says why it was not.
   late String? _billId = widget.billId;
@@ -142,18 +157,21 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
   /// The note as entered; null, and said in the form, while something is missing or refused.
   SupplierCreditNoteDraft? _draft(CreditNoteStart start, AppFormat format) {
     final currency = _currencyOf(start, format);
-    final lines = [for (final l in _lines) ?l.draft(format, currency)];
+    final lines = switch (_sent) {
+      final sent? => creditedLinesOf(start.bill, sent),
+      null => [for (final l in _lines) ?l.draft(format, currency)],
+    };
     if (_number.text.trim().isEmpty ||
         _date.date == null ||
         _date.problem != null ||
         lines.isEmpty ||
-        _lines.any((l) => l.problem(format, currency) != null)) {
+        (_sent == null && _lines.any((l) => l.problem(format, currency) != null))) {
       return null;
     }
     return SupplierCreditNoteDraft.forBill(
       start.bill,
       lines: lines,
-      reference: _number.text.trim(),
+      reference: widget.delivered?.numberOf(_number.text.trim()) ?? _number.text.trim(),
       date: _date.date,
       businessCurrency: format.currencyCode,
       exchangeRate: start.rate,
@@ -167,7 +185,10 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
     if (_busy || start == null) return;
     final draft = _draft(start, appFormatOf(context));
     if (draft == null) return _show(() => _invalid = true);
-    _show(() => _busy = true);
+    _show(() {
+      _busy = true;
+      _refusal = null;
+    });
     if (_savedId == null) await _saveDraft(draft);
     final id = _savedId;
     if (!mounted) return;
@@ -219,7 +240,18 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
       requestId: _requestId,
       errorText: context.l10n.supplierCreditNoteRefused,
       action: () async {
-        id = await ref.read(purchaseCommandProvider).saveCreditNote(widget.workspaceId, _requestId, draft);
+        final delivered = widget.delivered;
+        if (delivered == null) {
+          id = await ref.read(purchaseCommandProvider).saveCreditNote(widget.workspaceId, _requestId, draft);
+          return;
+        }
+        try {
+          id = (await delivered.send(draft)).purchaseId;
+        } on Object catch (e, st) {
+          if (!serverAnswered(e)) rethrow;
+          TraceLogger.instance.warn('money', 'a delivered credit note was not taken over', error: e, stackTrace: st);
+          if (mounted) _refusal = linkedInvoiceRefusal(context.l10n, e);
+        }
       },
     );
     if (ok) _savedId = id;
@@ -251,6 +283,14 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
   /// Saves the draft alone, and beside it saves and applies the note for a person who may.
   Widget _saveButtons(CreditNoteStart? start) {
     if (start == null) return const SizedBox.shrink();
+    if (_sent != null) {
+      // taking it over records it; it is applied from its own page, by a person
+      return FilledButton(
+        key: const ValueKey('credit-note-save'),
+        onPressed: _busy ? null : () => _save(apply: false),
+        child: Text(context.l10n.linkedInvoiceTakeOver),
+      );
+    }
     return _asEntered(start, (context, {required mayApply}) {
       final l10n = context.l10n;
       final draft = _busy ? null : () => _save(apply: false);
@@ -288,7 +328,12 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
     if (standIn != null) return [standIn];
     final (:open, :paid) = correctableBills(purchases.requireValue, payables.requireValue, supplierId: _supplierId);
     return [
-      AppDropdownField<String?>(
+      if (widget.delivered?.shown case final sent?)
+        Text(
+          sent.creditedNumber.isEmpty ? l10n.linkedInvoiceCreditNoBill : l10n.linkedInvoiceCreditBillMissing(sent.creditedNumber),
+          key: const ValueKey('linked-credit-bill-missing'),
+        )
+      else AppDropdownField<String?>(
         key: const ValueKey('credit-note-supplier'),
         value: _supplierId,
         label: l10n.purchasesSupplier,
@@ -365,7 +410,7 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
       FormSection(
         title: l10n.supplierCreditNoteLines,
         children: [
-          SupplierCreditNoteLines(
+          if (widget.delivered?.shown case final sent?) LinkedInvoiceLines(entry: sent) else SupplierCreditNoteLines(
             key: ObjectKey(start),
             lines: _lines,
             currency: _currencyOf(start, format),
@@ -374,7 +419,7 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
           ),
         ],
       ),
-      _waits(start),
+      if (_sent == null) _waits(start),
       const SizedBox(height: AppSpacing.md),
     ];
   }
@@ -402,6 +447,9 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (_refusal case final why?) LinkedInvoiceRefusalText(why),
+          if (widget.delivered case final d?)
+            LinkedInvoiceNotes(workspaceId: widget.workspaceId, entry: d.shown),
           if (_billId == null)
             ..._choice()
           else if (_failure case final error?)

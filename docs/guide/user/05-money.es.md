@@ -597,6 +597,31 @@ Un proveedor devuelve parte de una factura, por ejemplo por mercancía que usted
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills) · [Registrar una entrega](help:user.money.purchases.delivery)
 
+<!-- anchor: user.money.purchases.linked -->
+### Una factura de una empresa vinculada
+
+**Público:** Administrador/a · Propietario
+
+Una empresa vinculada que le suministra le envía su factura directamente. Nadie la teclea: usted la mira, la registra, y es un borrador en sus compras.
+
+**Pasos**
+
+1. La factura está en [Lo que le espera](app:/attention), con su número, la empresa y el importe. Varias aparecen allí en una sola línea. En [Compras](app:/money/purchases) esperan en **Facturas de empresas vinculadas**.
+2. Toque la factura. La página está rellena con las líneas, el IVA y el vencimiento tal como los indica el vendedor, y el proveedor es su propia ficha de esa empresa.
+3. Lea lo que se dice arriba: **Por comprobar** y **Cuenta nueva**, cuando hay algo.
+4. Elija **Registrar**. La factura es ahora un borrador de compra, y se abre su página. Desde allí se envía a aprobación y se paga como cualquier otra factura.
+
+**Conviene saber**
+
+- **Por comprobar** nombra lo que hay que mirar: ya hay otra factura con este número, el número fiscal no es el que tiene registrado, o la factura llegó dos veces con cuentas de pago distintas. Aun así puede registrar la factura.
+- **Cuenta nueva.** La aplicación dice **Cuenta nueva. Pregunte a … antes de pagar** con el nombre de la empresa cuando todavía no ha decidido sobre ninguna factura de esta empresa con esta cuenta. Pregunte por un medio que ya conozca, no con los datos de la factura. **Escribir** envía un mensaje a la empresa: la factura sigue abierta como la dejó, y **Abrir la conversación** le lleva allí. La ficha del proveedor no se modifica. El aviso está también en la página de la compra hasta que se aprueba o se rechaza.
+- **Una nota de abono** se abre con la factura que corrige. Si la aplicación no encuentra ninguna factura suya aprobada, elíjala en **¿Qué factura corrige?**. Guárdela después como en [Registrar el abono de un proveedor](help:user.money.purchases.credit-note).
+- **Se registra una vez.** Si alguien fue más rápido, la aplicación lo dice y abre ese borrador.
+- **Sin el derecho a registrar compras** (**Registrar facturas de proveedor**) puede leer la factura, y la registra quien gestiona las compras. Para verla necesita **Ver las finanzas del espacio**.
+- Nada se aprueba, se contabiliza ni se paga solo, y el vendedor no se entera de lo que usted hace con la factura.
+
+**Véase también:** [Enviar una factura directamente a una empresa vinculada](help:user.money.invoices.linked) · [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
+
 <!-- anchor: user.money.purchases.category -->
 ### La categoría de una factura de proveedor
 
@@ -888,6 +913,22 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 18. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
 19. Dinero salido por una factura que es correcta y está pagada: regístrela desde el movimiento con **Registrar la factura del proveedor**, o abra el movimiento desde el que se registró, y toque **La factura es correcta y está pagada · 793,43 €**. La factura queda aprobada y el movimiento conciliado con ella. El botón aparece cuando usted puede aprobar esa factura y la factura tiene su fecha, la moneda del movimiento y exactamente el importe que queda de él. Si no, DesKilo dice por qué, por ejemplo *La factura es 10,00 € más alta.* o *A la espera de: Marc, para aprobar la factura*. Si alguien modifica la factura entretanto, no se aprueba nada y usted ve la factura como está ahora.
 
+Una comisión bancaria, con la categoría ya elegida:
+
+<p><img src="images/user-money-bank-cost--f.es.jpg" width="280"></p>
+
+Un movimiento como el del mes pasado, con el botón que lo contabiliza igual:
+
+<p><img src="images/user-money-bank-list--f.es.jpg" width="280"></p>
+
+Un movimiento aún por aclarar, al principio de la lista:
+
+<p><img src="images/user-money-bank-clarify--f.es.jpg" width="280"></p>
+
+Un abono de tarjetas con la comisión que el banco retuvo:
+
+<p><img src="images/user-money-bank-fee--f.es.jpg" width="280"></p>
+
 **Conviene saber**
 
 - Encima de cada extracto una línea dice si está completo: *Inicial 100,00 € + movimientos 40,00 € = final 140,00 € · La suma cuadra*. Debajo aparece **Continúa el último extracto** o cuánto falta, por ejemplo *Faltan 50,00 € entre dos extractos*: importe entonces el extracto intermedio. *5 explicados de 6* cuenta los movimientos que ya no esperan a nadie. La vista previa dice lo mismo antes de importar un archivo.
@@ -1148,7 +1189,7 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 - Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
 - Cualquiera de las partes termina el vínculo con **Terminar el vínculo**. Entonces dejan de estar disponibles sus datos, los mensajes desde la ficha y la lista de lo alquilado. Sus fichas y documentos se conservan.
 
-**Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access)
+**Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Enviar una factura directamente a una empresa vinculada
@@ -1173,7 +1214,7 @@ Su cliente es una empresa vinculada y quiere que su factura llegue allí sin pas
 - Usted ve que la factura se entregó y nada más: si la otra empresa la ha leído, aprobado o pagado, se lo dice ella misma.
 - La línea falta mientras el vínculo espera su respuesta, y para un cliente vinculado a más de una empresa. Una factura anulada no se puede enviar.
 
-**Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de cliente sin mes](help:user.money.invoices.standalone)
+**Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de cliente sin mes](help:user.money.invoices.standalone) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Una factura de cliente sin mes

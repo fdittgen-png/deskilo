@@ -87,7 +87,7 @@ for (const lang of langs) {
     // in a sheet (demoEntryStart).
     try { await click(t('demoEntryAction')); } catch { await click(t('demoEntryStart')); }
     await sleep(page, 4500);
-    persona = 'owner';
+    persona = new URLSearchParams(link ?? '').get('persona') ?? 'owner';
     entered = link;
   }
   // A static page of the web build (the setup wizard): no demo, plain DOM.

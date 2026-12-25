@@ -8,6 +8,7 @@ import 'package:deskilo/core/calendar/calendar_item.dart';
 import 'package:deskilo/features/workspace/domain/conversation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import '../fake_calendar_repository.dart';
 import '../fake_floor_plan_repository.dart';
@@ -42,6 +43,8 @@ Future<({FakeCalendarRepository calendar, FakeWorkspaceRepository workspace})>
   // instead of 120, so the row measured a screen nobody holds and
   // blamed seven shared surfaces for it.
   Size size = const Size(360, 800),
+  // what a test sets for itself, such as which Me it goes through
+  List<Override> also = const [],
 }) async {
   final today = kTestNow;
   final calendar = FakeCalendarRepository()
@@ -77,11 +80,14 @@ Future<({FakeCalendarRepository calendar, FakeWorkspaceRepository workspace})>
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(ProviderScope(
-    overrides: standardTestOverrides(
-      calendar: calendar,
-      workspace: workspace,
-      floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
-    ),
+    overrides: [
+      ...standardTestOverrides(
+        calendar: calendar,
+        workspace: workspace,
+        floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
+      ),
+      ...also,
+    ],
     child: const DeskiloApp(),
   ));
   await tester.pumpAndSettle();

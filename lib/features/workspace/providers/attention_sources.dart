@@ -107,4 +107,5 @@ Attention _stamped(Attention line, String sourceId) => line.source.isNotEmpty
         dueOn: line.dueOn,
         waits: line.waits,
         owed: line.owed,
+        document: line.document,
       );

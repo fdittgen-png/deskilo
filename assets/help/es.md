@@ -3105,6 +3105,30 @@ Un proveedor devuelve parte de una factura, por ejemplo por mercancía que usted
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills) · [Registrar una entrega](help:user.money.purchases.delivery)
 
+### Una factura de una empresa vinculada
+
+**Público:** Administrador/a · Propietario
+
+Una empresa vinculada que le suministra le envía su factura directamente. Nadie la teclea: usted la mira, la registra, y es un borrador en sus compras.
+
+**Pasos**
+
+1. La factura está en [Lo que le espera](app:/attention), con su número, la empresa y el importe. Varias aparecen allí en una sola línea. En [Compras](app:/money/purchases) esperan en **Facturas de empresas vinculadas**.
+2. Toque la factura. La página está rellena con las líneas, el IVA y el vencimiento tal como los indica el vendedor, y el proveedor es su propia ficha de esa empresa.
+3. Lea lo que se dice arriba: **Por comprobar** y **Cuenta nueva**, cuando hay algo.
+4. Elija **Registrar**. La factura es ahora un borrador de compra, y se abre su página. Desde allí se envía a aprobación y se paga como cualquier otra factura.
+
+**Conviene saber**
+
+- **Por comprobar** nombra lo que hay que mirar: ya hay otra factura con este número, el número fiscal no es el que tiene registrado, o la factura llegó dos veces con cuentas de pago distintas. Aun así puede registrar la factura.
+- **Cuenta nueva.** La aplicación dice **Cuenta nueva. Pregunte a … antes de pagar** con el nombre de la empresa cuando todavía no ha decidido sobre ninguna factura de esta empresa con esta cuenta. Pregunte por un medio que ya conozca, no con los datos de la factura. **Escribir** envía un mensaje a la empresa: la factura sigue abierta como la dejó, y **Abrir la conversación** le lleva allí. La ficha del proveedor no se modifica. El aviso está también en la página de la compra hasta que se aprueba o se rechaza.
+- **Una nota de abono** se abre con la factura que corrige. Si la aplicación no encuentra ninguna factura suya aprobada, elíjala en **¿Qué factura corrige?**. Guárdela después como en [Registrar el abono de un proveedor](help:user.money.purchases.credit-note).
+- **Se registra una vez.** Si alguien fue más rápido, la aplicación lo dice y abre ese borrador.
+- **Sin el derecho a registrar compras** (**Registrar facturas de proveedor**) puede leer la factura, y la registra quien gestiona las compras. Para verla necesita **Ver las finanzas del espacio**.
+- Nada se aprueba, se contabiliza ni se paga solo, y el vendedor no se entera de lo que usted hace con la factura.
+
+**Véase también:** [Enviar una factura directamente a una empresa vinculada](help:user.money.invoices.linked) · [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
+
 ### La categoría de una factura de proveedor
 
 **Público:** Administrador/a · Propietario
@@ -3384,6 +3408,22 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 18. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
 19. Dinero salido por una factura que es correcta y está pagada: regístrela desde el movimiento con **Registrar la factura del proveedor**, o abra el movimiento desde el que se registró, y toque **La factura es correcta y está pagada · 793,43 €**. La factura queda aprobada y el movimiento conciliado con ella. El botón aparece cuando usted puede aprobar esa factura y la factura tiene su fecha, la moneda del movimiento y exactamente el importe que queda de él. Si no, DesKilo dice por qué, por ejemplo *La factura es 10,00 € más alta.* o *A la espera de: Marc, para aprobar la factura*. Si alguien modifica la factura entretanto, no se aprueba nada y usted ve la factura como está ahora.
 
+Una comisión bancaria, con la categoría ya elegida:
+
+![](assets/help/images/user-money-bank-cost--f.es.b7eabd466.jpg)
+
+Un movimiento como el del mes pasado, con el botón que lo contabiliza igual:
+
+![](assets/help/images/user-money-bank-list--f.es.b7eabd466.jpg)
+
+Un movimiento aún por aclarar, al principio de la lista:
+
+![](assets/help/images/user-money-bank-clarify--f.es.b7eabd466.jpg)
+
+Un abono de tarjetas con la comisión que el banco retuvo:
+
+![](assets/help/images/user-money-bank-fee--f.es.b7eabd466.jpg)
+
 **Conviene saber**
 
 - Encima de cada extracto una línea dice si está completo: *Inicial 100,00 € + movimientos 40,00 € = final 140,00 € · La suma cuadra*. Debajo aparece **Continúa el último extracto** o cuánto falta, por ejemplo *Faltan 50,00 € entre dos extractos*: importe entonces el extracto intermedio. *5 explicados de 6* cuenta los movimientos que ya no esperan a nadie. La vista previa dice lo mismo antes de importar un archivo.
@@ -3634,7 +3674,7 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 - Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
 - Cualquiera de las partes termina el vínculo con **Terminar el vínculo**. Entonces dejan de estar disponibles sus datos, los mensajes desde la ficha y la lista de lo alquilado. Sus fichas y documentos se conservan.
 
-**Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access)
+**Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
 
 ### Enviar una factura directamente a una empresa vinculada
 
@@ -3658,7 +3698,7 @@ Su cliente es una empresa vinculada y quiere que su factura llegue allí sin pas
 - Usted ve que la factura se entregó y nada más: si la otra empresa la ha leído, aprobado o pagado, se lo dice ella misma.
 - La línea falta mientras el vínculo espera su respuesta, y para un cliente vinculado a más de una empresa. Una factura anulada no se puede enviar.
 
-**Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de cliente sin mes](help:user.money.invoices.standalone)
+**Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de cliente sin mes](help:user.money.invoices.standalone) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
 
 ### Una factura de cliente sin mes
 
@@ -8386,6 +8426,8 @@ Factura un mes a un miembro.
 
 Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que aporta y lo que cuesta.
 
+![](assets/help/images/user-invoicing-project-desk.es.b74cb7135.jpg)
+
 **Pasos**
 
 1. En **Ventas y cobros**, abra [Proyectos](app:/money/projects) y toque **Nuevo proyecto**.
@@ -8394,21 +8436,27 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Conviene saber**
 
-- El **Inicio** es hoy hasta que lo cambie. Indique el **Fin** o una **Duración** en días, semanas o meses: cuenta lo último que escribió y calcula lo otro. Un nuevo inicio deja el fin donde está; un fin anterior al inicio se indica bajo su campo.
-- Con las **Horas previstas** y el **Presupuesto sin IVA** se mide el proyecto.
-- La categoría está en **Más**. **Nueva categoría** crea una desde allí, para quien puede cambiar los ajustes de la empresa. Sin categoría, el proyecto simplemente no se agrupa.
-- En el proyecto abierto toque **+ Tiempo**, **+ Venta**, **+ Compra**, **+ Persona** o **+ Evento**. El proyecto ya está elegido.
+- **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto y quién colabora en él. En una pantalla ancha, la página se abre junto a la lista.
+
+![](assets/help/images/user-invoicing-project-overview.es.b74cb7135.jpg)
+
+- **Qué significan las cinco cifras.** **Tiempo**: lo trabajado hasta hoy, de las **Horas previstas**. **Presupuesto**: listo para facturar, en un borrador o facturado, del **Presupuesto sin IVA**. **Por facturar**: lo que puede facturar ahora. **Sin pagar**: facturado y no pagado, con IVA; todas las demás van sin IVA. **Margen**: las ventas menos los costes.
+- El coste y el margen solo los ve quien tiene el permiso **Registrar facturas de proveedor**. Si un coste se escribió con IVA, en lugar del margen pone **Desconocido**.
+- Una entrada cuya factura se anuló o se abonó por completo no cuenta como venta. La página dice cuántas hay.
+- La **Cronología** muestra lo que viene después y lo último que se hizo. **Todo el trabajo** abre la pestaña **Trabajo**.
+- En la pestaña **Trabajo**, toque **+ Tiempo**, **+ Venta**, **+ Compra**, **+ Persona** o **+ Evento**. El proyecto ya está elegido. En mitad de su jornada, toque un trabajo en el [Calendario](app:/calendar): su proyecto se abre en esta pestaña, donde está ese trabajo.
+- Para facturar un proyecto, toque **Facturar tiempo y ventas** en la parte superior del resumen. El tiempo y las ventas aún sin facturar van a un solo borrador, también los de fecha posterior a hoy; un evento programado no. Revise y emita el borrador como cualquier factura. Nada se factura dos veces.
 - Escriba un tiempo como lo dice: «2 d», «7,5 h», «1:30» o «90 min». Un día son ocho horas, y el campo muestra cómo lo leyó, por ejemplo «2 días = 16 h». Un número solo son horas.
-- Cuando el trabajo lo hace un autónomo, elija el proveedor y escriba el **Coste sin IVA / h** junto a su precio. Empieza con lo último que pidió ese proveedor en este proyecto o, si no, en otro. La entrada muestra después de dónde sale cada importe: «16 h × 80,00 € = 1280,00 € · coste 840,00 € (Atelier Plume)».
-- La factura del proveedor hecha a partir de una entrada añade el IVA, al tipo de la última factura de ese proveedor o, si no, a su propio tipo general. Compárela con el documento antes de enviarla. Una entrada anterior que dice «con IVA» conserva su importe.
-- La lista es la suya: abra **Ajustes**, luego **Datos maestros**, luego **Categorías de servicios** para añadir o renombrar una. Un nuevo nombre aparece en todos los proyectos agrupados en ella.
-- Una categoría retirada no se ofrece para un proyecto nuevo.
-- Un proyecto creado antes de elegir categorías conserva las palabras que se le dieron. Cuando esas palabras son el nombre de una de sus categorías, el proyecto se agrupa en ella; si no, muestra sus propias palabras.
-- Para cambiar un proyecto, ábralo y toque **Editar proyecto**: se abre el formulario con el que se creó, con su nombre, cliente, categoría, fechas y límites. Unas palabras que no son ninguna de sus categorías quedan en el campo, con «Elija una categoría» debajo, hasta que elija una; guardado sin elegir, el proyecto conserva sus palabras.
-- Si el cambio se rechaza, por ejemplo porque un nuevo periodo dejaría trabajo registrado fuera, el formulario sigue abierto con lo que escribió y lo indica.
-- Si las categorías, los clientes o los proveedores no se pueden leer, el formulario indica por qué y ofrece **Reintentar**; lo que escribió se conserva.
-- Los proyectos están en **Ventas y cobros**, junto a los presupuestos y los pedidos. En una pantalla ancha, un proyecto se abre junto a la lista.
-- Para facturar un proyecto, ábralo y toque **Facturar tiempo y ventas**. Su tiempo registrado (las horas a la tarifa por hora) y sus ventas (una unidad cada una a su precio) van a un borrador de factura, cada línea con el nombre del proyecto, el tiempo primero. El borrador se abre para revisarlo y emitirlo como cualquier factura. Cada entrada nombra después ese borrador, así que nada se factura dos veces; un evento programado no se factura. El botón aparece mientras el proyecto tenga tiempo o ventas sin facturar.
+- Cuando el trabajo lo hace un autónomo, elija el proveedor y escriba el **Coste sin IVA / h** junto a su precio. Empieza con lo último que pidió ese proveedor en este proyecto o, si no, en otro.
+- La factura del proveedor hecha a partir de una entrada añade el IVA, al tipo de la última factura de ese proveedor o, si no, a su propio tipo general. Compárela con el documento antes de enviarla.
+- El **Inicio** es hoy hasta que lo cambie. Indique el **Fin** o una **Duración** en días, semanas o meses: cuenta lo último que escribió y calcula lo otro. Un nuevo inicio deja el fin donde está.
+- **Más**, en el formulario, contiene la categoría, el **Responsable** (un miembro activo, cuando hay varios) y, con el permiso **Registrar facturas de proveedor**, el **Presupuesto de costes**. Si la empresa cobra IVA, hay dos campos más: el **Tipo de servicio**, que determina el IVA de qué país se aplica a los clientes en el extranjero, y el **Tipo de IVA** de los borradores de factura.
+
+![](assets/help/images/user-invoicing-project-more.es.b74cb7135.jpg)
+
+- **Nueva categoría**, en **Más**, crea una categoría, para quien puede cambiar los ajustes de la empresa. Para añadir o renombrar una más tarde, abra **Ajustes**, luego **Datos maestros**, luego **Categorías de servicios**. Un proyecto anterior conserva sus propias palabras hasta que elija una categoría.
+- Para cambiar un proyecto, toque **Editar proyecto** en el resumen. Si el cambio se rechaza, por ejemplo porque un nuevo periodo dejaría trabajo registrado fuera, el formulario dice por qué y conserva lo que escribió.
+- **Cuando otra persona ha cambiado el proyecto entretanto.** Los cambios en campos distintos se conservan ambos. Si los dos cambiaron el mismo campo, el formulario lo nombra y no guarda nada. Toque otra vez **Guardar** para que valga lo que escribió, o **Volver a cargar el proyecto** para ver cómo está ahora; lo que escribió se pierde entonces.
 
 **Véase también:** [Emitir una factura](help:user.invoicing.new-invoice)
 
@@ -8902,6 +8950,8 @@ Observa cómo rinde el espacio.
 3. Lea los análisis por área, como **Finanzas** (**Facturado**, **Cobrado**) y **Espacios y capacidad**.
 4. Guarde una vista en **Vistas**, o pulse **Exportar a PDF**.
 
+![](assets/help/images/user-invoicing-bi--week.es.b7eabd466.jpg)
+
 **Análisis mostrados** elige qué análisis muestra la página y en qué orden: marque los que quiera y arrastre el asa de una fila para moverla (las flechas junto a ella hacen lo mismo con el teclado). Su elección se recuerda para usted en este espacio, en cualquier dispositivo, y se abre de nuevo la próxima vez; una dirección que nombra análisis, o una vista que abra, prevalece en esa visita. **Volver al estándar** la borra.
 
 **Conviene saber**
@@ -8925,9 +8975,11 @@ Quiere saber si sus clases estaban llenas, qué ingresaron y cuánto tiempo dio 
 1. Abra [Análisis de negocio](app:/bi) y elija el periodo. **Semana** va de lunes a domingo.
 2. En el área de espacio y capacidad, lea **Ocupación de las clases**, **Asistencia**, **No vinieron**, **Cancelaciones tardías** y **Aún en espera al empezar**.
 3. En el área de finanzas, lea **Facturado por las clases**, **Cobrado por las clases** y **Valor de las clases**.
-4. Toque una cifra, o **Mostrar las filas de detrás**, para ver las clases, documentos, pagos o plazas que la forman. Una fila con flecha abre su clase.
+4. Toque una cifra, o **Mostrar las filas de detrás**, para ver las clases, documentos, pagos o plazas que la forman. Una fila con flecha abre su clase. Si acordó honorarios con profesores autónomos, **Honorarios de la clase** figura junto al valor de una clase; no se le restan.
 5. Elija **Profesor** en **Agrupar por** para comparar profesores.
 6. En **Ocupación de las clases**, toque **Horas impartidas por profesor** para ver las horas de cada profesor en el periodo.
+
+![](assets/help/images/user-invoicing-bi-classes--rows.es.b7eabd466.jpg)
 
 **Conviene saber**
 

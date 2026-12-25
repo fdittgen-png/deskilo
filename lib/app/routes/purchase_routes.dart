@@ -39,6 +39,9 @@ import '../catalogue_editors.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 
+/// The delivered invoice of a linked business the page of purchases opens, as [Routes.deliveredInvoice] writes it.
+const _invoiceParam = 'invoice';
+
 /// The purchase side: the hub, the approvals queue and the suppliers.
 /// Who writes a purchase order: a buyer, in a space that has the orders.
 const _orderWriteAccess = RouteAccess(
@@ -75,7 +78,7 @@ List<RouteBase> purchaseRoutes(RouteEnv env) {
       redirect: env.guard(
         const RouteAccess(features: [WorkspaceFeature.purchases], to: '/money'),
       ),
-      builder: (context, state) => const PurchasesHubScreen(),
+      builder: (context, state) => PurchasesHubScreen(opensInvoice: state.uri.queryParameters[_invoiceParam]),
       // #3615 — a document's address: beside the purchases table on a large
       // window, a page of its own otherwise.
       routes: [

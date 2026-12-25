@@ -24,6 +24,9 @@ class DemoViewer {
   /// What the person looking may do in the open business.
   Set<WorkspacePermission> get permissions => _ref.mounted ? _ref.read(myPermissionsProvider) : const {};
 
+  /// Whether they see and change what the business buys, and what it may cost.
+  bool get managesPurchases => permissions.contains(WorkspacePermission.managePurchases);
+
   /// Whether they may enter the opening stock: they keep the stock and may approve an adjustment, as the server asks.
   bool get mayOpenStock =>
       permissions.containsAll({WorkspacePermission.manageStock, WorkspacePermission.approveStockAdjustments});

@@ -11,10 +11,11 @@ import '../data/demo_take_on_domain.dart';
 import 'demo_practice_seed.dart' show demoPracticeCountry;
 
 /// The suppliers the practice took over from its old system, by the number they had there.
+/// Number 1 is the linked business Kessler Conseil, which the practice had before.
 const demoPracticeSuppliers = <String, Supplier>{
   'L-101': Supplier(
     id: 'demo-practice-supplier-1',
-    number: '1',
+    number: '2',
     name: 'Papierhaus Lohwinkel',
     contact: 'Jette Lohwinkel', //
     street: 'Ahornsteig 6',
@@ -24,7 +25,7 @@ const demoPracticeSuppliers = <String, Supplier>{
   ),
   'L-102': Supplier(
     id: 'demo-practice-supplier-2',
-    number: '2',
+    number: '3',
     name: 'Büroservice Tannengrund',
     contact: 'Arno Tannengrund', //
     street: 'Am Speicher 14',
@@ -34,7 +35,7 @@ const demoPracticeSuppliers = <String, Supplier>{
   ),
   'L-103': Supplier(
     id: 'demo-practice-supplier-3',
-    number: '3',
+    number: '4',
     name: 'Druckerei Morgenrot',
     contact: 'Selma Morgenrot', //
     street: 'Setzergasse 3',

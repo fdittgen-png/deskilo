@@ -32,6 +32,130 @@
   "@lexiconWordStylists": {
     "description": "#3641 the word a business kind gives its sessions"
   },
+  "lexiconWordTutor": "Tutor",
+  "@lexiconWordTutor": {
+    "description": "One person or session, in the words of a kind of activity: who gives private tuition"
+  },
+  "lexiconWordTutors": "Tutors",
+  "@lexiconWordTutors": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who gives private tuition"
+  },
+  "lexiconWordTrainer": "Trainer",
+  "@lexiconWordTrainer": {
+    "description": "One person or session, in the words of a kind of activity: who trains people in fitness or a martial art"
+  },
+  "lexiconWordTrainers": "Trainers",
+  "@lexiconWordTrainers": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who trains people in fitness or a martial art"
+  },
+  "lexiconWordInstructor": "Instructor",
+  "@lexiconWordInstructor": {
+    "description": "One person or session, in the words of a kind of activity: who gives the theory lessons of a driving school"
+  },
+  "lexiconWordInstructors": "Instructors",
+  "@lexiconWordInstructors": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who gives the theory lessons of a driving school"
+  },
+  "lexiconWordPhysiotherapist": "Physiotherapist",
+  "@lexiconWordPhysiotherapist": {
+    "description": "One person or session, in the words of a kind of activity: who treats people with physiotherapy"
+  },
+  "lexiconWordPhysiotherapists": "Physiotherapists",
+  "@lexiconWordPhysiotherapists": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who treats people with physiotherapy"
+  },
+  "lexiconWordOsteopath": "Osteopath",
+  "@lexiconWordOsteopath": {
+    "description": "One person or session, in the words of a kind of activity: who treats people with osteopathy"
+  },
+  "lexiconWordOsteopaths": "Osteopaths",
+  "@lexiconWordOsteopaths": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who treats people with osteopathy"
+  },
+  "lexiconWordCoach": "Coach",
+  "@lexiconWordCoach": {
+    "description": "One person or session, in the words of a kind of activity: who coaches people in their life or their work"
+  },
+  "lexiconWordCoaches": "Coaches",
+  "@lexiconWordCoaches": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who coaches people in their life or their work"
+  },
+  "lexiconWordNutritionist": "Nutritionist",
+  "@lexiconWordNutritionist": {
+    "description": "One person or session, in the words of a kind of activity: who advises people about what they eat"
+  },
+  "lexiconWordNutritionists": "Nutritionists",
+  "@lexiconWordNutritionists": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who advises people about what they eat"
+  },
+  "lexiconWordSpeechTherapist": "Speech therapist",
+  "@lexiconWordSpeechTherapist": {
+    "description": "One person or session, in the words of a kind of activity: who treats people with speech therapy"
+  },
+  "lexiconWordSpeechTherapists": "Speech therapists",
+  "@lexiconWordSpeechTherapists": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who treats people with speech therapy"
+  },
+  "lexiconWordBeautician": "Beautician",
+  "@lexiconWordBeautician": {
+    "description": "One person or session, in the words of a kind of activity: who gives beauty treatments"
+  },
+  "lexiconWordBeauticians": "Beauticians",
+  "@lexiconWordBeauticians": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who gives beauty treatments"
+  },
+  "lexiconWordNailTechnician": "Nail technician",
+  "@lexiconWordNailTechnician": {
+    "description": "One person or session, in the words of a kind of activity: who does nails"
+  },
+  "lexiconWordNailTechnicians": "Nail technicians",
+  "@lexiconWordNailTechnicians": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who does nails"
+  },
+  "lexiconWordBarber": "Barber",
+  "@lexiconWordBarber": {
+    "description": "One person or session, in the words of a kind of activity: who works in a barber shop"
+  },
+  "lexiconWordBarbers": "Barbers",
+  "@lexiconWordBarbers": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who works in a barber shop"
+  },
+  "lexiconWordLesson": "Lesson",
+  "@lexiconWordLesson": {
+    "description": "One person or session, in the words of a kind of activity: a session of a school, a tutor or a music teacher"
+  },
+  "lexiconWordLessons": "Lessons",
+  "@lexiconWordLessons": {
+    "description": "Several persons or sessions, in the words of a kind of activity: a session of a school, a tutor or a music teacher"
+  },
+  "lexiconWordWorkshop": "Workshop",
+  "@lexiconWordWorkshop": {
+    "description": "One person or session, in the words of a kind of activity: a session of art or craft"
+  },
+  "lexiconWordWorkshops": "Workshops",
+  "@lexiconWordWorkshops": {
+    "description": "Several persons or sessions, in the words of a kind of activity: a session of art or craft"
+  },
+  "lexiconWordStudent": "Student",
+  "@lexiconWordStudent": {
+    "description": "One person or session, in the words of a kind of activity: who comes to lessons"
+  },
+  "lexiconWordStudents": "Students",
+  "@lexiconWordStudents": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who comes to lessons"
+  },
+  "lexiconWordClient": "Client",
+  "@lexiconWordClient": {
+    "description": "One person or session, in the words of a kind of activity: who comes to an appointment"
+  },
+  "lexiconWordPatient": "Patient",
+  "@lexiconWordPatient": {
+    "description": "One person or session, in the words of a kind of activity: who comes to a treatment"
+  },
+  "lexiconWordPatients": "Patients",
+  "@lexiconWordPatients": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who comes to a treatment"
+  },
   "wordingSurfaceSessions": "Sessions",
   "@wordingSurfaceSessions": {
     "description": "#3641 the wording editor: the sessions surface"

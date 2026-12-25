@@ -178,7 +178,7 @@ await test('the creation goes through its screens as far as it is told, each tex
     };
   };
   const says = { country: 'land', kind: 'shop', answers: { quotes: true, till: false }, plan: 'tiny' };
-  const name = ['meCreateSpace', 'workspaceNameLabel=Atelier'];
+  const name = ['meRunASpace', 'workspaceNameLabel=Atelier'];
   const full = page();
   await describeBusiness(full, t, 'Atelier', says);
   assert.deepEqual(full.did, [...name, 'wizardNext', 'workspaceCountryLabel=land', 'wizardNext', 'shop', 'wizardNext',
@@ -198,10 +198,9 @@ await test('after a reload the business is entered only when the page is not in 
     const see = async (asked) => { if (!words.includes(asked)) throw new Error('no'); };
     return { tapped, see, tap: async (asked) => { tapped.push(asked); }, sleep: async () => {} };
   };
-  const [inside, outside] = [page(['spaceBackToMe']), page(['meTestBusiness'])];
-  await enterBusiness(inside, t);
-  await enterBusiness(outside, t);
-  assert.deepEqual([inside.tapped, outside.tapped], [[], ['meTestBusiness']]);
+  const [inside, places, today] = [page(['spaceBackToMe']), page(['mySpacesOpenTest']), page(['mySpacesAll'])];
+  for (const app of [inside, places, today]) await enterBusiness(app, t);
+  assert.deepEqual([inside.tapped, places.tapped, today.tapped], [[], ['mySpacesOpenTest'], ['mySpacesAll', 'mySpacesOpenTest']]);
   await assert.rejects(enterBusiness(page([]), t, { timeout: 0 }), /neither the business nor the way into it/);
 });
 
@@ -494,10 +493,10 @@ await test('the second window comes to where the person is by then', async () =>
   const come = async (app, place) => { await arrive(app, t, Object.assign(someone({}), { place }), { timeout: 0 }); return app.done; };
   assert.deepEqual(await come(page(['authEmailLabel']), 'out'), []);
   const login = ['authEmailLabel', 'authPasswordLabel', 'authSignInButton'];
-  assert.deepEqual(await come(page(['authEmailLabel'], ['meNoSpaceTitle']), 'me'), login);
-  assert.deepEqual(await come(page(['meTestBusiness']), 'business'), ['meTestBusiness']);
+  assert.deepEqual(await come(page(['authEmailLabel'], ['meRunASpace']), 'me'), login);
+  assert.deepEqual(await come(page(['mySpacesOpenTest']), 'business'), ['mySpacesOpenTest']);
   // the empty list of businesses that shows before they are read is not the place of somebody who is in one
-  await assert.rejects(come(page(['meNoSpaceTitle']), 'business'), /does not come to where owner is/);
+  await assert.rejects(come(page(['meRunASpace']), 'business'), /does not come to where owner is/);
 });
 
 await test('after a choice the driver waits until the list has gone and the form is back', async () => {
@@ -527,6 +526,21 @@ await test('a form that is still opening is waited for before the choice', async
   await appDriver(() => page).choose('Customer', 'Librairie Sillage');
   const middle = (at) => at.y + at.height / 2;
   assert.deepEqual(clicked, [middle(nodesOf.form[0]), middle(nodesOf.list[0])]);
+});
+
+await test('a control is reached in a list that stands at its end while the page still says it stands at the top', async () => {
+  let [list, told] = [88, 0]; // where the list stands, and what the page says of it: it hears of a change only
+  const clicked = [];
+  const page = {
+    evaluate: async () => [node('Features', 912 - told, { height: 48, shown: 936 - told <= 900, pane: { x: 856, y: 539 } })],
+    waitForTimeout: async () => {}, viewportSize: () => ({ width: 1440, height: 900 }),
+    mouse: {
+      move: async () => {}, click: async (x, y) => { clicked.push(y); },
+      wheel: async (x, y) => { const to = Math.min(88, Math.max(0, list + y)); if (to !== list) list = told = to; },
+    },
+  };
+  await appDriver(() => page).tap('Features', { timeout: 500 });
+  assert.deepEqual(clicked, [848]);
 });
 
 await test('a button at work is known by what turns beside "Cancel", and a page that stands still is not at work', async () => {

@@ -9,7 +9,6 @@ import 'package:deskilo/app/shell/main_activities.dart';
 import 'package:deskilo/app/start_page.dart';
 import 'package:deskilo/core/demo/data/business_kind_profiles.g.dart';
 import 'package:deskilo/core/storage/resume_place_store.dart';
-import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +19,7 @@ import 'package:go_router/go_router.dart';
 import '../features/me/me_app.dart';
 import '../helpers/mock_providers.dart';
 import '../helpers/screens/onboarding_flow.dart';
+import '../helpers/which_me.dart';
 
 Finder _k(String key) => find.byKey(ValueKey(key));
 
@@ -48,17 +48,20 @@ Future<void> _end(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// Enters the second business from Me, as a tap on its card does.
+/// The person's own list of places, which names the second business too.
+FakeMeRepository _placesOfMine() => FakeMeRepository(spaceLabels: {'ws-2': 'Second Space'});
+
+/// Enters the second business from My places, as a tap on its button does.
 Future<String> _enterFromMe(WidgetTester tester, GoRouter router) async {
-  await goTo(tester, router, '/me');
-  await tester.tap(_k('me-space-ws-2'));
+  await goTo(tester, router, '/me/spaces');
+  await tester.tap(placeButton('ws-2'));
   await tester.pumpAndSettle();
   return _at(router);
 }
 
 void main() {
   testWidgets('from Me, a shop opens on Overview', (tester) async {
-    final router = await pumpMeApp(tester, workspace: _besides('shop'));
+    final router = await pumpMeApp(tester, workspace: _besides('shop'), me: _placesOfMine(), extraOverrides: [newMe()]);
     expect(await _enterFromMe(tester, router), '/workspace-overview');
     expect(tester.takeException(), isNull);
   });
@@ -74,10 +77,10 @@ void main() {
     ('coworking', '/workspace-overview', '/reserve'),
   ]) {
     testWidgets('from Me, the kind $kind opens on the page its profile gives', (tester) async {
-      var router = await pumpMeApp(tester, workspace: _besides(kind));
+      var router = await pumpMeApp(tester, workspace: _besides(kind), me: _placesOfMine(), extraOverrides: [newMe()]);
       expect(await _enterFromMe(tester, router), owner, reason: 'its owner');
       await _end(tester);
-      router = await pumpMeApp(tester, workspace: _besides(kind, owner: false));
+      router = await pumpMeApp(tester, workspace: _besides(kind, owner: false), me: _placesOfMine(), extraOverrides: [newMe()]);
       expect(await _enterFromMe(tester, router), member, reason: 'a member');
       expect(tester.takeException(), isNull);
     });
@@ -92,6 +95,7 @@ void main() {
       final router = await pumpMeApp(
         tester,
         workspace: _besides('shop', flags: {'workspaceOverview': false, for (final f in off) f: false}),
+        me: _placesOfMine(), extraOverrides: [newMe()],
       );
       expect(await _enterFromMe(tester, router), page);
       expect(tester.takeException(), isNull);
@@ -117,7 +121,7 @@ void main() {
   });
 
   testWidgets('a start of the app opens the start page of the business entered last', (tester) async {
-    final router = await pumpMeApp(tester, workspace: _besides('shop', enteredLast: 'ws-2'), opensOnPlan: false);
+    final router = await pumpMeApp(tester, workspace: _besides('shop', enteredLast: 'ws-2'), opensOnPlan: false, me: _placesOfMine(), extraOverrides: [newMe()]);
     expect(_at(router), '/workspace-overview');
     expect(tester.takeException(), isNull);
   });
@@ -125,7 +129,7 @@ void main() {
   for (final place in ['/calendar', '/reserve']) {
     testWidgets('a restart opens the place left, $place, not the start page', (tester) async {
       final store = InMemoryResumePlaceStore();
-      final overrides = [personalShellEnabledProvider.overrideWithValue(true)];
+      final overrides = [newMe()];
       final repo = _besides('coworking', enteredLast: 'ws-2');
       // Whoever runs several businesses starts on their summary: this person runs one of the two.
       repo.myMember = repo.myMember.copyWith(isOwner: false, isAdmin: false);
@@ -178,11 +182,11 @@ void main() {
       tester.binding.platformDispatcher.defaultRouteNameTestValue = link;
       addTearDown(tester.binding.platformDispatcher.clearDefaultRouteNameTestValue);
       final repo = _besides('coworking', enteredLast: 'ws-2');
-      var router = await pumpMeApp(tester, workspace: repo);
+      var router = await pumpMeApp(tester, workspace: repo, me: _placesOfMine(), extraOverrides: [newMe()]);
       expect(_at(router), link);
       await _end(tester);
       final auth = FakeAuthRepository();
-      router = await pumpMeApp(tester, workspace: repo, auth: auth);
+      router = await pumpMeApp(tester, workspace: repo, auth: auth, me: _placesOfMine(), extraOverrides: [newMe()]);
       expect(_at(router), '/auth');
       auth.signInAs('user-1');
       await tester.pumpAndSettle();
@@ -192,7 +196,7 @@ void main() {
 
   testWidgets('a sign-in without a page asked for opens the start page', (tester) async {
     final auth = FakeAuthRepository();
-    final router = await pumpMeApp(tester, workspace: _besides('shop', enteredLast: 'ws-2'), auth: auth, opensOnPlan: false);
+    final router = await pumpMeApp(tester, workspace: _besides('shop', enteredLast: 'ws-2'), auth: auth, opensOnPlan: false, me: _placesOfMine(), extraOverrides: [newMe()]);
     expect(_at(router), '/auth');
     auth.signInAs('user-1');
     await tester.pumpAndSettle();
@@ -201,7 +205,7 @@ void main() {
 
   testWidgets('a business just created opens on its start page, below its setup guide', (tester) async {
     final repo = FakeWorkspaceRepository.withWorkspace();
-    final router = await pumpMeApp(tester, workspace: repo, opensOnPlan: false, extraOverrides: [kindsOfServer]);
+    final router = await pumpMeApp(tester, workspace: repo, opensOnPlan: false, extraOverrides: [newMe(), kindsOfServer]);
     await pushTo(tester, router, '/onboarding');
     await tester.enterText(_k('onboarding-name'), 'Corner shop');
     await tester.pump();
@@ -218,7 +222,7 @@ void main() {
   });
 
   testWidgets('the way back from an unknown address leads to the start page', (tester) async {
-    final router = await pumpMeApp(tester, workspace: _besides('shop', enteredLast: 'ws-2'), opensOnPlan: false);
+    final router = await pumpMeApp(tester, workspace: _besides('shop', enteredLast: 'ws-2'), opensOnPlan: false, me: _placesOfMine(), extraOverrides: [newMe()]);
     router.go('/no-such-page');
     await tester.pumpAndSettle();
     await tester.tap(_k('not-found-home'));
@@ -227,7 +231,7 @@ void main() {
   });
 
   testWidgets('the plan of a business without places opens its start page without a word', (tester) async {
-    final router = await pumpMeApp(tester, workspace: _besides('shop', enteredLast: 'ws-2'), opensOnPlan: false);
+    final router = await pumpMeApp(tester, workspace: _besides('shop', enteredLast: 'ws-2'), opensOnPlan: false, me: _placesOfMine(), extraOverrides: [newMe()]);
     expect(await goTo(tester, router, '/reserve'), '/workspace-overview');
     expect(find.byType(SnackBar), findsNothing);
   });

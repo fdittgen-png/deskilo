@@ -138,15 +138,21 @@ GoRouter router(Ref ref) {
   final marker = ref.read(demoReloadMarkerProvider);
   final route = ref.read(openingRouteProvider);
   final recoverDemo = marker != null && needsDemoReloadEntry(marker.read(), route);
-  ref.read(resumeKeeperProvider)
-    ..awaitsHome = !recoverDemo && (route.path.isEmpty || route.path == kHomeAddress)
-    ..sentThere = true
-    ..openedByLink = route.path == kDefaultHome;
+  final keeper = ref.read(resumeKeeperProvider);
+  // The installation's answer about Me came after the first page and changed the route table: this router takes the place
+  // of one the person already stands in, and opens there. What they asked for and what they wait for stay as they were.
+  final stood = keeper.at;
+  if (stood == null) {
+    keeper
+      ..awaitsHome = !recoverDemo && (route.path.isEmpty || route.path == kHomeAddress)
+      ..openedByLink = route.path == kDefaultHome;
+  }
+  keeper.sentThere = true;
   router = GoRouter(
     // Before the business is read nobody's start page is known: the app opens
     // on the default location and goes on from there (route_env.dart).
-    initialLocation: recoverDemo ? '/demo' : kDefaultHome,
-    overridePlatformDefaultLocation: recoverDemo,
+    initialLocation: stood?.toString() ?? (recoverDemo ? '/demo' : kDefaultHome),
+    overridePlatformDefaultLocation: stood != null || recoverDemo,
     // #2142 — tells a live task recording that a window opened or
     // closed; does nothing while none is live.
     // #3603 — and the desk, which rests its navigation while a window
@@ -196,7 +202,6 @@ GoRouter router(Ref ref) {
   TracePlace.pattern = () => currentPatternOf(router);
   // #1650 — the continuation is spent where the person arrives, and the
   // account's places are kept from there.
-  final keeper = ref.read(resumeKeeperProvider);
   void arrived() {
     // #4695 -- an address no route knows is not a place to arrive at, keep or resume: its page only names it
     if (router.routerDelegate.currentConfiguration.isEmpty) return;

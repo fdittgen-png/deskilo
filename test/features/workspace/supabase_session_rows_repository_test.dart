@@ -121,6 +121,25 @@ void main() {
     expect(wire.asked.single.last, _always);
   });
 
+  test('the fee of a class comes with its currency; without the key there is none, and half of it refuses the page', () async {
+    Future<SessionRowsPage> read(Map<String, Object?> more) => _Wire({
+      'rows': [
+        {
+          'session_id': 'c1',
+          'starts_at': '2026-07-01T09:00:00Z',
+          for (final n in ['offered', 'taken', 'came', 'not_come', 'attendance_open', 'late_cancellations', 'waiting'])
+            n: 1,
+          ...more,
+        },
+      ],
+    }).repository.page('ws', fillRateKpiId, from: _from, to: _to);
+    final paid = (await read({'fee': {'amount_minor': 8940, 'currency': 'GBP'}})).rows.single as SessionHeldRow;
+    expect(paid.fee, (minor: 8940, currency: 'GBP'));
+    expect(paid.withTeachers(const []).fee, paid.fee);
+    expect(((await read(const {})).rows.single as SessionHeldRow).fee, isNull, reason: 'an older server');
+    await expectLater(read({'fee': {'currency': 'GBP'}}), throwsA(anything));
+  });
+
   test('a page is read by the figure that asked: a class, or a document', () async {
     final held = await _Wire({
       'rows': [

@@ -11,10 +11,12 @@ declare
  name text := case when entry then 'label' else 'title' end;
  first_day text := case when entry then 'day' else 'starts' end;
  digits int := public.currency_minor_digits((select currency_code from public.workspaces where id=w));
+ kept public.freelance_projects; -- the project as it stands: what it has may stay, also after it left the lists
  field text;
  amount numeric;
  wrong jsonb;
 begin
+ if not entry then select * into kept from public.freelance_projects where workspace_id=w and id=(data->>'id')::uuid; end if;
  wrong:=case
   when coalesce(trim(data->>name),'')='' then jsonb_build_object('field',name,'reason','missing')
   when length(trim(data->>name))>(case when entry then 180 else 90 end) then jsonb_build_object('field',name,'reason','too_long')
@@ -26,13 +28,18 @@ begin
   when entry and data->>'kind'='Event' and data->>'at_time' is null then '{"field": "at_time", "reason": "missing"}'
   -- a category picked from the list replaces the text beside it, so only a typed one is measured
   when not entry and nullif(data->>'category_id','') is null and length(trim(data->>'category'))>60 then '{"field": "category", "reason": "too_long"}'
-  when not entry and (data->>'ends')::date<(data->>'starts')::date then '{"field": "ends", "reason": "before_start"}' end;
- foreach field in array case when entry then array['sell','cost','cost_net','minutes'] else array['hours','budget'] end loop
+  when not entry and (data->>'ends')::date<(data->>'starts')::date then '{"field": "ends", "reason": "before_start"}'
+  when not entry and data->>'lead' is not null and (data->>'lead')::uuid is distinct from kept.lead and not exists(select from public.members m
+    where m.workspace_id=w and m.id=(data->>'lead')::uuid and m.status='active' and not m.is_kiosk) then '{"field": "lead", "reason": "unknown"}'
+  when not entry and data->>'supply' not in ('general','property') then '{"field": "supply", "reason": "unknown"}'
+  when not entry and data->>'vat_rate_id' is not null and (data->>'vat_rate_id')::uuid is distinct from kept.vat_rate_id and not exists(select
+    from public.vat_rates r where r.workspace_id=w and r.id=(data->>'vat_rate_id')::uuid and r.active) then '{"field": "vat_rate_id", "reason": "unknown"}' end;
+ foreach field in array case when entry then array['sell','cost','cost_net','minutes'] else array['hours','budget','cost_budget'] end loop
   exit when wrong is not null;
   amount:=(data->>field)::numeric;
   if field='hours' then amount:=round(amount,2); end if; -- as the column keeps them
   if amount<=0 or amount='NaN' then wrong:=jsonb_build_object('field',field,'reason','not_positive');
-  elsif amount>(case field when 'minutes' then 525600 when 'hours' then 99999999 when 'budget' then 999999999999 else 9999999999 end) then
+  elsif amount>(case field when 'minutes' then 525600 when 'hours' then 99999999 when 'budget' then 999999999999 when 'cost_budget' then 999999999999 else 9999999999 end) then
    wrong:=jsonb_build_object('field',field,'reason','too_large');
   elsif field not in ('hours','minutes') and scale(trim_scale(amount))>digits then
    wrong:=jsonb_build_object('field',field,'reason','precision','digits',digits);

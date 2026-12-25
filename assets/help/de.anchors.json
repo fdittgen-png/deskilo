@@ -136,6 +136,7 @@
   "user.money.purchases.bill-draft": "Einen Rechnungsentwurf ändern",
   "user.money.purchases.delivery": "Eine Lieferung erfassen",
   "user.money.purchases.credit-note": "Die Gutschrift eines Lieferanten erfassen",
+  "user.money.purchases.linked": "Eine Rechnung eines verknüpften Unternehmens",
   "user.money.purchases.category": "Die Kategorie einer Lieferantenrechnung",
   "user.money.purchases.to-pay": "Was der Raum schuldet: Zu zahlen",
   "user.money.purchases.recurring": "Wiederkehrende Kosten",

@@ -447,6 +447,187 @@
    ]
   },
   {
+   "id": "user-money-bank-cost",
+   "fresh": true,
+   "persona": "owner",
+   "view": "phone",
+   "shows": "Not an invoice: the bank's charge of the month as a cost, its category already chosen.",
+   "steps": [
+    {
+     "viewport": [
+      390,
+      2600
+     ]
+    },
+    {
+     "hash": "#/money/bank",
+     "wait": 4000
+    },
+    {
+     "click": [
+      "15 movements",
+      "15 Bewegungen",
+      "15 mouvements",
+      "15 movimientos",
+      "15 movimenti"
+     ],
+     "wait": 2500
+    },
+    {
+     "click": "Monthly account fee",
+     "wait": 2500
+    },
+    {
+     "click": "@bankNotInvoice",
+     "wait": 2500
+    }
+   ],
+   "parts": [
+    {
+     "id": "f",
+     "from": "@bankNotInvoice"
+    }
+   ],
+   "clip": false
+  },
+  {
+   "id": "user-money-bank-fee",
+   "fresh": true,
+   "persona": "owner",
+   "view": "phone",
+   "shows": "A payout for invoices of a higher amount: the difference ticked as the fee the bank kept.",
+   "steps": [
+    {
+     "viewport": [
+      390,
+      2600
+     ]
+    },
+    {
+     "hash": "#/money/bank",
+     "wait": 4000
+    },
+    {
+     "click": [
+      "15 movements",
+      "15 Bewegungen",
+      "15 mouvements",
+      "15 movimientos",
+      "15 movimenti"
+     ],
+     "wait": 2500
+    },
+    {
+     "click": "STRIPE PAYOUT",
+     "wait": 2500
+    },
+    {
+     "click": "U-2026-04-01",
+     "wait": 1500
+    },
+    {
+     "click": "@bankReviewAdd",
+     "wait": 1500
+    },
+    {
+     "click": "U-2026-04-02",
+     "wait": 2000
+    },
+    {
+     "click": [
+      "Die Bank hat eine Gebühr von",
+      "The bank kept a fee of",
+      "La banque a retenu des frais de",
+      "El banco retuvo una comisión de",
+      "La banca ha trattenuto una commissione di"
+     ],
+     "wait": 2000
+    }
+   ],
+   "parts": [
+    {
+     "id": "f",
+     "from": "Stripe Payments Europe",
+     "pad": 64
+    }
+   ],
+   "clip": false
+  },
+  {
+   "id": "user-money-bank-list",
+   "fresh": true,
+   "persona": "owner",
+   "view": "phone",
+   "shows": "A movement like last month's, with the button that books it the same way.",
+   "steps": [
+    {
+     "viewport": [
+      390,
+      2600
+     ]
+    },
+    {
+     "hash": "#/money/bank",
+     "wait": 4000
+    },
+    {
+     "click": [
+      "15 movements",
+      "15 Bewegungen",
+      "15 mouvements",
+      "15 movimientos",
+      "15 movimenti"
+     ],
+     "wait": 2500
+    }
+   ],
+   "parts": [
+    {
+     "id": "f",
+     "from": "STRIPE PAYOUT",
+     "to": "Atelier Nord",
+     "pad": 0
+    }
+   ],
+   "clip": false
+  },
+  {
+   "id": "user-money-bank-clarify",
+   "fresh": true,
+   "persona": "owner",
+   "view": "phone",
+   "shows": "A movement to clarify on top of the list, with its note.",
+   "steps": [
+    {
+     "viewport": [
+      390,
+      2600
+     ]
+    },
+    {
+     "hash": "#/money/bank",
+     "wait": 4000
+    },
+    {
+     "click": [
+      "3 movements",
+      "3 Bewegungen",
+      "3 mouvements",
+      "3 movimientos",
+      "3 movimenti"
+     ],
+     "wait": 2500
+    }
+   ],
+   "parts": [
+    {
+     "id": "f",
+     "below": "Interest"
+    }
+   ],
+   "clip": false
+  },
+  {
    "id": "user-money-from-file",
    "persona": "owner",
    "view": "phone",

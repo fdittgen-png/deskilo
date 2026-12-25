@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../test/helpers/mock_providers.dart';
+import '../../test/helpers/which_me.dart';
 import 'workload.dart';
 
 const kRecipeEmail = 'ada@deskilo.test';
@@ -64,10 +65,12 @@ const kMemberInB = Member(
   status: MemberStatus.active,
 );
 
-/// A fresh app on its own container, so every sample is a cold mount.
+/// A fresh app on its own container, so every sample is a cold mount. The
+/// recipes walk through the new Me, whatever an installation gets that never
+/// chose.
 Widget recipeApp(List<Override> overrides) => ProviderScope(
   key: UniqueKey(),
-  overrides: overrides,
+  overrides: [...overrides, newMe()],
   child: const DeskiloApp(),
 );
 

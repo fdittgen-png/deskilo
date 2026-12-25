@@ -597,6 +597,31 @@ Un fournisseur reprend une partie d'une facture, par exemple des marchandises qu
 
 **Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](help:user.money.purchases.bills) · [Enregistrer une livraison](help:user.money.purchases.delivery)
 
+<!-- anchor: user.money.purchases.linked -->
+### Une facture d’une entreprise liée
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une entreprise liée qui vous fournit vous envoie sa facture directement. Personne ne la ressaisit : vous la regardez, vous la reprenez, et elle devient un brouillon dans vos achats.
+
+**Étapes**
+
+1. La facture figure sous [Ce qui vous attend](app:/attention), avec son numéro, l’entreprise et le montant. Plusieurs factures y tiennent sur une seule ligne. Dans [Achats](app:/money/purchases), elles attendent sous **Factures d’entreprises liées**.
+2. Touchez la facture. La page est remplie avec les lignes, la TVA et l’échéance telles que le vendeur les indique, et le fournisseur est votre propre fiche de cette entreprise.
+3. Lisez ce qui est dit en haut : **À vérifier** et **Nouveau compte**, quand il y a quelque chose.
+4. Choisissez **Reprendre**. La facture est maintenant un brouillon d’achat, et sa page s’ouvre. De là, elle est envoyée pour approbation et payée comme toute autre facture.
+
+**Bon à savoir**
+
+- **À vérifier** nomme ce qu’il faut regarder : une autre facture avec ce numéro est déjà là, le numéro fiscal n’est pas celui que vous avez enregistré, ou la facture est arrivée deux fois avec des comptes à payer différents. Vous pouvez tout de même reprendre la facture.
+- **Nouveau compte.** L’application dit **Nouveau compte. Demandez à … avant de payer** avec le nom de l’entreprise quand vous n’avez encore décidé d’aucune facture de cette entreprise avec ce compte. Demandez par un moyen que vous connaissez déjà, pas avec les coordonnées de la facture. **Écrire** envoie un message à l’entreprise : la facture reste ouverte telle que vous l’avez laissée, et **Ouvrir la conversation** vous y conduit. La fiche du fournisseur n’est pas modifiée. La mention figure aussi sur la page de l’achat jusqu’à son approbation ou son refus.
+- **Un avoir** s’ouvre avec la facture qu’il corrige. Si l’application ne trouve chez vous aucune facture approuvée, choisissez-la sous **Quelle facture corrige-t-il ?**. Enregistrez-le ensuite comme dans [Enregistrer l'avoir d'un fournisseur](help:user.money.purchases.credit-note).
+- **Reprise une seule fois.** Si quelqu’un a été plus rapide, l’application le dit et ouvre ce brouillon.
+- **Sans le droit d’enregistrer des achats** (**Saisir les factures fournisseur**), vous pouvez lire la facture, et une personne qui gère les achats la reprend. Pour la voir, il vous faut **Consulter les finances de l'espace**.
+- Rien n’est approuvé, comptabilisé ni payé tout seul, et le vendeur n’apprend pas ce que vous faites de la facture.
+
+**Voir aussi:** [Envoyer une facture directement à une entreprise liée](help:user.money.invoices.linked) · [Travailler avec une entreprise liée](help:user.money.customers.link) · [Une facture fournisseur, de la saisie à l'approbation](help:user.money.purchases.bills)
+
 <!-- anchor: user.money.purchases.category -->
 ### La catégorie d'une facture fournisseur
 
@@ -888,6 +913,22 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 18. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](app:/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
 19. Argent sorti pour une facture juste et payée : enregistrez-la depuis le mouvement avec **Saisir la facture du fournisseur**, ou ouvrez le mouvement depuis lequel elle a été saisie, puis touchez **La facture est juste et payée · 793,43 €**. La facture est approuvée et le mouvement en est rapproché. Le bouton est là quand vous pouvez approuver cette facture et que la facture a sa date, la devise du mouvement et exactement le montant qui en reste. Sinon, DesKilo dit pourquoi, par exemple *La facture est plus élevée de 10,00 €.* ou *En attente de : Marc, pour approuver la facture*. Si quelqu'un modifie la facture entre-temps, rien n'est approuvé et vous voyez la facture telle qu'elle est maintenant.
 
+Des frais bancaires, la catégorie est déjà choisie :
+
+<p><img src="images/user-money-bank-cost--f.fr.jpg" width="280"></p>
+
+Un mouvement comme celui du mois dernier, avec le bouton qui le comptabilise de la même façon :
+
+<p><img src="images/user-money-bank-list--f.fr.jpg" width="280"></p>
+
+Un mouvement encore à éclaircir, en haut de la liste :
+
+<p><img src="images/user-money-bank-clarify--f.fr.jpg" width="280"></p>
+
+Un versement de cartes avec les frais que la banque a retenus :
+
+<p><img src="images/user-money-bank-fee--f.fr.jpg" width="280"></p>
+
 **Bon à savoir**
 
 - Au-dessus de chaque relevé, une ligne dit s'il est complet : *Début 100,00 € + mouvements 40,00 € = fin 140,00 € · Le compte est juste*. En dessous figure **Fait suite au dernier relevé** ou combien il manque, par exemple *50,00 € manquent entre deux relevés* : importez alors le relevé entre les deux. *5 expliqués sur 6* compte les mouvements qui n'attendent plus personne. L'aperçu dit la même chose avant l'import d'un fichier.
@@ -1148,7 +1189,7 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 - Un code mal saisi, utilisé, expiré ou révoqué est refusé avec les mêmes mots. Redemander après une réponse perdue ne demande qu’une fois ; après un refus, utilisez un nouveau code.
 - Chaque partie met fin au lien avec **Mettre fin au lien**. Ses données, les messages depuis la fiche et la liste de ce qui est loué s’arrêtent alors. Vos fiches et vos documents restent.
 
-**Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Accès par compte d'un client facturé](help:user.money.customers.access)
+**Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Accès par compte d'un client facturé](help:user.money.customers.access) · [Une facture d’une entreprise liée](help:user.money.purchases.linked)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Envoyer une facture directement à une entreprise liée
@@ -1173,7 +1214,7 @@ Votre client est une entreprise liée, et votre facture doit y arriver sans pass
 - Vous voyez que la facture a été remise, et rien d'autre : si l'autre entreprise l'a lue, approuvée ou payée, c'est elle qui vous le dit.
 - La ligne manque tant que le lien attend sa réponse, et pour un client lié à plus d'une entreprise. Une facture annulée ne peut pas être envoyée.
 
-**Voir aussi:** [Travailler avec une entreprise liée](help:user.money.customers.link) · [Une facture client sans mois](help:user.money.invoices.standalone)
+**Voir aussi:** [Travailler avec une entreprise liée](help:user.money.customers.link) · [Une facture client sans mois](help:user.money.invoices.standalone) · [Une facture d’une entreprise liée](help:user.money.purchases.linked)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Une facture client sans mois

@@ -2,10 +2,12 @@
 //
 // #5012 (S1) -- one project (`/money/projects/:id`), a record of the Sales
 // projects table: beside it on a large window, a page of its own below it.
-// Its customer and period, which Edit project changes on the form it was
-// created with, its figures and its entries. Each change is the server's: the
-// page reads the book again after it, and a refusal is said, never shown as
-// done.
+// Three parts, the open one in the address: where it stands (Overview), what
+// was done and planned (Work), and who does it (Team). The names and entries
+// come from the book, the figures from a read of their own, so that either
+// can fail and be asked for again while the other stands. Each change is the
+// server's: the page reads both again after it, and a refusal is said, never
+// shown as done.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -16,9 +18,12 @@ import '../../../core/backend/write_may_be_saved.dart';
 import '../../../core/cache/read_failure.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/customer_name_text.dart';
 import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/realtime/saved_to.dart';
+import '../../../core/state/keeps_shown_people.dart';
+import '../../../core/state/kept_unless_refused.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/business_calendar.dart';
@@ -27,7 +32,11 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/trace/refusal_action.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/app_tab_bar.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/inline_banner.dart';
+import '../../../core/ui/kit/bar_title.dart';
+import '../../../core/ui/kit/form_scroll.dart' show PageTraversalPolicy;
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/record_pane_bar.dart';
 import '../../../core/ui/open_modal.dart';
@@ -36,11 +45,17 @@ import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/project_refusal.dart';
 import '../domain/project.dart';
+import '../domain/project_dates.dart' show projectDay;
 import '../domain/project_draft.dart';
+import '../domain/project_overview.dart';
 import '../domain/project_rules.dart';
+import '../providers/project_name_reads.dart';
 import '../providers/project_providers.dart';
-import 'project_detail.dart';
+import 'project_contacts.dart';
 import 'project_editor.dart';
+import 'project_figures.dart';
+import 'project_overview_head.dart';
+import 'project_parts.dart';
 import 'project_words.dart';
 import 'projects_pages.dart';
 
@@ -57,8 +72,52 @@ class ProjectRecordScreen extends ConsumerStatefulWidget {
   ConsumerState<ProjectRecordScreen> createState() => _ProjectRecordScreenState();
 }
 
-class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
+class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with SingleTickerProviderStateMixin {
   bool _busy = false;
+
+  /// The open part; it follows the address, and the address follows a tab the person opens.
+  late final TabController _tabs;
+
+  /// The part the address named last; null until it was read.
+  ProjectTab? _named;
+
+  /// Whether the project stands beside the projects table.
+  bool get _beside => widget.onClose != null;
+
+  /// The part the address names now.
+  ProjectTab get _asked => ProjectTab.of(recordQuery(context, ProjectTab.key, beside: _beside));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_named != null) return;
+    final asked = _named = _asked;
+    _tabs = TabController(length: ProjectTab.values.length, initialIndex: asked.index, vsync: this)
+      ..addListener(_nameOpenPart);
+  }
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
+  }
+
+  /// Writes the part the person opened into the address.
+  void _nameOpenPart() {
+    final open = ProjectTab.values[_tabs.index];
+    if (open != _asked) setRecordQuery(context, ProjectTab.key, open.word, beside: _beside);
+  }
+
+  /// Opens the part the address names once it names another one than before. An address that did not follow a tab yet is
+  /// the one of before and moves nothing.
+  void _followAddress() {
+    final asked = _asked;
+    if (asked == _named) return;
+    _named = asked;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _tabs.index != asked.index) _tabs.index = asked.index;
+    });
+  }
 
   /// The request for an invoice whose answer did not come yet, and the project it was for: the next press asks for the
   /// same draft.
@@ -143,11 +202,20 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
     final opening = draft;
     if (!done || opening == null || !mounted || _space != w) return;
     if (opening.issued case final issued?) {
-      openRecordFrom(context, Routes.invoice(issued));
+      // on a large window the invoice opens beside its own list, and this page is left
+      if (recordBesideList(context)) return openRecordFrom(context, Routes.invoice(issued));
+      await visitRecordOver(context, Routes.invoice(issued));
     } else {
       await projectDraftPage.open<void>(context, opening.draft);
     }
+    await _backFromInvoice(w);
   });
+
+  /// Reads the project of workspace [w] again when the person comes back from an invoice opened here: it may be issued,
+  /// paid or gone by now, by somebody else too.
+  Future<void> _backFromInvoice(String w) async {
+    if (mounted && _space == w) await savedTo(ref, const ['project_entries']);
+  }
 
   /// #5012 (S3) -- puts the open time and sales of [project] into one sales draft and opens it in the invoice editor;
   /// a refusal is said and nothing opens.
@@ -171,6 +239,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
     unawaited(savedTo(ref, const ['project_entries', 'purchase_documents']));
     if (_space != w) return;
     await projectDraftPage.open<void>(context, opening.draft);
+    await _backFromInvoice(w);
   });
 
   /// Opens the editor of [kind] on [project]; [event] is the scheduled event
@@ -199,72 +268,176 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _followAddress();
     final l10n = context.l10n;
     final w = ref.watch(currentWorkspaceProvider).value?.id;
     final read = w == null ? null : ref.watch(projectBookProvider(w));
     // #4414 kept: the bar names what was read; the failure is drawn by AsyncReadBody
     final project = read == null || read.hasError ? null : read.value?.project(widget.projectId);
     final title = project?.title ?? l10n.projectsKindProject;
-    return Scaffold(
-      appBar: switch (widget.onClose) {
-        // beside the projects table: the project's own header and its close
-        final close? => recordPaneBar(context, title: title, onClose: close),
-        null => pageBar(context, title: title),
-      },
-      body: w == null || read == null
-          ? const SizedBox.shrink()
-          : AsyncReadBody<ProjectBook>(
-              value: read,
-              onRetry: () => ref.invalidate(projectBookProvider(w)),
-              retryKey: const ValueKey('projects-retry'),
-              refusal: (error) =>
-                  classifyReadFailure(error) == ReadFailure.transient ? null : l10n.projectsUnavailable,
-              data: (book) => _content(w, book, current: read.isCurrent),
-            ),
+    final tabs = AppTabBar.bottom(
+      context,
+      controller: _tabs,
+      barKey: const ValueKey('project-tabs'),
+      tabs: [
+        for (final tab in ProjectTab.values)
+          AppTab(switch (tab) {
+            ProjectTab.overview => l10n.stockItemSectionOverview,
+            ProjectTab.work => l10n.projectsTabWork,
+            ProjectTab.team => l10n.projectsTabTeam,
+          }),
+      ],
+    );
+    final bar = switch (widget.onClose) {
+      // beside the projects table: the project's own header and its close
+      final close? => titledRecordPaneBar(context, title: BarTitle(title), onClose: close, bottom: tabs),
+      null => pageBar(context, title: title, bottom: tabs),
+    };
+    // the bar and then the part, stated: by its place on the screen a part scrolled up would come before the bar
+    return FocusTraversalGroup(
+      policy: OrderedTraversalPolicy(secondary: PageTraversalPolicy()),
+      child: Scaffold(
+        appBar: PreferredSize(
+          preferredSize: bar.preferredSize,
+          child: FocusTraversalOrder(order: const NumericFocusOrder(1), child: bar),
+        ),
+        body: FocusTraversalOrder(
+          order: const NumericFocusOrder(2),
+          child: w == null || read == null
+              ? const SizedBox.shrink()
+              : TabBarView(
+                  controller: _tabs,
+                  children: [for (final tab in ProjectTab.values) _part(w, read, tab)],
+                ),
+        ),
+      ),
     );
   }
 
-  /// The project of [book] with what can be done on it. While the book is not [current] (it is read again after a save,
-  /// or that read failed) nothing can be changed: an editor would open on the values of before.
-  Widget _content(String w, ProjectBook book, {required bool current}) {
+  /// The part [tab] of the page in workspace [w]: what the book [read] answers, or that it could not be read. The
+  /// figures of the overview stand also without the book.
+  Widget _part(String w, AsyncValue<ProjectBook> read, ProjectTab tab) {
     final l10n = context.l10n;
-    final project = book.project(widget.projectId);
-    if (project == null) {
-      return Padding(
-        padding: AppSpacing.mdAll,
-        child: Text(l10n.projectsGone, key: const ValueKey('project-gone')),
-      );
-    }
-    final contacts = watchProjectContacts(ref, w);
-    void edit(ProjectKind kind, {ProjectEntry? event}) => _edit(w, kind, ProjectEditorScope(book: book, active: project.id), project, event: event);
+    final kept = keptUnlessRefused(read, refuses: refusesTheReader);
+    final key = (workspaceId: w, project: widget.projectId);
+    final figures = tab == ProjectTab.overview ? ref.watch(projectOverviewProvider(key)) : null;
     return ListView(
+      key: PageStorageKey('project-part-${tab.name}'),
       padding: AppSpacing.mdAll,
       children: [
-        // the page's own line shows a book that is read again
-        if (_busy && current) const LinearProgressIndicator(),
-        if (contacts.partial) Text(l10n.projectsContactsPartial),
-        AbsorbPointer(
-          absorbing: _busy || !current,
-          child: ProjectDetail(
-            project: project,
-            entries: book.entriesOf(project.id),
-            contacts: contacts,
-            onAdd: edit,
-            onInvoice: () => _invoice(w, project),
-            onSchedule: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.projectSchedule)
-                ? () => unawaited(context.push(Routes.projectSchedule(project.id)))
-                : null,
-            onEdit: current && !_busy ? () => _edit(w, ProjectKind.project, ProjectEditorScope(book: book, active: project.id), project, change: true) : null,
-            actions: ProjectEntryActions(
-              logTime: (e) => edit(ProjectKind.time, event: e),
-              bill: (e) => _bill(w, e),
-              remove: (e) => _remove(w, e),
-              openDraft: (e) => _openDraft(w, e),
-              openBill: (e) => openRecordFrom(context, '$purchaseDocPath/${e.bill}'),
-            ),
-          ),
+        // the line of the read itself shows a book that is read again
+        if (_busy && read.isCurrent) const LinearProgressIndicator(),
+        AsyncReadBody<ProjectBook>.part(
+          value: read,
+          onRetry: () => ref.invalidate(projectBookProvider(w)),
+          retryKey: const ValueKey('projects-retry'),
+          refusal: (error) => classifyReadFailure(error) == ReadFailure.transient ? null : l10n.projectsUnavailable,
+          data: (book) => _content(w, book, tab, current: read.isCurrent, figures: figures),
         ),
+        // #4414 kept: the shared view above says the failure; the figures stand beside it
+        if (figures != null && kept.hasError && !kept.hasValue) ...[
+          const SizedBox(height: AppSpacing.md),
+          _figures(figures),
+        ],
       ],
+    );
+  }
+
+  /// The figures as [read], or that they could not be read, with their own retry.
+  Widget _figures(AsyncValue<ProjectOverview> read) => AsyncReadBody<ProjectOverview>.part(
+    value: read,
+    onRetry: () => ref.invalidate(projectOverviewProvider),
+    retryKey: const ValueKey('project-figures-retry'),
+    refusal: (error) => projectGone(error) ? context.l10n.projectsGone : null,
+    data: (overview) => ProjectFigures(overview: overview),
+  );
+
+  /// The part [tab] of the project of [book]. While the book is not [current] (it is read again after a save, or that
+  /// read failed) nothing can be changed: an editor would open on the values of before.
+  Widget _content(
+    String w,
+    ProjectBook book,
+    ProjectTab tab, {
+    required bool current,
+    required AsyncValue<ProjectOverview>? figures,
+  }) {
+    final l10n = context.l10n;
+    final project = book.project(widget.projectId);
+    if (project == null) return Text(l10n.projectsGone, key: const ValueKey('project-gone'));
+    final contacts = watchProjectContacts(ref, w);
+    final lead = _leadOf(project);
+    final shown = ProjectShown(
+      project: project,
+      entries: book.entriesOf(project.id),
+      contacts: contacts,
+      today: projectDay(projectToday(ref.watch(businessCalendarProvider), ref.watch(clockProvider).now())),
+      leadName: lead.name,
+    );
+    final actions = _actions(w, book, project, current: current);
+    // only what changes the project waits; what is read stays in reach
+    Widget waits(Widget child) => AbsorbPointer(absorbing: _busy || !current, child: child);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (contacts.partial || lead.failed)
+          InlineBanner(
+            icon: Icons.person_off_outlined,
+            text: l10n.projectsContactsPartial,
+            actionLabel: l10n.commonRetry,
+            onAction: () => readProjectNamesAgain(ref, w),
+            actionKey: const ValueKey('project-names-retry'),
+          ),
+        ...switch (tab) {
+          ProjectTab.overview => [
+            waits(
+              ProjectHead(
+                shown: shown,
+                actions: actions,
+                // #4414 kept: the shared view of the figures below says the failure
+                next: figures == null || figures.hasError ? null : figures.value?.next,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            if (figures != null) _figures(figures),
+            const SizedBox(height: AppSpacing.md),
+            ProjectTimelinePart(shown: shown, onAll: actions.openWork),
+          ],
+          ProjectTab.work => [waits(ProjectWorkPart(shown: shown, actions: actions))],
+          ProjectTab.team => [waits(ProjectTeamPart(shown: shown, actions: actions))],
+        },
+      ],
+    );
+  }
+
+  /// The name of who leads [project], null for nobody and until it was read, and whether that read failed.
+  ({String? name, bool failed}) _leadOf(Project project) {
+    final lead = project.lead;
+    if (lead == null) return (name: null, failed: false);
+    final read = ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider));
+    final names = read.value;
+    // #4414 kept: the page's banner says that names are missing, with its retry
+    return (name: names == null ? null : customerNameText(context.l10n, names[lead]), failed: read.hasError);
+  }
+
+  /// What can be done with [project] of [book]; the project itself is changed only on [current] values.
+  ProjectPageActions _actions(String w, ProjectBook book, Project project, {required bool current}) {
+    final scope = ProjectEditorScope(book: book, active: project.id);
+    void add(ProjectKind kind, {ProjectEntry? event}) => _edit(w, kind, scope, project, event: event);
+    return ProjectPageActions(
+      add: add,
+      invoice: () => _invoice(w, project),
+      schedule: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.projectSchedule)
+          ? () => unawaited(context.push(Routes.projectSchedule(project.id)))
+          : null,
+      edit: current && !_busy ? () => _edit(w, ProjectKind.project, scope, project, change: true) : null,
+      openWork: () => _tabs.animateTo(ProjectTab.work.index),
+      entry: ProjectEntryActions(
+        logTime: (e) => add(ProjectKind.time, event: e),
+        bill: (e) => _bill(w, e),
+        remove: (e) => _remove(w, e),
+        openDraft: (e) => _openDraft(w, e),
+        openBill: (e) => openRecordFrom(context, '$purchaseDocPath/${e.bill}'),
+      ),
     );
   }
 }

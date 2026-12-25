@@ -9,6 +9,7 @@ AS $function$
 declare
   v_limit int := least(greatest(coalesce(p_limit, 100), 1), 200);
   v_people boolean;
+  v_fees boolean;
   v_rows jsonb;
   v_next jsonb;
 begin
@@ -20,6 +21,9 @@ begin
     return '{"rows": [], "next": null, "withheld": true}'::jsonb;
   end if;
   v_people := coalesce(public.has_permission(p_workspace_id, 'viewPersonalData'), false);
+  -- a fee may be a share of what the class was worth: where that is withheld, the fee is too
+  v_fees := v_people and public.session_fee_readable(p_workspace_id)
+            and not public.session_sale_withheld(p_workspace_id, p_from, p_to, p_filter_by, p_filter_value);
   with page as (
     select s.*, row_number() over (order by s.starts_at, s.session_id) as n
       from public.session_kpi_scope(p_workspace_id, p_from, p_to, p_filter_by, p_filter_value) s
@@ -37,6 +41,8 @@ begin
                                join public.session_practitioners t on t.workspace_id = p_workspace_id and t.id = o.id
                               where t.id::text = any (p.teacher_keys)),
                 'teachers_withheld', 'others' = any (p.teacher_keys)) else '{}'::jsonb end
+           || case when v_fees and not 'others' = any (p.teacher_keys)
+                then jsonb_strip_nulls(jsonb_build_object('fee', public.session_fee_of_class(p.session_id))) else '{}'::jsonb end
            order by p.n) filter (where p.n <= v_limit), '[]'::jsonb),
          case when count(*) > v_limit then
            (jsonb_agg(jsonb_build_object('starts_at', p.starts_at, 'id', p.session_id)) filter (where p.n = v_limit)) -> 0 end

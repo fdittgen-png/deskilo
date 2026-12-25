@@ -48,6 +48,7 @@ final Map<String, _Row> _inventory = {
   ),
   'M4': _in('settlementReviews'),
   'M5': _in('eInvoiceInbox'),
+  'M5-linked': _in('linkedInvoices'),
   'M6': _in('bankLines'),
   'M7': _in('vatReturns'),
   'M7-unconfirmed': _out(

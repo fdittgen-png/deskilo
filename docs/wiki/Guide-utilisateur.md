@@ -3247,6 +3247,31 @@ Un fournisseur reprend une partie d'une facture, par exemple des marchandises qu
 
 **Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](#une-facture-fournisseur-de-la-saisie-à-lapprobation) · [Enregistrer une livraison](#enregistrer-une-livraison)
 
+<!-- anchor: user.money.purchases.linked -->
+### Une facture d’une entreprise liée
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une entreprise liée qui vous fournit vous envoie sa facture directement. Personne ne la ressaisit : vous la regardez, vous la reprenez, et elle devient un brouillon dans vos achats.
+
+**Étapes**
+
+1. La facture figure sous [Ce qui vous attend](https://fdittgen-png.github.io/deskilo/#/attention), avec son numéro, l’entreprise et le montant. Plusieurs factures y tiennent sur une seule ligne. Dans [Achats](https://fdittgen-png.github.io/deskilo/#/money/purchases), elles attendent sous **Factures d’entreprises liées**.
+2. Touchez la facture. La page est remplie avec les lignes, la TVA et l’échéance telles que le vendeur les indique, et le fournisseur est votre propre fiche de cette entreprise.
+3. Lisez ce qui est dit en haut : **À vérifier** et **Nouveau compte**, quand il y a quelque chose.
+4. Choisissez **Reprendre**. La facture est maintenant un brouillon d’achat, et sa page s’ouvre. De là, elle est envoyée pour approbation et payée comme toute autre facture.
+
+**Bon à savoir**
+
+- **À vérifier** nomme ce qu’il faut regarder : une autre facture avec ce numéro est déjà là, le numéro fiscal n’est pas celui que vous avez enregistré, ou la facture est arrivée deux fois avec des comptes à payer différents. Vous pouvez tout de même reprendre la facture.
+- **Nouveau compte.** L’application dit **Nouveau compte. Demandez à … avant de payer** avec le nom de l’entreprise quand vous n’avez encore décidé d’aucune facture de cette entreprise avec ce compte. Demandez par un moyen que vous connaissez déjà, pas avec les coordonnées de la facture. **Écrire** envoie un message à l’entreprise : la facture reste ouverte telle que vous l’avez laissée, et **Ouvrir la conversation** vous y conduit. La fiche du fournisseur n’est pas modifiée. La mention figure aussi sur la page de l’achat jusqu’à son approbation ou son refus.
+- **Un avoir** s’ouvre avec la facture qu’il corrige. Si l’application ne trouve chez vous aucune facture approuvée, choisissez-la sous **Quelle facture corrige-t-il ?**. Enregistrez-le ensuite comme dans [Enregistrer l'avoir d'un fournisseur](#enregistrer-lavoir-dun-fournisseur).
+- **Reprise une seule fois.** Si quelqu’un a été plus rapide, l’application le dit et ouvre ce brouillon.
+- **Sans le droit d’enregistrer des achats** (**Saisir les factures fournisseur**), vous pouvez lire la facture, et une personne qui gère les achats la reprend. Pour la voir, il vous faut **Consulter les finances de l'espace**.
+- Rien n’est approuvé, comptabilisé ni payé tout seul, et le vendeur n’apprend pas ce que vous faites de la facture.
+
+**Voir aussi:** [Envoyer une facture directement à une entreprise liée](#envoyer-une-facture-directement-à-une-entreprise-liée) · [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée) · [Une facture fournisseur, de la saisie à l'approbation](#une-facture-fournisseur-de-la-saisie-à-lapprobation)
+
 <!-- anchor: user.money.purchases.category -->
 ### La catégorie d'une facture fournisseur
 
@@ -3538,6 +3563,22 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 18. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](https://fdittgen-png.github.io/deskilo/#/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
 19. Argent sorti pour une facture juste et payée : enregistrez-la depuis le mouvement avec **Saisir la facture du fournisseur**, ou ouvrez le mouvement depuis lequel elle a été saisie, puis touchez **La facture est juste et payée · 793,43 €**. La facture est approuvée et le mouvement en est rapproché. Le bouton est là quand vous pouvez approuver cette facture et que la facture a sa date, la devise du mouvement et exactement le montant qui en reste. Sinon, DesKilo dit pourquoi, par exemple *La facture est plus élevée de 10,00 €.* ou *En attente de : Marc, pour approuver la facture*. Si quelqu'un modifie la facture entre-temps, rien n'est approuvé et vous voyez la facture telle qu'elle est maintenant.
 
+Des frais bancaires, la catégorie est déjà choisie :
+
+<p><img src="images/user-money-bank-cost--f.fr.b7eabd466.jpg" width="280"></p>
+
+Un mouvement comme celui du mois dernier, avec le bouton qui le comptabilise de la même façon :
+
+<p><img src="images/user-money-bank-list--f.fr.b7eabd466.jpg" width="280"></p>
+
+Un mouvement encore à éclaircir, en haut de la liste :
+
+<p><img src="images/user-money-bank-clarify--f.fr.b7eabd466.jpg" width="280"></p>
+
+Un versement de cartes avec les frais que la banque a retenus :
+
+<p><img src="images/user-money-bank-fee--f.fr.b7eabd466.jpg" width="280"></p>
+
 **Bon à savoir**
 
 - Au-dessus de chaque relevé, une ligne dit s'il est complet : *Début 100,00 € + mouvements 40,00 € = fin 140,00 € · Le compte est juste*. En dessous figure **Fait suite au dernier relevé** ou combien il manque, par exemple *50,00 € manquent entre deux relevés* : importez alors le relevé entre les deux. *5 expliqués sur 6* compte les mouvements qui n'attendent plus personne. L'aperçu dit la même chose avant l'import d'un fichier.
@@ -3798,7 +3839,7 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 - Un code mal saisi, utilisé, expiré ou révoqué est refusé avec les mêmes mots. Redemander après une réponse perdue ne demande qu’une fois ; après un refus, utilisez un nouveau code.
 - Chaque partie met fin au lien avec **Mettre fin au lien**. Ses données, les messages depuis la fiche et la liste de ce qui est loué s’arrêtent alors. Vos fiches et vos documents restent.
 
-**Voir aussi:** [Clients facturés](#clients-facturés) · [Accès par compte d'un client facturé](#accès-par-compte-dun-client-facturé)
+**Voir aussi:** [Clients facturés](#clients-facturés) · [Accès par compte d'un client facturé](#accès-par-compte-dun-client-facturé) · [Une facture d’une entreprise liée](#une-facture-dune-entreprise-liée)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Envoyer une facture directement à une entreprise liée
@@ -3823,7 +3864,7 @@ Votre client est une entreprise liée, et votre facture doit y arriver sans pass
 - Vous voyez que la facture a été remise, et rien d'autre : si l'autre entreprise l'a lue, approuvée ou payée, c'est elle qui vous le dit.
 - La ligne manque tant que le lien attend sa réponse, et pour un client lié à plus d'une entreprise. Une facture annulée ne peut pas être envoyée.
 
-**Voir aussi:** [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée) · [Une facture client sans mois](#une-facture-client-sans-mois)
+**Voir aussi:** [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée) · [Une facture client sans mois](#une-facture-client-sans-mois) · [Une facture d’une entreprise liée](#une-facture-dune-entreprise-liée)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Une facture client sans mois
@@ -8820,6 +8861,8 @@ Vous facturez un membre pour un mois.
 
 Vous créez un projet pour un client, vous saisissez le travail effectué et vous voyez ce qu'il rapporte et ce qu'il coûte.
 
+<p><img src="images/user-invoicing-project-desk.fr.b74cb7135.jpg" width="560"></p>
+
 **Étapes**
 
 1. Dans **Ventes et encaissements**, ouvrez [Projets](https://fdittgen-png.github.io/deskilo/#/money/projects) et touchez **Nouveau projet**.
@@ -8828,21 +8871,27 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 **Bon à savoir**
 
-- Le **Début** est aujourd'hui tant que vous ne le changez pas. Indiquez la **Fin** ou une **Durée** en jours, semaines ou mois : la dernière saisie compte et calcule l'autre. Un nouveau début laisse la fin où elle est ; une fin avant le début est signalée sous son champ.
-- Les **Heures prévues** et le **Budget HT** servent à mesurer l'avancement du projet.
-- La catégorie se trouve sous **Plus**. **Nouvelle catégorie** en crée une à cet endroit, pour qui peut modifier les paramètres de l'entreprise. Sans catégorie, le projet n'est simplement pas classé.
-- Dans le projet ouvert, touchez **+ Temps**, **+ Vente**, **+ Achat**, **+ Personne** ou **+ Événement**. Le projet est déjà choisi.
+- **La page d'un projet a trois onglets.** **Aperçu** : où en est le projet. **Travail** : tout ce qui a été saisi, avec les boutons pour en ajouter. **Équipe** : le client, qui dirige le projet et les partenaires. Sur un grand écran, la page s'ouvre à côté de la liste.
+
+<p><img src="images/user-invoicing-project-overview.fr.b74cb7135.jpg" width="280"></p>
+
+- **Ce que disent les cinq chiffres.** **Temps** : travaillé jusqu'à aujourd'hui, sur les **Heures prévues**. **Budget** : prêt à facturer, sur un brouillon ou facturé, sur le **Budget HT**. **À facturer** : ce que vous pouvez facturer maintenant. **Non réglé** : facturé et non payé, TVA comprise ; tous les autres sont hors TVA. **Marge** : les ventes moins les coûts.
+- Le coût et la marge ne sont visibles qu'avec le droit **Saisir les factures fournisseur**. Quand un coût a été saisi avec la TVA, **Inconnu** remplace la marge.
+- Une entrée dont la facture a été annulée ou entièrement créditée ne compte pas comme vente. La page dit combien il y en a.
+- La **Chronologie** montre ce qui vient ensuite et ce qui a été fait en dernier. **Tout le travail** ouvre l'onglet **Travail**.
+- Dans l'onglet **Travail**, touchez **+ Temps**, **+ Vente**, **+ Achat**, **+ Personne** ou **+ Événement**. Le projet est déjà choisi. Au milieu de votre journée, touchez un travail dans le [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar) : son projet s'ouvre sur cet onglet, là où se trouve ce travail.
+- Pour facturer un projet, touchez **Facturer le temps et les ventes** en haut de l'aperçu. Le temps et les ventes non encore facturés vont dans un seul brouillon, même datés après aujourd'hui ; un événement planifié n'y va pas. Vérifiez et émettez le brouillon comme toute facture. Rien n'est facturé deux fois.
 - Écrivez une durée comme vous la dites : « 2 j », « 7,5 h », « 1:30 » ou « 90 min ». Une journée compte huit heures, et le champ montre comment il a lu la saisie, par exemple « 2 jours = 16 h ». Un nombre seul compte des heures.
-- Quand un indépendant fait le travail, choisissez le fournisseur et saisissez le **Coût HT / h** à côté de votre prix. Le champ reprend ce que ce fournisseur a demandé en dernier sur ce projet, sinon sur un autre. L'entrée montre ensuite d'où viennent les deux montants : « 16 h × 80,00 € = 1 280,00 € · coût 840,00 € (Atelier Plume) ».
-- La facture du fournisseur créée à partir d'une entrée ajoute la TVA, au taux de la dernière facture de ce fournisseur, sinon à votre propre taux normal. Comparez-la au document avant de la soumettre. Une entrée plus ancienne marquée « TTC » garde son montant.
-- La liste est la vôtre : ouvrez **Paramètres**, puis **Données de référence**, puis **Catégories de services** pour en ajouter ou en renommer une. Un nouveau nom apparaît sur tous les projets qui y sont classés.
-- Une catégorie retirée n'est pas proposée pour un nouveau projet.
-- Un projet créé avant le choix des catégories garde les mots qu'on lui a donnés. Quand ces mots sont le nom de l'une de vos catégories, le projet y est classé ; sinon il affiche ses propres mots.
-- Pour modifier un projet, ouvrez-le et touchez **Modifier le projet** : le formulaire de sa création s'ouvre, rempli avec son nom, son client, sa catégorie, ses dates et ses limites. Des mots qui ne sont aucune de vos catégories restent dans le champ, avec « Choisissez une catégorie » en dessous, jusqu'à ce que vous en choisissiez une ; enregistré sans choix, le projet garde ses mots.
-- Si la modification est refusée, par exemple parce qu'une nouvelle période laisserait du travail enregistré en dehors, le formulaire reste ouvert avec ce que vous avez saisi et le dit.
-- Si les catégories, les clients ou les fournisseurs ne peuvent pas être lus, le formulaire dit pourquoi et propose **Réessayer** ; votre saisie reste.
-- Les projets se trouvent dans **Ventes et encaissements**, à côté des devis et des commandes. Sur un grand écran, un projet s'ouvre à côté de la liste.
-- Pour facturer un projet, ouvrez-le et touchez **Facturer le temps et les ventes**. Son temps saisi (les heures au taux horaire) et ses ventes (une unité chacune à son prix) vont dans un brouillon de facture, chaque ligne nommée d'après le projet, le temps d'abord. Le brouillon s'ouvre pour être vérifié et émis comme toute facture. Chaque entrée nomme ensuite ce brouillon, si bien que rien n'est facturé deux fois ; un événement planifié n'est pas facturé. Le bouton s'affiche tant que le projet a du temps ou des ventes non encore facturés.
+- Quand un indépendant fait le travail, choisissez le fournisseur et saisissez le **Coût HT / h** à côté de votre prix. Le champ reprend ce que ce fournisseur a demandé en dernier sur ce projet, sinon sur un autre.
+- La facture du fournisseur créée à partir d'une entrée ajoute la TVA, au taux de la dernière facture de ce fournisseur, sinon à votre propre taux normal. Comparez-la au document avant de la soumettre.
+- Le **Début** est aujourd'hui tant que vous ne le changez pas. Indiquez la **Fin** ou une **Durée** en jours, semaines ou mois : la dernière saisie compte et calcule l'autre. Un nouveau début laisse la fin où elle est.
+- **Plus**, dans le formulaire, contient la catégorie, le **Responsable** (un membre actif, dès qu'il y en a plusieurs) et, avec le droit **Saisir les factures fournisseur**, le **Budget de coûts**. Quand l'entreprise facture la TVA, deux champs s'y ajoutent : le **Type de prestation**, qui détermine la TVA de quel pays s'applique aux clients à l'étranger, et le **Taux de TVA** des brouillons de facture.
+
+<p><img src="images/user-invoicing-project-more.fr.b74cb7135.jpg" width="280"></p>
+
+- **Nouvelle catégorie**, sous **Plus**, crée une catégorie, pour qui peut modifier les paramètres de l'entreprise. Pour en ajouter ou en renommer une plus tard, ouvrez **Paramètres**, puis **Données de base**, puis **Catégories de services**. Un projet plus ancien garde ses propres mots jusqu'à ce que vous choisissiez une catégorie.
+- Pour modifier un projet, touchez **Modifier le projet** dans l'aperçu. Si la modification est refusée, par exemple parce qu'une nouvelle période laisserait du travail enregistré en dehors, le formulaire dit pourquoi et garde votre saisie.
+- **Quand quelqu'un d'autre a modifié le projet entre-temps.** Des modifications de champs différents restent toutes les deux. Si vous avez modifié le même champ, le formulaire le nomme et n'enregistre rien. Touchez de nouveau **Enregistrer** pour garder votre saisie, ou **Recharger le projet** pour voir l'état actuel ; votre saisie est alors perdue.
 
 **Voir aussi:** [Émettre une facture](#émettre-une-facture)
 
@@ -9392,6 +9441,8 @@ Vous regardez comment l'espace se porte.
 3. Lisez les analyses par domaine, comme **Finances** (**Facturé**, **Encaissé**) et **Espaces et capacité**.
 4. Enregistrez une vue sous **Vues**, ou touchez **Exporter en PDF**.
 
+<p><img src="images/user-invoicing-bi--week.fr.b7eabd466.jpg" width="280"></p>
+
 **Analyses affichées** choisit les analyses que la page montre et leur ordre : cochez celles que vous voulez et faites glisser la poignée d’une ligne pour la déplacer (les flèches à côté font de même au clavier). Votre choix est mémorisé pour vous dans cet espace, sur tout appareil, et s’ouvre de nouveau la fois suivante ; une adresse qui nomme des analyses, ou une vue que vous ouvrez, l’emporte pour cette visite. **Retour au standard** l’efface.
 
 **Bon à savoir**
@@ -9416,9 +9467,11 @@ Vous voulez savoir si vos cours étaient remplis, ce qu'ils ont rapporté et com
 1. Ouvrez [Analyse d’activité](https://fdittgen-png.github.io/deskilo/#/bi) et choisissez la période. **Semaine** va du lundi au dimanche.
 2. Dans le domaine de l'espace et de la capacité, lisez **Remplissage des cours**, **Présence**, **Absents**, **Annulations tardives** et **Encore en attente au début**.
 3. Dans le domaine des finances, lisez **Facturé pour les cours**, **Encaissé pour les cours** et **Valeur des cours**.
-4. Touchez un chiffre, ou **Afficher les lignes derrière**, pour voir les cours, documents, paiements ou places qui le composent. Une ligne avec une flèche ouvre son cours.
+4. Touchez un chiffre, ou **Afficher les lignes derrière**, pour voir les cours, documents, paiements ou places qui le composent. Une ligne avec une flèche ouvre son cours. Si vous avez convenu d'honoraires avec des enseignants indépendants, **Honoraires du cours** figure à côté de la valeur d'un cours ; ils n'en sont pas déduits.
 5. Choisissez **Enseignant** sous **Regrouper par** pour comparer les enseignants.
 6. Sous **Remplissage des cours**, touchez **Heures données par enseignant** pour les heures de chaque enseignant sur la période.
+
+<p><img src="images/user-invoicing-bi-classes--rows.fr.b7eabd466.jpg" width="280"></p>
 
 **Bon à savoir**
 

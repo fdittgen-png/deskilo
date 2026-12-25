@@ -299,7 +299,7 @@ class _ClassesCalendarState extends ConsumerState<ClassesCalendar> {
         final day = widget.board.zone.wallOf(span.startsAt).day;
         context.go(CalendarAddress(tab: CalendarTab.places, day: day, period: BoardPeriod.day).location);
       case ProjectWork(item: CalendarItem(link: ProjectLink(:final id))):
-        openRecordFrom(context, Routes.moneyProject(id));
+        openRecordFrom(context, Routes.moneyProject(id, tab: ProjectTab.work));
       case ProjectWork():
     }
   }

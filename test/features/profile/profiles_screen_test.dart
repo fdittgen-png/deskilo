@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/shell_bar.dart';
+import '../../helpers/which_me.dart';
 import '../me/me_app.dart' show tapIn;
 
 Future<(FakeWorkspaceRepository, InMemoryActiveWorkspaceStore)> pumpProfiles(
@@ -40,10 +41,10 @@ Future<(FakeWorkspaceRepository, InMemoryActiveWorkspaceStore)> pumpProfiles(
   final store = InMemoryActiveWorkspaceStore();
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(
+      overrides: [...standardTestOverrides(
         workspace: workspace,
         activeWorkspace: store,
-      ),
+      ), oldMe()],
       child: const DeskiloApp(),
     ),
   );
@@ -131,10 +132,10 @@ void main() {
       );
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(
+        overrides: [...standardTestOverrides(
           workspace: workspace,
           activeWorkspace: store,
-        ),
+        ), oldMe()],
         child: const DeskiloApp(),
       ),
     );

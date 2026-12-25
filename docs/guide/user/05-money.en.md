@@ -597,6 +597,31 @@ A supplier takes back part of a bill, for example goods you rejected, and you wa
 
 **See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills) · [Record a delivery](help:user.money.purchases.delivery)
 
+<!-- anchor: user.money.purchases.linked -->
+### An invoice of a linked business
+
+**Audience:** Administrator · Owner
+
+A linked business that supplies you sends its invoice straight to you. Nobody types it: you look at it, take it over, and it is a draft in your purchases.
+
+**Steps**
+
+1. The invoice stands under [What needs you](app:/attention), with its number, the business and the amount. Several stand there as one line. In [Purchases](app:/money/purchases) they wait under **Invoices from linked businesses**.
+2. Tap the invoice. The page is filled in with the lines, the VAT and the due day as the seller states them, and the supplier is your own record of that business.
+3. Read what is said at the top: **To check** and **New account**, where there is something.
+4. Choose **Take over**. The invoice is now a draft purchase, and its page opens. From there it is sent for approval and paid like any other bill.
+
+**Good to know**
+
+- **To check** names what to look at: another invoice with this number is here, the tax number is not the one you have recorded, or the invoice came twice with different accounts to pay to. You can take the invoice over all the same.
+- **New account.** The app says **New account. Ask … before you pay** with the name of the business when you never decided on an invoice of this business with this account. Ask by a way you already know, not with the details on the invoice. **Write** sends a message to the business: the invoice stays open as you left it, and **Open the conversation** takes you there. The supplier's record is not changed. The note also stands on the page of the purchase until it is approved or rejected.
+- **A credit note** opens with the bill it corrects. If the app finds no approved bill of yours, choose it under **Which bill does it correct?**. Then save it as you do in [Record a supplier's credit note](help:user.money.purchases.credit-note).
+- **Taken over once.** If somebody was faster, the app says so and opens that draft.
+- **Without the right to record purchases** (**Capture supplier bills**) you can read the invoice, and somebody who manages the purchases takes it over. To see it at all you need **View workspace finances**.
+- Nothing is approved, booked or paid by itself, and the seller is not told what you do with the invoice.
+
+**See also:** [Send an invoice straight to a linked business](help:user.money.invoices.linked) · [Work with a linked business](help:user.money.customers.link) · [A supplier bill, from capture to approval](help:user.money.purchases.bills)
+
 <!-- anchor: user.money.purchases.category -->
 ### The category of a supplier bill
 
@@ -888,6 +913,22 @@ Each movement of an imported statement waits until a person says what it is. A s
 18. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](app:/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
 19. Money out for a bill that is right and paid: record it from the movement with **Record the supplier's bill**, or open the movement it was recorded from, then tap **The bill is right and paid · €793.43**. The bill is approved and the movement is matched to it. The button is there when you may approve that bill and the bill has its date, the currency of the movement and exactly the amount that is left of it. Otherwise DesKilo says why, such as *The bill is €10.00 higher.* or *Waiting for: Marc to approve the bill*. If somebody changes the bill in the meantime, nothing is approved and you see the bill as it is now.
 
+A bank charge, its category already chosen:
+
+<p><img src="images/user-money-bank-cost--f.en.jpg" width="280"></p>
+
+A movement like last month's, with the button that books it the same way:
+
+<p><img src="images/user-money-bank-list--f.en.jpg" width="280"></p>
+
+A movement still to clarify, at the top of the list:
+
+<p><img src="images/user-money-bank-clarify--f.en.jpg" width="280"></p>
+
+A card payout with the fee the bank kept:
+
+<p><img src="images/user-money-bank-fee--f.en.jpg" width="280"></p>
+
 **Good to know**
 
 - On top of each statement one line says whether it is complete: *Opening €100.00 + movements €40.00 = closing €140.00 · It adds up*. Below it stands **Follows the last statement**, or how much is missing, such as *€50.00 missing between two statements*: then import the statement between the two. *5 of 6 explained* counts the movements that wait for nobody any more. The preview says the same before you import a file.
@@ -1148,7 +1189,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
 - Either side ends the link with **End the link**. Their details, writing from the record and the list of what is rented then stop. Your records and documents stay.
 
-**See also:** [Billing customers](help:user.money.customers.billing) · [Account access for a billing customer](help:user.money.customers.access)
+**See also:** [Billing customers](help:user.money.customers.billing) · [Account access for a billing customer](help:user.money.customers.access) · [An invoice of a linked business](help:user.money.purchases.linked)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Send an invoice straight to a linked business
@@ -1173,7 +1214,7 @@ When your customer is a linked business, you want your invoice to arrive there w
 - You see that the invoice was delivered and nothing else: whether the other business has read, approved or paid it, it tells you itself.
 - The line is missing while the link waits for its answer, and for a customer linked to more than one business. A cancelled invoice cannot be sent.
 
-**See also:** [Work with a linked business](help:user.money.customers.link) · [A customer invoice without a month](help:user.money.invoices.standalone)
+**See also:** [Work with a linked business](help:user.money.customers.link) · [A customer invoice without a month](help:user.money.invoices.standalone) · [An invoice of a linked business](help:user.money.purchases.linked)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### A customer invoice without a month

@@ -8,7 +8,9 @@
 // invoices. Each state fails on a planted fault (the last test).
 import 'package:deskilo/core/cache/read_failure.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/demo/data/einvoice_inbox_repository.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
+import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_document.dart';
@@ -129,6 +131,8 @@ Future<void> _show(
         ),
       ),
       enabledFeaturesSyncProvider.overrideWithValue(features),
+      // the page of purchases asks for the invoices of linked businesses too: none wait here
+      eInvoiceInboxRepositoryProvider.overrideWithValue(FakeEInvoiceInboxRepository()),
       page.read(state),
     ],
   );

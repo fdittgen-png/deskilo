@@ -826,6 +826,34 @@
    "shows": "user-invoicing-accounting-export"
   },
   {
+   "id": "user-invoicing-bi",
+   "lang": "es",
+   "file": "user-invoicing-bi.es.b7eabd466.jpg",
+   "parts": [
+    "user-invoicing-bi--week.es.b7eabd466.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "7eabd466",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "A studio's analytics for one week, Monday to Sunday: the period and the first figures."
+  },
+  {
+   "id": "user-invoicing-bi-classes",
+   "lang": "es",
+   "file": "user-invoicing-bi-classes.es.b7eabd466.jpg",
+   "parts": [
+    "user-invoicing-bi-classes--rows.es.b7eabd466.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "7eabd466",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "The rows behind the worth of a teacher's classes: the places of a class and, once behind them, its fee."
+  },
+  {
    "id": "user-invoicing-new-invoice",
    "lang": "es",
    "file": "user-invoicing-new-invoice.es.b8fa17aa9.jpg",
@@ -836,6 +864,42 @@
    "version": "1.0.2+3",
    "taken": "2026-10-10",
    "shows": "user-invoicing-new-invoice"
+  },
+  {
+   "id": "user-invoicing-project-desk",
+   "lang": "es",
+   "file": "user-invoicing-project-desk.es.b74cb7135.jpg",
+   "parts": [],
+   "persona": "member",
+   "view": "desktop",
+   "build": "74cb7135",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "the same project beside the list of projects in a wide window"
+  },
+  {
+   "id": "user-invoicing-project-more",
+   "lang": "es",
+   "file": "user-invoicing-project-more.es.b74cb7135.jpg",
+   "parts": [],
+   "persona": "member",
+   "view": "phone",
+   "build": "74cb7135",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "the form of the project with More open: category, lead, cost budget, kind of service and VAT rate"
+  },
+  {
+   "id": "user-invoicing-project-overview",
+   "lang": "es",
+   "file": "user-invoicing-project-overview.es.b74cb7135.jpg",
+   "parts": [],
+   "persona": "member",
+   "view": "phone",
+   "build": "74cb7135",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "the overview of a freelancer's project on a phone: customer, next event, the five figures and the sales by how far they are"
   },
   {
    "id": "user-invoicing-register",
@@ -1088,6 +1152,62 @@
    "version": "1.0.2+3",
    "taken": "2026-10-10",
    "shows": "user-money-alerts"
+  },
+  {
+   "id": "user-money-bank-clarify",
+   "lang": "es",
+   "file": "user-money-bank-clarify.es.b7eabd466.jpg",
+   "parts": [
+    "user-money-bank-clarify--f.es.b7eabd466.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "7eabd466",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "A movement to clarify on top of the list, with its note."
+  },
+  {
+   "id": "user-money-bank-cost",
+   "lang": "es",
+   "file": "user-money-bank-cost.es.b7eabd466.jpg",
+   "parts": [
+    "user-money-bank-cost--f.es.b7eabd466.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "7eabd466",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "Not an invoice: the bank's charge of the month as a cost, its category already chosen."
+  },
+  {
+   "id": "user-money-bank-fee",
+   "lang": "es",
+   "file": "user-money-bank-fee.es.b7eabd466.jpg",
+   "parts": [
+    "user-money-bank-fee--f.es.b7eabd466.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "7eabd466",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "A payout for invoices of a higher amount: the difference ticked as the fee the bank kept."
+  },
+  {
+   "id": "user-money-bank-list",
+   "lang": "es",
+   "file": "user-money-bank-list.es.b7eabd466.jpg",
+   "parts": [
+    "user-money-bank-list--f.es.b7eabd466.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "7eabd466",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "A movement like last month's, with the button that books it the same way."
   },
   {
    "id": "user-money-billing-fee-bands",

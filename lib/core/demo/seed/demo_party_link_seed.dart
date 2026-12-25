@@ -6,6 +6,8 @@
 // codes, shared with the billing customers' links; the persona's rights and the notice are the freelancer seed's.
 // #4690 step 4 -- Bruno Kessler also teaches a weekly workshop at the practice (Lindner Beratung); the practice links
 // that teacher to Kessler Conseil and shares the classes held, which Kessler Conseil reads beside its customer Lindner.
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
+
 import '../data/fake_party_links.dart';
 import '../data/supplier_repository.dart';
 import '../demo_fixture.dart';
@@ -23,6 +25,20 @@ final _sessions = Expando<FakePartyLinkRepository>('party links');
 /// The practice's teacher Bruno Kessler and his workshop: Tuesdays from 14:00, two hours, over the last two months.
 const _kesslerTeacherId = 'demo-practitioner-kessler', _workshop = 'Workshop', _workshopHour = 14, _workshopHours = 2;
 
+/// Kessler Conseil as the practice's supplier: what the business prints about itself, linked to it.
+Supplier demoPracticeKesslerSupplier() {
+  final business = demoFreelancerSpace();
+  return Supplier(
+    id: 'practice-supplier-kessler',
+    number: '1',
+    name: business.name,
+    street: business.street,
+    postalCode: business.postalCode,
+    city: business.city,
+    countryCode: business.countryCode,
+  );
+}
+
 FakePartyLinkRepository _seed(DemoFixture fixture, FakeSupplierRepository suppliers) {
   String notice(String linkId) => 'demo-party-link-notice-$linkId';
   String? nameOf(String id) =>
@@ -31,6 +47,8 @@ FakePartyLinkRepository _seed(DemoFixture fixture, FakeSupplierRepository suppli
       [for (final s in suppliers.suppliers) if (s.id == id) s.name].firstOrNull;
   final asked = fixture.seededAt.subtract(const Duration(days: demoPairAskedDaysAgo));
   final today = fixture.seededAt;
+  final lindnerAsked = today.subtract(const Duration(days: demoLindnerAskedDaysAgo));
+  final kessler = demoPracticeKesslerSupplier();
   return FakePartyLinkRepository(
       businesses: demoBusinessNames(fixture),
       useCode: demoBillingPartyLinks(fixture).useCode,
@@ -45,6 +63,7 @@ FakePartyLinkRepository _seed(DemoFixture fixture, FakeSupplierRepository suppli
     )
     ..nameOf = nameOf
     ..subjectNames[_kesslerTeacherId] = 'Bruno Kessler'
+    ..subjectNames[kessler.id] = kessler.name
     ..classesOf = ((id) => [
       if (id == _kesslerTeacherId)
         for (var d = DateTime(today.year, today.month - 1); d.isBefore(today); d = DateTime(d.year, d.month, d.day + 1))
@@ -64,6 +83,14 @@ FakePartyLinkRepository _seed(DemoFixture fixture, FakeSupplierRepository suppli
       targetWorkspaceId: demoFreelancerSpaceId,
       on: (asked: asked, decided: asked.add(const Duration(days: demoPairAnsweredAfterDays))),
       hoursShared: true,
+    )
+    // the other direction of the link by which Kessler Conseil holds the practice as its customer, made with it
+    ..seedConfirmed(
+      host: demoPracticeSpaceId,
+      kind: 'supplier',
+      subjectId: kessler.id,
+      targetWorkspaceId: demoFreelancerSpaceId,
+      on: (asked: lindnerAsked, decided: lindnerAsked.add(const Duration(days: demoLindnerAnsweredAfterDays))),
     )
     ..seedConfirmed(
       host: 'ws-1',

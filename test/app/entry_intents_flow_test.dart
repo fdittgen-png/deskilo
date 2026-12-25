@@ -15,11 +15,13 @@ import 'package:deskilo/features/auth/domain/auth_outcome.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../helpers/fake_profile_repository.dart';
 import '../helpers/mock_providers.dart';
+import '../helpers/which_me.dart';
 
 late ProviderContainer container;
 
@@ -29,6 +31,7 @@ Future<GoRouter> pumpApp(
   required InMemoryEntryIntentStore store,
   FakeProfileRepository? profile,
   FakeWorkspaceRepository? workspace,
+  Override? me,
 }) async {
   tester.view.physicalSize = const Size(800, 1600);
   tester.view.devicePixelRatio = 1;
@@ -39,13 +42,13 @@ Future<GoRouter> pumpApp(
   // timer pending at that check.
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(
+      overrides: [...standardTestOverrides(
         auth: auth,
         profile: profile,
         workspace: workspace,
         entryIntent: store,
         opensOnPlan: false,
-      ),
+      ), me ?? newMe()],
       child: const DeskiloApp(),
     ),
   );
@@ -91,38 +94,44 @@ void main() {
     expect(store.value, isNull);
   });
 
-  testWidgets('verification, then consent, then the exact target',
-      (tester) async {
-    final store = InMemoryEntryIntentStore();
-    final auth = FakeAuthRepository()
-      ..signInResult = const AuthResult.verificationRequired();
-    final profile = FakeProfileRepository(
-      profiles: [const Profile(id: 'user-1', displayName: 'Flo')],
-      accepted: false,
-    );
-    final router =
-        await pumpApp(tester, auth: auth, store: store, profile: profile);
-    router.go('/linked-accounts');
-    await tester.pumpAndSettle();
-    expect(location(router), '/auth');
+  // the address asked for is the old one; the new Me holds the same page at its own
+  for (final (name, me, linked) in [
+    ('the old Me', oldMe(), '/linked-accounts'),
+    ('the new Me', newMe(), '/me/account/linked'),
+  ]) {
+    testWidgets('$name: verification, then consent, then the exact target',
+        (tester) async {
+      final store = InMemoryEntryIntentStore();
+      final auth = FakeAuthRepository()
+        ..signInResult = const AuthResult.verificationRequired();
+      final profile = FakeProfileRepository(
+        profiles: [const Profile(id: 'user-1', displayName: 'Flo')],
+        accepted: false,
+      );
+      final router =
+          await pumpApp(tester, auth: auth, store: store, profile: profile, me: me);
+      router.go('/linked-accounts');
+      await tester.pumpAndSettle();
+      expect(location(router), '/auth');
 
-    await signIn(tester);
-    // The e-mail went out; the intent waits with the person.
-    expect(find.byKey(const ValueKey('auth-pending')), findsOneWidget);
-    expect(container.read(entryIntentsProvider)?.destination,
-        '/linked-accounts');
+      await signIn(tester);
+      // The e-mail went out; the intent waits with the person.
+      expect(find.byKey(const ValueKey('auth-pending')), findsOneWidget);
+      expect(container.read(entryIntentsProvider)?.destination,
+          '/linked-accounts');
 
-    // The link in the e-mail confirms the address: a session appears.
-    auth.signInAs('user-1');
-    await tester.pumpAndSettle();
-    expect(location(router), '/consent');
-    await tester.tap(find.byKey(const ValueKey('consent-checkbox')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('consent-accept')));
-    await tester.pumpAndSettle();
-    expect(location(router), '/linked-accounts');
-    expect(container.read(entryIntentsProvider), isNull);
-  });
+      // The link in the e-mail confirms the address: a session appears.
+      auth.signInAs('user-1');
+      await tester.pumpAndSettle();
+      expect(location(router), '/consent');
+      await tester.tap(find.byKey(const ValueKey('consent-checkbox')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('consent-accept')));
+      await tester.pumpAndSettle();
+      expect(location(router), linked);
+      expect(container.read(entryIntentsProvider), isNull);
+    });
+  }
 
   testWidgets('a restart resumes the draft; an expired one is dropped',
       (tester) async {
