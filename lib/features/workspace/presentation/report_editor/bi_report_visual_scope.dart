@@ -16,7 +16,9 @@ import '../../application/report_editor/bi_report_editor.dart';
 import '../../domain/bi_report_definition.dart';
 import '../../domain/bi_report_rules.dart';
 import '../widgets/bi_toolbar.dart' show biDimensionName;
-import 'bi_report_filter_pane.dart' show biGroupNames;
+import 'bi_class_filter_sheet.dart';
+import 'bi_report_filter_pane.dart' show biFilterValueName;
+import 'bi_report_labels.dart' show biEditRefusalText;
 
 class BiVisualScope extends ConsumerWidget {
   const BiVisualScope({
@@ -40,10 +42,7 @@ class BiVisualScope extends ConsumerWidget {
     final id = visual.id;
     final picked = s.selection;
     final source = biModuleOf(visual.metricId)?.drill;
-    String valueOf(BiReportFilter f) {
-      final names = biGroupNames(ref, workspaceId, s.report, f.dimension);
-      return [for (final v in f.values) names[v] ?? v].join(', ');
-    }
+    String valueOf(BiReportFilter f) => biFilterValueName(context, ref, workspaceId, s.report, f);
 
     String what(BiReportFilter f) =>
         l10n.labelWithValue(biDimensionName(l10n, f.dimension), valueOf(f));
@@ -85,6 +84,17 @@ class BiVisualScope extends ConsumerWidget {
                   },
                 ),
             ],
+          ),
+        if (biHasClassFigure([visual]))
+          BiAddClassFilterButton(
+            id: 'bi-prop-filter-add-$id',
+            workspaceId: workspaceId,
+            onAdd: (filter, {required forReport}) {
+              editor.addFilter(filter, visual: id);
+              onCommand();
+              final refused = ref.read(provider).refusal;
+              return refused == null ? null : biEditRefusalText(l10n, refused);
+            },
           ),
         if (picked != null && picked.visualId != id)
           Align(

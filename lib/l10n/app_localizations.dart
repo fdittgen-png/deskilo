@@ -8325,11 +8325,29 @@ abstract class AppLocalizations {
   /// **'Book depreciation (recorded)'**
   String get biDepreciationTitle;
 
+  /// A cut of the figures on classes
+  ///
+  /// In en, this message translates to:
+  /// **'Hour of the day'**
+  String get biDimensionHour;
+
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:
   /// **'Level'**
   String get biDimensionLevel;
+
+  /// A cut of the figures on classes, offered to who may see people
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get biDimensionTeacher;
+
+  /// A cut of the figures on classes
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the week'**
+  String get biDimensionWeekday;
 
   /// #2580 BI report editor
   ///
@@ -9237,6 +9255,12 @@ abstract class AppLocalizations {
   /// **'The server did not answer. Nothing was exported; try again.'**
   String get biExportFailedUnavailable;
 
+  /// Why an export of a week was refused
+  ///
+  /// In en, this message translates to:
+  /// **'A week cannot be exported. Choose a month, a quarter or a year.'**
+  String get biExportFailedWeek;
+
   /// #2581 analytical report print layout and exports
   ///
   /// In en, this message translates to:
@@ -9260,6 +9284,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 card is not in this export: its figure, filters or grouping is not one an export answers yet.} other{{count} cards are not in this export: their figure, filters or grouping are not ones an export answers yet.}}'**
   String biExportLeftOut(int count);
+
+  /// Said in every export of an analysis that is grouped on screen
+  ///
+  /// In en, this message translates to:
+  /// **'Not in this export: the grouping by “{dimension}”. It holds the totals only.'**
+  String biExportNotGrouped(String dimension);
 
   /// Business analytics dashboard: biExportPdf
   ///
@@ -9297,6 +9327,12 @@ abstract class AppLocalizations {
   /// **'Save the file'**
   String get biExportSave;
 
+  /// Stands for the value of a filter whose name the answer does not tell
+  ///
+  /// In en, this message translates to:
+  /// **'as chosen in the report'**
+  String get biExportScopeUnnamed;
+
   /// #2581 analytical report print layout and exports
   ///
   /// In en, this message translates to:
@@ -9314,6 +9350,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The two periods do not offer the same base; the ratio accounts for it, the raw figures do not compare directly.'**
   String get biExposureDiffers;
+
+  /// Button that applies the chosen filter
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the filter'**
+  String get biFilterApply;
+
+  /// Field: what the filter goes by, such as service or teacher
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by'**
+  String get biFilterBy;
+
+  /// Shown when the filter is applied without a value
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what the filter shows.'**
+  String get biFilterChooseValue;
+
+  /// Title and button of the form that narrows the figures of the classes in a report
+  ///
+  /// In en, this message translates to:
+  /// **'Filter the classes'**
+  String get biFilterClasses;
+
+  /// Under a figure that a filter of the report does not reach
+  ///
+  /// In en, this message translates to:
+  /// **'A filter of the report does not narrow this figure.'**
+  String get biFilterNotReached;
+
+  /// Under a figure of the classes that several filters reach, in place of its number
+  ///
+  /// In en, this message translates to:
+  /// **'Several filters on the classes meet here, and this figure answers one at a time. Remove one to see it.'**
+  String get biFilterOneAtATime;
+
+  /// Field: the filter stands on this page or on the whole report
+  ///
+  /// In en, this message translates to:
+  /// **'Where it applies'**
+  String get biFilterWhere;
 
   /// #1924 finance KPI / #1923 analyses picker
   ///
@@ -9591,6 +9669,12 @@ abstract class AppLocalizations {
   /// **'no data'**
   String get biNoDataLabel;
 
+  /// Shown when week 53 is compared with the year before
+  ///
+  /// In en, this message translates to:
+  /// **'The year before has no week 53, so there is no same week to compare with.'**
+  String get biNoSameWeek;
+
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:
@@ -9752,6 +9836,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'not in this export'**
   String get biPrintLeftOut;
+
+  /// Beside the title of a figure in groups, which an export leaves out
+  ///
+  /// In en, this message translates to:
+  /// **'not in this export: a figure in groups cannot be exported yet'**
+  String get biPrintLeftOutGrouped;
+
+  /// Beside the title of a figure an export of a week leaves out
+  ///
+  /// In en, this message translates to:
+  /// **'not in this export: it has no answer for a week. Choose a month, a quarter or a year.'**
+  String get biPrintLeftOutWeek;
 
   /// #2581 analytical report print layout and exports
   ///
@@ -10155,6 +10251,12 @@ abstract class AppLocalizations {
   /// **'The report could not be saved: no answer came back. Your changes are kept; retrying sends the same save again, it is never applied twice.'**
   String get biReportSaveFailed;
 
+  /// Why the analysis of a week is not saved as a report
+  ///
+  /// In en, this message translates to:
+  /// **'A report covers a month, a quarter or a year, not a week. Choose another period length, or save a view.'**
+  String get biReportWeekNotKept;
+
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:
@@ -10351,6 +10453,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reserved'**
   String get biSeatReserved;
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'Who came'**
+  String get biSessionsAttendance;
+
+  /// How attendance is counted
+  ///
+  /// In en, this message translates to:
+  /// **'People who came ÷ people whose attendance is marked, over the classes that are over.'**
+  String get biSessionsAttendanceCounted;
+
+  /// Beside a figure on attendance
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance is not marked everywhere.'**
+  String get biSessionsAttendanceOpen;
+
+  /// The two sides of attendance
+  ///
+  /// In en, this message translates to:
+  /// **'{came} of {marked} people came'**
+  String biSessionsCame(String came, String marked);
+
+  /// Under the figures cut by teacher
+  ///
+  /// In en, this message translates to:
+  /// **'Figures of a few customers are not shown one by one.'**
+  String get biSessionsFewCustomers;
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'How full the classes were'**
+  String get biSessionsFillRate;
+
+  /// How the fill rate is counted
+  ///
+  /// In en, this message translates to:
+  /// **'Places taken ÷ places offered, over the classes that are over. A place counts as taken when somebody had it at the start, came or not, or cancelled late and nobody took it.'**
+  String get biSessionsFillRateCounted;
+
+  /// How many classes stand behind a count of people
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{in {count} class} other{in {count} classes}}'**
+  String biSessionsInClasses(int count);
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled late'**
+  String get biSessionsLate;
+
+  /// How late cancellations are counted
+  ///
+  /// In en, this message translates to:
+  /// **'The late cancellations whose place nobody took again, added up over the classes that are over.'**
+  String get biSessionsLateCounted;
+
+  /// The row of the classes that take place in no room
+  ///
+  /// In en, this message translates to:
+  /// **'No room'**
+  String get biSessionsNoRoom;
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'Did not come'**
+  String get biSessionsNoShows;
+
+  /// How no-shows are counted
+  ///
+  /// In en, this message translates to:
+  /// **'The people marked as not having come, added up over the classes that are over.'**
+  String get biSessionsNoShowsCounted;
+
+  /// The row of the classes nobody is named for
+  ///
+  /// In en, this message translates to:
+  /// **'No teacher'**
+  String get biSessionsNoTeacher;
+
+  /// Why a figure on classes is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No class was held in this period, so there is nothing to count: this is not 0.'**
+  String get biSessionsNothingHeld;
+
+  /// Why a figure on attendance is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No attendance is marked for the classes of this period.'**
+  String get biSessionsNothingMarked;
+
+  /// The row of the teachers whose figures are not shown one by one
+  ///
+  /// In en, this message translates to:
+  /// **'Others'**
+  String get biSessionsOthers;
+
+  /// The two sides of the fill rate
+  ///
+  /// In en, this message translates to:
+  /// **'{taken} of {offered} places taken'**
+  String biSessionsPlacesTaken(String taken, String offered);
+
+  /// Under the figures cut by teacher
+  ///
+  /// In en, this message translates to:
+  /// **'A class given by two teachers stands under both, so the rows add up to more than the total.'**
+  String get biSessionsTwoTeachers;
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'Still waiting at the start'**
+  String get biSessionsWaiting;
+
+  /// How the waiting list is counted
+  ///
+  /// In en, this message translates to:
+  /// **'The people still on the waiting list when the class began, added up over the classes that are over.'**
+  String get biSessionsWaitingCounted;
 
   /// Business analytics dashboard: biShareByLevel
   ///
@@ -10852,6 +11080,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Team views'**
   String get biViewsTeam;
+
+  /// A week as a period of the analysis: its number, its year, its first and its last day
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}, {year} ({from} – {to})'**
+  String biWeek(String week, String year, String from, String to);
 
   /// Bill line for priced seat accessories charged per booked half-day (#170), shown only when the amount is non-zero; the amount renders trailing
   ///
@@ -29880,6 +30114,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get exportSheetNameSettingValues;
+
+  /// exportSheetName: the label for case 'take_on_batches', the files brought from another system.
+  ///
+  /// In en, this message translates to:
+  /// **'Files taken over'**
+  String get exportSheetNameTakeOnBatches;
+
+  /// exportSheetName: the label for case 'take_on_rows', the lines of the files brought from another system.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines taken over'**
+  String get exportSheetNameTakeOnRows;
 
   /// #3485 exportSheetName: the label for case 'tax_exemption_certificates'.
   ///
@@ -76676,6 +76922,18 @@ abstract class AppLocalizations {
   /// **'scales'**
   String get searchWordsSettingStockWeighedGoods;
 
+  /// other words the setting for the days the values are kept is found by, comma separated
+  ///
+  /// In en, this message translates to:
+  /// **'import, csv, move, migration, old data, delete, privacy, retention'**
+  String get searchWordsSettingTakeOnKeepDays;
+
+  /// other words the setting for the lines of a file is found by, comma separated
+  ///
+  /// In en, this message translates to:
+  /// **'import, csv, excel, spreadsheet, file size, move, migration, switch software'**
+  String get searchWordsSettingTakeOnMaxRows;
+
   /// #903 seat day timeline: seatDayAhead
   ///
   /// In en, this message translates to:
@@ -80953,6 +81211,66 @@ abstract class AppLocalizations {
   /// **'Checked in from the app'**
   String get sessionRosterViaMe;
 
+  /// What was sold: a place in a course of several dates
+  ///
+  /// In en, this message translates to:
+  /// **'Course'**
+  String get sessionRowsCourse;
+
+  /// What was sold: a membership
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get sessionRowsMembership;
+
+  /// Button that reads the next page of a list
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get sessionRowsMore;
+
+  /// The list behind a figure is empty
+  ///
+  /// In en, this message translates to:
+  /// **'There are no rows for this period.'**
+  String get sessionRowsNone;
+
+  /// Why a row of a cut opens nothing while the page is filtered by something else
+  ///
+  /// In en, this message translates to:
+  /// **'The rows of one group open when the page is not narrowed by something else.'**
+  String get sessionRowsOneFilter;
+
+  /// Mark of a row whose amount is not settled
+  ///
+  /// In en, this message translates to:
+  /// **'Still open'**
+  String get sessionRowsOpen;
+
+  /// What was sold: a pass for several classes
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get sessionRowsPass;
+
+  /// Refusal in place of the list of what each place was worth
+  ///
+  /// In en, this message translates to:
+  /// **'What each place was worth is shown only to people who may see customer data.'**
+  String get sessionRowsPeople;
+
+  /// What was sold: one place in a class
+  ///
+  /// In en, this message translates to:
+  /// **'Single place'**
+  String get sessionRowsPlace;
+
+  /// Button that opens the list behind a figure of the classes
+  ///
+  /// In en, this message translates to:
+  /// **'Show the rows behind it'**
+  String get sessionRowsShow;
+
   /// under the search of the sheet that sells a pass when no client is chosen
   ///
   /// In en, this message translates to:
@@ -80989,6 +81307,36 @@ abstract class AppLocalizations {
   /// **'Invoiced for classes'**
   String get sessionSalesInvoicedTitle;
 
+  /// Line under what was invoiced for classes: the part for memberships, which has no share per visit; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'For memberships, not shared per visit: {amount}'**
+  String sessionSalesMembership(String amount);
+
+  /// Name of the row of a cut by service, room, day, hour or teacher that holds amounts belonging to no single one of them
+  ///
+  /// In en, this message translates to:
+  /// **'Of no single one'**
+  String get sessionSalesNotAllocated;
+
+  /// Said in place of a figure or its rows where they are not available, as in the demonstration
+  ///
+  /// In en, this message translates to:
+  /// **'This is not shown here yet.'**
+  String get sessionSalesNotHere;
+
+  /// Line under what was invoiced for classes: the part no class has used yet; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Sold, not used yet: {amount}'**
+  String sessionSalesNotUsed(String amount);
+
+  /// Why an amount of the classes is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was sold or used in this period.'**
+  String get sessionSalesNothing;
+
   /// How the figure sessionSalesReceivedTitle is counted
   ///
   /// In en, this message translates to:
@@ -81006,6 +81354,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For each place its share of the sale that paid for it, on the day of the class. A later correction counts on the day it is made. A visit of a membership has no share.'**
   String get sessionSalesWorthCounted;
+
+  /// Note under the worth of the classes
+  ///
+  /// In en, this message translates to:
+  /// **'What some places were worth is still open, so this amount can change.'**
+  String get sessionSalesWorthOpen;
 
   /// Name of a figure: what the classes held were worth, from the sales that paid for the places. Never a word for revenue or turnover
   ///
@@ -83011,6 +83365,18 @@ abstract class AppLocalizations {
   /// **'On: a new stock item is proposed in kilograms instead of pieces (a butcher, a bakery, a grocery counter). Any item can still be given another unit.'**
   String get settingHintStockWeighedGoods;
 
+  /// what the setting for the days such values are kept does
+  ///
+  /// In en, this message translates to:
+  /// **'How many days the values of each line of a file from another system are kept. After that they are emptied; the key in the old system, the outcome and the record made of it stay.'**
+  String get settingHintTakeOnKeepDays;
+
+  /// what the setting for the lines of a file brought from another system does
+  ///
+  /// In en, this message translates to:
+  /// **'How many lines a file with customers, suppliers, items or opening stock from another system may have. A longer file is not taken; split it before you bring it.'**
+  String get settingHintTakeOnMaxRows;
+
   /// #4416 Platform setting trace.report_max_bytes: what it decides, under its name
   ///
   /// In en, this message translates to:
@@ -84264,6 +84630,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goods are sold by weight'**
   String get settingLabelStockWeighedGoods;
+
+  /// the name of the setting for how many days the values of a file brought from another system are kept
+  ///
+  /// In en, this message translates to:
+  /// **'Days the values of such a file are kept'**
+  String get settingLabelTakeOnKeepDays;
+
+  /// the name of the setting for how many lines a file brought from another system may have
+  ///
+  /// In en, this message translates to:
+  /// **'Lines in a file from another system'**
+  String get settingLabelTakeOnMaxRows;
 
   /// #4416 Platform setting trace.report_max_bytes: its name in the settings editor
   ///
@@ -99835,6 +100213,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Years to keep'**
   String get taxRefYears;
+
+  /// Under the hours: what is counted
+  ///
+  /// In en, this message translates to:
+  /// **'The classes held in this period, from start to end. Appointments are not counted.'**
+  String get teacherHoursCounted;
+
+  /// In place of the hours when there was no class
+  ///
+  /// In en, this message translates to:
+  /// **'No class was held in this period.'**
+  String get teacherHoursNone;
+
+  /// Under the hours when a class had two teachers
+  ///
+  /// In en, this message translates to:
+  /// **'A class with two teachers counts its whole time for both.'**
+  String get teacherHoursShared;
+
+  /// Button and title: how long each teacher gave classes in the period
+  ///
+  /// In en, this message translates to:
+  /// **'Hours given per teacher'**
+  String get teacherHoursTitle;
+
+  /// In place of the hours when the answer has no end for some class
+  ///
+  /// In en, this message translates to:
+  /// **'The hours cannot be shown: the server did not say when every class ended.'**
+  String get teacherHoursUnreadable;
 
   /// #1658 template_exact_apply
   ///

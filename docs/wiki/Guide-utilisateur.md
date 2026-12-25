@@ -9288,7 +9288,7 @@ Vous regardez comment l'espace se porte.
 **Étapes**
 
 1. Ouvrez [Analyse d’activité](https://fdittgen-png.github.io/deskilo/#/bi), ou **Reporting** dans le menu.
-2. Choisissez la **Durée de la période** (**Mois**, **Trimestre**, **Année**), une comparaison, et un regroupement là où il est proposé.
+2. Choisissez la **Durée de la période** (**Semaine**, **Mois**, **Trimestre**, **Année**), une comparaison, et un regroupement là où il est proposé.
 3. Lisez les analyses par domaine, comme **Finances** (**Facturé**, **Encaissé**) et **Espaces et capacité**.
 4. Enregistrez une vue sous **Vues**, ou touchez **Exporter en PDF**.
 
@@ -9303,6 +9303,33 @@ Vous regardez comment l'espace se porte.
 - **Comment c'est compté**, à la fin de la page, ouvre tout le reste : d'abord, une seule fois, ce que les chiffres ont en commun, puis les remarques propres à chaque chiffre sous son nom. Le PDF imprime les remarques avec chaque chiffre.
 
 **Voir aussi:** [L'écran Facturation](#lécran-facturation)
+
+<!-- anchor: user.invoicing.bi-classes -->
+### Les cours dans l'analyse
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous voulez savoir si vos cours étaient remplis, ce qu'ils ont rapporté et combien de temps chaque enseignant a donné cours.
+
+**Étapes**
+
+1. Ouvrez [Analyse d’activité](https://fdittgen-png.github.io/deskilo/#/bi) et choisissez la période. **Semaine** va du lundi au dimanche.
+2. Dans le domaine de l'espace et de la capacité, lisez **Remplissage des cours**, **Présence**, **Absents**, **Annulations tardives** et **Encore en attente au début**.
+3. Dans le domaine des finances, lisez **Facturé pour les cours**, **Encaissé pour les cours** et **Valeur des cours**.
+4. Touchez un chiffre, ou **Afficher les lignes derrière**, pour voir les cours, documents, paiements ou places qui le composent. Une ligne avec une flèche ouvre son cours.
+5. Choisissez **Enseignant** sous **Regrouper par** pour comparer les enseignants.
+6. Sous **Remplissage des cours**, touchez **Heures données par enseignant** pour les heures de chaque enseignant sur la période.
+
+**Bon à savoir**
+
+- **Valeur des cours** est ce qu'avaient coûté les places utilisées. Ce n'est pas une seconde recette, et aucun coût n'en est retiré.
+- Un enseignant payé au pourcentage voit ce que valait le cours.
+- Les chiffres de quelques clients ne sont pas montrés un par un.
+- Les heures vont du début à la fin de chaque cours donné. Un cours à deux enseignants compte en entier pour les deux ; les rendez-vous ne sont pas comptés. Les noms sont dans l'ordre alphabétique.
+- Les montants demandent le droit de voir les finances ; les enseignants et leurs heures, celui de voir les données personnelles.
+- Un fichier contient les chiffres de la période avec leurs notes : **Exporter en PDF** pour la page, et un rapport enregistré aussi en **CSV (données)** ou **Classeur (XLSX)**. Les lignes derrière un chiffre et les heures par enseignant se lisent sur la page et ne sont dans aucun fichier. Une semaine ne peut pas être exportée.
+
+**Voir aussi:** [Analyse d'activité](#analyse-dactivité)
 
 <!-- anchor: user.invoicing.bi-costs -->
 ### Charges, échéances et charges partagées dans l'analyse

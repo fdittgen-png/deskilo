@@ -56,7 +56,7 @@ import '../seed/demo_course_features.dart';
 import '../seed/demo_pass_invoice.dart';
 import '../seed/demo_session_seed.dart';
 import '../seed/demo_studio_course.dart';
-import '../seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
+import '../seed/demo_studio_history_money.dart' show demoStudioHistoryOf, demoStudioInvoiceIdOf;
 import '../seed/demo_studio_history_seed.dart';
 import '../seed/demo_studio_leaders.dart';
 import 'demo_absences.dart';
@@ -65,7 +65,9 @@ import 'demo_money.dart';
 import 'demo_session_clients.dart';
 import 'demo_session_courses.dart';
 import 'demo_session_fees.dart';
+import 'demo_session_kpi.dart';
 import 'demo_session_notes.dart';
+import 'demo_session_sales.dart' show noteDemoPassSale;
 import 'money/demo_payment_apply.dart' show demoSettledByPayment;
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
@@ -347,6 +349,7 @@ List<Override> _demoDeskOverrides(DemoMoney Function(Ref ref) money) => [
           serviceId: product.catalogueItemId ?? '',
         ),
       );
+      noteDemoPassSale(books, id, counted: product.sessions != null);
       // the server tells an open app of a new invoice; here nobody else does
       ref.invalidate(invoicesProvider);
       return id;
@@ -619,7 +622,7 @@ class DemoDeskStore extends InMemorySessionDeskTasks {
     for (final c in history.coming) {
       _uses(c.paidBy, c.held.id, c.customerId, history.today);
     }
-    _invoiceOf = {for (final s in _waiting.values) s.id: 'demo-studio-invoice-${history.invoiceOf(s).number}'};
+    _invoiceOf = {for (final s in _waiting.values) s.id: demoStudioInvoiceIdOf(history.invoiceOf(s).number)};
   }
 
   /// The passes of the history whose invoice was open, by what is held, and their invoices by sale.
@@ -808,6 +811,15 @@ Future<Set<WorkspacePermission>> _demoRights(Ref ref) async {
   }
 }
 
+/// Whether the person who looks may see the finances and the people of the business, asked at this moment.
+Future<({bool finances, bool people})> demoSightOf(Ref ref) async {
+  final rights = await _demoRights(ref);
+  return (
+    finances: rights.contains(WorkspacePermission.viewFinances),
+    people: rights.contains(WorkspacePermission.viewPersonalData),
+  );
+}
+
 /// The clients made at the desk of the Demo since it started.
 List<SessionClient> _demoClientsRead(Ref ref) => switch (ref.read(sessionClientsPortProvider)) {
   final InMemorySessionClients c => c.made,
@@ -863,6 +875,52 @@ InMemorySessionHoldings _demoHoldings(DateTime today, InMemorySessionDeskTasks t
     // a client of the desk has no subscription: the membership seeded is the Demo's person's
     subscriptions: tasks.heldBy(memberId).any((e) => e.id == 'demo-held-membership') ? subscriptions : const [],
   ));
+}
+
+/// Reads the classes of the open business that start in `[from, to)`, with what became of their places: from the rosters
+/// the desk marks, and from the book for who cancelled or still waited.
+Future<List<DemoCountedClass>> Function(DateTime from, DateTime to) demoCountedClassesOf(Ref ref) {
+  final roster = _demoRosterOf(ref);
+  return (from, to) async {
+    final book = roster is DemoSessionRoster ? roster.book : null;
+    if (book != null && !book.isWalked) await book.refresh();
+    return [
+      for (final r in roster.sessions)
+        if (!r.startsAt.isBefore(from) &&
+            r.startsAt.isBefore(to) &&
+            (r.state == RosterSessionState.completed || r.state == RosterSessionState.scheduled))
+          _heldClass(r, book),
+    ];
+  };
+}
+
+/// The class of the roster [r]; [book] knows its service by id, and who is not on the roster.
+DemoCountedClass _heldClass(SessionRoster r, DemoSessionBooking? book) {
+  final off = book?.offRosterOf(r.sessionId);
+  final session = book?.sessionOf(r.sessionId);
+  int count(RosterPlaceState state) => r.places.where((p) => p.state == state).length;
+  return DemoCountedClass(
+    id: r.sessionId,
+    service: (id: session?.serviceId ?? r.service, name: r.service),
+    room: r.room ?? '',
+    startsAt: r.startsAt,
+    endsAt: r.endsAt,
+    teachers: [
+      if (r.leaders.isEmpty && r.practitioner.isNotEmpty)
+        (id: session?.practitionerId ?? r.practitioner, name: r.practitioner),
+      // whoever only organises a class does not give it
+      for (final l in r.leaders)
+        if (l.role == LeaderRole.teacher) (id: l.practitionerId, name: l.name),
+    ],
+    offered: r.capacity,
+    came: count(RosterPlaceState.attended),
+    notCome: count(RosterPlaceState.noShow),
+    attendanceOpen: count(RosterPlaceState.booked) + count(RosterPlaceState.held),
+    cancelledLate: off?.cancelledLate ?? 0,
+    waiting: off?.waiting ?? 0,
+    people: {for (final p in r.places) p.memberId, ...?off?.people},
+    holders: {for (final p in r.places) p.memberId},
+  );
 }
 
 /// The Demo's rosters, in memory.
@@ -956,6 +1014,31 @@ class DemoSessionBooking implements SessionBookingPort {
       (_onSession[_bookings[_counted].booking.sessionId] ??= []).add(_counted);
     }
     return _onSession[sessionId] ?? const [];
+  }
+
+  /// Who asked for a full class of the years behind the business and never got a place, by session.
+  late final Map<String, List<String>> _inVain = () {
+    final out = <String, List<String>>{};
+    for (final w in _week?.history?.waits ?? const <DemoStudioWait>[]) {
+      if (!w.placed) (out[w.held.id] ??= []).add(w.customerId);
+    }
+    return out;
+  }();
+
+  /// Who has to do with [sessionId] and is not on its roster: how many cancelled late, how many wait, and their ids.
+  ({int cancelledLate, int waiting, Set<String> people}) offRosterOf(String sessionId) {
+    var late = 0, waiting = 0;
+    final people = <String>{};
+    for (final row in _rowsOf(sessionId)) {
+      final (:memberId, :booking) = _bookings[row];
+      final cancelled = booking.state == SessionBookingState.cancelled && booking.cancelledLate;
+      final waits = booking.state == SessionBookingState.waiting;
+      if (cancelled) late++;
+      if (waits) waiting++;
+      if (cancelled || waits) people.add(memberId);
+    }
+    final inVain = _inVain[sessionId] ?? const <String>[];
+    return (cancelledLate: late, waiting: waiting + inVain.length, people: people..addAll(inVain));
   }
 
   /// Puts the years behind the business of [week] into the book: its classes, who had a place in each and what became of

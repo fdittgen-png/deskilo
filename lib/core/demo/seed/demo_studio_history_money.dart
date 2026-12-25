@@ -32,6 +32,9 @@ String _titleOf(DemoStudioSale sale) {
   };
 }
 
+/// The id of the invoice [number] in the studio's books.
+String demoStudioInvoiceIdOf(String number) => 'demo-studio-invoice-$number';
+
 final _histories = Expando<DemoStudioHistory>('demo studio history');
 
 /// The years behind the business whose money is [money]; null for every business but the opened studio. Its classes, its
@@ -46,7 +49,7 @@ void seedStudioHistoryMoney(DemoMoney money, DemoStudioHistory history) {
   final titles = <(DemoStudioSaleKind, String?), String>{};
   for (final i in history.invoices) {
     final sale = i.sale;
-    final id = 'demo-studio-invoice-${i.number}';
+    final id = demoStudioInvoiceIdOf(i.number);
     final title = titles.putIfAbsent((sale.kind, sale.serviceId), () => _titleOf(sale));
     final issued = _noon(i.issuedOn);
     money.invoices.add(

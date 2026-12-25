@@ -79,7 +79,7 @@ List<pw.Widget> _section(BiDashboardContent c) => [
       border: pw.Border(bottom: pw.BorderSide(color: PdfColors.grey400)),
     ),
     child: PdfText(
-      c.title,
+      [c.title, ?c.scope].join(' · '),
       style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold),
     ),
   ),
