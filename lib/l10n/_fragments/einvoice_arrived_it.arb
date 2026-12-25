@@ -21,6 +21,7 @@
   "eInvoiceArrivedTooManyDecimals": "Un importo ha più decimali di quelli ammessi dalla sua valuta.",
   "eInvoiceArrivedOtherReason": "Non leggibile, per un motivo che questa versione dell’app non conosce.",
   "eInvoiceArrivedOpen": "Salva il file",
+  "eInvoiceArrivedFileStem": "fattura ricevuta",
   "eInvoiceArrivedOpenFailed": "Impossibile recuperare il file. Riprovi.",
   "eInvoiceArrivedAllTheSame": "Archivia comunque",
   "eInvoiceArrivedAllTheSameAsk": "Guardi prima il file. La fattura sarà poi nella sua casella, da abbinare o rifiutare; non viene pagato nulla.",

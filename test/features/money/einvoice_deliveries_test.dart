@@ -9,6 +9,7 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/einvoice_inbox_repository.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
+import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/core/trace/feature_refusals.dart';
 import 'package:deskilo/features/money/data/supabase_einvoice_inbox_repository.dart';
 import 'package:deskilo/features/money/data/supabase_purchase_repository.dart';
@@ -110,6 +111,7 @@ Future<void> _open(
   Set<WorkspacePermission> rights = _filer,
   Map<String, List<int>>? saved,
   List<Uri>? links,
+  bool filming = false,
 }) async {
   final money = DemoMoney()..einvoiceConfig.addAll(const {'provider': 'fr_pa'});
   await pumpApp(
@@ -122,6 +124,7 @@ Future<void> _open(
       ),
       myPermissionsProvider.overrideWithValue(rights),
       eInvoiceInboxRepositoryProvider.overrideWithValue(inbox),
+      if (filming) recordingPrivacyProvider.overrideWithValue(true),
       if (saved != null)
         typedFileSaverProvider.overrideWithValue(({required Uint8List bytes, required String fileName}) async {
           saved[fileName] = bytes;
@@ -153,7 +156,7 @@ void main() {
         _xml('cii', _cii('C-1')),
         _xml('credit', _ubl('N-1', credit: true)),
         DemoDelivery(
-          id: 'pdf', arrivedAt: DateTime.utc(2026, 12, 20), fileName: 'facture.pdf', isPdf: true,
+          id: 'pdf', arrivedAt: DateTime.utc(2026, 12, 20), fileName: 'facture.pdf', kind: DeliveryFileKind.pdf,
           bytes: Uint8List.fromList([37, 80, 68, 70]), sourceXml: _cii('P-1'),
         ),
       ]);
@@ -183,7 +186,7 @@ void main() {
       expect(find.textContaining('The file is damaged'), findsOneWidget);
       expect(_by('arrived-all-the-same-broken'), findsNothing);
       await _press(tester, 'arrived-save-broken');
-      expect(utf8.decode(saved['broken.xml']!), '<Invoice><ID>');
+      expect(utf8.decode(saved['received-invoice-2026-12-20-broken.xml']!), '<Invoice><ID>');
       expect(tester.takeException(), isNull);
     });
   }
@@ -201,6 +204,39 @@ void main() {
     await _open(tester, inbox);
     expect(inbox.numbers, {'A-1', 'B-1', 'C-1'});
     expect(_by('arrived-einvoices'), findsNothing);
+  });
+
+  for (final (named, kind, ending) in const [
+    ('rechnung.exe', DeliveryFileKind.xml, 'xml'),
+    ('rechnung.xml', DeliveryFileKind.pdf, 'pdf'),
+    (r'..\..\start/..//run.pdf', DeliveryFileKind.xml, 'xml'),
+    ('', DeliveryFileKind.pdf, 'pdf'),
+    ('rechnung.html', DeliveryFileKind.other, 'bin'),
+  ]) {
+    testWidgets('an original of the kind ${kind.name} that came as "$named" is saved under our name', (tester) async {
+      final inbox = _Inbox([
+        DemoDelivery(
+          id: '7f3a21c0-1111-4222-8333-444455556666', arrivedAt: DateTime.utc(2026, 12, 20, 9), fileName: named,
+          kind: kind, bytes: Uint8List.fromList([1, 2, 3]), state: DeliveryState.unreadable, reason: DeliveryReason.noData,
+        ),
+      ]);
+      final saved = <String, List<int>>{};
+      await _open(tester, inbox, saved: saved);
+      await _press(tester, 'arrived-save-7f3a21c0-1111-4222-8333-444455556666');
+      expect(saved, {'received-invoice-2026-12-20-7f3a21c0.$ending': [1, 2, 3]});
+    });
+  }
+
+  testWidgets('while the app is filmed neither the saved file nor the message shows the name the sender chose', (tester) async {
+    final inbox = _Inbox([
+      DemoDelivery.xml('<Invoice><ID>', id: 'd1', arrivedAt: DateTime.utc(2026, 12, 20, 9), fileName: 'dupre.xml'),
+    ]);
+    final saved = <String, List<int>>{};
+    await _open(tester, inbox, saved: saved, filming: true);
+    await _press(tester, 'arrived-save-d1');
+    expect(saved.keys, ['received-invoice-2026-12-20-d1.xml']);
+    expect(find.textContaining('received-invoice-2026-12-20-d1.xml'), findsOneWidget);
+    expect(find.textContaining('dupre'), findsNothing);
   });
 
   testWidgets('filed all the same only after a question', (tester) async {

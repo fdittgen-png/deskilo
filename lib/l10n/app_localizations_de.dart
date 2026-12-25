@@ -15678,6 +15678,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Zeichen in dieser Datei sind nicht lesbar.';
 
   @override
+  String get eInvoiceArrivedFileStem => 'eingegangene Rechnung';
+
+  @override
   String get eInvoiceArrivedFiled => 'Die Rechnung ist in Ihrem Eingang.';
 
   @override

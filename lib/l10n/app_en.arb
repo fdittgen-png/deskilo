@@ -20718,6 +20718,10 @@
   "@eInvoiceArrivedEncoding": {
     "description": "why a document cannot be read: its text encoding"
   },
+  "eInvoiceArrivedFileStem": "received invoice",
+  "@eInvoiceArrivedFileStem": {
+    "description": "first words of the name of a saved original, before its day; letters without accents only"
+  },
   "eInvoiceArrivedFiled": "The invoice is in your inbox.",
   "@eInvoiceArrivedFiled": {
     "description": "said after a set-aside document was filed"

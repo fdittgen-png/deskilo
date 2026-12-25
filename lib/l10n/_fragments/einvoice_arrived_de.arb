@@ -21,6 +21,7 @@
   "eInvoiceArrivedTooManyDecimals": "Ein Betrag hat mehr Nachkommastellen, als seine Währung erlaubt.",
   "eInvoiceArrivedOtherReason": "Nicht lesbar, aus einem Grund, den diese Version der App nicht kennt.",
   "eInvoiceArrivedOpen": "Datei speichern",
+  "eInvoiceArrivedFileStem": "eingegangene Rechnung",
   "eInvoiceArrivedOpenFailed": "Die Datei konnte nicht geholt werden. Versuchen Sie es noch einmal.",
   "eInvoiceArrivedAllTheSame": "Trotzdem ablegen",
   "eInvoiceArrivedAllTheSameAsk": "Sehen Sie sich die Datei zuerst an. Die Rechnung steht dann in Ihrem Eingang und kann zugeordnet oder abgelehnt werden; bezahlt wird nichts.",

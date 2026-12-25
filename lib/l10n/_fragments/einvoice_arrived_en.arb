@@ -88,6 +88,10 @@
   "@eInvoiceArrivedOpen": {
     "description": "button: saves the original of an arrived document on the device"
   },
+  "eInvoiceArrivedFileStem": "received invoice",
+  "@eInvoiceArrivedFileStem": {
+    "description": "first words of the name of a saved original, before its day; letters without accents only"
+  },
   "eInvoiceArrivedOpenFailed": "The file could not be fetched. Try again.",
   "@eInvoiceArrivedOpenFailed": {
     "description": "fetching the original failed"

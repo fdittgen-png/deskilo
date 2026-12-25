@@ -21,6 +21,7 @@
   "eInvoiceArrivedTooManyDecimals": "Un importe tiene más decimales de los que permite su moneda.",
   "eInvoiceArrivedOtherReason": "No se puede leer, por un motivo que esta versión de la aplicación no conoce.",
   "eInvoiceArrivedOpen": "Guardar el archivo",
+  "eInvoiceArrivedFileStem": "factura recibida",
   "eInvoiceArrivedOpenFailed": "No se pudo obtener el archivo. Inténtelo de nuevo.",
   "eInvoiceArrivedAllTheSame": "Archivar de todos modos",
   "eInvoiceArrivedAllTheSameAsk": "Mire primero el archivo. La factura quedará en su bandeja, para asociarla o rechazarla; no se paga nada.",

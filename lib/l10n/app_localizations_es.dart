@@ -15622,6 +15622,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los caracteres de este archivo no se pueden leer.';
 
   @override
+  String get eInvoiceArrivedFileStem => 'factura recibida';
+
+  @override
   String get eInvoiceArrivedFiled => 'La factura está en su bandeja.';
 
   @override

@@ -15524,6 +15524,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'The letters in this file cannot be read.';
 
   @override
+  String get eInvoiceArrivedFileStem => 'received invoice';
+
+  @override
   String get eInvoiceArrivedFiled => 'The invoice is in your inbox.';
 
   @override

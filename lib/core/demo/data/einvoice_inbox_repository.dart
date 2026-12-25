@@ -92,7 +92,7 @@ class DemoDelivery {
     required this.id,
     required this.arrivedAt,
     this.fileName = '',
-    this.isPdf = false,
+    this.kind = DeliveryFileKind.xml,
     this.bytes,
     this.sourceXml,
     this.state = DeliveryState.waiting,
@@ -101,7 +101,7 @@ class DemoDelivery {
 
   /// An XML that waits.
   DemoDelivery.xml(String xml, {required this.id, required this.arrivedAt, required this.fileName})
-    : isPdf = false,
+    : kind = DeliveryFileKind.xml,
       bytes = utf8.encode(xml),
       sourceXml = null,
       state = DeliveryState.waiting;
@@ -109,7 +109,7 @@ class DemoDelivery {
   final String id;
   final DateTime arrivedAt;
   final String fileName;
-  final bool isPdf;
+  final DeliveryFileKind kind;
   final Uint8List? bytes;
 
   /// The invoice's data of a PDF.
@@ -199,7 +199,7 @@ mixin DemoEInvoiceDeliveries implements EInvoiceDeliveryRepository {
   @override
   Future<EInvoiceDeliveryFile> fetchDeliveryFile(String deliveryId) async {
     final d = _at(deliveryId);
-    return EInvoiceDeliveryFile(fileName: d.fileName, isPdf: d.isPdf, bytes: d.bytes, sourceXml: d.sourceXml);
+    return EInvoiceDeliveryFile(kind: d.kind, bytes: d.bytes, sourceXml: d.sourceXml);
   }
 
   @override

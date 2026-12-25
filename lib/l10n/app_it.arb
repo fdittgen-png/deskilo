@@ -8275,6 +8275,7 @@
   "eInvoiceArrivedAlreadyHere": "Già presente: una fattura di questo fornitore con questo numero è in DesKilo.",
   "eInvoiceArrivedEmpty": "Il file è vuoto.",
   "eInvoiceArrivedEncoding": "I caratteri di questo file non sono leggibili.",
+  "eInvoiceArrivedFileStem": "fattura ricevuta",
   "eInvoiceArrivedFiled": "La fattura è nella sua casella.",
   "eInvoiceArrivedMissingField": "Manca un dato necessario a ogni fattura, come numero, data o totale.",
   "eInvoiceArrivedNoData": "Questo PDF non contiene dati di fattura. Lo apra e inserisca la fattura a mano.",

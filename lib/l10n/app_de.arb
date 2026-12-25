@@ -8275,6 +8275,7 @@
   "eInvoiceArrivedAlreadyHere": "Schon da: Eine Rechnung dieses Lieferanten mit dieser Nummer ist bereits in DesKilo.",
   "eInvoiceArrivedEmpty": "Die Datei ist leer.",
   "eInvoiceArrivedEncoding": "Die Zeichen in dieser Datei sind nicht lesbar.",
+  "eInvoiceArrivedFileStem": "eingegangene Rechnung",
   "eInvoiceArrivedFiled": "Die Rechnung ist in Ihrem Eingang.",
   "eInvoiceArrivedMissingField": "Eine Angabe fehlt, die jede Rechnung braucht, etwa Nummer, Datum oder Gesamtbetrag.",
   "eInvoiceArrivedNoData": "Dieses PDF enthält keine Rechnungsdaten. Öffnen Sie es und geben Sie die Rechnung von Hand ein.",

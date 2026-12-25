@@ -15647,6 +15647,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'I caratteri di questo file non sono leggibili.';
 
   @override
+  String get eInvoiceArrivedFileStem => 'fattura ricevuta';
+
+  @override
   String get eInvoiceArrivedFiled => 'La fattura è nella sua casella.';
 
   @override

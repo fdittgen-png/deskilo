@@ -21,6 +21,7 @@
   "eInvoiceArrivedTooManyDecimals": "Un montant a plus de décimales que sa monnaie n’en permet.",
   "eInvoiceArrivedOtherReason": "Illisible, pour une raison que cette version de l’application ne connaît pas.",
   "eInvoiceArrivedOpen": "Enregistrer le fichier",
+  "eInvoiceArrivedFileStem": "facture fournisseur",
   "eInvoiceArrivedOpenFailed": "Le fichier n’a pas pu être récupéré. Réessayez.",
   "eInvoiceArrivedAllTheSame": "Classer quand même",
   "eInvoiceArrivedAllTheSameAsk": "Regardez d’abord le fichier. La facture sera ensuite dans votre boîte, à rattacher ou à refuser ; rien n’est payé.",

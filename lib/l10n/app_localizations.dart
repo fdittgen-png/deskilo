@@ -23622,6 +23622,12 @@ abstract class AppLocalizations {
   /// **'The letters in this file cannot be read.'**
   String get eInvoiceArrivedEncoding;
 
+  /// first words of the name of a saved original, before its day; letters without accents only
+  ///
+  /// In en, this message translates to:
+  /// **'received invoice'**
+  String get eInvoiceArrivedFileStem;
+
   /// said after a set-aside document was filed
   ///
   /// In en, this message translates to:

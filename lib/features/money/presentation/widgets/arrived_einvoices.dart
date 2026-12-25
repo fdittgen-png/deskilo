@@ -4,11 +4,13 @@
 // inbox is open; what is set aside waits for a person, and what cannot be read says why, each with its original.
 import 'dart:typed_data';
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/files/file_delivery.dart';
 import '../../../../core/files/file_delivery_notice.dart';
+import '../../../../core/files/file_names.dart';
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -90,7 +92,18 @@ class _ArrivedTile extends ConsumerWidget {
   /// Whether the waiting documents are being read right now.
   final bool filing;
 
-  /// Saves the original on the device, as it came.
+  /// What the saved original is called: what it is, the day it arrived and the first part of its id. The name the sender
+  /// chose is only shown, never used: a name and an ending from outside have no say on somebody's device.
+  String _savedName(BuildContext context, DeliveryFileKind kind) {
+    final stem = [
+      context.l10n.eInvoiceArrivedFileStem,
+      if (delivery.arrivedAt case final at?) isoDay(appFormatOf(context).wall(at)),
+      delivery.id.split('-').first,
+    ].join(' ');
+    return '${safeFileSlug(stem)}.${kind.ending}';
+  }
+
+  /// Saves the original on the device, its content as it came.
   Future<void> _save(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     EInvoiceDeliveryFile? file;
@@ -102,14 +115,13 @@ class _ArrivedTile extends ConsumerWidget {
       action: () async => file = await ref.read(eInvoiceArrivalsCommandProvider).original(delivery.id),
     );
     final Uint8List? bytes = file?.bytes;
-    if (file == null || !context.mounted) return;
+    final kind = file?.kind;
+    if (kind == null || !context.mounted) return;
     if (bytes == null) {
       AppSnack.error(context, l10n.eInvoiceArrivedOpenFailed);
       return;
     }
-    // a name from outside is a name, never a way into another folder
-    final named = file!.fileName.split(RegExp(r'[\\/]')).last.trim();
-    final fileName = named.isEmpty ? '${delivery.id}.${file!.isPdf ? 'pdf' : 'xml'}' : named;
+    final fileName = _savedName(context, kind);
 
     /// Hands the file over, and once more where the person asks for it after a failure.
     Future<void> deliver() async {

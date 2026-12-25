@@ -114,15 +114,36 @@ class EInvoiceDelivery {
   final bool hasFile;
 }
 
+/// What an original is, as the server stored it: it alone gives a saved file its ending.
+enum DeliveryFileKind {
+  xml('xml'),
+  pdf('pdf'),
+
+  /// Neither of the two, or nothing the server could tell.
+  other('bin');
+
+  const DeliveryFileKind(this.ending);
+
+  /// The ending of a saved file, without the dot.
+  final String ending;
+
+  /// The kind the server calls [wire].
+  static DeliveryFileKind of(String? wire) => switch (wire) {
+    'xml' => xml,
+    'pdf' => pdf,
+    _ => other,
+  };
+}
+
 /// The original of one arrived document.
 class EInvoiceDeliveryFile {
-  const EInvoiceDeliveryFile({required this.fileName, required this.isPdf, required this.bytes, this.sourceXml});
+  const EInvoiceDeliveryFile({required this.kind, required this.bytes, this.sourceXml});
 
-  /// What the supplier called the file, or empty.
-  final String fileName;
+  /// What the original is.
+  final DeliveryFileKind kind;
 
-  /// Whether the original is a PDF; an XML otherwise.
-  final bool isPdf;
+  /// Whether the original is a PDF: its data then stands in [sourceXml].
+  bool get isPdf => kind == DeliveryFileKind.pdf;
 
   /// The original as it came; null when nothing usable did.
   final Uint8List? bytes;

@@ -105,8 +105,7 @@ class SupabaseEInvoiceInboxRepository implements EInvoiceInboxRepository {
     );
     final content = r.stringOrNull('content_base64');
     return EInvoiceDeliveryFile(
-      fileName: r.stringOr('file_name'),
-      isPdf: r.stringOrNull('file_type') == 'pdf',
+      kind: DeliveryFileKind.of(r.stringOrNull('file_type')),
       // the server breaks its base64 into lines
       bytes: content == null ? null : base64.decode(content.replaceAll(RegExp(r'\s'), '')),
       sourceXml: r.stringOrNull('source_xml'),
