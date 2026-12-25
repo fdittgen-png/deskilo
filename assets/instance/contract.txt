@@ -5311,7 +5311,7 @@ routine public.counter_journal_period_totals(p_workspace_id uuid, p_streams json
 routine public.counter_journal_private_key_v1(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:b698eb1618ad
 routine public.counter_journal_required() -> trigger | function | definer | volatile | exec:service_role | body:fa64e643c70c
 routine public.counter_journal_sign_tick() -> text | function | definer | volatile | exec:service_role | body:ed780f7b602f
-routine public.counter_journal_sign_v1(p_entry_id uuid, p_signature text, p_key_id uuid) -> void | function | definer | volatile | exec:service_role | body:c1375eab5210
+routine public.counter_journal_sign_v1(p_entry_id uuid, p_signature text, p_key_id uuid) -> void | function | definer | volatile | exec:service_role | body:c1376eab5210
 routine public.counter_journal_signing_key_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:3ad7db0b0091
 routine public.counter_journal_stream(p_session_id uuid) -> text | function | definer | stable | exec:service_role | body:cea5334382c5
 routine public.counter_journal_totals(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:c2a82aa7061e
