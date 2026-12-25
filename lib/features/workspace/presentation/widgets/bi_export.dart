@@ -40,6 +40,7 @@ import '../bi_print_strings_l10n.dart';
 import 'bi_dashboard_content.dart';
 import 'bi_module_section.dart' show BiModuleView, biModuleViews;
 import 'bi_scope_line.dart' show biFilterInWords;
+import 'bi_session_sales_views.dart' show sessionSalesBeside;
 import 'bi_toolbar.dart' show biPeriodLabel;
 
 /// What the page's own PDF says of each card, from the reads the page makes and shares.
@@ -109,6 +110,7 @@ class _PageSections {
         groupedByLevel: grouped,
         invoiced: invoiced,
         scope: filter == null ? null : biFilterInWords(ref, l10n, locale, workspaceId, filter, watched: false),
+        beside: sessionSalesBeside(m, result, l10n, locale),
         missingGroups: query.groupBy == BiDrill.levelParameter && grouped != null ? null : query.groupBy,
       ),
       l10n: l10n,

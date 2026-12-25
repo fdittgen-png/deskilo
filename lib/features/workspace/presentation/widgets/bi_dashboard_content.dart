@@ -35,7 +35,10 @@ String _biShortPeriodLabel(BiPeriod p, String locale) => switch (p.grain) {
 /// What a dashboard says beyond its module's own answers: the extra reads a composition needs, already awaited, and what
 /// the page around the card did to it.
 class BiDashboardExtras {
-  const BiDashboardExtras({this.groupedByLevel, this.invoiced, this.scope, this.missingGroups});
+  const BiDashboardExtras({this.groupedByLevel, this.invoiced, this.scope, this.missingGroups, this.beside = const []});
+
+  /// What stands under the figure as lines of its own, for paper only: the page on screen draws them itself.
+  final List<String> beside;
 
   /// What the figures are narrowed to, in words; null for the whole business.
   final String? scope;
@@ -320,6 +323,7 @@ class _DashboardBuilder {
         ?_whyNone,
         // a further currency is named by its own amount, never added
         for (final other in result.further) view.value(other.total.current.value(agg), locale, other.currency),
+        ...extras.beside,
         if (extras.missingGroups case final by?) l10n.biExportNotGrouped(biDimensionName(l10n, by)),
         // why there is no number is said once; two accounts may well say the same line
         for (final line in [

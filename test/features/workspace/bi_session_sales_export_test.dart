@@ -8,10 +8,13 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/workspace/domain/bi_batch.dart';
 import 'package:deskilo/features/workspace/domain/bi_export_question.dart';
+import 'package:deskilo/features/workspace/domain/bi_modules.dart';
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
 import 'package:deskilo/features/workspace/domain/bi_report_definition.dart';
 import 'package:deskilo/features/workspace/domain/bi_report_export.dart';
@@ -20,15 +23,25 @@ import 'package:deskilo/features/workspace/domain/bi_report_print.dart';
 import 'package:deskilo/features/workspace/domain/bi_report_snapshot.dart';
 import 'package:deskilo/features/workspace/domain/kpi_classes.dart';
 import 'package:deskilo/features/workspace/domain/kpi_session_sales.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/bi_print_strings_l10n.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/bi_export_sheet.dart';
+import 'package:deskilo/features/workspace/providers/bi_class_names.dart';
 import 'package:deskilo/features/workspace/providers/bi_providers.dart';
+import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:flutter/material.dart' hide Page;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../../helpers/mock_providers.dart';
 import '../../helpers/pdf_text.dart';
+import '../../helpers/real_async.dart';
 
 const _week = BiPeriod(BiGrain.week, 2026, 27);
 const _three = [salesInvoicedKpiId, salesReceivedKpiId, sessionsValueKpiId];
@@ -126,8 +139,102 @@ List<(String, String, String)> _shown(BiReportSnapshot s) => [
     (b.title, _plain(b.value), _plain(b.note)),
 ];
 
+/// Answers the page's reads with pounds and francs, or with nothing for [reasons], and keeps what was asked.
+class _Server implements KpiBatchReader {
+  _Server(this.currencies, [this.reasons = const []]);
+  final List<Map<String, Object?>> currencies;
+  final List<String> reasons;
+  final asked = <BiBatchRequest>[];
+
+  @override
+  Future<List<BiBatchEntry>> read(String workspaceId, List<BiBatchRequest> requests) async {
+    asked.addAll(requests);
+    return [
+      for (final r in requests)
+        biBatchEntryFromJson(r, {
+          'ok': true, 'metric_version': 1, //
+          'result': {
+            'cut': r.sessions?.cut?.name, 'computed_at': '2026-07-10T12:00:00Z', 'currencies': currencies, //
+            'parts_overlap': false, 'quality': [if (reasons.contains('group_too_small')) 'unavailable'], 'reasons': reasons,
+          },
+        }),
+    ];
+  }
+}
+
+/// Presses the page's own PDF for the three amounts, narrowed to [filter], and gives back the words on the paper.
+Future<String> _pagePdf(WidgetTester tester, _Server server, {BiFigureFilter? filter}) async {
+  final files = <Uint8List>[];
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        ...standardTestOverrides(clock: FixedClock(DateTime.utc(2026, 7, 10, 12))),
+        myPermissionsProvider.overrideWithValue(WorkspacePermission.values.toSet()),
+        enabledFeaturesSyncProvider.overrideWithValue(const {
+          WorkspaceFeature.workspaceOverview, WorkspaceFeature.sessions, WorkspaceFeature.pdfExport, //
+        }),
+        biBatchReaderProvider.overrideWithValue(server),
+        biClassNamesReaderProvider.overrideWith((ref, key) async => const {'y': 'Yoga'}),
+        fileSaverProvider.overrideWithValue(({required bytes, required fileName}) async {
+          files.add(bytes);
+          return fileName;
+        }),
+      ],
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: Consumer(
+            builder: (context, ref, _) {
+              final cards = [for (final id in _three) biModules.firstWhere((m) => m.id == id)];
+              return BiExportActions(
+                workspaceId: ref.watch(currentWorkspaceProvider).value?.id ?? '',
+                openId: null,
+                query: BiQueryContext.parse(const {'grain': 'week', 'at': '2026-W27'}),
+                modules: cards,
+                cards: [for (final m in cards) (module: m, filter: filter, unapplied: false, refused: false)],
+              );
+            },
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  await tester.runAsync(() async {
+    await tester.tap(find.byKey(const ValueKey('bi-export-pdf')));
+    await untilReal(() async {
+      await tester.pump();
+      return files.isNotEmpty;
+    }, what: 'the PDF of the page');
+  });
+  await tester.pumpAndSettle();
+  return _plain(pdfPageLines(files.single).join(' '));
+}
+
 void main() {
   setUpAll(() => initializeDateFormatting('en'));
+
+  testWidgets("the page's own PDF holds the three amounts in two currencies, narrowed to a service", (tester) async {
+    final server = _Server([_pounds, _francs]);
+    final text = await _pagePdf(tester, server, filter: (by: 'service', value: 'y'));
+    for (final (title, value) in [('Invoiced', '£719.00'), ('Received', '£660.00')]) {
+      expect(text, contains('$title for classes · Service: Yoga Week 27, 2026 (Jun 29 – Jul 5) $value'));
+    }
+    expect(text, contains('Worth of the classes · Service: Yoga Week 27, 2026 (Jun 29 – Jul 5) £589.00'));
+    expect(text, contains('CHF25.00'));
+    expect('Sold, not used yet: £60.00'.allMatches(text), hasLength(1), reason: 'with the invoiced amount only');
+    expect('For memberships, not shared per visit: £59.00'.allMatches(text), hasLength(1));
+    expect(text, isNot(contains('744.00')));
+    expect(server.asked.map((r) => r.sessions!.filterValue).toSet(), {'y'});
+  });
+
+  testWidgets("a withheld amount stands in the page's own PDF as words", (tester) async {
+    final text = await _pagePdf(tester, _Server(const [], ['group_too_small']));
+    expect(text, contains(RegExp(r'Invoiced for classes Week 27, 2026 \([^)]*\) —')));
+    expect(text, contains(_few));
+    expect(text, isNot(contains(RegExp(r'[£]\s?0'))));
+  });
 
   test('the three amounts are one question over the exact week and the filter, under a name the report holds', () {
     final plan = _plan(_report([salesReceivedKpiId, salesInvoicedKpiId], filters: _yoga));

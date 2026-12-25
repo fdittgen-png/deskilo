@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/bi_modules.dart' show BiModule;
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_session_sales.dart';
 import '../../domain/kpi_sessions.dart';
@@ -30,6 +31,18 @@ List<String> _meaning(BiMeasure m, AppLocalizations l10n, {required bool worth})
   if (m.unknown) sessionSalesNoneText(l10n, m),
   if (!m.unknown && worth && m.reasons.contains('worth_open')) l10n.sessionSalesWorthOpen,
   if (m.reasons.contains('period_not_over')) l10n.biFinancePartial,
+];
+
+/// What was sold and not used yet and what memberships were invoiced, for the amount invoiced in [result] and in each
+/// further currency of it; empty for every other figure, and where there is none.
+List<String> sessionSalesBeside(BiModule module, BiResult result, AppLocalizations l10n, String locale) => [
+  if (module.id == salesInvoicedKpiId)
+    for (final r in [result, ...result.further])
+      if (_behind(r.total.current)?.whole case final whole?) ...[
+        if (whole.notUsedMinor != 0) l10n.sessionSalesNotUsed(biMoneyCell(whole.notUsedMinor, locale, r.currency)),
+        if (whole.notAllocatedMinor != 0)
+          l10n.sessionSalesMembership(biMoneyCell(whole.notAllocatedMinor, locale, r.currency)),
+      ],
 ];
 
 /// What stands under an amount as lines of its own: what was sold and not used yet and what memberships were invoiced
