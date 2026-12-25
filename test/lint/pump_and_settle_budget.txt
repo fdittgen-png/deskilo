@@ -89,6 +89,7 @@
 # review {"path":"test/features/money/invoicing_navigation_ux_test.dart","before":13,"after":14,"invariant":"#5540 what a person's finances offer beside their list stands behind its three dots: the menu settles open before its entries are read","cost":"one settle, under 0.2 s"}
 # review {"path":"test/features/money/my_finances_selection_test.dart","before":44,"after":46,"invariant":"#5540 on a phone the sum of the chosen invoices waits until it is asked for, and an invoice billed to a customer cannot be chosen with the others: the reveal and the choice settle before the bar is read","cost":"two settles, under 1 s"}
 # review {"path":"test/ux/demo_me_studio_journey_test.dart","before":0,"after":11,"invariant":"#5540 the acts of a class stand in its details: the panel settles open before the act, its question and the list under it are read, at a phone's and at a desk's width","cost":"6 test cases, about 9 s locally"}
+# review {"path":"test/features/reservations/my_reservations_body_test.dart","before":0,"after":10,"invariant":"#5540 the list of what a person holds: each read page, the period picker and the businesses of two servers settle once before the lines and their places are read","cost":"one settle more than before, the file runs in about 5 s locally"}
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -207,6 +208,7 @@
 12 test/features/reservations/calendar_file_button_test.dart
 13 test/features/reservations/checkin_rides_reservation_test.dart
 15 test/features/reservations/getting_started_card_test.dart
+10 test/features/reservations/my_reservations_body_test.dart
 17 test/features/reservations/plan_double_tap_test.dart
 15 test/features/reservations/reservation_edit_test.dart
 55 test/features/reservations/reserve_hub_test.dart
