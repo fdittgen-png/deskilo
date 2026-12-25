@@ -28,6 +28,10 @@ EInvoiceReceiving eInvoiceReceivingFromRow(Object? answer) {
   final row = answer is Map ? answer : const <Object?, Object?>{};
   return EInvoiceReceiving(
     receiving: row['receiving'] == true,
+    everOn: switch (row['ever_on']) {
+      final bool said => said,
+      _ => null,
+    },
     lastAskedAt: DateTime.tryParse('${row['last_success_at']}'),
     problem: switch (row['last_error']) {
       {'kind': final Object? kind} => ReceivingProblem.fromWire(kind),

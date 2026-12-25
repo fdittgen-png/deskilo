@@ -51,8 +51,34 @@ DemoMoney _connected(EInvoiceConnection connection) {
   return money;
 }
 
-/// Opens the platform's page over what [money] holds; [copy] makes the business the test side of another.
-Future<void> _open(WidgetTester tester, DemoMoney money, {double width = 390, bool copy = false, bool delivery = true}) async {
+/// A demo platform whose check waits until the test lets it answer; it keeps for which businesses receiving was changed.
+class _SlowPlatform extends DemoEInvoiceTransmissions {
+  _SlowPlatform(super.m);
+
+  final Completer<EInvoiceConnection> answer = Completer();
+  final List<String> changed = [];
+
+  @override
+  Future<EInvoiceConnection> checkEInvoiceConnection(String workspaceId) => answer.future;
+
+  @override
+  Future<void> setEInvoiceReceiving(String workspaceId, {required bool on}) {
+    changed.add(workspaceId);
+    return super.setEInvoiceReceiving(workspaceId, on: on);
+  }
+}
+
+/// The money of a business whose platform is [platform].
+class _SlowMoney extends DemoMoney {
+  late final _SlowPlatform platform = _SlowPlatform(this);
+
+  @override
+  DemoEInvoiceTransmissions get eInvoices => platform;
+}
+
+/// Opens the platform's page over what [money] holds; [copy] makes the business the test side of another,
+/// [second] gives the person one more business.
+Future<void> _open(WidgetTester tester, DemoMoney money, {double width = 390, bool copy = false, bool delivery = true, bool second = false}) async {
   await tester.binding.setSurfaceSize(Size(width, 3000));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: {'einvoiceCustomerDelivery': delivery});
@@ -61,6 +87,7 @@ Future<void> _open(WidgetTester tester, DemoMoney money, {double width = 390, bo
     environment: (copy ? WorkspaceEnvironment.development : WorkspaceEnvironment.production).wire,
     pairId: copy ? 'pair-1' : '',
   );
+  if (second) workspace.workspaces.add(workspace.workspaces[0].copyWith(id: 'ws-other', name: 'Other business'));
   await tester.pumpWidget(
     ProviderScope(
       overrides: standardTestOverrides(money: money, workspace: workspace),
@@ -111,12 +138,72 @@ void main() {
     });
   }
 
-  testWidgets('turned off on another device, it stays off after a check', (tester) async {
-    final money = _connected(_live);
-    money.eInvoices.receiving = EInvoiceReceiving(lastAskedAt: DateTime.utc(2026, 12, 20, 9));
-    await _open(tester, money);
-    await _check(tester);
+  for (final (told, everOn) in const [('was on before', true), ('does not say whether it was on before', null)]) {
+    testWidgets('a business whose server $told: a check leaves receiving off, and the switch turns it on', (tester) async {
+      final money = _connected(_live);
+      money.eInvoices.receiving = EInvoiceReceiving(everOn: everOn);
+      await _open(tester, money);
+      await _check(tester);
+      expect(find.text('Connected as Atelier Martin.'), findsOneWidget);
+      expect(_on(tester), isFalse);
+      await _press(tester, 'einvoice-receiving-switch');
+      expect(_on(tester), isTrue);
+    });
+  }
+
+  test('whether receiving was ever on is what the server says, and unknown where it says nothing', () {
+    expect(eInvoiceReceivingFromRow({'receiving': false, 'ever_on': true}).everOn, isTrue);
+    expect(eInvoiceReceivingFromRow({'receiving': false, 'ever_on': false}).everOn, isFalse);
+    expect(eInvoiceReceivingFromRow({'receiving': false}).everOn, isNull);
+  });
+
+  testWidgets('the page changes to another business during the check: nothing is turned on, and no result stands there', (tester) async {
+    final money = _SlowMoney();
+    final platform = money.platform;
+    final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: const {'einvoiceCustomerDelivery': true});
+    final first = workspace.workspaces[0];
+    final shown = ValueNotifier(first);
+    addTearDown(shown.dispose);
+    await pumpApp(
+      tester,
+      Scaffold(
+        body: SingleChildScrollView(
+          child: ValueListenableBuilder(
+            valueListenable: shown,
+            builder: (_, business, _) => EInvoiceReceivingSection(workspace: business, unsaved: false),
+          ),
+        ),
+      ),
+      overrides: [
+        ...standardTestOverrides(money: money, workspace: workspace),
+      ],
+      size: const Size(390, 1200),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(_by('einvoice-connection-check'));
+    await tester.pump();
+    shown.value = first.copyWith(id: 'ws-other');
+    await tester.pumpAndSettle();
+    platform.answer.complete(_live);
+    await tester.pumpAndSettle();
+    expect(platform.changed, isEmpty);
+    expect(_by('einvoice-connection-result'), findsNothing);
+    expect(_by('einvoice-receiving-turned-on'), findsNothing);
     expect(_on(tester), isFalse);
+    expect(tester.widget<OutlinedButton>(_by('einvoice-connection-check')).onPressed, isNotNull);
+  });
+
+  testWidgets('on the page itself, what was found for one business is gone when another one is chosen', (tester) async {
+    final money = _connected(const EInvoiceConnection(companyName: 'Atelier Martin', live: false));
+    await _open(tester, money, second: true);
+    await _check(tester);
+    expect(_by('einvoice-connection-result'), findsOneWidget);
+    final container = ProviderScope.containerOf(tester.element(_by('einvoice-connection-check')));
+    await container.read(activeWorkspaceIdProvider.notifier).select('ws-other');
+    await tester.pumpAndSettle();
+    expect(container.read(currentWorkspaceProvider).value?.id, 'ws-other');
+    expect(_by('einvoice-connection-check'), findsOneWidget);
+    expect(_by('einvoice-connection-result'), findsNothing);
   });
 
   testWidgets('a test account is said to be one, and receiving stays as it is', (tester) async {

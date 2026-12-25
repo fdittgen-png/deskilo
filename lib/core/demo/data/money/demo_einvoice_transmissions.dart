@@ -188,7 +188,7 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
   EInvoiceConnection connection = const EInvoiceConnection(live: false);
 
   /// How receiving stands in the Demo.
-  EInvoiceReceiving receiving = const EInvoiceReceiving();
+  EInvoiceReceiving receiving = const EInvoiceReceiving(everOn: false);
 
   /// Why the demo server does not turn receiving on, or null where it does; a test sets it.
   Exception? receivingRefusal;
@@ -199,12 +199,13 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
   @override
   Future<EInvoiceReceiving> fetchEInvoiceReceiving(String workspaceId) async => receiving;
 
-  /// Mirrors the RPC: turning on forgets the last problem, turning off keeps when the platform was read.
+  /// Mirrors the RPC: turning on forgets the last problem, turning off keeps when the platform was read and that it was on.
   @override
   Future<void> setEInvoiceReceiving(String workspaceId, {required bool on}) async {
     if (receivingRefusal case final refusal? when on) throw refusal;
     receiving = EInvoiceReceiving(
       receiving: on,
+      everOn: on || (receiving.everOn ?? false),
       lastAskedAt: receiving.lastAskedAt,
       problem: on ? null : receiving.problem,
     );

@@ -37,7 +37,6 @@ import 'package:deskilo/core/storage/help_hint_store.dart';
 import 'package:deskilo/core/storage/note_seen_store.dart';
 import 'package:deskilo/core/storage/notification_filter_store.dart';
 import 'package:deskilo/core/storage/pane_width_store.dart';
-import 'package:deskilo/core/storage/receiving_seen_store.dart';
 import 'package:deskilo/core/storage/resume_place_store.dart';
 import 'package:deskilo/core/storage/space_prefs_store.dart';
 import 'package:deskilo/core/theme/theme_controller.dart';
@@ -219,7 +218,6 @@ class DemoDevicePrefs {
   final InMemoryHelpHintStore helpHints = InMemoryHelpHintStore();
   final InMemorySpacePrefsStore spacePrefs = InMemorySpacePrefsStore();
   final InMemoryNoteSeenStore noteSeen = InMemoryNoteSeenStore();
-  final InMemoryReceivingSeenStore receivingSeen = InMemoryReceivingSeenStore();
 
   /// The public pages a visitor bookmarks stay inside the demonstration.
   final InMemorySavedPlacesStore savedPlaces = InMemorySavedPlacesStore();

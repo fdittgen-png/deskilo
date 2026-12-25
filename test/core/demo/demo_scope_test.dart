@@ -436,7 +436,6 @@ const Set<String> demoOverriddenProviders = {
   'helpHintStoreProvider',
   'spacePrefsStoreProvider',
   'noteSeenStoreProvider',
-  'receivingSeenStoreProvider',
   'backendSettingsStoreProvider',
   'cacheStoreProvider',
 };

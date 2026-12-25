@@ -63,33 +63,31 @@ enum ReceivingProblem {
 
 /// How receiving suppliers' invoices stands for one business.
 class EInvoiceReceiving {
-  const EInvoiceReceiving({this.receiving = false, this.lastAskedAt, this.problem});
+  const EInvoiceReceiving({this.receiving = false, this.everOn, this.lastAskedAt, this.problem});
 
   final bool receiving;
+
+  /// Whether receiving was ever on for this business, as the server remembers it; null where the server does not say.
+  final bool? everOn;
 
   /// When the platform was last asked and answered to the end.
   final DateTime? lastAskedAt;
 
   /// What went wrong the last time, or null.
   final ReceivingProblem? problem;
-
-  /// Whether the platform was ever read for this business: receiving was on then.
-  bool get wasRead => lastAskedAt != null || problem != null;
 }
 
 /// Whether a check that found [connection] turns receiving on by itself. Only a live account that is not another
-/// company's does, and only the first time: where receiving was on before ([seenOn] on this device, or by what the
-/// server read), a person turned it off, and that stands. A [copy] of a business never starts by itself.
+/// company's does, and only the first time: where receiving was on before, a person turned it off, and that stands. A
+/// server that does not say whether it was leaves it to the switch. A [copy] of a business never starts by itself.
 bool checkTurnsReceivingOn({
   required EInvoiceConnection connection,
   required EInvoiceReceiving receiving,
-  required bool seenOn,
   required bool copy,
 }) =>
     connection.failure == null &&
     connection.live == true &&
     !connection.ofAnotherCompany &&
     !receiving.receiving &&
-    !receiving.wasRead &&
-    !seenOn &&
+    receiving.everOn == false &&
     !copy;

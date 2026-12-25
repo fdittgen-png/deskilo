@@ -221,7 +221,11 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
     if (workspace == null || !_providerForm.keepsFrench(status)) return null;
     return ListenableBuilder(
       listenable: _changes,
-      builder: (_, _) => EInvoiceReceivingSection(key: ValueKey('receiving-$_saves'), workspace: workspace, unsaved: _dirty),
+      builder: (_, _) => EInvoiceReceivingSection(
+        key: ValueKey('receiving-${workspace.id}-$_saves'),
+        workspace: workspace,
+        unsaved: _dirty,
+      ),
     );
   }
 

@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/storage/receiving_seen_store.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -46,11 +45,16 @@ class _EInvoiceReceivingSectionState extends ConsumerState<EInvoiceReceivingSect
   bool _turnedOn = false;
   bool _busy = false;
 
+  /// Whether the section still stands and shows the business [id]: what was asked for one business is neither done nor
+  /// said for another one.
+  bool _shows(String id) => mounted && widget.workspace.id == id;
+
   /// Checks the connection, and turns receiving on where this check is the one that does.
   Future<void> _check() async {
     final port = ref.read(eInvoiceTransmissionsProvider);
-    final seen = ref.read(receivingSeenStoreProvider);
+    // read once, before the first wait: the page may show another business when the platform answers
     final id = widget.workspace.id;
+    final copy = widget.copy;
     final deliveryOn = ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.einvoiceCustomerDelivery);
     setState(() {
       _busy = true;
@@ -65,42 +69,35 @@ class _EInvoiceReceivingSectionState extends ConsumerState<EInvoiceReceivingSect
       errorText: context.l10n.einvoiceConnectionCheckFailed,
       action: () async {
         final found = await port.checkEInvoiceConnection(id);
-        if (mounted) setState(() => _connection = found);
+        if (!_shows(id)) return;
+        setState(() => _connection = found);
         // read again: another person may have turned it on or off meanwhile
         starts = deliveryOn &&
             checkTurnsReceivingOn(
               connection: found,
               receiving: await port.fetchEInvoiceReceiving(id),
-              seenOn: await seen.seenOn(id),
-              copy: widget.copy,
+              copy: copy,
             );
       },
     );
     var turned = false;
-    if (starts && mounted) {
-      turned = await _set(on: true);
-    }
+    if (starts && _shows(id)) turned = await _set(id, on: true);
     if (!mounted) return;
     setState(() {
       _busy = false;
-      _turnedOn = turned;
+      _turnedOn = turned && _shows(id);
     });
   }
 
-  /// Turns receiving on or off; a refusal is said in words and leaves it as it was.
-  Future<bool> _set({required bool on}) async {
+  /// Turns receiving on or off for the business [id]; a refusal is said in words and leaves it as it was.
+  Future<bool> _set(String id, {required bool on}) async {
     final port = ref.read(eInvoiceTransmissionsProvider);
-    final seen = ref.read(receivingSeenStoreProvider);
-    final id = widget.workspace.id;
     final done = await runGuarded(
       context,
       domain: 'money',
       message: 'receiving e-invoices switch failed',
       errorText: context.l10n.einvoiceReceivingNotChanged,
-      action: () async {
-        await port.setEInvoiceReceiving(id, on: on);
-        if (on) await seen.markOn(id);
-      },
+      action: () => port.setEInvoiceReceiving(id, on: on),
     );
     if (mounted) ref.invalidate(eInvoiceReceivingProvider(id));
     return done;
@@ -112,7 +109,7 @@ class _EInvoiceReceivingSectionState extends ConsumerState<EInvoiceReceivingSect
       _busy = true;
       _turnedOn = false;
     });
-    await _set(on: on);
+    await _set(widget.workspace.id, on: on);
     if (mounted) setState(() => _busy = false);
   }
 
