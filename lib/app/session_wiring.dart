@@ -6,7 +6,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncData, Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../features/money/domain/service_item.dart' show ServiceSessionFacts;
 import '../features/money/providers/money_providers.dart' show allServicesProvider;
 import '../features/money/providers/service_room_kinds_provider.dart' show serviceRoomKindsProvider;
 import '../features/money/providers/till_providers.dart' show tillBoardPlacesProvider;
@@ -87,7 +86,7 @@ final Override classFilterNamesFromDemo = biClassNamesReaderProvider.overrideWit
 Future<Map<String, String>> _classFilterNames(Ref ref, BiClassNamesKey key) async => switch (key.of) {
   SessionKpiDimension.service => {
     for (final s in await ref.watch(allServicesProvider.future))
-      if (s.active && s.session != ServiceSessionFacts.none) s.id: s.name,
+      if (s.active && s.session.offered) s.id: s.name,
   },
   SessionKpiDimension.room => {
     for (final r in await ref.watch(sessionRoomsProvider(key.workspaceId).future))
