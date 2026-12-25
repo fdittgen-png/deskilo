@@ -99,7 +99,7 @@
       }
     }
   },
-  "onboardingNoVat": "Not registered for VAT",
+  "onboardingNoVat": "You charge no VAT",
   "@onboardingNoVat": {
     "description": "On the last screen of the creation"
   },

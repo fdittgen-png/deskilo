@@ -55,8 +55,8 @@ begin
   if p_client_request_id is null then
     perform public.refuse('DKN02', '{"field": "request_id"}'::jsonb, 'a creation needs a request id');
   end if;
-  if p_tax is not null and coalesce(v_regime, '') not in ('vat_registered', 'not_subject') then
-    perform public.refuse('DKN02', '{"field": "vat_regime"}'::jsonb, 'a new business is registered for VAT or not subject to it');
+  if p_tax is not null and coalesce(v_regime, '') not in ('vat_registered', 'exempt', 'not_subject') then
+    perform public.refuse('DKN02', '{"field": "vat_regime"}'::jsonb, 'a new business charges VAT, is exempt as a small one, or is outside it');
   end if;
   -- two of the same request at once: the second waits here, then reads what the first one made
   perform pg_advisory_xact_lock(hashtextextended('create_business:' || auth.uid() || ':' || p_client_request_id, 0));

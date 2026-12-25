@@ -15,7 +15,7 @@
   "onboardingOrdersProjects": "Preventivi, ordini, progetti",
   "onboardingRateBecomesUsual": "{rate} diventa la Sua aliquota abituale.",
   "onboardingUsualVatRate": "La Sua aliquota IVA abituale: {rate}",
-  "onboardingNoVat": "Non registrata ai fini IVA",
+  "onboardingNoVat": "Non addebita l’IVA",
   "onboardingStaysOff": "Resta disattivato",
   "onboardingShowAllFunctions": "{count, plural, one{Mostra tutto (1)} other{Mostra tutto ({count})}}",
   "onboardingChange": "Modifica",

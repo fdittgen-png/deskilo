@@ -46892,7 +46892,7 @@
   "@onboardingMoreKinds": {
     "description": "Opens the further kinds of a new business"
   },
-  "onboardingNoVat": "Not registered for VAT",
+  "onboardingNoVat": "You charge no VAT",
   "@onboardingNoVat": {
     "description": "On the last screen of the creation"
   },
@@ -73132,7 +73132,7 @@
   "@setupQuestionTracksPurchases": {
     "description": "#3485 setupQuestion: the label for case 'tracks_purchases'."
   },
-  "setupQuestionVatRegistered": "The business is registered for VAT",
+  "setupQuestionVatRegistered": "You charge VAT",
   "@setupQuestionVatRegistered": {
     "description": "#3485 setupQuestion: the label for case 'vat_registered'."
   },
@@ -73228,7 +73228,7 @@
   "@setupReasonTracksPurchases": {
     "description": "#3485 setupReason: the label for case 'tracks_purchases'."
   },
-  "setupReasonVatRegistered": "Because the business is registered for VAT",
+  "setupReasonVatRegistered": "Because you charge VAT",
   "@setupReasonVatRegistered": {
     "description": "#3485 setupReason: the label for case 'vat_registered'."
   },

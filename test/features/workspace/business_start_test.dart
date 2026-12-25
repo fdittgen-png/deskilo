@@ -100,7 +100,8 @@ void main() {
   });
 
   test('a business that is not registered sends no rate', () {
-    expect(const BusinessStartTax.notRegistered().toJson(), {'regime': 'not_subject'});
+    expect(const BusinessStartTax.smallBusiness().toJson(), {'regime': 'exempt'});
+    expect(const BusinessStartTax.outsideVat().toJson(), {'regime': 'not_subject'});
   });
 
   test('an older server makes the business and then what it can write', () async {

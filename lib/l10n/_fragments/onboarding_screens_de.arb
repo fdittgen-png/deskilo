@@ -15,7 +15,7 @@
   "onboardingOrdersProjects": "Angebote, Aufträge, Projekte",
   "onboardingRateBecomesUsual": "{rate} wird Ihr üblicher Satz.",
   "onboardingUsualVatRate": "Ihr üblicher Umsatzsteuersatz: {rate}",
-  "onboardingNoVat": "Nicht umsatzsteuerlich registriert",
+  "onboardingNoVat": "Sie berechnen keine Umsatzsteuer",
   "onboardingStaysOff": "Bleibt aus",
   "onboardingShowAllFunctions": "{count, plural, one{Alle anzeigen (1)} other{Alle anzeigen ({count})}}",
   "onboardingChange": "Ändern",
