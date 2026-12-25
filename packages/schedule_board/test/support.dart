@@ -47,6 +47,7 @@ Future<void> pumpBoard(
   ThemeData? theme,
   bool still = false,
   DateTime? clock,
+  BoardWords Function(BuildContext context)? words,
 }) async {
   tester.view
     ..physicalSize = size
@@ -61,6 +62,7 @@ Future<void> pumpBoard(
         child: Directionality(
           textDirection: direction,
           child: BoardScope(
+            words: words,
             now: () => clock ?? now,
             child: Scaffold(body: board),
           ),

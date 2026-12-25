@@ -20,6 +20,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/l10n/context_l10n.dart';
 import '../core/navigation/list_detail_route.dart';
+import '../core/text/search_match.dart';
 import '../features/money/providers/recorded_invoices.dart';
 import '../features/money/providers/supplier_providers.dart';
 import '../features/search/domain/search_result.dart';
@@ -218,8 +219,7 @@ List<SearchSource> _sources(BuildContext context, WidgetRef ref) {
     if (money && readsInvoices) _InvoiceSource(ref, l10n.invoicingColInvoice),
     ...customerSearchSources(context, ref),
     if (wsId != null &&
-        features.contains(_F.supplyExpenses) &&
-        features.contains(_F.purchases) &&
+        suppliersOpenWith(features) &&
         perms.any({_P.viewFinances, _P.managePurchases}.contains))
       _SupplierSource(ref, wsId, l10n.purchasesSupplier),
     ...recordSearchSources(context, ref),

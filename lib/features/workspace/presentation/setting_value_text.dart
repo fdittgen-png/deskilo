@@ -9,6 +9,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/settings/settings.dart';
 import '../../../l10n/app_localizations.dart';
+import 'business_kind_names.dart';
 import 'calendar_setting_words.dart';
 import 'session_request_setting_words.dart';
 import 'session_room_setting_words.dart';
@@ -45,12 +46,36 @@ String settingChoiceLabel(AppLocalizations l10n, String key, String value) => sw
     sessionRequestChoiceLabel(l10n, key, value) ??
         sessionRoomChoiceLabel(l10n, key, value) ??
         calendarChoiceLabel(l10n, key, value) ??
+        _everydayChoiceLabel(l10n, key, value) ??
         value,
+};
+
+/// The name of the choice [value] of a setting about the shop, the menu, the till, purchases, badges and what a booking
+/// costs; null when [key] is not one of them or the value is one this app does not name.
+String? _everydayChoiceLabel(AppLocalizations l10n, String key, String value) => switch ((key, value)) {
+  ('business.shop_type', final type) => shopTypeLabel(l10n, type),
+  // an activity is called as the menu calls it
+  ('menu.staff_first_activity' || 'menu.member_first_activity', 'reserve') => l10n.shellReserveButton,
+  ('menu.staff_first_activity' || 'menu.member_first_activity', 'calendar') => l10n.tabCalendar,
+  ('menu.staff_first_activity' || 'menu.member_first_activity', 'classes') => l10n.sessionBookingTitle,
+  ('menu.staff_first_activity' || 'menu.member_first_activity', 'till') => l10n.tillTitle,
+  ('counter.customerless_sales', 'allowed') => l10n.settingChoiceCounterCustomerlessSalesAllowed,
+  ('counter.customerless_sales', 'refused') => l10n.settingChoiceCounterCustomerlessSalesRefused,
+  ('counter.document_channel', 'share') => l10n.settingChoiceCounterDocumentChannelShare,
+  ('counter.document_channel', 'print') => l10n.settingChoiceCounterDocumentChannelPrint,
+  ('counter.document_channel', 'both') => l10n.settingChoiceCounterDocumentChannelBoth,
+  ('purchase.item_cost_method', 'average') => l10n.settingChoicePurchaseItemCostMethodAverage,
+  ('purchase.item_cost_method', 'last') => l10n.settingChoicePurchaseItemCostMethodLast,
+  ('security.badge_signin_where', 'enrolled_kiosks') => l10n.kioskSigninWhereKiosks,
+  ('security.badge_signin_where', 'any_device') => l10n.kioskSigninWhereAnyDevice,
+  ('sessions.late_cancel_cost' || 'sessions.no_show_cost', 'credit') => l10n.settingChoiceSessionsCostCredit,
+  ('sessions.late_cancel_cost' || 'sessions.no_show_cost', 'nothing') => l10n.settingChoiceSessionsCostNothing,
+  _ => null,
 };
 
 /// #4652 -- a rule's [value] in words, without its unit: yes or no, a number as the reader writes it, anything else as
 /// it is stored.
-String plainSettingValue(BuildContext context, Object? value) => switch (value) {
+String _plainSettingValue(BuildContext context, Object? value) => switch (value) {
   true => context.l10n.compareYes,
   false => context.l10n.compareNo,
   final num n => appFormatOf(context).number(n),
@@ -62,19 +87,10 @@ String plainSettingValue(BuildContext context, Object? value) => switch (value) 
 String settingValueText(BuildContext context, SettingDefinition d, Object? value) {
   final l10n = context.l10n;
   if (isMinorMoneySetting(d) && value is num) return appFormatOf(context).money(value.toInt());
-  final shown = d.type == SettingType.choice ? settingChoiceLabel(l10n, d.key, '$value') : plainSettingValue(context, value);
-  final unit = settingUnitLabel(l10n, d.unit);
+  final shown = d.type == SettingType.choice ? settingChoiceLabel(l10n, d.key, '$value') : _plainSettingValue(context, value);
+  final unit = settingUnitLabel(l10n, d.shownUnit);
   // the unit of a text names what is typed (an address), and says nothing beside it
   return unit.isEmpty || shown.isEmpty || d.type == SettingType.text ? shown : l10n.settingValueWithUnit(shown, unit);
-}
-
-/// "Now: …" of [d]: an amount as money, a choice by its name, anything else as [shown] with its unit.
-String settingNowText(AppLocalizations l10n, SettingDefinition d, Object? value, String shown, MinorMoney money) {
-  if (isMinorMoneySetting(d) && value is num) return l10n.settingCurrentValue(money(value.toInt()), '').trim();
-  if (d.type == SettingType.choice) {
-    return l10n.settingCurrentValue(settingChoiceLabel(l10n, d.key, '$value'), settingUnitLabel(l10n, d.unit)).trim();
-  }
-  return l10n.settingCurrentValue(shown, settingUnitLabel(l10n, d.unit));
 }
 
 /// The bounds of [d] as [settingRangeLabel] says them, an amount's bounds as money.

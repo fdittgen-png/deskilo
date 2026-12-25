@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/text/search_match.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_dialog.dart';
 import '../../../core/ui/form_kit.dart';

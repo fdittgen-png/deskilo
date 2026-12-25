@@ -1,7 +1,7 @@
 {
   "settingLabelSessionsAppointmentHoldMinutes": "Appuntamenti: tempo riservato mentre si paga l’acconto",
   "settingHintSessionsAppointmentHoldMinutes": "Per quanti minuti un appuntamento che chiede un acconto resta riservato mentre la persona lo paga. Se non è pagato entro allora, l’orario torna libero e la fattura d’acconto viene stornata con una nota di credito. La prenotazione finisce prima della fine della cancellazione gratuita.",
-  "settingLabelSessionsAppointmentDepositPercent": "Appuntamenti: acconto (% del prezzo)",
+  "settingLabelSessionsAppointmentDepositPercent": "Appuntamenti: acconto, come parte del prezzo",
   "settingHintSessionsAppointmentDepositPercent": "La parte del prezzo di un appuntamento pagata come acconto alla prenotazione; 0 non ne chiede. Un acconto è chiesto solo dove il paese dell’azienda lo fattura (oggi Francia e Regno Unito); altrove un servizio che lo chiede non si può prenotare. Un servizio può fissare il proprio.",
   "settingLabelSessionsAppointmentMaxUnpaidDeposits": "Appuntamenti: acconti non pagati per persona",
   "settingHintSessionsAppointmentMaxUnpaidDeposits": "Quanti appuntamenti con acconto non pagato una persona può avere insieme. Un altro è rifiutato finché uno non è pagato o la sua prenotazione non finisce.",

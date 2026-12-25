@@ -16731,6 +16731,15 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditNotePageTitle": "Credit note {number}",
+  "@creditNotePageTitle": {
+    "description": "the title of the page of one credit note; number is its number, a reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "creditOffAsk": "A credit note corrects an issued invoice and lowers what is still to pay. Switch credit notes on for your business and go on?",
   "@creditOffAsk": {
     "description": "Credit note: question to someone who may switch the feature on"
@@ -54809,6 +54818,23 @@
   "@purchaseOrderSave": {
     "description": "#3307 purchase orders"
   },
+  "purchaseOrderSaveSent": "Save and mark as sent",
+  "@purchaseOrderSaveSent": {
+    "description": "Order form: the button beside Save that saves and marks the order as sent (purchaseOrderSaveSent)"
+  },
+  "purchaseOrderSavedNotSent": "The draft is saved, but it was not marked as sent. {reason}",
+  "@purchaseOrderSavedNotSent": {
+    "description": "Order form: the draft was saved, marking it as sent was refused; {reason} is a whole sentence (purchaseOrderSavedNotSent)",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSendAgain": "Press \"Mark as sent\" to try again.",
+  "@purchaseOrderSendAgain": {
+    "description": "The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)"
+  },
   "purchaseOrderSendArrived": "It arrived",
   "@purchaseOrderSendArrived": {
     "description": "#3307 purchase order e-mail"
@@ -64245,7 +64271,7 @@
   },
   "searchWordsSettingClientRecordsAccessWindowMonths": "notes, health",
   "@searchWordsSettingClientRecordsAccessWindowMonths": {
-    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Client records: months after the last appointment\"; words a person would type, not a translation"
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Client records: readable after the last appointment for\"; words a person would type, not a translation"
   },
   "searchWordsSettingCounterBlindCount": "cash up, close the till, end of day",
   "@searchWordsSettingCounterBlindCount": {
@@ -68621,6 +68647,26 @@
   "@settingChoiceCounterCommissioningModeWarn": {
     "description": "#4932 till commissioning"
   },
+  "settingChoiceCounterCustomerlessSalesAllowed": "Allowed",
+  "@settingChoiceCounterCustomerlessSalesAllowed": {
+    "description": "a choice of the setting \"Sales without a named customer\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterCustomerlessSalesRefused": "Refused",
+  "@settingChoiceCounterCustomerlessSalesRefused": {
+    "description": "a choice of the setting \"Sales without a named customer\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterDocumentChannelBoth": "Shared and printed",
+  "@settingChoiceCounterDocumentChannelBoth": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterDocumentChannelPrint": "Printed",
+  "@settingChoiceCounterDocumentChannelPrint": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterDocumentChannelShare": "Shared",
+  "@settingChoiceCounterDocumentChannelShare": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
   "settingChoiceCounterFiscalObligationNone": "No fiscal register obligation",
   "@settingChoiceCounterFiscalObligationNone": {
     "description": "#5230 the counter.fiscal_obligation choice none"
@@ -68628,6 +68674,22 @@
   "settingChoiceCounterFiscalObligationRegister": "Fiscal register required",
   "@settingChoiceCounterFiscalObligationRegister": {
     "description": "#5230 the counter.fiscal_obligation choice register_required"
+  },
+  "settingChoicePurchaseItemCostMethodAverage": "The average of its purchases",
+  "@settingChoicePurchaseItemCostMethodAverage": {
+    "description": "a choice of the setting \"The cost of an item in the margins is\", in a list of settings and in its form; it goes on from the name of the setting"
+  },
+  "settingChoicePurchaseItemCostMethodLast": "That of its last purchase",
+  "@settingChoicePurchaseItemCostMethodLast": {
+    "description": "a choice of the setting \"The cost of an item in the margins is\", in a list of settings and in its form; it goes on from the name of the setting"
+  },
+  "settingChoiceSessionsCostCredit": "The session it used",
+  "@settingChoiceSessionsCostCredit": {
+    "description": "a choice of the settings \"Classes: what a late cancellation costs\" and \"Classes: what a booking nobody came to costs\": the session of a card or subscription that the booking used stays spent"
+  },
+  "settingChoiceSessionsCostNothing": "Nothing",
+  "@settingChoiceSessionsCostNothing": {
+    "description": "the other choice of the same two settings: the session comes back"
   },
   "settingChoiceSessionsFeeOnConfirmAwait": "Wait for the teacher’s invoice",
   "@settingChoiceSessionsFeeOnConfirmAwait": {
@@ -68713,30 +68775,9 @@
   "@settingCouldNotSave": {
     "description": "#2484 settings: Snackbar."
   },
-  "settingCurrentValue": "Now: {value} {unit}",
-  "@settingCurrentValue": {
-    "description": "#2484 settings: Current value.",
-    "placeholders": {
-      "value": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "settingEdit": "Change",
-  "@settingEdit": {
-    "description": "#2484 settings: Edit button."
-  },
-  "settingEditOf": "Change {setting}",
-  "@settingEditOf": {
-    "description": "#5229 settings: the accessible name of a setting's Change button",
-    "placeholders": {
-      "setting": {
-        "type": "String"
-      }
-    }
+  "settingEarlierValues": "Earlier values",
+  "@settingEarlierValues": {
+    "description": "the button and the title of the values a setting has had"
   },
   "settingEditWithheld": "Changed by whoever holds the right: {right}",
   "@settingEditWithheld": {
@@ -69151,11 +69192,11 @@
   "@settingHintMcpReadRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
-  "settingHintMenuMemberFirstActivity": "reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.",
+  "settingHintMenuMemberFirstActivity": "The main activity that opens the menu and the bar for a member. The others follow in the usual order.",
   "@settingHintMenuMemberFirstActivity": {
     "description": "#4620 a setting: a member's first main activity"
   },
-  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.",
+  "settingHintMenuStaffFirstActivity": "The main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.",
   "@settingHintMenuStaffFirstActivity": {
     "description": "#4620 a setting: the staff's first main activity"
   },
@@ -69239,7 +69280,7 @@
   "@settingHintPrivacyMemberSelfService": {
     "description": "Shown as the text in settings labels (workspace)."
   },
-  "settingHintPurchaseItemCostMethod": "average: every approved purchase of the item up to the end of the period, weighed by its units. last: the latest purchase dated by then. It changes no document, only the margin figures.",
+  "settingHintPurchaseItemCostMethod": "The average: every approved purchase of the item up to the end of the period, weighed by its units. The last purchase: the latest one dated by then. It changes no document, only the margin figures.",
   "@settingHintPurchaseItemCostMethod": {
     "description": "#3294 step 4 items on purchase lines"
   },
@@ -69335,7 +69376,7 @@
   "@settingHintSecurityBadgePinMinLength": {
     "description": "#3091 settings: Setting hint."
   },
-  "settingHintSecurityBadgeSigninWhere": "enrolled_kiosks: only on the devices this business enrolled as kiosks, which greet each person by name. any_device: on any device, where nobody is named before the PIN.",
+  "settingHintSecurityBadgeSigninWhere": "Enrolled kiosks only: the devices this business enrolled as kiosks, which greet each person by name. Any device: nobody is named before the PIN.",
   "@settingHintSecurityBadgeSigninWhere": {
     "description": "Shown as a text in settings labels (workspace)."
   },
@@ -69419,7 +69460,7 @@
   "@settingHintSessionsKeptDepositTreatment": {
     "description": "#3637 the setting's hint"
   },
-  "settingHintSessionsLateCancelCost": "credit: the session the booking used stays spent; nothing: it comes back.",
+  "settingHintSessionsLateCancelCost": "The session it used: it stays spent. Nothing: it comes back.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -69439,7 +69480,7 @@
   "@settingHintSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingHintSessionsNoShowCost": "credit: the session it used stays spent; nothing: it comes back.",
+  "settingHintSessionsNoShowCost": "The session it used: it stays spent. Nothing: it comes back.",
   "@settingHintSessionsNoShowCost": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -69631,15 +69672,6 @@
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
   },
-  "settingHistoryOf": "History of {setting}",
-  "@settingHistoryOf": {
-    "description": "#5229 settings: the accessible name of a setting's History button",
-    "placeholders": {
-      "setting": {
-        "type": "String"
-      }
-    }
-  },
   "settingLabelAppsPromisesAndroidFdroid": "Promised on F-Droid",
   "@settingLabelAppsPromisesAndroidFdroid": {
     "description": "#3732 Platform setting apps.promises_android_fdroid: its name in the settings editor"
@@ -69684,7 +69716,7 @@
   "@settingLabelBankImportMaxLines": {
     "description": "#2380 Settings: the most movements per import."
   },
-  "settingLabelBankMatchWindowDays": "Invoice window for a payment without reference",
+  "settingLabelBankMatchWindowDays": "A payment without a reference may match invoices of the last",
   "@settingLabelBankMatchWindowDays": {
     "description": "#2380 Settings: the window of a suggestion by amount."
   },
@@ -69712,15 +69744,15 @@
   "@settingLabelBiReportMaxVisuals": {
     "description": "#2579 report limits"
   },
-  "settingLabelBiSeriesMonths": "Monthly evolution length",
+  "settingLabelBiSeriesMonths": "A chart by month shows",
   "@settingLabelBiSeriesMonths": {
     "description": "#2578 settings: Setting label."
   },
-  "settingLabelBiSeriesQuarters": "Quarterly evolution length",
+  "settingLabelBiSeriesQuarters": "A chart by quarter shows",
   "@settingLabelBiSeriesQuarters": {
     "description": "#2578 settings: Setting label."
   },
-  "settingLabelBiSeriesYears": "Yearly evolution length",
+  "settingLabelBiSeriesYears": "A chart by year shows",
   "@settingLabelBiSeriesYears": {
     "description": "#2578 settings: Setting label."
   },
@@ -69732,11 +69764,11 @@
   "@settingLabelBookingCheckInLeewayMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingCheckInReminderLeadMinutes": "Check-in reminder lead time",
+  "settingLabelBookingCheckInReminderLeadMinutes": "The reminder to check in comes before the start by",
   "@settingLabelBookingCheckInReminderLeadMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingCheckInReminderLookaheadDays": "Check-in reminder horizon",
+  "settingLabelBookingCheckInReminderLookaheadDays": "A device prepares check-in reminders for the next",
   "@settingLabelBookingCheckInReminderLookaheadDays": {
     "description": "#2486 settings: Setting label."
   },
@@ -69744,11 +69776,11 @@
   "@settingLabelBookingIntentLedgerCap": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingWalkUpFloorMinutes": "Shortest on-the-spot stay",
+  "settingLabelBookingWalkUpFloorMinutes": "A stay taken on the spot lasts at least",
   "@settingLabelBookingWalkUpFloorMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingWalkUpWindowMinutes": "On-the-spot stay",
+  "settingLabelBookingWalkUpWindowMinutes": "A stay taken on the spot lasts",
   "@settingLabelBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },
@@ -69808,11 +69840,11 @@
   "@settingLabelCalendarWeekdays": {
     "description": "calendar: calendar.weekdays"
   },
-  "settingLabelClientRecordsAccessWindowMonths": "Client records: months after the last appointment",
+  "settingLabelClientRecordsAccessWindowMonths": "Client records: readable after the last appointment for",
   "@settingLabelClientRecordsAccessWindowMonths": {
     "description": "#4182 the setting: the window after a practitioner's last appointment"
   },
-  "settingLabelCounterBlindCount": "Count the drawer blind",
+  "settingLabelCounterBlindCount": "The count does not show what is expected",
   "@settingLabelCounterBlindCount": {
     "description": "#4367 setting label/hint or refusal"
   },
@@ -69852,15 +69884,15 @@
   "@settingLabelCounterMaxDiscount": {
     "description": "#4476 the setting counter.max_discount_percent"
   },
-  "settingLabelCounterOfflineMaxMinutes": "Longest offline period (minutes)",
+  "settingLabelCounterOfflineMaxMinutes": "The till may sell without a connection for",
   "@settingLabelCounterOfflineMaxMinutes": {
     "description": "#4373 setting label"
   },
-  "settingLabelCounterOfflineMaxSales": "Most offline sales per till session",
+  "settingLabelCounterOfflineMaxSales": "Sales without a connection per till session at most",
   "@settingLabelCounterOfflineMaxSales": {
     "description": "#4373 setting label"
   },
-  "settingLabelCounterOfflinePriceTolerance": "Price difference allowed offline (%)",
+  "settingLabelCounterOfflinePriceTolerance": "The price of a sale without a connection may differ by",
   "@settingLabelCounterOfflinePriceTolerance": {
     "description": "#4373 setting label"
   },
@@ -69872,7 +69904,7 @@
   "@settingLabelCounterSellingPlace": {
     "description": "#4492 the place a till sells from: the setting counter.selling_place"
   },
-  "settingLabelCounterTerminalOperatorMinutes": "Board cashier: minutes",
+  "settingLabelCounterTerminalOperatorMinutes": "A cashier stays signed in at a board for",
   "@settingLabelCounterTerminalOperatorMinutes": {
     "description": "#4454 the setting counter.terminal_operator_minutes in the business settings"
   },
@@ -69884,7 +69916,7 @@
   "@settingLabelCounterTerminalPairMinutes": {
     "description": "#4454 the setting counter.terminal_pair_minutes in the business settings"
   },
-  "settingLabelCounterTseOutageCutoffHours": "TSE outage cutoff (hours)",
+  "settingLabelCounterTseOutageCutoffHours": "The till goes on without its TSE for",
   "@settingLabelCounterTseOutageCutoffHours": {
     "description": "#4932 till commissioning"
   },
@@ -69896,11 +69928,11 @@
   "@settingLabelDirectoryTileUrlTemplate": {
     "description": "#2488 Setting label."
   },
-  "settingLabelDirectoryUpcomingWindowDays": "Directory look-ahead",
+  "settingLabelDirectoryUpcomingWindowDays": "The list of members shows who comes in the next",
   "@settingLabelDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelDunningFirstAfterDays": "Days to pay before the first reminder",
+  "settingLabelDunningFirstAfterDays": "The first reminder is due after",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
@@ -69908,7 +69940,7 @@
   "@settingLabelEinvoiceInboxMaxBytes": {
     "description": "#5145 Settings: the largest supplier e-invoice the inbox reads."
   },
-  "settingLabelEinvoiceStuckAttemptMinutes": "E-invoice attempt left half-way",
+  "settingLabelEinvoiceStuckAttemptMinutes": "An e-invoice that was not sent is reported after",
   "@settingLabelEinvoiceStuckAttemptMinutes": {
     "description": "#4325 settings: Setting label."
   },
@@ -69984,7 +70016,7 @@
   "@settingLabelMenuStaffFirstActivity": {
     "description": "#4620 a setting: the staff's first main activity"
   },
-  "settingLabelMessagingEditWindowMinutes": "Message edit window",
+  "settingLabelMessagingEditWindowMinutes": "A sent message can be changed for",
   "@settingLabelMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting label."
   },
@@ -70052,7 +70084,7 @@
   "@settingLabelPersonalReservationWindowDays": {
     "description": "#2553 settings: Setting label."
   },
-  "settingLabelPresenceOnlineWindowMinutes": "Online window",
+  "settingLabelPresenceOnlineWindowMinutes": "Somebody counts as online for",
   "@settingLabelPresenceOnlineWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },
@@ -70064,15 +70096,15 @@
   "@settingLabelPrivacyMemberSelfService": {
     "description": "Shown as the text in settings labels (workspace)."
   },
-  "settingLabelPurchaseItemCostMethod": "How an item's unit cost is read in the margins",
+  "settingLabelPurchaseItemCostMethod": "The cost of an item in the margins is",
   "@settingLabelPurchaseItemCostMethod": {
     "description": "#3294 step 4 items on purchase lines"
   },
-  "settingLabelPurchasePaymentChecker": "Payments a second person records from (currency units)",
+  "settingLabelPurchasePaymentChecker": "A second person records payments from",
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchaseSingleApproval": "Amount below which one person may decide their own bills and reimbursements (currency units)",
+  "settingLabelPurchaseSingleApproval": "One person may approve a bill below",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -70080,27 +70112,27 @@
   "@settingLabelPurchaseSupplierLookupPerMinute": {
     "description": "#2863 supplier lookup"
   },
-  "settingLabelPurchaseSupplierLookupTimeoutSeconds": "Supplier lookup wait (seconds)",
+  "settingLabelPurchaseSupplierLookupTimeoutSeconds": "A supplier lookup gives up after",
   "@settingLabelPurchaseSupplierLookupTimeoutSeconds": {
     "description": "#2863 supplier lookup"
   },
-  "settingLabelPurchaseVarianceTolerance": "Bill variance tolerance",
+  "settingLabelPurchaseVarianceTolerance": "A bill may differ from its order by",
   "@settingLabelPurchaseVarianceTolerance": {
     "description": "#4968 purchase controls"
   },
-  "settingLabelQuoteDefaultValidity": "Default validity of a quote",
+  "settingLabelQuoteDefaultValidity": "A new quote is valid for",
   "@settingLabelQuoteDefaultValidity": {
     "description": "#4291 label of the setting quotes.default_validity_days"
   },
-  "settingLabelQuoteLineNumberStep": "Line number step of quotes and orders",
+  "settingLabelQuoteLineNumberStep": "Lines of quotes and orders are numbered in steps of",
   "@settingLabelQuoteLineNumberStep": {
     "description": "#4996 label of the setting quotes.line_number_step"
   },
-  "settingLabelQuoteMaxValidity": "Longest validity of a quote",
+  "settingLabelQuoteMaxValidity": "A quote may be valid for at most",
   "@settingLabelQuoteMaxValidity": {
     "description": "#4291 label of the setting quotes.max_validity_days"
   },
-  "settingLabelReadinessRecentExportDays": "Recent export window",
+  "settingLabelReadinessRecentExportDays": "An export of the data counts as recent for",
   "@settingLabelReadinessRecentExportDays": {
     "description": "#2487 settings: Setting label."
   },
@@ -70120,7 +70152,7 @@
   "@settingLabelReportsDesignImportMaxBytes": {
     "description": "#5145 Settings: the largest report design or layout file an import reads."
   },
-  "settingLabelRetentionUsYears": "Record retention, US state (years)",
+  "settingLabelRetentionUsYears": "The US state asks to keep records for",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
@@ -70132,7 +70164,7 @@
   "@settingLabelSalesDeliveryCharges": {
     "description": "the name of the setting sales.delivery_charges"
   },
-  "settingLabelSalesMaxOrderDiscount": "Largest discount on an order (%)",
+  "settingLabelSalesMaxOrderDiscount": "Largest discount on an order",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
@@ -70164,11 +70196,11 @@
   "@settingLabelSecurityBadgeSigninWhere": {
     "description": "Shown as a text in settings labels (workspace)."
   },
-  "settingLabelSecurityBadgeWorkspaceFailureLimit": "Workspace badge failure ceiling",
+  "settingLabelSecurityBadgeWorkspaceFailureLimit": "Wrong PINs that pause the badges for everybody",
   "@settingLabelSecurityBadgeWorkspaceFailureLimit": {
     "description": "Shown as a text in settings labels (workspace)."
   },
-  "settingLabelSecurityInvitationExpiryDays": "Invitation validity",
+  "settingLabelSecurityInvitationExpiryDays": "An invitation is valid for",
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
@@ -70180,7 +70212,7 @@
   "@settingLabelSessionsAppointmentBufferBeforeMinutes": {
     "description": "#3637 the setting: the buffer before an appointment"
   },
-  "settingLabelSessionsAppointmentDepositPercent": "Appointments: deposit (% of the price)",
+  "settingLabelSessionsAppointmentDepositPercent": "Appointments: deposit, as a share of the price",
   "@settingLabelSessionsAppointmentDepositPercent": {
     "description": "#3637 the setting: the share of the price asked as a deposit"
   },
@@ -70196,23 +70228,23 @@
   "@settingLabelSessionsAppointmentStepMinutes": {
     "description": "#3637 the setting: the step between two free times"
   },
-  "settingLabelSessionsAttendanceCloseMinutes": "Classes: attendance closes (minutes after)",
+  "settingLabelSessionsAttendanceCloseMinutes": "Classes: attendance stays open after the end for",
   "@settingLabelSessionsAttendanceCloseMinutes": {
     "description": "#3635 settings: label of sessions.attendance_close_minutes"
   },
-  "settingLabelSessionsBookingClosesMinutes": "Classes: booking closes (minutes before)",
+  "settingLabelSessionsBookingClosesMinutes": "Classes: booking closes before the start by",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsBookingOpensDays": "Classes: booking opens (days before)",
+  "settingLabelSessionsBookingOpensDays": "Classes: booking opens before the start by",
   "@settingLabelSessionsBookingOpensDays": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsCancelDeadlineHours": "Classes: cancel in time until (hours before)",
+  "settingLabelSessionsCancelDeadlineHours": "Classes: cancelling in time ends before the start by",
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsCheckInOpensMinutes": "Classes: check-in opens (minutes before)",
+  "settingLabelSessionsCheckInOpensMinutes": "Classes: check-in opens before the start by",
   "@settingLabelSessionsCheckInOpensMinutes": {
     "description": "#3635 settings: label of sessions.check_in_opens_minutes"
   },
@@ -70260,7 +70292,7 @@
   "@settingLabelSessionsMinParticipants": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsMinParticipantsCheckHours": "Classes: the smallest class is checked (hours before)",
+  "settingLabelSessionsMinParticipantsCheckHours": "Classes: the smallest class is checked before the start by",
   "@settingLabelSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -70280,7 +70312,7 @@
   "@settingLabelSessionsReminderLeadMinutes": {
     "description": "#3639 the setting: how long before a session its reminder is sent"
   },
-  "settingLabelSessionsRequestCloseHours": "Classes: requests close before the start",
+  "settingLabelSessionsRequestCloseHours": "Classes: requests close before the start by",
   "@settingLabelSessionsRequestCloseHours": {
     "description": "label of the setting sessions.request_close_hours"
   },
@@ -70344,7 +70376,7 @@
   "@settingLabelSessionsRoomReserveUntilMinute": {
     "description": "label of the setting sessions.room_reserve_until_minute"
   },
-  "settingLabelSessionsSelfCheckInMinutes": "Classes: self check-in (minutes before)",
+  "settingLabelSessionsSelfCheckInMinutes": "Classes: self check-in opens before the start by",
   "@settingLabelSessionsSelfCheckInMinutes": {
     "description": "#3635 settings: label of sessions.self_check_in_minutes"
   },
@@ -70352,7 +70384,7 @@
   "@settingLabelSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsWaitingPromoteUntilMinutes": "Classes: a freed place moves someone in until (minutes before)",
+  "settingLabelSessionsWaitingPromoteUntilMinutes": "Classes: the waiting list stops moving up before the start by",
   "@settingLabelSessionsWaitingPromoteUntilMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -70364,19 +70396,19 @@
   "@settingLabelStockAllowNegative": {
     "description": "a workspace setting's label (#3824)"
   },
-  "settingLabelStockCycleCountHighValueMinor": "Cycle count: high-value threshold",
+  "settingLabelStockCycleCountHighValueMinor": "Goods count as valuable from",
   "@settingLabelStockCycleCountHighValueMinor": {
     "description": "#4295 settings: Setting label."
   },
-  "settingLabelStockCycleCountOverdueDays": "Cycle count: overdue after",
+  "settingLabelStockCycleCountOverdueDays": "A count past its due date is reported after",
   "@settingLabelStockCycleCountOverdueDays": {
     "description": "#4295 settings: Setting label."
   },
-  "settingLabelStockExpiryHorizonDays": "Expiry report: look ahead",
+  "settingLabelStockExpiryHorizonDays": "The expiry report looks ahead",
   "@settingLabelStockExpiryHorizonDays": {
     "description": "#4431 setting label"
   },
-  "settingLabelStockGroupDefaultCountDays": "Default count cycle (days)",
+  "settingLabelStockGroupDefaultCountDays": "Goods are counted every",
   "@settingLabelStockGroupDefaultCountDays": {
     "description": "#4361 setting label/hint"
   },
@@ -70404,7 +70436,7 @@
   "@settingLabelStockTagReadUnitAsQuantity": {
     "description": "#4364 setting label/hint"
   },
-  "settingLabelStockTagRebindGraceDays": "Days before a retired tag is bound again",
+  "settingLabelStockTagRebindGraceDays": "A retired tag can be used again after",
   "@settingLabelStockTagRebindGraceDays": {
     "description": "#4362/#4359 setting label/hint"
   },
@@ -70440,7 +70472,7 @@
   "@settingLabelTraceTimingsRetentionDays": {
     "description": "#4731 Platform setting trace.timings_retention_days: its name in the settings editor"
   },
-  "settingLabelVatViesEvidenceDays": "VAT-number check freshness",
+  "settingLabelVatViesEvidenceDays": "A checked VAT number counts for",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
@@ -70487,6 +70519,10 @@
   "settingOriginWorkspace": "Set for this workspace",
   "@settingOriginWorkspace": {
     "description": "#2484 settings: Origin."
+  },
+  "settingPartFees": "Teachers’ fees",
+  "@settingPartFees": {
+    "description": "a small heading among the settings values"
   },
   "settingPlaceAmbiguous": "The code {code} is carried by several places: pick one. Invoices with goods are refused until you do.",
   "@settingPlaceAmbiguous": {
@@ -70572,6 +70608,22 @@
   "settingSaved": "Setting saved",
   "@settingSaved": {
     "description": "#2484 settings: Snackbar."
+  },
+  "settingSectionPeople": "Messages and people",
+  "@settingSectionPeople": {
+    "description": "the section of the settings values about messages, presence and the directory"
+  },
+  "settingSectionSecurity": "Security and records",
+  "@settingSectionSecurity": {
+    "description": "the section of the settings values about access, privacy and records"
+  },
+  "settingSectionSessions": "Classes, appointments and rooms",
+  "@settingSectionSessions": {
+    "description": "the section of the settings values about classes, appointments, rooms and teachers’ fees"
+  },
+  "settingSectionTechnical": "Technical",
+  "@settingSectionTechnical": {
+    "description": "the last section of the settings values: what only tunes the program"
   },
   "settingServiceGone": "The service chosen is no longer on offer. Choose another.",
   "@settingServiceGone": {
@@ -70758,6 +70810,10 @@
   "@settingsEmpty": {
     "description": "#2484 settings: Empty editor."
   },
+  "settingsFind": "Find a value",
+  "@settingsFind": {
+    "description": "the hint of the filter over the settings values"
+  },
   "settingsFrontCamera": "Scan with the front camera",
   "@settingsFrontCamera": {
     "description": "Settings switch: badge QR scanning uses the screen-side camera (default on)"
@@ -70765,6 +70821,19 @@
   "settingsFrontCameraDesc": "Badges are read with the screen-side camera — turn off to use the back camera.",
   "@settingsFrontCameraDesc": {
     "description": "Subtitle of the front-camera switch"
+  },
+  "settingsInstallationOnly": "Only the operator of this installation can see its values.",
+  "@settingsInstallationOnly": {
+    "description": "the page of the installation’s values, opened by somebody else"
+  },
+  "settingsNoMatch": "No value matches “{query}”.",
+  "@settingsNoMatch": {
+    "description": "the filter over the settings values found nothing",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
   },
   "settingsOfflineRegistry": "Showing the built-in defaults: the server could not be reached, so nothing can be changed now.",
   "@settingsOfflineRegistry": {

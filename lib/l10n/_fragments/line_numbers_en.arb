@@ -60,7 +60,7 @@
   "@lineNumberFix": {
     "description": "#4996 a save refused while a line number is refused"
   },
-  "settingLabelQuoteLineNumberStep": "Line number step of quotes and orders",
+  "settingLabelQuoteLineNumberStep": "Lines of quotes and orders are numbered in steps of",
   "@settingLabelQuoteLineNumberStep": {
     "description": "#4996 label of the setting quotes.line_number_step"
   },

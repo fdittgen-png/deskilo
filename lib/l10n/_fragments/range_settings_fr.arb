@@ -12,7 +12,7 @@
   "@settingUnitMonths": {
     "description": "#2487 settings: Unit."
   },
-  "settingLabelReadinessRecentExportDays": "Fenêtre d’export récent",
+  "settingLabelReadinessRecentExportDays": "Un export des données compte comme récent pendant",
   "@settingLabelReadinessRecentExportDays": {
     "description": "#2487 settings: Setting label."
   },
@@ -60,7 +60,7 @@
   "@settingHintMcpNoticeReadRetentionDays": {
     "description": "#2487 retention settings"
   },
-  "settingLabelVatViesEvidenceDays": "Fraîcheur du contrôle du numéro de TVA",
+  "settingLabelVatViesEvidenceDays": "Un numéro de TVA vérifié vaut pendant",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
@@ -72,7 +72,7 @@
   "@settingGroupVat": {
     "description": "#2487 retention settings"
   },
-  "settingLabelRetentionUsYears": "Conservation aux États-Unis, État (années)",
+  "settingLabelRetentionUsYears": "L'État américain demande de garder les pièces pendant",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
@@ -84,7 +84,7 @@
   "@settingUnitYears": {
     "description": "#2571 retention settings"
   },
-  "settingLabelPurchaseSingleApproval": "Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)",
+  "settingLabelPurchaseSingleApproval": "Une seule personne peut approuver une facture de moins de",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -92,7 +92,7 @@
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchasePaymentChecker": "Paiements enregistrés par une seconde personne à partir de (unités monétaires)",
+  "settingLabelPurchasePaymentChecker": "Une seconde personne enregistre les paiements à partir de",
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },

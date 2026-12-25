@@ -1076,7 +1076,7 @@ Che cosa attende una conferma:
 
 Vuole tutto ciò che ha una data in un unico posto: le Sue prenotazioni, le lezioni, gli avvisi, i messaggi, i pagamenti in scadenza. Il Calendario mostra ogni cosa nel suo giorno e alla sua ora, e ogni voce apre la propria origine.
 
-![](assets/help/images/user-reserve-calendar.it.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -1100,7 +1100,7 @@ Vuole tutto ciò che ha una data in un unico posto: le Sue prenotazioni, le lezi
 
 Vuole vedere un giorno, una settimana o un mese a colpo d'occhio, oppure leggerli come elenco.
 
-![](assets/help/images/user-reserve-calendar-views.it.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-views.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -1147,7 +1147,7 @@ I Suoi piani sono cambiati. Prenda la prenotazione nel Calendario e la metta dov
 
 Le è stato chiesto di confermare qualcosa. Il numero su **Avvisi** nel Calendario dice quante decisioni La aspettano.
 
-![](assets/help/images/user-reserve-calendar-decisions.it.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-decisions.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -1168,7 +1168,7 @@ Le è stato chiesto di confermare qualcosa. Il numero su **Avvisi** nel Calendar
 
 Cerca solo prenotazioni, oppure una sola sala. **Filtri** mostra ciò che Le serve e lascia fuori il resto.
 
-![](assets/help/images/user-reserve-calendar-filters.it.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-filters.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -1190,7 +1190,7 @@ Cerca solo prenotazioni, oppure una sola sala. **Filtri** mostra ciò che Le ser
 
 Vuole una prenotazione, o tutto ciò che è sullo schermo, nel calendario del Suo telefono o del Suo computer. L'app scrive un file di calendario standard che Google, Outlook, Apple e altri importano.
 
-![](assets/help/images/user-reserve-calendar-file.it.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-file.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -2893,7 +2893,7 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 - Un'altra persona decide una fattura che Lei ha registrato o inviato: la sua pagina mostra **In attesa di:** e i nomi di chi può.
 - Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
 - Su un lato di prova che non è mai stato reale, il proprietario approva e paga da solo la propria fattura, anche se un'altra persona potrebbe farlo. La pagina dice chi deciderebbe sul lato reale: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
-- **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
+- **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Una sola persona può approvare una fattura sotto**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
 - Una parola dice a che punto è la fattura, sulla sua pagina e nella lista: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state).
 - Una fattura che addebita più della merce accettata è **In sospeso** una volta approvata. Quando il fornitore la corregge, tocchi **Registra la nota di credito** nella sua pagina: veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
@@ -2999,6 +2999,7 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 **Da sapere**
 
 - **La merce che hai comprato e portato tu** non ha bisogno di un ordine prima: in **Nuovo ordine** scegli il fornitore, gli articoli e le quantità, poi tocca **Già qui**. L’ordine è salvato e segnato come inviato, senza e-mail, e si apre questo modulo. Se lo chiudi, l’ordine aspetta la sua consegna.
+- **Un ordine che ha già fatto Lei**, per telefono o nel negozio del fornitore: concluda il modulo con **Salva e segna come inviato**. L’ordine viene salvato e segnato come inviato in un solo passo, senza e-mail, e si apre la sua pagina. Se non si riesce a segnarlo, la bozza resta e la pagina dice perché: tocchi lì **Segna come inviato**.
 - Una riga di un nuovo ordine parte con l’unità, il prezzo e l’IVA con cui si compra l’articolo; per un fornitore estero l’IVA la scegli tu. **Ultimo prezzo pagato** mostra il prezzo dell’ultima fattura. Se cambi il prezzo, **Ricorda per questo fornitore** lo conserva per il prossimo ordine, appena questo è inviato.
 - È accettato ciò che è arrivato meno ciò che è rifiutato. La merce rifiutata non entra mai a magazzino.
 - **Metti la merce a magazzino** è attivo quando l’attività tiene a magazzino un articolo dell’ordine. La merce va al posto abituale di ogni articolo, al prezzo dell’ordine. Disattivalo per registrare solo la consegna.
@@ -3008,6 +3009,7 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 - La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.
 - Una bozza non ha ancora un numero. Indica il giorno in cui è stata iniziata, le righe e il totale, per distinguere due bozze.
 - Quando della merce è stata accettata e nessuna fattura nomina l’ordine, **Registrare la fattura del fornitore** apre la fattura con il fornitore e l’ordine scelti.
+- Una fattura registrata per l’ordine sta nella sua pagina con numero, stato e importo, e così una nota di credito. La tocchi per aprirla; **Indietro** riporta all’ordine. Una fattura ritirata non viene nominata.
 - Il fornitore ha fatturato merce rifiutata? Una volta approvata quella fattura, l’ordine mostra **Registra la nota di credito**: veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 
 **Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills)
@@ -3075,8 +3077,8 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
 - Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
-- Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
-- Nelle impostazioni dello spazio, **Pagamenti registrati da una seconda persona a partire da (unità monetarie)** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
+- Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto quello dell'impostazione **Una sola persona può approvare una fattura sotto**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
+- Nelle impostazioni dello spazio, **Una seconda persona registra i pagamenti a partire da** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
 - Registrare un pagamento richiede **Registrare i pagamenti ai soci**; una compensazione richiede **Emettere fatture e riconciliare pagamenti**.
 
 **Vedi anche:** [La pagina Cassa](help:user.money.cash)
@@ -3422,7 +3424,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 
 **Destinatari:** Amministratore · Proprietario
 
-Apra **Acquisti** e poi **Fornitori**. Il saldo da pagare a ciascun fornitore è distinto dalla spesa annuale dei documenti di acquisto; le valute sono mostrate separatamente. Un importo in sospeso fa parte del saldo, ma non è attualmente pagabile.
+**Fornitori** è nel menu non appena è attivo **Acquisti** o **Scorte dalle spese**. Apra **Acquisti** e poi **Fornitori**. Il saldo da pagare a ciascun fornitore è distinto dalla spesa annuale dei documenti di acquisto; le valute sono mostrate separatamente. Un importo in sospeso fa parte del saldo, ma non è attualmente pagabile.
 
 Scelga **Vedi debiti verso il fornitore** per consultare le sue fatture e gli importi residui. Usi **Carica altro** quando disponibile. Se il saldo o l'elenco non sono disponibili, riprovi invece di considerarli zero. Acquisti deve essere attivo e serve il permesso di vedere le finanze o gestire gli acquisti.
 
@@ -3470,10 +3472,10 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 
 **Passaggi**
 
-1. Chieda all’altra azienda un codice di collegamento. Il suo amministratore apre **Spazio di coworking**, poi **Codici di collegamento per i fornitori**, sceglie **Crea un codice** e lo copia con **Copia il codice**. Il codice è mostrato solo allora; vale una volta, per due settimane.
+1. Chieda all’altra azienda un codice di collegamento. Il suo amministratore apre **Spazio di lavoro**, poi **Codici di collegamento per i fornitori**, sceglie **Crea un codice** e lo copia con **Copia il codice**. Il codice è mostrato solo allora; vale una volta, per due settimane.
 2. Per un cliente o fornitore che ha già, scelga **Gestire** in **Azienda collegata**, inserisca il codice e scelga **Chiedi all’azienda**. Per un insegnante faccia lo stesso nella sua scheda.
 3. Se non lo ha ancora, inizi un nuovo cliente o fornitore, inserisca il codice in **È su DesKilo? Inserisca il suo codice** e scelga **Chiedere il collegamento**. La scheda nasce con il solo nome; gli altri dati arrivano con la conferma.
-4. L’altra azienda è avvisata nella sua posta in arrivo. Il suo amministratore apre **Spazio di coworking**, poi **Aziende collegate**, e sceglie **Conferma** o **Rifiuta**. Alla conferma gli viene chiesto se aggiungerLa ai propri fornitori o clienti: una scheda nuova, una che ha già o **Non aggiungerla**. Una sola risposta collega allora entrambe le direzioni.
+4. L’altra azienda è avvisata nella sua posta in arrivo. Il suo amministratore apre **Spazio di lavoro**, poi **Aziende collegate**, e sceglie **Conferma** o **Rifiuta**. Alla conferma gli viene chiesto se aggiungerLa ai propri fornitori o clienti: una scheda nuova, una che ha già o **Non aggiungerla**. Una sola risposta collega allora entrambe le direzioni.
 5. Lei riceve la risposta. La scheda dice poi con quale azienda è collegata e da quando.
 
 **Da sapere**
@@ -3629,9 +3631,9 @@ Se il cliente vuole gli articoli entro un certo giorno, indicare **Desiderato en
 
 Quando il cliente ha risposto, scegliere **Registrare la risposta** su un preventivo inviato: si registra la sua risposta come emittente (accettato o rifiutato, la data, come è arrivata); è l'annotazione dell'emittente, non la firma del cliente, e un'offerta oltre la sua data non può più essere accettata. Per un preventivo accettato scegliere **Fatturare questo preventivo**, fissare le date e **Controllare la fattura**: la fattura viene mostrata in anteprima dalla revisione accettata e confrontata con quanto accettato. Se differisce (sono cambiati la data, i dati del cliente o i fatti fiscali), si conferma di averla rivista; ciò che non può ancora essere emesso viene indicato. Poi **Emettere la fattura**: un preventivo dà una sola fattura, qualunque cosa succeda poi a quella fattura.
 
-Per quanto tempo un nuovo preventivo resta valido quando non indica una data di fine, e la validità massima che accetta, sono impostazioni proprie: **Validità predefinita di un preventivo** (all’inizio 30 giorni) e **Validità massima di un preventivo** (all’inizio 365 giorni), nelle impostazioni dello spazio. Una validità maggiore viene rifiutata al salvataggio del preventivo.
+Per quanto tempo un nuovo preventivo resta valido quando non indica una data di fine, e la validità massima che accetta, sono impostazioni proprie: **Un nuovo preventivo è valido per** (all’inizio 30 giorni) e **Un preventivo può essere valido al massimo** (all’inizio 365 giorni), nelle impostazioni dello spazio. Una validità maggiore viene rifiutata al salvataggio del preventivo.
 
-**Numeri di riga.** Ogni riga di un preventivo o di un ordine cliente ha un numero di al massimo quattro cifre, e le righe seguono l'ordine dei loro numeri. Un nuovo documento numera le righe 0010, 0020, 0030; una riga aggiunta in fondo prende l'ultimo numero più 10. Le frecce accanto al numero di una riga la spostano su o giù: prende un numero tra le sue nuove vicine (la metà del primo in cima) e le altre righe tengono il loro. Solo quando lì non resta alcun numero libero, le righe seguenti avanzano di uno, fino al prossimo spazio, e una nota indica le righe cambiate. Può scrivere un numero da sé, come lo vuole (007 resta 007): solo cifre, da 1 a 9999, e nessuno che un'altra riga abbia già (007 e 0007 sono lo stesso numero). **Rinumera le righe** riporta ogni riga a 0010, 0020, …. Un ordine fatto da un preventivo tiene i numeri del preventivo, e il preventivo e la conferma d'ordine stampati li mostrano. Lo scarto di 10 è la sua impostazione **Passo dei numeri di riga di preventivi e ordini**, nelle impostazioni dello spazio.
+**Numeri di riga.** Ogni riga di un preventivo o di un ordine cliente ha un numero di al massimo quattro cifre, e le righe seguono l'ordine dei loro numeri. Un nuovo documento numera le righe 0010, 0020, 0030; una riga aggiunta in fondo prende l'ultimo numero più 10. Le frecce accanto al numero di una riga la spostano su o giù: prende un numero tra le sue nuove vicine (la metà del primo in cima) e le altre righe tengono il loro. Solo quando lì non resta alcun numero libero, le righe seguenti avanzano di uno, fino al prossimo spazio, e una nota indica le righe cambiate. Può scrivere un numero da sé, come lo vuole (007 resta 007): solo cifre, da 1 a 9999, e nessuno che un'altra riga abbia già (007 e 0007 sono lo stesso numero). **Rinumera le righe** riporta ogni riga a 0010, 0020, …. Un ordine fatto da un preventivo tiene i numeri del preventivo, e il preventivo e la conferma d'ordine stampati li mostrano. Lo scarto di 10 è la sua impostazione **Le righe di preventivi e ordini sono numerate a passi di**, nelle impostazioni dello spazio.
 
 Su un preventivo inviato, **Condividi il PDF** apre l’offerta come documento: un preventivo, con un riferimento proprio e la durata di validità, il cliente, le righe e quanto risultano, così come sono state fissate all’invio (il netto, l’IVA per aliquota e il totale). Non è mai una fattura e non reca alcun numero di fattura. Può visualizzarlo, salvarlo o condividerlo.
 
@@ -3671,7 +3673,7 @@ Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'alt
 
 **Pagato in anticipo.** Quando il denaro arriva prima della fattura, apra l'ordine confermato e scelga **Registra un pagamento**: il cliente è quello dell'ordine, il metodo quello concordato e l'importo ciò che resta del suo totale; cambi ciò che è diverso. I pagamenti di un ordine non superano mai il suo totale. Come ogni pagamento che registra per qualcun altro, attende la sua conferma, e fino ad allora l'ordine dice che l'importo la attende. Un cliente senza account non può confermarlo, lo fanno i suoi validatori: qualcuno diverso da Lei, oppure Lei come proprietario se la regola di convalida dei pagamenti dice **La proprietà può convalidare il proprio**. Poi l'ordine dice quanto è stato ricevuto in anticipo, e il denaro è un credito sul conto del cliente. Non è una fattura e non vi si calcola IVA: a seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria. Una volta fatturato, l'ordine propone **Assegna … a questa fattura**, che apre il pagamento con le fatture aperte del cliente; nulla viene assegnato da solo. Se annulla l'ordine, il credito resta sul conto del cliente. Quando l'ordine è fatturato, un pagamento si registra sulla sua fattura, come su ogni altra: la apra e tocchi **Pagamento ricevuto**; lo stesso metodo e ciò che resta da pagare sono già compilati, vedere [Seguire una fattura](help:user.invoicing.open).
 
-**Uno sconto sull'ordine.** In **Sconto sull'ordine**, nell'editor, indicare una percentuale da 0 a 100 sull'intero ordine. Ogni riga che vende qualcosa del catalogo costa allora il suo prezzo di listino meno quella percentuale, e mostra **Sconto sull'ordine** con il prezzo di listino e la percentuale accanto. Prende il posto di quanto concordato con il cliente e di una promozione, anche quando sono più bassi: accanto alla riga si legge comunque quale **sarebbe il prezzo negoziato**. I prezzi inseriti a mano restano, come le righe che non vendono nulla del catalogo, per esempio le spese di consegna, e gli articoli senza prezzo di listino. Lo sconto è sempre tolto dal prezzo di listino, quindi conta una volta sola, per quante volte si salvi. Svuotando il campo e salvando, le righe riprendono i prezzi configurati. Una modifica mantiene lo sconto e i prezzi confermati; cambiando lì lo sconto, le sue righe sono ricalcolate. Lo sconto massimo consentito è l'impostazione **Sconto massimo su un ordine (%)**. Un preventivo non ha questo sconto.
+**Uno sconto sull'ordine.** In **Sconto sull'ordine**, nell'editor, indicare una percentuale da 0 a 100 sull'intero ordine. Ogni riga che vende qualcosa del catalogo costa allora il suo prezzo di listino meno quella percentuale, e mostra **Sconto sull'ordine** con il prezzo di listino e la percentuale accanto. Prende il posto di quanto concordato con il cliente e di una promozione, anche quando sono più bassi: accanto alla riga si legge comunque quale **sarebbe il prezzo negoziato**. I prezzi inseriti a mano restano, come le righe che non vendono nulla del catalogo, per esempio le spese di consegna, e gli articoli senza prezzo di listino. Lo sconto è sempre tolto dal prezzo di listino, quindi conta una volta sola, per quante volte si salvi. Svuotando il campo e salvando, le righe riprendono i prezzi configurati. Una modifica mantiene lo sconto e i prezzi confermati; cambiando lì lo sconto, le sue righe sono ricalcolate. Lo sconto massimo consentito è l'impostazione **Sconto massimo su un ordine**. Un preventivo non ha questo sconto.
 
 **Con chi parlare.** La scheda di un cliente elenca, in **Contatti**, le persone che conoscete presso quel cliente (mostrata finché gli ordini dei clienti sono attivi). Chi gestisce i clienti ne aggiunge una con **Nuovo contatto**: un nome, una funzione, un'e-mail, un telefono e una nota, e può renderne uno il **Contatto preferito**. **Ritira** mantiene un contatto sugli ordini che lo nominano ma non lo suggerisce più per niente di nuovo, e **Ripristina** lo annulla; **Cancella** rimuove i dati della persona dal cliente, e un ordine che la nominava conserva la propria copia. Nell'editor dell'ordine, **Referente** suggerisce i contatti del cliente, il preferito per primo, poi, quando il cliente è collegato a un'altra azienda, le persone della scheda pubblicata di quell'azienda. Scegliete **Altra persona** per inserire qualcuno, e **Salva come contatto** per tenerlo come contatto del cliente. L'ordine conserva una copia della persona; una volta confermato l'ordine, quella copia è fissa, così un contatto modificato o cancellato in seguito la lascia com'era. La pagina dell'ordine indica **Referente:**, e la condivisione della sua conferma propone prima l'e-mail del referente, altrimenti quella del cliente.
 
@@ -4042,7 +4044,7 @@ In Germania una vendita alla cassa è definitiva appena una TSE (dispositivo tec
 
 Ogni vendita di una cassa tedesca ha allora una transazione TSE dalla sua prima riga: il primo articolo messo nel carrello la avvia, ogni modifica del carrello aggiorna la stessa transazione, e il pagamento la conclude e firma la vendita. Una volta chiesto il pagamento, il carrello attende la risposta della TSE: per modificarlo, il pagamento della vendita viene prima annullato, e una vendita firmata si chiude così come è stata firmata. Una vendita lasciata prima del pagamento (carrello svuotato, o abbandonato per il cliente successivo) ha la sua transazione annullata presso la TSE, e una vendita ancora aperta alla chiusura della sessione di cassa viene annullata allora; ciò che non ha raggiunto la TSE vi viene annullato appena risponde di nuovo. Se la cassa non ha ancora raggiunto la TSE, la interroga un'altra volta prima di rifiutare la vendita, mai in un ciclo. Lo scontrino stampa la transazione TSE, il suo inizio e la sua fine, il contatore delle firme, la firma, il numero di serie della TSE e quello della cassa, e il codice QR della TSE. Quando la TSE non è raggiungibile la vendita resta definitiva, il guasto viene registrato e lo scontrino stampa **Guasto della TSE: questo scontrino non è firmato dalla TSE**. Una correzione di una vendita tedesca (un reso o l'annullamento delle sue righe) viene firmata allo stesso modo, come transazione propria con gli importi che accredita, negativi, e il suo scontrino li stampa; con la TSE non raggiungibile è definitiva con il suo guasto. Anche il denaro restituito per una correzione e i contanti versati nel cassetto o prelevati da esso vengono firmati, ciascuno come transazione propria; con la TSE non raggiungibile vengono registrati con il guasto. Nella Demo, la cassa della casa di Lipsia è tedesca: una tazza firmata dalla TSE e resa, anche il reso firmato, e una seconda venduta mentre la TSE non era raggiungibile.
 
-**Messa in servizio.** Una cassa vende solo una volta messa in servizio dove si trova. La disponibilità della cassa (il pulsante lista di controllo della cassa) indica, sotto **Messa in servizio**, ciò che chiede il paese: in Francia con l'obbligo di cassa il **Certificato o attestazione della versione dell'app** e l'**Identificativo di installazione della cassa**; in Germania la **Certificazione della TSE** della TSS collegata, la **Registrazione della cassa come client presso il fornitore TSE** per ogni cassa e una TSE collegata in produzione (una TSS di prova non mette in servizio nulla). Il titolare registra ciascuna con **Registra una prova**: il suo riferimento, la versione dell'app che copre quando ne copre una, e facoltativamente fino a quando vale. Una prova registrata per un'altra versione, un'altra sede o un'altra TSS, o scaduta, non conta più. Senza, il titolare può **Concedi un'esenzione** con la sua **Motivazione** e il giorno in cui **Scade il**, entrambi obbligatori; la disponibilità dice allora **Esentata fino al** quel giorno, e dopo la cassa non è più messa in servizio. La messa in servizio è verificata di nuovo all'apertura di una cassa e prima che ogni vendita sia numerata. Un cassiere vede lo stato e le sue date; le prove, la motivazione dell'esenzione e il motivo di un guasto sono mostrati al titolare e a chi gestisce le sedi. In Germania una cassa la cui TSE non risponde continua a vendere, e ogni scontrino stampa il guasto della TSE e quando è iniziato; quando il guasto supera il **Termine per guasto TSE (ore)** (un'impostazione del banco, 48 per impostazione predefinita: un valore del prodotto, non una soglia di legge, da far confermare da un consulente fiscale), le nuove vendite sono rifiutate finché la TSE non risponde o il titolare sceglie **Riapri le vendite** con un **Motivo**, che riapre le vendite per un periodo in più. Per impostazione predefinita la messa in servizio si limita ad avvisare: una cassa non messa in servizio continua ad aprire e vendere sotto un avviso di ciò che manca, ogni sessione e scontrino lo registra, e anche il termine per guasto si limita ad avvisare. Il titolare porta **Messa in servizio delle casse** a **Imporre** con **Cambia la modalità di messa in servizio**, accettato solo quando sono registrate le prove o un'esenzione; allora valgono i rifiuti sopra.
+**Messa in servizio.** Una cassa vende solo una volta messa in servizio dove si trova. La disponibilità della cassa (il pulsante lista di controllo della cassa) indica, sotto **Messa in servizio**, ciò che chiede il paese: in Francia con l'obbligo di cassa il **Certificato o attestazione della versione dell'app** e l'**Identificativo di installazione della cassa**; in Germania la **Certificazione della TSE** della TSS collegata, la **Registrazione della cassa come client presso il fornitore TSE** per ogni cassa e una TSE collegata in produzione (una TSS di prova non mette in servizio nulla). Il titolare registra ciascuna con **Registra una prova**: il suo riferimento, la versione dell'app che copre quando ne copre una, e facoltativamente fino a quando vale. Una prova registrata per un'altra versione, un'altra sede o un'altra TSS, o scaduta, non conta più. Senza, il titolare può **Concedi un'esenzione** con la sua **Motivazione** e il giorno in cui **Scade il**, entrambi obbligatori; la disponibilità dice allora **Esentata fino al** quel giorno, e dopo la cassa non è più messa in servizio. La messa in servizio è verificata di nuovo all'apertura di una cassa e prima che ogni vendita sia numerata. Un cassiere vede lo stato e le sue date; le prove, la motivazione dell'esenzione e il motivo di un guasto sono mostrati al titolare e a chi gestisce le sedi. In Germania una cassa la cui TSE non risponde continua a vendere, e ogni scontrino stampa il guasto della TSE e quando è iniziato; quando il guasto supera quanto consente **La cassa continua senza la sua TSE per** (un'impostazione del banco, 48 ore per impostazione predefinita: un valore del prodotto, non una soglia di legge, da far confermare da un consulente fiscale), le nuove vendite sono rifiutate finché la TSE non risponde o il titolare sceglie **Riapri le vendite** con un **Motivo**, che riapre le vendite per un periodo in più. Per impostazione predefinita la messa in servizio si limita ad avvisare: una cassa non messa in servizio continua ad aprire e vendere sotto un avviso di ciò che manca, ogni sessione e scontrino lo registra, e anche il termine per guasto si limita ad avvisare. Il titolare porta **Messa in servizio delle casse** a **Imporre** con **Cambia la modalità di messa in servizio**, accettato solo quando sono registrate le prove o un'esenzione; allora valgono i rifiuti sopra.
 
 #### Esportazione fiscale e scheda di comunicazione (Germania)
 
@@ -4128,7 +4130,7 @@ Attivi **Vendere offline, solo in contanti** (richiede la funzione delle session
 
 La cassa cerca da sola la connessione, e **Cerca subito la connessione** lo fa subito. Quando la connessione torna, le vendite vengono inviate in ordine, ciascuna con il numero con cui è stata fatta, così una vendita già ricevuta non viene mai contata due volte. La cassa dice poi quante sono state registrate e, per ogni vendita rifiutata dal server, perché (ad esempio il prezzo è cambiato oltre il consentito, o l'articolo non è più in vendita); i contanti di una vendita rifiutata restano nel conteggio del cassetto. Se nel frattempo la sessione è stata chiusa, la cassa dice: «La sessione è stata chiusa: queste vendite restano sul dispositivo per un responsabile.» Le vendite restano sul dispositivo finché un responsabile non le ha trattate.
 
-Tre impostazioni dell'attività limitano ciò che viene accettato: **Durata massima offline (minuti)**, **Massimo di vendite offline per sessione di cassa** e **Differenza di prezzo ammessa offline (%)**. Se i dati offline del dispositivo non sono leggibili, non si vende nulla offline e la cassa dice perché. I dati scritti da una versione più recente dell'app attendono il suo aggiornamento: non si elimina nulla. Se la memoria del dispositivo non ha risposto, **Rileggi** riprova. I dati leggibili ma non coerenti li ripara un responsabile con **Ripara i dati offline**: ogni vendita distinguibile viene conservata una volta e inviata, e due vendite diverse con lo stesso numero vengono trattenute. I dati del tutto illeggibili li elimina un responsabile con **Elimina i dati offline**, dopo un avviso: le loro vendite non vengono inviate. Prima di una riparazione o di un'eliminazione, i dati vengono messi da parte sul dispositivo così com'erano, con chi ha deciso; se non c'è spazio per questa copia, non si elimina nulla. Solo chi può configurare le casse ripara o elimina; a un cassiere viene detto che decide un responsabile.
+Tre impostazioni dell'attività limitano ciò che viene accettato: **La cassa può vendere senza connessione per**, **Vendite senza connessione per sessione di cassa, al massimo** e **Il prezzo di una vendita senza connessione può variare di**. Se i dati offline del dispositivo non sono leggibili, non si vende nulla offline e la cassa dice perché. I dati scritti da una versione più recente dell'app attendono il suo aggiornamento: non si elimina nulla. Se la memoria del dispositivo non ha risposto, **Rileggi** riprova. I dati leggibili ma non coerenti li ripara un responsabile con **Ripara i dati offline**: ogni vendita distinguibile viene conservata una volta e inviata, e due vendite diverse con lo stesso numero vengono trattenute. I dati del tutto illeggibili li elimina un responsabile con **Elimina i dati offline**, dopo un avviso: le loro vendite non vengono inviate. Prima di una riparazione o di un'eliminazione, i dati vengono messi da parte sul dispositivo così com'erano, con chi ha deciso; se non c'è spazio per questa copia, non si elimina nulla. Solo chi può configurare le casse ripara o elimina; a un cassiere viene detto che decide un responsabile.
 
 ### Scontrini e risposte della carta alla cassa
 
@@ -4890,7 +4892,7 @@ Vuole attivare o disattivare una singola funzionalità.
 
 Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworking e vuole che l’app si adatti. La guida di configurazione lo chiede al primo passo; qui può cambiarlo più tardi.
 
-<!-- image: user-workspace-settings--business-kind -->
+![](assets/help/images/user-workspace-settings--business-kind.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -4919,7 +4921,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 Vuole che lo spazio sappia dove ha sede. **Spazio di lavoro** mostra l'elenco delle sue sezioni: su un computer l'elenco resta accanto alla sezione che sta leggendo; su un telefono viene prima l'elenco e una sezione si apre al suo posto.
 
-![](assets/help/images/user-workspace-settings--country.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--country.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -4941,7 +4943,7 @@ Vuole che lo spazio sappia dove ha sede. **Spazio di lavoro** mostra l'elenco de
 
 Vuole che i prezzi e i giorni siano contati come li conta il suo spazio.
 
-![](assets/help/images/user-workspace-settings--currency-timezone.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--currency-timezone.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -4962,7 +4964,7 @@ Vuole che i prezzi e i giorni siano contati come li conta il suo spazio.
 
 Vuole che gli inviti e i documenti parlino la lingua della sua comunità.
 
-![](assets/help/images/user-workspace-settings--language.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--language.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -4983,7 +4985,7 @@ Vuole che gli inviti e i documenti parlino la lingua della sua comunità.
 
 Vuole che le sue fatture e lettere siano stampate sulla carta che usa il suo paese.
 
-<!-- image: user-workspace-settings--paper -->
+![](assets/help/images/user-workspace-settings--paper.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -5498,9 +5500,9 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 **Da sapere**
 
 - Servono i diritti **Vedere gli elenchi dei partecipanti delle lezioni** per leggere un elenco e **Registrare le presenze alle lezioni** per registrare le presenze. Gli amministratori li hanno per impostazione predefinita; gli altri li ricevono tramite la gestione dei ruoli.
-- Il personale registra da 30 minuti prima dell'inizio per impostazione predefinita (impostazione **Lezioni: apertura delle presenze (minuti prima)**); una persona si registra dall'app da 15 minuti prima fino alla fine (**Lezioni: registrazione autonoma (minuti prima)**, 0 la disattiva), mai su un posto che il personale ha segnato come assente. Chi si registra troppo presto legge quando si apre: **La registrazione si apre alle 12:00.**
+- Il personale registra da 30 minuti prima dell'inizio per impostazione predefinita (impostazione **Lezioni: apertura delle presenze prima dell'inizio**); una persona si registra dall'app da 15 minuti prima fino alla fine (**Lezioni: apertura della registrazione autonoma prima dell'inizio**, 0 la disattiva), mai su un posto che il personale ha segnato come assente. Chi si registra troppo presto legge quando si apre: **La registrazione si apre alle 12:00.**
 - Accanto all'ora di arrivo, l'elenco dice come è stata registrata la persona quando non è stato il personale: **Registrato dall'app** per chi si è registrato da sé, **Registrato all'ingresso** per un badge al tablet dell'ingresso.
-- Le presenze si chiudono 30 minuti dopo la fine per impostazione predefinita (impostazione **Lezioni: chiusura delle presenze (minuti dopo)**): dopo non si registra né si segna più nessuno, e chi non è venuto conta allora come assente secondo la regola delle assenze dell'attività.
+- Le presenze si chiudono 30 minuti dopo la fine per impostazione predefinita (impostazione **Lezioni: le presenze restano aperte dopo la fine per**): dopo non si registra né si segna più nessuno, e chi non è venuto conta allora come assente secondo la regola delle assenze dell'attività.
 - Dopo la chiusura, una persona segnata come assente che invece era presente può ancora contare: tocchi **Segnala un check-in in ritardo** sulla sua riga. È una richiesta che decidono i validatori (regola di validazione **Check-in in ritardo a un corso**); la riga resta **Non è venuto** finché non viene accettata. Accettata, la persona conta come registrata e ciò che il suo posto ha consumato torna una volta; rifiutata, nulla cambia. Un posto viene esaminato una sola volta, e non c'è un termine per chiederlo.
 - Su una sessione di **Le mie** ancora da tenere, tocchi **Chiedere un sostituto** se non può tenerla. Aggiunga una nota se lo desidera e tocchi **Inviare la richiesta**: le persone che pianificano le sessioni la ricevono una sola volta e decidono (regola di validazione **Sostituto per una sessione**). Lei resta l'insegnante della sessione finché la pianificazione non lo cambia; finché una richiesta è aperta, una seconda per la stessa sessione viene rifiutata.
 - Sopra le persone di una sessione si trova la sua **Nota della sessione**: una breve nota logistica (la sala è cambiata, i tappetini da portare), di 500 caratteri al massimo. Tocchi **Scrivi una nota** o **Modifica la nota**, poi **Salva la nota**; la nota indica chi l'ha scritta per ultimo e quando, e una nota vuota la elimina. Chi tiene la sessione e chi prenota per qualsiasi professionista la leggono e la scrivono; un altro professionista non ne vede nulla. La salute di un cliente o i dettagli del suo caso non vanno mai qui: appartengono alla scheda cliente.
@@ -5687,7 +5689,7 @@ Un’attività può tenere i propri registri della privacy: le sue **Politiche d
 
 I suoi articoli, preventivi e fatture sono misurati in unità, e alcune unità si convertono in altre: 1 km sono 1000 m. Ogni attività parte con quelle usuali (pezzo, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); lei aggiunge le sue, per esempio una matassa di cavo da 50 m.
 
-<!-- image: user-workspace-settings--units -->
+![](assets/help/images/user-workspace-settings--units.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -5731,7 +5733,7 @@ Un terminale di cassa è il piccolo schermo al banco che incassa. Lo si collega 
 - **Ritrovato da solo.** Un terminale collegato tramite questo dispositivo viene ricollegato da solo quando ritorna: dopo che il suo cavo è stato staccato e ricollegato, dopo la sospensione del computer, su un'altra porta o quando DesKilo si riavvia. Nel frattempo **Terminali su questo dispositivo** indica che lo si cerca, con i tentativi fatti; quando la ricerca finisce, indica che il terminale non è stato ritrovato, e **Dimentica** smette di cercarlo. Anche **Interrompi** su un terminale pone fine a questo. Un terminale che Lei ha appena installato da questo dispositivo viene collegato all'avvio, senza premere di nuovo **Collega tramite questo dispositivo**. Ogni porta indica che cosa è (la porta di installazione del terminale, il suo USB proprio o una porta di tipo sconosciuto) e perché non si può usare: un'altra app la occupa, il computer la rifiuta, oppure il driver del chip USB del terminale non è installato. Nella stessa finestra **Attese**, **Ritrovare un terminale** imposta il primo tentativo (dopo 2 secondi), la pausa più lunga tra due tentativi (60 secondi), quando smettere di cercare (dopo 60 minuti) e quanto una porta attende che un terminale si presenti (12 secondi). Sono conservati solo su questo dispositivo.
 - Un terminale con schermo tattile impostato per seguire l'app (il suo uso **auto**) mostra anch'esso un codice QR che cambia, e si collega da solo come un terminale senza schermo tattile: tocchi **Collega**, niente da digitare.
 - Un codice presentato troppe volte da un terminale sbagliato si esaurisce (5 volte per impostazione predefinita). Entrambi i numeri sono nelle impostazioni dell'attività: **Codice di collegamento di un dispositivo: minuti** e **Codice di collegamento di un dispositivo: tentativi**.
-- Un terminale vende solo per un cassiere che lo ha autorizzato dal proprio accesso. **Cassiere di un dispositivo: minuti** (30 per impostazione predefinita) stabilisce quanto dura un'autorizzazione, mai più dell'accesso del cassiere; uscire la termina.
+- Un terminale vende solo per un cassiere che lo ha autorizzato dal proprio accesso. **Un cassiere resta connesso a un terminale di cassa per** (30 minuti per impostazione predefinita) stabilisce quanto dura un'autorizzazione, mai più dell'accesso del cassiere; uscire la termina.
 - **Vendere su un terminale di cassa.** In **Casse e cassetti**, **Terminali di cassa** elenca i terminali collegati per chi può vendere. Un terminale che **Chiede un cassiere** propone **Vendere su questo terminale a mio nome**: da quel momento vende a Suo nome fino all'ora indicata (**Lei vende su di esso fino alle** …). **Terminare** lo ferma; il terminale conserva il carrello e chiede di nuovo un cassiere. In **Dispositivi**, ogni terminale indica chi vende su di esso e fino a quando, e il proprietario può **Terminare**.
 - Un terminale mostra al massimo 6 pagine del layout della sua cassa e 24 tasti per pagina. Quando il layout pubblicato è più grande, la scheda del terminale in **Dispositivi** lo dice, e il terminale tiene il layout che aveva.
 - **Anteprima sul terminale** mostra cosa un terminale mostra del layout pubblicato della sua cassa, prima di collegare un terminale (una volta scelta la cassa) e sulla scheda di ogni terminale: ogni pagina nelle proporzioni del terminale, i tasti che esegue e quelli che mette in grigio con il motivo: un articolo non più in vendita, un tasto di categoria la cui pagina non mostra, o un tasto che non esegue ancora (solo alla cassa dell'app).
@@ -5852,17 +5854,17 @@ Gestisce due o più attività e vuole vedere a colpo d'occhio a che punto è cia
 
 Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
-![](assets/help/images/user-workspace-settings--address.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--address.it.b800f8256.jpg)
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings?section=general), sotto **Informazioni generali**, compili **Indirizzo dello spazio**.
-2. Tocchi **Salva**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=general), sotto **Informazioni generali**, tocchi **Indirizzo dello spazio**: si apre [Identità legale e fatturazione elettronica](app:/legal-identity).
+2. Compili la via, il codice postale e la località, poi tocchi **Salva**.
 
 **Da sapere**
 
-- È un testo libero, stampato così com'è su lettere e fatture.
-- L'indirizzo strutturato necessario a una fattura elettronica è una voce separata, sotto l'identità legale.
+- L'indirizzo si inserisce una volta sola: lettere, fatture e fatture elettroniche lo prendono da lì.
+- Solo un proprietario può modificarlo. Le altre persone che aprono questa pagina lo leggono.
 
 **Vedi anche:** [Paese](help:user.workspace.settings.country)
 
@@ -5872,7 +5874,7 @@ Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
 Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
 
-![](assets/help/images/user-workspace-settings-community--whatsapp-group.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-community--whatsapp-group.it.b254ff59b.jpg)
 
 **Passaggi**
 
@@ -5893,7 +5895,7 @@ Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
 
 Vuole che gli inviti suonino come Lei, in ogni lingua che usa.
 
-![](assets/help/images/user-workspace-settings-community--invitation-message.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-community--invitation-message.it.b254ff59b.jpg)
 
 **Passaggi**
 
@@ -5916,7 +5918,7 @@ Vuole che gli inviti suonino come Lei, in ogni lingua che usa.
 
 Vuole che chiunque si unisca inizi con lo stesso abbonamento e con la stessa regola per quando i suoi giorni finiscono.
 
-![](assets/help/images/user-workspace-settings-members--defaults.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-members--defaults.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -5942,7 +5944,7 @@ Uno studio pianifica a passi di cinque minuti, un ufficio prenota mezze giornate
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings), tocchi **Valori delle impostazioni** e vada a **Calendario**.
+1. Apra [Spazio di lavoro](app:/workspace-settings), tocchi **Attività** → **Valori delle impostazioni** e vada a **Prenotazioni**.
 2. Scelga le **Ore mostrate** e i **Giorni di una settimana**, e con che cosa si apre il Calendario: **Prima vista al computer** e **Prima vista sul telefono**.
 3. Imposti **Passo di spostamento** e **Durata di una nuova voce** sui minuti con cui lavora la Sua attività.
 4. In **Cosa rappresenta un colore** scelga se un colore indica la lezione, la persona o la sala.
@@ -5961,7 +5963,7 @@ Uno studio pianifica a passi di cinque minuti, un ufficio prenota mezze giornate
 
 Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sulla piantina, per una scheda.
 
-![](assets/help/images/user-workspace-settings-wording.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-wording.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -5984,7 +5986,7 @@ Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sul
 
 Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chiaro e scuro.
 
-![](assets/help/images/user-workspace-settings-colours--colours.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--colours.it.b254ff59b.jpg)
 
 **Passaggi**
 
@@ -6007,7 +6009,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 
 Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona appartiene.
 
-![](assets/help/images/user-workspace-settings-colours--pattern.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--pattern.it.b254ff59b.jpg)
 
 **Passaggi**
 
@@ -6027,7 +6029,7 @@ Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona ap
 
 Vuole un piccolo segno che rappresenti lo spazio: lettere su un colore, oppure il suo logo.
 
-![](assets/help/images/user-workspace-settings-colours--branding.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--branding.it.b254ff59b.jpg)
 
 **Passaggi**
 
@@ -6049,7 +6051,7 @@ Vuole un piccolo segno che rappresenti lo spazio: lettere su un colore, oppure i
 
 Ha disegnato la piantina sopra una fotografia e vuole che la stanza si veda attraverso i mobili.
 
-![](assets/help/images/user-workspace-settings-appearance--desk-transparency.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-appearance--desk-transparency.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -6072,7 +6074,7 @@ Vuole che chi è fuori dal suo spazio lo trovi e veda che cosa offre.
 
 Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi confermare. Una casella non selezionata non pubblica informazioni su quel punto; non significa che l’attività sia inaccessibile. Gli **Orari di apertura** seguono giorni, orari di lavoro e fuso configurati per un’attività con posti prenotabili. Usa **Modifica disponibilità** per cambiarli. Finché non sono configurati, la pagina indica **Non pubblicato**. Un’attività senza posti prenotabili può scrivere una nota sugli orari abituali nel proprio fuso. Sono orari regolari, non una promessa di disponibilità in tempo reale né un elenco di chiusure. Salvare un altro campo conserva queste informazioni; deselezionare una voce la rimuove dall’elenco pubblicato.
 
-![](assets/help/images/user-workspace-settings-public-page.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-public-page.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -6322,7 +6324,7 @@ Vuole alcuni documenti per tutti e alcuni solo per il consiglio.
 
 Vuole un file con la piantina e le impostazioni, da conservare come copia di sicurezza, da riutilizzare o da trasferire in un altro spazio.
 
-![](assets/help/images/user-workspace-settings-tools--tools.it.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-tools--tools.it.b800f8256.jpg)
 
 **Passaggi**
 
@@ -6891,7 +6893,7 @@ Vuole scegliere quando partono le due fatture automatiche: l'abbonamento prima d
 
 **Passaggi**
 
-1. Apra [Spazio di coworking](app:/workspace-settings?section=payments) e il gruppo **Pagamenti e fatturazione**.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=payments) e il gruppo **Pagamenti e fatturazione**.
 2. Tocchi **Calendario di fatturazione**.
 3. Sotto **Abbonamento, in anticipo**, attivi o disattivi **Emetti automaticamente** e scelga i **Giorni prima dell’inizio del mese**. La riga sotto indica la data risultante.
 4. Sotto **Il mese appena concluso**, attivi o disattivi **Emetti automaticamente**. Attivi **Anche quando non c’è nulla da pagare** per inviare un documento a zero.
@@ -7144,7 +7146,7 @@ Vuole che le Sue fatture La indichino correttamente: chi è, come è registrato 
 
 **Passaggi**
 
-1. Apra [Spazio di coworking](app:/workspace-settings?section=payments) e tocchi **Identità legale e fatturazione elettronica**, oppure vada direttamente a [Identità legale e fatturazione elettronica](app:/legal-identity).
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=payments) e tocchi **Identità legale e fatturazione elettronica**, oppure vada direttamente a [Identità legale e fatturazione elettronica](app:/legal-identity).
 2. Proceda dall'alto: prima il regime IVA, poi gli identificativi, l'indirizzo e le **Menzioni di fatturazione**.
 3. Tocchi **Salva**: il pulsante resta visibile sotto la pagina ed è offerto appena qualcosa cambia. In una finestra ampia, il nome di ogni sezione sta accanto ai suoi campi.
 
@@ -8248,7 +8250,7 @@ Un pagamento è già sul conto del cliente, per esempio dall'estratto conto, e l
 
 L'attività deve del denaro a un cliente per una nota di credito, e lei registra che gli è stato rimborsato.
 
-![](assets/help/images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg)
+![](assets/help/images/user-invoicing-refunds--refund.en.b254ff59b.jpg)
 
 *L’attività deve questo rimborso*
 
@@ -8850,7 +8852,7 @@ Lei gestisce un'installazione e sta arrivando una nuova versione dell'app. Il se
 
 1. Aggiorni prima il server: applichi le sue nuove migrazioni, poi le sue funzioni. Per i membri non cambia nulla: un'app già installata continua a funzionare, perché il server aggiunge soltanto.
 2. Pubblichi l'app. Prima di ogni caricamento, il treno di rilascio legge l'installazione a cui consegna e si ferma, indicando le migrazioni mancanti, quando l'installazione è indietro, rifiuta la nuova app o non può essere letta. Una volta pubblicata l'app, la versione del server vi risulta *Aggiornato*, e un'app precedente indica *Il server è più recente di questa app: aggiorni l'app appena possibile*.
-3. Registri il giorno in cui la nuova app è disponibile su ogni canale: [Profili](app:/profiles) → **Tutti gli spazi (operatore della piattaforma)** → **Disponibilità delle app** → **Aggiungi un'attestazione**, un'attestazione per canale, con la sua prova. I canali contati sono quelli promessi in **Impostazioni della piattaforma (valori predefiniti)** → **Versioni dell'app**.
+3. Registri il giorno in cui la nuova app è disponibile su ogni canale: [Profili](app:/profiles) → **Tutti gli spazi (operatore della piattaforma)** → **Disponibilità delle app** → **Aggiungi un'attestazione**, un'attestazione per canale, con la sua prova. I canali contati sono quelli promessi in **Impostazioni della piattaforma (valori predefiniti)** → **Tecnica**.
 4. Legga l'innalzamento più vicino in **Disponibilità delle app**: il giorno in cui l'app è diventata disponibile sull'ultimo canale promesso, più il **Periodo di supporto delle app precedenti**. Finché un canale promesso non ha un'attestazione, il numero indica *Non ancora dovuto* con i canali mancanti.
 5. Da quel giorno alzi l'app più vecchia accettata dall'installazione, in una migrazione a sé che chiama per prima `public.app_floor_raise_check(<numero>)`. Prima di quel giorno, o finché un canale promesso non ha un'attestazione, la migrazione viene rifiutata (DKY01) e nulla di essa viene applicato. Un'app sotto la nuova soglia mostra **Questa app deve essere aggiornata** con il modo di aggiornarla sulla sua piattaforma; nulla di ciò che il membro ha inserito va perso.
 
@@ -8883,7 +8885,7 @@ Lei gestisce l'installazione e registra da quando ogni app è disponibile su ogn
 - Solo il proprietario della piattaforma legge e registra le attestazioni.
 - L'innalzamento più vicino è il giorno in cui un'app di quel numero o di uno più recente è diventata disponibile sull'ultimo canale promesso, più il periodo di supporto.
 - Un'attestazione non viene mai modificata né eliminata. Tra le attestazioni di uno stesso numero e canale conta il giorno più tardo, quindi una correzione non anticipa mai l'innalzamento.
-- I canali promessi sono le impostazioni **Versioni dell'app** in **Impostazioni della piattaforma (valori predefiniti)**. Se nessuno è promesso, nessun giorno viene calcolato e una migrazione che alza la soglia viene sempre rifiutata.
+- I canali promessi sono le impostazioni **Tecnica** in **Impostazioni della piattaforma (valori predefiniti)**. Se nessuno è promesso, nessun giorno viene calcolato e una migrazione che alza la soglia viene sempre rifiutata.
 
 **Vedi anche:** [Pubblicare una nuova versione: prima il server](help:user.advanced.releases)
 
@@ -9751,7 +9753,7 @@ In questo capitolo:
 
 Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più cose di quanto sembri.
 
-![](assets/help/images/setup-place-country.it.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-country.it.b800f8256.jpg)
 
 *Che cosa determina ciascuna scelta*
 
@@ -10582,7 +10584,7 @@ Vuole un invito che suoni come il suo spazio, nella lingua di chi lo riceve. Ogn
 
 ![](assets/help/images/setup-people-invite.it.b8fa17aa9.jpg)
 
-![](assets/help/images/setup-people-invitation-message--message.it.b8fa17aa9.jpg)
+![](assets/help/images/setup-people-invitation-message--message.it.b254ff59b.jpg)
 
 **Passaggi**
 

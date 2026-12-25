@@ -164,7 +164,7 @@ class DrawerEntries {
             l10n.hubPurchasesTitle, () => go('/money/purchases'),
             route: '/money/purchases'),
       // #3070 — the payees, for whoever opens their page.
-      if (features.contains(WorkspaceFeature.supplyExpenses) &&
+      if (suppliersOpenWith(features) &&
           (may(WorkspacePermission.viewFinances) ||
               may(WorkspacePermission.manageBilling) ||
               may(WorkspacePermission.managePurchases)))

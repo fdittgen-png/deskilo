@@ -1,0 +1,11 @@
+{
+  "settingSectionSessions": "Kurse, Termine und Räume",
+  "settingSectionPeople": "Nachrichten und Personen",
+  "settingSectionSecurity": "Sicherheit und Aufzeichnungen",
+  "settingSectionTechnical": "Technisches",
+  "settingPartFees": "Honorare der Lehrenden",
+  "settingsFind": "Wert suchen",
+  "settingsNoMatch": "Kein Wert passt zu „{query}“.",
+  "settingEarlierValues": "Frühere Werte",
+  "settingsInstallationOnly": "Nur wer diese Installation betreibt, kann ihre Werte sehen."
+}

@@ -11,7 +11,7 @@
   "permAllowsAdministerClientRecords": "Jede Kundenakte lesen, Fachkräfte Kunden zuweisen und die Aktenrichtlinie und ihre Sperren festlegen.",
   "permAuditClientRecords": "Zugriffe auf Kundenakten einsehen",
   "permAllowsAuditClientRecords": "Sehen, wer eine Kundenakte gelesen hat, wann, aus welchem Grund und in welchen Fassungen. Öffnet keine Akte und keine Notiz.",
-  "settingLabelClientRecordsAccessWindowMonths": "Kundenakten: Monate nach dem letzten Termin",
+  "settingLabelClientRecordsAccessWindowMonths": "Kundenakten: lesbar nach dem letzten Termin für",
   "settingHintClientRecordsAccessWindowMonths": "Wie viele Monate nach ihrem letzten Termin mit einem Kunden eine Fachkraft die Kundenakte dieses Kunden noch liest. 0: nur solange ein Termin bevorsteht. Danach öffnet nur eine Zuweisung durch die Aktenverwaltung die Akte.",
   "setupStepTitleClientRecords": "Kundenakten: Lesezeitraum",
   "setupStepHintClientRecords": "Wie lange nach ihrem letzten Termin eine Fachkraft die Kundenakte eines Kunden noch liest. Die Rechte, Akten zu lesen, zu schreiben und zu verwalten, werden auf der Seite der Rollen vergeben.",

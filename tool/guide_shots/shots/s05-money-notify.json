@@ -173,13 +173,10 @@
   },
   {
    "id": "setup-notify-events",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "shows": "setup-notify-events",
    "steps": [
-    {
-     "click": "@demoPersonaOwner"
-    },
     {
      "hash": "#/events",
      "wait": 5000

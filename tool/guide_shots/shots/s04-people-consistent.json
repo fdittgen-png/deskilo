@@ -129,33 +129,16 @@
    "shows": "the invitation message editor with its tags",
    "steps": [
     {
-     "hash": "#/workspace-settings",
+     "hash": "#/workspace-settings?section=community",
      "wait": 5000
-    },
-    {
-     "click": "@helpHintDismiss"
-    },
-    {
-     "scroll": 700,
-     "wait": 1500
-    },
-    {
-     "click": "@uxWorkspaceCommunity"
-    },
-    {
-     "wait": 1500
     }
    ],
    "clip": false,
    "parts": [
     {
      "id": "message",
-     "clip": [
-      0,
-      962,
-      390,
-      440
-     ]
+     "from": "@invitationTemplateTitle",
+     "below": "field:@invitationTemplateTitle"
     }
    ]
   },

@@ -38,7 +38,12 @@ class TimeGrid<T> extends StatelessWidget {
     ];
     final days = {for (final cell in cells) cell.day};
     final shown = hoursFor(days, timed.map((item) => item.placement), board.options, zone);
-    final gutter = math.max(BoardLook.grown(context, look.gutter), HourLabels.widthOf(context, shown) + 10);
+    final gutter = [
+      BoardLook.grown(context, look.gutter),
+      HourLabels.widthOf(context, shown) + 10,
+      // counted without anything that lasts all day too: the hours stay where they are from week to week
+      _allDayWidth(context),
+    ].reduce(math.max);
     final column = BoardLook.columnIn(context, room.maxWidth - gutter, cells.length);
     final whole = barsIn(cells, [
       for (final item in board.items)
@@ -103,14 +108,26 @@ class TimeGrid<T> extends StatelessWidget {
     );
   }
 
+  /// The space kept between the words of the corner and the first column.
+  static const double _corner = 6;
+
   Widget _allDay(BuildContext context) => Padding(
-    padding: const EdgeInsetsDirectional.only(end: 6, bottom: 4),
+    padding: const EdgeInsetsDirectional.only(end: _corner, bottom: 4),
     child: Text(
       BoardScope.wordsOf(context).allDay,
       textAlign: TextAlign.end,
       style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
     ),
   );
+
+  /// The width at which no word of "all day" is cut in two in the corner.
+  static double _allDayWidth(BuildContext context) =>
+      BoardLook.widthOf(
+        context,
+        Theme.of(context).textTheme.labelSmall,
+        BoardScope.wordsOf(context).allDay.split(' '),
+      ) +
+      _corner;
 }
 
 /// The names of the columns, and under them what lasts whole days.

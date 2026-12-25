@@ -8,6 +8,15 @@
       }
     }
   },
+  "creditNotePageTitle": "Nota di credito {number}",
+  "@creditNotePageTitle": {
+    "description": "the title of the page of one credit note, with its number",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePageOpenOf": "da pagare su {total} · scade {date}",
   "@invoicePageOpenOf": {
     "description": "#3587 R1-d under the amount",

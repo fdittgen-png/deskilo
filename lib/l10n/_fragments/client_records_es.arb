@@ -11,7 +11,7 @@
   "permAllowsAdministerClientRecords": "Leer todos los expedientes, asignar profesionales a clientes y fijar la política de los expedientes y sus bloqueos.",
   "permAuditClientRecords": "Ver quién leyó los expedientes",
   "permAllowsAuditClientRecords": "Ver quién leyó el expediente de un cliente, cuándo, con qué motivo y qué versiones. No abre ningún expediente ni ninguna nota.",
-  "settingLabelClientRecordsAccessWindowMonths": "Expedientes de clientes: meses tras la última cita",
+  "settingLabelClientRecordsAccessWindowMonths": "Expedientes de clientes: legibles tras la última cita durante",
   "settingHintClientRecordsAccessWindowMonths": "Durante cuántos meses tras su última cita con un cliente un profesional sigue leyendo el expediente de ese cliente. 0: solo mientras haya una cita por venir. Fuera de ese plazo, solo una asignación del administrador de expedientes abre el expediente.",
   "setupStepTitleClientRecords": "Expedientes: plazo de lectura",
   "setupStepHintClientRecords": "Durante cuánto tiempo tras su última cita un profesional sigue leyendo el expediente de un cliente. Los derechos de leer, escribir y administrar los expedientes se dan en la página de roles.",

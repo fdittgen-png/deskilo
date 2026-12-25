@@ -125,12 +125,7 @@ List<RouteBase> purchaseRoutes(RouteEnv env) {
     // #3070 — the suppliers as a screen: list, search, a deep link.
     GoRoute(
       path: '/money/suppliers',
-      redirect: env.guard(
-        const RouteAccess(
-          features: [WorkspaceFeature.supplyExpenses],
-          to: '/money',
-        ),
-      ),
+      redirect: env.guard(RouteAccess.sharedBy(supplierFeatures, to: '/money')),
       builder: (context, state) => const SuppliersScreen(),
       // #3615 — a supplier's address: beside the table on a large window,
       // their payables as a page otherwise.
@@ -303,13 +298,7 @@ List<RouteBase> _moneyMasterDataRoutes(RouteEnv env) {
       path: Routes.moneySupplierContactRoles,
       builder: (context, state) => const SupplierContactRolesScreen(),
       redirect: env.guard(
-        const RouteAccess(
-          features: [
-            WorkspaceFeature.supplyExpenses,
-            WorkspaceFeature.supplierContacts,
-          ],
-          to: '/money',
-        ),
+        RouteAccess.sharedBy(supplierFeatures, and: const [WorkspaceFeature.supplierContacts], to: '/money'),
       ),
     ),
   ];
