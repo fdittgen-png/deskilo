@@ -5,9 +5,10 @@
 // registry says which reads show a table; a page that lists its reads by hand
 // forgets one, and then shows what was there before. Counted per area; a
 // ceiling only falls. "Try again" and pulling to refresh repeat a read because
-// a person asked, not after a write, and are not counted.
+// a person asked, not after a write, and are not counted. That a table named for
+// a refresh has reads in the registry is told by own_write_tables_test.dart: this
+// file only reads sources, so the rules run on plain Dart tell it before a push.
 
-import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
@@ -43,9 +44,6 @@ final _call = RegExp(r'\binvalidate\(');
 
 /// A read repeated because a person asked for it.
 final _asked = RegExp(r'\bon(Retry|Refresh):\s*\(\)\s*(async\s*)?=>\s*ref\b');
-
-/// Tables named for a refresh: `savedTo(ref, const ['a'])`, `SavedTables(ref, const ['a'])`.
-final _named = RegExp(r'\b(?:savedTo|SavedTables)\(\s*\w+(?:\.\w+)*,\s*(?:const\s*)?\[([^\]]*)\]');
 
 /// The end of the call whose opening bracket is at [open] in [text].
 int _endOf(String text, int open) {
@@ -98,16 +96,6 @@ void main() {
       );
     });
   }
-
-  test('every table named after a write has its reads in the registry', () {
-    final unknown = [
-      for (final f in filesUnder(['lib']))
-        for (final m in _named.allMatches(codeLines(f).join('\n')))
-          for (final table in RegExp("'([^']+)'").allMatches(m.group(1)!).map((m) => m.group(1)!))
-            if (invalidationFor(table).providers.isEmpty) '${f.path}: $table',
-    ];
-    expect(unknown, isEmpty, reason: 'No feature says which reads show it: nothing would be refreshed.');
-  });
 
   test('the count can fail: a refresh after a write is counted, a read asked again is not', () {
     expect(_refreshes('if (saved) ref.invalidate(aProvider(x));'), 1);

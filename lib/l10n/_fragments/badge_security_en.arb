@@ -8,7 +8,7 @@
   "@badgePinReviewNotice": {
     "description": "Shown as a text in badge pin review notice (workspace)."
   },
-  "settingLabelSecurityBadgeWorkspaceFailureLimit": "Workspace badge failure ceiling",
+  "settingLabelSecurityBadgeWorkspaceFailureLimit": "Wrong PINs that pause the badges for everybody",
   "@settingLabelSecurityBadgeWorkspaceFailureLimit": {
     "description": "Shown as a text in settings labels (workspace)."
   },

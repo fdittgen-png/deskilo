@@ -3,6 +3,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'navigation.dart' show tapTab;
+
 Future<void> openSettingsSection(WidgetTester tester, String id, {String pane = 'personal'}) async {
   // #4795 — at the desk every section is an open card of the page: opening
   // one is bringing it into view.
@@ -26,9 +28,8 @@ Future<void> openSettingsSection(WidgetTester tester, String id, {String pane = 
 }
 
 Future<void> showWorkspaceSettings(WidgetTester tester) async {
-  final tab = find.byKey(const ValueKey('settings-workspace-tab'));
-  if (tab.evaluate().isEmpty) return;
-  await tester.tap(tab);
+  if (find.byKey(const ValueKey('settings-workspace-tab')).evaluate().isEmpty) return;
+  await tapTab(tester, 'settings-workspace-tab');
   await tester.pumpAndSettle();
   for (final id in ['workspace', 'administration', 'governance']) {
     final section = find.byKey(PageStorageKey('settings-section-$id'));

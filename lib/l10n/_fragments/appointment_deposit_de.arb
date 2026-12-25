@@ -1,7 +1,7 @@
 {
   "settingLabelSessionsAppointmentHoldMinutes": "Termine: Reservierung, solange die Anzahlung bezahlt wird",
   "settingHintSessionsAppointmentHoldMinutes": "Wie viele Minuten ein Termin mit Anzahlung reserviert bleibt, während die Person sie bezahlt. Ist sie bis dahin nicht bezahlt, wird die Zeit wieder frei und die Anzahlungsrechnung gutgeschrieben. Die Reservierung endet vor dem Ende der kostenlosen Stornierung.",
-  "settingLabelSessionsAppointmentDepositPercent": "Termine: Anzahlung (% des Preises)",
+  "settingLabelSessionsAppointmentDepositPercent": "Termine: Anzahlung als Anteil am Preis",
   "settingHintSessionsAppointmentDepositPercent": "Der Anteil des Preises eines Termins, der bei der Buchung als Anzahlung bezahlt wird; 0 verlangt keine. Eine Anzahlung wird nur verlangt, wo das Land des Unternehmens sie in Rechnung stellt (derzeit Frankreich und das Vereinigte Königreich); anderswo kann eine Leistung, die eine verlangt, nicht gebucht werden. Eine Leistung kann ihren eigenen festlegen.",
   "settingLabelSessionsAppointmentMaxUnpaidDeposits": "Termine: unbezahlte Anzahlungen pro Person",
   "settingHintSessionsAppointmentMaxUnpaidDeposits": "Wie viele Termine mit unbezahlter Anzahlung eine Person gleichzeitig halten darf. Ein weiterer wird abgelehnt, bis einer bezahlt ist oder seine Reservierung endet.",

@@ -206,7 +206,7 @@ Lei gestisce un'installazione e sta arrivando una nuova versione dell'app. Il se
 
 1. Aggiorni prima il server: applichi le sue nuove migrazioni, poi le sue funzioni. Per i membri non cambia nulla: un'app già installata continua a funzionare, perché il server aggiunge soltanto.
 2. Pubblichi l'app. Prima di ogni caricamento, il treno di rilascio legge l'installazione a cui consegna e si ferma, indicando le migrazioni mancanti, quando l'installazione è indietro, rifiuta la nuova app o non può essere letta. Una volta pubblicata l'app, la versione del server vi risulta *Aggiornato*, e un'app precedente indica *Il server è più recente di questa app: aggiorni l'app appena possibile*.
-3. Registri il giorno in cui la nuova app è disponibile su ogni canale: [Profili](app:/profiles) → **Tutti gli spazi (operatore della piattaforma)** → **Disponibilità delle app** → **Aggiungi un'attestazione**, un'attestazione per canale, con la sua prova. I canali contati sono quelli promessi in **Impostazioni della piattaforma (valori predefiniti)** → **Versioni dell'app**.
+3. Registri il giorno in cui la nuova app è disponibile su ogni canale: [Profili](app:/profiles) → **Tutti gli spazi (operatore della piattaforma)** → **Disponibilità delle app** → **Aggiungi un'attestazione**, un'attestazione per canale, con la sua prova. I canali contati sono quelli promessi in **Impostazioni della piattaforma (valori predefiniti)** → **Tecnica**.
 4. Legga l'innalzamento più vicino in **Disponibilità delle app**: il giorno in cui l'app è diventata disponibile sull'ultimo canale promesso, più il **Periodo di supporto delle app precedenti**. Finché un canale promesso non ha un'attestazione, il numero indica *Non ancora dovuto* con i canali mancanti.
 5. Da quel giorno alzi l'app più vecchia accettata dall'installazione, in una migrazione a sé che chiama per prima `public.app_floor_raise_check(<numero>)`. Prima di quel giorno, o finché un canale promesso non ha un'attestazione, la migrazione viene rifiutata (DKY01) e nulla di essa viene applicato. Un'app sotto la nuova soglia mostra **Questa app deve essere aggiornata** con il modo di aggiornarla sulla sua piattaforma; nulla di ciò che il membro ha inserito va perso.
 
@@ -240,7 +240,7 @@ Lei gestisce l'installazione e registra da quando ogni app è disponibile su ogn
 - Solo il proprietario della piattaforma legge e registra le attestazioni.
 - L'innalzamento più vicino è il giorno in cui un'app di quel numero o di uno più recente è diventata disponibile sull'ultimo canale promesso, più il periodo di supporto.
 - Un'attestazione non viene mai modificata né eliminata. Tra le attestazioni di uno stesso numero e canale conta il giorno più tardo, quindi una correzione non anticipa mai l'innalzamento.
-- I canali promessi sono le impostazioni **Versioni dell'app** in **Impostazioni della piattaforma (valori predefiniti)**. Se nessuno è promesso, nessun giorno viene calcolato e una migrazione che alza la soglia viene sempre rifiutata.
+- I canali promessi sono le impostazioni **Tecnica** in **Impostazioni della piattaforma (valori predefiniti)**. Se nessuno è promesso, nessun giorno viene calcolato e una migrazione che alza la soglia viene sempre rifiutata.
 
 **Vedi anche:** [Pubblicare una nuova versione: prima il server](help:user.advanced.releases)
 
