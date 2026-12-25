@@ -356,6 +356,37 @@ An authorization ends at the earlier of the cashier's own sign-in and the
 business setting `counter.terminal_operator_minutes` (30 minutes by default).
 Signing out ends it at the next command.
 
+## Suppliers' e-invoices: the hourly read
+
+A business that receives its suppliers' invoices from an e-invoicing platform
+gets nothing by itself until two functions are delivered and share one secret
+with the database. Everything else is set by the business on its page
+**E-invoicing**.
+
+1. Make the secret: 32 random bytes.
+   `openssl rand -hex 32`
+2. Give it to the function:
+   `supabase secrets set EINVOICE_RECEIVE_SECRET=<the secret>`
+3. Give the same value to the database, as a Vault secret with the name
+   `deskilo_einvoice_receive_secret` (Supabase dashboard, Vault). The two
+   must be equal, or the function refuses the call.
+4. The row `push_config` must name your project's functions, as it does for
+   notifications: `dart run tool/instance.dart push --ref <ref>` sets it.
+5. Deliver `receive-e-invoice` and `send-e-invoice` with the workflow
+   **Publish · Edge functions**, one run each, with `deploy` ticked.
+
+How to see that it works: the job `deskilo-einvoice-receive` runs at 13
+minutes past every hour and calls `einvoice_receive_tick()`. It answers
+
+- `idle`: no business has receiving switched on, or none of them is ready;
+- `not_configured`: the Vault secret or the address of the functions is missing;
+- `posted`: the function was called. What it found stands on the page
+  **E-invoicing** of each business.
+
+Without `pg_cron` nothing runs by itself: call `einvoice_receive_tick()` once
+an hour with the service role. To change the secret, set both places again;
+between the two the hourly read is refused, and the next hour catches up.
+
 ## What is deliberately not here
 
 **No Docker Compose.** DesKilo is a Supabase application, not a
