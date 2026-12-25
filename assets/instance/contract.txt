@@ -1291,7 +1291,6 @@ constraint einvoice_deliveries.einvoice_deliveries_workspace_id_fkey FOREIGN KEY
 constraint einvoice_deliveries.einvoice_deliveries_workspace_id_provider_account_hash_flow_key UNIQUE (workspace_id, provider, account_hash, flow_id)
 constraint einvoice_deliveries.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint einvoice_deliveries.system_company_present CHECK ((company_id IS NOT NULL))
-constraint einvoice_inbox.einvoice_inbox_check CHECK (((status = 'matched'::text) = (matched_event_id IS NOT NULL)))
 constraint einvoice_inbox.einvoice_inbox_check1 CHECK (((status = 'received'::text) = (decided_at IS NULL)))
 constraint einvoice_inbox.einvoice_inbox_check_reasons_check CHECK ((check_reasons <@ ARRAY['same_number'::text, 'tax_number'::text, 'pay_to'::text]))
 constraint einvoice_inbox.einvoice_inbox_credited_number_check CHECK ((char_length(credited_number) <= 200))
@@ -1303,6 +1302,7 @@ constraint einvoice_inbox.einvoice_inbox_file_has_original CHECK (((origin <> 'f
 constraint einvoice_inbox.einvoice_inbox_invoice_number_check CHECK (((char_length(invoice_number) >= 1) AND (char_length(invoice_number) <= 200)))
 constraint einvoice_inbox.einvoice_inbox_lines_check CHECK ((jsonb_typeof(lines) = 'array'::text))
 constraint einvoice_inbox.einvoice_inbox_linked_has_source CHECK (((origin <> 'linked'::text) OR ((source_invoice_id IS NOT NULL) AND (link_id IS NOT NULL) AND (lines IS NOT NULL))))
+constraint einvoice_inbox.einvoice_inbox_matched_by CHECK ((((matched_event_id IS NULL) OR (status = 'matched'::text)) AND ((status <> 'matched'::text) OR (matched_event_id IS NOT NULL) OR (source_invoice_id IS NOT NULL))))
 constraint einvoice_inbox.einvoice_inbox_matched_event_id_fkey FOREIGN KEY (matched_event_id) REFERENCES events(id)
 constraint einvoice_inbox.einvoice_inbox_order_reference_check CHECK ((char_length(order_reference) <= 120))
 constraint einvoice_inbox.einvoice_inbox_origin_check CHECK ((origin = ANY (ARRAY['file'::text, 'linked'::text])))
@@ -5672,12 +5672,14 @@ routine public.einvoice_delivery_xml(p_delivery einvoice_deliveries) -> text | f
 routine public.einvoice_document_accepted(p_phase text, p_verdict jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:eafb190010a5
 routine public.einvoice_entry_accounts(p_entry einvoice_inbox) -> text[] | function | invoker | stable | exec:service_role | body:d9d16a06a10c
 routine public.einvoice_entry_credited_bill(p_entry einvoice_inbox) -> uuid | function | definer | stable | exec:service_role | body:7472c4ed9ff5
+routine public.einvoice_entry_follow_purchase() -> trigger | function | definer | volatile | exec:service_role | body:8232105bb9cb
 routine public.einvoice_entry_order(p_entry einvoice_inbox) -> jsonb | function | definer | stable | exec:service_role | body:048061d7c3ce
 routine public.einvoice_file_accounts(p_xml text) -> text[] | function | invoker | stable | exec:service_role | body:d3a67678e9c7
 routine public.einvoice_file_agrees_on_account(p_xml text, p_pay_to jsonb) -> boolean | function | invoker | stable | exec:service_role | body:fcdabee48cbf
 routine public.einvoice_inbox_entry_v1(p_inbox_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b9fb4b84ff26
 routine public.einvoice_inbox_file_v1(p_inbox_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d6d324dcd19a
 routine public.einvoice_inbox_put_linked(p_invoice invoices, p_buyer uuid, p_link_id uuid) -> void | function | definer | volatile | exec:service_role | body:10659ff24227
+routine public.einvoice_inbox_rights(p_workspace_id uuid, OUT files boolean, OUT linked boolean) -> record | function | definer | stable | exec:service_role | body:c55bc4781ab3
 routine public.einvoice_inbox_same_content(p_entry einvoice_inbox, p_parsed jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:9afa7fdae639
 routine public.einvoice_inbox_same_number(p_workspace_id uuid, p_parsed jsonb, p_supplier_id uuid) -> SETOF einvoice_inbox | function | definer | stable | exec:service_role | body:98f8cb252192
 routine public.einvoice_inbox_take(p_workspace_id uuid, p_syntax text, p_xml text, p_parsed jsonb, p_compare boolean, OUT inbox_id uuid, OUT outcome text) -> record | function | definer | volatile | exec:service_role | body:904e5efe8037
@@ -6099,7 +6101,7 @@ routine public.level_visible(p_level uuid) -> boolean | function | definer | sta
 routine public.lexicon_allowed_keys() -> TABLE(key text, placeholders text[]) | function | invoker | stable | exec:authenticated,service_role | body:f89ae9a15f49
 routine public.link_bank_line_payout_v1(p_line_id uuid, p_payout_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d54f8dbe4898
 routine public.link_new_record_by_code_v1(p_workspace_id uuid, p_kind text, p_code text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:80ced88d5a3b
-routine public.link_purchase_source_v1(p_workspace_id uuid, p_purchase_id uuid, p_source_kind text, p_source_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a6a4afa6d8e9
+routine public.link_purchase_source_v1(p_workspace_id uuid, p_purchase_id uuid, p_source_kind text, p_source_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:859cafa3fa8e
 routine public.link_purchase_to_order_v1(p_workspace_id uuid, p_purchase_id uuid, p_order_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1351cc277140
 routine public.link_service_fulfilment_invoice_v1(p_workspace_id uuid, p_fulfilment_id uuid, p_invoice_id uuid, p_line_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b1484a639483
 routine public.linked_invoice_lines(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:1d185297bce2
@@ -6475,7 +6477,7 @@ routine public.my_settings(p_workspace uuid) -> jsonb | function | definer | sta
 routine public.my_starred_messages() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6910f2684291
 routine public.my_visibility() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c2c7385c78e7
 routine public.my_visibility_network_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:780dba879d48
-routine public.my_waiting_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:573765cdaa49
+routine public.my_waiting_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:250e5332b8e0
 routine public.my_workspace_applications(p_before_at timestamp with time zone, p_before_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dce9aefcef2b
 routine public.my_workspace_hosts_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fd101ad4aefc
 routine public.my_workspace_inbox_v1(p_before_at timestamp with time zone, p_before_key text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c3dd6d3ba4e1
@@ -7845,6 +7847,7 @@ routine public.system_column_names() -> text[] | function | invoker | immutable 
 routine public.system_columns_stamp() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:300c2d072fc0
 routine public.take_bank_line_payment_v1(p_line_id uuid, p_member_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:caff8a32bcec
 routine public.take_invoice_payment_v1(p_workspace_id uuid, p_invoice_id uuid, p_amount_cents integer, p_method text, p_paid_on date, p_note text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2340647571a8
+routine public.take_over_einvoice_v1(p_workspace_id uuid, p_inbox_id uuid, p_payload jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2371e7c05f24
 routine public.tax_reference(p_domain text, p_country text, p_on date) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:7a175f70fb39
 routine public.tax_reference_code_refusal(p_domain text, p_value jsonb, p_stored jsonb) -> text | function | invoker | stable | exec:service_role | body:7994378ada0a
 routine public.tax_reference_history(p_domain text, p_country text, p_key text) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:6d2fb6df5d0a
@@ -8687,6 +8690,7 @@ trigger public_person_cards.zz_system_columns_stamp CREATE TRIGGER zz_system_col
 trigger public_workspace_cards.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.public_workspace_cards FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger purchase_commitment_matches.purchase_commitment_matches_guard CREATE TRIGGER purchase_commitment_matches_guard BEFORE DELETE OR UPDATE ON public.purchase_commitment_matches FOR EACH ROW EXECUTE FUNCTION purchase_commitment_matches_guard()
 trigger purchase_commitment_matches.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.purchase_commitment_matches FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger purchase_documents.einvoice_entry_follow_approval CREATE TRIGGER einvoice_entry_follow_approval AFTER UPDATE OF state ON public.purchase_documents FOR EACH ROW WHEN (((new.state = 'approved'::text) AND (old.state <> 'approved'::text))) EXECUTE FUNCTION einvoice_entry_follow_purchase()
 trigger purchase_documents.purchase_documents_guard CREATE TRIGGER purchase_documents_guard BEFORE UPDATE ON public.purchase_documents FOR EACH ROW EXECUTE FUNCTION purchase_documents_guard()
 trigger purchase_documents.purchase_documents_reference_unique CREATE TRIGGER purchase_documents_reference_unique BEFORE INSERT OR UPDATE OF original_reference, supplier_id, kind ON public.purchase_documents FOR EACH ROW EXECUTE FUNCTION purchase_documents_reference_unique()
 trigger purchase_documents.purchase_rate_required CREATE TRIGGER purchase_rate_required BEFORE UPDATE OF state ON public.purchase_documents FOR EACH ROW EXECUTE FUNCTION purchase_rate_required()
@@ -8714,6 +8718,7 @@ trigger purchase_requests.zz_system_columns_stamp CREATE TRIGGER zz_system_colum
 trigger purchase_settlement_allocations.purchase_allocation_credit_check CREATE TRIGGER purchase_allocation_credit_check BEFORE INSERT ON public.purchase_settlement_allocations FOR EACH ROW EXECUTE FUNCTION purchase_allocation_credit_check()
 trigger purchase_settlement_allocations.purchase_allocations_guard CREATE TRIGGER purchase_allocations_guard BEFORE DELETE OR UPDATE ON public.purchase_settlement_allocations FOR EACH ROW EXECUTE FUNCTION purchase_allocations_guard()
 trigger purchase_settlement_allocations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.purchase_settlement_allocations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger purchase_sources.einvoice_entry_follow_link CREATE TRIGGER einvoice_entry_follow_link AFTER INSERT ON public.purchase_sources FOR EACH ROW WHEN ((new.source_kind = 'inbox'::text)) EXECUTE FUNCTION einvoice_entry_follow_purchase()
 trigger purchase_sources.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.purchase_sources FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger purchase_supplier_credits.purchase_supplier_credits_guard CREATE TRIGGER purchase_supplier_credits_guard BEFORE UPDATE ON public.purchase_supplier_credits FOR EACH ROW EXECUTE FUNCTION purchase_supplier_credits_guard()
 trigger purchase_supplier_credits.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.purchase_supplier_credits FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

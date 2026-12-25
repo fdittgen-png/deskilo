@@ -40,7 +40,7 @@ begin
     raise exception 'only a received supplier invoice can be linked by hand';
   end if;
   select * into v_inbox from public.einvoice_inbox
-   where id = p_source_id and workspace_id = p_workspace_id;
+   where id = p_source_id and workspace_id = p_workspace_id for update;
   if v_inbox.id is null then raise exception 'unknown supplier invoice'; end if;
   if v_inbox.status = 'rejected' then raise exception 'that supplier invoice was rejected'; end if;
   if v_inbox.currency <> v_doc.currency then

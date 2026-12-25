@@ -4,7 +4,8 @@
 # here each request is its own psql process on CI's disposable database.
 #   (D) one invoice delivered twenty times at once: one entry, one delivery kept, and every process is told the same;
 #   (F) one invoice delivered ten times while its file is uploaded: one entry, which has the original and the lines;
-#   (E) an invoice delivered while the buyer ends the link: delivered and there, or not delivered and nowhere.
+#   (E) an invoice delivered while the buyer ends the link: delivered and there, or not delivered and nowhere;
+#   (T) one entry taken over ten times at once: one draft, linked to it, and every process is told that one.
 # A deadlock or any other error fails the script. Fresh ids per run; the database is disposable: nothing is cleaned up.
 set -euo pipefail
 url=${1:?usage: linked_invoice_race.sh DATABASE_URL}
@@ -84,6 +85,19 @@ expect "(F) entries" "$(entries F-1)" 1
 expect "(F) with original and lines" "$(q "select count(*) from public.einvoice_inbox where invoice_number = 'F-1' and workspace_id = '$buyer'
   and source_xml is not null and lines is not null and source_invoice_id = '$invoice'")" 1
 
+# (T)
+invoice=$(issue T-1)
+deliver "$invoice" >/dev/null
+entry=$(q "select id from public.einvoice_inbox where workspace_id = '$buyer' and invoice_number = 'T-1'")
+for ((i = 0; i < n / 2; i++)); do
+  as_person "$clerk" "select public.take_over_einvoice_v1('$buyer', '$entry', '{\"original_reference\": \"T-1\", \"original_date\": \"2026-12-01\",
+    \"lines\": [{\"gross_cents\": 12000, \"net_cents\": 10000, \"tax_cents\": 2000, \"tax_rate_percent\": 20}]}', gen_random_uuid()) ->> 'purchase_id'" >"$scratch/t.$i" & pids+=($!)
+done
+all_ended
+expect "(T) drafts" "$(q "select count(*) from public.purchase_documents where workspace_id = '$buyer' and original_reference = 'T-1'")" 1
+expect "(T) answers" "$(cat "$scratch"/t.* | sort -u)" \
+  "$(q "select purchase_id from public.purchase_sources where workspace_id = '$buyer' and source_kind = 'inbox' and source_id = '$entry'")"
+
 # (E)
 for ((i = 0; i < n; i++)); do
   invoice=$(issue "E-$i")
@@ -95,4 +109,4 @@ for ((i = 0; i < n; i++)); do
   current=$(link)
 done
 
-echo "linked invoice race: one entry per invoice, and none after the link ended"
+echo "linked invoice race: one entry per invoice, one draft per entry, and none after the link ended"

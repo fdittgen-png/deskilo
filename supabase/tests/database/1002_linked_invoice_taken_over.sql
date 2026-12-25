@@ -1,8 +1,9 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- What the buyer reads of an entry of its inbox, and what becomes of it: one reader with the supplier, the order, the credited
--- bill and whether the account to pay to is known. Rolled back.
+-- bill and whether the account to pay to is known; taking it over into one draft, matching, rejecting, what waits for whom, and the deletion of either
+-- business. Rolled back.
 begin;
-select plan(64);
+select plan(107);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad(n::text, 12, '0'))::uuid
@@ -114,6 +115,52 @@ create or replace function pg_temp.decided(p_bill text, p_yes boolean) returns t
   select pg_temp.as_user(7, format('select public.submit_purchase_v1(%L, %L, 1, gen_random_uuid()) ->> ''state''', pg_temp.u(102), p_bill)) || ' '
       || pg_temp.as_user(2, format('select public.decide_purchase_v1(%L, %L, 1, %L, ''said'', gen_random_uuid()) ->> ''state''', pg_temp.u(102), p_bill, p_yes))
 $f$;
+-- user n takes the entry of that number over: 'created' or 'there' and the purchase, or ERR and the code
+create or replace function pg_temp.take(n int, p_number text, p_req int, p_more jsonb default '{}', p_client boolean default false) returns text language sql as $f$
+  select case when r like 'ERR%' then r else (case when (r::jsonb ->> 'created')::boolean then 'created ' else 'there ' end) || (r::jsonb ->> 'purchase_id') end
+    from pg_temp.as_user(n, format('select public.take_over_einvoice_v1(%L, %L, %L, %s)::text', pg_temp.u(102), (select id from pg_temp.entry(p_number)),
+      jsonb_build_object('original_reference', p_number, 'original_date', '2026-12-01', 'lines',
+        '[{"gross_cents": 12000, "net_cents": 10000, "tax_cents": 2000, "tax_rate_percent": 20, "recoverable_tax_cents": 2000, "recognition_kind": "operating"}]'::jsonb) || p_more,
+      case when p_req is null then 'null' else quote_literal(pg_temp.u(p_req)) end), p_client) r
+$f$;
+-- the purchase the entry of that number is in
+create or replace function pg_temp.of(p_number text) returns public.purchase_documents language sql as $f$
+  select d.* from public.purchase_sources s join public.purchase_documents d on d.id = s.purchase_id
+   where s.source_kind = 'inbox' and s.source_id = (select id from pg_temp.entry(p_number))
+$f$;
+-- how many received invoices my_waiting_v1 says wait for user n in business 102, or 'absent'
+create or replace function pg_temp.waiting(n int) returns text language sql as $f$
+  select coalesce((select e #>> '{invoices,count}' from jsonb_array_elements(pg_temp.as_user(n, 'select public.my_waiting_v1()::text')::jsonb) e
+                    where e ->> 'workspace_id' = pg_temp.u(102)::text), 'absent')
+$f$;
+create or replace function pg_temp.flags(p_flags jsonb) returns void language sql as $f$
+  update public.workspaces set feature_flags = feature_flags || p_flags where id = pg_temp.u(102)
+$f$;
+-- everything a business has of what came to it or was delivered by it
+create or replace function pg_temp.holds(p_ws int) returns text language sql as $f$
+  select md5(string_agg(x.r, '|' order by x.r collate "C")) || ' ' || count(*) from (
+    select to_jsonb(t)::text from public.einvoice_inbox t where workspace_id = pg_temp.u(p_ws)
+    union all select to_jsonb(t)::text from public.purchase_documents t where workspace_id = pg_temp.u(p_ws)
+    union all select to_jsonb(t)::text from public.purchase_lines t where workspace_id = pg_temp.u(p_ws)
+    union all select to_jsonb(t)::text from public.purchase_sources t where workspace_id = pg_temp.u(p_ws)
+    union all select to_jsonb(t)::text from public.purchase_obligations t where workspace_id = pg_temp.u(p_ws)
+    union all select to_jsonb(t)::text from public.suppliers t where workspace_id = pg_temp.u(p_ws)
+    union all select to_jsonb(t)::text from public.invoices t where workspace_id = pg_temp.u(p_ws)
+    union all select to_jsonb(t)::text from public.invoice_link_deliveries t where workspace_id = pg_temp.u(p_ws)) x(r)
+$f$;
+-- what a statement answers once business p_ws is deleted, its purchases first, which its suppliers and
+-- members would otherwise wait for; it is undone again
+create or replace function pg_temp.without(p_ws int, p_sql text) returns text language plpgsql as $f$
+declare v text;
+begin
+  delete from public.purchase_obligations where workspace_id = pg_temp.u(p_ws);
+  delete from public.purchase_documents where workspace_id = pg_temp.u(p_ws);
+  delete from public.workspaces where id = pg_temp.u(p_ws);
+  execute p_sql into v;
+  raise exception using errcode = 'XX001', message = coalesce(v, 'null');
+exception when others then
+  return case when sqlstate = 'XX001' then sqlerrm else 'ERR ' || sqlstate || ' ' || sqlerrm end;
+end $f$;
 grant execute on all functions in schema pg_temp to authenticated;
 
 -- the seller (101: owner 1, member 6 who issues invoices and nothing else, admin 4 who does not), the buyer (102: owner 2, admin 3
@@ -285,6 +332,79 @@ select is(array[public.einvoice_file_agrees_on_account(pg_temp.file('a', '5/COBA
 select is(public.einvoice_file_accounts('<I><A><PayeePartyCreditorFinancialAccount><ProprietaryID>5</ProprietaryID></PayeePartyCreditorFinancialAccount><PayeeSpecifiedCreditorFinancialInstitution><BICID>COBADEFF</BICID></PayeeSpecifiedCreditorFinancialInstitution></A>'
             || '<PayeeFinancialAccount><ID>6</ID><FinancialInstitutionBranch><FinancialInstitution><ID>BYLADEM1001</ID></FinancialInstitution></FinancialInstitutionBranch></PayeeFinancialAccount></I>'),
           array['5 COBADEFF', '6 BYLADEM1001'], 'by its BIC where a file names nothing else');
+
+-- ── taking over ─────────────────────────────────────────────────────────────────────────────────────────
+-- from here on the buyer has purchases and no e-invoicing
+do $do$ begin
+  perform pg_temp.flags('{"einvoiceCustomerDelivery": false}');
+  perform pg_temp.arrives(660 + n, 'T-' || n, '2026-12-07') from generate_series(1, 9) n;
+end $do$;
+select is(pg_temp.said('T-1', 'origin'), 'linked', 'a delivered invoice is read without e-invoicing');
+select is(pg_temp.take(3, 'T-1', 901), 'ERR DKN01', 'the right to see the finances alone takes nothing over');
+select is(pg_temp.take(5, 'T-1', 901), 'ERR DKN01', 'nor does another business');
+select is(pg_temp.take(2, 'T-1', 901, p_client => true), 'ERR DKN01', 'nor an assistant');
+select is(pg_temp.take(7, 'no such number', 901), 'ERR DKN01', 'nor is an unknown entry');
+select is(pg_temp.take(7, 'T-1', null), 'ERR DK409', 'taking over needs a request');
+do $do$ begin perform pg_temp.flags('{"purchases": false}'); end $do$;
+select is(pg_temp.take(7, 'T-1', 901), 'ERR 0A000', 'nor without purchases');
+do $do$ begin perform pg_temp.flags('{"purchases": true}'); end $do$;
+select is(pg_temp.take(7, 'T-1', 901, jsonb_build_object('supplier_id', pg_temp.u(402))), 'ERR DKG11', 'nor for another supplier than the entry''s');
+select is((select count(*)::int from public.purchase_documents where original_reference = 'T-1'), 0, 'none of these left a draft');
+select is(pg_temp.take(7, 'T-1', 902), 'created ' || (pg_temp.of('T-1')).id, 'whoever records bills takes it over');
+select is((select row(d.kind, d.state, d.supplier_id = pg_temp.u(401), d.original_reference)::text from pg_temp.of('T-1') d), '(bill,draft,t,T-1)', 'as a draft bill of the supplier it came from, linked to the entry');
+select is(pg_temp.take(2, 'T-1', 903), 'there ' || (pg_temp.of('T-1')).id, 'a second person finds that draft');
+select is(pg_temp.take(7, 'T-1', 902), 'there ' || (pg_temp.of('T-1')).id, 'and so does the first who asks again');
+select is((select count(*)::int from public.purchase_documents where original_reference = 'T-1'), 1, 'there is one draft');
+select is(pg_get_functiondef('public.link_purchase_source_v1(uuid,uuid,text,uuid,integer,uuid)'::regprocedure) ~ 'einvoice_inbox\s+where id = p_source_id and workspace_id = p_workspace_id for update;', true,
+          'linking an entry by hand holds it as well');
+select is((pg_temp.entry('T-1')).status, 'received', 'a draft decides nothing');
+select is(pg_temp.decided((pg_temp.of('T-1')).id::text, true), 'pending approved', 'the owner approves the bill');
+select is((select row(e.status, e.decided_by = pg_temp.u(202), e.decided_at is not null, e.matched_event_id)::text from pg_temp.entry('T-1') e), '(matched,t,t,)', 'and with it the entry is matched, by the owner');
+select is(pg_temp.as_user(2, format('select public.reject_einvoice(%L, ''no'')::text', (select id from pg_temp.entry('T-1')))), 'ERR DKD01', 'it is decided then');
+select is(pg_temp.match('T-1', 811), 'ERR DKD01', 'for a match too');
+select is((pg_temp.entry('V-1')).status, 'received', 'a file in an approved bill stays as it was');
+select is(pg_temp.take(7, 'F-100', 904, jsonb_build_object('kind', 'bill', 'original_document_id', current_setting('t.typed'))), 'created ' || (pg_temp.of('F-100')).id, 'a credit note is taken over');
+select is((select d.kind || ' ' || d.original_document_id from pg_temp.of('F-100') d), 'credit_note ' || current_setting('t.typed'), 'as a credit note on its bill, whatever was asked for');
+
+-- decided without a purchase, and by another way
+select is(pg_temp.match('T-2', 812) || (pg_temp.entry('T-2')).status, 'matched', 'a delivered invoice is matched with an expense, without e-invoicing');
+select is(pg_temp.as_user(2, format('select public.reject_einvoice(%L, ''no'')::text', (select id from pg_temp.entry('T-3')))) || (pg_temp.entry('T-3')).status, 'rejected', 'and rejected');
+select is(pg_temp.take(7, 'T-3', 905), 'ERR DKD01', 'a rejected one is not taken over');
+do $do$ begin perform set_config('t.hand', pg_temp.bill('T-4'), false), pg_temp.decided(current_setting('t.hand'), true); end $do$;
+select is(pg_temp.linked('T-4', current_setting('t.hand')) || (pg_temp.entry('T-4')).status, current_setting('t.hand') || 'matched', 'linked to a bill approved before, it is matched at once');
+select is(pg_temp.take(7, 'T-5', 906) || pg_temp.decided((pg_temp.of('T-5')).id::text, false), 'created ' || (pg_temp.of('T-5')).id || 'pending rejected', 'a bill taken over is rejected');
+select is(pg_temp.take(7, 'T-5', 907) || (pg_temp.entry('T-5')).status, 'ERR DKD01received', 'the entry is not taken over again and still open');
+
+-- ── what waits ──────────────────────────────────────────────────────────────────────────────────────────
+do $do$ begin
+  update public.einvoice_inbox set status = 'rejected', decided_at = now() where workspace_id = pg_temp.u(102) and status = 'received' and invoice_number !~ '^(T|U|F-100)';
+end $do$;
+select is(pg_temp.waiting(2), '5', 'the four nobody took over wait, and the one whose bill was rejected; the files do not count without e-invoicing');
+do $do$ begin perform pg_temp.take(7, 'T-6', 908); end $do$;
+select is(pg_temp.waiting(2), '4', 'one taken over waits no more');
+select is(pg_temp.waiting(3), 'absent', 'who may not decide is asked nothing');
+select is(pg_temp.waiting(7), 'absent', 'nor who records bills alone');
+do $do$ begin update public.workspaces set role_permissions = '{"admin": ["approveExpenses"], "member": ["managePurchases"]}' where id = pg_temp.u(102); end $do$;
+select is(pg_temp.waiting(3), 'absent', 'nor who decides and may not see it');
+do $do$ begin update public.workspaces set role_permissions = '{"admin": ["approveExpenses", "viewFinances"], "member": ["managePurchases"]}' where id = pg_temp.u(102); end $do$;
+select is(pg_temp.waiting(3), '4', 'who may do both is');
+do $do$ begin perform pg_temp.flags('{"einvoiceCustomerDelivery": true}'); end $do$;
+select is(pg_temp.waiting(2) || ' ' || pg_temp.waiting(3), '7 4', 'with e-invoicing the three files count for whoever they counted for');
+do $do$ begin perform pg_temp.flags('{"purchases": false}'); end $do$;
+select is(pg_temp.waiting(2) || ' ' || pg_temp.waiting(3), '3 absent', 'without purchases no delivered one');
+do $do$ begin perform pg_temp.flags('{"purchases": true, "einvoiceCustomerDelivery": false}'); end $do$;
+
+-- ── a business is deleted ───────────────────────────────────────────────────────────────────────────────
+-- no function deletes a business: the row is deleted, without the guards that keep its last owner and its issued invoices
+alter table public.members disable trigger members_protect_last_owner;
+alter table public.invoices disable trigger invoices_no_mutation;
+select is(pg_temp.without(101, 'select pg_temp.holds(102)'), pg_temp.holds(102), 'without the seller the buyer has everything it had');
+select is(pg_temp.without(101, 'select pg_temp.said(''T-7'', ''gross_cents'') || pg_temp.said(''T-1'', ''purchase.state'')'), '12000approved', 'and reads what was delivered and what it took over');
+select is(pg_temp.without(101, 'select pg_temp.take(7, ''T-7'', 909) || pg_temp.decided((pg_temp.of(''T-7'')).id::text, true) || (pg_temp.entry(''T-7'')).status') ~ '^created [0-9a-f-]{36}pending approvedmatched$', true, 'and takes over what is open');
+select is(pg_temp.without(102, 'select pg_temp.holds(101)'), pg_temp.holds(101), 'without the buyer the seller has everything it had');
+select is(pg_temp.without(102, 'select pg_temp.holds(102)'), 'null', 'and nothing of the buyer is left');
+select is(pg_temp.without(102, format('select pg_temp.as_user(6, %L)', format('select count(*)::text from public.invoice_link_deliveries_v1(%L)', pg_temp.u(101)))),
+          (select count(*)::text from public.invoice_link_deliveries where workspace_id = pg_temp.u(101)), 'the seller still reads what it delivered');
 
 select * from finish();
 rollback;
