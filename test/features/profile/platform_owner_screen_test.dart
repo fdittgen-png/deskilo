@@ -113,13 +113,13 @@ void main() {
   testWidgets('an owner\'s e-mail is copied from the sheet, which is put away '
       'with its own close', (tester) async {
     String? copied;
-    final messenger = tester.binding.defaultBinaryMessenger;
-    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
-      if (call.method == 'Clipboard.setData') {
-        copied = (call.arguments as Map)['text'] as String?;
-      }
-      return null;
-    });
+    final messenger = tester.binding.defaultBinaryMessenger
+      ..setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String?;
+        }
+        return null;
+      });
     addTearDown(
       () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
     );

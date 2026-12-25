@@ -50,7 +50,6 @@ import '../../features/reservations/presentation/widgets/my_reservations_body.da
 import '../../features/sessions/domain/my_sessions_list.dart';
 import '../../features/sessions/presentation/my_sessions_list_section.dart';
 import '../../features/sessions/providers/my_sessions_providers.dart';
-import '../../features/workspace/providers/workspace_directory_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_env.dart';
 import '../shell/space_entry.dart';

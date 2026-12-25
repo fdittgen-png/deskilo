@@ -249,7 +249,7 @@ void main() {
   });
 
   testWidgets('a business of test data says so among the businesses, and only on the server it is a test on', (tester) async {
-    const there = MyReservationsSource(installationId: 'inst-b', workspaceIds: ['ws-Two'], hostedHere: false, labels: ['Two']);
+    const there = MyReservationsSource(installationId: 'inst-b', workspaceIds: ['ws-Two'], labels: ['Two']);
     final repository = _FakeRepository()
       ..firstOf['inst-a'] = _pageOf([_item('r-1', day1), _item('r-2', day2, workspace: 'Two')])
       ..firstOf['inst-b'] = _pageOf([_item('r-3', day2, workspace: 'Two')], source: 'inst-b');

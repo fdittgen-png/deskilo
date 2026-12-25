@@ -395,7 +395,7 @@ void main() {
       final at = DateTime.utc(2031, 3, 2, 8);
       final composition = MyReservationsComposition([
         MyReservationsSlot.firstPage(_a, _page('inst-a', [_item('mine', at), _item('other', at, workspace: 'ws-a2')])),
-        MyReservationsSlot.firstPage(_b, _page('inst-b', [_item('far', at, workspace: 'ws-a')])),
+        MyReservationsSlot.firstPage(_b, _page('inst-b', [_item('far', at)])),
       ]);
       MyReservationsSelection of(MyReservationsBusiness? business) => MyReservationsSelection(
         composition,

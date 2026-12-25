@@ -190,7 +190,7 @@ void main() {
       tester,
       [
         for (final MapEntry(key: outcome, value: business) in asked.entries)
-          outcome == HostOutcome.available ? _hasRoom(business, [price]) : _said(business, outcome),
+          if (outcome == HostOutcome.available) _hasRoom(business, [price]) else _said(business, outcome),
       ],
       listed: [...asked.values],
       incomplete: true,

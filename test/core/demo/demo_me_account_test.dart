@@ -44,7 +44,6 @@ void main() {
     final query = MyReservationsQuery(
       from: fixture.seededAt.subtract(const Duration(days: 30)),
       to: fixture.seededAt.add(const Duration(days: 60)),
-      direction: MyReservationsDirection.ascending,
     );
     Future<List<String>> mine() async =>
         [for (final c in (await container.read(mySessionsRepositoryProvider).page(source, query)).items) c.id];

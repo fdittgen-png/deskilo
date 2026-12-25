@@ -11,7 +11,6 @@ import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/me_kit/me_page.dart';
 import '../../../../core/ui/me_kit/me_says.dart';
-import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/presentation/widgets/conversation_thread.dart' show showConversationThread;
 import '../../../workspace/providers/workspace_directory_providers.dart';

@@ -3,7 +3,6 @@
 // #1823 / #2558 -- what every "who sees me" editor shares: the checked save of one part's audience, the About me
 // editor, the sheet that picks an audience and its chosen places, and the personal home said in words. The workspace
 // card (VisibilityCard) and Me's own surface (#4921 S5, MeWhoSeesMe) both use them, so they cannot disagree.
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -176,7 +175,7 @@ class _AudienceSheetState extends ConsumerState<AudienceSheet> {
           space,
     ];
     // a business and its side for test data share a name; that word tells them apart
-    final (tests, real) = (shown.where(_isTest).toList(), shown.whereNot(_isTest).toList());
+    final (tests, real) = (shown.where(_isTest).toList(), shown.where((space) => !_isTest(space)).toList());
     final ambiguous = {...ambiguousNames(real), ...ambiguousNames(tests)};
     final unlisted = unlistedChoices(_chosen, spaces);
     return [
