@@ -7,6 +7,7 @@
 import 'dart:async';
 import 'dart:ui' show ViewFocusDirection, ViewFocusEvent, ViewFocusState;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
 import '../browser/browser_facts.dart';
@@ -33,15 +34,20 @@ class _ViewFocusKeeperState extends State<ViewFocusKeeper> with WidgetsBindingOb
   /// Whether the browser took the focus and the window has not got it back yet.
   bool _taken = false;
 
+  /// The fingers and mouse buttons that are down: a press takes the focus where the person wants it.
+  final Set<int> _pressed = {};
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     FocusManager.instance.addListener(_remember);
+    GestureBinding.instance.pointerRouter.addGlobalRoute(_follow);
   }
 
   @override
   void dispose() {
+    GestureBinding.instance.pointerRouter.removeGlobalRoute(_follow);
     FocusManager.instance.removeListener(_remember);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -52,14 +58,27 @@ class _ViewFocusKeeperState extends State<ViewFocusKeeper> with WidgetsBindingOb
     if (now != null && now != FocusManager.instance.rootScope) _held = now;
   }
 
+  /// Keeps count of the presses that are not over yet.
+  void _follow(PointerEvent event) {
+    if (event is PointerDownEvent) _pressed.add(event.pointer);
+    if (event is PointerUpEvent || event is PointerCancelEvent) _pressed.remove(event.pointer);
+  }
+
   /// The framework answers the same event first and asks for its own choice; the last one asked for holds.
   @override
   void didChangeViewFocus(ViewFocusEvent event) {
     if (event.viewId != View.of(context).viewId) return;
     switch (event.state) {
-      case ViewFocusState.unfocused when widget.leftToNothing():
+      case ViewFocusState.unfocused when _pressed.isEmpty && widget.leftToNothing():
+        final asked = _asked();
+        // Whoever types and puts the keyboard of the phone away wants it gone; and a field given the focus once more would
+        // begin anew with the words it had, without those just typed.
+        if (asked == null && _isTypedIn(_held)) {
+          _taken = false;
+          return;
+        }
         _taken = true;
-        _held = _asked() ?? _held;
+        _held = asked ?? _held;
         _giveBack();
         // after the browser is done with the element it takes away
         scheduleMicrotask(_askForWindow);
@@ -83,6 +102,9 @@ class _ViewFocusKeeperState extends State<ViewFocusKeeper> with WidgetsBindingOb
     return node == FocusManager.instance.rootScope ? null : node;
   }
 
+  /// Whether [node] is the focus of a field for text.
+  bool _isTypedIn(FocusNode? node) => node?.context?.findAncestorWidgetOfExactType<EditableText>() != null;
+
   /// Gives the focus to what is held, where that is still on the page.
   void _giveBack() {
     final held = _held;
@@ -91,7 +113,7 @@ class _ViewFocusKeeperState extends State<ViewFocusKeeper> with WidgetsBindingOb
 
   /// Puts the browser's focus on the app again, where nothing else on the page asked for it meanwhile.
   void _askForWindow() {
-    if (!mounted || !_taken) return;
+    if (!mounted || !_taken || !widget.leftToNothing()) return;
     WidgetsBinding.instance.platformDispatcher.requestViewFocusChange(
       viewId: View.of(context).viewId,
       state: ViewFocusState.focused,
