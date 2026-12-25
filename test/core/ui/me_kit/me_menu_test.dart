@@ -66,6 +66,25 @@ void main() {
     });
   }
 
+  testWidgets('it closes when another page takes the place of its own', (tester) async {
+    final shown = ValueNotifier(true);
+    addTearDown(shown.dispose);
+    await pumpInMe(
+      tester,
+      ValueListenableBuilder(
+        valueListenable: shown,
+        child: _menu([]),
+        builder: (_, on, page) => Offstage(offstage: !on, child: TickerMode(enabled: on, child: page!)),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('menu')));
+    await tester.pumpAndSettle();
+    expect(_open, findsOneWidget);
+    shown.value = false;
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('hand'), skipOffstage: false), findsNothing);
+  });
+
   testWidgets('it opens where it was asked for, and its button closes it again', (tester) async {
     await pumpInMe(tester, width: 1440, _menu([]));
     await tester.tap(find.byTooltip('Sort my places'));
